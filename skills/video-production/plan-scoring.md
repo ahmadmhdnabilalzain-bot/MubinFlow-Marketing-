@@ -43,6 +43,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   text works with sound off; a second hook is written (for a
   generated piece the hook is chosen before the request). Questions
   in [decision-frameworks.md](decision-frameworks.md).
+- 9: all of 8, with three hooks of different types written, the chosen
+  one with its reason, and the second set as a test (file and measure).
+- 10: all of 9, the chosen hook rests on a fact only this client has,
+  and the result that would make us switch hooks is stated.
 
 ### 2. The story
 
@@ -55,6 +59,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   last); a turn is marked at the midpoint or one third; every frame
   adds a new fact or picture; frame lengths sum to the target; words
   fit the budget for the language.
+- 9: all of 8, with each frame's second and new fact written, the turn's
+  second named, and the first and pay-off frames described side by side.
+- 10: all of 9, and every cut-down has its own pay-off frame and word
+  budget.
 
 ### 3. Clarity of the one message
 
@@ -65,6 +73,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   pay-off line; one call to action, the next step the client can
   serve; no term needing a gloss; checked by the machine stranger test
   (`stranger-test`) at the cut stage (`viewer-or-check`), not at plan stage.
+- 9: all of 8, the message sentence quoted and found word for word in
+  the pay-off line; on-screen text and caption add no second claim, in
+  every language.
+- 10: all of 9, and every version carries the same sentence and call.
 
 ### 4. Fit to the brand
 
@@ -77,6 +89,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   only this client has (a place, a number, a product, a person); every
   claim traced to a client-approved line; sector sign-off named.
   Identity rules belong to the creative director's pack.
+- 9: all of 8 in every file of the set, each claim with the approved
+  line or document it comes from.
+- 10: all of 9, with two things only this client has in frames 1 to 3,
+  so it is known with sound off and the logo covered.
 
 ### 5. Fit to the platform and its viewer
 
@@ -90,6 +106,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   (Ramadan, season, weekend) checked in
   [uae-market](../uae-market/SKILL.md); the format is a named one in
   [formats-and-trends.md](formats-and-trends.md).
+- 9: all of 8, written per destination: shape, length, safe zone,
+  sound-off reading and the reason for its language.
+- 10: all of 9, and each shape has its own layout and first frame, not a
+  crop.
 
 ### 6. Cost against return
 
@@ -100,6 +120,10 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   idea chosen ([budgets-and-roles.md](budgets-and-roles.md)); the
   return stated as a number the client tracks, with the break-even in
   the client's own figures (see the sum below); reuse listed.
+- 9: all of 8, the lines sum to the estimate, the break-even sum is
+  shown, and the cheaper option is named with why it was not taken.
+- 10: all of 9, with a stop rule: the result, and by when, below which
+  the spend is not repeated.
 
 ### 7. What can go wrong on the day
 
@@ -109,6 +133,9 @@ Seven lines, scored 1 to 10. Anchors describe things on the page.
   permits and consent ([permits-and-consent.md](permits-and-consent.md)),
   talent and kit; the minimum cut that still works if half the shots
   are lost; a second date for outdoor work.
+- 9: all of 8, each risk also with a decide-by date, and every fallback
+  usable without a new approval from anyone outside the plan.
+- 10: all of 9, and each fallback is already made, booked or priced.
 
 ## The cost sum, from the client's own numbers
 
@@ -123,23 +150,22 @@ invent none.
 
 ## The gate: what lets a plan be shot or generated
 
-Apply in order. [judgment]
+A plan is a judged piece (LEDGER 4uc). Apply in order. [judgment]
 
 1. Gate 0 not passed: returned.
-2. Any line at 3 or below: returned; fix that line first.
-3. Hook, message or cost at 5 or below: returned.
-4. Risk at 4 or below where the plan needs a permit, a minor, a
-   drone or a regulated-sector sign-off: returned.
-5. Average below 6.0: returned.
-6. Average 6.0 or more, with any line at 4 or 5: a named change for
-   each such line first; the creative director re-scores those lines.
-7. Average 7.5 or more with no line below 6: to sign-off.
-8. A generated piece passes exactly these gates, no lower. One more check before
-   any request is sent: everything the model must not invent (label, lettering,
-   logo, the back of a pack, a figure) is kept out of the request and left to
-   the renderer or to the edit. A generated picture, clip or voice is attempted
-   at most twice, and the first request must count; the request craft is in the
-   `media-generation` pack. Plan for one request, not for retries.
+2. Any line under 8: returned. Mend the lowest first; where two tie,
+   hook, message, cost, then risk on a plan that needs a permit, a minor,
+   a drone or a regulated-sector sign-off.
+3. No line under 8 but the average under 9.0: mended and scored again,
+   with a named change for the lines at 8.
+4. Average 9.0 or more with no line under 8: to sign-off.
+5. A generated piece passes exactly these gates, no lower. One more check
+   before any request is sent: everything the model must not invent
+   (label, lettering, logo, the back of a pack, a figure) is kept out of
+   the request and left to the renderer or to the edit. A generated
+   picture, clip or voice is attempted at most twice, and the first
+   request must count; the request craft is in the `media-generation`
+   pack. Plan for one request, not for retries.
 
 Never raise a score to pass a plan. A score is not a prediction of
 results or a claim of compliance.
@@ -163,9 +189,9 @@ results or a claim of compliance.
 ```
 Plan: <title>   Client: <fixture client>   Date: <date>
 Gate 0: passed | returned (reason)
-Scores: hook 6, story 7, message 8, brand 5, platform 7, cost 4,
-  risk 6   Average: 6.1
-Verdict: returned (cost 4: gate 3)
+Scores: hook 9, story 9, message 9, brand 8, platform 9, cost 7,
+  risk 9   Average: 8.6
+Verdict: returned (cost 7: gate 2)
 Evidence: <quote or frame id per line, one line each>
 Changes (in order): 1. <named change>
 Re-score by: creative director, lines: cost, brand
@@ -184,15 +210,15 @@ more than AED 45 per booked job.
   (horizontal), cost 3 (no cost sum against AED 45 per booked job and
   contribution of AED 121.80 on a one-off job at 42 per cent of AED
   290), risk 3 (drone permit and a technician's consent not on file).
-- Gates 2 and 3 return it; average 4.1.
+- Gate 2 returns it; average 4.1.
 - Changes: one message (bookings), vertical 20 to 30 seconds, one
   location in Abu Dhabi, a consenting technician, no drone, a cost
   sum by line from a real quote. The creative director re-scores
-  cost, platform and risk.
+  every line; it goes to sign-off only at 9.0 with no line under 8.
 
 ## Failure modes
 
-- Every line scored 7: the agent flatters. Check that evidence exists
+- Every line scored 9: the agent flatters. Check that evidence exists
   for each line; a line without evidence is scored on what is on
   the page.
 - Cost line scored with no sum: not allowed.
