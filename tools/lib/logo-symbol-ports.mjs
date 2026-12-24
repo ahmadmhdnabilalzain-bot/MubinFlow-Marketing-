@@ -81,45 +81,68 @@ export const readPort = (ctx) => async (png) => {
 };
 
 const SIDE = 900;
-/** The drawn word on white, for the judge to see. */
-async function seen(svg) {
+/** The drawn word on white, the symbol at its left when there is one,
+ * for the seats to see them as one drawing. */
+async function seen(svg, symbol) {
   const req = createRequire(new URL('../../packages/vectorise/package.json',
     import.meta.url));
   const { createCanvas, Path2D } = req('@napi-rs/canvas');
   const { pathOf } = await import(src('vector-kit/src/paper.ts'));
-  const d = /\sd="([^"]*)"/.exec(svg)[1];
-  const b = pathOf(d).bounds;
-  const k = (SIDE - 80) / b.width;
-  const c = createCanvas(SIDE, Math.ceil(b.height * k) + 80);
+  const word = svg ? /\sd="([^"]*)"/.exec(svg)[1] : null;
+  const parts = [];
+  const w = word ? pathOf(word).bounds : null;
+  if (symbol) {
+    const mark = pathOf(symbol);
+    if (w) {
+      mark.scale(w.height * 1.4 / mark.bounds.height);
+      mark.position.x = w.left - mark.bounds.width / 2 - w.height * 0.4;
+      mark.position.y = w.center.y;
+    }
+    parts.push({ d: mark.pathData, b: mark.bounds });
+  }
+  if (word) parts.push({ d: word, b: w });
+  const x0 = Math.min(...parts.map((p) => p.b.left));
+  const y0 = Math.min(...parts.map((p) => p.b.top));
+  const wide = Math.max(...parts.map((p) => p.b.right)) - x0;
+  const high = Math.max(...parts.map((p) => p.b.bottom)) - y0;
+  const k = (SIDE - 80) / Math.max(wide, high);
+  const c = createCanvas(Math.ceil(wide * k) + 80, Math.ceil(high * k) + 80);
   const x = c.getContext('2d');
   x.fillStyle = '#ffffff';
   x.fillRect(0, 0, c.width, c.height);
-  x.setTransform(k, 0, 0, k, 40 - b.x * k, 40 - b.y * k);
+  x.setTransform(k, 0, 0, k, 40 - x0 * k, 40 - y0 * k);
   x.fillStyle = '#111111';
-  x.fill(new Path2D(d));
+  for (const p of parts) x.fill(new Path2D(p.d));
   return c.toBuffer('image/png');
 }
 
+const pictured = async (name, svg, symbol) => ({ name, type: 'image/png',
+  bytes: await seen(svg, symbol) });
+
 /** The names of one route drawn: the draft seat picks the change, code
  * makes it, the review seat judges the drawing (5bd). */
-export const letterPort = (ctx) => async ({ name, face, about }) => {
+export const letterPort = (ctx) => async (
+  { name, face, about, symbol }) => {
   const { review } = loopConfig().models;
   const system = 'You are a senior lettering designer. Reply with JSON '
     + 'only.';
   let n = 0;
-  return letterName({ name, face, about,
-    ask: async (task) => (await made(ctx, { kind: 'logo', task,
+  const files = symbol
+    ? [await pictured('symbol.png', null, symbol)] : [];
+  return letterName({ name, face, about, symbol,
+    ask: async (task) => (await made(ctx, { kind: 'logo', task, files,
       id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
     'graphic-designer')).content,
-    judge: async ({ svg, change }) => {
+    judge: async ({ svg, change, symbol: beside }) => {
       const r = await seat(ctx, 'logo-lettering', 'creative-director', {
         model: review, step: 'review', system,
         task: `The name "${name}" drawn as lettering with one change: `
-          + `${change.what}. Does it read at once, look drawn with care and `
-          + 'belong to the name? Reply with JSON only: {"verdict":'
+          + `${change.what}. ${beside ? 'The symbol stands beside it: judge '
+            + 'the two as one drawing. ' : ''}Does it read at once, look `
+          + 'drawn with care and belong to the name? Reply with JSON only: '
+          + '{"verdict":'
           + '"approve"|"reject","reasons":["..."]}',
-        files: [{ name: 'lettering.png', type: 'image/png',
-          bytes: await seen(svg) }] });
+        files: [await pictured('lettering.png', svg, beside)] });
       const got = jsonOf(r.text);
       return { ok: got?.verdict === 'approve',
         reasons: got?.reasons ?? ['the judge gave no clear verdict'] };
