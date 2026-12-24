@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ Lane f adds to `check`: part 3's table must match ",
-    "the sheet's numbers"
+    "(4zr). ⏎ invented businesses (one no case is near), at ",
+    "most 10 Claude calls,"
    ],
    "check": "review",
    "reasonKey": "guidance",
