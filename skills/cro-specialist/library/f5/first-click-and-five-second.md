@@ -73,7 +73,7 @@ treating liking as understanding.
   and run the A/B test ([test statistics](../../frameworks/test-statistics.md)).
 
 Tools: Maze, Lyssna, Optimal Workshop paid plans: needs the owner; the
-free route is a screenshot in a form plus a timer for a moderated run.
+free route is a screenshot in a form plus a timer in a `task-visitor` run.
 Failure modes: no pass line set before running; one language only for
 a bilingual site. First check when results look random: was the task
 worded with the label text?

@@ -114,8 +114,10 @@ them.
 
 - Find problems on a page: five to six users per group, repeat after the
   fix [S18130].
-- Understand needs and language: interviews, six first, up to 12 while
-  themes appear; 20 to 30 for a market-wide list [S18129].
+- Understand needs and language: the client's records; NN/g's figures
+  for
+  interviews are six first, up to 12 while themes appear, 20 to 30 for a
+  market-wide list [S18129].
 - Size a theme or a rate: a survey or a test, with an interval, not the
   interviews.
 - Post-purchase learning: the three-question set below; the vendor guide

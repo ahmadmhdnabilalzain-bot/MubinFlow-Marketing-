@@ -48,7 +48,9 @@ limit. Grade C: practice, no study found.
   copy beats formal Arabic for casual brands; Arabic WhatsApp
   first-line copy lifts replies; Arabic-Indic digits convert
   better: Grade C, practice only. Do not present these as findings.
-  Test them where traffic allows ([test statistics](test-statistics.md)).
+  We write formal Modern Standard Arabic, dialect only
+  when the client asks. Test where traffic allows
+  ([test statistics](test-statistics.md)).
 
 ## How to use the grades
 

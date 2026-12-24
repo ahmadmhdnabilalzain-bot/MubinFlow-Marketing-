@@ -24,11 +24,10 @@ the numbers from "Reading a tree test"; method choice from "Choosing".
 2. Pick the type. Open: people make and name their own groups, used to
    find a structure. Closed: groups are given, used to check one. Hybrid:
    given groups plus the right to add [S5500].
-3. Recruit 15 people from the real audience for each language. A
-   firm recommendation is 15; the older research says 20 to 30
+3. Plan 15 sorts for each language, each a blind `task-visitor` run;
+   published work on people recommends 15, older research 20 to 30
    [S5501]. Done when each has a recorded sort.
-4. Run it unmoderated in a tool or on paper cards for a moderated
-   session; for moderated, ask people to think aloud.
+4. Run each sort blind; the runs are model leads, not people.
 5. Read it: the agreement matrix (how often two cards sit together),
    the names people give groups, and the cards nobody could place.
    Cards nobody could place are label problems, not user faults.
@@ -47,8 +46,8 @@ people to find an item for a task.
 1. Write 8 to 10 tasks from real jobs, each with one correct place (or
    two accepted). Phrase them as a need ("you want to book a scale
    and polish"), never with the menu's own words.
-2. Recruit 30 or more people for a result you will act on; 15 only
-   finds big failures [judgment].
+2. Plan 30 or more `task-visitor` runs before acting; 15 only finds
+   big failures, and a second source must agree [judgment].
 3. Run the tree for the current menu and the proposal, to different
    people, same tasks.
 4. Compare per task. Fix any task below the bar in "Reading a tree

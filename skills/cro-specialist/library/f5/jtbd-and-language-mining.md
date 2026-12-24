@@ -37,10 +37,12 @@ are what proof, guarantees, trials and easy reversal answer [S5507].
 
 ## Switch interview
 
-1. Recruit five to eight people who bought in the last 90 days, and two
+For interviews the client runs itself, or its notes of them:
+
+1. Take five to eight people who bought in the last 90 days, and two
    who looked and did not buy. Memory of the day fades fast [judgment].
    Done when each has a purchase date on the sheet.
-2. Run 30 to 45 minutes, one person at a time, in their language
+2. Each runs 30 to 45 minutes, one person at a time, in their language
    (Arabic, English or mixed), recorded with consent.
 3. Start at the purchase day and walk backwards: first thought of
    buying, what else they tried, who they asked, what nearly stopped
