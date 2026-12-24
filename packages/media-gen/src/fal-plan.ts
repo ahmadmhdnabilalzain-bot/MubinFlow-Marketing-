@@ -93,6 +93,8 @@ function pictureBody(fn: string, r: MarketingMediaRequest, sheet: Sheet,
     + "height");
   const size = pickNb3Size(w, h);
   if (!size) return refuse(`no ratio of Nano Banana 3 holds ${w}x${h}`);
+  if (size.tier === "4K") return refuse("4K is not made until the owner "
+    + `says so (4vz): ${w}x${h} needs it, ask for 2048 pixels or less`);
   const body: Record<string, unknown> = { prompt: sheet.prompt,
     aspect_ratio: size.ratio, resolution: size.tier,
     num_images: sheet.images ?? 1,
