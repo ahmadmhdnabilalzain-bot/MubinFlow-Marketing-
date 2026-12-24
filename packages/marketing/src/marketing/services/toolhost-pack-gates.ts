@@ -3,25 +3,25 @@
 // one runner. A fault refuses the document with the finding in plain
 // words; a check without its input says so and never passes silently.
 import { readFileSync } from "node:fs";
-import { pathToFileURL, fileURLToPath } from "node:url";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import type { MarketingArtifactSubmitInput } from "@payroll/contract";
+import { repoRoot } from "../memory/repo-root";
 import type { MarketingStoreOps } from "../ports";
 import { OTHER_GATES } from "./pack-gate-other";
 import { WORD_GATES, type Found } from "./pack-gate-words";
 import type { Body } from "./pack-gate-pieces";
 import { marketingToolNo, type MarketingToolEnv } from "./toolhost-types";
 
-const ROOT = new URL("../../../../../", import.meta.url);
-
 export type PackGate = { script: string; kind: string; artifacts: string[] };
 export const MARKETING_PACK_GATES: PackGate[] = JSON.parse(readFileSync(
-  new URL("org/pack-script-gates.json", ROOT), "utf8")).gates;
+  join(repoRoot(), "org/pack-script-gates.json"), "utf8")).gates;
 export const MARKETING_PACK_ADAPTERS = { ...WORD_GATES, ...OTHER_GATES };
 
 const scriptUrl = (id: string) => {
   const [pack, name] = id.split("/");
-  return pathToFileURL(fileURLToPath(new URL(
-    `skills/${pack}/scripts/${name}.mjs`, ROOT))).href;
+  return pathToFileURL(
+    join(repoRoot(), `skills/${pack}/scripts/${name}.mjs`)).href;
 };
 
 /** Runs every gate of an artifact on a body. A script that cannot load
