@@ -128,17 +128,22 @@ export function cardRefs(card, order, opts = {}) {
   const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
     opts));
   const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
-  const ids = ownMarks(order) && named.length > 0
-    ? withFamily(named, order, opts) : named;
+  // the screens chosen on record come first (screen-choice)
+  const chosen = opts.choice?.products.flatMap((r) => r.files);
+  const ids = chosen ? chosen.map((f) => f.id)
+    : ownMarks(order) && named.length > 0
+      ? withFamily(named, order, opts) : named;
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }
   const screens = ids.map((id) => ({ id,
-    file: screenFile(id, order, opts) }));
+    file: chosen?.find((f) => f.id === id)?.file
+      ?? screenFile(id, order, opts) }));
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
   if (lost.length > 0) reasons.push(`no file for the screen ${
     lost.join(', ')} (--screens-dir)`);
-  reasons.push(...unmetScreens(card, order).map((w) => `the card promises `
+  reasons.push(...(chosen ? [] : unmetScreens(card, order))
+    .map((w) => `the card promises `
     + `the real ${w}, and no screen file answers it (4yh)`));
   return { reasons, wmFile, screens };
 }

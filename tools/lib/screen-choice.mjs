@@ -29,15 +29,18 @@ const checkTask = (p, says) => `The product ${p.does}. A stranger shown `
 
 /** One choice and its blind reading. */
 async function round(p, ask, back) {
-  const all = p.screens.map((s) => ({ name: `${s.id}.png`, bytes: s.bytes }));
+  const all = p.screens.map((s) => ({ name: `${s.id}.${s.ext ?? 'png'}`,
+    bytes: s.bytes }));
   const got = json((await ask({ seat: 'choose', task: chooseTask(p, back),
     files: all })).text);
   const views = list(got.views).slice(0, 3)
     .filter((id) => p.screens.some((s) => s.id === id));
   if (!views.length) return { views, why: got.why, verdict: 'wrong',
     says: '', reason: 'no screen on file was chosen' };
-  const shown = views.map((id, n) => ({ name: `view-${n + 1}.png`,
-    bytes: p.screens.find((s) => s.id === id).bytes }));
+  const shown = views.map((id, n) => {
+    const s = p.screens.find((x) => x.id === id);
+    return { name: `view-${n + 1}.${s.ext ?? 'png'}`, bytes: s.bytes };
+  });
   const { says = '' } = json((await ask({ seat: 'read', task: READ,
     files: shown })).text);
   const check = json((await ask({ seat: 'check', task: checkTask(p, says),

@@ -2,8 +2,13 @@
 // not seen the choice says what each product does from the picture
 // alone; a wrong or vague answer sends the choice back. All on record.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { chooseViews, choiceProblems } from './lib/screen-choice.mjs';
+import { gateProblems, screensOfProduct }
+  from './lib/screen-choice-command.mjs';
 
 const product = { name: 'MubinFlow - Projects', does: 'runs building work',
   screens: ['home', 'loader', 'review'].map((id) => ({ id,
@@ -49,4 +54,23 @@ test('no record, or no stranger who got it, is a problem', () => {
   assert.match(choiceProblems([], ['A']).join(), /A: no screen choice/);
   assert.match(choiceProblems([{ product: 'A', views: ['x'], rounds:
     [{ says: 's', verdict: 'wrong' }] }], ['A']).join(), /stranger/);
+});
+
+test('every desktop screen of a product is looked at, phones paired', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'screens-'));
+  const at = path.join(dir, 'projects');
+  fs.mkdirSync(at);
+  for (const f of ['a.png', 'a-phone.png', 'a-ar.png', 'a-dark.png',
+    'b.webp', 'b-ar-phone.webp', 'screens.json']) {
+    fs.writeFileSync(path.join(at, f), f);
+  }
+  const got = screensOfProduct(dir, 'MubinFlow - Projects');
+  assert.deepEqual(got.map((s) => [s.id, s.ext, path.basename(s.narrow)]),
+    [['a', 'png', 'a-phone.png'], ['b', 'webp', 'b.webp']]);
+});
+
+test('no paid picture of a suite without the choice on record', () => {
+  const names = ['MubinFlow - A', 'MubinFlow - B'];
+  assert.match(gateProblems(undefined, names).join(), /screen-choice/);
+  assert.deepEqual(gateProblems(undefined, ['One']), []);
 });
