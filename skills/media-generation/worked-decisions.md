@@ -10,7 +10,7 @@ why, and what a junior would have done. All clients are fictional.
 Every threshold is a judgment [judgment] unless a file it points to
 carries a source.
 
-## 1. A printed coffee pack in a Reel
+## 1. A printed coffee pack in a clip
 
 Situation: Rimal Roastery, clip, 5 seconds, the bag with its print
 must show beside steam. Assets: a sharp cut-out photo of the bag.

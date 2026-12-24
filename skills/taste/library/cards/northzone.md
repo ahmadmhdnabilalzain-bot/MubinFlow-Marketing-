@@ -51,12 +51,12 @@ Studied only: we put no slogan, tagline or line of wit on a client's card.
 
 ## Lessons for our agent
 
-- Write the card before drawing it; if the line would work for a rival,
-  rewrite it.
+- The studied card's copy is particular to its maker; a rival could not use
+  it (studied only: our cards carry no line).
 - Borrow a visual code from another trade (press, post, pharmacy) to stand
   apart in a dull category.
 - Consider two-card sets that answer each other.
-- Let the contact side carry one human sentence about the person.
+- Its contact side carries a sentence about the person (studied only).
 
 ## Suits and does not suit
 

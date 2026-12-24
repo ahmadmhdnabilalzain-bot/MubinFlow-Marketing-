@@ -66,7 +66,8 @@ Pointed to, never restated: loudness targets and mixing
 8. Test every node, property and choice on the installed version
    before a job; the latest manual can describe a newer release
    (python-headless.md, headless-troubleshooting.md).
-9. A film is judged by the Gemini watching note beside its references; the agent
+9. A film or still is judged by the Gemini watching note beside its
+   references; the agent
    reports measures and says what it could not see (judging-a-finish.md).
 10. Before a paid or long render, run the free model check and
    reference check in the scene kit and fix every finding

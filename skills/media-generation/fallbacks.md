@@ -48,7 +48,8 @@ generation is a success. [judgment]
 3. Otherwise take fallback 1 if the client's pictures serve; else
    fallback 2, if the header holds the step and the ceiling allows
    it; else fallback 3.
-4. There is no third attempt: the agent asks for none (judging.md).
+4. The agent asks for no third attempt; only the managing director may
+   allow one (attempt-budget.md).
 
 ## What the client is told
 

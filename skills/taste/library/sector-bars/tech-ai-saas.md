@@ -57,7 +57,8 @@ back. All thresholds are our own bar. [judgment]
     (O: the coaster's outline sweeps and becomes it, about 7 s; T: the mark,
     then a slot opens, about 7 s; A: about 5.7 s with a counter and
     portrait; Kr: typed greeting, then the house rises, 3 to 5 s.)
-    A's counter is a fault; times over 2.5 s hold nothing back.
+    A's counter is a fault; a sequence over 2.5 s passes only if the
+    content is already usable.
 9. Changes: is each change of chapter or page designed, not a plain cut?
    (O: sideways card wipes 0.8 s, a card growing to full screen 1.5 s;
    T: grey, route lines, logo, slot, about 4 s; A: the page shrinks into a

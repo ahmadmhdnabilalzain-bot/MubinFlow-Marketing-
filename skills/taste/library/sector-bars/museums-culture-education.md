@@ -85,8 +85,8 @@ back. [judgment]
 15. Control of time: can every film, reading or long part be skipped, paused
     or moved past? (Monet Skip; Benno pause and space bar; ARTIS Continue
     and scroll; Penderecki arrows between rooms)
-16. Sound: where a room, journey or testimony is told, is there the client's own
-    sound (no generated music; else silent), heard only after a press on
+16. Sound: where a room, journey or testimony is told, is there sound (never
+    generated music; silence passes), heard only after a press on
     a control that names it, with a visible way to stop it? (Penderecki
     play button and track list; ARTIS slider with mute; Benno bars;
     Monet 'Sound on' and dots; an event listing such as Eclipse Trio may

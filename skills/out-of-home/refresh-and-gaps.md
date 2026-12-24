@@ -26,7 +26,8 @@ food and drink policy (late 2025) [S10].
    policy text were not read; the latter is reported by one regional
    news article.
 5. Roadside motion, brightness and dwell rules for the UAE: no
-   figure found. Ask the owner for its limits; quote no foreign code.
+   figure found. The client asks the owner for its limits; quote no
+   foreign code.
 6. Arabic legibility at distance: no readable study.
 7. Sharjah and the northern emirates: nothing read.
 8. Dubai Metro, Etihad, airport and mall owner specs: nothing read.
@@ -51,8 +52,9 @@ UAE law. The 2019 IAB primer is older and generic [S11].
 
 ## Choosing
 
-Craft practice [judgment]; confirm with the media owner.
+Craft practice [judgment]; the client confirms with the media owner.
 
 - A figure older than 90 days: re-read the source before using it.
-- A source that cannot be opened: mark [unverified] and ask the owner;
+- A source that cannot be opened: mark [unverified] and have the client ask
+  the owner;
   say what was not read (for example the manual's appendices).

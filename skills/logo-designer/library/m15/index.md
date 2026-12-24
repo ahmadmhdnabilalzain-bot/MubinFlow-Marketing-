@@ -19,7 +19,7 @@ mark is clear, available or registrable.
 - [Gulf government and heritage identity](gulf-identity-cases.md): the
   federal emblem, Expo, the dirham sign, the eight-question reading.
 - [Editable masters and outside tools](editable-masters-and-tools.md):
-  master checks, Inkscape, Potrace, VTracer, Figma, paid tools.
+  master checks, Inkscape, Potrace, VTracer, paid tools.
 
 ## Playbooks
 

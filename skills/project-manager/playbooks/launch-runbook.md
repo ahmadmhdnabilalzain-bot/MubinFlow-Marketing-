@@ -80,8 +80,8 @@ Tracks the status of (does not read): `campaign-build`,
    chosen language on a phone; a real form submission lands in the inbox of
    the person who answers, with its source; the tags fire once; no
    "keep out of search" setting or staging address survives; redirects,
-   consent banner and thank-you page work. Done when the client
-   confirms each result with the time.
+   consent banner and thank-you page work. Done when the client (website)
+   or the Marketing Analyst (ads) records each result with the time.
 8. **T+0 to T+3: watch.** Check the first hours for delivery, spend
    pacing and lead routing; second check at 24 hours; third at 72
    hours. Done when the PPC Specialist and Marketing Analyst confirm

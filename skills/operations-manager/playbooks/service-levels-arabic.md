@@ -33,6 +33,7 @@ the headline targets, and a hand-off note to the `arabic-editor`.
 |---|---|
 | Review hours, Gulf time | ساعات المراجعة بتوقيت الخليج |
 | Monday to Thursday, 07:30 to 15:30 | من الاثنين إلى الخميس، 07:30 إلى 15:30 |
+| Friday to 12:00 | الجمعة حتى 12:00 |
 | Ramadan hours (forecast) | ساعات رمضان (متوقع) |
 | Replies: at once, at any hour | الرد: فوراً وفي أي ساعة |
 | Standard: 3 working days, 85% | هدف الإنجاز: 3 أيام عمل (نسبة تحقيق 85%) |
@@ -58,11 +59,11 @@ before signing.
 ## Choosing
 
 Verified: 2026-12-14. Publishing a target sets what users expect
-[S15512]; the word rules are house rules and counsel decides the
-remedy clause [judgment].
+[S15512]; the word rules are house rules and the client's own counsel
+decides the remedy clause [judgment].
 
-- Contract says the Arabic text prevails: counsel reads both before
-  signing; the Arabic editor reads the Arabic lines.
+- Contract says the Arabic text prevails: the client's own counsel reads
+  both before signing; the Arabic editor reads the Arabic lines.
 - Buyer reads Arabic only: Arabic lines for the hours table and the
   headline targets; English attached for reference.
 - Buyer reads both: the English sheet and the Arabic lines side by

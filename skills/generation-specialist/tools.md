@@ -41,10 +41,10 @@ Flash note on the finished file (`LEDGER.md` 4or). Your accept rows ask
 only for what these can show. You never state that you watched or heard a
 result: write "not checked" for what cannot be seen or heard.
 
-## ElevenLabs: voice, sound effects, music
+## ElevenLabs: voice and sound effects
 
-Voice and sound effects stay with ElevenLabs (no generated music in a
-client piece) (`LEDGER.md` 4be); the
+Voice and sound effects stay with ElevenLabs (`LEDGER.md` 4be); no client
+piece carries generated music. The
 craft is in [media-generation](../media-generation/SKILL.md) and the Sound
 Designer's pack. For speech to camera the voice is made first (Route A).
 

@@ -74,7 +74,9 @@ Rimal Roastery, 30 s, 9:16, one idea: the first cup of the day.
 - 25 to 30 s: hold on the cup with the end card; the logo arrives
   half a second before the end.
 - Six shots, ASL 5 s, a size change every shot, three actions cut
-  on movement. Clips made at 8 s each, trimmed in the edit.
+  on movement; inside each long shot something changes every 2 to 3 s (a
+  push-in, a title), so no frame sits still past 4 s. Clips made at 8 s
+  each, trimmed in the edit.
 
 ## Cut to the beat, and where to hold the end frame
 

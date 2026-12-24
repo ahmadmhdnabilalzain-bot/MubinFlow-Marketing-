@@ -63,8 +63,8 @@ separate delivery job with its own spec, lead time and approval.
 ## Other emirates
 
 No primary source for Sharjah, Ajman, Ras Al Khaimah, Fujairah or Umm
-Al Quwain was read. Treat each as unknown: ask the media owner which
-authority approves the site and the creative [unverified].
+Al Quwain was read. Treat each as unknown: the client asks the media owner
+which authority approves the site and the creative [unverified].
 
 ## First moves on a new job
 
@@ -73,7 +73,7 @@ authority approves the site and the creative [unverified].
    [Reading a spec sheet](reading-a-spec-sheet.md). Done when you hold
    a written spec or a written "no published spec".
 3. For Dubai, obtain the Municipality content guidelines [S1]; for
-   Abu Dhabi, ask DMT or the owner for the content guideline in force.
+   Abu Dhabi, the client asks DMT or the owner for the guideline in force.
    Done when the file is saved with its date.
 4. Add the category checks in
    [Content flags](restricted-content-flags.md).

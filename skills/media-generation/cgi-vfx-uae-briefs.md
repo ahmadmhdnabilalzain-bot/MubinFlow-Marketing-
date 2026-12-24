@@ -11,7 +11,7 @@ cgi-vfx-review-bar.md (R).
 
 ## Worked brief 1: a cafe in Dubai, a 12-second clip
 
-**Brief.** A specialty cafe wants a reel for its new cardamom latte.
+**Brief.** A specialty cafe wants a clip for its new cardamom latte.
 The client sent one photograph of the cup on the marble counter, warm
 window light from the left.
 

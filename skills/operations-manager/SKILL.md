@@ -158,7 +158,7 @@ read client assurance.
 - [Scope and new orders](playbooks/scope-and-new-orders.md): read
   when hours pass hours sold or a request is outside scope.
 - [Client service levels](playbooks/client-service-levels.md): read to
-  set response times, triage tiers, escalation and breach reports.
+  set response times, order of work, escalation and breach reports.
 - [Service levels in Arabic](playbooks/service-levels-arabic.md): read for
   the Arabic lines and the editor hand-off.
 - [Client offboarding](playbooks/client-offboarding.md): read when a

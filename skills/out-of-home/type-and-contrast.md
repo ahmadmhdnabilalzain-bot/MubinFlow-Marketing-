@@ -38,12 +38,12 @@ working rules to confirm in a site test.
 
 ## Brightness is the owner's, not yours
 
-You do not set the nits. Ask the owner what day and night levels it
-runs and whether they are sensor-controlled. Method: ask for the day and night
-levels in candelas per square metre (nits), whether a sensor or a
-sunrise and sunset schedule moves them, and whether the owner has a
-written limit. At night, a high-contrast frame that
-was fine in sun can glare; ask whether a dimmer version is needed.
+You do not set the nits. Ask the client to ask the owner what day and
+night levels it runs and whether they are sensor-controlled. Method: ask
+for the day and night levels in candelas per square metre (nits),
+whether a sensor or a sunrise and sunset schedule moves them, and
+whether the owner has a written limit. At night, a high-contrast frame
+that was fine in sun can glare; ask whether a dimmer version is needed.
 
 ## Dubai luminance limits (read 2026-12-14)
 

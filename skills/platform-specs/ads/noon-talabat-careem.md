@@ -62,7 +62,7 @@ figure without the form.
 - Banner sizes, file weights and approval times: the talabat site
   blocked automated reads on 2026-12-10 [unverified]. The client asks its
   talabat ads contact for the creative sheet and the Arabic rules; we
-  and record the date in the order's notes [judgment].
+  record the date in the order's notes [judgment].
 
 ## Careem Ads [S100]
 

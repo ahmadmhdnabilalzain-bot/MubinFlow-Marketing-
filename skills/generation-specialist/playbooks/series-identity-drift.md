@@ -62,9 +62,8 @@ character sheet; the accepted still of each scene.
    from the previous last frame. Two causes, neither is the prompt.
    Decision: keep episodes 1 to 3; pin the first model; re-anchor
    episodes 4 to 6 on the approved stills; redo those three. A drift that
-   is our fault is redone at no charge and said so in writing; the redo is
-   in the plan before any call (a step not in the plan cannot be added
-   after the first call).
+   is our fault is redone at no charge and said so in writing; the redo gets
+   its own plan version before its first call.
 7. Check the redone episodes with the same table. Done when every row
    is inside tolerance and the table is kept with the series record.
 
@@ -96,7 +95,8 @@ character sheet; the accepted still of each scene.
 
 A table of measured markers per episode; the shape named; the one
 difference found or the chain named; redo scope limited to episodes
-from the first bad one; a new estimate agreed.
+from the first bad one; the redo plan signed, at no charge when the
+fault is ours.
 
 ## Failure modes
 

@@ -25,8 +25,9 @@ and cleaning that model, never building a body by script.
 - A hero or mascot that bends on screen: fits sculpt then retopologise; does
   not fit MPFB, because it is generic and not ours; a Skin blockout, because
   it is rough.
-- Many ordinary adults in a scene: fits the MPFB base human; does not fit a
-  sculpt per person, because the cost multiplies.
+- Many ordinary adults in a scene: fits generated, scanned or
+  client-supplied bodies; does not fit a sculpt per person, because the
+  cost multiplies.
 - A character that only stands in a still: fits sculpt and remesh, no
   retopology; does not fit a full retopology, because nothing bends.
 - A layout or pose test: fits a Skin-modifier blockout; does not fit any final

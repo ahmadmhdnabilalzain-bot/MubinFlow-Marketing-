@@ -115,15 +115,15 @@ Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
 30 s vertical reel, 1080 x 1920, 30 fps, first-person run through a
 dark arena lit by invented cyan and magenta lamps, three hits, a
 final score board.
-- Shots (450 frames at playback): corridor run 4 s, firefight 5 s,
-  slow-motion hit 2 s at 5x (render 300 frames for it), score board
-  4 s.
+- Shots (900 frames at playback): corridor run 8 s, firefight 10 s,
+  slow-motion hit 4 s at 5x (render 600 frames for it), score board
+  8 s.
 - Look: EEVEE, FOV 90 degrees (18 mm), tracers 60 m/s cyan and magenta,
   flash 3 frames, sparks 40 per hit, bob 3 cm at 1.9 Hz, recoil 2
   degrees over 8 frames.
-- Cost (example): EEVEE 3 s a frame; frames rendered: 120 + 150 + 300 +
-  120 = 690; 2,070 s, 0.58 h, USD 0.63, plus 20% USD 0.75, AED 2.8, so
-  budget AED 3. [judgment]
+- Cost (example): EEVEE 3 s a frame; frames rendered: 240 + 300 + 600 +
+  240 = 1,380; 4,140 s, 1.15 h, USD 1.25, plus 20% USD 1.50, AED 5.5, so
+  budget AED 6. [judgment]
 - Why this fits: a bright stylised look on a small budget, so EEVEE
   with emissive streaks fits; Cycles volumes would cost far more for a
   look the brief does not ask for.

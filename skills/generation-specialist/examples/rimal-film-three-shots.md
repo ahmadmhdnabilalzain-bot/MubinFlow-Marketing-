@@ -61,7 +61,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - keep: framing, box and wall unchanged
   - motion: thin steam rises from one cup; nothing else moves
   - light: dusk window light from the left, constant
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no on-screen text
 - references: rr-still-1 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
@@ -113,7 +113,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - shot: locked camera, no movement
   - motion: she slowly lifts the cup a few centimetres and lowers it; the
     city lights flicker softly; one action only
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no text, no second person
 - references: rr-still-2 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
@@ -184,7 +184,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - the video begins from the first frame and reaches the last frame after
     one continuous action: the lid lifts and leans back; the camera is
     locked; nothing else moves
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no text, no hands
 - references: rr-still-3a as the first frame; rr-still-3b as the last frame
   (same ratio)

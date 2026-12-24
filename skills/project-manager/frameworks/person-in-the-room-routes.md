@@ -75,8 +75,8 @@ approval, unknown until seen, in days: with 2 working days spare the
 first supplier misses. Ask each supplier in writing whether Ramadan
 hours apply (estimated from 8 February).
 
-A phone "yes" books nothing: an order exists once the signatory signs
-it: the client signs and orders from its own supplier. You cannot be on
+A phone "yes" books nothing: an order exists once the client signs
+and orders from its own supplier. You cannot be on
 site: the client names the on-site lead (their events team or the
 fabricator); you keep the sheet current and re-forecast from their posts
 at set times.

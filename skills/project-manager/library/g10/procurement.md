@@ -3,8 +3,7 @@
 Verified: 2026-12-13
 
 Read when work needs a supplier (a venue, a printer, a media owner, a
-paid tool; new spend by the agency needs the owner), or a
-price is being negotiated with a supplier or a client. Booking steps
+paid tool; new spend by the agency needs the owner). Booking steps
 are in [supplier booking](../../playbooks/supplier-booking.md); this
 file is the buying method, the order and the payment shape.
 

@@ -24,10 +24,10 @@ stills exceed the 300 on the list. Ask which is true; plan the 408. With
 20 per cent redo, 408.00; with the 15 per cent hold, 469.20. Reserve
 9,000.00: about 8,531 unused, said plainly.
 
-## Review time
+## Checks
 
 300 stills and 108 clips are checked by the machine checks and the Quality
-Reviewer. The unused reserve is left unspent and said plainly.
+Reviewer. 
 
 ## Waves
 

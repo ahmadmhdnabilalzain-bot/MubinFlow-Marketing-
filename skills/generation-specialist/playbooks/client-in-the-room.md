@@ -37,15 +37,16 @@ two attempts.
 3. Give two options, each with its cost and date: change the shot, or
    ask for more pictures; never a third try on the same prompt (SKILL.md,
    principle 7).
-4. For a late change by a senior decision-maker, state what changes, the
-   new order's price from the host and the new date; attempts and
-   reserve stay internal. A change after the plan is signed is a new
-   plan version, signed again. A late change that needs a composite
-   route is estimated: the client's own plate, one generation line and
-   edit time; it is a new order paid first, not a counted round (4gg,
-   4qr). Check the deadline against that route before saying it cannot
-   be done, and flag a landmark's use (a generated look-alike is not the
-   place). ([example](../examples/late-sign-film.md))
+4. For a late change by a senior decision-maker, state what changes and
+   the new date (the client is shown the new order's price before
+   paying); attempts and reserve stay internal. A change after the plan
+   is signed is a new plan version, signed again. A late change that
+   needs a composite route is estimated: the client's own plate, one
+   generation line and edit time; it is a new order paid first, not a
+   counted round (4gg, 4qr). Check the deadline against that route
+   before saying it cannot be done, and flag a landmark's use (a
+   generated look-alike is not the place).
+   ([example](../examples/late-sign-film.md))
 5. For a famous face, a ruler, a flag or a look-alike: the answer is no,
    with the reason and an alternative, in one sentence: "We do not make
    images of real people without their written consent, and we do not make

@@ -6,8 +6,8 @@ Read when a creative is booked on a direct-view LED wall (mall, road,
 tower, spectacular) and nobody has seen it on the wall. No public test
 card standard for UAE LED owners was found; this is a method built on
 the pixel-matching rule in [formats and networks](formats-and-networks.md)
-and on the owner's sheet [judgment]. Ask the owner whether it has its
-own card and use that instead.
+and on the owner's sheet [judgment]. Ask the client to ask the owner
+whether it has its own card and use that instead.
 
 ## Build the card (one still plus a 10-second loop)
 

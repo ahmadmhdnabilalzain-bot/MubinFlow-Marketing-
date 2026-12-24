@@ -88,12 +88,12 @@ the claim matches the product truth; no real brand or person copied.
 An invented 30-second Reel for Rimal Roastery (fixture client): a
 round roasted-bean mascot named Habba hops out of a drip bag, tips an
 imaginary hat, and points to the subscription offer.
-- Size 1080 x 1920, 30 fps, 450 frames. Rig: three bones, a lattice,
+- Size 1080 x 1920, 30 fps, 900 frames. Rig: three bones, a lattice,
   nine shape keys for the eyes and mouth. Look: soft matt brown with a
   warm rim; Arabic and English end card from the motion-design pack.
-- Cost: Cycles at an example 30 seconds a frame is 13,500 s, 3.75
-  hours; on an L40S at USD 1.09 an hour that is USD 4.09, plus 20 per
-  cent USD 4.91, about AED 19 after rounding up (3.6725 per dollar).
+- Cost: Cycles at an example 30 seconds a frame is 27,000 s, 7.5
+  hours; on an L40S at USD 1.09 an hour that is USD 8.18, plus 20 per
+  cent USD 9.81, about AED 37 after rounding up (3.6725 per dollar).
   These are example timings; measure three frames first.
 - Offer claim ("save on every bag") comes only from the client's
   confirmed subscription terms; no discount figure is invented.

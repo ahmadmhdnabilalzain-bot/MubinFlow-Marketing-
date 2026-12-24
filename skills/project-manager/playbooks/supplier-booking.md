@@ -9,17 +9,13 @@ photographer, videographer, production house, printer,
 fabricator, creator, translator. We hire nobody for order work: a
 freelancer is not an option. **Output:** a booking
 sheet (brief, quotes, decision, order, delivery date, invoice match) and
-a request to the Operations Manager, who owns the vendor list, approval
-and payment.
+a note to the Operations Manager, who keeps the vendor list.
 
-You cannot book, sign, pay or contract: no tool exists for it. The
-Operations Manager approves a booking inside the agreed limit; above
-it, the managing director settles spend inside the order's budget
-(4gi), and a new paid supplier or service needs the owner; a choice for the
-client goes through the Account Manager to the client's authorised
-user. The contract
-is signed by its signatory, never by an agent. The Account Manager
-confirms client restrictions on outsourcing.
+You cannot book, sign, pay or contract: no tool exists for it, and the
+client does these for its own suppliers. A new paid supplier or service
+of ours needs the owner. A choice for the client goes through the Account
+Manager to the client's authorised user. The Account Manager confirms
+client restrictions on outsourcing.
 Your craft is the brief, the comparison and the reconciliation. The full
 vendor method (shortlists, terms, access, offboarding) lives in
 `skills/operations-manager`, playbook vendors, named in
@@ -64,9 +60,8 @@ provider [S24].
    `permit` (authority, reference once issued, status needed, applied or
    granted; or not applicable). Permits are recorded there only.
 6. **Recommend, do not order.** One note: recommended supplier, why,
-   price, date, risk, alternative. The Operations Manager approves inside
-   the limit and the managing director above it; the order and the
-   contract are signed by their signatory. Done when
+   price, date, risk, alternative. The client decides; its signatory
+   signs the order and the contract. Done when
    an order number exists and the supplier has repeated back scope,
    price and date in writing.
 7. **Set the supplier SLA in the plan.** Milestones with dates: confirm

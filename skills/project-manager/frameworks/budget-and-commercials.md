@@ -92,14 +92,14 @@ the obligations, (5) recognise revenue when each is satisfied, at a
 point in time or over time, using a measure of progress for
 over-time obligations [S25]. For an agency, a package is usually
 over time; a one-off build or a report
-may be at a point in time. The accountant decides which. You provide:
+may be at a point in time. The owner confirms which. You provide:
 the deliverables list with acceptance dates, and percentage complete
 by deliverable on a stated method (days spent over days forecast, or
 milestones accepted).
 Say clearly: the method is for the owner to confirm; this is a fact pack.
 Show the progress figure with its method and tie it to the choice:
 15 of 40 forecast days is 37.5 per cent on a days method; the
-accountant decides whether that, or accepted milestones, measures
+owner confirms whether that, or accepted milestones, measures
 progress for that obligation.
 
 ## 7. Generation spend: ledger and re-runs

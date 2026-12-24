@@ -26,7 +26,7 @@ Each item passes or fails on evidence.
       [S23][judgment].
 - [ ] No large pure-white field on a digital face [S4][judgment].
 - [ ] A day photo and a night photo of the site on file.
-- [ ] Night brightness question asked of the owner.
+- [ ] Night brightness question asked of the owner, through the client.
 
 ## Language
 - [ ] Arabic and English each on their own line.

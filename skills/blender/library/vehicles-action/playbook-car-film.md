@@ -1,8 +1,8 @@
 # Playbook: car and vehicle film, brief to FFmpeg
 
-Verified: 2026-12-14 (read in full; arithmetic re-done: 12 s of 3D at
-30 fps is 360 frames, 7,920 s is 2.2 h, USD 2.40 at 1.09, USD 2.88
-with 20 per cent, AED 10.6; the encode flags run on FFmpeg 6.1.1).
+Verified: 2026-12-14 (read in full; arithmetic re-done: 27 s of 3D at
+30 fps is 810 frames, 17,820 s is 4.95 h, USD 5.40 at 1.09, USD 6.48
+with 20 per cent, AED 23.8; the encode flags run on FFmpeg 6.1.1).
 
 Read for: a car, van, bus or bike film for a client: a rental or
 dealer reel, a launch teaser, a chase, a road-trip ad. All vehicles
@@ -35,7 +35,7 @@ the scenario and script it comes from. Without these there is no film.
 ## Steps
 
 1. Shot list. One line per shot: length in seconds, camera, speed in
-   km/h, light. Shots 1.5 to 3 s each; a 30 s reel has 12 to 16
+   km/h, light. Shots 1.5 to 3 s each; a 30 s reel has 11 to 16
    shots. Done when the total is the target length. [judgment]
 2. Proxy previz. Use `scripts/vehicle-path-rig.py` for each driving
    shot (options: camera chase or side, speed in km/h, frames) and
@@ -110,7 +110,7 @@ background does not streak (locked camera, shutter 0); fireflies
 ## Effort
 
 A 30 s reel: about 3 days of agent work for one hero car; render
-about 2 to 4 hours of machine time. [judgment]
+about 5 to 6 hours of machine time. [judgment]
 
 ## Worked example (invented client)
 
@@ -119,8 +119,8 @@ Sahra Auto Rental, a fictional Dubai car-rental company. Brief: a
 "Sahra GT" SUV on a coast road at golden hour; end card in
 Arabic and English.
 - Shots (900 frames; each of setups 1 to 5 used twice, two angles): 1
-  low front wheel pass (2 s); 2 chase camera, 90 km/h (3 s); 3 side
-  tracking (2 s); 4 drone orbit (3 s); 5 rear with heat shimmer (2 s); 6
+  low front wheel pass (2.5 s); 2 chase camera, 90 km/h (3 s); 3 side
+  tracking (2.5 s); 4 drone orbit (3 s); 5 rear with heat shimmer (2.5 s); 6
   end card (3 s, 2D).
 - Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, built sunset sky,
   shake from Camera Shakify [S623]. Sample timing 22 s a frame on an

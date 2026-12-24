@@ -141,7 +141,6 @@ the `NOASSERTION` meaning).
   write our own; not a copy.
 - A paid library or add-on: not assumed; "needs the owner" if the
   job wants it.
-- Free asset libraries: record the CC0 file name in the job note;
-  not anything marked "free" without a licence.
+- Free asset libraries: facts only, not used in client work.
 - Near alternative: Blender's own bundled add-ons and nodes, which
   carry Blender's licence and need no extra check.

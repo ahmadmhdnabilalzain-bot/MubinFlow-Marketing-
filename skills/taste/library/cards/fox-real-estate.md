@@ -51,8 +51,8 @@ Studied only: we put no slogan, tagline or line of wit on a client's card.
 
 ## Lessons for our agent
 
-- Look for the line hiding in the client's name before any symbol.
-- Put the foil on the idea (the words), not on decoration.
+- Look for the idea hiding in the client's name before any symbol.
+- Put the foil on the idea (the name or mark), not on decoration.
 - A pattern side and a calm side: let each do one job.
 - When using the category's usual colours, push them to full strength and add
   one unexpected element.

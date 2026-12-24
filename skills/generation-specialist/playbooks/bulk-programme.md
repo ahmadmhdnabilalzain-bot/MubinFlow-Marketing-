@@ -16,12 +16,12 @@ estimates (read at planning, never assumed).
 ## Choosing
 
 - Proof wave first: any list over about 100 assets; measures usable
-  share and review minutes before the rest.
+  share and check results before the rest.
 - Waves with buffer: eight weeks with two spare; each wave has a count,
   a money line and what it proves.
 - Stop rule: under nine first attempts in ten usable, run the audit.
 Near alternative: run everything at once on day 1; not allowed, since
-the host's live limits and the review hours decide the pace.
+the host's live limits decide the pace.
 
 ## Steps
 
@@ -40,7 +40,7 @@ the host's live limits and the review hours decide the pace.
 5. Waves by week with a buffer: eight weeks, two of them buffer; each
    wave has a count, a money line and what it proves. Week 1 is a proof
    wave: one room, a few stills, films, an aerial and walk-through clips,
-   to measure usable share and review minutes.
+   to measure usable share and check results.
 6. The stop rule: below nine first attempts in ten usable, run the audit
    ([audit](audit-first-attempt.md)); 10 to 20 per cent redone is
    accepted in bulk.
@@ -72,7 +72,7 @@ sampling rule, the release path, the true total.
 
 - Planning from a headline number.
 - Queuing all on day 1.
-- No review time line.
+- No check line in the plan.
 
 ## Effort
 

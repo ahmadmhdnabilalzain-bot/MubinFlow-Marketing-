@@ -102,7 +102,7 @@ scene; for turning points cut separate clips (segmented stitching).
    ten steps: up to twenty calls. The ceiling stays twice the piece's
    estimate; one bad clip costs one retry of that clip. Declare the
    count in the header, or take a template route (fallbacks.md).
-4. A long take's drift does not show in figures, and no Claude call
+4. A long take's slow drift may not show in figures, and no Claude call
    receives frames (4ox): take the difference scores at full frame rate,
    and accept only when the watching note is sure about continuity
    (judging.md).

@@ -39,7 +39,7 @@ Abu Dhabi
   AED 2,000, 4,000 and 8,000 on repeated offences [S9].
 - Content guideline and the food and drink review: see the next file.
 
-Elsewhere: ask the owner which authority applies [unverified].
+Elsewhere: the client asks the owner which authority applies [unverified].
 
 ## Layer 3: the category
 
@@ -111,5 +111,5 @@ Craft practice [judgment]; confirm with the media owner.
   the lead time.
 - A temporary promotion (balloon, umbrella, event sign): its own section of
   the manual; do not borrow a billboard's path.
-- Unsure which authority: ask the owner; do not guess between RTA, Dubai
-  Municipality and a free-zone authority.
+- Unsure which authority: the client asks the owner; do not guess
+  between RTA, Dubai Municipality and a free-zone authority.

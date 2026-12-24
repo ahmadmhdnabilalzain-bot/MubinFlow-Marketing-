@@ -92,4 +92,4 @@ action-tracked form in [S15511].
 - A wave start without the permit proof in hand.
 - Dates counted forward from the brief, not back from the post date.
 - No backup per slot; 20% drop-out leaves holes.
-- We chase creators ourselves; the client does.
+- Chasing creators ourselves: the client does that.

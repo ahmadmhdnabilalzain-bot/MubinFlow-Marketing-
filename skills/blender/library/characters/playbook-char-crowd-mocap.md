@@ -42,8 +42,9 @@ the scenario and script it comes from. Without these there is no film.
 1. **Plan the tiers.** Foreground (1 to 10), mid (10 to 200), far
    (rest), as in [character-hair-cloth-crowds.md](
    character-hair-cloth-crowds.md).
-2. **Source characters.** Invented figures from the MPFB base
-   or the studio's own, with no free-library asset; vary by clothes and hair.
+2. **Source characters.** Generated, scanned or client-supplied
+   figures, or the studio's own, with no free-library asset; vary by
+   clothes and hair.
 3. **Capture.** Use the client's clip, taken by the recording rules in
    [character-mocap-retarget.md](character-mocap-retarget.md); run
    MediaPipe pose [S733]; clean, foot lock, loop.
