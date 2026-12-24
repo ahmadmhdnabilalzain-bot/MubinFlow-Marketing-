@@ -24,6 +24,7 @@ import type { FalWanInputs } from "./fal-types-wan";
 import type { FalFluxInputs } from "./fal-types-flux";
 import type { FalMuseimageInputs } from "./fal-types-museimage";
 import type { CallContext, Failure, PaidJob } from "./types";
+import { fromWordsOnly, WORDS_ONLY } from "./film-start";
 
 /** Every endpoint of the allowed models with its typed input: each
  * field of fal's schema (generated: fal-types-*.ts). */
@@ -66,6 +67,9 @@ export function planFalOp(model: string, fn: string,
   const { resolution } = v.body as { resolution?: unknown };
   if (/^(4k|8k)$/i.test(String(resolution ?? ""))) return refuse(
     `4K is not made until the owner says so (4vz): ${id} ${fn}`);
+  if (genModelOf("video", id) && fromWordsOnly(v.body as object)) {
+    return refuse(WORDS_ONLY);
+  }
   const cost = falCost(endpoint, v.body, facts);
   return typeof cost === "number" ? { endpoint, model: id, fn,
     body: v.body, cost, uploads: uploadRecords(uploads) } : refuse(cost);

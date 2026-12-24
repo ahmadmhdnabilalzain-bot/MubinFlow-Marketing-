@@ -17,6 +17,7 @@ import { pictureBody } from "./fal-picture";
 import { sniff, type UploadRecord } from "./fal-upload";
 import type { Sheet } from "./sheet";
 import type { CallContext, Failure } from "./types";
+import { fromWordsOnly, WORDS_ONLY } from "./film-start";
 
 export type FalPlan = { endpoint: string; fn: string; model: string;
   body: Record<string, unknown>; cost: number;
@@ -80,7 +81,7 @@ Record<string, unknown> | Failure {
       body.reference_video_urls = films;
     }
   }
-  return body;
+  return fromWordsOnly(body) ? refuse(WORDS_ONLY) : body;
 }
 
 /** The job record's line for each reference, by label (no name). */

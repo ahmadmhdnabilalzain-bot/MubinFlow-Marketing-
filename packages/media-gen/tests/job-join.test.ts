@@ -5,7 +5,7 @@ import { jobGuard } from "../src";
 import { memoryHookStore } from "../src/hook-receive";
 import { signHook } from "../src/hook-verify";
 import {
-  CLIENT, json, MP4, request, rig, scripted, sheet, sha,
+  CLIENT, json, MP4, request, rig, scripted, sheet, sha, still,
 } from "./kit";
 import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 
@@ -49,8 +49,10 @@ describe("a verified callback and the poll settle a job once", () => {
     expect(guard.settled("r-1")).toBe(true);
     // The poll now skips its status reads and still fetches the film.
     const s = scripted(...films);
-    const r = await rig({ http: s.http, jobGuard: guard });
-    const ref = await sheet(r, { kind: "video", prompt: "steam" });
+    const r = await rig({
+      mayLeave: async () => true, http: s.http, jobGuard: guard });
+    const ref = await sheet(r, { kind: "video", prompt: "steam",
+      references: await still(r) });
     const g: any = await r.media.generate(CLIENT, req(ref));
     expect(g.ok).toBe(true);
     expect(s.seen.some((x) => x.url.endsWith("/status"))).toBe(false);
@@ -60,8 +62,10 @@ describe("a verified callback and the poll settle a job once", () => {
     const got: string[] = [];
     const guard = jobGuard(async (f) => { got.push(f.requestId); });
     const s = scripted(done(), ...films);
-    const r = await rig({ http: s.http, jobGuard: guard });
-    const ref = await sheet(r, { kind: "video", prompt: "steam" });
+    const r = await rig({
+      mayLeave: async () => true, http: s.http, jobGuard: guard });
+    const ref = await sheet(r, { kind: "video", prompt: "steam",
+      references: await still(r) });
     expect(((await r.media.generate(CLIENT, req(ref))) as any).ok)
       .toBe(true);
     expect(got).toEqual(["r-1"]);
@@ -71,8 +75,9 @@ describe("a verified callback and the poll settle a job once", () => {
 describe("faults and a paid create", () => {
   it("makes the paid create once even on a server error", async () => {
     const s = scripted(() => json(503, { error: "busy" }));
-    const r = await rig({ http: s.http });
-    const ref = await sheet(r, { kind: "video", prompt: "x" });
+    const r = await rig({ mayLeave: async () => true, http: s.http });
+    const ref = await sheet(r, { kind: "video", prompt: "x",
+      references: await still(r) });
     const g: any = await r.media.generate(CLIENT, req(ref));
     expect(g.ok).toBe(false);
     expect(s.seen.filter((x) => x.method === "POST")).toHaveLength(1);
@@ -84,16 +89,18 @@ describe("faults and a paid create", () => {
         : undefined, (q) => q.url.endsWith("/status")
         ? (n++ < 1 ? json(503, {}) : json(200, { status: "COMPLETED" }))
         : undefined, ...films.slice(1));
-      const r = await rig({ http: s.http });
-      const ref = await sheet(r, { kind: "video", prompt: "x" });
+      const r = await rig({ mayLeave: async () => true, http: s.http });
+      const ref = await sheet(r, { kind: "video", prompt: "x",
+      references: await still(r) });
       expect(((await r.media.generate(CLIENT, req(ref))) as any).ok)
         .toBe(true);
       expect(n).toBe(2);
       const dead = scripted((q) => q.method === "POST" ? accepted()
         : undefined, (q) => q.url.endsWith("/status") ? json(503, {})
         : undefined);
-      const r2 = await rig({ http: dead.http });
-      const ref2 = await sheet(r2, { kind: "video", prompt: "x" });
+      const r2 = await rig({ mayLeave: async () => true, http: dead.http });
+      const ref2 = await sheet(r2, { kind: "video", prompt: "x",
+      references: await still(r2) });
       const g: any = await r2.media.generate(CLIENT, req(ref2));
       expect(g).toMatchObject({ ok: false, chargeUnknown: true });
       expect(dead.seen.filter((x) => x.method === "POST")).toHaveLength(1);
@@ -104,9 +111,10 @@ describe("retention joins the provenance", () => {
   it("deletes the provider's copy only after ours matches", async () => {
     const asked: string[] = [];
     const s = scripted(done(), ...films);
-    const r = await rig({ http: s.http, deleters: {
+    const r = await rig({ mayLeave: async () => true, http: s.http, deleters: {
       fal: async (id) => { asked.push(id); return { status: 200 }; } } });
-    const ref = await sheet(r, { kind: "video", prompt: "steam" });
+    const ref = await sheet(r, { kind: "video", prompt: "steam",
+      references: await still(r) });
     const g: any = await r.media.generate(CLIENT, req(ref));
     const rec: any = JSON.parse(new TextDecoder().decode(
       ((await r.files.read(CLIENT, g.provenance)) as any).bytes));
@@ -123,9 +131,11 @@ describe("retention joins the provenance", () => {
     async () => {
       const asked: string[] = [];
       const s = scripted(done(), ...films);
-      const r = await rig({ http: s.http, deleters: {
+      const r = await rig({
+        mayLeave: async () => true, http: s.http, deleters: {
         fal: async (id) => { asked.push(id); return { status: 200 }; } } });
-      const ref = await sheet(r, { kind: "video", prompt: "steam" });
+      const ref = await sheet(r, { kind: "video", prompt: "steam",
+      references: await still(r) });
       const real = r.opts.files.read.bind(r.opts.files);
       r.opts.files.read = async (c, f) => f.includes("media")
         ? { ...(await real(c, f)), bytes: new Uint8Array([1]) } as any

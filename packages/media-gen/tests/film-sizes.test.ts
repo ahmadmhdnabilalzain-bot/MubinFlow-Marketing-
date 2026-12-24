@@ -6,6 +6,10 @@ import { request } from "./kit";
 
 const said = (x: unknown) => (x as { message?: string }).message ?? "";
 
+/** The prepared still a film starts from. */
+const STILL = [{ mime: "image/png", data: "aGk=", role: "first-frame" }] as
+  never;
+
 describe("the request to the maker", () => {
   it("no 4vz: refuses a 4K film", () => {
     for (const size of ["4K", "2160p", "1440p"]) {
@@ -23,7 +27,8 @@ describe("the request to the maker", () => {
   const plan = (width: number, height: number) => planFal(
     request("video", { requestSheet: "x",
       asked: { width, height, lengthSeconds: 5, format: "mp4" } }),
-    { sheet: 1, kind: "video", prompt: "a baker" } as never, [], []);
+    { sheet: 1, kind: "video", prompt: "a baker" } as never, STILL,
+    ["first-frame"]);
   it("refuses a film past 1080p before it is sent", () => {
     expect(said(plan(2520, 1080))).toMatch(/1080p or 720p/);
     expect(said(plan(3840, 2160))).toMatch(/1080p or 720p/);

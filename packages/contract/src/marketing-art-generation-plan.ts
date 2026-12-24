@@ -112,6 +112,10 @@ function checkAssets(b: Body, ctx: Ctx) {
 
 function checkStills(b: Body, ctx: Ctx) {
   b.assets.forEach((a, i) => {
+    if (a.kind === "film-from-words") {
+      fail(ctx, ["assets", i, "kind"], "a film is never made from words "
+        + "alone: make it film-from-still and name its still in after");
+    }
     if (a.kind !== "film-from-still") return;
     const still = a.after.some((x) =>
       b.assets.find((y) => y.id === x)?.kind === "picture");

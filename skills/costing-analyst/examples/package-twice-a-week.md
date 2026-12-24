@@ -9,7 +9,7 @@ Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
 - 9 posts in the period: 3 pictures, 2 carousels (5 slides),
   4 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Stills priced at fal's 4K rate, Nano Banana 3. Films: 4 start stills each,
+- Stills priced at fal's 2K rate, Nano Banana 3. Films: 4 start stills each,
   voice in both languages, one music track. No Blender, no licence; one free
   round a piece (5ba). 90% of generations pass first time.
 

@@ -5,7 +5,8 @@
 import { describe, expect, it } from "vitest";
 import type { MarketingMotionNote } from "@payroll/contract";
 import { planFalOp, refuseCopied } from "../src";
-import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { CLIENT, falQueue, request, rig, sheet, still }
+  from "./kit";
 
 const COPIED = "the camera pushes slowly toward the glowing blue "
   + "dashboard while small cards slide in from the right edge "
@@ -42,18 +43,19 @@ describe("refuseCopied", () => {
 describe("every prompt a call carries passes it", () => {
   it("a typed operation refuses a copied prompt, a copied system "
     + "prompt, and a missing check", () => {
-    const base = { prompt: FRESH };
-    const ok: any = planFalOp("muse_video_2_0", "text-to-video", base,
+    const IMG = "https://x.example/a.png";
+    const base = { prompt: FRESH, image_url: IMG };
+    const ok: any = planFalOp("muse_video_2_0", "image-to-video", base,
       { check: CHECK });
     expect(ok.ok).not.toBe(false);
-    const a: any = planFalOp("muse_video_2_0", "text-to-video",
-      { prompt: COPIED }, { check: CHECK });
+    const a: any = planFalOp("muse_video_2_0", "image-to-video",
+      { prompt: COPIED, image_url: IMG }, { check: CHECK });
     expect(a.ok).toBe(false);
     expect(a.message).toContain("4pk");
     const b: any = planFalOp("nano_banana_3", "generate",
       { prompt: FRESH, system_prompt: COPIED }, { check: CHECK });
     expect(b.ok).toBe(false);
-    const c: any = planFalOp("muse_video_2_0", "text-to-video", base,
+    const c: any = planFalOp("muse_video_2_0", "image-to-video", base,
       { check: undefined as never });
     expect(c.ok).toBe(false);
   });
@@ -79,13 +81,15 @@ describe("every prompt a call carries passes it", () => {
     const s = falQueue("video");
     const r = await rig({ http: s.http, mayLeave: async () => true,
       noteCheck: async () => CHECK });
-    const ref = await sheet(r, { kind: "video", prompt: FRESH });
+    const ref = await sheet(r, { kind: "video", prompt: FRESH,
+      references: await still(r) });
     const e: any = await r.media.estimate(CLIENT, request("video", {
       requestSheet: ref, provider: "fal", model: "happy_wan" }));
     expect(e.ok).toBe(true);
     const none = await rig({ http: s.http, mayLeave: async () => true,
       noteCheck: async () => undefined });
-    const ref2 = await sheet(none, { kind: "video", prompt: FRESH });
+    const ref2 = await sheet(none, { kind: "video", prompt: FRESH,
+      references: await still(none) });
     const n: any = await none.media.estimate(CLIENT, request("video", {
       requestSheet: ref2, provider: "fal", model: "happy_wan" }));
     expect(n.ok).toBe(false);

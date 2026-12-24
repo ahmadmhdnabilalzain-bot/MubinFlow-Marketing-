@@ -18,6 +18,7 @@ import type { Registry } from "./lock-registry";
 import type { ShotIn } from "./film-plan";
 import { lintPrompt } from "./prompt-lint";
 import { checkRules } from "./rules-check";
+import { WORDS_ONLY } from "./film-start";
 import type { RulesRequest } from "./rules-types";
 import type { ProviderId } from "./types";
 
@@ -65,6 +66,10 @@ string[] {
   }
   const gen = s.kind === "picture" ? "picture"
     : s.kind.startsWith("film-") ? "video" : null;
+  if (s.kind === "film-from-words"
+    || (s.kind === "film-from-still" && !s.references.length)) {
+    out.push(WORDS_ONLY);
+  }
   const off = gen ? whyNotAllowed(gen, s.model) : null;
   if (off) out.push(off);
   if (s.kind !== "voice") {

@@ -147,3 +147,12 @@ export function request(kind: Kind, over: Partial<MarketingMediaRequest>
     planId: "plan-call-1",
     ...base[kind], ...over } as MarketingMediaRequest;
 }
+
+/** The reference list of a film that starts from a prepared still (no
+ * film is made from words alone). `role` "" leaves it a reference. */
+export async function still(r: Rig, role = "first-frame") {
+  const f: any = await r.files.put(CLIENT, { purpose: "logo",
+    bytes: PNG, extension: "png" });
+  if (!f.ok) throw new Error(f.message);
+  return [{ file: f.ref as string, ...(role ? { role } : {}) }];
+}

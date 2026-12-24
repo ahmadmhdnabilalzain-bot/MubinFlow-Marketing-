@@ -13,7 +13,7 @@ export interface ShotLine {
   id: string; beat: number; cls: ShotClass;
   size: Size; angle: Angle; lens: string; move: Move;
   seconds: number; picture: string;
-  mode: "text-to-video" | "image-to-video";
+  mode: "image-to-video";
   model: string; route: RouteRow;
 }
 
@@ -48,14 +48,14 @@ export const COSTING_MODEL = "Happy Wan";
 export const COSTING_MICROS_PER_S = priceOf(FAL_PRICES,
   "alibaba/happy-wan:1080p", 1);
 
-/** Product and hero shots start from a still of the product; people
- * and plates from words. */
-const MODEL: Record<ShotClass, { job: "film-from-still"
-  | "film-from-words"; model: string }> = {
+/** Every shot starts from a prepared still: a film is never made from
+ * words alone. */
+const MODEL: Record<ShotClass, { job: "film-from-still";
+  model: string }> = {
   hero: { job: "film-from-still", model: COSTING_MODEL },
   product: { job: "film-from-still", model: COSTING_MODEL },
-  people: { job: "film-from-words", model: COSTING_MODEL },
-  plate: { job: "film-from-words", model: COSTING_MODEL },
+  people: { job: "film-from-still", model: COSTING_MODEL },
+  plate: { job: "film-from-still", model: COSTING_MODEL },
 };
 
 /** A row serves a short side when it is size "any" or at least that
@@ -97,7 +97,6 @@ ShotLine[] {
     return { id: `${spec.id}-s${i + 1}`, beat: i, cls, ...look,
       lens: LENS_OF[look.size].id, seconds: secs[i]!,
       picture: b.picture, route: r, model: MODEL[cls].model,
-      mode: MODEL[cls].job === "film-from-still"
-        ? "image-to-video" : "text-to-video" };
+      mode: "image-to-video" };
   });
 }

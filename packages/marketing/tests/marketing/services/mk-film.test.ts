@@ -28,13 +28,18 @@ describe.each([false, true])("with the store %s", (store) => {
     const r = await rig({ "shot-two": { bytes: BYTES,
       record: record("shot-two") } });
     const gen = await maker(r);
+    // a film starts from its accepted still, never from words alone
+    await gen.call("media_make", make("still-one", "key-still-1"));
+    await (await reviewer(r)).call("media_make",
+      judge("still-one", 1, "accept"));
     const filed = ask(await gen.call("media_make", filing("shot-two")));
     expect(filed.output).toMatchObject({ state: "made", cost: 600_000,
       usable: true });
     const done = ask(await (await reviewer(r)).call("media_make",
       judge("shot-two", 1, "accept")));
     expect(done.output.state).toBe("accepted");
-    expect(r.media.log).toHaveLength(0);
+    // the still is the one paid ask; filing a film asks for nothing
+    expect(r.media.log).toHaveLength(1);
     expect(ask(await gen.call("media_make", filing("shot-two")))
       .output.replayed).toBe(true);
     expect(said(await gen.call("media_make",

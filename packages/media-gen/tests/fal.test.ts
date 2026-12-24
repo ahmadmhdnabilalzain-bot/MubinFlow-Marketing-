@@ -86,6 +86,11 @@ describe("a typed operation for every function", () => {
     for (const f of m.functions) {
       it(`${m.id} ${f.fn}: valid input plans and prices`, () => {
         const op: any = planFalOp(m.id, f.fn, minFor(m.id, f.fn), CK);
+        if (f.fn === "text-to-video") {
+          // no film from words alone, though the maker offers it
+          expect(op.message).toContain("never made from words alone");
+          return;
+        }
         expect(op.endpoint).toBe(f.endpoint);
         expect(op.cost).toBeGreaterThan(0);
         expect(falFunctions(m.id)).toContain(f.fn);
@@ -222,7 +227,8 @@ describe("a sheet picks the function by its references", () => {
   };
   it("muse: words, one first picture, or reference pictures", async () => {
     const a = await send("muse_video_2_0", []);
-    expect(a.url).toContain("muse-video-2/text-to-video");
+    expect(a.g.message).toContain("never made from words alone");
+    expect(a.s.seen).toHaveLength(0);
     const b = await send("muse_video_2_0", [{ role: "first-frame" }]);
     expect(b.url).toContain("muse-video-2/image-to-video");
     expect(b.body.image_url).toMatch(/^data:image\/png;base64,/);
@@ -244,7 +250,8 @@ describe("a sheet picks the function by its references", () => {
   it("refuses what a model cannot do, before any call", async () => {
     const m = await send("muse_video_2_0", [{ role: "last-frame" }]);
     expect(m.g.message).toContain("no last frame");
-    const big = await send("muse_video_2_0", [], { asked: { width: 1080,
+    const big = await send("muse_video_2_0",
+      [{ role: "first-frame" }], { asked: { width: 1080,
       height: 1920, lengthSeconds: 5, format: "mp4" } });
     // a 1080p ask is made at 720p and resized at the export
     expect(big.body.resolution).toBe("720p");
