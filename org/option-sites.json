@@ -126,6 +126,31 @@
     "export": "screenChoiceCommand",
     "why": ["runs the agents' own screen choice and files it; no client ",
      "sees options"]},
+    {
+      "dir": "tools/lib", "file": "meaning-pick.mjs",
+      "export": "pick",
+      "why": "the reader orders an agent's passages; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "picked-pages.mjs",
+      "export": "pickedPages",
+      "why": "passages chosen for an agent's task; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "pickSystem",
+      "why": "the search reader's own prompt; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "PICK_SYSTEM",
+      "why": "the search reader's own prompt; no set is shown to anyone"
+    },
+    {
+      "dir": "tools/lib", "file": "reader-prompts.mjs",
+      "export": "TASK_PICKS",
+      "why": "how many passages a task is handed; no set is shown to anyone"
+    },
   {
    "dir": "tools/lib",
    "file": "lettering-draw.mjs",

@@ -39,7 +39,8 @@ than compared in old dollars ([refresh](../../playbooks/refresh-rate-card.md)).
 
 ## Worked
 
-Three closed packages, all two-language: 9 posts USD 118; 17 posts
+Invented rows, not packages we sell (we sell 16 or 30 pieces a month).
+Three closed two-language sheets: 9 posts USD 118; 17 posts
 USD 205; 30 posts USD 330 (invented). Cost per post: 13.1; 12.1;
 11.0. Median 12.1. A 20-post ask: 20 x 12.1 = USD 242, range USD 220
 to 262 (the lowest and highest unit rate). The counted sheet then

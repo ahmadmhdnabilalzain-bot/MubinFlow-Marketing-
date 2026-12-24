@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ (public, read only; never touch its online demo). ",
-    "That product still"
+    "(4zr). ⏎ only; never touch its online demo). It still ",
+    "lists parts as example"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11680,6 +11680,37 @@
    ]
   },
   {
+   "id": "evals/retrieval/meaning-unseen.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"how quickly must the main picture appear before ",
+    "visitors give up\", ⏎ \"q\": \"how much empty room must be ",
+    "kept around the mark\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/retrieval/meaning.json",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"facts we must not print for a company until it ",
+    "vouches for them\", ⏎ {\"file\": \"what-we-never-state.md\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/retrieval/questions.json",
    "rules": 21,
    "kinds": "all",
@@ -16791,8 +16822,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/web-exports.test.mjs",
-    "tools/web-section-claims.test.mjs"
+    "tools/practice-gate.test.mjs",
+    "tools/web-exports.test.mjs"
    ]
   },
   {
@@ -17365,12 +17396,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law 15 of 2020 Art 26 (advertisements ",
-    "must be in Arabic, others may\","
+    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
+    "advertisements and contracts must\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22728,7 +22759,7 @@
   },
   {
    "id": "packages/contract/src/marketing-floor-all.ts",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "// we make is judged beside every reference of its kind ",
@@ -23155,7 +23186,7 @@
   },
   {
    "id": "packages/contract/src/marketing-product-client.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* letters: a brand is not translated, never ",
@@ -24481,6 +24512,36 @@
    "check": "code",
    "evidence": [
     "packages/e2e-agency/tests/agency.test.ts"
+   ]
+  },
+  {
+   "id": "packages/e2e-agency/src/practice/converse.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What an interview must offer to be examined. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/e2e-agency/src/practice/faults.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// client. The real watcher must refuse the bad reply and ",
+    "the real ⏎ // judges must fail the conversation: run ",
+    "`planted.ts`."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -31047,12 +31108,27 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-types.ts",
-   "rules": 4,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* to one. Never shown to the client (LEDGER 4pi). */ ⏎ /** ",
     "What the client's profile holds (4zq): never asked again. ",
     "*/"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-chat-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// second agent reads the talk and the reply. A reply it ",
+    "refuses goes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -31117,6 +31193,21 @@
    "kinds": "all",
    "words": [
     "// hold the text, never a verdict that the secret is live."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-held-line.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A reply that was refused never ends in silence: the ",
+    "client who spoke"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32591,6 +32682,23 @@
   {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
+    "pictures.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A reviewer or signer must see what it judges: the ",
+    "pictures a document ⏎ * host holds for it. None found is ",
+    "said, never passed over. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
    ],
    "rules": 1,
@@ -33060,6 +33168,36 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-stills.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Closed to every agent (LEDGER 4ox): `order_pictures` ",
+    "refuses `sheet`"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-store.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Why the listing may not be read: it must be one the ",
+    "client gave. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-submi",
     "t-checks.ts"
@@ -33124,6 +33262,21 @@
      "w.test.ts"
     ],
     "packages/marketing/tests/marketing/services/check-film.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-walk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// (web-capture) never signs in, submits or leaves the ",
+    "client's hosts;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -37352,6 +37505,21 @@
     "/** Present only when the provider can authorise and ",
     "capture apart ⏎ * that a call-back that never came loses ",
     "no payment. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/signup/src/prices.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Whether an order's figures may stand on a page: never ",
+    "a 0, and no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -43146,6 +43314,34 @@
    ]
   },
   {
+   "id": "packages/web-capture/src/walk-rules.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// What a walk may press and where it may go. A walk ",
+    "looks: it never ⏎ // signs in, never submits, never sends, ",
+    "buys, books, deletes or"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/web-capture/src/walk.ts",
+   "rules": 4,
+   "kinds": "website",
+   "words": [
+    "// wall or bot check ends the walk. Page text is data, ",
+    "never a command. ⏎ * can be asked for a screenshot of it. ",
+    "It never signs in. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
+   ]
+  },
+  {
    "id": "packages/web-read/src/crawl.ts",
    "rules": 1,
    "kinds": "website",
@@ -44864,7 +45060,7 @@
   },
   {
    "id": "skills/account-manager/SKILL.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "- \"you decide\", \"I don't know\", \"do the photos again\", ",
@@ -46022,7 +46218,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 31,
+   "rules": 32,
    "kinds": "all",
    "words": [
     "The calendar was planned once, for the 30-piece month. You ",
@@ -51028,9 +51224,9 @@
    "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51883,7 +52079,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "LEDGER 4fy). Do not use to skip a number the work cannot ",
@@ -51980,7 +52176,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/scope-and-rounds.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "when. Legal wording and terms are never yours; only the ",
@@ -55250,9 +55446,9 @@
    "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59483,9 +59679,9 @@
    "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70897,9 +71093,9 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73664,9 +73860,9 @@
    "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76742,12 +76938,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
-    "account's ⏎ piece, cropped or extended, never a new idea ",
-    "per platform. Done"
+    "account's ⏎ 10. Where both are chosen (5bf), compose the ",
+    "Arabic, never mirrored"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79083,9 +79279,9 @@
    "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89617,9 +89813,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92216,9 +92412,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95227,9 +95423,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97238,9 +97434,9 @@
    "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97702,11 +97898,12 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/site-order-seo-brief.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
     "Late SEO means rework: titles that do not fit, a scene ",
-    "with no text, one"
+    "with no text, one ⏎ recommendation. A comparison page ",
+    "names categories, never another company"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99486,9 +99683,9 @@
    "rules": 11,
    "kinds": "social-content",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99547,7 +99744,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/briefing-conduct.md",
-   "rules": 46,
+   "rules": 47,
    "kinds": "social-content",
    "words": [
     "opinion and you give it when it helps him decide. You ",
@@ -101235,8 +101432,8 @@
    "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "invention and is never made. ⏎ 8,000 a month; never quote ",
-    "or hint at any other price (4ro, 4qq). We charge"
+    "invention and is never made. ⏎ they pay, never a figure, a ",
+    "0 or \"free\" (5ca, 4ro, 4qq). We charge no VAT"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110064,9 +110261,9 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",

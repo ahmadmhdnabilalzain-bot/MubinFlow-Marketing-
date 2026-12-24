@@ -47,6 +47,9 @@ export function page(m, cover, cost, notes) {
     "## Per service", "",
     ...table(["agent", "service", "calls", "files"],
       serviceRows(m.agents)), "",
+    "## Searches that ran weaker than the full search", "",
+    ...(m.weaker?.length ? m.weaker.map((w) => `- ${w.slice(0, 76)}`)
+      : ["None on record."]), "",
     "## Evidence for each file counted as used", "",
     ...evidence(m.agents), "", "## Files no seat reads: kept as record", "",
     ...m.noSeat.flatMap((f) => [`- \`${f}\``,

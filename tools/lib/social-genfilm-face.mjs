@@ -41,9 +41,9 @@ async function faceFault(ref, file, spoken, d) {
     : `the face could not be judged: ${v.reason ?? v.verdict}`;
 }
 
-function held(s, why, d) {
-  // the refused shot is not kept: the next run makes it again
-  d.refusals?.judged({ ok: [], no: [{ id: s.id, scene: s.scene, why }] });
+// the takes stay as paid for: a rerun with the same inputs holds again and
+// buys nothing; a changed scene, cast sheet or model is bought anew
+function held(s, why) {
   throw Object.assign(new Error(`film held: shot ${s.id}: ${why} `
     + '(LEDGER 5as)'), { unprepared: true });
 }
@@ -58,7 +58,7 @@ export async function faceGate({ s, got, took, file, ref, spent, approved,
   if (!ref || !(d.face || Array.isArray(ref))) return { got, took };
   const why = await faceFault(ref, file, s.spoken, d);
   if (!why) return { got, took };
-  if (took) held(s, `${why} after ${took.takes.length} take(s)`, d);
+  if (took) held(s, `${why} after ${took.takes.length} take(s)`);
   const cost = got.costUsd ?? 0;
   if (spent + 2 * cost > approved + 1e-9) held(s, `${why}; a second take `
     + 'would pass the film\'s approved cost', d);
@@ -69,7 +69,7 @@ export async function faceGate({ s, got, took, file, ref, spent, approved,
   fs.writeFileSync(two, again.bytes);
   fs.writeFileSync(file, again.bytes);
   const still = await faceFault(ref, file, s.spoken, d);
-  if (still) held(s, `${still} on the second take too`, d);
+  if (still) held(s, `${still} on the second take too`);
   const c2 = again.costUsd ?? 0;
   const view = (attempt, f, flaws, costUsd, kept) => ({ attempt,
     file: path.basename(f), flaws, costUsd, kept });

@@ -71,7 +71,7 @@ notification but not the permission.
   UAE is Saturday and Sunday ([uae-market](../uae-market/SKILL.md)
   working-week file). Send times for food and delivery cluster around
   meal times. [judgment]
-- Write Arabic and English as separate copy; send by the language set
+- Write each chosen language (5bf) as separate copy; send by the language set
   in the app, not the phone region. [judgment]
 
 ## Test plan

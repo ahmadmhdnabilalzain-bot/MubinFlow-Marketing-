@@ -213,6 +213,19 @@ export function wanted(file, kind, opened, mine) {
     || SHARED.includes(pack)) && !otherCraft(file, opened.actions);
 }
 
+/** The pool's files a task of this role and step kind may be given
+ * passages from, by path. { services, role, kind, opened, root }. */
+export function allowedFiles(o) {
+  const root = o.root ?? REPO, kind = o.kind ?? "make";
+  const segs = loadMap(root)?.retrieve?.[kind];
+  if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);
+  const mine = craftPacks(root, o.role);
+  return new Map([].concat(o.services).flatMap((s) => segs.flatMap((g) =>
+    open(s, g, { root }).files.map((f) => [f.path, { ...f,
+      seg: `${s}/${g}` }])))
+    .filter(([p]) => wanted(p, kind, o.opened, mine)));
+}
+
 /** The top passages for a task in the segments the step kind reads.
  * { services, role, kind, query, limit, maxChars, root }. A passage
  * must carry at least two of the task's words (one for a short task)
@@ -220,18 +233,14 @@ export function wanted(file, kind, opened, mine) {
  * than a filler. */
 export function retrieve(o) {
   const root = o.root ?? REPO, kind = o.kind ?? "make";
-  const segs = loadMap(root)?.retrieve?.[kind];
-  if (!segs) throw new PoolRefusal(`unknown step kind "${kind}"`);
+  const allowed = allowedFiles({ ...o, root, kind });
   const q0 = queryOf(o.query ?? "");
   if (q0.terms.length === 0) return [];
   // matched by stem, so "leads" finds "lead flows"
   const q = { ...q0, terms: [...new Set(q0.terms.map(stem))],
     excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
-  const mine = craftPacks(root, o.role);
-  const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
-    open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.opened, mine));
+  const files = [...allowed.values()];
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))

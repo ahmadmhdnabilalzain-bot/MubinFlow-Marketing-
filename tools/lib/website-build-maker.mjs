@@ -51,6 +51,7 @@ import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
+import { studiesFor } from './studies-choice.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -236,6 +237,9 @@ export function buildMaker(deps = {}) {
     // a live-3D site is planned before anything is built (24 December)
     const opening = await openingFor(ctx, deps, ACTIONS);
     if (opening.refusal) return opening.refusal;
+    // the studied moves reach the builder and, with it, its review
+    const studied = await studiesFor(ctx, deps, 'build');
+    if (studied.refusal) return studied.refusal;
     const { actions } = opening;
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
@@ -247,11 +251,13 @@ export function buildMaker(deps = {}) {
       const unapproved = approvalFaults(ctx.order);
       if (unapproved.length) return { ok: false, code: 'not-connected',
         message: `website-build: ${unapproved.join('; ')}` };
-      return withPlanCost(opening, await siteStep(ctx, c, { ...deps,
-        actions, interaction: opening.check }, { check: pageGates(
+      const costUsd = (opening.costUsd ?? 0) + studied.costUsd;
+      return withPlanCost({ ...opening, costUsd }, await siteStep(ctx, c, {
+        ...deps, actions, interaction: opening.check }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
-        differences: differenceNote(ctx.differences) + opening.note,
+        differences: differenceNote(ctx.differences) + opening.note
+          + studied.note,
         hero: (out, name) => copyHero(ctx.order, out, name) }));
     }
     const known = orderContext(ctx.order);
@@ -269,7 +275,7 @@ export function buildMaker(deps = {}) {
       + `is checked against them):\n${BANS}`
       + `\n\n${ctx.guidelines?.text ?? ''}`
       + `\n\n${claimsNote(onFileOf(ctx.order))}`
-      + differenceNote(ctx.differences) + opening.note;
+      + differenceNote(ctx.differences) + opening.note + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };
     const started = Date.now();
@@ -326,6 +332,7 @@ export function buildMaker(deps = {}) {
         // 4vy: the mounts become the vetted runtime, after the model's
         // own page is checked and before the technical layer
         built = await assemble(html, { dir: out, files, model: shaderModel,
+          split: true,
           onFile: onFileOf(ctx.order),
           keep: path.join(out, '..', 'paid-kept', 'shaders'),
           catalogueFile: deps.catalogueFile, shape: deps.shape,

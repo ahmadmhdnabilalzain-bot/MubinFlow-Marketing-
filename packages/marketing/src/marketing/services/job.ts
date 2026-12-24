@@ -25,7 +25,10 @@ export type MarketingJobEnv = { store: MarketingStore; now: () => string;
   evidence?: MarketingVisualEvidence;
   /** The fingerprint of what stands now for a website job, where the
    * host holds the build; undefined: nothing here to compare with. */
-  stands?: (client: string, job: string) => Promise<string | undefined> };
+  stands?: (client: string, job: string) => Promise<string | undefined>;
+  /** Our own site only: the version the owner passed beside the sector's
+   * references. Their pass answers for the floor verdicts of it. */
+  ownerPassed?: number };
 type Env = MarketingJobEnv;
 type By = MarketingJobBy;
 type Key = MarketingStepKey;

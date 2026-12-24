@@ -1,0 +1,544 @@
+{
+ "note": [
+  "What each step of each service's order asks its agent to DO. Read",
+  "from the document's headings (skills/document-shapes) and roles.",
+  "`artifacts`: extra needs of the making step, besides reading and",
+  "submitting. `review`: extra needs of the judging steps. Checked by",
+  "tools/step-tools.mjs; the table is docs/step-tools.md.",
+  "`gaps`: known holes, each with its size; a stale one fails."
+ ],
+ "abilities": {
+  "read-docs": {
+   "tools": [
+    "artifact_read"
+   ],
+   "does": "read documents"
+  },
+  "write-doc": {
+   "tools": [
+    "artifact_submit"
+   ],
+   "does": "submit its document"
+  },
+  "verdict": {
+   "tools": [
+    "review_record",
+    "signoff_decide"
+   ],
+   "does": "record its verdict"
+  },
+  "read-intake": {
+   "tools": [
+    "intake_read"
+   ],
+   "does": "read what the client sent"
+  },
+  "read-web": {
+   "tools": [
+    "web_read"
+   ],
+   "does": "read a public page as text"
+  },
+  "see-web": {
+   "tools": [
+    "web_capture",
+    "site_look"
+   ],
+   "does": "see how a public page looks"
+  },
+  "survey-site": {
+   "tools": [
+    "site_survey"
+   ],
+   "does": "read the client's own site and profiles"
+  },
+  "walk-app": {
+   "tools": [
+    "order_pictures"
+   ],
+   "does": "walk a site or app: press, choose, scroll, go back"
+  },
+  "store-pictures": {
+   "tools": [
+    "order_pictures"
+   ],
+   "does": "take the client app's store page pictures"
+  },
+  "file-material": {
+   "tools": [
+    "order_pictures"
+   ],
+   "does": "file a picture as the order's material"
+  },
+  "platform-figures": {
+   "tools": [
+    "platform_read"
+   ],
+   "does": "read the client's platform figures"
+  },
+  "public-data": {
+   "tools": [
+    "public_read"
+   ],
+   "does": "read public data"
+  },
+  "make-picture": {
+   "tools": [
+    "media_make",
+    "media_render"
+   ],
+   "does": "make a picture or film"
+  },
+  "judge-made": {
+   "tools": [
+    "artifact_read",
+    "media_make",
+    "site_look",
+    "site_check"
+   ],
+   "does": "see the pictures of the made thing it judges"
+  },
+  "see-made": {
+   "tools": [
+    "media_make",
+    "site_look",
+    "site_check"
+   ],
+   "does": "see the made thing it judges"
+  },
+  "finish-film": {
+   "tools": [
+    "film_finish"
+   ],
+   "does": "finish its film pass"
+  },
+  "build-site": {
+   "tools": [
+    "site_workspace"
+   ],
+   "does": "build a site"
+  },
+  "check-site": {
+   "tools": [
+    "site_check"
+   ],
+   "does": "check a built site"
+  },
+  "speed": {
+   "tools": [
+    "site_speed"
+   ],
+   "does": "run the speed test"
+  },
+  "brand-files": {
+   "tools": [
+    "brand_kit"
+   ],
+   "does": "build brand kit files"
+  },
+  "ad-maths": {
+   "tools": [
+    "ad_math"
+   ],
+   "does": "work ad arithmetic"
+  },
+  "ad-build": {
+   "tools": [
+    "ad_build"
+   ],
+   "does": "build a paid campaign"
+  },
+  "reply": {
+   "tools": [
+    "reply_send",
+    "comment_moderate"
+   ],
+   "does": "answer and moderate comments"
+  },
+  "best-hour": {
+   "tools": [
+    "hour_to_post"
+   ],
+   "does": "pick the hour to post"
+  },
+  "social-figures": {
+   "tools": [
+    "social_report"
+   ],
+   "does": "compute the social report"
+  },
+  "watch-spend": {
+   "tools": [
+    "spend_watch"
+   ],
+   "does": "watch ad spend"
+  },
+  "ask-release": {
+   "tools": [
+    "release_request"
+   ],
+   "does": "ask to release"
+  },
+  "check-copy": {
+   "tools": [
+    "artifact_check"
+   ],
+   "does": "run the document checks"
+  }
+ },
+ "base": [
+  "read-docs",
+  "write-doc"
+ ],
+ "artifacts": {
+  "proposal-draft": [],
+  "proposal": [],
+  "security-questionnaire-answers": [],
+  "client-brief": [
+   "read-intake",
+   "read-web",
+   "see-web",
+   "survey-site"
+  ],
+  "access-checklist": [
+   "read-intake"
+  ],
+  "onboarding-pack": [
+   "read-intake"
+  ],
+  "resource-confirmation": [],
+  "arabic-brand-sheet": [],
+  "assessment-social": [
+   "survey-site",
+   "read-web"
+  ],
+  "assessment-copy": [
+   "survey-site",
+   "read-web"
+  ],
+  "assessment-design": [
+   "survey-site",
+   "see-web",
+   "walk-app"
+  ],
+  "assessment-arabic": [
+   "survey-site",
+   "read-web"
+  ],
+  "assessment-search": [
+   "survey-site",
+   "read-web",
+   "see-web",
+   "speed"
+  ],
+  "assessment-paid": [
+   "survey-site",
+   "platform-figures"
+  ],
+  "assessment-conversion": [
+   "survey-site",
+   "see-web",
+   "walk-app"
+  ],
+  "assessment-lifecycle": [
+   "survey-site",
+   "platform-figures"
+  ],
+  "assessment-website": [
+   "survey-site",
+   "see-web",
+   "check-site",
+   "speed"
+  ],
+  "win-plan": [
+   "read-web",
+   "see-web"
+  ],
+  "agency-recommendation": [],
+  "cost-model": [],
+  "research-dossier": [
+   "read-web",
+   "see-web",
+   "public-data"
+  ],
+  "competitor-watch": [
+   "read-web",
+   "see-web",
+   "public-data"
+  ],
+  "marketing-strategy": [],
+  "roadmap-90d": [],
+  "content-pillars": [],
+  "measurement-plan": [],
+  "budget-allocation": [],
+  "project-plan": [],
+  "status-report": [],
+  "task-log": [],
+  "work-request": [],
+  "request-routing": [],
+  "brand-guidelines": [
+   "brand-files",
+   "see-web"
+  ],
+  "creative-direction": [],
+  "creative-brief": [],
+  "review-decision": [],
+  "disclosure-record": [],
+  "copy-deliverable": [
+   "check-copy"
+  ],
+  "design-deliverable": [
+   "make-picture",
+   "file-material"
+  ],
+  "production-plan": [],
+  "generation-plan": [
+   "make-picture"
+  ],
+  "rough-cut": [
+   "finish-film",
+   "see-made"
+  ],
+  "grade-pass": [
+   "finish-film",
+   "see-made"
+  ],
+  "sound-pass": [
+   "finish-film",
+   "see-made"
+  ],
+  "composite-pass": [
+   "finish-film",
+   "see-made"
+  ],
+  "video-deliverable": [
+   "finish-film",
+   "see-made"
+  ],
+  "content-calendar": [
+   "best-hour"
+  ],
+  "trend-watch": [
+   "read-web",
+   "public-data"
+  ],
+  "video-brief": [],
+  "community-rules": [],
+  "publishing-log": [
+   "platform-figures"
+  ],
+  "engagement-log": [
+   "reply"
+  ],
+  "seo-audit": [
+   "read-web",
+   "see-web",
+   "speed",
+   "survey-site"
+  ],
+  "keyword-map": [],
+  "seo-change-set": [],
+  "paid-media-plan": [
+   "ad-maths"
+  ],
+  "campaign-build": [
+   "ad-build"
+  ],
+  "cro-audit": [
+   "see-web",
+   "walk-app",
+   "platform-figures"
+  ],
+  "experiment-plan": [],
+  "landing-page-spec": [],
+  "landing-page-build": [
+   "build-site",
+   "check-site",
+   "speed"
+  ],
+  "qa-report": [
+   "check-site",
+   "speed"
+  ],
+  "website-brief": [],
+  "website-concept": [
+   "read-web",
+   "see-web"
+  ],
+  "concept-cards": [],
+  "card-preview": [
+   "make-picture",
+   "see-made"
+  ],
+  "concept-preview": [
+   "make-picture",
+   "see-made"
+  ],
+  "website-copy": [
+   "read-web",
+   "check-copy"
+  ],
+  "website-concept-pictures": [
+   "make-picture",
+   "see-made"
+  ],
+  "website-visuals": [
+   "make-picture",
+   "see-made"
+  ],
+  "website-design": [
+   "see-web",
+   "see-made"
+  ],
+  "council-record": [],
+  "website-motion-choice": [],
+  "website-motion": [
+   "build-site"
+  ],
+  "website-build": [
+   "build-site",
+   "check-site",
+   "speed"
+  ],
+  "website-launch": [
+   "ask-release"
+  ],
+  "lifecycle-map": [],
+  "optimisation-plan": [],
+  "learning-log": [],
+  "performance-dashboard": [
+   "platform-figures"
+  ],
+  "performance-report": [
+   "platform-figures"
+  ],
+  "social-report": [
+   "social-figures",
+   "platform-figures"
+  ],
+  "ranking-report": [
+   "platform-figures"
+  ],
+  "paid-report": [
+   "platform-figures",
+   "ad-maths",
+   "watch-spend"
+  ],
+  "lifecycle-report": [
+   "platform-figures"
+  ],
+  "client-report": [
+   "platform-figures"
+  ],
+  "effectiveness-case": [],
+  "client-update": [],
+  "account-plan": [],
+  "escalation": [],
+  "ops-review": [],
+  "usage-report": [],
+  "sop": [],
+  "agency-scorecard": [],
+  "service-plan": [],
+  "service-update": [],
+  "logo-brief": [],
+  "logo-routes": [
+   "make-picture",
+   "see-made"
+  ],
+  "business-kit": [
+   "brand-files",
+   "make-picture"
+  ],
+  "meeting-notes": []
+ },
+ "review": {
+  "design-deliverable": [
+   "judge-made"
+  ],
+  "video-deliverable": [
+   "see-made"
+  ],
+  "rough-cut": [
+   "see-made"
+  ],
+  "logo-routes": [
+   "judge-made"
+  ],
+  "business-kit": [
+   "judge-made"
+  ],
+  "website-design": [
+   "judge-made"
+  ],
+  "website-build": [
+   "judge-made"
+  ],
+  "website-visuals": [
+   "judge-made"
+  ],
+  "website-concept-pictures": [
+   "judge-made"
+  ],
+  "concept-preview": [
+   "judge-made"
+  ]
+ },
+ "loops": {
+  "intake-chat": {
+   "agent": "client-onboarding",
+   "needs": [
+    "read-intake",
+    "survey-site",
+    "read-web",
+    "see-web",
+    "walk-app",
+    "store-pictures",
+    "file-material",
+    "read-docs",
+    "write-doc"
+   ]
+  }
+ },
+ "proofs": {
+  "walk-app": "docs/proofs/order-pictures/made-up/run.md",
+  "file-material": "docs/proofs/order-pictures/own-site/run.md",
+  "store-pictures": "docs/proofs/order-pictures/store/run.md"
+ },
+ "gaps": [
+  {
+   "key": "rough-cut/creative-director/sign-off/see-made",
+   "size": "M",
+   "why": "a film: no frames go to Claude (4ox)"
+  },
+  {
+   "key": "video-deliverable/creative-director/sign-off/see-made",
+   "size": "M",
+   "why": "a film: no frames go to Claude (4ox)"
+  },
+  {
+   "key": "logo-routes/logo-designer/start/make-picture",
+   "size": "M",
+   "why": "media_make is closed to the logo designer"
+  },
+  {
+   "key": "business-kit/business-kit-designer/start/make-picture",
+   "size": "M",
+   "why": "media_make is closed to this role"
+  },
+  {
+   "key": "business-kit/business-kit-designer/start/brand-files",
+   "size": "S",
+   "why": "brand_kit lists the graphic designer only"
+  },
+  {
+   "key": "brand-guidelines/creative-director/start/brand-files",
+   "size": "S",
+   "why": "brand_kit lists the graphic designer only"
+  },
+  {
+   "key": "trend-watch/trend-analyst/start/public-data",
+   "size": "S",
+   "why": "public_read does not list the trend analyst"
+  }
+ ]
+}

@@ -15,7 +15,9 @@ import type {
 import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
+import type { MarketingIntakeRelease } from "./intake-release";
 import type { SurveyOptions } from "./survey";
+import type { MarketingWatch } from "./intake-chat-watch";
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
@@ -83,6 +85,11 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   research?: MarketingPositioningResearcher;
   /** The client's one profile (4zq): read at the start, filed after. */
   profile?: MarketingDossierPort | undefined;
+  /** Reads every reply before the client does (see the watch file). */
+  /** Refuses a paying client while no practice round stands. A host
+   * that serves clients must give it. */
+  release?: MarketingIntakeRelease | undefined;
+  watch?: MarketingWatch | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 

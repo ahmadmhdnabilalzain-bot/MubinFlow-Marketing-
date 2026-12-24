@@ -32,10 +32,9 @@ import { uaeDay } from "../../packages/signup/src";
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
   "prices.json");
-// the owner's own file prices the two content packages (LEDGER 4vf);
-// the other services have test prices only here
+// frozen test prices: the real table holds none (LEDGER 5ca)
 const OWN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..",
-  "packages", "signup", "texts", "prices.json"), "utf8"));
+  "packages", "signup", "tests", "fixtures", "prices.json"), "utf8"));
 fs.writeFileSync(PRICES, JSON.stringify({ ...OWN, website: "2500.00",
   "logo-identity": "1500.00", "search-optimisation": "1200.00",
   "paid-social": "1100.00" }));

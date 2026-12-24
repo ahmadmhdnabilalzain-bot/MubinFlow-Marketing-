@@ -3257,6 +3257,10 @@
    "why": "a copy of lines of pool files, checked by test"
   },
   {
+   "match": "org/step-needs.json",
+   "why": "what each step asks of a tool, read by tools/step-tools.mjs"
+  },
+  {
    "match": "org/actions.json",
    "why": "the map of actions to guides, read by the door (4zn)"
   },
@@ -5217,6 +5221,13 @@
    "match": "docs/standards/quality-bar",
    "services": "all",
    "segment": "rules"
+  },
+  {
+   "match": "docs/standards/app-look",
+   "services": [
+    "website"
+   ],
+   "segment": "studies"
   },
   {
    "match": "docs/standards/app-design",
@@ -13800,10 +13811,6 @@
      "segment": "studies"
     }
    }
-  },
-  {
-   "match": "org/own-modules.json",
-   "why": "the modules proven on earlier orders: a list the index reads"
   }
  ]
 }

@@ -935,6 +935,19 @@
     ]
    ]
   },
+  "website-studies": {
+   "is": "choosing the studied sites and the moves taken from them",
+   "makes": [
+    "text",
+    "website"
+   ],
+   "why": "a site that learns from one sector's sites alone looks like them",
+   "guides": [
+    [
+     "skills/creative-director/frameworks/web-hero-direction.md"
+    ]
+   ]
+  },
   "opening-interaction": {
    "is": "an opening interaction: what a visitor does and what answers",
    "makes": [

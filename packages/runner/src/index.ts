@@ -43,6 +43,7 @@ export {
   type GuideDraftInput, type GuidePageText,
 } from "./guide-agents";
 export type { RunnerExtra } from "./intake-agents";
+export { INTAKE_WATCH_RULES, runnerIntakeWatch } from "./intake-watch";
 export { runnerPositioningResearch } from "./positioning-seat";
 export {
   runnerSocialAgents, type FilmFacts, type Motion, type SeatAnswer,
