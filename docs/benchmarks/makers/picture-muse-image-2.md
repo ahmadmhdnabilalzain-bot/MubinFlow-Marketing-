@@ -3,6 +3,21 @@
 Meta's image skill, guide and recipes, read 2026-12-24, in our words.
 Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
 
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Muse for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  lettering.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs it.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
 ## Writing
 
 - Official: describe subject, setting, style and framing; put every word
@@ -12,6 +27,8 @@ Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
 - Official: keep an illustrated or animated subject in its own style; the
   photo method below is for stills meant to look shot, and for frames a
   film starts from.
+- Official: say which surface each quoted line is on, and which surfaces
+  stay blank.
 
 ## Realistic photographs
 
@@ -42,6 +59,8 @@ Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
 - Official: a film-print look: slightly under-exposed 35 mm, restrained
   colour, lifted shadows, uneven grain, faint halation.
 - Official: judge the whole frame for photographic coherence.
+- Official: sports need readable action and a believable court; landscapes
+  need their real terrain and a plausible season.
 
 ## References
 
@@ -53,6 +72,8 @@ Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
   place of another).
 - Official: the model cannot search: look up current facts and places
   first, put them in the words, and attach a photo where looks matter.
+- Official: each mention of a tag counts towards the 10, as does every
+  picture no tag names; never name a tag for a picture you do not send.
 
 ## Editing
 
@@ -76,3 +97,9 @@ Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
   shape, and make every picture of a set agree.
 - Reported: Meta's series recipes run on its earlier image model in a
   chat; on fal each call is single, so pass the sheets every time.
+- Official: a product sheet keeps a product's graphics better than one
+  photo; send the real photograph first, it holds identity best.
+- Official: give a non-human character a size, and repeat the art-style
+  words in every prompt.
+- Reported: fail a picture whose quoted words are wrong, whose kept
+  details moved, or whose person or product differs from the reference.

@@ -206,11 +206,8 @@
   [
    "nano.?banana",
    [
-    [
-     "docs/benchmarks/makers/picture-nano-banana-3.md",
-     "Edit and reference rules",
-     "Text and Arabic"
-    ],
+    ["docs/benchmarks/makers/picture-nano-banana-3.md"],
+    ["docs/benchmarks/makers/picture-nano-banana-3-road.md"],
     [
      "skills/media-generation/still-requests.md",
      "Order and shape of the request"

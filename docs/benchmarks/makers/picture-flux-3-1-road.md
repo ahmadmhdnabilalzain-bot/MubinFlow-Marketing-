@@ -18,6 +18,20 @@ FLUX 3.1 Image pages.
   field on BFL's own API is refused.
 - Official: prompt expansion is off by default.
 - Official: price a picture USD 0.03 at 1k, 0.06 at 2k, 0.28 at 4k.
+- Official: endpoint ids `blackforestlabs/flux-3.1/text-to-image` and
+  `blackforestlabs/flux-3.1/edit-image`; fal states no prompt length limit.
+- Official: ratios are auto, 21:9, 2:1, 16:9, 3:2, 7:5, 4:3, 5:4, 1:1,
+  4:5, 3:4, 5:7, 2:3, 9:16 and 1:2; no 9:21. JPEG is the default.
+- Official: `version` takes "latest" only; `sync_mode` keeps no history.
+- Official: `bounding_boxes`, at most 32, `x_min`, `y_min`, `x_max`,
+  `y_max`; a text request box has a `description` (500 characters), a
+  `box` and an optional `label` (letter first, 64 at most).
+- Official: an edit box places with `box`, or moves with
+  `source_image_index` (from 0), `source_box` and `target_box`; with no
+  `target_box` the thing is removed.
+- Official: write `<label>` in the prompt to tie a box to its words.
+- Official: 1k, 2k and 4k match the pixel area of a 1024, 2048 and 4096
+  square; the ratio and the number of references do not change the price.
 
 ## Safety and keeping
 
