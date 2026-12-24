@@ -1741,6 +1741,52 @@
   "why": "the website part is being written; no agent reads it yet"
  },
  {
+  "id": "5cr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the technical and hosting pages are being written"
+ },
+ {
+  "id": "5ct",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-shape.md"
+  ],
+  "why": "the folders and their check are being made"
+ },
+ {
+  "id": "5cs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/clean-pool-entry.test.mjs",
+   "tools/clean-pool-proof.test.mjs"
+  ],
+  "why": "checked; draft mode until the pool is confirmed"
+ },
+ {
+  "id": "5cq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the guides and the raising are being written"
+ },
+ {
+  "id": "5cp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the three guides are being written; the door will serve them"
+ },
+ {
   "id": "5co",
   "class": "rule",
   "grade": "partial",

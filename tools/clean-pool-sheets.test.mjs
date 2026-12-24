@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { fill, missingSheets } from './clean-pool-sheets.mjs';
+import { admit, put } from './lib/clean-pool-testkit.mjs';
 import { startPostgres } from './lib/host-smoke-world.mjs';
 import { loadSheets, openSheetStore, OWNER, refOf }
   from './lib/clean-pool-sheets.mjs';
@@ -24,6 +25,10 @@ function repo(sites = { alpha: ['a1', 'a2'] }) {
       stills: [i * 3 + 1, i * 3 + 3], sha256: sha(bytes(n)),
       bytes: bytes(n).length, stored: `${n}.webp` })) }]));
   fs.writeFileSync(path.join(dir, 'pictures.json'), JSON.stringify(all));
+  for (const site of Object.keys(sites)) {
+    put(root, `clean-pool/websites/cases/${site}.md`, `# ${site}\n`);
+  }
+  admit(root);
   return root;
 }
 
@@ -93,6 +98,24 @@ test('plain node, as the door calls it, needs no loader flag', async () => {
   const out = execFileSync(process.execPath, ['--input-type=module', '-e',
     code], { env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
   assert.equal(out.trim(), '2');
+});
+
+test('a case the pool has not admitted gets no pictures', async () => {
+  const root = repo();
+  const env = await filled(root, folder());
+  await loadSheets('alpha', { root, env });
+  put(root, 'clean-pool/websites/cases/alpha.md', '# changed\n');
+  await assert.rejects(loadSheets('alpha', { root, env }),
+    /alpha: not admitted to the clean pool/);
+});
+
+test('without .git the gate still serves, and still refuses', async () => {
+  const root = repo({ gamma: ['g1'] });
+  const env = await filled(root, folder());
+  fs.rmSync(path.join(root, '.git'), { recursive: true });
+  assert.equal((await loadSheets('gamma', { root, env })).length, 1);
+  put(root, 'clean-pool/websites/cases/gamma.md', '# changed\n');
+  await assert.rejects(loadSheets('gamma', { root, env }), /not admitted/);
 });
 
 test('unsigned: no credentials, no sheets', async () => {

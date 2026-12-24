@@ -11,8 +11,16 @@ import { cardOrder } from './card-steps-testkit.mjs';
 import { gatedFetch } from './usage.mjs';
 
 export const REPO = path.resolve(import.meta.dirname, '../..');
-const PG = process.env.PG_BIN ?? '/usr/lib/postgresql/16/bin';
+const PG = process.env.PG_BIN ?? newestPg();
 const TOOLS = process.env.ARABIC_TOOLS_DIR ?? '/opt/arabic-tools';
+
+/** The newest PostgreSQL installed: machines carry different versions. */
+export function newestPg(root = '/usr/lib/postgresql') {
+  const found = (fs.existsSync(root) ? fs.readdirSync(root) : [])
+    .filter((v) => fs.existsSync(path.join(root, v, 'bin/initdb')))
+    .sort((a, b) => Number(b) - Number(a));
+  return path.join(root, found[0] ?? 'none-installed', 'bin');
+}
 
 export const pause = (ms) => new Promise((done) => setTimeout(done, ms));
 
