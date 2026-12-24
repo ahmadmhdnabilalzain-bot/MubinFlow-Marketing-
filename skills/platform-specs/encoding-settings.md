@@ -224,7 +224,7 @@ Done when each destination file has a stated rate and the reason.
 - LinkedIn ad: under 30 fps; encode a separate file.
 
 ## Traps
-- A single 8 Mbps file for 4K.
+- Exporting a film above 1080p.
 - Converting 30 to 25 afterwards.
 - Variable GOP from a default exporter; set it closed.
 - Letting audio sample rate float above 48 kHz.

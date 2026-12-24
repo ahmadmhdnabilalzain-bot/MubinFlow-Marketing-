@@ -25,7 +25,8 @@ figures could not be re-checked.
   192 kbps minimum, 320 kbps maximum.
 - Loudness: integrated -16 LUFS, plus or minus 1.5 LUFS.
 - True peak: -2.0 dBTP limit, stated on Spotify's own creative guide
-  [S112]. Measure the encoded file, not the WAV: lossy encoding can
+  [S112] (our default elsewhere is -1; a stated sheet wins). Measure the
+encoded file, not the WAV: lossy encoding can
   add peak [judgment]. Use a BS.1770 meter.
 - Script: no more than 65 words for 30 seconds; 100 for 60 seconds.
 - Advertiser name up to 25 characters (music); a CTA from a fixed
