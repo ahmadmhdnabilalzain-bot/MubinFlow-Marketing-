@@ -1260,7 +1260,7 @@
   ]},
   {"file":
    "web-qa-run.md",
-   "hash":"b3dfc18022",
+   "hash":"681b8acb96",
    "tags":[
    "site","done","held","page","failing","field","steps","baseline"
   ],"sections":[
@@ -1272,19 +1272,19 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"2cd20ab2e8",
+   "hash":"28d01b2c56",
    "tags":[
-   "page","here","judgment","test","site","blocking","field","pass"
+   "page","here","judgment","site","test","blocking","field","pass"
   ],"sections":[
    [1,1,"Web QA: measured rows for a page or a site"],
    [11,2,"1. Core Web Vitals, and what \"pass\" means"],
    [34,3,"What a lab run looks like [run here]"],
    [71,2,"2. Performance budget rows"],
    [89,2,"3. Cross-browser and device matrix"],
-   [124,2,"4. Visual regression and screenshot diff"],
-   [162,2,"5. Accessibility, automated part"],
-   [181,2,"6. Links, redirects and structured data"],
-   [201,2,"7. The web QA hand-in"]
+   [125,2,"4. Visual regression and screenshot diff"],
+   [163,2,"5. Accessibility, automated part"],
+   [182,2,"6. Links, redirects and structured data"],
+   [202,2,"7. The web QA hand-in"]
   ]}
  ]},
  {"dir":"library/review-method","files":[

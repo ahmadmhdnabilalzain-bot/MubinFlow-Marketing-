@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750386
+   "bytes": 14750447
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -629,31 +629,31 @@
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13924129
+   "bytes": 13924055
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378001
+   "bytes": 11377980
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257467
+   "bytes": 6257446
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619240
+   "bytes": 10619322
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697620
+   "bytes": 6697600
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216169
+   "bytes": 11216148
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258206
+   "bytes": 10258185
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5558233
+   "bytes": 5558239
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624465
+   "bytes": 4624532
   },
   "social-content/rules": {
    "files": 33,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243482
+   "bytes": 1243535
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -713,19 +713,19 @@
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231012
+   "bytes": 1231065
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174467
+   "bytes": 1174520
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278029
+   "bytes": 1278082
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203847
+   "bytes": 1203900
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -1267,14 +1267,14 @@
     "capability-gaps-2.md": [
      "Capability gaps (2 of 2): gaps 11 to 20, and wh...",
      "Note: five of the 827 records were invented (th...",
-     "6bf85468dc6e4d4c",
+     "bc18a231679da5ed",
      "studies",
-     12083
+     12077
     ],
     "capability-gaps.md": [
      "Capability gaps (1 of 2): what the 25 accounts...",
      "Note: five of the 827 records were invented (th...",
-     "c07366eeae12b9e5",
+     "f54c1451426736c2",
      "studies",
      11533
     ],
@@ -2165,7 +2165,7 @@
     "launch-gate.md": [
      "Launch gate: the proof tests in run order",
      "The owner will not launch until the lead confir...",
-     "4888f723c6ee70d9",
+     "9f91e7fafb37dde9",
      "studies",
      11467
     ],
@@ -17308,9 +17308,9 @@
      "run-an-advocate-programme.md": [
       "Playbook: run an advocate programme",
       "The same people thank, answer other customers,...",
-      "06f1388209a1af3a",
+      "f6a7b2ed6275a476",
       "studies",
-      5138
+      5064
      ],
      "run-dm-funnels-and-shop-questions.md": [
       "Playbook: DM funnels, keyword triggers and shop...",
@@ -20500,9 +20500,9 @@
      "coaching-makers.md": [
       "Coaching makers and setting the standard",
       "Use it when the same fault returns in a maker's...",
-      "8c017ac42a48a479",
+      "154f02a01dfa6b79",
       "craft",
-      9578
+      9562
      ],
      "colour-accessibility.md": [
       "Colour systems and accessible contrast",
@@ -27810,9 +27810,9 @@
      "art-direction-and-junior-review.md": [
       "Playbook: art direction and review of junior work",
       "Verified: 2026-12-10",
-      "dc7f7916df90f1e0",
+      "bd0b5e6e4f77580d",
       "craft",
-      6210
+      6205
      ],
      "assess-new-client.md": [
       "Playbook: assess a new client's visual identity...",
@@ -33776,9 +33776,9 @@
       "prompt-and-eval-ops.md": [
        "Prompt, model and evaluation operations",
        "Verified: 2026-12-14",
-       "8c1b535139a1fd00",
+       "3bdf8d5150428f48",
        "studies",
-       3129
+       3135
       ],
       "restore-and-recovery-drill.md": [
        "Restore and recovery drill",
@@ -37606,16 +37606,16 @@
       "web-qa-run.md": [
        "Web QA run: brief to hand-in",
        "Read when a page or site is staged and the revi...",
-       "426b2e1551cb5f55",
+       "c5f7ec940a59f5fd",
        "review-bar",
-       3907
+       3935
       ],
       "web-qa.md": [
        "Web QA: measured rows for a page or a site",
        "Read with [review a website](../../playbooks/re...",
-       "b427774e19e6fab0",
+       "0f704294982825b1",
        "review-bar",
-       10207
+       10232
       ]
      },
      "review-method": {
@@ -38973,9 +38973,9 @@
     "sources.md": [
      "sources.md",
      "and query fan-out; page indexed and snippet-eli...",
-     "8cea29abe3fca225",
+     "6e17debad76aa3f1",
      "studies",
-     111484
+     111545
     ],
     "templates": {
      "assessment-search.md": [
@@ -39024,9 +39024,9 @@
     "uae.md": [
      "SEO in the UAE",
      "Verified: 2026-12-14. How the UAE changes this...",
-     "f225ef240c132788",
+     "fadfef0c92658868",
      "craft",
-     11081
+     11082
     ]
    },
    "social-design": {
@@ -40053,9 +40053,9 @@
      "live-and-event-coverage.md": [
       "Playbook: live streams and same-day event coverage",
       "Advice only: not a service we sell. We host no...",
-      "7e515522425b2bd1",
+      "85cb51bdc8b6b009",
       "craft",
-      10966
+      10973
      ],
      "live-selling-show.md": [
       "Playbook: a live selling show, sold on the clie...",
@@ -43002,16 +43002,16 @@
      "rights-in-trends.md": [
       "Rights in what is trending",
       "Read before recommending a sound, a clip, a mem...",
-      "08dca93831ebdbe3",
+      "4df7df8bc13e07af",
       "craft",
-      6829
+      6831
      ],
      "sensitivity-screen.md": [
       "The sensitivity screen",
       "Read before any row enters `rising` as a ride,...",
-      "1f36b4a9ffba79b5",
+      "bc9a29954a235b1f",
       "craft",
-      8525
+      8619
      ],
      "series-join-and-post-mortem.md": [
       "Read a changed series, time the join, learn fro...",
