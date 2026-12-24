@@ -123,7 +123,7 @@ Worked case (invented; the three words are made up and mean nothing).
 A fictional bank caption holds `بلزوج`, `خنتل` and `سرفيه`; none is on
 the table or in the sheet.
 - Each gets `unsure`; the check named for each is the attested-usage
-  sheet with two dated Gulf sources, filled before release.
+  sheet with two dated UAE sources, filled before release.
 - No replacement line is written. The fix offered for `خنتل` is the
   one word swapped for the sheet's white-dialect word, glossed, and
   only if the sheet's check fails.

@@ -59,8 +59,9 @@ month) or more than one person or agent will produce on-brand work.
 
 ## Quality gate
 
-Any person with no design training can make an on-brand asset in under
-15 minutes from the guide; both languages work in every template.
+A blind model reader can make an on-brand asset from the guide alone
+(design aim: under 15 minutes for the client's staff [judgment]); both
+languages work in every template.
 
 ## Output
 
