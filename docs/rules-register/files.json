@@ -123,8 +123,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "one calendar planned for 30, never planned again; no price ",
-    "is worked"
+    "piece ids from the one calendar planned for 30, never ",
+    "planned again; the price"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52238,8 +52238,8 @@
    "rules": 13,
    "kinds": "all",
    "words": [
-    "when. Legal wording and terms are never yours; only the ",
-    "two content package ⏎ ## What a senior does, and refuses"
+    "when. Legal wording and terms are never yours; no price ",
+    "figure is stated (see ⏎ ## What a senior does, and refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52250,7 +52250,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-domain-email.md",
-   "rules": 21,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "client's domain, site login or email must be set up or ",
@@ -52297,7 +52297,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/setup-meta.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "repaired, or a screen must be described step by step. The ",
@@ -75613,7 +75613,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/product-interface.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "A design must never show a function, workflow, integration ",
@@ -105725,7 +105725,7 @@
   },
   {
    "id": "skills/video-production/software-demos.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "demonstration must not depict a function, workflow, ",

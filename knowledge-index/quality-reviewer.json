@@ -324,7 +324,7 @@
   ]},
   {"file":
    "logo-sheet.md",
-   "hash":"a29f3227a4",
+   "hash":"02fe56ea7f",
    "tags":[
    "line","mark","sizes","fails","pass","scoring","arabic","every"
   ],"sections":[
@@ -380,7 +380,7 @@
   ]},
   {"file":
    "social-post-sheet.md",
-   "hash":"277a971537",
+   "hash":"a7a1342996",
    "tags":[
    "line","post","first","size","check","evidence","film","labels"
   ],"sections":[
@@ -1103,7 +1103,7 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"176ace6e8a",
+   "hash":"daf65c08ac",
    "tags":[
    "lines","page","score","fails","loaded","check","first","read"
   ],"sections":[
@@ -1113,12 +1113,12 @@
    [65,2,"The scale, 0 to 4, per line"],
    [73,2,"The ten lines"],
    [114,2,"The pass line"],
-   [123,2,"Stops, whatever the score"],
-   [131,2,"Who scores"],
-   [138,2,"Measuring line 7 and 8 without fooling yourself"],
-   [159,2,"Scoring so two reviewers agree"],
-   [171,2,"Traps"],
-   [182,2,"Choosing"]
+   [124,2,"Stops, whatever the score"],
+   [132,2,"Who scores"],
+   [139,2,"Measuring line 7 and 8 without fooling yourself"],
+   [160,2,"Scoring so two reviewers agree"],
+   [172,2,"Traps"],
+   [183,2,"Choosing"]
   ]},
   {"file":
    "words-on-screen-and-captions.md",
