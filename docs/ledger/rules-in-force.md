@@ -1699,9 +1699,9 @@ replaced is left out. The full entry is in LEDGER.md
   share the same logo. the extension after the dash is difference"
 - 4sw: MubinFlow - Marketing is the only product a visitor uses on our site
   (sign up and order there once it launches).
-- 4sx: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its Start links
-  to the MubinFlow - Marketing client app built in this repo (sign-in and
-  start), not to Contact.
+- 4sx: On mubinflow.ae, the Start of MubinFlow - Marketing links to the client
+  app built in this repo (sign-in and start), not to Contact. (Replaced in part
+  by 5bk.)
 - 4sy: "make sure the workflow has no gaps cause i am expecting 0 bugs".
 - 4sz: no visual work proceeds until check-ui-bans is on keen and wired into
   `npm run check` over lab/ and apps/; every visual commit runs it; a visual
