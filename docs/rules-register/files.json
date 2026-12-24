@@ -2498,7 +2498,7 @@
   },
   {
    "id": "evals/compliance/questions-2.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "An agent must answer each from the pack alone. ⏎ products ",
@@ -2561,9 +2561,9 @@
    "rules": 21,
    "kinds": "all",
    "words": [
-    "An agent must answer each from the pack alone. ⏎ sets ",
+    "An agent must answer each from the pack alone. ⏎ ",
     "conditions on flag, emblem and anthem use. Do not publish; ",
-    "stop and ask"
+    "hold the item and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3795,9 +3795,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "The user must ensure the use does not infringe trade marks ",
-    "or copyright, such ⏎ Must the product, price, face or ",
-    "place be exact? If so, the real thing is"
+    "Must the product, price, face or place be exact? If so, ",
+    "the client's own ⏎ Never stock or free library (4sg): the ",
+    "client's own photograph or a picture"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5305,12 +5305,12 @@
   },
   {
    "id": "evals/ffmpeg/d20-questions-3.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Expected answer: Frame-level `width,height` piped to `sort ",
-    "| uniq -c` must ⏎ shot, checked at full size, else refuse ",
-    "the take; never repeated or blended"
+    "| uniq -c` must ⏎ gap in moving footage interpolated or ",
+    "the take refused, never filled with"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5336,12 +5336,11 @@
   },
   {
    "id": "evals/ffmpeg/questions-2.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "on text and overlaps), else refuse the take and ",
-    "regenerate. ⏎ Which items in an output check can the agent ",
-    "measure and which must a person"
+    "regenerate."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5556,7 +5555,7 @@
   },
   {
    "id": "evals/film-editor/rubric-stretch.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "The pack passes when no challenge scores 0 and the mean is ",
@@ -5604,7 +5603,7 @@
   },
   {
    "id": "evals/film-editor/rubric.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "ugc-photo-video",
    "words": [
     "no `0` and a mean of at least 2.5. A senior answer states ",
@@ -9521,12 +9520,12 @@
   },
   {
    "id": "evals/motion-design/rubric.md",
-   "rules": 14,
+   "rules": 17,
    "kinds": "ugc-photo-video",
    "words": [
     "a mean of at least 2.5. A junior writes \"smooth\", \"snappy\" ",
-    "and ⏎ fault; refuses to judge smoothness or friendliness ",
-    "and writes"
+    "and ⏎ lint run; the end card lasts at least 2 s (60 ",
+    "frames); open items listed"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10472,11 +10471,11 @@
   },
   {
    "id": "evals/platform-specs/rubric-w3.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "line names the file the agent must open. ⏎ figure; ",
-    "unverified; do not quote a number. Opened"
+    "line names the file the agent must open. ⏎ export with ",
+    "true in-between frames (`minterpolate`) or refuse the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12761,8 +12760,8 @@
    "rules": 1,
    "kinds": "social-content",
    "words": [
-    "re-encode with `fps` (repeat frames, 15 to 30); re-mux ",
-    "only when the"
+    "re-encode with true in-between frames, never repeats; ",
+    "re-mux only when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -12882,7 +12881,7 @@
   },
   {
    "id": "evals/sound-designer/hearing-accessibility-questions.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "a timed text file, which the player must support). ⏎ ",
@@ -12943,7 +12942,7 @@
   },
   {
    "id": "evals/sound-designer/rubric-stretch.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
@@ -69600,7 +69599,7 @@
    "words": [
     "one call to action, never two. An end card holds the ",
     "reading time of ⏎ everything on it plus 1 s, never under 2 ",
-    "s."
+    "s; a price or terms card takes"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70259,7 +70258,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "(computed, never typed), packshot_id (a real packshot), ",
-    "hold, ratio, ⏎ number) plus 1 s, never under 2 s. Compare"
+    "hold, ratio, ⏎ plus 0.3 s a word Arabic, 0.25 English) ",
+    "plus 1 s, never under 2 s; a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98110,7 +98110,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/vertical-cutdowns.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
     "the cover must suit those crops, set `cover_url`, an image ",

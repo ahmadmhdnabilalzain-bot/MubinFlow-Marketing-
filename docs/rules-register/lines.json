@@ -45791,7 +45791,8 @@
    "file": "skills/film-editor/checklists/final-film-audit.md",
    "line": 28,
    "words": [
-    "1 s, never under 2 s. Evidence: frames."
+    "1 s, never under 2 s (price or terms: the longer sum). ",
+    "Evidence: frames."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -45900,8 +45901,8 @@
    "file": "skills/film-editor/checklists/rough-cut-check.md",
    "line": 17,
    "words": [
-    "plus 1 s, never under 2 s. Evidence: the last frames and ",
-    "the lock"
+    "plus 1 s, never under 2 s (price or terms: the longer ",
+    "sum). Evidence:"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",

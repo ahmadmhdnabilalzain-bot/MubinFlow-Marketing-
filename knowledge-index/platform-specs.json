@@ -78,7 +78,7 @@
   ]},
   {"file":
    "encoding-settings.md",
-   "hash":"8e92d9fa53",
+   "hash":"5e5c0022ea",
    "tags":[
    "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
@@ -89,10 +89,10 @@
    [68,2,"2. Keyframe interval"],
    [108,2,"2b. Recorded footage: keep the native frame rate"],
    [141,2,"2c. Conform a variable or non-standard frame rate"],
-   [170,2,"3. Frame rate of a piece drawn in code"],
-   [216,2,"Choosing"],
-   [226,2,"Traps"],
-   [232,2,"Read log 2026-12-14"]
+   [171,2,"3. Frame rate of a piece drawn in code"],
+   [217,2,"Choosing"],
+   [227,2,"Traps"],
+   [233,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "quick-reference.md",

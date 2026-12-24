@@ -617,47 +617,47 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14724093
+   "bytes": 14723992
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11300048
+   "bytes": 11300030
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12961109
+   "bytes": 12961008
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900807
+   "bytes": 13900706
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11362533
+   "bytes": 11362753
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6253680
+   "bytes": 6253792
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10605676
+   "bytes": 10605993
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6690836
+   "bytes": 6690948
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11202813
+   "bytes": 11203120
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10242661
+   "bytes": 10243327
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427109
+   "bytes": 427212
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 375005
+   "bytes": 375108
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -673,11 +673,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307317
+   "bytes": 307420
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258153
+   "bytes": 258256
   },
   "website/rules": {
    "files": 32,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5550988
+   "bytes": 5550887
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4617444
+   "bytes": 4617426
   },
   "social-content/rules": {
    "files": 33,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1321526
+   "bytes": 1321592
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -713,7 +713,7 @@
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1309110
+   "bytes": 1309176
   },
   "seo-geo/review-bar": {
    "files": 215,
@@ -721,11 +721,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1356111
+   "bytes": 1356177
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1281991
+   "bytes": 1282057
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -21076,9 +21076,9 @@
       "index.md": [
        "Index: unit M15, lines, tools, assets and the r...",
        "Verified: 2026-12-14",
-       "5b4767f1b874ed9e",
+       "4038aa6dd25f18fd",
        "studies",
-       2108
+       2090
       ],
       "playbook-line-review.md": [
        "Playbook: review a set of lines, brief to hand-in",
@@ -21121,9 +21121,9 @@
      "brand-guidelines.md": [
       "Playbook: build a brand identity system and gui...",
       "A new business, a rebrand, a client with incons...",
-      "e27a6f4d9c312e0d",
+      "2f6ba1d1e90215a2",
       "craft",
-      6778
+      6890
      ],
      "brand-voice-messaging.md": [
       "Playbook: define brand voice and the messaging...",
@@ -24260,9 +24260,9 @@
     "analysis-filters-detectors.md": [
      "Detectors: black, silence, freezes, scenes and...",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "dc0558a869134766",
+     "b637726fb17159dc",
      "craft",
-     6457
+     6459
     ],
     "analysis-quality-metrics.md": [
      "Quality metrics: PSNR, SSIM and VMAF",
@@ -24587,9 +24587,9 @@
      "final-film-audit.md": [
       "Checklist: final film audit",
       "Before a `video-deliverable` goes to review, an...",
-      "7c79b27c559e6931",
+      "2eb51314cc71135a",
       "review-bar",
-      3335
+      3368
      ],
      "passes-and-lock-check.md": [
       "Checklist: passes and lock",
@@ -24608,9 +24608,9 @@
      "rough-cut-check.md": [
       "Checklist: rough cut",
       "Before a `rough-cut` goes to the Creative Direc...",
-      "b4070c4de915ccab",
+      "f8e527faf4b43b60",
       "review-bar",
-      3084
+      3117
      ]
     },
     "examples": {
@@ -24673,16 +24673,16 @@
      "wahat-batch-plan.md": [
       "Worked example: a sale film made from a sheet",
       "Client: Wahat Furniture (invented), a weekend s...",
-      "e510a94ec3f08f5d",
+      "10fc65c2fac60503",
       "studies",
-      3362
+      3323
      ],
      "zayna-split-brief.md": [
       "Worked example: two briefs for one launch film",
       "Client: Marsa Bay Hotel (invented), a beach hot...",
-      "499e09b844be0be2",
+      "500a9b17f726d46b",
       "studies",
-      3302
+      3315
      ]
     },
     "frameworks": {
@@ -24801,9 +24801,9 @@
      "reading-time.md": [
       "Reading time and timing words with the voice",
       "Verified: 2026-12-14",
-      "89c8186a96e18b46",
+      "c9d387972f44b99c",
       "craft",
-      6622
+      6865
      ],
      "reframing.md": [
       "Reframing",
@@ -24815,9 +24815,9 @@
      "short-film-structure.md": [
       "Structure of a short vertical film",
       "Verified: 2026-12-14",
-      "6e2717aff8a88015",
+      "2614ebbebbb95067",
       "craft",
-      6112
+      6193
      ],
      "shot-request.md": [
       "Shot request (to the `generation-specialist`, v...",
@@ -25009,9 +25009,9 @@
       "scene-and-shot-detection.md": [
        "Framework: finding shots by program, and when t...",
        "Verified: 2026-12-14",
-       "b7c162f8135dbfab",
+       "639909f3b5ab8d0c",
        "studies",
-       3792
+       3787
       ],
       "scripted-editing.md": [
        "Framework: scripted editing with MoviePy and ML...",
@@ -25133,9 +25133,9 @@
      "batch-from-a-template.md": [
       "Playbook: batch versions from a template",
       "Verified: 2026-12-14",
-      "30d8526467ca3b29",
+      "a20b984cc82f40c1",
       "craft",
-      3924
+      3957
      ],
      "build-the-rough-cut.md": [
       "Playbook: build the rough cut",
@@ -25154,7 +25154,7 @@
      "change-after-lock.md": [
       "Playbook: change after lock",
       "Verified: 2026-12-14",
-      "f91996f757850bf4",
+      "26ef7ab502ba9027",
       "craft",
       6329
      ],
@@ -25224,9 +25224,9 @@
      "deliver-the-film.md": [
       "Playbook: deliver the film",
       "Verified: 2026-12-14",
-      "0a33a15bede756b9",
+      "a55caf48ca120e1a",
       "order-steps",
-      4222
+      4226
      ],
      "drive-the-edit-suite.md": [
       "Playbook: drive the edit suite",
@@ -25287,9 +25287,9 @@
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
-      "d53cd817918870c8",
+      "6a50c6f5da7a65cb",
       "order-steps",
-      5811
+      5822
      ],
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
@@ -25308,16 +25308,16 @@
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
       "Verified: 2026-12-14",
-      "4ee2bee3a531d05e",
+      "c5bb711a8e422e3b",
       "craft",
-      6616
+      6618
      ],
      "split-a-two-language-brief.md": [
       "Playbook: split a brief that comes in two langu...",
       "Verified: 2026-12-14",
-      "8b45fcdd47c5f3dd",
+      "ae4ec462442c4e3c",
       "order-steps",
-      4244
+      4332
      ],
      "take-in-from-generation.md": [
       "Playbook: the hand-off from generation to the t...",
@@ -33262,9 +33262,9 @@
     "repo-patterns.md": [
      "Repository patterns: generated film looks, scro...",
      "Verified: 2026-12-10, from repository files, in...",
-     "999cd6aec4df35dd",
+     "697808f12c624327",
      "craft",
-     13323
+     13395
     ],
     "restraint.md": [
      "Restraint: what not to animate, and motion levels",
@@ -35214,9 +35214,9 @@
     "encoding-settings.md": [
      "Encoding settings: bit rate, keyframes, frame rate",
      "Verified: 2026-12-14",
-     "e2e0687acbb31d25",
+     "ccd3c6ae8a29a1dc",
      "craft",
-     11810
+     11930
     ],
     "organic": {
      "ai-content-labels.md": [
@@ -39560,9 +39560,9 @@
      "vertical-cutdowns.md": [
       "Vertical cut: lengths, safe areas, Story captio...",
       "Verified: 2026-12-14. Read when a shot plan, a...",
-      "00112ab6a278285f",
+      "7b79ed8dc6ab65cf",
       "craft",
-      5750
+      5758
      ]
     },
     "library": {
@@ -40172,9 +40172,9 @@
      "produce-video-and-graphic.md": [
       "Playbook: produce a short video and a simple gr...",
       "A calendar slot needs a fast, low-risk asset (a...",
-      "5026cd109e5a1e7f",
+      "9d33ce46271e3b0b",
       "craft",
-      5835
+      5837
      ],
      "production-vendors-and-budget.md": [
       "Playbook: gear, vendors and production budget",
@@ -40567,9 +40567,9 @@
      "voice-led-timing.md": [
       "Voice-led timing",
       "Read when a voice-over is replaced (English to...",
-      "838b2bba93fa7eb4",
+      "d3c549196959ac94",
       "craft",
-      4048
+      4049
      ]
     },
     "library": {
@@ -40584,16 +40584,16 @@
       "audio-description.md": [
        "Audio description: writing, fitting, voicing an...",
        "Read when a film, a spot or a page video must b...",
-       "f572b24c5e6255ef",
+       "d3bc3eb69bba68a0",
        "studies",
        10210
       ],
       "deaf-and-hard-of-hearing-access.md": [
        "Access for viewers who cannot hear well: captio...",
        "Read when a film or page must work for viewers...",
-       "3581df406072e8a6",
+       "5b706005c6e2ae11",
        "studies",
-       4398
+       4346
       ],
       "index.md": [
        "Hearing and accessibility: index",
@@ -40612,7 +40612,7 @@
       "playbook-described-video.md": [
        "Playbook: an accessible version of a film, brie...",
        "Read when a client asks for a film that blind,...",
-       "eea9b1af1ece3113",
+       "73d77a280a1753e5",
        "studies",
        3874
       ]
