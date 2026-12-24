@@ -5,7 +5,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { memoryRecords } from "@payroll/marketing-worker-service";
 import { once } from "../src/server/send-once";
-import { fileChosen, press } from "../src/lib/press";
+import { fileChosen, press, told } from "../src/lib/press";
 
 const read = (f: string) => readFileSync(path.join(import.meta.dirname,
   "../src", f), "utf8");
@@ -65,6 +65,12 @@ describe("a button that agrees to something", () => {
       expect(out).toEqual({ sent: false });
       expect(sends).toBe(1);
     });
+
+  it("leaves one answer in the address, never an old one", () => {
+    expect(told("http://x/c?e=closed&piece=1", undefined).search)
+      .toBe("?piece=1&r=ok");
+    expect(told("http://x/c?r=ok", "closed").search).toBe("?e=closed");
+  });
 
   it("says what the server said", async () => {
     expect(await press(async () => ({ ok: false, code: "closed" })))

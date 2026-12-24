@@ -23,10 +23,15 @@ export const fileChosen = (form: Chooser | null): boolean =>
   !!form && [...form.querySelectorAll("input[type=file]")]
     .some((f) => (f.files?.length ?? 0) > 0);
 
-/** The page read again with what the server said, as a posted form. */
-export function answer(code?: string) {
-  const u = new URL(window.location.href);
+/** This page's address saying what the server said. */
+export function told(href: string, code?: string) {
+  const u = new URL(href);
   u.searchParams.delete(code ? "r" : "e");
   u.searchParams.set(code ? "e" : "r", code ?? "ok");
-  window.location.assign(u);
+  return u;
+}
+
+/** The page read again with what the server said, as a posted form. */
+export function answer(code?: string) {
+  window.location.assign(told(window.location.href, code));
 }
