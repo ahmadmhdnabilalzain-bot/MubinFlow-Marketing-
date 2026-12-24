@@ -52,7 +52,7 @@ Done when every field is filled; a finding with no reason is withdrawn.
    The piece returns to the author through the editor.
 4. `unsure`: the piece cannot be judged from text for a reason you
    name: sound (voice-over, radio), a local meaning the text
-   cannot settle, a pun, a religious or royal line. The report names
+   cannot settle, a pun. The report names
    the line to rewrite out or leave out, and the gate treats `unsure`
    as not ready.
 5. A "passed" on law, religion, royalty, the nation or health. It is

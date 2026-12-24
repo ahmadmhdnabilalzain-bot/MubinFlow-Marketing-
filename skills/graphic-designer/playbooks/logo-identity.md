@@ -134,13 +134,14 @@ Creative Director in rounds.
 
 ## Choosing
 
-- New brand, no mark: build from the idea sentence in vector on a grid,
-  Arabic wordmark in the same pass, only for the client's own Arabic
+- New brand, no mark: the symbol is model-made from the idea sentence,
+  then made a vector master on a grid; the letters are code, the Arabic
+  wordmark in the same pass, only for the client's own Arabic
   name. Not a Latin mark with Arabic
   typed beside it.
 - Existing poor file: rebuild the mark in vector from the client's
-  best artwork. Near alternative: auto-trace, only for a rough mark; it
-  leaves wobble and node clutter that fails at 16 px.
+  best artwork. Not auto-trace: it is for our own generated symbol only,
+  and on a client's mark leaves wobble that fails at 16 px.
 - Printed on one colour or stamped: a one-colour variant drawn on
   purpose. Not a greyscale conversion.
 - A client who prints spot colour: record the nearest Pantone

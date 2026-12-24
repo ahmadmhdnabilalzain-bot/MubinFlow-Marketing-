@@ -8,7 +8,8 @@ all, and the request sheet, are in
 [foley and ADR request][foley-and-adr-request]; this file is the
 session. The agent cannot record: it writes the session sheet, runs
 the checks on returned files, and fits the take. A booth, a performer
-and a director are people; none is bought here.
+and a director are the client's to engage: we sell no recording
+session.
 
 **Trigger:** [repair dialogue][repair-dialogue] failed, or the line
 changed after the shoot.

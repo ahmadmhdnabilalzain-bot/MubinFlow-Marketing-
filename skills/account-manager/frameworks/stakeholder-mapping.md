@@ -12,7 +12,7 @@ role; note that fact in the account record.
 ## The four roles at the client
 
 - **Economic buyer**: owns the budget and the renewal. Cares about business
-  results, cost and risk. Rarely attends weekly meetings.
+  results, cost and risk. Rarely reads weekly updates.
 - **Day-to-day contact**: briefs, replies, chases internally. Cares about being
   protected from surprises and looking competent to their boss.
 - **Approver**: signs off the work (often a founder, a medical director, a brand
@@ -38,7 +38,8 @@ One person can hold several roles. Map the people, not the titles.
 
 **The day-to-day contact is the blocker** (slow replies, rewrites, no access to
 the boss):
-1. Find the reason in one private conversation: fear of looking bad, workload,
+1. Find the reason with one private written question: fear of looking bad,
+   workload,
    or a threat to their role.
 2. Give them credit: put their name on wins and send them the update first.
 3. Cut their workload: a shorter pre-read, batched questions, one weekly
@@ -53,8 +54,8 @@ brother):
    expects them to report, and how they like to receive information.
 2. Send them a one-page summary written to be forwarded, in the owner's
    preferred language.
-3. Ask the family member to arrange a short owner meeting each quarter, with the
-   Managing Director attending.
+3. Ask the family member to pass a written quarterly review to the owner, signed
+   by the Managing Director.
 4. Never ask the owner to decide through a third party on price or scope;
    confirm those in writing with the owner, copied to the family member.
 5. Record the path in the stakeholder map and refresh it monthly.
@@ -73,8 +74,8 @@ will sort it"):
 5. Log the offer as a risk: a sponsor moved sideways keeps influence
    but may lose the contract signature; the economic buyer is now the
    new owner.
-6. Meet the new owner within 10 working days; the Managing Director
-   attends.
+6. Write to the new owner within 10 working days; the Managing Director
+   signs.
 
 ## What each needs to hear
 
@@ -86,7 +87,7 @@ will sort it"):
 - Approver: the work against the brief, what has changed since last time, the
   fact check and evidence. Give them a clear yes/no question.
 - Blocker: how their concern is handled, the evidence, an invitation to review
-  early. Win them before the meeting, not in it.
+  early. Win them before the sign-off, not at it.
 
 ## Rules
 
@@ -94,7 +95,8 @@ will sort it"):
 - Every approver has a delegate and a response window; record both.
 - A relationship with one contact is a risk: add a second contact within 30 days
   of onboarding [judgment].
-- In hierarchical organisations, match seniority: a senior agency person meets a
+- In hierarchical organisations, match seniority: a senior agency role writes to
+  a
   senior client person. See [UAE considerations](../uae.md).
 
 ## Worked mini-example
@@ -102,7 +104,8 @@ will sort it"):
 Sahaab: Dr Reem is the approver and the blocker for claims; Faisal is the
 day-to-day contact; the owner of the clinic group is the economic buyer. Rule:
 Faisal gets the weekly update; Dr Reem gets every medical claim 3 working days
-before deadline; the group owner receives a one-page monthly summary and joins
+before deadline; the group owner receives a one-page monthly summary and
+receives
 the quarterly review.
 
 ## Failure modes

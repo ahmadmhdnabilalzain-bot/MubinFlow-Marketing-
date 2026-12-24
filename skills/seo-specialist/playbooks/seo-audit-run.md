@@ -20,7 +20,8 @@ logs if obtainable, staging access if a build is planned.
    clicks and impressions, brand and non-brand split, top pages, device
    split, country split. Done when the scorecard in the template has
    no blank cells. See [reports](../frameworks/search-console-reports.md).
-3. Crawl twice: as a plain HTTP fetch, and with JavaScript rendering
+3. Crawl twice (the web-developer or client runs your spec; you read the
+   exports): as a plain HTTP fetch, and with JavaScript rendering
    on. Done when both exports are saved and you have compared URL
    counts, titles and link counts between them
    ([rendering](../frameworks/crawl-render-index.md)).
@@ -126,7 +127,8 @@ Small site (under 500 URLs): 1 to 2 days. Mid-size (up to 20,000): 3 to
 2. Root-cause grouping: findings from one template are one row.
 3. Revenue weighting: each finding carries the clicks and conversions
    of the URLs it touches, from Search Console and analytics.
-4. Two-reader review: a second specialist reads the top 10 findings
+4. Two-reader review: a second automated reader (`quality-reviewer`)
+   reads the top 10 findings
    with the evidence and tries to refute them.
 5. Fix-owner map: config, template, content or platform, so the
    developer, writer and platform owner each get their own list.

@@ -75,8 +75,7 @@ as seen; judged as AI characters in the account file. Newest first.
   panning shots.
 - People: not visible (driver is obscured behind tinted/reflective glass).
 - Product: Matte dark grey BMW M5 sedan with black wheels, illuminated
-  headlights, and European-style front license plates ('BMW M5' and 'M CI
-  798E').
+  headlights, and European-style front license plates ('BMW M5' and '[plate]').
 - Set, place: Modern multi-storey glass office building exterior, urban
   street, and an outdoor asphalt racetrack with red-and-white curbs.
 - Transitions: Hard cuts between urban and racetrack locations, plus a brief
@@ -95,7 +94,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Ending, CTA: Ends on a tracking shot of the car driving on the racetrack at
   dusk with the blue 'What email?' bubble still on screen; no explicit CTA.
 - Generation notes: An AI generator would struggle to maintain exact BMW M5
-  grille, badge, and license plate ('M CI 798E') consistency across rapid
+  grille, badge, and license plate ('[plate]') consistency across rapid
   cuts; requires the real vehicle and a closed racetrack.
 
 ### DfrhwZLk_Pd (carousel, 2026-11-13)
@@ -166,7 +165,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Texture: Smooth metallic car paint, matte plastic, stitched brown leather,
   dusty dirt road, and asphalt.
 - People: not visible
-- Product: Dark green BMW X5 40 SUV (license plate M MX 6001) with brown
+- Product: Dark green BMW X5 40 SUV (license plate [plate]) with brown
   leather interior.
 - Set, place: Arid, rocky desert/dirt road and a paved desert highway.
 - Transitions: Hard cuts on both foreground and background layers, with a
@@ -187,7 +186,7 @@ as seen; judged as AI characters in the account file. Newest first.
   a black screen with the BMW logo; no explicit CTA.
 - Generation notes: AI would struggle with the exact masked
   foreground-over-background compositing, consistent license plate/badging
-  ('X5 40', 'M MX 6001'), and accurate interior UI details. Needs the real
+  ('X5 40', '[plate]'), and accurate interior UI details. Needs the real
   vehicle for exact trim, lighting reflections, and interior ergonomics.
 
 ### DfjpEPTAkZ_ (video, 2026-11-10)

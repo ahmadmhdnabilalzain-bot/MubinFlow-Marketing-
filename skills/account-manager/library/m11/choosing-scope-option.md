@@ -35,14 +35,14 @@ from "Decision record".
   reads a smaller piece as a downgrade.
 - Decline: fits work the agency cannot do well; say who might.
 
-The three-hour rule: if the extra work is under roughly three
-hours and the client is in good standing, absorb once and say so in
-writing [judgment]; a second time becomes an option above.
+Extra work outside the order is never absorbed: it is a new order, paid
+first. New pages or languages asked inside an order, and fact corrections,
+are included (4rk, 4rl).
 
 ## Decision record
 
 One row per change: request in the client's words; options offered;
-option chosen; options not chosen with the reason; price and date;
+option chosen; options not chosen with the reason; date;
 who approved and when. Kept in the client's Drafts or project tool,
 never in a chat.
 

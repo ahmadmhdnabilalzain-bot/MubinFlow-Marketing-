@@ -65,7 +65,8 @@ Map: the brief from "The brief"; planning from "Plan"; graphics from
   light plan, power, delivery and set-up times, what the venue supplies.
 - Dummy build: a full-scale print of one panel or a 1:20 model before
   fabrication, so the client signs what they will see.
-- Check list on site day: every graphic fitted, lights aimed, screens
+- Check list the client or builder runs on site day: every graphic
+  fitted, lights aimed, screens
   looped, brochures stocked, a spare of anything that tears.
 
 ## Ran here

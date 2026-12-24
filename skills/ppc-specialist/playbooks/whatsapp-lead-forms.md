@@ -111,9 +111,9 @@ date read before acting.
 - A clinic or finance client's chat flow: sector rules still apply to
   what the bot may say
   ([regulated ads](../frameworks/regulated-ads-routing.md)).
-- Marketing template to a past-customer list: allowed only for numbers
-  with a recorded opt-in; priced per delivered message by category and
-  the +971 line of the rate card [S16900].
+- Marketing template to a past-customer list: we send none (4uf). If the
+  client sends its own, it needs a recorded opt-in and is priced per
+  delivered message by category, +971 line of the rate card [S16900].
 
 ## Spend guardrail
 

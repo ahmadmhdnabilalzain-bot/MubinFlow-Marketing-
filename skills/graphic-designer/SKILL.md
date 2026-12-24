@@ -163,7 +163,7 @@ Playbooks (one per job):
   [web brand assets](playbooks/web-brand-assets-and-icons.md): favicon, icons.
 - [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
 - [AI images](playbooks/ai-images.md): generating or editing with AI;
-  [final prompts](playbooks/image-prompts-before-the-quote.md), pre-quote.
+  [final prompts](playbooks/image-prompts-before-the-quote.md), after intake.
 - [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
 - [Print files](playbooks/prepare-print-files.md): read to prep for press.
 - [On-site](playbooks/press-and-screen-on-site.md): read for a press check.

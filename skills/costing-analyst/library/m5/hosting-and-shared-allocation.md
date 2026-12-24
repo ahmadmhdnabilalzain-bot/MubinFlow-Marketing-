@@ -20,6 +20,8 @@ cluster.
 
 GPU is per-second metered: H100 PCIe USD 1.99 an hour on community
 cloud, 2.59 to 3.19 for H100 NVL, A100 PCIe 1.19, L40S 0.79 [S10405].
+Sheets use the card's L40S USD 1.09 ([rate card](
+../../frameworks/rate-card.md)).
 A 12-minute render on H100 PCIe = 0.2 h x 1.99 = USD 0.398
 ([GPU lines](../../frameworks/gpu-render-lines.md)). Other hosting
 plans were not read for this file; read the plan page on the day.
@@ -54,8 +56,10 @@ the allocated cost through the [price rule](../../frameworks/price-rule.md).
 
 ## Rule, start, depart, trap
 
-- Rule: usage where logged, else run count; fixed idle stays out.
-- Start: run-count key.
+- Rule: flat plan fees by equal share across active clients
+  ([shared costs](../../frameworks/shared-and-fixed-costs.md)); usage
+  where logged, else run count; fixed idle stays out.
+- Start: run-count key for metered use.
 - Depart: usage key once the log has 3 months.
 - Trap: allocating on last month's mix when a big client left;
   re-key each month.

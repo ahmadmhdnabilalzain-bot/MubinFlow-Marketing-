@@ -78,7 +78,7 @@ Work these steps before building and again before the notes go out.
    evidence, and `compliance` reads it for what to ask. Done when
    each claim pair is marked equal or entered in the register.
 4. Season check. Read the offer window and each hand-off date, then
-   the ranges from `../uae-market/calendar-moving.md`,
+   the ranges from `../../uae-market/calendar-moving.md`,
    `calendar-fixed.md` and `working-week.md`, and run
    `node skills/graphic-designer/scripts/window-clash.mjs <start> <end>
    <name:start:end>...`. A range sharing one day counts. For every

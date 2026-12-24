@@ -1,5 +1,8 @@
 # DZxE2hYj0hL (v1)
 
+**Do not use this answer:** the answer describes 5 slides; data.json lists 7,
+so the rest were likely never seen.
+
 Model gemini-4-hydrogen via the Interactions API. Status completed.
 Tokens in 6104, out 289, thought 1026. Cost USD 0.0190.
 
@@ -24,3 +27,4 @@ Answer, unedited apart from line wrapping:
 - call_to_action: None
 - why_it_works: Bold color contrast, punchy contrarian copy, cohesive collage
 - needs_real_filming_or_people: No, achievable with stock photos and design
+  (their answer; we use no stock)

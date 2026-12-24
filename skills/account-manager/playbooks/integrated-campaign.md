@@ -29,8 +29,8 @@ owner for every workstream.
   agency side, owns it; you write the integration brief, check every
   release against the claims and permit rules, and keep its dates in
   the plan [judgment].
-- Timeline: project-manager. Price and scope: you, with the Managing
-  Director.
+- Timeline: project-manager. Scope: you, with the Managing Director; no
+  agent prices anything.
 
 ## Steps
 
@@ -85,9 +85,9 @@ Columns: owner; counts; lead time; approval; cost; depends on.
   Reem); media, client-paid; depends on the claims approval.
 - Creators: social-media-manager; 2 posts, disclosed; 10 days;
   permit and claims; per brief; permit and approved copy.
-- Press note: client's PR person; 1 note; 4 days; claims; in quote;
+- Press note: client's PR person; 1 note; 4 days; claims; priced line;
   the claims approval.
-- Lift-wall: out-of-home; 1 site; 21 days; building owner; quoted;
+- Lift-wall: out-of-home; 1 site; 21 days; building owner; priced line;
   final artwork.
 - Film: film-editor; 1 x 30 s; 12 days; Dr Reem; production line;
   signed script.

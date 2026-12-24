@@ -45,12 +45,13 @@ March, 18:00."
 
 - Approve versions, not concepts: name the file and its version.
 - An approval from someone who is not the approver is not an approval.
-- Verbal approvals are confirmed by your recap within 4 working hours; silence
-  after the recap is treated as agreement only for low-risk items [judgment].
+- An approval by voice note is written back within 1 working hour and waits
+  for a "yes" in writing [judgment]; silence after it is never agreement.
 - Keep a chat approval by screenshot and by copying the text into the tool.
   Electronic documents and signatures have legal recognition in the UAE, but the
-  strength of a casual message as proof is uncertain; for contracts, fees and
-  new orders use email or a signature tool [S34]. Guidance for marketers, not
+  strength of a casual message as proof is uncertain; for contracts use email
+  or a signature tool [S34]; a new order is placed and paid in the app. Guidance
+  for marketers, not
   legal advice; check the primary source and note the date read before acting.
 - Never go live on an unlogged approval.
 - If an approver changes their mind after approving, log it: a new direction
@@ -80,8 +81,7 @@ Dr Reem replies "yes". You attach both messages to the ticket.
   our silence-deemed rule does not apply to claims.
 - Deemed approval: only the 48-hour content rule (4ry), after a reminder,
   for non-claim items and never for a regulated client.
-- Approval given by voice: write it back within an hour and ask for
-  a "yes" in writing.
+- Approval given by voice: the voice-note rule above.
 
 ## Traps
 

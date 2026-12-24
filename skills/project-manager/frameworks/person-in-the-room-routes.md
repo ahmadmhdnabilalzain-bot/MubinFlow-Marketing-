@@ -77,10 +77,9 @@ hours apply (estimated from 8 February).
 
 A phone "yes" books nothing: an order exists once the signatory signs
 and the Operations Manager or owner approves; the Account Manager
-tells the client in writing. You cannot be on site: name the on-site
-lead (an Operations Manager nominee, with the Account Manager and the
-client's events team); you keep the sheet current and re-forecast from
-their posts at set times.
+tells the client in writing. You cannot be on site: the client names
+the on-site lead (their events team or the fabricator); you keep the
+sheet current and re-forecast from their posts at set times.
 
 Use the [run-sheet and venue file](run-sheet-and-venue-file.md)
 for the minute-level sheet. Every venue item not seen is "unknown",

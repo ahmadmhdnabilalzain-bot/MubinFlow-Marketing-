@@ -63,8 +63,8 @@ Owner is an agent id, `client` or a named person with role. Due is a date
 Severity rules (outside the block):
 
 - Red: a client threatens to leave or involves a lawyer, a public mistake, a
-  legal or regulatory claim, impact above AED 5,000 or ten percent of a monthly
-  fee, or an invoice 60 days overdue [judgment].
+  legal or regulatory claim, or impact above AED 5,000 or ten percent of a
+  package price [judgment].
 - Amber: a risk to a date or a result with a recovery plan, or a dispute between
   roles after one conversation.
 - No blame in the note. Update it when facts change and raise the version.

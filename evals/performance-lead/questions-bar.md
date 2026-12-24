@@ -97,9 +97,10 @@ File: playbooks/platform-negotiation-brief.md
 ### Q12
 May the agent attend or negotiate with a platform rep?
 
-Expected: No; a person on the agency side does, the Account Manager for a
-  client meeting and the Managing Director for agency-level terms; the agent
-  prepares and checks the note.
+Expected: No one of ours meets or calls a rep or vendor, and no one is met:
+  written questions only, by the account's written support route (the
+  Managing Director for agency-level terms); the agent writes them and checks
+  the written reply.
 
 File: playbooks/platform-negotiation-brief.md
 
@@ -174,7 +175,7 @@ Expected: At most three, ranked by money; each with where, why in AED, the fix
 File: playbooks/specialist-review-notes.md
 
 ### Q22
-What does the monthly pattern sheet for the coach hold?
+What does the monthly pattern sheet hold?
 
 Expected: Returns by role and reason code, repeat faults, median rounds to
   pass, one strength per role, a suggested topic, and non-coaching causes.
@@ -184,8 +185,9 @@ File: playbooks/specialist-review-notes.md
 ### Q23
 Who coaches the specialists?
 
-Expected: A person (the Managing Director or the agency's human lead); the
-  agent writes notes and the pattern log and does not manage people.
+Expected: No person: the specialists are agents. The agent writes the notes
+  and the pattern log and gives the Managing Director what a change of brief,
+  checklist or pack needs.
 
 File: playbooks/specialist-review-notes.md
 

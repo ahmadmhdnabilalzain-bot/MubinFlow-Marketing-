@@ -40,8 +40,8 @@ For each English and Arabic pair the site-audit check reports:
    the tags with the wrong code) fixes hundreds of rows at once.
 3. Open one pair in each direction. Check the Arabic page is Arabic,
    with `lang="ar"` and `dir="rtl"`, and not an English page under
-   an Arabic URL. The `arabic-check` package renders the page and
-   reads it back by OCR; the tool alone cannot.
+   an Arabic URL. The Arabic gate (4me) and `site_look` are how you
+   check it.
 4. Fix the method, not the row. Use one method only: HTML head, HTTP
    header or sitemap [S12200]. Mixing them hides which one is wrong.
 5. Check canonicals. Each language page canonicalises to itself; a
@@ -135,7 +135,8 @@ money template present. With zero faults in 500, you can say the true
 fault rate is probably under 0.6 per cent (the rule of three: 3 divided
 by 500); one fault means look for a template cause. [judgment]
 
-For each URL, fetch it as a crawler would (server response, then the
+The web-developer runs this sample from your spec. For each URL, fetch
+it as a crawler would (server response, then the
 rendered page) and record:
 
 1. Status 200, no redirect, no `noindex`, not blocked in robots.

@@ -74,7 +74,7 @@ replaced by day-60 data.
 | KPI | Floor | Target | Stretch | Date | Basis |
 | --- | --- | --- | --- | --- | --- |
 | Bookings a month | 70 | 95 | 110 | 2027-06-30 | bridge below |
-| Cost per booking, AED | 320 | 263 | 223 | 2027-06-30 | 25,000 / bookings |
+| Cost per booking, AED | 320 | 263 | 223 | 2027-06-30 | guardrail; 95; 112 |
 | Show rate, percent | 74 | 80 | 85 | 2027-06-30 | 72 today, reminders |
 
 - Ceiling check: the ceiling is blended, all media over all bookings, paid

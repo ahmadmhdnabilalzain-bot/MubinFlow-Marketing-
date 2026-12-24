@@ -48,8 +48,8 @@ pack decides first.
 
 - Shoot: a day, a team, a licence for people; most certain. A shoot
   is held for now (4so).
-- Illustration: days per piece; reusable as a set; the style is the
-  asset.
+- Illustration: made by the picture models (code draws none, 5bd);
+  reusable as a set; the style is the asset.
 - AI: minutes to generate, hours to finish; Nano Banana 3, Flux 3.1
   or Muse Image 2 through fal only (4ud); read its terms for the tier in use.
 - Type: the cheapest, and the hardest to do well.
@@ -57,18 +57,18 @@ pack decides first.
 ## Test before you commit
 
 Write one line: "The picture proves ___." If the blank is a real
-fact, shoot; if an idea, illustrate or set type; if only a mood, a
-generated scene with the true product placed in.
+fact, use the client's own photograph; if an idea, illustrate or set type; if
+only a mood, a generated scene with the true product placed in.
 
 ## Worked example (invented)
 
 Sidra Tea, a tin and a loose-leaf range, wants a Ramadan gift set
-page. Blank one: "the tin is premium and exactly this shape": photo,
-shot on a table. Blank two: "a majlis evening": a generated scene,
-finished, with the shot tin composited and a true shadow. Blank three:
-"free delivery above AED 200": type-led strip. Three sources in one
-page, each with its job; the AI scene carries the AI disclosure line
-the brief and platform ask for.
+page. Blank one: "the tin is premium and exactly this shape": the
+client's photo of it on a table. Blank two: "a majlis evening": a generated
+scene, finished, with the photographed tin composited and a true shadow. Blank
+three: "free delivery above AED 200": type-led strip. Three sources in one
+page, each with its job; the AI scene carries the AI disclosure line the brief
+and platform ask for.
 
 ## Choosing
 

@@ -8,7 +8,7 @@ success chime, a riser, a logo sting, a pad, a texture. It sits beside
 [music sources](music-sources.md) (what may be used) and the shared
 [music-led and synthesised sound][mlss].
 The agent has no synthesiser to play, so it writes the sound as code or
-as a patch sheet for a person.
+as a patch sheet for the client's own sound designer.
 
 ## What a top practitioner holds
 
@@ -64,9 +64,9 @@ phone speaker folds highs into noise.
   community project [S6936]; Faust: a compiler that turns a signal
   description into C++, WebAssembly, Rust and other targets [S6945].
 - None of these was run here: no audio device or display exists on the
-  build host. They are listed so a person can choose and a patch sheet can
-  name a real tool. Their licences matter for sounds only when you ship
-  the program; a rendered sound is yours to use. [judgment]
+  build host. They are listed so the client's engineer can choose and a
+  patch sheet can name a real tool. Their licences matter for sounds only when
+  you ship the program; a rendered sound is yours to use. [judgment]
 
 ## Sample sources
 
@@ -78,15 +78,15 @@ The repository's effects library and its licences are in the engine's
 ## Choosing
 
 - Code (FM or noise filters) fits a UI tick, a click, a riser and a
-  tone; an open synth with a person fits a pad, a sonic logo or a melodic
-  sting; a recorded sample fits anything that must sound physical
+  tone; an open synth in the client's hands fits a pad, a sonic logo or a
+  melodic sting; a recorded sample fits anything that must sound physical
   (a pour, a hinge, a cloth).
 - A generated effect ([effects vocabulary][effects-vocabulary]) fits a
   fast sketch; code fits a sound that must be exact and repeatable;
   neither fits a sound that must carry a mark in law (see
   [brand sound system](../../playbooks/brand-sound-system.md)).
-- A Gulf or maqam colour fits a person with the right instrument;
-  not a default patch.
+- A Gulf or maqam colour needs a player the client engages, not a
+  default patch.
 
 ## Worked example, invented
 

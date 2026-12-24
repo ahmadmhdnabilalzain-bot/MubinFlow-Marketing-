@@ -1305,9 +1305,9 @@
   ]},
   {"file":
    "design-review.md",
-   "hash":"55483e56fb",
+   "hash":"6992090396",
    "tags":[
-   "page","idea","fails","line","never","evidence","bend","every"
+   "page","idea","fails","line","never","evidence","reviewer","bend"
   ],"sections":[
    [1,1,"Design review checklist"],
    [15,2,"The idea (judge this first)"],
@@ -1357,9 +1357,9 @@
   ]},
   {"file":
    "pre-handoff.md",
-   "hash":"53f9b9b751",
+   "hash":"844203164c",
    "tags":[
-   "checks","test","build","every","first","line","pages","review"
+   "test","checks","build","every","first","line","pages","review"
   ],"sections":[
    [1,1,"Pre-handoff checklist"],
    [6,2,"Inputs and scope"],
@@ -1373,9 +1373,9 @@
    [75,2,"Checks with no person"],
    [97,2,"Launch gate (nothing goes live until every line passes)"],
    [118,2,"Right first time (before any paid media request)"],
-   [131,2,"Final creative review"],
-   [140,2,"Release"],
-   [147,2,"Choosing"]
+   [132,2,"Final creative review"],
+   [141,2,"Release"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "premium-brand-site.md",
@@ -1445,10 +1445,9 @@
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"2ecf09892e",
+   "hash":"7b7dbc29c8",
    "tags":[
-   "pass","none","tested","once","profile","web-developer","links",
-   "sign-up"
+   "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
    [1,1,"Pre-launch QA: tracking, links, speed, access (qa-repor…"],
    [13,2,"Scope"],
@@ -1467,11 +1466,11 @@
    [130,2,"Defects"],
    [138,2,"Automated UX checks"],
    [143,2,"Open items"],
-   [149,2,"Hand-off"]
+   [148,2,"Hand-off"]
   ]},
   {"file":
    "home-care-tracking-repair.md",
-   "hash":"3b10665cfc",
+   "hash":"881631d1bc",
    "tags":[
    "click","calls","form","containers","tracking","leads","none","page"
   ],"sections":[
@@ -1502,7 +1501,7 @@
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
-   "hash":"ba67302e85",
+   "hash":"5bd5d74f38",
    "tags":[
    "time","days","orders","rollback","copy","crawl","live","moves"
   ],"sections":[
@@ -1530,7 +1529,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"8ab6d64e32",
+   "hash":"887b0a4d91",
    "tags":[
    "model","judgment","scene","colour","draco","file","lighting",
    "textures"
@@ -1593,7 +1592,7 @@
   ]},
   {"file":
    "ai-assisted-design.md",
-   "hash":"656e1070ff",
+   "hash":"e03cd55daf",
    "tags":[
    "drafts","tool","client","generated","code","checked","arabic",
    "claims"
@@ -1627,7 +1626,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"ff8ba308d5",
+   "hash":"48abdb88eb",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1646,7 +1645,7 @@
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"fb1850a924",
+   "hash":"232cbbef73",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1682,9 +1681,9 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"9113c32367",
+   "hash":"234077096a",
    "tags":[
-   "done","scene","page","scroll","beat","judgment","motion","text"
+   "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
    [1,1,"Award-level techniques, with open tools and a test of d…"],
    [12,2,"1. The idea comes first"],
@@ -1706,7 +1705,7 @@
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"b0733c6c96",
+   "hash":"84d512c1c5",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1725,7 +1724,7 @@
   ]},
   {"file":
    "brand-design-references.md",
-   "hash":"cc26bca58a",
+   "hash":"bf969ff3d1",
    "tags":[
    "type","brand","reference","client","colour","site","page","arabic"
   ],"sections":[

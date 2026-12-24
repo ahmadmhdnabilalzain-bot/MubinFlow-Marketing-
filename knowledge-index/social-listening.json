@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9c29135eda",
+   "hash":"cf6e4fab5d",
    "tags":[
    "reading","testing","queries","arabic","sentiment","posts","tool",
    "listening"
@@ -17,18 +17,18 @@
   ]},
   {"file":
    "arabic-news-monitoring.md",
-   "hash":"e44ccaa1be",
+   "hash":"9dc1637fbc",
    "tags":[
    "arabic","outlets","news","alert","feed","names","language","check"
   ],"sections":[
    [1,1,"Arabic news monitoring"],
    [8,2,"1. What to watch"],
    [23,2,"2. Ways to read"],
-   [45,2,"3. Writing the news query"],
-   [62,2,"4. De-duplicate"],
-   [70,2,"5. Daily and weekly rhythm"],
-   [81,2,"6. Reading tone"],
-   [89,2,"Failure modes"]
+   [46,2,"3. Writing the news query"],
+   [63,2,"4. De-duplicate"],
+   [71,2,"5. Daily and weekly rhythm"],
+   [82,2,"6. Reading tone"],
+   [90,2,"Failure modes"]
   ]},
   {"file":
    "arabic-query-variants.md",
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "crisis-thresholds.md",
-   "hash":"9b6dd554c3",
+   "hash":"18d6939329",
    "tags":[
    "alerts","hour","posts","level","read","client","signals","account"
   ],"sections":[

@@ -22,7 +22,7 @@ first. Pattern change: deferred to a second phase, or accepted in
 writing by the performance-lead after the sizing below.
 
 **Risk sizing.** 6,200 x 20 % x 21 days = 26,040 visits at risk;
-33 % of orders from search makes this a third of a month's orders.
+search brings 33 % of orders, so a third of orders ride on it.
 
 **Baseline (T-14 d).** Crawl: 1,240 URLs with status, title,
 canonical, `hreflang`, links in and out, visits by URL. 412 URLs hold

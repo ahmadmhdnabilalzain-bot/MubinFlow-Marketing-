@@ -52,10 +52,10 @@ the money reserved for the piece, and the routing data the plan's
    plan, write the nine-in-ten budget beside the expected cost: the
    90th percentile of the plan's cost with each asset capped at two
    attempts, priced from the supplied rate table, never a rate of
-   your own. Run `node
-   skills/quality-reviewer/scripts/nine-in-ten.mjs <cost:rate> ...`
-   with one `cost:first-attempt-rate` per asset; it prints expected,
-   nine-in-ten and ceiling. Then ask at most five questions,
+   your own. You have no command line: work expected, nine-in-ten and
+   ceiling from each asset's `cost:first-attempt-rate` (the sum
+   `skills/quality-reviewer/scripts/nine-in-ten.mjs` makes) and show
+   the working. Then ask at most five questions,
    ranked, the first the one that changes the money, merged into one
    batch (the hand-in list in
    [expected spend](../frameworks/expected-spend.md)). Done when the
