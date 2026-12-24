@@ -1,0 +1,42 @@
+{
+ "topic": "line-audit unit 51",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "community-emergency-calls",
+   "question": [
+    "May an agent phone the Account Manager or the client's named",
+    "person in a safety emergency?"
+   ],
+   "status": "lead",
+   "answer": [
+    "The ruling says no meeting, call or human review, written updates",
+    "only; the community pack builds its level 3 and 4 route on phone calls.",
+    "Proposed: an urgent written escalate plus the client's own phone list",
+    "used by the client's people. Exam keys are left as the pack stands."
+   ],
+   "sides": [
+    {
+     "file": "org/settled/RULINGS.md",
+     "says": [
+      "No meeting, call or human review. Written updates in the app."
+     ]
+    },
+    {
+     "file": "skills/community-manager/frameworks/incident-run-sheet.md",
+     "says": [
+      "Phone first, then write."
+     ]
+    }
+   ],
+   "authority": [
+    "settled answer on meetings and calls"
+   ],
+   "places": []
+  }
+ ]
+}

@@ -115,3 +115,17 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   pack uses a phone-class model and no person looks.
 - `evals/colourist/rubric.md` scenario 8: checks "on a phone"; now the
   phone-class model.
+- `evals/community-manager/questions.md` Q6: keyed 60 minutes in duty hours
+  for a complaint reply; comments and DMs are 15 minutes, any hour.
+- `evals/community-manager/questions.md` Q21, Q22, Q25, Q26: called the
+  WhatsApp free tier unresolved; 1,000 a month per number is settled.
+- `evals/community-manager/d31-questions-2.md` Q42: sent a fan to a paid
+  creator brief; creator work is held.
+- `evals/community-manager/d31b-questions.md` Q7: a second person classes a
+  sample; now a second agent pass.
+- `evals/community-manager/rubric-bar.md` B5, B6: scored a creator brief as
+  senior; creator work is held and only advice is given.
+- `evals/community-manager/rubric-bar.md` B7: a person tests the funnel; an
+  automated run does.
+- `evals/client-onboarding/scenarios.md` lines 131, 142, 150: Scenarios 11,
+  12 and 13 were numbers already used above; renumbered 15, 16 and 17.
