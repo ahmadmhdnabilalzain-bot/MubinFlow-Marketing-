@@ -16,7 +16,7 @@
 ## What happened
 
 - Posts published against planned: 6 of 7. The Thursday carousel missed
-  because the approved Urdu caption arrived late; the reserve post ran.
+  because the approved Arabic caption arrived late; the reserve post ran.
 - Top three by the metric of their job:
   1. Reel "Why your AC drips", reach job: 52,300 views, 61% from
      non-followers; it opened on the dripping unit people recognise.
@@ -87,7 +87,7 @@ Fewer than 10 posts a week on every platform, so medians are rough.
 
 | Item | Owner | Due |
 |---|---|---|
-| Urdu copy approved by Tuesday | Mariam, dispatcher | 2027-04-20 |
+| Arabic copy approved by Tuesday | Mariam, dispatcher | 2027-04-20 |
 | Decide capacity for an AED 3,000 boost | Khalid, owner | 2027-04-21 |
 | Confirm technician limit for May | Khalid, owner | 2027-04-21 |
 

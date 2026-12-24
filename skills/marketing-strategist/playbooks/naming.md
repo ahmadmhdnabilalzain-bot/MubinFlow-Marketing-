@@ -1,5 +1,7 @@
 # Playbook: naming a brand, product or service
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14 (method file; the Choosing and traps sections added
 today are the agency's own judgment, no vendor page governs it).
 

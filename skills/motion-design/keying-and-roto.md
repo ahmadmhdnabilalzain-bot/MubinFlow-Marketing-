@@ -7,6 +7,9 @@ blue screen, a plain wall, or any shot with no screen at all. The
 agent cannot sit at a desk and pull a hard key; this file says what
 it specifies, what it measures and what the system does instead.
 
+**No shoot is sold.** "Reshoot" here means asking the client for a new
+take of their own footage, or generating the shot.
+
 ## What each party does
 
 - **The agent specifies**: the key type, the plate requirements, the

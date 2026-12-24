@@ -2,17 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fa6cc7d8e0",
+   "hash":"fbf6fdb7b4",
    "tags":[
-   "read","fonts","phone","type","arabic","page","interface","forms"
+   "read","fonts","phone","arabic","type","page","interface","forms"
   ],"sections":[
    [16,1,"Design foundations"],
    [18,2,"What this pack is for"],
    [28,2,"Operating principles"],
-   [58,2,"Checker"],
-   [66,2,"Router"],
-   [145,2,"Choosing, by kind of brief"],
-   [163,2,"Extends, by reference"]
+   [59,2,"Checker"],
+   [67,2,"Router"],
+   [146,2,"Choosing, by kind of brief"],
+   [164,2,"Extends, by reference"]
   ]},
   {"file":
    "sources.md",
@@ -161,17 +161,17 @@
  {"dir":"experience","files":[
   {"file":
    "architecture-and-flows.md",
-   "hash":"884551e34f",
+   "hash":"88ed35ae3b",
    "tags":[
-   "page","flows","steps","labels","task","entry","fields","test"
+   "pages","step","flows","labels","task","links","booking","entry"
   ],"sections":[
    [1,1,"Information architecture, flows and friction"],
    [11,2,"Architecture"],
-   [30,2,"Labels"],
-   [39,2,"Flows"],
-   [53,2,"Friction"],
-   [66,2,"Method"],
-   [74,2,"Decision rules"],
+   [31,2,"Labels"],
+   [40,2,"Flows"],
+   [54,2,"Friction"],
+   [67,2,"Method"],
+   [75,2,"Decision rules"],
    [90,2,"Traps"],
    [105,2,"Choosing"]
   ]},
@@ -206,19 +206,19 @@
   ]},
   {"file":
    "senior-page-review.md",
-   "hash":"40de43f5e2",
+   "hash":"e761119005",
    "tags":[
-   "pass","page","arabic","sizes","type","order","phone","checks"
+   "pass","page","arabic","phone","sizes","type","order","checks"
   ],"sections":[
    [1,1,"The checks a senior reviewer runs on a page"],
    [11,2,"Order"],
    [20,2,"Type"],
-   [31,2,"Layout"],
-   [39,2,"Phone"],
-   [49,2,"Interface"],
-   [58,2,"Arabic"],
-   [68,2,"Sign-off"],
-   [77,2,"Choosing"]
+   [32,2,"Layout"],
+   [40,2,"Phone"],
+   [51,2,"Interface"],
+   [60,2,"Arabic"],
+   [70,2,"Sign-off"],
+   [79,2,"Choosing"]
   ]}
  ]},
  {"dir":"fonts","files":[
@@ -233,12 +233,12 @@
   ]},
   {"file":
    "catalogue-arabic-sans.md",
-   "hash":"9f438c6822",
+   "hash":"925957e405",
    "tags":[
    "arabic","line","fits","alef","digits","fails","latin","pairs"
   ],"sections":[
    [1,1,"Free Arabic fonts: sans and UI"],
-   [125,2,"Choosing"]
+   [126,2,"Choosing"]
   ]},
   {"file":
    "catalogue-latin-sans.md",
@@ -260,7 +260,7 @@
   ]},
   {"file":
    "choose-by-register.md",
-   "hash":"ac9dc83f16",
+   "hash":"63a15f8b88",
    "tags":[
    "arabic","inter","body","plex","sans","judgment","weight","display"
   ],"sections":[
@@ -300,7 +300,7 @@
   ]},
   {"file":
    "pairings-tested.md",
-   "hash":"36718cd695",
+   "hash":"241868c3d8",
    "tags":[
    "arabic","latin","line","match","size-adjust","watch","pairings",
    "sans"
@@ -308,7 +308,7 @@
    [1,1,"Tested Arabic and Latin pairings"],
    [11,2,"Test"],
    [25,2,"Pairs"],
-   [181,2,"Choosing"]
+   [185,2,"Choosing"]
   ]},
   {"file":
    "phone-sizes-arabic.md",
@@ -332,7 +332,7 @@
  {"dir":"interface","files":[
   {"file":
    "buttons-and-forms.md",
-   "hash":"8489482df7",
+   "hash":"ee2fb0ddf8",
    "tags":[
    "buttons","label","never","form","controls","field","text","error"
   ],"sections":[
@@ -347,9 +347,9 @@
   ]},
   {"file":
    "colour-roles-dark-focus.md",
-   "hash":"99cc22387f",
+   "hash":"6a74caa834",
    "tags":[
-   "focus","text","dark","colour","mode","roles","contrast","brand"
+   "focus","text","colour","dark","mode","roles","contrast","brand"
   ],"sections":[
    [1,1,"Colour roles, dark mode and focus states"],
    [16,2,"Roles"],
@@ -361,17 +361,17 @@
   ]},
   {"file":
    "icons-shadows-radii-borders.md",
-   "hash":"12095897cd",
+   "hash":"89f71b5197",
    "tags":[
    "icons","shadows","borders","cards","radius","outline","radii","sizes"
   ],"sections":[
    [1,1,"Icons, shadows, radii and borders"],
    [13,2,"Icons"],
-   [34,2,"Radii"],
-   [49,2,"Shadows"],
-   [68,2,"Borders"],
-   [80,2,"System"],
-   [89,2,"Choosing"]
+   [35,2,"Radii"],
+   [50,2,"Shadows"],
+   [69,2,"Borders"],
+   [81,2,"System"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "modals-and-states.md",
@@ -389,52 +389,52 @@
   ]},
   {"file":
    "navigation-cards-tables.md",
-   "hash":"5872bba380",
+   "hash":"8b4a776dda",
    "tags":[
-   "cards","headers","links","scroll","lists","never","page","button"
+   "cards","links","headers","page","scroll","lists","never","button"
   ],"sections":[
    [1,1,"Navigation, cards and tables"],
    [14,2,"Navigation"],
-   [45,2,"Header, bar and footer"],
-   [83,2,"Cards"],
-   [99,2,"Lists"],
-   [109,2,"Tables"],
-   [123,2,"Choosing"]
+   [47,2,"Header, bar and footer"],
+   [85,2,"Cards"],
+   [101,2,"Lists"],
+   [111,2,"Tables"],
+   [125,2,"Choosing"]
   ]},
   {"file":
    "uae-design-system.md",
-   "hash":"1e9e2afc3a",
+   "hash":"dde4f0db83",
    "tags":[
-   "weights","page","colour","roboto","arabic","s31005","component",
+   "weights","page","arabic","colour","roboto","s31005","component",
    "sizes"
   ],"sections":[
    [1,1,"UAE Design System: fonts, tokens, grid, rules"],
    [13,2,"Fonts [S31005]"],
-   [31,3,"Roboto weights [S40801][S40802]"],
-   [46,2,"Type scale [S31005]"],
-   [73,2,"Colour tokens [S31007][S31015]"],
-   [90,2,"Component colour and tint rules [S40800]"],
-   [118,2,"Layout, breakpoints, grid [S31006]"],
-   [134,2,"What a reviewer checks [S31013]"]
+   [34,3,"Roboto weights [S40801][S40802]"],
+   [49,2,"Type scale [S31005]"],
+   [76,2,"Colour tokens [S31007][S31015]"],
+   [93,2,"Component colour and tint rules [S40800]"],
+   [121,2,"Layout, breakpoints, grid [S31006]"],
+   [137,2,"What a reviewer checks [S31013]"]
   ]}
  ]},
  {"dir":"phone","files":[
   {"file":
    "desktop-to-phone.md",
-   "hash":"49e3143cfb",
+   "hash":"e2bbca7458",
    "tags":[
    "column","phone","cards","first","page","order","action","desktop"
   ],"sections":[
    [1,1,"From a desktop composition to a phone composition"],
    [11,2,"Method"],
    [27,2,"Patterns"],
-   [46,2,"Cut"],
-   [55,2,"Checks"],
-   [66,2,"Choosing"]
+   [47,2,"Cut"],
+   [56,2,"Checks"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "forms-and-keyboards.md",
-   "hash":"e01b46c308",
+   "hash":"3ad86f5bfc",
    "tags":[
    "field","forms","text","input","keyboards","errors","number","phone"
   ],"sections":[
@@ -482,35 +482,35 @@
  {"dir":"space","files":[
   {"file":
    "breakpoints-and-containers.md",
-   "hash":"55eee702ff",
+   "hash":"745549d454",
    "tags":[
    "breakpoints","container","queries","card","width","component","host",
    "media"
   ],"sections":[
    [1,1,"Breakpoints and container queries"],
    [13,2,"Breakpoints"],
-   [32,2,"Containers"],
-   [58,2,"Floors"],
-   [73,2,"Method"],
-   [83,2,"Choosing"]
+   [34,2,"Containers"],
+   [60,2,"Floors"],
+   [76,2,"Method"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "density-alignment-optical.md",
-   "hash":"bb78153a38",
+   "hash":"f9535ab87b",
    "tags":[
-   "labels","centre","density","icons","padding","arabic","pointer",
-   "shapes"
+   "labels","icons","centre","density","padding","arabic","line",
+   "pointer"
   ],"sections":[
    [1,1,"Density, alignment and optical adjustments"],
    [12,2,"Density"],
    [27,2,"Alignment"],
    [41,2,"Optical centring"],
    [71,2,"Shapes"],
-   [83,2,"Choosing"]
+   [84,2,"Choosing"]
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"7bc47367c8",
+   "hash":"3adbcf90bf",
    "tags":[
    "columns","grids","card","widths","page","judgment","text","media"
   ],"sections":[
@@ -524,7 +524,7 @@
   ]},
   {"file":
    "rtl-mirroring.md",
-   "hash":"d082331a88",
+   "hash":"337db6bd4f",
    "tags":[
    "directions","right","flips","arabic","left","text","building","keep"
   ],"sections":[
@@ -534,8 +534,8 @@
    [41,2,"Keep"],
    [51,2,"Mixed text"],
    [63,2,"Checks"],
-   [72,2,"Read today (2026-12-14)"],
-   [80,2,"Choosing"]
+   [73,2,"Read today (2026-12-14)"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "spacing-scale.md",
@@ -554,15 +554,15 @@
   ]},
   {"file":
    "widths-and-dimensions.md",
-   "hash":"44593e2860",
+   "hash":"475b734ee1",
    "tags":[
-   "widths","page","files","phone","heights","image","iphone","desktop"
+   "widths","page","phone","files","heights","image","iphone","desktop"
   ],"sections":[
    [1,1,"Widths and dimensions: one reference table"],
    [13,2,"Phones and tablets"],
-   [42,2,"Page and component widths"],
-   [60,2,"Image dimensions"],
-   [79,2,"Choosing"]
+   [44,2,"Page and component widths"],
+   [62,2,"Image dimensions"],
+   [81,2,"Choosing"]
   ]}
  ]},
  {"dir":"type","files":[
@@ -597,22 +597,22 @@
   ]},
   {"file":
    "measure-leading-tracking.md",
-   "hash":"91ca9fc5d8",
+   "hash":"a8e6157179",
    "tags":[
-   "arabic","line","spacing","body","latin","tracking","characters",
-   "judgment"
+   "arabic","line","spacing","never","body","latin","tracking",
+   "characters"
   ],"sections":[
    [1,1,"Measure, leading and tracking"],
    [11,2,"Measure"],
-   [34,2,"Leading"],
-   [47,2,"Tracking"],
-   [56,2,"Arabic"],
-   [78,2,"Read today (2026-12-14)"],
-   [88,2,"Choosing"]
+   [35,2,"Leading"],
+   [48,2,"Tracking"],
+   [57,2,"Arabic"],
+   [80,2,"Read today (2026-12-14)"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "type-scales.md",
-   "hash":"ea5643c23a",
+   "hash":"863312fe72",
    "tags":[
    "sizes","steps","page","body","clamp","scale","fluid","judgment"
   ],"sections":[
@@ -622,8 +622,8 @@
    [48,2,"Ratios"],
    [64,2,"Fluid"],
    [90,2,"Floors"],
-   [103,2,"Traps"],
-   [112,2,"Choosing"]
+   [104,2,"Traps"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "variable-fonts-and-loading.md",

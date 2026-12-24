@@ -75,8 +75,8 @@ File: frameworks/emirati-markers.md Traps
 ### Q9 (selection)
 A persona is a Filipino technician. Which voice?
 
-Expected: Clear white dialect or Modern Standard; never Emirati markers,
-  which would be a costume.
+Expected: Clear Modern Standard (white dialect only if the client
+  asked); never Emirati markers, which would be a costume.
 
 File: frameworks/emirati-markers.md Choosing
 
@@ -143,7 +143,8 @@ File: playbooks/read-a-crisis-reply-set.md Choosing
 A manager wants each reply in the commenter's dialect. Answer?
 
 Expected: Decline: a model cannot hear an accent, a wrong imitation is
-  heard as mockery, and anger needs one steady white-dialect voice.
+  heard as mockery, and anger needs one steady plain voice in the
+  sheet's register.
 
 File: playbooks/read-a-crisis-reply-set.md Choosing
 

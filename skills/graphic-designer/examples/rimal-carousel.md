@@ -96,7 +96,7 @@ Not applicable: no test; one concept, one control.
   grey; amber badge 96 high, "Free delivery in Dubai"; terms 28 px.
 - Slide 5: green; "Order before Eid." 96 bold; amber button 640 x 128,
   ink label; address `rimalroastery.example` 40 px.
-- Imagery: slide 2 client shoot, slide 3 stock; cropped, not flipped
+- Imagery: slide 2 client photo, slide 3 generated; cropped, not flipped
   in Arabic because the bag label has Latin text. Edit log: exposure
   and crop only.
 - Spacing and motion: gaps 24, 48 and 72 px from the closed scale; no
@@ -108,12 +108,12 @@ Not applicable: no test; one concept, one control.
 
 ## Rights
 
-- Photos, data and own material: slide 2 photo, source client shoot; licence
+- Photos, data and own material: slide 2 photo, source client's own; licence
   client-owned; holder Rimal Roastery; limits own channels and paid
   use; date 2026-11-18; proof barista consent form in 01-brief.
 - Generated pictures: slide 3 picture, source Nano Banana 3 through
-  fal; licence per the vendor's terms; holder agency account; limits
-  own channels; date 2026-11-25; proof generation log in 02-source.
+  fal (chosen by kind); licence per the vendor's terms; holder agency account;
+  limits own channels; date 2026-11-25; proof generation log in 02-source.
 - Fonts: Inter and IBM Plex Sans Arabic, source Google Fonts; licence
   open licence; holder open to all users; limits none for commercial
   use [S25]; date 2026-12-06; proof the Google Fonts licence page.

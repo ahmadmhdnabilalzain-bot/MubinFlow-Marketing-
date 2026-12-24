@@ -187,8 +187,8 @@ fetch, and artifacts.
 - Use: design files, variables as tokens, components, prototypes; Dev
   Mode gives developers measurements, code and ready statuses. [S196]
   [S197][S198] Figma also lists Make (prompt to code) and Sites.
-- Agent: the client's or agency designer works the file from the
-  agent's token table, wireframe outline and component specs; the
+- Agent: the client's designer or the `graphic-designer` works from
+  the agent's token table, wireframe outline and component specs; the
   agent reviews exported screens. See
   [design system](frameworks/design-system-and-tokens.md).
 

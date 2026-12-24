@@ -11,6 +11,10 @@ Modern Standard line win where nothing settles it.
 
 ## The seven steps
 
+Before launch no new paid model run is made: steps 1 and 2 with
+Claude Opus run only in the weekly upgrades after launch. Until then
+the gulf-reader's own read, attestation and the plain line decide.
+
 1. **Two blind reads.** The gulf-reader reads the text for the named
    buy. Claude Opus (the `arabic-second` seat of `org/runtime.json`)
    reads the same text twice, once as an Emirati reader and once as an
@@ -89,8 +93,9 @@ Settle the line with attestation or take the plain line.
 
 Spend the check where a miss costs most. [judgment]
 
-- A slogan, a name or a hashtag: full seven steps, two dated sources
-  of different owners. A slogan is repeated for a year.
+- A slogan, a name or a hashtag: all seven steps (the Opus reads after
+  launch), two dated sources of different owners. A slogan is repeated
+  for a year.
 - A caption or reel line with one dialect word: steps 1 to 3 on that
   word only; the rest of the line is read once.
 - A reply to a customer: the plain line wins by default; attest only

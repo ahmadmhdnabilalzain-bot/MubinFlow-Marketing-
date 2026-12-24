@@ -1,5 +1,8 @@
 # Example: effectiveness case, Rimal Roastery
 
+Note: email and WhatsApp sends are the client's own task (not sold);
+creator work is not sold until talent signs up.
+
 Every figure marked [illustrative] is invented for the example; the
 rest comes from the fixture. A real case uses the client's records.
 
@@ -23,8 +26,8 @@ reorder.
 
 ## 3. The idea and its execution
 
-An Eid gift box, evening-weighted paid social, replenishment flow in
-Klaviyo, a card-first checkout with a small prepay incentive. The
+An Eid gift box, evening-weighted paid social, replenishment flow run
+by the client, a card-first checkout with a small prepay incentive. The
 creator programme is described in its own example.
 
 ## 4. Results (illustrative)

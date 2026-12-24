@@ -53,7 +53,7 @@ export function spine(pages, leafUm, coverMm = 0) {
   return {
     spineMm: Math.round(mm * 100) / 100,
     stitchable: pages % 4 === 0 && pages <= 64,
-    textOnSpine: mm >= 3,
+    textOnSpine: mm >= 5, // under 5 mm only if the printer agrees
   };
 }
 

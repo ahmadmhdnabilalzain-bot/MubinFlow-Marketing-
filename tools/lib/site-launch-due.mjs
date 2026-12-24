@@ -14,9 +14,18 @@ export const LAUNCH = 'site-launch';
 export const launchOn = (env = process.env) =>
   Boolean(env.MARKETING_SITE_STAGING_ACCOUNT_ID);
 
+export const unsettled = (order) => Boolean(
+  order.siteLaunch?.switch?.pending || order.siteLaunch?.switch?.unproved
+  || order.siteLaunch?.release?.pending || pagesUp(order));
+/** Cloudflare: a release was being switched in and nothing has read it. */
+export const pagesUp = (order) => Boolean(
+  order.siteLaunch?.asked && order.siteLaunch?.pages);
+
 export function launchDue(order, env = process.env) {
   if (!launchOn(env) || !order.signed?.includes('website-build')) return null;
   if (order.siteLaunch?.rollbackAsked) return BACK;
+  // a switch stopped part way is settled whatever else has changed since
+  if (unsettled(order)) return LIVE;
   const build = buildRecordOf(order);
   if (!build || (!order.approved && matchDue(order))) return null;
   const at = order.siteLaunch ?? {};

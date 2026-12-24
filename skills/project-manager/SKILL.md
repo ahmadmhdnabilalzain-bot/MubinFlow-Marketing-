@@ -121,7 +121,8 @@ Route by the client's words first:
   costing](playbooks/tender-costing.md), step 3a.
 - "a batch of changes": [change control](
   playbooks/change-control.md), approval matrix, item by item.
-- "creators in waves": [creator waves](playbooks/creator-waves.md).
+- "creators in waves": not sold; advice only in [creator waves](
+  playbooks/creator-waves.md).
 
 - [Build the project plan](playbooks/project-plan.md): read when a
   roadmap arrives and you must break it into deliverables and tasks.
@@ -159,8 +160,8 @@ Route by the client's words first:
   wrong price, claim or link is live.
 - [Recovery plan](playbooks/recovery-plan.md): read when a forecast is
   red or the date has slipped.
-- [Launch with creator waves](playbooks/creator-waves.md): read when
-  creators post in groups.
+- [Launch with creator waves](playbooks/creator-waves.md): advice only,
+  not a service we sell.
 - [Maintain the dashboard](playbooks/project-dashboard.md): read to
   refresh it.
 - [Planning toolkit and delivery types](library/g10/index.md): charter,

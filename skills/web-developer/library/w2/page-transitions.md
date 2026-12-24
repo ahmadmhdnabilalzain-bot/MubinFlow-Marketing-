@@ -183,5 +183,5 @@ default (LEDGER 4gx).
 - Back button broken by a router that does not push history.
 - A persisted element whose script runs twice after navigation.
 - Page A's scripts still running on page B (event listeners leaked).
-  Clean up in the page's `astro:before-swap`-style hook, or in
-  `useGSAP` in React ([GSAP core](gsap-core.md)).
+  Clean up in the page's `astro:before-swap`-style hook, or in the
+  effect's cleanup function in React.

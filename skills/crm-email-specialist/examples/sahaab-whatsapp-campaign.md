@@ -1,5 +1,7 @@
 # Email or WhatsApp campaign build sheet (`email-campaign`)
 
+**Advice only: not a service we sell.**
+
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2026-12-15
 - Author: `crm-email-specialist`

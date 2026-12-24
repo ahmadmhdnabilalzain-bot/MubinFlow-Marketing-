@@ -144,7 +144,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Techniques: scroll-scrub, view-transition, editorial
 - Key code idea: a flip recorded between card and article layouts,
   scrubbed on scroll; the inner image scales from the top edge
-- Built with: Motion, CSS view transitions, Lenis
+- Built with: Motion, CSS view transitions
 - Speed: one image, one transform
 - Phone: article layout only
 - Arabic: article text blocks flow right to left

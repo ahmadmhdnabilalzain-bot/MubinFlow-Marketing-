@@ -1,5 +1,7 @@
 # Worked example: discovery workshop, Tala Family Clinic (invented)
 
+Advice only: not a service we sell. We hold no meetings or calls.
+
 Tala Family Clinic is an invented clinic in Sharjah with three
 doctors, a manager and an owner who disagree on goals. No real client.
 

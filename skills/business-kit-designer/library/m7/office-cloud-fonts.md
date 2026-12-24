@@ -151,9 +151,10 @@ depends on a new face; its date above is the latest seen.
 
 ## Choose
 
-- A client on Microsoft 365 with the connected switch on: name a
-  cloud font (Dubai is the Arabic and Latin one that suits a UAE
-  brand; Aptos or Calibri for Latin) and ship no embedded font.
+- A client on Microsoft 365 with the connected switch on and no brand
+  font: name a cloud font (Dubai for Arabic and Latin, Aptos or Calibri
+  for Latin) and ship no embedded font. Our own default, IBM Plex Sans
+  Arabic, is not on the list: embed it [judgment].
   Misfit: an offline or locked-down site, or an Outlook-only item.
 - A brand font not on the list: install it on the client's machines
   and embed in the files that travel; name a cloud font as the

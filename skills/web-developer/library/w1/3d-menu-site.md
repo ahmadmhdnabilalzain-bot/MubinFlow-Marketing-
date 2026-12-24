@@ -34,8 +34,9 @@ built and run for this pack; the playbook around it is judgment.
 ## 2. Models (the long pole)
 
 Ask the generation-specialist for each model through the media sheet
-(see [asset rules](../../frameworks/3d-asset-rules.md)). Per dish:
-20,000 triangles or fewer, one packed texture set at 1024, named nodes
+(see [asset rules](../../frameworks/3d-asset-rules.md)). Per dish,
+as a starting point the concept's budget may change: 20,000 triangles,
+one packed texture set at 1024, named nodes
 (`plate`, `main`, `garnish`), baked occlusion, origin at the plate
 centre. A real dish is built from the client's photographs and recipe,
 never invented. Shiny sauces and steam are shader work, not geometry.
@@ -81,12 +82,13 @@ same order buttons. Test by opening the page with the canvas blocked.
   languages; allergen text unchanged.
 - First dish interactive within 3 seconds on a mid phone over fast 4G
   or better; the page without 3D is already readable and orderable.
-- Every model passes `check-glb-budget.mjs`; total models fetched on the
-  first screen 1.5 MB or less. [judgment]
+- Every model meets the scene's written budget (1.5 MB and 100,000
+  triangles is the starting point for one object, not a ceiling) and is
+  measured; models load after the first words, behind a poster.
 - 30 frames a second on the low-tier phone, 60 on the laptop, measured
   with `requestAnimationFrame` timing; the adaptive pixel ratio logs.
 - Arabic page: ring direction, labels, price format (`ar-AE`, AED) and
-  numerals checked by an Arabic reader.
+  numerals rendered, read back and passed through the Arabic gate.
 - Keyboard: arrow keys or buttons move between dishes; every order
   button reachable; reduced motion respected.
 - Console clean; no third-party request except the ordering link.

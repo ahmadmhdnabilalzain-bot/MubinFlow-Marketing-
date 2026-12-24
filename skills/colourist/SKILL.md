@@ -152,7 +152,7 @@ Playbooks (one per job):
   read to run the measured screen and phone-class checks, or when
   a client says the screen is unreadable in sun or glare.
 - [Client review session](playbooks/client-review-session.md):
-  read to prepare a live look review and handle notes, or when the
+  read to prepare a look review and handle notes, or when the
   client wants another look, one more round, the first version back,
   or asks after approval.
 

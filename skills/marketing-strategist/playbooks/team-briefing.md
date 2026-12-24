@@ -68,4 +68,4 @@ and says who decides conflicts (the Account Manager).
 
 ## Effort
 
-Half a day, plus the reconciliation meeting.
+Half a day, plus one round of written reconciliation.

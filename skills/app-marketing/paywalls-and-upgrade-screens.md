@@ -1,5 +1,8 @@
 # Paywalls and upgrade screens
 
+Advice only: not a service we sell. We build no app screens and send
+no app messages; no agent offers this to a client.
+
 Verified: 2026-12-14.
 
 Read when an app sells a subscription, a premium tier or a trial and

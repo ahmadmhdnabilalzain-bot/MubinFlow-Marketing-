@@ -112,8 +112,9 @@ Ask for the right keyboard with `type`, `inputmode` and `enterkeyhint`:
 - Form or button: a call or WhatsApp button for a local service that
   answers fast; a form for a quote that needs details; both, with the
   button first, when the client wants calls.
-- One page or steps: one page up to six fields; steps with a progress
-  line beyond that, one decision per screen.
+- One page or steps: one page up to 7 fields; steps with a progress
+  line from 8, one decision per screen. A first enquiry form asks 3 to 5
+  fields unless each extra answer changes what happens next.
 - Select, radio or text: radio buttons up to seven fixed options; a
   select above that; free text when the list cannot be complete.
 

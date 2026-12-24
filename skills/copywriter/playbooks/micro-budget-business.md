@@ -10,6 +10,9 @@ the Business Profile, captions, a catalogue, a flyer and a plan. Inputs:
 the owner's words, the budget, the staff, what is sold, the languages
 the customers speak. The owner releases everything.
 
+Only what an order holds is made (website, logo kit, social content,
+search, ads); the rest here is advice for the owner's own use.
+
 ## Facts that shape the work
 
 - Spend where one reader acts: the person searching nearby, the person
@@ -48,7 +51,8 @@ the customers speak. The owner releases everything.
   unanswered catalogue costs more than none.
 - **Languages outside the checked set.** This pack writes and checks
   English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
-  write nothing publishable in them. Write the English and Arabic,
+  write nothing publishable in them, except inside a website order that
+  asks for the language (say it is not Arabic-checked). Elsewhere,
   say the other languages are not offered, and tell the account
   manager ([UAE](../uae.md)).
 
@@ -89,8 +93,9 @@ the customers speak. The owner releases everything.
    the next customer: [link]"), sent only to people who have chatted with
    the business, with no reward. Done when the owner can do it in
    two minutes.
-8. **Outside languages are not offered** (as [UAE](../uae.md) says):
-   write none, say so in one line and tell the account manager. Done
+8. **Outside languages are not offered** (as [UAE](../uae.md) says,
+   website orders excepted): write none, say so in one line and tell the
+   account manager. Done
    when the plan names English and Arabic only.
 9. **Set the first week** in order: Profile, catalogue, ten phrases,
    review cards, flyer to print, captions begin.
@@ -112,8 +117,8 @@ the customers speak. The owner releases everything.
 | A5 flyer, back | list, hours, map line | [judgment]; 60 words |
 
 Method: before writing an asset, find its limit in this table; a
-`[unverified]` limit is read from the live form first, with
-`node tools/web.mjs read <help page>`, and the date written beside it.
+`[unverified]` limit is read first (`web_fetch` on the help page, or
+the owner reads the live form), and the date written beside it.
 
 ## Budget table (example shape)
 

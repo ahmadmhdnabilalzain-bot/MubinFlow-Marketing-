@@ -31,7 +31,8 @@ cost in [render-engines-and-cost.md](../../render-engines-and-cost.md).
   strands, because nobody sees them.
 - A hero closeup with hair: fits strand curves with Principled Hair; does not
   fit cards, because they show at 100 per cent.
-- A flowing kandura or abaya hem: fits cloth simulation on the lower half;
+- A long hem (never Emirati dress on a generated person): fits cloth
+  simulation on the lower half;
   does not fit a rig alone, because it will not swing.
 - A tight uniform: fits body weights; does not fit cloth, because it adds cost
   and no motion.
@@ -168,8 +169,8 @@ needs to swing, and only when the rigged version cannot do it
 - Dressing steps [judgment]: 1) body in a relaxed pose, 2) pin the
   shoulders and neck through a vertex group, 3) run 20 to 40 frames
   of pre-roll to let the cloth settle, 4) blend into the animation.
-- Long flowing garments (kandura, abaya, ghutra) swing at the hem
-  but hang from the shoulders: pin the upper half, simulate the
+- Long flowing garments (never Emirati dress on a generated person)
+  swing at the hem but hang from the shoulders: pin the upper half, simulate the
   lower half, and keep an inner body-fitted layer weighted to the rig
   so it never shows the body through [judgment].
 - Run on 5.3.1 [S755]: a cloth modifier starts with Quality 5, collision

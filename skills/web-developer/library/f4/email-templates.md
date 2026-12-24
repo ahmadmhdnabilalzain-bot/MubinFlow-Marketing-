@@ -3,9 +3,9 @@
 Verified: 2026-12-13 (MJML, Google sender, Gmail CSS pages read; MJML
 compiled here).
 
-Use when: a site sends order, booking or lead emails, or a client wants a
-branded newsletter or transactional template built and tested. Not for: campaign
-strategy, lists and flows (see the email-marketing agent's pack), domain records
+Use when: a site sends order, booking or lead emails (service mail) and needs
+the template built and tested. Newsletters and campaigns: Advice only: not a
+service we sell; never offer them. Domain records
 (see [domains and DNS](../../playbooks/domains-dns-hosting.md)).
 
 Map: markup from "Build for the client you cannot see"; MJML from
@@ -30,7 +30,8 @@ and bulk rules"; the choice from "Choosing".
   as text: headline, offer and button as live text, not baked into a
   picture.
 - Size: Gmail clips long messages. The usual figure is 102 KB of HTML;
-  keep the HTML under about 80 KB for margin and measure it. [unverified]
+  keep the HTML under about 80 KB for margin and measure it. Our judgement, not
+  checked against Google. [judgment]
 - Arabic: set `dir="rtl"` and `lang="ar"` on the container, align text right,
   mirror columns, and test Arabic in Outlook, which handles `dir` unevenly. Use
   a system Arabic font stack; web fonts do not load in most clients (see
@@ -98,7 +99,8 @@ and bulk rules"; the choice from "Choosing".
   [consent and data layer](../../frameworks/consent-and-data-layer.md). Guidance
   for marketers, not legal advice; confirm with the regulator or counsel before
   acting.
-- DNS changes are made only at the client's own provider, each approved (see
+- DNS records are added by the client or their administrator; the agency
+  supplies type, host and value, checks the result and never edits DNS (see
   [domains and DNS](../../playbooks/domains-dns-hosting.md)).
 
 ## Choosing

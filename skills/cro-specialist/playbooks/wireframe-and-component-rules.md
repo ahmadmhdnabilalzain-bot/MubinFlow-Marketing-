@@ -49,7 +49,7 @@ restyle or code. A wireframe here is a structure note, not a design.
 8. Run the accessibility rows
    ([accessibility](../frameworks/accessibility-for-conversion.md))
    and the speed budget ([page speed](../frameworks/page-speed-and-mobile.md)).
-9. Review with the designer and developer on one call or in comments;
+9. Review with the designer and developer in comments;
    record decisions. Done when each open question has an owner and a
    date.
 

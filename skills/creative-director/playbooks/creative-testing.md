@@ -76,7 +76,7 @@ When a client has no proven angle, test in this order [judgment]:
 2. **Angle.** Take the best format and vary the reason to buy. One
    problem, several angles; several formats for the best angle.
 3. **Execution.** Only then polish: casting, light, edit, Arabic
-   type. Polishing before the angle is known wastes the shoot.
+   type. Polishing before the angle is known wastes the production.
 
 Read format tests by the objective metric, not by clicks. Why vary
 formats at all: Meta advises a mixed-format strategy [S77]. Many

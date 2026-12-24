@@ -112,7 +112,7 @@ viewer; only the risk remains.
 File: `encoding-h265.md`
 
 ### D14
-(S) A 4K HDR delivery to a TV and a social upload: which codec each?
+(S) A 1080p HDR delivery to a TV and a social upload: which codec each?
 
 Expected answer: HEVC 10-bit with `hvc1` for the TV (H.264 8-bit cannot
 carry HDR10); H.264 for social.

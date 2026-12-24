@@ -49,7 +49,7 @@ colours and finishes.
 - Perfect-bound: signatures of 8, 16 or 32 pages folded and gathered;
   pages are even; spine from the leaf caliper [S5224] [S5225].
   `print-checks.mjs spine 96 110` gave 5.28 mm, text on the spine
-  possible (3 mm is the working floor [judgment]).
+  possible (under 5 mm only if the printer agrees [judgment]).
 - Creep: inner pages push out in a stitched booklet; the imposition
   software shingles them, so the designer does not move artwork; see
   [print arithmetic](../../frameworks/print-arithmetic.md).
@@ -77,8 +77,9 @@ one.
    (255.1 x 155.9 pt) in `pdfinfo -box`, so a printer's software would
    find no bleed. Always run `pdfinfo -box` on the export and check that
    BleedBox is larger than TrimBox.
-3. PDF/X-4 or X-1a as the printer asks; X-4 keeps live transparency
-   [S3]; the brand kit marks, it does not certify.
+3. The printer's named PDF standard, else CMYK PDF/X-3 with 3 mm
+   bleed; X-4 or X-1a only when asked (X-4 keeps live transparency
+   [S3]). The brand kit marks, it does not certify.
 4. Fonts embedded or outlined; images 300 ppi at final size for print.
 5. No crop marks inside the bleed if the printer adds its own;
    otherwise marks offset 3 mm outside the trim [judgment].
@@ -105,7 +106,8 @@ and used above. Paid InDesign and imposition tools are marked
   spread PDF for the client. Not self-imposed spreads (the printer's
   creep is on its own software).
 - A 100-page sewn book: singles; ask for the signature size. Not
-  a stitched imposition; stitching is for under about 64 pages [S5224].
+  a stitched imposition; stitch up to 48 pages, above that only if the
+  printer confirms (the machine limit is about 64 [S5224]).
 - A foldable menu with a die: the printer's dieline, artwork on it.
   Not imposition by the designer.
 Each choice names why the nearest alternative fails here (4gx).

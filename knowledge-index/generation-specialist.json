@@ -27,7 +27,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4664223f6a",
+   "hash":"b30cd08625",
    "tags":[
    "supports","https","published","publisher","retrieved","tier","title",
    "c2pa"
@@ -69,7 +69,8 @@
    [352,2,"S40220"],
    [361,2,"S17630"],
    [370,2,"S17631"],
-   [379,2,"S17633"]
+   [379,2,"S17633"],
+   [388,2,"S17640"]
   ]},
   {"file":
    "tools.md",
@@ -175,7 +176,7 @@
   ]},
   {"file":
    "glass-ferry-trailer-plates.md",
-   "hash":"8c59ce4e7b",
+   "hash":"d402e6347a",
    "tags":[
    "free","invented","pass","plates","captain","ferry","first",
    "generations"
@@ -335,7 +336,7 @@
   ]},
   {"file":
    "tin-photo-request.md",
-   "hash":"d8c9b7e3a4",
+   "hash":"bc07223e76",
    "tags":[
    "photographs","hours","made","side","back","file","method","never"
   ],"sections":[
@@ -741,10 +742,9 @@
   ]},
   {"file":
    "makers-picture-nano-banana.md",
-   "hash":"dffde35b8b",
+   "hash":"8e774dfdde",
    "tags":[
-   "image","layer","edit","default","prompting","upsample","high",
-   "output"
+   "layer","image","edit","prompting","default","mask","upsample","alpha"
   ],"sections":[
    [1,1,"Nano Banana 3: facts for the plan"],
    [11,2,"Use it for / avoid it for"],
@@ -753,7 +753,8 @@
    [45,2,"Edits and references"],
    [57,2,"Settings by brief"],
    [68,2,"fal parameters (read 21 Dec 2026)"],
-   [109,2,"Choosing"]
+   [109,2,"Google's developer guide (read 24 Dec 2026)"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "makers-picture.md",
@@ -795,7 +796,7 @@
   ]},
   {"file":
    "picture-lessons.md",
-   "hash":"8202c19b86",
+   "hash":"becfd847a1",
    "tags":[
    "model","picture","stills","line","words","first","lock","prompt"
   ],"sections":[
@@ -1238,9 +1239,9 @@
   ]},
   {"file":
    "choose-the-model.md",
-   "hash":"c6cdf38f0f",
+   "hash":"9d267b19c8",
    "tags":[
-   "model","never","asset","judgment","reference","rule","board","done"
+   "model","never","asset","film","judgment","reference","rule","board"
   ],"sections":[
    [1,1,"Playbook: choose the model for a job"],
    [5,2,"Trigger"],
@@ -1394,7 +1395,7 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"be0442dd5b",
+   "hash":"348ebb6ebe",
    "tags":[
    "shots","still","film","scene","take","characters","first","model"
   ],"sections":[
@@ -1491,7 +1492,7 @@
   ]},
   {"file":
    "photo-request-and-clock.md",
-   "hash":"a105702ac5",
+   "hash":"9e2955d316",
    "tags":[
    "photographs","hours","side","shot","model","turns","clock","list"
   ],"sections":[
@@ -1649,10 +1650,10 @@
   ]},
   {"file":
    "settings-and-cost.md",
-   "hash":"02fa36107e",
+   "hash":"f6f64923c0",
    "tags":[
-   "estimate","attempt","asset","delivery","sizes","costs","duration",
-   "judgment"
+   "estimate","attempt","asset","delivery","films","never","sizes",
+   "costs"
   ],"sections":[
    [1,1,"Playbook: settings and the estimate"],
    [5,2,"Trigger"],
@@ -1735,7 +1736,7 @@
   ]},
   {"file":
    "trailer-plates.md",
-   "hash":"d6e5deaf8a",
+   "hash":"90181c19c6",
    "tags":[
    "made","plates","editor","plate","first","frame","handles","seconds"
   ],"sections":[

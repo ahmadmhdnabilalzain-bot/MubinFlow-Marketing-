@@ -51,7 +51,7 @@ door.
 
 ## Plan and checker
 
-Run `node skills/measurement/scripts/check-tracking-plan.mjs plan.json`.
+The check runs on your text (`scripts/check-tracking-plan.mjs`).
 Expected: `PASS: no flags`.
 
 ```json

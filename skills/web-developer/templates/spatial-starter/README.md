@@ -6,8 +6,8 @@ page. The demo is an extruded crystal-glass letter, with native scroll
 driving the camera along Z. No object is built from shapes.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
-@react-three/drei 10.7.9, @react-three/postprocessing 3.2.2
-1.3.30, motion 12.23.24, React 19.2.0, Vite 7.2.2.
+@react-three/drei 10.7.9, @react-three/postprocessing 3.2.2,
+postprocessing 6.39.6, motion 12.23.24, React 19.2.0, Vite 7.2.2.
 No GSAP (banned, LEDGER 4dx).
 
 ## Run
@@ -138,7 +138,8 @@ over the fixed still.
   and contain the character.
 - Type misaligned in Arabic: lines are declared, not measured; edit
   `copy.ts` so each line is short.
-- Software GL gives 1 to 10 fps: judge fps on real hardware.
+- Software GL gives 1 to 10 fps: judge fps on a GPU, else mark it
+  UNVERIFIED (no real handsets are held).
 
 ## Known shot artefacts
 

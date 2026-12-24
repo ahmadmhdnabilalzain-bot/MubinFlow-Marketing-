@@ -3,7 +3,7 @@
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
 Read for: preparing a file for Instagram, TikTok, YouTube, LinkedIn,
-X, Snapchat, Meta ads or a TV spot, and knowing what each platform
+X, Snapchat or Meta ads, and knowing what each platform
 does to the upload.
 
 The sizes, ceilings and bit rates themselves live in
@@ -44,7 +44,10 @@ ffprobe -v error -select_streams v:0 -show_entries \
   -of csv=p=0 social-vertical.mp4
 ```
 
-The probe prints `1080,1920,yuv420p,bt709,30/1`. The `scale` with
+The probe prints `1080,1920,yuv420p,bt709,30/1`. `fps=30` assumes a
+master already at 30 fps or more: the bench source is 25 fps, and
+repeating frames to reach 30 is refused (frame-rate-conversion.md).
+The `scale` with
 `force_original_aspect_ratio=increase` then `crop` fills the frame
 from the centre; a real reframe is in reframing-social-ratios.md.
 
@@ -56,19 +59,19 @@ from the centre; a real reframe is in reframing-social-ratios.md.
 - TikTok: the same file; avoid the lower third where the app puts its
   controls; text in the Arabic right-to-left safe zone from
   platform-specs.
-- YouTube: keep the master frame rate (25 for a film made at 25);
+- YouTube: keep the master frame rate (24 cinematic, else 30 to 60);
   upload the highest quality you have, because YouTube re-encodes
   anyway; for a Short, 9:16 under 3 minutes.
 - LinkedIn: 1:1 or 16:9 or 4:5 depending on the placement; ads ask
-  for under 30 fps; captions burnt in because sound is off by default
+  for under 30 fps, so 29.97, or 24 cinematic [judgment]; captions
+  burnt in because sound is off by default
   for many viewers.
 - X: 16:9 or 1:1; keep file small; closed GOP.
 - Snapchat: 9:16, short, vertical safe zones from the platform's
   template.
-- TV or venue screen: 25 fps progressive, 1920x1080, ProRes or the
-  broadcaster's stated format; loudness to the broadcaster's sheet
-  (audio-loudness.md). The broadcaster's written spec overrides
-  everything here.
+- TV or venue screen: no broadcast master is made as a service; if a
+  station or venue asks, its own written sheet rules format, rate and
+  loudness, and overrides everything here [judgment].
 
 Trap: assuming a platform's "recommended" bit rate is a limit. Read
 the ceilings file; a cap is a refusal risk, a recommendation is

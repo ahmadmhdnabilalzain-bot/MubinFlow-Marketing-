@@ -145,7 +145,7 @@ test('f-extend: the real planner takes extend-video with its source, '
   assert.equal(x.op.endpoint, 'alibaba/happy-wan/extend-video');
   assert.deepEqual(x.op.uploads, ['video_url']);
   assert.ok(!x.op.fields.includes('aspect_ratio'));
-  assert.equal(x.op.cost, (3 + 4) * 50_000);
+  assert.equal(x.op.cost, (3 + 4) * 100_000);
   assert.match(x.refused, /extend-video has no field start_image_url/);
   assert.deepEqual(x.drift, { anchor: true, limits: true });
 });

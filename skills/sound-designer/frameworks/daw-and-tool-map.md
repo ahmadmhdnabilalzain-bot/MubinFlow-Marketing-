@@ -13,7 +13,8 @@ spec. Control names change by version: the check runs against the live app.
 - Pro Tools: sessions, delivery to broadcast and post houses, stems.
   The agent writes the stem list and a session spec; a person builds.
 - Logic Pro: music, scoring, a sonic logo, loops. The agent writes
-  the brief and uses generated music; a person edits the logo.
+  the brief (generated music only once the plan allows client work);
+  a person edits the logo.
 - Reaper: cheap, scriptable batch work, stems, renders. The agent
   writes a render spec; scripts are a person's.
 - Adobe Audition: quick voice edits, repair, podcast work. The agent
@@ -93,8 +94,8 @@ DAW; a person runs this session."
 - Do it yourself (measure, level, notch, fold): anything the agent's
   own tools can do and measure. A free tool the client's user can
   run beats a paid one nobody holds.
-- Hand over: spectral repair that needs ears, a booth, a stage mix, a
-  Dolby deliverable. Write the line from this file; a hand-over
+- Hand over: spectral repair the agent cannot do by measure, a booth, a
+  stage mix, a Dolby deliverable. Write the line from this file; a hand-over
   without a spec fits no job, because the return cannot be checked.
 - Paid tools (a DAW licence, a restoration suite) are named "needs
   the owner"; nothing is bought. Where a free route reaches the

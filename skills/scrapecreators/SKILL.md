@@ -20,7 +20,7 @@ description: >-
 
 This pack is held. No paid credits are bought, no call to the API is
 made and no TikTok data is purchased. Competitor and trend research
-uses public pages only, read by hand or by `tools/web.mjs`. The
+uses public pages only, read with `tools/web.mjs`. The
 material below stays as reference for when the hold is lifted.
 
 ## What this pack is for
@@ -74,8 +74,8 @@ is marked a single read.
 - Prepared for the client to release (release level, LEDGER 4a): any
   batch above the stated budget, any contact or outreach built on a
   read email or handle,
-  anything public that quotes another account's content, any
-  purchase of credits.
+  anything public that quotes another account's content. Buying
+  credits is the owner's alone, never a client's release.
 - Never: read a private or login-gated source; put a key, address
   or client name in a file or a note; present a public count as the
   platform's own analytics; infer age, gender or identity of a person

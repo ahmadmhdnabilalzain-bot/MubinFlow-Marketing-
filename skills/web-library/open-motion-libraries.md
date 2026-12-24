@@ -58,7 +58,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: one frame loop for the whole page, shared with other tweens
 - Phone: leave touch native; smoothing on touch fights browsers
 - Arabic: horizontal mode must be given the right-to-left origin
-- Use for: every site that scrolls with effects
+- Use for: reference only; our builds keep native scroll
 
 ### Spring easing from a plain CSS function (github.com/argyleink/open-props)
 - Source: https://github.com/argyleink/open-props, licence MIT

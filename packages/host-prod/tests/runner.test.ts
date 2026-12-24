@@ -85,7 +85,8 @@ describe("three days of the clock's work, by two runners", () => {
         "tool-wait",
         "lessons-export", "site-bar", "delivery", "mail-outbox",
         "commerce-release",
-        "renewal-notice", "payments", "notify-watch"]);
+        "renewal-notice", "payments", "backup-sweep", "service-watch",
+        "notify-watch"]);
       let liveAt = 0;
       for (let hour = 0; hour < 75; hour++) {
         if (hour === 14) { // 03:00 in the Gulf, night one

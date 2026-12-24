@@ -34,6 +34,10 @@ with the [specialist review notes][notes].
 
 ## Fee types
 
+Advice only: not a service we sell. Never quote a fee, a percentage of
+media or a performance term to a client; the only prices told are the two
+content packages.
+
 - Package (fixed price per period): pays for work and judgment. Fits a
   steady account. Does not fit a client who wants fees to track
   spend. Trap: scope creep; list what is in and out.

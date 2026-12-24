@@ -1,0 +1,78 @@
+docs/benchmarks/site-teardown/ts2-b.md	289	6d186a784ec2	-	0	Study of raycast, vercel, Shopify Editions; observed only
+docs/benchmarks/site-teardown/ts2-c.md	278	59d33de11b77	c3be1540d938	3	Dropbox and Stripe Press study; says which libraries we may use
+docs/benchmarks/site-teardown/ts2-d.md	177	bbf07e108f4e	05d2de7fa669	2	Technique list and what web agents should build first
+docs/benchmarks/site-teardown/ts2.md	240	591ce4f46f60	-	0	Method and study of stripe.com and linear.app, observed only
+docs/benchmarks/site-teardown/ts3-b.md	324	e5372ac1ff7d	752ca65651b0	4	Unseen, OFF+BRAND, Rive study; library verdicts and technique list
+docs/benchmarks/site-teardown/ts3.md	260	9e772015f238	-	0	Monument, Cartier, Locomotive study, observed only
+docs/benchmarks/sony-pieces-1.md	267	9c2f1a566bfa	-	0	Raw viewing records of five Sony posts
+docs/benchmarks/sony-pieces-2.md	264	51dc21b23c35	-	0	Raw viewing records of five Sony posts
+docs/benchmarks/sony-pieces-3.md	245	8d429c66b46c	-	0	Raw viewing records of five Sony posts
+docs/benchmarks/sony-pieces-4.md	259	60defe8644c6	-	0	Raw viewing records of six Sony posts
+docs/benchmarks/sony-pieces-5.md	164	8648a85b8fa2	-	0	Raw viewing records of three Sony posts
+docs/benchmarks/sony.md	104	7e836b6211f9	8a379373e4f5	3	Sony bar: which agent can make what, and the gaps
+docs/benchmarks/standard.md	210	c3a96fa6b50c	47430304b78e	6	Minimum quality bar per media type from 25 accounts
+docs/benchmarks/starbucksuae.md	149	968a1a62dacf	76421625286e	10	Starbucks bar: what agents must make and with which tool
+docs/benchmarks/starbucksuae-pieces.md	245	82a561bb59bc	-	0	Raw viewing records of Starbucks posts, part 1
+docs/benchmarks/starbucksuae-pieces-2.md	273	ae20fc7a16e2	-	0	Raw viewing records of Starbucks posts, part 2
+docs/benchmarks/starbucksuae-pieces-3.md	269	796601d3517f	-	0	Raw viewing records of Starbucks posts, part 3
+docs/benchmarks/starbucksuae-pieces-4.md	252	6abef64f8e4b	-	0	Raw viewing records of Starbucks posts, part 4
+docs/benchmarks/starbucksuae-pieces-5.md	244	b8d4f5653eb0	-	0	Raw viewing records of Starbucks posts, part 5
+docs/benchmarks/starbucksuae-pieces-6.md	223	1b44f1002601	-	0	Raw viewing records of Starbucks posts, part 6
+docs/benchmarks/starbucksuae-pieces-7.md	256	7f96149090f9	-	0	Raw viewing records of Starbucks posts, part 7
+docs/benchmarks/starbucksuae-pieces-8.md	62	a48731aaaaf5	-	0	Raw viewing record of one Starbucks get-ready reel
+docs/benchmarks/tech-cars-venues-travel-summary.md	69	a8f3955a43cb	8b2f76a80cba	3	Sector gaps and how to close them for tech, cars, venues
+docs/benchmarks/ufcmena.md	95	30393a6ace3f	1a0cf5ac9aad	4	UFC MENA bar: what agents can make and the gaps
+docs/benchmarks/ufcmena-pieces-1.md	266	f48e8e68a132	-	0	Raw viewing records of five UFC MENA posts
+docs/benchmarks/ufcmena-pieces-2.md	278	a9a580828008	-	0	Raw viewing records of six UFC MENA posts
+docs/benchmarks/ufcmena-pieces-3.md	282	5fa19bcd70fb	-	0	Raw viewing records of six UFC MENA posts
+docs/benchmarks/ufcmena-pieces-4.md	260	e1433dbf9451	-	0	Raw viewing records of six UFC MENA posts
+docs/benchmarks/ufcmena-pieces-5.md	261	0c446d6289ae	-	0	Raw viewing records of five UFC MENA posts
+docs/benchmarks/ufcmena-pieces-6.md	84	9296b42a4398	-	0	Raw viewing records of two UFC MENA posts
+docs/benchmarks/web-award-sites/automotive.md	185	24cbd4f8d211	-	0	Ten car home pages' stack, speed and what stands out
+docs/benchmarks/web-award-sites/findings.md	150	1fb849826635	-	0	What recurs across 41 award sites, informing web builds
+docs/benchmarks/web-award-sites/food-hospitality.md	91	8a4afd7ad3af	-	0	Five food and hotel sites' stack and speed
+docs/benchmarks/web-award-sites/index.md	86	1a2b9dbcb500	e347b3790587	1	Method and limits of the 41-site teardown
+docs/benchmarks/web-award-sites/libraries-seen.md	52	b69821704f2e	77a2e1ff0737	1	Library counts across the sites, how to read them
+docs/benchmarks/web-award-sites/showcase-3d.md	124	12dc21199b9e	-	0	Six 3D showcases' stack, weight and traps
+docs/benchmarks/web-award-sites/studios.md	197	226cb73d42ef	-	0	Eleven studio sites' stack, weight, ideas
+docs/benchmarks/web-award-sites/tech.md	163	cda2e4d4d72c	b91e2bf2cd53	1	Nine tech product sites' stack and speed
+docs/benchmarks/web-creative/00-coverage.md	61	d492009dae06	c6647dfeba41	2	Gaps in creative web knowledge the build adds
+docs/benchmarks/web-creative/01-stack-and-licences.md	129	52c3c61263b2	1d2779e0c37a	4	Which web libraries may be used and why
+docs/benchmarks/web-creative/02-engineering.md	147	38bdee106cf7	2b977cb3b57e	2	3D budgets, fallbacks, access, SEO, Arabic rules
+docs/benchmarks/web-creative/03-awards-and-handoffs.md	143	080dfbf521b4	b6e3127d9996	1	Award criteria, media request specs, build list
+docs/benchmarks/web-hosting/README.md	80	ddcbdede2424	4b4b709ddff8	1	What the hosting study covers and its sources
+docs/benchmarks/web-hosting/build-needs.md	36	3744ed4e7491	-	0	Ten hosting features the build must include
+docs/benchmarks/web-hosting/common-steps.md	77	00819c8e8125	-	0	Access, DNS, rollback and hand-over steps for any host
+docs/benchmarks/web-hosting/hosts-shared.md	98	59cce863780b	-	0	Least-access steps for cPanel, Plesk, WordPress, UAE hosts
+docs/benchmarks/web-hosting/platforms.md	118	9aa231f99085	-	0	Least-access steps for Vercel, Netlify, Cloudflare, builders
+docs/benchmarks/web-hosting/uae-domains.md	52	c0171b916876	191910a363f8	1	Which .ae names a client may hold and handling
+docs/benchmarks/web-integrations/ig1-b.md	434	9515371d26ca	87b925c3bea3	6	Booking, CRM, lists, tags, chat, CMS, search integration facts
+docs/benchmarks/web-integrations/ig1.md	455	6b38f763f80c	b62387093bec	4	Shopify, UAE gateways, wallets, pay later, WhatsApp set-up
+docs/benchmarks/words/ws1-hooks-first-seconds.md	238	9df734d6cba8	56524661b468	1	How platforms frame hooks and first seconds, with evidence
+docs/benchmarks/words/ws2-story-for-ads.md	291	9ce8bc624b95	638441c9ad7b	1	Story shapes by ad length and award examples
+docs/benchmarks/words/ws3-direct-response.md	271	696407c7c58c	3ca2fc9a19fd	2	Offer, proof, length and manipulation rules for copy
+docs/benchmarks/words/ws4-arabic-gulf-copy.md	285	5d613bbb667a	4a16ab93bcd5	6	Arabic copy register, wordplay and transcreation guidance
+docs/benchmarks/words/ws5-creator-founder-scripts.md	360	0f3e34702201	bcad3a46c388	5	Creator, founder and podcast script craft and labels
+docs/benchmarks/zouhair_benghano.md	110	918a3e64a229	6033ab2244ed	4	Filmmaker reel craft bar and which agents can match it
+docs/benchmarks/zouhair_benghano-pieces-1.md	260	f95e889ec9ae	-	0	Raw viewing records of four reels
+docs/benchmarks/zouhair_benghano-pieces-2.md	259	719366c04800	-	0	Raw viewing records of four reels
+docs/benchmarks/zouhair_benghano-pieces-3.md	209	8bb6de1b1ec8	-	0	Raw viewing records of three reels
+docs/benchmarks/zouhair_benghano-pieces-4.md	274	bd6507b45f48	-	0	Raw viewing records of four reels
+docs/benchmarks/zouhair_benghano-pieces-5.md	190	014b7aea9073	-	0	Raw viewing records of three reels
+docs/ledger/rules-in-force.md	2166	f6204858e15a	-	18	obey owner rules from one-line ledger summaries, some replaced
+docs/references/ad-captions/captions-craft.md	128	408b30333a0c	df31152c0376	2	judge and word timed captions, safe zones, loudness
+docs/references/common/rv-k-roi-wording.md	105	edb3b8f8853e	c84578ae439e	2	pick an honest sentence for any client result
+docs/references/owner-concepts/gemini-five.md	30	93fbf729a1dc	95cf09c1d5b0	1	beat these five benchmark concepts
+docs/references/owner-heroes/README.md	20	6c493d2c260a	e62a3d70ca92	1	use hero pictures for style only, never words
+docs/references/seo-geo/rv-k-seo-fix.md	252	22541ef34ca8	8ba51e293572	1	apply search fixes, ask before visible changes, log
+docs/references/social-content/genfilm-finish.md	12	e0fb2dcacb52	a45574c7805c	1	leave colour and loudness to code; no music
+docs/references/social-content/genfilm-retakes.md	8	685fa30c9708	3e7b66e4962f	1	allow one retake of a failed spoken shot
+docs/references/social-content/rv-k-roi.md	186	8b09d9fc691f	fee7abf69341	1	tell small client what was seen, never invent return
+docs/references/website/cm-b-know.md	306	df7f0120f13f	09e98ea102ee	1	choose and mount one 3D website block with poster
+docs/references/website/rv-k-site-commerce.md	242	f47e787f8656	725db4a53b31	2	pick lightest job: enquiry, booking, blog or shop
+docs/references/website/rv-k-site-story.md	219	61db3bb1eac8	a58cc2debb3f	1	show client work as project pages, views, reel
+docs/references/website/rv-s2-film-chain-pages.md	131	b6554527e823	ad6d5ac10502	2	chain generated clips into a scroll-through page
+docs/references/website/rv-s2-first-screen-craft.md	192	4f50f3cfd8d8	e48bcf8c9e22	2	build landing first screen to starting numbers
+docs/references/website/rv-s2-works-with-marks.md	102	fb9a68920107	-	0	place third-party logos officially, truthfully, with records
+docs/research/ai-film-1.md	353	2f7c1e9ebb43	3b355f389b47	4	plan references, stills first, check drift every cut
+docs/research/ai-film-2.md	139	48d0a86b5813	3d12a396ad02	1	plan usable seconds, scene briefs, review three scales

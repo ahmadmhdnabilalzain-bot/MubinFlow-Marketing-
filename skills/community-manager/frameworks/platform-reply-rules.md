@@ -66,7 +66,7 @@ covers it. Check the page again on the day; platforms change these rules.
 Private reply and window rules for Facebook, and comment controls for
 TikTok, X and LinkedIn, are in
 [platform steps](platform-report-steps.md) [S24][S25][S29]. TikTok
-business DM rules and Snapchat were not read; reply by hand there and do
+business DM and Snapchat rules are our judgement: reply by hand there and do
 not automate until a lead has read the live page.
 
 ## Decision rules

@@ -28,11 +28,12 @@ early.
 
 ## Payment terms
 
-- Invoice on the schedule in the contract; packages invoiced in advance
-  on the first working day [judgment].
-- Terms of 15 to 30 days are typical in the market [judgment]. Longer terms (60
-  to 90 days) are common with large and government-linked clients; price them
-  in, or ask for a deposit.
+- We sell fixed services, paid in full once intake is complete and before any
+  concept: no deposit, no terms, no quote to accept first. The invoice
+  practice below is background, not our policy.
+- Terms of 15 to 30 days are typical in the market [judgment]; we do not
+  offer them.
+- Every invoice carries supplier and recipient names, addresses, a unique
 - Every invoice carries supplier and recipient names, addresses, a unique
   number, issue date, description, quantities, rates and amounts in AED. The
   agency charges no VAT (LEDGER 4io), so no VAT amount shows and it is not
@@ -64,9 +65,9 @@ position for the Managing Director and counsel.
   term; it cannot be assigned. State what the client receives at
   hand-over. Assigning "everything, templates and tools included"
   is not on offer from the account manager.
-- **Reporting**: ask what decision the report serves. Offer a monthly
-  dashboard plus a fortnightly call in place of weekly written
-  reports, with a named exception report when a measure moves past a
+- **Reporting**: ask what decision the report serves. Ads get a live
+  dashboard and a monthly written report; content one report per period;
+  name an exception report when a measure moves past a
   limit. If weekly is kept, price the hours it adds.
 - **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
   reporting change for a named return, never a notice or price change.
@@ -95,10 +96,9 @@ Post-dated cheques are a normal UAE way to secure payment.
    the payment date.
 2. Day 7: Account Manager message to the day-to-day contact: "Can you confirm
    the date? Anything blocking on your side, such as a PO or an approval?"
-3. Day 14: call the contact; ask them to name the approver and date; confirm in
-   writing.
-4. Day 21: call the economic buyer with the Managing Director; offer a payment
-   plan; flag the health score.
+3. Day 14: written message asking for the approver and the date.
+4. Day 21: written message to the economic buyer; flag the health score.
+   We offer no payment plan.
 5. Day 30: hold discretionary work, in writing, keep work that drives results;
    agree the restart on payment date.
 6. Day 60: Managing Director decides: formal demand, legal route, or stopping

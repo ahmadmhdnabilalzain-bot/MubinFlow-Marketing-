@@ -35,11 +35,12 @@ So 3D is a choice that must beat a photograph and a button.
 - **Option 2, turntable**: 36 to 48 frames or a 1.5 MB loop, rendered in
   Blender from a modelled or scanned dish, played by scrub or tap.
   Works on every phone ([video-led pages](../../frameworks/video-led-pages.md)).
-- **Option 3, real-time dish**: one glb per hero dish, 600 KB or less
-  compressed with 1024 textures [judgment], loaded when the dish is
-  one swipe away, one shared canvas. For layered dishes (a burger, a
+- **Option 3, real-time dish**: one glb per hero dish, 600 KB
+  compressed with 1024 textures as a starting point [judgment], loaded when the
+  dish is one swipe away, one shared canvas. For layered dishes (a burger, a
   cake, a mezze board) lift the layers apart on scroll. [S706]
-- **Depart when**: the venue has no dish photographs yet; shoot first.
+- **Depart when**: the venue has no dish photographs yet; ask the client
+  for them (we sell no shoot). Without them, no model of a real dish.
 - **Trap**: a 3D dish that looks like plastic. A bad model sells worse
   than a good photograph. Get the model checked against the food by the
   chef before it goes live.

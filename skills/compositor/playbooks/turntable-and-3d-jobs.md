@@ -34,8 +34,8 @@ turntable, a tower reveal with an Arabic title, a packshot orbit.
    turns 360 degrees over exactly that many frames, so the last frame
    leads into the first.
 4. Set the size. Delivery is 1920 on the long edge; even sides; whole
-   fps from 12 to 60. 4K only when the client asks, and it is written
-   in the pass as asked.
+   fps from 12 to 60. A film is 1080p or 720p only: the template
+   refuses 4K.
 5. Title. An Arabic title is shaped outside Blender as a transparent
    picture, because Blender's own text draws Arabic back to front. A
    title with no Arabic letter is refused. The title picture is then
@@ -86,7 +86,7 @@ The job data, the report, the stills, the film, and the rows in the
 - A stand-in model shown as the real product.
 - A turn of 359 or 361 degrees: a visible jump on the loop.
 - Arabic typed into 3D text: letters reversed and unjoined.
-- 4K rendered "to be safe": cost and time with no one asking.
+- 4K film rendered "to be safe": not delivered at all (5ay).
 
 ## Effort
 

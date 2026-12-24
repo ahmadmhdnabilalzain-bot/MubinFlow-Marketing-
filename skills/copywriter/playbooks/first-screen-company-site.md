@@ -61,7 +61,9 @@ What they share:
    what the company is so the headline can be about the customer.
    Example shape: "Business software, built in the UAE". Done when
    it contains a noun a buyer would search for.
-2. **Headline** (4 to 7 words, one idea): what the company makes
+2. **Headline** (aim for 2 to 4 words, one idea; 8 or more fails
+   review; words the client or owner approved stand as they are): what the
+   company makes
    possible, for whom. Concrete verb, a business noun, no slogan
    grammar. Done when a stranger can state back what the company
    does and for whom without reading anything else.
@@ -116,7 +118,7 @@ six are coming. Product names are invented.
 1. **Before**: "Approved." Why it fails: a status word with no
    subject; the visitor asks "approved by whom, for what?" It is the
    company's internal stage, not a customer fact.
-   **After**: "One platform for the businesses that run the UAE."
+   **After**: "One platform for UAE businesses."
    Eyebrow: "Business software, built in the UAE". Lead: "Eight
    products for retail, clinics, logistics, property and more. One
    account, one set of data, in Arabic and English."
@@ -128,18 +130,15 @@ six are coming. Product names are invented.
 3. **Before**: "Arabic first, English its equal." Why it fails: it
    is a language claim made as the headline, and it opens with the
    how, not the what. Language belongs in the proof line.
-   **After**: "Software that runs UAE businesses, in both languages."
-   Better still: "Business software made for how the UAE works."
+   **After**: "Software for UAE businesses."
    Proof line: "Arabic and English, right to left and left to
    right, in every product."
 4. **Before**: "Quiet by design." Why it fails: a design attitude
    with no noun; it could front a lamp or a bank.
-   **After**: "Business software that stays out of your way."
-   Better, because it names the category: "The business software
-   that keeps the work moving, not the screen busy."
+   **After**: "Business software, out of your way."
 5. **Before**: "Eight products. Two live." Why it fails: a status
    line as the headline; it announces that six things do not exist.
-   **After**: "Eight products. One way to run your business."
+   **After**: "Eight products. One system."
    Lead: "Start with the two that are live: [Product A] for sales
    and [Product B] for stock. Add the rest as they open, on the same
    account."
@@ -152,28 +151,28 @@ six are coming. Product names are invented.
 7. **Before**: "Innovative solutions for every sector." (no noun, no
    sector)
    **After**: "Software for clinics, shops, fleets and landlords."
-   Names four customers in six words.
+   Names four customers in seven words.
 8. **Before**: "We build what business needs." (circular)
-   **After**: "Book it, track it, bill it: all in one place."
+   **After**: "Book, track, bill. One place."
 9. **Before**: "Trusted by the best." (unnamed, unprovable)
    **After**: Proof line: "Two products live; used daily by [number
    the client states] businesses." If there is no number, write
    nothing there; do not guess.
 10. **Before**: "Built for your business." (fits every company)
-    **After**: "Built for UAE retailers: stock, sales and VAT
-    invoices in one app." Names the sector and the real jobs.
+    **After**: "One app for UAE retailers." Lead: "Stock, sales and
+    VAT invoices." Names the sector and the real jobs.
 11. **Before**: Button "Learn more" / "Get started".
     **After**: "See the products" and "Explore by sector".
 12. **Before**: "Digital transformation, simplified."
-    **After**: "Replace your spreadsheets and paper forms with one
-    system your whole team can use on day one."
+    **After**: "One system, not spreadsheets." Lead: "Replaces paper
+    forms too; your whole team can use it on day one."
 13. **Before** (an agency's selling point on a product site): "Fast,
     secure, scalable, 24/7 support."
     **After**: one measured fact only, for example "Set up in a
     day" if the client has measured it; otherwise say what the
     product does.
-14. **Before**: "Reimagine everything." **After**: "Your clinic's
-    diary, notes and invoices in one place." Concrete beats grand.
+14. **Before**: "Reimagine everything." **After**: "Your clinic in one place."
+    Lead: "Diary, notes and invoices." Concrete beats grand.
 
 ## Anti-patterns
 

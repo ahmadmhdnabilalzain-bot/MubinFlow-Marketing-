@@ -8,7 +8,7 @@ Client; package name; months; sheet date. One line each; a senior
 fills the package exactly as offered.
 
 ## Order header (standalone services only)
-Route; rounds sold (one); the rounds block shown apart; the apart
+Route; no round line (rounds are included); the apart
 lines. Provider fees are never on the sheet (4dy).
 
 ## Assumed mix (change here only)

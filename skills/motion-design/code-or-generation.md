@@ -12,6 +12,12 @@ Requests, models, the attempt rule and fallbacks are in
 [media-generation](../media-generation/SKILL.md); this file decides
 whether to go there at all.
 
+**Code may draw lettering only** (the owner's rule): a wordmark, a
+monogram, a headline, moving or 3D type, at top craft; a name merely
+typed in a font fails. Also allowed: small one-colour menu icons and bars
+or lines of real figures. No object, logo symbol, illustration, device,
+screen, steam, particle or other picture is drawn by code.
+
 ## What is judged, and what makes a render cheap
 
 - **The result beside its references**: would the five leading
@@ -34,20 +40,20 @@ whether to go there at all.
 
 Cost and risk order the routes; it never says one is lesser work.
 
-1. **Code sets it.** Type, charts, interface screens, the logo,
-   licensed icons, gradients, patterns, particles with a seed, colour,
-   light, sky and ground, a camera move over a supplied still. A thing
-   a viewer would name (a product, a device, a room, a person) is never
-   made here: it comes from a file.
+1. **Code sets it.** Lettering, the charts of real figures, plain colour
+   fields and gradients, over supplied or generated pictures, and a
+   camera move over a still. A thing a viewer would name (a product, a
+   device, a room, a person, a sky) is never made here: it comes from a
+   file.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
 3. **The client's own footage or licensed footage with the right to
    use it** (video-production `ugc-and-rights.md`), edited and
    graded.
-4. **A new shoot**, when a person or real place is the point.
-5. **Generation**, when none of the above can make the shot well and
-   the shot is not one of the "never" list below.
+4. **Generation**, when none of the above can make the shot well and
+   the shot is not one of the "never" list below. A shoot is not sold:
+   use the client's own photographs and footage, or generate.
 
 Write the choice on the sheet: "code: <why>" or "photo with motion:
 <why>", beside media-generation's "template render: <why>". The why is
@@ -56,30 +62,22 @@ a reason of the job. Delivering without a generation is a success.
 
 ## What code draws well
 
-- Anything made of text, lines, flat shapes, brand colours and
-  supplied artwork; anything that must be exact (price, figure,
-  label, Arabic lettering, logo).
+- Lettering: headlines, prices, labels, Arabic lettering and moving or
+  3D type that must be exact, over a picture or a plain colour field.
+- Bars and lines of real figures, and small one-colour menu icons.
 - Anything that must be repeated in many sizes or languages
-  ([templates-and-systems.md](templates-and-systems.md)).
-- Particle and light effects that are abstract: dust, confetti,
-  sparkles, light sweeps, noise grain, bokeh dots, with a seed so
-  every render is the same [S8].
-- Backgrounds: gradients, mesh shapes, patterns, subtle motion
-  textures drawn from noise functions.
-- Lit, shaded, physically simulated scenes (Three.js, Blender,
-  WebGL and GLSL): falling, pouring, colliding and settling things,
-  with depth of field and motion blur.
-- Layout animatics: simple shapes that place and time a piece before
-  the final render ([product-and-hook-frame.md](product-and-hook-frame.md)).
-- Illustration, where the brand's documented style is illustration.
+  ([templates-and-systems.md](templates-and-systems.md)), with the
+  logo and pictures placed from supplied files.
+- Layout animatics that are never delivered: simple shapes that place
+  and time a piece ([product-and-hook-frame.md](product-and-hook-frame.md)).
 
-## What code finds hard
+## What code may not draw
 
-Natural human motion, hands pouring or holding, faces, animals,
-landscapes, fabric in wind, a believable crowd. Code reaches these
-only with a real simulation or rig and the time to light and finish
-it; otherwise choose footage, a photo or generation, for that reason
-of the job, written on the sheet.
+Objects and every other picture: people, hands, animals, landscapes,
+products, liquids, steam, particles, backgrounds made as pictures,
+illustrations, device frames, app screens and logo symbols. Take them
+from the client's files or footage, or generate them, and say so on the
+sheet.
 
 ## What generation must never be asked for
 
@@ -120,14 +118,12 @@ A generated clip is footage to be matched, not a finished layer.
 ## Worked mini-example
 
 Rimal Roastery, a 6-second hero loop of steam over a cup, 1:1.
-Options: (a) generate a steam clip; (b) draw steam in code as 24
-soft sprites rising on seeded paths with blurred edges, blended
-with screen mode over the client's cup photograph. Choice: (b). The
-cup is the client's real product, so the product stays true; the
-render is deterministic; no call is spent. If the client wants
-real hands pouring, (b) fails and the shot moves to footage or, if
-that cannot be shot, a generation request with the cup supplied as
-a reference and a fallback to the still.
+Steam is a picture, so code does not draw it. Options: (a) generate the
+steam on the client's cup photograph; (b) a slow push-in on the still.
+Try (a) with the cup supplied as the reference and the still as
+fallback, or (b) alone if the steam is not needed. The cup is the
+client's real product, so the product stays true. If the client wants
+real hands pouring, use their own footage or a generation request.
 
 ## Failure modes
 
@@ -143,7 +139,6 @@ a reference and a fallback to the still.
   and have the piece laid beside its references by blind model viewers
   (`packages/viewer-frames`) that did not make it
   (`docs/standards/quality-bar.md`).
-- Generating a background that a gradient would serve.
 - Generating a shot that includes a logo or the product's label.
 - Spending the second attempt on wording when the model cannot do the
   action.
@@ -154,9 +149,8 @@ a reference and a fallback to the still.
 
 Pick the route per shot, not per piece. [judgment]
 
-- Code (SVG, canvas, HTML, Remotion): fits type, interfaces,
-  diagrams, data, logos and anything with exact geometry or text in
-  two scripts. Does not fit organic light, skin or fabric.
+- Code (SVG, canvas, HTML): lettering in two scripts, and bars or lines
+  of real figures. Nothing else is drawn by code.
 - Footage or a client photograph with light motion (push-in, parallax
   from a layered still): fits a product or place the client owns.
   Does not fit a subject with no clean source.
@@ -164,14 +158,13 @@ Pick the route per shot, not per piece. [judgment]
   not the product and carries no text. Never for the product, a
   face of a real person, a logo or Arabic text; check the licence
   and the platform's label rule for generated media.
-- A lit 3D model: fits a product that must turn or be shown from
-  many sides. Costs modelling time; see the 3D literacy file.
-- Mixed: a coded frame over a plate. The default for adverts: the
-  words are code, the picture is real.
-- Decision order: code if exact; footage if real; model if it must
-  turn; generation only for what nobody sees closely.
+- A product that must turn or be shown from many sides: the client's
+  photographs or footage of it, or a generated shot from them.
+- Mixed: a coded lettering frame over a plate. The default for adverts:
+  the words are code, the picture is real or generated.
+- Decision order: code for lettering and figures; footage if real;
+  generation for the rest, never for the client's product.
 
 Traps: generation for text; one generated clip stretched to a
-15-second piece; a coded shot with no light that reads cheap
-([depth and richness](depth-and-richness.md)); a licence read once and
+15-second piece; a picture drawn by code; a licence read once and
 trusted for every later clip.

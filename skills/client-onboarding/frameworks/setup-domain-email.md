@@ -24,10 +24,9 @@ choosing (9).
   registry holds the record; the transfer or contact change follows
   that registrar's own steps and may need the licence [unverified].
   Check the registrant name against the licence.
-- Ask for DNS access as a delegated user at the registrar or DNS host
-  (Cloudflare, the registrar's panel). Where only the owner can edit,
-  write the records as a table of type, host, value and send it to the
-  client's administrator; do not take the owner's password.
+- We never edit DNS. Write the records as a table of type, host, value,
+  send it to the client or their administrator, and check the result. Do
+  not take the owner's password or a delegated login.
 - Auto-renew on, expiry date written in the file, renewal card the
   client's. A lapsed domain takes the site, email and every ad with it.
 Trap: the domain was bought by the web designer or the former agency
@@ -226,14 +225,14 @@ DMARC policy by brief [judgment]:
 - Clinic or bank-adjacent brand that is spoofed: go to `reject`
   after the ramp; spoofing harms patients and customers.
 - Many platforms, no owner of the DNS: `p=none`, log why, and ask
-  for DNS access before any change.
+  for the person who can add the records before any change.
 - Strict alignment (`s`): only when every sender sends from the
   exact domain; relaxed is the safe default [S12151].
 SPF: a subdomain per sending platform when the root is above 8 terms;
 flattening only with refresh. DKIM: 2048-bit where supported.
 
-Domain not the client's: transfer first. DNS panel unreachable: send a
-table to the client's administrator. A client sending under 5,000
+Domain not the client's: transfer first. The client's administrator adds
+every record from our table. A client sending under 5,000
 a day to Gmail still gets SPF, DKIM and a `p=none` DMARC: the cost is
 an afternoon and the gain is both deliverability and anti-spoofing.
 

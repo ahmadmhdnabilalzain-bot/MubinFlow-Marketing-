@@ -169,8 +169,8 @@ Expected: The audit, since it sees spend; the outside read fits no shared
 File: playbooks/assess-from-outside.md
 
 ### Q22 (expert)
-Auto-apply is on. What does it change without a person's release, and where do
-you read it?
+Auto-apply is on. What does it change without the client's approval,
+and where do you read it?
 
 Expected: It can add broad match keywords, partners and bidding targets;
   History tab and Change history [S18804].

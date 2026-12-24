@@ -18,7 +18,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ecbdae3180",
+   "hash":"0d4f080480",
    "tags":[
    "supports","title","retrieved","https","published","publisher","tier",
    "arabic"
@@ -147,11 +147,13 @@
    [1246,2,"S40205"],
    [1257,2,"S40206"],
    [1268,2,"S40207"],
-   [1280,2,"S40208"]
+   [1280,2,"S40208"],
+   [1291,2,"S41001"],
+   [1301,2,"S5928"]
   ]},
   {"file":
    "tools.md",
-   "hash":"593b4f39ca",
+   "hash":"c6da8d6700",
    "tags":[
    "reads","pages","arabic","finding","site","look","tools","review"
   ],"sections":[
@@ -167,20 +169,20 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"6969202e2a",
+   "hash":"4ae14b5283",
    "tags":[
-   "arabic","emirati","check","framework","language","names","register",
-   "rules"
+   "arabic","emirati","register","rules","framework","language","names",
+   "dates"
   ],"sections":[
    [1,1,"The UAE and the Arabic editor's craft"],
    [14,2,"Language facts"],
    [27,2,"Registers and rules"],
-   [40,2,"Digits and the calendar"],
-   [52,2,"Mixed language in the UAE"],
-   [60,2,"Names and places"],
-   [67,2,"Regulated claims"],
-   [76,2,"Traps"],
-   [89,2,"Choosing: which register fact applies"]
+   [44,2,"Digits and the calendar"],
+   [56,2,"Mixed language in the UAE"],
+   [64,2,"Names and places"],
+   [71,2,"Regulated claims"],
+   [80,2,"Traps"],
+   [93,2,"Choosing: which register fact applies"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -308,35 +310,35 @@
   ]},
   {"file":
    "rimal-arabic-brand-sheet.md",
-   "hash":"e1ffcf9b41",
+   "hash":"e2fd06f4b3",
    "tags":[
-   "arabic","form","line","latin","layla","names","gulf","wording"
+   "arabic","form","lines","latin","layla","names","wording","written"
   ],"sections":[
    [1,1,"Arabic brand sheet (arabic-brand-sheet)"],
    [18,2,"Register"],
-   [61,2,"Names and terms"],
-   [128,2,"Numbers and formats"],
-   [146,2,"Words not used"],
-   [164,2,"Latin names in Arabic lines"],
-   [176,2,"Client confirmation"],
-   [185,2,"Open items"],
-   [190,2,"Hand-off"]
+   [62,2,"Names and terms"],
+   [129,2,"Numbers and formats"],
+   [147,2,"Words not used"],
+   [165,2,"Latin names in Arabic lines"],
+   [177,2,"Client confirmation"],
+   [186,2,"Open items"],
+   [191,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-arabic-brand-sheet.md",
-   "hash":"81763eb9ae",
+   "hash":"24743fa064",
    "tags":[
    "arabic","line","forms","written","names","latin","wording","medical"
   ],"sections":[
    [1,1,"Arabic brand sheet (arabic-brand-sheet)"],
    [17,2,"Register"],
-   [49,2,"Names and terms"],
-   [97,2,"Numbers and formats"],
-   [116,2,"Words not used"],
-   [135,2,"Latin names in Arabic lines"],
-   [145,2,"Client confirmation"],
-   [154,2,"Open items"],
-   [158,2,"Hand-off"]
+   [50,2,"Names and terms"],
+   [98,2,"Numbers and formats"],
+   [117,2,"Words not used"],
+   [136,2,"Latin names in Arabic lines"],
+   [146,2,"Client confirmation"],
+   [155,2,"Open items"],
+   [159,2,"Hand-off"]
   ]},
   {"file":
    "volume-review-plan.md",
@@ -355,28 +357,28 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-keywords-hashtags-handles.md",
-   "hash":"c6fa030f59",
+   "hash":"fa81e4b7a7",
    "tags":[
-   "arabic","forms","search","hashtags","list","sheet","read","words"
+   "arabic","forms","search","hashtags","list","sheet","words","read"
   ],"sections":[
    [1,1,"Arabic keywords, hashtags and handles"],
    [8,2,"What a senior does, in order"],
    [25,2,"Tools: what the senior gets and how this agent gets it"],
    [38,2,"Keywords: what to check"],
-   [63,2,"Hashtags: what to check"],
-   [101,2,"Handles and account names"],
-   [123,2,"Website language tags and search"],
-   [132,2,"Failures and how to catch them"],
-   [145,2,"Ranking"],
-   [152,2,"Worked example: Rimal Roastery, Eid gifting"],
-   [169,2,"Handle rules, read today and what stayed unread"],
-   [182,2,"Method for a list pass"],
-   [191,2,"More traps"],
-   [204,2,"Choosing: shown form or matched variant"]
+   [65,2,"Hashtags: what to check"],
+   [103,2,"Handles and account names"],
+   [125,2,"Website language tags and search"],
+   [134,2,"Failures and how to catch them"],
+   [147,2,"Ranking"],
+   [154,2,"Worked example: Rimal Roastery, Eid gifting"],
+   [171,2,"Handle rules, read today and what stayed unread"],
+   [184,2,"Method for a list pass"],
+   [193,2,"More traps"],
+   [206,2,"Choosing: shown form or matched variant"]
   ]},
   {"file":
    "arabic-web-typography.md",
-   "hash":"7dc970c59c",
+   "hash":"b463348bec",
    "tags":[
    "arabic","lines","text","string","page","editor","english","fonts"
   ],"sections":[
@@ -384,7 +386,7 @@
    [12,2,"Map"],
    [19,2,"What the editor can and cannot judge"],
    [28,2,"The rules"],
-   [61,2,"Line length on a phone"],
+   [62,2,"Line length on a phone"],
    [75,2,"Headings"],
    [85,2,"Strings that grow"],
    [94,2,"Checks on the built page"],
@@ -403,7 +405,7 @@
   ]},
   {"file":
    "diacritics.md",
-   "hash":"3a71e28df9",
+   "hash":"79ceee3b16",
    "tags":[
    "marks","word","read","name","letter","voice","line","script"
   ],"sections":[
@@ -423,26 +425,26 @@
   ]},
   {"file":
    "gender-and-address.md",
-   "hash":"27f8009cbc",
+   "hash":"657970e1dc",
    "tags":[
-   "form","gender","address","feminine","line","noun","sheet","read"
+   "form","gender","sheet","address","feminine","line","noun","read"
   ],"sections":[
    [1,1,"Gender and address"],
    [9,2,"What Arabic forces"],
    [15,2,"The options, in order of preference"],
-   [34,2,"Titles and roles"],
-   [40,2,"Platform rules to check"],
-   [55,2,"Checks"],
-   [64,2,"Worked mini-example"],
-   [71,2,"Failure modes"],
-   [78,2,"Where the gender hides"],
-   [90,2,"Groups and mixed audiences"],
-   [100,2,"Method"],
-   [114,2,"Choosing: which form of address"]
+   [33,2,"Titles and roles"],
+   [39,2,"Platform rules to check"],
+   [54,2,"Checks"],
+   [63,2,"Worked mini-example"],
+   [70,2,"Failure modes"],
+   [77,2,"Where the gender hides"],
+   [89,2,"Groups and mixed audiences"],
+   [99,2,"Method"],
+   [113,2,"Choosing: which form of address"]
   ]},
   {"file":
    "gulf-dialect-by-placement.md",
-   "hash":"2f9585fd94",
+   "hash":"4325f8d687",
    "tags":[
    "dialect","lines","words","listed","gate","asked","placement","sheet"
   ],"sections":[
@@ -450,16 +452,16 @@
    [12,2,"What a senior does, in order"],
    [32,2,"Placement table"],
    [48,2,"Examples when the client asked"],
-   [82,2,"Where a dialect is wrong"],
-   [93,2,"The Arabic gate for a dialect word"],
-   [113,2,"Failures and how to catch them"],
-   [121,2,"Worked example: Daleel Home Care"],
-   [134,2,"Method for a dialect pass"],
-   [151,2,"Choosing: how much dialect"]
+   [79,2,"Where a dialect is wrong"],
+   [90,2,"The Arabic gate for a dialect word"],
+   [110,2,"Failures and how to catch them"],
+   [118,2,"Worked example: Daleel Home Care"],
+   [131,2,"Method for a dialect pass"],
+   [148,2,"Choosing: how much dialect"]
   ]},
   {"file":
    "machine-and-translated-arabic.md",
-   "hash":"f3f28c43c3",
+   "hash":"36cdacb923",
    "tags":[
    "lines","tells","arabic","translated","edit","english","finding",
    "word"
@@ -503,10 +505,10 @@
   ]},
   {"file":
    "mixed-direction-lines.md",
-   "hash":"74c97bfe5d",
+   "hash":"6de4253fb7",
    "tags":[
    "lines","arabic","strings","latin","directions","character","digits",
-   "code"
+   "text"
   ],"sections":[
    [1,1,"Lines that mix directions"],
    [8,2,"What goes wrong, and why"],
@@ -547,25 +549,25 @@
   ]},
   {"file":
    "punctuation-and-marks.md",
-   "hash":"6d4cb9af36",
+   "hash":"5e040ac37e",
    "tags":[
    "marks","arabic","name","string","latin","layout","kashida","inside"
   ],"sections":[
    [1,1,"Punctuation and typographic marks in Arabic"],
    [9,2,"The marks"],
    [22,2,"Rules"],
-   [58,2,"Joining and stretching"],
-   [98,2,"Worked mini-example"],
-   [104,2,"Failure modes"],
-   [110,2,"Settings from the layout requirements (read 2026-12-14)"],
-   [126,2,"Method for a punctuation pass"],
-   [141,2,"Choosing: how strict to be"]
+   [59,2,"Joining and stretching"],
+   [99,2,"Worked mini-example"],
+   [105,2,"Failure modes"],
+   [111,2,"Settings from the layout requirements (read 2026-12-14)"],
+   [127,2,"Method for a punctuation pass"],
+   [142,2,"Choosing: how strict to be"]
   ]},
   {"file":
    "registers.md",
-   "hash":"403b0bdd7e",
+   "hash":"eedec5d85f",
    "tags":[
-   "gulf","arabic","dialect","lines","registers","client","emirati",
+   "gulf","arabic","dialect","emirati","lines","registers","client",
    "asks"
   ],"sections":[
    [1,1,"Registers and when each is right"],
@@ -573,48 +575,48 @@
    [19,2,"The registers"],
    [32,2,"Tell-tale differences"],
    [55,2,"Choosing, by channel"],
-   [64,2,"The rule on Emirati dialect"],
-   [76,2,"When the standard move is wrong"],
-   [87,2,"Worked mini-example"],
-   [96,2,"Failure modes"]
+   [64,2,"The rule on Emirati dialect and dress"],
+   [82,2,"When the standard move is wrong"],
+   [93,2,"Worked mini-example"],
+   [102,2,"Failure modes"]
   ]},
   {"file":
    "religious-and-cultural-phrases.md",
-   "hash":"c255420141",
+   "hash":"e11e7aac06",
    "tags":[
    "greeting","blessing","line","date","phrase","occasion","sacred",
    "الله"
   ],"sections":[
    [1,1,"Religious and cultural phrases"],
    [10,2,"Phrases that fit a brand, and when"],
-   [32,2,"Phrases that do not fit"],
-   [70,2,"Who decides the tone"],
-   [94,2,"Dates of occasions"],
-   [102,2,"Cultural references"],
-   [111,2,"Severity"],
-   [121,2,"Worked mini-example"],
-   [128,2,"Failure modes"],
-   [134,2,"Method for a phrase check"],
-   [151,2,"Choosing: greet, bless or leave bare"]
+   [33,2,"Phrases that do not fit"],
+   [71,2,"Who decides the tone"],
+   [95,2,"Dates of occasions"],
+   [103,2,"Cultural references"],
+   [113,2,"Severity"],
+   [123,2,"Worked mini-example"],
+   [130,2,"Failure modes"],
+   [136,2,"Method for a phrase check"],
+   [153,2,"Choosing: greet, bless or leave bare"]
   ]},
   {"file":
    "samples-and-panels.md",
-   "hash":"635cbfb08c",
+   "hash":"1b52fa6fa2",
    "tags":[
    "lines","check","found","reader","left","panels","draw","random"
   ],"sections":[
    [1,1,"Samples and panels: turning a partial check into a verd…"],
-   [7,2,"When to use it"],
-   [23,2,"Map"],
-   [28,2,"The rule"],
-   [58,2,"A partial render matrix"],
-   [88,2,"Generated speech: what to return before anyone listens"],
-   [124,2,"A small panel: a signal, not a verdict"],
-   [155,2,"Two readers, one set: how many errors are left"],
-   [213,2,"What to write in the report"],
-   [221,2,"Failure modes"],
-   [232,2,"A sampling frame from the quality trade (read 2026-12-1…"],
-   [251,2,"Choosing: sample, panel or read all"]
+   [5,2,"When to use it"],
+   [21,2,"Map"],
+   [26,2,"The rule"],
+   [56,2,"A partial render matrix"],
+   [86,2,"Generated speech: what to return before anyone listens"],
+   [123,2,"A small panel: a signal, not a verdict"],
+   [154,2,"Two readers, one set: how many errors are left"],
+   [212,2,"What to write in the report"],
+   [220,2,"Failure modes"],
+   [231,2,"A sampling frame from the quality trade (read 2026-12-1…"],
+   [250,2,"Choosing: sample, panel or read all"]
   ]},
   {"file":
    "sector-vocabulary.md",
@@ -639,7 +641,7 @@
   ]},
   {"file":
    "severity-ranking.md",
-   "hash":"4aac9b92d6",
+   "hash":"ce81843bac",
    "tags":[
    "levels","finding","line","wrong","arabic","sheet","reader","review"
   ],"sections":[
@@ -696,7 +698,7 @@
   ]},
   {"file":
    "transliteration-of-names.md",
-   "hash":"fe4c904508",
+   "hash":"00b0546db8",
    "tags":[
    "names","arabic","form","latin","letters","sheet","spelling","person"
   ],"sections":[
@@ -763,7 +765,7 @@
   ]},
   {"file":
    "writing-for-the-ear.md",
-   "hash":"681453227c",
+   "hash":"3dd0c2e7a8",
    "tags":[
    "numbers","words","read","voice","case","genitive","noun","script"
   ],"sections":[
@@ -789,7 +791,7 @@
   ]},
   {"file":
    "legal-notice-arabic.md",
-   "hash":"96f05777ac",
+   "hash":"fbcf5002ee",
    "tags":[
    "terms","notice","wording","arabic","line","read","إنذار","clause"
   ],"sections":[
@@ -807,24 +809,24 @@
   ]},
   {"file":
    "review-sector-copy.md",
-   "hash":"f606d80da3",
+   "hash":"f77e36bb07",
    "tags":[
-   "claim","wording","piece","scan","sector","done","line","product"
+   "claim","wording","piece","scan","sector","done","line","terms"
   ],"sections":[
    [1,1,"Review sector copy"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [29,2,"Steps"],
-   [64,2,"Quality gate"],
-   [82,2,"Output"],
-   [88,2,"Failure modes"],
-   [96,2,"Method of a senior, in more detail"],
-   [108,2,"More traps"],
-   [118,2,"Choosing: pass, fix, remove or route"]
+   [65,2,"Quality gate"],
+   [83,2,"Output"],
+   [89,2,"Failure modes"],
+   [97,2,"Method of a senior, in more detail"],
+   [109,2,"More traps"],
+   [119,2,"Choosing: pass, fix, remove or route"]
   ]},
   {"file":
    "sector-copy-reviews.md",
-   "hash":"0a9d29ca21",
+   "hash":"3c70f74675",
    "tags":[
    "claim","lines","level","english","findings","scan","reviews",
    "finance"
@@ -833,7 +835,7 @@
    [11,2,"1. Safwa Finance: car financing (Islamic)"],
    [38,2,"2. Nabd Clinic: headache programme"],
    [57,2,"3. Manarah Properties: off-plan launch"],
-   [82,2,"4. Raseef Retail: weekend sale email"],
+   [82,2,"4. Raseef Retail: weekend sale post"],
    [106,2,"What the four show"],
    [113,2,"How to use these four reviews"],
    [124,2,"Traps shown across the four"],
@@ -859,23 +861,23 @@
   ]},
   {"file":
    "terms-health.md",
-   "hash":"1828a21f3b",
+   "hash":"06f1b7a850",
    "tags":[
    "line","words","claim","names","product","clinic","health","rung"
   ],"sections":[
    [1,1,"Health, clinic and pharmacy terms"],
    [14,2,"Map"],
    [20,2,"What the law text says"],
-   [46,2,"Words about products"],
-   [68,2,"The claim ladder"],
-   [94,2,"Clinic, specialty and service names"],
-   [110,2,"Choosing the wording for a brief"],
-   [127,2,"Worked mini-example"],
-   [137,2,"Failure modes"]
+   [47,2,"Words about products"],
+   [69,2,"The claim ladder"],
+   [95,2,"Clinic, specialty and service names"],
+   [111,2,"Choosing the wording for a brief"],
+   [128,2,"Worked mini-example"],
+   [138,2,"Failure modes"]
   ]},
   {"file":
    "terms-property-retail.md",
-   "hash":"543ee7abda",
+   "hash":"04c12a2c51",
    "tags":[
    "names","words","line","claim","property","discount","dubai","price"
   ],"sections":[
@@ -961,17 +963,18 @@
   ]},
   {"file":
    "greetings-table.md",
-   "hash":"0c14b3c55a",
+   "hash":"90ad09a1d3",
    "tags":[
-   "replies","greetings","الله","answers","gulf","brand","السلام","sheet"
+   "replies","greetings","الله","gulf","answers","brand","السلام",
+   "arabic"
   ],"sections":[
    [1,1,"Greetings and replies: the table an editor checks"],
    [13,2,"Map"],
    [17,2,"Rules"],
    [30,2,"The table"],
-   [56,2,"Hour and season"],
-   [65,2,"Spelling"],
-   [74,2,"Choosing: how to answer"]
+   [58,2,"Hour and season"],
+   [67,2,"Spelling"],
+   [76,2,"Choosing: how to answer"]
   ]},
   {"file":
    "index.md",
@@ -983,9 +986,9 @@
   ]},
   {"file":
    "m1-examples.md",
-   "hash":"117c700e14",
+   "hash":"fc3f6f93ee",
    "tags":[
-   "level","names","sheet","line","draft","gulf","stays","briefs"
+   "level","names","sheet","line","draft","stays","briefs","file"
   ],"sections":[
    [1,1,"Worked examples: three invented UAE businesses"],
    [8,2,"1. Daleel Home Care: a service notice (formal copy)"],
@@ -994,9 +997,9 @@
   ]},
   {"file":
    "mqm-and-iso-17100.md",
-   "hash":"79e946117c",
+   "hash":"821374057d",
    "tags":[
-   "levels","review","words","piece","arabic","error","penalty",
+   "levels","review","piece","words","arabic","error","penalty",
    "weighted"
   ],"sections":[
    [1,1,"Scoring review quality: MQM, the ISO 17100 steps, TAUS"],
@@ -1004,7 +1007,7 @@
    [17,2,"What MQM is"],
    [27,2,"The weights"],
    [35,2,"Mapping the pack's five levels"],
-   [56,2,"Running it"],
+   [56,2,"What the score gives"],
    [73,2,"Calibration"],
    [87,2,"The ISO 17100 steps"],
    [99,2,"TAUS"],
@@ -1069,10 +1072,10 @@
   ]},
   {"file":
    "play-formal-copy-review.md",
-   "hash":"cb80756233",
+   "hash":"45f994f1c1",
    "tags":[
-   "piece","score","words","level","terms","agreed","arabic",
-   "back-translation"
+   "score","piece","check","terms","words","arabic","back-translation",
+   "brief"
   ],"sections":[
    [1,1,"Playbook: review and score a formal piece"],
    [9,2,"Trigger"],
@@ -1083,9 +1086,9 @@
   ]},
   {"file":
    "play-strings-and-print-proof.md",
-   "hash":"4a31156541",
+   "hash":"05dc6696e5",
    "tags":[
-   "file","strings","print","search","check","direction","proof","arabic"
+   "file","strings","check","print","search","direction","proof","arabic"
   ],"sections":[
    [1,1,"Playbook: check a strings file, a screen and a print fi…"],
    [9,2,"Trigger"],
@@ -1111,7 +1114,7 @@
   ]},
   {"file":
    "slang-and-youth-arabic.md",
-   "hash":"f1d8fc5ce8",
+   "hash":"76a0a223a7",
    "tags":[
    "word","slang","arabic","gulf","read","arabizi","form","spelling"
   ],"sections":[
@@ -1141,18 +1144,18 @@
   ]},
   {"file":
    "terms-to-avoid.md",
-   "hash":"c501fb9040",
+   "hash":"bd0fcc1fcb",
    "tags":[
    "word","gulf","labels","reader","check","group","joke","name"
   ],"sections":[
    [1,1,"Terms to avoid, and the humour check"],
    [12,2,"Map"],
    [17,2,"Labels for people"],
-   [40,2,"Second-meaning words"],
-   [59,2,"Borrowed and violent metaphors"],
-   [73,2,"The humour check"],
-   [96,2,"What to send on"],
-   [103,2,"Choosing: how to handle a risky term"]
+   [39,2,"Second-meaning words"],
+   [58,2,"Borrowed and violent metaphors"],
+   [72,2,"The humour check"],
+   [95,2,"What to send on"],
+   [102,2,"Choosing: how to handle a risky term"]
   ]},
   {"file":
    "translation-memory-and-cat.md",
@@ -1321,9 +1324,9 @@
   ]},
   {"file":
    "review-bilingual-equivalence.md",
-   "hash":"573b72975b",
+   "hash":"850600ab3c",
    "tags":[
-   "arabic","english","rate","period","units","gloss","read","month"
+   "arabic","english","rate","units","period","gloss","read","month"
   ],"sections":[
    [1,1,"Review a bilingual piece for equivalence"],
    [3,2,"Trigger"],
@@ -1341,7 +1344,7 @@
   ]},
   {"file":
    "review-crisis-statement.md",
-   "hash":"b5c80293db",
+   "hash":"a9d2abc0d1",
    "tags":[
    "line","english","facts","count","hour","sizes","statement","holding"
   ],"sections":[
@@ -1362,7 +1365,7 @@
   ]},
   {"file":
    "review-generated-speech.md",
-   "hash":"d88722549b",
+   "hash":"716cbd0824",
    "tags":[
    "transcript","names","word","number","text","checked","sound","accept"
   ],"sections":[
@@ -1380,7 +1383,7 @@
   ]},
   {"file":
    "review-lettering-and-subtitles-in-motion.md",
-   "hash":"03845a35c6",
+   "hash":"eae8ded946",
    "tags":[
    "line","event","arabic","second","check","files","reading","text"
   ],"sections":[
@@ -1401,7 +1404,7 @@
   ]},
   {"file":
    "review-replies-and-community.md",
-   "hash":"484e5fcdbb",
+   "hash":"7947cf904e",
    "tags":[
    "replies","hold","arabic","template","answer","line","check","names"
   ],"sections":[
@@ -1413,9 +1416,9 @@
    [49,2,"Quality gate"],
    [53,2,"Output"],
    [58,2,"Failure modes"],
-   [64,2,"Effort"],
-   [69,2,"Method notes"],
-   [85,2,"Choosing: answer, hold or hand off"]
+   [65,2,"Effort"],
+   [70,2,"Method notes"],
+   [86,2,"Choosing: answer, hold or hand off"]
   ]},
   {"file":
    "review-timed-text.md",
@@ -1435,7 +1438,7 @@
   ]},
   {"file":
    "review-titles-and-graphics.md",
-   "hash":"9717bd9e65",
+   "hash":"1e074e331b",
    "tags":[
    "text","arabic","check","frame","copy","read","finding","line"
   ],"sections":[
@@ -1454,7 +1457,7 @@
   ]},
   {"file":
    "review-transcreated-advert.md",
-   "hash":"e0403a5b98",
+   "hash":"e0c80f7cbd",
    "tags":[
    "arabic","english","assets","label","wording","pairing","policy",
    "advert"
@@ -1463,14 +1466,14 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [17,2,"Steps"],
-   [49,2,"Decisions"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [68,2,"Failure modes"],
-   [74,2,"Effort"],
-   [78,2,"Method of a senior, in more detail"],
-   [89,2,"More traps"],
-   [100,2,"Choosing: label, keep, return or fix"]
+   [50,2,"Decisions"],
+   [59,2,"Quality gate"],
+   [64,2,"Output"],
+   [69,2,"Failure modes"],
+   [75,2,"Effort"],
+   [79,2,"Method of a senior, in more detail"],
+   [90,2,"More traps"],
+   [101,2,"Choosing: label, keep, return or fix"]
   ]},
   {"file":
    "review-voice-script.md",
@@ -1509,7 +1512,7 @@
   ]},
   {"file":
    "review-written-copy.md",
-   "hash":"b0b4dc7826",
+   "hash":"3a876f4600",
    "tags":[
    "lines","framework","client","every","read","sheet","finding","done"
   ],"sections":[
@@ -1529,20 +1532,20 @@
   ]},
   {"file":
    "run-the-arabic-gate.md",
-   "hash":"da9f111a72",
+   "hash":"7d173c681d",
    "tags":[
-   "reads","word","arabic","line","claude","opus","unsure","every"
+   "reads","word","arabic","line","check","claude","opus","passed"
   ],"sections":[
    [1,1,"Run the Arabic gate (no native reviewer)"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"The five steps"],
    [23,3,"1. Text hygiene (script)"],
-   [40,3,"2. Dialect word list (script)"],
-   [71,3,"3. Second check by Claude Opus (playbook)"],
-   [98,3,"4. Rendered check (playbook)"],
-   [123,3,"5. \"Unsure\" goes to the account manager"],
-   [139,2,"What the gate cannot catch"]
+   [42,3,"2. Dialect word list (script)"],
+   [77,3,"3. Second check by Claude Opus (playbook)"],
+   [104,3,"4. Rendered check (playbook)"],
+   [129,3,"5. \"Unsure\" goes to the account manager"],
+   [145,2,"What the gate cannot catch"]
   ]},
   {"file":
    "site-audit-fix-list.md",
@@ -1577,7 +1580,7 @@
  {"dir":"templates","files":[
   {"file":
    "arabic-brand-sheet.md",
-   "hash":"be5c81c316",
+   "hash":"84e48f3493",
    "tags":[
    "arabic","yyyy-mm-dd","client","name","lines","wording","written",
    "brand"

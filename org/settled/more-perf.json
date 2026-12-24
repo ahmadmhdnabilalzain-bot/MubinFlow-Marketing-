@@ -1,0 +1,99 @@
+{
+ "topic": "more-perf",
+ "checked": "2026-12-24",
+ "entries": [
+  {
+   "id": "vendor-rep-meetings",
+   "kind": "conflict",
+   "question": [
+    "May a person of ours meet or call a platform or vendor rep?"
+   ],
+   "answer": [
+    "Open. The playbook no longer has a client meeting; its steps for",
+    "meeting a rep are left as they were."
+   ],
+   "condition": [
+    "The settled ruling names meetings, calls and reviews with the",
+    "client; it does not name platform or vendor reps."
+   ],
+   "authority": [
+    "ANSWERS.md, 'No meeting, call or human review. Written updates in",
+    "the client's app and email.'"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/performance-lead/playbooks/platform-negotiation-brief.md",
+     "line": 10,
+     "says": [
+      "A person on the agency side deals with the rep or vendor"
+     ],
+     "becomes": [
+      "Owner rules whether such meetings happen at all."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "youtube-derived-metrics",
+   "kind": "mended",
+   "question": [
+    "May the agent compute a metric from YouTube data and report it?"
+   ],
+   "answer": [
+    "No computed metric to the client; raw figures only."
+   ],
+   "condition": [
+    "Computed figures may stay in a working note."
+   ],
+   "authority": [
+    "YouTube API Services Developer Policies [S14337], the maker's",
+    "page."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/google-data/youtube-recipes.md",
+     "line": 1,
+     "says": [
+      "Computed metrics were offered for the client report"
+     ],
+     "becomes": [
+      "Mended: working note only."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unsold-email-agent",
+   "kind": "conflict",
+   "question": [
+    "Is a CRM-email hand-off made when email campaigns are not sold?"
+   ],
+   "answer": [
+    "Open. The packs say a client's own sends only; the hand-off rows",
+    "stay because the artifact rules demand them."
+   ],
+   "condition": [
+    "Pack validation fails when the consumer row is missing."
+   ],
+   "authority": [
+    "org/settled/README.md lists what we sell; org artifact rules still",
+    "name crm-email-specialist as a consumer."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/performance-lead/templates/budget-allocation.md",
+     "line": 108,
+     "says": [
+      "crm-email-specialist: notes on the client's own sends only"
+     ],
+     "becomes": [
+      "Lead decides whether the consumer is dropped from org data."
+     ]
+    }
+   ]
+  }
+ ]
+}

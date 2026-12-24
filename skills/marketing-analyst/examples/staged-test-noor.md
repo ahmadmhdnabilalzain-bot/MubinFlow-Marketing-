@@ -47,7 +47,7 @@ exact upper limit of the order count cannot reach spend / break-even
 30.9, so 19 or fewer orders stops the stage there, saving AED 4,500.
 Not known: repeat rate and refund rate; asked of the owner.
 
-## 5. Weekly report
+## 5. Weekly internal read
 Spend, shop orders, revenue ex VAT, cost per order, break-even.
 
 ## 6. Reply to the owner

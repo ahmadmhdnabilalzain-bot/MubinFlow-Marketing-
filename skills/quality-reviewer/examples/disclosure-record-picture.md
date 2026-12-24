@@ -42,7 +42,7 @@ symbol, minor: no. A produced result shown: no.
   at upload.
 - Facebook page, organic. The same page [S20]. Action: the same two.
   Set by: the social media manager.
-- Meta account labels such as "smart-made profile" apply to an
+- Meta account labels such as "AI-made profile" apply to an
   account that posts such content regularly [S21]; Rimal's account
   posts real photographs too, so none is due. Checked with the
   client's post history; if the share of generated images rises

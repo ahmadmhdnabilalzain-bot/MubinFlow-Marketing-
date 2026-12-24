@@ -48,7 +48,8 @@ two screenfuls in one eyetracking study, with a sharp fall after the
 fold [S40101]. So the first screen holds the case:
 
 - **Headline**: the reader's outcome or problem, in the words
-  customers use ([voice of customer](voice-of-customer.md)).
+  customers use ([voice of customer](voice-of-customer.md)). Aim for 2
+  to 4 words; a client or owner approved line stands.
 - **Sub-line**: the mechanism or who it is for, one sentence.
 - **One primary action**, labelled as in the ladder below.
 - **One trust cue** with a count and a date, or a licence line.

@@ -17,10 +17,12 @@ the budget) and Target Cost per Result (goal-based, holds the cost
 near your target) [S9011].
 - Maximum Results: daily budget of 10 times the average daily CPA of
   the past 7 days to pass learning; after learning, raise budget by
-  at least 20 per cent at a time; to cap cost while scaling, switch
-  to Target Cost per Result (hybrid) [S9011].
+  at most 20 per cent, not more than once in 7 days (our rule; the
+  page's own wording is at least 20) [judgment]; to cap cost while scaling,
+  switch to Target Cost per Result (hybrid) [S9011].
 - Target Cost per Result: budget at least 10 times the bid; if
-  budget use is low, raise the bid by at least 20 per cent; do not
+  budget use is low, raise the bid by at most 15 per cent once a
+  learning period (our rule) [judgment]; do not
   cut the bid at once when results miss, since that drops spend
   sharply [S9011].
 Learning volume: the pack holds TikTok's own figure (about 25

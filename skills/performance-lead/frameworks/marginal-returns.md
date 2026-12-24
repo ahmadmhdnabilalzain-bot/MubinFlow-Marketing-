@@ -56,8 +56,8 @@ whose last step returned above 2.58 (here Google Shopping at 3.1).
 ## Rules
 
 - Compare channels by their marginal return, never their average.
-- Move money in steps of 15 to 25 per cent of a campaign's budget,
-  at most once a week, and never during the first learning period of
+- Move money in steps of up to 20 per cent of a campaign's budget,
+  once in 7 days at most, and never during the first learning period of
   an automated strategy ([automation governance](automation-governance.md)).
 - When two channels have marginal returns within 15 per cent of each
   other, stop moving money; the estimate error is larger than the
@@ -121,9 +121,10 @@ column is what each channel can give you. Roles are in
 - **Audio:** reach by station and daypart; below three spots a week
   per listener the plan buys presence only [judgment]. Evidence: call
   or code counts and a time-based test.
-- **Creators:** each creator is a fixed fee with a variable result;
-  the curve is across creators, not within one. Evidence: codes and
-  links as a floor, plus search volume on the brand name.
+- **Creators** (advice only, not sold yet): each creator is a fixed fee
+  with a variable result; the curve is across creators, not within one.
+  Evidence: codes and links as a floor, plus search volume on the brand
+  name.
 
 Two rules follow. A channel with no click-based evidence is funded in
 a step the client can wait for and read; it is not tuned weekly. A

@@ -1,5 +1,7 @@
 # Playbook: upgrade and free-to-paid flow
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-10
 
 Trigger: a product with a free tier, trial, sample or entry plan, or

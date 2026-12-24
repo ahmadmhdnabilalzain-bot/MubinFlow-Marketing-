@@ -19,6 +19,12 @@ export const OUTLINE_PROPS: Record<string, string[]> = {
 };
 export const OUTLINE_SHAPES = ["shape", "fromShape", "toShape"];
 
+/** Shapes that draw a thing (5bd): a star burst, a ribbon, a price tag
+ * with its hole. A badge's lettering sits on a plain circle. */
+export const DRAWN_SHAPES: Record<string, string[]> = {
+  'gfx-badge': ['burst', 'ribbon', 'tag'],
+};
+
 function freeOutline(id: string, props: Record<string, unknown>): boolean {
   const own = Object.hasOwn(OUTLINE_PROPS, id) ? OUTLINE_PROPS[id]! : [];
   return own.length > 0 && [...own, ...OUTLINE_SHAPES].some((k) =>
@@ -39,6 +45,11 @@ export function drawnRefusal(component: unknown, props: unknown)
   if (freeOutline(id, given)) {
     return `${id}: refused, a free outline is a drawing; use its fixed `
       + `shapes, type, the logo or a chart; ${DRAWN_WHY}`;
+  }
+  const shape = String(given.shape);
+  if (Object.hasOwn(DRAWN_SHAPES, id) && DRAWN_SHAPES[id]!.includes(shape)) {
+    return `${id}: shape "${shape}" refused, it draws a thing; use a `
+      + `circle behind the lettering; ${DRAWN_WHY}`;
   }
   const subject = given.subject;
   return id === "scene-3d" && DRAWN_SUBJECTS.includes(String(subject))

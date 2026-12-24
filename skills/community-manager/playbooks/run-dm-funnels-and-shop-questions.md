@@ -55,20 +55,18 @@ the compliance pack on electronic marketing and data protection.
    law needs Arabic. See compliance consumer-protection. [S11]
 6. Consent and limits: no message to someone who did not write or
    comment first; opt-out word honoured at once ("stop", "وقف");
-   no second message outside the window except on WhatsApp with an
-   approved template and recorded opt-in. [S4][S22]
+   no second message outside the window. [S4][S22]
 7. Shop questions: answer from the client's dated stock and price
    sheet, only for a price the client confirmed; stock unknown means
    "we are checking, a person replies by [time]"; never guess size,
    ingredient or delivery date. Done when each answer cites a field in
    the sheet.
 8. Hand-off: a buying person goes to the booking or checkout route in
-   60 minutes in duty hours ([messages to leads](turn-messages-into-leads.md)).
+   15 minutes, any hour ([messages to leads](turn-messages-into-leads.md)).
    Fields passed: handle, post, keyword, language, question, time. No
    personal data in the log.
-9. Cost cap: on WhatsApp count messages per chat; two business
-   messages for a first answer is the target. Done when the funnel's
-   cost per chat is computed. [S18][S19]
+9. Message cap: two business messages for a first answer is the
+   target. Done when the count per chat is logged. [judgment]
 10. Test before live: an automated run tests every keyword, spelling and the
     opt-out, in both languages, on a test account, and signs the
     spec. Safe stop is written in the spec.

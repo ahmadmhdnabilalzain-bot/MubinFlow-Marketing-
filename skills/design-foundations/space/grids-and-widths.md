@@ -35,7 +35,7 @@ at the right.
 - Page container: `max-inline-size: 1200px`; wide sections (full-bleed
   media) 1440 px; beyond that centre and stop growing. [judgment]
 - Reading column: `65ch`, about 640 to 720 px at 16 to 18 px; never
-  wider than 90 characters [S34].
+  wider than 75 characters (Arabic aims for 40 to 70) [judgment].
 - Form column: 24 rem (384 px) to 32 rem. Long forms stay one column;
   put only short related fields side by side (day, month, year).
 - Narrow text layouts: a maximum page width of 1020 px. [judgment]

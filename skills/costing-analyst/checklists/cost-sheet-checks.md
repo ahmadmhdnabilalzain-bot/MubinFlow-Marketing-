@@ -11,14 +11,14 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Claude lines use the model in `org/runtime.json` or say which.
 - [ ] Generations are at 1 / 0.9 of the published unit price; text
       runs are counted from playbook steps; no retry factor or
-      revision allowance; a third round is refused plainly.
-- [ ] No line, row or allowance for the two rounds: it is on
+      revision allowance; no round past the included ones.
+- [ ] No line, row or allowance for the included rounds (two for a
+      website or logo, one for a social piece): they are on
       the agency, covered by the fixed price (LEDGER 4gg). A free-revision
       line on the sheet is a fail.
 - [ ] One generation a piece; each paid resize is its own line; a
       plain crop is shown as none paid.
-- [ ] Film is at the delivery tier (1080p); 4K only on a written
-      client line for YouTube, quoted with its date, tagged.
+- [ ] Film is at the delivery tier (1080p or 720p); no 4K film line.
 - [ ] Every film shows delivered and generated seconds, its shot
       classes and ratios; first-pass and coverage lines apart.
 - [ ] Rivals' films read once are one monthly line.
@@ -26,7 +26,8 @@ Each item passes or fails on evidence in the sheet.
       price an hour and the 20% allowance; no 1 / 0.9.
 - [ ] A landscape cut is a paid resize line, tagged if no rate.
 - [ ] Months are rounded once each; the package is their sum.
-- [ ] A gross budget is backed out; the price is under the net.
+- [ ] A stated budget is the ceiling as stated: no VAT is backed out
+      (none is charged).
 - [ ] Each supplier quote has a date, validity and lapse date; no
       contingency or handling fee on the sheet (contingency only in a
       shoot budget kept apart).
@@ -36,10 +37,10 @@ Each item passes or fails on evidence in the sheet.
       read (the sheet is incomplete, not priced, not issued).
 - [ ] The sheet's total equals the sum of its lines.
 - [ ] AED = USD x the stated rate, with the rate's date.
-- [ ] Price = the owner's fixed price (or outside talent plus 20%),
-      never AED times a number; an item in neither says "no price: the
-      owner sets it"; the margin is shown and a cost over half the
-      price is flagged; no floor, no added margin, no discount.
+- [ ] A price appears only for the two social packages (AED 5,000 and
+      8,000); every other order says "price held until cost is
+      measured" (4ro); never AED times a number; no floor, no added
+      margin, no discount.
 - [ ] Permits, licences, printing are apart, at cost; ad spend is on no
       line (the client's own, 4gr); no
       real-world service (crew, talent, voice, drone, travel) is "at
@@ -54,7 +55,8 @@ Each item passes or fails on evidence in the sheet.
       no run) went back to its producer, with what is missing.
 - [ ] Each piece names its media source (client's own, AI-made, shoot);
       the plan costed is the one the agent chose or the client asked.
-- [ ] A shoot is the shooter's price + 20%, never cost times a number; before
+- [ ] A shoot (advice only until talent registers) is the shooter's
+      price + 20%, never cost times a number; before
       the sign-up the shooter's price is the higher end of three named,
       dated UAE sources. A quote far from the two earlier ones is
       flagged and explained, not forced.
@@ -65,7 +67,7 @@ Each item passes or fails on evidence in the sheet.
 - [ ] The shoot has a booking date before the first piece that uses
       it; a reshoot is a new order, paid first.
 - [ ] No licence line unless the client asked for one.
-- [ ] The all-pictures and all-films prices are shown.
+- [ ] The all-pictures and all-films costs are shown.
 - [ ] No client name, figure or secret from a real client.
 - [ ] Nothing here is worded for the client: no cost or margin.
 

@@ -207,7 +207,7 @@ Shaders do not shape text. Arabic labels are HTML over the canvas, or a
 canvas texture drawn with the browser's text engine (which shapes and
 joins letters), or an MSDF atlas generated from a font that contains
 the shaped forms; troika-three-text: check its Arabic output by eye before use.
-[unverified] Mirror a horizontal
+[judgment] Mirror a horizontal
 wipe in RTL: reveal from the right edge by flipping the sign of the
 progress direction, driven by `document.dir`.
 

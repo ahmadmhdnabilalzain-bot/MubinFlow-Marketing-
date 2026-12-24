@@ -29558,13 +29558,11 @@
     "\"fine install what is needed only and skip the rest\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): a one-time order, given out as one ",
-    "brief; its test follows"
+   "check": "code",
+   "evidence": [
+    "tools/three-video-sources.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29765,13 +29763,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One list of allowed film sizes, read by request, ",
-    "enlargement and export; a 4K film is refused before ",
-    "anything is spent, with tests."
+   "check": "code",
+   "evidence": [
+    "tools/film-sizes.test.mjs",
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/edit/tests/film-sizes.test.ts"
    ],
    "kinds": "all"
   },
@@ -29939,6 +29935,31 @@
     "no code check fails on a breach yet (ledger map: partial). ",
     "No order starts without the client's language answer; ",
     "every gate reads that answer instead of a default."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bg",
+   "source": {
+    "ledger": "5bg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so you didnt audit the pool basically\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every pool file and exam read whole by a second reader, a ",
+    "row each; tools/line-audit.mjs fails while a file has no ",
+    "row."
+   ],
+   "also": [
+    "tools/line-audit.test.mjs"
    ],
    "kinds": "all"
   },

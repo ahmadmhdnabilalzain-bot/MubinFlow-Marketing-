@@ -52,9 +52,9 @@ burned for social.
 File: `playbook-bilingual-captioned-master.md`
 
 ### D107
-(E) A line the Arabic editor has not cleared?
+(E) A line the Arabic gate has not passed?
 
-Expected answer: Hold the file; not shipped on a machine's reading.
+Expected answer: Hold the file and rewrite the line.
 File: `playbook-bilingual-captioned-master.md`
 
 ### D108

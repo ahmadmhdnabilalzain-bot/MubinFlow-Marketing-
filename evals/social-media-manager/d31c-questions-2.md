@@ -72,7 +72,7 @@ File: library/f3/build-platform-presence.md
 What is the exit line?
 
 Expected: The single deciding metric and the parking number written before the
-30-day pilot.
+6-week pilot.
 
 File: library/f3/build-platform-presence.md
 

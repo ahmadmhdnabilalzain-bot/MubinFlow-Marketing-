@@ -186,6 +186,7 @@ export type { AdsSearchWords, AdsSeen } from "./ads-ports";
 export { adWordsWhy } from "./ads-words-gate";
 export type { AdWords } from "./ads-words-gate";
 export { GATE } from "./ads-preflight";
-export { fileMatter, clearMatter, TEAM_MATTERS } from "./team-matter";
+export { fileMatter, clearMatter, TEAM_MATTERS, type Matter }
+  from "./team-matter";
 export { BASELINE_DAYS, crisisBaseline, recordedNegative }
   from "./ads-crisis-signals";

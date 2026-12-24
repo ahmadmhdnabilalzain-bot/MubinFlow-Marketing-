@@ -33,11 +33,11 @@ per state change, and each column is the day of one change.
 | id | type | c | s | r | d | rw | t |
 |---|---|---|---|---|---|---|---|
 | T1 | caption | 1 | 2 | 4 | 5 | 0 | 2 |
-| T2 | email | 1 | 3 | 6 | 10 | 1 | 3 |
+| T2 | article | 1 | 3 | 6 | 10 | 1 | 3 |
 | T3 | caption | 2 | 5 | 7 | 8 | 0 | 2 |
 | T4 | product page | 3 | 6 | 9 | 12 | 1 | 3 |
 | T5 | caption | 4 | 8 | 10 | 11 | 0 | 2 |
-| T6 | email | 5 | 9 | 12 | 15 | 1 | 3 |
+| T6 | article | 5 | 9 | 12 | 15 | 1 | 3 |
 | T7 | caption | 6 | 10 | 13 | 14 | 0 | 2 |
 | T8 | caption | 8 | 12 | 14 | 17 | 0 | 2 |
 | T9 | product page | 9 | 13 | 16 | 19 | 1 | 3 |
@@ -127,19 +127,19 @@ Margin per client: Not known: freelancer invoices for November are due
 2026-12-04; margin = package less cost to serve. Price lists:
 Not applicable: spend was read from the run log, not recalculated.
 Drivers: the four reworked items used 18 of the 38 runs (47 per cent).
-Levers chosen: cache the brand voice prefix; batch the weekly emails at
+Levers chosen: cache the brand voice prefix; batch the weekly articles at
 the batch discount.
 
 ## Promise review
 
-Sold: four posts a week, two feedback rounds on each deliverable and a
+Sold: four posts a week, one free round on each piece and a
 monthly report. Measured: the client now reads enquiries from the
 Business Profile and follows reach each month. Changed without a signed
 order: one change.
 
 | Change | Owner | Order or reason |
 |---|---|---|
-| Two Arabic story sets | `account-manager` | Reason: new order, paid first |
+| Two extra story sets | `account-manager` | Reason: new order, paid first |
 
 ## Changes reviewed
 

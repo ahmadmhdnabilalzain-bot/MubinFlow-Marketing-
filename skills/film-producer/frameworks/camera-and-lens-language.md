@@ -134,7 +134,7 @@ One move per shot. Done when the reason is writeable in four words.
 - Dolly or track: the camera travels with the subject; speed matches
   the subject's. A push-in from wide to medium takes 3 to 5 seconds.
 - Crane or drone: reveal and scale. A 6 to 10 second rise; a drone
-  needs a permit in the UAE (see uae.md, being written in round 62).
+  needs a permit in the UAE (see uae.md).
 - Rack focus: a shift of attention; one change in a shot, 0.5 to 1.5
   seconds. Needs a lens with a long focus throw. [judgment]
 - Whip pan and crash zoom: effect moves; once in a film, never in

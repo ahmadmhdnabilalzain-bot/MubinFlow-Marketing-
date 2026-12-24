@@ -30,7 +30,7 @@ Pattern ([pattern](geometric-pattern.md)):
   16 alternating points and tiled it 3 by 3 in SVG, and Inkscape
   rendered it to PNG, as a proof of the repeat unit [S5126].
 - Line width: not under 0.25 pt at print size; foil needs a wider
-  0.4 pt [judgment].
+  0.3 mm [judgment].
 
 Illustration ([illustration](illustration.md)):
 - Chosen: line art with one gold accent for the card, a palm and a

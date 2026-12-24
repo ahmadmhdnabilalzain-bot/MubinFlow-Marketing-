@@ -1,5 +1,7 @@
 # DCP delivery for cinema
 
+Advice only: not a service we sell. No DCP is made (5ay).
+
 Verified: 2026-12-14. Topic T60. The ad-slot specs are in
 `platform-specs/ads/broadcast-cinema-and-anghami.md`. This file covers
 making and checking a DCP (digital cinema package) with open software,

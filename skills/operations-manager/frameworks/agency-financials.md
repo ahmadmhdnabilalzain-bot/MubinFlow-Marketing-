@@ -58,7 +58,7 @@ paid services the sheet lists (model tokens, Gemini, fal,
 ElevenLabs, ScrapeCreators, RunPod and the rest) against the Costing
 Analyst's estimate for that month.
 
-1. Read the sheet the client was quoted from, with its rate-card date.
+1. Read the sheet the package was costed on, with its rate-card date.
 2. Sum actual spend per line from the run log and provider bills.
 3. Flag the client when actual is more than 20% over the sheet
    [judgment]; name the line that moved and why (retries, a rate, a
@@ -154,7 +154,8 @@ the agency.
 
 ## Worked example (Rimal Roastery content package, November)
 
-Illustrative numbers invented for this example; the client is a fixture.
+Illustrative numbers invented for this example; the client is a fixture,
+and the fees are not prices we sell.
 
 - Package AED 30,000 for 120 hours sold. Standard rate AED 250.
 - Hours logged 148. Loaded rate AED 130. Tools AED 420, model spend
@@ -223,8 +224,8 @@ and each one is checked against the books before it is sent.
 Credits are cost. Expected misses a month x credit = monthly cost; set it
 against the fee and the margin. 2.3 misses x AED 5,500 = about AED
 12,800: 23 per cent of a AED 55,000 fee and about half of AED 26,400
-margin. Operations brings this to the Managing Director with a proposed
-cap; see [service levels](../playbooks/client-service-levels.md).
+margin. Operations brings this to the Managing Director to decline the
+clause; see [service levels](../playbooks/client-service-levels.md).
 
 ## Worked month: four clients, forecast and error
 

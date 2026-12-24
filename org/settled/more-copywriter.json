@@ -1,0 +1,99 @@
+{
+  "topic": "copywriter",
+  "note": [
+    "Clashes met while reading the copywriter pack;",
+    "none has a settled answer yet."
+  ],
+  "questions": [
+    {
+      "id": "after-free-social-round",
+      "question": [
+        "What happens to a social piece after its one free round?"
+      ],
+      "answer": [
+        "Open. The owner gave one free round; nothing says whether a",
+        "further one is refused or priced."
+      ],
+      "condition": [
+        "Website and logo keep two rounds."
+      ],
+      "authority": "owner's answer '1', 2026-12-24",
+      "date": "2026-12-24",
+      "needsOwner": true,
+      "places": [
+        {
+          "file": "skills/copywriter/owner-terms.md",
+          "line": 21,
+          "says": "social pieces get two rounds per piece",
+          "becomes": "one free round"
+        },
+        {
+          "file": "skills/copywriter/owner-terms.md",
+          "line": 25,
+          "says": "A third round is refused plainly",
+          "becomes": "per the owner's answer"
+        }
+      ]
+    },
+    {
+      "id": "copywriter-runs-scripts",
+      "question": [
+        "Does the copywriter agent run the pack's scripts and tools?"
+      ],
+      "answer": [
+        "Open. tools.md says it runs no commands; playbooks and examples",
+        "tell it to run scripts/*.mjs and tools/ad-script-check.mjs."
+      ],
+      "condition": [
+        "Depends on what the step loop gives the agent."
+      ],
+      "authority": "none found",
+      "date": "2026-12-24",
+      "needsOwner": false,
+      "places": [
+        {
+          "file": "skills/copywriter/tools.md",
+          "line": 159,
+          "says": "it runs no commands and opens",
+          "becomes": "per the lead's answer"
+        },
+        {
+          "file": "skills/copywriter/library/g2/marketplace-copy.md",
+          "line": 46,
+          "says": "Run scripts/title-check.mjs on every",
+          "becomes": "per the lead's answer"
+        }
+      ]
+    },
+    {
+      "id": "website-headline-fail-line",
+      "question": [
+        "Does a website headline of 8 words or more fail review?"
+      ],
+      "answer": [
+        "Open. words.json headline-fail-line says it fails unless signed;",
+        "owner-1 n17 (LEDGER 4qm, 4za, 4zc) says no word count refuses it."
+      ],
+      "condition": [
+        "Both keep 2 to 4 words as the aim."
+      ],
+      "authority": "LEDGER 4qm, 4za, 4zc",
+      "date": "2026-12-24",
+      "needsOwner": false,
+      "places": [
+        {
+          "file": "org/settled/words.json",
+          "line": 101,
+          "says": "8 words or more, except the signed concept's",
+          "becomes": "per the lead's answer"
+        },
+        {
+          "file": "org/settled/owner-1.json",
+          "line": 477,
+          "says": "leads; no word count refuses it.",
+          "becomes": "per the lead's answer"
+        }
+      ]
+    }
+  ]
+}

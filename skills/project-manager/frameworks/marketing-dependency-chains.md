@@ -103,6 +103,8 @@ person (for Sahaab Skin Clinic: Dr Reem) -> permit or licence filing
 
 ## 6. Creator posts: the permit gate
 
+Advice only: not a service we sell (until talent signs up).
+
 The permit gates posting only. The creator brief, the script, the shoot
 and the client's approval of the copy all go ahead while the permit is
 being filed; only the posting task waits.
@@ -140,6 +142,8 @@ due date and a stop rule
 Link every dependent task to it so the plan moves when the input does.
 
 ## 9. Email chain
+
+Advice only: not a service we sell.
 
 `lifecycle-map` (crm-email-specialist) -> `copy-deliverable` ->
 `email-campaign`; add `design-deliverable` before the campaign only

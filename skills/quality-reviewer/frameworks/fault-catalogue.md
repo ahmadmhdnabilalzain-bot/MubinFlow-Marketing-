@@ -21,7 +21,7 @@ is the model, the cure is the plan's fall-back, not a prompt.
 
 - `ANAT-HAND` hands, fingers, teeth, ears: extra, fused, missing. Shows
   in the picture; count fingers. Critical in a hero picture. Cure:
-  hide the hand (frame, pose, prop) or composite.
+  after failed takes, hide the hand or composite.
 - `TEXT-DRAWN` any letters, numerals, signs, labels the model drew.
   Shows in the picture. Critical wherever words matter: image models
   render text poorly [S12][S13]. Cure: remove text from the request;
@@ -57,8 +57,8 @@ is the model, the cure is the plan's fall-back, not a prompt.
 - `MOT-JUMP` objects appear, vanish or jump. Shows in difference
   scores and the Gemini note; small jumps need the
   viewer. Major; critical in the product moment.
-- `MOT-WEIGHT` things fall, pour or settle without weight. Viewer or
-  person. Major; below the bar even when clean. Cure: name the
+- `MOT-WEIGHT` things fall, pour or settle without weight. Viewer.
+  Major; below the bar even when clean. Cure: name the
   physics (speed, splash, settling) or take a simulated route.
 - `FLICKER` brightness or texture shimmer. Difference scores at full
   frame rate; smoothness is the viewer's. Major. Check the flash

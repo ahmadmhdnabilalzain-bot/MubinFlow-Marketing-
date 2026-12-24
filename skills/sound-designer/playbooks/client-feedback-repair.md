@@ -34,7 +34,8 @@ a written reply for the person in the room.
    without an alternative. "Music above speech" is declined with B
    (the music lifted in the gaps, not the speech) and the reason in
    one sentence: the line is the offer.
-5. **Name the deadline cost.** Each round costs the re-measure, the
+5. **Name the deadline cost.** A social piece has one free round.
+   **The cost:** Each round costs the re-measure, the
    Arabic editor's review (a day), the client's 48 hours on a preview
    (silence is approval, 4ry; not regulated) and, for a broadcast spot, the
    station's clearance lead time. Write the date air-ready if the
@@ -88,10 +89,11 @@ the class sets who pays.
 - **a. A defect** against the signed brief or the platform spec the
   brief named: the agency fixes it; no revision is used. State the
   measured delivered value, the target and the gap (LU or dB).
-- **b. Clear, workable feedback inside the brief:** the two rounds, on the
-  agency, with no line for it on the quote (4gg).
-- **c. A new direction after the pick, or a third pass:** refused plainly (4qr,
-  4rk).
+- **b. Clear, workable feedback inside the brief:** the free round: one on
+  each social piece (5ba), two on a website or logo (4qr); no extra charge.
+- **c. A new direction after the pick, or a round past the free one:**
+  refused plainly (4qr, 5ba); a new piece is a new order or comes from
+  what is left in the package.
 - **d. A real-world licence:** charged as stated, at the licence's own
   price, not cost times a number.
 - **e. A refund or a stop:** no refund (4qr); name it as a risk to the
@@ -112,7 +114,7 @@ message after delivery of a 30 s online spot:
    -23.0 plus or minus 1: a gap of 3.1 LU. Class a: the agency fixes
    it and states the figures; no revision used.
 2. "Make the first line warmer." Clear, inside the brief. Class b:
-   the two rounds, no line on the quote.
+   the free round, no extra charge.
 3. "Add an Arabic version with a female voice." A second version.
    Class c: new order, paid first.
 4. "Use the song from the competitor's ad." A licence at its own
@@ -143,7 +145,7 @@ decline and the alternative; (5) the 9:16 file date.
 - A note two days before air: take only changes that need no new
   clearance (level, trim, a swap among cleared tracks); anything
   needing a new master or clearance goes to the next slot, dated.
-- A second round: a new order, not a favour (owner terms).
+- A round past the free one: not taken; a new order, not a favour.
 
 ## Escalate
 
@@ -176,8 +178,8 @@ Ask before sending:
 - Has every point a class (a to f), a result and a reply line?
 - For a defect: did I state the measured value, the target and the
   gap, and use no revision?
-- Is the two rounds on the agency, with no line for it on the
-  quote; is a rework a new order, paid first?
+- Was only the free round used (one on a social piece, two on a
+  website or logo); is a rework a new order, paid first?
 - Did each decline give its reason in one sentence and the nearest
   workable alternative in the same reply?
 - Is the preview window 48 hours, with silence as approval (not for a

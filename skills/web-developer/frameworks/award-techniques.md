@@ -41,8 +41,8 @@ Pick the lightest option that carries the idea. [judgment]
 - **Try it on a surface.** Canvas 2D or an R3F plane with a texture.
   Done when the tool works with one finger.
 - **Particle or shader field.** three.js points and one fragment
-  shader. Done when frame time is under 16 ms on the test phone, or the
-  fallback shows.
+  shader. Done when the test phone holds 30 frames a second or better
+  (33 ms a frame), or the fallback shows.
 
 ## 3. Offline render, light delivery
 
@@ -88,9 +88,10 @@ Pick the lightest option that carries the idea. [judgment]
 
 - **Poster first, scene later.** The LCP element is a real image.
   Done when the scene starts after the first paint. [judgment]
-- **A budget in the build file**: hero 1 MB, page 3 MB, the lazy scene
-  its own number. Zajno's own home loaded 65 MB, 57 MB of it video:
-  that is the failure. [S233] Done when the numbers are measured.
+- **A budget in the build file**: first view only, hero 1 MB and first
+  load 3 MB; the lazy scene its own number. Zajno's own home loaded
+  65 MB, 57 MB of it video: that is the failure. [S233] Done when the numbers
+  are measured.
 - **Static shell, one island.** The page is HTML; the scene is one
   lazy island. [S233] Done when the shell works with script off.
 - **Compress**: Draco or meshopt on geometry, KTX2 on textures,
@@ -238,14 +239,16 @@ Generation work is the generation-specialist's; you judge and ask.
      designer, as a render from the 3D model.
 4. **Send the defect note, not a verdict**: the table of faults, the
    frames, the accepted range, and what the next take must do.
-5. **Deliver at page size, not source size.** A 52 MB 4K clip is a
-   source. A phone loop is 720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
+5. **Deliver at page size, not source size.** A large clip is a
+   source (films are made at 1080p or 720p, never 4K). A phone loop is
+   720 by 1280, 6 s, about 2 Mbps: 1.5 MB.
    Arithmetic: 2 Mbps x 6 s = 12 Mbit = 1.5 MB. Poster from the best
-   frame. 4K is never shipped to a page.
+   frame. 4K is never made or shipped.
 6. **Model and textures**: a 1.4 million polygon model is a source;
-   retopologise or decimate under 100,000 triangles, Draco or meshopt
-   compression, KTX2 textures at 1024 or 2048 ([3D rules](3d-asset-rules.md)).
-   Aim for about 1.5 MB. Done when the lazy scene is measured.
+   retopologise or decimate, starting from 100,000 triangles and about
+   1.5 MB, with Draco or meshopt and KTX2 textures at 1024 or 2048
+   ([3D rules](3d-asset-rules.md)). Done when the lazy scene is measured
+   against its written budget.
 
 ## 14. A lazy WebGL island in a Shopify theme
 

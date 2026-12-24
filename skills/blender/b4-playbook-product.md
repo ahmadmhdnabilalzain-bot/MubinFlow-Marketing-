@@ -25,7 +25,8 @@ message and a length; the client has approved building it in 3D.
    with a client picture for each. Done when no material lacks a
    reference. The label is applied from the client's artwork, never
    generated (`b4-generated-hybrid.md`).
-2. **Model to scale.** Real size in metres, bevels on edges, label as
+2. **Model to scale.** A supplied, scanned or generated model, or the
+   photograph itself (never shapes built by hand, 5bd); real size, label as
    an image texture at the print resolution. Done when a ruler empty
    reads the real width.
 3. **Set.** Sweep or shadow-catcher floor; key, fill, rim; gradient

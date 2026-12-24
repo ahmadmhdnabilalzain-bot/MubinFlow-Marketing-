@@ -12,7 +12,7 @@ Reel or Story. Caption limits and the first comment are in
 
 For limits, read "Quick limits". For each format, read its heading.
 For options, read "Fields that change the post". For the quota, read
-"The 100-post window".
+"The posting window".
 
 ## Quick limits
 
@@ -20,13 +20,14 @@ For options, read "Fields that change the post". For the quota, read
 - Image post: JPEG or PNG, 8 MB. No text-only posts: every post
   needs media [S19].
 - Carousel up to 20 items, images and videos mixed, all in the
-  ratio of the first item; each video about 90 seconds at most
-  [S20][S22].
+  ratio of the first item [S20]. Keep each video slide to 90 seconds
+  or less: a working figure the API page does not state [unverified].
 - Reels: MP4 or MOV up to 300 MB, up to 15 minutes. Story video up
   to 100 MB and 60 seconds [S19].
-- 100 posts per rolling 24 hours per account, all types together.
-  Read what is left with the publishing-limit call and compare with
-  `quotaTotal`; do not hard-code 100 [S19].
+- 50 posts per rolling 24 hours per account, all types together (a
+  carousel counts as one). Read the live figure with the
+  publishing-limit call (`content_publishing_limit`); Meta's page:
+  developers.facebook.com content publishing (read 2026-12-23).
 
 ## Formats
 
@@ -35,8 +36,10 @@ For options, read "Fields that change the post". For the quota, read
 - **Carousel**: two or more items; alt text per image slide [S20].
 - **Reel**: one video, no `contentType`. `shareToFeed` (default
   true) false shows it in the Reels tab only [S20][S21].
-- **Story**: `contentType: "story"`. Stories last 24 hours, show no
-  caption and get no link sticker through the Graph API [S20]. One
+- **Story**: `contentType: "story"`. Stories last 24 hours and get no
+  link sticker through the Graph API [S20]. No caption goes out on
+  our route: Instagram's API takes one since 2026-10-20, but Zernio
+  and our connector send none. One
   media item only; give the Story entry its own `customMedia` when
   the request has several [S20].
 - Feed and Story in one request: list the account twice, once
@@ -77,23 +80,24 @@ All go in `platformSpecificData` on the Instagram entry [S21]:
 - Default format by goal: Reel for reach, carousel for saves, single
   image for an offer card, Story for a 24-hour reminder [judgment].
 - Depart from a Story when the client needs a link: the API gives no
-  link sticker, so post it by hand or send the link in a caption
-  [S20].
+  link sticker. Put the link in the bio and say "link in bio" on a
+  feed caption; a Story with a sticker is the client's own post in
+  the app [S20].
 - Mark `isAiGenerated` whenever the image or video was made with an
   AI tool; the label is permanent and cannot be added later [S21].
   The wider rule belongs to the compliance pack.
 
-## The 100-post window
+## The posting window
 
-Four posts a week per platform is nowhere near 100. The window
+A package month is nowhere near 50 a day. The window
 matters for catch-up after an outage: do not release twenty late
 posts at once; they would also trip Zernio's 25-an-hour cap, which
 holds extras and posts them later [S12][judgment].
 
 ## Failure modes
 
-- A video of a carousel slide over 90 seconds: generic Meta error
-  [S22].
+- A carousel video slide over about 90 seconds: generic Meta error
+  [S22][unverified].
 - Single video meant as a feed video; it posts as a Reel [S20].
 - Catalogue audio on an Instagram Login account: rejected [S21].
 - A location typed as a name: the post fails at publish [S21].

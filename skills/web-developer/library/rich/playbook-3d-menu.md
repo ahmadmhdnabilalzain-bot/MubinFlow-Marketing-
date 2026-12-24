@@ -20,9 +20,9 @@ history), [loading order](loading-order.md), [accessibility of
 limits and the page.
 
 **Trigger**: a food business wants a 3D or animated menu.
-**Inputs**: the menu with prices and allergens, who photographs or
-models the dishes, brand, the order path (WhatsApp, a delivery app link
-or a booking link), the languages, the date.
+**Inputs**: the menu with prices and allergens, the client's own photographs
+or scans (we run no shoots), brand, the order path (WhatsApp, a delivery app
+link or a booking link), the languages, the date.
 **Output**: a prerendered menu site, a scene rung and a poster rung, a
 beacon and a launch record.
 
@@ -47,13 +47,14 @@ beacon and a launch record.
    framing, fast, with the same layout. This is what search, slow
    phones and reduced motion get. Done when the page sells with the
    scene removed.
-5. 5. **Build the scene rung** as a progressive upgrade: a link click swaps the
+5. **Build the scene rung** as a progressive upgrade: a link click swaps the
    dish in place, pushes the same URL, updates `h1`, title and a status line,
    and handles Back ([search visibility](search-visibility.md), section 2).
    Rotate by drag and by buttons; reveal steps (lid, layers) by buttons with
    names. Done when keyboard only walks the whole menu.
-6. **Limits per dish model** [judgment]: 20,000 triangles and one 1024
-   square texture set per dish on the mid tier; load only the visible dish and
+6. **Limits per dish model** [judgment]: one item starting point of 20,000
+   triangles and one 1024 square texture set per dish on the mid tier; load
+   only the visible dish and
    the next; dispose the one before. Done when the checker passes on a
    manifest for the heaviest dish.
 7. **Text in the scene** (a price tag, a label): HTML first; if drawn
@@ -62,7 +63,7 @@ beacon and a launch record.
 8. **Order path**: a visible "Order on WhatsApp" link with the dish
    name filled in, in HTML; no step needs the scene. Done when the link
    works on the poster rung.
-9. 9. **Beacon, checks, launch** as in [the configurator
+9. **Beacon, checks, launch** as in [the configurator
    playbook](playbook-3d-configurator.md), steps 8 to 12.
 
 ## Quality gate
@@ -97,8 +98,8 @@ Marsa Table, a Levantine restaurant in Abu Dhabi. Invented menu.
   status in place; Back returns; with reduced motion or no WebGL the
   photograph stays.
 - Budget (mid tier): 20,000 triangles and one 1024 square texture set
-  per dish; the checker on a 3-texture manifest of 1024 square RGBA is
-  about 16 MiB, inside the 96 MB tier.
+  per dish (starting points); the checker on a 3-texture manifest of 1024
+  square RGBA is about 16 MiB, inside the 96 MB tier.
 - After two weeks, read: share of visits per rung, p75 INP on the
   scene rung, order-link taps per dish split by rung. No figures are
   given here; any would be invented. A high poster share is a finding

@@ -79,8 +79,8 @@ product that turns, when the files exist.
 - The photographs arrive at hour 22: drop the turn, run the fall-back.
 - The client sends a render of the bottle: it is a render, not the
   product; only the photograph or the artwork is the truth.
-- A 4K upscale to "look like cinema": only on a written brief, and the
-  platform decides whether it is kept.
+- A 4K upscale of a film to "look like cinema": not made (1080p or
+  720p only).
 
 ## Output
 

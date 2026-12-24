@@ -92,7 +92,8 @@ shimmers at small size; export on whole-pixel tiles.
 Brief: Rawaq Tea, a tea room in Al Ain. Mark: a teapot lid formed
 of three arcs. Elements: a pattern of the three arcs rotated on a
 six-fold grid, a frame with one rounded corner taken from the lid,
-a 16-icon menu set on a 24 px keyline with a 2 px stroke. No
+a 16-icon menu set on a 24 px keyline with a 2 px printed stroke
+(screen UI icons: 1 to 1.25 px). No
 illustration style (budget). Step list on the sheet: "taken: arc
 radius r; repeated: 60 degrees, six times". The pattern is one-colour
 ready. Sources S8219.

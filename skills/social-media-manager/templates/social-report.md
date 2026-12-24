@@ -1,7 +1,8 @@
 # Template: social-report
 
-Produced by you weekly; no sign-off step. It goes to the Account
-Manager, who prepares any client version for release. Metric names
+Produced by you weekly as the internal read; no sign-off step. It
+goes to the Account Manager. The client gets one content report a
+period, 48 hours after it ends. Metric names
 and formulas come from the shared measurement pack; restate none.
 Build it with the [weekly report playbook](../playbooks/weekly-report.md).
 The Marketing Analyst reads Numbers and Conversion path.

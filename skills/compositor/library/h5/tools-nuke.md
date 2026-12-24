@@ -1,5 +1,9 @@
 # Nuke: node graph, channels, Python, hand-off
 
+> Advice only: not a service we sell.
+> Nuke is not ours and no step waits for a person; kept to read a
+> returned script.
+
 Verified: 2026-12-14
 
 When you need X, read from the line of Y:

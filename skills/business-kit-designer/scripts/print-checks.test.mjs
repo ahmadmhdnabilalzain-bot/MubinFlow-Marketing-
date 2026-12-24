@@ -68,3 +68,7 @@ test('stitch: 10 pages round up to 12 with 2 blank, 0 refused', () => {
   assert.equal(r.sheets.length, 3);
   assert.throws(() => stitch(0));
 });
+
+test('spine: a 4 mm spine takes no text without the printer', () => {
+  assert.equal(spine(80, 100).textOnSpine, false);
+});

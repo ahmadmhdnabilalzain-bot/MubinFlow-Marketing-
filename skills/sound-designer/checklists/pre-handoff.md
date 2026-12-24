@@ -51,4 +51,5 @@ the playbook named.
 - [ ] Stem names carry client code, creative id, `snd`, stem, language,
   version.
 - [ ] `notHeard` is filled; no line says "heard" or "sounds clean".
-- [ ] Open items hold the person's final listen and the Arabic reading.
+- [ ] The listening tool's read-back and the Arabic gate are on record;
+  what they cannot judge is listed `not checked`.

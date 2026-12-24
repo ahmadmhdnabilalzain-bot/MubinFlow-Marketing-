@@ -80,7 +80,9 @@ limits change; read the live page before relying on a limit.
 
 ## AI image models
 
-- Pictures: Nano Banana 3 through fal only (4ud, 4pc, 4qi): up to 14
+- Pictures: through fal only, with Nano Banana 3, Flux 3.1 or Muse
+  Image 2, chosen by kind of picture (4ud, 4pc, 4qi); take Nano
+  Banana 3 where parts are lifted out. Nano Banana 3: up to 14
   reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
   4K or 8K output (4K or 8K only when the client's brief asks for it
   in writing, upscaled from an approved 1K or 2K master [S17630] (official)).
@@ -268,7 +270,7 @@ decision: each gives a measurement or a draft that you look at.
   web design tool.
 - Animated banner or lower third: After Effects with a template
   for editors (see [After Effects](library/d39/after-effects-depth.md)).
-- Concept or texture image: Nano Banana 3 through fal (see
+- Concept or texture image: one of the three fal models by kind (see
   [AI images](playbooks/ai-images.md)). Not for logos.
 - A program must drive the tool: pick one with a documented API and
   read its rate limits today. Not a tool with no API.

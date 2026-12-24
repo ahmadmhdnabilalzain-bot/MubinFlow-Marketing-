@@ -46,7 +46,7 @@ route.
   abayas, bedding and curtains, washed, pressed and returned folded.
   Pick-up and delivery on request. We speak Arabic, English, Tagalog
   and Malayalam. Message us on WhatsApp to book a pick-up." (41 words)
-- Arabic register, digits and route: Gulf warm; Western digits;
+- Arabic register, digits and route: formal MSA, warm; Western digits;
   original, Arabic-speaking customers; gloss as above.
 - Call to action: "Message on WhatsApp".
 - Form text: Not applicable.
@@ -75,7 +75,7 @@ route.
   WhatsApp."
 - Body: front: the place, the hours, the QR to WhatsApp. Back: the
   eight items without prices, the map line, the QR.
-- Arabic register, digits and route: Gulf; Western digits; original.
+- Arabic register, digits and route: formal MSA; Western digits; original.
 - Call to action: "Scan to message us".
 - Form text: Not applicable.
 - Title and description: Not applicable.

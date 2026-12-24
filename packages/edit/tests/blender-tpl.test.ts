@@ -11,12 +11,10 @@ const msg = (r: { ok: boolean; refusals?: { message: string }[] }) =>
   (r.refusals ?? []).map((x) => x.message).join(" | ");
 
 describe("delivery size", () => {
-  it("refuses 4K unless asked, odd sides and odd fps", () => {
+  it("refuses 4K, odd sides and odd fps", () => {
     expect(checkSize(base)).toEqual([]);
     expect(checkSize({ ...base, width: 3840, height: 2160 })).toHaveLength(1);
-    expect(checkSize({ ...base, width: 3840, height: 2160,
-      allow4k: true })).toEqual([]);
-    expect(checkSize({ ...base, width: 1081 })).toHaveLength(1);
+    expect(checkSize({ ...base, width: 1079 })).toHaveLength(1);
     expect(checkSize({ ...base, fps: 7 })).toHaveLength(1);
   });
 });

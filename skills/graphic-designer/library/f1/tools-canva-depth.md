@@ -18,7 +18,8 @@ governance is `playbooks/template-system.md`; brand rules are in
 
 ## Brand kit
 
-- Paid plans and paid stock or fonts: needs the owner.
+- Paid plans and fonts: needs the owner. No stock photograph; pictures
+  are not generated here (only the three models through fal).
 - A Brand Kit holds logos, colours, fonts and other assets in one
   place [S5125]. Multiple Brand Kits can be made by people with the
   admin or brand designer role on paid plans [S5125].
@@ -50,7 +51,7 @@ governance is `playbooks/template-system.md`; brand rules are in
 
 The session lists a Canva connector with these abilities: create a
 design, edit a design, import from a URL, resize, export, list brand
-kits, search designs, generate an image, remove a background, separate
+kits, search designs, remove a background, separate
 image layers, comment and create a brand template. Use it for
 drafts and resizes; it acts in the owner's account, so create nothing
 live or public without a release (`../compliance/SKILL.md`). Not run

@@ -19,7 +19,8 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 
 ## Rules the reader holds in mind
 
-- The National Media Authority's media content standards (20 listed;
+- The National Media Authority's media content standards (15 in the law,
+  20 in the authority's list;
   the penalties resolution applies from 29 May 2025) require respect
   for religion, the state's symbols and heritage, and bar sectarian,
   regional or tribal strife. [S11] Read the

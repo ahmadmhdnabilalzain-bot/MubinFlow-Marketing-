@@ -13,8 +13,8 @@ from "Decision record".
 
 ## Options
 
-1. New order: the new work priced from the rate sheet as the pack
-   sets it (see negotiation and scope), with a date.
+1. New order: the new work is placed and paid first by the client; no
+   price is set by hand, with a date.
 2. Swap: the new work replaces agreed work of the same size, no
    change to the fee.
 3. Defer: the new work goes to the next period or a later phase, with

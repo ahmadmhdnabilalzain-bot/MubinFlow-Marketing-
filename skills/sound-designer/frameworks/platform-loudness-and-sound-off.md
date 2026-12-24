@@ -97,8 +97,8 @@ figure here is the product's own and is labelled so. [judgment]
   (44.1 kHz for the audio ad), and the speech window gap of 12 dB or
   more.
 - LUD21. Heard: the muted test passes; the hook has a sound; the end
-  is not louder; the phone copy holds. If no viewer, write "not
-  heard", never "passed".
+  is not louder; the phone copy holds. The listening tool judges this;
+  where it has not run, write "not heard", never "passed".
 
 ## Choosing
 

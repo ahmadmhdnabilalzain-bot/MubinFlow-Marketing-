@@ -1,0 +1,306 @@
+Pack lane: kit. Every file read whole, first line to last.
+
+Notes on how to read this list
+- "no change": read whole, nothing to mend.
+- "mended +a -d": lines added and removed against the integration branch.
+- studio-catalogue is generated from packages/studio: nothing edited.
+- external: vendored copies are kept as published; overrides are in the two
+  bridge pages. Identical copies (md5 checked) were read once.
+
+Mends by theme (business-kit-designer)
+- Languages: the order chooses; no default second language or face (5bf).
+- Checks by agents and code; no physical phone or person test waits.
+- Card, QR, margin and type numbers brought to the settled design answers.
+- Unsold offers removed or marked; picture and model rules applied.
+- Checkers: line length 45 to 75 and spine text width, with tests.
+
+Mends (external bridge pages)
+- Frame rate, size, loudness, music, sound check, no questions to the user.
+
+## business-kit-designer: 126 of 126 read whole
+
+SKILL.md | whole | mended +22 -22
+checklists/pre-handoff.md | whole | mended +6 -7
+checklists/review-check.md | whole | mended +2 -2
+examples/hadaf-book-plan.md | whole | no change
+examples/instruction-in-a-brief.md | whole | no change
+examples/lamsa-printed-error.md | whole | mended +1 -1
+examples/request-recorded-in-task.md | whole | no change
+examples/sahaab-profile-and-sheet.md | whole | mended +3 -2
+examples/tharwa-business-kit.md | whole | mended +1 -1
+examples/tharwa-card-and-letterhead.md | whole | mended +10 -8
+examples/wahat-fleet-and-facade-sizing.md | whole | mended +8 -9
+examples/warda-small-budget-triage.md | whole | no change
+frameworks/arabic-setting-and-kashida.md | whole | no change
+frameworks/bilingual-options.md | whole | mended +3 -2
+frameworks/brochure-library-built-environment.md | whole | mended +1 -2
+frameworks/brochure-library-commerce.md | whole | no change
+frameworks/brochure-library-people.md | whole | no change
+frameworks/brochure-library-services.md | whole | no change
+frameworks/brochure-library.md | whole | mended +5 -3
+frameworks/card-library-commerce.md | whole | mended +9 -7
+frameworks/card-library-studios-and-services.md | whole | mended +7 -7
+frameworks/card-library-uae-sectors.md | whole | mended +18 -13
+frameworks/card-library.md | whole | mended +2 -2
+frameworks/data-charts.md | whole | no change
+frameworks/formats-and-libraries.md | whole | mended +11 -11
+frameworks/halal-and-municipality-claims.md | whole | no change
+frameworks/kit-spec-table.md | whole | mended +11 -8
+frameworks/print-arithmetic.md | whole | mended +2 -2
+frameworks/printed-arabic-bars-check.md | whole | no change
+frameworks/profile-core-order.md | whole | mended +4 -3
+frameworks/sector-contracting.md | whole | mended +4 -2
+frameworks/sector-health.md | whole | mended +2 -2
+frameworks/sector-hospitality.md | whole | mended +11 -9
+frameworks/sector-professional-services.md | whole | mended +2 -2
+frameworks/sector-trade.md | whole | no change
+frameworks/sign-arithmetic.md | whole | mended +1 -1
+frameworks/studied-cards.md | whole | no change
+frameworks/studied-profiles.md | whole | no change
+frameworks/what-we-never-state.md | whole | mended +4 -4
+library/f2/colour-and-proofs.md | whole | mended +3 -2
+library/f2/finishes-reference.md | whole | mended +5 -3
+library/f2/imposition.md | whole | mended +6 -4
+library/f2/index.md | whole | no change
+library/f2/make-certificates-and-vouchers.md | whole | mended +4 -3
+library/f2/make-diaries.md | whole | mended +3 -2
+library/f2/make-exhibition-graphics.md | whole | mended +10 -9
+library/f2/make-id-and-passes.md | whole | no change
+library/f2/make-labels-and-bags.md | whole | no change
+library/f2/make-promo-products.md | whole | no change
+library/f2/make-uniform-marks.md | whole | no change
+library/f2/najma-print-spec.md | whole | no change
+library/f2/paper-stocks.md | whole | mended +3 -3
+library/f2/print-condition-data-sets.md | whole | no change
+library/f2/print-processes.md | whole | no change
+library/f2/specify-the-print-job.md | whole | no change
+library/f2/sustainable-print.md | whole | no change
+library/f2/uae-print-vendors.md | whole | no change
+library/j3/annual-report-structure.md | whole | mended +2 -1
+library/j3/catalogue-structure.md | whole | mended +1 -1
+library/j3/document-typography.md | whole | mended +9 -6
+library/j3/image-rules.md | whole | mended +3 -2
+library/j3/index.md | whole | no change
+library/j3/make-the-document.md | whole | mended +4 -3
+library/j3/make-the-sector-kit.md | whole | mended +1 -1
+library/j3/menu-layout.md | whole | mended +2 -1
+library/j3/office-templates.md | whole | mended +6 -5
+library/j3/sector-events.md | whole | no change
+library/j3/sector-government.md | whole | no change
+library/j3/sector-real-estate.md | whole | mended +2 -2
+library/j3/sector-retail.md | whole | mended +3 -2
+library/j3/tender-pack.md | whole | no change
+library/m7/arabic-in-office-tools.md | whole | no change
+library/m7/choosing-process-and-finish-by-item.md | whole | no change
+library/m7/digital-business-card.md | whole | mended +8 -6
+library/m7/dtp-tools-and-dielines.md | whole | no change
+library/m7/einvoice-layout.md | whole | no change
+library/m7/email-client-feature-data-css.md | whole | no change
+library/m7/email-client-feature-data-signature.md | whole | no change
+library/m7/email-client-feature-data.md | whole | no change
+library/m7/email-client-support-tables.md | whole | mended +6 -5
+library/m7/email-signature-clients.md | whole | mended +9 -9
+library/m7/ghostscript-pdfx-switches.md | whole | no change
+library/m7/guideline-to-kit.md | whole | no change
+library/m7/guideline-to-proof.md | whole | mended +3 -2
+library/m7/index.md | whole | no change
+library/m7/office-cloud-fonts.md | whole | mended +4 -3
+library/m7/preflight-profiles.md | whole | no change
+library/m7/vcard-property-registry.md | whole | mended +9 -7
+library/m7/word-direction-elements.md | whole | no change
+owner-terms.md | whole | no change
+playbooks/build-the-data-sheet.md | whole | no change
+playbooks/deliver-editable-sources.md | whole | mended +11 -10
+playbooks/find-the-direction.md | whole | mended +2 -2
+playbooks/hand-off-to-print.md | whole | mended +7 -3
+playbooks/handle-a-printed-error.md | whole | mended +2 -2
+playbooks/make-brochures-and-folders.md | whole | mended +4 -4
+playbooks/make-invoice-and-quotation.md | whole | mended +3 -3
+playbooks/make-signage-artwork.md | whole | mended +8 -6
+playbooks/make-social-and-whatsapp-kit.md | whole | mended +2 -2
+playbooks/make-the-business-card.md | whole | mended +15 -13
+playbooks/make-the-deck.md | whole | mended +2 -0
+playbooks/make-the-email-signature.md | whole | mended +7 -6
+playbooks/make-the-stamp-artwork.md | whole | mended +4 -3
+playbooks/make-the-stationery.md | whole | mended +6 -4
+playbooks/make-the-vcard-and-qr.md | whole | mended +15 -13
+playbooks/open-the-kit-job.md | whole | mended +7 -6
+playbooks/plan-large-format-and-fleet.md | whole | mended +4 -2
+playbooks/plan-the-book-print.md | whole | mended +5 -3
+playbooks/release-before-signature.md | whole | no change
+playbooks/run-the-confirm-gate.md | whole | mended +1 -1
+playbooks/set-the-bilingual-editions.md | whole | mended +7 -6
+playbooks/take-changes-after-signoff.md | whole | no change
+playbooks/triage-a-small-budget.md | whole | no change
+playbooks/write-the-company-profile.md | whole | mended +10 -9
+scripts/doc-checks.mjs | whole | mended +1 -1
+scripts/doc-checks.test.mjs | whole | mended +6 -0
+scripts/print-checks.mjs | whole | mended +1 -1
+scripts/print-checks.test.mjs | whole | mended +4 -0
+scripts/signature-check.mjs | whole | no change
+scripts/signature-check.test.mjs | whole | no change
+sources.md | whole | no change
+templates/business-kit.md | whole | no change
+templates/review-client-data-sheet.md | whole | mended +1 -1
+templates/review-kit-item-proof.md | whole | mended +8 -7
+tools.md | whole | mended +10 -6
+uae.md | whole | mended +7 -5
+
+## studio-catalogue: 31 of 31 read whole
+
+SKILL.md | whole | no change
+brand.md | whole | no change
+camera.md | whole | no change
+data-race.md | whole | no change
+diagram.md | whole | no change
+finish-2.md | whole | no change
+finish.md | whole | no change
+geo.md | whole | no change
+graphics-2.md | whole | no change
+graphics.md | whole | no change
+joins-2.md | whole | no change
+joins-fx.md | whole | no change
+joins.md | whole | no change
+made.md | whole | no change
+particles.md | whole | no change
+path-morph.md | whole | no change
+physics2d.md | whole | no change
+picture-2.md | whole | no change
+picture.md | whole | no change
+puppet.md | whole | no change
+recipes-2.md | whole | no change
+recipes.md | whole | no change
+reel-summary.md | whole | no change
+stylise.md | whole | no change
+text-warp.md | whole | no change
+track-pin.md | whole | no change
+type-in-motion-2.md | whole | no change
+type-in-motion-3.md | whole | no change
+type-in-motion-4.md | whole | no change
+type-in-motion.md | whole | no change
+write-on.md | whole | no change
+
+## external: 122 of 122 read whole
+
+_blender-bridge/SKILL.md | whole | mended +3 -0
+_bridge/SKILL.md | whole | mended +19 -0
+blender-animation/LICENSE | whole | no change
+blender-animation/PROVENANCE.md | whole | no change
+blender-animation/SKILL.md | whole | no change
+blender-animation/scripts/_bpyx.py | whole | no change
+blender-animation/scripts/bake_action.py | whole | no change
+blender-animation/scripts/loop_check.py | whole | no change
+blender-animation/scripts/retarget.py | whole | no change
+blender-asset-qa/LICENSE | whole | no change
+blender-asset-qa/PROVENANCE.md | whole | no change
+blender-asset-qa/SKILL.md | whole | no change
+blender-asset-qa/scripts/_bpyx.py | whole | no change
+blender-asset-qa/scripts/qa_check.py | whole | no change
+blender-asset-qa/scripts/review_shots.py | whole | no change
+blender-camera-framing/LICENSE | whole | no change
+blender-camera-framing/PROVENANCE.md | whole | no change
+blender-camera-framing/SKILL.md | whole | no change
+blender-camera-framing/scripts/_bpyx.py | whole | no change
+blender-camera-framing/scripts/camera_frame.py | whole | no change
+blender-compositing/LICENSE | whole | no change
+blender-compositing/PROVENANCE.md | whole | no change
+blender-compositing/SKILL.md | whole | no change
+blender-compositing/scripts/_bpyx.py | whole | no change
+blender-compositing/scripts/composite.py | whole | no change
+blender-core/LICENSE | whole | no change
+blender-core/PROVENANCE.md | whole | no change
+blender-core/SKILL.md | whole | no change
+blender-core/references/api-changes-5x.md | whole | no change
+blender-core/references/bpy-patterns.md | whole | no change
+blender-core/references/workflows.md | whole | no change
+blender-core/scripts/_bpyx.py | whole | no change
+blender-core/scripts/env_report.py | whole | no change
+blender-core/scripts/run_in_blender.py | whole | no change
+blender-core/scripts/skill_aliases.txt | whole | no change
+blender-export/LICENSE | whole | no change
+blender-export/PROVENANCE.md | whole | no change
+blender-export/SKILL.md | whole | no change
+blender-export/references/godot-web.md | whole | no change
+blender-export/references/roblox.md | whole | no change
+blender-export/references/unity.md | whole | no change
+blender-export/references/unreal.md | whole | no change
+blender-export/references/verify-delivery.md | whole | no change
+blender-export/scripts/_bpyx.py | whole | no change
+blender-export/scripts/check_export.py | whole | no change
+blender-export/scripts/export_asset.py | whole | no change
+blender-geometry-nodes/LICENSE | whole | no change
+blender-geometry-nodes/PROVENANCE.md | whole | no change
+blender-geometry-nodes/SKILL.md | whole | no change
+blender-geometry-nodes/references/recipes.md | whole | no change
+blender-geometry-nodes/scripts/_bpyx.py | whole | no change
+blender-geometry-nodes/scripts/gn_builder.py | whole | no change
+blender-lighting-lookdev/LICENSE | whole | no change
+blender-lighting-lookdev/PROVENANCE.md | whole | no change
+blender-lighting-lookdev/SKILL.md | whole | no change
+blender-lighting-lookdev/scripts/_bpyx.py | whole | no change
+blender-lighting-lookdev/scripts/turntable.py | whole | no change
+blender-rendering/LICENSE | whole | no change
+blender-rendering/PROVENANCE.md | whole | no change
+blender-rendering/SKILL.md | whole | no change
+blender-rendering/scripts/_bpyx.py | whole | no change
+blender-rendering/scripts/render_batch.py | whole | no change
+blender-simulation/LICENSE | whole | no change
+blender-simulation/PROVENANCE.md | whole | no change
+blender-simulation/SKILL.md | whole | no change
+blender-simulation/scripts/_bpyx.py | whole | no change
+blender-simulation/scripts/sim_setup.py | whole | no change
+blender-video-editing/LICENSE | whole | no change
+blender-video-editing/PROVENANCE.md | whole | no change
+blender-video-editing/SKILL.md | whole | no change
+blender-video-editing/scripts/_bpyx.py | whole | no change
+blender-video-editing/scripts/track_camera.py | whole | no change
+blender-video-editing/scripts/vse_edit.py | whole | no change
+cro/LICENSE | whole | no change
+cro/PROVENANCE.md | whole | no change
+cro/SKILL.md | whole | no change
+cro/references/form.md | whole | no change
+cro/references/screen-simplification.md | whole | no change
+explainer-default/LICENSE | whole | no change
+explainer-default/PROVENANCE.md | whole | no change
+explainer-default/SKILL.md | whole | no change
+explainer-engaging/LICENSE | whole | no change
+explainer-engaging/PROVENANCE.md | whole | no change
+explainer-engaging/SKILL.md | whole | no change
+explainer-high-energy/LICENSE | whole | no change
+explainer-high-energy/PROVENANCE.md | whole | no change
+explainer-high-energy/SKILL.md | whole | no change
+lottiefiles-motion-design/LICENSE | whole | no change
+lottiefiles-motion-design/PROVENANCE.md | whole | no change
+lottiefiles-motion-design/SKILL.md | whole | no change
+lottiefiles-motion-design/director/choreography.md | whole | no change
+lottiefiles-motion-design/director/context-adaptation.md | whole | no change
+lottiefiles-motion-design/director/core-philosophy.md | whole | no change
+lottiefiles-motion-design/director/decision-framework.md | whole | no change
+lottiefiles-motion-design/director/disney-principles.md | whole | no change
+lottiefiles-motion-design/director/emotion-mapping.md | whole | no change
+lottiefiles-motion-design/director/motion-personality.md | whole | no change
+lottiefiles-motion-design/director/narrative-structure.md | whole | no change
+lottiefiles-motion-design/patterns/ambient-continuous.md | whole | no change
+lottiefiles-motion-design/patterns/entrance-exit.md | whole | no change
+lottiefiles-motion-design/patterns/multi-element.md | whole | no change
+lottiefiles-motion-design/patterns/state-feedback.md | whole | no change
+lottiefiles-motion-design/reference/property-selection.md | whole | no change
+lottiefiles-motion-design/reference/quality-checklist.md | whole | no change
+lottiefiles-motion-design/reference/timing-easing-tables.md | whole | no change
+lottiefiles-motion-design/reference/troubleshooting.md | whole | no change
+product-launch-motion/LICENSE | whole | no change
+product-launch-motion/NOTICE | whole | no change
+product-launch-motion/PROVENANCE.md | whole | no change
+product-launch-motion/SKILL.md | whole | no change
+product-launch-motion/references/prompts.md | whole | no change
+product-launch-motion/references/technique.md | whole | no change
+risk-assessment/LICENSE | whole | no change
+risk-assessment/PROVENANCE.md | whole | no change
+risk-assessment/SKILL.md | whole | no change
+sound-effects/LICENSE | whole | no change
+sound-effects/LICENSES.md | whole | no change
+sound-effects/PROVENANCE.md | whole | no change
+sound-effects/SKILL.md | whole | no change
+status-report/LICENSE | whole | no change
+status-report/PROVENANCE.md | whole | no change
+status-report/SKILL.md | whole | no change

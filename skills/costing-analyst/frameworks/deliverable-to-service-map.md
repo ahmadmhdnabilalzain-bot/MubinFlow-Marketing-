@@ -17,7 +17,8 @@ platforms). Done when each run has a token budget
 - **Carousel**: the same agents; five stills, one per slide.
 - **Story**: the picture route, one still, or the short-film route
   for a moving story; cost it as what it is.
-- **Short film, 15 to 30 seconds**: Generation Specialist, Film
+- **Short film (reel)**, 30 to 45 seconds, up to 60 (4wi):
+  Generation Specialist, Film
   Editor, Sound Designer and Compositor runs; start stills (one per
   shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each

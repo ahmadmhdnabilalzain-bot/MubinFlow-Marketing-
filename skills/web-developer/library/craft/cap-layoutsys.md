@@ -133,7 +133,8 @@ A black veil fades over 1.3 s; backdrop light, environment and the
 cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
 lines reveal from .45 s, the bar at 1.15 s, the sub line at 1.3 s. One
 clock drives the canvas and the page animations, so any frame can be
-frozen for a check.
+frozen for a check. The opening is skippable and never delays the
+headline or the main action; drop the veil if it would.
 
 ## Phone and reduced motion
 

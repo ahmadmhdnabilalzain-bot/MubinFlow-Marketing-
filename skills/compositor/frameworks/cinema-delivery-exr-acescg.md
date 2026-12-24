@@ -1,5 +1,9 @@
 # Framework: cinema delivery, EXR and ACEScg
 
+> Advice only: not a service we sell.
+> We make no cinema package: films are 1080p at most, 1920 wide, no
+> 4K even if asked (5ay). Kept for EXR and ACEScg handling.
+
 Verified: 2026-12-11
 
 ## When to use
@@ -7,8 +11,8 @@ Verified: 2026-12-11
 Only for a job that goes to cinema screens. A social, web or
 streaming piece is made at the best upload size of its network
 (`delivery-profiles`, [platform specs](../../platform-specs/SKILL.md))
-and never at these sizes; 4K is made only on the client's written
-request for a network that keeps it. A trailer that runs in cinema and
+and never at these sizes; our films are made in 1080p or 720p only, so
+a 4K package is not made. A trailer that runs in cinema and
 online a week later has two deliveries: this one for the screen, the
 network's size for the online cut, each made from its own composition.
 

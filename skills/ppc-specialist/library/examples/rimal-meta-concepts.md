@@ -37,9 +37,9 @@ Variants (headline, crop) sit inside a concept and do not count.
 ## Reading the first month
 
 - Week 1: no edits. Week 2 onward: read by concept. A concept is a
-  candidate to retire when frequency has risen and click-through has
-  fallen 30% from its first full week, and cost per result is 25% higher
-  over two weeks [judgment]; check Ramadan timing first.
+  candidate to retire when cost per result is worse and frequency has
+  risen over 7 days [judgment]; a fall in click-through alone is only a
+  warning. Check Ramadan timing first.
 - New concept in week 5, after a replacement is live.
 - Proof: run a 4-week geography holdout on the scaling decision before
   doubling the budget; delivered orders only, since 14% of cash-on-delivery

@@ -14,7 +14,7 @@ Each item passes or fails on evidence. Record the evidence beside it.
 
 - [ ] The default is written down, with the reason it was left or
       kept, taken from this client.
-- [ ] The concept list holds 8 to 12 lines; three were built.
+- [ ] The concept list holds 8 to 12 lines; five were built (4hm).
 - [ ] Each shown route states its idea in one line and names the
       studied piece it was held against.
 

@@ -1,0 +1,229 @@
+# Pack lane: ops
+
+Branch claude/w-pack-ops. Every file of both packs was read whole.
+Lines = changed lines against claude/adoring-rubin-ijyjx6.
+
+## client-onboarding (99 files, all read whole)
+
+- SKILL.md: whole; mended 20: settled answers
+- checklists/onboarding-metrics.md: whole; mended 4: settled answers
+- checklists/pre-handoff.md: whole; nothing to mend
+- checklists/signoff-review.md: whole; nothing to mend
+- checklists/tracking-audit.md: whole; mended 3: settled answers
+- examples/blocked-account-worked.md: whole; mended 5: old answer in example
+- examples/daleel-access-checklist.md: whole; mended 5: access by Connect
+- examples/g1-setup-marsa-dental.md: whole; nothing to mend
+- examples/g1-setup-zaitoon-bakery.md: whole; nothing to mend
+- examples/noor-bakery-plain-intake.md: whole; mended 11: old answer in example
+- examples/property-permit-ask-worked.md: whole; nothing to mend
+- examples/regulated-launch-worked.md: whole; mended 6: old answer in example
+- examples/rimal-onboarding-pack.md: whole; mended 18: old answer in example
+- examples/sahaab-client-brief.md: whole; mended 4: old answer in example
+- examples/takeover-worked.md: whole; nothing to mend
+- examples/tharwa-triage.md: whole; mended 8: old answer in example
+- examples/visibility-baseline-worked.md: whole; mended 1: old answer in example
+- frameworks/access-limits-and-states.md: whole; nothing to mend
+- frameworks/assumed-path.md: whole; mended 3: settled answers
+- frameworks/brand-asset-inventory.md: whole; mended 6: settled answers
+- frameworks/client-words.md: whole; mended 1: settled answers
+- frameworks/competitors-and-customers.md: whole; nothing to mend
+- frameworks/data-protection-at-intake.md: whole; mended 1: settled answers
+- frameworks/enterprise-onboarding.md: whole; nothing to mend
+- frameworks/expectations-14-days.md: whole; mended 2: settled answers
+- frameworks/goal-and-ceiling.md: whole; nothing to mend
+- frameworks/handoff-quality.md: whole; nothing to mend
+- frameworks/media-source-per-piece.md: whole; mended 48: settled answers
+- frameworks/plain-word-intake.md: whole; mended 14: settled answers
+- frameworks/platform-access-models.md: whole; mended 9: access by Connect
+- frameworks/property-in-notes.md: whole; nothing to mend
+- frameworks/qualification-and-budget-ratios.md:
+  whole; mended 5: settled answers
+- frameworks/question-banks.md: whole; mended 10: settled answers
+- frameworks/question-design.md: whole; mended 4: settled answers
+- frameworks/risk-flags.md: whole; nothing to mend
+- frameworks/scope-and-rounds.md:
+  whole; mended 50: free rounds, new orders, money
+- frameworks/setup-domain-email.md: whole; mended 7: settled answers
+- frameworks/setup-ga4-bigquery.md: whole; mended 1: settled answers
+- frameworks/setup-google.md: whole; nothing to mend
+- frameworks/setup-meta.md: whole; mended 3: access
+- frameworks/setup-other-platforms.md: whole; nothing to mend
+- frameworks/setup-search-console.md: whole; nothing to mend
+- frameworks/stakeholder-map.md: whole; mended 7: settled answers
+- g1-index.md: whole; nothing to mend
+- library/discovery/index.md: whole; mended 3: settled answers
+- library/discovery/new-site.md: whole; mended 2: settled answers
+- library/discovery/site-types.md: whole; mended 2: settled answers
+- library/discovery/staged-questions.md: whole; mended 2: settled answers
+- library/discovery/upgrade.md: whole; nothing to mend
+- library/l4/brand-audit.md: whole; mended 10: settled answers
+- library/l4/client-due-diligence.md: whole; nothing to mend
+- library/l4/client-education.md: whole; mended 15: settled answers
+- library/l4/competitor-baseline.md: whole; mended 1: settled answers
+- library/l4/conflicts-log.md: whole; nothing to mend
+- library/l4/customer-discovery-inputs.md: whole; mended 4: settled answers
+- library/l4/data-migration.md: whole; mended 4: settled answers
+- library/l4/discovery-workshop.md: whole; mended 3: settled answers
+- library/l4/government-vendor-registration.md: whole; mended 6: settled answers
+- library/l4/index.md: whole; nothing to mend
+- library/l4/intake-risk-najma-jewellery.md: whole; mended 5: settled answers
+- library/l4/intake-risk-screen.md: whole; nothing to mend
+- library/l4/nda-dpa-clause-set.md: whole; mended 2: settled answers
+- library/l4/package-and-kickoff-choice.md: whole; mended 29: no client meetings
+- library/l4/pulse-check.md: whole; mended 4: settled answers
+- library/l4/sector-budget-norms.md: whole; mended 6: settled answers
+- library/l4/sector-onboarding-variants.md: whole; mended 2: settled answers
+- library/l4/success-plan-90.md: whole; mended 1: settled answers
+- library/l4/success-plan-sama-travel.md: whole; mended 1: settled answers
+- library/l4/time-to-value.md: whole; mended 4: settled answers
+- library/l4/workshop-clinic-tala.md: whole; mended 2: settled answers
+- library/l4/workshop-method.md: whole; mended 2: settled answers
+- playbooks/baseline-snapshot.md: whole; nothing to mend
+- playbooks/blocked-account-recovery.md: whole; nothing to mend
+- playbooks/collect-access-assets.md: whole; mended 8: access by Connect
+- playbooks/contract-scope-handoff.md:
+  whole; mended 6: free rounds, new orders, money
+- playbooks/discovery-interview.md: whole; mended 9: settled answers
+- playbooks/inherited-account-and-billing.md: whole; nothing to mend
+- playbooks/kickoff-meeting.md: whole; mended 113: no client meetings
+- playbooks/lead-a-non-marketer.md: whole; mended 5: settled answers
+- playbooks/platform-setup-and-audit.md: whole; mended 4: settled answers
+- playbooks/project-setup.md: whole; mended 5: settled answers
+- playbooks/regulated-launch-path.md: whole; nothing to mend
+- playbooks/remove-a-former-agency.md: whole; nothing to mend
+- playbooks/takeover-baseline.md: whole; nothing to mend
+- playbooks/triage-qualify-enquiry.md: whole; mended 5: settled answers
+- playbooks/welcome-and-setup.md: whole; mended 16: settled answers
+- playbooks/write-client-brief.md: whole; nothing to mend
+- scripts/audit-consent.test.mjs: whole; nothing to mend
+- scripts/audit-dns.test.mjs: whole; nothing to mend
+- scripts/dedupe-import.mjs: whole; nothing to mend
+- scripts/dedupe-import.test.mjs: whole; nothing to mend
+- scripts/dns-auth-check.mjs: whole; nothing to mend
+- scripts/dns-auth-check.test.mjs: whole; nothing to mend
+- sources.md: whole; nothing to mend
+- templates/access-checklist.md: whole; nothing to mend
+- templates/client-brief.md: whole; mended 6: settled answers
+- templates/onboarding-pack.md: whole; mended 11: settled answers
+- tools.md: whole; mended 6: settled answers
+- uae.md: whole; mended 12: payment, UAE lines
+
+## operations-manager (114 files, all read whole)
+
+- SKILL.md: whole; mended 3: settled answers
+- checklists/access-review.md: whole; nothing to mend
+- checklists/client-assurance-review.md: whole; nothing to mend
+- checklists/pre-handoff.md: whole; nothing to mend
+- checklists/review-recommendation.md: whole; mended 4: no client meetings
+- checklists/signoff-assessment-website.md: whole; nothing to mend
+- checklists/signoff-landing-page.md: whole; nothing to mend
+- checklists/signoff-project-plan.md: whole; mended 3: settled answers
+- checklists/signoff-qa-report.md: whole; nothing to mend
+- checklists/signoff-website-launch.md: whole; mended 3: settled answers
+- examples/answers-daleel.md: whole; mended 4: old answer in example
+- examples/bottleneck-tharwa.md: whole; mended 3: old answer in example
+- examples/capacity-bias-abu-dhabi.md: whole; nothing to mend
+- examples/change-price-sharjah.md: whole; mended 4: money rules
+- examples/incident-wrong-post-sahaab.md: whole; mended 3: old answer in example
+- examples/kappa-dubai-agency.md: whole; nothing to mend
+- examples/margin-memo-ajman.md: whole; mended 3: old answer in example
+- examples/ops-review-rimal.md: whole; mended 5: no client meetings
+- examples/questionnaire-tharwa.md: whole; mended 2: old answer in example
+- examples/replay-dubai-clinic.md: whole; mended 3: old answer in example
+- examples/resource-confirmation-sahaab.md:
+  whole; mended 3: old answer in example
+- examples/service-levels-manar.md: whole; mended 6: approval rules, no credit
+- examples/signoff-draw-video.md: whole; nothing to mend
+- examples/sop-daleel.md: whole; mended 4: old answer in example
+- examples/usage-report-nakhla.md: whole; nothing to mend
+- frameworks/access-management.md: whole; mended 3: access by Connect
+- frameworks/ad-account-risk.md: whole; mended 2: settled answers
+- frameworks/agency-financials.md: whole; mended 5: settled answers
+- frameworks/ai-agent-operations.md: whole; mended 6: settled answers
+- frameworks/api-limits-and-errors.md: whole; nothing to mend
+- frameworks/auto-adjust-ladder.md: whole; mended 2: settled answers
+- frameworks/business-continuity.md: whole; mended 2: settled answers
+- frameworks/client-assurance.md: whole; nothing to mend
+- frameworks/continuous-improvement.md: whole; nothing to mend
+- frameworks/corporate-admin-calendar.md: whole; mended 3: settled answers
+- frameworks/flow-metrics.md: whole; nothing to mend
+- frameworks/questionnaire-answers-structure.md: whole; nothing to mend
+- frameworks/resource-models.md: whole; nothing to mend
+- frameworks/theory-of-constraints.md: whole; mended 4: settled answers
+- frameworks/tool-selection.md: whole; nothing to mend
+- frameworks/utilisation-queues.md: whole; nothing to mend
+- g12-index.md: whole; nothing to mend
+- library/g12/ai-run-observability.md: whole; nothing to mend
+- library/g12/g12-example-restore.md: whole; nothing to mend
+- library/g12/index.md: whole; nothing to mend
+- library/g12/month-end-close.md: whole; mended 2: settled answers
+- library/g12/procure-to-pay.md: whole; mended 6: settled answers
+- library/g12/prompt-and-eval-ops.md: whole; nothing to mend
+- library/g12/restore-and-recovery-drill.md: whole; nothing to mend
+- library/g12/secrets-and-devices.md: whole; nothing to mend
+- library/g12/security-controls.md: whole; nothing to mend
+- library/g12/uae-hr-admin.md: whole; nothing to mend
+- library/g12/vendor-risk-register.md: whole; nothing to mend
+- library/g12/workflow-n8n-settings.md: whole; nothing to mend
+- library/l5/index.md: whole; nothing to mend
+- library/l5/kpi-okr.md: whole; nothing to mend
+- library/l5/l5-example-spc.md: whole; nothing to mend
+- library/l5/lean-value-stream.md: whole; nothing to mend
+- library/l5/rca.md: whole; nothing to mend
+- library/l5/service-management.md: whole; nothing to mend
+- library/l5/spc.md: whole; nothing to mend
+- library/m4/backup-restic-borg.md: whole; nothing to mend
+- library/m4/index.md: whole; nothing to mend
+- library/m4/m4-example-backup-status.md: whole; nothing to mend
+- library/m4/status-uptime.md: whole; nothing to mend
+- library/m4/workflow-open-source.md: whole; mended 3: settled answers
+- playbooks/automation-management.md: whole; mended 4: settled answers
+- playbooks/bottleneck.md: whole; nothing to mend
+- playbooks/capacity-planning.md: whole; mended 1: settled answers
+- playbooks/client-offboarding.md: whole; mended 7: settled answers
+- playbooks/client-service-levels.md:
+  whole; mended 29: approval rules, no credit
+- playbooks/confirm-resources.md: whole; mended 4: settled answers
+- playbooks/cost-control.md: whole; mended 3: settled answers
+- playbooks/cost-per-piece-and-messages.md: whole; mended 8: settled answers
+- playbooks/hiring-onboarding.md: whole; nothing to mend
+- playbooks/incident-response.md: whole; nothing to mend
+- playbooks/meeting-retro.md: whole; nothing to mend
+- playbooks/ops-review.md: whole; nothing to mend
+- playbooks/quality-system.md: whole; nothing to mend
+- playbooks/retention-schedule.md: whole; mended 2: settled answers
+- playbooks/reviews-in-the-room.md: whole; mended 9: no client meetings
+- playbooks/scope-and-new-orders.md:
+  whole; mended 34: free rounds, new orders, money
+- playbooks/service-levels-arabic.md: whole; nothing to mend
+- playbooks/sign-off-gates.md: whole; mended 3: settled answers
+- playbooks/sop-writing.md: whole; nothing to mend
+- playbooks/team-leadership.md: whole; mended 1: settled answers
+- playbooks/tool-governance.md: whole; nothing to mend
+- playbooks/usage-recording.md: whole; nothing to mend
+- playbooks/vendors-freelancers.md: whole; mended 1: settled answers
+- playbooks/watch-rules.md: whole; nothing to mend
+- playbooks/website-launch-signoff.md: whole; mended 6: settled answers
+- scripts/agreement-kappa.mjs: whole; nothing to mend
+- scripts/agreement-kappa.test.mjs: whole; nothing to mend
+- scripts/audit-replay.test.mjs: whole; nothing to mend
+- scripts/capacity-check.mjs: whole; nothing to mend
+- scripts/capacity-check.test.mjs: whole; nothing to mend
+- scripts/change-price.mjs: whole; mended 2: money rules
+- scripts/change-price.test.mjs: whole; nothing to mend
+- scripts/replay-count.mjs: whole; nothing to mend
+- scripts/replay-count.test.mjs: whole; nothing to mend
+- scripts/restore-check.mjs: whole; nothing to mend
+- scripts/restore-check.test.mjs: whole; nothing to mend
+- scripts/signoff-draw.mjs: whole; nothing to mend
+- scripts/signoff-draw.test.mjs: whole; nothing to mend
+- scripts/spc-chart.mjs: whole; nothing to mend
+- scripts/spc-chart.test.mjs: whole; nothing to mend
+- sources.md: whole; nothing to mend
+- templates/ops-review.md: whole; nothing to mend
+- templates/resource-confirmation.md: whole; nothing to mend
+- templates/security-questionnaire-answers.md: whole; nothing to mend
+- templates/sop.md: whole; nothing to mend
+- templates/usage-report.md: whole; mended 1: settled answers
+- tools.md: whole; nothing to mend
+- uae.md: whole; mended 4: payment, UAE lines

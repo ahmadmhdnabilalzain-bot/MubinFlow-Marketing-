@@ -1,5 +1,8 @@
 # WhatsApp: templates, media, Status and Channels
 
+Advice only for campaigns and templates: not a service we sell.
+Session replies serve enquiries that arrive from ads.
+
 Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)
 

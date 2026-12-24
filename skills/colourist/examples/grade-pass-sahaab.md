@@ -6,7 +6,8 @@
 - Status: in review
 - Built from: `rough-cut` v1 (signed off), `production-plan` v1 (signed
   off), `brand-guidelines` v1
-- Engine: DaVinci Resolve Studio; sheet rendered in the same engine
+- Engine: DaVinci Resolve Studio where the host passes it (tools.md),
+  else film_finish (Blender); sheet rendered in the same engine
 - Piece id: c0171
 
 ## Look
@@ -36,7 +37,7 @@
 - s2: hero yes; gain 1.04, saturation -2 per cent; CDL in rec709;
   doctor and patient, one window each.
 - s3: scene hero s2; refused to the `generation-specialist`; no
-  carrier; upscaled shot with waxy skin, see consistency.
+  carrier; enlarged shot with waxy skin, see consistency.
 
 ## Skin
 - Dr Reem (s1, s2), MST 5: angle 122 degrees, level 44 per cent,
@@ -60,19 +61,19 @@
 - Gaps: none.
 
 ## Open issues
-- s3 was upscaled and the patient's skin reads waxy; the cure
-    would need smoothing the grade must not add and cannot undo. Refused
-    to the `generation-specialist` with the frame, the measure (spread of
-    the face sample about half that of s2's) and the reference s2 face.
-    No grade was applied to s3. A concern to the `creative-director`:
-    because the film is a clinic, s3 must not be graded to look clearer
-    than s2; `compliance` has the note. This is a hand-off note, not a
-    statement that anything is permitted.
+- s3 was enlarged from a small source and the patient's skin reads waxy; the
+    cure would need smoothing the grade must not add and cannot undo.
+    Refused to the `generation-specialist` with the frame, the measure
+    (spread of the face sample about half that of s2's) and the reference s2
+    face. No grade was applied to s3. A concern to the `creative-director`:
+    because the film is a clinic, s3 must not be graded to look clearer than
+    s2; `compliance` has the note. This is a hand-off note, not a statement
+    that anything is permitted.
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| s3 remade at native resolution | `generation-specialist` | 2027-04-05 |
+| s3 remade at 1080p or 720p | `generation-specialist` | 2027-04-05 |
 
 ## Hand-off
 | To | What they do next | By |

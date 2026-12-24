@@ -40,10 +40,11 @@ change it there, not in a note. [judgment]
    to its last frame.
 2. Run the tool with the tail you mean to hold. Done when the output
    names the film length and the tail left out.
-3. Watch each `quiet` run and each of the two `inspect` windows at
-   speed, then muted. Done when each has one of the three verdicts in
-   the next section written beside it.
-4. Watch the `compare` window, the strongest, beside the weakest.
+3. Read sampled frames of each `quiet` run and of the two `inspect`
+   windows, with the viewer's report for motion. Done when each has
+   one of the three verdicts in the next section written beside it.
+4. Compare frames of the `compare` window, the strongest, with the
+   weakest.
    Done when you can say what the strong one gives that the weak
    one does not: a consequence, a change of composition, a new read.
 5. Edit, render, run again. Done when the longest quiet run is a

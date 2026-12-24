@@ -128,7 +128,7 @@ Playbooks:
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut;
   [fine cut and lock](playbooks/fine-cut-and-lock.md): to trim, lock.
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): a voice
-  or a track.
+  or a track; [read a film's style](playbooks/read-a-films-style.md).
 - [Words and captions](playbooks/words-and-captions.md): read for text; for
   "captions", "Arabic on screen", "subtitles", "SRT", "digits", "separators",
   "caption file" open [caption check](checklists/caption-check.md) too.

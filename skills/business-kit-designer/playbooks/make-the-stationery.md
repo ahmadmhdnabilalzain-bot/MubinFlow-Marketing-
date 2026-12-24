@@ -24,7 +24,8 @@ maker's dieline and window position, the client's word processor.
 2. Details line: licence number, TRN and registered address show only if
    the client decides after confirmation. Leave a slot and a note when
    unconfirmed. Done when each shown item is `confirmed by client`.
-3. Arabic letterhead: mirrored in layout, not in letters; the mark and
+3. Arabic letterhead, where the client chose Arabic: mirrored in layout, not in
+   letters; the mark and
    numbers do not mirror. Done when a proof of each language reads right.
 4. DOCX template with real styles: heading, body, address block, header
    and footer holding the letterhead, fonts embedded or listed. Done when
@@ -34,7 +35,8 @@ maker's dieline and window position, the client's word processor.
 5. Print background PDF in CMYK for print shops, from one colour recipe
    shared with the card and envelope; a second printer changes the colour
    [judgment]. Stock 100 to 120 gsm uncoated; check laser-printer fit and
-   a 5 mm unprinted edge for desktop printers [judgment]. Done when the
+   text at least 10 mm from the edge for an office printer (5 mm is for
+   a press run). Done when the
    printer confirms the stock and finish in writing.
 6. Envelopes: DL 110 x 220 mm, C5 162 x 229 mm, C4 229 x 324 mm are the
    usual sizes [judgment]. A window decides where the address falls: ask
@@ -45,7 +47,7 @@ maker's dieline and window position, the client's word processor.
 8. Compliment slip: one third of A4, 210 x 99 mm, or DL sized; the same
    mark and details line, no signature block. Done when it sits correctly
    in a DL envelope.
-9. Proof: set a real letter in each language, print it at actual size on
+9. Proof: set a real letter in each chosen language, print it at actual size on
    a desktop printer, and check the first page and the continuation page.
    Done when model readers, shown the render at actual size with the
    panel in [the card playbook](make-the-business-card.md), name the
@@ -94,7 +96,7 @@ One day for the set; one more for each extra envelope.
   at the office and in a shop. Misfit: a firm that only emails, which
   needs the DOCX alone.
 - Pre-printed letterhead on 100 to 120 gsm: a printed letter. Misfit:
-  an office laser printer with a tight edge; keep 5 mm clear.
+  an office laser printer with a tight edge; keep 10 mm clear.
 - Window envelope: invoice mailings. Misfit: personal letters, which
   take a plain envelope and a printed address.
 - Inside tint: a privacy ask from the client. Misfit: a default; it

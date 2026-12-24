@@ -1,5 +1,8 @@
 # Talent, usage and buy-outs
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Verified: 2026-12-13
 
 Talent is paid twice: for the day (the session) and for what the

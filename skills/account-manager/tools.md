@@ -7,7 +7,7 @@ relying on one.
 
 - Use: one record per client company; contacts with roles from the stakeholder
   map; deals for renewals and upsells; tickets for escalations and complaints;
-  notes for every meeting.
+  notes for every written decision.
 - HubSpot keeps contacts, companies, deals and tickets as standard objects;
   tickets hold support requests with status, priority and logged communication
   [S9].
@@ -35,15 +35,9 @@ relying on one.
 
 ## Meeting notes and recording
 
-- Google Meet can take notes for a meeting and tells all participants that notes
-  are being taken; an administrator can require explicit consent [S11]. Tell the
-  client at the start, ask permission, and send your own recap as the record.
-  Auto-generated notes may miss decisions or misattribute them; your recap is
-  the record.
-- Do not record or take AI notes of a client call without their agreement. Never
-  record a call that touches regulated or confidential matter unless the client
-  agrees in writing.
-- Store notes in the project tool, not in personal drives.
+Advice only: we hold no calls or meetings with clients. The record is the
+written message in the client's app. Google Meet notes [S11] are background
+only; never record anyone without their agreement.
 
 ## Dashboards and reports
 
@@ -60,13 +54,13 @@ relying on one.
 - WhatsApp Business: a business may send free-form replies only within 24 hours
   of the user's last message; outside it, approved templates and the user's
   opt-in are required [S7].
-- For client chats, use the business number on a business account, not personal
-  numbers; keep group membership current.
+- Our agency answers no client WhatsApp chats; client messages go through
+  the app and email.
 - Pitfall: relying on chat as the record. Copy decisions to the project tool.
 
 ## Calendar and email
 
-- Shared calendar for client meetings with agenda attached.
+- Shared calendar: internal dates only; no client meetings.
 - Email: one thread per topic; subject lines that carry the decision needed
   ("Decision needed by Thu: acne claims v2").
 - Templates: store the `client-update`, `account-plan` and `escalation`

@@ -12,14 +12,14 @@ this is the only website use of Blender.
 
 A website order must show a real object whose exact shape has to hold:
 a client's own product or packshot (`LEDGER.md` 4kp). This is the only
-website use of Blender. Hero and section pictures are made by the picture
-model from the chosen concept, with no Blender layout first, and a grey
-clay layout is never copied into the picture model. This file is the
-scene builder's half: what to make, how to frame it for a page, what to
-hand over. The render step, passes and drift check are in [Blender
-scene, then
-render](../generation-specialist/playbooks/blender-scene-then-render.md);
-the picture rules are in [website
+website use of Blender. The object is the client's own file, a scan or a
+generated model, never basic shapes (5bd). Hero and section pictures are made
+by the picture model from the chosen concept, with no Blender layout first,
+and a grey clay layout is never copied into the picture model. This file is
+the scene builder's half: what to make, how to frame it for a page, what to
+hand over. The render step, passes and drift check are in [Blender scene, then
+render](../generation-specialist/playbooks/blender-scene-then-render.md); the
+picture rules are in [website
 pictures](../generation-specialist/playbooks/website-pictures-from-concept.md);
 the flow is in [website order](../industry-playbooks/website-order.md).
 
@@ -39,7 +39,8 @@ and a tall hero, the text side per language), the brand colours.
    the picture (about a third of the height) that does not flip with the
    language [judgment]. The Creative Director and the Web Developer
    choose 16:9 or 21:9 and 4:5 or 9:16. Done when every slot has a row.
-2. Build true to size in metres, transforms applied, one object per
+2. Import the model (client file, scan or generated; 5bd) true to size in
+   metres, transforms applied, one object per
    thing the prompt will name. Give each a stable kebab-case name, group
    first and a two-digit number for repeats (`waiting-panel-03`); the
    reference page allows ten objects, so group small ones into one mask.

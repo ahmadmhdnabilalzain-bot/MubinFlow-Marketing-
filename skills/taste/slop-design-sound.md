@@ -39,8 +39,8 @@ file keeps the method. A yes on any item fails the piece (4se).
 
 - Tell: stock "epic" risers and a whoosh on every cut. Fix: one
   sonic idea; silence as a tool.
-- Tell: music mixed over dialogue. Fix: duck music under speech;
-  check on a phone speaker.
+- Tell: music mixed over dialogue. Fix: set the music 12 to 18 dB
+  below the voice, never under 12; check on a phone speaker.
 - Tell: synthetic voice with flat pace, even stress and no breath.
   Fix: rewrite the script for speech; set pace and pauses by hand.
 - Tell: Arabic voice with misplaced stress, English name said with an Arabic
@@ -49,7 +49,8 @@ file keeps the method. A yes on any item fails the piece (4se).
 - Tell: the same cheerful voice for every brand. Fix: cast by
   character: age, accent, warmth.
 - Tell: loudness jumps between spots and platforms. Fix: normalise
-  to the platform spec ([platform-specs](../platform-specs/SKILL.md)).
+  social film to -14 LUFS, -1 dBTP; other media to the buyer's
+  sheet ([platform-specs](../platform-specs/SKILL.md)).
 - Tell: cloned or lookalike voice of a real person. Fix: only with
   licence and consent; label where required
   ([compliance](../compliance/SKILL.md)).
@@ -59,14 +60,15 @@ file keeps the method. A yes on any item fails the piece (4se).
 - Replacing a tell with the current trend: next year's slop. [S4]
 - Deleting decoration and leaving a page with no hierarchy.
 - Accepting the first generation of music or voice. Make three,
-  keep one, say why.
+  keep one, say why. No generated music goes into a client piece
+  until the music plan that covers agency use is in place.
 
 ## Choosing
 
 - A web or app design: strip tells in order of effect: hierarchy,
   then colour, then motion. Check with a squint test [S14710].
 - A film or voice job: fix dialogue clarity before any music choice.
-- Loudness: social film at the platform's spec; a track for a
+- Loudness: social film at -14 LUFS (our choice); a track for a
   streaming service is normalised by the service (Spotify, to
   -14 LUFS under ITU 1770, with the web player and third-party
   devices not normalising) [S14712]. Master to the destination's

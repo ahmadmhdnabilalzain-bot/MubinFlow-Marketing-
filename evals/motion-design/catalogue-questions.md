@@ -224,19 +224,17 @@ File: `catalogue/scroll-2.md`
 When do you pin with GSAP ScrollTrigger rather than CSS, and what guards
 reduced motion?
 
-Expected answer: when a timeline of several chained steps must scrub with the
-scroll that CSS timelines cannot sequence. The tween is created inside
-`gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', ...)`, so
-nothing runs under reduce. Use `scrub: .5` to smooth.
+Expected answer: never: GSAP is not used on any site. Chain the steps with
+CSS scroll-driven animation, Motion or Theatre.js, and create them only
+when the reader has no reduced-motion preference.
 File: `catalogue/scroll-2.md`
 
 ### Q27 [expert]
 What does `ScrollTrigger.batch` do and when is it worth it?
 
-Expected answer: it groups the callbacks of many triggers inside a short
-interval and hands over an array, so a grid of 12 or more cards can stagger
-as one group (here 0.08 s apart, 0.7 s, power3.out) without a trigger and
-observer per card.
+Expected answer: GSAP is not used on any site, so it is not chosen. A grid
+of cards staggers with one IntersectionObserver (entry 27) and a CSS delay
+of about 80 ms per card.
 File: `catalogue/scroll-2.md`
 
 ### Q28

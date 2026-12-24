@@ -46,9 +46,9 @@ the person who can edit the site, and the question to answer.
   a valid consent signal [S4205]. It is on by default for the regions
   the vendor names, which do not include the UAE; those visits need a
   signal for full features from 31 October 2025 [S4205].
-- UAE use: this is the vendor's rule for those regions; for UAE
-  visitors, use the client's consent banner and the privacy notice the
-  client approves. No claim of legal compliance is made here.
+- UAE use: visitors opt in before the recording tag loads, through
+  the client's consent banner and the privacy notice the client
+  approves. No claim of legal compliance is made here.
 - Default: pass the consent state with `window.clarity('consent')`
   from the banner [S4204]; keep the cookie setting off until consent.
 - Trap: a banner that loads Clarity before the choice is made.
@@ -92,7 +92,8 @@ the person who can edit the site, and the question to answer.
 ## 7. Copilot, integrations and export
 
 - Copilot summarises recordings and heatmaps [S4201]. Treat it as a
-  lead for a person to check, not a finding.
+  lead to check against a second source, not a
+  finding.
 - Connect Google Analytics 4 only where consent covers both
   [unverified]. Data export and API limits: read the vendor page
   before relying on bulk export [S4201].
@@ -120,7 +121,7 @@ the person who can edit the site, and the question to answer.
 - Clinic or finance client: Strict masking, event tags only, no
   recordings of the booking confirmation.
 - Under a few hundred sessions a month on the page: skip maps; run
-  five-user tests instead.
+  five task-visitor runs instead.
 
 ## More traps
 
@@ -130,8 +131,8 @@ the person who can edit the site, and the question to answer.
 
 ## Quality gate
 
-`node skills/cro-specialist/scripts/check-cro-tooling.mjs plan.json`
-must show no errors; the lead reads the masking choice against the
+The check `scripts/check-cro-tooling.mjs` runs on your plan and must
+show no errors; the lead reads the masking choice against the
 page's data.
 
 ## Hand-off

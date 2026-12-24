@@ -62,7 +62,8 @@ they own; every delivered file is derived from it, never the reverse.
 ## Starting points
 
 Masters: one SVG with one artboard per version, plus a flat one-colour
-SVG [judgment]. Colours: at most four in a mark; the script's default.
+SVG [judgment]. Colours: at most two in a mark (an existing client brand keeps
+its own logo colours); the script's default.
 
 ## Depart
 

@@ -120,7 +120,7 @@ the rule below adds one day.
    none was read.
 Worked case: July 2026, 30-day click window. Month end 31 July; last
 counted day 31 July + 29 = 29 August; final from 30 August 2026. The
-monthly report goes out within five working days of month end, so it
+content report goes out 48 hours after the period ends, so it
 carries "July, to date, restated on 30 August" for every window above
 a few days. A 7-day window ends 6 August: final from 7 August.
 February 2026, 30-day window: 28 February + 30 = 30 March.

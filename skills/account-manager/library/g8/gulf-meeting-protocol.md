@@ -1,5 +1,8 @@
 # Gulf meeting protocol
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Verified: 2026-12-13
 
 Read before any first or high-stakes meeting with a UAE client, in

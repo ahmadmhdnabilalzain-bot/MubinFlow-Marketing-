@@ -34,7 +34,7 @@ joint competition with another business. For paid creators use
 4. Make it a collab post where the app allows it; invites reach up to
    three co-authors and the post shows on both profiles. [S68] Collab
    posts do not work with scheduled content; publish live. [S145]
-5. Co-create: one idea both audiences care about, shot once, cut for
+5. Co-create: one idea both audiences care about, made once, cut for
    each side's pillar.
 6. Release through the usual sign-off ([sign-off](signoff-workflow.md)),
    both sides.

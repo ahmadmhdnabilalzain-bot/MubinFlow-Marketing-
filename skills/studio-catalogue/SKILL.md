@@ -340,9 +340,8 @@ steps, by family. Open the file of the family you need.
 - [gfx-callout](graphics.md#gfx-callout): A mark drawn round or to the thing
   it points at (a circle, underline, box, bracket, highlight or cross), with a
   leader line to one short label on a solid pill.
-- [gfx-badge](graphics-2.md#gfx-badge): A circle, burst, ribbon or tag with a
-  price or percentage that pops into place beside the product and then holds
-  still.
+- [gfx-badge](graphics-2.md#gfx-badge): A circle with a price or percentage
+  that pops into place beside the product and then holds still.
 - [gfx-counter](graphics-2.md#gfx-counter): A figure that rolls to its value,
   odometer style, on a solid panel with a label, then holds exactly on the
   final figure. Digits keep one width, so nothing shifts.
@@ -367,7 +366,7 @@ steps, by family. Open the file of the family you need.
   counts up to its true figure in 30 frames with the currency before it;
   static for the rest.
 - [recipe-offer-badge](recipes.md#recipe-offer-badge): Recipe O1: an offer in
-  a burst that pops in 9 frames and then stays still, three per cent
+  a circle that pops in 9 frames and then stays still, three per cent
   overshoot.
 - [recipe-list-reveal](recipes.md#recipe-list-reveal): Recipe L1: up to four
   facts, each 14 frames, 8 apart, from the reading start with a short rule as

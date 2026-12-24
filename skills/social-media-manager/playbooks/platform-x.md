@@ -59,8 +59,8 @@ not self-serve.
    week otherwise [judgment]. Done when the calendar shows it.
 3. Write one idea per post; keep links in the main post only if the
    click is the goal, because a link costs more through the API. [S34]
-4. Handle replies by the response matrix; service replies within one
-   hour in service hours [judgment].
+4. Replies to people belong to the ads management service (4uo); the
+   content service sends none.
 5. Log posts and replies.
 
 ## Automation rules from X
@@ -133,8 +133,8 @@ written in the platform strategy and reviewed at 90 days.
 
 - A media or government audience, news-led: daily posts and a named
   spokesperson. Not three a week.
-- A client with customer questions on X: service role, one-hour
-  replies in service hours. Not a broadcast calendar.
+- A client with customer questions on X: service role; the replies are
+  the ads management service's (4uo) or the client's own.
 - A client with no X audience: listen only. Not an account for
   completeness.
 - Automation request: replies to people who engaged, one each, opt-in

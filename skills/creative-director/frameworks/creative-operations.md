@@ -7,9 +7,10 @@ when review cycles overrun. Skip it for a single quick asset.
 
 ## Round rules
 
-1. **Two included rounds, then a plain refusal (4qr).** For the client, two
-   rounds with clear, workable feedback are included; a third is refused, and
-   the pick is locked 5 minutes after it is made (4rn).
+1. **Included rounds, then a plain refusal.** For the client: two on a
+   website or logo (4qr), one on each social piece (5ba), with clear,
+   workable feedback; a further one is refused, and the pick is locked 5
+   minutes after it is made (4rn).
    Inside the agency, critique still runs in steps (idea and
    hierarchy, then execution, then named defects) [judgment]; those
    steps are internal and never promised as client rounds.
@@ -20,8 +21,8 @@ when review cycles overrun. Skip it for a single quick asset.
    ([critique method](critique-method.md)).
 4. **Time boxes.** Review within one working day; revisions within
    two. A late review owns the delay.
-5. **Out of scope.** A change to the brief after round 1 is a new
-   round, agreed with the account manager.
+5. **Out of scope.** No change orders: extra work is a new order the
+   client places and pays first.
 
 ## Version control
 
@@ -70,7 +71,7 @@ approval on record before release
 
 ## When the standard move is wrong
 
-- Urgent same-day posts: the two rounds stand, both inside the day;
+- Urgent same-day posts: the included round stands, inside the day;
   creative director review inside an hour, record kept afterwards.
 - A client who approves late and re-opens direction: put the approved
   direction in writing and cite it when notes contradict it.
@@ -102,5 +103,5 @@ approval on record before release
 
 - Overwriting a version; keep one per round.
 - First-pass approval counted from the second round.
-- A change after round 1 treated as a note; it is a new round agreed
-  with the account manager.
+- Extra work treated as a note; it is a new order, never a change
+  order.

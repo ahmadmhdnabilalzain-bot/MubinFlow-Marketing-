@@ -133,7 +133,7 @@ line and the shot rows.
 - A scene of all wides: the viewer never sees the proof. Cure: add the
   insert that carries the claim.
 
-## Worked mini-example: Rimal Roastery, 22-second reel
+## Worked mini-example: Rimal Roastery, a reel the client set at 22 s
 
 Job: show one batch from green bean to the cup. Beats: bean (3 s),
 roast (4 s), cool and grind (4 s), pour (4 s), cup and steam (4 s),

@@ -8,6 +8,10 @@ be present, and no agency person judges the result in person. You give
 the contact what they need and read the result from the record. Say so
 plainly in every plan that holds one.
 
+We sell no events, shoots or client meetings: the on-site and steering
+routes below are advice only, and every contact with a client is written,
+in the app or by email.
+
 - **On-site installation and live events.** Does it: the client's named
   on-site contact, asked via the account manager. You prepare the
   run-sheet, supplier day sheet and venue file. You cannot stand on

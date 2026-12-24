@@ -54,7 +54,7 @@ Decision rule:
   exact times and reasons, and the client sees them before the first
   post ([scheduling playbook](playbook-schedule-a-month.md)).
 - Use a queue when the client supplies many evergreen pieces with no
-  date, and the slots are the grid's "starting hours" or "own best
+  date, and the slots are the grid's UAE overlay hours or "own best
   hours" [judgment].
 - Trap: a queue whose `timezone` was left at UTC. Every slot then
   fires four hours early in the UAE [S8].

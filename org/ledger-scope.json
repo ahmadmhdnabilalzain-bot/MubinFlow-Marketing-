@@ -836,7 +836,7 @@
   ],
   "4sf": "all",
   "4sg": "lead",
-  "4sh": "all",
+  "4sh": "lead",
   "4si": "lead",
   "4sj": "lead",
   "4sk": "lead",
@@ -1256,6 +1256,7 @@
   "5be": [
    "logo-and-identity"
   ],
+  "5bg": "lead",
   "5bf": "all"
  },
  "card": {
@@ -1482,9 +1483,8 @@
    "pick taglines, wording or design."
   ],
   "4in": [
-   "Build sites with advanced animation and modern tools that look",
-   "expensive, with one of live 3D, film or 3D made in advance",
-   "(5bb)."
+   "Build premium sites: 3D (live, filmed or made in advance),",
+   "advanced animation, modern tools, an expensive look."
   ],
   "4io": [
    "Charge no VAT."
@@ -1627,7 +1627,8 @@
    "Beat the filed social-media rivals in the work."
   ],
   "4no": [
-   "Give no credits or refunds on any service."
+   "Give no credits or refunds on any service. Rounds of changes are as",
+   "4qr and 5ba set them."
   ],
   "4nq": [
    "Let a UGC client post one open request with criteria; release",
@@ -1693,8 +1694,8 @@
    "customer experience smoother."
   ],
   "4qr": [
-   "A website or a logo carries two revision rounds and no more; a social",
-   "piece carries one (5ba). Tell the client up front and count them."
+   "A website or a logo carries two revision rounds and no more. Tell the",
+   "client up front and count them."
   ],
   "4qt": [
    "Never host client sites; deliver a zip and help with the link-up",
@@ -1768,10 +1769,6 @@
   "4sf": [
    "Follow the zero-tolerance artwork rules: no hand-coded SVG art, no",
    "flat geometric art, no wireframe previews, no flat template cards."
-  ],
-  "4sh": [
-   "Add the 200 banned patterns (layout, type, colour, artwork, icons,",
-   "motion, forms, copy, performance, brand polish) to the guidelines."
   ],
   "4sn": [
    "Match every capability a filed rival offers; there is nothing they",
@@ -2363,16 +2360,15 @@
   ],
   "5ba": [
    "Each social piece carries one free round of changes, told to the",
-   "client up front. After 48 hours of silence it is approved (4ry)."
+   "client up front. Silence still approves it after 48 hours (4ry)."
   ],
   "5bb": [
    "Pure black is free to use in any piece. A brand website carries",
    "live 3D, film or 3D made in advance: pick one."
   ],
   "5bc": [
-   "Every no of the owner is a block: the request, tool or piece is",
-   "refused before anything is made, sent or shown. Use an allowed",
-   "way."
+   "What the owner has refused is blocked. Never use it and never look",
+   "for a way round the block: choose an allowed way or report it."
   ],
   "5bd": [
    "Code may make lettering only (a letter logo, monogram, headline,",
@@ -2442,7 +2438,7 @@
     "that."
    ],
    [
-    "Give one free round of changes on each piece."
+    "One free round of changes on each social piece (5ba)."
    ]
   ],
   "4bq": [
@@ -3172,6 +3168,9 @@
    [
     "A length or count a writer aims for is told as an aim and never",
     "refused."
+   ],
+   [
+    "A static ad or post picture carries a headline of 7 words at most."
    ]
   ],
   "4zb": [
@@ -3313,7 +3312,12 @@
      "A real-time scene under 30 on a phone is made lighter until it",
      "holds."
     ]
-   }
+   },
+   [
+    "24 to 60 applies to all movement: cinematic film 24, else 30 to",
+    "60, drawn characters and GIFs too; prefer MP4 to GIF. A TV sheet",
+    "wins for its file."
+   ]
   ],
   "5as": [
    [
@@ -3354,6 +3358,11 @@
    [
     "Never space out Arabic letters; use American cinema marks only",
     "when true of the client's film."
+   ],
+   [
+    "Pick the film model per shot from kept results; where they do not",
+    "settle it, one small costed test of the exact movement, never",
+    "delivered."
    ]
   ],
   "4jh": [
@@ -3472,6 +3481,10 @@
    [
     "The creative director is the final approver of the five; then they",
     "are generated, then the client sees those five images."
+   ],
+   [
+    "Image prompts are written after payment and intake and checked;",
+    "pictures are made once the plan is approved."
    ]
   ],
   "4ne": [
@@ -3495,18 +3508,42 @@
     "The speed score of 90 is an aim, not a pass mark, but no page is",
     "slow: optimise each as far as it goes, inside the loading",
     "limits."
+   ],
+   [
+    "Pick one depth for the idea and record it: live 3D, film, or 3D",
+    "made in advance from real models. A flat page with none of them",
+    "fails."
+   ],
+   [
+    "Keep main content within 2.5 s, layout shift 0.1, blocking 200 ms,",
+    "smooth scroll; search and accessibility scores stay at 90."
    ]
   ],
   "5bd": [
    [
     "Objects, logo symbols and any other picture are never drawn by",
     "code."
+   ],
+   [
+    "Small one-colour menu icons and bars or lines of real figures may",
+    "be drawn by code."
+   ],
+   [
+    "Lettering means a logo made of letters, a monogram, a headline,",
+    "moving or 3D type."
    ]
   ],
   "5be": [
    [
     "The symbol is turned into a clean vector master, checked against",
     "the picture, and set with the lettering code makes."
+   ],
+   [
+    "Claim nothing about registering or owning a mark beyond our terms."
+   ],
+   [
+    "Check the vector file against the generated picture before setting",
+    "the lettering with it."
    ]
   ],
   "5bf": [
@@ -3518,6 +3555,102 @@
   "4in": [
    [
     "There is no human review team: never claim one."
+   ]
+  ],
+  "5bc": [
+   [
+    "A refused request, tool or piece is stopped before anything is",
+    "made, sent or shown."
+   ],
+   [
+    "Never soften his no, give it an exception or move it to another",
+    "tool."
+   ]
+  ],
+  "5ay": [
+   [
+    "720p in a 1080p film is enlarged by plain resize, never a",
+    "generation upscaler. Live footage may be shot larger; print stills",
+    "may be larger."
+   ]
+  ],
+  "4cq": [
+   {
+    "services": [
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "Emirati dress is for citizens only: no generated person wears",
+     "kandura, ghutra and agal or abaya and shayla, or is shown as",
+     "Emirati."
+    ]
+   },
+   {
+    "services": [
+     "social-content",
+     "social-campaigns",
+     "ugc-photo-video"
+    ],
+    "text": [
+     "No generated voice speaks Emirati dialect in an ad. A client may",
+     "supply their own Emirati people."
+    ]
+   }
+  ],
+  "4cr": [
+   [
+    "Use no generated music in a client piece until the music plan for",
+    "our team size is in place; film, TV and radio need enterprise",
+    "terms."
+   ],
+   [
+    "Keep music 12 to 18 dB below speech, never under 12. Audio peaks",
+    "at -1 dBTP; Spotify at -2."
+   ],
+   [
+    "Sound is checked by our agents, measured by code and heard by the",
+    "listening tool; no step waits for a person."
+   ]
+  ],
+  "4lu": [
+   [
+    "An existing brand keeps its fonts and its logo's colours; the logo",
+    "and font lists bind what we design."
+   ]
+  ],
+  "4jg": [
+   [
+    "Keep two fonts, no captured scroll, three or four header links, no",
+    "rows of equal cards."
+   ],
+   [
+    "A page opening is allowed if it can be skipped and holds nothing",
+    "back; no loading screen that makes the visitor wait."
+   ]
+  ],
+  "5ba": [
+   [
+    "No further round is taken after the free one; a new piece comes",
+    "only from what is left in the package or a new order."
+   ]
+  ],
+  "4wa": [
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "Arabic in a canvas or 3D texture only when the browser shapes it",
+     "and the same words are real page text; never draw body text."
+    ]
+   }
+  ],
+  "4uf": [
+   [
+    "Never say an email or WhatsApp campaign service is coming soon; a",
+    "strategy may name it as the client's own task, in one line."
    ]
   ]
  },
@@ -3620,6 +3753,7 @@
   "5ao": "one site dropped from the study list",
   "5aq": "what the public chat record keeps",
   "5au": "paid watching of reference films for study",
+  "5bg": "the line by line audit of the pool: how we work",
   "5az": "the audit of the pool",
   "4rn": "replaced by 4yc: websites have no change lock",
   "4bm": "replaced: social by 4yz, websites by 4rs",
@@ -3984,6 +4118,7 @@
   "4rs": "replaced by 5bf, whose card carries the language rule",
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
-  "4hm": "the same bar stands in the card of 4qo, for every agent"
+  "4hm": "the same bar stands in the card of 4qo, for every agent",
+  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them"
  }
 }

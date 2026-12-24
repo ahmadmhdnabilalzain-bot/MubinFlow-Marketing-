@@ -1,5 +1,8 @@
 # Playbook: live streams and same-day event coverage
 
+Advice only: not a service we sell. We host no live and send no crew,
+photographer or creator (4so); the client runs these.
+
 ## Trigger
 
 The client wants a live (Instagram Live, TikTok LIVE, LinkedIn Live,

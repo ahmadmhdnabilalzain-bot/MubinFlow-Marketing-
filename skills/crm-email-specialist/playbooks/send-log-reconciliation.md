@@ -1,5 +1,7 @@
 # Playbook: reconcile the send log
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Trigger: a send log or platform export to audit, a log that "does not

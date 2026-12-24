@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"839c0b7c41",
+   "hash":"8a492f7d5f",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -20,20 +20,20 @@
    [271,3,"Picture"],
    [307,3,"Finish"],
    [331,3,"Graphics and data"],
-   [350,3,"Brand"],
-   [358,3,"Recipes"],
-   [389,3,"Write-on"],
-   [395,3,"Path and shape morph"],
-   [402,3,"Data race"],
-   [409,3,"Warped type"],
-   [415,3,"Stylise"],
-   [429,3,"Particles"],
-   [436,3,"Filter-built transitions"],
-   [460,3,"Baked 2D physics"],
-   [466,3,"Flow diagram"],
-   [474,3,"Track pin"],
-   [481,3,"Layers made for the order"],
-   [498,3,"Reel summary"]
+   [349,3,"Brand"],
+   [357,3,"Recipes"],
+   [388,3,"Write-on"],
+   [394,3,"Path and shape morph"],
+   [401,3,"Data race"],
+   [408,3,"Warped type"],
+   [414,3,"Stylise"],
+   [428,3,"Particles"],
+   [435,3,"Filter-built transitions"],
+   [459,3,"Baked 2D physics"],
+   [465,3,"Flow diagram"],
+   [473,3,"Track pin"],
+   [480,3,"Layers made for the order"],
+   [497,3,"Reel summary"]
   ]},
   {"file":
    "brand.md",
@@ -104,13 +104,13 @@
   ]},
   {"file":
    "graphics-2.md",
-   "hash":"9c4e53006a",
+   "hash":"3dbfb819ef",
    "tags":[
-   "default","number","text","colour","figure","frames","whole","burst"
+   "default","number","text","colour","figure","frames","whole","circle"
   ],"sections":[
    [1,1,"Studio catalogue: Graphics and data (part 2)"],
    [6,2,"gfx-badge"],
-   [66,2,"gfx-counter"]
+   [65,2,"gfx-counter"]
   ]},
   {"file":
    "graphics.md",
@@ -237,7 +237,7 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"3aece42827",
+   "hash":"e60b65b0d1",
    "tags":[
    "text","lang","frames","example","lines","number","required","default"
   ],"sections":[
@@ -252,7 +252,7 @@
   ]},
   {"file":
    "reel-summary.md",
-   "hash":"df30736bfb",
+   "hash":"f3e27b3be5",
    "tags":[
    "needs","line","word","text","frames","read","picture","marked"
   ],"sections":[

@@ -144,7 +144,7 @@ nothing. If the second is larger, test.
 
 ## Choosing
 
-- Owned list, retargeting or reactivation (email, WhatsApp): a random
+- Owned list (the client's own email or WhatsApp) or retargeting: a random
   holdout of 10 per cent. Does not fit: a geo split (the list has no
   geography). Near alternative: a send-time holdout, weaker.
 - One emirate or city-level local service: matched areas inside the
