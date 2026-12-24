@@ -37,8 +37,8 @@ approved offers and events, `copy-deliverable` and
    pieces and no more days than it gives; when it is not available, say so in
    the calendar and ask through the Account Manager, never guess a count. Set
    slot count per platform from the platform strategy, then subtract: holidays,
-   the client's own filming days and designer capacity. Done when the slot count equals what the
-   team can deliver.
+   the client's own filming days and designer capacity. Done when the slot
+   count equals what the team can deliver.
 4. Settle the idea before any row
    ([the idea](../frameworks/campaign-idea.md)): carry the campaign
    idea you were given, or make one: ten lines, three built, one shown

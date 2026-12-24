@@ -71,7 +71,8 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
   phone with a microphone beats a studio the client cannot repeat
   weekly.
 - Generated or filmed: a generated person is allowed when they read as
-  real and carry the platform's label; a named real person is shown only
+  real and carry the platform's label; a named real person is shown
+  only
   by their own footage or photograph (see
   [smart production](../frameworks/ai-production.md)).
 
@@ -85,11 +86,11 @@ stage. Craft depth: [video production](../../video-production/SKILL.md),
 ## Worked mini-example
 
 Sahaab, a 35-second doctor reel filmed by the client. Script in formal
-Arabic (the client asked for Arabic) with English captions. Shoot: window light, doctor at eye
-level, lavalier microphone, 3 hook takes, 8 B-roll shots of the clinic
-(no patient faces). Edit brief: hook inside the window, cut every 3
-seconds, captions in the order's languages. Dr Reem approves every claim
-before the Creative Director signs the brief.
+Arabic (the client asked for Arabic) with English captions. Shoot: window
+light, doctor at eye level, lavalier microphone, 3 hook takes, 8 B-roll shots
+of the clinic (no patient faces). Edit brief: hook inside the window, cut
+every 3 seconds, captions in the order's languages. Dr Reem approves every
+claim before the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md

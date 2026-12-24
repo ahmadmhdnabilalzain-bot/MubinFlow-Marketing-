@@ -39,16 +39,14 @@ strategy cadence.
 
 ## Format facts
 
-- Reels up to 3 minutes can reach non-followers. [S63] A reel can be
-  uploaded at any ratio from 1.91:1 to 9:16, at a minimum of 30 frames
-  a second and 720 pixels; the recommended cover is 420 x 654 px.
-  [S135] Instagram's own guide says reels run from 3 seconds to
-  3 minutes. [S147] The caption character limit is not stated on a
-  page read for this pack. [unverified]
-  Re-read 2026-12-14: reel ratio, 30 fps, 720 px and the cover size
-  hold, and the cover cannot be edited after upload [S18503]. Photos
-  keep 320 to 1080 px wide at 1.91:1 to 3:4 and crop outside it
-  [S18504].
+- Reels of 3 minutes or less can reach non-followers. [S63] The API takes
+  3 seconds to 15 minutes, 300 MB; our films are 30 to 45 s, 60 at most
+  (4wi). A reel can be uploaded at any ratio from 1.91:1 to 9:16, at 23
+  to 60 frames a second and 720 pixels; the recommended cover is 420 x
+  654 px. [S135] The caption holds 2,200 characters and 20 @ tags.
+  Re-read 2026-12-14: reel ratio, 720 px and the cover size hold, and the
+  cover cannot be edited after upload [S18503]. Photos keep 320 to 1080 px
+  wide at 1.91:1 to 3:4 and crop outside it [S18504].
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
 - Caption hashtags: Instagram's Help Center now says up to 5 tags a
@@ -147,7 +145,8 @@ Each value below was read again on the Help page named; the figures in
 - A quiet account asking for demographics: a 30 or 90 day preset. Not
   the 7-day view, which needs reach over 100.
 - Reach goal: reels. Trust goal: carousels and stories. Action goal:
-  stories with the link sticker. Not one format for all three jobs.
+  stories with a link sticker added by hand (our publishing route sets
+  none). Not one format for all three jobs.
 
 ## By stage and by format
 
@@ -199,7 +198,7 @@ Each value below was read again on the Help page named; the figures in
 
 - Publishing needs a professional account linked to a Page; media must
   be on a public URL; containers expire after 24 hours. [S54]
-- The page gives both 100 and 50 posts per 24 hours; read the live
+- Plan 50 posts per 24 hours, the current publishing page; read the live
   allowance from `content_publishing_limit` before a batch. [S54]
 - Comments: list, reply, hide and delete are supported; Meta
   recommends webhooks over polling. [S57]

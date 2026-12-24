@@ -1,5 +1,8 @@
 # Playbook: WhatsApp Channels (and the WhatsApp Business Platform)
 
+The Business Platform part is advice only: not a service we sell. We
+send no campaign or bulk message and answer no client chats.
+
 Verified: 2026-12-14
 
 ## Trigger
