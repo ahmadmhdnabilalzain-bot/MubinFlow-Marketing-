@@ -68,8 +68,8 @@ test('a reference that cannot be used is refused in words, free', () => {
   assert.equal(bad(one({}, { place: 'A long bakery counter. '
     .repeat(20) })), '');
   assert.match(bad(one({}, { place: '' })), /place is words/);
-  assert.match(bad(one({}, { place: 'A cinematic counter' })),
-    /place: the scene holds "cinematic"/);
+  // a genre word is a note to the reader, not a refusal (5br)
+  assert.equal(bad(one({}, { place: 'A cinematic counter' })), '');
 });
 test('a second character is held to the film\'s own rules', () => {
   const g = (guest) => bad({ ...SPOKEN, guest });
