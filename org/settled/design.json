@@ -683,6 +683,33 @@
 "accent."
 ],
 "becomes": "Say that roles are not marks: a mark uses two at most."
+},
+{
+"file": "skills/logo-designer/library/j7/colour-meaning.md",
+"line": 49,
+"says": "Start with four colours: brand, two neutrals, one accent.",
+"becomes": "A palette may hold four roles; one mark or card face uses two."
+},
+{
+"file": "skills/logo-designer/library/j7/playbook-set-type-and-colour.md",
+"line": 27,
+"says": "Palette of brand, two neutrals and one accent.",
+"becomes": "Say palette, not mark colours."
+},
+{
+"file": "skills/logo-designer/library/m15/playbook-edit-ready-master.md",
+"line": 32,
+"says": [
+"Master check run with the colour limit set to the palette",
+"size."
+],
+"becomes": "Keep the default limit of two for the mark file."
+},
+{
+"file": "skills/logo-designer/library/m15/playbook-edit-ready-master.md",
+"line": 58,
+"says": "A mark with four colours passes on a written exception.",
+"becomes": "No exception unless the client brand already owns the colours."
 }
 ],
 "ownerDecides": [
@@ -776,6 +803,18 @@
 "The default follows the answer for each surface, or the",
 "surface is named."
 ]
+},
+{
+"file": "skills/logo-designer/library/j7/signage-and-livery.md",
+"line": 46,
+"says": "Signs: 4 mm of cap height per metre of viewing distance.",
+"becomes": "Name the surface; the sign maker figure governs."
+},
+{
+"file": "skills/logo-designer/library/j7/playbook-apply-the-mark.md",
+"line": 59,
+"says": "Worked sign: 133 mm letters at 4 mm per metre.",
+"becomes": "Same as the answer for signs."
 }
 ]
 },
@@ -1362,6 +1401,34 @@
 "file": "skills/logo-designer/library/j6/fees.md",
 "line": 3,
 "says": "Names no price; pricing is parked.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "May a bitmap or scan be auto-traced?",
+"answer": [
+"Only as a rough drawing to look at. No trace is ever a master,",
+"a delivered file or part of one; the mark is rebuilt as drawn",
+"shapes."
+],
+"condition": [
+"Applies to a client logo file, a sketch scan and any generated",
+"picture."
+],
+"authority": "Logo rights-and-fonts; the brand kit refuses a traced picture",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/logo-designer/frameworks/rights-and-fonts.md",
+"line": 22,
+"says": "No bitmap is traced; redraw as shapes.",
+"becomes": "Add: a trace may be looked at, never delivered."
+},
+{
+"file": "skills/logo-designer/library/j7/tools-open-vector.md",
+"line": 47,
+"says": "Trace settings for a clean logo scan, then rebuild.",
 "becomes": "No change."
 }
 ]
