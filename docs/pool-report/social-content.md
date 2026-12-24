@@ -22,7 +22,7 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 945 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 946 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -34,7 +34,7 @@ Ingest journal: 945 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 34 | 258 KB |
 | craft | 1597 | 10270 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12577 KB |
+| studies | 2516 | 12578 KB |
 | review-bar | 279 | 1478 KB |
 | order-steps | 50 | 370 KB |
 
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 449279 | 112320 |
+| stable door prefix (cached) | 449283 | 112321 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

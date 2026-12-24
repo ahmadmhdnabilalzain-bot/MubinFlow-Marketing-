@@ -3669,6 +3669,10 @@
    "why": "a gate's own data; the rule is in docs/standards"
   },
   {
+   "match": "org/generation-roads.json",
+   "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
    "match": "org/video-paths.json",
    "why": "a gate's own data; the rule is in docs/standards"
   },

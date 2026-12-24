@@ -6,7 +6,7 @@ What the provider states: Eleven v4 and v3 list Arabic (`ar`);
 Multilingual v2 lists Arabic with a UAE variant and Flash v2.5
 carries the same set [S6]. No Gulf-dialect selector for speech was
 found on the pages read. Gulf (Khaleeji) delivery must come from the
-voice itself, The three-reader panel (the Gulf reader must pass) checks only
+voice itself. The three-reader panel (the Gulf reader must pass) checks only
 the wording
 on the speech-to-text transcript; the accent stays "dialect not verified".
 [judgment]
