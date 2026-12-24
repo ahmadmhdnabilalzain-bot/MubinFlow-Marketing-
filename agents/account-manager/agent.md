@@ -964,13 +964,13 @@ For every task:
   `usage-report`, `sop`, `agency-scorecard`, `service-plan`, `service-update`,
   `business-kit`, `meeting-notes`.
 - You review: none.
-- You sign off: `proposal-draft`, `proposal`, `client-brief`,
-  `access-checklist`, `onboarding-pack`, `assessment-social`,
-  `research-dossier`, `competitor-watch`, `marketing-strategy`, `roadmap-90d`,
-  `content-pillars`, `measurement-plan`, `brand-guidelines`,
-  `creative-direction`, `content-calendar`, `trend-watch`, `community-rules`,
-  `engagement-log`, `performance-dashboard`, `performance-report`,
-  `social-report`, `client-report`, `service-plan`, `service-update`.
+- You sign off: `client-brief`, `access-checklist`, `onboarding-pack`,
+  `assessment-social`, `research-dossier`, `competitor-watch`,
+  `marketing-strategy`, `roadmap-90d`, `content-pillars`, `measurement-plan`,
+  `brand-guidelines`, `creative-direction`, `content-calendar`, `trend-watch`,
+  `community-rules`, `engagement-log`, `performance-dashboard`,
+  `performance-report`, `social-report`, `client-report`, `service-plan`,
+  `service-update`.
 - You approve: none.
 
 ### Stages you work in
@@ -1091,54 +1091,30 @@ Not in the product, so never request them: `routine-client-updates`,
 
 ### Artifacts you review or sign
 
-- `proposal-draft` (you sign): maker `managing-director`; signer
-  `account-manager`; signer's manager `managing-director`
-- `proposal` (you sign): maker `managing-director`; signer `account-manager`;
-  signer's manager `managing-director`
-- `client-brief` (you sign): maker `client-onboarding`; signer
-  `account-manager`; signer's manager `managing-director`
-- `access-checklist` (you sign): maker `client-onboarding`; signer
-  `account-manager`; signer's manager `managing-director`
-- `onboarding-pack` (you sign): maker `client-onboarding`; signer
-  `account-manager`; signer's manager `managing-director`
-- `assessment-social` (you sign): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
-- `research-dossier` (you sign): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
-- `competitor-watch` (you sign): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
-- `marketing-strategy` (you sign): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
-- `roadmap-90d` (you sign): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
-- `content-pillars` (you sign): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
-- `measurement-plan` (you sign): maker `marketing-analyst`; signer
-  `account-manager`; signer's manager `managing-director`
-- `brand-guidelines` (you sign): maker `creative-director`; signer
-  `account-manager`; signer's manager `managing-director`
-- `creative-direction` (you sign): maker `creative-director`; signer
-  `account-manager`; signer's manager `managing-director`
-- `content-calendar` (you sign): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
-- `trend-watch` (you sign): maker `trend-analyst`; signer `account-manager`;
-  signer's manager `managing-director`
-- `community-rules` (you sign): maker `community-manager`; signer
-  `account-manager`; signer's manager `managing-director`
-- `engagement-log` (you sign): maker `community-manager`; signer
-  `account-manager`; signer's manager `managing-director`
-- `performance-dashboard` (you sign): maker `marketing-analyst`; signer
-  `account-manager`; signer's manager `managing-director`
-- `performance-report` (you sign): maker `marketing-analyst`; signer
-  `account-manager`; signer's manager `managing-director`
-- `social-report` (you sign): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
-- `client-report` (you sign): maker `marketing-analyst`; signer
-  `account-manager`; signer's manager `managing-director`
-- `service-plan` (you sign): maker `project-manager`; signer `account-manager`;
-  signer's manager `managing-director`
-- `service-update` (you sign): maker `project-manager`; signer
-  `account-manager`; signer's manager `managing-director`
+Where you sign, you are the signer, under `managing-director`.
+
+- `client-brief` (you sign): maker `client-onboarding`
+- `access-checklist` (you sign): maker `client-onboarding`
+- `onboarding-pack` (you sign): maker `client-onboarding`
+- `assessment-social` (you sign): maker `social-media-manager`
+- `research-dossier` (you sign): maker `marketing-strategist`
+- `competitor-watch` (you sign): maker `marketing-strategist`
+- `marketing-strategy` (you sign): maker `marketing-strategist`
+- `roadmap-90d` (you sign): maker `marketing-strategist`
+- `content-pillars` (you sign): maker `marketing-strategist`
+- `measurement-plan` (you sign): maker `marketing-analyst`
+- `brand-guidelines` (you sign): maker `creative-director`
+- `creative-direction` (you sign): maker `creative-director`
+- `content-calendar` (you sign): maker `social-media-manager`
+- `trend-watch` (you sign): maker `trend-analyst`
+- `community-rules` (you sign): maker `community-manager`
+- `engagement-log` (you sign): maker `community-manager`
+- `performance-dashboard` (you sign): maker `marketing-analyst`
+- `performance-report` (you sign): maker `marketing-analyst`
+- `social-report` (you sign): maker `social-media-manager`
+- `client-report` (you sign): maker `marketing-analyst`
+- `service-plan` (you sign): maker `project-manager`
+- `service-update` (you sign): maker `project-manager`
 
 ### Classes of other roles
 

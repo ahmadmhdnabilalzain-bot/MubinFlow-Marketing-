@@ -875,8 +875,8 @@ None.
 
 ### Artifacts you review or sign
 
-- `proposal` (you review): maker `managing-director`; signer `account-manager`;
-  signer's manager `managing-director`
+- `proposal` (you review): maker `managing-director`; signer none; signer's
+  manager none
 
 ### Classes of other roles
 

@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676135
+   "bytes": 15676205
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199303
+   "bytes": 11199446
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885563
+   "bytes": 12885649
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847863
+   "bytes": 13848031
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249012
+   "bytes": 11249501
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130196
+   "bytes": 6130189
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523682
+   "bytes": 10523786
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571235
+   "bytes": 6571496
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167490
+   "bytes": 11167561
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173844
+   "bytes": 10173852
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431038
+   "bytes": 431081
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379223
+   "bytes": 379221
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308929
+   "bytes": 308927
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260361
+   "bytes": 260359
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433561
+   "bytes": 5433598
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491482
+   "bytes": 4491663
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527457
+   "bytes": 1527742
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410291
+   "bytes": 1410581
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514693
+   "bytes": 1514978
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457073
+   "bytes": 1457363
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561795
+   "bytes": 1562080
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487494
+   "bytes": 1487779
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -14062,9 +14062,9 @@
     "b4-daily-production-line.md": [
      "The daily production line: a new Blender film e...",
      "Verified: 2026-12-14 (read in full; Blender 5.3...",
-     "fca8b58b7113554e",
+     "ce5b852a052d0cee",
      "craft",
-     9399
+     9398
     ],
     "b4-generated-hybrid.md": [
      "Combining Blender with generated footage, textu...",
@@ -14153,9 +14153,9 @@
     "city-render-cost.md": [
      "Rendering a city: settings, memory and the pric...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless o...",
-     "782a9f3cc3130c59",
+     "2642270eb42d9741",
      "craft",
-     9111
+     9110
     ],
     "city-scatter-and-instancing.md": [
      "Scattering at city scale: instances, collection...",
@@ -14286,9 +14286,9 @@
     "judging-a-finish.md": [
      "Judging a Blender finish",
      "Verified: 2026-12-10.",
-     "cb460c1bc848db74",
+     "ace8e57fe78a92d2",
      "craft",
-     6489
+     6488
     ],
     "lens-and-finish-effects.md": [
      "Lens and finish effects",
@@ -14316,9 +14316,9 @@
       "character-lipsync.md": [
        "Characters: lip sync to an ElevenLabs voice",
        "Frames of a video: no Claude agent reads them (...",
-       "13e3d01af8fa7b47",
+       "1bd0e77eb089baa9",
        "studies",
-       10118
+       10117
       ],
       "character-looks-photoreal.md": [
        "Characters: photoreal skin, eyes and light",
@@ -14337,9 +14337,9 @@
       "character-mocap-retarget.md": [
        "Characters: motion capture, retargeting and cycles",
        "Frames of a video: no Claude agent reads them (...",
-       "3a2388cba17c8dac",
+       "d31abd807ebba4d4",
        "studies",
-       10654
+       10653
       ],
       "character-modelling-retopo.md": [
        "Characters: getting a body that can deform",
@@ -14502,9 +14502,9 @@
     "playbook-3d-routes.md": [
      "Playbook: 3D routes (turntable, jewellery macro...",
      "Verified: 2026-12-10 (Blender 5.3.1, bpy; stand...",
-     "ff729e89843c4efc",
+     "a275c6bf90e56e38",
      "craft",
-     6912
+     6911
     ],
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
@@ -14544,9 +14544,9 @@
     "playbook-product.md": [
      "Playbook: product film",
      "Verified: 2026-12-10.",
-     "0a50d1ff92016bd2",
+     "68b925d9fc869ca0",
      "craft",
-     4923
+     4922
     ],
     "python-headless.md": [
      "Python and headless Blender",
@@ -15193,9 +15193,9 @@
       "office-templates.md": [
        "Framework: Word, Google Docs and slide template...",
        "Verified: 2026-12-14",
-       "e26bfee548b8c9c9",
+       "fabb93a622f1c411",
        "studies",
-       4199
+       4239
       ],
       "sector-events.md": [
        "Framework: events and weddings printed set",
@@ -15588,9 +15588,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "daedaaa1acc2c207",
+     "d9a66be89c9dc1f8",
      "craft",
-     13590
+     13588
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -16809,9 +16809,9 @@
      "version-and-hand-off.md": [
       "Playbook: version and hand off",
       "Frames of a video: no Claude agent reads them (...",
-      "9b859cd4dfd14708",
+      "67cbcffdd4854dd3",
       "order-steps",
-      3641
+      3640
      ]
     },
     "sources.md": [
@@ -16943,16 +16943,16 @@
      "engagement-log-rimal.md": [
       "Engagement log (`engagement-log`)",
       "AM is the account manager.",
-      "f926b7c158001c66",
+      "eb780bba90a53c3c",
       "studies",
-      3916
+      3961
      ],
      "engagement-log-sahaab.md": [
       "Engagement log (`engagement-log`)",
       "request 3; price question 2; medical question 1...",
-      "87ac9c869af0388c",
+      "6f5d171206ba2249",
       "studies",
-      4127
+      4172
      ],
      "incident-run-sheet-rihla.md": [
       "Worked run sheet: Safar Coaches, a stranded coa...",
@@ -17706,9 +17706,9 @@
      "engagement-log.md": [
       "Template: engagement-log",
       "Produced by you on every shift and closed each...",
-      "aaf6f8beb68a425e",
+      "339dcb488ce19bab",
       "studies",
-      3018
+      3062
      ]
     },
     "tools.md": [
@@ -18159,9 +18159,9 @@
     "SKILL.md": [
      "Compositor",
      "Frames of a video: no Claude agent reads them (...",
-     "1cd815a73b8c24de",
+     "40336e41f4aeff9e",
      "craft",
-     13316
+     13315
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -18174,18 +18174,18 @@
      "review-check.md": [
       "Checklist: reviewing a composite",
       "Frames of a video: no Claude agent reads them (...",
-      "4c85310fc8a61f8a",
+      "7c063b05fc1976e4",
       "review-bar",
-      2279
+      2278
      ]
     },
     "examples": {
      "daleel-composite-pass.md": [
       "Composite pass (`composite-pass`)",
       "Frames of a video: no Claude agent reads them (...",
-      "bc57d23d9dabe000",
+      "87c4763c5bffe0a8",
       "studies",
-      5028
+      5027
      ],
      "mawj-vendor-package.md": [
       "Worked example: Mawj Air, vendors for a route f...",
@@ -18204,9 +18204,9 @@
      "rimal-composite-pass.md": [
       "Composite pass (`composite-pass`)",
       "Frames of a video: no Claude agent reads them (...",
-      "6d0b97869bddf8ea",
+      "9fc0778e898d29b6",
       "studies",
-      5500
+      5499
      ],
      "sahaab-declined-composite.md": [
       "Worked decision: a composite to refuse",
@@ -18269,9 +18269,9 @@
      "enlargement-and-added-frames.md": [
       "Enlargement and added frames",
       "Verified: 2026-12-06",
-      "703ed9ec40f91cc3",
+      "a0524f757d5873a0",
       "craft",
-      4313
+      4312
      ],
      "grain-sharpness-and-colour-match.md": [
       "Grain, sharpness and colour match",
@@ -18283,9 +18283,9 @@
      "landmarks-and-the-dead.md": [
       "Framework: landmarks, and the likeness of the dead",
       "Verified: 2026-12-11",
-      "8931152f4e824d1f",
+      "b0148455b2e2dea5",
       "craft",
-      4688
+      4687
      ],
      "licensed-element-log.md": [
       "Framework: the licensed-element log",
@@ -18339,9 +18339,9 @@
      "phone-and-encode-test.md": [
       "Framework: the encode and phone test",
       "Verified: 2026-12-10",
-      "12f812cf3c93f0bc",
+      "7a2d2c8d77978d7e",
       "craft",
-      3605
+      3604
      ],
      "product-truth-and-honest-edits.md": [
       "Product truth and honest edits",
@@ -18353,9 +18353,9 @@
      "safe-areas-and-bands.md": [
       "Framework: safe areas, broadcast and social",
       "Verified: 2026-12-11",
-      "965e1efbd97cc34f",
+      "4127e945cf854063",
       "craft",
-      2677
+      2676
      ],
      "vendor-package-form.md": [
       "Framework: the vendor package",
@@ -18367,9 +18367,9 @@
      "who-does-the-work.md": [
       "Who does the work",
       "Verified: 2026-12-06",
-      "872c650a34ca59a7",
+      "f7169e959341f25f",
       "craft",
-      5191
+      5190
      ]
     },
     "library": {
@@ -18461,9 +18461,9 @@
       "qamar-matte-and-clean.md": [
        "Example: Qamar Cafe, model matte and a clean plate",
        "Verified: 2026-12-14",
-       "287256636e4b7c55",
+       "6c0829131e6a7604",
        "studies",
-       3752
+       3751
       ],
       "relight-with-depth.md": [
        "Relight with depth, light wrap, spill from the...",
@@ -18475,9 +18475,9 @@
       "set-and-elements-job.md": [
        "Playbook: a set, sky and elements job",
        "Verified: 2026-12-14",
-       "60ac491d6acb65bb",
+       "f2cd068966b39b1c",
        "studies",
-       2331
+       2330
       ],
       "set-extension.md": [
        "Set extension, sky replacement, matte painting",
@@ -18599,9 +18599,9 @@
      "accept-returned-work.md": [
       "Playbook: accept returned work",
       "Verified: 2026-12-10",
-      "47ab113db7ad125c",
+      "7dd2879bcae3df6c",
       "craft",
-      4548
+      4547
      ],
      "action-effects-and-the-hit-frame.md": [
       "Playbook: action effects and the hit frame",
@@ -18613,9 +18613,9 @@
      "brief-enlarge-and-repair.md": [
       "Playbook: brief enlargement and generated-foota...",
       "Verified: 2026-12-10",
-      "ce23d2bb82e3974f",
+      "0919d2b1ab406d45",
       "craft",
-      3543
+      3542
      ],
      "brief-the-desk.md": [
       "Playbook: brief the desk (roto, clean-up, relight)",
@@ -18627,9 +18627,9 @@
      "clean-up-and-remove.md": [
       "Playbook: clean up and remove",
       "Verified: 2026-12-06",
-      "4705337b021833e2",
+      "1fe45e2234e05bfc",
       "craft",
-      4539
+      4538
      ],
      "client-in-the-room.md": [
       "Playbook: client in the room (review at the desk)",
@@ -18641,16 +18641,16 @@
      "cut-out-a-subject.md": [
       "Playbook: cut out a subject",
       "Verified: 2026-12-06",
-      "10257d7d40e2c87e",
+      "633ed2a06caba5ea",
       "craft",
-      4141
+      4140
      ],
      "deadline-clock.md": [
       "Playbook: the deadline clock",
       "Verified: 2026-12-11",
-      "f1b11a445185901d",
+      "5a7be3689c43bb70",
       "craft",
-      5314
+      5313
      ],
      "enlarge-and-add-frames.md": [
       "Playbook: enlarge and add frames",
@@ -18662,16 +18662,16 @@
      "glass-caustics-and-hero-finish.md": [
       "Playbook: glass, caustics and the hero finish",
       "Verified: 2026-12-11",
-      "b79f141c0b39f4af",
+      "f56b8e1583d401ee",
       "craft",
-      6698
+      6697
      ],
      "graphics-over-film.md": [
       "Playbook: graphics over film",
       "Verified: 2026-12-06",
-      "a3c131fff30cd58f",
+      "2888580ea07f951b",
       "craft",
-      4100
+      4099
      ],
      "hand-off-to-nuke-and-after-effects.md": [
       "Playbook: hand off to Nuke, Fusion and After Ef...",
@@ -18683,16 +18683,16 @@
      "open-the-job.md": [
       "Playbook: open the job",
       "Verified: 2026-12-06",
-      "85a4534d9c4b543f",
+      "6c50f6fd9357adf6",
       "craft",
-      4190
+      4189
      ],
      "put-a-product-in-a-scene.md": [
       "Playbook: put a real product into a scene",
       "Verified: 2026-12-06",
-      "a88f2199434de6c6",
+      "ef31d79875435d8e",
       "craft",
-      4955
+      4954
      ],
      "relight-a-shot.md": [
       "Playbook: relight a shot",
@@ -18725,9 +18725,9 @@
      "track-and-attach.md": [
       "Playbook: track and attach",
       "Verified: 2026-12-06",
-      "0e2fbda58cbbe90d",
+      "e209ba28f01bc44e",
       "craft",
-      7775
+      7774
      ],
      "turntable-and-3d-jobs.md": [
       "Playbook: turntable and 3D jobs",
@@ -18769,9 +18769,9 @@
      "composite-pass.md": [
       "Template: composite-pass",
       "Frames of a video: no Claude agent reads them (...",
-      "4159eded041d74bc",
+      "34502811f3df23ea",
       "craft",
-      3557
+      3556
      ]
     },
     "tools.md": [
@@ -19015,9 +19015,9 @@
      "ad-script-fields.md": [
       "Ad and video script fields",
       "The script step returns this, as one JSON objec...",
-      "02c90d470027cc16",
+      "bf4d46a199ce508f",
       "craft",
-      5244
+      5253
      ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
@@ -19896,37 +19896,37 @@
      "fit-to-budget-bakehouse.md": [
       "Fit to a budget: Sidr Bakehouse",
       "Client: Sidr Bakehouse (fictional). Card read 2...",
-      "da304cc2b19b2ef9",
+      "0e12dfd73598b349",
       "studies",
-      3373
+      3325
      ],
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
       "Client: Sahil Surf School (fictional). Card rea...",
-      "4d24efa1ba4abae2",
+      "4a448a3121802f2a",
       "studies",
-      3227
+      3231
      ],
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "a9762165d09647f2",
+      "af51e3a5920be765",
       "studies",
-      2397
+      2398
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "7637acf9961d3999",
+      "4b32af282333eb47",
       "studies",
       2398
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "3f2b3b57156ece6e",
+      "921170ba784ebfb0",
       "studies",
-      2382
+      2385
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
@@ -19952,9 +19952,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "6fe7c837b571b1a3",
+      "399228e64e6deaeb",
       "studies",
-      3040
+      3045
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -20719,9 +20719,9 @@
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
       "Frames of a video: no Claude agent reads them (...",
-      "df7f57178f88055d",
+      "bdb29d3ce56bbaaf",
       "studies",
-      4701
+      4700
      ],
      "sahaab-creative-direction.md": [
       "Creative direction (`creative-direction`)",
@@ -20889,9 +20889,9 @@
      "hero-film-craft.md": [
       "Framework: the hero film, frame by frame",
       "Verified: 2026-12-11",
-      "55ccb6749cee1b0c",
+      "0e07ffde953cb3a7",
       "craft",
-      10162
+      10161
      ],
      "honest-picture.md": [
       "The honest picture: what the viewer is told the...",
@@ -21001,9 +21001,9 @@
      "reference-analysis.md": [
       "References and moodboards: analyse, then borrow...",
       "Frames of a video: no Claude agent reads them (...",
-      "bc4cd992fdcefaed",
+      "8d96924b1783fb80",
       "craft",
-      7146
+      7145
      ],
      "render-plan-review.md": [
       "Reviewing a render plan for code-built video (R...",
@@ -21216,9 +21216,9 @@
       "set-and-suite-practice.md": [
        "Framework: directing a shoot and an edit suite",
        "Frames of a video: no Claude agent reads them (...",
-       "bee36edb49a7410a",
+       "183d568f13c7f64f",
        "studies",
-       3492
+       3491
       ],
       "sonic-direction.md": [
        "Framework: sound, music and voice direction",
@@ -21531,9 +21531,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "60a01ea3781be251",
+      "0e4bd34594ab782c",
       "craft",
-      8580
+      8579
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",
@@ -24530,16 +24530,16 @@
     "analysis-filters-detectors.md": [
      "Detectors: black, silence, freezes, scenes and...",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "f6de93afeee79f16",
+     "000185a4e57aea72",
      "craft",
-     6684
+     6683
     ],
     "analysis-quality-metrics.md": [
      "Quality metrics: PSNR, SSIM and VMAF",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "bdb93b395186ffbc",
+     "87e4822bdfcd23ad",
      "craft",
-     5763
+     5762
     ],
     "arabic-captions-libass.md": [
      "Arabic captions with libass",
@@ -24593,9 +24593,9 @@
     "cutting-and-stream-copy.md": [
      "Cutting and stream copy",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "ab635ddecb972e69",
+     "b905635a91319920",
      "craft",
-     8702
+     8701
     ],
     "encoding-h264.md": [
      "Encoding H.264 (libx264)",
@@ -24670,16 +24670,16 @@
     "judging-an-ffmpeg-output.md": [
      "Judging an FFmpeg output",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "af0df30c13355639",
+     "3319a3f97378e1c4",
      "craft",
-     5709
+     5751
     ],
     "overlays-and-logos.md": [
      "Overlays, logos and safe areas",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "48415cdbdad5b023",
+     "a09c6aa79d4c9cb1",
      "studies",
-     6085
+     6084
     ],
     "pixel-formats-profiles-faststart.md": [
      "Pixel formats, profiles and faststart",
@@ -24691,16 +24691,16 @@
     "platform-handoff.md": [
      "Platform hand-off",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "b24198588fc18451",
+     "85e0ea7980581d86",
      "order-steps",
-     5738
+     5737
     ],
     "playbook-ad-versions.md": [
      "Playbook: ad versions per platform",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "3c8a1296e5ab3e32",
+     "f66018e16ab7e150",
      "craft",
-     4970
+     4969
     ],
     "playbook-archive-master.md": [
      "Playbook: the archive master",
@@ -24740,9 +24740,9 @@
     "prores-data-rates.md": [
      "ProRes data rates and storage budgets",
      "Verified: 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`...",
-     "d395e7c53793a5b8",
+     "e5c6f29219fc9d1d",
      "craft",
-     5572
+     5571
     ],
     "rate-control-and-gop.md": [
      "Rate control and GOP",
@@ -24754,16 +24754,16 @@
     "reframing-social-ratios.md": [
      "Reframing for 9:16, 1:1, 4:5 and 16:9",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "6cf2086084a73439",
+     "ce16972a91fc550a",
      "craft",
-     6320
+     6319
     ],
     "scaling-and-aspect.md": [
      "Scaling and aspect",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "1135a0028c025023",
+     "de644ef99f83089a",
      "craft",
-     6456
+     6455
     ],
     "scripts": {
      "readme.md": [
@@ -24791,9 +24791,9 @@
     "stills-and-contact-sheets.md": [
      "Stills, thumbnails and contact sheets",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "7c6a2be3a41272a0",
+     "1a1ae97cc0dc97c8",
      "craft",
-     5278
+     5277
     ],
     "stream-selection-and-map.md": [
      "Stream selection and -map",
@@ -24805,9 +24805,9 @@
     "subtitles-soft-and-burned.md": [
      "Subtitles: soft tracks and burned-in captions",
      "Verified: 2026-12-13. Every `sh` block ran on t...",
-     "65a490a762dcde35",
+     "30e425e9deb9dd51",
      "craft",
-     7207
+     7206
     ],
     "test-bench.md": [
      "Test bench: how every command here was run",
@@ -24850,23 +24850,23 @@
      "caption-check.md": [
       "Checklist: caption and title files, Arabic and...",
       "Verified: 2026-12-14",
-      "28fc3fc7d2aece5b",
+      "940fe6ffa5a3e120",
       "review-bar",
-      5135
+      5134
      ],
      "final-film-audit.md": [
       "Checklist: final film audit",
       "Frames of a video: no Claude agent reads them (...",
-      "f540bb5b7b05487b",
+      "5281c011cf2f5620",
       "review-bar",
-      3587
+      3586
      ],
      "passes-and-lock-check.md": [
       "Checklist: passes and lock",
       "Frames of a video: no Claude agent reads them (...",
-      "ba0dc0f794f2512e",
+      "4d936efb8f638a4b",
       "review-bar",
-      2368
+      2367
      ],
      "rights-scope-check.md": [
       "Checklist: rights scope",
@@ -24878,9 +24878,9 @@
      "rough-cut-check.md": [
       "Checklist: rough cut",
       "Frames of a video: no Claude agent reads them (...",
-      "7e29606d3c002d2c",
+      "994e9e9de5dfb7d9",
       "review-bar",
-      3336
+      3335
      ]
     },
     "examples": {
@@ -24901,9 +24901,9 @@
      "rahaal-live-fix.md": [
       "Worked example: a live film with script on a cu...",
       "Frames of a video: no Claude agent reads them (...",
-      "bc474f976bff50cc",
+      "8b9a1b2840596c5d",
       "studies",
-      4091
+      4090
      ],
      "reference-the-fall-cut.md": [
       "Worked example: the owner's reference, cut by cut",
@@ -24929,9 +24929,9 @@
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "92d2016e8b67ad20",
+      "610655191a3d8713",
       "studies",
-      5568
+      5532
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -24959,9 +24959,9 @@
      "action-cut-rules.md": [
       "Action cut rules: six decisions",
       "Verified: 2026-12-14",
-      "5393c75906c403e7",
+      "cc35ffd2cd6c055f",
       "craft",
-      8602
+      8601
      ],
      "after-effects-and-capcut-routes.md": [
       "After Effects and CapCut: routes",
@@ -24973,9 +24973,9 @@
      "attention-in-the-emirates.md": [
       "What holds attention here",
       "Verified: 2026-12-14",
-      "acdf9998a987171e",
+      "6da087779d131ac4",
       "craft",
-      3634
+      3633
      ],
      "cinema-master-route.md": [
       "Cinema master route",
@@ -24994,9 +24994,9 @@
      "cover-frame.md": [
       "Cover frame",
       "Verified: 2026-12-14",
-      "dce2abecd6cec73d",
+      "09eb026d8925e42f",
       "craft",
-      3905
+      3904
      ],
      "cut-point-rule.md": [
       "One cut-point rule for a whole sequence",
@@ -25008,16 +25008,16 @@
      "cuts-and-joins.md": [
       "Cuts and joins",
       "Verified: 2026-12-14",
-      "125d07f7a0c9a1b3",
+      "113a2fd5297a21c0",
       "craft",
-      5903
+      5902
      ],
      "cycles-render-checks.md": [
       "Cycles renders for the cut: sample subsets and...",
       "Verified: 2026-12-14",
-      "1e99389b0f84a591",
+      "61b5007b45e38de7",
       "craft",
-      3695
+      3694
      ],
      "effects-request.md": [
       "Effects request (to the `compositor`)",
@@ -25036,9 +25036,9 @@
      "generated-faults.md": [
       "Faults of generated footage and what an edit do...",
       "Verified: 2026-12-14",
-      "c94f1854b7e4af2a",
+      "f76a50792b28663f",
       "craft",
-      9847
+      9846
      ],
      "nle-seats-and-routes.md": [
       "Premiere Pro, DaVinci Resolve and Final Cut Pro...",
@@ -25099,9 +25099,9 @@
      "sound-off.md": [
       "Sound off",
       "Verified: 2026-12-14",
-      "b7a2c29827d5ed90",
+      "8ef1fff0a65b2921",
       "craft",
-      3979
+      3978
      ],
      "speed-and-time.md": [
       "Speed and time",
@@ -25258,9 +25258,9 @@
       "playbook-auto-assembly.md": [
        "Playbook: a first assembly from detected shots",
        "Verified: 2026-12-14",
-       "abe63cafb3258001",
+       "dfcf53fbe88041f4",
        "studies",
-       2375
+       2374
       ],
       "playbook-conform-by-otio.md": [
        "Playbook: hand a locked cut to another seat as...",
@@ -25272,16 +25272,16 @@
       "playbook-scripted-cutdown.md": [
        "Playbook: cut-downs from one master by script",
        "Verified: 2026-12-14",
-       "4a5daf91dc7c0141",
+       "1c9d7cc7a85d52b8",
        "studies",
-       2236
+       2235
       ],
       "scene-and-shot-detection.md": [
        "Framework: finding shots by program, and when t...",
        "Verified: 2026-12-14",
-       "8175b23a2af30a37",
+       "d30958f2cb68704e",
        "studies",
-       4006
+       4005
       ],
       "scripted-editing.md": [
        "Framework: scripted editing with MoviePy and ML...",
@@ -25337,9 +25337,9 @@
       "photosensitivity-check.md": [
        "Photosensitivity: the flash measure in the edit",
        "Verified: 2026-12-14. Topic T76. The accessibil...",
-       "235848c2c00250db",
+       "6c0f8f2a1699bb2c",
        "studies",
-       3381
+       3380
       ],
       "playbook-premix-dialogue-and-music.md": [
        "Playbook: premix the dialogue and fit the music",
@@ -25389,9 +25389,9 @@
      "ai-assisted-post.md": [
       "Playbook: smart-assisted post, with judgment",
       "Verified: 2026-12-14",
-      "444dba67e8c65091",
+      "1ecf21ab3a8fac69",
       "craft",
-      5817
+      5816
      ],
      "auto-captions.md": [
       "Playbook: auto-captions, the speech-to-timed-wo...",
@@ -25410,16 +25410,16 @@
      "build-the-rough-cut.md": [
       "Playbook: build the rough cut",
       "Verified: 2026-12-14",
-      "149c0dcf41de996f",
+      "25d4808d10c3ce05",
       "craft",
-      4457
+      4456
      ],
      "captions-by-shape.md": [
       "Playbook: captions across aspect ratios and lan...",
       "Verified: 2026-12-14",
-      "429878e8dcfe5d99",
+      "8d4723e971e23449",
       "craft",
-      8038
+      8037
      ],
      "change-after-lock.md": [
       "Playbook: change after lock",
@@ -25431,9 +25431,9 @@
      "choose-takes.md": [
       "Playbook: choose takes",
       "Verified: 2026-12-14",
-      "b8fe60e480b99e10",
+      "6ebe322bc81b044a",
       "craft",
-      3679
+      3678
      ],
      "clean-frames-and-shot-request.md": [
       "Playbook: clean frames and the shot request",
@@ -25445,9 +25445,9 @@
      "close-out-and-archive.md": [
       "Playbook: close out a film and archive it",
       "Verified: 2026-12-14",
-      "d858f91fa08dfb7d",
+      "30ab280739cf9dd1",
       "craft",
-      7068
+      7067
      ],
      "cut-a-recitation.md": [
       "Playbook: cut a film to a recitation",
@@ -25466,23 +25466,23 @@
      "cut-an-action-sequence.md": [
       "Playbook: cut an action sequence",
       "Verified: 2026-12-14",
-      "3e54d5cca7626541",
+      "8a343867dac27ba9",
       "craft",
-      4832
+      4831
      ],
      "cut-creator-style.md": [
       "Playbook: cut in the creator style",
       "Frames of a video: no Claude agent reads them (...",
-      "cf8e40b41de2696b",
+      "50ef89d2d376a8da",
       "craft",
-      13988
+      13987
      ],
      "cut-for-continuity.md": [
       "Playbook: cut an AI film for continuity",
       "Verified: 2026-12-14",
-      "87c820ee9e20b070",
+      "9c04a8461fe37706",
       "craft",
-      6172
+      6171
      ],
      "cut-to-voice-and-music.md": [
       "Playbook: cut to voice and music",
@@ -25501,23 +25501,23 @@
      "drive-the-edit-suite.md": [
       "Playbook: drive the edit suite",
       "Verified: 2026-12-14",
-      "d483b4251c40732b",
+      "c70b73001e9072e6",
       "craft",
-      3354
+      3353
      ],
      "fine-cut-and-lock.md": [
       "Playbook: fine cut and lock",
       "Verified: 2026-12-14",
-      "781badf000e92b1e",
+      "c9adba09aab53c41",
       "craft",
-      3844
+      3843
      ],
      "fix-a-live-film.md": [
       "Playbook: fix a film that is already live",
       "Verified: 2026-12-14",
-      "26ba7ed7f5b07cfb",
+      "a4133fd30ac3bb5b",
       "craft",
-      4205
+      4204
      ],
      "hand-over-to-a-person.md": [
       "Playbook: hand over to a person in an editing a...",
@@ -25529,9 +25529,9 @@
      "hide-generated-faults.md": [
       "Playbook: hide or expose a fault",
       "Verified: 2026-12-14",
-      "9eb088600bc916c3",
+      "71b4c218ec994349",
       "craft",
-      3581
+      3580
      ],
      "keep-generated-sources.md": [
       "Playbook: keep generated sources with the deliv...",
@@ -25543,9 +25543,9 @@
      "one-source-many-angles.md": [
       "Playbook: one source, many angles",
       "Verified: 2026-12-14",
-      "297e2061746d430c",
+      "302e9c48ad820257",
       "craft",
-      3422
+      3421
      ],
      "read-a-films-style.md": [
       "Read a film's editing style",
@@ -25564,16 +25564,16 @@
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
       "Verified: 2026-12-14",
-      "34f99bf36e4e1cfc",
+      "5eb186b8779d8e70",
       "craft",
-      6961
+      6960
      ],
      "sacred-script-in-frame.md": [
       "Playbook: sacred script in frame",
       "Verified: 2026-12-14",
-      "d6f420c320d1a198",
+      "fc7a6c5ce98f8010",
       "craft",
-      3135
+      3134
      ],
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
@@ -25592,23 +25592,23 @@
      "take-in-from-generation.md": [
       "Playbook: the hand-off from generation to the t...",
       "Verified: 2026-12-14",
-      "40b02cc1b0feaaf0",
+      "9ef9b81aaab81ec4",
       "craft",
-      4579
+      4578
      ],
      "take-in-the-assets.md": [
       "Playbook: take in the assets",
       "Verified: 2026-12-14",
-      "aecf270475b13957",
+      "7146720963138a0d",
       "craft",
-      4748
+      4747
      ],
      "take-in-the-passes.md": [
       "Playbook: take in the passes",
       "Verified: 2026-12-14",
-      "e0bb13517b5fc820",
+      "a8dc157c91f8b8a8",
       "craft",
-      4430
+      4429
      ],
      "versions-and-cover.md": [
       "Playbook: versions and cover",
@@ -25808,9 +25808,9 @@
       "clearance-log.md": [
        "Clearance log: every third-party thing in the film",
        "Verified: 2026-12-14. Topic T65. Rules of clear...",
-       "35ef2dfd95ac209d",
+       "13d50495323e66f8",
        "studies",
-       2994
+       2993
       ],
       "dcp-delivery.md": [
        "DCP delivery for cinema",
@@ -26030,9 +26030,9 @@
      "dialogue-and-action-coverage.md": [
       "Playbook: dialogue and action coverage",
       "Verified: 2026-12-14",
-      "45cfd6df62f741ab",
+      "a106eb9f4508506f",
       "craft",
-      8541
+      8540
      ],
      "plan-a-cinema-trailer.md": [
       "Playbook: plan a cinema trailer",
@@ -26320,9 +26320,9 @@
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
       "The five approved concepts of `website-concept`...",
-      "fba9339c0c94d85e",
+      "a7be04af8f41fcec",
       "studies",
-      5672
+      5682
      ],
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
@@ -26348,9 +26348,9 @@
      "sidra-court-programme.md": [
       "Example: a bulk programme (invented client)",
       "Frames of a video: no Claude agent reads them (...",
-      "17e6fe05afdccb38",
+      "ae75b09a17671ff3",
       "studies",
-      2272
+      2271
      ],
      "sweets-attempts.md": [
       "Example: expected attempts for a sweets film (f...",
@@ -26392,9 +26392,9 @@
      "accept-rows.md": [
       "Accept rows: checks a reviewer can pass or fail",
       "Verified: 2026-12-06",
-      "8cda4558270023e9",
+      "8654eaf703825dda",
       "craft",
-      5948
+      5947
      ],
      "ai-production-chain.md": [
       "The smart production chain: who owns each step",
@@ -26441,9 +26441,9 @@
      "craft-colour-and-looks.md": [
       "Craft: colour words for makers, and looks for t...",
       "Verified: 2026-12-21",
-      "c6d312f762b97fbb",
+      "6588b765c08fb8bf",
       "craft",
-      5646
+      5645
      ],
      "craft-continuity.md": [
       "Craft: continuity across generated shots",
@@ -26623,16 +26623,16 @@
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
       "Verified: 2026-12-23",
-      "44ebdc04b70150e6",
+      "518dfbc7cc72953d",
       "craft",
-      7128
+      7127
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
       "Verified: 2026-12-06",
-      "fbb0e419619535dd",
+      "e69012b76a979d83",
       "craft",
-      5542
+      5541
      ],
      "recipes-food-and-interiors.md": [
       "Recipes: food and interiors",
@@ -26712,9 +26712,9 @@
       "generation-metrics.md": [
        "Generation metrics: flicker, identity, drift, s...",
        "Frames of a video: no Claude agent reads them (...",
-       "4b5a3841326723b5",
+       "5820d3a05ee2c2cf",
        "studies",
-       5005
+       5004
       ]
      }
     },
@@ -26736,16 +26736,16 @@
      "after-a-refusal.md": [
       "Playbook: after a refused attempt",
       "Verified: 2026-12-06",
-      "da160da677059c00",
+      "dbe7cee61c46173e",
       "craft",
-      6140
+      6139
      ],
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
       "Verified: 2026-12-10 (film study added)",
-      "f9286c0549f00922",
+      "931b892715ef3d6d",
       "craft",
-      7325
+      7324
      ],
      "audit-first-attempt.md": [
       "Playbook: audit the first-attempt rate",
@@ -26820,9 +26820,9 @@
      "film-from-a-still.md": [
       "Playbook: film from a still",
       "Verified: 2026-12-06",
-      "a577b61848b4455e",
+      "cff7819666f27f0c",
       "craft",
-      5199
+      5198
      ],
      "film-from-words.md": [
       "Playbook: film from words",
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "9cbb375d26bf5020",
+      "7a3e84f48ac6d580",
       "craft",
-      15178
+      15177
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -26925,9 +26925,9 @@
      "references-and-consistency.md": [
       "Playbook: references and consistency",
       "Verified: 2026-12-10 (film study added)",
-      "2db76f5ecfbaf3e1",
+      "001104a294cbda07",
       "craft",
-      9033
+      9032
      ],
      "series-identity-drift.md": [
       "Playbook: a character that drifts across a series",
@@ -27343,9 +27343,9 @@
      "arabic-in-motion.md": [
       "Arabic in motion",
       "Verified: 2026-12-10",
-      "225506e6668bbc6f",
+      "d0a8100875fbbc22",
       "craft",
-      6908
+      6907
      ],
      "arabic-lettering-systems.md": [
       "Arabic lettering systems",
@@ -27392,9 +27392,9 @@
      "covers-thumbnails.md": [
       "Covers and thumbnails as design",
       "Verified: 2026-12-14 (YouTube thumbnail and tit...",
-      "d7fbab2b4e4bb739",
+      "16e2083bc9037f5c",
       "craft",
-      6270
+      6269
      ],
      "cro-aware-layout.md": [
       "CRO-aware layout and data-driven iteration",
@@ -28115,9 +28115,9 @@
      "deliver-and-check-a-video.md": [
       "Playbook: deliver and check a video",
       "Verified: 2026-12-06",
-      "5075fc63195f4e44",
+      "b08417e04d8b8987",
       "craft",
-      3978
+      3977
      ],
      "export-handoff.md": [
       "Playbook: export, name and hand off",
@@ -29749,9 +29749,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "c533da5af50a6a33",
+      "8c1979973041a985",
       "order-steps",
-      3369
+      3414
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -30307,7 +30307,7 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "d294d85a5490dc81",
+      "112d63769f2b0ba9",
       "craft",
       9976
      ],
@@ -30525,9 +30525,9 @@
      "performance-report-rimal.md": [
       "Weekly performance analysis (`performance-report`)",
       "Revenue is AED 61,200, AED 8,800 (+17%) above t...",
-      "5ff94f332f3c875c",
+      "690411bef64a904b",
       "studies",
-      4373
+      4418
      ],
      "quality-tile-rihla.md": [
       "Worked example: Rihla Car Rental, the data-qual...",
@@ -31223,9 +31223,9 @@
      "performance-report.md": [
       "Template: performance-report",
       "Produced by the Marketing Analyst, every week,...",
-      "6eb524e89a02eb49",
+      "9f8b9d0ba304db66",
       "craft",
-      2120
+      2164
      ]
     },
     "tools.md": [
@@ -32873,16 +32873,16 @@
     "cgi-product-shots.md": [
      "Product CGI: hero shots, light, material, camera",
      "Verified: 2026-12-21",
-     "9488c94d4e6da1c4",
+     "e76ba2e6be2f12f4",
      "craft",
-     8386
+     8385
     ],
     "cgi-simulation-looks.md": [
      "Liquids, fabric, smoke and particles: how they...",
      "Verified: 2026-12-21",
-     "1d9a4ef55ae91c1b",
+     "2df65ac17dd34c68",
      "craft",
-     9617
+     9616
     ],
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
@@ -32943,9 +32943,9 @@
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-24",
-     "fca8db5e60258ac4",
+     "c1179519d87d8c0b",
      "craft",
-     6540
+     6539
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
@@ -32971,9 +32971,9 @@
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
      "Verified: 2026-12-14",
-     "27dd102eae6798b1",
+     "1ba3f82142c0290c",
      "craft",
-     5123
+     5122
     ],
     "reference-method.md": [
      "Studying the top five: the reference sheet and...",
@@ -32992,9 +32992,9 @@
     "request-sheet.md": [
      "The request sheet",
      "Verified: 2026-12-14",
-     "8669b41c77aa5c6b",
+     "6dc810aba0067c26",
      "craft",
-     7063
+     7062
     ],
     "route-decision.md": [
      "The route decision, before anything is generated",
@@ -33006,9 +33006,9 @@
     "scoring-sheet.md": [
      "Scoring sheet for a generated result",
      "Frames of a video: no Claude agent reads them (...",
-     "0f1b5d0660ad07ad",
+     "74231a323a0eaaf0",
      "craft",
-     7116
+     7115
     ],
     "second-attempt.md": [
      "The second attempt",
@@ -33020,16 +33020,16 @@
     "shot-library-places.md": [
      "The shots a top-five film is built from: proper...",
      "Frames of a video: no Claude agent reads them (...",
-     "1e6880c4c5751767",
+     "91c662dab0de817e",
      "craft",
-     5122
+     5121
     ],
     "shot-library-products.md": [
      "The shots a top-five film is built from: food,...",
      "Frames of a video: no Claude agent reads them (...",
-     "ca480f115f7bd48c",
+     "941a341fe50a60fe",
      "craft",
-     5940
+     5939
     ],
     "sound-and-music.md": [
      "Sound effects and music by request",
@@ -33097,9 +33097,9 @@
     "worked-decisions.md": [
      "Worked decisions",
      "Frames of a video: no Claude agent reads them (...",
-     "75b6a6df2a767075",
+     "6e0eef94647d3629",
      "craft",
-     5875
+     5874
     ]
    },
    "motion-design": {
@@ -33290,9 +33290,9 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Frames of a video: no Claude agent reads them (...",
-     "a00ec5274dddcf83",
+     "03179d2905bbdffd",
      "craft",
-     7969
+     7968
     ],
     "depth-and-richness.md": [
      "Depth and richness in a drawn piece",
@@ -33325,9 +33325,9 @@
     "faults-and-diagnosis.md": [
      "Faults and their diagnosis from frames and scores",
      "Frames of a video: no Claude agent reads them (...",
-     "f233dcdffbbcb6a6",
+     "6f514a613be61115",
      "craft",
-     7930
+     7929
     ],
     "feedback-notes.md": [
      "Feedback notes on a motion piece",
@@ -33339,9 +33339,9 @@
     "film-titles.md": [
      "Film titles and cards: the owner's set",
      "Frames of a video: no Claude agent reads them (...",
-     "a599dfe186c3af8c",
+     "7d2b5da6da0b8de5",
      "craft",
-     3661
+     3660
     ],
     "holds-and-ambient-motion.md": [
      "Holds and ambient motion",
@@ -33367,16 +33367,16 @@
     "interface-animation.md": [
      "Interface and app walkthrough animation",
      "Frames of a video: no Claude agent reads them (...",
-     "2fa0668beb8b0442",
+     "8d4c75c72b303c98",
      "craft",
-     8795
+     8794
     ],
     "keying-and-roto.md": [
      "Keying, spill and rotoscoping",
      "Verified: 2026-12-14",
-     "7e9766ca096e4ac5",
+     "dcf89cd1d151e21b",
      "craft",
-     8334
+     8333
     ],
     "kinetic-type.md": [
      "Kinetic typography",
@@ -33404,9 +33404,9 @@
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
        "Frames of a video: no Claude agent reads them (...",
-       "4c2322412f85115d",
+       "663300c8ee863dd2",
        "craft",
-       4953
+       4952
       ],
       "index.md": [
        "Which style",
@@ -33455,16 +33455,16 @@
     "method-routes-and-faults.md": [
      "Routes per element, and faults traced to their...",
      "Verified: 2026-12-14",
-     "1661edf5c4b74574",
+     "8edc8146b55e22b3",
      "craft",
-     8115
+     8114
     ],
     "method-type.md": [
      "The method for kinetic type",
      "Verified: 2026-12-14",
-     "bcdde75dbee6ff66",
+     "a6e203346dc7814a",
      "craft",
-     10218
+     10217
     ],
     "method.md": [
      "The method for motion and type",
@@ -33476,16 +33476,16 @@
     "motion-html-templates.md": [
      "The motion templates: when to use one and how t...",
      "Verified: 2026-12-14",
-     "1f4dc3a9e9a74ee0",
+     "e9f758efe9c1f317",
      "craft",
-     8981
+     8980
     ],
     "motion-judgement.md": [
      "Motion judgement: the few rules, each with its...",
      "Frames of a video: no Claude agent reads them (...",
-     "e4b52b8385c543f8",
+     "fd456c2f704d8d17",
      "craft",
-     8533
+     8532
     ],
     "motion-specification.md": [
      "The motion specification",
@@ -33560,16 +33560,16 @@
     "sample-patterns.md": [
      "Sample patterns: animation and motion graphics",
      "Verified: 2026-12-10",
-     "9692e8717000a18f",
+     "5b409a8ccd551722",
      "craft",
-     7184
+     7183
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a motion specification or a r...",
      "Verified: 2026-12-14",
-     "497c963f6543d0b3",
+     "465bfc01d856fe18",
      "craft",
-     10854
+     10853
     ],
     "sources.md": [
      "Sources",
@@ -33602,9 +33602,9 @@
     "tool-canvas-frameworks.md": [
      "Revideo and Motion Canvas: generator-style canv...",
      "Frames of a video: no Claude agent reads them (...",
-     "a8d6cf5c9c477f07",
+     "1762824ca7d1f625",
      "craft",
-     12609
+     12608
     ],
     "tool-canvas-svg-webgl.md": [
      "Canvas 2D, SVG and WebGL with GLSL: drawing fra...",
@@ -33658,16 +33658,16 @@
     "tracking-and-repair.md": [
      "Tracking, stabilising, clean plates and repair",
      "Verified: 2026-12-14",
-     "c406c15ed9cde510",
+     "ee398709bf6a21cd",
      "craft",
-     7307
+     7306
     ],
     "transition-timings.md": [
      "Transition timings by job",
      "Verified: 2026-12-21 (timings adopted from the...",
-     "e46b2445b7d9826b",
+     "b1700f4db0c5b70c",
      "craft",
-     6458
+     6457
     ],
     "transitions.md": [
      "Transitions between scenes",
@@ -33686,9 +33686,9 @@
     "two-candidates.md": [
      "Choosing between two motion pieces",
      "Verified: 2026-12-14",
-     "99d2ca22ea5bfcec",
+     "d92a8e7860702090",
      "craft",
-     6403
+     6402
     ],
     "type-led-pieces.md": [
      "Type-led pieces and two languages as one system",
@@ -36797,11 +36797,11 @@
       2301
      ],
      "maktab-website-launch.md": [
-      "Website launch: go-live sign-off and client app...",
+      "Website hand-over: release zip, guide and clien...",
       "and English pages.",
-      "c31e8456b3ac0dff",
+      "217806f78ecf1dfb",
       "studies",
-      1764
+      1769
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -36834,9 +36834,9 @@
      "tamar-service-update.md": [
       "Service update (`service-update`)",
       "Five logo routes are ready and waiting for your...",
-      "081b6cb85c915c3a",
+      "14c1ca095fc5c922",
       "studies",
-      843
+      888
      ]
     },
     "frameworks": {
@@ -37366,9 +37366,9 @@
      "service-update.md": [
       "Template: service-update",
       "Artifact id `service-update`. Producer: Project...",
-      "9531ac0d7ed3aae4",
+      "ee4baf998dfb4624",
       "craft",
-      1346
+      1390
      ],
      "status-report.md": [
       "Template: status-report",
@@ -37387,9 +37387,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "970424631fd28a17",
+      "d7e3e01af874e89e",
       "craft",
-      2462
+      2544
      ]
     },
     "tools.md": [
@@ -37512,9 +37512,9 @@
      "daleel-film-audit.md": [
       "Film review",
       "checksum recorded; signed `rough-cut` v1 and th...",
-      "7c1f08e863219483",
+      "1a90655a1b5398d8",
       "review-bar",
-      4031
+      3993
      ],
      "daleel-picture-attempt.md": [
       "Attempt review",
@@ -37525,8 +37525,8 @@
      ],
      "disclosure-record-film.md": [
       "Disclosure record: Daleel Home Care, the first...",
-      "Daleel Home Care (fictional), a 24-second bilin...",
-      "2f8050bd88ca20d6",
+      "Daleel Home Care (fictional), a 36-second bilin...",
+      "0c78f08a50c7e70b",
       "review-bar",
       4280
      ],
@@ -37539,10 +37539,10 @@
      ],
      "disclosure-record-voice.md": [
       "Disclosure record: Sahaab, your first visit (`d...",
-      "Sahaab Skin Clinic (fictional), a 20-second Ree...",
-      "01038a060eb0539e",
+      "Sahaab Skin Clinic (fictional), a 30-second ree...",
+      "6a52aa045b24dacc",
       "review-bar",
-      3586
+      3582
      ],
      "hayat-routes-review.md": [
       "Example: Hayat Bakeries, three logo routes",
@@ -37759,9 +37759,9 @@
      "rubric-by-deliverable.md": [
       "Rubric by deliverable",
       "Generated by `node tools/gen-deliverable-rubric...",
-      "2d0086b2218adb29",
+      "1d56933276645dc2",
       "review-bar",
-      5083
+      5415
      ],
      "sampling-power.md": [
       "Sampling power: what a sample can and cannot see",
@@ -38429,10 +38429,10 @@
      ],
      "rimal-change-set.md": [
       "On-page and technical changes to implement (`se...",
-      "Whole Bean Coffee UAE | Rimal Roastery\"; clust...",
-      "97362a47ff3dd0ab",
+      "themselves; we never hold a password.",
+      "9a4122a90fe71539",
       "studies",
-      4754
+      4832
      ],
      "sahaab-keyword-map.md": [
       "Keyword clusters mapped to pages (`keyword-map`)",
@@ -39286,9 +39286,9 @@
      "seo-change-set.md": [
       "Template: seo-change-set",
       "Artifact `seo-change-set`: on-page and technica...",
-      "6119d184313f3bf5",
+      "3bfe129321e370de",
       "craft",
-      3933
+      4201
      ]
     },
     "tools.md": [
@@ -39548,9 +39548,9 @@
      "social-report-daleel.md": [
       "Social report (`social-report`)",
       "planned, reach 41% above the four-week median.",
-      "71f431a068389548",
+      "25fa48205a272afc",
       "studies",
-      3852
+      3897
      ],
      "social-study-mahd.md": [
       "Example: the social study for Mahd Nursery Furn...",
@@ -40577,9 +40577,9 @@
      "social-report.md": [
       "Template: social-report",
       "Produced by you weekly as the internal read; no...",
-      "9b9abb82ccc9ed3a",
+      "96dabaa15c127992",
       "craft",
-      2492
+      2536
      ],
      "video-brief.md": [
       "Template: video-brief",
@@ -40674,9 +40674,9 @@
      "sound-pass-rimal-film.md": [
       "Sound pass (`sound-pass`)",
       "off, voice, effects and music assets accepted);...",
-      "253a52f1156e3522",
+      "701eab7d84a1155a",
       "studies",
-      6049
+      6024
      ],
      "worked-decisions.md": [
       "Worked decisions",
@@ -40774,9 +40774,9 @@
      "music-bed-and-cut-to-beat.md": [
       "Music beds and cutting to the beat",
       "Verified: 2026-12-21",
-      "3b93f36d16e9483d",
+      "6f8f3176acadcc8f",
       "craft",
-      6783
+      6858
      ],
      "pace-and-breath.md": [
       "Pace and breath",
@@ -44439,16 +44439,16 @@
     "SKILL.md": [
      "Video editing",
      "Frames of a video: no Claude agent reads them (...",
-     "10715874879fae02",
+     "ad9db01c8e74d924",
      "craft",
-     9477
+     9476
     ],
     "arabic-titles.md": [
      "Arabic and bilingual titles",
      "Frames of a video: no Claude agent reads them (...",
-     "24258d87b35f9df5",
+     "8df1eb9cc899bf5a",
      "craft",
-     9732
+     9731
     ],
     "artifacts-look-and-titles.md": [
      "Look and title artifacts",
@@ -44474,16 +44474,16 @@
     "broll-and-archive.md": [
      "B-roll and archive footage",
      "Frames of a video: no Claude agent reads them (...",
-     "f0aeb1ea2b30ea63",
+     "16af597e418fe660",
      "craft",
-     5053
+     5052
     ],
     "choosing-takes.md": [
      "Choosing takes",
      "Frames of a video: no Claude agent reads them (...",
-     "747fecc706bc5e9e",
+     "f444fba055959fb0",
      "craft",
-     5537
+     5536
     ],
     "colour-correction.md": [
      "Colour correction",
@@ -44502,9 +44502,9 @@
     "colour-scopes-and-transforms.md": [
      "Scopes and transforms",
      "Read when matching a pair of shots from reading...",
-     "b8dbe2067395603e",
+     "ce0c45ec3b69e830",
      "craft",
-     6649
+     6648
     ],
     "colour-theory.md": [
      "Colour theory for the grade",
@@ -44530,9 +44530,9 @@
     "cutting-craft.md": [
      "Cutting craft",
      "Frames of a video: no Claude agent reads them (...",
-     "6d4e642010c5bc87",
+     "0a5de79b1f4d2c71",
      "craft",
-     4427
+     4426
     ],
     "daw-control-names.md": [
      "Pro Tools and Audition: where the controls are",
@@ -44579,9 +44579,9 @@
     "export-review.md": [
      "Reviewing a delivered file",
      "Verified: 2026-12-21 (tool run on rendered test...",
-     "44cd5b7b69602ef9",
+     "837be6fc204b6bda",
      "craft",
-     5069
+     5068
     ],
     "feedback-notes.md": [
      "Feedback notes",
@@ -44593,16 +44593,16 @@
     "final-check.md": [
      "The final check",
      "Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R...",
-     "ac100a71387abdb7",
+     "7357fa4fb14ac15d",
      "craft",
-     15218
+     15217
     ],
     "inputs.md": [
      "Inputs the agent needs",
      "Frames of a video: no Claude agent reads them (...",
-     "f5039f88e8a40362",
+     "54663d178ba599e3",
      "craft",
-     10498
+     10497
     ],
     "library": {
      "h9": {
@@ -44709,9 +44709,9 @@
     "pace-review.md": [
      "Pace review of a rough cut",
      "Verified: 2026-12-21 (tool run on rendered test...",
-     "fe41dd9e46bc5341",
+     "ba08fc2c1d60ea9e",
      "craft",
-     6351
+     6350
     ],
     "performance-action.md": [
      "Action beats and body physics for generated mov...",
@@ -44730,9 +44730,9 @@
     "performance-failures.md": [
      "Performance failure signs: the review checks fo...",
      "Verified: 2026-12-21",
-     "6ceac614b6497437",
+     "a0163b0495acae96",
      "craft",
-     4481
+     4480
     ],
     "performance-prompts.md": [
      "Saying performance in a prompt: Muse Video 2.0...",
@@ -44751,9 +44751,9 @@
     "reframe-and-beat-cuts.md": [
      "Reframing a master edit and cutting on the beat",
      "We never shoot or reshoot: where this page says...",
-     "99ba6133cdf60a4d",
+     "685afba3d8d14a10",
      "craft",
-     3612
+     3611
     ],
     "rhythm-by-format.md": [
      "Rhythm by format",
@@ -44793,16 +44793,16 @@
     "storytelling.md": [
      "Storytelling judgement",
      "Frames of a video: no Claude agent reads them (...",
-     "683d892f522749e9",
+     "a46d596f9c7642f1",
      "craft",
-     4918
+     4917
     ],
     "structure.md": [
      "Structure",
      "Frames of a video: no Claude agent reads them (...",
-     "1c1966e80ee82790",
+     "dbc4ad0500a1192b",
      "craft",
-     4444
+     4443
     ],
     "sync-and-multicam.md": [
      "Sync and multicamera",
@@ -44821,9 +44821,9 @@
     "variants-and-sound-off.md": [
      "Sound-off editing and test variants",
      "Frames of a video: no Claude agent reads them (...",
-     "f7fb35b6e8614792",
+     "f492c9e37934bb8c",
      "craft",
-     6863
+     6862
     ],
     "worked-decisions-2.md": [
      "Worked decisions (6 to 10)",
@@ -48398,9 +48398,9 @@
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
      "Verified: 2026-12-13",
-     "42be1edec31b8d6e",
+     "617edd562b242cde",
      "craft",
-     3911
+     3919
     ],
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",

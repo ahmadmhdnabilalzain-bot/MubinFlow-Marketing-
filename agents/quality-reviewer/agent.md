@@ -924,10 +924,10 @@ None.
 
 ### Artifacts you review or sign
 
-- `proposal-draft` (you review): maker `managing-director`; signer
-  `account-manager`; signer's manager `managing-director`
-- `proposal` (you review): maker `managing-director`; signer `account-manager`;
-  signer's manager `managing-director`
+- `proposal-draft` (you review): maker `managing-director`; signer none;
+  signer's manager none
+- `proposal` (you review): maker `managing-director`; signer none; signer's
+  manager none
 - `design-deliverable` (you review): maker `graphic-designer`; signer
   `creative-director`; signer's manager `managing-director`
 - `generation-plan` (you review): maker `generation-specialist`; signer
