@@ -32,5 +32,39 @@
     "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
    }
   ]
+ },
+ "bennos-light": {
+  "sheets": [
+   {
+    "file": "bennos-light-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "76a9854aff5300ba97636f6101bf591e8b8704688d3cae921d236c23fc3e3e6e",
+    "bytes": 375118,
+    "stored": "20261224-201434-f-bennos-light-1-visit.webp"
+   },
+   {
+    "file": "bennos-light-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "cbb1f0bdf267cbb4eb22396053fd04ca9c5044925528fa414249217465206d80",
+    "bytes": 209176,
+    "stored": "20261224-201441-f-bennos-light-2-motion.webp"
+   },
+   {
+    "file": "bennos-light-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "542ebf715d9fa9f45157df031811ebf35ef2afa055dc4eabb83a240c30b9e786",
+    "bytes": 196776,
+    "stored": "20261224-201443-f-bennos-light-3-phone.webp"
+   }
+  ]
  }
 }
