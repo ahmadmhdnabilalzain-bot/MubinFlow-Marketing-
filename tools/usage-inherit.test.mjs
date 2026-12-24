@@ -5,8 +5,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { capRefusal, setCap, usageContext, withUsage } from
-  './lib/usage.mjs';
+import {
+  capRefusal, setCap, usageContext, withUsage, spendNote,
+} from './lib/usage.mjs';
 
 const outer = { job: 'INT-a', root: '/jobs', service: 'social-content',
   order: 'order-a', step: 'outer', role: 'copywriter' };
@@ -42,9 +43,10 @@ test('no money limit: the leftover cap goes, the film is not refused',
       said: 'dont put limits on cost' };
     const ctx = { job: 'INT-a', step: 's', role: 'r', dir };
     setCap(dir, 0.01);
-    assert.match(capRefusal({ ...ctx, spend }, 'fal', 5), /cap is USD/);
+    assert.match(spendNote({ ...ctx, spend }, 'fal', 5), /figure is USD/);
     setCap(dir, null);
-    assert.equal(capRefusal({ ...ctx, spend }, 'fal', 5), null);
-    // with no rule of the owner's a missing cap still refuses
-    assert.match(capRefusal(ctx, 'fal', 5), /holds no cap/);
+    assert.equal(spendNote({ ...ctx, spend }, 'fal', 5), null);
+    // 4ys: with no figure at all the call is neither refused nor flagged
+    assert.equal(capRefusal(ctx, 'fal', 5), null);
+    assert.equal(spendNote(ctx, 'fal', 5), null);
   });

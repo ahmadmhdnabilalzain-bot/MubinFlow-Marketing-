@@ -34,15 +34,18 @@ describe("choosing a take by what was measured", () => {
 
 describe("the spend ledger", () => {
   const lines = sheetOf(REEL).lines;
-  it("refuses a call that would pass its line, before it is made", () => {
+  it("flags a call past its line and lets it go", () => {
     const l = new Ledger(lines);
     const cap = lines.find((x) => x.key === "music")!.aedMicros;
-    expect(() => l.allow("music", cap + 1)).toThrow(SpendStop);
+    expect(() => l.allow("music", cap + 1)).not.toThrow();
+    expect(l.flags[0]).toContain("music");
     expect(() => l.allow("nothing", 1)).toThrow(SpendStop);
   });
-  it("stops the piece when a call really cost more than its line", () => {
+  it("flags a call that really cost more than its line", () => {
     const l = new Ledger(lines);
     const cap = lines.find((x) => x.key === "music")!.aedMicros;
-    expect(() => l.charge("music", cap + 1)).toThrow(/spent/);
+    l.charge("music", cap + 1);
+    expect(l.flags.join()).toContain("spent");
+    expect(l.report().byLine.music).toBeDefined();
   });
 });

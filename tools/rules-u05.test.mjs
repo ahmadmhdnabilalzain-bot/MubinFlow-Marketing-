@@ -12,7 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { leadEditRefusal } from './lead-edit-guard.mjs';
 import { kindOf } from './lib/usage-kind.mjs';
 import {
-  gatedCommand, UsageRefusal, withUsage, writeCap,
+  gatedCommand, UsageRefusal, withUsage, writeCap, readFlags,
 } from './lib/usage.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -370,7 +370,7 @@ test('4cy: no proof job is capped over USD 50; the gate stays closed', () => {
     .length, 1);
   assert.equal(JSON.parse(read('org/gate.json')).paidGeneration, 'closed');
 });
-test('4cy: the gateway refuses the call that passes a USD 50 cap', async () => {
+test('4cy, 4ys: the call passing USD 50 is flagged, not stopped', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'proof-cap-'));
   const dir = path.join(root, 'internal', 'INT-proof-posts');
   fs.mkdirSync(dir, { recursive: true });
@@ -383,8 +383,10 @@ test('4cy: the gateway refuses the call that passes a USD 50 cap', async () => {
     role: 'creative-director', root }, () => gatedCommand(spec,
     async () => { sent++; return { costUsd: 10 }; }));
   for (let i = 0; i < 5; i++) await one();
-  await assert.rejects(one, UsageRefusal);
-  assert.equal(sent, 5);
+  assert.equal(readFlags(dir).length, 0);
+  await one();
+  assert.equal(sent, 6);
+  assert.equal(readFlags(dir).length, 1);
   fs.rmSync(root, { recursive: true, force: true });
 });
 

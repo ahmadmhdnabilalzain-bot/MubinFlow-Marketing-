@@ -59,6 +59,7 @@ import {
 
 export const USAGE_FILE = "usage.jsonl";
 export const CAP_FILE = path.join("order-file", "cap.json");
+const FLAG_FILE = "spend-flags.jsonl";
 /** The order the job belongs to (LEDGER 4lt): {"orderId": "..."}. */
 export const ORDER_FILE = path.join("order-file", "order-id.json");
 /** The shape of an order id: the same as the contract's
@@ -280,18 +281,15 @@ function capOf(c, dir) {
   return typeof n === "number" && n > 0 ? n : null;
 }
 
-/** A run's own budget: a caller that sets one (`budgetUsd` in
- * `withUsage`, or MF_RUN_BUDGET_USD) asks the gateway to keep a live run
- * inside it, for every provider but Claude: no budget stops or refuses a
- * Claude call (LEDGER 4ui; the spend is watched, not capped). The call
- * is refused before it starts when what the job has spent, with this
- * call's estimate, would cross it. */
+/** A run's own expected figure: a caller that sets one (`budgetUsd` in
+ * `withUsage`, or MF_RUN_BUDGET_USD) asks for a flag when a live run
+ * passes it. Claude calls are watched by their own record (4ui). */
 function budgetOf(c, provider) {
-  if (isUncapped(provider)) return null; // LEDGER 4ui: no budget on Claude
+  if (isUncapped(provider)) return null;
   const n = Number(c.budgetUsd ?? process.env.MF_RUN_BUDGET_USD);
   return Number.isFinite(n) && n > 0 ? n : null;
 }
-function budgetReason(c, dir, next, provider) {
+function budgetNote(c, dir, next, provider) {
   const budget = budgetOf(c, provider);
   if (budget === null) return null;
   const spent = spentUsd(readUsage(dir));
@@ -301,34 +299,31 @@ function budgetReason(c, dir, next, provider) {
       + `${budget.toFixed(4)}` : null;
 }
 
-/** Work on an order: the call names one, the job folder holds one, or
- * the job is a client's. No money figure stops it (4ys): its spend is
- * recorded and reported. An internal job with no order (a proof, an
- * experiment) keeps the ceiling it was given. */
-const orderWork = (c, dir) => Boolean(c.order || readOrderId(dir))
-  || /^C-\d{4}-J/.test(c.job ?? '');
-
-/** The reason a paid call to `provider` of up to `next` USD is refused
- * by the cap, or null. Sends nothing, writes nothing. */
-function capReason(c, dir, provider, next) {
-  if (orderWork(c, dir)) return null; // 4ys: no figure stops an order
-  const run = budgetReason(c, dir, next, provider);
+/** Why a call passes the job's expected figure, or null. It never stops
+ * the call: before launch no money limit stops any work (4ys, 4ui). */
+function overNote(c, dir, provider, next) {
+  const run = budgetNote(c, dir, next, provider);
   if (run) return run;
-  if (isUncapped(provider)) return null; // LEDGER 4ui: no cap for Claude
+  if (isUncapped(provider)) return null;
   const cap = readCap(dir);
   const rec = recordCap(dir);
   if (rec !== null && rec !== cap) return `job ${c.job}: the order record `
-    + `holds a cap of USD ${rec} and ${CAP_FILE} says ${cap}`;
+    + `holds a figure of USD ${rec} and ${CAP_FILE} says ${cap}`;
   const held = capOf(c, dir);
-  if (held === null) return noCapRule(c.spend) ? null
-    : `job ${c.job}: its order file holds no cap (${CAP_FILE})`;
+  if (held === null) return null;
   const spent = heldUsd(readUsage(dir));
-  if (spent + next > held + 1e-9) {
-    return `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
-      + `USD ${spent.toFixed(4)} is spent and the cap is USD `
-      + `${held.toFixed(4)}`;
-  }
-  return null;
+  return spent + next > held + 1e-9
+    ? `job ${c.job}: this call may cost up to USD ${next.toFixed(4)}, `
+      + `USD ${spent.toFixed(4)} is spent and the expected figure is USD `
+      + `${held.toFixed(4)}` : null;
+}
+
+/** Files a spend above expectation beside the usage lines and says so. */
+function flagSpend(c, dir, why) {
+  console.error(`spend flag (work goes on): ${why}`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.appendFileSync(path.join(dir, FLAG_FILE), `${JSON.stringify({
+    at: nowUae(), job: c.job, step: c.step, why })}\n`);
 }
 
 function checkCap(c, dir, e, provider) {
@@ -336,19 +331,31 @@ function checkCap(c, dir, e, provider) {
   const out = goReason(c.spend?.pictures, { job: c.job, provider,
     model: e.model, order: c.order ?? readOrderId(dir) });
   if (out) fail(out);
-  const why = capReason(c, dir, provider, usd(capMicros(e, provider)));
-  if (why) fail(why);
+  const why = overNote(c, dir, provider, usd(capMicros(e, provider)));
+  if (why) flagSpend(c, dir, why);
 }
 
-/** Free: the reason the gateway would refuse a call to `provider` of up
- * to `nextUsd` for this caller (the folder, the job, the cap), or null.
- * `ctx` is merged over the environment as `withUsage` is. Nothing is
- * sent and no line is written (am-32). */
-export function capRefusal(ctx, provider, nextUsd = 0) {
+/** Free: the reason the gateway would refuse this caller (the folder
+ * or the job), or null. Money never refuses (4ys). `ctx` is merged over
+ * the environment as `withUsage` is. Nothing is sent or written. */
+export function capRefusal(ctx) {
+  const c = { ...usageContext(), ...defined(ctx) };
+  return folderOf(c).why ?? null;
+}
+
+/** Free: the flag a call to `provider` of up to `next` USD would raise
+ * against the job's expected figure, or null. Sends and writes nothing. */
+export function spendNote(ctx, provider, nextUsd = 0) {
   const c = { ...usageContext(), ...defined(ctx) };
   const f = folderOf(c);
-  if (f.why) return f.why;
-  return capReason(c, f.dir, provider, nextUsd);
+  return f.dir ? overNote(c, f.dir, provider, nextUsd) : null;
+}
+
+/** The spend flags filed for a job, oldest first. */
+export function readFlags(dir) {
+  const f = path.join(dir, FLAG_FILE);
+  return fs.existsSync(f) ? fs.readFileSync(f, "utf8").split("\n")
+    .filter(Boolean).map((l) => JSON.parse(l)) : [];
 }
 
 // a reported cost in micro dollars; one not reported stays unknown,

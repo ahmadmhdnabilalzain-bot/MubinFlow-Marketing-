@@ -6,8 +6,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
-  gatedFetch, readUsage, readUsageRaw, spentUsd, UsageRefusal, withUsage,
-  writeCap,
+  gatedFetch, readUsage, readUsageRaw, spentUsd, UsageRefusal,
+  withUsage, writeCap, readFlags,
 } from "./lib/usage.mjs";
 
 const URL_G = "https://mf-gemini-relay.mubinflow.workers.dev/"
@@ -90,13 +90,14 @@ test("a call that gets no answer is recorded, then thrown", async () => {
   assert.equal(readUsage(dir)[2].costUsd, l.costUsd);
 });
 
-test("a call over the cap is refused; unknown cost is held", async () => {
+test("4ys: a call past the figure is flagged; unknown is held", async () => {
   writeCap(dir, 0.05);
   globalThis.fetch = async () => new Response("{}", { status: 500 });
   await as(call);
   assert.ok(spentUsd(readUsage(dir)) > 0.03);
-  await assert.rejects(as(call), /cap is USD 0.0500/);
-  assert.equal(readUsage(dir).length, 1);
+  await as(call);
+  assert.match(readFlags(dir).at(-1).why, /figure is USD 0.0500/);
+  assert.equal(readUsage(dir).length, 2);
 });
 
 test("a 4xx answer holds nothing against the cap", async () => {
@@ -106,18 +107,19 @@ test("a 4xx answer holds nothing against the cap", async () => {
   assert.equal(spentUsd(readUsage(dir)), 0);
 });
 
-test("the cap file must agree with the order record", async () => {
+test("a cap file that differs from the order record is flagged", async () => {
   fs.writeFileSync(path.join(dir, "order-file", "order.json"),
     JSON.stringify([{ id: "o1", capUsd: 1 }]));
   assert.equal((await as(call)).status, 200);
   fs.writeFileSync(path.join(dir, "order-file", "order.json"),
     JSON.stringify([{ id: "o1", capUsd: 2 }]));
-  await assert.rejects(as(call), /order record holds a cap of USD 2/);
+  assert.equal((await as(call)).status, 200);
+  assert.match(readFlags(dir).at(-1).why, /record holds a figure of USD 2/);
 });
 
-test("a job whose order file holds no cap is refused", async () => {
+test("4ys: a job whose order file holds no cap still runs", async () => {
   fs.rmSync(path.join(dir, "order-file"), { recursive: true });
-  await assert.rejects(as(call), /holds no cap/);
+  assert.equal((await as(call)).status, 200);
 });
 
 test("a free route and another host go straight through", async () => {
@@ -183,7 +185,7 @@ test("4md: every paid call that is sent leaves a line, whatever its "
 
 // LEDGER 4li: the five pictures of our own site: a 3 USD cap, and a
 // call that would take the job past it is refused and not sent.
-test("4li: a job capped at 3 USD refuses the call that passes it",
+test("4li, 4ys: a call passing a job's USD 3 is flagged, not stopped",
   async () => {
     writeCap(dir, 3);
     const line = (usd) => JSON.stringify({ job: "INT-test", provider:
@@ -192,8 +194,9 @@ test("4li: a job capped at 3 USD refuses the call that passes it",
     fs.writeFileSync(path.join(dir, "usage.jsonl"),
       `${line(2.98)}\n`);
     assert.equal(spentUsd(readUsage(dir)), 2.98);
-    await assert.rejects(as(call), /the cap is USD 3.0000/);
-    assert.equal(sent, 0);
+    assert.equal((await as(call)).status, 200);
+    assert.equal(sent, 1);
+    assert.match(readFlags(dir).at(-1).why, /figure is USD 3.0000/);
     fs.writeFileSync(path.join(dir, "usage.jsonl"), `${line(0.5)}\n`);
     assert.equal((await as(call)).status, 200);
   });

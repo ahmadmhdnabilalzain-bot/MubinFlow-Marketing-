@@ -21,9 +21,9 @@ test('4ys: the council never stops a client job on a cap', () => {
   assert.deepEqual(gate('C-0001-J001', 1), []);
 });
 
-test('4ys: the council still holds our practice run to its cap', () => {
-  assert.equal(gate('INT-practice', null).length, 1);
-  assert.equal(gate(undefined, 1).length, 1);
+test('4ys: no money figure stops our practice runs either', () => {
+  assert.deepEqual(gate('INT-practice', null), []);
+  assert.deepEqual(gate(undefined, 1), []);
 });
 
 test('4ys: a client logo order has no money figure on its marks', () => {

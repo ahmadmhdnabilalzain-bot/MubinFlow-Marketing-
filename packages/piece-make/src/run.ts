@@ -46,9 +46,11 @@ export function context(spec: PieceSpec, sheet: PieceCost, refs: Refs,
   }
   const dir = path.join(refs.work, spec.id);
   fs.mkdirSync(dir, { recursive: true });
-  return { spec, sheet, refs, seams, profile, dir, log: new Log(),
+  const log = new Log();
+  return { spec, sheet, refs, seams, profile, dir, log,
     canvas: { width: d.w, height: d.h, fps: profile.frameRate?.deliver ?? 30 },
-    ledger: new Ledger(sheet.lines), fixes: [],
+    ledger: new Ledger(sheet.lines,
+      (why) => log.add("spend", why)), fixes: [],
     pool: new Pool(refs.parallel ?? PIECE_PARALLEL) };
 }
 

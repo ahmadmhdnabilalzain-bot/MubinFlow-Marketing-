@@ -16,32 +16,16 @@ describe("what stops a piece", () => {
     expect(r.file).not.toBeNull(); // made, but not delivered
   });
 
-  it("spend above the sheet stops the piece before more is spent",
+  it("spend above the sheet is flagged in the log, not stopped",
     async () => {
-      const dir = work("spend-stop");
+      const dir = work("spend-flag");
       const s = seams(SHORT, { actual: () => 10_000_000 });
       const r = await makePiece(SHORT, sheetOf(SHORT), refs(SHORT, dir,
         { parallel: 1 }), s);
-      expect(r.ok).toBe(false);
-      if (r.ok) return;
-      expect(r.stage).toBe("spend");
-      expect(r.reason).toContain("video:nn-reel-2-s1");
-      expect(s.takes.calls).toHaveLength(1); // nothing after the first
-      expect(r.log.at(-1)!.note).toContain("stopped");
-    });
-
-  it("side by side, the most spent past the sheet is one wave",
-    async () => {
-      const dir = work("spend-stop-par");
-      const s = seams(SHORT, { actual: () => 10_000_000 });
-      const r = await makePiece(SHORT, sheetOf(SHORT), refs(SHORT, dir,
-        { parallel: 2 }), s);
-      expect(r.ok).toBe(false);
-      if (r.ok) return;
-      expect(r.stage).toBe("spend");
-      // the calls in flight when the first came back, no more
-      expect(s.takes.calls.length).toBeLessThanOrEqual(2);
-    });
+      expect(r.log.some((x) => /sheet/.test(x.note))).toBe(true);
+      expect(r.ok ? "made" : r.stage).not.toBe("spend");
+      expect(s.takes.calls.length).toBeGreaterThan(1);
+    }, 120_000);
 
   it("a sheet for another network is refused at the plan", async () => {
     const dir = work("plan-stop");

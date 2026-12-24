@@ -9,7 +9,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ARABIC_GATE_JOB } from './claude-seat.mjs';
-import { capRefusal, writeCap } from './lib/usage.mjs';
+import {
+  capRefusal, writeCap, spendNote,
+} from './lib/usage.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'arabic-cap-'));
 const dir = path.join(root, 'internal', ARABIC_GATE_JOB);
@@ -21,6 +23,7 @@ test('4vr: no money cap stops a Claude call of the Arabic gate', () => {
   assert.equal(capRefusal(ctx, 'anthropic', 100), null);
 });
 
-test('4vr planted: the same job and cap refuses a capped vendor', () => {
-  assert.match(capRefusal(ctx, 'google', 100), /cap is USD 15/);
+test('4vr planted: the same job and cap flags another vendor', () => {
+  assert.equal(capRefusal(ctx, 'google', 100), null);
+  assert.match(spendNote(ctx, 'google', 100), /figure is USD 15/);
 });
