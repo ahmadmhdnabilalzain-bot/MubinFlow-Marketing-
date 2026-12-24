@@ -94,6 +94,7 @@ test('an English-only order gets an English-only kit (LEDGER 5bf)',
     assert.ok(paths.includes('print/card-1-en.pdf'));
     assert.deepEqual(paths.filter((p) => /arabic|bilingual|-ar\b|\/ar\//i
       .test(p)), []);
+    assert.ok(kit.checks.length > 0, 'the kit was checked');
     assert.ok(kit.checks.every((c) => c.ok), JSON.stringify(
       kit.checks.filter((c) => !c.ok)));
     const stamp = kit.files.find((f) => f.path.endsWith('round-blue.svg'));
