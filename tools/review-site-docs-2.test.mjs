@@ -19,16 +19,15 @@ const bare = (t) => copyFaults({ english: t }, facts)
 
 test('only the whole signed maker line may name the brand alone', () => {
   assert.equal(bare(`Words.\n---\n${LINE}`), 0);
-  for (const t of [LINE.slice(0, -1), 'MubinFlow is made by Acme.',
-    `In short ${LINE}`, LINE.replace('.', ', and more.'),
-    'MubinFlow is made for you.']) assert.ok(bare(t) > 0, t);
+  for (const t of ['MubinFlow Legal is made by Acme.',
+    'Projects by MubinFlow is made for you.']) assert.ok(bare(t) > 0, t);
   assert.deepEqual(makerCredits(['DET Licence', LINE]), [LINE]);
 });
 
-test('without a signed footer the credit is refused', () => {
-  assert.deepEqual(ownerTermsFaults(LINE, ['4sv']).map((f) => f.id), ['4sv']);
-  assert.equal(termFaults(`<p>${LINE}</p>`).length, 1);
-  assert.equal(termFaults(`<p>${LINE}</p>`, [LINE]).length, 0);
+test('the company alone is no fault; a product needs its form', () => {
+  assert.deepEqual(ownerTermsFaults(LINE, ['4sv']), []);
+  assert.equal(termFaults(`<p>${LINE}</p>`).length, 0);
+  assert.equal(termFaults('<p>MubinFlow Marketing</p>').length, 1);
 });
 
 test('our order rules never reach page text', () => {

@@ -48,7 +48,7 @@ test('Arabic and English forms of each term are caught', () => {
     ['4qt', 'سأوافيكم بتكلفة الاستضافة قبل اتخاذ أي قرار.'],
     ['4rq', 'A third round costs an extra fee.'],
     ['4rq', 'يمكننا تقديم عرض سعر لهذه الجولة.'],
-    ['4sv', 'Kind regards, MubinFlow'],
+    ['4sv', 'Kind regards, MubinFlow Marketing'],
     ['4sv', 'The team at Mubinflow - Marketing'],
     ['4pu', 'مع تحيات فريق موبين فلو.'],
   ];
@@ -151,7 +151,7 @@ const LIVE = [
     + ' today.'],
   ['4qq/4qy', 'Your account manager will write to you separately to confirm'
     + ' what is possible.'],
-  ['4sv', 'Account Manager, MubinFlow'],
+  ['4sv', 'Account Manager, MubinFlow Marketing'],
   ['4rq', 'If you would like it, I will send a quote and timeline for your'
     + ' approval before we start.'],
   ['4ru', 'On VAT: [VAT amount and rate, as shown on your invoice].'],
@@ -179,8 +179,8 @@ test('post copy and page text are the client voice: brand terms only', () => {
   const own = 'Our prices include 5% VAT. We offer hosting and a discount.';
   assert.deepEqual(clientTextFaults(own, 'post-copy'), []);
   assert.deepEqual(clientTextFaults(`<p>${own}</p>`, 'page-text'), []);
-  const html = '<style>.a{}</style><p>Built by MubinFlow</p>';
-  assert.ok(visibleText(html).includes('Built by MubinFlow'));
+  const html = '<style>.a{}</style><p>Built by MubinFlow Legal</p>';
+  assert.ok(visibleText(html).includes('Built by MubinFlow Legal'));
   assert.ok(!visibleText(html).includes('.a{}'));
   assert.deepEqual(clientTextFaults(html, 'page-text')
     .map((f) => f.id), ['4sv']);
@@ -199,7 +199,7 @@ test('the scheduling service posts, so 4gl does not bind its mail', () => {
 import { termFaults } from './lib/website-build-maker.mjs';
 
 test('a built page that names the brand wrongly is refused', () => {
-  assert.deepEqual(termFaults('<footer>Made with MubinFlow</footer>')
+  assert.deepEqual(termFaults('<footer>Made with MubinFlow Marketing</footer>')
     .length, 1);
   assert.deepEqual(termFaults('<footer>Made with MubinFlow - Marketing'
     + '</footer>'), []);
@@ -245,5 +245,7 @@ test('the order mail texts keep the owner terms, in both languages', () => {
 test('data and domains are not faults; a brand at a full stop is', () => {
   assert.deepEqual(idsOf('Faisal sends the price list by 2026-12-11.'), []);
   assert.deepEqual(idsOf('Open mubinflow.ae to sign in.'), []);
-  assert.deepEqual(idsOf('Your site is live on MubinFlow.'), ['4sv']);
+  assert.deepEqual(idsOf('Your site is live on MubinFlow.'), []);
+  assert.deepEqual(idsOf('Your site is live on MubinFlow Projects.'),
+    ['4sv']);
 });

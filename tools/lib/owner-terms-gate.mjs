@@ -135,7 +135,18 @@ const AI = alt(['\\bAI\\b', '\\bA\\.I\\.', 'الذكاء الاصطناعي'], '
 const AI_OK = alt(['integrat', 'connect', 'plug', 'تكامل|يتكامل|ربط']);
 
 const TRANSLIT = /م[ُ]?[بو]?[يو]ن[\s\u200c\u200d-]*ف?لو|موبين|ميوبن/;
-const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
+// 4sv: the company's name alone is fine; a product of
+// org/product-names.json named with it is written one way only
+const NAMES = JSON.parse(readFileSync(new URL(
+  '../../org/product-names.json', import.meta.url), 'utf8'));
+const listOf = (xs) => `(?:${xs.join('|')})`;
+const MARK = 'mubin[\\s-]*flow';
+const ANY = listOf([...NAMES.products, ...NAMES.arabicForms]);
+const BRAND = alt([`(?<![@/.\\w-])${MARK}(?:['’]s)?[\\s\\-–—:|]*`
+  + `${ANY}(?![\\p{L}\\w-])`,
+`(?<![\\p{L}\\w])${ANY}\\s+(?:by|from)\\s+${MARK}`], 'giu');
+const BRAND_OK = new RegExp(`^${NAMES.brand}${NAMES.separator}`
+  + `${listOf(NAMES.products)}$`, 'u');
 
 /** Every pattern of the gate, as source and flags: the one source of the
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
@@ -143,7 +154,7 @@ export const PATTERNS = Object.fromEntries(Object.entries({
   NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
   PACKAGE_WORD, UNSET, FREE, PROMISE, HARAKAT,
   HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
-  TRANSLIT, BRAND,
+  TRANSLIT, BRAND, BRAND_OK,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
 
 const hit = (id, term, line) => ({ id, term, line: line.trim() });
@@ -172,8 +183,7 @@ function brandFaults(l) {
   const out = [];
   if (TRANSLIT.test(l)) out.push('4pu');
   for (const m of l.matchAll(BRAND)) {
-    const rest = l.slice(m.index + m[0].length);
-    if (m[0] !== 'MubinFlow' || !/^ - [A-Z]/.test(rest)) out.push('4sv');
+    if (!BRAND_OK.test(m[0])) out.push('4sv');
   }
   return out;
 }

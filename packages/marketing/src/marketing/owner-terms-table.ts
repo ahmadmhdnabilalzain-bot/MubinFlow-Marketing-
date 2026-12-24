@@ -137,8 +137,24 @@ export const OWNER_TERM_PATTERNS: Record<string,
       + "بن",
     flags: "" },
   BRAND: {
-    source: "mubin\\s*flow(?![\\w@/-]|\\.[a-z])",
-    flags: "gi" },
+    source: "(?<![@/.\\w-])mubin[\\s-]*flow(?:['’]s)?[\\s\\-–—:"
+      + "|]*(?:Insurance\u0020Brokers|Marketing|Projects|Le"
+      + "gal|F&B|Event\u0020Management|Facilities\u0020Mana"
+      + "gement|Factories|وسطاء\u0020التأمين|التسويق|المشار"
+      + "يع|القانون|الأغذية\u0020والمشروبات|إدارة\u0020الفع"
+      + "اليات|إدارة\u0020المرافق|المصانع)(?![\\p{L}\\w-])|"
+      + "(?<![\\p{L}\\w])(?:Insurance\u0020Brokers|Marketin"
+      + "g|Projects|Legal|F&B|Event\u0020Management|Facilit"
+      + "ies\u0020Management|Factories|وسطاء\u0020التأمين|ا"
+      + "لتسويق|المشاريع|القانون|الأغذية\u0020والمشروبات|إد"
+      + "ارة\u0020الفعاليات|إدارة\u0020المرافق|المصانع)\\s+"
+      + "(?:by|from)\\s+mubin[\\s-]*flow",
+    flags: "giu" },
+  BRAND_OK: {
+    source: "^MubinFlow\u0020-\u0020(?:Insurance\u0020Brokers|M"
+      + "arketing|Projects|Legal|F&B|Event\u0020Management|"
+      + "Facilities\u0020Management|Factories)$",
+    flags: "u" },
 };
 
 export const OWNER_TERM_TEXTS: [string, string][] = [

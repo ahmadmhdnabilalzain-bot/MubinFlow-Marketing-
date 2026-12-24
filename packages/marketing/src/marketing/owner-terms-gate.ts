@@ -70,8 +70,7 @@ function brandFaults(l: string): string[] {
   const out: string[] = [];
   if (test("TRANSLIT", l)) out.push("4pu");
   for (const m of l.matchAll(rx("BRAND"))) {
-    const rest = l.slice((m.index ?? 0) + m[0].length);
-    if (m[0] !== "MubinFlow" || !/^ - [A-Z]/.test(rest)) out.push("4sv");
+    if (!test("BRAND_OK", m[0])) out.push("4sv");
   }
   return out;
 }

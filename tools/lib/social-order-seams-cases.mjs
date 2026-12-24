@@ -49,7 +49,7 @@ for (const [name, failFirst] of [['clean', false], ['returned', true]]) {
     en: a.piece?.caption.en, arOk: AR.test(a.piece?.caption.ar ?? '') };
 }
 // planted: a caption that breaks the brand term never leaves the writer
-const bad = { ...post, caption: { en: 'Posts by MubinFlow today.',
+const bad = { ...post, caption: { en: 'Posts by MubinFlow Marketing today.',
   ar: post.caption.ar } };
 const gated = {};
 for (const [name, agents] of [['write', { write: async () => [bad] }],
