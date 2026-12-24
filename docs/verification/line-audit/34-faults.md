@@ -440,3 +440,18 @@ Line numbers are those of the text as read.
 - skills/motion-design/worked-decisions.md line 27: said: "not at frame 19
   [S2]."; now: "not at frame 18 [S2]."; why: README: words enter 0.1 to 0.2 s
   before the spoken word, never after.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 71. Said: name our watchers for the first week.
+  Now: notes for the client's people.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/playbooks/website-launch-signoff.md
+  line 78. Said: fixes go under the maintenance mandate.
+  Now: no fixes after delivery.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/operations-manager/checklists/signoff-website-launch.md
+  line 35. Said: watch plan with our names; 28-day review.
+  Now: notes for the client only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
