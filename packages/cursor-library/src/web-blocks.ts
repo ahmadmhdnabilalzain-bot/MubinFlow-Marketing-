@@ -13,7 +13,7 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
     family: "interact", kind: "mount", mount: "marketingMountCursor",
     what: "A cursor.",
     props: { type: "object", additionalProperties: false, properties: {
-      cursor: { type: "string", default: "silky", enum: IDS,
+      cursor: { type: "string", default: "dot-ring", enum: IDS,
         description: "The cursor" } as JsonSchema,
       tune: { type: "object", default: {}, additionalProperties: true,
         description: "colour0 to colour2, size, speed and the cursor's " +

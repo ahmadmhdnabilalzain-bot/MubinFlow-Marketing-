@@ -178,8 +178,8 @@ export const HINTS = {
     + 'files. props.cues: [{id, voice: tick|chime|low|rise (or '
     + 'src: a sound file of the order), on: click|hover with '
     + 'selector, or enter|leave with chapter}], props.chapters: '
-    + '[{id, from, to}] as 0..1 of the scroll, props.bed: "pad" '
-    + 'for an ambient bed',
+    + '[{id, from, to}] as 0..1 of the scroll, props.bed: a sound '
+    + 'file of the order for the bed',
   'env-scene': 'behind the mount\'s text; keep the text light and short',
   'style-system': 'the mount wraps the page\'s words; its colours, fonts, '
     + 'spacing and motion reach everything inside as --mf-* '
@@ -250,6 +250,8 @@ export const UNPLACEABLE = {
   'loader-intro': 'a built site has no preloader or loading screen',
   'live-cursors': 'it needs a relay on the site\'s own host, which a '
     + 'built site does not have',
+  'scene-variables': 'it drives a shader block, and no shader block is '
+    + 'left to place',
 };
 
 /** Blocks that never move by themselves (the page's own words laid out,

@@ -191,8 +191,9 @@ Props (JSON):
 
 ## ui-motion-piece
 
-Small motion pieces (the id prop) as plain HTML and CSS. Not on client
-pages: the loaders, orb, thinking, assistant-pill.
+Small motion pieces (the id prop) as plain HTML and CSS. A wait shows
+the shape of what comes with one slow sweep of light, never dots or a
+wheel.
 
 **Package:** `@payroll/marketing-ui-motion`, `uiMotionPiece` (markup)
 **Needs:** none

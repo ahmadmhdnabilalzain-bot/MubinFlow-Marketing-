@@ -34,17 +34,17 @@ test('an unknown cursor id is refused', async () => {
 
 test('an unknown tune key is refused, naming the cursor\'s keys',
   async () => {
-    const r = await said({ cursor: 'silky', tune: { sparkle: 3 } });
+    const r = await said({ cursor: 'crosshair', tune: { sparkle: 3 } });
     assert.equal(r.ok, false);
-    assert.match(r.text, /unknown setting: sparkle; silky takes colour0/);
-    assert.match(r.text, /smoothing/);
+    assert.match(r.text, /unknown setting: sparkle; crosshair takes colour0/);
+    assert.match(r.text, /size/);
   });
 
 test('a beige colour is refused; a grey one is placed', async () => {
-  const bad = await said({ cursor: 'silky', tune: { colour0: '#f6efe0' } });
+  const bad = await said({ cursor: 'crosshair', tune: { colour0: '#f6efe0' } });
   assert.equal(bad.ok, false);
   assert.match(bad.text, /colour0 #f6efe0 is beige/);
-  const ok = await said({ cursor: 'silky', tune: { colour0: '#e4e7eb' } });
+  const ok = await said({ cursor: 'crosshair', tune: { colour0: '#e4e7eb' } });
   assert.equal(ok.ok, true, ok.text);
 });
 
@@ -55,7 +55,10 @@ const DRAWN = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly',
   'fluid', 'fluid-smoke', 'ink-fluid', 'cloth',
   // fields, trails and bursts drawn in code are pictures too
   'stardust', 'particle-web', 'ascii-field', 'swirl', 'pixel-trail',
-  'click-burst', 'dot-grid-warp', 'dot-trail'];
+  'click-burst', 'dot-grid-warp', 'dot-trail',
+  // particle and object cursors, and arrows that carry a drawn scene
+  'ghost', 'silky', 'rope', 'squish', 'magnet-lines', 'aero-arrow',
+  'custom-pointer'];
 
 const LENS = ['liquid-glass', 'liquid-glass-trail', 'shockwave'];
 
@@ -101,7 +104,7 @@ async () => {
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
-  const { r, srv } = await serve({ cursor: 'silky' });
+  const { r, srv } = await serve({ cursor: 'crosshair' });
     keep(srv);
   assert.doesNotMatch(r.html.replace(/<script[\s\S]*?<\/script>/g, ''),
     /cursor\s*:\s*none/i, 'no script-free page hides the pointer');

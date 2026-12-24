@@ -119,3 +119,31 @@ test('a trend post goes to the designer and may name no family', async () => {
   assert.match(said.join(), /trend post names no family/);
   assert.match(said.join(), /family "poster"/);
 });
+
+// reading of the generated web blocks, each a planted case
+test('water, particle cursors, page variables and a made pad are '
+  + 'refused', async () => {
+  const { drawnFaults, DRAWN_BLOCKS } = await import(
+    './lib/drawn-objects.mjs');
+  const { UNPLACEABLE } = await import('./lib/web-runtime/registry.mjs');
+  assert.ok(DRAWN_BLOCKS['shader-ripples']);
+  assert.ok(UNPLACEABLE['scene-variables']);
+  for (const cursor of ['ghost', 'silky', 'rope', 'squish',
+    'magnet-lines', 'aero-arrow', 'custom-pointer']) {
+    const said = drawnFaults([{ id: 'cursor-piece', inner: '',
+      propsText: JSON.stringify({ cursor }) }]);
+    assert.match(said.join(), /never drawn in code/, cursor);
+  }
+  const { audioBuild } = await import('./lib/web-reach-audio.mjs');
+  const bed = await audioBuild({ bed: 'pad', cues: [] }, '', {});
+  assert.match(bed.faults.join(), /no sound is made by code/);
+});
+
+test('cards are never a row of equal boxes: one leads', () => {
+  const read2 = (f) => fs.readFileSync(new URL(
+    `./lib/web-runtime/section/${f}`, import.meta.url), 'utf8');
+  assert.doesNotMatch(read2('offer.ts'), /auto-fit|auto-fill/);
+  assert.match(read2('offer.ts'), /\[data-plan\]:first-child\{\$\{lead/);
+  assert.match(read2('offer.ts'), /figure:first-of-type\{\$\{lead/);
+  assert.match(read2('rail.ts'), />:first-child\{flex-basis/);
+});

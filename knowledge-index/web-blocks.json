@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"41111e99b0",
+   "hash":"bc240688e8",
    "tags":[
    "page","client","block","props","budget","every","json","kind"
   ],"sections":[
@@ -44,7 +44,7 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"57a88302ff",
+   "hash":"2c7d922cc5",
    "tags":[
    "string","number","integer","product","boolean","media","mode",
    "colour"
@@ -57,28 +57,26 @@
    [40,2,"cloth-layer"],
    [49,2,"cursor-image"],
    [59,2,"cursor-piece"],
-   [66,2,"depth-relight"],
-   [80,2,"distort-effects"],
-   [86,2,"distort-feedback"],
-   [95,2,"explode-product"],
-   [105,2,"gallery-fx"],
-   [114,2,"hls-film"],
-   [122,2,"image-look"],
-   [145,2,"layer-stack"],
-   [152,2,"mark-3d"],
-   [159,2,"msdf-text"],
-   [169,2,"paper-fx"],
-   [178,2,"portal-scene"],
-   [186,2,"post-grade"],
-   [194,2,"scene-variables"],
-   [206,2,"screen-device"],
-   [215,2,"shader-ripples"],
-   [229,2,"site-film"],
-   [235,2,"site-utils"],
-   [242,2,"style-system"],
-   [248,2,"text-marks"],
-   [256,2,"text-preset"],
-   [264,2,"ui-motion-piece"]
+   [65,2,"depth-relight"],
+   [79,2,"distort-effects"],
+   [85,2,"distort-feedback"],
+   [94,2,"explode-product"],
+   [104,2,"gallery-fx"],
+   [113,2,"hls-film"],
+   [121,2,"image-look"],
+   [144,2,"layer-stack"],
+   [151,2,"mark-3d"],
+   [158,2,"msdf-text"],
+   [168,2,"paper-fx"],
+   [177,2,"portal-scene"],
+   [185,2,"post-grade"],
+   [193,2,"screen-device"],
+   [202,2,"site-film"],
+   [208,2,"site-utils"],
+   [215,2,"style-system"],
+   [221,2,"text-marks"],
+   [229,2,"text-preset"],
+   [237,2,"ui-motion-piece"]
   ]},
   {"file":
    "form.md",
@@ -91,20 +89,20 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"1150e5f211",
+   "hash":"b8f38f1ec4",
    "tags":[
    "default","values","string","bytes","page","motion","needs","package"
   ],"sections":[
    [1,1,"Web blocks: interact"],
    [5,2,"audio-bed"],
-   [30,2,"cursor-piece"],
-   [52,2,"glow-surfaces"],
-   [60,2,"lanyard"],
-   [67,2,"live-cursors"],
-   [97,2,"loader-intro"],
-   [121,2,"micro-tactile"],
-   [143,2,"paper-fx"],
-   [169,2,"scene-events"]
+   [29,2,"cursor-piece"],
+   [50,2,"glow-surfaces"],
+   [58,2,"lanyard"],
+   [65,2,"live-cursors"],
+   [95,2,"loader-intro"],
+   [119,2,"micro-tactile"],
+   [141,2,"paper-fx"],
+   [167,2,"scene-events"]
   ]},
   {"file":
    "layers.md",
@@ -165,9 +163,9 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"992298d588",
+   "hash":"a16b837628",
    "tags":[
-   "props","item","gzip","budgets","page","order","enums","skills"
+   "props","item","gzip","budgets","page","order","files","enums"
   ],"sections":[
    [1,1,"Web page build: the gates and the blocks"],
    [6,2,"How to place a block"],
@@ -235,25 +233,25 @@
   ]},
   {"file":
    "shaders.md",
-   "hash":"bd2a161343",
+   "hash":"dafbb1f937",
    "tags":[
-   "picture","client's","code","film","model","shaders","default","page"
+   "picture","client's","code","film","model","shaders","pages","client"
   ],"sections":[
    [1,1,"Web blocks: shaders"],
    [5,2,"scene-variables"],
-   [37,2,"shader-aurora"],
-   [45,2,"shader-extra"],
-   [53,2,"shader-fabric"],
-   [61,2,"shader-light"],
-   [69,2,"shader-lines"],
-   [77,2,"shader-particles"],
-   [85,2,"shader-pattern"],
-   [93,2,"shader-ripples"],
-   [128,2,"shader-sky"],
-   [136,2,"shader-solid"],
-   [144,2,"shader-vortex"],
-   [152,2,"shader-water"],
-   [160,2,"shader-waves"]
+   [40,2,"shader-aurora"],
+   [48,2,"shader-extra"],
+   [56,2,"shader-fabric"],
+   [64,2,"shader-light"],
+   [72,2,"shader-lines"],
+   [80,2,"shader-particles"],
+   [88,2,"shader-pattern"],
+   [96,2,"shader-ripples"],
+   [104,2,"shader-sky"],
+   [112,2,"shader-solid"],
+   [120,2,"shader-vortex"],
+   [128,2,"shader-water"],
+   [136,2,"shader-waves"]
   ]},
   {"file":
    "style.md",
@@ -291,7 +289,7 @@
   ]},
   {"file":
    "ui.md",
-   "hash":"b399f0981f",
+   "hash":"34471f7f54",
    "tags":[
    "default","values","direction","control","string","plain","html",
    "motion"

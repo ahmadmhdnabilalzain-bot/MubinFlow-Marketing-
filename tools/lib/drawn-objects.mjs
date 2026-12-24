@@ -50,6 +50,7 @@ export const DRAWN_BLOCKS = {
   electric: back('bolts of light'),
   'particle-form': 'it draws its letters out of particles',
   'glow-surfaces': 'it draws a light field and a glare band over a card',
+  'shader-ripples': shader('water'),
 };
 
 const solid = 'it draws a solid object in a shader';
@@ -72,9 +73,8 @@ export const DRAWN_VALUES = {
     DRAWN_CURSORS.map((c) => [c,
       'it draws an object, liquid or a creature in code'])) },
 };
-/** Ripples are light over a real picture only: the mount must hold one. */
-export const OVER_PICTURE = ['shader-ripples', 'distort-feedback',
-  'stylise-picture'];
+/** Effects over a real picture only: the mount must hold one. */
+export const OVER_PICTURE = ['distort-feedback', 'stylise-picture'];
 /** Cursors that only bend a real picture: the mount must hold one. */
 const LENS_CURSORS = ['liquid-glass', 'liquid-glass-trail', 'shockwave'];
 /** Pieces that hang pictures: without them the shader draws scenery. */

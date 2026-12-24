@@ -37,6 +37,10 @@ test('a rebuild twice gives the same folder, and it passes the gate',
     const old = path.join(dir, 'index.html');
     fs.writeFileSync(old, fs.readFileSync(old, 'utf8')
       .replace('data-mf-block="shader-extra"', 'data-plain-ground'));
+    // and its page variables, which have no shader block to drive
+    await assert.rejects(rebuild(dir, at), /scene-variables: it cannot be/);
+    fs.writeFileSync(old, fs.readFileSync(old, 'utf8')
+      .replace('data-mf-block="scene-variables"', 'data-plain-steps'));
     // so is its loader ring: a built site has no page wait
     await assert.rejects(rebuild(dir, at), /"loader-ring" is refused/);
     fs.writeFileSync(old, fs.readFileSync(old, 'utf8')

@@ -44658,9 +44658,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2071",
+   "id": "org/web-blocks.json:2064",
    "file": "org/web-blocks.json",
-   "line": 2071,
+   "line": 2064,
    "words": [
     "\"The poster stays; the film never plays.\""
    ],
@@ -44672,9 +44672,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2626",
+   "id": "org/web-blocks.json:2619",
    "file": "org/web-blocks.json",
-   "line": 2626,
+   "line": 2619,
    "words": [
     "\"never hides it.\""
    ],
@@ -44686,9 +44686,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2684",
+   "id": "org/web-blocks.json:2677",
    "file": "org/web-blocks.json",
-   "line": 2684,
+   "line": 2677,
    "words": [
     "\"the mark itself is never mirrored.\""
    ],
@@ -44700,9 +44700,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3049",
+   "id": "org/web-blocks.json:3042",
    "file": "org/web-blocks.json",
-   "line": 3049,
+   "line": 3042,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -44714,9 +44714,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3512",
+   "id": "org/web-blocks.json:3505",
    "file": "org/web-blocks.json",
-   "line": 3512,
+   "line": 3505,
    "words": [
     "\"only when the client gave the prices to be shown; with\","
    ],
@@ -44728,9 +44728,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3854",
+   "id": "org/web-blocks.json:3847",
    "file": "org/web-blocks.json",
-   "line": 3854,
+   "line": 3847,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -44742,9 +44742,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4522",
+   "id": "org/web-blocks.json:4515",
    "file": "org/web-blocks.json",
-   "line": 4522,
+   "line": 4515,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -44756,9 +44756,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:5749",
+   "id": "org/web-blocks.json:5742",
    "file": "org/web-blocks.json",
-   "line": 5749,
+   "line": 5742,
    "words": [
     "\"The still; the film plays only when pressed.\""
    ],
@@ -44770,9 +44770,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6136",
+   "id": "org/web-blocks.json:6129",
    "file": "org/web-blocks.json",
-   "line": 6136,
+   "line": 6129,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -44784,9 +44784,23 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7148",
+   "id": "org/web-blocks.json:7045",
    "file": "org/web-blocks.json",
-   "line": 7148,
+   "line": 7045,
+   "words": [
+    "\"of light, never dots or a wheel.\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/app-look.test.mjs",
+    "tools/arabic-bypass.test.mjs"
+   ]
+  },
+  {
+   "id": "org/web-blocks.json:7141",
+   "file": "org/web-blocks.json",
+   "line": 7141,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],

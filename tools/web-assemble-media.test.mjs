@@ -187,7 +187,7 @@ test('no web-b block is held out of a page now; the three that '
   + 'need a build step are placed through it', async () => {
   // the loader (no preloader on a site) and the cursors with no relay
   assert.deepEqual(Object.keys(UNPLACEABLE),
-    ['loader-intro', 'live-cursors']);
+    ['loader-intro', 'live-cursors', 'scene-variables']);
   const o = await dirWith();
   const say = (id) => refuse(o, id, {});
   assert.match(await say('msdf-text'), /must hold the same text/);

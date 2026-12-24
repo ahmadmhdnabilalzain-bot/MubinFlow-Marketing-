@@ -48,7 +48,7 @@ const shaped = (files) => files.filter((f) =>
 test('no block an agent can pick builds a thing from shapes', async () => {
   // 79 are left once the drawn blocks are refused (not an empty loop)
   // live-cursors is refused since: no relay on a built site
-  assert.ok(placeable().length >= 78);
+  assert.ok(placeable().length >= 76);
   for (const d of placeable()) {
     const files = await bundleInputs(runtimeSource([d.id]));
     assert.deepEqual(shaped(files), [], d.id);
@@ -115,11 +115,11 @@ test('the client\'s own pictures and mark still pass, a drawn world '
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drawn-'));
   fs.writeFileSync(path.join(dir, 'mark.svg'), '<path d="M0 0L9 9"/>');
   const ok = [{ id: 'fx-piece', propsText: '{"name":"tunnel"}',
-    inner: '<img src="a.jpg">' }, { id: 'shader-ripples',
+    inner: '<img src="a.jpg">' }, { id: 'distort-feedback',
     inner: '<img src="a.jpg">', propsText: '{}' }];
   assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg', 'a.jpg'] }),
     []);
-  // ripples over a picture that is not the order's are over nothing real
+  // an effect over a picture that is not the order's are over nothing real
   assert.equal(drawnFaults([ok[1]], { dir, files: [] }).length, 1);
   // particles draw the picture, a word of the brand's included
   assert.match(drawnFaults([{ id: 'particle-form', inner: '',

@@ -125,7 +125,8 @@ volume:number=0.6, cues:array=[], chapters:array=[] sound behind a visible
 toggle; the build makes the files. props.cues: [{id, voice: tick|chime|low|rise
 (or src: a sound file of the order), on: click|hover with selector, or
 enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
-scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
+scroll, props.bed: a sound file of the order for the bed. Budget: 6.0 KB gzip.
+RTL: yes.
 - bento-grid: A feature grid of unequal cards: the first is large, the last row
 is always full; one column on a phone, two on a tablet, four on a desktop.
 props: none three or more children, each one card; the first is the large one;
@@ -171,9 +172,9 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 18 slugs in
-skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
-KB gzip. RTL: yes.
+- cursor-piece: A cursor. props: cursor:<one of the 11 slugs in
+skills/web-blocks/enums.md#cursor-piece>="dot-ring", tune:object={}. Budget:
+42.0 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
 cone (tri) light and shadows cast from a depth map. props: <11 props in
 skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
@@ -304,11 +305,6 @@ specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
 "duration":400}] writes --mf-<param> on the mount (a number from "from" to
 "to"); style the mount's children with it, e.g.
 style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
-- scene-variables: Named number, colour and switch variables with variants that
-drive a shader block from a page control, a clock or the microphone. props: <8
-props in skills/web-blocks/enums.md#scene-variables> writes --mf-v-<name> on the
-mount; an <input type=range data-mf-set=<name>> in the mount drives it; use
-var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
@@ -318,8 +314,6 @@ folder:string="assets/seq", alt:string="Product". Budget: 3.0 KB gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: none. Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
-- shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
-skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
@@ -422,12 +416,12 @@ FALLBACK: <label><input type="checkbox" checked> client label</label>. Budget:
 - ui-micro-tooltip: A small tooltip control, English and Arabic. props: +micro
 FALLBACK: <button>client words</button><span>client tip</span>. Budget: 3.5 KB
 gzip. RTL: yes.
-- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS. Not
-on client pages: the loaders, orb, thinking, assistant-pill. props: <5 props in
-skills/web-blocks/enums.md#ui-motion-piece> FALLBACK: <p>client words</p>;
-glow-card: two lines; chart-bars: <ul><li data-value="0-100">client
-name</li></ul>; the loaders, orb, thinking and assistant-pill are refused
-(bans). Budget: 1.0 KB gzip. RTL: yes.
+- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS. A
+wait shows the shape of what comes with one slow sweep of light, never dots or a
+wheel. props: <5 props in skills/web-blocks/enums.md#ui-motion-piece> FALLBACK:
+<p>client words</p>; glow-card: two lines; chart-bars: <ul><li
+data-value="0-100">client name</li></ul>; the loaders, orb, thinking and
+assistant-pill are refused (bans). Budget: 1.0 KB gzip. RTL: yes.
 - video-fx-clip: Bakes a clip with a film move (the preset prop) into an H.264
 MP4 the page plays. props: preset:slit-scan|trace|vhs|motion-blur|crt="vhs",
 maxWidth:number=480, input:string="source.mp4" FALLBACK: a <p> caption in the

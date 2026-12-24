@@ -42,7 +42,8 @@ export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid', 'fluid-smoke',
   'ink-fluid', 'cloth', 'dot-trail',
   'stardust', 'particle-web', 'ascii-field', 'swirl',
-  'pixel-trail', 'click-burst', 'dot-grid-warp'];
+  'pixel-trail', 'click-burst', 'dot-grid-warp', 'ghost', 'silky', 'rope',
+  'squish', 'magnet-lines', 'aero-arrow', 'custom-pointer'];
 
 /** Shaders that draw a liquid or a solid thing themselves (5bc). */
 export const DRAWN_SHADERS = ['melt-metaballs', 'facet-gem-smoke',

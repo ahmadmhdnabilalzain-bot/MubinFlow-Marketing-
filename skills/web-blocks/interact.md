@@ -20,8 +20,7 @@ Props (JSON):
 
 - `lang` (string, default `en`): Language of the built-in words. values:
   en, ar
-- `bed` (string, default ``): Empty, "pad" (a made ambient pad) or a sound
-  file
+- `bed` (string, default ``): Empty or a sound file of the order
 - `volume` (number, default `0.6`): Master volume. values: 0 to 1
 - `cues` (array, default `[]`): Sounds bound to the mount's elements or
   the scroll
@@ -42,9 +41,8 @@ pointer.
 
 Props (JSON):
 
-- `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, bit-arrow, ghost, silky, text-flag, shockwave, flashlight,
-  rope, squish, magnet-lines, crosshair, dot-ring, figma, magnetic,
+- `cursor` (string, default `dot-ring`): The cursor. values: bit-arrow,
+  text-flag, shockwave, flashlight, crosshair, dot-ring, figma, magnetic,
   liquid-glass, liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders

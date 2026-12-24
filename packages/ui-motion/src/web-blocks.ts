@@ -27,7 +27,8 @@ WebBlockDescriptor[] => [
   { id: "ui-motion-piece", package: "@payroll/marketing-ui-motion",
     family: "ui", kind: "markup", mount: "uiMotionPiece",
     what: "Small motion pieces (the id prop) as plain HTML and CSS. " +
-      "Not on client pages: the loaders, orb, thinking, assistant-pill.",
+      "A wait shows the shape of what comes with one slow sweep of " +
+      "light, never dots or a wheel.",
     props: obj({
       id: pick("glow-card", ids.filter((i) => PAGE_PIECES.includes(i)),
         "Which piece"),

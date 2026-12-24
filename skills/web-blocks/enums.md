@@ -58,10 +58,9 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (18): aero-arrow, custom-pointer, bit-arrow,
-  ghost, silky, text-flag, shockwave, flashlight, rope, squish, magnet-lines,
-  crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
-  variable-type
+- cursor:string="dot-ring", one of (11): bit-arrow, text-flag, shockwave,
+  flashlight, crosshair, dot-ring, figma, magnetic, liquid-glass,
+  liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -191,18 +190,6 @@ takes. A value outside a list is refused.
 - bloom:boolean=true
 - dof:boolean=false
 
-## scene-variables
-
-- variant:string=""
-- variants:array=[]
-- drives:string=""
-- map:array=[]
-- source:none|clock|audio="none"
-- sourceVariable:string=""
-- period:number=8
-- variables:array=[{"name":"glow", "kind":"number", "min":0, "max":1.5,
-  "default":0.8}]
-
 ## screen-device
 
 - glbUrl:string="/models/phone.glb"
@@ -211,20 +198,6 @@ takes. A value outside a list is refused.
 - videoPhone:string="/media/screen-s.mp4"
 - poster:string="/media/screen.png"
 - sway:number=0
-
-## shader-ripples
-
-- shader:pond-rings|rain-glass|heat-shimmer="pond-rings"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , pond-rings-lagoon, pond-rings-night,
-  pond-rings-rose, rain-glass-night, rain-glass-lagoon, rain-glass-warm,
-  heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
 
 ## site-film
 

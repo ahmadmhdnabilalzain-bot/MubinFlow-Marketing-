@@ -62,7 +62,7 @@ test('the three blocks have an adapter, none is held back, and the maker '
   + 'is offered them', () => {
   // only the loader is held (the owner's rule: no preloader on a site)
   assert.deepEqual(Object.keys(UNPLACEABLE),
-    ['loader-intro', 'live-cursors']);
+    ['loader-intro', 'live-cursors', 'scene-variables']);
   for (const id of ['msdf-text', 'ar-viewer', 'audio-bed']) {
     assert.ok(ADAPTERS[id], `${id} has no adapter`);
     assert.match(summaryOf(), new RegExp(`- ${id}:`));
@@ -229,12 +229,13 @@ const CUES = [{ id: 'press', voice: 'tick', on: 'click', selector: '#buy' },
   { id: 'warm', voice: 'chime', on: 'hover', selector: '.card' },
   { id: 'arrive', voice: 'rise', on: 'enter', chapter: 'mid' }];
 const INNER = '<div class="card"><button id="buy">Buy</button></div>';
-const props = (more = {}) => ({ bed: 'pad', cues: CUES,
+const WIND = { 'wind.ogg': Buffer.alloc(3000, 7) };
+const props = (more = {}) => ({ bed: 'wind.ogg', cues: CUES,
   chapters: [{ id: 'mid', from: 0.3, to: 0.7 }], ...more });
 
 test('audio-bed: the build makes the sound files and the manifest, and '
   + 'the cues are bound as asked', async () => {
-  const o = order();
+  const o = order(WIND);
   const r = await run(mount('audio-bed', props(), INNER), o);
   assert.equal(r.ok, true, String(r.faults));
   const p = propsOf(r.html, 'audio-bed');
@@ -242,7 +243,7 @@ test('audio-bed: the build makes the sound files and the manifest, and '
     ['cue:press', 'cue:warm', 'cue:arrive', 'bed:bed']);
   for (const i of p.items) {
     assert.equal(fs.statSync(path.join(o.dir, i.url)).size, i.bytes);
-    assert.match(i.url, /^mf-sound-[a-z-]+\.wav$/);
+    assert.match(i.url, /^(mf-sound-[a-z-]+\.wav|wind\.ogg)$/);
   }
   assert.deepEqual(p.bindings, [
     { cue: 'press', on: 'click', selector: '#buy' },
@@ -253,8 +254,8 @@ test('audio-bed: the build makes the sound files and the manifest, and '
 });
 
 test('audio-bed: the files are real 16-bit mono WAV; a cue has sound '
-  + 'and fades; the bed loops without a seam', async () => {
-  const o = order();
+  + 'and fades; no bed is made by code', async () => {
+  const o = order(WIND);
   await run(mount('audio-bed', props(), INNER), o);
   const tick = wavOf(o.dir, 'mf-sound-press.wav');
   assert.equal(tick.b.subarray(0, 4).toString(), 'RIFF');
@@ -265,12 +266,7 @@ test('audio-bed: the files are real 16-bit mono WAV; a cue has sound '
     Math.abs(tick.pcm(i))));
   assert.ok(peak > 3000, 'the cue has sound');
   assert.ok(Math.abs(tick.pcm(tick.n - 1)) < 400, 'the cue ends quiet');
-  const bed = wavOf(o.dir, 'mf-sound-bed.wav');
-  assert.equal(bed.n, 4 * RATE);
-  const step = Math.abs(bed.pcm(0) - bed.pcm(bed.n - 1));
-  const slope = Math.max(...Array.from({ length: 200 }, (_, i) =>
-    Math.abs(bed.pcm(i + 1) - bed.pcm(i))));
-  assert.ok(step <= slope * 2, `a seam of ${step} against steps of ${slope}`);
+  assert.equal(fs.existsSync(path.join(o.dir, 'mf-sound-bed.wav')), false);
 });
 
 test('audio-bed: a sound file of the order is the bed or a cue', async () => {
@@ -289,7 +285,7 @@ test('audio-bed: a sound file of the order is the bed or a cue', async () => {
 test('audio-bed: bad cues, chapters and beds are refused in words',
   async () => {
     const t = (more, inner = INNER) => said(mount('audio-bed',
-      props(more), inner), order());
+      props(more), inner), order(WIND));
     assert.match(await t({ cues: [{ ...CUES[0], selector: '#nope' }] }),
       /#nope is not an element of the mount/);
     assert.match(await t({ cues: [{ ...CUES[0], selector: 'div p' }] }),
@@ -303,7 +299,8 @@ test('audio-bed: bad cues, chapters and beds are refused in words',
     assert.match(await t({ cues: [{ ...CUES[0], voice: '', src: 'x.ogg' }] }),
       /must be a sound file of this order/);
     assert.match(await t({ cues: [CUES[0], CUES[0]] }), /share an id/);
-    assert.match(await t({ bed: 'pad.exe' }), /empty, "pad" or a sound file/);
+    assert.match(await t({ bed: 'pad.exe' }), /empty or a sound file/);
+    assert.match(await t({ bed: 'pad' }), /no sound is made by code/);
     assert.match(await t({ cues: [], bed: '' }),
       /at least one cue or a bed/);
     assert.match(await t({ cues: Array.from({ length: 9 }, (_, i) => (

@@ -8,7 +8,7 @@ const lens = (cursor, inner) => ({ id: 'cursor-piece', inner,
   propsText: JSON.stringify({ cursor }) });
 const over = (id, inner) => ({ id, inner, propsText: '{}' });
 const IMG = '<img src="media/shop.png" alt="The shop">';
-const MOUNTS = (inner) => [over('shader-ripples', inner),
+const MOUNTS = (inner) => [over('stylise-picture', inner),
   over('distort-feedback', inner), over('stylise-picture', inner),
   lens('liquid-glass', inner), lens('liquid-glass-trail', inner),
   lens('shockwave', inner)];
