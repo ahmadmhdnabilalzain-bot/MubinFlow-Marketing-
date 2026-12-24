@@ -12,6 +12,7 @@ import { keptProfile } from "../src/ads-accounts";
 import { adsMaker, creativesFrom } from "../src/ads-maker";
 import { pgRecords } from "../src/kv";
 import { hostServices } from "../src";
+import { chainJudge, chainWriter } from "./ads-chain-standins";
 import { CLIENT, freshDb, host } from "./kit";
 import { signBrief } from "./social-world";
 
@@ -197,7 +198,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
     await signBrief(w.h, c.job!);
     const seen: string[] = [];
     const ads = await adsDoorsOf(w.h, {
-      ask: async (a) => { seen.push(a.task); return ANSWER; },
+      ask: chainWriter(async (a) => { seen.push(a.task); return ANSWER; }),
+      judge: chainJudge(),
       read: async (a) => JSON.stringify(/promise/.test(a.task)
         ? { verdict: "clear", why: "no claim" }
         : { verdict: "clear", why: "plain" }) });
@@ -230,7 +232,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
         await signBrief(w.h, c.job!);
         const answer = JSON.stringify({ ads: [{ platform: "meta",
           ...text }] });
-        const ads = await adsDoorsOf(w.h, { ask: async () => answer,
+        const ads = await adsDoorsOf(w.h, { judge: chainJudge(),
+          ask: chainWriter(async () => answer),
           read: async () => '{"verdict":"clear","why":"plain"}' });
         const shown = await ads.ports.preview.show(CLIENT, c.order.id,
           PLAN);
@@ -246,7 +249,8 @@ describe("WLA-01: the creative maker of a paid order", () => {
       const c = await w.choose("2026-12-21");
       await w.forms.save(CLIENT, c.order.id, FORM);
       await signBrief(w.h, c.job!);
-      const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
+      const ads = await adsDoorsOf(w.h, { judge: chainJudge(),
+        ask: chainWriter(async () => ANSWER),
         read: async (a) => JSON.stringify(/promise results/.test(a.task)
           ? { verdict: "stop", why: "a claim" }
           : { verdict: "clear", why: "plain" }) });
@@ -256,6 +260,30 @@ describe("WLA-01: the creative maker of a paid order", () => {
         `${CLIENT}/${c.order.id}/p1`);
       expect(advice?.creatives[0]!.held).toBe(true);
     });
+  // the chain wire itself (5cm): loose, these two fail
+  it("planted: an ad any bakery could run never leaves", async () => {
+    const w = await world();
+    const c = await w.choose("2026-12-21");
+    await w.forms.save(CLIENT, c.order.id, FORM);
+    await signBrief(w.h, c.job!);
+    const ads = await adsDoorsOf(w.h, { judge: chainJudge(true),
+      ask: chainWriter(async () => ANSWER), read: null });
+    await expect(ads.ports.preview.show(CLIENT, c.order.id, PLAN))
+      .rejects.toThrow(/any business of the trade/);
+    const rec = pgRecords(w.h.db, w.h.time.iso);
+    expect(await rec.list("ads-shown")).toEqual([]);
+    expect(await rec.list("ads-chain")).toEqual([]);
+  });
+  it("planted: with no judge of its chain no ad is written", async () => {
+    const w = await world();
+    const c = await w.choose("2026-12-21");
+    await w.forms.save(CLIENT, c.order.id, FORM);
+    await signBrief(w.h, c.job!);
+    const ads = await adsDoorsOf(w.h, { ask: async () => ANSWER,
+      read: null });
+    await expect(ads.ports.preview.show(CLIENT, c.order.id, PLAN))
+      .rejects.toThrow(/no ad without a judge/);
+  });
   it("takes only the ads asked for, in the languages chosen", () => {
     const read = (text: string, ...l: ("en" | "ar")[]) =>
       creativesFrom(text, PLAN, [], l);

@@ -26,8 +26,8 @@ import type { FixDoors } from "../../worker-service/src/search-fix-step";
 import { proposeForOrder, type PageReader } from "./search-reach";
 
 /** One model call by a seat, through the knowledge door. */
-export type Ask = (a: { role: string; system: string; task: string }) =>
-  Promise<string>;
+export type Ask = (a: { role: string; system: string; task: string;
+  actions?: string[] }) => Promise<string>;
 
 type Level = "high" | "medium" | "low";
 type FindingIn = Awaited<ReturnType<SearchPorts["audit"]>>[number];

@@ -20,7 +20,7 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
 /** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+export type ReadOpts = Omit<AskOpts, "service"> & { model?: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -64,13 +64,16 @@ Promise<Ask | null> {
     "tools/lib/gen-loop-ports.mjs");
   // a seat's text is a generation (LEDGER 4ty): the five-step loop; held
   // (4ts) it stops at the draft and throws, so nothing is final
-  return async ({ role, system, task }) => {
+  return async ({ role, system, task, actions }) => {
     const r = await g.generateWith({ id: `${job}:${role}`, kind: "text",
-      service: o.service, actions: ACTIONS[o.service] ?? ["ad-copy"],
+      service: o.service,
+      actions: actions ?? ACTIONS[o.service] ?? ["ad-copy"],
       task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
         service: o.service }, () =>
-        c.claudeAsk({ ...q, model: q.model as string,
+        // a seat that names its actions is handed their pages (5cm)
+        c.claudeAsk({ ...q, ...(actions ? { actions } : {}),
+          model: q.model as string,
           system: q.system as string, task: q.task as string })));
     if (r.held) throw new Error("review held (4ts): the draft is not final");
     return r.content;
@@ -86,5 +89,5 @@ Promise<Ask | null> {
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root }, () => c.claudeAsk({
-    model: "claude-sonnet-5-6", system, task }))).text;
+    model: o.model ?? "claude-sonnet-5-6", system, task }))).text;
 }

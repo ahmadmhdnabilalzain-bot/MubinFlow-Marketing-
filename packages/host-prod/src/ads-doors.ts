@@ -8,6 +8,8 @@
 // An ads order without a form record is a named hold too.
 import { holdOrders } from "./outside-tools";
 import { createHash } from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
 import { createZernio } from "@payroll/marketing-connect-zernio";
 import { zernioRunDoor } from "./ads-run-door";
 import { adsLine } from "../../worker-service/src/ads-lines";
@@ -46,7 +48,7 @@ import {
 import { adsMaker, type AdsChain, panelReadOver, preflightedMaker }
   from "./ads-maker";
 import { pgRecords } from "./kv";
-import { askOf, load, readerOf } from "./model-ask";
+import { askOf, load, readerOf, REPO } from "./model-ask";
 import type { Ask } from "./search-doors";
 import { serviceHost } from "./service-host";
 import { briefOfBook } from "./social-ports";
@@ -62,6 +64,8 @@ export type AdsSeams = { http?: Http;
   /** The model doors of the creative maker and its blind readers; none
    * is a named hold (WLA-01), never canned text. */
   ask?: Ask | null; read?: Ask | null;
+  /** The creative director who judges each ad's chain (5cm). */
+  judge?: Ask | null;
   /** The weekly listening digest, the catalogue ads and the comment
    * crisis watch (WLA-03): each runs only with its door. */
   listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
@@ -235,15 +239,25 @@ const offAccounts = (why: string): AdsPorts["accounts"] => ({
   linked: async () => [],
   connectUrl: async () => { throw new Error(`accounts: ${why}`); } });
 
-/** The chain seats over the host's doors, each ad's chain filed (5cm). */
-async function chainOf(h: ProdHost, ask: Ask, read: Ask | null):
+/** The chain seats over the host's doors, each ad's chain filed (5cm).
+ * The judge is the creative director's seat, on its model in
+ * org/runtime.json, as on social. */
+async function chainOf(h: ProdHost, ask: Ask, judge: Ask | null):
 Promise<AdsChain> {
   const { adsChain } = await load<{ adsChain: (d: { ask: Ask;
-    read: Ask | null; keep: (c: string, o: string,
+    judge: Ask | null; keep: (c: string, o: string,
       x: { piece: string }) => Promise<void> }) => AdsChain }>(
     "tools/lib/ads-chain.mjs");
-  return adsChain({ ask, read, keep: (c, o, x) => records(h).put(
+  return adsChain({ ask, judge, keep: (c, o, x) => records(h).put(
     "ads-chain", `${c}/${o}/${x.piece}`, x) });
+}
+
+async function judgeOf(): Promise<Ask | null> {
+  const { models } = JSON.parse(fs.readFileSync(path.join(REPO,
+    "org/runtime.json"), "utf8")) as { models: Record<string, string> };
+  return readerOf(process.env, { job: "INT-ads-chain-judge",
+    capEnv: "MARKETING_ADS_READ_CAP_USD",
+    model: models["creative-director"]! }).catch(() => null);
 }
 
 /** The creative maker of this host (WLA-01): a seam for a test, else
@@ -261,9 +275,10 @@ Promise<CreativeMaker> {
     .catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  // a test's own writer asks no chain seat; the real one always does
-  const chain = s.ask === undefined && ask ? await chainOf(h, ask,
-    read ?? null) : undefined;
+  // a test's own writer brings its own judge, never a paid one
+  const judge = s.judge !== undefined ? s.judge
+    : s.ask !== undefined ? null : await judgeOf();
+  const chain = ask ? await chainOf(h, ask, judge) : undefined;
   return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
     media: assets.media, ...(chain ? { chain } : {}),
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,

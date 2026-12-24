@@ -35,7 +35,8 @@ const profileLines = (b: Brief) => [
 /** The chain of the ads (5cm, tools/lib/ads-chain.mjs). */
 export type AdsChain = { start(a: { client: string; order: string;
   brief: Brief; languages: readonly string[]; platforms: string[] }):
-  Promise<{ text: string; faults(c: AdsCreative[]): Promise<string[]> }> };
+  Promise<{ text: string; faults(c: AdsCreative[]): Promise<string[]>;
+    back(): Promise<boolean> }> };
 export type MakerDeps = { ask: Ask | null; chain?: AdsChain;
   /** The client's own picture or film for a platform, if one is kept. */
   media?(client: string, platform: string):
@@ -136,12 +137,12 @@ export function adsMaker(d: MakerDeps): CreativeMaker {
       if (!made.ok) throw new Error(made.why);
       return made.creatives;
     };
-    // an ad that does not follow from its chain goes back twice
+    // an ad that does not follow from its chain goes back up the ladder
     let written = await write("");
-    for (let tries = 0; chain; tries++) {
+    while (chain) {
       const why = await chain.faults(written);
       if (!why.length) break;
-      if (tries === 2) throw new Error(`refused: ${why.join("; ")}`);
+      if (!await chain.back()) throw new Error(`refused: ${why.join("; ")}`);
       written = await write(`\n\nThe creative director sent these back: ${
         why.join("; ")}. Keep to the chain.`);
     }

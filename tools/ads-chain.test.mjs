@@ -24,7 +24,7 @@ function seats(verdict) {
     ask: async ({ task }) => { asked.push(task);
       if (/copywriter\./.test(task)) return scenario;
       return /Plan each piece/.test(task) ? plan : strategy; },
-    read: async () => JSON.stringify(verdict),
+    judge: async () => JSON.stringify(verdict),
     keep: async (_c, _o, x) => { filed.push(x); } });
   return { chain, filed, asked };
 }
@@ -54,7 +54,20 @@ test('planted: an ad any firm could run is refused and not filed',
   });
 
 test('planted: with no judge no ad is written', async () => {
-  const chain = adsChain({ ask: async () => strategy, read: null,
+  const chain = adsChain({ ask: async () => strategy, judge: null,
     keep: async () => {} });
   await assert.rejects(start(chain), /no ad without a judge/);
+});
+
+test('a failed ad goes back up the ladder, then it ends', async () => {
+  const { chain, asked } = seats({ follows: true, anyFirm: true,
+    why: 'any firm' });
+  const s = await start(chain);
+  let backs = 0;
+  while ((await s.faults(ad)).length && await s.back()) backs++;
+  assert.equal(backs, 7);
+  const planned = asked.filter((t) => /Plan each piece/.test(t));
+  assert.equal(planned.length, 3);
+  assert.match(planned.at(-1), /why they were refused/);
+  assert.equal(await s.back(), false);
 });

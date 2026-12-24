@@ -8,6 +8,11 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
+// a failed piece: two send-backs, then a new scenario from its plan row,
+// then the planner replaces the row; it ends, and no person is waited for
+export const LADDER = ['revise', 'revise', 'scenario', 'revise', 'row',
+  'revise', 'row'];
+
 export const UNKNOWN = 'not known';
 export const PLAN_FIELDS = ['pillar', 'buyer', 'change', 'form', 'whyForm'];
 export const SCENARIO_FIELDS = ['who', 'where', 'happens', 'turn', 'feel',

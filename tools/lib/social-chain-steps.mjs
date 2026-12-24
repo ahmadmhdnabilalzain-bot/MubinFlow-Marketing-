@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { jobDir } from './social-pictures.mjs';
 import { languagesOf } from './social-languages.mjs';
-import { chainFaults, chainText, fileChain, judgeFaults, madeOf,
+import { chainFaults, chainText, fileChain, judgeFaults, LADDER, madeOf,
   planFaults, readChain, shaOf, strategyFaults }
   from './piece-chain.mjs';
 import { researchFor } from './social-research.mjs';
@@ -133,11 +133,6 @@ export function chainDoors(k) {
       () => chain.scenario({ chain: chainText(above), idea: '', reasons }));
     return { ...above, scenario };
   };
-
-  // two send-backs, then a new scenario from the plan row, then the
-  // planner replaces the row; no person is waited for, and it ends
-  const LADDER = ['revise', 'revise', 'scenario', 'revise', 'row',
-    'revise', 'row'];
 
   /** The written piece judged against its chain; one that does not
    * follow goes back with the reason, up the ladder. */
