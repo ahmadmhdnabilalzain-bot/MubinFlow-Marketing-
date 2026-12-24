@@ -18,6 +18,7 @@ const ASK = (step: string, fact?: string): Words =>
   step === "facts" ? marketingClientLine("order.need-facts", {
     items: marketingClientLine(
       `order.fact.${fact!.toLowerCase().replaceAll(" ", "-")}`).en })
+    : step === "brief-approval" ? marketingClientLine("order.confirm-brief")
     : marketingClientLine(`logo-watch.${step}`);
 
 const stamp = (e: LogoEvent | undefined, fallback: string) =>

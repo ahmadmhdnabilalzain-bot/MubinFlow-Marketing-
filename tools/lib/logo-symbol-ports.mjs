@@ -26,7 +26,7 @@ const HELD = 'judging is held (4ts): no seat answers';
 /** The call under the job's meter. */
 async function metered({ job, dir }, step, role, fn) {
   const { withUsage } = await import('./usage.mjs');
-  return withUsage({ actions: ACTIONS, job, dir, step, role,
+  return withUsage({ actions: ACTIONS, job, dir, root: dir, step, role,
     service: 'logo-and-identity' }, fn);
 }
 
