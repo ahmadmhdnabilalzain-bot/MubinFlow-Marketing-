@@ -12,6 +12,13 @@ import type { ClientAct, SeniorAnswer, SocialPiece }
 const wordsOf = (p: SocialPiece) => [p.caption.en, p.caption.ar,
   ...p.hashtags ?? []].filter((w): w is string => !!w);
 
+/** The words of all the order's posts, read in one go. */
+export async function lawPrime(c: Ctx, pieces: SocialPiece[]) {
+  if (!c.regulated) return;
+  await c.p.law?.prime?.(pieces.map((p) => ({ client: c.client,
+    platform: p.platform, words: wordsOf(p) })));
+}
+
 export async function lawOfPiece(c: Ctx, p: SocialPiece):
   Promise<SeniorAnswer> {
   if (!c.regulated) return { ok: true, piece: p };

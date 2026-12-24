@@ -43,7 +43,7 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adLawOver } from "./ads-law-door";
+import { adLawOver, sectorsIn } from "./ads-law-door";
 import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, readerOf } from "./model-ask";
@@ -334,7 +334,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);
   const order = adsOrderPort(h);
-  const law = s.law ?? await adLawOver(process.env);
+  const law = s.law ?? await adLawOver(process.env, "paid-social",
+    sectorsIn(h.ports.store));
   const google = withGoogleAds(h, { accounts: acc,
     writers: { ...await zernioWriters(h, s.http ? { http: s.http } : {}),
       ...(s.meta ? { meta: metaCampaignPort(s.meta) } : {}),

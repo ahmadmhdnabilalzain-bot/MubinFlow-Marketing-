@@ -28,3 +28,11 @@ it.","page":"healthcare-advertising.md","line":92,"quote":"assured success,
 has no side effects, 100%, famous, pioneer and"}
 ordinary {"verdict":"fine"}
 ```
+
+## Batched form (after the run above; no new paid call)
+
+All the pending ads of one order now go in one reading, carrying only
+the pages of the client's sector, with no role knowledge. System text:
+healthcare 123k characters, education 111k, financial 108k, real estate
+108k, food 113k, unknown sector 161k. The run above sent about 218k
+tokens for each ad. The cost of the batched form is not yet measured.

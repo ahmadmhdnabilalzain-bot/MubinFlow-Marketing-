@@ -11,7 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
-import { lawOfPiece } from "./social-law";
+import { lawOfPiece, lawPrime } from "./social-law";
 import { PERMITS } from "./permit-said";
 import {
   announceScripts, planned, scripted, scriptWindow,
@@ -175,6 +175,9 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
     await save(c);
     await announceScripts(c);
   }
+  // a reading that fails here is met again piece by piece, which holds
+  await lawPrime(c, c.rec.pieces.filter((p) => p.check === "todo")
+    .map(plain)).catch(() => undefined);
   for (const p of c.rec.pieces) await carry(c, p);
   c.rec.made = true;
   await save(c);

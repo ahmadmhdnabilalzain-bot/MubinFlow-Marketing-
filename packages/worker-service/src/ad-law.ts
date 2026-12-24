@@ -20,6 +20,8 @@ export type AdLawAsk = { client: string; platform: string;
   words: string[] };
 export type AdLawPort = {
   read(q: AdLawAsk): Promise<AdLawVerdict>;
+  /** Reads all these in one go, so `read` then answers from it. */
+  prime?(ads: AdLawAsk[]): Promise<void>;
   /** The managing director's other road, after two rewrites. */
   road(q: AdLawAsk & { reasons: string }): Promise<string> };
 
@@ -70,6 +72,10 @@ export async function takeNumber(r: AdsRun, a: { need: string;
 /** Reads every ad whose words have not passed yet. */
 export async function lawPass(r: AdsRun): Promise<void> {
   if (!r.cfg.regulated) return;
+  await r.p.law?.prime?.(Object.values(r.s.creatives).filter((c) =>
+    c.status !== "rewriting" && !r.s.built[c.creative.platform]
+    && !lawCleared(c) && !c.law?.need).map((c) => ({ client: r.client,
+    platform: c.creative.platform, words: wordsOf(c.creative) })));
   for (const [id, c] of Object.entries(r.s.creatives)) {
     if (c.status === "rewriting" || r.s.built[c.creative.platform]
       || lawCleared(c)) continue;

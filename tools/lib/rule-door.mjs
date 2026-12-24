@@ -3,10 +3,12 @@
 // 5br) carries its own rules and order steps in the system text and only
 // the drafts in the message; it answers findings, so it can neither
 // write a piece nor approve one. The blind read is a reader meant to
-// know nothing: one line saying so, and the screens it judges.
+// know nothing: one line saying so, and the screens it judges. The law
+// read carries the law pages and the ads, and answers verdicts only.
 import { jsonOf } from './gen-loop-record.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 import { SYSTEM } from './rule-reader.mjs';
+import { SYSTEM as LAW } from './ad-law.mjs';
 import { promptsRead, rulesCarried } from './set-marks.mjs';
 import { sha16 } from './knowledge-pool.mjs';
 
@@ -25,8 +27,15 @@ export const isBlindRead = ({ system, task, files, guides }) =>
   system === FRESH_SYSTEM && String(task).startsWith(`${ASKS} are the `)
   && !files?.length && !guides?.length;
 
+/** The reading of a regulated order's ads: the law pages in the system
+ * text and only the ads in the message; it answers verdicts. */
+export const isLawRead = ({ system, task, files, guides }) =>
+  String(system).startsWith(`${LAW}\n\nLAW PAGES\n`)
+  && String(task).startsWith('ADVERTISEMENTS (data)\n')
+  && !files?.length && !guides?.length;
+
 const kindOf = (r) => (isRuleRead(r) ? 'rule-read'
-  : isBlindRead(r) ? 'blind-read' : null);
+  : isBlindRead(r) ? 'blind-read' : isLawRead(r) ? 'law-read' : null);
 
 /** A reading of set prompts says which pool rules it was sent whole. */
 const marksOf = (kind, r) => (kind === 'rule-read'

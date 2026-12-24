@@ -49,9 +49,14 @@ test('the ads preflight and edit reader reads', async () => {
 test('the ad-law reader reads, for ads and for social', async () => {
   for (const service of ['paid-social', 'social-content']) {
     const law = await adLawOver(env(), service);
-    const got = await live('{"verdict":"fine"}', () => law.read(
-      { client: 'c', platform: 'meta', words: ['Fresh bread'] }));
-    assert.deepEqual(got, { verdict: 'fine' });
+    const ads = ['Fresh bread', 'Open daily'].map((w) =>
+      ({ client: 'c', platform: 'meta', words: [w] }));
+    // one call reads both; the reads after it make none
+    await live('{"ads":[{"verdict":"fine"},{"verdict":"fine"}]}',
+      () => law.prime(ads));
+    for (const q of ads) {
+      assert.deepEqual(await law.read(q), { verdict: 'fine' });
+    }
   }
 });
 
