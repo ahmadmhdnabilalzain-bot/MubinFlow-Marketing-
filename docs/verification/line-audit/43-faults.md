@@ -61,3 +61,21 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/trend-analyst/library/l9/creator-trend-partnership.md` line 60.
   Starting point said two revision rounds; step 4 and the free-change rule
   give one.
+- `skills/trend-analyst/playbooks/listen-to-replies.md` line 14.
+  A person's platform read was an input; agents read comments by
+  ScrapeCreators, else "not read".
+- `skills/trend-analyst/playbooks/new-client-baseline.md` line 13.
+  Calendar "planned before the quote"; settled: we send no quote, work starts
+  after payment and intake.
+- `skills/trend-analyst/playbooks/ramadan-quarter.md` line 38.
+  "By" in team Ramadan hours bound our agents; only the client team's steps
+  follow its hours.
+- `skills/trend-analyst/playbooks/ramadan-quarter.md` line 84.
+  "About ten days earlier each year"; the pack says about 11.
+- `skills/trend-analyst/playbooks/read-ad-library.md` line 26.
+  Told the agent to log in as an adult account; it has no Facebook account.
+- `skills/trend-analyst/playbooks/read-ad-library.md` line 42.
+  Gave no route and said the library could not be read; ScrapeCreators reads
+  it.
+- `skills/trend-analyst/playbooks/refresh-category-rivals.md` line 8.
+  Refresh tied to quotes; settled: we send no quote, so an order triggers it.

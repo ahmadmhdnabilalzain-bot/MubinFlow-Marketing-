@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 ## Trigger
 
-Once a month for each category the agency has quoted, and at once
-when a quote meets an entry in `org/category-rivals.json` whose
+Once a month for each category the agency has taken orders in, and at
+once when an order meets an entry in `org/category-rivals.json` whose
 `asOf` is more than 45 days old (stale). A category with no entry is
 built once, on first use, the same way. Output: the category's entry
 in the file, signed by the marketing-strategist.
@@ -58,8 +58,8 @@ client sees: the file is the agency's own working paper.
 - An account hides its figures: use what is read; name `notRead`.
 - A reading is cut by the provider: `complete` false, and the entry
   says which account.
-- A new category in the middle of a quote: build it first; the
-  quote waits for the signature, not for a fixed time.
+- A new category in the middle of an order: build it first; the
+  order waits for the signature, not for a fixed time.
 
 ## Failure modes
 
@@ -79,4 +79,4 @@ shared by every client of that category until it is stale.
   still sets the category's pace.
 - Swap an account that has gone quiet or lost its standing.
 Near alternative: refresh only when a client asks; not allowed, since
-a quote must find the entry fresh.
+an order must find the entry fresh.
