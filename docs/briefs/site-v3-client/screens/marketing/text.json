@@ -11,7 +11,7 @@
  "marketing-results": {"text": 11, "scale": 2},
  "marketing-results-ar": {"text": 11, "scale": 2},
  "marketing-content-calendar-phone": {"text": 10, "scale": 3},
- "marketing-dashboard-phone": {"text": 12, "scale": 2},
+ "marketing-dashboard-phone": {"text": 12, "scale": 3},
  "marketing-dashboard-ar-phone": {"text": 14, "scale": 3},
  "marketing-concepts-ar": {"text": 15, "scale": 2},
  "marketing-order-timeline-phone": {"text": 13, "scale": 3},

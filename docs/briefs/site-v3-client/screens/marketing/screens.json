@@ -2,8 +2,8 @@
   {
     "id": "marketing-dashboard",
     "file": "marketing-dashboard.png",
-    "title": "Client home",
-    "shows": "The month's work as pictures, the website first, and what waits.",
+    "title": "Client dashboard",
+    "shows": "Where the order is, what waits for the client, and the way on.",
     "label": "Example: demo with fictional data"
   },
   {
@@ -80,7 +80,7 @@
     "id": "marketing-dashboard-phone",
     "file": "marketing-dashboard-phone.png",
     "title": "Home (phone)",
-    "shows": "The website piece, the month's name and where the order is.",
+    "shows": "The order's two top cards, whole.",
     "label": "Example: demo with fictional data"
   },
   {
