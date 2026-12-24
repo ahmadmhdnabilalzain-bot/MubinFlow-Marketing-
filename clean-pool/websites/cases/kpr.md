@@ -99,6 +99,6 @@ Go further: put the plain offer and price within reach of the first screen,
 so the world leads somewhere.
 Not ours:
 - A loader that shows 0% for over 20 s (B27).
-- Blank white screens between chapters (B28).
+- Blank white screens between chapters (B7).
 - Tiny 8 to 9 px labels (B11).
 - Refusing a screen size, and tens of megabytes on mobile data (B31).
