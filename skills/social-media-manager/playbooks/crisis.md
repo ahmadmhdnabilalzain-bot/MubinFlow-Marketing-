@@ -119,8 +119,9 @@ mixed in one line:
 No "best", "safest" or "100 per cent" [S120]. No names. No numbers
 that are unchecked. No blame. One pinned comment under the post that
 carries it; one reply line to the person; then silence in the thread.
-The Arabic goes through the gulf-reader's attested-usage check before
-release; see [the worked pair](../examples/crisis-holding-pair-zaitoon.md).
+The Arabic passes the Arabic gate (4me) and the gulf-reader's
+attested-usage check before release; see
+[the worked pair](../examples/crisis-holding-pair-zaitoon.md).
 
 ## The press reply, for counsel
 

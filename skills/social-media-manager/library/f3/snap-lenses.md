@@ -13,8 +13,8 @@ cannot: try on, transform, play, place. A UAE fit: a café's seasonal
 filter, an optician's frame try-on, a property launch's walk-through.
 Do not commission a Lens for a message that is a claim; a Lens that
 says "we are the best" gets no play. A Lens is a build: it needs a
-Lens Studio maker and the sponsored route for paid reach, which the
-managing-director agent approves as spend.
+Lens Studio maker and the sponsored route for paid reach, both paid
+by the client, who approves the spend.
 
 ## The hard limits (Lens Studio, for the Snapchat app)
 
@@ -36,7 +36,7 @@ guidelines (the docs moved to a new menu; the figures are unchanged).
 - Specs glasses are a different target: the earlier reading was
   45 FPS, 25 MB, no experimental APIs [S5302]; the 2026-12-14 page
   no longer lists them [unverified]. Do not brief them for a UAE
-  client without the managing-director agent's sign-off.
+  client without a fresh read of the page.
 - ChatGPT-integrated Lenses may not hold open questions or
   back-and-forth chat, call another remote API, or ask for answers on
   sensitive topics. [S20300]
@@ -91,4 +91,4 @@ State in the brief why the choice fits and why the nearest does not.
 ## Quality gate
 
 Device list named; budget table filled; no text growth hacks; Arabic
-text proofed; sponsored reach only with the managing-director agent's approval.
+text proofed; sponsored reach only with the client's approval of the spend.

@@ -11,7 +11,8 @@ file records what was read.
 - X, 2026-12-14: pay-per-usage credits; reading a post costs 0.005
   USD per resource and the plan is capped at 3 million post reads a
   month; higher volume needs enterprise [S14703]. A weekly cost is
-  therefore reads times price; budget before a wide query runs. Earlier
+  therefore reads times price; budget before a wide query runs. A new
+  paid plan needs the owner. Earlier
   reading below is kept.
 - X: recent search covers the last 7 days and is open to all
   developers; full-archive search covers the whole archive and needs
