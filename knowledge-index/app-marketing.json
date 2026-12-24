@@ -124,9 +124,9 @@
   ]},
   {"file":
    "launch-and-audit-playbook.md",
-   "hash":"1222d9e954",
+   "hash":"9cd3398ecc",
    "tags":[
-   "plan","launch","listing","installs","audit","goal","event","first"
+   "listings","plan","launch","installs","audit","goal","event","store"
   ],"sections":[
    [1,1,"App marketing: launch plan and audit playbook"],
    [8,2,"Inputs"],

@@ -574,3 +574,18 @@ Nothing changed:
 - skills/web-blocks/type.md
 - skills/web-blocks/utility.md
 
+## After the lead's rulings
+
+Mended (old and new text are in the branch diff):
+
+- monitoring-report: one clicks alert and one indexed-pages rule (lead)
+- revenue-attribution-forecast: no cost figure of ours (5ca)
+- assumed access to client accounts, now the exports or figures the
+  client sends in the chat (4rz): first-90-days, seo-audit-run,
+  local-pack-and-citations, technical-recipes-brief,
+  research-depth-brief, local-seo-multi-location, seo-tool-build,
+  read-site-audit, multi-channel-search-alignment, ai-search audit,
+  launch-and-audit-playbook, research-sprint
+
+Web blocks: the list went to the unit that owns code-drawn pictures.
+

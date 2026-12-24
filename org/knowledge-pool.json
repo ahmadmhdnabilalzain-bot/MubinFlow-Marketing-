@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15668920
+   "bytes": 15668957
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11234536
+   "bytes": 11234539
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,15 +848,15 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10511222
+   "bytes": 10511272
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570310
+   "bytes": 6570404
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154722
+   "bytes": 11154772
   },
   "ugc-photo-video/craft": {
    "files": 1495,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490412
+   "bytes": 4490438
   },
   "social-content/rules": {
    "files": 34,
@@ -13185,9 +13185,9 @@
      "audit.md": [
       "Playbook: AI visibility audit",
       "Verified: 2026-12-14. Trigger: a new client, a...",
-      "fc55f21d99eba1c8",
+      "efd31660a7c819de",
       "craft",
-      6200
+      6245
      ],
      "first-90-days.md": [
       "Playbook: the first 90 days",
@@ -13300,9 +13300,9 @@
     "launch-and-audit-playbook.md": [
      "App marketing: launch plan and audit playbook",
      "Verified: 2026-12-14.",
-     "cfb5e1f9072028ee",
+     "93a0c75fec65a3df",
      "craft",
-     4671
+     4721
     ],
     "meta-app-promotion.md": [
      "Meta app promotion",
@@ -22859,9 +22859,9 @@
       "research-sprint.md": [
        "Research sprint: from questions to an evidence-...",
        "Trigger: a CRO engagement starts, a quarterly r...",
-       "52bb0dd068ff41e9",
+       "a49d807a6c48f546",
        "studies",
-       3358
+       3369
       ],
       "segmentation.md": [
        "Segmentation and cohort reading",
@@ -38586,9 +38586,9 @@
      "multi-channel-search-alignment.md": [
       "Framework: aligning web search with app stores,...",
       "Verified: 2026-12-14.",
-      "90b23a7ddc496b02",
+      "960bfd91d1e88484",
       "craft",
-      8901
+      8967
      ],
      "other-engines.md": [
       "Framework: other engines and surfaces",
@@ -38838,9 +38838,9 @@
       "local-pack-and-citations.md": [
        "Playbook: local pack and citations brief",
        "Trigger: a client with a place or a service are...",
-       "b8d824bf44e4e906",
+       "8bb382a7f7c9f479",
        "studies",
-       3262
+       3283
       ],
       "local-pack-weighting.md": [
        "Local pack ranking: what is known and how to te...",
@@ -38908,9 +38908,9 @@
       "technical-recipes-brief.md": [
        "Playbook: technical recipes brief",
        "Trigger: a site has list pages, Arabic URLs, he...",
-       "ee0a8947afd2af5d",
+       "9aa169688f9f821e",
        "studies",
-       3454
+       3464
       ],
       "uae-citation-directories.md": [
        "Citations and directories: UAE audit method",
@@ -38980,9 +38980,9 @@
       "research-depth-brief.md": [
        "Playbook: demand, questions and scaled-content...",
        "Use when a client asks for a content plan sized...",
-       "19060ed236c93a1c",
+       "1a02ca3f27b25c90",
        "studies",
-       4961
+       4956
       ],
       "research-example-hamsa-cooling.md": [
        "Case (invented): Hamsa Cooling, Dubai and Sharjah",
@@ -39060,9 +39060,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "3725316178db75c3",
+      "746b7445a2234e3e",
       "craft",
-      9081
+      9122
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -39109,9 +39109,9 @@
      "local-seo-multi-location.md": [
       "Playbook: local SEO at scale (multi-location)",
       "Trigger: a client with three or more real locat...",
-      "92e64cb2dcf85ee8",
+      "9872cd5536dbd9ca",
       "craft",
-      9324
+      9325
      ],
      "local-seo.md": [
       "Playbook: local SEO",
@@ -39144,9 +39144,9 @@
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
       "Trigger: each order's report, light monitoring...",
-      "898547c19d8a2d6f",
+      "c69ee0586ca48dfe",
       "craft",
-      5919
+      5850
      ],
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
@@ -39172,16 +39172,16 @@
      "read-site-audit.md": [
       "Playbook: read the site audit and write the SEO...",
       "Trigger: the client's public site has been audi...",
-      "93bb1eeaacfd284e",
+      "5c7cb152ad293544",
       "craft",
-      6644
+      6647
      ],
      "revenue-attribution-forecast.md": [
       "Playbook: tying organic search to leads, pipeli...",
       "Trigger: a client asks \"what is SEO worth?\";...",
-      "f2e0f6aacfefb4c0",
+      "cccef4f9c283d9a0",
       "craft",
-      9013
+      8955
      ],
      "search-console-settings.md": [
       "Playbook: Google Search Console, report by report",
@@ -39193,16 +39193,16 @@
      "seo-audit-run.md": [
       "Playbook: technical and content audit",
       "Trigger: new client, a quarterly health check,...",
-      "8fc10014148a829f",
+      "8b29bb4d28675710",
       "craft",
-      7456
+      7452
      ],
      "seo-tool-build.md": [
       "Playbook: SEO tooling, brief to hand-in",
       "Verified: 2026-12-13",
-      "0ed18966338f87de",
+      "2a58cdfb6b8e35b2",
       "craft",
-      4654
+      4673
      ],
      "site-move-redirects.md": [
       "Playbook: a site move and the redirect map",
