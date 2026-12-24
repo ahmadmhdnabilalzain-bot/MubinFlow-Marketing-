@@ -37463,9 +37463,9 @@
    ]
   },
   {
-   "id": "org/gen-models.json:203",
+   "id": "org/gen-models.json:207",
    "file": "org/gen-models.json",
-   "line": 203,
+   "line": 207,
    "words": [
     "\"reason\": \"names a client must never read; keeps removed ",
     "ones\""
@@ -37478,9 +37478,9 @@
    ]
   },
   {
-   "id": "org/gen-models.json:211",
+   "id": "org/gen-models.json:215",
    "file": "org/gen-models.json",
-   "line": 211,
+   "line": 215,
    "words": [
     "\"reason\": \"detects banned generators in pack text; ",
     "generates nothing\""

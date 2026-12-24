@@ -20,12 +20,12 @@ measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 743 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 745 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4546 sources, 25145 KB.
+4546 sources, 25146 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 435 KB | 111253 |
-| review | 271 KB | 69434 |
-| plan | 236 KB | 60394 |
-| study | 560 KB | 143321 |
-| all | 230 KB | 58780 |
+| make | 435 KB | 111284 |
+| review | 271 KB | 69465 |
+| plan | 236 KB | 60424 |
+| study | 560 KB | 143351 |
+| all | 230 KB | 58810 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 448203 | 112051 |
+| stable door prefix (cached) | 448324 | 112081 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288325
+   "bytes": 288446
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262951
+   "bytes": 263072
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211513
+   "bytes": 211634
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227775
+   "bytes": 227896
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240644
+   "bytes": 240765
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204521
+   "bytes": 204642
   },
   "website/taste": {
    "files": 95,
@@ -12169,9 +12169,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "2a2ef75afb339051",
+    "c2066e1fbd80a353",
     "rules",
-    6984
+    7105
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -45542,7 +45542,7 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "d6974e10287b0cf2",
+       "e9b425ae5bd3bc82",
        "studies",
        7971
       ],

@@ -276,8 +276,8 @@ account manager sign-off and no approval yet. Version 9 stays signed.
 - Ideal customer trigger: Not known: not stated; the strategist treats it as
   open.
 - Ideal customer where: United Arab Emirates
-- Ideal customer who: UAE businesses of every company size: small, mid-sized
-  and large (Amendments 3, 12). Owners and managers decide. For MubinFlow -
+- Ideal customer who: UAE businesses of every company size:
+  small, mid-sized and large (Amendments 3, 12). Owners and managers decide. For MubinFlow -
   Projects: developers and consultants, with the main contractor on the same
   record.
 - Second segment: Insurance brokers' staff and their clients use the insurance

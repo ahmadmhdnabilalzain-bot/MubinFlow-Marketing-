@@ -10,6 +10,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderContext } from './order-context.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { conceptText, WRITER } from './preview-prompt.mjs';
@@ -106,7 +107,8 @@ async function rendered(ctx, deps, k) {
     return { message: 'no render machine is on: install Blender (bpy)' };
   }
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    task: sceneTask(k.concept), files: [], actions: ['motion-script'] });
+    task: `${sceneTask(k.concept)}\n\n${orderContext(ctx.order)}`,
+    files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
   const spec = safeScene(told);
