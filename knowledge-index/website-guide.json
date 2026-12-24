@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"f2fd3ae01f",
+   "hash":"42fccf2ab1",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -66,20 +66,20 @@
    [62,3,"L6. Default tiny pill buttons"],
    [69,3,"L7. Voids, filler and covered content"],
    [77,3,"L8. A page that breaks at some width"],
-   [84,2,"Surface and colour"],
-   [86,3,"S1. Default library look"],
-   [92,3,"S2. Cliché AI palettes"],
-   [107,3,"S3. Flat, lifeless surfaces"],
-   [113,3,"S4. Glass with no edge, or ornament by habit"],
-   [125,3,"S5. Text that cannot be read"],
-   [134,3,"S6. Emoji or stock icons as decoration"],
-   [140,2,"Imagery"],
-   [142,3,"I1. Hand-drawn placeholder art"],
-   [152,3,"I2. Generic stock visuals"],
-   [159,3,"I3. Work that would not sit on the reference page"],
-   [165,3,"I4. Placeholder, lorem or broken frames"],
-   [172,3,"I5. 3D with no job or no light"],
-   [179,3,"I6. Another maker's work"]
+   [85,2,"Surface and colour"],
+   [87,3,"S1. Default library look"],
+   [93,3,"S2. Cliché AI palettes"],
+   [108,3,"S3. Flat, lifeless surfaces"],
+   [114,3,"S4. Glass with no edge, or ornament by habit"],
+   [126,3,"S5. Text that cannot be read"],
+   [135,3,"S6. Emoji or stock icons as decoration"],
+   [141,2,"Imagery"],
+   [143,3,"I1. Hand-drawn placeholder art"],
+   [153,3,"I2. Generic stock visuals"],
+   [160,3,"I3. Work that would not sit on the reference page"],
+   [166,3,"I4. Placeholder, lorem or broken frames"],
+   [173,3,"I5. 3D with no job or no light"],
+   [180,3,"I6. Another maker's work"]
   ]},
   {"file":
    "concept-lessons.md",

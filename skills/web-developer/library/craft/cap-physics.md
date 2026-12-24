@@ -268,10 +268,11 @@ transform, opacity and clip-path animate.
 
 ## Verify
 
-Check the page at eight widths with `site_check`, look at the settled
-and mid-motion frames with `site_look`, and confirm after a throw that
-the loop goes idle (no frames while everything sleeps). Test with the
-tab hidden, reduced motion on, and a touch device.
+Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+and a phone held sideways) with `site_check`, look at the settled and mid-motion
+frames with `site_look`, and confirm after a throw that the loop goes idle (no
+frames while everything sleeps). Test with the tab hidden, reduced motion on,
+and a touch device.
 
 ## Sources
 

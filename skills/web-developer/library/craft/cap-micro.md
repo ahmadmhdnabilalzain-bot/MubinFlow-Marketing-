@@ -16,12 +16,13 @@ change can be followed by eye. Three layers, each cheap:
    that becomes a page, same-document routes.
 
 The working code is the starter at
-`skills/web-developer/templates/micro-starter/` (Vite, TypeScript,
-Motion; a real brand page, so the interactions sit in the content).
-Seed it with `site_workspace`, then install, build and preview through
-the same tool, and prove each width with `site_check` at the eight
-widths. Edit the copy and tokens; keep the mechanisms. Stills of the
-starter are in its `shots/` folder. The build refuses the starter as it
+`skills/web-developer/templates/micro-starter/` (Vite, TypeScript, Motion; a
+real brand page, so the interactions sit in the content). Seed it with
+`site_workspace`, then install, build and preview through the same tool, and
+prove each width with `site_check` at every width of the list (320, 390, 768,
+1024, 1440, 1920 px and a phone held sideways). Edit the copy and tokens; keep
+the mechanisms. Stills of the starter are in its `shots/` folder. The build
+refuses the starter as it
 stands: `src/button.ts` and `src/inputs.ts` write SVG in code (5ad);
 swap those glyphs for our listed icons first.
 
@@ -251,5 +252,5 @@ exist in the pack, so the comparison here is by measured behaviour only.
 - Every duration reads a `--t-*` token; no literal times in components.
 - Tab through the page: every control shows `:focus-visible`.
 - Reduced motion on: nothing travels; every state change still shows.
-- Eight widths clean; INP at or under 200 ms with CPU throttled.
+- Every width of the list clean; INP at or under 200 ms with CPU throttled.
 - No width, height, margin or padding in any motion rule.

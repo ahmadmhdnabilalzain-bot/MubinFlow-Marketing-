@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"ca2b8b0046",
+   "hash":"c5b078d3d2",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -650,8 +650,8 @@
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [144,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [158,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [145,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [159,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",

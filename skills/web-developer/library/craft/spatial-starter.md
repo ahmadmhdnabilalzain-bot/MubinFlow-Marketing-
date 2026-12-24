@@ -32,9 +32,10 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    client. The starter needs `public/stills/hero-phone.jpg` and
    `hero-desktop.jpg`, shots of your own scene, so the no-WebGL page
    matches it; the build stops until both are there.
-5. Act `build`, then `site_check` at eight widths, and fix what it
-   reports. Also open the page with `?webgl=off`, `?motion=reduce`
-   and `?lang=ar`: each must show a composed page.
+5. Act `build`, then `site_check` at every width of the list (320, 390, 768,
+   1024, 1440, 1920 px and a phone held sideways), and fix what it reports. Also
+   open the page with `?webgl=off`, `?motion=reduce` and `?lang=ar`: each must
+   show a composed page.
 
 The project builds with Vite base `./`, so it runs from any folder.
 Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is native

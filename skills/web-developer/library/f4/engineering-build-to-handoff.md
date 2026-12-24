@@ -57,10 +57,11 @@ write them into the workflow file and report what was not run.
    [build tool](build-tools.md) choice. Done when a clean
    clone builds with two commands.
 5. **Build the hero path first**, then the money path, then the rest. Render and
-   look at each at the [eight widths](../../playbooks/eight-widths.md). Done
-   when the money path works end to end in a sandbox. After each stage
-   (not once at the end): type check, lint, tests, look at three
-   widths, read console and network, save stills.
+   look at each at [every width of the
+   list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px
+   and a phone held sideways). Done when the money path works end to end in a
+   sandbox. After each stage (not once at the end): type check, lint, tests,
+   look at three widths, read console and network, save stills.
 6. **Add tests where the risk is**
    ([testing and CI](testing-and-ci.md)):
    unit tests for maths and validators, one end-to-end test per money

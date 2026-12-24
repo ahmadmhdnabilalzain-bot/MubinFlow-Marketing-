@@ -9,12 +9,12 @@ code it describes.
 
 ## Use it
 
-Copy the folder into the client's workspace with `site_workspace`, then
-install, build and preview through the same tool. The build uses a
-relative base, so the output folder runs from any path. Check it with
-`site_check` at eight widths. Make any extra pictures with `media_make`.
-There are no image files and no light-map file to publish: the light
-comes from drawn panels in `src/Scene.jsx`.
+Copy the folder into the client's workspace with `site_workspace`, then install,
+build and preview through the same tool. The build uses a relative base, so the
+output folder runs from any path. Check it with `site_check` at every width of
+the list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways). Make
+any extra pictures with `media_make`. There are no image files and no light-map
+file to publish: the light comes from drawn panels in `src/Scene.jsx`.
 
 ## Change for a client
 

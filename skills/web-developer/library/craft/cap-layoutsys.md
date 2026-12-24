@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Recipe for a first screen where one canvas is the page. The runnable
-files are the hero starter (`templates/hero-glass-starter`):
-seed a workspace from it with `site_workspace` (seed, install, build,
-preview), check it with `site_check` at eight widths, make extra
-pictures with `media_make`. Technique only; the two references below
-are never copied. [S39524][S39525]
+Recipe for a first screen where one canvas is the page. The runnable files are
+the hero starter (`templates/hero-glass-starter`): seed a workspace from it with
+`site_workspace` (seed, install, build, preview), check it with `site_check` at
+every width of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held
+sideways), make extra pictures with `media_make`. Technique only; the two
+references below are never copied. [S39524][S39525]
 
 The build refuses the starter as it stands: `src/glyph.js` and
 `src/Fragments.jsx` build solids in code (5ad). Replace them with a
