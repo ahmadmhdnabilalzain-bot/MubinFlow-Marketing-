@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11384409
+   "bytes": 11384363
   },
   "logo-and-identity/craft": {
    "files": 918,
@@ -12124,9 +12124,9 @@
     "skill-matrix-web.md": [
      "Skill matrix: the web developer",
      "Version 3, 2026-12-11 (round 56: a Taught in fi...",
-     "1ea762036397b9c7",
+     "d12d824dc8937d6a",
      "craft",
-     35072
+     35026
     ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",

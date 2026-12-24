@@ -54,8 +54,6 @@ export const ALLOW = {
     ['client', ['fee-a-month']],
   'skills/social-media-manager/examples/content-calendar-rimal.md':
     ['client', ['fee-a-month']],
-  'skills/taste/library/websites/kriss-ai.md':
-    ['rival', ['monthly-offer']],
   'skills/taste/library/websites/xql-group.md':
     ['rival', ['monthly-offer']],
   'skills/web-developer/frameworks/gulf-commerce.md':
