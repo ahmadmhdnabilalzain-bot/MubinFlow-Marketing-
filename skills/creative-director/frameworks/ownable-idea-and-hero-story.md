@@ -39,7 +39,7 @@ piece is a short film with:
   [judgment; no source fixes the point]. Work built on a ritual or a
   rule has no plot turn: use the second test below.
 - **One line**, said or on screen, that carries the act.
-- **One person we follow**, a smart character (the client has accepted
+- **One person we follow**, an smart character (the client has accepted
   that), held the same across every shot: same face, age, clothes,
   hands, voice. State the hold in the brief.
 - **A last frame** that pays off the device.

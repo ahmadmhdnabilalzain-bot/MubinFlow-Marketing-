@@ -2,9 +2,6 @@
 
 Line numbers are those of the text as read.
 
-- skills/creative-director/frameworks/ownable-idea-and-hero-story.md, line 42:
-  said ""an smart character""; now ""a smart character"". grammar left by a word
-  swap.
 - skills/creative-director/frameworks/ramadan-copy.md, line 14: said "social
   pieces and ads are English unless asked; websites both"; now "language is the
   client's answer on each order". 5bf: language is asked, never assumed.
