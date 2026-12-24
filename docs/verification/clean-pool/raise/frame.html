@@ -19,8 +19,9 @@ h1{grid-column:1/6;grid-row:2;align-self:end;z-index:1;
   font-size:var(--big);line-height:.92;letter-spacing:-.03em;
   text-wrap:balance}
 .line{grid-column:1/5;grid-row:3;max-width:34ch;padding-block:1.5rem 0}
-.act{grid-column:1/5;grid-row:1;justify-self:start}
-a{color:inherit}
+.act{grid-column:1/5;grid-row:1;justify-self:start;display:inline-flex;
+  align-items:center;min-height:48px;padding:0 1.25rem;font-weight:600;
+  background:var(--ink);color:var(--ground);text-decoration:none}
 @media (max-width:700px){
   .frame{grid-template-rows:auto auto auto 1fr}
   .subject{grid-column:1/-1;grid-row:4;margin:1.5rem calc(var(--edge)*-1)
@@ -30,7 +31,7 @@ a{color:inherit}
   .act{grid-column:1/-1}}
 </style>
 <section class="frame">
-  <a class="act" href="tel:+97100000000">Call now</a>
+  <a class="act" href="tel:+97100000000">Call 07 000 0000</a>
   <h1>Tank full?</h1>
   <p class="line">Septic tanks and grease traps emptied in
     Ras Al Khaimah, day or night.</p>

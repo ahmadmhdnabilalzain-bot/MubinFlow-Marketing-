@@ -51,3 +51,14 @@ seen: the lifted black turns a true black ground grey-brown, so
 grade the photos only, never the page ground; and brightness
 spread does not move, so exposure is matched by hand first.
 Not yet tried on real phone photos: say so where it is written.
+
+## 5. Looking side by side
+
+The trial frame at 1440 x 900 was set beside forge-automotive's first
+screen at the same size, then both at a quarter. At a quarter both
+still read as one headline and one small line, so the frame holds.
+What the look found, and no score would: our default face reads as
+nobody's beside the case's tall serif; our action was a small
+underlined link, too weak for a trade bought in a hurry. The action
+was remade as a 48 px block that shows the number as text; the face
+stays a stand-in. The method earns its place: it names the mend.

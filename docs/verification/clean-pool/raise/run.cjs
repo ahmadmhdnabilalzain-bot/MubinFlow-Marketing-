@@ -23,6 +23,8 @@ async function frame(browser) {
           const t = r.getBoundingClientRect();
           return t.right > s.left && t.bottom > s.top && t.top < s.bottom;
         })(),
+        actH: Math.round(box('.act').height),
+        actTop: Math.round(box('.act').top),
         sideways: document.documentElement.scrollWidth > innerWidth,
         h1Lines: Math.round(h.height / (px('h1') * .92)) };
     })));
