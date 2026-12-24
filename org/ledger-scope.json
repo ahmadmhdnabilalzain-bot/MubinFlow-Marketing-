@@ -2433,6 +2433,15 @@
   ],
   "4ry": [
    [
+    "Email every content piece to the sign-up address with its",
+    "preview link at once; the client signs in to approve or comment."
+   ],
+   [
+    "Publish a piece only once approved: by the client, or by 48",
+    "hours of silence after its preview email; plan slots to allow",
+    "that."
+   ],
+   [
     "Give one free round of changes on each piece."
    ]
   ],
