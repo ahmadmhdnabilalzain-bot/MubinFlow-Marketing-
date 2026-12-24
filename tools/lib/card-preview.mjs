@@ -9,7 +9,7 @@ import { rivalNames } from './concept-rivals.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { liveOnly } from './live-only.mjs';
 import { wordmarkFile } from './preview-image.mjs';
-import { screenFile } from './preview-screens.mjs';
+import { screenFile, screenNames } from './preview-screens.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -36,19 +36,27 @@ export function cardFacts(order) {
   const file = order.intake?.file;
   const intake = file ? readJson(file) : {};
   const t = slotTable(order);
+  // 5bk: a product with no mark sends none to the picture
   return { brand: t.brand || order?.client,
     products: t.products.map((p) => p.name),
-    marks: [...new Set(t.products.map((p) => p.mark))],
+    marks: [...new Set(t.products.map((p) => p.mark).filter(Boolean))],
     actions: [t.actions.primary, t.actions.secondary],
     footer: footerOf(intake), rivals: rivalNames(order), brand: t.brand,
     liveOnly: liveOnly(suiteRecordOf(order)),
     domains: t.facts.filter((x) => x.includes('.')) };
 }
 
+/** Every screen the order has on file: the known ids, those registered
+ * on the order and the intake's pictures that are no brand mark. */
+export function knownScreenIds(order) {
+  return [...new Set([...SCREEN_IDS, ...screenNames(order)])];
+}
+
 /** The screen ids a card names in words ("company fleet"). */
-export function screenIdsOf(card) {
+export function screenIdsOf(card, order) {
   const text = String(card.firstScreen ?? '').toLowerCase();
-  return SCREEN_IDS.filter((id) => text.includes(id.replace('-', ' ')));
+  return knownScreenIds(order).filter((id) => text.includes(
+    id.replace(/-/g, ' ')));
 }
 
 const luma = (hex) => [0, 2, 4].reduce((a, i, n) => a + parseInt(
@@ -72,8 +80,9 @@ export function cardRefs(card, order, opts = {}) {
     ?? (ownMarks(order) ? undefined : wordmarkFile(order, opts));
   if (!wmFile) reasons.push(`no wordmark file ${logo} (--brand-dir)`);
   // an order with no screens on file is never asked for one
-  const onFile = SCREEN_IDS.some((id) => screenFile(id, order, opts));
-  const ids = onFile || ownMarks(order) ? screenIdsOf(card) : [];
+  const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
+    opts));
+  const ids = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }

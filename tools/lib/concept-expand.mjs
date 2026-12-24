@@ -56,7 +56,7 @@ function screensFor(order, card) {
   const extra = figureScreens(order);
   const first = extra.filter((a, i) => extra.findIndex((b) => b.product
     === a.product) === i);
-  const own = screenIdsOf(card).slice(0, SCREENS_MAX - first.length);
+  const own = screenIdsOf(card, order).slice(0, SCREENS_MAX - first.length);
   return [...new Set([...own, ...first.map((a) => a.id),
     ...extra.map((a) => a.id)])].slice(0, SCREENS_MAX);
 }

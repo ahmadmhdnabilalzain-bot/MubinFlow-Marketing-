@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { cardPrompt, markNameOf, screenIdsOf } from './lib/card-preview.mjs';
+import { cardFacts, cardPrompt, markNameOf, screenIdsOf } from
+  './lib/card-preview.mjs';
+import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
@@ -127,4 +129,17 @@ test('a writer\'s call id is filed on each of its cards', async () => {
     assert.deepEqual([...new Set(got.cards.map((c) => c.planCallId))],
       ['w-1']);
   } finally { process.chdir(cwd); }
+});
+
+test('5bk: our own order sends no status mark and no "null"', () => {
+  const f = cardFacts(ownOrder());
+  assert.deepEqual(f.marks, []);
+  const p = cardPrompt(card, f, ['client-home']);
+  assert.doesNotMatch(p, /Status marks|null/);
+});
+
+test('a card may name any screen the order has on file', () => {
+  const said = { firstScreen: 'Marketing approvals and broker renewals.' };
+  assert.deepEqual(screenIdsOf(said, ownOrder()).sort(),
+    ['broker-renewals', 'marketing-approvals']);
 });
