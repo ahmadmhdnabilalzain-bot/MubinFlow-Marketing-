@@ -65,7 +65,8 @@ function pool(t, over = {}) {
     two: { loader: ['Loader'] }, ...o.times }));
   p.put('cases/finder.md', o.finder);
   p.put('standard/cases-share.md', `${START}\n${END}\n`);
-  p.put('standard/cases-share.md', `${START}\n${computed(load(p.root))}\n${END}\n`
+  p.put('standard/cases-share.md',
+    `${START}\n${computed(load(p.root))}\n${END}\n`
     + o.master);
   return p;
 }
@@ -122,7 +123,8 @@ test('write refuses a standard with no end mark and leaves it', (t) => {
   const p = pool(t);
   p.put('standard/cases-share.md', `${START}\nkeep me\n`);
   assert.throws(() => write(p.root), /markers/);
-  assert.equal(fs.readFileSync(path.join(p.dir, 'standard/cases-share.md'), 'utf8'),
+  assert.equal(fs.readFileSync(path.join(p.dir,
+    'standard/cases-share.md'), 'utf8'),
     `${START}\nkeep me\n`);
 });
 
