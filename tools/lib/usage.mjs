@@ -746,7 +746,8 @@ export async function gatedCommand(spec, run) {
   const followed = shaped(said);
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
-  noteWorked(door, said, a?.text ?? a?.answer?.text);
+  noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
+    .filter(Boolean).join("\n"));
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
