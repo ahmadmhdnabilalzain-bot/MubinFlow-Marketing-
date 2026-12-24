@@ -9,6 +9,7 @@ import { jsonOf } from './gen-loop-record.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 import { SYSTEM } from './rule-reader.mjs';
 import { SYSTEM as LAW } from './ad-law.mjs';
+import { SYSTEM as MEANING } from './meaning-reader.mjs';
 import { promptsRead, rulesCarried } from './set-marks.mjs';
 import { sha16 } from './knowledge-pool.mjs';
 
@@ -34,8 +35,16 @@ export const isLawRead = ({ system, task, files, guides }) =>
   && String(task).startsWith('ADVERTISEMENTS (data)\n')
   && !files?.length && !guides?.length;
 
+/** The meaning read of one piece: its rules in the system text and only
+ * the piece in the message; it answers faults. */
+export const isMeaningRead = ({ system, task, files, guides }) =>
+  String(system).startsWith(`${MEANING}\n\nRULES\n`)
+  && String(task).startsWith('PIECE (data)\n')
+  && !files?.length && !guides?.length;
+
 const kindOf = (r) => (isRuleRead(r) ? 'rule-read'
-  : isBlindRead(r) ? 'blind-read' : isLawRead(r) ? 'law-read' : null);
+  : isBlindRead(r) ? 'blind-read' : isLawRead(r) ? 'law-read'
+  : isMeaningRead(r) ? 'meaning-read' : null);
 
 /** A reading of set prompts says which pool rules it was sent whole. */
 const marksOf = (kind, r) => (kind === 'rule-read'

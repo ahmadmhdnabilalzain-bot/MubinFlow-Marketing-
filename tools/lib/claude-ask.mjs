@@ -16,7 +16,7 @@ import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
-import { findingsOnly, isBlindRead, isLawRead, isRuleRead }
+import { findingsOnly, isBlindRead, isLawRead, isMeaningRead, isRuleRead }
   from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
@@ -135,7 +135,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
   const shape = { system, task, files, guides };
   const rules = isRuleRead(shape);
   const ruleRead = rules || isBlindRead(shape) || isLawRead(shape)
-    ? shape : undefined;
+    || isMeaningRead(shape) ? shape : undefined;
   // a maker's write carries its own guides only (maker-write.mjs)
   const makerWrite = maker ? { system, task, files, guides, maker }
     : undefined;

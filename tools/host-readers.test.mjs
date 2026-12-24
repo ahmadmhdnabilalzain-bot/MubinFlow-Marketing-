@@ -88,3 +88,18 @@ for (const [role, service, preBrief] of [['copywriter', 'paid-social'],
     assert.match(said, /^ok$|review held/);
   });
 }
+
+test('the meaning reader passes the door on both services', async () => {
+  const { claudeAsk } = await import('./lib/claude-ask.mjs');
+  const { readPiece } = await import('./lib/meaning-reader.mjs');
+  const { withUsage } = await import('./lib/usage.mjs');
+  const e = env();
+  for (const [service, role] of [['website', 'copywriter'],
+    ['social-content', 'media-maker']]) {
+    const got = await live('{"faults":[]}', () => withUsage({ ...JOB,
+      step: 'meaning', role, service, root: e.MF_JOBS_ROOT, env: e },
+    () => readPiece({ kind: 'people', piece: { scenes: ['a baker'] },
+      ask: claudeAsk, model: 'claude-sonnet-5-6' })));
+    assert.deepEqual(got, []);
+  }
+});
