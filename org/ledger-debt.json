@@ -1002,20 +1002,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5at",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "One method guide in the film agents' calls, and a paid shot refused",
-   "while any prepared part of the film is missing."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-refs.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5au",
   "grade": "partial",
   "unit": "w-film-audit",
@@ -1025,34 +1011,6 @@
   ],
   "files": [
    "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5av",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "The model of each shot is chosen from kept side-by-side results or a",
-   "small test of both; a test fails when a shot has neither on file."
-  ],
-  "files": [
-   "tools/lib/social-genfilm.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5aw",
-  "grade": "partial",
-  "unit": "w-maker-guides",
-  "plan": [
-   "A record of each maker page and line of advice for every allowed model;",
-   "a check fails when a page, a line or its hand-over is missing."
-  ],
-  "files": [
-   "org/craft-handover.json"
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"

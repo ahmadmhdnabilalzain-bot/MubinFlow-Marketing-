@@ -53,7 +53,8 @@ a phone, once the lead has found it equal to the picture he picked.
 
 1. AUDIT. Sweep 15 joined; 3 files changed since. The second reader
    (in-session agent a6c4c776aa515ec30) shortens the rule cards (digests
-   over 33000 bytes) and reads them, `claude/w-line-sweep-16`. Done when `node tools/line-audit.mjs status` exits 0.
+   over 33000 bytes) and reads them, `claude/w-line-sweep-16`. Done when `node
+   tools/line-audit.mjs status` exits 0.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
    RULINGS.md generated; new clashes in `org/settled/more-*.json`.
 3. STUDIES. Joined. Left: scenes drawn by code out of the site builder,
@@ -64,10 +65,10 @@ a phone, once the lead has found it equal to the picture he picked.
 5. OWN SITE. 2cdbKbznsfPMquDmZo on `claude/w-own-site-go`: the full
    concept of card-b-1 with the chosen screens, one picture, two tries at
    most. His pick on the order stands; nothing is filed in his name
-   again: 5bs and 5bt reach the makers as the lead's note. 2fSHW2wf5vguEizvWB on `claude/w-walk-in`: the opening in live
-   3D works on a laptop; the lead looked and sent back its look (thick
-   separate handhelds, a screen with black bars; the picture shows one
-   slim folio), then the phone.
+   again: 5bs and 5bt reach the makers as the lead's note. 2fSHW2wf5vguEizvWB
+   on `claude/w-walk-in`: the opening in live 3D works on a laptop; the lead
+   looked and sent back its look (thick separate handhelds, a screen with
+   black bars; the picture shows one slim folio), then the phone.
 
 ## Sessions running, none pays anything but 2cdbK
 
@@ -89,7 +90,8 @@ a phone, once the lead has found it equal to the picture he picked.
 - RED LIST: 2fESNBNYMWT69qiY9d `claude/w-red-tools-1`;
   2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`.
 - OTHERS: 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`; 2dRPNkMGN2ZGjRrjYe
-  `claude/w-pool-reach` (joined, full check still to report); 2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
+  `claude/w-pool-reach` (joined, full check still to report);
+  2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
   `claude/w-film-debts` (rules due 25 December; the lead enters grades).
 
 ## Code
