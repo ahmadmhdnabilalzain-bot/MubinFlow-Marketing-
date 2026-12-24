@@ -2,6 +2,9 @@
 
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
+This file is for the client's own people alone: our agents answer comments
+and DMs within 15 minutes, at any hour.
+
 ## When to use
 
 Use when a client funds a few hours of cover a week and asks for a

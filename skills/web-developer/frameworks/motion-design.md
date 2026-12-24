@@ -195,8 +195,8 @@ cta-press | .btn | transform: scale | 1 -> 0.97 | 120ms | ease-out |
 ## Tools and how this agent gets the result
 
 - After Effects with a Lottie exporter, LottieFiles, Rive editor,
-  Figma prototypes, Webflow interactions, Framer motion: a motion
-  designer or the client works them. The agent has none of them.
+  Figma prototypes, Webflow interactions, Framer motion: the client or
+  their designer works them. The agent has none of them.
 - The agency's `motion-design` pack covers motion graphics for film,
   not site interaction; do not confuse the two.
 - The agent writes the spec above, sets the file-size cap (for
@@ -219,8 +219,8 @@ Pick by the brief's job, never by what looks current.
   layout moves, gesture and spring feel. Does not fit a page where
   one hover is the only motion; the library is more than it needs.
 - **Lottie or dotLottie**: a small illustrated loop supplied by a
-  motion designer. Does not fit anything that reacts to input: use
-  Rive. [S204][S205]
+  client or their designer. Does not fit anything that reacts to
+  input: use Rive. [S204][S205]
 - **Rive**: interactive state graphics. Does not fit a one-off
   icon; its runtime is extra weight. [S205]
 - **Video**: real footage only; a drawn effect as video is heavy and

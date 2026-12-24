@@ -54,6 +54,8 @@ one item on a page fails it. It is the one never list; its item ids
 
 0. **No work for a client before its business read**: see
    [know the business](../industry-playbooks/know-the-business.md).
+   Where this pack says "both languages" or "EN and AR", it means every
+   language the client chose before work started (5bf), none added.
 1. **One idea, in a sentence, before a sitemap**; it holds with motion off.
 2. **Name the default, leave it for this client's reason**; [defaults](
    ../taste/defaults.md).

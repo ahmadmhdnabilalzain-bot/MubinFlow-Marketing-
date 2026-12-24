@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Brief to hand-in. The input is a client's wish for "more content from
 our customers". The hand-in is a one-page month plan the Account
-Manager signs off. Posting waits for a person's release.
+Manager signs off. Posting waits for the client's release.
 
 ## Steps
 
@@ -49,8 +49,8 @@ Fits a client with an existing audience and a few active members. Does
 not fit a client with no audience (build one first, see the
 [launch playbook](../j4/playbook-launch-an-owned-community.md)) or a
 regulated client without a compliance read. Near alternative: paid
-creator content; it costs money and needs the owner, and it does not
-build a space.
+creator content; it is not sold until talent is registered, and it
+does not build a space.
 
 ## Advanced method: the consent route per format
 

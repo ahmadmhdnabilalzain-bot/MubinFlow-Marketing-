@@ -39,7 +39,8 @@ own loop.
    background equal to the page ground so frame edges vanish. A
    headless three.js render with an HDRI works as a fast fallback but
    looks synthetic.
-3. Encode (ask `media_make`): AVIF (aom, crf 28, still picture), WebP
+3. Encode (`media_make` makes, it does not re-encode: ask the video
+   editor): AVIF (aom, crf 28, still picture), WebP
    (quality 84), and video as VP9 and H.264, each with every frame a
    keyframe (and, only for comparison, a normal GOP of 60).
 4. Three art sets, not one resized: `desk-l` 1440x900, `desk-s`
@@ -135,7 +136,8 @@ bytes of AVIF frames and 1.4x of WebP, with one request instead of
 or back. AVIF saves 26 to 36 percent over WebP but costs decode time
 and loses frames in a fast flick at 1440 wide; below 800 px wide it
 kept up. H.264 clips were not run: Playwright's Chromium has no
-H.264. Ship an mp4 source for Safari, but test it on a real iPhone.
+H.264. Ship an mp4 source for Safari; unless an iPhone is held, say it
+was not run.
 
 ## Choosing
 

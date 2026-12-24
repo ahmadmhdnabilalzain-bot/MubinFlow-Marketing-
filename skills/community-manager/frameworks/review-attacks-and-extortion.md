@@ -12,8 +12,9 @@ for money, goods or services to remove them. [S45]
 
 ## Level
 
-Level 4 at once to the Account Manager and the client's named person,
-urgent hand-over: a demand for money is a threat ([escalation speed](
+Level 4 at once to the Account Manager and the client's named person, by
+app alert and e-mail, again every 15 minutes until answered: a demand for money
+is a threat ([escalation speed](
 escalation-speed.md)). Re-rate every 30 minutes while it runs.
 
 ## Evidence first, before any flag
@@ -49,7 +50,7 @@ system. Done when the Account Manager has the folder.
 
 ## Steps
 
-1. Level 4 call; log T0.
+1. Level 4 alert; log T0.
 2. Evidence folder (above).
 3. **Report the extortion** through Google's merchant extortion form with
    the evidence and the details of the sender [S45]. A person at the
@@ -113,7 +114,7 @@ cannot show a rise.
 
 ## Choosing
 
-- A demand for money: level 4, phone, extortion form with evidence.
+- A demand for money: level 4 alert, extortion form with evidence.
   Not a reply to the sender.
 - A run of one-stars with no text and no demand: flag in the
   Reviews Management Tool, level 3. Not extortion form.

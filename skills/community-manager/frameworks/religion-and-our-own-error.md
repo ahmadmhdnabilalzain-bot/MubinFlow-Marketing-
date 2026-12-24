@@ -7,8 +7,8 @@
 Use when a client's own post uses a verse, a hadith, a prayer or a
 religious word in a sale or an advert and the audience objects, when a
 comment or the owner names a scholar as having approved it, and when it
-all happens late on the eve of Ramadan or Eid with the Arabic Editor
-off. Religion is the highest-sensitivity subject in this craft
+all happens late on the eve of Ramadan or Eid, before new Arabic has
+passed the gate. Religion is the highest-sensitivity subject in this craft
 ([UAE](../uae.md)): hide on sight what insults the faith, never reply
 with a verse or a joke, never improvise Arabic at night.
 
@@ -27,27 +27,29 @@ Decide first, because the answer sets every move.
   ([matters of law](matters-of-law.md)).
 
 When the post is the error: tell the Account Manager and the Social
-Media Manager urgently at level 3 (a wrong or offensive post under
+Media Manager at level 3, marked urgent (a wrong or offensive post under
 sustained criticism, a large account quoting it); save screenshots of
 the post and the 20 top comments with times; stop paid promotion of the
 post; hold other posts. Then the **client decides in writing**: edit
 the caption, take the post down, or leave it. You do not delete it on a
-phone call, and you do not argue it should stay. A deletion is the
+spoken word, and you do not argue it should stay. A deletion is the
 client's, with the screenshots saved, because the copy lives in the
 quotes anyway.
 
 ## 2. Who may say what
 
-- Rate level 3, hand over urgent (Who: you; Notes: within 30 minutes, at
-  night too)
+- Rate level 3 and alert (Who: you; Notes: within 30 minutes, at night too;
+  the client's named person gets an app alert and an e-mail at once, again
+  every 15 minutes until answered; nobody phones)
 - Edit or take down (Who: client owner, in writing; Notes: the message is the
   record)
 - One public line (Who: Account Manager's wording, owner approves; Notes: at
   most one)
-- Arabic of that line (Who: Arabic Editor; at night the approved line only;
-  Notes: a fresh draft is marked unreviewed and is never posted until read)
+- Arabic of that line (Who: Arabic Editor; Notes: a fresh draft is never
+  posted until it has passed the Arabic gate (4me); until then the approved
+  line only)
 - Hide insult to faith (Who: you, by rule, on sight; Notes: Account Manager
-  told in that hand-over)
+  told in the same alert)
 
 The owner's own words ("answer everyone", "delete everything") are
 direction to the Account Manager; you carry out only what the written
@@ -99,27 +101,27 @@ apology or a refusal; answer a greeting only in kind
 Clock times are set from the moment of the call, not of the post.
 
 1. **T0 to +15**: stop automatic replies and the sale reminder; hold
-   the next posts; pause paid promotion of the post. Hand to the Account
-   Manager and Social Media Manager marked urgent; alert the owner.
+   the next posts; pause paid promotion of the post. Alert the Account
+   Manager, the Social Media Manager and the client's named person (app and
+   e-mail, again every 15 minutes until answered).
 2. **+15 to +30**: save the post and comments with times; start the log;
    rate level 3; count the languages.
-3. **+30**: Account Manager reaches the owner; the owner's decision on
-   the post comes in writing, in a message the Account Manager forwards.
+3. **+30**: the client owner's decision on the post comes in writing, in
+   the app or by e-mail.
 4. **+30 to +60**: hide only the insult comments by rule; leave the
    rest; log each class.
 5. **Holding statement** in four sentences, Arabic drafted from the
    meaning of what we confirm, not from the English caption; sent to the
-   owner as a draft with the Arabic marked unreviewed. Unreviewed
-   Arabic is not posted at night, by anyone. The post itself comes
+   owner as a draft, the Arabic marked unpassed until the gate has run.
+   Unpassed Arabic is not posted, by anyone. The post itself comes
    down by the owner's written word; the statement waits for the
-   editor, unless the owner chooses in writing an English-only line.
-6. **Until the Arabic Editor's duty start** (09:00): the approved
-   holding lines for complaint and safety stay as they are; no religion
-   line is sent until one is approved, and no fresh Arabic statement is
-   posted before the editor has read it (rule 10 of the
+   gate, unless the owner chooses in writing an English-only line.
+6. **Until the new Arabic has passed the gate** (4me): the approved
+   holding lines for complaint and safety stay as they are and no religion
+   line is sent until one is approved (rule 10 of the
    [incident run sheet](incident-run-sheet.md)).
-7. **At 09:00** the Arabic-doubt note and the full replies go to the
-   editor; log both times.
+7. **At once** the Arabic-doubt note and the full replies go to the
+   Arabic Editor; log the time.
 
 ## 6. Statement shape
 
@@ -132,7 +134,7 @@ discount in the same breath.
 
 ## 7. The Arabic-doubt note
 
-To the Arabic Editor at the next duty start. Give: the exact Arabic
+To the Arabic Editor at once. Give: the exact Arabic
 words of the caption and where the verse is cut; the word or phrase in
 doubt; the use of a sacred text beside a price; the machine English
 line, marked as machine; the draft of our statement; the question to
@@ -173,5 +175,5 @@ the critics of a client's own mistake. You do not rule on the verse.
 - A comment that insults the faith: hide on sight, tell the Account
   Manager. Not reply.
 - A scholar named as approving: do not confirm or deny. Refer.
-- Eve of Ramadan with the Arabic Editor off: the approved night line
-  only. Not new Arabic.
+- Eve of Ramadan before new Arabic has passed the gate: the approved
+  line only.

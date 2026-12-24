@@ -1,14 +1,14 @@
-skills/social-listening/platform-access.md	96	ae45db15f2e7	75dd654acb67	1	See which social platform data routes exist and their terms
-skills/social-listening/privacy-and-terms.md	68	e24031242baa	-	0	Keep listening inside platform terms and UAE privacy rules
+skills/social-listening/platform-access.md	96	ae45db15f2e7	eb31dbe205c2	2	See which social platform data routes exist and their terms
+skills/social-listening/privacy-and-terms.md	68	e24031242baa	59c2c692fc6b	2	Keep listening inside platform terms and UAE privacy rules
 skills/social-listening/query-basics.md	86	15bb1b4f9b82	-	0	Build a listening query with Arabic variants and exclusions
-skills/social-listening/query-testing.md	103	8ac82b337688	-	0	Test a listening query by sampling hits before trusting it
+skills/social-listening/query-testing.md	103	8ac82b337688	228452195cae	1	Test a listening query by sampling hits before trusting it
 skills/social-listening/reading-results.md	96	0df44bb20f9c	-	0	Read listening counts without claiming more than they show
 skills/social-listening/record-sheet.md	78	c287f084a2df	-	0	Record each listening run so another agent can repeat it
-skills/social-listening/sentiment-pass-line.md	112	94109d0c0075	f09f54956d8d	3	Decide whether a sentiment classifier is good enough to report
+skills/social-listening/sentiment-pass-line.md	112	94109d0c0075	6e69f7a3ee17	5	Decide whether a sentiment classifier is good enough to report
 skills/social-listening/sentiment-test-design.md	106	8014b2fd484e	-	0	Design a labelled sample test for sentiment on Arabic text
 skills/social-listening/sources.md	394	4f2faeff3dfd	-	0	Check the dated pages behind the social listening claims
-skills/social-listening/tool-limits.md	103	85c47b81eb03	-	0	Know when a listening tool's figure must not be used
-skills/social-listening/voice-of-customer-synthesis.md	128	33811ac118ae	f78db140aef1	1	Turn reviews and posts into counted customer themes
+skills/social-listening/tool-limits.md	103	85c47b81eb03	2470662f118d	7	Know when a listening tool's figure must not be used
+skills/social-listening/voice-of-customer-synthesis.md	128	33811ac118ae	5a7fa9c7846a	2	Turn reviews and posts into counted customer themes
 skills/social-listening/worked-example.md	107	e6967f3add6e	-	0	Follow one clinic listening run from query to report
 skills/social-media-manager/SKILL.md	250	bdee38b25577	-	0	Route a social task to the right framework or playbook
 skills/social-media-manager/checklists/calendar-review.md	69	74cb820b997a	-	0	Pass or return a content calendar before sign-off

@@ -34,10 +34,10 @@ method has five parts; each is rule, start, departure, trap.
    a date, for example a sector briefing, a site visit, an executive
    dinner, a tailored note. Depart: a play that no account joins after
    two tries is cut.
-5. **Rhythm.** Rule: a weekly 30-minute pipeline meeting, sales and
-   marketing, Tier 1 and Tier 2 accounts only. Agenda: movement since
-   last week, blocked accounts, next play, asks of sales. Trap: a
-   monthly meeting of slides; use a live account sheet instead.
+5. **Rhythm.** Rule: the client's own weekly 30-minute pipeline meeting, sales
+   and marketing, Tier 1 and Tier 2 accounts only. Agenda: movement since last
+   week, blocked accounts, next play, asks of sales. Trap: a monthly meeting of
+   slides; use a live account sheet instead.
 
 ## The hand-off
 

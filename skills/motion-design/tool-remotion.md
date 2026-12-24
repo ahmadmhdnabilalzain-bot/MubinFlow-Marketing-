@@ -279,10 +279,9 @@ one, because names move between versions.
 
 ## Choosing
 
-- Remotion against HyperFrames: Remotion fits a series of videos from
-  typed props (forty property listings, a report per client), where
-  React components and tests pay back. HyperFrames fits one-off pieces
-  written as HTML and CSS, and any time the licence is not settled.
+- HyperFrames, never Remotion, for client work: a series from typed data
+  (forty property listings, a report per client) goes through
+  HyperFrames batch rows.
 - Remotion against a timeline edit in a video editor: Remotion fits
   anything repeated, data-driven or version-controlled; it does not fit
   a one-off cut that depends on picking takes, trimming dialogue or
@@ -291,8 +290,8 @@ one, because names move between versions.
   a brand swatch or the file carries alpha.
 - CRF for a master; a bitrate (with max rate and buffer) for a platform
   that publishes an upload cap.
-- Full render against `--frames`: render the key frames first; run the
-  full render only after they pass the checks below.
+- Full render against `--frames`, in a study: render the key frames
+  first; run the full render only after they pass the checks below.
 Traps: `--is-production` on a test render bills it; all threads on a
 small container run the browser out of memory late in the render; a
 bitrate set with CRF is refused.

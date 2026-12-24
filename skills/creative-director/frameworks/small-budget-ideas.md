@@ -131,7 +131,7 @@ after Eid week. Keep the price the same in both windows: no discount
 in either, so the effect is the idea's. Write the result as "from 640
 to N trays over four weeks against the same four weeks last year",
 and report whether N reached 790 (the capacity-capped target) or
-only the break-even of 112 extra. Claim no more than the codes show.
+only break-even (the spend / m extra trays). Claim no more than the codes show.
 
 ## Failure modes
 

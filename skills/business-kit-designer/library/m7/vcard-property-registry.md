@@ -174,7 +174,7 @@ Najm Dental, a clinic in a Dubai tower. One card, two faces, one file:
 `KIND:org`, `ORG:Najm Dental`, `LANGUAGE:en`; the Arabic clinic name
 as a second `ORG` with `LANGUAGE=ar`, `ALTID=1`. `TEL;VALUE=uri;
 TYPE="work,voice,main-number":tel:+97140000000`. `ADR;TYPE=work;
-LABEL="Tower, 12th floor":;;Tower, Street 1;Dubai;;;United Arab
+LABEL="Tower, 12th floor":;;Tower\, Street 1;Dubai;;;United Arab
 Emirates;;;12;;Street 1;Tower;;;Area;;`. The street component keeps
 the combined line for old readers. The client opened the file on its
 phones; the sheet notes that one reader showed only the street line.

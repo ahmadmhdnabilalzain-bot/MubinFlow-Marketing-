@@ -24,7 +24,8 @@ from "Choosing".
 - Starting point: define the palette, a fluid type scale and a spacing scale as
   presets; set `layout.contentSize` and `wideSize`; turn off custom colours and
   sizes the client should not use (for example `color.custom: false`).
-  The handbook's `settings` example is `"version": 2`; `settings.custom`
+  The handbook's `settings` example is `"version": 2` (a new theme
+  takes the current schema version, not the example's); `settings.custom`
   there is a different thing, an object that becomes CSS custom
   properties. [S20611] Map the presets to the
   brand tokens (see

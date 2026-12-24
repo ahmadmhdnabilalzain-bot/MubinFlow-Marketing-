@@ -30,8 +30,8 @@ code holds costs and returns an estimate per exact request.
   native sound, edit, extend and 1080p; 2 to 45 s; up to 50 pictures, 10
   videos and 10 audio files as references. Chosen when a shot needs a
   start or end frame, 1080p, or a clip over 30 s.
-- Film is held for now (`LEDGER.md` 4so); the plan still names the model
-  so it is ready when the hold lifts.
+- UGC, influencer and shoot orders are held (`LEDGER.md` 4so); other
+  film is made as planned.
 
 ## How to re-read it (monthly)
 

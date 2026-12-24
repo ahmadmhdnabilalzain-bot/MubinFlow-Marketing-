@@ -52,7 +52,7 @@ offers, the check, and who confirms.
 11. Format, reframe, upscale: you or the editor; upscale is last
     [judgment][S31]. Check: provenance mark still present (step 13).
 12. Review and release: Quality Reviewer, then the Creative Director; a
-    person releases anything public (SKILL.md, "Acting alone").
+    client releases anything public (SKILL.md, "Acting alone").
 13. Provenance and disclosure record: you write the line per piece
     (`compliance`, `ai-generated-content.md`); check C2PA, IPTC
     DigitalSourceType and SynthID survive each step [S39][S40].
@@ -77,7 +77,7 @@ One launch film, three shots, Arabic voice-over. Chain as planned: copy
 (Copywriter) → three stills (you) → three clips
 (you, 4 s each, Muse Video 2.0 at delivery size) → voice (you, 6 s) → cut and
 captions (Film Editor; Arabic Editor checks the caption) → mix (Sound
-Designer) → review → release by the owner. The plan lists nine rows, one
+Designer) → review → release by the client. The plan lists nine rows, one
 per step, each with its role and check. The `generation-plan` holds only
 rows 2 to 5; the rest are named so a reviewer can see the whole.
 

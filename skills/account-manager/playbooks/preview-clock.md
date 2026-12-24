@@ -60,7 +60,7 @@ rules, not examples.
    free; a reshoot is a new order (check 9).
    Done when the log holds the window end, the point's time and the
    written answer.
-8. **Feedback on the final preview** is not a third round.
+8. **Feedback on the final preview** is not a further round.
    Offer a new order (paid first) or the piece as it stands; the
    48 hours keep running while the client chooses.
 9. **A reshoot is asked.** Write the new order
@@ -74,7 +74,7 @@ rules, not examples.
 Piece due Thursday 24 December 2026. First preview shows Saturday 19
 December 10:00 (five days before). Window ends Monday 21 December
 10:00. On Sunday 20 December 15:00 the client writes "change the second
-line": a clear workable point, so a counted round (check 3). The
+line": a clear workable point, so the free round (check 3). The
 revision shows Monday 21 December 12:00, inside the 24 hours; it is
 final. Window ends Wednesday 23 December 12:00. On Tuesday 09:00 the
 client writes "no" (check 6): the piece comes off the schedule at

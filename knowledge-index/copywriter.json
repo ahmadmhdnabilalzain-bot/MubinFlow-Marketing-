@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f5832935af",
+   "hash":"75d1398a50",
    "tags":[
    "frameworks","playbooks","read","examples","copy","arabic","checks",
    "claims"
   ],"sections":[
    [16,1,"Copywriter"],
    [18,2,"Start here: the client's words, and the file to open"],
-   [50,2,"Role in brief"],
-   [62,2,"First and last"],
-   [76,2,"Operating principles"],
+   [49,2,"Role in brief"],
+   [61,2,"First and last"],
+   [75,2,"Operating principles"],
    [92,2,"Definition of done"],
    [99,2,"Acting alone"],
    [118,2,"Escalate"],
@@ -455,7 +455,7 @@
   ]},
   {"file":
    "car-hire-price-condition.md",
-   "hash":"3588a1d58f",
+   "hash":"d746979196",
    "tags":[
    "condition","price","hire","versions","descriptions","pinned",
    "headline","arabic"
@@ -481,9 +481,9 @@
   ]},
   {"file":
    "daleel-search-ads.md",
-   "hash":"1306204c26",
+   "hash":"63b651dc17",
    "tags":[
-   "arabic","review","called","owner","search","booking","c0412","khalid"
+   "arabic","review","owner","booking","called","khalid","search","c0412"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [17,2,"Brief"],
@@ -493,18 +493,18 @@
    [79,3,"dalc0412rsaarv1"],
    [107,2,"Attention case"],
    [120,2,"Claims log"],
-   [132,3,"Claim checks"],
-   [150,2,"Policy and compliance"],
-   [161,2,"Test plan"],
-   [169,2,"Self-check"],
-   [173,2,"Open items"],
-   [181,2,"Hand-off"]
+   [134,3,"Claim checks"],
+   [154,2,"Policy and compliance"],
+   [165,2,"Test plan"],
+   [173,2,"Self-check"],
+   [177,2,"Open items"],
+   [185,2,"Hand-off"]
   ]},
   {"file":
    "daleel-video-script.md",
-   "hash":"e50dd3c30b",
+   "hash":"235497407a",
    "tags":[
-   "arabic","hook","called","first","text","waiting","c0422","form"
+   "arabic","hook","called","first","text","waiting","booking","c0422"
   ],"sections":[
    [1,1,"Copy deliverable (copy-deliverable)"],
    [16,2,"Brief"],
@@ -516,16 +516,16 @@
    [121,3,"dalc0423vid9x16arv1"],
    [137,2,"Attention case"],
    [153,2,"Claims log"],
-   [161,3,"Claim checks"],
-   [170,2,"Policy and compliance"],
-   [177,2,"Test plan"],
-   [186,2,"Self-check"],
-   [190,2,"Open items"],
-   [197,2,"Hand-off"]
+   [162,3,"Claim checks"],
+   [172,2,"Policy and compliance"],
+   [179,2,"Test plan"],
+   [188,2,"Self-check"],
+   [192,2,"Open items"],
+   [199,2,"Hand-off"]
   ]},
   {"file":
    "fragrance-test-rule.md",
-   "hash":"87384e1770",
+   "hash":"286d7467d6",
    "tags":[
    "order","control","click","variant","budget","cost","step","cent"
   ],"sections":[

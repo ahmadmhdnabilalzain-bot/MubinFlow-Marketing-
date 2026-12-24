@@ -8,11 +8,12 @@ One fullscreen triangle, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and native scroll, nothing else. Four patterns below: hero backdrop, hover
-reveal and transition, cursor fluid, glass over a real screen. Each has
-a phone tier and a poster for reduced motion.
-Finish every shader with the same two lines: film grain, then
-triangular dither (`src/glsl/finish.glsl`).
+and native scroll, nothing else. The build refuses it as it stands
+(`src/lib/stage.js` builds a surface from its own points list, 5ad).
+Four patterns below: hero backdrop, hover reveal and transition, cursor
+fluid, glass over a real screen. Each has a phone tier and a poster for
+reduced motion. Finish every shader with the same two lines: film grain,
+then triangular dither (`src/glsl/finish.glsl`).
 
 ## Who uses it
 
@@ -122,6 +123,9 @@ input, so a phone with no hover still moves. Pointer events only; keep
 
 ## Glass over a real screen
 
+Not buildable today: the build refuses a shader that ray-marches a solid
+(`sd...` functions, 5ad). The notes below are the record of the lab.
+
 A bevelled slab (rounded-box SDF, radius 0.15, half size 0.95 x 0.55 x
 0.16) is sphere-traced in front of a real interface screenshot. The
 screen is the subject; the glass only bends it.
@@ -158,7 +162,8 @@ owner's rule bans blob and primitive-sphere subjects.
 - Beats: two statements per page, revealed by IntersectionObserver.
 - Magnetic CTA: translate toward the pointer, clip-path circle fill in
   coral opens from the pointer position. No colour-only hover.
-- Ground: fixed SVG turbulence grain at 7 percent over the canvas.
+- Ground: a grain picture from the picture seat at 7 percent over the
+  canvas (the build refuses SVG grain).
 - Only transform, opacity and clip-path animate. Reduced motion shows
   all text at once and the poster in place of the canvas.
 - `?s=0.6` pins scroll progress so captures show the scrolled state.
