@@ -112,7 +112,7 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   `data-protection.md`.
 - Alcohol, gold or other restricted lines:
   `restricted-categories.md`.
-- ## Choosing
+## Choosing
 
 - A maison or boutique with advisors and a client list: clienteling
   first, media second. Not a performance funnel built on discounts.
