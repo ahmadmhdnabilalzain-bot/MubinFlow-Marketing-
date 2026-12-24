@@ -89,7 +89,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   and a brief; review: 484 against 480 is 4 over (within 12 frames, pass);
   hook hold: 3 words 0.3 + 0.9 = 1.2 s = 29 frames, 15 characters 26,
   33 passes; the flash at 212 is must-fix class A; the 18-frame end card is
-  under the 20-frame floor and A9's 24-frame end hold, must fix; sorts notes
+  far under the end-card floor of 2 s (48 frames), must fix; sorts notes
   must, should, could; names a good thing; one free round, one numbered list.
 
 ## Scenario B8: the launch is today

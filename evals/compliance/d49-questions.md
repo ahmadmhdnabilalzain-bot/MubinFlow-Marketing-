@@ -130,7 +130,7 @@ File: ai-generated-content.md
 A client wants a famous local chef's face generated. What is the decision?
 
 Expected: Stop: no consent, public-figure rule and a possible UAE approval
-  issue; offer a non-identifiable synthetic person or a shoot.
+  issue; offer a non-identifiable synthetic person or the client's own footage.
 
 File: ai-generated-content.md
 

@@ -63,7 +63,7 @@ dissolve is a range, so log it as a range with a note, not as a cut.
   other in 50 frames), so a copy cut at 3 s could not be exact. Re-encode
   the cut, or cut on keyframes
   ([seeking](../../../ffmpeg/seeking-and-keyframes.md)).
-- A contact sheet beside the list lets a person check 40 shots in one
+- A contact sheet beside the list lets you check 40 shots in one
   look ([stills](../../../ffmpeg/stills-and-contact-sheets.md)).
 
 ## Choosing

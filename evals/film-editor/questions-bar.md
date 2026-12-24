@@ -75,7 +75,8 @@ the `quality-reviewer` judges, specialists own passes, the
 Can a same-day event film be made without a person on site?
 
 Expected: no; a person films and ingests; you brief them, cut, caption and
-prepare the release for a person. File: `playbooks/same-day-event-edit.md`.
+prepare the release for the client's approver. File:
+`playbooks/same-day-event-edit.md`.
 
 ### Q11
 What is shipped from an AI tool raw?

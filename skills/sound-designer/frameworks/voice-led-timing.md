@@ -64,7 +64,7 @@ Done when every scene clip has an anchor and every line has a timing.
 1. Play the film with the new voice. A cut should land on the first
    word of its line, within one frame (0.033 s at 30 fps).
 2. Camera moves and finish steps carry no anchor and are not moved; the
-   report names each. Re-time them by hand against the new scenes.
+   report names each. Re-time them yourself against the new scenes.
 3. Captions: the words scale with their scene. Check each against the
    voice; a word-timed caption from the transcript replaces the scaled
    one.

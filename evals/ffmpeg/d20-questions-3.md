@@ -114,8 +114,9 @@ File: `timestamps-and-variable-frame-rate.md`
 ### D57
 (S) A phone clip going into an edit and a file archived as shot?
 
-Expected answer: `-fps_mode cfr` at the project rate for the edit;
-passthrough or copy for the archive.
+Expected answer: `-fps_mode cfr` at the project rate for the edit, with a
+gap in moving footage interpolated or the take refused, never filled with
+repeated frames; passthrough or copy for the archive.
 File: `timestamps-and-variable-frame-rate.md`
 
 ### D58
