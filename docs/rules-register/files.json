@@ -86198,10 +86198,11 @@
   },
   {
    "id": "skills/motion-design/catalogue/canvas-and-3d-1.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "a picture and never form one."
+    "a picture and never form one. ⏎ - Reduced motion: Show the ",
+    "poster only; do not play. [S903][S904]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86212,12 +86213,12 @@
   },
   {
    "id": "skills/motion-design/catalogue/canvas-and-3d-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Not for: Photos with no clean layers; touch (use device ",
-    "tilt only if asked). ⏎ - Reduced motion: Do not create the ",
-    "ring; the system cursor stays."
+    "- Reduced motion: Show the poster only; do not play. ",
+    "[S903][S904] ⏎ - Not for: Photos with no clean layers; ",
+    "touch (use device tilt only if asked)."
    ],
    "check": "review",
    "reasonKey": "guidance",

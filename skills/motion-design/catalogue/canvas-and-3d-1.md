@@ -152,6 +152,19 @@ a picture and never form one.
 
 - Near alternative: a still picture from the order, with no motion.
   [judgment]
+- Looks: A filmed or generated loop of the subject behind the words.
+- Fits: A hero ground that needs slow movement.
+- Not for: Anything a shader or a dot field would have drawn from nothing.
+- Numbers: One muted loop of 6 to 10 s with its poster. [judgment][S903]
+- Reduced motion: Show the poster only; do not play. [S903][S904]
+- Phone cost: A small file per width; pause off screen. [judgment]
+- RTL: The film is neutral; mirror the words, not the picture.
+- Checked: markup only, not run in a browser here. [judgment]
+
+```html
+<video src="ground.mp4" poster="ground.jpg" muted loop playsinline
+  data-autoplay></video>
+```
 
 ## 68. Shader hover warp
 

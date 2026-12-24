@@ -1312,9 +1312,9 @@
  {"dir":"catalogue","files":[
   {"file":
    "canvas-and-3d-1.md",
-   "hash":"42b744563c",
+   "hash":"a3032ba99a",
    "tags":[
-   "const","judgment","texture","height","width","reduced","canvas",
+   "const","judgment","texture","width","height","reduced","canvas",
    "card"
   ],"sections":[
    [1,1,"Three dimensions and canvas (1)"],
@@ -1323,22 +1323,22 @@
    [82,2,"65. CSS 3D carousel"],
    [116,2,"66. Cursor spotlight"],
    [147,2,"67. Particle field (not used in client work)"],
-   [156,2,"68. Shader hover warp"],
-   [210,2,"69. Ripple displacement"]
+   [169,2,"68. Shader hover warp"],
+   [223,2,"69. Ripple displacement"]
   ]},
   {"file":
    "canvas-and-3d-2.md",
-   "hash":"c9f7c10ed0",
+   "hash":"c82316c1c7",
    "tags":[
-   "judgment","const","drag","reduced","width","canvas","still","three"
+   "judgment","reduced","const","drag","width","canvas","checked","still"
   ],"sections":[
    [1,1,"Three dimensions and canvas (2)"],
    [20,2,"70. Noise gradient background (not used in client work)"],
-   [29,2,"71. Turntable with drag orbit"],
-   [70,2,"72. Depth layers follow cursor"],
-   [104,2,"73. Burst on success"],
-   [139,2,"74. SVG path morph"],
-   [167,2,"75. Cursor follower"]
+   [42,2,"71. Turntable with drag orbit"],
+   [83,2,"72. Depth layers follow cursor"],
+   [117,2,"73. Burst on success"],
+   [152,2,"74. SVG path morph"],
+   [180,2,"75. Cursor follower"]
   ]},
   {"file":
    "choosing.md",

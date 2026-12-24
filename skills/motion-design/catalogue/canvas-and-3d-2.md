@@ -25,6 +25,19 @@ ground of one or two colours.
 
 - Near alternative: a plain two-colour ground, with no animation.
   [judgment]
+- Looks: A generated loop from the client's own idea, or a plain ground.
+- Fits: A hero ground that needs slow movement.
+- Not for: Anything a shader or a dot field would have drawn from nothing.
+- Numbers: One muted loop of 6 to 10 s with its poster. [judgment][S903]
+- Reduced motion: Show the poster only; do not play. [S903][S904]
+- Phone cost: A small file per width; pause off screen. [judgment]
+- RTL: The film is neutral; mirror the words, not the picture.
+- Checked: markup only, not run in a browser here. [judgment]
+
+```html
+<video src="ground.mp4" poster="ground.jpg" muted loop playsinline
+  data-autoplay></video>
+```
 
 ## 71. Turntable with drag orbit
 

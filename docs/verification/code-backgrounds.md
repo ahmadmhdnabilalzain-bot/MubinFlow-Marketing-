@@ -96,3 +96,6 @@ script. Screens were looked at.
   only, same sentence.
 - web-blocks pages (generated). Said: liquid and light backgrounds offered.
   Now: listed as not on client pages.
+
+- motion-design/code-or-generation.md. Said: what code may draw. Now: also
+  the three things that stand in place of a drawn picture or background.

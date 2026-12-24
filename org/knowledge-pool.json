@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1721,
-   "bytes": 11225164
+   "bytes": 11226424
   },
   "logo-and-identity/craft": {
    "files": 899,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10499967
+   "bytes": 10501227
   },
   "seo-geo/craft": {
    "files": 944,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11145781
+   "bytes": 11147041
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10143447
+   "bytes": 10144707
   },
   "website/order-steps": {
    "files": 61,
@@ -33114,16 +33114,16 @@
      "canvas-and-3d-1.md": [
       "Three dimensions and canvas (1)",
       "Techniques 63 to 69 of the [catalogue](index.md...",
-      "53813f7fb3918333",
+      "aa92f51d1aec64a6",
       "craft",
-      11973
+      12601
      ],
      "canvas-and-3d-2.md": [
       "Three dimensions and canvas (2)",
       "Techniques 70 to 75 of the [catalogue](index.md...",
-      "7527dec27d5fe4e5",
+      "660f3e25e0451ebc",
       "craft",
-      8468
+      9100
      ],
      "choosing.md": [
       "Choosing and combining catalogue techniques",
