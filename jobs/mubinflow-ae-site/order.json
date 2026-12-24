@@ -1947,6 +1947,30 @@
       }
     ]
   },
+  "unbuilt": {
+   "MubinFlow - Projects": [
+    "quality",
+    "safety",
+    "permit",
+    "authority approval",
+    "authority inspection",
+    "authority permission",
+    "material",
+    "delivery",
+    "deliveries",
+    "budget",
+    "cost",
+    "money",
+    "claim",
+    "variation",
+    "tender",
+    "client decision",
+    "handover",
+    "chat",
+    "specified",
+    "specification"
+   ]
+  },
   "conceptNotes": [
     {
       "by": "lead",

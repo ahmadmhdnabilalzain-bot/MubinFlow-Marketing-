@@ -11,15 +11,26 @@ export const productOf = (f, name) => list(f.products)
 
 const sentences = (t) => String(t).split(/(?<=[.!?])\s+|\n/);
 
+/** Parts of this product that exist only as example pages. */
+const unbuiltOf = (f, product) => list(f.unbuilt?.[product?.name]);
+
+/** Those of them the text names, as whole words. */
+const namedUnbuilt = (f, product, text) => unbuiltOf(f, product)
+  .filter((w) => new RegExp(`\\b${w}s?\\b`, 'i').test(text));
+
 export function productFaults(f, name, english) {
   const product = productOf(f, name);
   if (!product) return [];
   const filed = lineOf(f, product.name)?.en;
-  const approvals = sentences(english)
-    .filter((s) => /\bapprov\w+/i.test(s)).length;
+  // the line says who approves; approvals as a part of the product's
+  // own work (drawings, authorities) are not that line
+  const approvals = sentences(english).filter((s) => /\bapprov\w+/i.test(s)
+    && /\b(you|your|we|clients?)\b/i.test(s)).length;
   return [
     ...(/\beverything\b/i.test(english)
       ? ['says "everything": name what the product covers'] : []),
+    ...namedUnbuilt(f, product, english)
+      .map((w) => `names "${w}", which is not built yet: leave it out`),
     ...(filed && !english.includes(filed)
       ? [`leaves out the filed line, word for word: "${filed}"`] : []),
     ...(approvals > 1 ? ['says the approval line more than once'] : []),
@@ -47,5 +58,8 @@ export function productTask(f, name) {
   // a page carries the short name; `live` lists the full one
   const own = list(f.live).includes(productOf(f, name)?.name)
     ? WHOLE_PAGE : '';
-  return `${filedTask(f, name)}${own}`;
+  const not = unbuiltOf(f, productOf(f, name));
+  const without = not.length ? ` Not built yet, so never name or describe: `
+    + `${not.join(', ')}.` : '';
+  return `${filedTask(f, name)}${own}${without}`;
 }
