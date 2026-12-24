@@ -29,8 +29,8 @@ Re-marked in round 49 (audit): the engine, marketing, intake-reader,
 signup, field-library and reader-panel suites were run and passed.
 Ledger 4er stands: no person is in the loop. The pack takes the
 client's intake as files, links and notes, with no discovery call and
-no kick-off meeting: the kick-off is written. `tools.md` says the product has no e-signature; those rows are
-judged on the on-screen flow. "Taught in" names the pack files that
+no kick-off meeting: the kick-off is written. `tools.md` says the product
+has no e-signature; those rows are judged on the on-screen flow. "Taught in" names the pack files that
 teach each row; rows with product code say so.
 
 ## Summary of state

@@ -161,3 +161,17 @@ not edited. Faults to mend at source:
   client films; we book no shoot (4so).
 - Same file C07 (code): finish `DENOISE_BOUNDS` 25 per cent, edit test 30,
   pass line 30. Stated in the row; code to settle one figure.
+- docs/standards/skill-matrix-community-manager.md CM08: WhatsApp funnel,
+  template send to a list, state built. Now: private Meta replies only, no
+  WhatsApp chat or send; partly built; counts moved. Why: 4uf, settled
+  "never WhatsApp chats". Code: `packages/connect-whatsapp` send tools.
+  Packs: `frameworks/whatsapp-economics-and-policy.md`,
+  `whatsapp-message-count-design.md`, `run-dm-funnels-and-shop-questions.md`
+  in `skills/community-manager/` to check.
+- Same file intro: said nothing on which service holds replies. Added: ads
+  management.
+- Same file CM09: advocate and UGC creator work with no limit. Added: advice
+  only, creators held (4so). Pack:
+  `playbooks/source-and-brief-ugc-creators.md` to check.
+- Same file CM10: cover "until morning", window unstated. Now: 15 minutes at
+  any hour. Why: settled comments and DMs.
