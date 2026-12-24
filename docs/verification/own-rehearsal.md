@@ -60,6 +60,13 @@ was loosened for it.
 
 Seen with the real product screens and a stand-in model and Lighthouse.
 
+## Also open
+
+- The builder still offered the `shader-light` background at the time of
+  this run. It is being closed on `claude/w-code-backgrounds`.
+- The builder has no way to take the directed walk-in opening
+  (`claude/w-walk-in`) as a part: it would place its own.
+
 ## What waits for the owner
 
 1. **One of three.** "Which should mubinflow.ae carry: live 3D, or 3D

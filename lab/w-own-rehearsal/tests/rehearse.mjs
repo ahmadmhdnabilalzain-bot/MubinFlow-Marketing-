@@ -92,7 +92,10 @@ const planOf = (task) => {
 };
 const design = async (r) => (/^page-/.test(r.unit)
   ? { text: JSON.stringify(planOf(r.task)), model: r.model, costUsd: 0 }
-  : fixture(r));
+  : noCodeBackground(await fixture(r)));
+// no picture drawn by code, backgrounds included: the scene is none
+const noCodeBackground = (a) => ({ ...a,
+  text: a.text?.replace(/("scene":\s*)"[^"]+"/g, '$1"none"') });
 const ask = stepAsk(async (r) => {
   note('seat', r.unit ?? r.step ?? 'ask');
   if (r.unit !== undefined) return design(r);
