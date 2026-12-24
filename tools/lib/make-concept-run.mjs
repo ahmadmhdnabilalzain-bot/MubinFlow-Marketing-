@@ -32,7 +32,7 @@ import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
 import {
-  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewContext,
+  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
@@ -191,9 +191,10 @@ async function startOf(w, order, base, kept, extra, bench0, version,
     screens || 'none named', distinct0,
     [directions, elementNote()].filter(Boolean).join('\n'));
   // the order's own words are never cut; what we add is printed apart
-  const words = lean.length + orderContext(order).length;
-  console.log(`SIZE concept maker: the order's words ${words} characters; `
-    + `our task and gates ${shared.length - words}`);
+  const words = [lean, orderContext(order)];
+  console.log(`SIZE concept maker: our task and gates ${
+    ownTokens(shared, words)} tokens (capped); the order's words ${
+    words.join('').length} characters (never cut)`);
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
     shared };

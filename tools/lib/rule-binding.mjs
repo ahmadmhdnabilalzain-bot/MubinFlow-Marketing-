@@ -57,3 +57,27 @@ export function leanRules(blocks, ids, task, root) {
       .flatMap(([name, body]) => [`### ${name}`, body, ""]),
     bindingPage(root), ""].join("\n");
 }
+
+/** The blocks of a step that has its own row in `steps`: those bound to
+ * one of the step's actions. The flow names the step for every call in
+ * it, so makers and reviewers read the same bytes (4vc). */
+export function stepBlocks(blocks, step, root) {
+  const map = step && json(root, "rule-actions.json");
+  const ids = map?.steps?.[step];
+  return ids ? blocks.filter(([name]) => binds(map, name, ids)) : blocks;
+}
+
+/** A paragraph this long is worth sending only once. */
+const REPEAT_MIN = 200;
+
+/** `message` without the paragraphs `system` already carries whole. */
+export function unrepeated(message, system) {
+  const seen = new Set(system.split("\n\n").map((p) => p.trim()));
+  return message.split("\n\n").filter((p) => {
+    const t = p.trim();
+    if (t.length < REPEAT_MIN) return true;
+    const again = seen.has(t);
+    seen.add(t);
+    return !again;
+  }).join("\n\n");
+}
