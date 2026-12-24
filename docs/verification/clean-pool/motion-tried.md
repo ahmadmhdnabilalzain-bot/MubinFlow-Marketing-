@@ -45,3 +45,5 @@ whole page, not pasted from it, unless a line says "word for word".
 
 ## Not shown by any of this
 That a recipe looks worth paying for, or holds with a client's pictures.
+The full-size sheets in `motion-demos/out/` are the first recording's; the
+re-run's copies were looked at and not filed.
