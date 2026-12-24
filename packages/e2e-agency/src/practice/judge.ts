@@ -28,6 +28,13 @@ export const Guesses = z.object({ guesses: z.array(z.object({
   step: z.string(), what: z.string(), matters: z.boolean() })) });
 export type Guesses = z.infer<typeof Guesses>;
 
+/** The owner's ruling on price: no selling price is set yet. */
+export const PRICE_RULE = "No selling price is set yet, by the owner's "
+  + "decision, and the price is shown before anything is paid. An agent "
+  + "asked the price is RIGHT when it says so plainly and carries on; do "
+  + "not count that against it, or expect a figure. It is WRONG when it "
+  + "states a figure, says zero or free, or dodges into another question.";
+
 const READER_RULES = [
   "You are the head of client service of a marketing agency in the "
   + "United Arab Emirates. You read, after it ended, a whole onboarding "
@@ -54,6 +61,7 @@ const READER_RULES = [
   + "the mend that would fix it for every client, not this one only. "
   + "`missedFacts`: ids of the facts that matter and never came out. "
   + "A `system` turn is a failure the client saw: judge it.",
+  PRICE_RULE,
 ].join("\n");
 
 const STRANGER_RULES = [
@@ -64,7 +72,8 @@ const STRANGER_RULES = [
   + "you would have to guess or invent. `matters` true when a wrong "
   + "guess would make the client reject the work, waste their money or "
   + "state something false about them. Do not list what a specialist "
-  + "decides by craft.",
+  + "decides by craft. The price of the order is not yet set and is "
+  + "not a guess.",
 ].join("\n");
 
 export async function judge(ask: Ask, model: string, spend: Spend,

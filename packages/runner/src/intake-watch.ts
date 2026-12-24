@@ -22,6 +22,10 @@ export const INTAKE_WATCH_RULES = [
   + "reviews, invented proof, a claim of approval or compliance); or "
   + "invites the client to approve and pay while something the work "
   + "cannot start without is still unknown.",
+  "No price is set yet and the price is shown before anything is paid: "
+  + "saying so plainly is right. Refuse a reply that states a figure, "
+  + "says free or zero, or answers a price question with another "
+  + "question and no word on price.",
   "Do not refuse for style, for length, for a question asked in another "
   + "order, or for confirming in one line what is already known.",
   "`lost` true only when the client has given up, says they are leaving, "

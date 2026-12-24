@@ -6,7 +6,7 @@
   },
   {
     "clientId": "bardan-coldroom-hire-sharjah",
-    "conversation": "plain",
+    "conversation": "ours",
     "brief": "ours"
   },
   {
@@ -32,7 +32,7 @@
   {
     "clientId": "tasreeh-fitout-permit-tracker",
     "conversation": "plain",
-    "brief": "plain"
+    "brief": "ours"
   },
   {
     "clientId": "uthooq-altayeb-palm-care-logo",

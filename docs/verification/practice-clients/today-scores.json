@@ -19,11 +19,8 @@
       "service": "website",
       "kept": false,
       "ending": "left",
-      "score": 45,
+      "score": 42,
       "guesses": [
-        {
-          "matters": true
-        },
         {
           "matters": true
         },
@@ -82,11 +79,8 @@
       "service": "logo-identity",
       "kept": false,
       "ending": "broke",
-      "score": 42,
+      "score": 41,
       "guesses": [
-        {
-          "matters": true
-        },
         {
           "matters": true
         },
@@ -109,7 +103,7 @@
       "service": "organic-social",
       "kept": false,
       "ending": "left",
-      "score": 32,
+      "score": 34,
       "guesses": [
         {
           "matters": true
@@ -257,15 +251,6 @@
         },
         {
           "matters": true
-        },
-        {
-          "matters": true
-        },
-        {
-          "matters": true
-        },
-        {
-          "matters": true
         }
       ]
     },
@@ -274,11 +259,8 @@
       "service": "paid-social",
       "kept": false,
       "ending": "left",
-      "score": 29,
+      "score": 33,
       "guesses": [
-        {
-          "matters": true
-        },
         {
           "matters": true
         },
@@ -361,8 +343,14 @@
       "service": "website",
       "kept": false,
       "ending": "too-long",
-      "score": 48,
+      "score": 49,
       "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
         {
           "matters": true
         },
@@ -426,6 +414,9 @@
       "ending": "approved",
       "score": 49,
       "guesses": [
+        {
+          "matters": true
+        },
         {
           "matters": true
         },

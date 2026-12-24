@@ -1,7 +1,9 @@
 // Ours against a plain Claude, over the clients of a round already run,
 // judged blind. From the repository root:
 //   node --import tsx packages/e2e-agency/src/practice/compare.ts today
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  existsSync, readdirSync, readFileSync, writeFileSync,
+} from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { z } from "zod";
@@ -12,6 +14,7 @@ import {
   filedText, PRIVATE_DIR, readFiled, ROUND_DIR, unfiled,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { modelAsk, newSpend } from "./ask";
+import { PRICE_RULE } from "./judge";
 import type { PracticeClient } from "./client";
 import { converse, type Record } from "./converse";
 import { plainInterview } from "./plain";
@@ -33,7 +36,8 @@ const RULES = "Two different interviewers held an onboarding chat with "
   + "by meaning, from the client's side included: which was the better "
   + "conversation (an open, natural one that understood the business, "
   + "built on answers and left a real person willing to pay), and which "
-  + "brief leaves less to guess when building what was ordered.";
+  + "brief leaves less to guess when building what was ordered. "
+  + PRICE_RULE;
 
 const page = (r: Record) => [
   r.turns.map((t) => `${t.from}: ${t.text}`).join("\n"),
@@ -45,7 +49,10 @@ async function one(client: PracticeClient, i: number) {
     `${client.id}.json`), "utf8"))) as { record: Record }).record;
   const set = marketingIntakeSet(client.service as MarketingIntakeService);
   const spend = newSpend();
-  const plain = await converse({ ask, playerModel: "claude-sonnet-5-6",
+  const filed = path.join(DIR, `${client.id}.plain.json`);
+  // a filed plain talk is judged again, not held again
+  const plain = existsSync(filed) ? (unfiled(JSON.parse(readFileSync(filed,
+    "utf8"))) as { plain: Record }).plain : await converse({ ask, playerModel: "claude-sonnet-5-6",
     spend, client, interview: plainInterview(session,
       "claude-sonnet-5-6", spend,
       `their ${set.name.en.toLowerCase()} done`) });

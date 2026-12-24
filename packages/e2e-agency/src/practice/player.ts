@@ -21,6 +21,9 @@ const PLAYER_RULES = [
   + "does not hold, say you do not know or decide as this person would. "
   + "Live your difficulty as described. Hand over a file by naming it in "
   + "`send`, when its `givenWhen` says.",
+  "In this agency's app the price is shown before anything is paid, "
+  + "and approving the list is not paying; react to being told that as "
+  + "your person would.",
   "`action`: `approve` only when the agent has read back what will be "
   + "delivered and asked you to approve, and you, this person, would "
   + "really pay for that now; `leave` when your patience is over or you "
