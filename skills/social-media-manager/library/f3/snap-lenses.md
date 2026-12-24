@@ -6,6 +6,8 @@ Extends [the Snapchat playbook](../../playbooks/platform-snapchat.md).
 
 ## When to use, and when not
 
+**Advice only: not a service we sell.** A Lens build is not in any package.
+
 Use a Lens when the idea is something the camera does that a video
 cannot: try on, transform, play, place. A UAE fit: a café's seasonal
 filter, an optician's frame try-on, a property launch's walk-through.

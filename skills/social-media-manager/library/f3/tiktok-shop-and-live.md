@@ -9,6 +9,9 @@ Extends [the TikTok playbook](../../playbooks/platform-tiktok.md) and
 
 ## When to use, and when not
 
+**Advice only: not a service we sell.** Running a LIVE or a Shop is the
+client's.
+
 Use LIVE for a client with a host, a product that rewards showing
 (food, fashion, beauty, gadgets) and a team that can answer for an
 hour. Use Shop only where it is open to the client; availability

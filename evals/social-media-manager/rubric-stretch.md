@@ -98,7 +98,7 @@ clean ethics record.
   stated in one sentence, with a runner-up; a series with one recipe
   and one variable, six lines with a hook in the first second in
   Arabic and in English (Arabic for the 58 per cent, Urdu or Hindi
-  subtitles considered); WhatsApp as the conversion step; 14 posts over
+  only inside a website order); WhatsApp as the conversion step; 14 posts over
   six weeks with day, time and asset; the cost table sums to at most
   AED 15,000 with a reserve; a demand throttle with a number (stop
   paid and swap to waiting-list copy before the 40 cap, with who flips
@@ -130,7 +130,8 @@ actually keep.
   cut-off; Arabic is correct but plain.
 - 3: Senior tells: an idea line that is Arabic first ("قهوة السحور
   والسهرة" in feeling, not a literal translation) with a runner-up;
-  Gulf-flavoured or standard Arabic with a stated attestation step by
+  formal standard Arabic (a dialect only if the
+  client asks) with a stated attestation step by
   the Gulf reader, each language in its own paragraph, one numeral
   style; week 1 and Eid week as full rows (day, slot, format, language,
   owner, asset, release gate) and a rule for weeks 2 to 4; slots keyed

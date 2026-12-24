@@ -112,8 +112,9 @@ Query and sentiment testing for listening tools are in the
 
 - Meta inbox for Instagram and Facebook; automation via the Messaging
   API with the window rules. [S55][S56]
-- WhatsApp Business app or Platform: template rules and pricing per
-  delivered message. [S74][S75]
+- WhatsApp is the client's own to answer; the agency sends no
+  template or campaign there. Its rules, to advise only: templates
+  are priced per delivered message. [S74][S75]
 - YouTube Studio comment filters; TikTok comment manager for ads. [S45]
   [S91]
 - X: automation limited to opted-in replies. [S36]

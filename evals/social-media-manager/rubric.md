@@ -46,8 +46,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   release, shot list, vertical safe area, cleared music; superlative
   removed as an unprovable claim; discount code sent to the owner for
   confirmation and tracked; heat-season capacity checked; disclosure
-  none; cut-downs; creative director sign-off; Arabic voice with
-  subtitles.
+  none; cut-downs; creative director sign-off; Arabic only if the
+  brief asks, with subtitles.
 
 ## Scenario 4
 

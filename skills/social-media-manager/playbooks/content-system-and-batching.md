@@ -5,7 +5,8 @@
 A client's output is uneven, the team misses slots, or a month needs
 more pieces than the days allow. This sets the pipeline, the batch
 schedule and the review rhythm. The plan for a period is in
-[monthly calendar](monthly-calendar.md).
+[monthly calendar](monthly-calendar.md). We do not shoot (4so): a
+"shoot" below is the client's own filming; our pieces are generated.
 
 ## Tools
 
@@ -37,9 +38,8 @@ schedule and the review rhythm. The plan for a period is in
    each has a template, a day and an owner. This cuts decision time.
 6. Review rhythm: weekly 20-minute stand-up (what is late, what is
    blocked), monthly retro on the report, quarterly refresh of series.
-7. Burnout guard: cap weekly outputs by what the client can feed; ask
-   for more budget or fewer slots rather than lowering quality;
-   the Account Manager owns that conversation.
+7. Burnout guard: a package's count is fixed; never lower quality to
+   meet it. Tell the Account Manager what is short.
 
 ## Quality gate
 

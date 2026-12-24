@@ -32,9 +32,10 @@ lays out a post when both are asked.
 ## Craft rules
 
 - Write Arabic for the Gulf: Modern Standard Arabic with a warm tone, or
-  Khaleeji only when brand voice calls for it and the gulf-reader's
-  attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`)
-  attests it. Never machine-translate then publish.
+  a dialect only when the client asks for it (4um) and the
+  gulf-reader's attested-usage check
+  (`../../gulf-reader/frameworks/attested-usage.md`) attests it. Never
+  machine-translate then publish.
 - Put each language in its own paragraph; mixed-direction lines break
   punctuation and hashtags. Hashtags go at the end, one script per
   line.
@@ -50,9 +51,8 @@ lays out a post when both are asked.
 
 Reply in the language of the commenter. A mixed comment gets the
 language of its main verb. Urdu, Hindi, Tagalog and others: reply in
-English with a courteous line in their language only if the
-automated readers cover that language; otherwise move the case to
-private with the client contact.
+English and move the case to private with the client contact; other
+languages are sold only inside website orders.
 
 ## Worked mini-example
 
