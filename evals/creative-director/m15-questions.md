@@ -158,8 +158,9 @@ libraries-and-ai.md`.
 
 ### M37 (selection) Ten days, AED 18,000, 14 pack shots on one layout. Shoot
 all, generate, or half-day shoot plus template?
-Half-day product shoot plus template; a generated pack is a misfit for an
-exact product. `playbook-route-for-brief.md`.
+Hold each pack from the client's photograph, generate only the scene, use
+one template; we shoot nothing, and a wholly generated pack is a misfit.
+`playbook-route-for-brief.md`.
 
 ### M38 (selection) A pitch needs a mood frame in a day. Generated stills or a
 shoot?
