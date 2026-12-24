@@ -11,6 +11,10 @@ looked and found no source. Arabic lines below are my own, short, and
 written for the Gulf; each is `[4cx pending]` until the attested-usage
 check runs. Nothing here is a claim of compliance.
 
+Settled since this study, and above anything below: copy is formal MSA
+unless the client asks for a dialect; the client's languages are asked
+on every order; the work is for the UAE only.
+
 ## 1. How strong the sources are
 
 - Dubai Lynx 2026 winners, Campaign ME, 2026-10-09: award list; firm on
@@ -77,8 +81,8 @@ Where the sources disagree or are silent:
   UAE); one in five used luxury words (Levant: one in seven); fewer
   than one in 200 mentioned free delivery; about nine in ten used
   Western digits. It describes small-business use of an AI tool, so it
-  shows habit, not effect. It does support `[judgment]`: start in
-  Arabic even for an English-named brand.
+  shows habit, not effect. It does suggest `[judgment]` that an
+  English-named brand may still want Arabic: ask the client.
 - **Written Arabic form of a name.** Mohamed et al. (2025, N=217, GCC,
   cross-sectional): 63.5% said an Arabic logo version improved recall;
   78.3% tied visually harmonious Arabic logos to professionalism.
@@ -119,8 +123,8 @@ I describe what each does and do not reproduce scripts.
   (84% support a unified civil law) are KAFA's own; method not given.
   Lesson: reuse a form the listener already knows by ear, keep its
   beat, change what it says. A Gulf equivalent could be a Nabati
-  couplet pattern or a Eid greeting form; it needs a Gulf native
-  writer and a source, never written from memory (`humour-and-wordplay`).
+  couplet pattern or a Eid greeting form; it needs a source and the
+  Arabic gate, never written from memory (`humour-and-wordplay`).
 - **stc "Speak My Language"**: the title misleads. VML's page calls it
   a tool for gamers with autism; it is not a dialect piece. Noted so
   no one cites it as one.
@@ -178,8 +182,8 @@ speaker, not as the idea.
   vendors with an interest. Our pack already forbids unreviewed
   machine text.
 - A story, a slogan and a hook each need their own treatment: slogan
-  to Arabic first, caption to a spoken register, legal line to MSA
-  `[judgment]`.
+  to Arabic first; captions and legal lines in MSA, a spoken
+  register only when the client asks for a dialect `[judgment]`.
 
 ## 6. Voice-over and script
 
@@ -228,15 +232,17 @@ speaker, not as the idea.
 
 1. Say which of the three registers a line uses and why.
 2. Treat "dialect wins" as a test, not a rule; log the result.
-3. For a pan-Gulf buy, write the white register and mark dialect
-   words per country.
-4. Start in Arabic even for a Latin-named brand; keep the Latin name.
+3. Write formal MSA for the UAE; use a dialect only when the client
+   asks for it.
+4. Ask the client's languages; a Latin-named brand keeps its name.
 5. Let a ritual, a tension or a mechanism carry the idea.
-6. Reuse a known form (chant, greeting, saying) only with a Gulf
-   native writer and a source.
+6. Reuse a known form (chant, greeting, saying) only with a source,
+   checked by the Arabic gate.
 7. Do not cite stc "Speak My Language" as a dialect case.
 
 ## 10. What our packs lack
+
+These gaps are as found on the date above; read the pack before acting.
 
 Each row: pack file, then the missing point.
 
@@ -250,11 +256,7 @@ Each row: pack file, then the missing point.
    unproven. The only measured test found (Algernas and Aldholmi,
    2021, 15 listeners) shows no perception gap. Add a one-line caveat
    and a pointer to `testing-copy.md`.
-3. `arabic-craft.md` and `uae.md` are UAE-framed. Saudi (Najdi,
-   Hijazi), Kuwaiti, Qatari, Omani and Bahraini copy has no home in
-   the copywriter pack; `social-media-manager/frameworks/
-   localisation.md` line 38 says the markets differ and sends the
-   reader to another pack. KSA is the largest buy in the sources.
+3. (Withdrawn: copy for other Gulf markets is not ours; UAE only.)
 4. `arabic-craft.md`, "Write it in Arabic": it tells the writer to use
    longer connected sentences but teaches no positive craft: paired
    words of equal weight, rhythm for the ear, reuse of a known form.
@@ -280,6 +282,5 @@ Each row: pack file, then the missing point.
 11. Digits: `arabic-craft.md` already cites Unicode's Western default;
     Adly's nine in ten Western digits is a second, practice-side
     source worth a clause.
-12. Not covered anywhere: the Ramadan pace split (KSA fast and
-    upbeat, UAE split; Think with Google, 2022) in the seasonal
-    playbook.
+12. Not covered anywhere: the UAE's split Ramadan pace (fast and
+    slow both; Think with Google, 2022) in the seasonal playbook.

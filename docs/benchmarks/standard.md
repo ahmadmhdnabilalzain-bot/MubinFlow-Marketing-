@@ -3,7 +3,8 @@
 The owner set 25 Instagram accounts as the minimum (LEDGER 4cp). This
 page turns the 827 pieces studied into one standard by media type: the
 measured norm, the best pieces in the set, and the bar the app must
-meet. People in a piece are AI characters (4cq). Gaps and proof tests
+meet. People in a piece are AI characters (4cq); a named real person is
+shown by their own photograph. Gaps and proof tests
 are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 
 ## How the numbers were made
@@ -110,8 +111,8 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Bar. 30 to 60 s at 1080x1920 with one character, one place and one
   product held true from shot to shot; a story with a turn, not a
   montage; captions or a voice that carry it with the sound off; a
-  hook in 2 s; an end card. Lengths over 60 s are offered only when
-  the 60 s film test passes (G19).
+  hook in 2 s; an end card. Our films run 30 to 45 s as standard and
+  never over 60 s (4wi).
 
 ## 5. Talking head: about 194 pieces, 24 accounts
 
@@ -127,9 +128,10 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
   - Podcast clip, 1.99M: https://www.instagram.com/reel/Df7a8aFsMt4/
 - Bar. One AI character with one face, hands, outfit and gait; 8 s
   clips chained to 30 to 60 s; mouth, jaw and teeth match the audio;
-  captions burned in; a voice that passes the attested-usage voice test; English
-  and Gulf Arabic. The speaker is an invented person, never a copy of
-  a real one.
+  captions burned in; a voice that passes the attested-usage voice test; the
+  languages the client chose (Arabic is formal MSA unless they ask for a
+  dialect; no Emirati voice). The speaker is an invented person, never a
+  copy of a real one.
 
 ## 6. Motion graphics and effects: 190 pieces with animated type
 
@@ -165,7 +167,8 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Bar. True shaped Arabic: letters joined, right to left, correct
   diacritics, a font with a real Arabic design, set beside Latin with
   matched weight. Every card and film signed by arabic-editor; 0
-  faults in 20 of 20 test words. Gulf copy that sounds native.
+  faults in 20 of 20 test words. Arabic copy is formal MSA unless the
+  client asks for a dialect.
 
 ## 8. Sound and music: 555 films
 
@@ -179,7 +182,8 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Best in set: Binghatti launch https://www.instagram.com/reel/DeKeX6fo77j/
   (orchestral-electronic at 120 BPM on the beat); Apple credits its
   tracks in captions: https://www.instagram.com/reel/DgsfUtOMO1J/
-- Bar. An original, cleared bed (ElevenLabs music) in the style the
+- Bar. An original, cleared bed (ElevenLabs music, and none in a client
+  piece until the agency music plan is in place) in the style the
   brief names, cut on the beat grid within 40 ms on 90 per cent of
   cuts, mixed to the platform loudness, effects on hits and whips,
   and a rights log naming source, licence and consent for every
@@ -197,9 +201,10 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
   terms. Real estate: brochure prose or bilingual lines. Law: 1,600.
 - Bar. Timed word by word within 100 ms, a legible sans-serif at 7 to
   9 per cent of frame height, 2 lines at most, inside the safe zone,
-  Arabic right to left; the post caption in the account's language
-  and dialect, no claim of compliance, prices and dates from the
-  client, and the attested-usage check on every Arabic line.
+  Arabic right to left; the post caption in the languages the client
+  chose (formal MSA unless they ask for a dialect), no claim of
+  compliance, prices and dates from the client, and the attested-usage
+  check on every Arabic line.
 
 ## Where the standard bites first
 

@@ -10,32 +10,43 @@
 > STUDY: ALL 53 ACCEPTED (23 Dec 23:46Z; Umami Land last, from films).
 > Final version of each: `docs/briefs/attachments/study-sources.txt`,
 > and `claude/w-study-close-r17` for landonorris and umami-land.
-> RUNNING (24 Dec 01:25Z, branch = `claude/` + name; ids by
-> list_sessions with children). About 25 sessions can run at once: a
-> start beyond that is refused, the session stays PENDING and needs one
-> message when a place is free. Archive finished ones first.
-> POOL AUDIT (5az). Settled answers: `org/settled/` (README = rulings,
-> stands above all; RULINGS.md = 306 answers short). Nothing is open.
-> JOINED here: rule cards (every ledger entry reaches its agents or has a
-> written reason; `node tools/rule-reach.mjs` proves it), 21 pack lanes
-> (all of pack-lanes.txt but those below), ads mends, no-drawn review,
-> film sizes, video sources, missed items.
-> PACK LANES RUNNING: logo, edit, community, director, sound, account,
-> ops, colour, project, kit (with external); generation comes last.
+> NOW: THE FULL AUDIT, LINE BY LINE (5bg, his order 24 Dec: "i want a
+> full audit line by line for the pool"). Never say the pool is audited
+> until `node tools/line-audit.mjs status` exits 0. Brief
+> docs/briefs/w-line-audit.md; 57 units in
+> docs/briefs/attachments/line-audit/; one session each, titled "MF line
+> audit: unit N", branch `claude/w-line-N`. Per unit: read its diff,
+> re-read some "0 faults" files yourself (a miss sends the reader back),
+> join, `check N`, then the next unit.
+> JOINED: 9, 10 (both readers on a second pass). SENT BACK: 6, 7.
+> RUNNING: 1 to 5 (sessions titled "MF second read: films / design /
+> service / platforms / exams"), 8, 11, 12. PENDING, need one message
+> when a place is free: 20, 23, 36. NEXT: 14, 24, 35, 38, 39, 40, 31, 32,
+> 26, 28; 13, 17, 34, 21, 22 once the first readers of account, colour,
+> ops and director are done; 44 to 48 after the website reader; 49, 50
+> last; 51 to 57 exams.
+> FOUND: study answers invented by the viewing model without the piece
+> (tokens in about 212); unit 7 traces them and builds the guard.
+> rules-in-force.md prints replaced rules: unit 9's session mends it.
+> Website reader (w-second-read.md point 7) writes the one full website
+> guide from every ask he ever made; show him the full list then.
+> About 25 sessions can run at once: a start beyond that stays PENDING.
+> Ids by list_sessions with children. Archive finished ones first.
+> POOL AUDIT, first reading (5az). Settled answers: `org/settled/`
+> (README = rulings, above all; RULINGS.md = 306 answers short). All
+> lanes joined but generation; account, colour, ops, director still
+> push small mends: join their last push.
 > w-join-mends: a batch road that records changed pack files (one by one
 > takes a day: do NOT run `npm run gen:text` before it lands; use
-> tools/lead/regen.sh), then tests that assert old answers.
-> w-language-asked (5bf): the client is always asked the language, his
-> answer rules the order, ads too.
+> tools/lead/regen.sh), then the failing tests of pull request 69.
 > CODE RUNNING: w-settled-code, w-site-rules (5bb), w-every-no (5bc, 5bd),
-> w-pack-scripts, w-logo-symbol (5be; no spend before the lead has seen
-> its test plan), w-launch-mends, w-film-method, w-bar-join.
-> FINISHED, NOT JOINED: w-frame-rate, w-title-kit, w-maker-guides (read
-> Happy Wan against the maker's page first).
+> w-language-asked (5bf), w-logo-symbol (5be; no spend before the lead
+> has seen its test plan), w-film-method, w-bar-join.
+> FINISHED, NOT JOINED: w-pack-scripts, w-frame-rate, w-title-kit,
+> w-maker-guides (read Happy Wan against the maker's page first).
 > NEVER file a new entry `lead` when it binds client work.
-> Told him: Emirati dress is for citizens only in adverts (Dubai manual),
-> so no generated person wears it; generated music needs ElevenLabs Scale
-> (299 dollars a month) before any client piece carries it, not now.
+> Told him: generated music needs ElevenLabs Scale (299 dollars a month)
+> before any client piece carries it, not now.
 > NEXT: those joins, pull request 69 to green, merge; then mubinflow.ae
 > through the flow.
 > WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
@@ -59,7 +70,7 @@
 
 ## START HERE
 
-Updated: 2026-12-24T01:25Z (lead)
+Updated: 2026-12-24T01:45Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
