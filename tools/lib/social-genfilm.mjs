@@ -35,9 +35,8 @@ import { promptTrace } from './plan-prompt.mjs';
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm(a) {
-  const r = await genFilm(a);
-  // every paid call asked for so far, shown with the answer
-  const calls = paidCalls(a.dir, a.id);
+  // every paid call asked for so far is shown with the answer
+  const r = await genFilm(a), calls = paidCalls(a.dir, a.id);
   return calls.length ? { ...r, paidCalls: calls } : r;
 }
 
