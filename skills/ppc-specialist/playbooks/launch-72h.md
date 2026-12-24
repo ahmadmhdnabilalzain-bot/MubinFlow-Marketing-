@@ -47,12 +47,13 @@ stops, export access to platform reports.
   [judgment].
 - No conversion after spend of 2 times target CPA: alert, then check
   tracking and the funnel (page, form, reply). At 3 times (and 7 days
-  for an ad), with tracking confirmed firing, pause.
+  for an ad), with tracking confirmed firing, pause at
+  the client's release level ([guardrails](../frameworks/guardrails.md)).
 - Disapproval: go to [disapproval](disapproval.md).
 - Click-through very high with no sessions: check final URLs and invalid
   traffic.
-- Wasteful search terms: add negatives right away; that is a safe
-  change.
+- Wasteful search terms: propose the negatives at once; they go in at
+  the client's release level.
 
 ## What not to do
 
@@ -78,8 +79,9 @@ in the change log.
 
 ## Spend guardrail
 
-Daily caps from the plan; budget changes in the first 72 hours stay inside
-the standing release "budget and bid limits"; above it the client releases.
+Daily caps from the plan; at level 1 each budget change in
+the first 72 hours waits for the client's release; at level 2 the agent acts
+inside the standing release "budget and bid limits".
 
 ## Effort
 

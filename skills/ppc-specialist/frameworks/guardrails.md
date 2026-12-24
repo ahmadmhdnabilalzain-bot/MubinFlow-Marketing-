@@ -24,10 +24,10 @@ the plan; the client's written limits override them if tighter.
    set budgets so the platform day maximum stays under it. Spend above
    the platform maximum is an incident [judgment].
 3. Budget changes: up to 20% of a campaign's daily budget, no more
-   than once in 7 days, never above the plan total [judgment]. Inside
-   the standing release "budget and bid limits" the agent makes them,
-   at level 1 and level 2; above it, it prepares them for the client's
-   release.
+   than once in 7 days, never above the plan total [judgment]. At level
+   1 the agent proposes the change for the client's release; at level
+   2 it makes it inside the standing release "budget and bid limits",
+   and prepares anything above for the client.
 4. Bid or target changes: up to 15%, once per learning period; never
    loosen a target cost beyond break-even cost
    ([break-even](break-even.md)) [judgment]. Same rule as rule 3.

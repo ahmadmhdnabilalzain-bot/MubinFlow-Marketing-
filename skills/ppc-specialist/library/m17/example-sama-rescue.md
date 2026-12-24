@@ -18,17 +18,18 @@ switched off [S11601].
 
 Money map: 4 campaigns make 83% of spend. Tracking: every call over
 1 second and every page view of the price list counted. Platform
-380, CRM 71 booked: a gap of over 400%, so tracking first. The
-money map marks tracking not sound, so no campaign is paused on
-performance grounds.
+380, CRM 71 booked: a gap of over 400%, so tracking first. The account is
+connected and tracking is not sound, so the campaigns are paused (guardrails
+rule 5), the clinic is told, and no campaign is judged on these counts.
 
 ## Day 4 to 30
 
 With the clinic's approval, page-view action made secondary and
-booked visits imported daily with the click ID
+booked visits imported daily; on the clinic's release the campaigns
+restart once tracking reads true. Imports run with the click ID
 ([import](../l2/offline-conversion-import.md)). Search partners and Display
 expansion off on the two Search campaigns. Negatives added from 90 days of
-terms. Budget unchanged for 14 days.
+terms. Budget not raised for 14 days.
 
 ## Result at day 30
 

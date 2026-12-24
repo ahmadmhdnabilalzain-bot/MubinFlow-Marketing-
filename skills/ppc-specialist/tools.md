@@ -126,7 +126,8 @@ limits, API, pitfalls.
 
 ## ad_build (the agency's own tool)
 
-- Use: build a paid campaign of a signed `paid-media-plan`, made
+- Use: build a paid campaign of a signed `paid-media-plan` from its
+  stored specification (it prints no dry run), made
   paused; or ask to switch one on.
 - Settings: `plan`, `act` (`build` or `switch-on`), `spec` (the stored
   campaign specification, for a build) or `campaign` (for a switch-on)

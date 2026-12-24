@@ -5,13 +5,13 @@ campaign, and you must turn it into an account.
 **Inputs.** `paid-media-plan`, `measurement-plan`, the approved ad
 copy from the copywriter, the client's final addresses.
 **Output.** `campaign-build`
-([template](../templates/campaign-build.md)) plus the dry-run print.
+([template](../templates/campaign-build.md)) plus the list of changes.
 
 ## The idea
 
 Write the whole campaign as data first, ask the tool to say every
 change it would make, and read that list like a contract. Nothing is
-sent: the Google connector only reads, and the dry run only prints.
+sent while you write it: the list is made by hand.
 The client releases the build, so the list is what they sign. If the
 list reads badly, the plan was wrong, and it is cheaper to find that
 here than in the account.
@@ -48,7 +48,7 @@ here than in the account.
    reports the real outcome, no launch
    ([tracking check](tracking-check.md)).
 6. **Send the list to the performance lead** with the plan. The build
-   goes in as paused through `release_request`; switching on is the
+   goes in as paused through `ad_build`; switching on is the
    release, as in [Acting alone](../SKILL.md).
 
 ## Decisions
@@ -68,7 +68,7 @@ here than in the account.
   own limits (sitelink text 25 characters [S16915]; description lines
   35 characters, both or neither [S18803]; callouts 25 characters
   [S18800]; all read 2026-12-14 and kept in [tools](../tools.md)); a
-  build with none gives away page space. The dry run does not check
+  build with none gives away page space. The plan check does not cover
   them, so check by hand: no two sitelinks share link text [S18802], no
   callout repeats ad or sitelink text [S18801].
 - **Say what the tool did not check.** It checks shape, not truth. Offer,
@@ -103,16 +103,16 @@ here than in the account.
 
 ## Quality gate
 
-The printed dry run says ready; every change maps to a line in the
+The plan check finds no fault; every change maps to a line in the
 plan; the daily budget equals the signed one; the performance lead has
 the list.
 
 ## Failure modes
 
-- Treating a clean dry run as a safe campaign. It only says the shape
+- Treating a clean plan check as a safe campaign. It only says the shape
   is valid.
 - Editing the campaign in the account after approval, so the signed
-  list no longer matches what runs. Change the plan, run the dry run
+  list no longer matches what runs. Change the plan, redo the list
   again, ask again.
 - Copying a rival's headline set. It reads the same as everyone's.
 

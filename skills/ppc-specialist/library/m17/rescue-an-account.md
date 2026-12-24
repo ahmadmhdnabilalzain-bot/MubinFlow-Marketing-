@@ -54,16 +54,18 @@ are those in `scripts/triage-account.mjs`: read it, never run it.
 
 ## Decision rules
 
-- Tracking not sound: no pause on performance grounds. Pausing on
-  false zeros removes the campaigns that produce the leads that
-  never reached the count [judgment].
+- Before the client has connected the account: change nothing; tell
+  them what you see.
+- Connected and tracking not sound: pause its live campaigns, now ours,
+  and tell the client ([guardrails](../../frameworks/guardrails.md),
+  rule 5). Judge no campaign on those counts.
 - Tracking sound and a campaign has spent three times the target cost
   with zero results: pause it [judgment].
 - More than half the spend on irrelevant terms, or tracking wrong:
   rebuild structure after tracking, as the audit says.
 - Do not cut total spend by more than 30% in the first week unless
-  the cause is proved waste; a sudden cut resets learning and may
-  hide whether the rest works [judgment].
+  the cause is proved waste or tracking is broken (rule 5); a sudden cut resets
+  learning and may hide whether the rest works [judgment].
 - Do not raise budget in the first 14 days.
 - Account suspended or policy history bad: stop here and use the
   [disapproval playbook](../../playbooks/disapproval.md).

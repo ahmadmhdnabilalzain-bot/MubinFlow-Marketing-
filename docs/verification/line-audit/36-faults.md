@@ -647,3 +647,60 @@ Line numbers are those of the text as read.
 - `skills/ppc-specialist/playbooks/craft-comparison.md` line 31: said "Score
   each from 0 to 2."; now "Score each from 0 to 10."; 90 pass mark everywhere
   (4uc).
+- `skills/ppc-specialist/SKILL.md` line 78: said "- Inside a standing release:
+  auto-optimise bids and budgets"; now "- Inside a standing release (level 2):
+  auto-optimise bids and budgets"; lead's ruling a: level 1 proposes, level 2
+  acts inside the release.
+- `skills/ppc-specialist/SKILL.md` line 76: said "campaigns in a client's
+  account, through `release_request`;"; now "campaigns in a client's account,
+  through `ad_build`;"; lead's ruling b: ad_build is the tool the seat is
+  given.
+- `skills/ppc-specialist/examples/daleel-build.md` line 137: said "the agent
+  cuts Search budgets by 20% inside the standing release and prepares any
+  further cut for the client's release."; now "the agent proposes a 20% cut of
+  Search budgets for the client's release (level 1)."; lead's ruling a: level 1
+  proposes, level 2 acts inside the release.
+- `skills/ppc-specialist/frameworks/guardrails.md` line 27: said "Inside the
+  standing release "budget and bid limits" the agent makes them, at level 1 and
+  level 2; above it, it prepares them for the client's release."; now "At level
+  1 the agent proposes the change for the client's release; at level 2 it makes
+  it inside the standing release "budget and bid limits", and prepares anything
+  above for the client."; lead's ruling a: level 1 proposes, level 2 acts
+  inside the release.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 21: said "The
+  money map marks tracking not sound, so no campaign is paused on performance
+  grounds."; now "The account is connected and tracking is not sound, so the
+  campaigns are paused (guardrails rule 5), the clinic is told, and no campaign
+  is judged on these counts."; lead's ruling c: nothing changed before the
+  account is ours.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 27: said
+  "With the clinic's approval, page-view action made secondary and booked
+  visits imported daily"; now "With the clinic's approval, page-view action
+  made secondary and booked visits imported daily; on the clinic's release the
+  campaigns restart once tracking reads true. Imports run"; lead's ruling c:
+  nothing changed before the account is ours.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 32: said
+  "Budget unchanged for 14 days."; now "Budget not raised for 14 days."; lead's
+  ruling c: nothing changed before the account is ours.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 57: said "-
+  Tracking not sound: no pause on performance grounds. Pausing on false zeros
+  removes the campaigns that produce the leads that never reached the count
+  [judgment]."; now "- Before the client has connected the account: change
+  nothing; tell them what you see. - Connected and tracking not sound: pause
+  our live activity on it and tell the client
+  ([guardrails](../../frameworks/guardrails.md), rule 5). Judge no campaign on
+  those counts."; lead's ruling c: nothing changed before the account is ours.
+- `skills/ppc-specialist/playbooks/audit.md` line 115: said "Inside audit: fits
+  a signed client with read-only access and exports."; now "Before signing,
+  read only. Inside audit: fits a signed client, with full access through
+  Connect, never an invite or a password."; 4n with 4gm: full access through
+  Connect; read only before signing.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 51: said "goes in
+  as paused through `release_request`;"; now "goes in as paused through
+  `ad_build`;"; lead's ruling b: ad_build is the tool the seat is given.
+- `skills/ppc-specialist/playbooks/launch-72h.md` line 82: said "budget changes
+  in the first 72 hours stay inside the standing release "budget and bid
+  limits"; above it the client releases."; now "at level 1 each budget change
+  in the first 72 hours waits for the client's release; at level 2 the agent
+  acts inside the standing release "budget and bid limits"."; lead's ruling a:
+  level 1 proposes, level 2 acts inside the release.

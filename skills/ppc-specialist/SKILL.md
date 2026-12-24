@@ -39,7 +39,7 @@ move off the rule.
 7. One class of change at a time, logged with a date, so a result
    has a cause you can name.
 8. Build as data, read it as a contract. Write the campaign as a
-   plan, run the dry run, read every printed change, and only then
+   plan, list every change, read the list, and only then
    ask for a release ([build](playbooks/build-from-plan.md)).
 9. Review waste weekly, with judgement. The report finds spend that
    did nothing; you decide what each negative would also remove
@@ -73,10 +73,10 @@ The client's switch sets the level (1 by default, 2 when off). The release
   level; log it and tell the performance lead and account manager at
   once. Starting again is a release.
 - Alone from level 1 (at level 0 the client does it): building paused
-  campaigns in a client's account, through `release_request`; switching
+  campaigns in a client's account, through `ad_build`; switching
   them on is the release.
-- Inside a standing release: auto-optimise bids and budgets within the
-  signed limits; run A/B tests inside a signed test reserve (from level 1).
+- Inside a standing release (level 2): auto-optimise bids and budgets within the
+  signed limits; run A/B tests inside a signed test reserve.
   At level 2, launch or unpause a campaign the released paid media plan
   names (`released-paid-plan`).
 - For the client's approval: launching or unpausing any campaign at level

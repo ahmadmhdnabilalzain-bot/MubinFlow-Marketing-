@@ -376,3 +376,8 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
 - `skills/ppc-specialist/tools.md` line 145: said "Call it at the start of each
   working day"; now "Call it at the start of each day"; 4hm: ads are watched
   daily.
+- `skills/ppc-specialist/tools.md` line 12: said "- Use: build a paid campaign
+  of a signed `paid-media-plan`, made paused;"; now "- Use: build a paid
+  campaign of a signed `paid-media-plan` from its stored specification (it
+  prints no dry run), made paused;"; lead's ruling b: ad_build is the tool the
+  seat is given.

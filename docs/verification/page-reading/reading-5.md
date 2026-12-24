@@ -6,11 +6,6 @@ with planted faults in a scratch copy.
 
 Pages read: 469 of 469.
 
-## Fresh read after the lead's rulings
-
-One fresh in-session reader took the changed pages with two planted
-faults and found both. What it reported was judged and mended below.
-
 ## Pages mended
 
 ### skills/marketing-analyst/checklists/pre-handoff.md
@@ -344,6 +339,13 @@ faults and found both. What it reported was judged and mended below.
   suited to the Gulf;"; now "- Report language: what the client chose for the
   order, none assumed. Arabic is natural Modern Standard Arabic suited to the
   Gulf;"; 5bf the client chooses the language.
+
+### skills/marketing-strategist/playbooks/effectiveness-case.md
+
+- Page line 69: said "including campaign fees: contribution added by caused
+  sales divided by cost."; now "with cost as the media spend and what the
+  client paid others, never our price: contribution added by caused sales
+  divided by cost."; lead's ruling e: our price is never named.
 
 ### skills/measurement/clean-rooms-and-tag-gateway.md
 
@@ -1012,6 +1014,15 @@ faults and found both. What it reported was judged and mended below.
   goes to no one else. We do not counter it."; lead's ruling (e): results bonus
   declined kindly at once, passed to no one.
 
+### skills/ppc-specialist/SKILL.md
+
+- Page line 78: said "- Inside a standing release: auto-optimise bids and
+  budgets"; now "- Inside a standing release (level 2): auto-optimise bids and
+  budgets"; lead's ruling a: level 1 proposes, level 2 acts inside the release.
+- Page line 76: said "campaigns in a client's account, through
+  `release_request`;"; now "campaigns in a client's account, through
+  `ad_build`;"; lead's ruling b: ad_build is the tool the seat is given.
+
 ### skills/ppc-specialist/checklists/pre-launch.md
 
 - Page line 27: said "Two-factor
@@ -1036,6 +1047,10 @@ faults and found both. What it reported was judged and mended below.
   cuts Search budgets by 50% as a safe stop."; now "the agent cuts Search
   budgets by 20% inside the standing release and prepares any further cut for
   the client's release."; release rule: client releases spend and changes.
+- Page line 137: said "the agent cuts Search budgets by 20% inside the standing
+  release and prepares any further cut for the client's release."; now "the
+  agent proposes a 20% cut of Search budgets for the client's release (level
+  1)."; lead's ruling a: level 1 proposes, level 2 acts inside the release.
 
 ### skills/ppc-specialist/examples/rimal-report.md
 
@@ -1089,6 +1104,12 @@ faults and found both. What it reported was judged and mended below.
   (auto-apply): every item is off, in a new build, an audit and a rescue. Read
   each; act only inside rules 3 and 4."; lead's ruling on clash 1: the stricter
   rule, auto-apply off.
+- Page line 27: said "Inside the standing release "budget and bid limits" the
+  agent makes them, at level 1 and level 2; above it, it prepares them for the
+  client's release."; now "At level 1 the agent proposes the change for the
+  client's release; at level 2 it makes it inside the standing release "budget
+  and bid limits", and prepares anything above for the client."; lead's ruling
+  a: level 1 proposes, level 2 acts inside the release.
 
 ### skills/ppc-specialist/frameworks/meta-automation-controls.md
 
@@ -1232,6 +1253,18 @@ faults and found both. What it reported was judged and mended below.
   daily with the click ID"; now "With the clinic's approval, page-view action
   made secondary and booked visits imported daily with the click ID";
   guardrails rule 6: conversion actions need the client's approval.
+- Page line 21: said "The money map marks tracking not sound, so no campaign is
+  paused on performance grounds."; now "The account is connected and tracking
+  is not sound, so the campaigns are paused (guardrails rule 5), the clinic is
+  told, and no campaign is judged on these counts."; lead's ruling c: nothing
+  changed before the account is ours.
+- Page line 27: said "With the clinic's approval, page-view action made
+  secondary and booked visits imported daily"; now "With the clinic's approval,
+  page-view action made secondary and booked visits imported daily; on the
+  clinic's release the campaigns restart once tracking reads true. Imports
+  run"; lead's ruling c: nothing changed before the account is ours.
+- Page line 32: said "Budget unchanged for 14 days."; now "Budget not raised
+  for 14 days."; lead's ruling c: nothing changed before the account is ours.
 
 ### skills/ppc-specialist/library/m17/rescue-an-account.md
 
@@ -1287,6 +1320,13 @@ faults and found both. What it reported was judged and mended below.
   the money map from it."; now "Work the money map from the campaign data read
   through the connection; only where it does not give a figure, ask the client
   for an exported file."; 4gm with the lead's ruling on clash 9.
+- Page line 57: said "- Tracking not sound: no pause on performance grounds.
+  Pausing on false zeros removes the campaigns that produce the leads that
+  never reached the count [judgment]."; now "- Before the client has connected
+  the account: change nothing; tell them what you see. - Connected and tracking
+  not sound: pause our live activity on it and tell the client
+  ([guardrails](../../frameworks/guardrails.md), rule 5). Judge no campaign on
+  those counts."; lead's ruling c: nothing changed before the account is ours.
 
 ### skills/ppc-specialist/playbooks/audit.md
 
@@ -1306,6 +1346,10 @@ faults and found both. What it reported was judged and mended below.
   "- Auto-apply: off on every account
   ([guardrails](../frameworks/guardrails.md), rule 8)."; lead's ruling on clash
   1: the stricter rule, auto-apply off.
+- Page line 115: said "Inside audit: fits a signed client with read-only access
+  and exports."; now "Before signing, read only. Inside audit: fits a signed
+  client, with full access through Connect, never an invite or a password."; 4n
+  with 4gm: full access through Connect; read only before signing.
 
 ### skills/ppc-specialist/playbooks/build-from-plan.md
 
@@ -1338,6 +1382,9 @@ faults and found both. What it reported was judged and mended below.
 - Page line 125: said "- Dry run first: fits every build; the print is what a
   person signs."; now "- List of changes first: fits every build; it is what
   the client signs."; tools page: no agent tool calls the dry run.
+- Page line 51: said "goes in as paused through `release_request`;"; now "goes
+  in as paused through `ad_build`;"; lead's ruling b: ad_build is the tool the
+  seat is given.
 
 ### skills/ppc-specialist/playbooks/craft-comparison.md
 
@@ -1385,6 +1432,15 @@ faults and found both. What it reported was judged and mended below.
   Write the build as JSON; the gate runs `node
   skills/ppc-specialist/scripts/check-platform-build.mjs build.json`."; no
   command told to an agent without one.
+
+### skills/ppc-specialist/playbooks/launch-72h.md
+
+- Page line 82: said "budget changes in the first 72 hours stay inside the
+  standing release "budget and bid limits"; above it the client releases."; now
+  "at level 1 each budget change in the first 72 hours waits for the client's
+  release; at level 2 the agent acts inside the standing release "budget and
+  bid limits"."; lead's ruling a: level 1 proposes, level 2 acts inside the
+  release.
 
 ### skills/ppc-specialist/playbooks/linkedin.md
 
@@ -1588,6 +1644,10 @@ faults and found both. What it reported was judged and mended below.
   off.
 - Page line 145: said "Call it at the start of each working day"; now "Call it
   at the start of each day"; 4hm: ads are watched daily.
+- Page line 12: said "- Use: build a paid campaign of a signed
+  `paid-media-plan`, made paused;"; now "- Use: build a paid campaign of a
+  signed `paid-media-plan` from its stored specification (it prints no dry
+  run), made paused;"; lead's ruling b: ad_build is the tool the seat is given.
 
 ### skills/uae-media-buying/SKILL.md
 
@@ -1669,7 +1729,6 @@ faults and found both. What it reported was judged and mended below.
 
 ## Pages read with nothing to mend
 
-- skills/ppc-specialist/SKILL.md
 - skills/ppc-specialist/checklists/brief-edge-checks.md
 - skills/ppc-specialist/checklists/io-and-traffic-sheet.md
 - skills/ppc-specialist/checklists/rep-meeting-brief.md
@@ -1759,7 +1818,6 @@ faults and found both. What it reported was judged and mended below.
 - skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
 - skills/ppc-specialist/playbooks/google-search.md
 - skills/ppc-specialist/playbooks/high-ticket-launch.md
-- skills/ppc-specialist/playbooks/launch-72h.md
 - skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md
 - skills/ppc-specialist/playbooks/meta-andromeda.md
 - skills/ppc-specialist/playbooks/meta.md

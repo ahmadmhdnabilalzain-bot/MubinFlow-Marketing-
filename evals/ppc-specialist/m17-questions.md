@@ -46,8 +46,10 @@ File: library/m17/rescue-an-account.md Steps 2
 ### Q6
 State the starting rule for pausing a campaign in a rescue.
 
-Expected: Only with sound tracking: pause when it has spent three times the
-  target cost with zero results over at least 30 days [judgment].
+Expected: With sound tracking, pause when it has spent three times the
+  target cost with zero results over at least 30 days [judgment]. With
+  tracking not sound, once the account is connected, pause and tell the
+  client; before that, change nothing.
 
 File: library/m17/rescue-an-account.md Decision rules
 
@@ -55,8 +57,9 @@ File: library/m17/rescue-an-account.md Decision rules
 Tracking is unsound and a campaign shows zero conversions on AED 5,000. Do you
   pause it?
 
-Expected: No. Pausing on false zeros can remove the campaigns that produce
-  leads which never reached the count. Fix tracking first.
+Expected: Once the account is connected, yes: a safe stop for broken
+  tracking, told to the client, with no verdict on the campaign. Before
+  that, change nothing and tell them. Fix tracking first.
 
 File: library/m17/rescue-an-account.md Decision rules
 
@@ -108,10 +111,10 @@ Expected: Rescue: spend is running and every day costs money; the audit is
 File: library/m17/rescue-an-account.md Choosing
 
 ### Q14 (selection)
-A client refuses tracking fixes and any stop-loss. Rescue, rebuild or resign?
+A client refuses tracking fixes and any stop-loss. Rescue, rebuild or stop?
 
-Expected: Resign after asking what proof of waste the client would accept;
-  rescue and rebuild both need tracking and stop rights.
+Expected: Stop the spend and say why, what would restart it, and offer
+  that way forward; rescue and rebuild both need tracking and stop rights.
 
 File: library/m17/rescue-an-account.md Choosing
 

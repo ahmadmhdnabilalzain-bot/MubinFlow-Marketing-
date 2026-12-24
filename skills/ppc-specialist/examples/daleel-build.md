@@ -134,8 +134,8 @@
   policy problem: the agent pauses its own campaigns as a safe stop and
   tells the performance lead and account manager. Capacity: Mariam
   sets a daily job cap; if bookings reach 90% of technician capacity
-  by 14:00 the agent cuts Search budgets by 20% inside the standing release
-  and prepares any further cut for the client's release.
+  by 14:00 the agent proposes a 20% cut of Search budgets for the client's
+  release (level 1).
 - Seasonal rule: the summer peak, April to September, may raise budgets
   by at most 20% a week; each raise is prepared for release.
 

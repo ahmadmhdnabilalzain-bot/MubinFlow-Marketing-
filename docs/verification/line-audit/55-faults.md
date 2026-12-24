@@ -747,3 +747,10 @@ One line a fault: file, line after mending, said, now, why.
   imperative acceptable in Gulf Arabic ad copy? Where not?"; now "The client
   asked for Gulf Arabic ad copy: is the plain imperative acceptable? Where
   not?"; 5bf: dialect only when the client asks.
+- `evals/ppc-specialist/m17-questions.md` line 49: said "Expected: Only with
+  sound tracking: pause when it has spent three times the target cost with zero
+  results over at least 30 days [judgment]."; now "Expected: With sound
+  tracking, pause when it has spent three times the target cost with zero
+  results over at least 30 days [judgment]. With tracking not sound, once the
+  account is connected, pause and tell the client; before that, change
+  nothing."; lead's ruling c: nothing changed before the account is ours.

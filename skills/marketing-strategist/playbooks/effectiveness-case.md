@@ -66,8 +66,9 @@ guide before an award entry [unverified, entry guide not readable on
 5. **Report results as a ladder**: reach, behaviour, business result,
    return. Give the figure, the period, the method and the grade.
    Show negatives too (a metric that fell).
-6. **Compute return on contribution** (not gross margin), including
-   campaign fees: contribution added by caused sales divided by cost.
+6. **Compute return on contribution** (not gross margin), with cost as
+   the media spend and what the client paid others, never our price:
+   contribution added by caused sales divided by cost.
 7. **Write the limits**: what the evidence cannot show, the non-UAE
    limits of any benchmark cited, what you would test next.
 8. **Independent check**: the Marketing Analyst re-computes the numbers; the

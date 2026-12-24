@@ -319,3 +319,8 @@
   server**: one browser event feeds several vendors through a server container
   on a first-party domain [S80][S81]. We set none up, as somebody must watch
   it."; lead's ruling (a): no tagging server that somebody must watch.
+- `skills/marketing-strategist/playbooks/effectiveness-case.md` line 69: said
+  "including campaign fees: contribution added by caused sales divided by
+  cost."; now "with cost as the media spend and what the client paid others,
+  never our price: contribution added by caused sales divided by cost."; lead's
+  ruling e: our price is never named.

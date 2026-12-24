@@ -112,7 +112,8 @@ Half a day to a day.
   rule 8).
 - Partners off: fits thin volume. Partners kept: fits an account whose
   placement report shows converting sites.
-- Outside-in audit: fits a prospect with no access. Inside audit: fits
-  a signed client with read-only access and exports.
+- Outside-in audit: fits a prospect with no access. Before signing,
+  read only. Inside audit: fits a signed client, with full access
+  through Connect, never an invite or a password.
 - A 30-day plan: fits most accounts. Stop-the-waste-only: fits an
   account in a spend emergency, before anything else.
