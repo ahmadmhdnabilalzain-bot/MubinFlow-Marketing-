@@ -131,10 +131,41 @@ else:
 ffmpeg -i mv/f%04d.png -vf "select='not(mod(n\,3))',scale=240:-2,tile=8x1" \
   -frames:v 1 sheet.png
 ```
-- For scrubbing, either numbered WebP frames drawn on a canvas, or a video
-  with close key frames. Measured, 24 frames of 360 x 450: WebP frames
-  80 KB, MP4 with every frame a key 75 KB, MP4 with a key each 6 frames
-  26 KB. Scrubbing in browsers was not tried here: test on a phone.
+- Scrubbing was run in headless Chromium at 1440 and 390 wide, down and
+  back up. Video: `how-to-move.md` M12 (0, 0.47, 0.95 s, then 0 again).
+  Frames on a canvas: the script below (frames 0, 12, 23, then 0 again;
+  reduced motion held 23). 24 frames of 360 x 450 as WebP are 86 KB, the
+  MP4 with a key each 6 frames 26 KB: take the video unless a browser of
+  yours seeks badly.
+```sh
+for f in mv/f*.png; do ffmpeg -i $f -c:v libwebp -quality 82 ${f%png}webp
+done
+```
+Inside H2's `.track` and `.stage`, a `<canvas width="360" height="450"
+role="img" aria-label="...">`, styled `max-width:100%;max-height:100svh`:
+```js
+const track = document.querySelector('.track');
+const cv = document.querySelector('canvas'), g = cv.getContext('2d');
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let asked = false;
+const frames = Array.from({length: 24}, (_, i) => {
+  const im = new Image();
+  im.onload = ask;
+  im.onerror = () => console.error('frame missing', im.src);
+  im.src = `mv/f${String(i).padStart(4, '0')}.webp`;
+  return im;
+});
+function draw() {
+  asked = false;
+  const r = track.getBoundingClientRect();
+  const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight)));
+  const f = frames[still ? 23 : Math.round(p * 23)];
+  if (f.naturalWidth) g.drawImage(f, 0, 0, cv.width, cv.height);
+}
+function ask() { if (!asked) { asked = true; requestAnimationFrame(draw); } }
+addEventListener('scroll', ask, {passive: true});
+addEventListener('resize', ask);
+```
 ```sh
 ffmpeg -framerate 24 -i mv/f%04d.png -c:v libx264 -preset slow -crf 23 \
   -g 1 -pix_fmt yuv420p -movflags +faststart move.mp4
@@ -157,8 +188,8 @@ ffmpeg -framerate 12 -i lp/f%04d.png -c:v libvpx-vp9 -pix_fmt yuva420p \
   -b:v 0 -crf 32 -auto-alt-ref 0 loop.webm
 ```
 12 frames of 270 x 338 gave 8 KB and lay cleanly on a dark green ground.
-Safari does not show WebM's clear ground: give it the poster PNG, or an
-opaque MP4 on the page's own colour. Not tested in Safari.
+Seen on a dark green ground: the glossy base reads paler than in the
+still, since the floor it mirrored is hidden. Compare before using it.
 
 ## 10. Live in three: GLB and a baked shadow
 
@@ -234,9 +265,9 @@ The camera above suits a 190 mm thing: for height h metres use position
 (0, h, 4.1h) and look at (0, h/2, 0).
 Seen in a headless browser at 640 x 800: the dark bottle read as a
 product photograph. See-through honey did NOT: three showed it flat and
-pinkish. A glassy liquid goes on the page as a still or film.
-One hairline remained at the label's edge at 3x. Frame rate on a phone was
-not measured. Keep a still of the same view for no-WebGL.
+pinkish. No see-through liquid in live 3D until the recipe is right: use
+a film or stills.
+One hairline remained at the label's edge at 3x. Keep a still of the same view for no-WebGL.
 
 ## 11. Render settings and times
 
@@ -249,14 +280,14 @@ Measured on 4 CPU cores, no graphics card:
 | 12-frame clear loop | 270 x 338 | 32 | 40 s |
 
 - Draft at 16 to 32 samples; final still 128 to 256. Denoise always.
-- Time grows with the pixels: a 1080 x 1350 still is about 3 minutes and
-  72 frames at 720 x 900 about half an hour (both worked out, not run).
+- Time grows with the pixels: time one frame first.
 - 1080p or 720p at most, never 4K (B22). Wide and tall are two renders
   with their own framing, never one crop.
 - Render long jobs as numbered PNG frames: a stop loses one frame only.
 
 ## 12. Before you hand over
 
+- A model built from their photo passed the photo test (part 3).
 - Sheet of every move looked at; still looked at at full size.
 - Product matches their photo: shape, colours, label text, proportions.
 - Cheap list (`make-blender.md`, 6) passed, and held beside a case.

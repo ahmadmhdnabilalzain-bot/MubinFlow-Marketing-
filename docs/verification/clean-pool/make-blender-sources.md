@@ -61,15 +61,24 @@ fill line or air gap, plain cap, label with no paper texture. Its page
 points (label size over 2048, one dashed line, width over the label, oil
 colour, ground colour, stand-in shapes) are mended.
 
-## Not tried
+## Added after the lead's rulings
 
-Scanning from photos, generated 3D models, clear empty glass, CAD import
-of a real client file, FBX and STL input, scroll scrubbing in a browser,
-Safari, a phone's frame rate, a rented machine.
+| Run | Result |
+|---|---|
+| Scrub, canvas, 1440 and 390 | frames 0, 12, 23, 12, 0; reduced: 23 |
+| Scrub, video (M12), 1440 and 390 | 0, 0.47, 0.95, 0.47, 0 s |
+| 24 WebP frames 360 x 450, q82 | 85,798 bytes |
+| Photo test, waist 6 mm wide | judge: NOT THE SAME |
+| Photo test, first trace | judge: NOT THE SAME (waist, ridges, cap) |
+| Photo test, corrected trace | judge: SAME OBJECT, five yes |
 
-## Disagreement with an older pack
+Judges were Sonnet sub-agents given only the pair and five questions. The
+"photograph" was our own render: no camera photograph was traced.
+Untried items are listed in `make-blender-3.md`, NOT IN THE POOL YET.
 
-`skills/blender/website-product-hero-scene.md` says the client's product
-scene is the ONLY website use of Blender. The new pages also allow stills
-and film made in advance and a baked shadow, as the lead asked. One of the
-two should be changed.
+## The older pack
+
+`skills/blender/website-product-hero-scene.md`, line 9: "this is the only
+website use of Blender." The clean pool wins (lead's ruling): stills and
+film made in advance and a baked shadow are allowed. The old pack is left
+unedited.

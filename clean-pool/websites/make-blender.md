@@ -1,7 +1,9 @@
 # Blender for websites (1): when, setup, model, light
 
 For a seat that has never used Blender. Part 2 (`make-blender-2.md`):
-movement, loops, clear ground, GLB, baked shadow, render times. Read
+movement, loops, clear ground, GLB, baked shadow, render times. Part 3
+(`make-blender-3.md`): the photo test, tracing, what is NOT in the pool.
+ Read
 `rules.md`, `blacklist.md` and `how-to-build.md` first. Every script here
 was run on Blender 5.3.1 with no screen and no graphics card, on 24
 December, and its pictures were looked at.
@@ -11,7 +13,7 @@ December, and its pictures were looked at.
 | Need | Use | Cases to hold it against |
 |---|---|---|
 | Perfect light or gloss | stills or film made before | kombu 13-18 |
-| The visitor turns or opens a thing | clean model, live | m2-clinic 11-16 |
+| The visitor turns a solid thing | clean model, live | m2-clinic 11-16 |
 | One object carries the story | film or stills on scroll | oryzo 19-24 |
 | A live model needs a soft floor shadow | bake it once (part 2) | m2-clinic |
 
@@ -19,10 +21,14 @@ Not for: people, hands, food on a table, a real place or job (film or the
 picture models, B17, B18); air, water, smoke (B14); a policy or form page.
 
 Never model a thing out of cubes and balls and call it their product
-(B16). The model is the client's own file, a scan, a generated model
-checked against their photos, or a turned shape traced from their photo
-and measured (section 4). Code here sets light, lens and movement round a
-real thing; it does not invent one (B14).
+(B16). The model is the client's own model file, or a turned shape traced
+from their photo. Code here sets light, lens and movement round a real
+thing; it does not invent one (B14). A model built from their photo goes
+on the page ONLY if it passes the photo test (part 3, section 13); if it
+does not, the photo itself is used.
+
+No see-through liquid in live 3D until the recipe is right: use a film or
+stills.
 
 Save each code block under the file name given just above it, all in one
 folder. Case names point to `cases/`; hold your picture beside them.
@@ -47,24 +53,16 @@ $BL -b --factory-startup -P script.py -- your arguments
   `Traceback`, and check that the output file exists. Open the picture.
 - `use_nodes` deprecation warnings are harmless on 5.3.1.
 - Give full paths for outputs: a relative path may land somewhere else.
-- On a rented machine: our set-up is `engines/gpu-studio/setup.sh`. Not
-  run for this guide. Renting spends money: ask the lead first, with the
-  cost, and end the machine after.
 
 ## 3. From the client's photos to a model: what is honest
 
 | Their thing | What works | What to ask by name |
 |---|---|---|
-| Bottle, jar, round tin | turn a traced outline (4) | photo, mm, label file |
-| Box, carton, sign | flat faces with their art | print file, mm |
-| Machine or part | their CAD file (STL, OBJ) | the maker's file |
-| Shaped by hand | a phone scan they make | the scan as GLB |
-| Cloth, food, plants, people | do not model it | film, pictures |
+| Bottle, jar, round tin | turn a traced outline (4) | photo, mm, label |
+| A thing they have a model of | clean the GLB or OBJ | the model file |
+| Anything else | the photo, or a film | photographs |
 
-Blender does not turn photos into a model by itself. Turning photos into a
-model needs a scanning app or a model maker that was not tried here; say
-so to the client rather than promise it. From one photo, the back is a
-guess: never show a side you have not seen.
+From one photo the back is a guess: never show a side you have not seen.
 
 A supplied file is cleaned before anything else (`clean.py`): real size in
 millimetres, standing on the floor, centred, doubled points joined,
@@ -76,15 +74,14 @@ with the photo. Faceted curves: `obj.data.shade_smooth()` and
 
 Save as `clean.py`:
 ```python
-# blender -b --factory-startup -P clean.py -- in.(glb|obj|fbx|stl) out.glb
+# blender -b --factory-startup -P clean.py -- in.(glb|obj) out.glb
 #   height_mm [max_triangles]
 import bpy, sys, mathutils
 a = sys.argv[sys.argv.index("--") + 1:]
 src, out, tall = a[0], a[1], float(a[2]) / 1000
 limit = int(a[3]) if len(a) > 3 else 100000
 bpy.ops.wm.read_factory_settings(use_empty=True)
-load = {"glb": bpy.ops.import_scene.gltf, "obj": bpy.ops.wm.obj_import,
-        "fbx": bpy.ops.import_scene.fbx, "stl": bpy.ops.wm.stl_import}
+load = {"glb": bpy.ops.import_scene.gltf, "obj": bpy.ops.wm.obj_import}
 load[src.rsplit(".", 1)[1].lower()](filepath=src)
 sc = bpy.context.scene
 parts = [o for o in sc.objects if o.type == "MESH"]
@@ -145,8 +142,7 @@ by this script, so say so if their photo shows one.
 Liquid: dark syrup is an opaque smooth body with a clear coat
 (`SEE_THROUGH = 0`). Honey, oil or juice need light through them
 (`SEE_THROUGH = 1`): at 0 a jar of honey read as glazed ceramic; at 1,
-with `LIQUID = (0.80, 0.30, 0.02)`, it read as a photographed jar. Clear
-empty glass was not tried.
+with `LIQUID = (0.80, 0.30, 0.02)`, it read as a photographed jar.
 
 Invented example: a farm's date syrup; `label.png` stood in for the
 client's print file. Save as `product.py`:
@@ -236,7 +232,6 @@ bpy.ops.export_scene.gltf(filepath=out, export_format="GLB",
 For another product change `BODY`, `CAP`, the label heights and the
 colours. Dark liquid in glass is the body in the liquid's colour, very
 smooth, with a clear coat: cheaper and cleaner than glass plus liquid.
-Clear empty glass was not tried.
 
 ## 5. Light, lens, material: looking photographed
 
