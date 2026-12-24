@@ -1,15 +1,14 @@
 // The whole studies of a sector's sites (LEDGER 5af): the guide links
 // them (`../websites/<id>.md`), and a study names the store folder its
 // recordings are kept in ("Store: kept <name>"), so neither is guessed.
-// The concept, design, 3D, motion and picture seats get the studies
-// whole, recipes included; the other seats the guides alone.
+// Every seat that writes, chooses or judges a website idea, plan, build
+// or sign-off gets the studies whole, recipes included; the account
+// manager, who only speaks with the client, the guides alone.
 import fs from 'node:fs';
 import path from 'node:path';
 
 export const STUDIES_LEAST = 3;
-export const MAKING_ROLES = ['creative-director', 'graphic-designer',
-  'web-developer', 'generation-specialist', 'film-producer',
-  'film-editor', 'colourist', 'compositor'];
+export const GUIDE_ONLY = ['account-manager'];
 const DIR = 'skills/taste/library/websites';
 const LINK = /websites\/([a-z0-9][a-z0-9-]*)\.md/g;
 // The forms the filed studies use to name their store folder.

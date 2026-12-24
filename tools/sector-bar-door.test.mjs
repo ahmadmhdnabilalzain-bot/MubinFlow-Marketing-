@@ -107,8 +107,8 @@ test('an agent run is never run twice; what it says is kept, the rest '
     'tech-ai-saas-2']);
 });
 
-test('planted: a making seat gets the whole studies, a reviewer the '
-  + 'guides and must say yes or no', async () => {
+test('planted: a maker and a reviewer get the whole studies; the '
+  + 'reviewer must say yes or no', async () => {
   const seen = [];
   await call(ORDER, fine, seen);
   assert.match(seen[0].passageBlock, /Recipe: a subject lit/);
@@ -121,7 +121,7 @@ test('planted: a making seat gets the whole studies, a reviewer the '
         return { costUsd: 0.01, text: answer(k) }; })));
   const got = await judge((k) => `VERDICT: approved${
     barAnswer(k, ['any-2'])}`);
-  assert.doesNotMatch(seen.at(-1).passageBlock, /Recipe: a subject/);
+  assert.match(seen.at(-1).passageBlock, /Recipe: a subject lit/);
   assert.equal(got.barAnswers['any-2'].yes, false);
   assert.equal(got.barAnswers['any-1'].yes, true);
   assert.match(withNo(got.text, got.barAnswers), /^VERDICT: changes-asked/);
@@ -166,9 +166,9 @@ test('planted conflict: a beaten card reaches no website call, the study '
   assert.equal(beaten(standInRoot()).length, 0);
 });
 
-test('a call of no order needs no bar; the block is taken off', () => {
-  assert.equal(barHttp({ service: 'website', step: 'x' }, 'fal'),
-    undefined);
+test('a call of no order is refused; the block is taken off', () => {
+  assert.throws(() => barHttp({ service: 'website', step: 'x' }, 'fal'),
+    /carries no order file/);
   const a = { text: 'body\n<bar>\nany-1: said plainly here\n</bar>' };
   assert.deepEqual(takeBar(a), { 'any-1': 'said plainly here' });
   assert.equal(a.text, 'body');

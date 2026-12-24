@@ -258,8 +258,11 @@ export async function main(argv) {
     const run = cmd === 'init'
       ? (await import('./lib/visual-flow-init.mjs')).init
       : (await import('./lib/visual-flow-reintake.mjs')).reintake;
-    await run(file, opts);
-    await intakeRivalStep(file); // LEDGER 4yj
+    // the new order's own website calls carry its bar (5af)
+    await withOrderFile(file, async () => {
+      await run(file, opts);
+      await intakeRivalStep(file); // LEDGER 4yj
+    });
   } else {
     // every website call of the command carries the order's sector
     // bar (5af): the order is the file the command names

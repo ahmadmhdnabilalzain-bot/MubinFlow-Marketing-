@@ -12,12 +12,14 @@ import { claudeAsk } from './claude-ask.mjs';
 import { useSpawn } from './claude-spawn.mjs';
 import { barFor, barData } from './sector-bar.mjs';
 import { withSectorBar } from './sector-bar-door.mjs';
-import { MAKING_ROLES } from './sector-bar-studies.mjs';
 import { withUsage } from './usage.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-seats-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
-const SEATS = [...MAKING_ROLES, 'copywriter', 'quality-reviewer'];
+const SEATS = ['creative-director', 'graphic-designer', 'web-developer',
+  'generation-specialist', 'film-producer', 'film-editor', 'colourist',
+  'compositor', 'marketing-strategist', 'copywriter', 'quality-reviewer',
+  'account-manager'];
 const MODEL = 'claude-sonnet-5-6';
 let sent = '';
 

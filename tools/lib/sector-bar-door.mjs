@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { barFor } from './sector-bar.mjs';
 import { barFirst } from './sector-bar-wins.mjs';
-import { MAKING_ROLES, studiesProblem, withoutHousekeeping }
+import { GUIDE_ONLY, studiesProblem, withoutHousekeeping }
   from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
 
@@ -22,6 +22,7 @@ export class BarRefusal extends Error {
 const store = new AsyncLocalStorage();
 const list = (v) => (Array.isArray(v) ? v : []);
 /** Runs that are not a client's order: the owner's lifted scopes. */
+const MODEL_PROVIDERS = ['anthropic', 'google', 'fal', 'elevenlabs'];
 const NOT_ORDERS = ['pool-exam', 'door-ab', 'arabic-gate'];
 /** Steps that make a picture or film before the concept is written:
  * the concept's own pictures, which the client picks from (4yh). */
@@ -31,29 +32,30 @@ const CONCEPT_PICTURES = /preview|card|concept/i;
  * the order as it stands now, or null when there is none. */
 export const withSectorBar = (read, fn) => store.run(read, fn);
 
-/** The same, over an order file; a file that cannot be read gives
- * none, so a website call in it is refused. */
+/** The same, over an order file; a website call in it is refused when
+ * the file cannot be read. */
 export const withOrderFile = (file, fn) => withSectorBar(() => {
-  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch {
-    return null;
+  try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
+    throw new BarRefusal(`the order file ${file} cannot be read (${
+      e.code ?? e.name})`);
   }
 }, fn);
 
 const isWebsite = (c) => c.service === 'website'
   || list(c.services).includes('website');
 
-/** True when this call must carry the bar: a website call of a real
- * order, one run through the flow or the engine's port, which put the
- * order in hand (`withSectorBar`). The brief and its questions come
- * before the study. A call of no order (a gateway check, an exam) has
- * no sector to open. */
+/** True when this call must carry the bar: every website call but the
+ * brief's own (it comes before the study) and the owner's exam scopes.
+ * A call with no order in hand is refused, never waved through. */
 export const barApplies = (c) => isWebsite(c) && !c.preBrief
-  && Boolean(store.getStore()) && !NOT_ORDERS.includes(currentScope());
+  && !NOT_ORDERS.includes(currentScope());
 
-function barOfCall() {
+function barOfCall(c) {
   const order = store.getStore()?.();
-  if (!order) throw new BarRefusal('this website call carries no order, '
-    + 'so it opens no sector guide');
+  if (!order) throw new BarRefusal(`this website call (step ${c.step
+    ?? 'unnamed'}, role ${c.role ?? 'unnamed'}) carries no order file, `
+    + 'so it opens no sector guide: run it through withOrderFile(<the '
+    + 'order.json>)');
   const bar = barFor(order);
   if (!bar.ok) throw new BarRefusal(bar.why);
   return { order, bar };
@@ -65,8 +67,7 @@ const JUDGING = /(^|[-_ :])(judge|review|reviewer|sign-off)([-_ :]|$)/i;
 const ranking = (c) => c.askStep === 'rank';
 const judges = (c) => !ranking(c) && (c.stepKind === 'review'
   || c.askStep === 'review' || JUDGING.test(c.step ?? ''));
-const makes = (c) => !judges(c) && !ranking(c)
-  && MAKING_ROLES.includes(c.role);
+const studies = (c) => !GUIDE_ONLY.includes(c.role);
 
 const HOW = ['After your answer, even where you are told to answer with '
   + 'JSON or the text alone, add a block (taken off before the answer is '
@@ -87,9 +88,9 @@ const studyText = (bar) => ['### The studies of the sector\'s sites, whole '
   [`#### From ${s.rel}`, withoutHousekeeping(s.text).trim(), ''])];
 
 /** The text a website seat receives: the guides, whole, the studies for
- * a making seat, and how to say what was met. */
-export function barBlock(bar, { judging = false, rank = false,
-  making = false, returns = [] } = {}) {
+ * every seat but the account manager's, and how to say what was met. */
+export function barBlock(bar, { judging = false, silent = false,
+  studied = false, returns = [] } = {}) {
   const ask = judging ? 'You judge: return any work that would not reach a '
     + 'point below. ' : 'Your work must reach every point below. ';
   return [`## The sector bar of this order: ${bar.row.id}`
@@ -98,10 +99,10 @@ export function barBlock(bar, { judging = false, rank = false,
   ...(returns.length ? ['### The last comparison sent these back to you',
     ...returns.map((r) => `- ${r.why}`), ''] : []),
   ...bar.guides.flatMap((g) => [`### From ${g.rel}`, g.text.trim(), '']),
-  ...(making ? studyText(bar) : []),
+  ...(studied ? studyText(bar) : []),
   '### The points, by number',
   ...bar.points.map((p) => `- ${p.id}: ${p.text}`), '',
-  ...(rank ? [] : judging ? JUDGE_HOW : HOW)].join('\n');
+  ...(silent ? [] : judging ? JUDGE_HOW : HOW)].join('\n');
 }
 
 const TAG = /\n?\s*<bar>([\s\S]*?)<\/bar>\s*/g;
@@ -154,29 +155,35 @@ function file(dir, step, row, said) {
     step, row: row.id, how: row.how, points: said })}\n`);
 }
 
-function agentTake(a, bar, step, dir) {
-  const said = takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` });
-  file(dir, step, bar.row, said);
+function agentTake({ a, bar, c, dir, judging }) {
+  const said = answered(takeBar({ text: `<bar>\n${a.barSaid}\n</bar>` }),
+    judging);
+  file(dir, c.step, bar.row, said);
+  const no = judging ? Object.keys(said).filter((id) => !said[id].yes) : [];
+  if (judging) a.barAnswers = said;
   return { answer: a, met: { row: bar.row.id, how: bar.row.how,
-    points: Object.keys(said), unsaid: unsaid(bar, said) } };
+    points: Object.keys(said), unsaid: unsaid(bar, said),
+    ...(no.length ? { no } : {}) } };
 }
 
 /** For a paid seat call. Null when the call needs no bar; else
  * { into(k), take(a, again, dir) }. Throws the refusal. */
 export function barDoor(c) {
   if (!barApplies(c)) return null;
-  const { order, bar } = barOfCall();
+  const { order, bar } = barOfCall(c);
   const judging = judges(c);
-  const making = makes(c);
-  const lacking = making && studiesProblem(bar);
+  const studied = studies(c);
+  const lacking = studied && studiesProblem(bar);
   if (lacking) throw new BarRefusal(lacking);
-  const block = barBlock(bar, { judging, making, rank: ranking(c),
+  // a blind ranking and a chat with the client owe no line per point
+  const silent = ranking(c) || GUIDE_ONLY.includes(c.role);
+  const block = barBlock(bar, { judging, studied, silent,
     returns: list(order.barReturns).filter((r) => r.seat === c.role) });
   return {
     into: (k) => ({ ...barFirst(k, block), bar: { ...bar, judging } }),
     /** Reads what the answer said; asks once more when a point is
      * missing. Returns the answer and the points met. */
-    take: (a, again, dir) => (ranking(c) ? { answer: a, met: { row:
+    take: (a, again, dir) => (silent ? { answer: a, met: { row:
       bar.row.id, how: bar.row.how, points: [] } }
       : readAnswer({ a, again, dir, c, bar, judging })),
   };
@@ -187,7 +194,9 @@ const answered = (said, judging) => (judging ? judged(said) : said);
 async function readAnswer({ a, again, dir, c, bar, judging }) {
   // an agent run is never run twice: it has already filed its work,
   // so what it left unsaid is recorded (its document is gated)
-  if (a.barSaid !== undefined) return agentTake(a, bar, c.step, dir);
+  if (a.barSaid !== undefined) {
+    return agentTake({ a, bar, c, dir, judging });
+  }
   let got = a;
   let said = answered(takeBar(got), judging);
   if (unsaid(bar, said).length > 0) {
@@ -210,8 +219,9 @@ async function readAnswer({ a, again, dir, c, bar, judging }) {
 /** For a paid HTTP call (a picture, a film): the guides must stand and
  * the concept must have passed. Throws the refusal. */
 export function barHttp(c, provider) {
-  if (!barApplies(c)) return;
-  const { order } = barOfCall();
+  // a rented machine sends no work to a model
+  if (!MODEL_PROVIDERS.includes(provider) || !barApplies(c)) return;
+  const { order } = barOfCall(c);
   if (provider !== 'fal' || CONCEPT_PICTURES.test(c.step ?? '')) return;
   if (!list(order.signed).includes('website-concept')) {
     throw new BarRefusal('no media is made before the concept has passed');
