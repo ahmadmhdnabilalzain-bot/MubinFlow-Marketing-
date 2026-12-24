@@ -10,6 +10,7 @@ import {
   buildMatchProblems, deliveredCopy, releaseProblems,
 } from './build-match.mjs';
 import { buildOf } from './build-folder.mjs';
+import { docOf } from './make-host.mjs';
 import { pageRateProblems } from './page-rate.mjs';
 
 const pkg = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
@@ -82,10 +83,14 @@ export async function deliveryCommand(cmd, file, arg, opts) {
       await hosting(w, JSON.parse(fs.readFileSync(arg, 'utf8')), opts);
     } else if (cmd === 'file-build') {
       const d = JSON.parse(fs.readFileSync(arg, 'utf8'));
+      // a later build of the order is the next version, never version 1
+      // again: the store refuses a version it already holds
+      const had = (await docOf(w, 'website-build'))?.record.envelope.version;
+      const version = Math.max(d.envelope.version, (had ?? 0) + 1);
       const r = await w.m.marketingSaveVersion(w.env,
         { kind: 'agent', id: 'web-developer' }, { client: w.client,
-          jobNumber: w.job, envelope: { ...d.envelope, client: w.client },
-          body: d.body });
+          jobNumber: w.job, envelope: { ...d.envelope, version,
+            client: w.client }, body: d.body });
       say(r, `FILED the build as ${r.key}`);
     } else if (cmd === 'floor') {
       const v = JSON.parse(fs.readFileSync(arg, 'utf8'));

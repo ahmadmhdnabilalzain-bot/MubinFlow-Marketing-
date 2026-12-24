@@ -129,6 +129,15 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
 });
 
+test('a rebuild files the next version of the build document', () => {
+  const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
+  const rec = put('rec-again.json', { role: 'web-developer', kind: 'make',
+    buildDir: build, origin: 'https://example.test' });
+  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+    /FILED the build as .*website-build.*v3/);
+});
+
 test('the approve command binds to what stands, as the job page does', () => {
   const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
     .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
