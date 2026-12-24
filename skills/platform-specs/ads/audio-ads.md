@@ -86,7 +86,7 @@ encoded file, not the WAV: lossy encoding can
    -14 dBFS RMS and -0.2 dBFS peak from the stems, not by gain.
 2. **Script to length.** Count words, not seconds: 65 words for 30
    seconds is the ceiling; Arabic runs at a different words-per-second
-   rate, so time a read-through [judgment].
+   rate, so time the generated voice [judgment].
 3. **Encoded peak check.** Export the delivered MP3 and re-measure true
    peak on the encoded file with a BS.1770 meter.
 4. **Companion image.** Build a 1:1 image at 600 x 600 minimum under 200

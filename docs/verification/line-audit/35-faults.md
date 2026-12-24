@@ -212,3 +212,20 @@
   our email work; we run no sends to a list (4uf)
 - `skills/performance-lead/worked/tharwa-strategy-review.md` line 66: change 2
   puts all AED 12,000 on paid, so a content line inside it had no money
+- `skills/platform-specs/ads/amazon-ads.md` line 32: assumed both languages;
+  language is asked on every order (5bf)
+- `skills/platform-specs/ads/audio-ads.md` line 89: asked a person to read
+  aloud; our voice is generated
+- `skills/platform-specs/ads/broadcast-cinema-and-anghami.md` line 100: told an
+  agent to use a room meter it does not have
+- `skills/platform-specs/ads/broadcast-cinema-and-anghami.md` line 128: waited
+  for a person of ours to open a page
+- `skills/platform-specs/ads/meta-ads.md` line 88: repeated the line above it
+- `skills/platform-specs/ads/meta-ads.md` line 164: tested a language nobody may
+  have asked for (5bf)
+- `skills/platform-specs/ads/microsoft-apple-ads.md` line 71: said UAE listing
+  was unverified; the re-read above says the page names it
+- `skills/platform-specs/ads/tiktok-snap-ads.md` line 90: planned a brand film
+  with creators; we sell none until talent signs up
+- `skills/platform-specs/ads/tiktok-snap-ads.md` line 87: named no one; nobody
+  of ours answers
