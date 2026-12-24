@@ -44,7 +44,7 @@ Verified: 2026-12-13
 3. Time the lines: no more than 2 lines. Take the limit from the
    delivery table below when the film goes to a streaming platform;
    for a phone-first social cut use about 24 to 32 characters a line
-   and under about 14 characters a second [judgment]. The BBC
+   and aim at 14 characters a second, at most 17 [judgment]. The BBC
    guideline suggests 160 to 180 words a minute and at least about 0.3
    seconds per word [S21]. Done when every line passes the table row of
    its destination.

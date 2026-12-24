@@ -1,7 +1,8 @@
 # B-roll and archive footage
 
-Read when covering narration or an interview with other footage, using
-stock, or reusing archive material. Cutaway craft is in cutting-craft.md;
+Read when covering narration or an interview with other footage, or
+reusing archive material. No stock footage or photographs (owner): use
+the client's own or generated shots. Cutaway craft is in cutting-craft.md;
 shot coverage is in choosing-takes.md; licences and consent are homes in
 video-production (`ugc-and-rights.md`, `permits-and-consent.md`) and the
 [compliance](../compliance/SKILL.md) pack. Inputs: transcript (1), frames
@@ -14,32 +15,31 @@ Procedure; done when every cutaway has a row in the cutaway log.
 1. **Extract what each line names.** From the transcript, list the thing,
    place, quantity, time and action each line states ("we roast in Al Quoz
    on Mondays": a roaster, the place, a Monday).
-2. **Find footage that shows exactly that.** Prefer the client's own
-   footage over stock. Check each candidate frame (input 2) against the
+2. **Find footage that shows exactly that.** Use the client's own
+   footage, else a generated shot. Check each candidate frame
+   (input 2) against the
    line: is the subject the one named, in the place named, in the quantity
    named?
 3. **Reject contradictions.** A cutaway that shows something other than the
-   words claim (a stock skyline for "our Dubai kitchen", ten staff for "a
+   words claim (another city's skyline for "our Dubai kitchen", ten staff for "a
    two-person team", an unrelated product) is a misleading claim in
    picture. Reject it even if it looks better.
 4. **Match to the host shot** (below).
 5. **Log it**: line (words and timecode), cutaway id, source (client,
-   stock, archive), what it shows, why it fits, licence id. `viewer-or-check`
+   generated, client archive), what it shows, why it fits, licence
+   id. `viewer-or-check`
    for whether it reads as accurate in motion.
 Done when no cutaway shows something the words do not say.
 
-## Unrelated or repeated stock
+## Unrelated or repeated footage
 
 - Every cutaway earns a role: it carries a fact, a feeling or a
   transition. A shot that does none is cut.
 - Do not use the same clip twice in a piece unless it is a deliberate
-  motif; do not reuse a stock clip other brands use heavily (a search on
-  the library or the stock site shows how common it is).
-- Stock clichés (a handshake, a laptop over a shoulder, a sunrise over a
+  motif.
+- Clichés (a handshake, a laptop over a shoulder, a sunrise over a
   city) are used only when the line is about that. Otherwise the client's
   own detail is more specific and more believable.
-- Cap stock at the share the client can stand: more than half the shots in
-  a piece from stock makes the brand look generic. [judgment]
 
 ## Matching action, light, colour and movement for cutaways
 

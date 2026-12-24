@@ -22,8 +22,10 @@ rescue a weak shot, and never routine: see the playbook
   opera" look [S12]. FFmpeg's motion-compensated interpolation filter
   exists [S7]; this repository's edit bench does not offer it for
   client work because it tears on real footage.
-- **Repeat or blend of frames**: honest, limited: fine for a ramp of
-  6 to 15 frames.
+- **Repeat or blend of frames**: not used to reach a frame rate; a
+  take that lacks true in-between frames is refused (5ai).
+- **Films**: no generation upscaler and nothing past 1080p; a film
+  shot is enlarged by a plain resize only (4pa, 5ay).
 
 ## What is connected today
 

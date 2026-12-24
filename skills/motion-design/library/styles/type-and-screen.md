@@ -45,8 +45,9 @@ Read when words, an interface or a period look lead the piece.
 - Build: perspective grid drawn from the frame number; two glows, one
   tight of about 4 px and one wide of about 30 px; `glitch` and
   `light-sweep` for the finish. [S50001]
-- Timing: one title slam near two thirds of the piece; held frames at
-  15 fps for the tape stumble, at most twice. [S50001]
+- Timing: one title slam near two thirds of the piece; a tape stumble,
+  at most twice, drawn as jitter on new frames at 30 a second, never
+  held frames (5ai). [S50001]
 - Faults: flashing above three a second; glow that eats the letters.
   [judgment]
 - Arabic: neon-tube stroke along the whole shaped word; keep the chrome
@@ -60,8 +61,8 @@ Read when words, an interface or a period look lead the piece.
   frames, layered scrolling, no smoothing. [S50001]
 - Build: draw at 320 by 180 (or 180 by 320) and scale up by whole
   numbers with nearest-neighbour; move by whole pixels. [S50001]
-- Timing: walk cycles of 6 to 8 frames at 10 to 12 fps; steps instead
-  of eased curves. [S50001]
+- Timing: walk cycles move and redraw at 30 new frames a second
+  (5ai); steps instead of eased curves. [S50001]
 - Faults: a blurred upscale; sub-pixel drift; new designs that look
   like a known game's characters. [judgment]
 - Arabic: use a true Arabic pixel face that joins, or set Arabic

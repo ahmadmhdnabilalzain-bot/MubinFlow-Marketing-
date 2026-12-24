@@ -23,13 +23,17 @@ you cannot run either yourself, and no service is connected today.
 
 ## Enlargement and frame-add brief
 
+- Films: no generation upscaler and nothing past 1080p; a small film
+  shot is enlarged by a plain resize (4pa, 5ay). Model enlargement is
+  briefed for stills only.
 - Shot, frames, source size and rate, target size and rate, factor.
 - Factor rule: to 1.5 times usually survives; 2 times invents; over 2:
   another shot. A 720 x 1280 to 1080 x 1920 vertical is 1.5 times.
 - Faces and labels: any change is a rejection; test span chosen to
   include the face and the label (two seconds).
 - Rate: a ramp to 25 per cent needs four times the final rate at source;
-  else hold or blend frames (6 to 15 frames fine); never across a cut.
+  else refuse the ramp: new frames are true in-between frames, never
+  held, repeated or blended ones (5ai).
 - Order: enlarge, then retime, then inserts, graphics and grain at the
   output rate.
 - Return: same frame count and sound untouched; service name, version,
@@ -46,8 +50,8 @@ minutes; person-run enlargement is the person's own time, ask them.
 ## Choosing
 
 - Re-render at size: first; a second run beats an enlargement.
-- Person at a desk or paid service: factor over 1 and up to 1.5; needs
-  an `effects` asset in the signed plan.
+- Person at a desk or paid service, stills only: factor over 1 and up
+  to 1.5; needs an `effects` asset in the signed plan.
 - Another shot: factor over 2, or a warped limb; no filter fixes it.
 - Near alternative: bench filter; right only for flicker, boil and
   banding with a stated measure.

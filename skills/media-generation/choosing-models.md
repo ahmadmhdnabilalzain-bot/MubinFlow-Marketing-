@@ -27,8 +27,9 @@ Done when the sheet states route and reason in one line.
 ## Step 2: choose by shot type
 
 - A still of any kind (a product on a clean background or in a scene, a
-  portrait, a plate): Nano Banana 3 through fal, made by the generation
-  specialist (LEDGER 4pc, 4ud, 4sg). No other picture model is a route.
+  portrait, a plate): Nano Banana 3, Flux 3.1 or Muse Image 2 through
+  fal, chosen by kind of picture (Nano Banana 3 where parts are lifted
+  out), made by the generation specialist (LEDGER 4pc, 4ud, 4sg).
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;

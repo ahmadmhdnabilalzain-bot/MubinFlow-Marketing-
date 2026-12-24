@@ -27,9 +27,12 @@ shot generated at its best size?), the rough cut's speed changes.
    shot to the target. Up to 1.5 times a good enlargement is
    close to invisible; at 2 times the added detail is invented; at
    more, faces and text suffer. [judgment]
+   A film never takes a generation upscaler and nothing goes past
+   1080p: its enlargement is the plain resize (4pa, 5ay). Model
+   enlargement is for stills only.
 4. Route: the bench scales the picture by a plain resize and says so;
-   it does not add detail. Adding detail needs a video enlargement
-   service (see
+   it does not add detail. Adding detail to a still needs an
+   enlargement service (see
    [enlargement and frames](../frameworks/enlargement-and-added-frames.md)):
    an `effects` asset of the signed generation plan. No row, no
    request.
@@ -44,7 +47,8 @@ shot generated at its best size?), the rough cut's speed changes.
    the source above 0.95 (round-trip check, enlargement framework). A
    score cannot say the result looks right: a blind model viewer looks.
 7. For added frames: say the speed: a ramp to 25 per cent from 30 fps
-   needs 120 fps source; a short ramp may hold frames instead. A
+   needs 120 fps source. Frames are true in-between frames, never held,
+   repeated or blended ones (5ai); otherwise the ramp is refused. A
    model's interpolation tears on fast or complex motion and smooths
    texture [S12]. Test a span with hands and fast edges.
 8. Place enlargement and added frames before inserts and graphics
@@ -59,11 +63,11 @@ shot generated at its best size?), the rough cut's speed changes.
   is at it; the usual case.
 - Re-render at size: a generated shot; ask the Generation Specialist.
 - Plain resize on the bench: factor to 1.5; says so in the pass.
-- Video enlargement service: factor 1.5 to 2 on a shot worth the
-  estimate; test two seconds with a face and a label.
+- Enlargement service: stills only, factor 1.5 to 2 on a picture worth
+  the estimate; test a face and a label.
 - Another shot: factor over 2.
-- Added frames: hold or blend for a short ramp; a model for a long
-  ramp, tested on hands and fast edges.
+- Added frames: true in-betweens only, tested on hands and fast
+  edges; else no ramp (5ai).
 Near alternative: a longer slow motion from a high rate at source;
 needs the shoot to have recorded it.
 
@@ -73,7 +77,7 @@ needs the shoot to have recorded it.
   source: refuse the result; the job returns to the brief.
 - Text in the picture (a real label) changes: refuse.
 - Frame interpolation on a locked, slow shot: usually good; on a hand
-  moving a product: usually wrong; use a hold.
+  moving a product: usually wrong; refuse the ramp.
 - Time slow down needed on shot-rate footage: ask for a short ramp
   of 6 to 15 frames, not a long slow-motion. [judgment]
 

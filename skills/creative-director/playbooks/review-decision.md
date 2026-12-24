@@ -136,7 +136,8 @@ the maker can make. "Make it better", "more premium", "pop" and
 When the work to judge is a picture or a clip, the judgement is made by
 Claude Opus (`claude-opus-5-6`, the model of `org/runtime.json`), which
 sees pictures and the stills of a film, not by the worker. It cannot
-hear: sound is checked by ear by a person. LEDGER 4kc, 4na. Through
+hear: sound is measured by code and heard by the listening tool; no
+step waits for a person's ear. LEDGER 4kc, 4na. Through
 `tools/media-review.mjs`:
 
 1. Write the task as a file: what to judge, the business read, the kill

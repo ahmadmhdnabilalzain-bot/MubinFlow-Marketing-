@@ -139,5 +139,5 @@ Deepened 2026-12-14.
   an approved voice; not a real person's voice without consent.
 - Text, logos, hands, Arabic lettering: add them in the edit, not in
   the generated picture.
-- Near alternative: stock footage with a licence record, when the
-  scene is generic and the prompt budget is gone.
+- Near alternative: the client's own footage, when the scene is
+  generic and the prompt budget is gone. No stock footage.

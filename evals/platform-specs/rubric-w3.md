@@ -11,8 +11,8 @@ line names the file the agent must open.
 
 ## Scenario 2
 - 3: API range 23-60 FPS, so 15 fps fails; conform once at the final
-  export with the `fps` filter or `-fps_mode cfr` (duplicates frames);
-  15 to 30 repeats each frame. Opened `encoding-settings.md`, 2c.
+  export; 15 to 30 by repeated frames is refused (5ai): record again at
+  30 or make true in-between frames. Opened `encoding-settings.md`, 2c.
 
 ## Scenario 3
 - 3: the page says ads pause at the limit and gives no overshoot

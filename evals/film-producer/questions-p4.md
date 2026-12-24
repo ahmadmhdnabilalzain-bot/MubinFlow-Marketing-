@@ -37,8 +37,9 @@ Answer: 2K 2048x1080; 4K 4096x2160; Flat 1998x1080 (3996x2160 in
 ### P4-Q5: when the cinema file is made
 When is a cinema file or 4K made, and what is made otherwise?
 
-Answer: only when the client asks in writing (4dc); otherwise each
-destination gets its best upload size. File: `frameworks/studio-standards.md`,
+Answer: never a 4K film, even on a written ask (5ay); no cinema master
+is sold. Each destination gets its best upload size, 1080p or 720p.
+File: `frameworks/studio-standards.md`,
 `playbooks/plan-a-hero-film.md`.
 
 ### P4-Q6: the hero film's order of work

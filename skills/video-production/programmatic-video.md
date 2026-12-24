@@ -16,7 +16,8 @@ level, LEDGER 4a; see [SKILL.md](SKILL.md)).
 
 ## Tooling options
 
-- **Code-based rendering.** Remotion makes video from React
+- **Code-based rendering.** Remotion stays out of our product (study
+  its ideas only). It makes video from React
   components, has captions features (import SRT or VTT, transcribe,
   display, style and export) [S16]. It has a licence page covering
   commercial use, free-licence eligibility and company pricing

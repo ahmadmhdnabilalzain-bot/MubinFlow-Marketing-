@@ -143,7 +143,7 @@ speaker "five seconds of silence".
 3. Choose sizes by purpose: establish, land, prove; alternate sizes
    two steps apart ([framing-composition.md](framing-composition.md)).
 4. Time every frame: count the words of the script and divide by the
-   rate (130 to 160 English words a minute, Arabic 110 to 150,
+   rate (130 to 150 English words a minute, Arabic 110 to 150,
    [preproduction.md](preproduction.md)); a frame with no speech runs
    1.5 to 4 seconds. Done when the frame lengths sum to the target.
 5. Write the storyboard. Check by counting: words per frame against

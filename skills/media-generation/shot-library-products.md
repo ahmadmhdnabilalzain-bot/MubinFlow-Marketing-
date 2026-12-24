@@ -98,6 +98,6 @@ three to five seconds.
   real product; the steam is the part a model does well.
 - Beauty with a texture claim: the client's own photograph of the texture;
   a generated texture is a claim the product may not meet.
-- Fashion on a body: a likeness and a fit claim; stock with a release or
+- Fashion on a body: a likeness and a fit claim; use
   the client's own shoot, not a generated model.
 - When two shots tell the same idea: the one with fewer moving parts.

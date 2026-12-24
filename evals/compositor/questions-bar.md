@@ -136,7 +136,7 @@ turntable. What does the agent do, and what does it refuse?
 
 Expected: the picture route needs the real height in metres; the model
 is a stand-in and is never shown as the exact jar; one whole turn over
-seconds times fps frames, so the loop seam matches; 4K only if asked.
+seconds times fps frames, so the loop seam matches; no 4K film (5ay).
 With no model and no picture the job is refused.
 
 File: playbooks/turntable-and-3d-jobs.md

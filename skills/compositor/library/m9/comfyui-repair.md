@@ -41,9 +41,9 @@ edges, and as `tools.md` ("Measures from frames") for colour distance.
 
 Rule: an ESRGAN-type upscaler is a model file in `models/upscale_models`,
 loaded by the UpscaleModelLoader node and applied by the
-ImageUpscaleWithModel node [S10813]. Use it on stills and on test
-frames; a video needs temporal care: do each frame the same, then
-compare flicker. See `playbooks/enlarge-and-add-frames.md` and
+ImageUpscaleWithModel node [S10813]. Use it on stills only: a film
+takes no generation upscaler (4pa, 5ay). See
+`playbooks/enlarge-and-add-frames.md` and
 `frameworks/enlargement-and-added-frames.md` for the limits and the
 cost of each route. Real-ESRGAN's code is BSD-3; its weights' terms
 were not read [S10816] [unverified].

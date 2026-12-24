@@ -209,8 +209,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 
 - Mastery: raises resolution or frame rate without softness or
   tearing, and refuses where it cannot.
-- Proof task: enlarge five stills and two clips twofold and add frames
-  to one; compare with a native capture.
+- Proof task: enlarge five stills twofold, resize two clips plainly
+  and add true in-between frames to one (no film upscaler, 5ay);
+  compare with a native capture.
 - Measured by: a sharpness measure and the panel.
 - Pass line: sharpness within 15 per cent of a native capture; 0
   tearing on the added frames. Reference: published upscaling and

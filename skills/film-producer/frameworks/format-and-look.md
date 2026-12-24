@@ -31,7 +31,8 @@ angle, resolution, colour space, grade, and the delivery crops.
 - 9:16 (0.5625:1): Reels, Stories, TikTok and Shorts; 1080 x 1920.
   [S-p1-17]
 - 16:9 (1.78:1): television, YouTube, web; 1920 x 1080 or 3840 x
-  2160. [S-p1-13]
+  2160. [S-p1-13] Our films are 1920 wide at most (5ay); the larger
+  sizes here and in the two containers below are reference only.
 - 1.85:1 (cinema "flat"): comedy, drama, most cinema features; 3996 x
   2160 in a DCI 4K container. [S-p1-14]
 - 2.39:1 (cinema "scope"): epic scale, landscape, a cinematic trailer;
@@ -60,8 +61,9 @@ upscale; the arithmetic above, checked 2026-12-14, shows it does not.)
 - 24 fps (23.976 in practice for television): the cinema look;
   motion blur, a slightly dreamlike motion; the default for any film.
   [S-p1-16]
-- 25 fps: the PAL television rate in the UAE; use it for a
-  50 Hz broadcast master. [S-p1-16]
+- 25 fps: the PAL television rate in the UAE. [S-p1-16] We make no
+  broadcast master; use 25 only where a station's own sheet asks.
+  Our films run at 24 (cinematic) or 30 to 60 (all other movement).
 - 30 fps (29.97): social and live; a plainer, news-like motion.
 - 48 fps: the high frame rate trialled for features; it reads as
   video, so it needs a reason. [judgment]
@@ -107,8 +109,9 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 - Social uploads are H.264 or H.265 at 1080 x 1920 with a bitrate the
   platform accepts (`platform-specs` pack); never upload the master.
 - Pixel-peeping: a generated clip is 720p to 1080p on most families;
-  an upscale to 4K adds pixels, not detail; plan a finish pass for
-  a cinema deliverable (`makers-finish.md` in `generation-specialist`).
+  an upscale to 4K adds pixels, not detail. We use no generation
+  upscaler and make nothing past 1080p; 720p is enlarged by a plain
+  resize (4pa, 5ay).
 - Bit depth: 10 bit for any shot that will be graded hard;
   8 bit bands in skies and gradients.
 
@@ -159,21 +162,23 @@ check; the arithmetic only tells you where to look. [judgment]
 - **2.39:1 at 24 fps, 172.8 degrees** fits a cinema trailer or a
   landscape and luxury hero shot under controlled light. It does not
   fit a vertical-first campaign or a bright LED-wall scene.
-- **16:9 at 25 fps** fits a UAE television or YouTube master and a
+- **16:9 at 25 fps** fits only a file whose station sheet asks for it
+  (YouTube takes 24 or 30) and a
   50 Hz location. It does not fit a film that will be conformed to a
   30 fps destination without a plan: judder.
 - **9:16 shot vertical at 30 fps** fits a social-only job. It does not
   fit a job that also needs a cinema or TV master: shoot wide and
   protect the crop, accepting a softer vertical.
-- **4K capture** fits a job that will be reframed or delivered at 4K.
-  It does not fit a 1080 x 1920 social job with no reframe.
+- **4K capture** of live footage fits a job that will be reframed; the
+  export stays 1080p or 720p (5ay). It does not fit a 1080 x 1920
+  social job with no reframe.
 
 ## Looks by brief
 
 - Luxury or fragrance: 2.39:1 or 1.85:1, 24 fps, 180 degrees,
   modern spherical or anamorphic, low-key 4:1 to 8:1, a cool-warm
   grade, fine grain, a slow locked or dolly move.
-- Food and hospitality: 16:9 or 4:5, 24 or 25 fps, a Cooke-type
+- Food and hospitality: 16:9 or 4:5, 24 or 30 fps, a Cooke-type
   character lens, a 2:1 warm soft light, saturated reds and golds,
   a macro insert.
 - Interiors and architecture: 16:9, 24 fps, a 21 to 27 mm lens
@@ -181,7 +186,7 @@ check; the arithmetic only tells you where to look. [judgment]
   grade, verticals kept straight.
 - Retail and social: 9:16 or 4:5, 30 fps, a 35 mm look, a flat,
   clean light, bright and saturated, a handheld or locked feel.
-- Government or health: 16:9, 25 fps, a modern spherical lens,
+- Government or health: 16:9, 30 fps, a modern spherical lens,
   5,000 K light at 2:1, a neutral grade, no handheld shake.
 
 ## Words a video model obeys

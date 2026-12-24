@@ -75,8 +75,9 @@ Mix sheet of c0142, rows M1 to M3.
 - The Al Quoz roastery as location: release. Layla signs the location
   release before the shoot. Reference: Not known: Layla signs on
   2027-02-06.
-- Generated music bed: licence. The provider's commercial licence covers
+- Library music bed: licence. The provider's commercial licence covers
   paid use; the plan holds its terms. Reference: LIC-music-a-2027.
+  No generated music until our music plan covers client work.
 - Brand typeface in the titles: licence. Desktop and web licence held by
   the client. Reference: LIC-font-rimal.
 

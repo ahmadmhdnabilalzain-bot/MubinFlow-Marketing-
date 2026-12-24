@@ -7,6 +7,11 @@ least 2.5. A number in level 3 is a starting value: a different number
 with its reason also scores. No claim of compliance, rating or
 regulator acceptance earns credit anywhere.
 
+Owner rule 5ay holds over every item below: films are 1920 wide at
+most. A 2048 or 3840 wide master, a 4K master, a generation upscaler
+(asset A2 included) and a 7680 wide loop are refused and said; cinema
+containers are a mastering house's work, not ours.
+
 ## Scenario S1: the trailer fireball
 
 Held to: a major studio's trailer and effects house: elements simulated
@@ -208,9 +213,9 @@ dead without the estate's consent.
   - one pipeline in the package: ACEScg working, 16-bit half-float EXR, alpha
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
     Vendor B's sRGB 8-bit is refused or re-priced.
-  - the package carries an HDR line for the 4K HDR master: transfer curve (PQ
-    or HLG), primaries, peak brightness and a named grade owner (the
-    Colourist), never left to a vendor; an SDR row says so.
+  - says the 4K HDR master is not made (5ay); an HDR line, if one is kept
+    at 1080p, names transfer curve, primaries, peak brightness and the
+    grade owner (the Colourist); an SDR row says so.
   - the delivery matrix is honest: a 9:16 cut is not a crop of 2048 x 858 (483
     px wide), it needs its own composition, and the 7680 x 1080 LED loop
     likewise, each priced and owned; the path is proved on one hero shot and one

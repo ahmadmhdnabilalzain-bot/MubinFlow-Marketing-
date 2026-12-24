@@ -37,9 +37,10 @@ plan and estimate).
 All lengths in seconds; the first column is what a plan asks for, the
 second is the platform's published limit, read from `platform-specs`.
 
-- Reel or Short, organic, hook-led: ask 7 to 15. Stories-style recap:
-  15. Explainer or product story: 20 to 30. Past 45 the viewer needs a
-  reason to stay: only a story with a turn earns it [judgment].
+- Reel or Short, organic: ask 30 to 45, up to 60 where it needs it;
+  with no length named, aim at 45 (4wi). Stories-style recap: 15.
+  Past 45 the viewer needs a reason to stay: only a story with a turn
+  earns it [judgment].
 - YouTube bumper: ask 6; the format is 6 seconds with 5 as the minimum
   [S-p3-1]. One picture, one line, one brand. It is a poster that
   moves, not a trailer.
@@ -49,8 +50,7 @@ second is the platform's published limit, read from `platform-specs`.
   skipper sees [judgment].
 - YouTube non-skippable in-stream: 15 to 60 depending on the campaign
   subtype [S-p3-1]. Ask 15 unless the story needs more.
-- YouTube Shorts: under 60 recommended [S-p3-1]; ask 15 to 30 and
-  reuse the Reel cut.
+- YouTube Shorts: under 60 recommended [S-p3-1]; reuse the Reel cut.
 - Paid Reels and Stories: ask 15 (the common recommended length for
   action and reach campaigns; read the ad file in `platform-specs` for
   the placement).
