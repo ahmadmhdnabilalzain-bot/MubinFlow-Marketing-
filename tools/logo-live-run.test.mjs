@@ -6,15 +6,21 @@ import path from 'node:path';
 import test from 'node:test';
 import { markPool } from './lib/logo-routes.mjs';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { makers, orderStore } from './lib/logo-run.mjs';
 import { arabicFaults, filesUnder, kitFileFaults } from './lib/logo-open.mjs';
 
 // The whole logo order, intake to zip, on stand-in agents (no paid
 // call): the real order job, makers, kit, gates, approval and zip. A
 // kit that stops at a ban is a failure here: the order must deliver,
 // and every file of the delivered kit is opened and measured.
-const run = (out) => spawnSync(process.execPath, ['--import', 'tsx',
-  new URL('./logo-live-run.mjs', import.meta.url).pathname, '--dry',
-  '--out', out], { encoding: 'utf8' });
+// One order is run; both cases below read it.
+let done;
+const run = () => done ??= (() => {
+  const out = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-run-'));
+  return { out, ...spawnSync(process.execPath, ['--import', 'tsx',
+    new URL('./logo-live-run.mjs', import.meta.url).pathname, '--dry',
+    '--out', out], { encoding: 'utf8' }) };
+})();
 
 const REQUIRED = ['logo/favicon.svg', 'logo/app-icon.svg',
   'logo/og-image.png', 'logo/mark-only.svg', 'logo/kit.json',
@@ -29,8 +35,7 @@ const REQUIRED = ['logo/favicon.svg', 'logo/app-icon.svg',
 
 test('a logo order runs with no human of ours and delivers a whole kit',
   { timeout: 600_000 }, async () => {
-    const out = fs.mkdtempSync(path.join(os.tmpdir(), 'logo-run-'));
-    const r = run(out);
+    const r = run(), out = r.out;
     const order = path.join(out, 'order');
     assert.equal(r.status, 0, r.stdout + r.stderr);
     assert.match(r.stdout, /LIVE RUN COMPLETE/);
@@ -53,4 +58,20 @@ test('a logo order runs with no human of ours and delivers a whole kit',
       !== f.bytes.length).map((f) => f.path), []);
     const unzip = spawnSync('unzip', ['-tqq', zip], { encoding: 'utf8' });
     assert.equal(unzip.status, 0, unzip.stdout + unzip.stderr);
+  });
+
+// LEDGER 4ta: the order's own gate step runs the bans over the built
+// kit. A kit that breaks one stops the order and names the rule. It
+// spoils the order above, so it comes last.
+test('the order gate step refuses a kit that breaks a ban',
+  { timeout: 600_000 }, async () => {
+    const dir = path.join(run().out, 'order');
+    const readBack = async () => cafeSheet().tradeName.en;
+    const step = makers({ st: orderStore(dir), readBack });
+    const whole = await step.gates('L1', 'L1');
+    assert.equal(whole.ok, true, whole.message);
+    fs.rmSync(path.join(dir, 'kit', 'logo', 'favicon.svg'));
+    const r = await step.gates('L1', 'L1');
+    assert.equal(r.ok, false);
+    assert.match(r.message, /logo bans \(4ta\): ban-146 missing/);
   });

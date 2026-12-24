@@ -3,6 +3,7 @@
 // ffmpeg that applies them, and ElevenLabs Music for `film.score`
 // (the key is read from the host's environment; none is set here).
 // Run under tsx. Nothing in this file judges how a film looks.
+import { mixBed, speechSpans } from './bed-duck.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -46,21 +47,21 @@ export async function finishPorts(o = {}) {
     ...assemblePorts(o.assemble),
     effects: mixEffects,
     ...(o.music ? { music: musicDoor(o) } : {}),
-    /** The bed under the film's own sound at `gainDb` (none: a fifth of
-     * its level), faded out over the last second; picture copied. */
-    async mix(film, bed, secs, gainDb) {
-      const level = gainDb === undefined ? '0.2' : `${gainDb}dB`;
+    speechSpans,
+    /** The bed under the film's own sound, faded out over the last
+     * second; picture copied. With `gainDb` it is ducked and limited
+     * (bed-duck); without, a fifth of its level. */
+    async mix(film, bed, secs, gainDb, duck) {
+      if (gainDb !== undefined) {
+        mixBed({ film, bed, seconds: secs, gainDb, ...duck });
+        return;
+      }
       const tmp = path.join(path.dirname(film), `${path.basename(film)}.`
         + 'mix.mp4');
-      // a library bed goes on a film already at its peak limit: the sum
-      // is held 2 dB under, so the encoder cannot push it over
-      const held = gainDb === undefined ? '' : ',alimiter=limit=0.794:'
-        + 'level=false:latency=true';
       ffmpeg(['-i', film, '-i', bed, '-filter_complex',
-        `[1:a]volume=${level},afade=t=out:st=${Math.max(0, secs - 1)}:d=1[b];`
-        + `[0:a][b]amix=inputs=2:duration=first:normalize=0${held}[a]`, '-map',
-        '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
-        tmp]);
+        `[1:a]volume=0.2,afade=t=out:st=${Math.max(0, secs - 1)}:d=1[b];`
+        + '[0:a][b]amix=inputs=2:duration=first:normalize=0[a]', '-map',
+        '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', tmp]);
       fs.renameSync(tmp, film);
     } };
 }

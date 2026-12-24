@@ -8,13 +8,13 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { laidBed, libraryBed, library } from
   './lib/social-genfilm-bed.mjs';
-import { readBeats } from './lib/beat-cuts.mjs';
+import { measureTrack } from './lib/bed-measure.mjs';
 import { tmpdir } from './lib/genfilm-proof-doors.mjs';
 
 const FILM = { sector: 'cafe', shots: [{ scene: 'A cup', seconds: 5,
   line: 'Come in.' }] };
 
-test('every track is filed with its licence and has a clear beat',
+test('every track is filed with its licence, its checksum and its measures',
   async () => {
     const rows = library();
     assert.ok(rows.length >= 5);
@@ -23,8 +23,11 @@ test('every track is filed with its licence and has a clear beat',
       assert.ok(r.title && r.author && /^https:\/\//.test(r.url), r.id);
       assert.equal(createHash('sha256').update(fs.readFileSync(r.path))
         .digest('hex'), r.sha256, r.id);
-      const g = await readBeats(r.path);
-      assert.equal(g.error, undefined, r.id);
+      const m = await measureTrack(r.path);
+      for (const k of ['seconds', 'bpm', 'lufs', 'silentStart',
+        'silentEnd']) assert.equal(r[k], m[k], `${r.id} ${k}`);
+      assert.deepEqual(r.energy, m.energy, r.id);
+      assert.equal(r.listened, 'no person has listened', r.id);
     }
   });
 
@@ -56,17 +59,47 @@ test('a track not in the library is refused', async () => {
   assert.match(bed.reason, /not in the library/);
 });
 
-test('the bed is laid 15 dB under the speech as the film leaves it',
-  async () => {
+test('the bed is 15 dB under the speech as the film leaves it, 6 dB '
+  + 'under between, at the spoken shot\'s place in the film', async () => {
   const laid = [];
   const d = { loudness: async (f) => ({ integratedLufs: f === 'f.mp4'
-    ? -14 : -11 }), mix: async (_o, _f, _s, gain) => laid.push(gain) };
+    ? -14 : -11 }), speechSpans: () => [[0.5, 2]],
+  mix: async (_o, _f, _s, gain, duck) => laid.push([gain, duck]) };
   const file = path.join(tmpdir('bed-'), 'b.mp3');
   fs.writeFileSync(file, 'x');
-  const got = await laidBed({ bed: { file, track: library()[0] },
-    made: [{ spoken: true }], out: 'f.mp4', seconds: 9,
-    d });
-  assert.deepEqual(laid, [-18]);
+  const film = { speaker: { voice: { language: 'en' } },
+    shots: [{ line: '' }, { line: 'Come in.' }] };
+  const got = await laidBed({ bed: { file, track: library()[0] }, film,
+    made: [{ id: 's1', seconds: 4 }, { id: 's2', seconds: 5,
+      spoken: true, file: 'say.mp4' }], out: 'f.mp4', seconds: 9, d });
+  assert.deepEqual(laid, [[-18, { riseDb: 9, spans: [[4.5, 6]] }]]);
   assert.equal(got.verdict, 'laid');
   assert.equal(got.underSpeechDb, 15);
+  assert.equal(got.betweenDb, 6);
 });
+
+test('a Ramadan film gets no bed and the seat is not asked', async () => {
+  for (const scene of ['An iftar table', 'مائدة رمضان']) {
+    const bed = await libraryBed({ film: { shots: [{ scene }] }, seconds: 9,
+      id: 'p1', dir: tmpdir('bed-'), d: { castBed: async () => {
+        throw new Error('asked'); } } });
+    assert.equal(bed.verdict, 'none');
+    assert.match(bed.reason, /Ramadan/);
+  }
+});
+
+test('a track whose record quotes no robots file or terms is refused',
+  () => {
+    const [ok] = library();
+    for (const gap of ['robots', 'terms']) {
+      const dir = tmpdir('bed-');
+      const t = { ...ok, site: 'x', [gap]: undefined };
+      fs.writeFileSync(path.join(dir, 'index.json'),
+        JSON.stringify({ sites: { x: 'https://x/' }, tracks: [t] }));
+      assert.throws(() => library(dir), new RegExp(`${ok.id}.*${gap}`));
+    }
+    for (const r of library()) {
+      assert.match(r.robots, /^User-agent: \* /, r.id);
+      assert.ok(r.terms.length > 20, r.id);
+    }
+  });
