@@ -211,6 +211,19 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "reads the client's chat: are we there? which old lines? no work",
+   "files": [
+    "apps/web/src/server/chat-presence.ts",
+    "apps/web/src/server/earlier-lines.ts"
+   ]
+  },
+  {
+   "why": "proof script: plays an invented client in a test chat",
+   "files": [
+    "apps/web/scripts/live-chat-player.ts"
+   ]
+  },
     {
       "why": "a judge: the director reviews named pages of an order",
       "files": ["tools/lib/copy-review-command.mjs"]
