@@ -29,9 +29,25 @@ the topic files.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
+- **Emirati national dress and dialect**: in advertising the dress is for
+  Emirati citizens only (minister, quoted in Khaleej Times, 2025). No
+  generated person wears the kandura, ghutra and agal, or is presented as
+  Emirati, in any piece; no generated voice speaks Emirati dialect in an ad.
+  A client may supply their own Emirati people. The official text is still
+  to be read: until then this strict reading holds.
+- **Generated music**: ElevenLabs' music terms (read 24 December) keep Free
+  to Pro for individual use; an organisation under 10 staff needs Scale.
+  No client piece carries it before that plan is in place; film, TV and
+  radio need its enterprise terms.
+- **Music under speech**: 12 to 18 dB below the voice, never under 12.
+- **A client's existing brand** keeps its fonts and its logo's colours
+  (4lu); the logo and font lists (4sd, 4ta) bind what we design.
+- **Website, his rules kept as they are**: two fonts, no captured scroll,
+  three or four links in a header, no rows of equal cards.
+- **Ads**: where the answer is our own judgement and no platform page says
+  it, the line says so.
 
 ## Open: leave the line as it is, and do not mend
 
-Pure black; three fonts; captured scroll;
-a brand page without live 3D; the lab score of a rich page; fonts and colour
-count when the client has a brand. The owner decides these.
+Pure black; a brand page without live 3D; the lab score of a rich page. The
+owner decides these three.
