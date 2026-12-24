@@ -181,12 +181,13 @@ export const MarketingCopyDeliverableBody = z.strictObject({
         }
       });
     }
-    if (marketingLanguageCodes(a.language).includes("ar")) {
+    // reviewers read English: any other language needs a gloss (4rk)
+    if (marketingLanguageCodes(a.language).some((l) => l !== "en")) {
       a.body.forEach((w, j) => {
         if (w.gloss === undefined) {
           ctx.addIssue({ code: "custom",
             path: ["assets", i, "body", j, "gloss"],
-            message: "Arabic body words carry an English gloss" });
+            message: "body words not in English carry an English gloss" });
         }
       });
     }
