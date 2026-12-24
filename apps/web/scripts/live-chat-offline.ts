@@ -26,7 +26,8 @@ async function start() {
   server = spawn("npx", ["next", "dev", "-p", String(port)], { cwd: WEB,
     detached: true, stdio: ["ignore", log, log], env: { ...process.env,
       NODE_OPTIONS: "--import tsx", MARKETING_DEV_SIGNIN: "1",
-      MARKETING_BASE_PATH: "", MARKETING_CHAT_STANDIN: "1" } });
+      MARKETING_BASE_PATH: "", MARKETING_CHAT_STANDIN: "1",
+      MARKETING_CHAT_STANDIN_SECONDS: "20" } });
   for (let i = 0; i < 480; i += 1) {
     if (await fetch(`${url}/sign-in`).then((r) => r.ok, () => false)) return;
     await new Promise((r) => setTimeout(r, 500));
@@ -50,6 +51,16 @@ await p.goto(`${url}/client/chat?lang=en`,
   { timeout: 180_000, waitUntil: "networkidle" });
 await p.getByRole("button", { name: /start/i }).click();
 await p.waitForSelector('[data-testid="reply"]', { timeout: 90_000 });
+/** The dev host forgets its sessions at a restart: the client signs in
+ * again, and what waits on the device goes after it. */
+async function backIn() {
+  await p.waitForURL(/sign-in/, { timeout: 30_000 }).then(async () => {
+    note("the restart signed the client out; signing in again");
+    await signInAs(p, url, "owner");
+    await p.goto(`${url}/client/chat?lang=en`,
+      { timeout: 180_000, waitUntil: "networkidle" });
+  }, () => note("still signed in"));
+}
 const box = p.locator('[data-testid="live-talk"] textarea');
 const shot = (name: string) => p.screenshot({
   path: path.join(out, `${name}.png`), fullPage: true });
@@ -65,20 +76,59 @@ await box.fill("half typed while offline");
 await shot("14-offline-words-kept");
 await start();
 note("server up");
-// the dev host forgets its sessions at a restart: the page then asks
-// for a sign-in, and what waits on the device goes after it
-await p.waitForURL(/sign-in/, { timeout: 30_000 }).then(async () => {
-  note("the restart signed the client out; signing in again");
-  await signInAs(p, url, "owner");
-  await p.goto(`${url}/client/chat?lang=en`,
-    { timeout: 180_000, waitUntil: "networkidle" });
-}, () => note("still signed in"));
+await backIn();
 await p.locator('[data-testid="talk-unsent"]')
   .waitFor({ state: "detached", timeout: 120_000 });
 note("sent by itself, with no press of send");
 await p.getByText("We deliver").waitFor({ timeout: 180_000 });
 note(`answered; still typed: ${await box.inputValue()}`);
 await shot("15-back-and-answered");
+
+// the team's question and a file, sent with the server gone
+const question = p.getByTestId("question");
+await p.locator("details summary").first().click();
+stop();
+note("server KILLED again");
+await question.locator("textarea").fill("Licence 123, invented");
+await question.locator("button[type=submit]").click();
+await p.locator('input[type="file"]').setInputFiles({ name: "menu.txt",
+  mimeType: "text/plain", buffer: Buffer.from("honey cake, date cake") });
+await p.locator("details button[type=submit]").click();
+await p.getByTestId("kept-unsent").nth(1).waitFor({ timeout: 30_000 });
+note("the screen keeps the answer and the file");
+await shot("16-offline-question-and-file");
+// a reload with no server shows the browser's own page; what waits is
+// on the device and goes when the page is open again
+await start();
+note("server up");
+await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+await backIn();
+await p.getByTestId("kept-unsent").first()
+  .waitFor({ state: "detached", timeout: 180_000 });
+await p.waitForLoadState("networkidle");
+note(`sent by itself; question still shown: ${
+  await p.getByTestId("question").count()}`);
+
+// the server killed in the middle of a turn
+await box.fill("We also make honey cake, see https://example.com/");
+await p.locator('[data-testid="talk-send"]').click();
+await new Promise((r) => setTimeout(r, 6_000));
+stop();
+note("server KILLED mid-turn");
+await start();
+note("server up");
+await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+await backIn();
+for (let i = 0; i < 240; i += 1) {
+  const v = await (await p.request.get(
+    `${url}/client/talk?talk=website`)).json() as { busy: boolean };
+  if (!v.busy) break;
+  await new Promise((r) => setTimeout(r, 2_000));
+}
+await p.reload({ waitUntil: "networkidle", timeout: 180_000 });
+note(`turn taken up after the kill; the words are on the record: ${
+  await p.getByText("We also make honey cake").count()}`);
+await shot("17-after-mid-turn-kill");
 await browser.close();
 stop();
 process.exit(0);

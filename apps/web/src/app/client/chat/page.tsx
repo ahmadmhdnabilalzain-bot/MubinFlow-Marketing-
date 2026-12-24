@@ -31,6 +31,8 @@ import {
 } from "./actions";
 import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
+import { KeptForm } from "../../../components/client/kept-form";
+import { confirmTalk, threadTalk } from "../talk/actions";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk, placed } from "../../../server/chat-desk-host";
 import { WordGuard }
@@ -151,15 +153,16 @@ export default async function Messages({ searchParams }: {
           <Link href="/start" className="underline">
             {appLine("app-client-chat", "new-order-link", lang)}
           </Link></p> : null}
-        <form action={sendThread} className="grid gap-2">{svcField}
+        <KeptForm id={`question:${teamQ.job}`} words={TALK_WORDS[lang]}
+          button={t("sendIntake")} send={threadTalk} action={sendThread}
+          className="grid gap-2">{svcField}
           <input type="hidden" name="chat" value="facts" />
           <input type="hidden" name="job" value={teamQ.job} />
           <WordGuard kind="chat">
             <Textarea name="text" dir="auto" required
               aria-label={t("say")} placeholder={t("say")} />
           </WordGuard>
-          <Button type="submit">{t("sendIntake")}</Button>
-        </form></Card> : null}
+        </KeptForm></Card> : null}
       {intake && talk !== sid ? <LiveTalk talk={sid} first={live}
         page={lang} compose={false} /> : null}
       {th?.reply ? <Card className="grid gap-3 p-3" data-testid="reply">
@@ -199,14 +202,15 @@ export default async function Messages({ searchParams }: {
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
-        <form action={confirmChat} className="grid gap-2">{svcField}
+        <KeptForm id={`confirm:${sid}`} words={TALK_WORDS[lang]}
+          button={c("confirm")} send={confirmTalk} action={confirmChat}
+          testId="confirm" className="grid gap-2">{svcField}
           <p className="app-t-small" data-testid="rounds-included">
             {MARKETING_ROUNDS_TEXT.included[lang]}</p>
           <Input name="text" dir="auto" maxLength={40} required
             autoComplete="off" aria-label={c("confirmWord")}
             placeholder={c("confirmWord")} />
-          <Button type="submit" data-testid="confirm">{c("confirm")}
-          </Button></form></> : null}
+        </KeptForm></> : null}
       {intake?.status === "confirmed" ? <form action={handOverChat}>{svcField}
         <Button type="submit" data-testid="hand-over">{c("handOver")}
         </Button></form> : null}

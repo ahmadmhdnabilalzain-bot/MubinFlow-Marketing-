@@ -6,8 +6,8 @@ import { redirect } from "next/navigation";
 import { withoutBase } from "../../../lib/base-path";
 import { runChat } from "../../../server/chat";
 import { postStart } from "../../../server/chat-desk-post";
+import { confirmTalk, threadTalk } from "../talk/actions";
 import { actOn } from "../../../server/social-view";
-import { threadSay } from "../../../server/data/mine-thread";
 import { requireClientPerson } from "../../../server/seat";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -44,9 +44,7 @@ export async function startChat(f: FormData) {
 
 /** The client types the confirming word on the deliverable list. */
 export async function confirmChat(f: FormData) {
-  const seat = await requireClientPerson();
-  back(await runChat({ kind: "confirm", client: seat.client,
-    text: text(f, "text"), ...svc(f) }), f);
+  back(await confirmTalk(f), f);
 }
 
 /** One click: the client approves the list above. */
@@ -62,18 +60,9 @@ export async function handOverChat(f: FormData) {
     ...svc(f) }), f);
 }
 
-/** A reply from the thread, to the chat that takes it now. */
+/** A reply from the thread, posted by a page with no script. */
 export async function sendThread(f: FormData) {
-  const seat = await requireClientPerson();
-  const said = text(f, "chat");
-  const chat = said === "adjust" || said === "facts"
-    || said === "readback" ? said : "intake";
-  const job = text(f, "job");
-  const r = await threadSay(seat, seat.client, { chat,
-    ...(job ? { job } : {}) }, text(f, "text"),
-  text(f, "service") || "website");
-  back(r.ok ? { ok: true } : { ok: false, code: r.code,
-    message: r.message }, f);
+  back(await threadTalk(f), f);
 }
 
 /** The client approves a post of a content order, or asks its change. */
