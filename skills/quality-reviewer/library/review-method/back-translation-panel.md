@@ -70,7 +70,7 @@ translation reads well" says the English read well.
 ## 3. The reader panel
 
 Who: the blind reader panel of
-[automated review](../../../../docs/standards/automated-review.md):
+automated review (`docs/standards/automated-review.md`):
 three model readers who read every word apart from each other and see
 only the piece, its audience and channel. No person reads or checks
 Arabic.

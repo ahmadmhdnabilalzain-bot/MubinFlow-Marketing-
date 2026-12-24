@@ -39,7 +39,7 @@ AED 612 against AED 600 reserved: AED 12 over.
   `motion` clean)".
 - A4, row 3 "no artefacts": too wide. Name hands, steam and cup rim.
 - A5, row 3 "sounds warm": no input. Tie it to `voice-tone` and name
-  the person who confirms the Arabic read.
+  the machine Arabic check of the read.
 
 ## Risk read
 A4 is a barista's hands pouring with steam: two hard families (hands,
@@ -53,9 +53,9 @@ Target 0.9. At risk: A4 (hands and steam) and A5 (Arabic names are
 said by a model; the plan has one attempt reserved for a rewrite).
 
 ## Held in advance
-- A5: pronunciation of the Arabic brand name and the dialect, a
-  person (the founder's Arabic editor) to confirm.
-- A6: the licence record, a automated check the invoice exists.
+- A5: pronunciation of the Arabic brand name and the dialect, the
+  automated speech check and the three model readers to pass.
+- A6: the licence record, an automated check that the invoice exists.
 
 ## Fix list
 1. A3: set `after` to A2. Owner `generation-specialist`.

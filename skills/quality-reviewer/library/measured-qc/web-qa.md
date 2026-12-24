@@ -173,8 +173,8 @@ quality, focus order sense, or a keyboard trap's cost [judgment]. Pair it
 with the manual rows in
 [accessibility rows](../../frameworks/accessibility-rows.md).
 Target size in WCAG 2.2: at least 24 by 24 CSS pixels for pointer targets
-unless spaced [S6824]; our own sites hold main targets at 44 by 44 with an 8 px gap.
-Text spacing must survive line height 1.5, letter spacing 0.12 and
+unless spaced [S6824]; our own sites hold main targets at 44 by 44 with an 8
+px gap. Text spacing must survive line height 1.5, letter spacing 0.12 and
 word spacing 0.16 times the font size [S6825]. Both are testable with
 a script that injects those values and screenshots.
 
