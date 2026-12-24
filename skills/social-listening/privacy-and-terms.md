@@ -12,7 +12,8 @@ job does with them.
 - The UAE federal personal data law is Federal Decree Law No. 45 of
   2021 on the protection of personal data [S26]. Posts with a name,
   handle or photo are personal data; whether the law applies to a
-  collection depends on facts: ask counsel through the account manager.
+  collection depends on facts: the client asks its own counsel, raised
+  through the account manager.
 - Platform terms bind the tool and the agency: for example, YouTube
   requires a privacy policy and respect for users' privacy from API
   clients [S32]. Read the platform's page before building a collector
@@ -59,9 +60,9 @@ collection compliant.
 - Data about private people in a test sheet: replace names, drop
   handles. Public figures and brands stay.
 
-Traps: treating Federal Decree Law 45 of 2021 as not applying because
-the posts are public; the law's reach depends on facts, and the
-official text is in Arabic only [S14705]. Ask counsel through the
+Traps: treating Federal Decree Law 45 of 2021 as not applying because the posts
+are public; the law's reach depends on facts, and the official text is in
+Arabic only [S14705]. The client asks its own counsel, raised through the
 account manager. This pack never says a collection is compliant.
 
 Guidance for marketers, not legal advice; check the primary source and note the

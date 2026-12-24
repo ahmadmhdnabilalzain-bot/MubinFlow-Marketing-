@@ -11,8 +11,10 @@ metrics [S21].
 
 ## Step 0: replay the draft on X recent search
 
-Applies to a query that will run on the X API. Detail, cost and trends
-by place: [X API for listening](../platform-specs/organic/x-listening-api.md).
+Applies to a query that will run on the X API, and only where the host
+has a connected X API the owner has approved (it is paid). Detail, cost
+and trends by place:
+[X API for listening](../platform-specs/organic/x-listening-api.md).
 
 1. Bracket every OR group; since 4 December 2026 search applies OR
    before AND, the stream applies AND first [S37221].
