@@ -72,8 +72,9 @@ Nothing waits on him now. Next from him: his pick among the concepts.
    by the account manager (2.28); the lead read it against version 10:
    only the mark and our own follow-up list changed. He confirmed it. Signed;
    a new round is open (the old concept is kept); under way: five NEW
-   concepts, previews expected 10:50Z, 0.82 dollars of pictures at most, for the three products by the creative
-   director, pictures by Nano Banana 3 only. The lead looks at them, on
+   concepts for the three products by the creative director, previews
+   expected 10:50Z, pictures by Nano Banana 3 only, 0.82 dollars at most.
+   The lead looks at them, on
    laptop and phone, before he does. He picks, then sees the opening
    before anything more is built. Then `docs/briefs/w-site-3d.md`. Free
    rehearsal: docs/verification/own-rehearsal.md on that branch (it
