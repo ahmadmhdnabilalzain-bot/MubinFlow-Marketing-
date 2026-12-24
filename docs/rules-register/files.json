@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -22058,7 +22058,7 @@
    "words": [
     "* at most. A council that ran longer is refused as a ",
     "record. */ ⏎ /** At least three members, on at least two ",
-    "model vendors. */"
+    "models (one vendor may do). */"
    ],
    "check": "code",
    "evidence": [
@@ -25218,6 +25218,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/arabic-compare-work.test.ts",
     "packages/engine/tests/marketing/arabic-fuzz.test.ts"
    ]
   },

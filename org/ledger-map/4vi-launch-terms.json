@@ -1351,11 +1351,12 @@
  {
   "id": "5at",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "tools/social-genfilm-prepared.test.mjs"
+   "tools/social-genfilm-prepared.test.mjs",
+   "packages/marketing/tests/marketing/services/mk-make.test.ts"
   ],
-  "why": "a film is refused until its parts are filed; part makers not built"
+  "why": "each missing part refuses the film before anything is paid"
  },
  {
   "id": "5au",
@@ -1369,16 +1370,16 @@
  {
   "id": "5av",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "model chosen per shot from kept results; no step files verdicts"
+  "why": "no shot is paid without a kept result or a test of both makers"
  },
  {
   "id": "5aw",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "tools/lib/guide-coverage.mjs",
    "tools/guide-coverage.test.mjs",
@@ -1386,7 +1387,7 @@
    "tools/review-guide-gate.test.mjs",
    "packages/media-gen/tests/review-guide-door.test.ts"
   ],
-  "why": "paid makes refused without a full record; some models not read"
+  "why": "a paid make is refused without a full, fresh guide record"
  },
  {
   "id": "5ax",

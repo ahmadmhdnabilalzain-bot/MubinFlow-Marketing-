@@ -1603,8 +1603,8 @@
    "the logo service first and build the site from it."
   ],
   "4lz": [
-   "Ask first whether the client has a website, before any",
-   "requirements."
+   "Settle whether the client has a website, by looking or asking,",
+   "before any requirement is written."
   ],
   "4lz-a": [
    "On an upgrade, still ask the client for the logo file."
@@ -1664,8 +1664,8 @@
    "subject named in its copy."
   ],
   "4ph": [
-   "Ask the business sector first and record it on the order; every",
-   "later step reads it from there."
+   "The order carries the business sector, in the client's own words;",
+   "every later step reads it from there."
   ],
   "4pi": [
    "Ask the sector as an open question; never show the sector list;",
@@ -3768,10 +3768,15 @@
     "A screen shown for a product is chosen by an agent because a",
     "stranger would know from it what the product does."
    ],
-   [
-    "On mubinflow.ae each panel is pressed and the visitor goes in",
-    "through its screen to that product."
-   ]
+   {
+    "services": [
+     "website"
+    ],
+    "text": [
+     "On mubinflow.ae each panel is pressed and the visitor goes in",
+     "through its screen to that product."
+    ]
+   }
   ],
   "5bu": [
    [

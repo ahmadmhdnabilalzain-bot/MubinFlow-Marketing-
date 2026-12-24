@@ -840,51 +840,51 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248084
+   "bytes": 11248023
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121965
+   "bytes": 6121904
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502158
+   "bytes": 10502097
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562290
+   "bytes": 6562229
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147980
+   "bytes": 11147919
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145798
+   "bytes": 10145737
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431389
+   "bytes": 431426
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235425
+   "bytes": 235328
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 381286
+   "bytes": 381189
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 149776
+   "bytes": 149679
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 311212
+   "bytes": 311115
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 262112
+   "bytes": 262015
   },
   "website/rules": {
    "files": 31,
@@ -11077,7 +11077,7 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "820c505779746a57",
      "order-steps",
-     32955
+     32992
     ]
    },
    "references": {
@@ -19593,9 +19593,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "2831e6d05912ef81",
+     "1cc82ceec72c7c7e",
      "craft",
-     1973
+     1912
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [

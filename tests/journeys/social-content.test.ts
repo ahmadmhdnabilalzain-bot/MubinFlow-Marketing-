@@ -138,7 +138,8 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
 const piece = (id: string, day: string): SocialPiece => ({ id,
   kind: "post", platform: "instagram", day,
   caption: { en: `Fresh bread ${id}`, ar: `خبز طازج ${id}` },
-  files: [`${id}.png`], standIn: true });
+  // filed as made: a flagged stand-in is never shown to the client
+  files: [`${id}.png`], standIn: false });
 
 function ports(facts: SocialFacts, acts: ClientAct[], log: string[]) {
   const p: SocialOrderPorts = {

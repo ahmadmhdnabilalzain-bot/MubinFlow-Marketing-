@@ -29620,16 +29620,10 @@
    "applies": [
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One method guide in the film agents' calls, and a paid ",
-    "shot refused while any prepared part of the film is ",
-    "missing."
-   ],
-   "also": [
-    "tools/social-genfilm-prepared.test.mjs"
+   "check": "code",
+   "evidence": [
+    "tools/social-genfilm-prepared.test.mjs",
+    "packages/marketing/tests/marketing/services/mk-make.test.ts"
    ],
    "kinds": "all"
   },
@@ -29669,15 +29663,8 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "The model of each shot is chosen from kept side-by-side ",
-    "results or a small test of both; a test fails when a shot ",
-    "has neither on file."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/social-genfilm-prepared.test.mjs"
    ],
    "kinds": "all"
@@ -29696,15 +29683,8 @@
     "picture",
     "flow"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "A record of each maker page and line of advice for every ",
-    "allowed model; a check fails when a page, a line or its ",
-    "hand-over is missing."
-   ],
-   "also": [
+   "check": "code",
+   "evidence": [
     "tools/guide-coverage.test.mjs",
     "tools/review-guide-gate.test.mjs",
     "packages/media-gen/tests/review-guide-door.test.ts"
