@@ -50,7 +50,8 @@ grain it folds easier [S5201]. Starting point: for a fold running along the
 long edge of the item, cut the item with its long edge parallel to the grain,
 long grain sheet, long edge of the item along the long edge of the sheet. A
 brochure that folds in half along its short dimension wants short grain unless
-it is rotated on the sheet. Test a sample here: fold test (one direction folds
+it is rotated on the sheet. Ask the printer to test a sample: fold test (one
+direction folds
 easier with less push-back) and water-curl test (the sheet curls with the
 grain) [S5201]. Makers underline the grain side in the sheet size, so 18 x 20
 is short grain [S5201]. When to depart: a score before folding on board above

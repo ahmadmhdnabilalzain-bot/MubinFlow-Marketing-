@@ -211,9 +211,9 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"30f1899a6b",
+   "hash":"d5508eff51",
    "tags":[
-   "marks","read","arabic","client","digits","names","second","page"
+   "marks","read","client","digits","names","second","arabic","page"
   ],"sections":[
    [1,1,"The UAE angle for the logo designer"],
    [11,2,"Scripts and names"],
@@ -258,17 +258,17 @@
  {"dir":"examples","files":[
   {"file":
    "hasad-challenge.md",
-   "hash":"d7176483fc",
+   "hash":"e110bf9704",
    "tags":[
-   "mark","record","idea","colour","files","letter","reply","sheet"
+   "idea","mark","record","colour","files","letter","reply","sheet"
   ],"sections":[
    [1,1,"Worked example: a delivered mark is challenged"],
    [14,2,"Reply tonight"],
    [33,2,"The facts from the record"],
    [47,2,"Gap analysis (from the template)"],
    [58,2,"One idea found in the word"],
-   [70,2,"Before 10:00"],
-   [79,2,"Sent on"]
+   [71,2,"Before 10:00"],
+   [80,2,"Sent on"]
   ]},
   {"file":
    "rimal-logo-routes.md",
@@ -306,7 +306,7 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"7b38f7c34d",
+   "hash":"0ae6f5ed43",
    "tags":[
    "colours","holds","date","pixels","read","loaf","built","mock-ups"
   ],"sections":[
@@ -314,10 +314,10 @@
    [11,2,"Search before drawing"],
    [17,2,"Built and dropped"],
    [24,2,"Routes"],
-   [61,2,"Check plan"],
-   [67,2,"Choice"],
-   [73,2,"Open items"],
-   [79,2,"Hand-off"]
+   [60,2,"Check plan"],
+   [66,2,"Choice"],
+   [72,2,"Open items"],
+   [78,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-logo-routes.md",
@@ -369,7 +369,7 @@
   ]},
   {"file":
    "arabic-latin-matching.md",
-   "hash":"4b36c8b190",
+   "hash":"bbe70acb38",
    "tags":[
    "arabic","latin","baseline","joined","matching","stem","line","lockup"
   ],"sections":[
@@ -1028,7 +1028,7 @@
   ]},
   {"file":
    "semiotics.md",
-   "hash":"d03f03b4f2",
+   "hash":"0a69d1a279",
    "tags":[
    "symbols","signs","icons","indexes","read","budget","kinds","learning"
   ],"sections":[
@@ -1061,9 +1061,9 @@
   ]},
   {"file":
    "variants-by-background.md",
-   "hash":"5b3dfc7fb0",
+   "hash":"7876fd8355",
    "tags":[
-   "dark","ground","colour","variants","file","white","mark","light"
+   "dark","ground","colour","variants","file","mark","white","light"
   ],"sections":[
    [1,1,"Framework: variants by ground, dark mode and reversed f…"],
    [5,2,"When to use"],
@@ -1146,16 +1146,16 @@
   ]},
   {"file":
    "mockups.md",
-   "hash":"979bc61e01",
+   "hash":"ab473ad6af",
    "tags":[
-   "mark","scene","mock-ups","client","fails","really","rendered","route"
+   "mark","scene","mock-ups","route","client","fails","really","rendered"
   ],"sections":[
    [1,1,"Framework: mock-ups, in the studio and in front of the …"],
    [5,2,"When to use"],
    [12,2,"Rules"],
    [26,2,"How to make one without a paid set"],
-   [44,2,"Quality gate"],
-   [52,2,"Choosing"]
+   [43,2,"Quality gate"],
+   [51,2,"Choosing"]
   ]},
   {"file":
    "naming-and-tagline-lockups.md",
@@ -1201,7 +1201,7 @@
   ]},
   {"file":
    "playbook-set-type-and-colour.md",
-   "hash":"4ad6684bfd",
+   "hash":"1f7d7237c2",
    "tags":[
    "font","pair","palette","colour","face","type","arabic","mark"
   ],"sections":[
@@ -1298,9 +1298,9 @@
   ]},
   {"file":
    "identity-history.md",
-   "hash":"c6364438be",
+   "hash":"773b371706",
    "tags":[
-   "marks","decisions","identity","client","history","precedent","logo",
+   "marks","decisions","identity","client","history","logo","precedent",
    "system"
   ],"sections":[
    [1,1,"Framework: how identity design got here, and what it te…"],
@@ -1526,7 +1526,7 @@
   ]},
   {"file":
    "release-before-signature.md",
-   "hash":"7000546238",
+   "hash":"aed72156a4",
    "tags":[
    "signature","approver","named","route","done","mark","name","needs"
   ],"sections":[

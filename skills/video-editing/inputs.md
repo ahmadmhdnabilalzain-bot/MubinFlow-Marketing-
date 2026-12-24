@@ -2,7 +2,7 @@
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read first. An agent cannot hear a file or watch it move. Every
 judgement rests on data someone or something supplied. Done when each

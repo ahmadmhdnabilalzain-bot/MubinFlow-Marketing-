@@ -74,8 +74,8 @@ outlines and returns the ratio; `smallSizeCheck` renders the lockup at
 - Share a joining line with the Latin baseline: fits horizontal
   lockups. Stacked lockups share a centre axis instead; why not
   mix the two in one set.
-- Draw the Arabic custom: fits a name that will live for years. Use
-  a cleared face for a short job; see rights-and-fonts.
+- Draw the Arabic custom: fits a name that will live for years. For a short
+  job, adapt a cleared face, never merely type the name; see rights-and-fonts.
 
 ## Worked mini-example
 

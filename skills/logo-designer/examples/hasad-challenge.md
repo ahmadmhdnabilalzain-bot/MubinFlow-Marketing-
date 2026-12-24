@@ -62,7 +62,8 @@ Hasad ends in d: the same sound, two scripts. The idea: one rounded
 stroke that is both the bowl of the Arabic د and the bowl of the
 Latin d, holding a single grain. One part, one grain, no ear.
 
-Plan, once a new order is paid: draw on the module, correct the overshoot, then
+Plan, once a new order is paid: a picture model draws the symbol from this
+idea, a clean vector master follows with the overshoot corrected, then
 the test sheet: 16 px favicon, one colour, reversed on dark green, blur, the
 shelf beside Sunbula and the four nearest rivals, and a carton side at 220 mm
 seen from 3 m. It is offered to the client as a new route.

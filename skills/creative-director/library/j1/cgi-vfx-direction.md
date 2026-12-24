@@ -27,7 +27,8 @@ this file holds direction.
    match footage. Done when the shot cuts into the film unnoticed.
 
 Every stage has a sign-off and a number of rounds in the quote (social work:
-one free round); a change to an earlier signed stage is a new quote.
+one free round); a change to an earlier signed stage is a new order (4qy), said
+kindly in one line.
 
 ## What to specify
 

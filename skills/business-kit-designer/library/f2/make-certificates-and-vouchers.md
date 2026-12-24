@@ -43,14 +43,13 @@ variable), quantities, the sign-off person, the stock and process from
    which is why the weights are odd). It does not catch every swap of
    two characters. The client keeps the list and the redemption
    record; the agency holds no list of live codes.
-5. Anti-copy features by cost, cheapest first, and which fit: a fine
-   guilloche or line pattern drawn in vector (a copier fills it),
-   microtext at 4 pt or under in the border (some copiers blur it,
-   [judgment]), a unique code, a QR to a client page that confirms the
-   holder (the client builds and keeps the page), a numbered series,
-   UV ink or a hologram foil (the printer supplies; the client decides
-   and pays). Done when the features are listed with
-   cost and the nearest alternative named.
+5. Anti-copy features by cost, cheapest first, and which fit: a fine guilloche
+   or line pattern from the printer's own tool (a copier fills it), microtext
+   at 4 pt or under in the border (some copiers blur it, [judgment]), a unique
+   code, a QR to a client page that confirms the holder (the client builds and
+   keeps the page), a numbered series, UV ink or a hologram foil (the printer
+   supplies; the client decides and pays). Done when the features are listed
+   with cost and the nearest alternative named.
 6. Voucher terms: value or service, validity, redemption place,
    non-transferable or not, no cash back or not. The client writes the
    terms; this pack states no UAE rule on validity or refund

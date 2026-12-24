@@ -7,7 +7,7 @@ another file, or generate the shot.
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read when a subject must be separated from its background: a green or
 blue screen, a plain wall, or any shot with no screen at all. The

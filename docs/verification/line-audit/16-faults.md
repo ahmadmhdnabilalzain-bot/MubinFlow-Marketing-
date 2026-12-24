@@ -192,3 +192,24 @@ Line numbers are those of the text as read.
   the required parts; not yet opened in InDesign itself, so ope..."; now
   "Opened here as a zip with the required parts; not yet opened in InDesign
   itself, so sen...". Why: no person waited for; no templates.
+
+## Lead rulings after reading-7
+
+- skills/business-kit-designer/playbooks/open-the-kit-job.md a dropped item was
+  swapped; now no swap, the listed plan or a lower one (4qy).
+
+## Fresh read of the mended pages
+
+- skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md
+  code draws lettering only, no patterns.
+- skills/business-kit-designer/library/f2/paper-stocks.md no person of ours
+  handles paper.
+
+## Page reading, part D
+
+- skills/business-kit-designer/library/j3/sector-government.md a missing guide
+  stopped the job with no way on.
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md the interview
+  was a fixed batch of questions with ticks.
+- skills/client-onboarding/examples/sahaab-client-brief.md the price was held
+  back and worked from cost.

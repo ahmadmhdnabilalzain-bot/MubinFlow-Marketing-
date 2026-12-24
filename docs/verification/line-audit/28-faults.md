@@ -279,3 +279,25 @@ Line numbers are those of the text as read.
   banner or lower third: hand it to `motion-design` (see Motion templates
   above).". Why: no templates; no hired editors; films only Muse Video 2 /
   Happy Wan.
+
+## Lead rulings after reading-7
+
+- skills/graphic-designer/uae.md Urdu and Hindi were not offered; any chosen
+  language is taken, limits said before payment (5bf).
+
+## Fresh read of the mended pages
+
+- skills/graphic-designer/library/f1/tools-figma-depth.md paid plans of a
+  client's own tool are not ours to buy. the agency builds no kit in Figma.
+- skills/graphic-designer/library/j10/stand-design.md languages only as the
+  client chose them (5bf).
+- skills/graphic-designer/library/m7/store-screenshots.md languages only as the
+  client chose them (5bf).
+- skills/graphic-designer/playbooks/flows-and-wireframes.md languages only as
+  the client chose them (5bf).
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md no agent sets
+  a price by hand.
+- skills/graphic-designer/playbooks/template-system.md languages only as the
+  client chose them (5bf).
+- skills/graphic-designer/tools.md the page gave GIF steps while saying we
+  export none. code draws no symbol; it comes from a picture model (5be).

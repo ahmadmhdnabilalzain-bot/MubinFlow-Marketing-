@@ -37,7 +37,7 @@ skills/compositor/frameworks/crop-arithmetic-phone-footage.md	102	f850a5e2525c	6
 skills/compositor/frameworks/enlargement-and-added-frames.md	88	aa826f4b0268	-	0	no-upscaler rule and checks read
 skills/compositor/frameworks/grain-sharpness-and-colour-match.md	130	61c6421694c5	-	0	halo arithmetic and tolerances read
 skills/compositor/frameworks/landmarks-and-the-dead.md	103	2ca678bd88c6	-	0	look-alike test and decline read
-skills/compositor/frameworks/licensed-element-log.md	83	51e7e9b8b397	1f1de2985376	2	vendor as a licensor; a garbled sentence
+skills/compositor/frameworks/licensed-element-log.md	82	0a733c127274	-	0	vendor as a licensor; a garbled sentence
 skills/compositor/frameworks/light-shadow-reflection.md	109	46fb32cfc8b0	-	0	sun elevations and shadow ratios recomputed
 skills/compositor/frameworks/matte-quality.md	79	6558d087ee51	-	0	edge measures and mini-example read
 skills/compositor/frameworks/merge-filters-and-app-limits.md	87	a15ea2a77d9c	2099b6ae6b7b	1	sent the reader to ask a desk person
@@ -57,7 +57,7 @@ skills/compositor/library/h5/clean-plates-and-beauty.md	108	31973007d2e6	8983cc2
 skills/compositor/library/h5/element-library.md	93	3ccf86f90aa7	f06a1b44fa42	1	told to use extras
 skills/compositor/library/h5/index.md	63	210888d82396	-	0	unit H5 links read
 skills/compositor/library/h5/integration-match-job.md	59	c713401f86ed	-	0	lens and light job steps read
-skills/compositor/library/h5/marsa-sky-and-extension.md	92	dc4cce9b9295	ffe7f9ade635	1	left a second shoot open to the owner
+skills/compositor/library/h5/marsa-sky-and-extension.md	92	02c29c71b6dd	-	0	left a second shoot open to the owner
 skills/compositor/library/h5/matte-craft-2.md	124	6dc687958d08	-	0	despill and core-edge figures read
 skills/compositor/library/h5/matte-job.md	62	627af26a7f6d	2f975b087497	0	matte job steps and gate read
 skills/compositor/library/h5/nakhil-screen-and-solve.md	94	2acc346043c1	-	0	screen and solve example read
@@ -68,10 +68,10 @@ skills/compositor/library/h5/set-extension.md	90	bb6f1075fac1	-	0	sky, extension
 skills/compositor/library/h5/tools-fusion.md	53	b03a9ac57455	6b83fb042b43	2	Studio left to owner; a Nuke artist as route
 skills/compositor/library/h5/tools-natron.md	157	5df98517119c	-	0	Natron limits and file handshake read
 skills/compositor/library/h5/tools-nuke.md	85	1b9856b5628f	abd5a45dcc75	1	routed a hero shot to a Nuke artist
-skills/compositor/library/h5/tools-open-code.md	83	0337fac39007	355a6c32f303	1	final composite given to a person
+skills/compositor/library/h5/tools-open-code.md	83	26e9da22b890	0aae7c1d62c9	1	final composite given to a person
 skills/compositor/library/m9/alternatives-rejected.md	64	90d45c0f3367	b538458af536	1	reopened on a booked screen day
 skills/compositor/library/m9/capture-to-comp.md	86	14e0426f206c	-	0	capture licences and checks read
-skills/compositor/library/m9/comfyui-repair.md	78	741a372e6db3	9a9037aafda7	3	advice-only repair bench read
+skills/compositor/library/m9/comfyui-repair.md	84	6e6dc57e9812	dd7e0eb56090	1	advice-only repair bench read
 skills/compositor/library/m9/compositing-colour-viewing.md	82	b77567a442e5	-	0	view numbers and roles read
 skills/compositor/library/m9/exr-aovs-cryptomatte.md	93	aa8acecef02c	-	0	channel request and id rules read
 skills/compositor/library/m9/film-defects-repair.md	99	8df3a90e63df	-	0	dust, banding and flicker order read
@@ -105,7 +105,7 @@ skills/compositor/playbooks/where-a-cut-out-runs.md	102	a5ede1efd75c	a653ac52845
 skills/compositor/playbooks/write-the-composite-pass.md	97	7ae0ee7bfba2	-	0	pass fields and quality gate read
 skills/compositor/sources.md	1193	76eb5eac93e6	-	0	all entries read; none cut off
 skills/compositor/templates/composite-pass.md	76	c608c7f07b5a	f20f5d674eb3	1	route field allowed a person
-skills/compositor/tools.md	174	f5b3d75ece86	-	0	bench, filters and tool choice read
+skills/compositor/tools.md	175	361e748265bd	ee0356d17f1f	1	bench, filters and tool choice read
 skills/compositor/uae.md	153	0fca0d05baba	-	0	light, dress, marks and season read
 skills/compositor/vendor-read-2026-12.md	21	54aaf14f3d15	-	0	vendor versions and dates read
 skills/copywriter/SKILL.md	250	7b2e32ffdd23	-	0	router, principles and authority read

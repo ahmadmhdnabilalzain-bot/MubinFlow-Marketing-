@@ -203,8 +203,8 @@ and what it costs") is untouched.
   the pitch. Big-idea pitch: fits a signed brief with a platform idea.
 - Defend against a weak note: fits a note that attacks the idea; turn
   the solution into a problem first.
-- Present smart-made work honestly: fits all smart work; disclose and show
-  the human layer.
+- Present smart-made work honestly: fits all work; never claim a person made or
+  checked what none did.
 - Scope, not price: pricing is parked (4qq, 4qy); a proposal quotes none.
 - Pitch arc (tension, idea, proof, plan): fits big ideas; a short note
   fits a repeat piece.

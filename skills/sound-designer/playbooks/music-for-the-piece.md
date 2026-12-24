@@ -42,8 +42,7 @@ length, right and the fit decisions.
 
 - The client supplies a track: the licence line first, then the fit.
   A track with no licence is not used, whatever the client says.
-- A generated track for broadcast, TV, radio or in-store: stop and
-  ask; most plans exclude them. [S10]
+- A generated track, for any use: not used; most plans exclude broadcast. [S10]
 - Vocals: only with a strong reason; check the words and the rights.
 - The track has a strong theme at 0:08 and the voice starts at 0:03:
   choose another or start theme later by editing a bar.
@@ -57,9 +56,8 @@ length, right and the fit decisions.
   voice.
 - A music-led film with no voice: the track leads; choose for shape
   (a build and a clean end), then cut to the grid.
-- A tight fixed length: a generated track with a composition plan, so
-  section lengths hold. A library track fits only with cut-downs or
-  stems, else the edit shows.
+- A tight fixed length: a library track with cut-downs or stems, so section
+  lengths hold; without them the edit shows.
 - A client track: licence first, fit second; a track with a theme
   that lands on the voice's start loses to another or an edited bar.
 - Vocals: only with a reason and a rights check; instrumental is the
@@ -76,7 +74,7 @@ at least 12 dB in speech.
 - A track that peaks twice in a short film.
 - The prompt's tempo taken as the measured tempo.
 - An instrumental that quietly has a choir.
-- Lyria music taken as a master: it arrives as 44.1 kHz source. Measure
-  loudness and true peak before mastering.
+- A 44.1 kHz source taken as a master. Measure loudness and true peak before
+  mastering.
 
 **Effort:** 30 to 90 minutes plus remakes.

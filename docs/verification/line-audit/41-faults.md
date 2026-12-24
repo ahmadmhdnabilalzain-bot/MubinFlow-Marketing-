@@ -407,3 +407,30 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 
 - `skills/sound-designer/owner-terms.md` line 18: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part D
+
+- skills/sound-designer/SKILL.md work was handed to a person. generated music
+  still read as usable.
+- skills/sound-designer/examples/worked-decisions.md a second mix against one
+  mix per piece.
+- skills/sound-designer/frameworks/gulf-and-standard-arabic.md another
+  country's mention stopped the brief.
+- skills/sound-designer/frameworks/sound-rights-and-consent.md no generated
+  music in a client piece. generated music still read as usable.
+- skills/sound-designer/frameworks/spatial-and-delivery-formats.md an agent
+  stated a price for a second mix.
+- skills/sound-designer/library/sound-craft/field-recording.md a person of ours
+  was claimed as recordist.
+- skills/sound-designer/library/sound-craft/uae-rights-tariffs.md the agency
+  was curating venue music, a service we do not sell.
+- skills/sound-designer/playbooks/music-clearance-request.md fees were told as
+  due though they were put off. generated music still read as usable.
+- skills/sound-designer/playbooks/music-for-the-piece.md no generated music in
+  a client piece. generated music still read as usable.
+- skills/sound-designer/playbooks/prompts-before-quote.md no generated music in
+  a client piece. generated music still read as usable.
+- skills/sound-designer/playbooks/trending-sound-request.md no generated music
+  in a client piece.
+- skills/sound-designer/templates/sound-pass.md no generated music in a client
+  piece.

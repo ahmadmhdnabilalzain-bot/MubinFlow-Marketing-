@@ -18,6 +18,7 @@ details in the client's system, never here.
 - Author: `community-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
+- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Built from: `community-rules` v<n>
 
 ## Items handled

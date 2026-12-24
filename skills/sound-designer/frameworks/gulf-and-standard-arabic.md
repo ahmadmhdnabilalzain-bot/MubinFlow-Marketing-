@@ -39,8 +39,8 @@ decision means for the ear. Facts about the language in the UAE are in
    the voice test passes. [judgment]
 3. A dialect is never chosen from the sector; the client's request
    decides. [judgment]
-4. A brief that names another country is outside the agency's scope:
-   say so and pass it to the account manager.
+4. A brief that names another country gets one kind line that we work in the
+   UAE, and the UAE part goes on.
 
 ## Writing for the ear
 

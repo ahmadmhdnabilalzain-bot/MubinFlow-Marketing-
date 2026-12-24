@@ -11,9 +11,9 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
 0.50).
 
 ## The mix
-- Month 1: 6 pictures; 4 films of 20 s, product class (two hero, two
-  plate shots); one hero film of 40 s.
-- Month 2: 8 pictures, 4 carousels, 4 films of 20 s.
+- Month 1: 6 pictures; 4 films of 30 s, product class (three hero,
+  three plate shots); one hero film of 40 s.
+- Month 2: 8 pictures, 4 carousels, 4 films of 30 s.
 - The hero film: a two-day beach shoot by a production house gives 25
   s of plates; the agency generates 15 s: a sky (plate), the surf
   behind the boards (plate), a second board close up (hero); graded
@@ -30,15 +30,15 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
 - Hero film 16.08.
 
 ## Months
-- A 20 s product-class film: generated 5 x (2 x 3 + 2 x 2) = 50 s,
-  billed 55.56 s = 11.11, with the Claude run, stills, voice and read
-  8.04: 19.15.
-- Month 1: 6 x 4.55 + 4 x 19.15 + 16.08 + 5.43 = USD 125.41.
-- Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 19.15 + 5.43 = USD 138.11.
-- The two months cost USD 263.52 in all. Pricing is parked (4qq,
+- A 30 s product-class film: generated 5 x (3 x 3 + 3 x 2) = 75 s,
+  billed 83.33 s = 16.67, with the Claude run, stills, voice and read
+  8.29: 24.96.
+- Month 1: 6 x 4.55 + 4 x 24.96 + 16.08 + 5.43 = USD 148.65.
+- Month 2: 8 x 4.55 + 4 x 4.92 + 4 x 24.96 + 5.43 = USD 161.35.
+- The two months cost USD 310.00 in all. Pricing is parked (4qq,
   4qy): the owner sets the amount.
 - Month 1's cost if all 11 posts were pictures: USD 55.48; all films:
-  USD 216.08.
+  USD 279.99.
 
 ## Apart from the sheet, at cost
 Each with its quote date 2026-12-11, valid 14 days, lapsing

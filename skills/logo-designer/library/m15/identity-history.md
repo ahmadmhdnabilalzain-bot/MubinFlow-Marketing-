@@ -36,8 +36,8 @@ below ends in a decision.
    can carry a plain mark only because the system around it is large.
    A small client with a plain mark and no system has a template.
 4. The consultancy. Wolff Olins began in London in 1965 as a consultancy that
-   specialises in corporate identity [S11413]. Decision: sell the thinking
-   before the drawing; the pack's positioning file does that
+   specialises in corporate identity [S11413]. Decision: think before drawing,
+   inside the logo job; the pack's positioning file does that
    ([positioning](../j6/positioning-for-designers.md)).
 5. State and heritage emblems. The UAE emblem was adopted on 9
    December 1973 and modified in 2008 [S11406][S19109]; see

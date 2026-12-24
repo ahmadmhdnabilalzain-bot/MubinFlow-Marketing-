@@ -56,9 +56,9 @@ check three things:
 - Metaphor test: finish "the brand is ___ because ___". If the
   because cannot be said in under 12 words, the metaphor is
   decoration.
-- Mix kinds with care: an icon fused with a letter (symbol) is the
-  usual strong move, because it reads once and stays owned
-  ([beyond the literal](../../frameworks/beyond-the-literal.md)).
+- Mix kinds with care: one symbol holding two meanings, with no letters in it,
+  is the usual strong move, because it reads once and stays owned ([beyond the
+  literal](../../frameworks/beyond-the-literal.md)).
 
 ## When to depart
 

@@ -568,3 +568,15 @@ Line numbers are those of the text as read.
   start point; code scenes used; now tests only. Rule 4sd, 5bd.
 - skills/blender/three-d-materials.md (page reading, left-407 A): said scripted
   liquid mesh, 4K maps; now model's own liquid, 2048 px. Rule 5bd, no 4K.
+
+## Lead rulings after reading-7
+
+- skills/business-kit-designer/SKILL.md another country was declined; now one
+  kind line and the UAE part goes on.
+
+## Fresh read of the mended pages
+
+- skills/business-kit-designer/frameworks/card-library-uae-sectors.md Arabic is
+  designed, not mirrored.
+- skills/business-kit-designer/library/f2/colour-and-proofs.md no person of
+  ours approves a physical sample.

@@ -37,11 +37,11 @@ state, the deadline and who waits, the placeholder rule in
    each script it has, a box of the right size, a colour, a favicon. Done
    when the need is a list of items. A need a draft or placeholder
    meets is met; check the list before waiting on a signature.
-4. Release what does not depend on the signature: the name in both
-   scripts as outlined paths, the palette hex values the client already
-   approved on the brief, and the placeholder box (the signed mark's
-   bounding box, clear space and anchor). Done when each is marked
-   `ready` and the box is a named file.
+4. Release what does not depend on the signature: the name in each script it
+   has as outlined paths, the palette hex values the client already approved on
+   the brief, and the placeholder box (the signed mark's bounding box, clear
+   space and anchor). Done when each is marked `ready` and the box is a named
+   file.
 5. Hold what does: the mark itself, small forms, favicon, app icon,
    print files. Done when each is marked `held until signature`.
 6. If a controlled draft of the mark is needed to lay out a page, make

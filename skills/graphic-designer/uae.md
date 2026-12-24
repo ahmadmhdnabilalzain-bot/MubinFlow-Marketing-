@@ -108,8 +108,8 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
 - Multilingual audiences: Urdu, Hindi and Tagalog speakers form a large
   share of residents; some audiences need Urdu or Hindi variants;
   these need their own typography (Nastaliq for Urdu in particular)
-  and, as the pack has no checker for them, are not offered; say so
-  rather than guess [judgment].
+  and any language the client chooses is taken (5bf). The pack has no
+  checker for their lettering, so say so before payment [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

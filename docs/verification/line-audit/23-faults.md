@@ -298,3 +298,8 @@ Line numbers are those of the text as read.
 - skills/crm-email-specialist/playbooks/mentoring-governance.md lines 30
   and 35: said: email campaign playbook and sheet; now: left out, and a
   signed `lifecycle-map`; why: both were removed.
+
+## Page reading, part D
+
+- skills/cro-specialist/frameworks/page-speed-and-mobile.md a fix was priced in
+  our developer days and dirhams.

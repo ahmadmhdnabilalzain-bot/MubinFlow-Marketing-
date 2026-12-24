@@ -74,9 +74,9 @@ Accessibility (see `frameworks/accessibility.md`)
 - Text contrast of 4.5:1 and non-text contrast of 3:1 are the floor
   [S1]. Government audiences include older readers and people of
   determination, so aim above the floor on body text [judgment].
-- Do not use colour alone to mark status; add a word or icon. Give
-  every public image alt text in both languages; give videos
-  captions. Set pausing for any moving banner.
+- Do not use colour alone to mark status; add a word or icon. Give every public
+  image alt text in each chosen language; give videos captions. Set pausing for
+  any moving banner.
 - Wording about people of determination follows the entity's own
   glossary; check the copywriter's sector file for the terms.
 
@@ -128,8 +128,8 @@ date read before acting.
 - A national occasion with many hands producing: an identity kit with
   variants, palettes, minimum sizes and a forbidden-moves list. Not a
   single master image.
-- A form or notice: plain layout, one action, an Arabic and English
-  pair of equal rank. Not a campaign look.
+- A form or notice: plain layout, one action, each chosen language at equal
+  rank. Not a campaign look.
 - A public campaign: the authority's own system leads; follow its
   logo rules. Not a fresh style that competes with it.
 - Anything with a national emblem or flag: exact artwork from the

@@ -81,6 +81,9 @@ export function readEdges() {
     if (!words || /^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(el.tagName)
       || !el.checkVisibility({ visibilityProperty: true,
         opacityProperty: true })) continue;
+    // a one-pixel box is words for a screen reader: nobody sees them
+    const own = el.getBoundingClientRect();
+    if (el.tagName !== 'HR' && (own.width <= 1 || own.height <= 1)) continue;
     // the words' own box, not the block's: centred words stand clear
     const box = document.createRange();
     box.selectNodeContents(el);

@@ -75,7 +75,7 @@ skills/cro-specialist/frameworks/behaviour-models-and-evidence.md	105	d9f6314426
 skills/cro-specialist/frameworks/benchmarks-and-lead-quality.md	142	58a78a2513b0	-	0	Sanity-check rates and judge success by lead quality.
 skills/cro-specialist/frameworks/bilingual-experiment-design.md	98	db20f594be21	-	0	Assign and size tests across Arabic and English visitors.
 skills/cro-specialist/frameworks/business-models-compared.md	57	e2a9e3a01776	-	0	Pick conversion measures by the client's business model.
-skills/cro-specialist/frameworks/calls-to-action.md	116	8ba1b9bba828	-	0	Choose button wording, placement and route for one page.
+skills/cro-specialist/frameworks/calls-to-action.md	116	1bbe92a837ba	-	0	Choose button wording, placement and route for one page.
 skills/cro-specialist/frameworks/chat-attribution-and-answered-rate.md	123	9727663a823b	-	0	Attribute WhatsApp chats to channels and measure answered calls.
 skills/cro-specialist/frameworks/claims-cross-check.md	96	6813e2541695	-	0	List every page claim and report mismatches with records.
 skills/cro-specialist/frameworks/conversion-counting.md	177	c707aee3d6f4	-	0	Count chats, calls and offline sales, not just form fills.
@@ -87,7 +87,7 @@ skills/cro-specialist/frameworks/message-match-and-first-screen.md	107	fcfa0615f
 skills/cro-specialist/frameworks/microcopy-and-ux-writing.md	173	b552bfee2878	a898ed2b5c30	1	Specify buttons, labels, errors and confirmations on money paths.
 skills/cro-specialist/frameworks/motion-and-3d-hero-testing.md	98	daa75b11a074	9df6519fca5d	1	Judge a 3D or scrolling hero by enquiry evidence.
 skills/cro-specialist/frameworks/offers-and-dark-patterns.md	174	bb204657a6ce	200db4889e9b	2	Refuse manipulative tactics and offer honest replacements.
-skills/cro-specialist/frameworks/page-speed-and-mobile.md	146	888737b49b83	eb3419b5284b	2	Price a slow page and hand speed fixes to developers.
+skills/cro-specialist/frameworks/page-speed-and-mobile.md	146	25e7619c77d5	7ce3176a689f	1	Price a slow page and hand speed fixes to developers.
 skills/cro-specialist/frameworks/prompts-and-overlays.md	181	5e22179f4cea	9cb3a3e7fda1	2	Decide whether a pop-up is justified and how to show it.
 skills/cro-specialist/frameworks/ratio-metrics-delta-method.md	80	b18af58107b0	d82480d15462	1	Test order-value metrics with the right standard error.
 skills/cro-specialist/frameworks/seo-split-tests.md	161	fbada767a233	6648a2c395ba	1	Test titles and schema by page groups, never visitors.
@@ -126,7 +126,7 @@ skills/cro-specialist/library/f5/subscription-flows.md	101	7af2ab290648	9928f5a0
 skills/cro-specialist/library/f5/test-build-and-launch.md	69	ba9a0ea80b18	1786466d6e1b	1	Take a planned test from build record to stop.
 skills/cro-specialist/library/f5/test-build-marsa-furniture.md	62	028ad13962c7	966f65553a18	1	Works a delivery-cost test build, sizing and failure.
 skills/cro-specialist/library/f5/test-engineering.md	97	0199abd25c74	-	0	Choose client, server or platform delivery and limit flicker.
-skills/cro-specialist/library/f5/video-on-page.md	84	bc758dcfc582	e1ea8de17ac7	1	Decide whether video belongs on a page and test it.
+skills/cro-specialist/library/f5/video-on-page.md	85	0eb324abaade	-	0	Decide whether video belongs on a page and test it.
 skills/cro-specialist/library/j8/b2b-pages.md	69	c7dfc7559f96	-	0	Judge B2B pages by accepted enquiries and committee proof.
 skills/cro-specialist/library/j8/bayesian-reading.md	96	28b5deed3dcf	-	0	Read chance to win with a pre-written loss threshold.
 skills/cro-specialist/library/j8/cart-recovery-on-site.md	61	3c072227bb93	-	0	Fix abandonment causes before adding cart overlays.

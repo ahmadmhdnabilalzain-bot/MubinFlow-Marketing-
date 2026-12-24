@@ -53,8 +53,8 @@ Map: the brief from "The brief"; planning from "Plan"; graphics from
   size, bleed and profile: see [large format and objects](
   ../../frameworks/large-format-and-objects.md) and [prepare print
   files](../../playbooks/prepare-print-files.md).
-- Both languages if the audience is mixed; the Arabic reads right to
-  left and the layout is mirrored, not translated in place.
+- Each language the client chose; the Arabic reads right to left and the layout
+  is mirrored, not translated in place.
 - Rule: proof large prints at scale on one panel before the full run.
   [judgment]
 - Trap: a photograph enlarged beyond its pixels. Check resolution at

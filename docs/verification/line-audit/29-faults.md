@@ -274,3 +274,23 @@ Line numbers are those of the text as read.
   release against a written purchase order: fits a client with a finance
   process; the f..."; now "Full payment comes first (4qs); no purchase order
   stands in for it.". Why: full price paid before any work; only Stripe.
+
+## Fresh read of the mended pages
+
+- skills/logo-designer/examples/hasad-challenge.md code and hand draw no symbol
+  (5be).
+- skills/logo-designer/examples/tamar-logo-routes.md the picture-model symbol
+  carries no letters.
+- skills/logo-designer/frameworks/arabic-latin-matching.md a name merely typed
+  in a font fails.
+- skills/logo-designer/library/j6/semiotics.md the symbol is designed without
+  letters (5be).
+- skills/logo-designer/library/j6/variants-by-background.md no floating panel
+  behind the mark (4ai).
+- skills/logo-designer/library/j7/mockups.md a ready-made scene is stock (4sg).
+- skills/logo-designer/library/j7/playbook-set-type-and-colour.md a name merely
+  typed in a font fails.
+- skills/logo-designer/library/m15/identity-history.md the logo service sells
+  no strategy.
+- skills/logo-designer/playbooks/release-before-signature.md languages only as
+  the client chose them (5bf).

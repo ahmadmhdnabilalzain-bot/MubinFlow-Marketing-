@@ -39,9 +39,10 @@ Rule: choose by who must edit and where the file must live in a year.
 2. Explore and workshop: FigJam, Miro or Excalidraw. Starting point:
    one board per job, named with the client code and date; boards are
    working notes, not artifacts.
-3. Layout and system library: Figma or Penpot, where styles, variants
-   and comments live with the layout. Penpot fits a team that must own
-   its files; Figma fits a team already on it.
+3. Layout and system library in a client's own tool (we hold no Figma
+   connection): Figma or Penpot, where styles, variants and comments live with
+   the layout. Penpot fits a team that must own its files; Figma fits a team
+   already on it.
 4. Our client reviews and signs off in their own app page, not in a
    design tool.
 5. Test the Arabic in the tool before relying on it: a line with

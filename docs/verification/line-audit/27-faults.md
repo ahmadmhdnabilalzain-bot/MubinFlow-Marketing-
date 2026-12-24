@@ -363,3 +363,23 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+## Lead rulings after reading-7
+
+- skills/graphic-designer/examples/fujairah-dive-leads.md daily iOS figures did
+  not add to the total and halved days before the fault; sums mended.
+
+## Fresh read of the mended pages
+
+- skills/graphic-designer/examples/daleel-banners.md gifski writes GIF, not
+  MP4.
+- skills/graphic-designer/frameworks/sector-government.md languages only as the
+  client chose them (5bf).
+- skills/graphic-designer/frameworks/text-in-images.md no floating panel behind
+  text (4ai).
+- skills/graphic-designer/frameworks/tokens.md the agents hold no Figma
+  connection.
+- skills/graphic-designer/library/f1/free-tool-route.md a reading of a script
+  was reported as a passing run. ordinary open items do not go to the owner.
+- skills/graphic-designer/library/f1/layout-craft.md languages only as the
+  client chose them (5bf).

@@ -12,12 +12,11 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A request arrives (a campaign, a kit, a landing flow, a print job) and
-someone asks "how long, how much, by when". Money for media and paid
-generation is estimated by the host (`film-producer` pack,
-`production-plan.md`); this playbook estimates the designer's time and
-dates. Prices and contracts belong to the account lead and the
-managing-director; the agent gives hours, dates, risks and phases.
+A request arrives (a campaign, a kit, a landing flow, a print job) and someone
+asks "how long, how much, by when". Money for media and paid generation is
+estimated by the host (`film-producer` pack, `production-plan.md`); this
+playbook estimates the designer's time and dates. No agent sets or states a
+price (see above); the agent gives hours, dates, risks and phases.
 
 ## Inputs
 

@@ -62,9 +62,8 @@ The case is in the `creative-brief`; this document adds its own part.
 | D1 | dal_c0420_img_320x50_ar_v1.mp4 | video | 320x50 |
 
 - Format and weight: MP4 at 30 fps, sRGB, 8 seconds played once; each file
-  about
-  a third under the network image cap in `platform-specs` [judgment];
-  encoded with gifski, frame 3 is the static fallback.
+  about a third under the network image cap in `platform-specs` [judgment];
+  encoded with ffmpeg, frame 3 is the static fallback.
 - Languages: English and Arabic.
 - Alt text: Not applicable: the ad tool has no alt field; the manifest
   carries "Daleel Home Care: AC service from AED 190, book on WhatsApp"

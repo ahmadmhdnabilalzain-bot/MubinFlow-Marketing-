@@ -46,8 +46,8 @@ edges, and as `tools.md` ("Measures from frames") for colour distance.
 Rule: an ESRGAN-type upscaler is a model file in `models/upscale_models`,
 loaded by the UpscaleModelLoader node and applied by the
 ImageUpscaleWithModel node [S10813].
-Make a still at the size needed. Upscale only a finished still, for print past
-the model's largest size, last, inventing no detail; never a face or a film.
+We use no upscaler (4pa): make the still at the size needed. The rest of this
+section is study only.
 This kind paints new texture: keep a result only where a 100 per cent check
 shows no detail added. See
 `playbooks/enlarge-and-add-frames.md` and
@@ -62,10 +62,9 @@ Trap: an enlarged face with new teeth; a logo with new letters.
   not put the client's picture under the GPL; handing the program on
   does carry the GPL's duties. Custom nodes carry their own licences.
 - Each model: read the generation-specialist pack's
-  `library/open-generation/open-weights-licences.md`
-  (plain text: it is in another pack). The FLUX [dev] weights, including
-  Fill and Kontext, are non-commercial [S10817]; so a paid job uses the
-  hosted route or a model whose licence allows it.
+  `library/open-generation/open-weights-licences.md` (plain text: it is in
+  another pack). The FLUX [dev] weights, including Fill and Kontext, are
+  non-commercial [S10817]; and no paid job here uses them.
 
 ## Choosing
 
@@ -73,8 +72,6 @@ Trap: an enlarged face with new teeth; a logo with new letters.
   stray cable, a wall mark) when the clean-plate route has nothing.
 - Picture models here are Nano Banana 3, Flux 3.1 or Muse Image 2
   only; no other model.
-- Fits: a one-off enlargement of a hero still for print, under the rule
-  above, with no better source.
 - Does not fit: a moving face, a product label, a legal notice, a
   document, a landmark; a person's likeness without consent.
 - Does not fit: a job with no GPU time or no one to read the licence.

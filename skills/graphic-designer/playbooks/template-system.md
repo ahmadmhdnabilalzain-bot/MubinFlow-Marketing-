@@ -59,9 +59,9 @@ month) or more than one person or agent will produce on-brand work.
 
 ## Quality gate
 
-A blind model reader can make an on-brand asset from the guide alone
-(design aim: under 15 minutes for the client's staff [judgment]); both
-languages work in every template.
+A blind model reader can make an on-brand asset from the guide alone (design
+aim: under 15 minutes for the client's staff [judgment]); each chosen language
+works in every template.
 
 ## Output
 
@@ -77,7 +77,7 @@ languages work in every template.
 
 ## Effort
 
-Eight to twelve templates in two languages: three to five days.
+Eight to twelve templates in each of two chosen languages: three to five days.
 
 ## Choosing
 

@@ -672,3 +672,7 @@ Line numbers are those of the text as read.
   emirate's authority for the page of the day;"; now "have the client ask their
   landlord or the emirate's authority for the page of the day;". Why: nobody of
   ours contacts real people.
+
+## Fresh read of the mended pages
+
+- skills/logo-designer/uae.md languages only as the client chose them (5bf).

@@ -562,3 +562,12 @@ Line numbers are those of the text as read.
   outreach on release; now we send none. Rule 4uf.
 - skills/scrapecreators/tiktok.md (page reading, reading-4): said fetch media
   the client will use; now study only. Rule 4pk, 4mt.
+
+## Page reading, part D
+
+- skills/quality-reviewer/frameworks/voice-and-likeness-stop.md a consent row
+  cleared a clone that the rest of the pages stop.
+- skills/quality-reviewer/library/measured-qc/design-print-qa.md an agent
+  approved spending money.
+- skills/quality-reviewer/library/measured-qc/web-qa.md a pass waited on the
+  owner.

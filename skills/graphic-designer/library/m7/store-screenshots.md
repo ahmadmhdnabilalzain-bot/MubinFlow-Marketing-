@@ -100,6 +100,6 @@ Result of the script: pass on both; no alpha.
 
 ## Quality gate
 
-Sizes pass the script; no alpha; first two frames carry the job; text
-legible at 200 px; the screen is the current build; both languages
-checked; alt text written.
+Sizes pass the script; no alpha; first two frames carry the job; text legible
+at 200 px; the screen is the current build; each chosen language checked; alt
+text written.
