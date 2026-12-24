@@ -75,7 +75,8 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
     const setup = async () => {
       const t = new Trail(s.name, lang, `${s.prefix}-AR`);
       // the ads service: the platform is RECORDED doors only (4uo)
-      const w = await world(ads ? { ads: recordedPlatform().seams } : {});
+      const w = await world(ads ? { ads: recordedPlatform().seams }
+        : { madeLogos: true });
       const p = ads ? await paidAdsClient(w, t)
         : await paid(w, t, s.service);
       // the logo designs follow the client's yes to their brief
@@ -171,7 +172,7 @@ describe.each(SERVICES)("$name: the steps after payment", (s) => {
 /** The logo order carried to the client's review with the host clock
  * at `t0` + 11 minutes: picked, locked, the kit made and approved. */
 async function toReview(regulated: boolean) {
-  const w = await world();
+  const w = await world({ madeLogos: true });
   const t = new Trail("logo", "en", "LOGO-AR");
   const up = await signUp(w, "logo-identity");
   if (!up.order) throw new Error("no order");
