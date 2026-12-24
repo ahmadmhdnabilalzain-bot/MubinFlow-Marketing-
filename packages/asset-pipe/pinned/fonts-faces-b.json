@@ -1,0 +1,171 @@
+[
+ {
+  "id": "font:young-serif@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_young-serif"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/young-serif/-/you",
+     "ng-serif-5.3.1.tgz"
+    ],
+    "sha": "6586d015b7d9802a9be29ee3a7f7f4b7db5363415c675d0324a12b9efa29988e",
+    "take": [
+     "package/LICENSE",
+     "package/files/young-serif-latin-400-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:marhey@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_marhey"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/marhey/-",
+     "/marhey-5.3.1.tgz"
+    ],
+    "sha": "fdc61f20ef2b30b4053573098d6c15c23a7b085bea83693ddce0d8f3219342dc",
+    "take": [
+     "package/LICENSE",
+     "package/files/marhey-arabic-wght-normal.woff2",
+     "package/files/marhey-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:baloo-bhaijaan-2@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_baloo-bhaijaan-2"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/baloo-bh",
+     "aijaan-2/-/baloo-bhaijaan-2-5.3.1.tgz"
+    ],
+    "sha": "e357d47780cd5275b0b768d9a7ce94b5394ddd25abfcb1b7d9e47184ae641188",
+    "take": [
+     "package/LICENSE",
+     "package/files/baloo-bhaijaan-2-arabic-wght-normal.woff2",
+     "package/files/baloo-bhaijaan-2-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:figtree@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_figtree"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/figtree/",
+     "-/figtree-5.3.1.tgz"
+    ],
+    "sha": "84e24fd900a73d84d3fb8c8f91395ea4dc9124a68a5002c88e5fb468ac23ab7b",
+    "take": [
+     "package/LICENSE",
+     "package/files/figtree-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:zain@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_zain"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/zain/-/zain-5.3.1",
+     ".tgz"
+    ],
+    "sha": "1fd9db72ab7a4e5bed92a3d470a9982ab23ff740d759a4bd1764ed4e5434841b",
+    "take": [
+     "package/LICENSE",
+     "package/files/zain-arabic-400-normal.woff2",
+     "package/files/zain-arabic-700-normal.woff2",
+     "package/files/zain-latin-400-normal.woff2",
+     "package/files/zain-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:barlow-condensed@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_barlow-condensed"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/barlow-condensed/",
+     "-/barlow-condensed-5.3.1.tgz"
+    ],
+    "sha": "dadafaf74d68488fe8ff67b914ccab9db3813817edc97c243972acb7ea725b1f",
+    "take": [
+     "package/LICENSE",
+     "package/files/barlow-condensed-latin-400-normal.woff2",
+     "package/files/barlow-condensed-latin-600-normal.woff2",
+     "package/files/barlow-condensed-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:changa@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_changa"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/changa/-",
+     "/changa-5.3.1.tgz"
+    ],
+    "sha": "323a8ed5e0a39e04ddfea3000d854f8580422661b3fb4603cc0381bf5b95f393",
+    "take": [
+     "package/LICENSE",
+     "package/files/changa-arabic-wght-normal.woff2",
+     "package/files/changa-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ }
+]

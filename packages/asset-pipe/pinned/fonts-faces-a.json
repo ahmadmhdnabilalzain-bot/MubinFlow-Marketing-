@@ -1,0 +1,173 @@
+[
+ {
+  "id": "font:cormorant-garamond@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_cormorant-garamond"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/cormoran",
+     "t-garamond/-/cormorant-garamond-5.3.1.tgz"
+    ],
+    "sha": "dffb2b22fffd54d7aaa0dca9d88123010724579fcdf9e673487d31fc3906a9e3",
+    "take": [
+     "package/LICENSE",
+     "package/files/cormorant-garamond-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:amiri@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_amiri"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/amiri/-/amiri-5.3",
+     ".1.tgz"
+    ],
+    "sha": "cb371e0b1d3be159269c5561cab5813b5c4bbab9717def8482fe6c0ef1fdd607",
+    "take": [
+     "package/LICENSE",
+     "package/files/amiri-arabic-400-normal.woff2",
+     "package/files/amiri-arabic-700-normal.woff2",
+     "package/files/amiri-latin-400-normal.woff2",
+     "package/files/amiri-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:marcellus@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_marcellus"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/marcellus/-/marce",
+     "llus-5.3.1.tgz"
+    ],
+    "sha": "dd61b317401c51add58e4f940af2f58b544f2007fb0e61dd7c25cb4db7de91e7",
+    "take": [
+     "package/LICENSE",
+     "package/files/marcellus-latin-400-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:scheherazade-new@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource_scheherazade-new"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource/scheherazade-new/",
+     "-/scheherazade-new-5.3.1.tgz"
+    ],
+    "sha": "64cf07485d5bebc6a70674bc7c35debdf8db3d87397884cc5422860c96139b71",
+    "take": [
+     "package/LICENSE",
+     "package/files/scheherazade-new-arabic-400-normal.woff2",
+     "package/files/scheherazade-new-arabic-600-normal.woff2",
+     "package/files/scheherazade-new-arabic-700-normal.woff2",
+     "package/files/scheherazade-new-latin-400-normal.woff2",
+     "package/files/scheherazade-new-latin-600-normal.woff2",
+     "package/files/scheherazade-new-latin-700-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:bodoni-moda@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_bodoni-moda"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/bodoni-m",
+     "oda/-/bodoni-moda-5.3.1.tgz"
+    ],
+    "sha": "ee41741fd4223be0fc2c99205963908771b5f0ee9c69135fad1330d9f77417ae",
+    "take": [
+     "package/LICENSE",
+     "package/files/bodoni-moda-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:markazi-text@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_markazi-text"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/markazi-",
+     "text/-/markazi-text-5.3.1.tgz"
+    ],
+    "sha": "e087b92b4c675de445f3171b22b5e15444c593e087baa3bf321533024276f756",
+    "take": [
+     "package/LICENSE",
+     "package/files/markazi-text-arabic-wght-normal.woff2",
+     "package/files/markazi-text-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "font:lemonada@5.3.1",
+  "kind": "font",
+  "source": "npm",
+  "licence": "OFL-1.1",
+  "licenceUrl": "https://openfontlicense.org/",
+  "files": [
+   {
+    "to": [
+     "font/fontsource-variable_lemonada"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@fontsource-variable/lemonada",
+     "/-/lemonada-5.3.1.tgz"
+    ],
+    "sha": "4bff72928d76e97b35fae67abf21bb45c251ca9324c8a723be504f490f6abbf4",
+    "take": [
+     "package/LICENSE",
+     "package/files/lemonada-arabic-wght-normal.woff2",
+     "package/files/lemonada-latin-wght-normal.woff2"
+    ]
+   }
+  ]
+ }
+]

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "icons:icons@3.62.0",
+  "kind": "icons",
+  "source": "npm",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/tabler/tabler-icons",
+  "files": [
+   {
+    "to": [
+     "icons/tabler_icons"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@tabler/icons/-/icons-3.62.0.",
+     "tgz"
+    ],
+    "sha": "f29993e2339f7ab57936494bcd9b9c498e00d5a81936f17e51c42cde1c542016",
+    "take": [
+     "package/LICENSE",
+     "package/icons/outline/arrow-right.svg",
+     "package/icons/outline/brand-whatsapp.svg",
+     "package/icons/outline/calendar.svg",
+     "package/icons/outline/clock.svg",
+     "package/icons/outline/mail.svg",
+     "package/icons/outline/map-pin.svg",
+     "package/icons/outline/menu-2.svg",
+     "package/icons/outline/phone.svg",
+     "package/icons/outline/shopping-bag.svg",
+     "package/icons/outline/volume-3.svg",
+     "package/icons/outline/volume.svg",
+     "package/icons/outline/world.svg",
+     "package/icons/outline/x.svg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "icons:core@2.1.1",
+  "kind": "icons",
+  "source": "npm",
+  "licence": "MIT",
+  "licenceUrl": "https://github.com/phosphor-icons/core",
+  "files": [
+   {
+    "to": [
+     "icons/phosphor-icons_core"
+    ],
+    "url": [
+     "https://registry.npmjs.org/@phosphor-icons/core/-/core-2",
+     ".1.1.tgz"
+    ],
+    "sha": "313332be6190b724da24107addd781799b48bf76b13963f24501112ffe1baadd",
+    "take": [
+     "package/LICENSE",
+     "package/assets/regular/arrow-right.svg",
+     "package/assets/regular/bag.svg",
+     "package/assets/regular/calendar-blank.svg",
+     "package/assets/regular/clock.svg",
+     "package/assets/regular/envelope-simple.svg",
+     "package/assets/regular/globe.svg",
+     "package/assets/regular/list.svg",
+     "package/assets/regular/map-pin.svg",
+     "package/assets/regular/phone.svg",
+     "package/assets/regular/speaker-high.svg",
+     "package/assets/regular/speaker-x.svg",
+     "package/assets/regular/whatsapp-logo.svg",
+     "package/assets/regular/x.svg"
+    ]
+   }
+  ]
+ }
+]
