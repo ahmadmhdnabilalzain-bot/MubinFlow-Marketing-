@@ -87,7 +87,7 @@
   ]},
   {"file":
    "google-app-campaigns.md",
-   "hash":"564e54bd14",
+   "hash":"9aa631b125",
    "tags":[
    "campaigns","installs","assets","google","judgment","conversions",
    "learning","events"
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "store-listing.md",
-   "hash":"506030f7f7",
+   "hash":"373916cec6",
    "tags":[
    "screenshots","arabic","characters","page","text","name","read",
    "description"
@@ -346,16 +346,16 @@
    [1,1,"Store listing: fields, limits and assets"],
    [13,2,"Apple App Store: text fields"],
    [24,2,"Apple App Store: screenshots and previews"],
-   [49,2,"Google Play: text fields"],
-   [57,2,"Google Play: graphics"],
-   [65,2,"Decisions"],
-   [85,2,"Failure modes"],
-   [95,2,"Worked mini-example (fictional)"],
-   [106,2,"Other Apple fields read 2026-12-14 [S14421]"],
-   [120,2,"Google Play fields read 2026-12-14 [S14423]"],
-   [140,2,"Choosing"],
-   [154,2,"Traps"],
-   [164,2,"Read log 2026-12-14"]
+   [50,2,"Google Play: text fields"],
+   [58,2,"Google Play: graphics"],
+   [66,2,"Decisions"],
+   [86,2,"Failure modes"],
+   [96,2,"Worked mini-example (fictional)"],
+   [107,2,"Other Apple fields read 2026-12-14 [S14421]"],
+   [121,2,"Google Play fields read 2026-12-14 [S14423]"],
+   [141,2,"Choosing"],
+   [155,2,"Traps"],
+   [165,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "store-review-privacy.md",

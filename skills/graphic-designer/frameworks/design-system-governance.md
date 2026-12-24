@@ -33,7 +33,7 @@ re-invents.
 4. Build the 12 to 20 core components (`tokens.md`), each with
    variants and states, in English and Arabic.
 5. Build templates for the 5 placements the client uses most.
-6. Pilot on two real jobs before announcing. Done when a second person
+6. Pilot on two real jobs before announcing. Done when a second agent
    makes an on-brand asset from the kit alone.
 
 ## Governance: who may change what

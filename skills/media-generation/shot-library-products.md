@@ -1,5 +1,9 @@
 # The shots a top-five film is built from: food, beauty, fashion
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 All wording and thresholds here are craft practice [judgment]; no page
 states them. No brand's work is copied: the shots are studied for
 craft, and each request is written fresh from the client's pictures.

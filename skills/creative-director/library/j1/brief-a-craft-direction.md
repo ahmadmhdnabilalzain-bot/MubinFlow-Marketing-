@@ -97,8 +97,8 @@ health claims on the dates.
 - **One master brief with sections.** Fits small jobs with one
   studio; not a job with different suppliers, because each needs
   only its part.
-- **Verbal briefing on a call.** Only as a supplement; never the
-  record.
+- **Spoken briefing.** Not available: there are no calls; the brief
+  is written.
 - **Reference-led brief.** Fits a style job; not a legal piece.
 - **Spec-led brief.** Fits a technical hand-off; not a creative
   unknown.

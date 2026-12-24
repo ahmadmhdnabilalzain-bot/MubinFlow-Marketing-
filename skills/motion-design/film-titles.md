@@ -1,5 +1,9 @@
 # Film titles and cards: the owner's set
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when a film needs its studio mark, cards between scenes, screen
 overlays, hero title or closing card. This is the owner's method
 (23 December 2026). The numbers below are held by the code in

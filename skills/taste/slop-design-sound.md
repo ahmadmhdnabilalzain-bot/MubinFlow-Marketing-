@@ -60,8 +60,7 @@ file keeps the method. A yes on any item fails the piece (4se).
 - Replacing a tell with the current trend: next year's slop. [S4]
 - Deleting decoration and leaving a page with no hierarchy.
 - Accepting the first generation of music or voice. Make three,
-  keep one, say why. No generated music goes into a client piece
-  until the music plan that covers agency use is in place.
+  keep one, say why. No generated music goes into a client piece.
 
 ## Choosing
 

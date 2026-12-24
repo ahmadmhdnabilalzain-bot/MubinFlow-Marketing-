@@ -3,10 +3,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { conceptsGated, routeFiles, unblocked }
-  from './lib/release-roads.mjs';
+import { CHANNELS, channelsCarryingFiles, conceptsGated, routeFiles,
+  unblocked } from './lib/release-roads.mjs';
 import { mayGoClean, release } from './lib/release.mjs';
 import { readMark } from './lib/watermark.mjs';
 
@@ -37,4 +39,34 @@ test('4kv: one stand-in order, preview to delivery', async () => {
   assert.deepEqual(done.bytes, pic);
   assert.ok(mayGoClean({ own: true }));
   assert.equal(await release({ ...file, type: 'application/zip' }, {}), null);
+});
+
+test('4kv: mail and chat messages carry no file', () => {
+  const real = CHANNELS.map((f) => [f, fs.readFileSync(f, 'utf8')]);
+  assert.deepEqual(channelsCarryingFiles(real), []);
+  assert.deepEqual(channelsCarryingFiles([['x.ts',
+    'type M = { attachments?: Uint8Array[] };']]), ['x.ts']);
+});
+
+test('4kv: a film is marked frame by frame until both', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'film-'));
+  const file = path.join(dir, 'f.mp4');
+  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
+    'color=c=0x224466:s=320x240:d=1:r=10', '-pix_fmt', 'yuv420p', file]);
+  const film = fs.readFileSync(file);
+  const frame = (bytes, at) => {
+    const f = path.join(dir, 'x.mp4');
+    fs.writeFileSync(f, bytes);
+    return execFileSync('ffmpeg', ['-v', 'error', '-ss', at, '-i', f,
+      '-frames:v', '1', '-f', 'rawvideo', '-pix_fmt', 'gray', '-']);
+  };
+  const changed = (a, b) => a.filter((v, i) => Math.abs(v - b[i]) > 8)
+    .length / a.length;
+  const file4 = { bytes: film, type: 'video/mp4', id: 'C-0042-J007' };
+  const shown = await release(file4, { approved: false, paid: true });
+  for (const at of ['0', '0.8']) {
+    assert.ok(changed(frame(film, at), frame(shown.bytes, at)) > 0.01);
+  }
+  const clean = await release(file4, { approved: true, paid: true });
+  assert.ok(clean.bytes.equals(film));
 });

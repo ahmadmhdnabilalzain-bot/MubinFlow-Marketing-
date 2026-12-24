@@ -523,3 +523,12 @@ One line a fault: file, line after mending, said, now, why.
   1920 wide.
 - skills/motion-design/SKILL.md line 6: said: "seventy-six studied pages and
   websites"; now: "eighty-eight (35 plus 53 files)"; why: wrong count.
+- `skills/measurement/tracking-stack.md` line 58: said "two named people
+  publish"; now "client's named owner and our connected account"; 4gm Connect
+  only, no invite or settings asked of the client.
+- `skills/measurement/utm-case-normalisation.md`: said "sources `meta`, ...";
+  now "facebook, instagram, ... per the convention"; one spelling, as the
+  convention sets.
+- `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
+  (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
+  no campaign.

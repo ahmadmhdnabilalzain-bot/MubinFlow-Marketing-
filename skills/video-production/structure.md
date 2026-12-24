@@ -1,5 +1,8 @@
 # Short-form structure: hook, hold, pay-off
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read when writing a hook, planning pacing, or diagnosing a video from
 its retention curve. Sizes and lengths:
 [platform-specs](../platform-specs/SKILL.md).

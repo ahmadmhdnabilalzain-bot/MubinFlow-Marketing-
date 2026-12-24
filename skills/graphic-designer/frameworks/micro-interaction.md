@@ -64,7 +64,7 @@ reading and fails the pause rule (`wcag-22-design.md`).
   is a library [unverified: the docs page for the runtime overview
   returned no content on 2026-12-10].
 - Animated SVG: for logos and line icons; keep paths outlined.
-- GIF: only for places that accept nothing else; large, 256 colours;
+- GIF: never made; large and 256 colours;
   use video or WebP where allowed (`formats.md`).
 - Video (MP4, muted loop): for backgrounds and product shots; give a
   poster image and a still for reduced motion.

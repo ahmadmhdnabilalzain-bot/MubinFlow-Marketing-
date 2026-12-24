@@ -164,8 +164,8 @@ the sector fit is our judgment.
 - Layout: English on one face, Arabic on the other, same grid.
 - Type and colour: matching families; one brand colour.
 - Stock and finish: 350 gsm matt.
-- Says: at home in both languages. Not for: a client with no Arabic
-  reader to check the other face.
+- Says: at home in both languages. Not for: a client who did not
+  choose Arabic.
 - Arabic: right-aligned from the mirrored margin; Arabic gate (4me).
 - Print: both faces carry the same bleed and safe area.
 - Seen: V2 FAQ, two languages on one card.

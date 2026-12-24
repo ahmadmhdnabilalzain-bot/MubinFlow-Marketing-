@@ -136,5 +136,5 @@ as an ad where it should not.
   below the logo guideline's minimum; check each size.
 - Brand colour covering a whole story with the logo hidden by the top
   overlay; check the overlay zones in `platform-specs`.
-- A mark on a busy photograph: fails the 3:1 test for graphics; add a
-  panel or use the reversed mark [judgment].
+- A mark on a busy photograph: fails the 3:1 test for graphics; move
+  it to a quiet area or use the reversed mark [judgment].

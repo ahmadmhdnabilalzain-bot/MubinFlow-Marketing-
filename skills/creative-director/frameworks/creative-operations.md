@@ -64,7 +64,7 @@ approval on record before release
 
 - Limit work in progress: no more than three live concepts per
   maker [judgment].
-- Hold a weekly 20-minute creative review; batch decisions.
+- Review each piece as it arrives; nothing waits for a set day.
 - Track: first-pass approval rate, average rounds per asset, days in
   review. Healthy: first-pass approval above 60 per cent and under
   2.5 rounds [judgment].
@@ -93,8 +93,8 @@ approval on record before release
   divided by throughput [S8503][S19150], so a lower limit shortens waits.
 - Status in the header, not the file name: fits all; the file name
   carries the asset id only.
-- Weekly 20-minute review: fits a team with several live assets; not a
-  single-asset job.
+- Review as each piece arrives: fits every job; no piece is held for a
+  batch.
 - A decision framework (DACI) for contested notes: fits a client with
   many stakeholders [S13406].
 - Time boxes: review in one working day, revisions in two.

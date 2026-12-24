@@ -25,9 +25,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"394e892dec",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -513,9 +513,9 @@
   ]},
   {"file":
    "tharwa-assessment-search.md",
-   "hash":"52f97734cb",
+   "hash":"e5d531d70b",
    "tags":[
-   "pages","search","read","checked","site","arabic","console","evidence"
+   "pages","search","read","checked","arabic","console","evidence","home"
   ],"sections":[
    [1,1,"Search assessment (assessment-search)"],
    [10,2,"Looked at"],
@@ -523,11 +523,11 @@
    [32,2,"Findings"],
    [50,2,"Strands"],
    [73,2,"Opportunities"],
-   [87,2,"Not assessed"],
-   [101,2,"Do not"],
-   [107,2,"Top three"],
-   [110,2,"Open items"],
-   [116,2,"Hand-off"]
+   [88,2,"Not assessed"],
+   [102,2,"Do not"],
+   [108,2,"Top three"],
+   [111,2,"Open items"],
+   [117,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-ranking-report.md",
@@ -1920,9 +1920,9 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"5bab08abc0",
+   "hash":"1f9a5bba51",
    "tags":[
-   "pages","first","client","days","done","hours","links","change"
+   "pages","first","client","days","done","hours","change","indexing"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
@@ -1936,7 +1936,7 @@
    [132,2,"Failure modes"],
    [141,2,"Effort"],
    [146,2,"Hour-budget plans by size of order"],
-   [174,2,"Triage: from 140 issues to 5"]
+   [173,2,"Triage: from 140 issues to 5"]
   ]},
   {"file":
    "governance-and-training.md",
@@ -2137,26 +2137,26 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"9c1643e849",
+   "hash":"a7c01cef69",
    "tags":[
-   "redirects","week","crawl","launch","links","stops","change","move"
+   "redirects","week","crawl","links","stops","change","launch","move"
   ],"sections":[
    [1,1,"Playbook: protecting SEO through a migration or redesign"],
    [11,2,"Principles"],
    [24,2,"Steps"],
-   [72,2,"Decision points"],
-   [82,2,"Refused after a drop"],
-   [91,2,"Failure modes"],
-   [99,2,"Effort"],
-   [104,2,"When several changes are asked for on one date"],
-   [127,2,"Pre-launch thresholds (one table, one rehearsal)"],
-   [149,2,"Staging that Google has already found"],
-   [161,2,"The old domain's robots.txt stays open"],
-   [172,2,"Numeric rollback triggers"],
-   [192,2,"Launch runbook by clock time"],
-   [215,2,"Forecast as ranges by phase"],
-   [252,2,"The board paragraph"],
-   [262,2,"Settings, methods and choosing"]
+   [73,2,"Decision points"],
+   [83,2,"Refused after a drop"],
+   [92,2,"Failure modes"],
+   [100,2,"Effort"],
+   [105,2,"When several changes are asked for on one date"],
+   [128,2,"Pre-launch thresholds (one table, one rehearsal)"],
+   [150,2,"Staging that Google has already found"],
+   [162,2,"The old domain's robots.txt stays open"],
+   [173,2,"Numeric rollback triggers"],
+   [193,2,"Launch runbook by clock time"],
+   [216,2,"Forecast as ranges by phase"],
+   [253,2,"The board paragraph"],
+   [263,2,"Settings, methods and choosing"]
   ]},
   {"file":
    "monitoring-report.md",

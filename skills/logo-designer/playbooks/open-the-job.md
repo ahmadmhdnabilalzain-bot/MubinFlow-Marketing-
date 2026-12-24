@@ -21,9 +21,9 @@ card, a sign photograph), the terms the client accepted.
 2. Name the approver. One person signs the brief, the route and the
    acceptance. Done when the brief holds a name and a contact; if two
    names appear, ask the Account Manager to get one.
-3. Run the brief form (brief and routes fields framework). Ask only
-   what the `client-brief` does not already answer. Done when every
-   field is answered or marked `asked, no answer` with a date.
+3. Fill the brief fields (brief and routes fields framework) from the
+   `client-brief` and open talk (5by); ask only what is missing, one
+   question at a time. Done when each field is filled or says why not.
 4. Build the usage list: every place the mark will appear, each with
    a size (card, sign, vehicle, stamp, app icon, favicon, social
    avatar, invoice head). Done when each use has a size and a

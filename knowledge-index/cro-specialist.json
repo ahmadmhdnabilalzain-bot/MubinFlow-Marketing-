@@ -1115,16 +1115,16 @@
   ]},
   {"file":
    "experiment-qa.md",
-   "hash":"807fc5467d",
+   "hash":"b03fb3bed3",
    "tags":[
    "test","check","consent","launch","visitors","data","fits","matrix"
   ],"sections":[
    [1,1,"Experiment QA: the test script before launch"],
    [14,2,"Device and browser matrix"],
    [29,2,"Consent branches"],
-   [42,2,"Tracking and data"],
-   [55,2,"Soft launch"],
-   [67,2,"Choosing"]
+   [43,2,"Tracking and data"],
+   [56,2,"Soft launch"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "feature-flags.md",

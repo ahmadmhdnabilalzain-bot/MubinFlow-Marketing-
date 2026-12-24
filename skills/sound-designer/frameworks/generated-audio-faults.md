@@ -39,8 +39,8 @@ is the generation specialist's to estimate, inside the signed plan.
   to the voice target before the bus.
 - **Voice will vanish.** A default voice is replaced on 2026-12-31 and
   stops working after it; a community voice can be withdrawn after
-  its notice period. Cure: use an Infinity or a cloned or designed
-  voice with consent; keep a copy of every approved take. [S12]
+  its notice period. Cure: use an Infinity or a designed voice; keep a copy of
+  every approved take. [S12]
 
 ## Effects
 

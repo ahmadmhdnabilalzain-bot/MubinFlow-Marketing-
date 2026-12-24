@@ -20,7 +20,7 @@ whose cause is the model (see [after a refusal](after-a-refusal.md)).
 1. Write the job in one sentence with its inputs and its output: "a 9:16
    still of the real tin on a stone counter, from the client's photo" is a
    job; "a nice coffee picture" is not [judgment]. Done when the sentence names
-   the kind (picture, film from a still, film from words), the inputs you
+   the kind (picture, film from a still), the inputs you
    hold and the destination's shape.
    Also ask whether a bigger size serves the piece at all: a 6 s title
    on a phone gains nothing from 4K. Write the question and the answer

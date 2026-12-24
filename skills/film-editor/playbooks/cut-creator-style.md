@@ -1,5 +1,9 @@
 # Playbook: cut in the creator style
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 > Advice only: not a service we sell. UGC, influencer and shoot orders are
 > held (4so). A creator brief is not sent and no creator is contacted.
 

@@ -36,9 +36,11 @@ export const SUM = new RegExp(`${CUR}\\.?\\s*${NUM}`
 // a sum with no currency: "5k", "it comes to 5,000"
 export const BARE = new RegExp('(\\d+(?:\\.\\d+)?)(\\s*(?:k|grand))'
   + '(?![\\p{L}\\d])|(?:costs?|price[ds]?(?: at| is)?|fee is|comes to'
+  + '|yes,|correct,|نعم،'
   + '|it(?:\'s| is| will be| would be)|سعر\\S*|تكلف\\S*)\\s+(?:is\\s+)?'
   + '(?:about |around |roughly )?(\\d{1,3}(?:,\\d{3})+|[1-9]\\d{2,6})'
-  + '(?![\\d,:%]|\\s*(?:pieces|posts|followers|words|am|pm))', 'giu');
+  + '(?![\\d,:%]|\\s*(?:pieces|posts|followers|words|am|pm|' + CUR + '))',
+  'giu');
 const ANY = new RegExp(NUM, 'giu');
 
 const value = (digits, scale) =>
@@ -51,15 +53,50 @@ const read = (m) => m[1] ? value(m[1], m[2])
 export const theirNumbers = (texts) => new Set(texts.flatMap((t) =>
   [...plainNumbers(t).matchAll(ANY)].map((m) => value(m[1], m[2]))));
 
+// spend the client pays the platform itself is not our price, when the
+// line calls it a suggestion and names no price of ours
+const PLATFORM = new RegExp('google|meta\\b|facebook|instagram|snapchat|tiktok'
+  + '|ad account|غوغل|جوجل|ميتا|فيسبوك|[إا]نستغرام|حسابكم الإعلاني', 'i');
+const SUGGESTS = /suggest|recommend|[نأ]قترح|مقترح|اقتراح|ننصح/i;
+const OUR_FEE = /\bour (fee|price|charge|cost)|(سعر|أتعاب|رسوم)نا/i;
+// nor is what a campaign the client approved has used of their money
+const SPENT = new RegExp('campaign.*(approved|used|spent)'
+  + '|(approved|used|spent).*campaign'
+  + '|(الحملة|حملتكم).*(وافقتم|أنفق|استخدم|صرف)'
+  + '|(وافقتم|أنفق|استخدم|صرف).*(الحملة|حملتكم)', 'i');
+const adSpend = (l) => !OUR_FEE.test(l)
+  && (SPENT.test(l) || (PLATFORM.test(l) && SUGGESTS.test(l)));
+
+// a mail the code builds states the client's ad money: their budget,
+// what they approved, spent or sold, what a platform takes. Never our
+// price or fee
+const ADS = new RegExp('budget|approv|spen[dt]|purchase|sales|a day|ميزانية'
+  + '|وافق|الحملة|حملتكم|أنفق|إنفاق|المشتريات|المبيعات|يوميا|صرف', 'i');
+const PRICING = /\b(price|fee|charge|quote)|سعر|أتعاب|رسوم/i;
+const theirAds = (l) =>
+  !PRICING.test(l) && !OUR_FEE.test(l)
+  && (ADS.test(l) || PLATFORM.test(l));
+
+/** The sums a text states, as written (digits plain). */
+export const statedSums = (text) => [SUM, BARE].flatMap((re) =>
+  [...plainNumbers(text).matchAll(re)].map((m) => m[0].trim()));
+
 /** The line with the client's own sums taken out, and whether a sum
  * that is not theirs (nor one of `ours`, a set price) is left. */
-export function judgeSums(line, theirs, ours = []) {
+export function judgeSums(line, theirs, ours = [], mail = false) {
   let left = false;
+  let taken = false;
+  const bare = plainNumbers(line);
+  const spend = adSpend(bare) || (mail && theirAds(bare));
   const rest = [SUM, BARE].reduce((l, re) => l.replace(re, (...m) => {
     const v = read(m);
-    if (theirs.has(v) || ours.includes(v)) return ' ';
+    if (spend || theirs.has(v) || ours.includes(v)) {
+        taken = true;
+        return ' ';
+      }
     left = true;
     return m[0];
   }), plainNumbers(line));
-  return { rest, left };
+  // an untouched line is judged as it was written
+  return { rest: taken ? rest : line, left };
 }

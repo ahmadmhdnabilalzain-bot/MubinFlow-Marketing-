@@ -1,5 +1,8 @@
 # Camera and lens language
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read to choose sensor size, focal length, lens family, aperture and
 camera movement for a shot, and to turn the choice into words a video
 model obeys. Light: [light-design.md](light-design.md). Size and angle:

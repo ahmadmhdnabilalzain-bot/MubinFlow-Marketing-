@@ -80,8 +80,8 @@ with an owner and a date. The full order is in the
 - Never launch where the client cannot answer the leads inside the
   stated time.
 - Never launch a restricted claim without approval on record.
-- Launch days: avoid Friday afternoon and the day before Eid; no one
-  is there to react to alerts.
+- Launch days: avoid Friday afternoon and the day before Eid when the
+  client's people are not there to answer leads.
 
 ## Failure modes
 
