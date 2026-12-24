@@ -168,3 +168,13 @@ One entry a fault. Line numbers are those before the mend.
   Cited a sound-designer source number that does not exist.
 - `skills/video-editing/media-management.md` line 58.
   Numbered versions v01 while the naming pattern uses v1.
+- `skills/trend-analyst/playbooks/review-ride-retention.md`
+  Said a person releases or exports; now the client does.
+- `skills/trend-analyst/playbooks/review-rides.md`
+  Said a person releases or exports; now the client does.
+- `skills/trend-analyst/playbooks/ride-a-trend.md`
+  Said a person releases or exports; now the client does.
+- `skills/trend-analyst/playbooks/weekly-trend-watch.md`
+  Said a person releases or exports; now the client does.
+- `skills/trend-analyst/playbooks/when-not-to-follow.md`
+  Said a person releases or exports; now the client does.
