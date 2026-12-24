@@ -62,7 +62,7 @@ claim.
 |---|---|---|
 | Ask Layla: date, target, footage | `account-manager` | 2026-10-22 |
 | Confirm date for two reels | `social-media-manager` | 2026-10-22 |
-| Decline the challenge and influencers: not sold | `account-manager` | 2026-10-23 |
+| Decline challenge, influencers | `account-manager` | 2026-10-23 |
 | Roast dates and tasting notes | Omar, operations and fulfilment | 2026-10-22 |
 
 ## Hand-off

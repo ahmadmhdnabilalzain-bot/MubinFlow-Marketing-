@@ -52,6 +52,13 @@ terms and the production steps.
 - Voice and effects from AI tools carry their own licence terms (see
   [ai-video.md](ai-video.md)).
 
+## Generated music and our targets
+
+No generated music goes in a client piece until an ElevenLabs plan covering
+agency use is in place; film, TV and radio need the enterprise plan.
+Social mixes aim at -14 LUFS with true peak -1 dBTP (within 2 LU);
+broadcast -23; an audio ad -16.
+
 ## Voice-over
 
 - Record in a quiet, soft room (a wardrobe or a car works); mic 15

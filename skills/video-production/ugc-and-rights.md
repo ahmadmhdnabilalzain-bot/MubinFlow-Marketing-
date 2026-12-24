@@ -1,5 +1,7 @@
 # Creator-made and customer-made content
 
+Advice only: UGC is not sold until talent signs up.
+
 Read when briefing a creator, commissioning user-style content or
 reusing a customer's video or photo.
 

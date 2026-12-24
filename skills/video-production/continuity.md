@@ -1,5 +1,7 @@
 # Continuity: the sheet and the method
 
+Advice only: shoots are not a service we sell.
+
 Read before a shoot with more than one set-up or day, and before
 planning a sequence of generated shots that must look like one world.
 The agent writes and keeps the continuity sheet and checks stills
