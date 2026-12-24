@@ -1660,6 +1660,7 @@
     "no-price": "The price is not set yet. Your order waits here."
   },
   "appConcepts": {
+    "moves": {"live-3d": "Moves live as you use it", "film": "Opens with a short film", "made-3d": "3D made in advance"},
     "title": "Choose your direction",
     "lead": "Five ideas for your website, each drawn as a full page.",
     "concept": "Idea {n}",

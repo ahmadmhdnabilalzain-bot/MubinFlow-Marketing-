@@ -4,8 +4,11 @@
 // seats or costs.
 import type { MarketingStoreOps } from "@payroll/marketing/marketing";
 
+/** How a card moves (LEDGER 5bt); told in one line under it (5bu). */
+export type Moves = "live-3d" | "film" | "made-3d";
+const MOVES: readonly string[] = ["live-3d", "film", "made-3d"];
 export type CardRow = { concept: string; headline: string;
-  image?: string; outcome: string };
+  image?: string; outcome: string; moves?: Moves };
 export type CardSet = { rows: CardRow[]; version: number };
 
 type Doc = { jobNumber?: string; envelope: { artifact: string;
@@ -32,6 +35,12 @@ export async function cardSetOf(s: MarketingStoreOps, client: string,
   if (!pics) return null;
   const cards = await newest(s, client, job, "concept-cards");
   const shown = (cards?.body["shown"] ?? []) as string[];
+  const kept = (cards?.body["kept"] ?? []) as
+    { id: string; filled?: { suits?: string } }[];
+  const movesOf = (id: string): { moves?: Moves } => {
+    const s = kept.find((k) => k.id === id)?.filled?.suits;
+    return s && MOVES.includes(s) ? { moves: s as Moves } : {};
+  };
   const at = (id: string) => {
     const i = shown.indexOf(id);
     return i < 0 ? shown.length : i;
@@ -39,7 +48,7 @@ export async function cardSetOf(s: MarketingStoreOps, client: string,
   const list = (pics.body["cards"] ?? []) as Picture[];
   const rows = list.filter((p) => p.outcome === "passed" && p.image)
     .map((p) => ({ concept: p.card, headline: p.headline,
-      image: p.image!, outcome: p.outcome }))
+      image: p.image!, outcome: p.outcome, ...movesOf(p.card) }))
     .sort((a, b) => at(a.concept) - at(b.concept));
   return { rows, version: pics.envelope.version };
 }

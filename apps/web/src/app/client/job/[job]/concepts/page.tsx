@@ -76,6 +76,9 @@ export default async function Concepts({ params, searchParams }: {
                   <span dir="auto" className="app-t-h3 mt-0.5 block">
                     {(ar ? c.headline.ar || c.headline.en
                       : c.headline.en || c.headline.ar)}</span>
+                  {c.moves ? <span className="app-t-small mt-1 block"
+                    data-testid="moves">{t(`moves.${c.moves}`)}</span>
+                    : null}
                 </span>
                 <Check size={18} strokeWidth={1.25} aria-hidden
                   className={"mt-1 shrink-0 opacity-0 "
@@ -129,6 +132,8 @@ function Picked({ t, ar, v }: { t: T; ar: boolean;
       <Status tone="ok">{t("picked")}</Status>
       <h2 dir="auto" className="app-t-h2">{ar ? c.headline.ar
         || c.headline.en : c.headline.en || c.headline.ar}</h2>
+      {c.moves ? <p className="app-t-small" data-testid="picked-moves">
+        {t(`moves.${c.moves}`)}</p> : null}
       {v.pick!.comments ? <p dir="auto" className="app-t-body">
         <Badge>{t("yourWords")}</Badge> {v.pick!.comments}</p> : null}
       <p className="app-t-small">{t("next")}</p>

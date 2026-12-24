@@ -18,7 +18,7 @@ import {
   splitHeadline,
 } from "../../lib/concept-rules";
 import { jobsOf } from "./mine-api";
-import { cardSetOf } from "./card-concepts";
+import { cardSetOf, type Moves } from "./card-concepts";
 import { no, seatFor, yes, type Result } from "./common";
 
 const OWN = ["client-owner", "client-member"] as const;
@@ -27,14 +27,14 @@ const STEP = "website-concept-pictures";
 export const LOCKED = "your concept is locked: changes stay within it";
 
 type Preview = { concept: string; headline: string; image?: string;
-  outcome: string };
+  outcome: string; moves?: Moves };
 export type More = "available" | "asked" | "used" | "unavailable";
 export type ConceptsView = { order: string; job: string | null;
   more: More;
   /** The card path: five ideas, each with one first screen. */
   cards: boolean;
   concepts: { id: string; headline: { en: string; ar: string };
-    image: string }[];
+    image: string; moves?: Moves }[];
   pick: { concept: string; comments: string; at: string;
     by: string; changeUntil: string; secondsLeft: number } | null };
 
@@ -120,7 +120,8 @@ export async function conceptsOf(seat: Seat, client: string,
     : show.length > 0 ? "available" : "unavailable",
   concepts: show.map((r) => ({ id: r.concept,
     headline: splitHeadline(r.headline),
-    image: `/client/job/${job}/concepts/image/${r.concept}` })) });
+    image: `/client/job/${job}/concepts/image/${r.concept}`,
+    ...(r.moves ? { moves: r.moves } : {}) })) });
 }
 
 /** The bytes of one passed preview, for the signed-in client only. */
