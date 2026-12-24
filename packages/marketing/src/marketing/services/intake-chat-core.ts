@@ -43,6 +43,7 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
+import { marketingHeldLine } from "./intake-held-line";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
@@ -243,8 +244,13 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
 
   /** No turn passed: the record is held, not ready, with the notice. */
   async function hold(r: Run, base: State | null) {
+    const at = await stamp(d.ports);
+    const last = r.cur.turns.at(-1);
+    const line = at && last?.from === "client" ? marketingWordTurns(
+      "agent" as const, marketingHeldLine(last.text), at) : [];
     const held = { ...r.cur, ready: false, notice: (r.notice
-      ?? "the agent gave no turn").slice(0, 1200) };
+      ?? "the agent gave no turn").slice(0, 1200),
+    turns: [...r.cur.turns, ...line] };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
