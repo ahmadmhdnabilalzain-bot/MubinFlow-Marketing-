@@ -56,7 +56,7 @@ circle.
 
 - Derive the symbol from the wordmark's letters for small uses.
 - Keep the colour customers already call the brand by.
-- Replace pure black with a dark colour from the palette.
+- A dark colour from the palette may stand in for black.
 - Choose supporting type everyone in the client's team can
   install.
 

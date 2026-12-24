@@ -22,7 +22,8 @@ made by a machine in two minutes; it reads as premium, crafted work.
    (text cut, or the variable font's optical size) for body and
    labels, because Display is drawn for large sizes and reads worse
    small. Arabic: IBM Plex Sans Arabic. Roboto only when a government
-   client must follow the UAE government design system.
+   client must follow the UAE government design system. A client's own
+   brand font is kept.
 6. Icons: 4sd wins. 1 to 1.25 px strokes; 1.25 px at 16 px and below.
 7. Cards: 4sd wins. No border-plus-shadow boxes; alignment and space.
 8. Scrollbars: both hold. The page keeps its native scroll (never
@@ -48,7 +49,7 @@ Space and grid
 Colour
 - The accent covers at most about 10 per cent of any view.
 - Neutrals are tinted with the brand hue; never flat grey such as
-  #888, never pure black #000 or pure white.
+  #888, never pure white (pure black is free, 5bb).
 
 Components
 - Never ship a component library's defaults unstyled (the stock
@@ -172,4 +173,4 @@ Self-audit before any UI ships (code-checked)
    fails: it becomes dark obsidian glass (#08080A void, heavy
    backdrop blur, 0.5 px hairlines). A client's own site keeps the
    palette of the concept the client chose, but never flat template
-   cards. #08080A is the deepest void; the brand inks sit above it.
+   cards. The void may be #08080A or pure black (5bb); inks sit above.

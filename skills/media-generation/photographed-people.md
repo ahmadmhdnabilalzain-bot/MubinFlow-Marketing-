@@ -57,12 +57,14 @@ and fall-off.
 - **Portrait.** 85 mm, one window as the source, the person still but
   not posed, texture kept; a room behind that is theirs.
 
-Choose by the kind of piece. Never one look for everything.
+Choose by the kind of piece. Never one look for everything, inside the
+brand's one grade.
 
 ## Character sheet first
 
 One invented person, four plain views (front, three-quarter, profile,
-full length) on plain white, made once. Every picture and shot of that
+full length) on plain white, made once; for
+film add a back view and a face close-up. Every picture and shot of that
 person takes the sheet as its reference. A finished scene is never the
 reference: it carries its light, pose and stiffness into the next.
 State in the request that only the face, hair and build come from the

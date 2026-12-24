@@ -15,6 +15,11 @@ ornament with Gulf or wider Islamic geometric roots. The tone of heritage
 motifs is in `../uae-market/SKILL.md`; flat shapes in `visual-language.md`;
 the clichés to avoid are in the `taste` pack (`gulf-cliches.md`).
 
+A pattern with pictures or ornament is made by the picture models; code
+makes only plain geometric repeats of the logo's own lettering. The
+construction below is for reading and checking a pattern, and for a
+client's own vector file.
+
 ## The families
 
 - Square and eight-fold: built on a square grid; the eight-point star

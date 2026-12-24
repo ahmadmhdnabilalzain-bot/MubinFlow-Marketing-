@@ -354,16 +354,17 @@ rubric.
    MubinFlow logo.
 2. Item 4 bans orbital rings around a letter or globe in a LOGO; it
    says nothing of app UI (the app has its own rules, 4sh, 4sz).
-3. Items 60 and 75 (#070709, #09090B) read as our deepest void
-   #08080A (4sf). Test on #FFFFFF and #08080A.
+3. Items 60 and 75 ask for a dark-surface test: test on #FFFFFF and on
+   a dark ground; pure black is a fine one (5bb).
 4. Items 17, 143, 145: a library mark is never delivered as is. It
    may be a starting geometry only; every delivered mark gets at
    least one bespoke optical cut or proportion for that client, and
    no mark (or a near copy by shape similarity) is ever delivered to
    two clients (the existing no-reuse gate extends to near copies).
-5. Item 25: we never let an image model draw a logo, letters or
-   Arabic (4mn). Logos are vector work from the library and the
-   design seats; picture models only render mock-up scenes around a
+5. Item 25: no image model draws letters or Arabic (4mn). A logo's
+   symbol is designed by our picture models from a written idea, without
+   letters, then made a clean vector master (5be); the lettering is
+   code (5bd). Picture models also render mock-up scenes around a
    finished vector.
 6. Item 68 and 133: the market is the UAE (4fq); check meanings in
    Arabic and English as used in the UAE.
@@ -375,3 +376,6 @@ rubric.
 9. Item 57: champagne and ochre flat tones are allowed; foil and 3D
    only in mock-up renders, never in the master vector.
 10. Where an older rule is stricter, the stricter rule wins (4se).
+11. Item 58 is for new marks; a client's existing brand keeps its
+    colours. A bilingual lockup (105) is due where the client has an
+    Arabic name.

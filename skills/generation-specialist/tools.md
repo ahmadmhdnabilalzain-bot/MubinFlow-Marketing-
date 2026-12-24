@@ -8,7 +8,8 @@ file records what sits behind them so a plan fits it.
 
 ## fal: the picture route
 
-Pictures are made by Nano Banana 3 through fal (`LEDGER.md` 4ud, 4pc, 4qi).
+Pictures are made through fal by Nano Banana 3, Flux 3.1 or Muse Image 2,
+chosen by the kind of picture (`LEDGER.md` 4zm, 4qi).
 The code sends every request through the usage gateway, which checks it,
 prices it and caps it; no key is ever in a plan or a note [S31].
 

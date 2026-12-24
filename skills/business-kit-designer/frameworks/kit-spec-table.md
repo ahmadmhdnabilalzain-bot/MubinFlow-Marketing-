@@ -37,7 +37,7 @@ Arabic at the same point size looks smaller than Latin; set it larger.
 - Card type: see card bans (`docs/standards/card-bans.md`)
   (ruling 5); a legal line counts as a contact detail.
 - Body text on letterhead, brochure and profile: 9 pt minimum for
-  print, 10 pt for a long text; line space 1.5 times the size.
+  print, 10 pt for a long text; line space 1.5 to 1.8 times the size.
 - Foil or emboss on Arabic: large, thicker strokes only.
 - Check on the smallest item and the printer's proof, not on screen.
 

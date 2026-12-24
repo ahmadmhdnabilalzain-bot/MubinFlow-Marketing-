@@ -20,9 +20,10 @@ returns an estimate per exact request.
 ## Film: Muse Video 2.0 and Happy Wan (held now) [S31]
 
 - Muse Video 2.0: text to video, references, native sound, edit and
-  extend; 4 to 30 s; 720p only; no start or end frame; up to 20 pictures,
-  5 videos and 5 audio files as references. The cheaper per second, so
-  the first choice for live action, UGC and cinematic work.
+  extend; 4 to 30 s; 720p only; no start or end frame field (a picture can be
+  named in the prompt as the opening keyframe); up to 20 pictures, 5 videos and
+  5 audio files as references. The cheaper per second, so the first choice for
+  live action, UGC and cinematic work.
 - Happy Wan: text and image to video, first and last frame, references,
   native sound, edit, extend and 1080p; 2 to 45 s; up to 50 pictures, 10
   videos and 10 audio files as references. Chosen when a shot needs a

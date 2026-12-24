@@ -274,9 +274,9 @@ colours and two weights, and no rule, border or icon row.
    coloured stock is not ink; graphics, patterns and full-bleed
    pictures are (20).
 3. Item 93: the client's own palette leads (4sf: client work keeps
-   its concept's palette). Where the palette calls for black, use a
-   deep near-black such as #0A0A0C, never #000000; gold is the
-   owner's example, not a required accent.
+   its concept's palette). Pure black is free (5bb, replaces item
+   93's black part); gold is the owner's example, not a required
+   accent.
 4. Item 56: the default card is two faces, English on one and Arabic
    on the other (we write EN and AR by default); only the bilingual
    wordmark may appear on both.
@@ -292,3 +292,4 @@ colours and two weights, and no rule, border or icon row.
 8. Item 71: no Hijri date unless the client is a government entity
    (and then as its rules say). UAE only (4fq).
 9. Where an older rule is stricter, the stricter rule wins (4se).
+10. Item 76: a client's own brand colours are kept.

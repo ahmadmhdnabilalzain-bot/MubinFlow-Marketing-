@@ -39,10 +39,11 @@ byte budget.
    placed by an edit or in code from our own UI, sample data labelled as
    example; the model makes the world around it, never the screen.
 2. **Words stay out.** Words a visitor reads or clicks (headline,
-   buttons, prices, legal lines) are live text in code, never pixels. A
-   picture may carry a decorative word (a brass plate, a label); list
-   each word in the plan and check its spelling letter by letter before
-   the picture goes on. Do not ask the model for the headline.
+   buttons, prices, legal lines) are live text in code, never pixels. No
+   word goes into a picture prompt (`LEDGER.md` 4qg). A client pack's
+   own print is held from their photograph; where a model has redrawn
+   it from that photograph, check it letter by letter before the
+   picture goes on.
 3. **The Creative Director chooses.** It ranks the five against the
    references and gives each `premium` or `not premium`; a `not premium`
    picture returns. The owner and the client do not approve here. If

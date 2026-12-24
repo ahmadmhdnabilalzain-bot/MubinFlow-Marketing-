@@ -78,7 +78,8 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Chain from the last frame: two or three shots, then reset from a
   fresh approved still.
 - First and last frame fixed: where the end state is known.
-- Trained identity: a recurring mascot or person (see [mascot across
+- Accepted reference views on every shot: a recurring mascot or person;
+  no listed model trains an identity (see [mascot across
   clips](mascot-held-across-clips.md)).
 Near alternative: a longer prompt; it repairs the tail only and is not
 a consistency method.

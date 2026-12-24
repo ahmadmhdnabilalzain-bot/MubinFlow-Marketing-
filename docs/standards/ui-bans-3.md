@@ -404,8 +404,9 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   above, -0.01 to -0.02 em on headings of 20 to 40 px. Never any
   letter-spacing on Arabic, which breaks the joins; ALL CAPS rules do
   not apply to Arabic.
-- 44 and 4sf: the void is #08080A (inside the 070709 to 0D0D11 band);
-  brand inks sit above it; at most three elevations (59).
+- 23, 44 and 51: pure black is free (5bb); no band of near-blacks is
+  required. Contrast and surfaces that can be told apart stay as craft;
+  at most three elevations (59).
 - 67 against the 4sa WebGL rings: WebGL stays, with a budget: paused
   when off screen or the tab is hidden, device pixel ratio capped at
   2, a still fallback on low-power devices and under reduced motion,

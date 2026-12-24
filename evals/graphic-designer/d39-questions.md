@@ -104,8 +104,8 @@ File: library/d39/adobe-express-depth.md
 Level: senior. Selection: a bilingual menu with Arabic lettering. Express or a
 layout app, and why?
 
-Expected: A layout app with a native reader; Express's Arabic shaping was not
-  tested here.
+Expected: A layout app, then the Arabic gate; Express's Arabic shaping was
+  not tested here.
 
 File: library/d39/adobe-express-depth.md
 
@@ -119,8 +119,8 @@ File: playbooks/ai-images.md
 ### Q14
 Level: expert. May an image prompt carry a logo, letters or Arabic?
 
-Expected: No. No image model draws a logo, letters or Arabic (4r, 4qg);
-  Arabic is laid by the renderer and composited.
+Expected: No letters, Arabic or existing logo: the renderer lays them.
+  A new logo symbol, without letters, is designed by a picture model.
 
 File: playbooks/ai-images.md
 

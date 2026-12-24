@@ -47,7 +47,7 @@ Verified: 2026-12-16
   with the same id borrow each other's gradient. Prefix ids by the
   asset name. [judgment]
 - Use two or three stops; more stops add bytes and banding with no
-  visible gain. Use a brand token, never pure black or white
+  visible gain. Use a brand token
   ([never list](../../checklists/anti-patterns.md)). [judgment]
 - Gradient text (a headline filled by a gradient) is barred unless it
   is the brand's mark; see the never list.

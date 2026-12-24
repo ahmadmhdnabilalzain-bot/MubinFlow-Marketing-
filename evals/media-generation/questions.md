@@ -219,8 +219,8 @@ What are the five routes, and who chooses one?
 
 Expected answer: Client footage; client photographs animated or composited into
 generated scenes; generated shots built on the client's product pictures;
-filmed stock under a recorded licence; code (the studio, Canvas, SVG,
-Three.js, WebGL and GLSL, HyperFrames, Blender). Every route is open for every
+generated context shots; code (lettering, real figures, plain fields, and
+moving supplied or generated pictures). No stock. Every route is open for every
 subject; the agent chooses by what the piece must show, with a reason of the
 job, and none is a sketch by nature. Flat illustration is finished work where
 the brand's documented style is illustration; any route is judged on the craft
@@ -282,12 +282,12 @@ page, shown by the side-by-side.
 File: `reference-method.md`
 
 ### Q32
-What must be recorded for each filmed stock clip, and may stock show the
-client's pack?
+What must be recorded for each clip the client supplies, may stock footage be
+used, and may a supplied clip stand in for the client's pack?
 
 Expected answer: The licence terms read: commercial use for these
 destinations, no implied endorsement, people and property releases, no
 resale of the raw clip, attribution and expiry, plus source, clip id and
-date. A stock shot never stands in for the client's product where the
-pack or label must be seen.
+date. No stock footage is used. A supplied clip never stands in for the
+client's product where the pack or label must be seen.
 File: `route-decision.md`

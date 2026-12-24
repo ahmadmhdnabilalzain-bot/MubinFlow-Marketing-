@@ -65,8 +65,8 @@ screen. Idle drift adds a slow sine to height, tilt and roll.
 ## Backdrop shader
 
 A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013; never
-pure black); haze from 4-octave noise warped once; a warm key at the
+the glass refracts it. Warm near-black ground (.02, .014, .013; pure
+black is also free); haze from 4-octave noise warped once; a warm key at the
 cursor (core `exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool
 rim on the top-right; vignette; grain re-seeded every frame. Two nested
 noise calls cost too much on a phone; one warp is enough. Postprocess:

@@ -64,7 +64,7 @@ working days; two rounds of changes included.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
-Media spend; stock photography licences; website rebuild; Arabic
+Media spend; website rebuild; Arabic
 translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 

@@ -27,8 +27,8 @@ and is ready for a client decision.
 3. Open with the problem, not the pretty picture: the brief in two
    sentences, the insight, then the idea.
 4. Present the recommended route first, with its reason; show the
-   alternates only if the brief asked for options. Three routes at most,
-   one clearly recommended
+   alternates only if the brief asked for options. Three routes at most (a
+   logo order shows five, 4hm), one clearly recommended
    ([options with a
    recommendation](../../playbooks/recommend-after-assessment.md)).
 5. Sell the idea, not the pixels: say what it does for the audience and
