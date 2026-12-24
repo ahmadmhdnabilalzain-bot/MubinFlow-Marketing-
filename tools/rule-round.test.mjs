@@ -52,8 +52,9 @@ test('a round is one call a batch, the sections never in the task',
     for (const c of first) {
       assert.match(c.task, /draft c1[^]*draft c2[^]*draft c3/);
     }
-    assert.ok(calls.every((c) => !c.task.includes('Rule A.')
-      && !c.task.includes('Rule B.')));
+    assert.equal(calls.length, 5);
+    assert.equal(calls.filter((c) => /Rule [AB]\./.test(c.task)).length,
+      0);
   });
 
 test('a mend rereads only the changed draft against the batch that held '
