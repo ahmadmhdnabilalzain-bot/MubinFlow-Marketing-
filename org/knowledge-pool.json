@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15665144
+   "bytes": 15665138
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194550
+   "bytes": 11194445
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873409
+   "bytes": 12873292
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837149
+   "bytes": 13837044
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11244078
+   "bytes": 11244004
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122597
+   "bytes": 6122523
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10503314
+   "bytes": 10503156
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6563158
+   "bytes": 6563084
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11149128
+   "bytes": 11148982
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146794
+   "bytes": 10146720
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430511
+   "bytes": 430412
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378644
+   "bytes": 378620
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424543
+   "bytes": 5424438
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487805
+   "bytes": 4487700
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520257
+   "bytes": 1520270
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404237
+   "bytes": 1404250
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507664
+   "bytes": 1507677
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450829
+   "bytes": 1450842
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554579
+   "bytes": 1554592
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480471
+   "bytes": 1480484
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -12399,9 +12399,9 @@
      "request-routing-tharwa.md": [
       "Where a request goes: scope and dates (`request...",
       "Sender: Hessa, managing partner. Date: 2026-10-...",
-      "383f313ae3cbae48",
+      "1ccf2632c08276a6",
       "order-steps",
-      2243
+      2144
      ],
      "roster-review-basma.md": [
       "Example: Basma Home, a new chief reviews the ro...",
@@ -29705,9 +29705,9 @@
      "signoff-recommendation.md": [
       "Checklist: sign off an agency-recommendation",
       "You are the signer, after one reviewer",
-      "77621e5295498d93",
+      "2d2b7f1db73c1397",
       "review-bar",
-      4461
+      4474
      ],
      "strategy-approval-checks.md": [
       "Strategy approval checks",
@@ -29756,9 +29756,9 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "9e7a9377a3706156",
+      "f6f1b0ddf16c723e",
       "studies",
-      2738
+      2732
      ],
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
@@ -29793,9 +29793,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "ec687d38ebe5f5c5",
+      "035b23e004892873",
       "craft",
-      11430
+      11479
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -29884,9 +29884,9 @@
      "liability-and-insurance.md": [
       "Liability limits, indemnities and insurance",
       "Verified: 2026-12-13. Read when a client asks f...",
-      "54b7416c78e41f41",
+      "370adfef846a45c6",
       "craft",
-      6792
+      6756
      ],
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
@@ -29898,9 +29898,9 @@
      "media-money-and-transparency.md": [
       "Media money and transparency",
       "Verified: 2026-12-06",
-      "f097ed9ced46a077",
+      "c9c8da204bc8e0f1",
       "craft",
-      6132
+      6140
      ],
      "negotiation.md": [
       "Negotiation craft for an agency with a fixed pr...",
@@ -29933,9 +29933,9 @@
      "pricing-models.md": [
       "Pricing models",
       "Verified: 2026-12-06",
-      "1820ac1d19eb278f",
+      "3375289ced466a1f",
       "craft",
-      4406
+      4386
      ],
      "pricing-under-pressure.md": [
       "Pricing under pressure",
@@ -29996,9 +29996,9 @@
      "value-pricing-and-rises.md": [
       "Value-based pricing, willingness to pay and pri...",
       "Verified: 2026-12-13. Read when a client asks...",
-      "faf52edfe3e8c2bb",
+      "4e3a411aab9f54ba",
       "craft",
-      4923
+      4889
      ]
     },
     "g12-index.md": [
@@ -30293,9 +30293,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "85e87cfd2754ec36",
+      "66efa22d294d0bca",
       "craft",
-      10045
+      10004
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -40323,9 +40323,9 @@
      "monthly-calendar.md": [
       "Playbook: build the content calendar for an order",
       "Once per order for a social-media client: the c...",
-      "6caa96ae6bad00b5",
+      "046197a60d6b056d",
       "order-steps",
-      9944
+      9920
      ],
      "on-camera-direction.md": [
       "Playbook: directing people on camera (founders,...",
@@ -48337,9 +48337,9 @@
     "examples-cafe-clinic.md": [
      "Worked examples: a café and a clinic (invented...",
      "Verified: 2026-12-14",
-     "3da41f638b47bd97",
+     "92443c94cb503d2d",
      "craft",
-     6639
+     6627
     ],
     "facebook-posting.md": [
      "Facebook Pages through Zernio",
@@ -48379,9 +48379,9 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "7a825f4be3e00afc",
+     "93a969a8cdb54411",
      "studies",
-     6410
+     6398
     ],
     "posting-request.md": [
      "The post request, field by field",
@@ -48393,9 +48393,9 @@
     "pricing-and-cost.md": [
      "Pricing and the cost of a client's month",
      "Verified: 2026-12-13",
-     "e33fe15daeec0aac",
+     "42be1edec31b8d6e",
      "craft",
-     3983
+     3911
     ],
     "rate-limits-and-caps.md": [
      "Rate limits and posting caps",
