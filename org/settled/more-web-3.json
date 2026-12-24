@@ -32,7 +32,12 @@
      "becomes": [
       "Unchanged until ruled."
      ]
-    }
+    },
+        {"file": "skills/web-developer/library/",
+         "name": "rich/playbook-3d-menu.md",
+         "says": ["Allows Arabic drawn on a canvas texture once the face is",
+                  "loaded."],
+         "becomes": ["Unchanged until ruled."]}
    ]
   }
  ]
