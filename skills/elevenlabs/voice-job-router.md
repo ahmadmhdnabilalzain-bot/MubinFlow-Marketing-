@@ -63,14 +63,14 @@ Facts are in
 
 - The speaker in the source recording consents in writing to the
   change and to the use; the target voice owner consents to being
-  imitated; a clone needs signed consent from the speaker [S18]
+  imitated; no real person's voice is cloned [S18]
   (see [terms and rights](terms-and-rights.md), which covers
   impersonation and disclosure).
 - Never change a voice to imitate a real person, living or dead,
   without authorisation, and never to make a public figure
   appear to endorse a product [S13].
-- Dubbing keeps the original voices carried into the new language;
-  the speaker's consent must name that use [judgment].
+- Dubbing that carries a real speaker's voice into another language is a
+   clone: not used use [judgment].
 - Disclosure: where the audience would be misled that a synthetic
   voice is a person, check the [compliance](../compliance/SKILL.md)
   pack before release.

@@ -48,8 +48,8 @@ and a slate, 10 seconds of room tone of the same space.
   are graded by frame (A within 3 frames, B within 6; see
   [dub an Arabic film](dub-an-arabic-film.md)).
 - Founder or presenter ADR: written consent for the new take, scoped
-  to the film. A clone of the voice is not ADR and needs its own
-  consent (see [sound rights](../frameworks/sound-rights-and-consent.md)).
+  to the film. A clone of the voice is not ADR and is never made (see [sound
+  rights](../frameworks/sound-rights-and-consent.md)).
 - Never ADR a minor's voice without a guardian's written consent and
   the Director's word. [judgment]
 

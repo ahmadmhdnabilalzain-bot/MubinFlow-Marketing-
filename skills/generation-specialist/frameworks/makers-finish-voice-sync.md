@@ -32,8 +32,9 @@ do not state it. Back to
 
 ## ElevenLabs voice changer
 
-- Use it for: speech or singing in another voice (`voice_id`, cloned or
-  designed), with `remove_background_noise` for field recordings. Avoid
+- Use it for: speech or singing in another voice (`voice_id`, designed or
+  library; never a clone), with `remove_background_noise` for field
+  recordings. Avoid
   it for an Arabic or Gulf accent: the accent list holds no Arabic or
   Gulf accent.
 - `eleven_voice_changer_v2` is the default (48 kHz out; ask for

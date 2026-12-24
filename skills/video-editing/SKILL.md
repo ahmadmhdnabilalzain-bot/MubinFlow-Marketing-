@@ -13,6 +13,10 @@ description: >-
 
 # Video editing
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Used by the social media manager, graphic designer, creative director
 and copywriter. Shoots, hooks and scripts:
 [video-production](../video-production/SKILL.md). Platform sizes, safe
@@ -29,8 +33,9 @@ Culture: [uae-market](../uae-market/SKILL.md). Law and ad policy:
 An agent cannot hear a file or watch it move. It judges from data it is
 given and never reports a check it had no means to make.
 
-- It can look at a sampled frame as a still: framing, exposure, focus,
-  what is in shot, whether text is present and where. It cannot judge
+- It may look at a still ordered as a still, never at frames cut from a
+  video (4ox): a film is read from the Gemini watching note and code figures.
+  It cannot judge
   motion, sound, tone of voice or lip sync: those are confirmed by the
   viewer's report (input 14) when one is given and sure, otherwise by a
   measured check, written `viewer-or-check` at the step. Arabic lettering and a

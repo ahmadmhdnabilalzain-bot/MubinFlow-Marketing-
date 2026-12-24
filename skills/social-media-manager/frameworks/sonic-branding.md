@@ -11,7 +11,8 @@ rights. Do not add music to a post only because a trend uses it.
 
 1. Voice: who speaks (founder, doctor, a recorded voice), in which
    language and dialect, at what pace; one description a new editor can
-   follow. A cloned or synthetic voice needs consent (see below).
+   follow. No real person's voice
+   is cloned (see below).
 2. Music: a set of 3 to 5 cleared tracks of one mood and tempo, rotated;
    a short sting (2 to 3 seconds) for the start or end of series.
 3. Effects: a small set of sounds for the same moments each time
@@ -46,8 +47,8 @@ the next video from it.
 
 ## Choosing and checking
 
-No client piece carries generated (ElevenLabs) music until the Scale
-plan is in place, and no generated voice speaks Emirati in an ad.
+No client piece carries generated (ElevenLabs) music, and no generated voice
+speaks Emirati in an ad.
 
 1. Mood from the brief; tempo from the cut (the editor's beat grid).
 2. Pick from the cleared list first; a new track enters the list only

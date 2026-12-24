@@ -72,9 +72,8 @@ they test nothing.
 
 ## Decision points
 
-- Ad Multiplier on the host regenerates a hook or a call to action on a
-  source ad [S31]. Use it for a hook swap on an accepted film; the rest
-  of the film is kept as is. It is a paid step the plan must declare.
+- Ad Multiplier on the host regenerates parts of a source ad with its own
+  model [S31]. We do not use it: a new hook is a new shot on our models.
 - Two languages and four ratios is eight assets, not two; the estimate
   says eight.
 

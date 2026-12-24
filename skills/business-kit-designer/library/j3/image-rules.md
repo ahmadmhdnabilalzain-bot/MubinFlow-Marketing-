@@ -44,7 +44,8 @@ reports, brochures and kits. Photography rights and likeness are in
 
 - Client has no photography: we sell no shoot. Ask for the client's own
   pictures, or make one with Nano Banana 3, Flux 3.1 or Muse Image 2
-  with disclosure, never a person shown as their staff.
+  with disclosure, only for a setting or mood: never their real
+  product, place or staff.
 - Low-res archive picture the client insists on: print it small, in a
   tint panel, with the date and a note.
 

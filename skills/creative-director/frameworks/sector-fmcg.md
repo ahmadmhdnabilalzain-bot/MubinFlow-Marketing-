@@ -78,8 +78,8 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
 - The buyer is often the household shopper, not the consumer:
   a mother buying for children, a domestic helper buying from a list,
   a young adult buying in a dark store. Pick who the ad speaks to.
-- Arabic on pack is read first by many; set it by an Arabic
-  typographer, with the product name and variant clear
+- Arabic on pack is read first by many; code sets it, checked letter
+  by letter, with the product name and variant clear
   ([Arabic and Latin type](typography-arabic-latin.md)).
 - Halal status, ingredients and origin are decision information;
   state them only when held and verified.

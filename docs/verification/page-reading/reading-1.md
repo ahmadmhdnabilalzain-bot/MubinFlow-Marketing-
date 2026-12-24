@@ -6,6 +6,72 @@ no fault found. Pages not listed are not signed.
 
 ## Mended
 
+### SKILL.md
+
+- said: "Never quote a price, except the two social content packages (4ro,
+  4vf)."; says: "Never quote a price (5ca)." (5ca)
+
+### examples/clinic-landing-page-build.md
+
+- said: "after three failures `operations-manager` is alerted."; says: "after
+  three failures the server emails the clinic's operations manager." (4qt, 4rz)
+- said: "confirm events reach analytics | 2026-12-07 |"; says: "confirm events
+  reach analytics before handover | 2026-12-07 |" (4qt, 4rz)
+
+### examples/home-care-tracking-repair.md
+
+- said: "the marketing-analyst compares counts after 7 days and the"; says: "the
+  client compares counts after 7 days (4rz) and the" (4rz)
+
+### frameworks/award-teardown-a.md
+
+- said: "variables to turn SVG."; says: "variables to turn a model-made picture
+  of the blades (5bd)." (5bd)
+- said: "Lottie for the character loops"; says: "film-model loops for the
+  characters (5bd)" (5bd)
+- said: "SVG path draw with anime.js 4 or CSS"; says: "model-made stills
+  revealed step by step (5bd)" (5bd)
+
+### frameworks/award-teardown-b.md
+
+- said: "Lottie or dotLottie for flat motion"; says: "film-model loops for the
+  motion (5bd)" (5bd)
+- said: "SVG strokes drawn on view with CSS"; says: "model-made art revealed on
+  view with CSS (5bd)" (5bd)
+- said: "dotLottie files, one"; says: "film-model loops for the characters
+  (5bd), one" (5bd)
+
+### frameworks/award-teardown-c.md
+
+- said: "Lottie sprites."; says: "short film-model loops (5bd)." (5bd)
+
+### frameworks/award-techniques.md
+
+- said: "dotLottie for flat artwork."; says: "film-model loops for artwork
+  (5bd)." (5bd)
+- said: "Flat animation: dotLottie, Rive. [S212]"; says: "Moving artwork:
+  film-model loops (5bd); dotLottie and Rive only for lettering and menu icons.
+  [S212]" (5bd)
+
+### frameworks/brand-and-art-direction.md
+
+- said: "at which sizes (16, 24, 32 px)."; says: "at which sizes (16 to 24 px,
+  one colour; 4sf)." (4sf)
+- said: "(every service, every amenity), so the set is built once."; says:
+  "(small interface icons only; a picture of a service or amenity comes from a
+  picture model, 5bd)." (5bd)
+
+### frameworks/build-choice.md
+
+- said: "price is held except the two social content packages (4ro, 4vf).";
+  says: "price is unset (5ca)." (5ca)
+- said: "changed by us only"; says: "changed only by a new order" (4qt, 4rz)
+
+### frameworks/design-system-and-tokens.md
+
+- said: "quarterly audit against the live site with `site_look`."; says: "audit
+  with `site_look` before the handover (our own site: quarterly)." (4qt, 4rz)
+
 ### frameworks/motion-design.md
 
 - said: "(a product configurator, a character)"; says: "(a product configurator
@@ -164,6 +230,36 @@ no fault found. Pages not listed are not signed.
 - said: "in one pull request, not with every feature."; says: "in one pull
   request, not with every feature (our own site; a client's is theirs, 4rz)."
   (4rz)
+
+### library/f4/engineering-build-to-handoff.md
+
+- said: "Going live is released by agent sign-off or a code gate, never by a
+  person of ours; the client approves its own steps."; says: "Our own site goes
+  live on the owner's yes; a client gets the zip and guide and puts it live
+  themselves (4rz)." (4rz)
+- said: "otherwise price a rebuild"; says: "otherwise rebuild as a new order"
+  (4qt, 4rz)
+
+### library/f4/pwa-and-offline.md
+
+- said: "so you can see old versions leave after a release."; says: "so the site
+  owner can see old versions leave after a release (4rz)." (4rz)
+
+### library/f4/shopify-liquid-hydrogen.md
+
+- said: "A theme goes live on agent sign-off or a code gate, after the client
+  approves its own steps."; says: "The client publishes their theme from the zip
+  and guide (4rz)." (4rz)
+- said: "Price the rebuild of each."; says: "List the rebuild of each." (4qt,
+  4rz)
+
+### library/f4/testing-and-ci.md
+
+- said: "behind a release gate (agent sign-off or code, no person of ours)";
+  says: "behind a release gate on our own site; a client releases their own
+  (4rz)" (4rz)
+- said: "QA checklist and monitoring."; says: "QA checklist; the guide tells the
+  client what to watch (4rz)." (4rz)
 
 ### library/j10/csp-and-hardening.md
 
@@ -455,6 +551,80 @@ no fault found. Pages not listed are not signed.
 - said: "lock global styles, audit quarterly."; says: "lock global styles and
   tell the client how to check them." (4qt, 4rz)
 
+### playbooks/no-dead-ends.md
+
+- said: "client does not answer by the date stated."; says: "client does not
+  answer by the date stated (never for the language, the concept pick or a
+  client fact)." (5bf)
+- said: "use the English line until all pass."; says: "hold the release until
+  all pass; never swap the language (5bf)." (5bf)
+
+### playbooks/pre-launch-qa.md
+
+- said: "Watch 60 minutes, then at 24 hours compare event counts with the
+  previous week."; says: "On our own site watch 60 minutes, then at 24 hours
+  compare event counts with the previous week; a client gets these checks in the
+  guide (4rz)." (4rz)
+
+### playbooks/present-design-decisions.md
+
+- said: "trade-off in cost, time and risk"; says: "trade-off in effort, time and
+  risk" (4qt, 4rz)
+
+### playbooks/redesign-diagnostic.md
+
+- said: "carries a cost and a week count."; says: "carries its effort and a week
+  count." (4qt, 4rz)
+
+### playbooks/scope-and-estimate.md
+
+- said: "Access to domain, hosting, tag manager, CRM."; says: "Exports and
+  platform connects for tags and CRM (no domain or hosting sign-in, 4rz)." (4rz)
+- said: "fact corrections are free."; says: "fact corrections are never a round
+  (4rl)." (4rl)
+- said: "A plus Arabic store"; says: "A plus a second chosen language" (5bf)
+
+### playbooks/site-builders.md
+
+- said: "put a CDN or proxy in front only with the operations-manager's
+  approval."; says: "the guide gives the client the CDN or proxy steps to apply
+  themselves (4rz)." (4rz)
+
+### playbooks/site-migration-cutover.md
+
+- said: "14 days of monitoring and a written close."; says: "14 days of checks
+  for the client to run and a written close (4rz)." (4rz)
+- said: "who decides (operations-manager),"; says: "who decides (the client; on
+  our own site the operations-manager)," (4qt, 4rz)
+- said: "decide on rollback with the operations-manager."; says: "the client
+  decides on rollback (on our own site, with the operations-manager)." (4qt,
+  4rz)
+- said: "- **T+1 h** (you):"; says: "On a client's site their people take every
+  step below marked "you" or "operations-manager" (4rz). - **T+1 h** (you):"
+  (4rz)
+
+### playbooks/technical-seo-changes.md
+
+- said: "coverage a week later. [S146]"; says: "coverage a week later (our own
+  site; a client gets these checks, 4rz). [S146]" (4rz)
+- said: "**After launch, read Search Console**"; says: "**After launch, on our
+  own site read Search Console** (a client reads their own, 4rz)" (4rz)
+
+### playbooks/tracking-implementation.md
+
+- said: "**Watch.** Compare"; says: "**Watch** (our own site; a client gets
+  these checks, 4rz). Compare" (4rz)
+
+### playbooks/vendor-control-slow-interaction.md
+
+- said: "alert in monitoring when field INP leaves "good""; says: "on our own
+  site alert when field INP leaves "good"" (4qt, 4rz)
+
+### playbooks/woocommerce-setup.md
+
+- said: "check Scheduled Actions status weekly."; says: "the guide tells the
+  client to check Scheduled Actions weekly (4rz)." (4rz)
+
 ### templates/blender-products-starter/LICENCE.md
 
 - said: "are invented; no real brand or figures."; says: "are invented; no real
@@ -498,8 +668,37 @@ no fault found. Pages not listed are not signed.
 
 ## Read, no fault found
 
+- checklists/anti-patterns-2.md
+- checklists/anti-patterns.md
+- checklists/assessment-checks.md
+- checklists/design-review.md
+- checklists/master-guide-2.md
+- checklists/master-guide-3.md
+- checklists/master-guide.md
+- checklists/minimum-bar.md
+- checklists/pre-handoff.md
+- checklists/premium-brand-site.md
+- checklists/review.md
+- examples/assessment-website-sahaab.md
+- examples/coffee-store-qa-report.md
+- examples/najma-website-motion.md
+- examples/site-migration-cutover-marsa.md
+- frameworks/ab-test-hooks.md
+- frameworks/accessibility-aa.md
+- frameworks/accessible-design.md
+- frameworks/ai-assisted-design.md
+- frameworks/auto-fix-limits.md
+- frameworks/brand-design-references.md
+- frameworks/colour-modes-and-status.md
+- frameworks/colour-tokens-oklch.md
+- frameworks/consent-and-data-layer.md
+- frameworks/consent-and-trust-design.md
+- frameworks/cro-page-design.md
+- frameworks/delivery-pipeline-policy.md
+- frameworks/form-spam-controls.md
 - frameworks/frontend-feasibility.md
 - frameworks/gsap-to-open-map.md
+- frameworks/gulf-commerce.md
 - frameworks/headless-and-spa.md
 - frameworks/html-css-foundations.md
 - frameworks/locale-routing-and-i18n.md
@@ -561,6 +760,35 @@ no fault found. Pages not listed are not signed.
 - library/craft/study-set-type.md
 - library/craft/study-set.md
 - library/craft/svg-for-sites.md
+- library/f4/api-and-webhooks.md
+- library/f4/email-templates.md
+- library/f4/file-upload.md
+- library/f4/headless-cms-modelling.md
+- library/f4/index.md
+- library/f4/modern-css.md
+- library/f4/react-and-nextjs.md
+- library/f4/rimal-order-webhook-email.md
+- library/f4/safina-booking-app-engineering.md
+- library/f4/serverless-and-databases.md
+- library/f4/typescript-for-sites.md
+- library/f4/wordpress-theme-code.md
+- library/floor/beauty-salons.md
+- library/floor/construction.md
+- library/floor/consultancy.md
+- library/floor/consumer-2.md
+- library/floor/education.md
+- library/floor/events.md
+- library/floor/fashion-jewellery.md
+- library/floor/finance.md
+- library/floor/fitness-wellness.md
+- library/floor/guidelines-beauty-salons.md
+- library/floor/guidelines-construction.md
+- library/floor/guidelines-consultancy.md
+- library/floor/guidelines-education.md
+- library/floor/guidelines-events.md
+- library/floor/guidelines-finance.md
+- library/floor/guidelines-fitness-wellness.md
+- library/floor/guidelines-food-drink.md
 - library/floor/guidelines-hardware.md
 - library/floor/guidelines-health.md
 - library/floor/guidelines-industrial.md
@@ -582,6 +810,7 @@ no fault found. Pages not listed are not signed.
 - library/legal/index.md
 - library/legal/privacy.md
 - library/legal/terms.md
+- library/m13/ar-and-model-viewer.md
 - library/m13/example-gallery-sound.md
 - library/m13/example-showroom-ar.md
 - library/m13/fluid-type-and-fonts.md
@@ -634,11 +863,20 @@ no fault found. Pages not listed are not signed.
 - library/w3/repos-w3.md
 - library/w3/showroom-and-configurator-choices.md
 - playbooks/automated-ux-checks.md
+- playbooks/brief-to-build.md
 - playbooks/design-to-dev-handoff.md
 - playbooks/domains-dns-hosting.md
 - playbooks/eight-widths.md
 - playbooks/host-and-domain-setup.md
 - playbooks/measure-in-sandbox.md
+- playbooks/shopify-store-setup.md
+- playbooks/site-audit-fix-list.md
+- playbooks/user-research-and-usability.md
+- playbooks/ux-architecture.md
+- playbooks/vet-app-or-plugin.md
+- playbooks/whatsapp-lead-handoff.md
+- playbooks/wordpress-build-maintain.md
+- repos-w4.md
 - sources.md
 - templates/assessment-website.md
 - templates/blender-products-starter/README.md

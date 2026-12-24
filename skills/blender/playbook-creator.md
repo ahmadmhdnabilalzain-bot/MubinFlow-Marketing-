@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10.
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: vertical, fast, talking-head or hands-on films with
 captions, as made for Instagram, TikTok and YouTube Shorts. Example
 client: Rimal Roastery; a 30-second 9:16 piece on brewing a drip bag,

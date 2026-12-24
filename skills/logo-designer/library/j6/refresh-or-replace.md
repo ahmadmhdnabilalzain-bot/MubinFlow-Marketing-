@@ -22,8 +22,9 @@ line from this list; each reason maps to a scale of change.
    the old mark means the old business.
 4. The mark carries a harm (a clash, a lawsuit, a cultural reading):
    replace, and plan the exit.
-5. Fashion, boredom or a new manager: not a reason; decline. An
-   audit alone is not a service we sell.
+5. Fashion, boredom or a new manager: advise against a redraw and
+   offer a variant; take the order if they still want it. An audit
+   alone is not a service we sell.
 
 ## Starting point: the audit
 
@@ -77,7 +78,8 @@ vehicles, uniforms, stamps, e-mail signatures, online profiles).
 - Replace: fits a changed business, a harm, a merger; costs most;
   why not evolve: the old skeleton would pull the new meaning back.
 - Do nothing: fits a mark that works and a client with fashion pain;
-  decline the redraw and say why.
+  say why a redraw loses recognition and offer a variant; take the
+  order if they still want it.
 
 ## Worked example (invented)
 

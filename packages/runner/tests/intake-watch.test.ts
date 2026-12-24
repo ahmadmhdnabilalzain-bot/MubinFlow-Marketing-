@@ -7,7 +7,7 @@ import { newStats, runnerIntakeWatch, type ModelSession }
 const INPUT = { service: "website" as const, reply: "Where are you?",
   turns: [{ from: "client" as const, text: "We are in Ajman." }],
   brief: {}, deliverables: [], ready: false, sold: ["Website"],
-  again: false };
+  again: false, figures: [] };
 const LIMITS = { maxTurns: 2, maxSeconds: 30, maxCostMicros: 100_000 };
 
 const session = (answer: unknown, seen: string[]): ModelSession => ({

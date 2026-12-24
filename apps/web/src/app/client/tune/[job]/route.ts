@@ -10,6 +10,11 @@ import {
 } from "../../../../../../../packages/site-editor/src/order-export";
 import { withBase } from "../../../../lib/base-path";
 import { requireClientPerson } from "../../../../server/seat";
+import { kit } from "../../../../server/host";
+import { jobFacts } from "../../../../server/release-facts";
+import { orderOfJob } from "../../../../server/data/mine-concepts";
+import { mayGoClean, release }
+  from "../../../../../../../tools/lib/release.mjs";
 
 const HEADERS = { "cache-control": "no-store, private",
   "x-content-type-options": "nosniff" };
@@ -30,7 +35,28 @@ export async function GET(req: NextRequest,
   if (!order) return refuse(404, "there is no such order to tune");
   const r = await marketingOrderServe(order, req.nextUrl.searchParams,
     withBase(`/client/tune/${encodeURIComponent(job)}`));
-  return new NextResponse(
-    typeof r.body === "string" ? r.body : new Uint8Array(r.body),
-    { status: r.status, headers: { ...HEADERS, "content-type": r.type } });
+  // until the client has approved and paid, the page and its pictures
+  // carry the mark and the export does not leave (4kv)
+  const kind = r.type.split(";")[0]!;
+  const work = /^(image|video)\/|^text\/html$/.test(kind);
+  const isExport = req.nextUrl.searchParams.get("api") === "export";
+  let body: string | Uint8Array<ArrayBuffer> = typeof r.body === "string"
+    ? r.body : new Uint8Array(r.body);
+  let type = r.type;
+  if (r.status === 200 && (work || isExport)) {
+    const k = await kit();
+    const orderNo = await orderOfJob(seat, seat.client, job);
+    const facts = await jobFacts(k.ports.store, seat.client, job, orderNo);
+    if (!mayGoClean(facts)) {
+      if (isExport) return refuse(403, "the export opens once you have "
+        + "approved the work and it is paid for");
+      const out = await release({ bytes: Buffer.from(body), type: kind,
+        id: job }, facts);
+      if (!out) return refuse(404, "there is no such file");
+      body = new Uint8Array(out.bytes);
+      type = kind === "text/html" ? r.type : out.type;
+    }
+  }
+  return new NextResponse(body,
+    { status: r.status, headers: { ...HEADERS, "content-type": type } });
 }

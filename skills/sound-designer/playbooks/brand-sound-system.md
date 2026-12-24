@@ -128,8 +128,9 @@ palette, tempo and key, loudness profile, what is never done.
 - A tune that is catchy but close to a known song: stop; compare
   with a reference list and ask counsel before use. Close
   resemblance is a rights risk whatever the intent. [judgment]
-- A client wants the founder's voice as the brand voice: needs
-  written consent and an alternate for when the founder cannot
+- A client wants the founder's voice as the brand voice: their own recordings
+  only, never a clone; write consent and an alternate for when the founder
+  cannot
   record; do not clone silently.
 - A small brand with a short budget: skip the full sheet; fix the
   voice rule, one bed and one sting.

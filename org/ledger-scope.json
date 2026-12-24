@@ -1286,11 +1286,22 @@
   "5cg": "lead",
   "5ch": "lead",
   "5ci": "lead",
+  "5cj": "lead",
+  "5ck": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "5cb": [
    "website"
   ]
  },
  "card": {
+  "5ck": [
+   "Before a picture's prompt: name the idea, the studied work it is",
+   "measured by and what would be ordinary. Clean but ordinary is refused."
+  ],
   "3g": [
    "Give every changeable fact (price, law, platform rule) its source;",
    "never state one without it."
@@ -4170,6 +4181,7 @@
   "5cg": "our own app: read by its makers in docs/standards/app-look.md",
   "5cf": "our own app: a later job of its own, carried by the lead",
   "5ce": "our own example screens: the lead carries it to their maker",
-  "5ci": "our own app screenshots: the lead carries it to their makers"
+  "5ci": "our own app screenshots: the lead carries it to their makers",
+  "5cj": "one order, our own site: the lead carries it to its writer"
  }
 }

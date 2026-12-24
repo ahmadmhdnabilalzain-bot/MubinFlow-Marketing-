@@ -10,7 +10,7 @@ function page(f: FakeFile): string {
     ? "filter:blur(9px) brightness(.25)" : "";
   const bg = f.kind === "photo" ? "linear-gradient(#e8d5b0,#9b6b43)"
     : "#fff";
-  const extra = f.kind === "private" ? ["Fatima Al Mansoori 050 221 8834",
+  const extra = f.kind === "private" ? ["Fatima Al Mansoori 050 000 0000",
     "Invoice AED 48,200 - Omar Haddad"] : [];
   return `<body style="margin:0;width:1200px;height:800px;background:${bg
   };font:28px sans-serif;${style}"><h1 style="padding:30px">${

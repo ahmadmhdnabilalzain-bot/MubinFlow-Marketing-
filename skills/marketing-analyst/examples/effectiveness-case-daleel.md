@@ -49,8 +49,8 @@ Illustrative figures for a fictional client; no real data.
   daytime control for six weeks (rung 3).
 - Business result: 571 less the seasonal 425 gives 146 extra jobs a
   month, at AED 290 average and 42% margin, AED 17,780 a month of
-  contribution against an added media and tracking cost of AED 2,300
-  and the package share AED 4,000: positive.
+  contribution against an added media and tracking cost of AED 2,300:
+  positive, also after the package fee.
 - Other factors: price unchanged (price list); no promotion ran
   (calendar); competitor spend unknown; stock of parts normal; heat was
   higher than last year (weather log), which lifts demand, so the

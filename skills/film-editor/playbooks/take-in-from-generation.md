@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read with [take in the assets](take-in-the-assets.md). That playbook is
 the intake; this one says what the generation side hands over, what you
 check before the first cut, and how a fault goes back. Source: the

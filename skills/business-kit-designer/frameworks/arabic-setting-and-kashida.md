@@ -195,8 +195,8 @@ the source text holds no tatweel.
 
 ## Choosing
 
-- Ragged right, no justification: cards, letterheads, captions, quotes,
-  tables, headings and any column under about eight words a line.
+- Ragged left, aligned right, no justification: cards, letterheads, captions,
+  quotes, tables, headings and any column under about eight words a line.
   Misfit: a wide report column facing a justified English column.
 - Justify with kashida at chosen joins: running body text of three or
   more lines, nine words or more a line, a font with a clean baseline

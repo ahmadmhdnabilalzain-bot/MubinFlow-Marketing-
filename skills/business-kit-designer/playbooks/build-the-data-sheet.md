@@ -36,10 +36,10 @@ text, a source document, and a status: `confirmed by client`,
 
 ## Steps
 
-1. Send the client the empty sheet in plain words, with the list of
-   documents to attach. Done when every field has a value, `not shown`,
-   or an open question.
-2. Copy values from documents, never from memory or a web page. Done when
+1. Fill what the client's documents show, then ask only for what is
+   missing, in plain words, naming the documents to attach. Done when every
+   field has a value, `not shown`, or an open question. 2. Copy values from
+   documents, never from memory or a web page. Done when
    each value has a named source file.
 3. Set every status. A value from a document the client attached and
    named is still `to confirm` until the client signs the sheet. Done

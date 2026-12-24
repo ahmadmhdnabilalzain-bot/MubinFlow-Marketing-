@@ -3,7 +3,8 @@
 Trigger: a client with three or more real locations, a franchise or
 branch network, a clinic group with several sites, or a service
 business adding cities. Inputs: `client-brief`, `access-checklist`
-(Business Profile and Search Console access), the location master list,
+(Business Profile and Search Console exports), the location master
+list,
 `keyword-map`. Output: a location data sheet, a location-page template
 in a `seo-change-set`, a monthly per-location section in the
 `ranking-report`. Read [local SEO](local-seo.md) first; this file adds

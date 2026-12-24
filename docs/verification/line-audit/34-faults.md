@@ -510,3 +510,30 @@ Line numbers are those of the text as read.
   Now: the client makes them.
   Why: after delivery we hold no access and offer no maintenance
   mandate.
+- `skills/performance-lead/SKILL.md` line 76: said "Unacted in 1 hour of
+  working time:"; now "Unacted in 1 hour:"; agents work at any hour.
+- `skills/performance-lead/SKILL.md` line 179: said "[vendor
+  meetings](playbooks/platform-negotiation-brief.md): to brief;"; now "[vendor
+  questions](playbooks/platform-negotiation-brief.md): to brief;"; nobody of
+  ours meets a vendor.
+- `skills/performance-lead/checklists/agency-vendor-contract.md` line 19: said
+  "an agency-owned account is a fault to flag, with the agency as an admin so
+  an exit is clean [judgment]."; now "an agency-owned account is a fault to
+  flag; our access is by Connect, so an exit is clean [judgment]."; 4gm Connect
+  only, no invite or settings asked of the client.
+- `skills/performance-lead/checklists/agency-vendor-contract.md` line 22: said
+  "languages (Arabic and English),"; now "languages (as the client chose
+  them),"; 5bf the client chooses the language.
+- `skills/performance-lead/checklists/launch-readiness.md` line 40: said
+  "Two-factor sign-in is on for every admin; roles are least privilege; the
+  domain is verified."; now "Roles are least privilege; two-factor sign-in is
+  advised, never a blocker; the domain is verified, or the reason it is not is
+  written."; 4gm advise, never a condition.
+- `skills/performance-lead/checklists/review-recommendation.md` line 37: said
+  "No lifecycle action sends to a list without consent on record."; now "No
+  lifecycle action is a send by us: a send is the client's own, and only with
+  consent on record."; 4uf we send no campaign.
+- `skills/performance-lead/checklists/sign-assessments.md` line 72: said "The
+  first lifecycle stage to build is named, and why it comes first for this
+  client."; now "The first lifecycle stage for the client's own team to build
+  is named, and why it comes first for this client."; 4uf we send no campaign.

@@ -30,8 +30,7 @@
   hands are the proof; a model must not invent them.
 - Titles, price line and end card: drawn in code. Arabic lettering and
   the price are set by the renderer, never asked of a model.
-- Music bed: one licensed library track. No generated music until the
-  music plan covers client work.
+- Music bed: one licensed library track. No generated music.
 - Steam over the cup: generated. One plate laid over filmed footage; the
   cup itself stays real.
 

@@ -27,7 +27,7 @@ which holds. [judgment]
   enlarged to 1080p by a plain resize, with no upscaler.
 - No generated person wears Emirati national dress or is presented as
   Emirati, and no generated voice speaks Emirati dialect.
-- No generated music in a client piece until the licence is in place:
+- No generated music in a client piece:
   the shot list says music "none".
 - One folder per film; each file named by its shot number.
 - No 4K: masters stay at 1920 on the long side. [judgment]

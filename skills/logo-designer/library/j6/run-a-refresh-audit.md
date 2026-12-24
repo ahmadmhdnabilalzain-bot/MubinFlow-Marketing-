@@ -9,7 +9,8 @@ list and a scope line with no price (4qq).
 ## Steps
 
 1. Write the reason in one line from the five reasons
-   ([refresh or replace](refresh-or-replace.md)); refuse reason 5.
+   ([refresh or replace](refresh-or-replace.md)); for reason 5, advise
+   against and offer a variant.
 2. List every place the old mark lives (signs, vehicles, uniforms,
    stamps, forms, profiles, filings).
 3. Run the size test sheet on the old mark
@@ -24,7 +25,8 @@ list and a scope line with no price (4qq).
 
 ## Quality gate
 
-- One reason, in one line; reason 5 is never accepted as a brief.
+- One reason, in one line; reason 5 is named to the client with the
+  advice.
 - The roll-out list is complete and counted.
 - The decision follows from the scores; a departure is written.
 - No drawing begins before the decision.

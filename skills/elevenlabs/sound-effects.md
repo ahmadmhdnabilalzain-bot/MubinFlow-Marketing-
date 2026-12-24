@@ -47,7 +47,7 @@ the pages:
 - Sequence: "Footsteps on gravel, then a metallic door opens".
 - Musical: "90s hip-hop drum loop, 90 BPM"; "Atmospheric synth pad with
   subtle modulation". Either one is generated music: no client piece
-  carries it before the music plan is in place [judgment].
+  carries it [judgment].
 - Wording matters: "a couple arguing in French" worked better than
   "fighting"; an exact repeat count ("triangle hit 4 times") is not
   always followed [S6].

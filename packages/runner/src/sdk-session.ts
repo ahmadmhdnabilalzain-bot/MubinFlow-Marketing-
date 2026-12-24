@@ -8,6 +8,7 @@ import path from "node:path";
 import {
   query, type Options, type SDKUserMessage,
 } from "@anthropic-ai/claude-agent-sdk";
+import { onStop, turnBeat } from "../../../tools/lib/turn-stop.mjs";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import {
   CallToolRequestSchema, ListToolsRequestSchema,
@@ -94,6 +95,8 @@ function options(r: SessionRequest, seen: string[]): Options {
     instance: toolServer(r, seen) };
   const ctl = new AbortController();
   r.signal.addEventListener("abort", () => ctl.abort());
+  // a chat turn given up on ends the model's process too (5bz)
+  onStop(() => ctl.abort());
   const nat = r.native.map((n) => NATIVE[n]);
   return { model: r.model, systemPrompt: sdkSystem(r.system), cwd: mkdtempSync(
     path.join(tmpdir(), "runner-")), tools: nat,
@@ -215,8 +218,10 @@ export function sdkSession(exe?: string,
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
       ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+    const beat = turnBeat();
     try {
       for await (const m of q) {
+        beat();
         const t = (m as Msg)["type"];
         if (t === "assistant") {
           r.started?.();

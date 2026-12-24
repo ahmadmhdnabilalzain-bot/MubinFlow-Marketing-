@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read to choose and test a cover (the still shown in a profile grid, a
 search result or before a film plays). Cover sizes and crops are in
 [platform-specs](../../platform-specs/SKILL.md); use its numbers, not

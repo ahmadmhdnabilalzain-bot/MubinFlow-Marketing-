@@ -7,9 +7,9 @@ Effort: a launch plan about 2 days; an audit about 1 day. [judgment]
 
 ## Inputs
 
-Store consoles (read access), the attribution partner dashboard, the
-ad accounts, analytics, the client's goal and margin per user, and the
-privacy declarations.
+The public store listings; store console, attribution, ad account and
+analytics figures the client sends in the chat (no login is taken, 4rz),
+the client's goal and margin per user, and the privacy declarations.
 
 ## Launch plan (steps)
 

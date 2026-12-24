@@ -115,18 +115,15 @@ What to do:
    [healthcare advertising](healthcare-advertising.md).
 7. Any doubt: hold the item and ask the client in writing.
 
-## 4. Voice and likeness: never cloned without written consent
+## 4. Voice and likeness: a real person's voice is never cloned
 
 A voice or a face is personal data, and biometric data is sensitive
 [S21] Art 1. Whether a model trained on a voice is biometric
 processing is not settled in anything opened [unverified]; treat it as
 sensitive. Rules:
 
-1. **No clone without written consent that names cloning.** The consent
-   states: the tool or kind of tool, that a synthetic version will be
-   made, the exact uses, platforms, territory, term, whether the script
-   must be approved by the person each time, how and when the clone and
-   the source recordings are deleted, and what happens at the end.
+1. **No clone of a real person's voice, consent or not.** A consent form
+   does not open it.
 2. **Consent is for the use named.** A voiceover recorded for one video
    is not consent for a clone. A photo taken for a poster is not
    consent for a talking avatar. Say so in the release.
@@ -201,10 +198,8 @@ voice from last year's webinar.
 2. Offer: Hessa records ten minutes themselves and sends the file, or
    a real recording is used; or an on-screen text version with no
    synthetic voice.
-3. If Hessa agrees to a clone, the consent names cloning, the tool, the
-   uses, term, per-script approval, and deletion of the model on a
-   date. She reads and approves the script before every use. The label
-   rules in the AI content file apply to the finished video.
+3. Hessa's voice is not cloned even if she agrees; she records the lines
+   herself or a designed voice says them.
 4. Tharwa releases it (release level, LEDGER 4a).
 
 ## Choosing
@@ -219,8 +214,7 @@ Pick the consent step by who is in frame [judgment].
   endorses or acts out a result.
 - Possible vulnerable adult: ask before filming, a day with the form,
   a supporter if wanted; a representative's yes never overrides a no.
-- Voice or face clone: separate written consent naming cloning, tool,
-  uses, term, per-script approval and deletion date.
+- Voice or face clone of a real person: refused, consent or not.
 - Own voice cloned by the speaker: a platform label matter, not a
   release for anyone else [S108].
 - Public figure, the dead or the absent: hold the item.

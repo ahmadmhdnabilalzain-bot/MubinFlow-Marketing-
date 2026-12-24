@@ -1,5 +1,9 @@
 # Cutting craft
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when choosing a cut, a dissolve, a J or L cut, or joining
 interview answers. Inputs: shot boundaries, cut difference scores
 (input 10), frames at each cut, transcript times. The agent decides and

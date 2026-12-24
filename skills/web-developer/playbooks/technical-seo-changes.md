@@ -52,7 +52,8 @@ them, live; a diff list with before and after evidence and a
    out of hours, with the restore point.
 7. **Post-release crawl.** Repeat the baseline crawl on live; diff
    against staging; check Search Console's crawl stats and coverage a
-   week later. [S146] Done when the live crawl equals the intended
+   week later (our own site; a client gets these checks, 4rz). [S146] Done when
+   the live crawl equals the intended
    state.
 8. **Report** to the seo-specialist: what changed, URLs affected,
    evidence, anything not done and why.
@@ -98,7 +99,8 @@ does not make a page crawled or indexed. [S45902][S45903]
   everywhere they appear on the site. [judgment]
 - **Fake locations**: no address, map pin or area the business does
   not serve. Refuse and tell the seo-specialist.
-- **After launch, read Search Console** for the five signals:
+- **After launch, on our own site read Search Console** (a client reads
+  their own, 4rz) for the five signals:
   indexing (pages indexed against submitted), queries, click-through
   rate by page, landing pages, and search appearance. Look at
   changes after two to four weeks, as effects take time. [S45903]
