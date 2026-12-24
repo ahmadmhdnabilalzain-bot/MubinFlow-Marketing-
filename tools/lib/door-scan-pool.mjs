@@ -88,6 +88,8 @@ export const ROUTING_DEFAULT = {
     "which stored chat key a page opens"],
   "tools/lib/make-host.mjs": [/signed\?\.service/,
     "which intake word set a signed brief uses"],
+  "tools/lib/pool-proof.mjs": [/c\.service \?\?/,
+    "labels a stored usage record that names no service"],
 };
 const DEFAULTED = new RegExp("MF_USAGE_SERVICE\\s*\\?\\?=\\s*[\"'](\\S+?)[\"']"
   + "|\\bservices?\\s*\\?\\?\\s*[\"'](\\S+?)[\"']", "g");

@@ -36,6 +36,7 @@ const STEPS: Record<string, To> = {
   pick: (f) => f.job && f.conceptsShown
     ? `/client/job/${f.job}/concepts` : null,
   "website-motion-choice": job((f) => f.motionOpen),
+  "website-film-script": job(() => true),
   approve: job((f) => f.approveReady), hosting: job(() => true),
   "social-brief": brief, "social-payment": checkout,
   "social-approve": (f) => f.order && f.socialShown

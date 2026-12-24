@@ -37421,9 +37421,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:303",
+   "id": "org/gen-loop-skip.json:316",
    "file": "org/gen-loop-skip.json",
-   "line": 303,
+   "line": 316,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -37510,9 +37510,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3424",
+   "id": "org/knowledge-map.json:3376",
    "file": "org/knowledge-map.json",
-   "line": 3424,
+   "line": 3376,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37525,9 +37525,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3428",
+   "id": "org/knowledge-map.json:3380",
    "file": "org/knowledge-map.json",
-   "line": 3428,
+   "line": 3380,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37540,9 +37540,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3432",
+   "id": "org/knowledge-map.json:3384",
    "file": "org/knowledge-map.json",
-   "line": 3432,
+   "line": 3384,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37555,9 +37555,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3436",
+   "id": "org/knowledge-map.json:3388",
    "file": "org/knowledge-map.json",
-   "line": 3436,
+   "line": 3388,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40911,9 +40911,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:23",
+   "id": "org/ledger-supersedes.json:25",
    "file": "org/ledger-supersedes.json",
-   "line": 23,
+   "line": 25,
    "words": [
     "\"never (generate|make)[^.]*\\\\b4 ?k\\\\b[^.]*request\""
    ],
@@ -40925,9 +40925,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:242",
+   "id": "org/ledger-supersedes.json:244",
    "file": "org/ledger-supersedes.json",
-   "line": 242,
+   "line": 244,
    "words": [
     "\"why\": \"we give guidance and never run the site\","
    ],
@@ -40939,9 +40939,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:259",
+   "id": "org/ledger-supersedes.json:261",
    "file": "org/ledger-supersedes.json",
-   "line": 259,
+   "line": 261,
    "words": [
     "\"To finish quickly, run more sessions in parallel; never ",
     "the speed\","
@@ -40954,9 +40954,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:321",
+   "id": "org/ledger-supersedes.json:323",
    "file": "org/ledger-supersedes.json",
-   "line": 321,
+   "line": 323,
    "words": [
     "\"why\": \"the agency never hosts a client site\""
    ],
@@ -40968,9 +40968,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:408",
+   "id": "org/ledger-supersedes.json:410",
    "file": "org/ledger-supersedes.json",
-   "line": 408,
+   "line": 410,
    "words": [
     "\"at most 6\","
    ],
@@ -40982,9 +40982,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:414",
+   "id": "org/ledger-supersedes.json:416",
    "file": "org/ledger-supersedes.json",
-   "line": 414,
+   "line": 416,
    "words": [
     "\"minutes, sooner only when one reports; a worker reads its ",
     "brief,\","
@@ -40997,9 +40997,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:808",
+   "id": "org/ledger-supersedes.json:813",
    "file": "org/ledger-supersedes.json",
-   "line": 808,
+   "line": 813,
    "words": [
     "\"why\": \"card path; we never deploy\""
    ],
@@ -41011,9 +41011,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:821",
+   "id": "org/ledger-supersedes.json:826",
    "file": "org/ledger-supersedes.json",
-   "line": 821,
+   "line": 826,
    "words": [
     "\"why\": \"paid before concepts; we never deploy\","
    ],
@@ -41025,9 +41025,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:825",
+   "id": "org/ledger-supersedes.json:830",
    "file": "org/ledger-supersedes.json",
-   "line": 825,
+   "line": 830,
    "words": [
     "\"never host or deploy: the client gets the files and a ",
     "guide.\""
@@ -41040,9 +41040,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:850",
+   "id": "org/ledger-supersedes.json:855",
    "file": "org/ledger-supersedes.json",
-   "line": 850,
+   "line": 855,
    "words": [
     "\"test of a movement that kept results do not settle ",
     "(5ax).\""
@@ -41055,9 +41055,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:926",
+   "id": "org/ledger-supersedes.json:931",
    "file": "org/ledger-supersedes.json",
-   "line": 926,
+   "line": 931,
    "words": [
     "\"never copied\","
    ],
@@ -41069,9 +41069,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:959",
+   "id": "org/ledger-supersedes.json:964",
    "file": "org/ledger-supersedes.json",
-   "line": 959,
+   "line": 964,
    "words": [
     "\"black (is )?banned\""
    ],
@@ -41083,9 +41083,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:963",
+   "id": "org/ledger-supersedes.json:968",
    "file": "org/ledger-supersedes.json",
-   "line": 963,
+   "line": 968,
    "words": [
     "\"The owner's 200 banned patterns are added to the ",
     "agents'\","
@@ -41098,9 +41098,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1119",
+   "id": "org/ledger-supersedes.json:1124",
    "file": "org/ledger-supersedes.json",
-   "line": 1119,
+   "line": 1124,
    "words": [
     "\"solution for business sectors), the Vision section (an ",
     "aim, never\","
@@ -41113,9 +41113,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1122",
+   "id": "org/ledger-supersedes.json:1127",
    "file": "org/ledger-supersedes.json",
-   "line": 1122,
+   "line": 1127,
    "words": [
     "\"says and never named on the site.\""
    ],
@@ -41127,9 +41127,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1132",
+   "id": "org/ledger-supersedes.json:1137",
    "file": "org/ledger-supersedes.json",
-   "line": 1132,
+   "line": 1137,
    "words": [
     "\"why\": \"a missing guide never stops an order\""
    ],
@@ -41141,9 +41141,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1236",
+   "id": "org/ledger-supersedes.json:1241",
    "file": "org/ledger-supersedes.json",
-   "line": 1236,
+   "line": 1241,
    "words": [
     "\"replies to comments only if the client says yes\""
    ],
@@ -41155,9 +41155,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1242",
+   "id": "org/ledger-supersedes.json:1247",
    "file": "org/ledger-supersedes.json",
-   "line": 1242,
+   "line": 1247,
    "words": [
     "\"never answer those chats. In the ads service, reply to ",
     "comments\","
@@ -41170,9 +41170,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1275",
+   "id": "org/ledger-supersedes.json:1280",
    "file": "org/ledger-supersedes.json",
-   "line": 1275,
+   "line": 1280,
    "words": [
     "\"needs. Show permit numbers as given, never as a ",
     "compliance claim;\","
@@ -41185,9 +41185,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1330",
+   "id": "org/ledger-supersedes.json:1335",
    "file": "org/ledger-supersedes.json",
-   "line": 1330,
+   "line": 1335,
    "words": [
     "\"only if that fails.\""
    ],
@@ -41430,9 +41430,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:114",
+   "id": "org/option-sites.json:132",
    "file": "org/option-sites.json",
-   "line": 114,
+   "line": 132,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -41444,9 +41444,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:153",
+   "id": "org/option-sites.json:165",
    "file": "org/option-sites.json",
-   "line": 153,
+   "line": 165,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41458,25 +41458,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:195",
+   "id": "org/option-sites.json:207",
    "file": "org/option-sites.json",
-   "line": 195,
+   "line": 207,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
-   ],
-   "kinds": "website",
-   "check": "code",
-   "evidence": [
-    "tools/option-keep.test.mjs"
-   ]
-  },
-  {
-   "id": "org/option-sites.json:234",
-   "file": "org/option-sites.json",
-   "line": 234,
-   "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",
@@ -41488,6 +41474,20 @@
    "id": "org/option-sites.json:246",
    "file": "org/option-sites.json",
    "line": 246,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:258",
+   "file": "org/option-sites.json",
+   "line": 258,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -41740,7 +41740,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "tools/landed-scheduling-bundles.test.mjs"
+    "packages/host-prod/tests/hw1.test.ts"
    ]
   },
   {
@@ -42706,9 +42706,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4519",
+   "id": "org/web-blocks.json:4563",
    "file": "org/web-blocks.json",
-   "line": 4519,
+   "line": 4563,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -42720,9 +42720,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6096",
+   "id": "org/web-blocks.json:6140",
    "file": "org/web-blocks.json",
-   "line": 6096,
+   "line": 6140,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -42734,9 +42734,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7113",
+   "id": "org/web-blocks.json:7157",
    "file": "org/web-blocks.json",
-   "line": 7113,
+   "line": 7157,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -55329,8 +55329,7 @@
    "file": "skills/taste/library/websites/dior-dioriviera.md",
    "line": 198,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -55455,8 +55454,7 @@
    "file": "skills/taste/library/websites/dior-rouge-dior.md",
    "line": 225,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -55719,8 +55717,8 @@
    "file": "skills/taste/library/websites/floema.md",
    "line": 328,
    "words": [
-    "Sheets seen of made, counted by `tools/sheets-seen.mjs`, ",
-    "at most eight"
+    "Sheets seen of made, counted by the sheet counter, at most ",
+    "eight"
    ],
    "kinds": "website",
    "check": "review",
@@ -57017,8 +57015,7 @@
    "file": "skills/taste/library/websites/moncler-mondogenius.md",
    "line": 158,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -57433,8 +57430,8 @@
    "file": "skills/taste/library/websites/oryzo.md",
    "line": 338,
    "words": [
-    "whole, at most eight sheets a turn, counted with ",
-    "tools/sheets-seen.mjs."
+    "whole, at most eight sheets a turn, counted with the sheet ",
+    "counter."
    ],
    "kinds": "website",
    "check": "review",
@@ -58104,8 +58101,7 @@
    "file": "skills/taste/library/websites/springs.md",
    "line": 262,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",

@@ -1,0 +1,187 @@
+{
+  "allow": [
+    {
+      "dir": "docs/standards",
+      "file": "hand-offs.md",
+      "text": [
+        "Comment and DM replies belong to the ads man"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "says which service owns the replies or the schedule; no how-to"
+    },
+    {
+      "dir": "docs/standards",
+      "file": "skill-matrix-community-manager.md",
+      "text": [
+        "step, and no row claims compliance or certif",
+        "- Mastery: comments and DMs on the ads servi"
+      ],
+      "services": ["social-content"],
+      "reason": "says which service owns the replies or the schedule; no how-to"
+    },
+    {
+      "dir": "skills/arabic-editor/frameworks",
+      "file": "gulf-dialect-by-placement.md",
+      "text": [
+        "| Comment and DM replies | MSA | A warm gree"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "one row of the register table; no reply work taught"
+    },
+    {
+      "dir": "skills/client-onboarding/frameworks",
+      "file": "scope-and-rounds.md",
+      "text": [
+        "pieces a month, each also a story, scheduled",
+        "runs the campaigns and answers comments and"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "the scope definition of the two social services (4un)"
+    },
+    {
+      "dir": "skills/client-onboarding/playbooks",
+      "file": "triage-qualify-enquiry.md",
+      "text": [
+        "(website, logo and brand kit, social content"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "the list of services we sell"
+    },
+    {
+      "dir": "skills/copywriter",
+      "file": "uae.md",
+      "text": [
+        "carry more buying and engagement, so schedul"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "says which service owns the replies or the schedule; no how-to"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "customer-service.md",
+      "text": [
+        "comments and DMs on Meta channels only, from"
+      ],
+      "services": ["website"],
+      "reason": "says which service owns the replies or the schedule; no how-to"
+    },
+    {
+      "dir": "skills/ecommerce",
+      "file": "seasonal-playbooks.md",
+      "text": [
+        "- Buying shifts to the evening and late nigh"
+      ],
+      "services": ["website"],
+      "reason": "one timing note for Ramadan; no how-to taught"
+    },
+    {
+      "dir": "skills/managing-director/frameworks",
+      "file": "ai-agency-pricing.md",
+      "text": [
+        "- Scheduling is inside the social content pa"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "what the package holds, for pricing"
+    },
+    {
+      "dir": "skills/managing-director/playbooks",
+      "file": "pricing-and-packaging.md",
+      "text": [
+        "logo and brand kit; social content (its sche"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "the list of services we sell"
+    },
+    {
+      "dir": "skills/marketing-strategist/frameworks",
+      "file": "crisis-and-complaint-response.md",
+      "text": [
+        "written alert to the client (app and email),"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "a stop rule in a crisis"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "community-management.md",
+      "text": [
+        "Windows: the ads management service answers"
+      ],
+      "services": ["social-content"],
+      "reason": "says which service owns the replies or the schedule; no how-to"
+    },
+    {
+      "dir": "skills/social-media-manager/playbooks",
+      "file": "platform-instagram.md",
+      "text": [
+        "replies. [S55] A private reply to a comment"
+      ],
+      "services": ["social-content"],
+      "reason": "a platform messaging limit, stated as fact"
+    },
+    {
+      "dir": "skills/uae-market",
+      "file": "working-week.md",
+      "text": [
+        "Read when scheduling posts, calls, launches"
+      ],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
+      "reason": "says when to read the file"
+    }
+  ]
+}

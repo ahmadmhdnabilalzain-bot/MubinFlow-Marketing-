@@ -164,7 +164,8 @@
   },
   {
    "files": [
-    "tools/lib/social-genfilm-ports.mjs"
+    "tools/lib/social-genfilm-ports.mjs",
+    "tools/lib/voice-cast-seat.mjs"
    ],
    "kind": "film",
    "why": "generated film shots: the loop, or the proof path"

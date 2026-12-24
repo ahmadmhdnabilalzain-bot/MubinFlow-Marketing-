@@ -42,3 +42,22 @@ file): 727 files in 19.6 s. Bytes: desk-l AVIF 965,106, WebP
 Looked at: the bottle turns and stands whole on both framings. Two
 faults: the floor's edge shows in the middle desk frame, and the
 starter's dark headline cannot be read on this dark scene.
+
+The five gaps closed, 2026-12-24
+--------------------------------
+Real maker and Blender, 24 desk (960x540) and 24 phone (450x900) frames,
+a stand-in bottle model from lab/, once on a light ground, once on a dark:
+  light: desk 299 s, phone 226 s. dark: desk 309 s, phone 239 s.
+  (test sizes passed in; the delivered limits are unchanged)
+Each set through the workspace door (151 files), the scroll starter built
+and previewed, captured at 390x844 and 1440x900, scroll 0, 0.5 and 1:
+  painted 0, 12, 23 at both widths; 0 errors.
+  ink black on the light ground (contrast 6.7 to 13.6), white on the dark
+  (18). No floor or backdrop edge seen in any capture.
+The flow's scroll-film block, assembled on the same frame folder, at both
+widths: phone set at 390, desk-l at 1440; 0 errors; pictures looked at.
+media_render, mode frames, real three.js engine, 24 frames:
+  the studio's test shot: refused, "an edge reaches the side of the frame";
+  the same on a seamless sweep, camera back: accepted in 42 s.
+Not done: the long render at 150 and 60 frames through media_render; the
+whole-site composer places neither films nor frame sets.

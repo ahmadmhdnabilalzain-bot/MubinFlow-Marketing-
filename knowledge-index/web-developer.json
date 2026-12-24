@@ -4858,16 +4858,16 @@
   ]},
   {"file":
    "media-render.md",
-   "hash":"bf26855fab",
+   "hash":"3cbb1f0adb",
    "tags":[
-   "shots","render","model","files","final","frames","next","piece"
+   "shots","render","frames","files","model","final","next","piece"
   ],"sections":[
-   [1,1,"mediarender: 3D shots as frames, film or a model"],
+   [1,1,"mediarender: 3D shots as stills, film, model or frame s…"],
    [11,2,"The ask"],
-   [30,2,"Counts"],
-   [45,2,"A model"],
-   [58,2,"What the answer means"],
-   [69,2,"Refusals"]
+   [37,2,"Counts"],
+   [53,2,"A model"],
+   [66,2,"What the answer means"],
+   [77,2,"Refusals"]
   ]},
   {"file":
    "shot-source.md",
@@ -6468,7 +6468,7 @@
   ]},
   {"file":
    "README.md",
-   "hash":"540c234a57",
+   "hash":"e535d29f49",
    "tags":[
    "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[

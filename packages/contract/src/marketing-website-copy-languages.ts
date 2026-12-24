@@ -32,3 +32,18 @@ export function marketingCopyByLanguage(body: Record_) {
       language: CODE[c.language as string] ?? c.language as string })) }
       : {}) };
 }
+
+export const MARKETING_OLD_COPY = "website copy text is held by language "
+  + "code: the old english and arabic fields are read, never written";
+
+/** Whether a document about to be written is a copy in the old shape. */
+export function marketingIsOldCopy(doc: unknown): boolean {
+  const d = doc as { envelope?: { artifact?: string };
+    body?: { pages?: unknown; legalChanges?: unknown } } | null | undefined;
+  if (d?.envelope?.artifact !== "website-copy") return false;
+  const list = (v: unknown) => (Array.isArray(v) ? v as Record_[] : []);
+  return list(d.body?.pages).some((p) => p?.seo !== undefined
+      || p?.english !== undefined || p?.arabic !== undefined)
+    || list(d.body?.legalChanges)
+      .some((c) => String(c?.language) in CODE);
+}

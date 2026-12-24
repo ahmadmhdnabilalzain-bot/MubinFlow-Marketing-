@@ -1,12 +1,10 @@
-// Voice and dub through fal when no ElevenLabs key is set. Scripted:
-// no live call.
+// Dubbing through fal; speech through fal is closed. Scripted: no
+// live call.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import {
-  planFalDub, planFalSpeech, runFalDub, runFalSpeech,
-} from "../src";
+import { planFalDub, planFalSpeech, runFalDub } from "../src";
 import type { CallContext } from "../src";
 import { CLIENT, enc, json, MP3, MP4, request, rig, scripted, sheet }
   from "./kit";
@@ -31,8 +29,8 @@ function speechQueue(out: object = { audio: { url: FILE } }) {
 
 const voice = { id: "9BWtsMINqrJLrRacOk9x", language: "ar", form: "standard" };
 
-describe("speech through fal", () => {
-  it("is chosen when no ElevenLabs key is set and a fal key is",
+describe("speech through fal is closed", () => {
+  it("is not chosen when only a fal key is set, and sends nothing",
     async () => {
       const s = speechQueue();
       const r = await rig({ http: s.http },
@@ -41,16 +39,10 @@ describe("speech through fal", () => {
         voice });
       const g: any = await r.media.generate(CLIENT,
         request("voice", { requestSheet: ref }));
-      expect(s.seen[0]!.url).toBe(
-        `${FAL}/fal-ai/elevenlabs/tts/eleven-v3`);
-      expect(s.seen.some((x) => x.url.includes("elevenlabs.io")))
-        .toBe(false);
-      expect(body(s.seen[0]!)).toMatchObject({ text: "مرحبا بكم",
-        voice: "9BWtsMINqrJLrRacOk9x", language_code: "ar" });
-      expect(g).toMatchObject({ ok: true, costBasis: "by table",
-        actualCost: 900 });
+      expect(g.ok).toBe(false);
+      expect(s.seen).toHaveLength(0);
     });
-  it("stays with ElevenLabs when its key is set", async () => {
+  it("speaks through ElevenLabs when its key is set", async () => {
     const s = speechQueue();
     const r = await rig({ http: s.http });
     const ref = await sheet(r, { kind: "voice", prompt: "hello",
@@ -59,32 +51,15 @@ describe("speech through fal", () => {
       { requestSheet: ref }));
     expect(s.seen[0]!.url).toContain("api.elevenlabs.io");
   });
-  it("carries the voice and the language in the plan", () => {
-    const p: any = planFalSpeech({ text: "hello", voice: "Roger",
+  it("refuses a plan of a spoken line, in words", () => {
+    const p: any = planFalSpeech({ text: "hello", voice: "v-en-1",
       language: "en" });
-    expect(p).toMatchObject({ fn: "speech", voice: "Roger",
-      language: "en", cost: 500,
-      endpoint: "fal-ai/elevenlabs/tts/eleven-v3" });
-    expect(p.body).toMatchObject({ voice: "Roger", language_code: "en" });
-  });
-  it("refuses a language it does not offer, in words", () => {
-    const p: any = planFalSpeech({ text: "x", voice: "Roger",
-      language: "hi" });
     expect(p.ok).toBe(false);
-    expect(p.message).toMatch(/English \(en\) or Arabic \(ar\) only/);
+    expect(p.message).toMatch(/straight to ElevenLabs/);
+  });
+  it("still refuses a dub in a language it does not offer", () => {
     const d: any = planFalDub({ film: MP4, seconds: 4, language: "ur" });
     expect(d.message).toMatch(/Arabic \(ar\) only/);
-  });
-  it("refuses a render with no plan id, before any call", async () => {
-    const s = speechQueue();
-    const op: any = planFalSpeech({ text: "hi", voice: "Aria",
-      language: "en" });
-    const c = { client: "x", key: "k", http: s.http, timeoutMs: 1000,
-      sleep: async () => {}, ceilings: {}, filmDelivery: "inline",
-      references: [] } as CallContext;
-    const got: any = await runFalSpeech(c, op);
-    expect(got.ok).toBe(false);
-    expect(s.seen).toHaveLength(0);
   });
 });
 
@@ -108,21 +83,20 @@ describe("a dub through fal", () => {
     });
 });
 
-describe("speech whose store never happened", () => {
+describe("a dub whose store never happened", () => {
   it("is collected again, and released only when told", async () => {
     const jobs = fs.mkdtempSync(path.join(os.tmpdir(), "speech-jobs-"));
     const s = speechQueue();
     const ctx = { client: CLIENT, jobs, planId: "plan-1", key: "id:secret",
       http: s.http, timeoutMs: 10_000, filmDelivery: "inline",
       sleep: async () => {}, ceilings: {}, references: [] } as never;
-    const op = planFalSpeech({ text: "hello", voice: "Roger",
-      language: "en" }) as never;
+    const op = planFalDub({ film: MP4, seconds: 4, language: "ar" }) as never;
     const sent = () => s.seen.filter((r) => r.method === "POST").length;
-    expect((await runFalSpeech(ctx, op)).ok).toBe(true);
-    const second: any = await runFalSpeech(ctx, op);
+    expect((await runFalDub(ctx, op)).ok).toBe(true);
+    const second: any = await runFalDub(ctx, op);
     expect(sent()).toBe(1);
     second.stored();
-    await runFalSpeech(ctx, op);
+    await runFalDub(ctx, op);
     expect(sent()).toBe(2);
   });
 });

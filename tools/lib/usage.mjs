@@ -494,6 +494,19 @@ function failed(err, e, r) {
 
 const PLATFORM_FETCH = globalThis.fetch;
 
+/** For a proof run that must buy nothing from the hosts it names: from
+ * here on a call to one is refused before it is sent. */
+export function refuseHosts(pattern) {
+  const real = globalThis.fetch;
+  globalThis.fetch = (url, init) => {
+    const to = String(url?.url ?? url);
+    if (pattern.test(to)) {
+      throw new Error(`paid host refused in this proof: ${to}`);
+    }
+    return real(url, init);
+  };
+}
+
 /** Why a fal call cannot work from here, or null. Node's fetch skips
  * the proxy unless NODE_USE_ENV_PROXY=1, and the proxy is what adds the
  * fal key: without it the call goes out with a dummy key and fails.
@@ -556,6 +569,11 @@ function textOfAnswer(provider, buf) {
   } catch { return null; }
 }
 
+// the network's own door, before any test puts a stand-in in its place
+const NETWORK = globalThis.fetch;
+const realFromTest = () => globalThis.fetch === NETWORK
+  && Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST);
+
 /** `fetch`, with the paid calls metered. A call to any other address
  * (or a free route of a paid host) goes straight through. */
 export async function gatedFetch(url, init = {}) {
@@ -612,6 +630,8 @@ export async function gatedFetch(url, init = {}) {
       : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
+  if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
+    + 'door: give the test a stand-in fetch');
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();

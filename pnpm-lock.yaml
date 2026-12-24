@@ -1634,6 +1634,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-site-workspace':
+        specifier: workspace:*
+        version: link:../site-workspace
       '@payroll/marketing-studio':
         specifier: workspace:*
         version: link:../studio

@@ -397,8 +397,8 @@ export const MARKETING_TOOLS = {
       + "may." },
   media_render: { input: MarketingMediaRenderInput,
     description: "Send a scene, a studio composition or a 3D shot of "
-      + "your piece to the renderer for stills, a draft or the final; "
-      + "you get the measures and the frames, not the film." },
+      + "your piece to the renderer for stills, a draft, the final, a "
+      + "model or a scroll frame set; you get the measures and frames." },
   media_make: { input: MarketingMediaMakeInput,
     description: "Make the media an asset of your signed generation "
       + "plan names (act make), or, as quality reviewer, accept or "

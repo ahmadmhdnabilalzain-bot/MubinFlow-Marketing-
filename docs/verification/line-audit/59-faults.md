@@ -207,3 +207,115 @@
   ramp; size    and blur by depth;
   Now: - Recipe: supplied or Blender-rendered pictures of the things, a
   two-colour grade, blur by depth; particles only move over them (5bc);
+- skills/taste/library/websites/rivian.md
+  line 363; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/seed.md
+  lines 312, 315; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/everswap.md
+  line 276; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/kriss-ai.md
+  lines 267, 291; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/springs.md
+  line 262; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/hanwha-ocean.md
+  line 262; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/general-fusion.md
+  line 264; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/siena-film.md
+  line 301; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/anima-wellness.md
+  lines 242, 245; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/oryzo.md
+  lines 338, 376; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/anduril.md
+  line 284; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/forge-automotive.md
+  line 413; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/terminal-industries.md
+  lines 258, 280; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/dior-rouge-dior.md
+  line 225; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/floema.md
+  line 328; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/rspca-animal-futures.md
+  line 396; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/google-cloud-healthcare.md
+  line 189; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/messenger-abeto.md
+  line 302; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/zentry.md
+  line 369; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/esa-eclipse-trio.md
+  line 202; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/moncler-mondogenius.md
+  line 158; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/kombu.md
+  line 308; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/gucci-dive.md
+  line 204; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/hubtown.md
+  line 384; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/dior-dioriviera.md
+  line 198; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/montfort.md
+  line 432; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/artis-milky-way.md
+  line 307; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
+- skills/taste/library/websites/good-meat.md
+  line 312; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter

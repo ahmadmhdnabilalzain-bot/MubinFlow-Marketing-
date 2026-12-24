@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
+import { orderAsk } from './order-context.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
 import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
@@ -29,14 +30,18 @@ async function metered({ job, dir }, step, role, fn) {
     service: 'logo-and-identity' }, fn);
 }
 
-/** One metered seat call; `d.ask` stands in for the network. */
-async function seat({ job, d, dir }, step, role, call) {
+/** One metered seat call; `d.ask` stands in for the network. The order's
+ * context goes first, except to the letter reader, which reads blind. */
+async function seat({ job, orderFile, d, dir }, step, role, call) {
   if (!d.ask && !judgingOpenHere()) throw new Error(HELD);
   // every port of an order carries its folder (symbolPorts)
   if (dir) roundMeter(dir)('calls');
-  if (d.ask) return d.ask(call);
+  const told = (net) => (call.step === 'read' ? net
+    : orderAsk(net, orderFile));
+  if (d.ask) return told(d.ask)(call);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return metered({ job, dir }, step, role, () => claudeAsk({ ...call,
+  const ask = told(claudeAsk);
+  return metered({ job, dir }, step, role, () => ask({ ...call,
     actions: ACTIONS }));
 }
 
@@ -233,8 +238,9 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
-  rivals = [], d = {} }) {
-  return { model, maxUsd, rivals, judge: judgePort({ job, d, dir }),
-    read: readPort({ job, d, dir }), letter: letterPort({ job, d, dir }),
+  rivals = [], orderFile, d = {} }) {
+  const ctx = { job, orderFile, d, dir };
+  return { model, maxUsd, rivals, judge: judgePort(ctx),
+    read: readPort(ctx), letter: letterPort(ctx),
     picture: picturePort({ job, dir, maxUsd, model, d }) };
 }

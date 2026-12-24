@@ -26,7 +26,7 @@ export function wholeList(dir) {
     storyboard: [{ beat: '1', who: 'the baker', size: 'medium',
       camera: 'at the counter' }],
     cast: [{ role: 'baker', sheet: 'cast.png' }],
-    clothes: [{ who: 'baker', wear: 'dark abaya and apron' }],
+    clothes: [{ who: 'baker', wear: 'dark shirt and apron' }],
     places: [{ name: 'counter', picture: 'place.png' }],
     props: [{ name: 'loaf tray', use: 'slid onto the counter',
       pictures: ['prop.png'] }],

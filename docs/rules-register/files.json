@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -16843,7 +16843,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -24663,7 +24663,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/edit/tests/loudnorm.test.ts"
+    "packages/edit/tests/loudnorm.test.ts",
+    "packages/edit/tests/review-film-loudness.test.ts"
    ]
   },
   {
@@ -40477,9 +40478,9 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "// allowlist file. GSAP is never on it (LEDGER 4dx), and a ",
-    "check here ⏎ // refuses it even if the file were edited to ",
-    "name it."
+    "// allowlist file. GSAP (LEDGER 4dx), Remotion (5ap) and ",
+    "Lenis are never ⏎ // on it; a check here refuses them even ",
+    "if the file were edited."
    ],
    "check": "code",
    "evidence": [
@@ -43158,6 +43159,21 @@
    "words": [
     "// What the signed-in door refuses before it writes a ",
     "client's act on an"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-changed.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// social post's free round, which the owner never gave to ",
+    "an ad"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109169,12 +109185,12 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-render.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "A shot may run 60 seconds at most; the service also caps ",
-    "frames. A ⏎ Look at stills first, then a draft, then the ",
-    "final or the model; never"
+    "`times`. The shot runs at least 120 frames (5 s at 24 or ",
+    "more). It ⏎ A shot may run 60 seconds at most; the service ",
+    "also caps frames. A"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -186,7 +186,7 @@ A cheaper version would use an icon row and a flow chart.
 
 ## Second look
 
-The stored films, cut at ten pictures a second (tools/sheets-seen.mjs, sound
+The stored films, cut at ten pictures a second (the sheet counter, sound
 picture too):
 films: 172 of 172 sheets, desktop films only; no phone film exists
 

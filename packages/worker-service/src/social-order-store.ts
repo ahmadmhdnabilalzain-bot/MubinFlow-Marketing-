@@ -128,7 +128,7 @@ export { ordersOf as socialOrdersOf };
 
 /** What the order needs of the product beyond its records. */
 export type SocialSeams = Pick<SocialOrderPorts, "makeSet" | "senior"
-  | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo"
+  | "repair" | "revise" | "deliver" | "makePlan" | "makeVideo" | "filmPassed"
   | "checkScript" | "attachFile" | "makeNext" | "comments"
   | "directions" | "buyerGaps" | "captionRules">;
 

@@ -149,10 +149,8 @@ Read whole on 24 December: 18 faults. Thirteen are mended by a row in
 `org/ledger-supersedes.json` that names the later entry and says today's
 rule (4ax, 4l, 4m, 4bu, 4dw, 4fo, 4gy, 4hg, 4il, 4na, 4tw, 4vb, 4wf,
 4xe), and 4bh now prints its card (`tools/lib/ledger-digest.mjs`).
-Still open, no later entry or ruling covers them and they have no card:
-
-- 3m, 4bd: only a quoted aside is printed, not a rule.
-- 4aj: an opening of the entry is printed, not a rule.
+The lead then ruled that 3m, 4aj and 4bd state no rule (with 4ah and
+4an): `noRule` in the same file leaves them out. None stands open.
 
 ## docs/references/website
 

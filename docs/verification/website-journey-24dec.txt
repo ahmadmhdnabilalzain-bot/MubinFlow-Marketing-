@@ -1,0 +1,11 @@
+Website journey after the joins of 24 December: live walk in en and ar.
+Run: node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts \
+  website-launch
+Result: 2 passed. Also website, website-rounds, website-support,
+website-concepts: 19 passed.
+Fault found by the walk: the depth check read the filed concept from the
+order's folder, though it is filed from the working folder, so
+bar-compare failed (ENOENT). Fixed in tools/lib/sector-bar-depth.mjs.
+Stand-ins (4sm): the references' and our recordings, the senior seat's
+answers, and the frame-rate measurement (no graphics card here, so this
+walk does not prove the frame rate).

@@ -69,6 +69,14 @@ export async function frames(file) {
   return { times: i.times.slice(0, n), changed: changed.slice(0, n) };
 }
 
+/** How many frames of a file differ from the one before, in its first
+ * `until` seconds. */
+export async function distinctFrames(file, until = Infinity) {
+  const { times, changed } = await frames(file);
+  return changed.filter((n, i) => times[i] - times[0] < until - 1e-3
+    && (i === 0 || n >= PIXELS.new)).length;
+}
+
 /** The verdict of the rule on a file, for one of the three classes.
  * `holds` are the shot list's named holds, `{ from, to }` in seconds. */
 export async function measureRate(cls, file, holds) {

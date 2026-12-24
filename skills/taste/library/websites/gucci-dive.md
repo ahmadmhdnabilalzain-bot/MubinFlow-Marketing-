@@ -201,7 +201,7 @@ A cheaper version would be a banner with a watch and a discount.
 
 23 December 2026, lane r23. From films only; neither the house's site nor
 the maker's was opened. Sheets were opened at most eight at a time
-(tools/sheets-seen.mjs). There is no phone film, so no phone sheets.
+(the sheet counter). There is no phone film, so no phone sheets.
 
 - Main sheets at ten a second, films: 7 of 7 sheets.
 - Close-up sheets at thirty a second (swaps, arrow press, crash): 7 of 7

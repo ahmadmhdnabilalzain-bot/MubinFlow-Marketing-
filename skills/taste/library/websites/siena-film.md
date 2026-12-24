@@ -298,7 +298,7 @@ of 74 sheets, phone 8 of 8 sheets, all opened. Then one return visit (r3
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): main walk 74 of 74, phone 8
+Sheets seen of made (the sheet counter): main walk 74 of 74, phone 8
 of 8, each count with its sound picture. All opened by worker r3, at most
 eight at once. The last return was read as one frame in two seconds plus
 close-ups of Explore, the mode toggle, the 404 digits and one page change.

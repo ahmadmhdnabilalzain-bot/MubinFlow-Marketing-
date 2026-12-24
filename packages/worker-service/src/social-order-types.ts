@@ -13,7 +13,9 @@ export type { Words };
  * contact sheet are, what was measured, or why it was not made. */
 export type PieceFilm = { file?: string; contactSheet?: string;
   lengthMs?: number; frames?: number; width?: number; height?: number;
-  frameTimesMs?: number[]; error?: string };
+  frameTimesMs?: number[]; error?: string;
+  /** Held for parts or a take, not failed: no seat judges it. */
+  unprepared?: boolean };
 
 /** What the design step did to a post (cap map group social-static):
  * the family and size, the look on the picture, the overlay layers as
@@ -101,6 +103,8 @@ export type ScriptState = { text: Words;
   returned?: string[];
   /** The video was asked for and kept (one paid making, never two). */
   made?: boolean;
+  /** The passed test takes the video was last made again for. */
+  resumed?: number;
   /** When the owner was alerted that the video is still not made. */
   alerted?: string };
 
@@ -231,6 +235,10 @@ export interface SocialOrderPorts {
   /** Makes a video from its approved script, and only then (4xa). */
   makeVideo?(client: string, order: string, p: SocialPiece,
     script: Words): Promise<SocialPiece>;
+  /** How many test takes of the piece's film are judged once its last
+   * has passed, else 0: a film held for its take is then made. */
+  filmPassed?(client: string, order: string, p: SocialPiece):
+    Promise<number>;
   /** The writer's own checks on a script the client edited, before it
    * is approved; no unchecked client text reaches a prompt (4xa). */
   checkScript?(client: string, order: string, p: SocialPiece,

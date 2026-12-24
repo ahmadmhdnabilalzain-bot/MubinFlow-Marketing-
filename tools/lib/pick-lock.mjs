@@ -93,19 +93,6 @@ const newer = (a, was) => !was || a.version > was.version
  * from its hosting record unless it says "no host yet" (that order
  * waits at the hosting step and is handed over as a zip). Records the
  * file already carries are left as they are. */
-/** The client's host access, as a pointer and an account: given,
- * replaced or removed on their page. No record leaves the order. */
-function joinAccess(next, access) {
-  if (!access) return;
-  if (access.secretRef) {
-    // a record with no host type is a Cloudflare one
-    next.hostAccess = { ref: access.secretRef,
-      ...(access.accountId ? { accountId: access.accountId } : {}),
-      ...(access.hostType ? { hostType: access.hostType,
-        facts: access.facts } : {}) };
-  } else delete next.hostAccess;
-}
-
 export function takeClientActs(file, acts) {
   const order = JSON.parse(fs.readFileSync(file, 'utf8'));
   const fresh = acts.approval && newer(acts.approval, order.approved);
@@ -121,10 +108,8 @@ export function takeClientActs(file, acts) {
       dnsHolder: h.dnsHolder,
       ...(h.domain ? { domain: h.domain } : {}) };
   }
-  joinAccess(next, acts.access);
-  if (next.approved === order.approved && next.hosting === order.hosting
-    && JSON.stringify(next.hostAccess)
-      === JSON.stringify(order.hostAccess)) return false;
+  if (next.approved === order.approved
+    && next.hosting === order.hosting) return false;
   writeAtomic(file, JSON.stringify(next, null, 2) + '\n');
   return true;
 }
@@ -157,9 +142,8 @@ export const storePicks = (store, now) => ({
     const top = a.ok ? a.records.map((x) => x.record)
       .sort((x, y) => y.version - x.version
         || y.at.localeCompare(x.at))[0] : undefined;
-    const x = await store.get(client, 'job-host-access', jobNumber);
     return { approval: top ?? null,
-      hosting: h.ok ? h.record : null, access: x.ok ? x.record : null };
+      hosting: h.ok ? h.record : null };
   },
   report: (client, jobNumber, view) => keepDomain(store, client,
     { client, jobNumber, ...view }),

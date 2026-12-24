@@ -1,5 +1,6 @@
 // 5bb: the design records one of live 3D, film or 3D made in advance; the
 // build's plan comes from that record and the order's own make records.
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -67,7 +68,22 @@ test('made-3d needs a record that names what it was rendered from', () => {
   const records = [design('made-3d'), motion(src)];
   assert.match(planFromRecords({ records }, site).problems[0],
     /no made-3d file/);
-  records[1].renderedFrom = 'model.glb';
+  // turned: a render now stands only on models that carry their record
+  const dir = temp();
+  const glb = put(dir, 'model.glb', 'mesh');
+  records[1].renderedFrom = put(dir, 'scene.json',
+    JSON.stringify({ objects: [{ id: 'a', model: glb }] }));
+  assert.match(planFromRecords({ records }, site).problems[0],
+    /unfiled, refused/);
+  // a record typed by hand, right checksum and all, is refused: it
+  // names no paid mesh call on a usage record
+  fileTestModel(glb);
+  const good = JSON.parse(fs.readFileSync(path.join(dir,
+    'model.record.json'), 'utf8'));
+  put(dir, 'model.record.json', JSON.stringify({ ...good, call: 'typed' }));
+  assert.match(planFromRecords({ records }, site).problems[0],
+    /hand-written, refused/);
+  put(dir, 'model.record.json', JSON.stringify(good));
   assert.deepEqual(planFromRecords({ records }, site).problems, []);
 });
 

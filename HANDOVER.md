@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T06:35Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T08:10Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -37,8 +37,8 @@ Nobody signs, types his words or adds a lift for him.
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. `node tools/line-audit.mjs status` tells the true share. At
-   06:33Z: 7,852 files, 7,838 read whole as they stand; none unread, none
-   outside a unit; 14 edited after their reading. 2fYekHvJ85akpxwXHs
+   08:05Z: 7,852 files, 7,831 read whole as they stand; none unread, none
+   outside a unit; 21 edited after their reading. 2fYekHvJ85akpxwXHs
    (`claude/w-line-sweep-7`) reads until the tool exits 0. Never say the
    pool is audited before that.
    `node tools/pool.mjs audit --full` checks 3, 4, 5 fail:
@@ -68,41 +68,48 @@ Nobody signs, types his words or adds a lift for him.
 
 ## Code units
 
-- Pull request 69 is red. The tool tests are split:
-  2fESNBNYMWT69qiY9d (`claude/w-red-tools-1`) shards 1 to 4;
-  2edPDUG662hAScL7bq (`claude/w-red-list-4`) shards 5 to 8, packages,
-  studio, quick, types, and the hold on every Google Flash call on a film
-  until his yes. Journeys: 2gWMrZ4U9uKVL2jKeq (`claude/w-site-rules`).
-  Merge to `main` when green (4bb). A push stops the running check: use
-  [skip ci] while waiting for one to finish.
-- Joined since the last writing: the studies and the bar; all six model
-  guides (Happy Wan, Muse Video 2, Muse Image 2, Flux 3.1, Nano Banana 3,
-  ElevenLabs), each whole on its own calls; title lettering; logo symbol
-  and drawn name; frame-rate check; code films' review; film music
-  through its own writer; motion scenes through the loop; frame sets of a
-  rendered opening; no client campaigns; no client password.
-- Running, each on its branch:
-  - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: liquid, skies,
-    dunes and other scenes drawn by code leave the site builder.
-  - 2dUAKMA4RAjPpv5SgB `claude/w-made-3d` (merge clash, being settled),
-    then `claude/w-one-paid-make`: every made thing is paid once, twice at
-    most; today draft and final both pay.
-  - 2gieHL5TbYQrbf4KoQ `claude/w-frame-set`: the site build places them.
-  - 2ebnEMMv5Am42eDeuc `claude/w-every-no`: named holds reach the check.
-  - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: a hard end to the rounds,
-    the client's reply read back. NO spend before the lead says so.
-  - 2gXYHnn3mc7C8qMwsb `claude/w-film-music-guide`: the voice is cast per
-    film from the live list; the two default voices in our texts end on
-    31 December 2026 and go before that.
+- Pull request 69 is red, much less than before: `quick`, studio, site,
+  packs, pool, devices and every Python suite pass. Of the run on
+  6529435954, about 15 tool tests failed (most mended since), the logo
+  journeys, the website journey (mended since) and about five package
+  tests. Holders: 2edPDUG662hAScL7bq `claude/w-red-list-4` and
+  2fESNBNYMWT69qiY9d `claude/w-red-tools-1` tools; 2hMbY9hBqMzr5tA7gg
+  `claude/w-settled-code` packages; 2g5VszfLxJ3EUazuuA logo journeys;
+  2gWMrZ4U9uKVL2jKeq the other journeys. Merge to `main` when green (4bb).
+  A push stops the running check: [skip ci] while waiting for one.
+- Joined since 06:00Z: studies and bar; six model guides on their calls;
+  title and name lettering; logo symbol, its most cost down from about
+  104 to 39.51 dollars counted worth; frame sets placed on a site; motion
+  scenes through the loop; every made thing paid once, twice at most;
+  a website in English only, Arabic only or both; no fixed voice, a
+  voice cast per film; no client password or host key held; no campaigns;
+  sound effects really in the film; a model made for an order is cleaned
+  in Blender and recorded; named holds measured; the audit's checks 3-5.
+- Running, each on its branch, all from the newest head:
+  - 2fYekHvJ85akpxwXHs `claude/w-line-sweep-7`: reads what the audit tool
+    names until it exits 0; one focal composition a screen, in code.
+  - 2dRPNkMGN2ZGjRrjYe `claude/w-line-big`: `pool.mjs audit --full` to 0.
+  - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: scenes drawn by
+    code leave the site builder.
+  - 2dUAKMA4RAjPpv5SgB `claude/w-one-paid-make`: a re-run never buys
+    again what is on file.
+  - 2ebnEMMv5Am42eDeuc `claude/w-every-no`: 24 true frames a second for
+    rendered 3D; Remotion out.
+  - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: the logo brief by its real
+    agents and the client's typed yes. NO spend before the lead says so.
+  - 2gXYHnn3mc7C8qMwsb `claude/w-film-music-guide`: speech straight to
+    ElevenLabs. 2h9zmnfdz25z4Zvc5n `claude/w-film-bed`: a free licensed
+    music bed, cuts on its beats, captions from the approved script.
+  - 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`: test takes capped; films by
+    one road.
+  - 2epE5YNCzt3FJdsaDp `claude/w-code-service`: the road that sends to a
+    client's customers is deleted.
   - 2eiYn5duMU53whJxVg `claude/w-app-submit`: one order of each service
     through the real host with stand-ins.
-  - 2h9zmnfdz25z4Zvc5n `claude/w-film-sound-proof`.
-  - 2dexSmEwVwXGW8Ee7D `claude/w-no-client-password`: no access of a
-    client's host is held anywhere; hand-over page seen on screen.
-  - 2f5rwAjX4aSJX9bUFR `claude/w-small-code-2`; 2epE5YNCzt3FJdsaDp
-    `claude/w-code-service`; 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`.
-  - 2fWXkXg29aMe7hKANq `claude/w-language-copy`: slices 1 and 2 joined
-    (19a27a1c3e); slice 3, the writer writes only the languages chosen.
+  - 2f5rwAjX4aSJX9bUFR `claude/w-small-code-2`.
+  - 2cdbKbznsfPMquDmZo `claude/w-site-film-script`: own site, Projects.
+  - Standing by: 2fBo7YJHWbfmeCbJSr (proof per agent, once the owner's
+    site order has run).
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the
   repository is public).
 - TRUE COST of a prepared 30-second film: a little over 13 US dollars,

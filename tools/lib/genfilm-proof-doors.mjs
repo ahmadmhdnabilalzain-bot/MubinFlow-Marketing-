@@ -22,11 +22,11 @@ export const run = (cmd, args) => {
 /** A real clip: `source` is a lavfi video source, `tone` a sine pitch
  * (0: none), `vol` its level. Returns the mp4's bytes. */
 export function clip({ secs, source = 'testsrc2', tone = 440, vol = 0.3,
-  filter = '' }) {
+  filter = '', size = '540x960', rate = 30 }) {
   const work = tmpdir('clip-');
   const out = path.join(work, 'c.mp4');
-  const v = ['-f', 'lavfi', '-i', `${source}=duration=${secs}:size=540x`
-    + '960:rate=30'];
+  const v = ['-f', 'lavfi', '-i', `${source}=duration=${secs}:size=`
+    + `${size}:rate=${rate}`];
   const a = tone ? ['-f', 'lavfi', '-i', `sine=frequency=${tone}:`
     + `duration=${secs}`, '-af', `volume=${vol}`] : [];
   run('ffmpeg', ['-y', '-v', 'error', ...v, ...a,
@@ -68,6 +68,8 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
   return { log,
     // fake doors: the prepared gate has its own tests
     prepared: () => [],
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+      reason: 'fits the character' }),
     // the order's spend cap and what it has spent (not a logged call)
     budget: async () => ({ capUsd: cap, spentUsd: 0 }),
     animatic: async (shots, out) => { note('animatic'); fs.writeFileSync(
