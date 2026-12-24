@@ -113,6 +113,10 @@ Found: no step plans live 3D. The build may only choose a ready light or
 a ready landscape (`SCENES` in `tools/lib/site-build/design.mjs`) and
 opens no 3D guide. Being mended for every client by 2dA6Ng8JydKWHCLXun,
 `claude/w-live-3d-step` (120 min).
+11:45Z: measured for him: 210 pool files speak of 3D; a call gets its
+fixed guides plus at most 12 passages picked by words, and his own
+concept's text brings none on 3D. Four additions sent to 2dA6N: choice
+by meaning, tool by job, a scene of its own, a playable trial first.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
