@@ -20,19 +20,20 @@ token is counted as four characters unless a line says it was measured.
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 - Regenerate the pool, register and gap index after the joins
 
-Ingest journal: 649 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-4933 sources, 27744 KB.
+4931 sources, 27718 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 284 KB |
-| craft | 1737 | 11063 KB |
+| rules | 32 | 282 KB |
+| craft | 1736 | 11052 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14383 KB |
-| review-bar | 242 | 1290 KB |
+| studies | 2765 | 14368 KB |
+| review-bar | 242 | 1292 KB |
 | order-steps | 61 | 416 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,10 +45,10 @@ Ingest journal: 649 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10665 KB) are common to every service and copied into this one;
-2386 (12465 KB) are shared with some services; 760 (4614 KB) are this
+1787 sources (10668 KB) are common to every service and copied into this one;
+2384 (12457 KB) are shared with some services; 760 (4593 KB) are this
 service's own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -65,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121137 |
-| review | 293 KB | 75042 |
-| plan | 258 KB | 65932 |
-| study | 611 KB | 156447 |
-| all | 250 KB | 64016 |
+| make | 471 KB | 120660 |
+| review | 291 KB | 74596 |
+| plan | 256 KB | 65487 |
+| study | 609 KB | 155962 |
+| all | 248 KB | 63570 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 407989 | 101997 |
+| stable door prefix (cached) | 406206 | 101552 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

@@ -20,11 +20,11 @@ token is counted as four characters unless a line says it was measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 48 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2094 sources, 12689 KB.
+2094 sources, 12692 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | craft | 956 | 6492 KB |
 | taste | 41 | 131 KB |
 | studies | 835 | 4501 KB |
-| review-bar | 215 | 1223 KB |
+| review-bar | 215 | 1225 KB |
 | order-steps | 21 | 142 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,10 +44,10 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10665 KB) are common to every service and copied into this one;
-212 (1334 KB) are shared with some services; 95 (704 KB) are this service's
+1787 sources (10668 KB) are common to every service and copied into this one;
+212 (1334 KB) are shared with some services; 95 (705 KB) are this service's
 own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
