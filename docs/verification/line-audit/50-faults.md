@@ -56,3 +56,9 @@
   - said: speech-to-text read-back decides
   - now: viewer and reader panel on unprimed transcript
   - why: a transcript cannot prove sound
+- skills/media-generation/video-from-image.md line 734: said: "use one take
+  when one cast and world must hold"; now: "each shot its own call, same
+  exception"; why: settled answers.
+- skills/media-generation/still-requests.md line 433: said: "set a quality
+  field to medium"; now: "only fields the model page lists"; why: no picture
+  model has the field.

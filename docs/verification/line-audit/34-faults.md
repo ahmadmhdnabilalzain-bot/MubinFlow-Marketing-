@@ -495,3 +495,8 @@ Line numbers are those of the text as read.
 - skills/operations-manager/library/g12/restore-and-recovery-drill.md
 - skills/operations-manager/library/l5/spc.md
 - skills/operations-manager/library/m4/m4-example-backup-status.md
+- skills/operations-manager/SKILL.md line 7: said: "agency run by people and AI
+  agents"; now: "run by AI agents"; why: we hire nobody.
+- skills/operations-manager/playbooks/team-leadership.md line 29: said: "our
+  reports may be people, HR acts"; now: "agents only; staff matters are advice
+  for a client"; why: we hire nobody.

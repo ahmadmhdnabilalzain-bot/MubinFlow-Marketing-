@@ -10,7 +10,7 @@ skills/copywriter/examples/rimal-ramadan-whatsapp.md	179	a9f771dfff77	1bedf95660
 skills/copywriter/examples/sahaab-landing-page.md	250	ce14ac8e1416	c47ee88199d5	2	Model a bilingual clinic landing page with regulated claims held back.
 skills/copywriter/examples/tharwa-article.md	183	763e64fbd1af	-	0	Model a tax article that states no figure until the client confirms.
 skills/copywriter/frameworks/ad-script-craft.md	267	2c362dde786b	c340cd016662	3	Write ad scripts: one job, proof first, hook by two seconds, loop.
-skills/copywriter/frameworks/ad-script-fields.md	106	b6ae55379c8f	-	0	Fill the adScript JSON fields and pass the script checker first.
+skills/copywriter/frameworks/ad-script-fields.md	106	ea981ed18b79	-	0	return ad scripts as one JSON object that the checker reads
 skills/copywriter/frameworks/arabic-address-gender.md	166	4bd210b7d796	-	0	Choose and state the Arabic address gender before writing any line.
 skills/copywriter/frameworks/arabic-craft.md	235	6adf76b6eb03	addba4443a96	1	Write formal MSA, dialect only on request, mirrored right-to-left layout.
 skills/copywriter/frameworks/awareness-stages.md	139	20908b918084	83e88558ad37	1	Classify the reader's stage from traffic, then open lines for it.

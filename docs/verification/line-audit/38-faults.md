@@ -546,3 +546,9 @@ Line numbers are those of the text as read.
   or physical phone for clients; now emulated, stated as an engine pass.
 - skills/quality-reviewer/library/measured-qc/web-qa.md: payment-flow run
   named a real iPhone route; now emulated, real only on the owner's own site.
+- skills/quality-reviewer/playbooks/review-a-page-film.md line 685: said:
+  "always four films, English and Arabic"; now: "films for each language the
+  client asked"; why: language is asked of every client (5bf).
+- skills/quality-reviewer/playbooks/review-a-website.md line 821: said: "Arabic
+  edition step unconditional"; now: "only where the client asked for Arabic";
+  why: language is asked of every client (5bf).
