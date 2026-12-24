@@ -67,7 +67,7 @@ export async function piecesWait(r: Road) {
       dueAt: at(1) },
     { n: 2, platform: "tiktok", kind: "short-video", slot: "slot-2",
       media: [r.refs.film], words: "Made slowly.", dueAt: at(2),
-      fields: tiktok },
+      fields: tiktok, rateClass: "animation" },
     { n: 3, platform: "x", kind: "text", slot: "slot-3", media: [],
       words: "Our oat flat white is back.", dueAt: at(3) },
     { n: 4, platform: "x", kind: "text", slot: "slot-4", media: [],
