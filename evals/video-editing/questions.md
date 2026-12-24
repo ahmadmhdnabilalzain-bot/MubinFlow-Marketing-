@@ -53,10 +53,10 @@ platform-specs if a figure exists there. [judgment]
 File: `loudness-standards.md`
 
 ### Q7
-A Gulf broadcaster has sent no written delivery specification. What
+A UAE broadcaster has sent no written delivery specification. What
 does the agent do?
 
-Expected answer: Ask for it; no Gulf figure is confirmed in the pack;
+Expected answer: Ask for it; no UAE figure is confirmed in the pack;
 use the working default and record it as an assumption. [unverified]
 File: `loudness-standards.md`
 

@@ -1,0 +1,33 @@
+evals/uae-market/d23-questions-2.md	93	18a4601c2343	-	0	Tests platform, tax, font and address facts from pack.
+evals/uae-market/d23-questions.md	217	74ebe9659209	791c416fd63a	5	Tests money, phone, calendar, language and culture answers.
+evals/uae-market/d49-questions.md	160	2c858923113b	-	0	Tests Arabic address forms, seasons and bidi handling.
+evals/uae-market/d80-questions.md	94	c6ec84c9076f	-	0	Tests phone ranges, platform ownership and tender facts.
+evals/uae-market/questions-2.md	57	e58ad3848723	-	0	Tests safe address form, font licence and E.164 storage.
+evals/uae-market/questions.md	290	a587109df042	d501959d905b	4	Tests core UAE calendar, price, language and culture facts.
+evals/uae-market/rubric.md	69	1f7394f97c1c	50063abc3fd2	1	Scores eleven UAE judgement scenarios at senior level.
+evals/uae-market/scenarios.md	54	6161677a5ffd	-	0	Sets UAE date, language, price and flag scenarios.
+evals/uae-media-buying/d23-questions.md	261	33f561ed657a	-	0	Tests retail media, outdoor, audio and measurement buying.
+evals/uae-media-buying/d49-questions.md	95	00da89a80bdf	-	0	Tests lift minimums, permits and budget routing.
+evals/uae-media-buying/d65-questions.md	38	b17502ff5b8a	-	0	Tests Dubai outdoor Arabic share and frame rules.
+evals/uae-media-buying/d80-questions.md	61	fc6356b9e9b7	-	0	Tests Spotify currency, press proof and reseller rates.
+evals/uae-media-buying/questions-gaps.md	7	7542645d5720	-	0	Tests the order of concessions asked of media owners.
+evals/uae-media-buying/questions.md	298	55bc14e1c72a	-	0	Tests permits, proof of play, rates and boundaries.
+evals/video-editing/d26-questions-2.md	249	35d1c0438be6	-	0	Tests editing tool defaults, sound cues and delivery sheets.
+evals/video-editing/d26-questions-3.md	166	2f15ede2883c	-	0	Tests input gaps, music choices and worked-case judgement.
+evals/video-editing/d26-questions.md	202	1a544c5fa2f0	-	0	Tests measured filter behaviour for audio, colour and sync.
+evals/video-editing/d57-questions.md	148	fe227a0dc928	-	0	Tests upload export settings, media safety and flash rules.
+evals/video-editing/questions-2.md	97	2c4e6c2de88d	-	0	Tests loudness, sync, levels, reframing and shot matching.
+evals/video-editing/questions-3.md	139	92d8c74430a6	-	0	Tests sign-off floor, feedback notes and washed-out previews.
+evals/video-editing/questions-4.md	222	dfc047ec60ee	-	0	Tests cut stages, variants, licences and release safeguards.
+evals/video-editing/questions-gaps.md	6	6800f30109e7	-	0	Tests treating Audition and Pro Tools steps as unverified.
+evals/video-editing/questions-review-tools.md	46	4ef8479b7d61	-	0	Tests pace review and delivered-file colour and flash checks.
+evals/video-editing/questions.md	254	d4070dfab5dc	3cd011371f3b	2	Tests core loudness, Arabic title and ingest facts.
+evals/video-editing/rubric-2.md	131	d7cb01407bb0	-	0	Scores cut sign-off, colour shift and archive handling.
+evals/video-editing/rubric-4k.md	14	6a1257f8bca9	-	0	Scores refusing 4K renders even when asked in writing.
+evals/video-editing/rubric.md	180	1aafd34c03cc	-	0	Scores take choice, loudness, claims and flawed audio judgement.
+evals/video-editing/scenarios-2.md	38	6c7b4e9204c6	-	0	Sets results grading, reframing and missing-input report tasks.
+evals/video-editing/scenarios-3.md	50	982be72cbfa9	-	0	Sets ducking, shot matching, hand-over and title timing tasks.
+evals/video-editing/scenarios-4.md	46	1e0e66c43194	-	0	Sets cut scoring, mono collapse and missing-input scoring tasks.
+evals/video-editing/scenarios-4k.md	9	f6f836dec0dc	-	0	Sets one export task where a 4K ask arrives.
+evals/video-editing/scenarios-5.md	37	dec86493aa7e	-	0	Sets interview density, false cutaway and locked-change tasks.
+evals/video-editing/scenarios.md	64	349e77d6e9b3	-	0	Sets take choice, TV loudness, names and pacing tasks.
