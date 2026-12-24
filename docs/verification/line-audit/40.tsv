@@ -53,7 +53,7 @@ skills/social-media-manager/frameworks/ranking-signals.md	102	e18fec8af220	-	0	S
 skills/social-media-manager/frameworks/reels-scorecard.md	97	812adc6b7597	-	0	Diagnose a reel by watch time, likes and sends
 skills/social-media-manager/frameworks/rejected-tactics.md	73	9ec3c3b33c27	-	0	Refuse growth shortcuts and say why to the client
 skills/social-media-manager/frameworks/repurposing.md	107	a0b3881c0adc	6f3d9ef3435d	1	Fit one piece to every platform size without remaking it
-skills/social-media-manager/frameworks/response-matrix.md	150	af1c2eee847d	-	0	Decide who answers each kind of comment or message
+skills/social-media-manager/frameworks/response-matrix.md	150	2829e68e8780	-	0	Decide who answers each kind of comment or message
 skills/social-media-manager/frameworks/retention-analytics.md	119	0f27b7431b87	-	0	Read retention and conversion past likes
 skills/social-media-manager/frameworks/retention-engineering.md	135	ace64c0472f0	2a34355ed0f3	1	Engineer the first three seconds and what holds after
 skills/social-media-manager/frameworks/series.md	155	ceab51abddd2	-	0	Plan recurring series with a verdict date
@@ -62,7 +62,7 @@ skills/social-media-manager/frameworks/site-coverage.md	21	eed079f1f675	-	0	Coun
 skills/social-media-manager/frameworks/social-metrics.md	175	4549cc395508	-	0	Choose the metric that matches each post's job
 skills/social-media-manager/frameworks/social-seo.md	106	d20b267ac25a	183b1f9b7f3e	0	Write names, captions and titles people search for
 skills/social-media-manager/frameworks/sonic-branding.md	77	d6bdf3955b7c	-	0	Set a brand sound using only cleared music
-skills/social-media-manager/frameworks/staff-authored-content.md	73	581866a4309d	-	0	Let client staff write with one editor holding the voice
+skills/social-media-manager/frameworks/staff-authored-content.md	73	525ea57907d5	f1fa73e89ff7	1	Let client staff write with one editor holding the voice
 skills/social-media-manager/frameworks/studied-social.md	155	ff8a9ab89dc8	-	0	Point each craft judgement to work where it shows
 skills/social-media-manager/frameworks/trend-forecasting.md	100	4466755ba1a4	-	0	Judge whether a trend fits before riding it
 skills/social-media-manager/frameworks/vertical-cutdowns.md	111	682b62482b1a	-	0	Cut vertical versions with safe areas, captions and conform
@@ -119,8 +119,8 @@ skills/social-media-manager/playbooks/assess-new-client.md	261	ba4f6b849bba	e781
 skills/social-media-manager/playbooks/boost-handoff.md	110	639bdd68b1d0	-	0	Pick a post to boost and brief the ads specialist
 skills/social-media-manager/playbooks/brand-collaborations.md	94	4aaaf0f7db31	-	0	Plan a two-brand collaboration with consent and terms
 skills/social-media-manager/playbooks/briefing-conduct.md	276	e9ff2a755b32	5565c0469788	2	Behave correctly in a client briefing meeting
-skills/social-media-manager/playbooks/briefing-first-meeting.md	300	48e3532b3758	-	0	Cover every fact the first meeting must collect
-skills/social-media-manager/playbooks/briefing-hard-cases.md	241	50c932e4265e	29fbcd698cb5	4	Answer odd or out-of-scope asks in a briefing
+skills/social-media-manager/playbooks/briefing-first-meeting.md	300	28a1e023500a	e59e954427bd	1	Cover every fact the first meeting must collect
+skills/social-media-manager/playbooks/briefing-hard-cases.md	240	b4c71d625844	-	4	Answer odd or out-of-scope asks in a briefing
 skills/social-media-manager/playbooks/carousel-and-thumbnail-brief.md	80	a020a699c595	6b70d2e752f7	1	Brief and judge carousels, statics and thumbnails
 skills/social-media-manager/playbooks/community-management.md	92	e0c3281b8d18	-	0	Manage comments by written rule and escalation
 skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md	84	8de3b6d19c64	703a0cd2b54a	2	Keep a standing watch on rivals and benchmarks
@@ -131,7 +131,7 @@ skills/social-media-manager/playbooks/creator-collaboration.md	133	a09f94e5cd1a	
 skills/social-media-manager/playbooks/crisis.md	174	385269ef0c02	cecbfd909c4c	1	Stop, record and answer a spreading complaint
 skills/social-media-manager/playbooks/direct-the-video.md	129	7bdb84f95fa2	e00c654041ed	5	Take a video from script to reviewed master
 skills/social-media-manager/playbooks/generated-film-for-reels.md	101	eda2e0ccbc5a	-	0	Write a film request with shots and one spoken line
-skills/social-media-manager/playbooks/inbox-and-dms.md	86	32f2b686f5fe	-	0	Handle a direct message within the reply sheet
+skills/social-media-manager/playbooks/inbox-and-dms.md	86	4d9a15e02979	-	0	Handle a direct message within the reply sheet
 skills/social-media-manager/playbooks/instagram-account-stages.md	92	5a5c3f7e4560	-	0	Choose Instagram moves by follower stage
 skills/social-media-manager/playbooks/listening-to-ideas.md	90	de6a12642679	-	0	Turn repeated questions into the next posts
 skills/social-media-manager/playbooks/live-and-event-coverage.md	227	a6770885dff9	7e515522425b	1	Plan a live or event day the client runs
@@ -156,7 +156,7 @@ skills/social-media-manager/playbooks/production-vendors-and-budget.md	93	ba5835
 skills/social-media-manager/playbooks/profile-and-search.md	115	48bd7cb08038	-	0	Fix profile names, bios and links for search
 skills/social-media-manager/playbooks/repurposing-flywheel.md	110	aad3154e9f27	-	0	Mine one long asset into a month of pieces
 skills/social-media-manager/playbooks/schedule-and-publish.md	118	d9241dd994bb	f9d606500938	2	Schedule, check and log each released post
-skills/social-media-manager/playbooks/scheduling-service.md	158	3333b7fcedf9	4b8647ec7026	1	Run posting through client connections at UAE hours
+skills/social-media-manager/playbooks/scheduling-service.md	159	57d5b366877e	-	1	Run posting through client connections at UAE hours
 skills/social-media-manager/playbooks/signoff-workflow.md	136	bcb5de4b79dc	1cd378b50c1c	1	Move a post through sign-off, approval and release
 skills/social-media-manager/playbooks/social-commerce-and-dm-funnels.md	78	b8865ff05fcd	f19bcad01fe3	2	Specify a comment-to-message funnel for a client
 skills/social-media-manager/playbooks/social-study.md	190	6f5bf50e7525	e5dd63692930	5	Study client and five rivals before any plan

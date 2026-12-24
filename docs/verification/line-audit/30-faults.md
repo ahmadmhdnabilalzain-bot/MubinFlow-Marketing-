@@ -514,3 +514,27 @@ Each entry: file, line as read, what it said, what it says now, why.
   103. Said: we suppress and run the send. Now: we advise the client. Why: 4uf.
 - `skills/marketing-analyst/frameworks/list-health-and-deliverability.md` line
   141. Said: suppress and send ourselves. Now: advise the client to. Why: 4uf.
+
+## Final sweep
+
+- skills/managing-director/SKILL.md line 91. Said: price is rounded up to AED
+  10. Now: never rounded by hand. Why: 4qy.
+- skills/managing-director/frameworks/contract-terms.md line 124. Said: new
+  order quoted and rounded up to AED 10. Now: owner's set price, no rounding.
+  Why: 4qy.
+- skills/managing-director/frameworks/contract-terms.md line 98. Said: a shoot
+  offered as a one-off service. Now: shoot removed. Why: shoots are not sold.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 66. Said:
+  45 days triggers a first call. Now: a written chase. Why: no calls (4wd).
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 107. Said:
+  longer terms can be priced. Now: no terms; full price in advance. Why: 4qs.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 116. Said:
+  day 7 call. Now: day 7 written note. Why: 4wd.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 124. Said:
+  a 45-day term is quoted. Now: no term; next order paid in advance. Why: 4qs
+  and no quotes.
+- skills/managing-director/playbooks/pricing-and-packaging.md line 70. Said:
+  take payment in advance as a discount alternative. Now: payment is always in
+  advance. Why: 4qs.
+- skills/managing-director/playbooks/pricing-and-packaging.md line 38. Said:
+  the quotation. Now: the price. Why: we send no quote.

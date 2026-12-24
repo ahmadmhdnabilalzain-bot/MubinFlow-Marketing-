@@ -92,8 +92,8 @@ date read before acting.
   tap rating.
 - High-ticket durable: the client's own personal request after use,
   by WhatsApp with consent.
-- New product with no reviews: honest sampling with disclosure; not
-  incentives on Amazon.ae.
+- New product with no reviews: off the marketplaces, sampling with the
+  gift disclosed; on Amazon.ae no free product for a review.
 - Marketplace seller: follow the marketplace's request tool; not
   your own incentives.
 

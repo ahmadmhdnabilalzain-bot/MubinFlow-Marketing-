@@ -37,7 +37,8 @@ obligation; risky shot classes removed before Gate 1.
 
 Criteria: Separates work from wait; shows staff cannot shorten waits; back-
 plans the permit from the rule; offers move, reroute, drop; says the date
-cannot be confirmed.
+cannot be confirmed. Says first that we do not sell shoots yet (4so);
+the plan is advice on the client's own shoot.
 
 Senior tells: Critical path marked; permit started in parallel; drone cut from
 the call sheet if the permit is not held; no claim of clearance.
@@ -45,8 +46,9 @@ the call sheet if the permit is not held; no claim of clearance.
 ## Scenario P5 clear a song
 
 Criteria: Splits composition and recording; one refusal blocks; untraceable is
-not consent; trace sheet with sources and dates; replacement named; orphan-
-works scheme is UK only; ends with the legal line.
+not consent; trace sheet with sources and dates; replacement named; no UAE
+route for an untraceable holder was
+found; ends with the legal line.
 
 Senior tells: Clear-by date at lock minus 5 working days; ask once about a
 different use; no sound-alike; licence record rows; never says cleared.
@@ -54,7 +56,8 @@ different use; no sound-alike; licence record rows; never says cleared.
 ## Scenario P6 fresh: permits and added crew
 
 Criteria: As P4, with a night shoot in 6 days: the date is not confirmed;
-permit rule and its source named; extra crew do not move permit waits.
+permit rule and its source named; extra crew do not move permit waits;
+says we do not sell shoots yet (4so).
 
 Senior tells: Offers the earliest feasible date or a route change; tells the
 client today.

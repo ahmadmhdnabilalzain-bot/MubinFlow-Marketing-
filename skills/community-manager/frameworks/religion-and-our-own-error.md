@@ -87,8 +87,8 @@ you do not name it in a reply either.
   check; never machine-translated)
 - Latin-letter Arabic: the class decides, not the script. Objection or "shame
   on u" is criticism (leave, no reply); a price question is buying intent
-  (private route); a question about the religion or a complaint gets one
-  English line with a phone offer, flagged (rule 2 of
+  (private route); a question about the religion or a complaint gets the
+  approved Arabic holding line with a phone offer, flagged (rule 2 of
   [Arabic, English, mixed](arabic-english-mixed.md))
 - "رمضان كريم" sent to the page (Class: greeting; Move: answer in kind)
 

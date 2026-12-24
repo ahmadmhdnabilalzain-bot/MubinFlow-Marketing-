@@ -31,12 +31,13 @@ exception, 31 retired (404). Staging crawl of the old list: 1,209 of
 1,209 live rows reach a 200 after one hop. Pass.
 
 **Dates.** Tuesday, 05:00 to 07:00 UAE time; ads frozen from Monday
-18:00.
+18:00. The client's team runs every step: we hold no access and keep no
+watch after delivery.
 
 | Time | Step |
 |------|------|
 | Mon -3 days | Content freeze; DNS time to live 86,400 s to 300 s |
-| Mon -1 day | Go or no-go; rollback owner: operations-manager |
+| Mon -1 day | Go or no-go; rollback owner: client's developer |
 | 04:00 | Backup, DNS export copied, access checked |
 | 05:00 | Switch at the client's own provider, owner's approval logged |
 | 05:15 | Smoke on phone: both languages, cart, card, COD, Tabby |
@@ -49,8 +50,7 @@ exception, 31 retired (404). Staging crawl of the old list: 1,209 of
 read-only, for 30 days.
 
 **Monitoring trigger.** Organic down over 20 % for 3 days: check
-redirects and indexing, tell the performance-lead, decide with the
-operations-manager.
+redirects and indexing; their team decides.
 
 **Sign-in.** Passkeys tested with a password fallback and a phone
 without a passkey; prerender off for cart and checkout.

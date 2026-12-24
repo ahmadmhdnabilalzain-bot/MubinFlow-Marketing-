@@ -70,7 +70,8 @@ reception wants replies to comments and messages: that is the ads
 management service (4uo), a separate order with its own form. The
 content service never asks for `comments` or `messaging`. Health
 questions, prices and complaints go to the clinic and the account
-manager, unanswered. Google reviews are not part of this service [S2].
+manager, unanswered. Google reviews are not part of this service
+[judgment].
 
 **Links.** The clinic's booking link cannot go in an Instagram
 caption as a link, and a posting-only account cannot post a first

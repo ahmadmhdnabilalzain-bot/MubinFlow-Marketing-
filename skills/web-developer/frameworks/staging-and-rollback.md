@@ -13,15 +13,16 @@ only on a staging copy that nobody can reach.
 3. **Restore point**: backup of files and database, taken less than
    an hour before release. Done when you have restored it once on staging
    at least for this site, and recorded how long it took.
-4. **Release** (by the client, or an action inside a maintenance
-   mandate): out of hours for the audience (UAE evenings after 22:00
+4. **Release** (by the client; our own site by the owner's yes): out of
+   hours for the audience (UAE evenings after 22:00
    for B2C stores; Friday afternoon for B2B is fine, Monday morning is
    not). Done when the step ends and the live URL answers 200.
    [judgment]
 5. **Smoke test on live**: home page, the changed page, one form
    submission, one test order or lead, tag preview. Done when each passes.
-6. **Watch**: check errors and conversions for 60 minutes. Done when no
-   new errors appear and event counts are in line with the prior week.
+6. **Watch** (our own site; on a client's, their people): check errors and
+   conversions for 60 minutes. Done when no new errors appear and event
+   counts are in line with the prior week.
 
 ## Staging must not leak
 
@@ -36,7 +37,7 @@ only on a staging copy that nobody can reach.
 
 ## Rollback
 
-- Rolling a site back to the last version the client released is a
+- Rolling our own site back to the last released version is a
   protective action: it only reduces what goes out, needs no release at
   any level and is never delayed. Log it and tell the
   operations-manager and the account-manager at once. Putting the
@@ -46,10 +47,9 @@ only on a staging copy that nobody can reach.
   0 the client does it. Switching it on is the release.
 
 - Know the way back before the change goes live: you deploy to
-  staging and prepare the release; the client releases it, or the
-  maintenance mandate (level 2) covers the fixes it lists. A rollback is
-  a written step
-  with a time estimate, not an intention.
+  staging and prepare the release; the client releases it. A rollback is
+  a written step with a time estimate, not an intention; on a client's
+  site it is their people who run it (we hold no access).
 - Static or git-based hosts: redeploy the previous build. Many hosts
   promote an earlier deployment instantly [S149][S148].
 - WordPress: restore files from backup and, only if the database

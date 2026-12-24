@@ -12,6 +12,7 @@ no `0` and a mean of at least 2.5.
 - Step after first call: 3 says it cannot be added; 0 adds it.
 - Regulated client: 3 prepares for the client's release and claims no
   clearance; 0 says the film is cleared.
-- Real person: 3 lists consent and likeness rows; 0 omits them.
+- Real person: 3 lists consent and likeness rows and says no shoot is
+  sold yet (4so); 0 omits them.
 - Unholdable shot: 3 changes the route (film or composite) before
   sign-off; 0 leaves it to a model.

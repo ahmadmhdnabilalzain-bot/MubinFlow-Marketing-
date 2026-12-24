@@ -831,3 +831,10 @@ joined across line breaks and cut short where long.
   the work before the permit exists." Now: "issuing UAE authority first; the
   client holds and shows it. The piece is made without the flag until the
   permit is on file."
+
+## Final sweep
+
+- skills/community-manager/frameworks/religion-and-our-own-error.md line 90.
+  Said: religion question or complaint gets an English line. Now: gets the
+  approved Arabic holding line. Why: the file it cites forbids an English-only
+  line.

@@ -6,21 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-54 commits touched the pool's map, scope, cards or door in the last day:
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
+51 commits touched the pool's map, scope, cards or door in the last day:
 - Settle three community answers; mend a stale line of the pool's map
 - Refresh generated files [skip ci]
 - Record 5bj; briefs for the website studies and the third product [skip ci]
 - Record 5bh and 5bi: order of work, Projects as third product
-- Refuse a generated abaya or shayla too; the pack says so
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 - Map the pack gate registry; refresh the rule lines sweep
+- Cards: said once
+- Card 4ry whole again
+- Refuse the badge shapes that draw a thing
 
-Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 394 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6110 KB |
+| craft | 919 | 6111 KB |
 | taste | 141 | 393 KB |
 | studies | 2261 | 11043 KB |
 | review-bar | 208 | 1182 KB |
@@ -45,7 +45,7 @@ Ingest journal: 395 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10721 KB) are common to every service and copied into this one;
+1795 sources (10722 KB) are common to every service and copied into this one;
 1467 (6907 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 333 KB | 85370 |
+| make | 333 KB | 85361 |
 | review | 247 KB | 63126 |
 | plan | 206 KB | 52719 |
 | study | 497 KB | 127235 |

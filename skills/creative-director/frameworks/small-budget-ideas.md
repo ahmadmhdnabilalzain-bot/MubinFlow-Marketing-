@@ -96,7 +96,7 @@ where buyers are; add the shares and say the sum.
 - One micro creator (advice only: the client's own arrangement) with
   the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
-- Reserve: 10 per cent. Sum: 30+40+10+10+10 = 100.
+- Reserve: 10 per cent. Sum: 20+50+10+10+10 = 100.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
 budget; a boosted post with no target; stock footage; smart faces.
