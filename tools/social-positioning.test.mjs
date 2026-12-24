@@ -2,6 +2,7 @@
 // for it before a word is written; a campaign that lands no filed
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -1,0 +1,25 @@
+{
+  "card": "card-b-3",
+  "headline": "See your whole business clearly",
+  "outcome": "held",
+  "reasons": [
+    "Insurance Brokers app screenshot, top menu: 'Expected commission' appears misspelt as 'Expacted commission'",
+    "Insurance Brokers app screenshot, filter chips: 'Overdue 6' appears misspelt as 'Overdua 6'"
+  ],
+  "rounds": 2,
+  "costUsd": 0.3084,
+  "seconds": 99,
+  "linesRead": [
+    "MubinFlow",
+    "See your whole business clearly",
+    "Complete sector systems from MubinFlow: MubinFlow - Insurance Brokers for everything in",
+    "insurance broking, MubinFlow - Marketing for everything in marketing, built for UAE",
+    "companies of every size.",
+    "MubinFlow - Insurance Brokers",
+    "Live",
+    "Book a demo",
+    "MubinFlow - Marketing",
+    "Live",
+    "Start Marketing"
+  ]
+}

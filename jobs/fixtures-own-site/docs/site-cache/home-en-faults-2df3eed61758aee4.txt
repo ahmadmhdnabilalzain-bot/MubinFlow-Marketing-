@@ -1,0 +1,4 @@
+- home: heading: the brand is written "MubinFlow - <Product>" in Latin: "MubinFlow builds complete systems, sector by sector"; name the full product there, or say "we" or "our products"
+- home: text: the brand is written "MubinFlow - <Product>" in Latin: "MubinFlow is an all-in-one business solution for UAE companies of every size, built sector by sector."; name the full product there, or say "we" or "our products"
+- home: text: the brand is written "MubinFlow - <Product>" in Latin: "Where most business software sells separate modules, each MubinFlow product is a complete system for one sector."; name the full product there, or say "we" or "our products"
+- home: closing: the brand is written "MubinFlow - <Product>" in Latin: "Bring your business onto MubinFlow"; name the full product there, or say "we" or "our products"

@@ -15,7 +15,7 @@ import { standInSeat } from './lib/site-standins-testkit.mjs';
 import { legalRow } from './lib/site-legal.mjs';
 
 const order = { ...JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8')), languages: ['ar'] };
+  'jobs/fixtures-own-site/order.json', 'utf8')), languages: ['ar'] };
 
 const run = async (draft) => {
   const log = [];
