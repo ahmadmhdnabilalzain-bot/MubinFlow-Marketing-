@@ -81,6 +81,7 @@ rely on; its output is judged as a source, never trusted as a master.
   rendered video** (see [code-rendered
   video](code-rendered-video.md)) fits many versions of a fixed graphic.
 - **CapCut output is a source**, judged and probed, never a master; a
-  creator's CapCut cut is rebuilt in the suite or hand-checked.
+  creator's CapCut cut is rebuilt in the suite or put through the final
+  film audit.
 - **A render with alpha, named and probed** is the only form in which an
   After Effects result returns.

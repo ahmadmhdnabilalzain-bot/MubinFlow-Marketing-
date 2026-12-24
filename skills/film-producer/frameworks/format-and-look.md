@@ -169,7 +169,8 @@ check; the arithmetic only tells you where to look. [judgment]
 
 ## Looks by brief
 
-- Luxury or fragrance: 2.39:1 or 1.85:1, 24 fps, 180 degrees,
+- Luxury or fragrance: 2.39:1 or 1.85:1, 24 fps, 180 degrees (172.8
+  under mains light),
   modern spherical or anamorphic, low-key 4:1 to 8:1, a cool-warm
   grade, fine grain, a slow locked or dolly move.
 - Food and hospitality: 16:9 or 4:5, 24 or 30 fps, a Cooke-type

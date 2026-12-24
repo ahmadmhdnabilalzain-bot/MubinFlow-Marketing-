@@ -1,0 +1,51 @@
+{
+ "topic": "line-audit unit 26",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "plan-score-against-pass-mark",
+   "question": [
+    "Is a production plan held to 90 of 100 or to the plan sheet's gates?"
+   ],
+   "status": "lead",
+   "answer": [
+    "4uc says every judged piece; the plan sheet signs off at an",
+    "average of 7.5 of 10. Say whether a plan is a judged piece."
+   ],
+   "sides": [
+    {
+     "file": "skills/film-producer/checklists/plan-check.md",
+     "says": [
+      "the pass mark is 90 for every piece"
+     ]
+    },
+    {
+     "file": "skills/video-production/plan-scoring.md",
+     "says": [
+      "Average 7.5 or more with no line below 6: to sign-off."
+     ]
+    }
+   ],
+   "authority": [
+    "LEDGER 4uc"
+   ],
+   "places": [
+    {
+     "dir": "skills/film-producer/examples",
+     "file": "daleel-production-plan.md",
+     "line": 133,
+     "says": [
+      "Average: 7.4 ... Verdict: to sign-off"
+     ],
+     "becomes": [
+      "under the sheet's 7.5 (no gate covers 6.0 to 7.4 with no low line)"
+     ]
+    }
+   ]
+  }
+ ]
+}

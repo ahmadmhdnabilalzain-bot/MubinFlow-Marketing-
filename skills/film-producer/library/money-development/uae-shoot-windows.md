@@ -92,5 +92,5 @@ and moves the actors' hot-weather dress to the interior.
 
 ## Run here
 
-`scripts/sun-times.mjs` for the 15th of each month; table copied
+`scripts/sun-times.mjs` for the 15th of five months; table copied
 from [S7300] on 2026-12-14. No forecast was read.

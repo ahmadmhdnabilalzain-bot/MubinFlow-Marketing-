@@ -23,8 +23,8 @@ and the tool's strength, in this order of questions:
 
 ## By brief
 
-- 30 s hero film in three sizes: Resolve edit page, then FFmpeg for the
-  sizes. Not a scripted cut: it cannot judge rhythm.
+- 30 s hero film in three sizes: the house engine (Blender with FFmpeg),
+  then FFmpeg for the sizes. Not a scripted cut: it cannot judge rhythm.
 - 40 versions of one spot: FFmpeg or MoviePy by list. Not a seat: it
   repeats the clicks 40 times.
 - Interview film: a transcript paper edit, then a seat. Not

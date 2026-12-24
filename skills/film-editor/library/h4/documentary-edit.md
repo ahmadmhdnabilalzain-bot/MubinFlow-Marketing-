@@ -30,8 +30,9 @@ and a log of every line used and where it came from.
    with 70 % interview holds about 525 words of speech. [judgment]
    Arabic speech runs at a different rate; measure the speaker.
 4. Assemble from the paper edit; leave the interviewer out, so the
-   answer stands alone. Ask the director for pick-ups if a line needs
-   its question.
+   answer stands alone. If a line needs its question, ask the client,
+   through the Creative Director, for more of their footage: we shoot
+   nothing (4so).
 5. Cover the joins: each cut inside one answer needs a cutaway or a
    change of angle, or it jumps. Cutaways come from the place and the
    hands, not from stock. Use the 2:1 rule as a start: for every 2 s
