@@ -20,20 +20,20 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 862 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2834 sources, 17252 KB.
+2834 sources, 17280 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 201 KB |
-| craft | 1495 | 9914 KB |
+| craft | 1495 | 9936 KB |
 | taste | 41 | 131 KB |
-| studies | 966 | 5301 KB |
-| review-bar | 268 | 1452 KB |
+| studies | 966 | 5306 KB |
+| review-bar | 268 | 1453 KB |
 | order-steps | 36 | 254 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,8 +45,8 @@ Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
-835 (5268 KB) are shared with some services; 203 (1344 KB) are this service's
+1796 sources (10658 KB) are common to every service and copied into this one;
+835 (5286 KB) are shared with some services; 203 (1354 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 359 KB | 91965 |
-| review | 215 KB | 54930 |
-| plan | 178 KB | 45643 |
-| study | 301 KB | 77126 |
-| all | 174 KB | 44519 |
+| make | 359 KB | 91966 |
+| review | 215 KB | 54916 |
+| plan | 178 KB | 45629 |
+| study | 301 KB | 77112 |
+| all | 174 KB | 44504 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356816 | 89204 |
+| stable door prefix (cached) | 356818 | 89205 |
 | pack list after it | 462 | 116 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads
