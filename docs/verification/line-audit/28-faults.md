@@ -133,9 +133,10 @@
   owner, which agents do not. Now whoever asked.
 - skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md: cited a
   "six-market read"; we serve the UAE only (4fq).
-- skills/gulf-reader/SKILL.md, frameworks/register-by-audience-and-channel.md,
-  playbooks/read-a-business-website.md and
-  frameworks/website-culture-and-trust-cues.md (all under skills/gulf-reader/):
+- skills/gulf-reader/SKILL.md,
+  skills/gulf-reader/frameworks/register-by-audience-and-channel.md,
+  skills/gulf-reader/playbooks/read-a-business-website.md and
+  skills/gulf-reader/frameworks/website-culture-and-trust-cues.md:
   said a site never carries dialect. 4rh (newer than 4ke) lets a client ask for
   one. Now "unless asked". The website playbook also demanded parity for
   languages the client did not choose (5bf).
