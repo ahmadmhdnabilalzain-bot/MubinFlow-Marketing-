@@ -141,7 +141,8 @@
   },
   {
    "id": "real-estate-architecture-hospitality",
-   "guide": "skills/taste/library/sector-bars/real-estate-architecture-hospitality.md",
+   "guide":
+    "skills/taste/library/sector-bars/real-estate-architecture-hospitality.md",
    "references": [
     {
      "name": "Hubtown",
@@ -720,7 +721,8 @@
   },
   {
    "id": "climate-sustainability-non-profit",
-   "guide": "skills/taste/library/sector-bars/climate-sustainability-non-profit.md",
+   "guide":
+    "skills/taste/library/sector-bars/climate-sustainability-non-profit.md",
    "references": [
     {
      "name": "Sea Shepherd, No Fishing Net",
