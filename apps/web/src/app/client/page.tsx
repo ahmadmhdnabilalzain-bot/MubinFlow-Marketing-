@@ -10,6 +10,7 @@ import { HomeLead, HomeMonth, leadOf }
 import { HomePlaces } from "../../components/client/home-places";
 import { businessOf, homeMonth, homeTrend, monthOfWorks }
   from "../../server/data/home-month";
+import { shownLang } from "../../../../../org/client-arabic/lines";
 import { appLine } from "../../lib/app-lines";
 import { isPayStep } from "../../lib/step-action";
 import { StepWords } from "../../components/client/step-words";
@@ -105,7 +106,8 @@ export default async function ClientHome() {
   const lead = leadOf(works);
   const words = { title: monthName, website: setup("website"),
     waiting: appLine("social", "month.status.waiting", lang),
-    film: appLine("social", "month.film", lang) };
+    film: appLine("social", "month.film", lang),
+    held: shownLang(lang, "social.month.film") };
   // the home is wider than the other pages' column
   return <div className={"home-look "
     + "lg:mx-[calc(50%-min(50vw-2.5rem,44rem))]"}>

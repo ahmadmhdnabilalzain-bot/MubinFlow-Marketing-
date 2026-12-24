@@ -14,7 +14,9 @@ export type Work = { key: string; shape: Shape; src: string;
   /** A platform name, or "website". */
   place: string; waits: boolean;
   /** What the picture shows, for a reader who cannot see it. */
-  alt: string };
+  alt: string;
+  /** "en" when `alt` is English, so an Arabic page can say so. */
+  altLang?: "en" | undefined };
 
 const SHAPE = { post: "post", carousel: "post", story: "film",
   reel: "film" } as const;
@@ -34,7 +36,8 @@ Promise<Result<Work[]>> {
       href: `/client/month/${encodeURIComponent(order)}#piece-${p.id}`,
       day: p.day, time: p.time, place: p.platform,
       waits: p.status === "waiting",
-      alt: (p.caption.en ?? p.caption.ar ?? "").slice(0, 90) }];
+      alt: (p.caption.en ?? p.caption.ar ?? "").slice(0, 90),
+      altLang: p.caption.en ? "en" : undefined }];
   }));
 }
 
@@ -50,7 +53,7 @@ async function pageOf(seat: Seat, client: string, order: string,
   return yes({ key: `${order}/page`, shape: "page", src: c.image,
     href: `/client/job/${job}/concepts`, place: "website",
     day: pick?.at.slice(0, 10) ?? day, waits: !pick,
-    alt: c.headline.en });
+    alt: c.headline.en, altLang: "en" });
 }
 
 export type OrderDay = { id: string; period: { start: string } };

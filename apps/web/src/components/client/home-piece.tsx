@@ -14,7 +14,9 @@ const PLACES: Record<string, string> = { instagram: "Instagram",
   threads: "Threads" };
 
 export type PieceWords = { website: string; waiting: string;
-  film: string };
+  film: string;
+  /** "en" while the two lines above await their Arabic. */
+  held: "en" | "ar" };
 
 export const dayOf = (locale: string, iso: string) =>
   new Intl.DateTimeFormat(locale === "ar" ? "ar-AE-u-nu-latn" : "en-GB",
@@ -30,10 +32,11 @@ export function PiecePicture({ w, words, lead = false }: { w: Work;
         className="home-glow" /> : null}
     <span className="block size-full overflow-hidden rounded-[inherit]">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={withBase(w.src)} alt={w.alt}
+      <img src={withBase(w.src)} alt={w.alt} lang={w.altLang}
         loading={lead ? "eager" : "lazy"}
         className="size-full object-cover object-top" /></span>
     {w.shape === "film" ? <span aria-label={words.film} role="img"
+        lang={words.held}
       className={"absolute end-2 bottom-2 grid size-9 place-items-center "
         + "rounded-full bg-black/55 text-white backdrop-blur"}>
       <Play size={16} fill="currentColor" aria-hidden /></span> : null}
@@ -43,7 +46,8 @@ export function PiecePicture({ w, words, lead = false }: { w: Work;
       + "font-semibold leading-tight text-white backdrop-blur",
       lead ? "text-[1rem]" : "text-[0.75rem]")}>
       <span aria-hidden className="size-2 rounded-full bg-app-mark" />
-      <span className={!lead && w.shape === "film" ? "sr-only" : ""}>
+      <span lang={words.held} dir="auto"
+        className={!lead && w.shape === "film" ? "sr-only" : ""}>
         {words.waiting}</span></span> : null}
   </Link>;
 }
@@ -53,6 +57,7 @@ export function PieceNote({ w, words, locale }: { w: Work;
   return <p className={"m-0 mt-2 flex flex-wrap gap-x-2 text-[0.9375rem] "
     + "leading-snug md:text-[1.125rem]"}>
     <span className="font-semibold">{dayOf(locale, w.day)}</span>
-    <span className="text-app-text-3">{w.place === "website"
+    <span className="text-app-text-3"
+      lang={w.place === "website" ? undefined : "en"}>{w.place === "website"
       ? words.website : PLACES[w.place] ?? w.place}</span></p>;
 }
