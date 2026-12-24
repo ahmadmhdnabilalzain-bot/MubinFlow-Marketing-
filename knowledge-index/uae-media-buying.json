@@ -158,18 +158,18 @@
   ]},
   {"file":
    "public-space-rules.md",
-   "hash":"e5658aa49a",
+   "hash":"4a91b6a954",
    "tags":[
-   "permitting","site","dubai","unverified","content","media","roads",
-   "rules"
+   "permitting","site","dubai","rules","unverified","content","media",
+   "roads"
   ],"sections":[
    [1,1,"Rules for advertising in public space"],
    [11,2,"Dubai"],
-   [51,2,"Abu Dhabi"],
-   [67,2,"Northern emirates"],
-   [93,2,"Procedure for a site"],
-   [106,2,"Failure modes"],
-   [119,2,"Choosing"]
+   [52,2,"Abu Dhabi"],
+   [68,2,"Northern emirates"],
+   [94,2,"Procedure for a site"],
+   [107,2,"Failure modes"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "rates-and-budgets.md",

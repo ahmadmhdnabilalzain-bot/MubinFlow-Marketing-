@@ -10758,7 +10758,7 @@
   },
   {
    "id": "evals/ppc-specialist/questions-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "Expected: videos up to 10 minutes; at most 10,000 Spark ",
@@ -13559,10 +13559,12 @@
   },
   {
    "id": "evals/uae-media-buying/d49-questions.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Why refuse roadside for a AED 18,000 budget?"
+    "Expected: Not approved; use a still, each frame whole, ",
+    "never a story sequence. ⏎ Why refuse roadside for a AED ",
+    "18,000 budget?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -82298,7 +82300,7 @@
   },
   {
    "id": "skills/marketing-analyst/playbooks/effectiveness-case.md",
-   "rules": 15,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "target set before launch, and a result window of at least ",
@@ -82516,12 +82518,11 @@
   },
   {
    "id": "skills/marketing-analyst/templates/effectiveness-case.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "on a weak chain before them. The page gives no ",
-    "percentages; do not ⏎ - What did not work: at least one ",
-    "honest miss."
+    "percentages; do not ⏎ never our price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89006,20 +89007,6 @@
    ]
   },
   {
-   "id": "skills/out-of-home/refresh-and-gaps.md",
-   "rules": 1,
-   "kinds": "social-campaigns",
-   "words": [
-    "page and never work around the block."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/out-of-home/restricted-content-flags.md",
    "rules": 6,
    "kinds": "social-campaigns",
@@ -92604,12 +92591,12 @@
   },
   {
    "id": "skills/ppc-specialist/library/m17/rescue-an-account.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "one person [S11600]: advise a second, never a condition. ",
-    "Also ⏎ release level. Pause, never delete: history feeds ",
-    "bidding."
+    "Also ⏎ are those in `scripts/triage-account.mjs`: read it, ",
+    "never run it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92703,7 +92690,7 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/craft-comparison.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "do not write the reference from memory of it: use only the ",
@@ -104420,7 +104407,7 @@
   },
   {
    "id": "skills/uae-media-buying/public-space-rules.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "- Banned locations include historic buildings, places of ",

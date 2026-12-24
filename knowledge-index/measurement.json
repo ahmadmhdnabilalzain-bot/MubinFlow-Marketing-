@@ -747,7 +747,7 @@
   ]},
   {"file":
    "small-sample-decisions.md",
-   "hash":"cc01dd691a",
+   "hash":"6e832f1652",
    "tags":[
    "test","rule","stopping","percent","counts","interval","leads",
    "change"
@@ -757,10 +757,10 @@
    [22,2,"Can we stop or call it"],
    [58,2,"Worded verdicts"],
    [86,2,"Sizing and the test that cannot be sized"],
-   [109,2,"Noise in counts and ratios"],
-   [121,3,"Automatic rules fire on noise"],
-   [150,2,"Choosing"],
-   [163,2,"Failure modes"]
+   [110,2,"Noise in counts and ratios"],
+   [122,3,"Automatic rules fire on noise"],
+   [151,2,"Choosing"],
+   [165,2,"Failure modes"]
   ]},
   {"file":
    "sources.md",

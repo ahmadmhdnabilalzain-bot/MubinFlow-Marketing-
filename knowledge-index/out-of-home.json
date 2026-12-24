@@ -115,18 +115,18 @@
   ]},
   {"file":
    "landscape-and-owners.md",
-   "hash":"9de72babd0",
+   "hash":"f399df7432",
    "tags":[
    "dubai","owners","permits","content","advertising","media",
-   "municipality","site"
+   "municipality","reading"
   ],"sections":[
    [1,1,"UAE landscape and who decides"],
    [5,2,"The market in one paragraph"],
    [13,2,"Dubai: who does what"],
-   [45,2,"Abu Dhabi: who does what"],
-   [63,2,"Other emirates"],
-   [69,2,"First moves on a new job"],
-   [84,2,"Choosing"]
+   [47,2,"Abu Dhabi: who does what"],
+   [65,2,"Other emirates"],
+   [71,2,"First moves on a new job"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "led-wall-test-card.md",
@@ -172,16 +172,16 @@
   ]},
   {"file":
    "refresh-and-gaps.md",
-   "hash":"176e315a5f",
+   "hash":"115212dd86",
    "tags":[
-   "dubai","owner","reading","media","blocked","spec","content","dhabi"
+   "reading","dubai","owner","media","spec","content","dhabi","motion"
   ],"sections":[
    [1,1,"Refresh and known gaps"],
    [5,2,"When to re-check"],
-   [16,2,"Known gaps on 2026-12-10"],
-   [34,2,"How to close each gap"],
-   [46,2,"Sources that are weaker than they look"],
-   [52,2,"Choosing"]
+   [16,2,"Known gaps on 2026-12-14"],
+   [37,2,"How to close each gap"],
+   [48,2,"Sources that are weaker than they look"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "restricted-content-flags.md",

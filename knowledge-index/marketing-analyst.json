@@ -425,7 +425,7 @@
   ]},
   {"file":
    "effectiveness-case-daleel.md",
-   "hash":"f6af1699c8",
+   "hash":"bba8910da1",
    "tags":[
    "booked","monthly","calls","jobs","target","baseline","daleel","peak"
   ],"sections":[
@@ -1833,7 +1833,7 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"a7fafdef41",
+   "hash":"b23a6a6870",
    "tags":[
    "results","case","done","test","objective","baseline","client",
    "figures"
@@ -2066,13 +2066,13 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"e0bb2e8af6",
+   "hash":"6ce6b3fac6",
    "tags":[
    "results","case","client","dates","entry","target","objective",
    "source"
   ],"sections":[
    [1,1,"Template: effectiveness-case"],
-   [80,2,"Field notes for a senior"]
+   [81,2,"Field notes for a senior"]
   ]},
   {"file":
    "learning-log.md",
