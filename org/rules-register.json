@@ -30174,7 +30174,8 @@
     "by a test."
    ],
    "also": [
-    "tools/prompt-door.test.mjs"
+    "tools/prompt-door.test.mjs",
+    "packages/media-gen/tests/written-prompt.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

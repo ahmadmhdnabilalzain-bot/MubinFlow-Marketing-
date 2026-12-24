@@ -46,7 +46,7 @@ function readOrderAt(file) {
 
 /** The order of this call: the one in hand, else a command-line
  * caller's MF_ORDER_FILE. */
-const orderInHand = () => store.getStore()?.()
+export const orderInHand = () => store.getStore()?.()
   ?? (process.env.MF_ORDER_FILE
     ? readOrderAt(process.env.MF_ORDER_FILE) : null);
 

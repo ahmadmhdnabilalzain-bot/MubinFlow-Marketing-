@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MubinFlow</title>
+<style>:root{--ink:#10151C;--paper:#F4F6F8;--accent:#F7C948;
+--slate:#AEB7C4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ink);color:var(--paper);
+font-family:"Inter Tight", "Helvetica Neue", Arial,
+sans-serif;line-height:1.45}
+a{color:var(--paper)}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+h1{font-size:clamp(2rem,4vw,3.8rem);line-height:1.06;margin:0;
+letter-spacing:-.025em;text-wrap:balance}
+.wi-head{padding:clamp(1.2rem,4vh,3rem) 7vw 0;position:relative;z-index:2;
+pointer-events:none}
+.wi-head a{pointer-events:auto}
+.wi-brand{font-weight:700;font-size:1.5rem;margin:0 0 3vh}
+.wi-intro{display:grid;grid-template-columns:1.6fr 1fr;gap:4vw;
+align-items:end}
+.wi-lead{color:var(--slate);margin:0 0 1.2rem}
+.wi-links{display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap}
+.wi-button{background:var(--accent);color:var(--ink);padding:.7rem 1.4rem;
+border-radius:.6rem;font-weight:600;text-decoration:none}
+.wi-leaves{list-style:none;margin:2rem 0;padding:0 7vw;display:grid;
+grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:2rem}
+.wi-card img{width:100%;aspect-ratio:16/10;object-fit:contain}
+.wi-name{font-weight:600;font-size:1.05rem}
+.wi-summary{color:var(--slate);margin:.3rem 0}
+.wi-contact{padding:14vh 7vw;position:relative;background:var(--ink)}
+.wi-3d .wi-opening{height:300vh}
+.wi-3d .wi-pin{position:sticky;top:0;height:100svh;overflow:hidden;
+touch-action:pan-y;display:flex;flex-direction:column}
+.wi-canvas{display:none}
+.wi-3d .wi-canvas{display:block;position:absolute;inset:0;width:100%;
+height:100%}
+.wi-3d .wi-slot{flex:1;margin:2vh 4vw 9vh}
+.wi-3d .wi-leaves{display:contents}
+.wi-3d .wi-leaf{position:absolute;left:0;top:0;z-index:3;
+white-space:nowrap;text-align:center;will-change:transform}
+.wi-3d .wi-card,.wi-3d .wi-summary{display:none}
+.wi-3d:not([data-ready]) .wi-leaf{visibility:hidden}
+.wi-button:hover{filter:brightness(1.12)}
+.wi-link:hover,.wi-contact a:hover{color:var(--accent)}
+.wi-name:hover,.wi-back:hover{color:var(--paper);
+border-color:var(--accent);text-decoration:underline}
+.wi-3d .wi-name{display:inline-block;padding:.35rem .6rem;
+text-decoration:none;font-size:clamp(.8rem,1.15vw,1.05rem);
+transition:transform .25s,color .25s;color:var(--slate)}
+.wi-3d .wi-leaf.on .wi-name{color:var(--paper);transform:scale(1.14)}
+.wi-3d .wi-leaf.on .wi-name{box-shadow:inset 0 -2px var(--accent)}
+.wi-3d .wi-leaf.off{opacity:.55}
+.wi-head,.wi-3d .wi-leaf{transition:opacity .3s .85s}
+.wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf{opacity:0;
+transition-delay:0s}
+.wi-page{position:fixed;inset:0;z-index:10;overflow-y:auto;
+overscroll-behavior:contain;background:var(--ink);opacity:0;
+transition:opacity .22s linear;scrollbar-width:thin}
+.wi-page.shown{opacity:1}
+.wi-full,.wi-full img{display:block;width:100%;height:auto}
+.wi-back{position:fixed;right:1.5rem;bottom:1rem;z-index:2;
+background:var(--ink);border:1px solid var(--slate);border-radius:2rem;
+padding:.6rem 1.1rem;text-decoration:none}
+.wi-words{padding:8vh 7vw 16vh;max-width:60rem}
+.wi-words h2{font-size:clamp(1.6rem,3vw,2.6rem);margin:0 0 .5rem}
+.wi-words h2:focus{outline:none}
+@media (max-aspect-ratio:9/10){
+.wi-intro{grid-template-columns:1fr;gap:1rem}
+.wi-lead{font-size:.95rem}
+.wi-brand{margin-bottom:1.5vh}
+.wi-3d .wi-slot{margin:1vh 2vw 11vh}
+.wi-3d .wi-name{font-size:.85rem}
+.wi-3d .wi-leaf.off{visibility:hidden}}
+@media (prefers-reduced-motion:reduce){
+.wi-page{transition-duration:.4s}
+.wi-3d .wi-name{transition:none}}
+</style></head><body>
+<main class="wi" data-walk-in>
+<script>if(window.WebGL2RenderingContext)
+document.currentScript.parentElement.classList.add("wi-3d")</script>
+<section class="wi-opening"><div class="wi-pin">
+<canvas class="wi-canvas" aria-hidden="true"></canvas>
+<header class="wi-head"><p class="wi-brand">MubinFlow</p>
+<div class="wi-intro"><h1>Complete business systems built for the work you
+do.</h1>
+<div><p class="wi-lead">One family for insurance brokerages, marketing teams,
+and developers with their consultants. Each system covers the work of its
+sector, in English and Arabic.</p>
+<nav class="wi-links" aria-label="Actions"><a class="wi-button"
+href="#/marketing">Start Marketing</a><a class="wi-link" href="#contact">Book a
+demo</a><a class="wi-link" href="#contact">Book a
+walkthrough</a></nav></div></div>
+</header>
+<div class="wi-slot"></div>
+<ul class="wi-leaves" aria-label="Our systems">
+<li class="wi-leaf" data-leaf="0"><picture class="wi-card"><source
+media="(max-aspect-ratio: 9/10)" srcset="screens/broker-home-phone.webp"><img
+src="screens/broker-home.webp" alt="The MubinFlow - Insurance Brokers
+screen"></picture><a class="wi-name" href="#/insurance-brokers">MubinFlow -
+Insurance Brokers</a><p class="wi-summary">One system for an insurance
+brokerage, from the first quote to renewal.</p></li>
+<li class="wi-leaf" data-leaf="1"><picture class="wi-card"><source
+media="(max-aspect-ratio: 9/10)"
+srcset="screens/marketing-concepts-phone.webp"><img
+src="screens/marketing-concepts.webp" alt="The MubinFlow - Marketing
+screen"></picture><a class="wi-name" href="#/marketing">MubinFlow -
+Marketing</a><p class="wi-summary">Marketing work from the order to the
+report.</p></li>
+<li class="wi-leaf" data-leaf="2"><picture class="wi-card"><source
+media="(max-aspect-ratio: 9/10)"
+srcset="screens/projects-project-home-phone.webp"><img
+src="screens/projects-project-home.webp" alt="The MubinFlow - Projects
+screen"></picture><a class="wi-name" href="#/projects">MubinFlow -
+Projects</a><p class="wi-summary">For developers and their consultants, from
+design to handover.</p></li>
+</ul></div></section>
+<footer class="wi-contact" id="contact"><h2>Contact</h2>
+<p>Ask us for a demo of the system built for your work.</p></footer>
+</main>
+<article class="wi-page" id="page-insurance-brokers" data-leaf="0" hidden
+aria-labelledby="h-insurance-brokers"><a class="wi-back" href="#">Back to all
+systems</a><picture class="wi-full"><source media="(max-aspect-ratio: 9/10)"
+srcset="screens/broker-home-phone.webp"><img src="screens/broker-home.webp"
+alt="The MubinFlow - Insurance Brokers screen"></picture><div
+class="wi-words"><h2 id="h-insurance-brokers" tabindex="-1">MubinFlow -
+Insurance Brokers</h2><p>One system for an insurance brokerage, from the first
+quote to renewal.</p><ul><li>Quotes, policies, renewals and claims in one
+place</li><li>A portal for each client</li><li>English and
+Arabic</li></ul></div></article>
+<article class="wi-page" id="page-marketing" data-leaf="1" hidden
+aria-labelledby="h-marketing"><a class="wi-back" href="#">Back to all
+systems</a><picture class="wi-full"><source media="(max-aspect-ratio: 9/10)"
+srcset="screens/marketing-concepts-phone.webp"><img
+src="screens/marketing-concepts.webp" alt="The MubinFlow - Marketing
+screen"></picture><div class="wi-words"><h2 id="h-marketing"
+tabindex="-1">MubinFlow - Marketing</h2><p>Marketing work from the order to the
+report.</p><ul><li>Order, concepts and approvals on one timeline</li><li>A
+content calendar and results</li><li>English and
+Arabic</li></ul></div></article>
+<article class="wi-page" id="page-projects" data-leaf="2" hidden
+aria-labelledby="h-projects"><a class="wi-back" href="#">Back to all
+systems</a><picture class="wi-full"><source media="(max-aspect-ratio: 9/10)"
+srcset="screens/projects-project-home-phone.webp"><img
+src="screens/projects-project-home.webp" alt="The MubinFlow - Projects
+screen"></picture><div class="wi-words"><h2 id="h-projects"
+tabindex="-1">MubinFlow - Projects</h2><p>For developers and their consultants,
+from design to handover.</p><ul><li>Drawings, submittals and site
+questions</li><li>Meetings, reviews and signatures</li><li>English and
+Arabic</li></ul></div></article>
+<script defer src="assets.js"></script>
+<script defer src="walk-in.js" onerror="document.querySelector(
+'[data-walk-in]').classList.remove('wi-3d')"></script>
+</body></html>

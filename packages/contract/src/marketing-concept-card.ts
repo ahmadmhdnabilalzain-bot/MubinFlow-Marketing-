@@ -61,6 +61,9 @@ export const MarketingConceptCard = z.strictObject({
   look: Field(320),
   /** One signature movement. */
   motion: Field(200),
+  /** How the movement is made; the pick chooses it. A card filed
+   * before this field has none. */
+  suits: z.enum(["live-3d", "film", "made-3d"]).optional(),
   /** One of the sheet's list, and why it fits. */
   sectorPattern: Field(200),
 });

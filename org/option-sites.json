@@ -107,6 +107,25 @@
   }
  ],
  "exempt": [
+  {"dir": "tools/lib", "file": "card-pick.mjs", "export": "shownCheck",
+    "why": ["says whether one picture passed its check or is a filed draft; ",
+     "a gate, no option set"]},
+  {"dir": "tools/lib", "file": "concept-set.mjs", "export": "livePicks",
+    "why": ["reads the picks already on the order that still count; offers ",
+     "no options"]},
+  {"dir": "tools/lib", "file": "screen-choice.mjs", "export": "chooseViews",
+    "why": ["the agents' own choice of screen views, read by a second ",
+     "agent; no client sees options"]},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+    "export": "choiceProblems",
+    "why": "says why the filed screen choices do not stand; no option set"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+    "export": "choiceOf",
+    "why": "reads the filed screen choice beside the order; no option set"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+    "export": "screenChoiceCommand",
+    "why": ["runs the agents' own screen choice and files it; no client ",
+     "sees options"]},
   {
    "dir": "tools/lib",
    "file": "lettering-draw.mjs",
@@ -703,6 +722,18 @@
    "file": "build-gate.ts",
    "export": "shownLaunch",
    "why": "reads the one built site up for approval; no option set"
-  }
+  },
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "choiceOf",
+   "why": "reads the filed choice back; no client is shown options"},
+  {"dir": "tools/lib", "file": "screen-choice-command.mjs",
+   "export": "screenChoiceCommand",
+   "why": "the agents' own choice of screens; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "chooseViews",
+   "why": "the creative director's own choice; no client sees options"},
+  {"dir": "tools/lib", "file": "screen-choice.mjs",
+   "export": "choiceProblems",
+   "why": "a check of the filed record; shows nothing"}
  ]
 }

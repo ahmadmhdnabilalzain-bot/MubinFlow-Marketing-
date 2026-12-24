@@ -13796,6 +13796,10 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "org/own-modules.json",
+   "why": "the modules proven on earlier orders: a list the index reads"
   }
  ]
 }

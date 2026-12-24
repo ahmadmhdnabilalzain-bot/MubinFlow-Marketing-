@@ -11,7 +11,10 @@ import {
 import { fetchHttp, withTimeout } from "./http";
 import { openKey } from "./keys";
 import { madeRecord } from "./provenance";
-import { prepare } from "./prepare";
+import { prepare,
+  refusedWords } from "./prepare";
+import { written } from "./written";
+export type { PromptAsk } from "./written";
 import { readReferences } from "./refs";
 import { retainAfterDelivery } from "./retain-run";
 import { deliveredOf } from "./job-retain";
@@ -161,7 +164,11 @@ MarketingMedia {
     const p = await prepare(o, client, r);
     if (!p.ok) return p;
     if ("render" in p) return o.inner.generate(client, r);
-    return make(o, client, p);
+    const w = await written(o.ask, p.request.model, p.request.kind,
+      p.sheet);
+    if (!w.ok) return marketingRefuse("invalid-input" as const, w.message);
+    const bad = await refusedWords(o, client, p.request.kind, w);
+    return bad ?? make(o, client, { ...p, sheet: w.sheet });
   };
   return { ...o.inner, estimate, generate };
 }

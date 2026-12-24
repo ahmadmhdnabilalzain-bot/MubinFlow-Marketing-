@@ -13,6 +13,8 @@ const flat = (s) => [].concat(s).join(" ").replace(/\s+/g, " ").trim()
 /** Old words that rightly stand, the answer being written beside them:
  * [record, file, why]. */
 export const STANDS = [
+  ["more-copywriter.json", "skills/copywriter/owner-terms.md",
+    "an open question for the owner: the old line stands until answered"],
   ["more-creative.json", "skills/creative-director/examples/najma-counci"
     + "l-record.md", "the settled template allows one vendor for two models"],
   ["more-line-17.json", "skills/community-manager/examples/cover-budget-hibr"
