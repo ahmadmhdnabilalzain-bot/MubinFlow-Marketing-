@@ -92,3 +92,22 @@ Line numbers are those of the text as read.
   link, client tries.
 - skills/web-developer/playbooks/wordpress-build-maintain.md:7:
   asked for hosting access; we never take a client host login (4qt, 4rz).
+
+## Libraries, tools, UAE and indexes
+
+- skills/web-developer/repos-w4.md:159:
+  said the managing director settles a GPL licence; it settles only order
+  spend, so not shipped.
+- skills/web-developer/tools.md:275:
+  let the managing director approve a paid tool; a new paid plan is the
+  owner's.
+- skills/web-developer/uae.md:99:
+  asked us to test from a UAE mobile network we do not have; the client
+  checks.
+- skills/web-developer/uae.md:135:
+  "Friday is the half working day" carried no source or mark; marked
+  [judgment].
+- skills/web-developer/w2-index.md:69:
+  listed corrections already made in the files named (and one that disagreed
+  with gsap-core); section cut, and frameworks/gsap-to-open-map.md (outside
+  this unit) now says the licence ends if the terms are broken.
