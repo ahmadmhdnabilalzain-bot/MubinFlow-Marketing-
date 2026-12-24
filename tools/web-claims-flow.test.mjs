@@ -9,7 +9,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { makersFor } from './lib/website-makers.mjs';
-import { config as loopOf, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { clearPage, config as loopOf, stepAsk,
+} from './lib/gen-loop-testkit.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'claims-'));
 const put = (n, v) => { const f = path.join(dir, n);
@@ -42,7 +43,8 @@ async function build(pages) {
     return { text: pages[Math.min(asks.length, pages.length) - 1],
       costUsd: 0, model: 'claude-sonnet-5-5' }; };
   const make = makersFor({ live: true, ask: stepAsk(ask), loop: loopOf(false),
-    clip: async () => [], qa: async () => [], harden: false })[
+    clip: async () => [], qa: async () => [],
+    eye: clearPage, harden: false })[
     'website-build'];
   const r = await make({ order: JSON.parse(fs.readFileSync(file, 'utf8')),
     file, jobNumber: 'run' });

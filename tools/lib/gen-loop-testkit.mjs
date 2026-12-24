@@ -83,3 +83,7 @@ export const emptyReview = async (a) => ({ text: JSON.stringify({
 /** The loop open, as a test kit sets it for a whole test file. */
 export const openLoop = () => ({ config: config(false),
   ask: emptyReview });
+
+/** The cheap-look reviewer of a page, finding nothing: its own tests
+ * are in tools/cheap-look-gate.test.mjs. */
+export const clearPage = async () => ({ ok: true, faults: [], costUsd: 0 });
