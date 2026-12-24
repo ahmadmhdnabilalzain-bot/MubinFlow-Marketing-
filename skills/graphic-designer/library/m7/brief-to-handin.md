@@ -46,8 +46,8 @@ client's licences (see the pack's design deliverable template).
 - Client names a format that fails the five questions: show the
   question that fails and offer the alternative once; build the format
   they sign.
-- The only available image is weak: type-led or a better crop before
-  a bad stock frame.
+- The only available image is weak: type-led or a better crop or a new
+  generated picture; never stock.
 - Permit path unknown: stop at the concept and ask the client to ask
   the site owner.
 

@@ -49,7 +49,9 @@ Done when every image, font, icon, music or template has a line.
 ## Icons, illustrations, music, video
 
 Check the licence type (attribution required, no modification,
-commercial use). Free icon packs often require attribution; if the
+commercial use). No icon packs: we build what we need. Free packs often
+require attribution; if the
+
 placement cannot show it, choose another. Music and footage go through
 `video-production`.
 

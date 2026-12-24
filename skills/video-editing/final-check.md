@@ -124,7 +124,7 @@ never delivered.
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
 23. **Consent and licence ids**: every identifiable person, location,
-    music track, font and stock clip has an id on the delivery sheet.
+    music track and font has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
     cover over 25 per cent of the screen (re-read in BT.1702-3, 11/2023:

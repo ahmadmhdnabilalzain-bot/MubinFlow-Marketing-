@@ -99,8 +99,8 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
 3. A reference picture anchors one angle in one light and weakens as the
    scene changes; it never replaces the start still. Test by drift, not
    by the maker's claim.
-4. Shots start from the approved still of that scene; text-only
-   shots of a character are not allowed past the first test.
+4. Shots start from the approved still of that scene; no shot is made from
+   text alone.
 5. Drift at every cut, not only at the end: first, middle and last
    frame of each shot, and the first frame of the next. A drifted shot
    goes back to the still; a swap of the face from reference pictures

@@ -47,8 +47,8 @@ the next video from it.
 
 ## Choosing and checking
 
-No client piece carries generated (ElevenLabs) music until the Scale
-plan is in place, and no generated voice speaks Emirati in an ad.
+No client piece carries generated (ElevenLabs) music, and no generated voice
+speaks Emirati in an ad.
 
 1. Mood from the brief; tempo from the cut (the editor's beat grid).
 2. Pick from the cleared list first; a new track enters the list only

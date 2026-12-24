@@ -49,7 +49,7 @@ Film from a still (a push-in on the tin):
 - The only movements: the camera's slow push-in and steam; nothing else.
 - Ends held for at least 0.5 second on the stated composition; no text.
 
-Film from words (a morning on a Dubai balcony):
+Film from a made first picture (a morning on a Dubai balcony):
 - One person at most, seen from behind; no fingers visible.
 - The beat order: coffee poured, cup lifted, view; all three present.
 - No subtitles or lettering; ambient sound only, no speech, no music.
@@ -92,8 +92,9 @@ for the interval, and state the claim as "passed this sample".
 
 ## Platform edits after generation
 
-Meta Advantage+ translation and uncrop change a finished picture. Each
-needs an Arabic review gate (platform-specs ads/meta-advantage-
+Meta Advantage+ translation and uncrop change a finished picture. Uncrop
+stays off (another model). Translation needs an Arabic review gate
+(platform-specs ads/meta-advantage-
 creative.md).
 
 ## Worked mini-example

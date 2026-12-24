@@ -53,8 +53,8 @@ variant, a check and a post.
    `Blender-NodeKit` groups are GPL (`repos-b4.md`) [S832].
 3. **Presets**: render, colour and encode presets as JSON files, named
    by format and tier (draft, final).
-4. **Libraries**: CC0 HDRIs, textures and models only [S814][S815];
-   each use recorded (`repos-b4.md`).
+4. **Libraries**: our own materials, skies and models; no
+   free-library HDRI, texture or model.
 5. **Variant file**: a JSON per film: format, object or text, palette
    (hex), camera preset, length, loop yes or no, music file, tier.
 6. **Scripts**: `build_variant.py` (open template, apply variant),

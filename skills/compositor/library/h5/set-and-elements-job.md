@@ -15,8 +15,8 @@ or added elements (haze, particles, smoke, crowd). Read
    off-plan or event claim needs a label or a refusal.
 2. Check the camera: locked, panning, moving through. Choose card,
    projection or 3D with the `Choosing` parts.
-3. Source: a plate of the real thing, a CC0 asset (read the page
-   today), a licensed element, or a render. Log each.
+3. Source: a plate of the client's real thing, a render, or a generated plate;
+   never a stock or free-library asset. Log each.
 4. Build far to near: sky, far set, near set, elements; haze between.
 5. Match each layer's light, black level, grain and defocus
    (`camera-match.md`).

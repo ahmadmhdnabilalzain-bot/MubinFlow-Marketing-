@@ -99,8 +99,8 @@ models below are knowledge of the craft, not our tools.
 - Fits a pan with a passing person: temporal fill. Not inpainting.
 - Fits a still with a wire or a small spot: classical inpaint. Not a
   model; it would add detail.
-- Fits a large patch of sky or smooth wall: a licensed model plus
-  re-grain. Not a brick or text area.
+- Fits a large patch of sky or smooth wall: a Nano Banana 3
+  edit plus re-grain. Not a brick or text area.
 - Does not fit: removal of a logo that is part of a product, or a
   marking the law needs; that is a refusal
   (`playbooks/when-not-to-composite.md`).

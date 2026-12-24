@@ -35,8 +35,8 @@ frame.
 
 - [ ] The product is the product; the label is unchanged.
 - [ ] No removal of a truthful mark; no composite of a result.
-- [ ] Every brand asset has a licence line; no stock or model-made
-      asset without a record.
+- [ ] Every brand asset has a licence line; no stock or free-library asset; no
+  model-made asset without a record.
 - [ ] Generated people follow the label and likeness rules of the
       compliance pack.
 

@@ -49,8 +49,9 @@ and-honest-edits.md`).
 
 ## Elements (smoke, fire, water, dust)
 
-- Sources, in order: filmed for the job; licensed library element; a
-  free CC0 element (check each page); a simulation in Blender.
+- Sources, in order: the
+  client's own material; a simulation in Blender; a generated element.
+  No stock or free-library element.
   Sourcing and log: `frameworks/licensed-element-log.md`.
 - Rule: an element is matched to the plate by black level, colour,
   grain, scale and speed; filmed at 120 fps and slowed, smoke looks
@@ -87,7 +88,6 @@ and-honest-edits.md`).
   shaft. Not a 3D volume.
 - Fits a moving camera through a beam or smoke: a 3D volume pass.
   Not a flat overlay; the parallax shows.
-- Fits a tight budget: CC0 elements and 2D layers. Not a library
-  purchase without the owner.
+- Fits a tight budget: 2D layers we build. No stock or free-library element.
 - Does not fit: a crowd in a news or event claim. Do not fake attendance.
 - These are the profession's practices, not standards.

@@ -59,8 +59,7 @@ show "Last Updated 09 October 2026", so this file stands.
   - Starter and above need no attribution. Scale needs fewer than 10
     employees; Business fewer than 50; the lower plans are individual
     use only [S12]. We are an organisation, so no client piece carries
-    generated music until a Scale plan (under 10 staff) or above is in
-    place; film, TV and radio need Enterprise [S12].
+    generated music at all [S12].
   - No music libraries and no model resale on any standard plan.
 - Radio is excluded on standard plans: a client's radio spot with
   generated music needs Enterprise Music terms [S12].

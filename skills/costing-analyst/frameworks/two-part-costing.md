@@ -101,8 +101,7 @@ Unit costs:
 - Audio quantities (music 3 min, voice 2 languages, effects 2 min)
   are the lead's working [judgment]; film is billed by the second
   at the allowed models' rates ([rate card](rate-card.md)). No generated
-  music goes into a client piece until the plan that covers agency use
-  is in place; the music line stays as the cost once it is.
+  music goes into a client piece; a licensed track is used.
 
 ### Packages, a month
 - P1: 4 x (0.532 + 2.66 + 9.945 + 29.295) = 4 x 42.432 = 169.73.

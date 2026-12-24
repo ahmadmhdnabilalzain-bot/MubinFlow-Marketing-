@@ -36,7 +36,7 @@ has not agreed.
    (rest), as in [character-hair-cloth-crowds.md](
    character-hair-cloth-crowds.md).
 2. **Source characters.** Invented figures from the MPFB base
-   (CC0 assets [S730]) or the studio's own; vary by clothes and hair.
+   or the studio's own, with no free-library asset; vary by clothes and hair.
 3. **Capture.** Film the performer by the recording rules in
    [character-mocap-retarget.md](character-mocap-retarget.md); run
    MediaPipe pose [S733]; clean, foot lock, loop.

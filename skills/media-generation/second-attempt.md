@@ -2,7 +2,7 @@
 
 The second attempt of a step changes exactly one thing, chosen from
 the table below, and says what and why on the sheet. If the cause is
-the model, change the model, not the wording. If the cause cannot be
+the model, change the shot, not to a second model. If the cause cannot be
 named, or fits no single change, do not retry: take the fallback.
 Every row of the table is craft practice, not a provider statement
 [judgment] unless a source is tagged.

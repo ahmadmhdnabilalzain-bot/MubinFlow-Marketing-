@@ -42,8 +42,7 @@ actual cost is known. The sheet shows the cost only.
 - Ad spend: client's own. Permits, licences, printing: none.
 
 ## Unverified and assumptions
-- The music line is costed; no generated track goes to a client until
-  the agency holds the plan that covers it.
+- The music line is costed; no generated track goes to a client.
 - No `[unverified]` rate on this sheet.
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line

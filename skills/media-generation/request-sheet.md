@@ -16,8 +16,8 @@ asked, what came back and why a second attempt was or was not made.
   generation, illustration or graphics, or template.
 - `reference_sheet`: the named reference pieces and what was observed
   (reference-method.md), or "not observed: held".
-- `route`: plate and composite, client photo, still then motion,
-  text only, or template (with the reason; if template the sheet ends
+- `route`: plate and composite, client photo, still then motion, or template
+  (never text only) (with the reason; if template the sheet ends
   here with 0 calls).
 - `steps`: every step of the piece, including any edit, extend,
   upscale or section repair planned, each with its model. A step not

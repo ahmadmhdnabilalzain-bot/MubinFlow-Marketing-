@@ -27,8 +27,8 @@ The result must not mislead on what a buyer or visitor can see:
   the replacement sky is lighter and warmer at the horizon, and the
   skyline gets a haze lift (`camera-match.md`, "Haze").
 - Sources: a generated sky or the client's own photo; no stock or
-  free-library photo is seen in the piece (4sd). A CC0 HDRI may light it
-  [S7220]; log it (`frameworks/licensed-element-log.md`).
+  free-library photo is seen in the piece (4sd). Light it with a built sky; no
+  downloaded HDRI [S7220].
 - Colour: match the sky's mean and spread to the plate's sky region in
   Lab before you adjust by eye. Ran here: a plate sky (0.62, 0.70,
   0.80) against a new sky (0.30, 0.55, 0.95) differed by delta E 46.1;

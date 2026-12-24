@@ -130,11 +130,13 @@ sky and atmosphere add-ons on 2026-12-13 returned no repository with
 a permissive licence worth adopting [S427]. Verdict: **use** the
 built-in node.
 
-**Poly Haven** (polyhaven.com). All assets CC0: any purpose,
+**Poly Haven** (polyhaven.com). Facts only: not used in client work.
+All assets CC0: any purpose,
 commercial included [S417]. HDRIs, textures and models. Verdict:
 **use**; record each file name in the job note.
 
-**ambientCG** (ambientcg.com). All assets CC0, free for any purpose,
+**ambientCG** (ambientcg.com). Facts only: not used in client work.
+All assets CC0, free for any purpose,
 commercial included, without attribution [S425]. Textures and
 materials. Verdict: **use**.
 
@@ -217,7 +219,7 @@ beyond the machines. For one machine, a plain script is simpler.
   hand build, and not a paid add-on nobody has bought.
 - One rented machine: a script; two or more at once: Flamenco; not
   hand-splitting frame ranges.
-- Assets: Poly Haven and ambientCG (CC0); not unlicensed models.
+- Assets: our own; no free-library asset.
 - Near alternative: study, then write: where a repository is
   missing a licence, learn the method and rebuild it in geometry
   nodes.

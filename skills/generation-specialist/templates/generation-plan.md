@@ -30,8 +30,8 @@ One block per asset, in the order they will be made. Fields, in order:
 - id: lower case with hyphens, unique in the plan.
 - purpose: the shot or picture of the production plan it serves, in one
   line; never "background".
-- kind: picture | film-from-still | film-from-words | voice | effects |
-  music.
+- kind: picture | film-from-still | voice | effects (no film from words
+  alone; no generated music).
 - model: provider, model, variant and mode as the host lists them (for
   example the model and the workflow); the host's name, not a nickname.
 - why: the route and its source: the rule or the fact that chose this

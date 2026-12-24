@@ -42,8 +42,8 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
   delivery and pronunciation controls. Brief the voice by dialect and
   give a pronunciation list; the voice is transcribed by Scribe and
   compared with the script; Arabic goes through the Arabic gate (4me).
-  No generated Emirati-dialect voice in an ad, and no ElevenLabs music
-  in a client piece before the Scale plan.
+  No generated Emirati-dialect voice in an ad, and no ElevenLabs music in a
+  client piece.
 - The one-line rule: label, licence and record each (tool, version,
   date, prompt, edits, signer) before the client sees it.
 

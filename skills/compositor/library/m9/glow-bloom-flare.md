@@ -45,7 +45,7 @@ Rule: a real flare belongs to a real light and a real lens: it moves
 opposite to the light across the frame and ghosts sit on the line from
 the light through the frame centre. Keep it one per light, and time its
 brightness to the light's.
-Start: use a licensed element or a render of a lens ghost set, one per
+Start: use a render of a lens ghost set, one per
 shot, logged (`frameworks/licensed-element-log.md`); add it with Screen
 or Add, in linear; a faint veil lifts the blacks a little round the
 source (`library/h5/camera-match.md` for black level).

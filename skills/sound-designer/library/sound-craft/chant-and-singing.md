@@ -31,8 +31,7 @@ line.
   quarter-tone phrasing, ornaments and Arabic vowel quality are not
   controls it offers ([UAE angle](../../uae.md); see
   [music craft](../../../elevenlabs/music-craft.md)). A person sings a hero
-  hook; a generated vocal is a sketch and goes in no client piece before
-  the Scale plan is in place
+  hook; a generated vocal is a sketch and goes in no client piece
   ([music and licensing](../../frameworks/music-and-licensing.md)).
 - A group chant is a texture of timing, not volume. Eight to twelve
   stacked takes of one voice, each moved by a few milliseconds, sound

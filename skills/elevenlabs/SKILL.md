@@ -99,7 +99,7 @@ release (the client releases: release level, LEDGER 4a).
 - [Transcription and alignment](transcription-and-alignment.md): read
   when captions, a transcript or timings are needed.
 - [Dubbing](dubbing.md): read when a finished piece must exist in other
-  languages with the same voices.
+  languages with designed voices.
 - [Voice design and remix](voice-design.md): read when a voice must be
   made from a description or an existing voice altered.
 - [Studio, projects and agents](studio-and-agents.md): read when a brief

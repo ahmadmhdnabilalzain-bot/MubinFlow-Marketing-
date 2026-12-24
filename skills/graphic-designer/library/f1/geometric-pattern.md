@@ -90,5 +90,4 @@ rendered it to PNG [S5126]. Nine stars, repeat unit one square.
   3% to 8% opacity [judgment] and one texture per piece.
 - Keep a texture as a separate layer so it can be removed for
   print (it can band at 8 bit; add noise).
-- Trap: a texture photographed from a stock site with a licence that
-  forbids packaging (`licensing.md`).
+- Trap: a texture from a stock site; none is used (`licensing.md`).
