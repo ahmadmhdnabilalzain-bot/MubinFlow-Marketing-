@@ -173,7 +173,11 @@ async function submit(deps: FilmDeps, key: string, base: string,
       headers: head(key), body: JSON.stringify({ input,
         policy: { executionTimeout: 600_000, ttl: 1_800_000 } }) });
   } catch (e) {
-    if (!mayHaveBeenTaken(e)) open.drop();
+    if (!mayHaveBeenTaken(e)) {
+      open.drop();
+      return no("failed", scrub("runpod film: nothing was sent ("
+        + `${(e as Error)?.message ?? e})`, key));
+    }
     return no("failed", scrub("runpod film: the submit went out and no "
       + `answer came; it may have been accepted (${
         (e as Error)?.message ?? e})`, key));

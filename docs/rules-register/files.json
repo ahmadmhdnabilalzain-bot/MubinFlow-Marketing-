@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 13,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ reader. Every later join must bring it back to 0 ",
-    "(a changed guide or"
+    "(4zr). ⏎ project.management (public, read only; demo data; ",
+    "never touch its online"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17069,7 +17069,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 28,
+   "rules": 29,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -18080,6 +18080,21 @@
    "evidence": [
     "packages/arabic-gate/tests/audit-figures.test.ts",
     "packages/arabic-gate/tests/brand-kept.test.ts"
+   ]
+  },
+  {
+   "id": "packages/arabic-gate/src/judged-lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// judged: a line is covered only when that very line (id, ",
+    "Arabic and"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -28390,7 +28405,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/delivery-refused.test.ts",
-    "packages/host-prod/tests/review-wire-green.test.ts"
+    "packages/host-prod/tests/review-money-payment.test.ts"
    ]
   },
   {
@@ -33505,7 +33520,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/paid-asks.test.ts"
+    "packages/media-gen/tests/paid-asks.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -33859,7 +33875,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/no-arabic-gemini.test.ts"
+    "packages/media-gen/tests/no-arabic-gemini.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34570,6 +34587,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/runpod-studio-film.test.ts"
    ]
   },
@@ -34702,7 +34720,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/no-arabic-gemini.test.ts",
-    "packages/media-gen/tests/stt.test.ts"
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34732,6 +34750,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/stt.test.ts"
    ]
   },
@@ -43865,11 +43884,12 @@
   },
   {
    "id": "packages/worker-service/src/order-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// act never write over each other. In one process the ",
-    "holders queue;"
+    "holders queue; ⏎ /** Runs `fn` only if no one holds the ",
+    "key now, without waiting. */"
    ],
    "check": "code",
    "evidence": [

@@ -1558,5 +1558,23 @@
    "docs/briefs/w-own-site-projects.md"
   ],
   "why": "his words are filed; the signature and new round are being made"
+ },
+ {
+  "id": "5bp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "his words are filed; the pick and the read of the round are under way"
+ },
+ {
+  "id": "5bq",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/card-preview.mjs"
+  ],
+  "why": "the prompt step is being built; the five are made again after it"
  }
 ]

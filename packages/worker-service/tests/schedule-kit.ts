@@ -8,6 +8,7 @@ import type { NewUnit } from "@payroll/marketing-queue";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
 import { clientRecords } from "./client-records";
+import type { JobEnv } from "../src/jobs";
 import {
   runPostUnit, scheduleOrderJobs, type ContentPiece, type ScheduleConfig,
   type SchedulePorts,
@@ -63,7 +64,7 @@ export function rig(o: { accounts?: LinkedAccount[]; pieces?: ContentPiece[];
   const { market, seeded, ports: own } = clientRecords((n) =>
     notified.push(n));
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
-    host: { run: {}, ports: own } } as never;
+    host: { run: {}, ports: own } } as unknown as JobEnv;
   const tick = (at: string) => {
     clock = at;
     return scheduleOrderJobs(e, ports, "demo-bakery", at);

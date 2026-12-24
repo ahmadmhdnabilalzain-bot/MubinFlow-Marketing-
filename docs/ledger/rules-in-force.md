@@ -2691,9 +2691,16 @@ replaced is left out. The full entry is in LEDGER.md
   records keep the name of the model that made them.
 - 5bn: the account manager runs on Sonnet 5.6. This replaces 4lf for the account
   manager; client onboarding stays on Opus.
-- 5bo: Owner, asked "Do you confirm version 11 of the mubinflow.ae brief, so the
-  concepts can start?": "brief confirmed". Then: "the projects product also lead
-  to contact form". So the brief is his from now on and a new round of concepts
-  opens (5bk). Insurance Brokers and Projects lead to the contact form;
-  Marketing's Start opens the client app. Version 11 says the same: no new
-  version is needed.
+- 5bo: the brief is his; Insurance Brokers and Projects lead to the contact
+  form, and Marketing's Start opens the client app. Version 11 says the same, so
+  no new version is needed. The agent opens a new round of concepts, by his
+  earlier words "since its settled then the agent should start building the
+  concepts"; the old concept is kept on record.
+- 5bp: the site is built from concept 1, the three panels that open (card-b-1),
+  opening first and shown to him before the rest. Each round of concepts is read
+  against every rule in force by a reader who did not make it, and he is told
+  plainly which rules were kept and which broke.
+- 5bq: an agent writes every picture prompt from the maker's guide, and it is
+  reviewed, before the picture is paid. The same five concepts are pictured
+  again; he sees old and new prompts and pictures side by side. The pick of 5bp
+  waits until he has seen them; nothing is built from it before.

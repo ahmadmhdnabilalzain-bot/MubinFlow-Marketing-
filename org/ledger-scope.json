@@ -1264,7 +1264,9 @@
   "5bm": "lead",
   "5bn": "lead",
   "5bo": "lead",
-  "5bf": "all"
+  "5bf": "all",
+  "5bp": "lead",
+  "5bq": "all"
  },
  "card": {
   "3g": [
@@ -2389,6 +2391,10 @@
    "Every order of every service asks the client which language or",
    "languages, and which dialect if he wants one, before work",
    "starts."
+  ],
+  "5bq": [
+   "An agent writes every picture prompt from the maker's guide, and",
+   "it is reviewed, before the picture is paid. Code never writes it."
   ]
  },
  "more": {
@@ -4184,6 +4190,7 @@
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
   "4hm": "the same bar stands in the card of 4qo, for every agent",
-  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them"
+  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
+  "5bp": "one order's pick and the check of its round"
  }
 }

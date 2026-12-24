@@ -333,3 +333,27 @@ name substitution on the text audited earlier; they were not reread.
 
 - LEDGER.md row 4hl: says "Open (owner): where the study is kept";
   4hm answers it. Stale line for the lead to close.
+
+## Sweep 12 (second reader of the lines changed since the last reading)
+
+Read: 5bo, the only lines added since e698131c72e1, with 5aw to 5bn and
+the entries it rests on. The rest of the file stands as read before.
+
+- LEDGER.md 5bo: says "a new round of concepts opens (5bk)"; 5bk approves
+  the brief and drops the readiness mark, and speaks of no concept round.
+  To do: the lead checks the reference.
+- LEDGER.md 5bo: has no "Rule:" sentence, so the generated one-line list
+  prints the whole exchange. To do: the lead adds one.
+
+Read again at 3669fb1d04: the reworded 5bo lines; both
+Sweep 12 faults above are mended.
+
+## Sweep 13
+
+Read: entry 5bp, the only lines added since the last reading,
+with 5bi, 5bl and 5bo. No fault.
+
+## Sweep 14
+
+Read: entry 5bq, the only lines added since the last reading,
+with 4ty, 4yh and 5bp. No fault.

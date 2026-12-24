@@ -159,3 +159,9 @@
 - evals/taste/questions.md Q35: said: chained 8 s clips and a voice
   test; now: dropped; why: one old model's way, no model is fixed to a
   kind of shot (lead).
+
+## Sweep 12
+
+Read: the one line changed since 4f5f14db8025 in
+evals/retrieval/questions.json (nc-06), its neighbours and both sections it
+now expects; both say we send no such campaign. No fault.

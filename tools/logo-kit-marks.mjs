@@ -12,6 +12,7 @@ import { LIB } from './lib/logo-lib.mjs';
 import { kitMark } from './lib/logo-svg.mjs';
 import { fitIdentity } from './lib/logo-kit.mjs';
 import { cafeSheet } from './lib/logo-fixture.mjs';
+import { drawnSample } from './lib/lettering-sample.mjs';
 
 const BK = '../packages/brand-kit/src/';
 const bk = (f) => import(new URL(BK + f, import.meta.url).href);
@@ -40,7 +41,8 @@ export function compute(part = 0, of = 1) {
   const all = [...LIB.MARKETING_LOGOS, ...LIB.MARKETING_KIT_LOGOS];
   for (const l of all.filter((_, i) => i % of === part)) {
     if (!kitMark(l.draw, [...l.colours, '#000000'])) continue;
-    const id = fitIdentity({ mark: l.id, palette: pal }, cafeSheet());
+    const id = fitIdentity(drawnSample({ mark: l.id, palette: pal },
+      cafeSheet()), cafeSheet());
     if (!id) console.error(`${l.id}: no size passes`);
     const faults = id ? deliveryFaults(id) : [];
     if (faults.length) console.error(`${l.id}: ${faults.join('; ')}`);

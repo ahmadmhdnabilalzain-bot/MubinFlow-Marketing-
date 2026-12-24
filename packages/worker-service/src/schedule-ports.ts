@@ -4,6 +4,8 @@
 // names, a send that would spend or post is refused while `live` is
 // off, and the queue, the spend rule and the social order are doors the
 // host hands in. Tests stand in for each door.
+import { withOrderLock } from "./order-lock";
+import { scheduleLock } from "./schedule-core";
 import { createHash } from "node:crypto";
 import {
   canonPlatform, contentFingerprint, createZernio, diskFile, fetchHttp,
@@ -142,6 +144,13 @@ async function plan(d: ScheduleDoors, client: string, order: string,
 export async function approveCampaign(records: ServiceRecords, a: {
   client: string; order: string; campaign: string; by: string;
   signedInAs: string; at: string }):
+  Promise<{ ok: true } | { ok: false; why: string }> {
+  return withOrderLock(records, scheduleLock(a.client, a.order),
+    () => approve(records, a));
+}
+
+async function approve(records: ServiceRecords,
+  a: Parameters<typeof approveCampaign>[1]):
   Promise<{ ok: true } | { ok: false; why: string }> {
   if (a.signedInAs !== a.client) return { ok: false,
     why: "another client is signed in" };

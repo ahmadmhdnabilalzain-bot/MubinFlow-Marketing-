@@ -5,7 +5,7 @@
 // 2026-12-06. One call, never repeated: a repeat is the engine's rule.
 import { limited } from "./ask-limit";
 import {
-  errorWords, keyRefused, providerWords, unknownCharge,
+  errorWords, keyRefused, providerWords, notSent, unknownCharge,
 } from "./answer";
 import { assertDoor, geminiHttp } from "./gemini-door";
 import { viaRelay } from "./relay";
@@ -61,8 +61,9 @@ Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   assertDoor(req);
   try {
     res = await geminiHttp(c, req);
-  } catch {
-    return unknownCharge("google: the call went out and no answer came; "
+  } catch (e) {
+    return notSent("google", e)
+      ?? unknownCharge("google: the call went out and no answer came; "
       + "whether money was taken is not known");
   }
   if (res.status === 401 || res.status === 403) {

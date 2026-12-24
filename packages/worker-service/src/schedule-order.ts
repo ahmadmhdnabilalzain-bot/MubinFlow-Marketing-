@@ -20,7 +20,7 @@ import {
   COLL, fresh, gateCtx, gateOf, gulf, HOUR, MAX_TRIES, POST_TRIES, spent,
   tell, windowHours,
   type Run, type ScheduleConfig, type ScheduleState, type SchedulePorts,
-  type Step,
+  type Step, scheduleLock,
 } from "./schedule-core";
 import { syncPosts } from "./schedule-send";
 import { confirmPosts } from "./schedule-post-confirm";
@@ -252,7 +252,7 @@ export async function scheduleOrderJobs(e: JobEnv, p: SchedulePorts,
   for (const order of await p.orders(client)) {
     // the worker and the runner both come here: one at a time
     const ran = await withOrderLock(e.records,
-      `schedule:${client}/${order}`, () => one(e, p, client, order, at));
+      scheduleLock(client, order), () => one(e, p, client, order, at));
     if (ran) out.push(ran);
   }
   return out;
