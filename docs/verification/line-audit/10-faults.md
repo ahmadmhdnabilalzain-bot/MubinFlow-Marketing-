@@ -120,3 +120,27 @@
 - docs/research/s3-three-d-2.md:1: proposes objects and screens modelled
   by script (a trial); a status line says code draws lettering only
   (5bd).
+- docs/research/s3-schedulers.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-schedulers-1.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-schedulers-2.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-routes.md:1: compares or recommends other publishers;
+  a status line says Zernio only (4ws).
+- docs/research/s4-sa.md:1: compares or recommends other publishers; a
+  status line says Zernio only (4ws).
+- docs/research/s4-sa-automation-tools.md:1: workflow tools read as open
+  choices; a status line says not used (4aq).
+- docs/research/s4-sg-tools.md:1: offers Apify among the reading tools;
+  it is dropped (4bu).
+- docs/research/s4-sc.md:1: has a person read and confirm weekly, offers
+  Apify; status line added (4er, 4bu).
+- docs/research/s4-sg-five-leaders.md:1: ranks city rivals and has a
+  person confirm; status line added.
+- docs/research/s3-viewer.md:1: lists unused viewer models as options; a
+  status line added.
+- docs/research/s3-viewer-2.md:1: lists unused viewer models as options;
+  a status line added.
+- docs/research/s4-sd-pieces.md:95: said a person must check; no step
+  waits for a person (4er).
