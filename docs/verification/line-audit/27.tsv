@@ -11,3 +11,19 @@ skills/film-producer/sources.md	583	dcf0694b256f	-	0	Holds the dated sources beh
 skills/film-producer/templates/production-plan.md	139	2178a2534a1e	-	0	Gives the production plan its fixed fields and tables.
 skills/film-producer/tools.md	172	28dae05ced50	c2d9b825d600	2	Say what each tool can do for a shot row.
 skills/film-producer/uae.md	139	463cff9cd418	-	0	Apply UAE scope, permits, calendar, language and light to plans.
+skills/gemini/SKILL.md	95	af311e3362ad	-	0	Sets what Gemini is for: describing finished films only.
+skills/gemini/boundaries.md	25	3211261e316d	-	0	Lists what never goes to Gemini and where it goes.
+skills/gemini/errors-and-recovery.md	111	f8b8dc218735	f49d0730a23e	1	Say which errors to retry, change or stop on.
+skills/gemini/figures-in-code.md	31	2d958c595e32	-	0	Split figures measured by code from the note's descriptions.
+skills/gemini/files-api.md	63	740c8619c0cc	-	0	Upload, poll, reference and delete films in Google's store.
+skills/gemini/interactions-api.md	109	5706dd5b4156	f31ae468b7d9	1	Shape requests, read answers, handle background runs and storage.
+skills/gemini/long-media.md	108	0fb8038b830c	-	0	Budget and split long recordings and rushes.
+skills/gemini/note-recipe.md	45	a09bd4a5c876	1114ba194274	2	Say what a film note holds and how to ask.
+skills/gemini/platform-map.md	83	cddd25db3d4a	e0b64f0705f2	1	Pick and pin a model string that still exists.
+skills/gemini/reference-notes.md	27	4c876637f3cf	-	0	Decide when a note is made, stored and reused.
+skills/gemini/sources.md	384	6efa5881b069	-	0	Holds the dated Google pages behind the pack.
+skills/gemini/synthid.md	114	895a4c595784	9846c426e844	1	Explain what the watermark proves and cannot prove.
+skills/gemini/terms-and-rights.md	115	4cd52393fd64	0800e0053c4a	2	Gate client material by tier, consent and terms.
+skills/gemini/thinking-and-output.md	107	d15d106549ea	-	0	Set thinking level and output caps and read usage.
+skills/gemini/viewer-method.md	73	2f6250e6b970	5afa3296264d	1	Question films in JSON and score the viewer's recall.
+skills/gemini/watch-and-hear.md	97	b40305be2f10	-	0	Choose sampling, resolution and layers for reading a film.

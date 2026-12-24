@@ -23,3 +23,22 @@
   can be ordered yet | 4so
 - skills/film-producer/tools.md:156 | a model range of 4, 6 or 8 s in two
   ratios | the two film models we use | model is not one we use
+- skills/gemini/note-recipe.md:12 | fixed sections only | also the archetype and
+  its sheet; names the model and tool | 4oy, 4oz; the code refuses a note
+  without them
+- skills/gemini/note-recipe.md:23 | no model or script named for the call |
+  `tools/motion-notes.mjs`, gemini-3.8-flash | an agent could not act on it
+- skills/gemini/platform-map.md:7 | pick a Gemini 4 model; avoid the Flash ones
+  | the note is written by gemini-3.8-flash | 4or and the code
+- skills/gemini/interactions-api.md:34 | "the product's image adapter sends a
+  dated revision" | our code sends none | no such code
+- skills/gemini/synthid.md:61 | an interaction ID for every generated asset
+  (also 65, 101, 109) | request id | Gemini makes none of our assets
+- skills/gemini/terms-and-rights.md:43 | interaction id as provenance | request
+  id | same
+- skills/gemini/terms-and-rights.md:64 | a limit of Google's video maker stated
+  as ours | said to be of a maker we do not use | 4pa
+- skills/gemini/errors-and-recovery.md:84 | "a paid film call" through Gemini |
+  note call | Gemini makes no film
+- skills/gemini/viewer-method.md:38 | "the frames viewer" | two models watching
+  the film | 4ox
