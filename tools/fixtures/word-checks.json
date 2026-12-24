@@ -206,6 +206,7 @@
     "tools/lib/site-promises.mjs",
     "tools/lib/site-qa-dom.mjs",
     "tools/lib/site-qa-files.mjs",
+    "tools/lib/site-secure.mjs",
     "tools/lib/site-turns.mjs",
     "tools/lib/smoothstep-edges.mjs",
     "tools/lib/social-claims.mjs",
