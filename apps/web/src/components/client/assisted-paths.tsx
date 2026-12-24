@@ -53,11 +53,11 @@ export async function AssistedPaths({ v, job, user }: { v: JobView;
       {!st || st.state === "stopped" ? <form action={startAssisted}>{hidden}
         <Button data-testid="assisted-start">{t("start")}</Button>
       </form> : null}
-    </div> : <form action={sendHelp} data-testid="ask-assisted"
+    </div> : a ? <form action={sendHelp} data-testid="ask-assisted"
       className="mt-3">
       <input type="hidden" name="kind" value="stuck" />
       <input type="hidden" name="page" value={`/client/job/${job}`} />
       <input type="hidden" name="words" value={t("askWords")} />
-      <Button>{t("ask")}</Button></form>}
+      <Button>{t("ask")}</Button></form> : null}
   </div>;
 }

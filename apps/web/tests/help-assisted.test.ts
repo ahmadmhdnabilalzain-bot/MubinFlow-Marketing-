@@ -90,23 +90,20 @@ describe("a ticket is opened on the job with page, step and words", () => {
         page: `/client/job/${w.job}` });
       expect(r.ok && r.value.offers).toBeNull();
       const v = await jobOf(w.owner, CLIENT, w.job);
-      expect(v.ok && v.value.paths.find((p) => p.id === "assisted")
-        ?.available).toBe(false);
+      expect(v.ok && v.value.paths.map((p) => p.id))
+        .toEqual(["grant", "guide"]);
     });
-  it("a stuck ticket at the hosting step offers the assisted path",
+  it("a stuck ticket at the hosting step offers no login path (4rz)",
     async () => {
       await payByEvent(w.w, CLIENT, w.orderId);
       await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
         host: "godaddy", registrar: "GoDaddy", domain: "kestrel.example" }));
       const r = await ask({ kind: "stuck", words: "I am lost here",
         page: `/client/job/${w.job}` });
-      expect(r.ok && r.value.offers).toBe("assisted-path");
+      expect(r.ok && r.value.offers).toBeNull();
       const v = await jobOf(w.owner, CLIENT, w.job);
       if (!v.ok) throw new Error(v.message);
-      expect(v.value.paths.map((p) => p.id)).toEqual(
-        ["grant", "guide", "assisted"]);
-      expect(v.value.paths.find((p) => p.id === "assisted")?.available)
-        .toBe(true);
+      expect(v.value.paths.map((p) => p.id)).toEqual(["grant", "guide"]);
     });
   it("a page outside the client's own is refused", async () => {
     const r = await ask({ kind: "stuck", words: "x", page: "/owner" });
@@ -117,23 +114,18 @@ describe("a ticket is opened on the job with page, step and words", () => {
   });
 });
 
-describe("the one-time form keeps the login out of every record", () => {
-  it("is in no record or view, and the job page shows none of it",
-    async () => {
-      const k = await jobAct(w.owner, CLIENT, w.job, "keepLogin",
-        form({ user: "baker@example.test", pass: PASS }));
-      expect(k.ok).toBe(true);
-      const v = await jobOf(w.owner, CLIENT, w.job);
-      expect(JSON.stringify(v)).not.toContain(PASS);
-      for (const c of ["job-grant", "job-history", "help-ticket",
-        "job-dns-change"] as const) {
-        expect(JSON.stringify(await w.kit.ports.store.list(CLIENT, c)))
-          .not.toContain(PASS);
-      }
-      const member = await jobAct(w.member, CLIENT, w.job, "keepLogin",
-        form({ user: "x@example.test", pass: PASS }));
-      expect(member.ok).toBe(false);
-    });
+describe("no client password is asked, taken or stored (4rz)", () => {
+  it("no 4rz: a password sent to the job page is refused", async () => {
+    for (const act of ["keepLogin", "startAssisted", "sendCode"] as const) {
+      const r = await jobAct(w.owner, CLIENT, w.job, act,
+        form({ user: "baker@example.test", pass: PASS, code: "123456" }));
+      expect(r).toMatchObject({ ok: false, code: "withdrawn" });
+    }
+    const v = await jobOf(w.owner, CLIENT, w.job);
+    expect(JSON.stringify(v)).not.toContain(PASS);
+    const grants = await w.kit.ports.store.list(CLIENT, "job-grant");
+    expect(JSON.stringify(grants)).not.toContain("assisted-login");
+  });
 });
 
 describe("the Arabic of the new parts needs its record (LEDGER 4me)",
