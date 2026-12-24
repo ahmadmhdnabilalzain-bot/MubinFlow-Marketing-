@@ -361,6 +361,12 @@
 "Five (owner 4hm); raise the minimum or say when fewer is",
 "allowed."
 ]
+},
+{
+"file": "tools/lib/logo-routes.mjs",
+"line": 35,
+"says": "Code makes exactly five.",
+"becomes": "No change."
 }
 ]
 },
@@ -851,6 +857,12 @@
 "line": 50,
 "says": "One asset: up to three hues.",
 "becomes": "No change for marketing pieces; marks and cards two."
+},
+{
+"file": "skills/document-shapes/brand-guidelines.json",
+"line": 116,
+"says": "A guideline palette lists three or more.",
+"becomes": "No change; palette, not mark."
 }
 ],
 "ownerDecides": [
@@ -2210,6 +2222,12 @@
 "line": 53,
 "says": "SVG, 32 px PNG, 180 px.",
 "becomes": "Point to the code set."
+},
+{
+"file": "skills/logo-designer/frameworks/file-matrix.md",
+"line": 113,
+"says": "ICO 16, 32, 48; app PNG set.",
+"becomes": "No change."
 }
 ]
 },
@@ -2282,6 +2300,48 @@
 "file": "skills/logo-designer/tools.md",
 "line": 94,
 "says": "Affinity is free.",
+"becomes": "No change."
+}
+]
+},
+{
+"question": "Does a person or native reader check Arabic design work?",
+"answer": [
+"No. The agents own Arabic quality: the Arabic gate and editor",
+"check it, and nothing says a person or native speaker did."
+],
+"condition": "",
+"authority": "Owner rule 4me in LEDGER.md",
+"date": "2026-12-16",
+"places": [
+{
+"file": "LEDGER.md",
+"line": 2453,
+"says": "No human Arabic reviewer.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/library/j10/seasonal-visual-codes.md",
+"line": 87,
+"says": "A native reader review is logged.",
+"becomes": "Arabic gate result recorded."
+},
+{
+"file": "skills/graphic-designer/frameworks/arabic-lettering-systems.md",
+"line": 185,
+"says": "A native reader checks calligraphy.",
+"becomes": "Arabic gate check."
+},
+{
+"file": "skills/graphic-designer/library/d39/adobe-express-depth.md",
+"line": 66,
+"says": "Layout app and a native check.",
+"becomes": "Arabic gate check."
+},
+{
+"file": "skills/business-kit-designer/checklists/pre-handoff.md",
+"line": 34,
+"says": "Never claim a person checked.",
 "becomes": "No change."
 }
 ]
