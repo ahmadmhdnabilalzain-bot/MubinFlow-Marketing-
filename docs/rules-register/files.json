@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -108496,7 +108496,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-consumer.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -108712,12 +108712,12 @@
     "skills/web-developer/library/floor/guidelines-interiors-",
     "architecture.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ - **arch-short-menu** ",
-    "(navigation): The top menu is short, with no more than six"
+    "files, never by hand. ⏎ phone size, and heavy film is ",
+    "allowed only if the first paint does not wait"
    ],
    "check": "review",
    "reasonKey": "guidance",
