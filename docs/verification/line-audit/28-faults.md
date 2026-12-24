@@ -45,7 +45,7 @@
 - skills/graphic-designer/playbooks/flows-and-wireframes.md, "Tools" and steps
   5, 8: "a person builds", a colleague and a human tester. Now the client's
   designer builds and blind models read.
-- skills/graphic-designer/playbooks/image-prompts-before-the-quote.md: whole
+- skills/graphic-designer/playbooks/image-prompts-after-intake.md: whole
   framing was prompts before a quote, a recommendation gate, a 16-piece
   package marking, "the agency presses generate". Now after payment and intake,
   pictures once the plan is approved; we send no quote. Filename unchanged.
