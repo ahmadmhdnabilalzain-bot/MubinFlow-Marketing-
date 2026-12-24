@@ -224,3 +224,32 @@
 - Outside this unit: `skills/creative-director/library/m15/
   design-and-whiteboard-tools.md` line 85 "fits a client workshop" (we hold
   none); `frameworks/small-budget-ideas.md` line 143 "half-day shoot".
+- `evals/creative-director/scenarios-iq-story.md` line 7: Gulf Arabic by
+  default; now formal Modern Standard unless a dialect is asked (4rh, 4um).
+- `evals/creative-director/rubric-iq-story.md` lines 145, 252: a reader panel
+  of people and "UAE Media Council"; now a reader agent and the Authority.
+- `evals/creative-director/rubric-bar.md` lines 59-61: a priced extra round and
+  client charged for notes; now a new order, no extra charge.
+- `evals/creative-director/rubric-bar.md` line 73: a step waiting for a person
+  to open the entry kit; now opened before any entry.
+- `evals/creative-director/scenarios-bar.md` line 6: freelancers and a director
+  as our hires; now booked by the client (4so).
+- `evals/creative-director/scenarios-cu.md` line 36, `scenarios-part-b.md`
+  line 3: creator work as ours; now the client's, advice (4so).
+- `evals/creative-director/scenarios-stretch.md` line 9: shoots and talent
+  unmarked; now the client's to book.
+- `evals/creative-director/rubric-stretch.md` lines 52, 131, 183: contingency
+  as a flat share; now listed second attempts (the pack's reserve).
+- `evals/creative-director/rubric-stretch.md` line 50: waits for an adviser;
+  now the client confirms.
+- `evals/creative-director/rubric-e1r2.md` line 19: contingency as a
+  cost-sheet line (4ch); now a reserve of attempts.
+- `evals/creative-director/rubric-b17.md` line 22: an unnamed Deaf reviewer of
+  ours; now the client's own.
+- `evals/creative-director/rubric-season.md` lines 15, 24: a shoot and a
+  reshoot by us; now the client films, or the picture is remade.
+- `evals/creative-director/rubric-sectors.md` line 45: a human typographer;
+  now code and the Arabic editor.
+- Outside this unit: `skills/creative-director/frameworks/
+  small-budget-ideas.md` lines 27, 91 keep a flat 10 per cent reserve while
+  `production-budgets.md` says the reserve is listed attempts, not a share.
