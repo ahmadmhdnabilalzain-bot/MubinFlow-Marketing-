@@ -24,7 +24,7 @@ export const RULES = [
   G('org/client-arabic/', 'the store client code reads (group files)'),
   G('apps/web/src/messages/', 'the app messages and their records'),
   G('packages/domain-connect/guides/', 'the guide records'),
-  G(/^packages\/domain-connect\/src\/(guide-|plain)/,
+  G(/^packages\/domain-connect\/src\/(guide-|plain|hosting-)/,
     'the domain guides, gated by their own records'),
   S(/^packages\/captions\/accuracy\//, 'accuracy references'),
   S(/^packages\/studio\/(src\/families|compositions)\//,
