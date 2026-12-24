@@ -41782,9 +41782,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47809",
+   "id": "org/knowledge-pool.json:47793",
    "file": "org/knowledge-pool.json",
-   "line": 47809,
+   "line": 47793,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
    ],
@@ -41796,23 +41796,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47985",
+   "id": "org/knowledge-pool.json:48194",
    "file": "org/knowledge-pool.json",
-   "line": 47985,
-   "words": [
-    "\"Technique only, never copies. Each entry record...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:48210",
-   "file": "org/knowledge-pool.json",
-   "line": 48210,
+   "line": 48194,
    "words": [
     "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
@@ -41824,9 +41810,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:48217",
+   "id": "org/knowledge-pool.json:48201",
    "file": "org/knowledge-pool.json",
-   "line": 48217,
+   "line": 48201,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],
@@ -45441,9 +45427,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:333",
+   "id": "org/web-blocks.json:332",
    "file": "org/web-blocks.json",
-   "line": 333,
+   "line": 332,
    "words": [
     "\"Cards do not lift and no light follows the pointer.\""
    ],
@@ -45455,9 +45441,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:502",
+   "id": "org/web-blocks.json:501",
    "file": "org/web-blocks.json",
-   "line": 502,
+   "line": 501,
    "words": [
     "\"The effect is static; its controls do not animate.\""
    ],
@@ -45469,9 +45455,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2083",
+   "id": "org/web-blocks.json:2079",
    "file": "org/web-blocks.json",
-   "line": 2083,
+   "line": 2079,
    "words": [
     "\"The poster stays; the film never plays.\""
    ],
@@ -45483,9 +45469,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2638",
+   "id": "org/web-blocks.json:2634",
    "file": "org/web-blocks.json",
-   "line": 2638,
+   "line": 2634,
    "words": [
     "\"never hides it.\""
    ],
@@ -45497,9 +45483,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2696",
+   "id": "org/web-blocks.json:2692",
    "file": "org/web-blocks.json",
-   "line": 2696,
+   "line": 2692,
    "words": [
     "\"the mark itself is never mirrored.\""
    ],
@@ -45511,9 +45497,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3061",
+   "id": "org/web-blocks.json:3057",
    "file": "org/web-blocks.json",
-   "line": 3061,
+   "line": 3057,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -45525,9 +45511,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3526",
+   "id": "org/web-blocks.json:3522",
    "file": "org/web-blocks.json",
-   "line": 3526,
+   "line": 3522,
    "words": [
     "\"only when the client gave the prices to be shown; with\","
    ],
@@ -45539,9 +45525,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3868",
+   "id": "org/web-blocks.json:3864",
    "file": "org/web-blocks.json",
-   "line": 3868,
+   "line": 3864,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -45553,9 +45539,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4536",
+   "id": "org/web-blocks.json:4532",
    "file": "org/web-blocks.json",
-   "line": 4536,
+   "line": 4532,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -45567,9 +45553,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:5763",
+   "id": "org/web-blocks.json:5759",
    "file": "org/web-blocks.json",
-   "line": 5763,
+   "line": 5759,
    "words": [
     "\"The still; the film plays only when pressed.\""
    ],
@@ -45581,9 +45567,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6150",
+   "id": "org/web-blocks.json:6146",
    "file": "org/web-blocks.json",
-   "line": 6150,
+   "line": 6146,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -45595,9 +45581,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7167",
+   "id": "org/web-blocks.json:7163",
    "file": "org/web-blocks.json",
-   "line": 7167,
+   "line": 7163,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -56510,10 +56496,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:4"
+    "on.md:8"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 4,
+   "line": 8,
    "words": [
     "list of what to check and how to think, never a design to ",
     "copy. Every"
@@ -56529,32 +56515,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:35"
+    "on.md:39"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 35,
+   "line": 39,
    "words": [
     "4. Chapters: are there at least 3 distinct places, rooms ",
     "or chapters to"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": [
-    "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:68"
-   ],
-   "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 68,
-   "words": [
-    "12. Controls: do at least 3 kinds of control have their ",
-    "own state, seen in"
    ],
    "kinds": "all",
    "check": "review",
@@ -56572,6 +56539,25 @@
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
    "line": 72,
    "words": [
+    "12. Controls: do at least 3 kinds of control have their ",
+    "own state, seen in"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/museums-culture-educati",
+    "on.md:76"
+   ],
+   "file": "skills/taste/library/sector-bars/museums-culture-education.md",
+   "line": 76,
+   "words": [
     "be art, at least about 4% of screen height? (Benno name ",
     "32%; Monet"
    ],
@@ -56586,10 +56572,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:111"
+    "on.md:115"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 111,
+   "line": 115,
    "words": [
     "- First picture within about 2 s; first load under about ",
     "30 MB only if it"
@@ -56605,10 +56591,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:118"
+    "on.md:122"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 118,
+   "line": 122,
    "words": [
     "letters, a specimen. Scan it, film it, frame it; never ",
     "invent evidence."
@@ -56624,10 +56610,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:149"
+    "on.md:153"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 149,
+   "line": 153,
    "words": [
     "one corridor, one film), the catalogue. Never dropped to a ",
     "plain page."
@@ -59147,9 +59133,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:111",
+   "id": "skills/taste/library/websites/hubtown.md:115",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 111,
+   "line": 115,
    "words": [
     "read, never captured (4sh)."
    ],
@@ -59162,27 +59148,12 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:124",
+   "id": "skills/taste/library/websites/hubtown.md:128",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 124,
+   "line": 128,
    "words": [
     "- One light colour: electric blue, emitted by the objects ",
     "and the ground, never"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/hubtown.md:251",
-   "file": "skills/taste/library/websites/hubtown.md",
-   "line": 251,
-   "words": [
-    "Ours plays only when one is pressed."
    ],
    "kinds": "website",
    "check": "review",
@@ -59197,6 +59168,21 @@
    "file": "skills/taste/library/websites/hubtown.md",
    "line": 255,
    "words": [
+    "Ours plays only when one is pressed."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/hubtown.md:259",
+   "file": "skills/taste/library/websites/hubtown.md",
+   "line": 259,
+   "words": [
     "three lines of support, at most one button. Order: future ",
     "claim, innovation,"
    ],
@@ -59209,9 +59195,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:321",
+   "id": "skills/taste/library/websites/hubtown.md:325",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 321,
+   "line": 325,
    "words": [
     "3. Every change is made by the world itself (tiles, ",
     "camera, dark), never a"
@@ -59225,9 +59211,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:323",
+   "id": "skills/taste/library/websites/hubtown.md:327",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 323,
+   "line": 327,
    "words": [
     "4. A strict frame of small spaced labels that never moves."
    ],
@@ -59240,9 +59226,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:346",
+   "id": "skills/taste/library/websites/hubtown.md:350",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 346,
+   "line": 350,
    "words": [
     "- Never copy the cube, the canyon or the frame; make the ",
     "symbol from the"
@@ -61404,9 +61390,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:40",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:44",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 40,
+   "line": 44,
    "words": [
     "(3.1 to 9.0 s); the main walk and both phone takes do not ",
     "show it. A"
@@ -61420,9 +61406,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:53",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:57",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 53,
+   "line": 57,
    "words": [
     "Their choice, not ours: a gate that must be passed before ",
     "the page. Ours has no"
@@ -61436,9 +61422,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:160",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:164",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 160,
+   "line": 164,
    "words": [
     "never cut away, the camera moves to it (0.25 to 1 s, ",
     "section 3). Cards slide"
@@ -61452,26 +61438,11 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:234",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:238",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 234,
+   "line": 238,
    "words": [
     "Ours plays only when one is pressed."
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:319",
-   "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 319,
-   "words": [
-    "- Use it as an idea to adapt, never a scene to copy."
    ],
    "kinds": "website",
    "check": "review",
@@ -61485,6 +61456,21 @@
    "id": "skills/taste/library/websites/vibrant-wellness.md:323",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
    "line": 323,
+   "words": [
+    "- Use it as an idea to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/vibrant-wellness.md:327",
+   "file": "skills/taste/library/websites/vibrant-wellness.md",
+   "line": 327,
    "words": [
     "2026-12-23, lane r13. Sheets opened, at most eight at ",
     "once: desktop 119 of"
