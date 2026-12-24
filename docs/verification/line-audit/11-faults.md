@@ -2,86 +2,122 @@
 
 file:line | said | now or to do | why
 
-- creative-director-matrix-part-2.md:17 | pass line cited UK "ASA CAP
+- docs/standards/creative-director-matrix-part-2.md:17 | pass line cited UK "ASA
+  CAP
   Code" | removed; UAE rules only | 4fq.
-- creative-director-matrix-part-2.md:140 | "text at or above 24 px" |
+- docs/standards/creative-director-matrix-part-2.md:140 | "text at or above 24
+  px" |
   adds 40 px running text in a Story | settled smallest story text.
-- hand-offs.md:40 and :91 | "a message flow" as a standing release |
+- docs/standards/hand-offs.md:40 and :91 | "a message flow" as a standing
+  release |
   removed | 4uf: no campaign or flow. Code: org/product.json still
   lists "approved-message-flow" (lines ~121); remove there.
-- hand-offs.md:197 | one-off send "(email, WhatsApp, SMS) released by a
+- docs/standards/hand-offs.md:197 | one-off send "(email, WhatsApp, SMS)
+  released by a
   person" | no campaign email or WhatsApp marketing; SMS keeps release |
   4uf. SMS offer is a clash, see more-line-11.json.
-- hand-offs.md:§1 | no rule that silence approves a social post | added |
+- docs/standards/hand-offs.md:§1 | no rule that silence approves a social post |
+  added |
   4ry, settled; packages/engine/src/marketing/silence-action.ts.
-- hand-offs.md:§2 | reply setting silent on which service | added: ads
+- docs/standards/hand-offs.md:§2 | reply setting silent on which service |
+  added: ads
   management service only, never WhatsApp chats | settled found.
 
-judge-standards.md is generated (source: org/floor-guidelines.json and
+docs/standards/judge-standards.md is generated (source:
+org/floor-guidelines.json and
 tools/lib/judge-standards.mjs): not edited. Faults to mend at source:
-- judge-standards.md:75 speed-lcp "1 s or less ... unthrottled" as met/not
+- docs/standards/judge-standards.md:75 speed-lcp "1 s or less ... unthrottled"
+  as met/not
   met (also :180, :274 etc) | settled: pass line 2.5 s throttled; 1 s is a
   target (5bb). Also sector 1 to 2 s floors.
-- judge-standards.md:79 speed-page-weight "under 2 MB" | settled: no fixed
+- docs/standards/judge-standards.md:79 speed-page-weight "under 2 MB" | settled:
+  no fixed
   whole-page ceiling.
-- judge-standards.md:41 nav-short-menu "no more than seven entries" (also
+- docs/standards/judge-standards.md:41 nav-short-menu "no more than seven
+  entries" (also
   auto/hw/arch 6, consumer 7) | settled: 3 or 4 header links.
-- judge-standards.md:29 container "1100 and 1420 px" | settled: container
+- docs/standards/judge-standards.md:29 container "1100 and 1420 px" | settled:
+  container
   1200 px at most.
-- judge-standards.md:1365,1509 etc "headline of more than 8 words fails" |
+- docs/standards/judge-standards.md:1365,1509 etc "headline of more than 8 words
+  fails" |
   settled and skills/creative-director/checklists/review-bar.md:10: 8 words
   or more; no word count refuses an approved website headline (4zc).
-- judge-standards.md floor list repeated for ad, logo, deck, email, post,
+- docs/standards/judge-standards.md floor list repeated for ad, logo, deck,
+  email, post,
   ui-component etc | a logo or post cannot meet nav-phone-menu, skip link,
   LCP, page weight, 14/16 px body: the judge must mark each. Post floor is
   24 px on 1080 pictures, stories 40. Give each kind its own floor list.
-- judge-standards.md:440 hotel-language-arabic "Arabic page is built and
+- docs/standards/judge-standards.md:440 hotel-language-arabic "Arabic page is
+  built and
   checked before launch" | settled 5bf: language is asked, none added.
-- judge-standards.md:503 law-decline-popup, :394 health-popup allow a pop-up
+- docs/standards/judge-standards.md:503 law-decline-popup, :394 health-popup
+  allow a pop-up
   on screen one | settled: no sales pop-up over the first screen.
-- judge-standards.md:1330 ad/post/story list 16/14 references but only those
+- docs/standards/judge-standards.md:1330 ad/post/story list 16/14 references but
+  only those
   with notes are filed; mixbloom, lyfemarketing, 99dollarsocial, superside,
   monks, whalar, ogilvy have no note anywhere in the file.
-- judge-standards.md:1227 "a ad", "a email", "1 sectors" | generator bug.
+- docs/standards/judge-standards.md:1227 "a ad", "a email", "1 sectors" |
+  generator bug.
 
-- knowledge-pack.md:223 | section 8 listed 8 shared packs as the only
+- docs/standards/knowledge-pack.md:223 | section 8 listed 8 shared packs as the
+  only
   linkable ones; org/packs.json has more (media-generation,
   design-foundations, etc.) | added "any pack marked shared".
-- knowledge-pack.md:276 | "up to 150 minutes ... then push what you have" |
+- docs/standards/knowledge-pack.md:276 | "up to 150 minutes ... then push what
+  you have" |
   no clock closes a unit | 5ae (owner). Also docs/briefs/README.md:50.
-- logo-bans.md:6 | "copywriter for names" | "copywriter" | naming is not
+- docs/standards/logo-bans.md:6 | "copywriter for names" | "copywriter" | naming
+  is not
   sold.
-- logo-bans.md:364 | ruling 5: image models never draw a logo | symbol
+- docs/standards/logo-bans.md:364 | ruling 5: image models never draw a logo |
+  symbol
   generated by picture models, vectorised; letters by code | 5be, settled.
-  docs/briefs/w-n-logo-bans.md:79 keeps the old line (history).
-- logo-bans.md:359 | ruling 4 allows a library mark as starting geometry |
+  docs/briefs/w-n-docs/standards/logo-bans.md:79 keeps the old line (history).
+- docs/standards/logo-bans.md:359 | ruling 4 allows a library mark as starting
+  geometry |
   REPORT: under 5be the symbol is generated; the lead to decide whether
   the mark library stays (org/logo-bans.json tags library marks).
 
-product-policy*.md are generated from org/ (tools/gen-product-policy.mjs):
+docs/standards/product-policy*.md are generated from org/
+(tools/gen-product-policy.mjs):
 not edited. Faults to mend at source:
-- product-policy.md:147 send-reminder-or-invitation "meeting invitation";
-  product-policy-8.md:65 meeting-notes artifact | no meetings or calls.
-- product-policy.md:277 contact-customers-for-research (interviews, mystery
+- docs/standards/product-policy.md:147 send-reminder-or-invitation "meeting
+  invitation";
+  docs/standards/product-policy-8.md:65 meeting-notes artifact | no meetings or
+  calls.
+- docs/standards/product-policy.md:277 contact-customers-for-research
+  (interviews, mystery
   shopping), an agent action | settled: no agent-run survey of real people.
-- product-policy-2.md:146,153 copy and design inside "approved message
-  flow"; product-policy-3.md:121-161 send-in-approved-flow, one-off email,
+- docs/standards/product-policy-2.md:146,153 copy and design inside "approved
+  message
+  flow"; docs/standards/product-policy-3.md:121-161 send-in-approved-flow,
+  one-off email,
   WhatsApp or SMS campaign, go-live-flow, all "In product: yes";
-  product-policy-4.md:37 approved-message-flow; product-policy-6.md:10-54;
-  product-policy-8.md:179-198 email-campaign | 4uf: no campaign or bulk
+  docs/standards/product-policy-4.md:37 approved-message-flow;
+  docs/standards/product-policy-6.md:10-54;
+  docs/standards/product-policy-8.md:179-198 email-campaign | 4uf: no campaign
+  or bulk
   email for anyone; no flows. Remove from org/.
-- product-policy-5.md:209 email-and-messaging "not available yet" | reads as
+- docs/standards/product-policy-5.md:209 email-and-messaging "not available yet"
+  | reads as
   coming; settled: nothing says coming soon for email.
-- product-policy-2.md:206 send-creator-brief "In product: yes", -4.md:247
+- docs/standards/product-policy-2.md:206 send-creator-brief "In product: yes",
+  -4.md:247
   contact-creators | 4so: UGC and influencer orders held.
-- product-policy-5.md:106-110 "change" screen approves scope, price or date
+- docs/standards/product-policy-5.md:106-110 "change" screen approves scope,
+  price or date
   change | settled: no change order, no price set by hand.
-- product-policy-5.md:135 "undefined" printed in the switch screen |
+- docs/standards/product-policy-5.md:135 "undefined" printed in the switch
+  screen |
   generator bug (tools/gen-product-policy.mjs).
-- product-policy-5.md:159-162 "weekly update" on a paid order; product-
+- docs/standards/product-policy-5.md:159-162 "weekly update" on a paid order;
+  product-
   policy.md:168 weekly report to client | settled: content report once per
   period, ads monthly and dashboard (4wz); weekly internal only.
-- product-policy-9.md:15 website-copy needs arabic-brand-sheet with no
+- docs/standards/product-policy-9.md:15 website-copy needs arabic-brand-sheet
+  with no
   condition | 5bf: language is asked, none added.
 - docs/standards/quality-bar.md §3 "The route": said code (Canvas, SVG,
   Three.js, Blender and others) and filmed or generated material are routes
@@ -292,3 +328,17 @@ not edited. Faults to mend at source:
 - Same file PL10: a report for a fixture quarter. Now a month, with a head
   note. Why: 4wz; no meeting with the client, reps never met (rep meetings are
   still open in `org/settled/more-perf.json`).
+
+## Generated files: faults counted in 11.tsv, reported, not edited
+
+- docs/standards/judge-standards.md: 10, (generated file).
+- docs/standards/logo-bans.md: 3 (generated file).
+- docs/standards/product-policy.md: 3, (generated file).
+- docs/standards/product-policy-2.md: 2, (generated file).
+- docs/standards/product-policy-3.md: 1, (generated file).
+- docs/standards/product-policy-4.md: 2, (generated file).
+- docs/standards/product-policy-5.md: 4, (generated file).
+- docs/standards/product-policy-6.md: 1, (generated file).
+- docs/standards/product-policy-7.md: 0 (generated file).
+- docs/standards/product-policy-8.md: 2, (generated file).
+- docs/standards/product-policy-9.md: 1, (generated file).
