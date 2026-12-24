@@ -260,5 +260,39 @@
     "stored": "20261224-204951-d-pendereckis-garden-3-phone.webp"
    }
   ]
+ },
+ "monet-100": {
+  "sheets": [
+   {
+    "file": "monet-100-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "a8c98cbfd4eb8f5bb974902c01acab62db96bd43d14d576c5877fdd98e23722d",
+    "bytes": 551386,
+    "stored": "20261224-205346-d-monet-100-1-visit.webp"
+   },
+   {
+    "file": "monet-100-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "b0ad496bbbe9904d6222666bb16c89ffa8b36b67d598501c89364866778f46f7",
+    "bytes": 302962,
+    "stored": "20261224-205401-d-monet-100-2-motion.webp"
+   },
+   {
+    "file": "monet-100-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "ba8ddc8ad592320bf0fec412d161144d74e60338b7bd1f023dc8f36e0812a383",
+    "bytes": 259692,
+    "stored": "20261224-205403-d-monet-100-3-phone.webp"
+   }
+  ]
  }
 }
