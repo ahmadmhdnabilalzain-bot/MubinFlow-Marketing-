@@ -77,8 +77,8 @@ contactless chip), the printer or supplier's template.
   with consent (see [UAE angle](../../uae.md)).
 - A client asks for the agency to hold the staff list: no; the list
   stays with the client, deleted from our working files at hand-off.
-- Security-grade features (hologram overlay, UV): the supplier's; needs
-  the owner to spend.
+- Security-grade features (hologram overlay, UV): the supplier's; the
+  client decides and pays.
 
 ## Quality gate
 

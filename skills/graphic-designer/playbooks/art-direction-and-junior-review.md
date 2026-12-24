@@ -95,9 +95,8 @@ before any later note is sent.
 ## Escalate
 
 Style changes, impossible briefs and repeated faults that the log does
-not fix go to the Creative Director with the examples; staffing,
-freelancer terms and hiring go to the Creative Director, who passes
-them to the managing director.
+not fix go to the Creative Director with the examples. We hire
+no one; a client's own staffing and hiring questions are theirs.
 
 ## Worked example (Daleel Home Care banners)
 

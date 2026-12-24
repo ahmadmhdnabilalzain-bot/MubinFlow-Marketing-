@@ -47,8 +47,8 @@ flaw must point to a line, and a clean artifact must come back clean.
 - Return, never sign off, when a must-pass line fails.
 - A flaw the artifact's author already flagged is not a find; say it
   was disclosed.
-- Say "checked by automated readers" of any client-facing claim; the
-  Quality Reviewer agent holds the planted-flaw fixtures.
+- Never tell a client that people checked the work, and say nothing of
+  how it was made; the Quality Reviewer agent holds the fixtures.
 
 ## Choosing
 

@@ -27,7 +27,7 @@ the Creative Director signs off a change.
 ## Canvas grids (pixel values)
 
 - Square or portrait social canvas, 1080 wide: outer margin 72 px (about
-  6.7%), 6 columns, 24 px gutters, column 112 px.
+  6.7%), 6 columns, 24 px gutters, column 136 px.
 - 1080 x 1920 vertical full-screen: margin 72 px sides; top and bottom
   keep-clear zones come from `platform-specs`, never from memory.
 - Landscape 1200 x 628: margin 60 px, 12 columns, 20 px gutters.

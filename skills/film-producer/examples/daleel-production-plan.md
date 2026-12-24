@@ -40,8 +40,7 @@
   the number are set by the renderer, never asked of a model.
 - Voice-over in Arabic and in English: generated. One step each, one
   read each, two scripts timed separately.
-- Music bed: one licensed library track. No generated music until the
-  music plan covers client work.
+- Music bed: one licensed library track. No generated music.
 
 ## Edit and motion
 

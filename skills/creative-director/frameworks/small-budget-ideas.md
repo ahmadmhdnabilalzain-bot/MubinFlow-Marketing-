@@ -71,8 +71,8 @@ without Sara's kitchen.
    close on [date] for Eid."
 5. Static, 4:5: the tray and tag, price and WhatsApp code. "Order by
    WhatsApp, quote TRAY."
-6. Voice note and image for WhatsApp, 30 s: Sara's own voice reading
-   the minute. "Hear it from her."
+6. Story clip and image, 30 s: Sara's own voice reading the minute.
+   "Hear it from her."
 
 ## The half-day shoot (advice: the client films)
 

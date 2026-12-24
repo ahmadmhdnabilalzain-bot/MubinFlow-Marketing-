@@ -15,6 +15,12 @@ export * from './release-policy.mjs';
 
 /** Whether the clean original may leave. Our own site needs no mark. Any
  * fact that is not exactly true counts as not so. */
+/** The client's own sign-off on record; ours is never their yes. */
+export const clientSignedOff = (order, artifact) =>
+  (order.records ?? []).some((x) => x.kind === 'sign-off'
+    && x.role === 'client' && x.verdict === 'approved'
+    && x.artifact === artifact);
+
 export const mayGoClean = ({ approved, paid, own } = {}) =>
   own === true || (approved === true && paid === true);
 
@@ -37,8 +43,8 @@ function markedFilm(bytes, id) {
   }
 }
 
-/** The marked copy of a picture or a film. Null for a kind that cannot be
- * marked (a page, a zip, a model): such a file does not leave at all. */
+/** The marked copy of a picture, a film or a page. Null for a kind that
+ * cannot be marked (a zip, a model): such a file does not leave at all. */
 export async function markedCopy(bytes, { type, id }) {
   const tag = String(id).slice(0, ID_LENGTH);
   if (type.startsWith('image/')) {
@@ -50,7 +56,23 @@ export async function markedCopy(bytes, { type, id }) {
   if (type.startsWith('video/')) {
     return { bytes: markedFilm(bytes, tag), type: 'video/mp4' };
   }
+  if (type.startsWith('text/html')) {
+    return { bytes: markedPage(bytes, tag), type };
+  }
   return null;
+}
+
+/** A page with the mark laid over the whole of it. */
+function markedPage(bytes, id) {
+  const w = 1600;
+  const layer = visibleLayer(w, w, id).png.toString('base64');
+  const over = '<div data-mark="4kv" style="position:fixed;inset:0;'
+    + 'z-index:2147483647;pointer-events:none;background:url('
+    + `data:image/png;base64,${layer}) repeat"></div>`;
+  const text = Buffer.from(bytes).toString('utf8');
+  const at = text.lastIndexOf('</body>');
+  return Buffer.from(at < 0 ? text + over
+    : text.slice(0, at) + over + text.slice(at));
 }
 
 /** The copy that goes: the original when it may, else the marked copy,

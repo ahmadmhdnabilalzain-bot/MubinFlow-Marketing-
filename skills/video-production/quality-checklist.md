@@ -67,7 +67,7 @@ client. Each item passes or fails on evidence; write the evidence
 - [ ] AI use is listed (tool, model, date, prompt log).
 - [ ] Realistic AI content is labelled with the platform tool and
       the caption (ai-video.md).
-- [ ] No real person's likeness or voice without written consent.
+- [ ] No real person's likeness without written consent; no real voice cloned.
 - [ ] No AI avatar presented as a real doctor, adviser or customer.
 
 ## G. Publishing

@@ -284,3 +284,145 @@
 
 - `skills/performance-lead/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+- `skills/performance-lead/examples/layali-fashion-peak-day.md` line 65: said
+  "We cut pace until the fix. Decision: none.""; now "We cut pace until the
+  fix; we look at the raise again after two clean days.""; decision was left
+  blank.
+- `skills/performance-lead/examples/rimal-budget-allocation.md` line 134: said
+  "move AED 500 a day from the weakest capture line to Shopping if its marginal
+  ROAS is above 2.58;"; now "move AED 90 a day from the weakest capture line to
+  Shopping, within its ceiling, if its marginal ROAS is above 2.58;"; daily
+  move must fit the stated ceiling.
+- `skills/performance-lead/frameworks/our-fee.md` line 3: said "No price is
+  quoted > to a client except the two content packages (4vf); every other
+  amount > is set later by the owner."; now "No price is quoted > to a client
+  while none is set (5ca): say it is shown before they pay."; 5ca no price
+  stated and no zero.
+- `skills/performance-lead/frameworks/risk-controls.md` line 65: said "If the
+  channel agent has not acted within 1 hour in working hours"; now "If the
+  channel agent has not acted within 1 hour"; agents work at any hour.
+- `skills/performance-lead/frameworks/risk-controls.md` line 98: said "No reply
+  in 1 hour in working hours,"; now "No reply in 1 hour,"; agents work at any
+  hour.
+- `skills/performance-lead/frameworks/risk-controls.md` line 156: said
+  "Unattended weekend: alerts routed to a named person with authority to pause,
+  per the hand-off table."; now "Weekend: alerts go to the channel agent, which
+  makes the safe stop at any hour, per the hand-off table."; agents work at any
+  hour.
+- `skills/performance-lead/frameworks/risk-controls.md` line 28: said "cap at
+  the plan plus a margin"; now "the plan itself, no margin"; the API and
+  spend-cap file and pre-launch.
+- `skills/performance-lead/library/g1/alert-rules.md` line 74: said "(one
+  working hour for a stop)"; now "(one hour for a stop)"; agents work at any
+  hour.
+- `skills/performance-lead/library/g1/bigquery-ad-data.md` line 51: said "the
+  agency has BigQuery Data Viewer and Job User on the dataset only, never owner
+  [judgment]. The client's Ads administrator authorises the transfer."; now
+  "the transfer is set up by the client's own engineer, where they have one. We
+  ask for no role and no settings change."; 4gm Connect only, no invite or
+  settings asked of the client.
+- `skills/performance-lead/library/g1/bigquery-ad-data.md` line 67: said "the
+  transfer fits any Ads account the client can authorise."; now "the transfer
+  fits a client whose own engineer sets it up."; 4gm Connect only, no invite or
+  settings asked of the client.
+- `skills/performance-lead/library/g1/bigquery-ad-data.md` line 84: said "needs
+  the managing-director agent's sign-off, since it is a monthly fee."; now
+  "needs the owner's yes, since it is a new monthly fee."; new paid tool needs
+  the owner's yes.
+- `skills/performance-lead/library/g1/conversion-setup-by-platform.md` line 96:
+  said "with a person to do it weekly [judgment]."; now "with someone on the
+  client's side to send it weekly [judgment]."; 4er/4gi no person of ours in
+  the loop.
+- `skills/performance-lead/library/g1/conversion-setup-by-platform.md` line
+  191: said "A person owns it, named in the plan."; now "The plan names who
+  sends the export (the client's) and who uploads (the agent)."; 4er/4gi no
+  person of ours in the loop.
+- `skills/performance-lead/library/g1/example-rawda-alerts.md` line 23: said
+  "on an order of one working hour;"; now "on an order within one hour;";
+  agents work at any hour.
+- `skills/performance-lead/library/l1/account-recovery.md` line 37: said
+  "change shared passwords if access is in doubt."; now "tell the client to
+  secure their own sign-in if access is in doubt."; never handle the client's
+  logins.
+- `skills/performance-lead/library/l1/account-recovery.md` line 58: said "ask
+  the client whether the cause came from the agency or from the client's
+  page."; now "read our change log and page captures to say whether the cause
+  was on our side or the client's page."; 4bp read it, do not ask.
+- `skills/performance-lead/library/l1/bidding.md` line 84: said "only with a
+  monitored person."; now "only where the channel agent checks bids daily.";
+  4er/4gi no person of ours in the loop.
+- `skills/performance-lead/library/l1/billing.md` line 20: said "the agency is
+  a linked manager or partner with the lowest role that works."; now "the
+  agency's access comes only from the client's Connect button, at the lowest
+  role that works."; 4gm Connect only, no invite or settings asked of the
+  client.
+- `skills/performance-lead/library/l1/billing.md` line 23: said "2. Two admins
+  on the client side, one of them not the day-to-day contact; two-step sign-in
+  on every person [judgment]."; now "2. Advise two admins on the client side
+  and two-step sign-in for every person; never a condition of the work
+  [judgment]."; 4gm advise, never a condition.
+- `skills/performance-lead/library/l1/example-bayt-recovery.md` line 23: said
+  "second admin on the client side, access moved to a manager link,"; now
+  "advise a second admin on the client side, our access stays the Connect
+  one,"; 4gm Connect only, no invite or settings asked of the client.
+- `skills/performance-lead/library/l1/short-video-and-b2b-platforms.md` line
+  57: said "Manual only with a person watching bids daily."; now "Manual only
+  where the channel agent checks bids daily."; 4er/4gi no person of ours in the
+  loop.
+- `skills/performance-lead/library/l1/short-video-and-b2b-platforms.md` line
+  70: said "Needs the owner for an account if none exists."; now "Needs the
+  client's own account, opened by them."; 4gm Connect only, no invite or
+  settings asked of the client.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 5: said "no
+  UAE market survey of agency fees was read today, so the agent gets the going
+  rate from the client's quotes and the agency's own cost on the day."; now "no
+  UAE market survey of agency fees was read, so no going rate is stated."; 5ca
+  no price stated and no zero.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 31: said
+  "Never quote a fee, a percentage of media or a performance term to a client;
+  the only prices told are the two content packages."; now "Never quote a fee,
+  a percentage of media or a performance term to a client, and no price of ours
+  while none is set: say it is shown before they pay (5ca)."; 5ca no price
+  stated and no zero.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 49: said
+  "## Performance-fee terms (starting point)"; now "## Performance-fee terms
+  (starting point) For reading a client's contract with another party; we never
+  offer or take a performance fee."; 4qq no performance fee is offered or
+  taken.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 63: said
+  "if one arrives, tell the client in writing and pass it to the owner."; now
+  "if one arrives, tell the client in writing and pass it on to the client.";
+  rebate belongs to the client, not to any person of ours.
+- `skills/performance-lead/library/m14/team-and-commercial.md` line 68: said
+  "## Choosing"; now "## Choosing (reading a client's other contracts; we offer
+  none)"; header made clear.
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 86: said
+  "**Is the agency paid on spend?** Answer from the contract; the Managing
+  Director answers this one. A fee on spend creates an incentive to raise it;
+  say how the plan guards against it."; now "**Is the agency paid on spend?**
+  No. We take nothing from ad spend, which you pay on your own account.";
+  agency takes nothing from ad spend.
+- `skills/performance-lead/playbooks/launch-readiness-gate.md` line 83: said
+  "Launch days: avoid Friday afternoon and the day before Eid; no one is there
+  to react to alerts."; now "Launch days: avoid Friday afternoon and the day
+  before Eid when the client's people are not there to answer leads."; 4er/4gi
+  no person of ours in the loop.
+- `skills/performance-lead/playbooks/plan-signoff.md` line 12: said "with the
+  reasons. ## Steps"; now "with the reasons. An `email-campaign` is advice for
+  the client's own sending; we send nothing. ## Steps"; 4uf we send no
+  campaign.
+- `skills/performance-lead/playbooks/planted-flaw-read.md` line 50: said "Say
+  "checked by automated readers" of any client-facing claim; the Quality
+  Reviewer agent holds the planted-flaw fixtures."; now "Never tell a client
+  that people checked the work, and say nothing of how it was made; the Quality
+  Reviewer agent holds the fixtures."; 4bn client never sees seat names or how
+  work is made.
+- `skills/performance-lead/playbooks/strategy-review.md` line 64: said "CRM
+  email, retention) or lower the goal."; now "the client's own CRM email,
+  retention) or lower the goal."; 4uf we send no campaign.
+- `skills/performance-lead/playbooks/strategy-review.md` line 85: said
+  "(referrals, CRM email, organic,"; now "(referrals, the client's own CRM
+  email, organic,"; 4uf we send no campaign.
+- `skills/performance-lead/tools.md` line 153: said "say who is looking and
+  when the answer comes."; now "say that we are looking and when the answer
+  comes."; 4er/4gi no person of ours in the loop.

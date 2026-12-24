@@ -42,8 +42,8 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
   delivery and pronunciation controls. Brief the voice by dialect and
   give a pronunciation list; the voice is transcribed by Scribe and
   compared with the script; Arabic goes through the Arabic gate (4me).
-  No generated Emirati-dialect voice in an ad, and no ElevenLabs music
-  in a client piece before the Scale plan.
+  No generated Emirati-dialect voice in an ad, and no ElevenLabs music in a
+  client piece.
 - The one-line rule: label, licence and record each (tool, version,
   date, prompt, edits, signer) before the client sees it.
 
@@ -72,8 +72,8 @@ Whether smart output can be protected depends on the human work in it
 position). Consequences for a client [judgment]:
 
 - Do not promise a client exclusive ownership of a raw generation.
-- Add human authorship you can document: composite, paint over, set
-  type, edit. Keep the layered file and the prompt log.
+- Keep the layered file and the prompt log of each composite, type
+  setting and edit; they record the work and promise no protection.
 - UAE position on AI output copyright is not confirmed in this pack
   [unverified]; ask counsel before a client relies on exclusivity.
 
@@ -98,8 +98,8 @@ content provenance; do not restate it here.
 - C2PA Content Credentials record origin and edit history; TikTok
   reads them [S23]. Keep them on and do not strip metadata.
 - UAE disclosure requirements for AI in advertising were not
-  confirmed from an official page [unverified]. Check with the NMA
-  (formerly the UAE Media Council; see the AI content file of the
+  confirmed from an official page [unverified]. Have the client ask the
+  NMA (formerly the UAE Media Council; see the AI content file of the
   [compliance](../../compliance/SKILL.md) pack) before running AI
   depictions of people, national symbols or public figures; treat
   approval as required until told otherwise [judgment].
@@ -142,8 +142,8 @@ Rules that follow:
 - Count, do not glance. Write the count in the log: "markers 12,
   hands 10:10, Arabic read back: matches the artwork".
 - A frame that fails is not repaired by a stronger prompt. For a
-  product, dial or engraving, the answer is a real macro plate or the
-  Arabic editor's artwork set by hand.
+  product, dial or engraving, the answer is the client's own macro
+  photo or artwork set by code.
 - Check every frame of a clip, not the first: drift shows in the
   middle. Sample at least every 12th frame at 24 fps, and every frame
   across a cut.

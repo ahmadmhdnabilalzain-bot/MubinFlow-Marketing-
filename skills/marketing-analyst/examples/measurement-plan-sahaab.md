@@ -77,7 +77,8 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
   50% of bookings `[judgment]`; four weeks of the log replace the figure.
 
 ## UTM rules
-- Allowed values: source `meta`, `google`, `tiktok`, `email`; medium
+- Allowed values: source `facebook`, `instagram`, `google`, `tiktok`, `email`;
+  medium
   `paid-social`, `cpc`, `email`; campaign follows the shared pattern, for
   example `sah_dxb_lgn_meta_laser-hair_202701`; content and term from the
   ad name and keyword.
@@ -88,12 +89,12 @@ Each event: trigger; parameters; key event; value (AED); builder; test.
 ## Data sources and joins
 Each source: account id; route (export or API); method; refresh; lag;
 owner.
-- Meta Ads: account id Not known: Faisal (operations manager) sends it on
-  2027-01-09; route API; method scheduled pull; refresh daily; lag about 1
+- Meta Ads: account id: read from the connection once the client presses
+  Connect; route API; method scheduled pull; refresh daily; lag about 1
   day; owner `marketing-analyst`.
-- Google Ads: account id Not known: same date; route API; method scheduled
+- Google Ads: account id: read from the connection; route API; method scheduled
   pull; refresh daily; lag about 1 day; owner `marketing-analyst`.
-- GA4: property id Not known: same date; route API; method Data API;
+- GA4: property id: read from the connection; route API; method Data API;
   refresh daily; lag 1 day; owner `marketing-analyst`.
 - Booking log: Faisal's sheet, id Not known: same date; route export;
   method weekly file; refresh weekly; lag 7 days; owner Faisal (operations

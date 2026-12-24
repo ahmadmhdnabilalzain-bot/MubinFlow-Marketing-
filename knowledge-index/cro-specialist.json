@@ -1327,17 +1327,17 @@
   ]},
   {"file":
    "research-sprint.md",
-   "hash":"e7e641fe05",
+   "hash":"ff5a2ba9b6",
    "tags":[
-   "tests","done","counts","force","menu","table","first","first-click"
+   "tests","done","counts","force","menu","table","chat","first"
   ],"sections":[
    [1,1,"Research sprint: from questions to an evidence-backed b…"],
    [10,2,"Inputs"],
-   [22,2,"Steps"],
-   [45,2,"Decision points"],
-   [55,2,"Quality gate"],
-   [65,2,"Hand-in"],
-   [72,2,"Failure modes"]
+   [21,2,"Steps"],
+   [44,2,"Decision points"],
+   [54,2,"Quality gate"],
+   [64,2,"Hand-in"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "segmentation.md",

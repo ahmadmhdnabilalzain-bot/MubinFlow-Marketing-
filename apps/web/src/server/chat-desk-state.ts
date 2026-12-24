@@ -21,7 +21,9 @@ export type Msg = { id: string; at: number; text: string;
   kind: "reply" | "start" | "upload";
   state: "waiting" | "taken" | "done" | "aside";
   /** Turns the record held when this message was first taken. */
-  base?: number | undefined; order?: string; secret?: boolean;
+  base?: number | undefined;
+  /** An aside whose turn has been answered: the record places it. */
+  settled?: boolean; order?: string; secret?: boolean;
   /** Who wrote it, for the order chats' own gates. */
   by?: string;
   files?: { name: string; ref: string }[] | undefined };

@@ -161,16 +161,10 @@ has to be set and then measured.
 
 ## Cloning
 
-Consent for a real voice, and what it must cover, is in
-`video-production/permits-and-consent.md`; the provider's own bar is
-in never-in-a-request.md. Training a clone is a paid step and must be
-in the header.
+No real person's voice is cloned, consent or not. Use the client's own
+recording as it is, or a designed or library voice.
 
 - Source quality matters: clean audio, one speaking style [S2].
-- Cross-language: v4 speaks the target language fluently and does
-  not carry the clone's accent over [S2]. Tell the client.
-- Whether a clone sounds like the person: the viewer if sure,
-  otherwise a measured check.
 
 ## Judging speech
 

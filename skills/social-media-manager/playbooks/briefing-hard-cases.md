@@ -56,8 +56,7 @@ goes to the support form (4rt).
   names may show; never use a review the client did not receive.
 - His old reels with trending sound: we do not reuse unlicensed music;
   say so and offer calm or lively library music with a licence; no
-  generated music goes into a client piece until the agency's music plan
-  allows it.
+  generated music goes into a client piece.
 
 ## Voice, music and look
 

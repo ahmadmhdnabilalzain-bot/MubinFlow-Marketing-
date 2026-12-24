@@ -25,9 +25,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"394e892dec",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -887,9 +887,9 @@
   ]},
   {"file":
    "multi-channel-search-alignment.md",
-   "hash":"47c5a636cb",
+   "hash":"c0529bb26d",
    "tags":[
-   "store","search","surface","video","name","terms","channel","youtube"
+   "search","store","surface","video","name","terms","channel","youtube"
   ],"sections":[
    [1,1,"Framework: aligning web search with app stores, video, …"],
    [14,2,"What a senior does"],
@@ -906,7 +906,7 @@
    [145,2,"Choosing"],
    [156,2,"Failure modes"],
    [167,2,"Tools and how this agent gets the result"],
-   [178,2,"Worked mini-example: Rimal Roastery"]
+   [179,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "other-engines.md",
@@ -1428,18 +1428,18 @@
   ]},
   {"file":
    "local-pack-and-citations.md",
-   "hash":"5aff3a5909",
+   "hash":"326dac86c0",
    "tags":[
    "list","review","area","done","pack","brief","business","every"
   ],"sections":[
    [1,1,"Playbook: local pack and citations brief"],
-   [11,2,"Steps"],
-   [31,2,"Quality gate"],
-   [39,2,"Failure modes"],
-   [46,2,"Settings read 2026-12-14"],
-   [56,2,"Advanced methods"],
-   [67,2,"More traps"],
-   [72,2,"Choosing"]
+   [12,2,"Steps"],
+   [32,2,"Quality gate"],
+   [40,2,"Failure modes"],
+   [47,2,"Settings read 2026-12-14"],
+   [57,2,"Advanced methods"],
+   [68,2,"More traps"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "local-pack-weighting.md",
@@ -1574,7 +1574,7 @@
   ]},
   {"file":
    "technical-recipes-brief.md",
-   "hash":"e283c71e80",
+   "hash":"7833518531",
    "tags":[
    "crawl","list","header","urls","rules","brief","changes","done"
   ],"sections":[
@@ -1728,9 +1728,9 @@
   ]},
   {"file":
    "research-depth-brief.md",
-   "hash":"0688ed211c",
+   "hash":"fda69566b8",
    "tags":[
-   "pages","questions","data","client","demand","note","brief","decision"
+   "pages","questions","client","data","demand","note","brief","decision"
   ],"sections":[
    [1,1,"Playbook: demand, questions and scaled-content brief"],
    [12,2,"Trigger"],
@@ -1926,23 +1926,23 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"6c0c533758",
+   "hash":"5bab08abc0",
    "tags":[
    "pages","first","client","days","done","hours","links","change"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
-   [36,2,"Days 15 to 45: foundations and the first wins"],
-   [50,2,"Days 46 to 90: content, links, proof"],
-   [62,2,"What to tell the client about timing"],
-   [71,2,"Settings that set the pace, read 2026-12-14"],
-   [90,2,"Advanced methods"],
-   [107,2,"Choosing"],
-   [121,2,"Decision points"],
-   [131,2,"Failure modes"],
-   [140,2,"Effort"],
-   [145,2,"Hour-budget plans by size of order"],
-   [173,2,"Triage: from 140 issues to 5"]
+   [37,2,"Days 15 to 45: foundations and the first wins"],
+   [51,2,"Days 46 to 90: content, links, proof"],
+   [63,2,"What to tell the client about timing"],
+   [72,2,"Settings that set the pace, read 2026-12-14"],
+   [91,2,"Advanced methods"],
+   [108,2,"Choosing"],
+   [122,2,"Decision points"],
+   [132,2,"Failure modes"],
+   [141,2,"Effort"],
+   [146,2,"Hour-budget plans by size of order"],
+   [174,2,"Triage: from 140 issues to 5"]
   ]},
   {"file":
    "governance-and-training.md",
@@ -2059,28 +2059,28 @@
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"edc505e1a4",
+   "hash":"22f0631ef2",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
   ],"sections":[
    [1,1,"Playbook: local SEO at scale (multi-location)"],
-   [12,2,"What a senior does"],
-   [19,2,"Step 1: one master list"],
-   [28,2,"Step 2: decide what is a location"],
-   [36,2,"Step 3: location pages (site)"],
-   [59,2,"Step 4: profile management at scale"],
-   [81,2,"Step 5: reviews at scale"],
-   [96,2,"Step 6: citations and consistency"],
-   [103,2,"Step 7: measure per location"],
-   [116,2,"Decision points"],
-   [124,2,"Tools and how this agent gets the result"],
-   [136,2,"Settings read from Google, 2026-12-14"],
-   [147,2,"Advanced methods"],
-   [164,2,"Choosing"],
-   [173,2,"Failure modes"],
-   [182,2,"Worked example: Sahaab Skin Clinic grows to three branc…"],
-   [192,2,"Effort"]
+   [13,2,"What a senior does"],
+   [20,2,"Step 1: one master list"],
+   [29,2,"Step 2: decide what is a location"],
+   [37,2,"Step 3: location pages (site)"],
+   [60,2,"Step 4: profile management at scale"],
+   [82,2,"Step 5: reviews at scale"],
+   [97,2,"Step 6: citations and consistency"],
+   [104,2,"Step 7: measure per location"],
+   [117,2,"Decision points"],
+   [125,2,"Tools and how this agent gets the result"],
+   [137,2,"Settings read from Google, 2026-12-14"],
+   [148,2,"Advanced methods"],
+   [165,2,"Choosing"],
+   [174,2,"Failure modes"],
+   [183,2,"Worked example: Sahaab Skin Clinic grows to three branc…"],
+   [193,2,"Effort"]
   ]},
   {"file":
    "local-seo.md",
@@ -2166,22 +2166,22 @@
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"e5ce5a9797",
+   "hash":"1e53e1af2d",
    "tags":[
-   "report","clicks","week","pages","alerts","brief","changed","check"
+   "report","clicks","weekly","alerts","pages","brief","changed","check"
   ],"sections":[
    [1,1,"Playbook: monitoring and the ranking report"],
    [10,2,"Setup (once)"],
-   [25,2,"Weekly (30 minutes)"],
-   [33,2,"Report (steps)"],
-   [58,2,"Decision points"],
-   [70,2,"Tone for the client"],
-   [76,2,"Failure modes"],
-   [82,2,"Effort"],
-   [89,2,"Settings read 2026-12-14"],
-   [103,2,"Advanced methods"],
-   [119,2,"More Choosing"],
-   [126,2,"Choosing the cadence"]
+   [24,2,"Weekly (30 minutes)"],
+   [32,2,"Report (steps)"],
+   [57,2,"Decision points"],
+   [69,2,"Tone for the client"],
+   [75,2,"Failure modes"],
+   [81,2,"Effort"],
+   [88,2,"Settings read 2026-12-14"],
+   [102,2,"Advanced methods"],
+   [118,2,"More Choosing"],
+   [125,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",
@@ -2243,7 +2243,7 @@
   ]},
   {"file":
    "read-site-audit.md",
-   "hash":"5ccaea09a0",
+   "hash":"4f6771b821",
    "tags":[
    "pages","read","finds","audit","search","template","click","console"
   ],"sections":[
@@ -2261,9 +2261,9 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"1528c226e4",
+   "hash":"a4514dfa88",
    "tags":[
-   "leads","revenue","month","clicks","events","organic","report",
+   "leads","revenue","report","clicks","events","month","organic",
    "search"
   ],"sections":[
    [1,1,"Playbook: tying organic search to leads, pipeline and r…"],
@@ -2309,7 +2309,7 @@
   ]},
   {"file":
    "seo-audit-run.md",
-   "hash":"be64303ceb",
+   "hash":"159f44b6e5",
    "tags":[
    "frameworks","urls","finding","done","pages","audit","brief","check"
   ],"sections":[
@@ -2327,9 +2327,9 @@
   ]},
   {"file":
    "seo-tool-build.md",
-   "hash":"3ad23597f7",
+   "hash":"1da6b2da31",
    "tags":[
-   "tooling","property","crawl","data","plan","reads","brief","domain"
+   "tooling","property","data","crawl","plan","reads","brief","domain"
   ],"sections":[
    [1,1,"Playbook: SEO tooling, brief to hand-in"],
    [5,2,"Trigger"],

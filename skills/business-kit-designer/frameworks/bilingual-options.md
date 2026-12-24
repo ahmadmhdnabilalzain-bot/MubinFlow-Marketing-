@@ -18,7 +18,7 @@ kit.
 2. Back-to-back (tête-bêche) binding: English from the front, Arabic
    from the back, meeting in the middle. One object with two covers.
    Arabic reads right to left, so the Arabic half binds on the right
-   edge of its own reading direction; check the spine with the printer.
+   edge of its own reading direction; state the spine side in the print spec.
 3. Parallel columns or facing pages: Arabic on the right page, English on
    the left, same content in the same blocks. Best for short profiles of
    up to 12 pages. Text length differs by block, so the grid needs

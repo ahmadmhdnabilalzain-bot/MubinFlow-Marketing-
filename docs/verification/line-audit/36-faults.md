@@ -238,3 +238,90 @@ Line numbers are those of the text as read.
 
 - `skills/ppc-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+- `skills/ppc-specialist/checklists/pre-launch.md` line 27: said "Two-factor
+  sign-in is on for everyone with ad access."; now "Two-factor sign-in is on
+  for every account we hold; for the client's own it is advised, never a
+  blocker."; 4gm Connect only, no invite or settings asked of the client.
+- `skills/ppc-specialist/examples/daleel-assessment-paid.md` line 52: said
+  "Needs: Edit access to the site;"; now "Needs: the client's web person to
+  make the change, or a website order;"; 4gm Connect only, no invite or
+  settings asked of the client.
+- `skills/ppc-specialist/examples/daleel-build.md` line 90: said ""Call or
+  WhatsApp now. Licensed technicians across Abu Dhabi, 7am-10pm. Price before
+  work." (89)"; now ""Call or WhatsApp now. Technicians across Abu Dhabi,
+  7am-10pm. Price before work." (79)"; claim with no source.
+- `skills/ppc-specialist/examples/daleel-build.md` line 137: said "the agent
+  cuts Search budgets by 50% as a safe stop."; now "the agent cuts Search
+  budgets by 20% inside the standing release and prepares any further cut for
+  the client's release."; release rule: client releases spend and changes.
+- `skills/ppc-specialist/examples/rimal-report.md` line 10: said "Release:
+  Nadia Haddad (account manager), 2027-04-03, level 1"; now "Release: Layla
+  (client), 2027-04-03, level 1"; release rule: client releases spend and
+  changes.
+- `skills/ppc-specialist/examples/rimal-report.md` line 105: said "(prospecting
+  down 25%, to AED 10,500)"; now "(prospecting down 25%, to AED 10,500, above
+  the 20% step, so on Layla's release)"; release rule: client releases spend
+  and changes.
+- `skills/ppc-specialist/frameworks/arabic-ad-copy.md` line 279: said "فنيون
+  معتمدون في أبوظبي والعين. اتصل أو راسلنا الآن، والسعر قبل الشغل." (70)"; now
+  "فنيون في أبوظبي والعين. اتصل أو راسلنا الآن، والسعر قبل الشغل." (62)"; claim
+  with no source.
+- `skills/ppc-specialist/frameworks/bilingual-tests-and-khda.md` line 26: said
+  "The account manager files; the agent prepares the pack:"; now "The client
+  files; the agent prepares the pack:"; the client files its own permits.
+- `skills/ppc-specialist/frameworks/billing.md` line 77: said "it stays on the
+  client's card or invoicing on their own ad account, with the agency as an
+  authorised user."; now "it stays on the client's card or invoicing on their
+  own ad account, with the agency connected by the client's Connect button.";
+  4gm Connect only, no invite or settings asked of the client.
+- `skills/ppc-specialist/frameworks/billing.md` line 102: said "6. The agency's
+  commission or fee is disclosed to the client in writing and not hidden inside
+  a media rate."; now "6. We take no commission or fee from a media buy; a rate
+  with one inside it is refused."; agency takes no commission.
+- `skills/ppc-specialist/frameworks/channel-rejections.md` line 90: said "Use
+  manager-account access and the platform's own upload."; now "Work through the
+  access the client's Connect button gives; the client uploads their own
+  documents on the platform."; 4gm Connect only, no invite or settings asked of
+  the client.
+- `skills/ppc-specialist/frameworks/meta-automation-controls.md` line 54: said
+  "Turn each off, and check the live ad afterwards, in these cases
+  [judgment]:"; now "Always off: translations, text generation, background
+  generation and music. We add no language, picture or sound a Meta model makes
+  (5bf, 4zm). Turn each of the others off, and check the live ad afterwards, in
+  these cases [judgment]:"; 5bf and 4zm no model-made language, picture or
+  sound.
+- `skills/ppc-specialist/frameworks/whatsapp-message-costs.md` line 27: said
+  "the same line, dated, for quotes. A quote still carries"; now "the same
+  line, dated, for estimates. An estimate still carries"; 5ca no price is
+  quoted.
+- `skills/ppc-specialist/frameworks/whatsapp-message-costs.md` line 39: said
+  "the day of the quote,"; now "the day of the estimate,"; 5ca no price is
+  quoted.
+- `skills/ppc-specialist/library/examples/fanar-tracking-incident.md` line 18:
+  said "| 40-60 | Least-privilege role for developer | ask | AM |"; now "|
+  40-60 | Tell the client what broke; ask their developer to fix | ask | AM |";
+  4gm Connect only, no invite or settings asked of the client.
+- `skills/ppc-specialist/library/examples/google-build-clinic.md` line 20: said
+  "one campaign per language (Arabic, English);"; now "one campaign per
+  language (Arabic and English, the client's choice);"; 5bf the client chooses
+  the language.
+- `skills/ppc-specialist/library/examples/meta-build-home-services.md` line 23:
+  said "Language: open; one Arabic ad, one English ad (bilingual)."; now
+  "Language: the client chose Arabic and English; one ad each."; 5bf the client
+  chooses the language.
+- `skills/ppc-specialist/library/examples/rakan-small-budget.md` line 43: said
+  "Your own account and payment, Business Profile link, prices, areas, hours,
+  WhatsApp number, a how-did-you-find-us log, the monthly cap in writing."; now
+  "Your own account and payment, a how-did-you-find-us log and the monthly cap
+  in writing. We read your profile, prices, areas, hours and number from your
+  public pages and ask only where they differ or are missing."; 4bp never ask
+  what can be found.
+- `skills/ppc-specialist/library/examples/rimal-meta-concepts.md` line 32: said
+  "Image touch-ups, background generation: off for concepts with Arabic type on
+  the pack; on only for concept 2 stills, after the account manager checks each
+  placement [judgment]."; now "Image touch-ups, background generation: off on
+  every concept; a real person and place are shown by their own photograph.";
+  4zm real people and places are not AI-edited.
+- `skills/ppc-specialist/library/examples/snapchat-build-gym.md` line 25: said
+  "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
+  client's choice),"; 5bf the client chooses the language.

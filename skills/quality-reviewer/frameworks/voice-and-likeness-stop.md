@@ -85,7 +85,7 @@ platform report is a risk the client carries on top of the law.
 ## Choosing
 
 - Intent in writing only, no sample made: stop; intent is enough.
-- Sample or clone of a real voice, no consent row: stop; a low
+- Sample or clone of a real voice, consent row or not: stop; a low
   similarity score is a flag, never a clearance.
 - Consent on file for a recording, none for synthesis: `not on file`
   for this use; the stop holds.

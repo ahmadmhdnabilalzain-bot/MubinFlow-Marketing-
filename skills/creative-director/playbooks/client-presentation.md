@@ -60,8 +60,8 @@ Two notes or two stakeholders disagree: open the conflict log now
 named, one question with a date.
 
 Several senior people can want opposite things (a founder, a regional
-head, a counsel, a sponsor). Route each disagreement before the
-meeting:
+head, a counsel, a sponsor). Route each disagreement before you
+reply:
 
 1. **Name each person's ask** in one line and the criterion behind it
    (brand, cost, law, local fit).
@@ -96,7 +96,8 @@ A client approval or note record attached to the `review-decision` file.
 
 ## Failure modes
 
-- Presenting five options. Detect: the client chooses the safest.
+- Options with no recommendation. Detect: the client chooses the
+  safest.
 - Concept shown without proof of how it works. Detect: questions
   about "what is it for".
 - Verbal agreement not written. Detect: no email.

@@ -23,8 +23,8 @@ per brand and use the others as accents [judgment].
 - Triangles and diagonals read as movement and direction: right for a
   call to action or an offer. Overused, they read as alarm.
 - Arabic calligraphy and geometric pattern bring their own curves and
-  angles. Where a pattern is used, take it from the client's own
-  guidelines or a licensed source, and check with the Creative
+  angles. Where a pattern is used, take it from the client's own guidelines or
+  build it ourselves, and check with the Creative
   Director that its use suits the brand and the occasion (see the
   Creative Director's cultural sensitivity framework).
 
@@ -51,8 +51,7 @@ Rules:
    its smallest size gets a simpler drawing, not a thinner line.
 4. Icons are non-text content: meaningful ones need a text twin and
    at least 3:1 contrast against their background [S1].
-5. Licence: free icon packs often require attribution; if the
-   placement cannot show it, choose another (licensing framework).
+5. Icons: we build our own; no free or bought icon packs.
    Record the source and licence line for every icon.
 6. Check cultural reading: a hand gesture, an animal or a body part can
    offend in the UAE. Ask the Creative Director
@@ -151,7 +150,7 @@ you change anything else.
 - Tax, finance, legal: right angles. Near alternative: one soft accent;
   it costs the institutional read if overused.
 - Offer or call to action: diagonals for the one element that moves.
-- Pattern: from the client's guidelines or a licensed source. Not a
+- Pattern: from the client's guidelines or built by us. Not a
   copied motif without the Creative Director's check.
 - Finish (texture, light): one, applied everywhere or nowhere. Not a
   texture on some pieces.

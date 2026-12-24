@@ -109,3 +109,86 @@ Line numbers are those of the text as read.
 
 - `skills/business-kit-designer/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md
+  L51: was "UV ink or a hologram foil (the printer supplies; ask, needs the
+  owner's approval to spe..."; now "UV ink or a hologram foil (the printer
+  supplies; the client decides and pays).". Why: Who does the work (owner never
+  waited for; only our spending goes to the owner).
+- skills/business-kit-designer/library/f2/make-id-and-passes.md L80: was "-
+  Security-grade features (hologram overlay, UV): the supplier's; needs the
+  owner to sp..."; now "- Security-grade features (hologram overlay, UV): the
+  supplier's; the client decides an...". Why: Who does the work (owner never
+  waited for).
+- skills/business-kit-designer/library/f2/paper-stocks.md L39: was "300 to 400
+  gsm (350 by default)"; now "300 to 400 gsm (350 is a common start)". Why:
+  contradicts its own page and another page.
+- skills/business-kit-designer/library/j3/image-rules.md L47: was "with
+  disclosure, never a person shown as their staff."; now "with disclosure, only
+  for a setting or mood: never their real product, place or staff.". Why: a
+  real person or real product is shown by their own photograph.
+- skills/business-kit-designer/library/j3/office-templates.md L96: was "Needs
+  the owner: paid fonts and Microsoft 365 are the client's."; now "Paid fonts
+  and Microsoft 365 are the client's own spend.". Why: nothing goes to the
+  owner except money spent, public thing under a brand, contacting people,
+  deleting data; no person....
+- skills/business-kit-designer/library/j3/sector-events.md L47: was "A
+  last-minute event: printer's template and a digital proof."; now "A
+  last-minute event: one plain layout of ours and a digital proof.". Why: no
+  templates; designs are made for the client.
+- skills/business-kit-designer/library/m7/einvoice-layout.md L77: was "Misfit:
+  a client expecting us to produce the file; refuse and name the provider
+  route."; now "Misfit: a client expecting us to produce the file; offer the
+  layout and name the provid...". Why: never refuse a client outright; offer a
+  way.
+- skills/business-kit-designer/playbooks/build-the-data-sheet.md L39: was "1.
+  Send the client the empty sheet in plain words, with the list of documents to
+  attach..."; now "1. Fill what the client's documents show, then ask only for
+  what is missing, in plain w...". Why: look first, never ask what can be
+  found; no fixed list.
+- skills/business-kit-designer/playbooks/find-the-direction.md L133: was "-
+  Three written directions then two built faces:"; now "- Six to ten written
+  directions then two built faces:". Why: contradiction.
+- skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md L26:
+  was "A Canva or Figma link is the client's choice; we ship files unless they
+  supply an account."; now "A Canva or Figma link is the client's choice to
+  build; we ship files.". Why: no Figma connection; never ask for an account
+  login.
+- skills/business-kit-designer/playbooks/open-the-kit-job.md L30: was "If none
+  exists, the plan must say "brand basics" are set in the brief and approved by
+  t..."; now "If none exists, tell the client the kit starts when the logo
+  service has made a signed...". Why: no logo means the logo service first.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L6: was "make
+  the rest free and digital,"; now "make the rest digital with no print cost,".
+  Why: never state "free" or a zero.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L20: was
+  "every other item is free and digital."; now "every other item is digital,
+  with no print cost.". Why: never state "free" or a zero.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L28: was
+  "Show: items, total, left, reserve, free."; now "Show: items, total, left,
+  reserve, digital.". Why: never state "free" or a zero.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L33: was "6.
+  Free digital kit that carries the idea:"; now "6. Digital kit, no print cost,
+  that carries the idea:". Why: never state "free" or a zero.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L74: was "|
+  items moved to free digital |"; now "| items moved to digital |". Why: never
+  state "free" or a zero.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md L79: was
+  "moved to free digital or later."; now "moved to digital or later.". Why:
+  never state "free" or a zero.
+- skills/business-kit-designer/tools.md L51: was "the outline route, or the
+  printer converts by its own sheet. Say which in the hand-off;"; now "the
+  outline route; never leave the printer to convert. Say which in the
+  hand-off;". Why: contradiction.
+- skills/business-kit-designer/tools.md L127: was "- InDesign, Canva and Figma,
+  unless the client supplies the account. No IDML"; now "- InDesign, Canva and
+  Figma: the agents hold no connection. No IDML". Why: no Figma connection;
+  never ask for an account login.
+- skills/business-kit-designer/tools.md L143: was "Opened here as a zip with
+  the required parts; not yet opened in InDesign itself, so ope..."; now
+  "Opened here as a zip with the required parts; not yet opened in InDesign
+  itself, so sen...". Why: no person waited for; no templates.

@@ -135,8 +135,8 @@ blender -b city.blend -E CYCLES -s 1 -e 450 -a \
   (three-d-compositor-handoffs.md, lens-and-finish-effects.md).
 - Judge against references by viewer; report measures and say what
   was not seen (judging-a-finish.md).
-- Add the OpenStreetMap credit (if used) and the Poly Haven and
-  ambientCG file names to the delivery notes
+- Add the OpenStreetMap credit (if used) and our material names to the
+  delivery notes
   (repos-and-add-ons.md).
 
 ## Say why this approach

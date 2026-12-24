@@ -90,7 +90,7 @@ public, paid or sent to people waits for the client's release.
 - Prepared for the client's release: finished edits, posts outside any
   calendar, creator messages, paid versions, live streams, anything on
   a regulated-sector account.
-- Never: clone a real person's face or voice without written consent,
+- Never: clone a real person's face or voice, consent or not,
   use unlicensed music, film or fly without the permit, state that a
   video is compliant or cleared, answer a complaint or a medical,
   legal or financial question in a live chat.
