@@ -273,3 +273,11 @@
   recorded the verdict on a Reviews line it has no place on
 - `skills/performance-lead/worked/tharwa-strategy-review.md` line 11:
   same: a Reviews entry for an agent not listed
+
+## Sweep 7
+
+- skills/platform-specs/delivery-ceilings.md line 92: said: upscale offered
+  without the rule; now: "Make a still at the size needed. Upscale only a
+  finished still, for print past the model's largest size, last, inventing no
+  detail; never a face or a film."; why: Upscaling: one wording everywhere
+  (lead, sweep 7 ruling 1).

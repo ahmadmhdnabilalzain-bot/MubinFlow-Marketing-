@@ -44,14 +44,16 @@ export async function world(opts: { brief?: boolean; pay?: boolean;
 }
 
 export async function answerLanguage(
-  h: Awaited<ReturnType<typeof host>>, order: string, value: string) {
+  h: Awaited<ReturnType<typeof host>>, order: string, value: string,
+  arabicVariety?: string) {
   await h.ports.store.transaction(CLIENT, async (tx) => {
     const at = "2026-12-20T08:00:00Z";
     const r = await tx.create(CLIENT, "intake-chat", {
       client: CLIENT, order, service: "organic-social", status: "open",
       scenario: null, turns: [], benchmarks: [], brief: {},
       floor: { language: { value, at } }, briefVersion: 0, uploads: [],
-      study: null, ready: false, startedAt: at });
+      study: null, ready: false, startedAt: at,
+      ...(arabicVariety ? { arabicVariety } : {}) });
     if (!r.ok) throw new Error(r.message);
     return r;
   });

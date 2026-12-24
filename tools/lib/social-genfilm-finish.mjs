@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { sceneFaults } from './social-people.mjs';
+import { laidBed } from './social-genfilm-bed.mjs';
 import { laidEffects } from './social-genfilm-effects.mjs';
 import { assemblyText, captioned } from './social-genfilm-assemble.mjs';
 
@@ -156,10 +157,14 @@ export async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
     bed: bed?.file ? bed : undefined });
   const effects = await laidEffects({ film, made, cut, out, d });
   const loudness = await loudened({ out, d });
+  // the library bed goes on after, so the loudness step cannot lift it
+  const library = film.score ? undefined
+    : await laidBed({ bed, made, out, seconds: secs, d });
   // the captions are burned last: the film's own sound is copied
   const captions = await captioned({ film, made, cut, out, id, dir, d });
   const fin = { ...(grade.length ? { grade } : {}),
-    ...(score ? { score } : {}), ...(effects ? { effects } : {}),
+    ...(score ? { score } : {}), ...(library ? { bed: library } : {}),
+    ...(effects ? { effects } : {}),
     ...(beat ? { beat } : {}),
     ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
   return Object.keys(fin).length ? fin : undefined;
@@ -175,11 +180,17 @@ export function finishText(fin) {
     ? ` Loudness not met: ${fin.loudness.reason}.`
     : fin.loudness?.normalised ? ` Loudness set from ${fin.loudness.before
       .lufs} to ${fin.loudness.after.lufs} LUFS.` : '';
+  const b = fin.bed;
+  const m = b?.verdict === 'laid' ? ` Bed: "${b.track.title}" by ${
+    b.track.author} (${b.track.licence})${b.underSpeechDb ? `, ${
+    b.underSpeechDb} dB under the speech` : ''}; the film with its bed `
+    + `measures ${b.film.integratedLufs} LUFS.`
+    : b ? ` No music bed: ${b.reason}.` : '';
   const x = fin.effects?.verdict === 'laid' ? ` Effects laid: ${fin.effects
     .cues.map((c) => `${c.kind} at ${c.at.toFixed(1)} s`).join(', ')}.`
     : '';
   const s = fin.score?.verdict === 'laid' ? ' A music bed is laid under '
     + 'the film.' : '';
   return ` Finish:${col.length ? ` ${col.join('; ')}.` : ' shots left '
-    + 'as made.'}${l}${s}${x}${assemblyText(fin)}`;
+    + 'as made.'}${l}${s}${m}${x}${assemblyText(fin)}`;
 }

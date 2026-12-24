@@ -1248,7 +1248,8 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
 - templates: repeated formats and how far they avoid a template look
-- arabic: right-to-left text set well, in the same quality as English
+- arabic: right-to-left text set well, in the same quality as English; scored
+  only when the order holds Arabic
 Floor guidelines, each met or not met:
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
@@ -1842,7 +1843,8 @@ Aspects, each scored against the best reference:
 - menus: the desktop and phone menu, the footer and the way to the action
 - interaction: buttons, links, forms and their states
 - forms: fields, labels, errors and their states
-- arabic: right-to-left text set well, in the same quality as English
+- arabic: right-to-left text set well, in the same quality as English; scored
+  only when the order holds Arabic
 - speed: how fast it loads, from the measured figures
 - phone: the phone experience as a whole
 Floor guidelines, each met or not met:
@@ -2001,7 +2003,8 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
 - templates: repeated formats and how far they avoid a template look
-- arabic: right-to-left text set well, in the same quality as English
+- arabic: right-to-left text set well, in the same quality as English; scored
+  only when the order holds Arabic
 Floor guidelines, each met or not met:
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.
@@ -2129,7 +2132,8 @@ Aspects, each scored against the best reference:
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
 - templates: repeated formats and how far they avoid a template look
-- arabic: right-to-left text set well, in the same quality as English
+- arabic: right-to-left text set well, in the same quality as English; scored
+  only when the order holds Arabic
 Floor guidelines, each met or not met:
 - type-pair-job: Use one display face for headlines and one plain face for
   facts, with three to five sizes in use across the page.

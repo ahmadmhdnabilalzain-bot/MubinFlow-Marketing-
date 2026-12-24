@@ -36,7 +36,7 @@ const unquoted = (t: string) => t.replace(/«[^»]*»/gu,
  * hold for every variety. */
 export function marketingArabicRules(
   lines: readonly MarketingArabicLine[],
-  variety: "msa" | "gulf" = "msa",
+  variety = "msa",
 ): MarketingArabicFinding[] {
   const out: MarketingArabicFinding[] = [];
   const spoken = new Set(MARKETING_ARABIC_SPOKEN.map(NORM));
@@ -50,7 +50,7 @@ export function marketingArabicRules(
           fix: fix(m[0].length === 1 ? m[0] : at) });
       }
     }
-    for (const w of variety === "gulf" ? [] : text.split(/[\s.،؛؟!:«»"()]+/u)) {
+    for (const w of variety !== "msa" ? [] : text.split(/[\s.،؛؟!:«»"()]+/u)) {
       const k = NORM(w);
       if (spoken.has(k) || spoken.has(k.replace(/^[وف]/, ""))) {
         out.push({ source: "engine", line: l.id, excerpt: w,

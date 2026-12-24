@@ -10,7 +10,7 @@ signoff-review.md and pre-handoff.md; edit those, not this.
 Pass mark 90 of 100. An advert or post fails on a headline of 8 or more words,
   unless it is the signed concept's headline word for word (its Arabic: the
   text the Arabic gate passed). A website headline aims at 2 to 4 words and
-  never fails by its word count alone. At most 3 focal points above the fold.
+  never fails by its word count alone. One focal point a viewport.
 
 Weights (out of 100): hook 25, arc 20, brand 20, copy 15, proof 10, restraint
   10.

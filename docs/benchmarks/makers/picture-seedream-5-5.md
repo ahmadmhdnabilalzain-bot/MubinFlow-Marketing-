@@ -7,7 +7,9 @@ the Seedream 4.0 to 4.5 prompt guide and the pricing page
 found". Nothing was generated; no account was opened.
 
 Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
-lay lettering by code and use no generation upscaler.
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 Seedream is not one of ours.
 
 ## Model and call

@@ -13,7 +13,7 @@
   "from": "2026-12-18T03:00:00.000Z",
   "pass": 90,
   "headlineFail": 8,
-  "focalMax": 3,
+  "focalMax": 1,
   "focalShare": 0.1,
   "weights": {
     "hook": 25,
