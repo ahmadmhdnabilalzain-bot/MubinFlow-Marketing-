@@ -13,7 +13,7 @@ import { motionMaker } from './lib/website-motion-maker.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
 import { dryRun, fakeRender, findBpy, orderCtx }
-  from './lib/motion-model-kit.mjs';
+  from './lib/motion-model-testkit.mjs';
 
 const bpy = findBpy();
 

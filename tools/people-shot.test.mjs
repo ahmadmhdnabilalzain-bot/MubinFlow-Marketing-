@@ -43,7 +43,7 @@ test('pieces made at once share one casting', async () => {
   const d = door(dir, log);
   const [a, b] = await Promise.all([d.person(HIM), d.person(HIM)]);
   assert.equal(a.id, b.id);
-  assert.equal(log.length, 4, 'two views, a draft and a final each');
+  assert.equal(log.length, 2, 'two views, one make each');
   fs.rmSync(dir, { recursive: true });
 });
 
@@ -52,12 +52,12 @@ test('a view that passed is not paid again after a failure', async () => {
   const log = [];
   let n = 0;
   const failing = door(dir, log, { run: async () => {
-    if ((n += 1) > 2) throw new Error('the maker is down');
+    if ((n += 1) > 1) throw new Error('the maker is down');
     return { ok: true, files: [PNG], cost: 1 }; } });
   await assert.rejects(failing.person(HIM), /down/);
   const before = log.length;
   await door(dir, log).person(HIM);
-  assert.equal(log.length - before, 2, 'only the second view');
+  assert.equal(log.length - before, 1, 'only the second view');
   fs.rmSync(dir, { recursive: true });
 });
 
