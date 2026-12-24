@@ -25,7 +25,8 @@ Line numbers are those of the text as read.
   Why: threshold with no source or [judgment]
 - skills/cro-specialist/library/j8/stats-readout-souq-fresh.md, line 7.
   Said: guardrail average order AED 140, CUPED
-  Now: guardrail: the average order (AED 140 today) falls by AED 5 at most, CUPED
+  Now: guardrail: the average order (AED 140 today) falls by AED 5 at most,
+  CUPED
   Why: guardrail had no threshold, so AED 139 against 140 could not be judged
 - skills/cro-specialist/library/j8/stats-readout-souq-fresh.md, line 30.
   Said: Average order AED 139 against AED 140: inside the guardrail.
@@ -43,14 +44,14 @@ Line numbers are those of the text as read.
   Why: file head says wait_for_update was not found on the cited page
 - skills/cro-specialist/library/m14/consent-and-test-branches.md, line 36.
   Said: modelled number as the primary metric of a test.
-  Now: modelled number as the primary metric of a test. For a UAE client set basic
-  mode (no tag loads before a yes) until the client's lawyer accepts the
+  Now: modelled number as the primary metric of a test. For a UAE client set
+  basic mode (no tag loads before a yes) until the client's lawyer accepts the
   cookieless pings in writing [settled].
   Why: settled answer: basic consent mode by default
 - skills/cro-specialist/library/m14/playbook-prototype-round.md, line 24.
   Said: 2. Pilot with one colleague; fix unclear tasks and dead links.
-  Now: 2. Pilot with one separate blind `task-visitor` run; fix unclear tasks and
-  dead links.
+  Now: 2. Pilot with one separate blind `task-visitor` run; fix unclear tasks
+  and dead links.
   Why: no step waits for a person
 - skills/cro-specialist/library/m14/prototype-tests.md, line 22.
   Said: [S11307]. Paid plans and panels go to the managing-director agent, who
@@ -64,7 +65,8 @@ Line numbers are those of the text as read.
   Why: 5bf: no language assumed
 - skills/cro-specialist/library/m14/prototype-tests.md, line 40.
   Said: 6. Arabic: build the right-to-left prototype as its own file;
-  Now: 6. Arabic, where chosen: build the right-to-left prototype as its own file;
+  Now: 6. Arabic, where chosen: build the right-to-left prototype as its own
+  file;
   Why: 5bf: Arabic only where the client chose it
 - skills/cro-specialist/library/m14/test-platform-reference.md, line 213.
   Said: Near alternative: a prototype test with users before traffic.
@@ -73,7 +75,8 @@ Line numbers are those of the text as read.
   Why: we recruit no one
 - skills/cro-specialist/library/m14/playbook-prototype-round.md, line 7.
   hand-in `prototype-test-report` is not an artifact in org/artifacts.json (org
-  file, not edited): add it there or point the playbook at an existing artifact
+  file, not edited): add it there or point the playbook at an existing
+  artifact
 - skills/cro-specialist/playbooks/arabic-reader-review.md, line 47.
   Said: 5. Ask about cost, trust and tone in the audience's words; note dialect
   cues heard in the client's own UAE audience without ranking dialects.
@@ -82,10 +85,10 @@ Line numbers are those of the text as read.
   dialects. No one is asked.
   Why: no step waits for a person and we interview no one
 - skills/cro-specialist/playbooks/assess-from-outside.md, line 87.
-  Said: - Why people choose or leave: needs five conversations or a short survey;
-  the client must agree who is asked.
-  Now: - Why people choose or leave: needs the client's own call notes and chats,
-  or a short survey the client runs; the agency asks no one.
+  Said: - Why people choose or leave: needs five conversations or a short
+  survey; the client must agree who is asked.
+  Now: - Why people choose or leave: needs the client's own call notes and
+  chats, or a short survey the client runs; the agency asks no one.
   Why: we interview and recruit no one
 - skills/cro-specialist/playbooks/b2b-software-demo-funnel.md, line 29.
   Said: - UAE buyers often prefer to start with a message. Offer
@@ -93,13 +96,14 @@ Line numbers are those of the text as read.
   Why: claim with no source or [judgment]
 - skills/cro-specialist/playbooks/b2b-software-demo-funnel.md, line 34.
   Said: - Both languages show the same two actions in the same place.
-  Now: - Every language of the site shows the same two actions in the same place.
+  Now: - Every language of the site shows the same two actions in the same
+  place.
   Why: 5bf: no assumption of two languages
 - skills/cro-specialist/playbooks/b2b-software-demo-funnel.md, line 59.
   Said: - Show times in Gulf Standard Time (UTC+4, no daylight saving) in both
   languages,
-  Now: - Show times in Gulf Standard Time (UTC+4, no daylight saving) in each site
-  language,
+  Now: - Show times in Gulf Standard Time (UTC+4, no daylight saving) in each
+  site language,
   Why: 5bf: no assumption of two languages
 - skills/cro-specialist/playbooks/b2b-software-demo-funnel.md, line 63.
   Said: - Test the embed on a phone, in Arabic, inside the WhatsApp in-app
@@ -108,8 +112,8 @@ Line numbers are those of the text as read.
   in-app browser:
   Why: 5bf: Arabic only where chosen
 - skills/cro-specialist/playbooks/b2b-software-demo-funnel.md, line 76.
-  Said: Show rate is a test target: test the reminder wording and channel, not the
-  invite alone. [judgment]
+  Said: Show rate is a test target: test the reminder wording and channel, not
+  the invite alone. [judgment]
   Now: Show rate is a measure: the client may try its own reminder wording and
   channel, and we read the show rate. [judgment]
   Why: we plan and write no sends (4uf); the line asked to test reminder wording
@@ -165,7 +169,8 @@ Line numbers are those of the text as read.
   Now: - Each language version read separately.
   Why: 5bf: no assumption of two languages
 - skills/cro-specialist/playbooks/cro-tool-build.md, line 74.
-  Said: Plan, settings, readout, decision and next test, to the managing director.
+  Said: Plan, settings, readout, decision and next test, to the managing
+  director.
   Now: Plan, settings, readout, decision and next test, to the performance-lead.
   Why: org.json: the CRO specialist reports to the performance-lead
 - skills/cro-specialist/playbooks/experiment-plan.md, line 45.
@@ -181,18 +186,19 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/playbooks/forms-and-lead-flows.md, line 15.
   Said: Arabic goes through the Arabic gate (4me), in formal Modern Standard
   Arabic (4rh).
-  Now: Arabic goes through the Arabic gate (4me), in formal Modern Standard Arabic
-  unless the client asks for a dialect (4rh, 4um).
+  Now: Arabic goes through the Arabic gate (4me), in formal Modern Standard
+  Arabic unless the client asks for a dialect (4rh, 4um).
   Why: a dialect is written when the client asks
 - skills/cro-specialist/playbooks/forms-and-lead-flows.md, line 64.
   Said: 10. Quality gate: submit test leads in English and Arabic on iOS and
   Android;
-  Now: 10. Quality gate: submit test leads in each language of the form on iOS and
-  Android;
+  Now: 10. Quality gate: submit test leads in each language of the form on iOS
+  and Android;
   Why: 5bf: no default languages
 - skills/cro-specialist/playbooks/forms-and-lead-flows.md, line 77.
   Said: +971 as the default, accepting +966 and +965, normalised to one format);
-  Now: +971 as the default, any country code accepted, normalised to one format);
+  Now: +971 as the default, any country code accepted, normalised to one
+  format);
   Why: named other countries' codes (UAE scope); any code is accepted
 - skills/cro-specialist/playbooks/forms-and-lead-flows.md, line 87.
   Said: called. Template text is approved by the client's signer.
@@ -210,14 +216,14 @@ Line numbers are those of the text as read.
   overlapping tests on the same traffic [judgment].
   Now: 4. Cap work in progress: one live test per page at a time, and no
   overlapping tests on the same traffic [judgment].
-  Why: two live tests a page clashed with no overlap and with programme management
-  (one per page)
+  Why: two live tests a page clashed with no overlap and with programme
+  management (one per page)
 - skills/cro-specialist/playbooks/hypotheses-and-backlog.md, line 127.
   Said: about 1.6 points (assumed: one in four of the leavers stays, about 35
   extra, 83% submit, so about 29 bookings, about AED 3,250 a month).
-  Now: about 1.0 point (assumed: one in four of the leavers stays, about 35 extra;
-  52% of those past this field submit, 843 of 1,632, so about 18 bookings, about
-  AED 2,000 a month).
+  Now: about 1.0 point (assumed: one in four of the leavers stays, about 35
+  extra; 52% of those past this field submit, 843 of 1,632, so about 18
+  bookings, about AED 2,000 a month).
   Why: arithmetic wrong: 83% is the rate after the date field, not after the
   mobile field
 - skills/cro-specialist/playbooks/hypotheses-and-backlog.md, line 133.
@@ -236,33 +242,34 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/playbooks/low-traffic-pages.md, line 45.
   Said: at once make it worse: each arm of each test gets a quarter of the
   traffic.
-  Now: at once make it worse: each arm of each test gets an eighth of the traffic.
+  Now: at once make it worse: each arm of each test gets an eighth of the
+  traffic.
   Why: four two-arm tests split the traffic eight ways
 - skills/cro-specialist/playbooks/rollout-and-learning.md, line 34.
   Said: 5. Update dependents: ads that pointed to the old page, email templates,
   the `landing-page-spec`, copy and design assets.
   Now: 5. Update dependents: ads that pointed to the old page, the
-  `landing-page-spec`, copy and design assets; tell the client if its own emails
-  link to the old page (we write none).
+  `landing-page-spec`, copy and design assets; tell the client if its own
+  emails link to the old page (we write none).
   Why: we hold no email templates (no email service)
 - skills/cro-specialist/playbooks/store-conversion.md, line 61.
   Said: 6. Email and subscription capture: offer at a point that does not block
   purchase; the subscription option shown as a clear choice with the price per
   delivery.
-  Now: 6. Subscription and sign-up capture: never block purchase; the subscription
-  option shown as a clear choice with the price per delivery. Email to the
-  sign-ups is the client's own task; we send no campaigns.
+  Now: 6. Subscription and sign-up capture: never block purchase; the
+  subscription option shown as a clear choice with the price per delivery.
+  Email to the sign-ups is the client's own task; we send no campaigns.
   Why: no email marketing service
 - skills/cro-specialist/playbooks/test-platform-statistics.md, line 65.
-  Said: planned ratio by more than chance (chi-square test) [judgment], stop; the
-  assignment or tracking is broken.
+  Said: planned ratio by more than chance (chi-square test) [judgment], stop;
+  the assignment or tracking is broken.
   Now: planned ratio by chi-square: below p 0.001 do not read; 0.001 to 0.01 is
   provisional until the cause is named ([sample-ratio
   diagnosis](../library/j8/sample-ratio-diagnosis.md)).
   Why: section gave no threshold; rule of the pack lives in the diagnosis file
 - skills/cro-specialist/playbooks/test-platform-statistics.md, line 118.
-  Said: 4. Split check first. GrowthBook warns only below p 0.001; this pack acts
-  from 0.01 (rule 5). Paused ramps are resumed by hand.
+  Said: 4. Split check first. GrowthBook warns only below p 0.001; this pack
+  acts from 0.01 (rule 5). Paused ramps are resumed by hand.
   Now: 4. Split check first. GrowthBook warns only below p 0.001; this pack acts
   from 0.01 (section 5 above). Paused ramps are resumed by hand.
   Why: "rule 5" named nothing with a 0.01 threshold
@@ -274,13 +281,14 @@ Line numbers are those of the text as read.
   Why: 30 per arm would allow tests the low-traffic playbook refuses
 - skills/cro-specialist/playbooks/usability-tests-and-interviews.md, line 98.
   Said: Arabic and English; 50 answers before a theme counts [judgment].
-  Now: in each language of the page; 50 answers before a theme counts [judgment].
+  Now: in each language of the page; 50 answers before a theme counts
+  [judgment].
   Why: 5bf: no default languages
 - skills/cro-specialist/playbooks/usability-tests-and-interviews.md, line 86.
-  Said: compared, what was feared, what decided it. Read 10 to 15 for a theme and
-  stop when new ones add nothing [judgment].
-  Now: compared, what was feared, what decided it. Read up to 30 and stop when new
-  ones add nothing [judgment].
+  Said: compared, what was feared, what decided it. Read 10 to 15 for a theme
+  and stop when new ones add nothing [judgment].
+  Now: compared, what was feared, what decided it. Read up to 30 and stop when
+  new ones add nothing [judgment].
   Why: 10 to 15 here against 30 in user-research
 - skills/cro-specialist/playbooks/usability-tests-and-interviews.md, line 139.
   Said: 5. No recruiting by this agent: the cap counts task-visitor runs the
@@ -289,7 +297,8 @@ Line numbers are those of the text as read.
   notes.
   Why: task-visitor runs are model runs, not arranged by the client
 - skills/cro-specialist/playbooks/user-research.md, line 24.
-  Said: page with at least about 1,000 views per device in the window [judgment].
+  Said: page with at least about 1,000 views per device in the window
+  [judgment].
   Now: page with at least a few hundred sessions per device in the window
   ([Clarity settings](clarity-settings.md)) [judgment].
   Why: 1,000 views here against a few hundred in Clarity settings
@@ -308,12 +317,13 @@ Line numbers are those of the text as read.
   Said: fail. One row each for: Arabic version, right-to-left layout, language
   switch, phone formats,
   Now: fail. Arabic rows read "Not applicable:" unless the client chose Arabic.
-  One row each for: Arabic version, right-to-left layout, language switch, phone
-  formats,
+  One row each for: Arabic version, right-to-left layout, language switch,
+  phone formats,
   Why: every client is asked its language; Arabic is not assumed (5bf)
 - skills/cro-specialist/templates/experiment-plan.md, line 92.
   Said: - Variant checked on phone and desktop, in Arabic and English.
-  Now: - Variant checked on phone and desktop, in every language the client chose.
+  Now: - Variant checked on phone and desktop, in every language the client
+  chose.
   Why: language is the client's choice; no default pair (5bf)
 - skills/cro-specialist/templates/landing-page-spec.md, line 75.
   Said: - Validation and error text in both languages.
@@ -330,12 +340,12 @@ Line numbers are those of the text as read.
   Why: this agent has no tool that starts a second reader session
 - skills/cro-specialist/playbooks/landing-page-spec.md, line 54.
   Said: default used meanwhile". Then start a fresh model reader session holding
-  only the spec; ask it to list every question it would need answered to build,
-  and count them.
+  only the spec; ask it to list every question it would need answered to
+  build, and count them.
   Now: default used meanwhile". Then an automated cold reader, holding only the
   spec, lists every question it would need answered to build; you have no tool
-  that starts one, so until one has run, read the spec yourself as that reader,
-  holding nothing else, and write "self-read" beside the count.
+  that starts one, so until one has run, read the spec yourself as that
+  reader, holding nothing else, and write "self-read" beside the count.
   Why: this agent has no tool that starts a session; the step cannot be acted on
 - skills/cro-specialist/tools.md, line 7.
   Said: Re-read today: 2026-12-14
@@ -379,14 +389,14 @@ Line numbers are those of the text as read.
   Why: unsourced claim tagged
 - skills/cro-specialist/uae.md, line 115.
   Said: where the audience is VAT-registered; label it plainly.
-  Now: where the audience is VAT-registered; label it plainly. (Tharwa is a client
-  in the pack's examples.)
+  Now: where the audience is VAT-registered; label it plainly. (Tharwa is a
+  client in the pack's examples.)
   Why: an agent cannot know who Tharwa is
 - skills/copywriter/tools.md, line 145.
   Other units: tools.md of copywriter, seo-specialist, graphic-designer,
   ppc-specialist, account-manager, arabic-editor, crm-email-specialist,
-  social-media-manager say site_look gives twelve looks and six at a rival; code
-  has 120 and 30.
+  social-media-manager say site_look gives twelve looks and six at a rival;
+  code has 120 and 30.
 - skills/cro-specialist/tools.md, line 82.
   Said: and Pro at $150 a month with
   Now: and Pro with
