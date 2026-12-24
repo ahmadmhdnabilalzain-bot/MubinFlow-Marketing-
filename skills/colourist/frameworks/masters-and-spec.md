@@ -55,8 +55,8 @@ cinema's check; say "to the spec supplied, probed".
 ## Resolution
 
 Every piece is graded and delivered at the best upload size of its
-network (packages/delivery-profiles), no lower and no higher. 4K only
-on a written client request for a network that keeps it, in practice
+network (packages/delivery-profiles). Films are 1080p or 720p only,
+never 4K
 YouTube (LEDGER 4dc). A social cut is not graded at cinema levels or
 sized for a cinema file.
 

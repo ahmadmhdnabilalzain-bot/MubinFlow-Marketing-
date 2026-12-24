@@ -12988,9 +12988,9 @@
     "in-app-events.md": [
      "In-app events (Apple) and promotional content (...",
      "Verified: 2026-12-14.",
-     "60587d7a992e6efc",
+     "ca0712401f4ec04b",
      "craft",
-     5082
+     5063
     ],
     "launch-and-audit-playbook.md": [
      "App marketing: launch plan and audit playbook",
@@ -16048,9 +16048,9 @@
      "masters-and-spec.md": [
       "Masters and deliverables to spec",
       "Read when someone asks \"what do I hand over\":...",
-      "09e07865977c3d2e",
+      "ba08e971c2ac364d",
       "craft",
-      4855
+      4793
      ],
      "measures-and-tolerances.md": [
       "Measures and tolerances",
@@ -17936,9 +17936,9 @@
      "cinema-delivery-exr-acescg.md": [
       "Framework: cinema delivery, EXR and ACEScg",
       "Verified: 2026-12-11",
-      "cfde89884c878a40",
+      "9bf8139fc0aee701",
       "craft",
-      4210
+      4204
      ],
      "content-credentials-handback.md": [
       "Framework: Content Credentials on the hand-back",
@@ -18048,9 +18048,9 @@
      "vendor-package-form.md": [
       "Framework: the vendor package",
       "Verified: 2026-12-11",
-      "5a59a39875982d7a",
+      "393bfe5ad12f43fb",
       "craft",
-      4510
+      4479
      ],
      "who-does-the-work.md": [
       "Who does the work",
@@ -18399,9 +18399,9 @@
      "run-many-vendors.md": [
       "Playbook: running many vendors",
       "Verified: 2026-12-11",
-      "c9723e3f0f22f828",
+      "08698a1a171df0d2",
       "craft",
-      5549
+      5530
      ],
      "stills-pass.md": [
       "Playbook: the stills pass (Photoshop-class work)",
@@ -18420,9 +18420,9 @@
      "turntable-and-3d-jobs.md": [
       "Playbook: turntable and 3D jobs",
       "Verified: 2026-12-11",
-      "17faf19a7aba518b",
+      "3a15974dae17424b",
       "craft",
-      4062
+      4047
      ],
      "when-not-to-composite.md": [
       "Playbook: when not to composite",
@@ -19560,17 +19560,17 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "6f5b885143ebedf9",
+     "1fcb87a76a1a81bc",
      "craft",
-     13553
+     13563
     ],
     "checklists": {
      "cost-sheet-checks.md": [
       "Checklist: cost sheet",
       "Each item passes or fails on evidence in the sh...",
-      "6d1a88dec218e7c0",
+      "7f1ce5b5efebf655",
       "review-bar",
-      4955
+      4898
      ]
     },
     "examples": {
@@ -19640,9 +19640,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "f298d986b1783076",
+      "e1109a17d560349f",
       "studies",
-      2962
+      2918
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -19747,9 +19747,9 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Pricing is parked (LEDGER...",
-      "b72f1bde7b72c0db",
+      "3e07313b1e0fdeec",
       "craft",
-      4959
+      4976
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
@@ -19789,16 +19789,16 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "6ab323e7f1352248",
+      "f554154072b0c8b4",
       "studies",
-      12438
+      12420
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
       "Use when a sheet has a size line the card does...",
-      "97b61a3820d37261",
+      "43a12f28c82f7db3",
       "craft",
-      4050
+      3560
      ],
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
@@ -19887,9 +19887,9 @@
      "vendor-benchmarking.md": [
       "Vendor benchmarking, quote terms and savings ra...",
       "Verified: 2026-12-13. Read when a provider's pr...",
-      "1c97945ffa83de2b",
+      "00eb78d7cce77b3b",
       "craft",
-      6468
+      6453
      ]
     },
     "g3-index.md": [
@@ -20172,9 +20172,9 @@
       "savings-ranking.md": [
        "Cost reduction methods, ranked, with the qualit...",
        "Verified: 2026-12-14",
-       "d241252dde626729",
+       "d1498cdc2c9d11fb",
        "studies",
-       2679
+       2681
       ],
       "standard-costing-and-mix.md": [
        "Standard costing, rate-versus-usage and mix var...",
@@ -25500,9 +25500,9 @@
      "studio-standards.md": [
       "Studio standards",
       "Verified: 2026-12-14",
-      "40a86905d2cf14ca",
+      "26e3317ed8e7fdcf",
       "craft",
-      7896
+      7895
      ],
      "takes-and-attempt-budget.md": [
       "Takes and attempt budget",
@@ -25760,16 +25760,16 @@
      "plan-a-cinema-trailer.md": [
       "Playbook: plan a cinema trailer",
       "Verified: 2026-12-14",
-      "05eecb94cddf5f5b",
+      "3f31a09c2ded1bc2",
       "order-steps",
-      7909
+      7914
      ],
      "plan-a-hero-film.md": [
       "Playbook: plan a hero film",
       "Verified: 2026-12-14",
-      "031bbd606030e454",
+      "9295d8e9dad0df7b",
       "order-steps",
-      7304
+      7256
      ],
      "plan-a-multi-shot-action-film.md": [
       "Playbook: plan a multi-shot action film",
@@ -26022,9 +26022,9 @@
      "glass-ferry-trailer-plates.md": [
       "Example: plates for \"The Last Ferry\" (invented)",
       "Client Hayat Films, an invented harbour drama....",
-      "f89f439ace8c8dd3",
+      "0503da3092934935",
       "studies",
-      2319
+      2316
      ],
      "late-sign-film.md": [
       "Example: a late sign change (fictional)",
@@ -26092,9 +26092,9 @@
      "tin-photo-request.md": [
       "Example: a photo request, a clock and a money t...",
       "Client Rawaq Coffee, roast \"Sabah\" in a print...",
-      "0053b6431be954f8",
+      "6500393eca6ac66e",
       "studies",
-      2854
+      2845
      ],
      "zahra-card-preview.md": [
       "Card previews (`card-preview`)",
@@ -26304,9 +26304,9 @@
      "picture-lessons.md": [
       "Picture lessons from the repository studies",
       "Verified: 2026-12-11",
-      "0eb2495ba966d166",
+      "8b02c454ba8c572f",
       "craft",
-      9263
+      9262
      ],
      "picture-prompt-anatomy.md": [
       "Picture prompt anatomy: what Nano Banana 3 resp...",
@@ -26501,9 +26501,9 @@
      "choose-the-model.md": [
       "Playbook: choose the model for a job",
       "Verified: 2026-12-20",
-      "d2d938b4e9ae5731",
+      "5b069035dc6fe02c",
       "craft",
-      6672
+      6655
      ],
      "client-in-the-room.md": [
       "Playbook: the client in the room (a person's sc...",
@@ -26564,9 +26564,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "8957ecb1ca20afc2",
+      "8143aca0cec5b7fc",
       "craft",
-      14783
+      14752
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -26599,9 +26599,9 @@
      "photo-request-and-clock.md": [
       "Playbook: asking for photographs, against a clock",
       "Verified: 2026-12-11",
-      "c21cad565852ed86",
+      "0df98e86e2a0fe0b",
       "craft",
-      4552
+      4523
      ],
      "picture-prompt.md": [
       "Playbook: write a picture prompt",
@@ -26662,9 +26662,9 @@
      "settings-and-cost.md": [
       "Playbook: settings and the estimate",
       "Verified: 2026-12-20",
-      "85385fbc83b18c6a",
+      "a612f38bb83b29a6",
       "craft",
-      5187
+      5168
      ],
      "shot-plan-from-reports.md": [
       "Playbook: the shot plan comes from the reports",
@@ -26697,9 +26697,9 @@
      "trailer-plates.md": [
       "Playbook: plates for a cinema trailer",
       "Verified: 2026-12-11",
-      "f81d350f67122dee",
+      "dc204fb7ef86f4b3",
       "craft",
-      4587
+      4565
      ],
      "website-pictures-from-concept.md": [
       "Playbook: website pictures from the chosen concept",
@@ -27880,9 +27880,9 @@
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
       "Verified: 2026-12-14 (Instagram photo size read...",
-      "45828a74337fd793",
+      "3b7fb94a6a508c4f",
       "craft",
-      7672
+      7680
      ],
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
@@ -27957,9 +27957,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "1943dbb61cc20d41",
+      "87907e7c2d182b4d",
       "craft",
-      7756
+      7764
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -32631,9 +32631,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-14",
-     "3410950bf222a2b9",
+     "e29aa03917488e1e",
      "craft",
-     6012
+     6001
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32680,9 +32680,9 @@
     "preflight.md": [
      "Pre-flight checklist",
      "Verified: 2026-12-14",
-     "9eb84459cb63726e",
+     "6badf7e2c6a8f90b",
      "craft",
-     5000
+     4993
     ],
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
@@ -32778,9 +32778,9 @@
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
      "Verified: 2026-12-14",
-     "cce19a5c79745a79",
+     "31f8f79597ecfb63",
      "craft",
-     8022
+     8010
     ],
     "video-from-image.md": [
      "Video from a still, or between frames",
@@ -33279,16 +33279,16 @@
     "tool-ffmpeg-assembly.md": [
      "FFmpeg and editly: cutting, assembly, sound and...",
      "Read when footage or photographs are cut, grade...",
-     "bafebae05ba2e25a",
+     "ba09d590887fa67e",
      "craft",
-     14261
+     14232
     ],
     "tool-hyperframes.md": [
      "HyperFrames: HTML rendered to video",
      "Read when the piece is built in HyperFrames (th...",
-     "0f45e3477cab9857",
+     "f3b7ae1e1e102fba",
      "craft",
-     14909
+     14880
     ],
     "tool-lottie-rive.md": [
      "Lottie and Rive: ready-made animation inside a...",
@@ -33307,9 +33307,9 @@
     "tool-remotion.md": [
      "Remotion: React components rendered to video",
      "Read when the piece is built in Remotion (`remo...",
-     "fc4bdc5ab5c34747",
+     "a6e24985d4f51811",
      "craft",
-     13816
+     13789
     ],
     "toolbox.md": [
      "Toolbox: choosing the tool for the piece",
@@ -34991,9 +34991,9 @@
     "SKILL.md": [
      "Platform specs",
      "One place for sizes and limits, so no role pack...",
-     "e512d2666a416225",
+     "9209c470c7f9582c",
      "craft",
-     9425
+     9420
     ],
     "ads": {
      "ai-search-ads.md": [
@@ -35111,9 +35111,9 @@
      "microsoft-apple-ads.md": [
       "Microsoft Advertising and Apple Ads",
       "Verified: 2026-12-14",
-      "a298c859debebb3c",
+      "5055558f992316c0",
       "craft",
-      5508
+      5501
      ],
      "noon-talabat-careem.md": [
       "noon Ads, talabat and Careem Ads",
@@ -43673,9 +43673,9 @@
     "artifacts-sound-and-delivery.md": [
      "Sound and delivery artifacts",
      "Read when writing a mix sheet, a delivery sheet...",
-     "a81ff9326eccaae6",
+     "2d3be5a4cfcbdadf",
      "craft",
-     6913
+     6911
     ],
     "broll-and-archive.md": [
      "B-roll and archive footage",
@@ -43778,9 +43778,9 @@
     "export-and-delivery.md": [
      "Export and delivery",
      "Verified: 2026-12-14 (YouTube, Apple, ITU, EBU...",
-     "feb7500b1bd71a41",
+     "3ebd7cfc4a8f8a29",
      "craft",
-     11365
+     11349
     ],
     "export-review.md": [
      "Reviewing a delivered file",
@@ -44034,9 +44034,9 @@
     "worked-decisions-2.md": [
      "Worked decisions (6 to 10)",
      "Read with [worked-decisions.md](worked-decision...",
-     "964fdcd9f92b0870",
+     "bfbf3df5ff1d61fb",
      "craft",
-     4563
+     4532
     ],
     "worked-decisions.md": [
      "Worked decisions (1 to 5)",

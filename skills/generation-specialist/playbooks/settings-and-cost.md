@@ -22,8 +22,8 @@ rules: [media-generation](../../media-generation/SKILL.md).
 1. Take the shape from the destination: the aspect ratio, the smallest
    resolution that reaches the master, the length the edit needs plus a
    half second of margin each end. Never generate large to scale down.
-   Ask whether 4K serves the piece at all; it does only where the client's
-   brief asks in writing (`LEDGER.md` 4dc). Done when each is written with
+   Films are 1080p or 720p only; 4K serves only a still that print or a
+   crop needs (`LEDGER.md` 5ay). Done when each is written with
    the ceiling it comes from.
 2. Set every field that costs money, even where the default would do. A
    default left unset is a decision made by someone else and billed to the
@@ -57,7 +57,7 @@ rules: [media-generation](../../media-generation/SKILL.md).
 ## What each setting changes, in direction [judgment unless tagged]
 
 - Resolution: the largest lever on film. Set the delivery size and no
-  more; 4K only when the client asks in writing (`LEDGER.md` 4dc).
+  more; films 1080p or 720p only, never 4K (`LEDGER.md` 5ay).
 - Duration: cost is linear in seconds, so cut the clip to the beats.
 - Audio: native sound is on; switch it off when a bed or a voice will be
   laid, so no stray sound has to be removed [S31].

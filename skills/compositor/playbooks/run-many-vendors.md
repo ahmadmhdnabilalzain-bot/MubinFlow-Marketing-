@@ -68,7 +68,7 @@ vertical cut is not a crop of a scope frame (a 9:16 window of 2048 x
 four 16:9 panels and a ratio of 7.11 to 1. Each is its own composition
 ([crop arithmetic](../frameworks/crop-arithmetic-phone-footage.md)),
 each a priced row with an owner. Social deliveries are at the network's
-size; 4K only for a written request for a network that keeps it.
+size; films are 1080p or 720p only, never 4K.
 
 ## Step 5: prove the path, then fan out
 

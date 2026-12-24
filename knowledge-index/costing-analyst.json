@@ -2,10 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"15a59ba1aa",
+   "hash":"664a0a44bd",
    "tags":[
-   "read","costing","frameworks","price","package","sheet","client",
-   "line"
+   "read","costing","frameworks","price","package","sheet","line","rate"
   ],"sections":[
    [15,1,"Costing Analyst"],
    [17,2,"Role in brief"],
@@ -119,12 +118,12 @@
  {"dir":"checklists","files":[
   {"file":
    "cost-sheet-checks.md",
-   "hash":"367225c253",
+   "hash":"04ce849912",
    "tags":[
-   "lines","price","cost","date","every","sheet","client","read"
+   "lines","price","cost","every","date","sheet","read","client"
   ],"sections":[
    [1,1,"Checklist: cost sheet"],
-   [72,2,"If the load doubles"]
+   [71,2,"If the load doubles"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -257,7 +256,7 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"adfc28324d",
+   "hash":"01679ccc89",
    "tags":[
    "periods","films","costed","client","lines","method","three",
    "carousels"
@@ -491,9 +490,9 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"3d9efe2762",
+   "hash":"9266c22a48",
    "tags":[
-   "line","sheet","cost","price","rate","package","film","counts"
+   "line","sheet","cost","price","rate","package","film","never"
   ],"sections":[
    [1,1,"Method and formula"],
    [9,2,"The six steps"],
@@ -574,7 +573,7 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"65fa78d5b7",
+   "hash":"774bdd1465",
    "tags":[
    "read","page","free","rate","priced","month","second","never"
   ],"sections":[
@@ -597,20 +596,19 @@
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"1fa3a6d6db",
+   "hash":"dacaa8feac",
    "tags":[
-   "line","film","landscape","priced","generated","network","second",
-   "video"
+   "films","line","landscape","priced","second","still","estimate","size"
   ],"sections":[
    [1,1,"Resolution, 4K and resizes"],
-   [6,2,"The rule (owner, LEDGER 4dc)"],
-   [14,2,"Best upload size, read 2026-12-11 from the profiles"],
-   [23,2,"What counts as a written request"],
-   [31,2,"The 4K line"],
-   [45,2,"A landscape version of a vertical master"],
-   [62,2,"Still pictures"],
-   [66,2,"Failure modes"],
-   [72,2,"Choosing"]
+   [6,2,"The rule (owner, LEDGER 4dc, 5ay)"],
+   [13,2,"Best upload size, read 2026-12-11 from the profiles"],
+   [22,2,"What counts as a written request"],
+   [28,2,"The 4K line"],
+   [41,2,"A landscape version of a vertical master"],
+   [58,2,"Still pictures"],
+   [62,2,"Failure modes"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "retries-and-rejects.md",
@@ -793,7 +791,7 @@
   ]},
   {"file":
    "vendor-benchmarking.md",
-   "hash":"6629c689ff",
+   "hash":"74161b25fb",
    "tags":[
    "price","cost","vendor","rate","quote","same","savings","terms"
   ],"sections":[
@@ -1321,7 +1319,7 @@
   ]},
   {"file":
    "savings-ranking.md",
-   "hash":"6542b0503a",
+   "hash":"166743c4f1",
    "tags":[
    "risk","savings","quality","rules","cost","input","price","batch"
   ],"sections":[

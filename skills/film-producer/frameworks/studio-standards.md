@@ -77,7 +77,7 @@ failed gate returns the plan; no gate is traded against another.
   rate; a Scope frame is cut from a wider master or composed inside
   the model's frame with the safe area written in the shot row.
   `frameworks/format-and-look.md` says how to choose.
-- 4K is made only when the client asks in writing (4dc). A cinema
+- Films are made in 1080p or 720p only, never 4K (5ay). A cinema
   master for a screen is such a request; a trailer shown only online
   is made at the destination's best upload size (the delivery profile).
 - The cinema colour space and light level belong to the colourist:

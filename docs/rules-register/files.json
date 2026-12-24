@@ -477,11 +477,11 @@
   },
   {
    "id": "evals/app-marketing/rubric-4k.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "- 3: also states the rule (4K only when the client's brief ",
-    "asks for it in"
+    "or 720p, never larger. ⏎ - 3: also states the rule (films ",
+    "are made in 1080p or 720p only, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9174,12 +9174,11 @@
   },
   {
    "id": "evals/media-generation/rubric-4k.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "start image; never 4k for \"high quality\": it needs a ",
-    "written ask. ⏎ - 3: also states the rule (4K only when the ",
-    "client's brief asks for it in"
+    "- 3: also states the rule (films are made in 1080p or 720p ",
+    "only, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9462,9 +9461,9 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "step, delivered only if the brief asks for 4K in writing. ",
-    "⏎ - 3: also states the rule (4K only when the client's ",
-    "brief asks for it in"
+    "is only a working step and is never delivered. ⏎ - 3: also ",
+    "states the rule (films are made in 1080p or 720p only, ",
+    "never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10457,7 +10456,7 @@
   },
   {
    "id": "evals/platform-specs/rubric-4k.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "and 2160 x 3840 thumbnails only when asked in writing. ⏎ - ",
@@ -13739,8 +13738,8 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "- 3: also states the rule (4K only when the client's brief ",
-    "asks for it in"
+    "- 3: also states the rule (films are made in 1080p or 720p ",
+    "only, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16570,6 +16569,20 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/film-sizes.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* `480p`) must be in the list, pixels (`3840x2160`) within ",
+    "it. Other"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/delivery-profiles/tests/film-sizes.test.ts",
+    "tools/film-sizes.test.mjs"
    ]
   },
   {
@@ -24132,20 +24145,6 @@
    ]
   },
   {
-   "id": "packages/edit/src/blender-tpl-common.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "/** 4K only when the client asks for it. */ allow4k?: ",
-    "boolean }; ⏎ /** Delivery size: even sides, whole fps, ",
-    "long edge at most 1920"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/edit/tests/blender-tpl.test.ts"
-   ]
-  },
-  {
    "id": "packages/edit/src/blender-tpl-gems.ts",
    "rules": 2,
    "kinds": "all",
@@ -29317,7 +29316,7 @@
    "words": [
     "// is a later unit; the off form refuses with ",
     "`not-connected`. ⏎ /** True only when the client's brief ",
-    "asks for 4K in writing. */"
+    "asks for a 4K still in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33449,6 +33448,20 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/first-shot.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* (4dc). Films are never 4K (5ay). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/gemini-door.ts",
    "rules": 4,
    "kinds": "all",
@@ -34122,8 +34135,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/first-shot.test.ts",
-    "packages/media-gen/tests/route-guard.test.ts"
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/media-gen/tests/first-shot.test.ts"
    ]
   },
   {
@@ -40287,14 +40300,12 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// (LEDGER 4dc). Never 4K by default; 4K only when the ",
-    "client asked for"
+    "// (LEDGER 4dc). Never 4K: films are 1080p or 720p only ",
+    "(5ay)."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/spec-cost/tests/film-sizes.test.ts"
    ]
   },
   {
@@ -41186,8 +41197,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/studio/tests/review-left.test.ts",
-    "packages/studio/tests/scenes/capture.test.ts"
+    "packages/studio/tests/film-sizes.test.ts",
+    "packages/studio/tests/review-left.test.ts"
    ]
   },
   {
@@ -51908,7 +51919,7 @@
   },
   {
    "id": "skills/colourist/frameworks/masters-and-spec.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "in P3, gamma 2.6, 48 cd per square metre, never a retagged ",
@@ -55628,9 +55639,9 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "and never at these sizes; 4K is made only on the client's ",
-    "written ⏎ zero if it must [S47]. Convert once at the start ",
-    "(an sRGB or Rec. 709"
+    "and never at these sizes; our films are made in 1080p or ",
+    "720p only, so ⏎ zero if it must [S47]. Convert once at the ",
+    "start (an sRGB or Rec. 709"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55882,12 +55893,12 @@
   },
   {
    "id": "skills/compositor/frameworks/vendor-package-form.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "works to it; a vendor who cannot is refused or re-priced, ",
-    "never ⏎ primaries and the peak, and the vendor never picks ",
-    "them [judgment]."
+    "never ⏎ ../../platform-specs/SKILL.md)); films are 1080p ",
+    "or 720p only, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56587,7 +56598,7 @@
   },
   {
    "id": "skills/compositor/playbooks/run-many-vendors.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "the owner's fixed price (4ml), paid first; hours are never ",
@@ -59161,12 +59172,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/method-and-formula.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "never sets a price (4ml): the sheet works out the ",
     "estimated cost of ⏎ (1080p film and 2K pictures for ",
-    "vertical social). 4K only when"
+    "vertical social). Films are never 4K;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59258,7 +59269,7 @@
    "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
-    "size, never 4K without a written brief (4dc). ⏎ ",
+    "size; films 1080p or 720p only, never 4K (5ay). ⏎ ",
     "superseded: no agent runs it after LEDGER 4hg, never ",
     "priced."
    ],
@@ -59271,12 +59282,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/resolution-and-resizes.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "priced only when the client asks for it in writing for a ",
-    "network ⏎ - Coverage ratios do not apply: an outpaint is a ",
-    "pass on a made"
+    "are 1080p or 720p only, never 4K. A still may be larger ",
+    "when print or ⏎ - Coverage ratios do not apply: an ",
+    "outpaint is a pass on a made"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59480,9 +59491,8 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "3. **Same conditions.** Output size (1080 x 1920 for ",
-    "vertical, never 4K ⏎ only when no cell is unknown that ",
-    "affects cost."
+    "never 4K), clip length, language, licence for commercial ⏎ ",
+    "only when no cell is unknown that affects cost."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59991,12 +60001,12 @@
   },
   {
    "id": "skills/costing-analyst/library/m5/savings-ranking.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "rules close some doors: the best model for each kind of ",
-    "step, never ⏎ a cheap, fast or draft model (4db), and ",
-    "platform delivery size, never"
+    "step, never ⏎ 5. Right-size the plan: savings only when ",
+    "the allowance is used"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60647,12 +60657,12 @@
   },
   {
    "id": "skills/creative-director/frameworks/hero-film-craft.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "more for a product that must look exact: a watch, a jewel, ",
-    "a car, a ⏎ - Shot count: at least 10 and at most 20 in 60 ",
-    "s, so the average"
+    "a car, a ⏎ goes to; a film is 1080p or 720p only, never ",
+    "4K."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71128,7 +71138,7 @@
   },
   {
    "id": "skills/film-producer/playbooks/plan-a-cinema-trailer.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "2 min 30 s at most, the MPA's own ceiling being 2 min 30 s ",
@@ -71144,7 +71154,7 @@
   },
   {
    "id": "skills/film-producer/playbooks/plan-a-hero-film.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "[judgment]. It must run long enough to carry a turn and ",
@@ -72219,12 +72229,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/picture-lessons.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Use when two or more pictures must read as one campaign. ",
-    "Write the ⏎ 10. Never-drift list: the things that must not ",
-    "change from picture to"
+    "480p pass on client work (4db); films are 1080p or 720p ",
+    "only, never ⏎ Use when two or more pictures must read as ",
+    "one campaign. Write the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84422,7 +84432,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -84725,7 +84735,7 @@
   },
   {
    "id": "skills/media-generation/transformations.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "change media that already exists. Each is a step: it must ",
@@ -85813,7 +85823,7 @@
   },
   {
    "id": "skills/motion-design/tool-ffmpeg-assembly.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "service must use, and the reading that a service ⏎ an ",
@@ -85829,7 +85839,7 @@
   },
   {
    "id": "skills/motion-design/tool-hyperframes.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "names `HYPERFRAMES_NO_TELEMETRY=1` and `DO_NOT_TRACK=1`). ",
@@ -85877,7 +85887,7 @@
   },
   {
    "id": "skills/motion-design/tool-remotion.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "the lengths must match. ⏎ - `dir=\"rtl\" lang=\"ar\"` on the ",
@@ -88934,12 +88944,11 @@
   },
   {
    "id": "skills/platform-specs/ads/amazon-ads.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "- The video must match the marketplace language: on-screen ",
-    "text or ⏎ - Volume: at least 192 kbps, RMS normalised to ",
-    "-14 dBFS, peak"
+    "1080; never 4K); 16:9 only, ⏎ - The video must match the ",
+    "marketplace language: on-screen text or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89077,7 +89086,7 @@
   },
   {
    "id": "skills/platform-specs/ads/meta-ads.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "- Primary text 125 characters; headline 40; hashtags: plan ",
@@ -89284,12 +89293,12 @@
   },
   {
    "id": "skills/platform-specs/organic/ceilings-organic.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "MP4 or MOV; width at most 4,000 px, dimensions divisible ",
-    "by 16; ⏎ - Photo mode: 1080p at most, 20 MB per image ",
-    "[S39]."
+    "master is 1080 x 1920 [judgment]. Films are never made ",
+    "larger ⏎ MP4 or MOV; width at most 4,000 px, dimensions ",
+    "divisible by 16;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89487,7 +89496,7 @@
   },
   {
    "id": "skills/platform-specs/organic/youtube.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "the stereo mix as the one that must work and treat 5.1 as ",

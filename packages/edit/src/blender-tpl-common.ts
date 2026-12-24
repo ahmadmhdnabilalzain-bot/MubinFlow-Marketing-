@@ -1,6 +1,7 @@
 // Shared by the 3D templates (blender-tpl-*.ts). A template turns a
 // brief into plain job data that is checked before Blender is
 // started; a render is then one run of a script in engines/blender.
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { spawn } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -12,8 +13,7 @@ export const TPL_DIR = path.join(here, "../engines/blender");
 
 export type Refusal = { where: string; message: string };
 export type Refused = { ok: false; refusals: Refusal[] };
-export type Size = { width: number; height: number; fps: number;
-  /** 4K only when the client asks for it. */ allow4k?: boolean };
+export type Size = { width: number; height: number; fps: number };
 export type Common = Size & { out: string; report: string;
   /** Frame numbers to write as stills; none renders the film. */
   stills?: number[]; samples?: number };
@@ -29,16 +29,13 @@ export const DRAWN = "refused: objects are never drawn in code; ask the "
  * unless 4K was asked for. */
 export function checkSize(s: Size): Refusal[] {
   const r: Refusal[] = [];
-  const long = Math.max(s.width, s.height);
   if (!Number.isInteger(s.width) || !Number.isInteger(s.height)
       || s.width % 2 || s.height % 2 || s.width < 2 || s.height < 2) {
     r.push({ where: "size", message: "width and height must be even "
       + "whole numbers" });
   }
-  if (long > 1920 && !s.allow4k) r.push({ where: "size", message:
-    "delivery size is 1920 on the long edge; 4K only when the client "
-    + "asks (allow4k)" });
-  if (long > 3840) r.push({ where: "size", message: "above 4K" });
+  const big = filmSizeProblem(s.width, s.height);
+  if (big) r.push({ where: "size", message: big });
   if (!Number.isInteger(s.fps) || s.fps < 12 || s.fps > 60) {
     r.push({ where: "fps", message: "fps must be a whole 12 to 60" });
   }

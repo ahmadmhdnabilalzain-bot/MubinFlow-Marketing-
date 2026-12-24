@@ -110,7 +110,7 @@ fix it, or stop and take the fallback.
 - Row 9 reads "host list" when the host supplied one and "pack" with
   the date of model-parameters.md otherwise; a pack date older than
   the file's Verified line is stale, so stop and ask for the host list.
-- Where two rows seem to conflict (smallest size against the 4K ask in
-  writing), the written brief wins and the sheet quotes it.
+- Where two rows seem to conflict (smallest size against a 4K ask), a
+  film stays at 1080p or 720p and the sheet says why.
 - Never "submit to see": a failed row fixed after the call is a spent
   attempt.

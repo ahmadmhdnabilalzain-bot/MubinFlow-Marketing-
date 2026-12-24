@@ -57,7 +57,7 @@
   ]},
   {"file":
    "artifacts-sound-and-delivery.md",
-   "hash":"06d3538604",
+   "hash":"8606072d7e",
    "tags":[
    "lufs","check","file","sheet","measured","pass","rate","delivery"
   ],"sections":[
@@ -295,7 +295,7 @@
   ]},
   {"file":
    "export-and-delivery.md",
-   "hash":"2ff483f13c",
+   "hash":"94c0e3615c",
    "tags":[
    "file","rates","frame","destinations","export","platform","sizes",
    "codec"
@@ -903,7 +903,7 @@
   ]},
   {"file":
    "worked-decisions-2.md",
-   "hash":"97a8196b90",
+   "hash":"bb4eaf025c",
    "tags":[
    "clip","inputs","phone","name","junior","line","options","orange"
   ],"sections":[

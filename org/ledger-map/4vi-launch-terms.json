@@ -1397,7 +1397,7 @@
  {
   "id": "5ay",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
    "docs/briefs/w-film-sizes.md"
   ],
