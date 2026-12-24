@@ -72,23 +72,20 @@ gloss, headlines, website-brief, assessment-website, intake.
 
 ## For the lead
 
-- The maker guides say how to drive the picture model. They are kept as a
-  tool manual; the old website pages beside them are cut. Say if not.
-- Gates that ask for words quoted from old studies (`studyLines`, the
-  sector bar's points) lean on the old pool. On clean steps the cases and
-  the "taken" record replace them.
+- The maker manual pages under `docs/benchmarks/makers/` are kept as a
+  tool manual; old website pages and old pack pages are cut. Say if not.
+- Agent files: the sections sent to the model (role card, protocol, hard
+  rules, never lists) carry no website design guidance, so nothing is cut
+  from them. Old packs and `my-role/role.md` are refused by the runner's
+  read and search tools on a clean step.
+- Ready page blocks and proven modules stay as tools in the live-opening
+  plan; the old studies and techniques index does not.
 
-## State after the door (24 December)
+## State (24 December)
 
 Shut in code: every call through the gateway on a clean step, the runner's
-`read`, `glob`, `grep` and `knowledge_search`, pool retrieval, and lines
-of old pages pasted into a task or a system text (cut).
+`read`, `glob`, `grep` and `knowledge_search`, pool retrieval, lines of
+old pages pasted into a task or a system text (cut), the old studies
+choice, the card writers' study quotes, and the live-opening index.
 
-Still open:
-
-- The studies choice (`website-studies-*`) still reads the old studies,
-  and writes the four moments the build is checked against.
-- The live-opening plan (`interaction-index.mjs`) still indexes old
-  studies, the web library and an old guide.
-- The maker-write record still lists old website pages as sent.
-- Agent files were not read for old website guidance.
+Open: the live proof, on the lead's word.

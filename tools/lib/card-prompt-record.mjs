@@ -7,14 +7,10 @@ import path from 'node:path';
 
 const ROOT = new URL('../../', import.meta.url);
 
+// the picture model's manual only: a clean step is sent no old page (5cn)
 export const GUIDES = [
   'docs/benchmarks/makers/picture-nano-banana-3.md',
-  'docs/benchmarks/makers/picture-nano-banana-3-road.md',
-  'skills/generation-specialist/frameworks/makers-picture-nano-banana.md',
-  'skills/media-generation/still-requests.md',
-  'skills/website-guide/minimum-bar.md',
-  'skills/website-guide/owner-guide.md',
-  'skills/website-guide/owner-guide-2.md'];
+  'docs/benchmarks/makers/picture-nano-banana-3-road.md'];
 export const WRITER_SEAT = 'generation-specialist';
 export const writerModel = () => JSON.parse(fs.readFileSync(new URL(
   'org/runtime.json', ROOT), 'utf8')).models[WRITER_SEAT];
