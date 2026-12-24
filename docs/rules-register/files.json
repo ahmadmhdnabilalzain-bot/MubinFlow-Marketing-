@@ -50786,12 +50786,11 @@
     "skills/business-kit-designer/playbooks/triage-a-small-bu",
     "dget.md"
    ],
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "free and digital, and refuse what the data cannot support. ",
-    "⏎ 7. Stamp: artwork only, with the trade name only when ",
-    "confirmed and no"
+    "⏎ no stamp. Never invent a number."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83368,8 +83367,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "ambition sits. Move up a rung only when the one above the ",
-    "line below ⏎ asking a rung 1 owner for data they do not ",
+    "ambition sits. Move up a rung only when that rung's \"Move ",
+    "up when\" ⏎ asking a rung 1 owner for data they do not ",
     "have. A client can be on"
    ],
    "check": "review",
@@ -83567,7 +83566,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "brief, quotas, dates. The agent never fields it alone. The ",
+    "brief, quotas, dates. The agent never fields it. The ",
     "agency"
    ],
    "check": "review",
@@ -83601,9 +83600,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "Method for the range (read 2026-12-14): do not rely on the ",
-    "builder's ⏎ two people who do not gain from the date to ",
-    "write their dates before"
+    "2026-12-14): do not rely on the builder's own view alone. ",
+    "Flyvbjerg calls ⏎ five say so, and widen the range ",
+    "[judgment]. Ask two people who do not gain"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84323,7 +84322,7 @@
   },
   {
    "id": "skills/measurement/gtm-server-side.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "- Decision rule: do not propose it by default. It adds a ",
