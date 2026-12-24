@@ -79,17 +79,25 @@ describe("the client's choice of motion", () => {
       JOINED)).toMatchObject({ ok: true });
     expect(read(o.file).motion.motion).toBe("film");
   });
-  it("never offers motion from the switch alone: it would stall", async () => {
+  it("never offers motion with no maker joined: it would stall", async () => {
     const o = ordersDir(w.job);
     const env = { MARKETING_ORDERS_DIR: o.dir, ...JOBS,
       MARKETING_MOTION_MAKER: "on" };
-    expect(await motionOffered(env)).toBe(false);
-    const c = await motionCard(w.owner, CLIENT, w.job, env);
+    // the switch alone, then a host whose makers hold the named gap
+    expect(await motionOffered({ MARKETING_ORDERS_DIR: o.dir,
+      MARKETING_MOTION_MAKER: "on" })).toBe(false);
+    const none = { motionLive: false };
+    expect(await motionOffered(env, none)).toBe(false);
+    const c = await motionCard(w.owner, CLIENT, w.job, env, none);
     expect(c).toMatchObject({ ok: true, value: { offered: ["live-3d"],
       motionOffered: false } });
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "made-3d", env))
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "made-3d", env, none))
       .toMatchObject({ ok: false, code: "not-offered" });
     expect(read(o.file).motion).toBeUndefined();
+  });
+  it("offers motion on a host that runs the repository's maker", async () => {
+    expect(await motionOffered({ ...JOBS, MARKETING_MOTION_MAKER: "on" }))
+      .toBe(true);
   });
   it("never offers a joined maker the owner has switched off", async () => {
     expect(await motionOffered({ ...JOBS }, JOINED)).toBe(false);
