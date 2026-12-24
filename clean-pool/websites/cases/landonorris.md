@@ -83,7 +83,8 @@ Objects are real models or photographs, never shapes drawn by code.
 - Colour: off-white #fbfbf8, lime #d1ff00, olive #272a1e, near black
   #111111; photos on the wall turn duotone until opened.
 - Type: Mona Sans variable for the sans, Brier serif for chosen words in
-  lime, tall condensed numbers.
+  lime, tall condensed numbers. At 1920 wide (measured): statement
+  capitals about 100 px, body about 22 px.
 - Layout: name top left, store and menu top right; one centred subject per
   screen; grids only for helmets.
 ## 8. Pointer, sound, phone, load

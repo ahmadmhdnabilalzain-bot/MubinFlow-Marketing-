@@ -76,7 +76,8 @@ Objects are real models or made pictures, never shapes drawn by code.
 - Colour: dark #1c1613, black #000000, cream #ffebd7, green card #445232,
   one orange accent.
 - Type: a heavy wide sans for headlines, Literata for the magazine, DM Mono
-  for code. Name about 42% of the width; nav about 11 px; body 15 to 18 px.
+  for code. Name about 42% of the width. At 1440 wide (measured): name
+  capitals 140 px, desk text about 27, paragraphs about 17; nav about 11.
 - Layout: object in the middle, words in side columns, margins about 40 px.
 ## 8. Pointer, sound, phone, load
 - Pointer: links roll their letters and the page dims; the hand glows.

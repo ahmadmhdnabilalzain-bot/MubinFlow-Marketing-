@@ -75,7 +75,9 @@ Objects are real pictures or models, never shapes drawn by code.
 - Colour: white; black and white words; pale cyan #eafeff for one pair, warm
   and blue greys for others. The art brings all other colour.
 - Type: a text serif for story and names, a plain sans for captions. Names
-  span nine tenths of the width; captions under 1% of the height.
+  span three quarters to nine tenths of the width; captions under 1% of the
+  height. At 1920 wide (measured): headline capitals about 50 px, story
+  text about 30.
 - Layout: one centre column, free pictures at both edges, small progress
   gauge on the right, year line at the foot.
 ## 8. Pointer, sound, phone, load

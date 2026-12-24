@@ -81,7 +81,8 @@ Objects are real models or film, never shapes drawn by code.
 - Colour: ground #111111 to #131313 (#1f1d25 when clean), sea #262749 to
   #36376b, land #577fac to #618bbd, clean water #7f90fc, action blue #4456d6.
 - Type: a flared display serif for headlines, figures and names, a geometric
-  sans for text. Headline 35 px, figure 64, ship name 95, body 14 on 24.
+  sans for text. Headline 35 px, figure 64, body 14 on 24; ship name 95
+  in its panel and about 55 on the globe.
 - Layout: text on the left third, globe bleeding off two edges; later number,
   globe and note in thirds with much dark space.
 ## 8. Pointer, sound, phone, load

@@ -85,8 +85,8 @@ Objects are real models or real pictures, never shapes drawn by code.
 - Colour: plum #4d273e and #482d3b, parchment #c9bfa7, cream #f2ead4,
   taupe #877768 to #938372, pale blue for hover.
 - Type: a very wide heavy sans for titles and a small spaced geometric sans
-  for text. At 1440 wide "KERN" is 464 px, "Benno" 362, "the story of" 180;
-  captions about 18 px at 2560.
+  for text. At 1920 wide (measured): title capitals about 210 px, chapter
+  page title 140; caption and text capitals about 12 px.
 - Layout: a fixed top row (name, all chapters, running chapter title,
   chapter content), one large picture area, one caption line below.
 ## 8. Pointer, sound, phone, load

@@ -74,7 +74,8 @@ Objects are real models or made pictures, never shapes drawn by code.
 - Colour: black #000000, pale #dedff1, violet #5729fe, card #090714, footer
   #5a41fd to #a382f3, list highlight #eafd69.
 - Type: a very heavy condensed sans for headings, a mono face for text. The
-  hero words are about 36% of the width; body 12 to 20 px.
+  hero words are about 36% of the width. At 1920 wide (measured): hero
+  capitals about 180 px, statement 90; body 12 to 20 px.
 - Layout: margins about 2.5%; words pinned to opposite corners; sections
   alternate black and pale.
 ## 8. Pointer, sound, phone, load

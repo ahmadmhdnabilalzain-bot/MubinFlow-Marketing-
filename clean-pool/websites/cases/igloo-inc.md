@@ -93,7 +93,8 @@ Objects are real models or made pictures, never shapes drawn by code.
   snow #6b707c, block face #484f5b, seam light #f1f7fc; the brand page
   runs #1b232c to #4b5461. White is the only accent.
 - Type: monospaced, with a rounded wordmark about 195 x 40 px at 1920;
-  text about 17 to 18 px (estimate). The grey "Copyright" line is faint.
+  text about 17 to 18 px (measured). No headline: the wordmark is the
+  largest type. The grey "Copyright" line is faint.
 - Layout: side margins about 128 px at 1920; logo top left, mission top
   right, hint and sound bottom left; the middle is left to the scene.
 ## 8. Pointer, sound, phone, load
