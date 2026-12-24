@@ -20,8 +20,12 @@ import { needsProxy } from './site-visit.mjs';
 
 function rowsOf(root, sites) {
   const all = readPictures(root);
-  return (sites?.length ? sites : Object.keys(all)).flatMap((site) => {
-    if (!all[site]) throw new Error(`no sheets are listed for ${site}`);
+  const names = sites?.length ? sites : Object.keys(all);
+  if (!names.length) throw new Error('no sheets are listed');
+  return names.flatMap((site) => {
+    if (!all[site]?.sheets?.length) {
+      throw new Error(`no sheets are listed for ${site}`);
+    }
     return all[site].sheets.map((row) => ({ ...row, site }));
   });
 }

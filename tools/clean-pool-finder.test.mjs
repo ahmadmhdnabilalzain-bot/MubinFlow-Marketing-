@@ -25,6 +25,9 @@ const FINDER = `| Business | Cases | Why |
 |---|---|---|
 | Shop | one, two | a |
 | Cafe | two, one | b |
+| Need | Cases | Why |
+|---|---|---|
+| Sell | one | c |
 | Effect | Case | Time | Pictures |
 |---|---|---|---|
 | Ring | one | about 2 s | 1-3 |
@@ -44,7 +47,8 @@ function pool(t, finder = FINDER, facts = { one: fact, two: fact }) {
     two: { loader: ['Loader'] } }));
   put('finder.md', finder);
   put('standard.md', '');
-  put('standard.md', `${START}\n${computed(load(root))}\n${END}\n`);
+  put('standard.md', `${START}\n${computed(load(root))}\n${END}\n`
+    + '## What makes these good\n1. One idea: one (1-3).\n');
   return { root, put };
 }
 

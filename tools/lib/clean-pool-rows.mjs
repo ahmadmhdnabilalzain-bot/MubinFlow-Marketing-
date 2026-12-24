@@ -33,12 +33,16 @@ function span(numbers, cell, times, line) {
 }
 
 /** Which picture should be at which second. A range, or fewer seconds
- * than pictures, compares the first and the last. */
+ * than pictures, compares the first and the last; one second alone is
+ * claimed by every picture of the row. */
 function pairs(numbers, cell) {
   const text = cell.replace(NAMES, ' ');
   const range = text.match(new RegExp(`${NUM}\\s*(?:to|-)\\s*${NUM}`));
   const all = text.match(new RegExp(NUM, 'g')) ?? [];
   const seconds = range ? [range[1], range[2]] : all.slice(-numbers.length);
+  if (!range && seconds.length === 1) {
+    return numbers.map((n) => [n, Number(seconds[0])]);
+  }
   if (!range && seconds.length === numbers.length) {
     return numbers.map((n, i) => [n, Number(seconds[i])]);
   }
@@ -65,8 +69,12 @@ function oneRow(line, times, seen) {
   if (!timed.length) return [];
   const found = pairs(timed, second);
   if (!found.length) return [`no second in ${line}`];
+  /* "N on": the first is at N, the rest run on from there */
+  const onward = /\d\s*on\b/.test(second);
+  const fits = (n, s) => (onward && n !== timed[0]
+    ? times[n - 1] >= s - SLACK : Math.abs(times[n - 1] - s) <= SLACK);
   const ends = found
-    .filter(([n, s]) => !(Math.abs(times[n - 1] - s) <= SLACK))
+    .filter(([n, s]) => !fits(n, s))
     .map(([n, s]) => `picture ${n} is at ${times[n - 1]} s on the sheet,`
       + ` not ${s}: ${line}`);
   return ends.concat(span(timed, second, times, line));
@@ -83,4 +91,21 @@ export function rowProblems(part3, spec) {
     if (!seen.has(i + 1)) found.push(`picture ${i + 1} is in no row of part 3`);
   });
   return found;
+}
+
+/** The sheets a plan gives, named and numbered as they are built. */
+export function plannedSheets(site, spec) {
+  let first = 1;
+  return spec.sheets.map((sheet, i) => {
+    const stills = [first, first + sheet.stills.length - 1];
+    first += sheet.stills.length;
+    return { file: `${site}-${i + 1}-${sheet.name}.webp`, stills, sheet };
+  });
+}
+
+/** Where the listed sheets are not the ones the plan would build. */
+export function planProblems(site, spec, list) {
+  const short = (all) => all.map((s) => `${s.file} ${s.stills}`).join('; ');
+  return short(plannedSheets(site, spec)) === short(list) ? []
+    : [`the listed sheets are not the plan's: ${short(list)}`];
 }

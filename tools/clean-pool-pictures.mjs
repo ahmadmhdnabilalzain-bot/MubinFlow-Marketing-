@@ -10,7 +10,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { rowProblems } from './lib/clean-pool-rows.mjs';
+import { planProblems, plannedSheets, rowProblems }
+  from './lib/clean-pool-rows.mjs';
 import { outDir } from './lib/visit/client.mjs';
 import { keep, keepCommand, store } from './lib/visit/keep-cli.mjs';
 import { fetchKept, upload } from './lib/visit/kept.mjs';
@@ -94,13 +95,9 @@ export function buildSheet(sheet, src, to, first) {
 export function sheets(site, src, root = REPO) {
   const plan = path.join(base(root), 'sheets', `${site}.json`);
   const spec = checkSpec(JSON.parse(fs.readFileSync(plan, 'utf8')));
-  let first = 1;
-  const made = spec.sheets.map((sheet, i) => {
-    const file = `${site}-${i + 1}-${sheet.name}.webp`;
+  const made = plannedSheets(site, spec).map(({ file, stills, sheet }) => {
     const to = path.join(base(root), 'pictures', site, file);
-    buildSheet(sheet, src, to, first);
-    const stills = [first, first + sheet.stills.length - 1];
-    first += sheet.stills.length;
+    buildSheet(sheet, src, to, stills[0]);
     return { file, stills, sha256: sha256(to), bytes: fs.statSync(to).size };
   });
   writeIndex(root, site, made);
@@ -176,6 +173,7 @@ export async function fetchSheets(site, lane, root = REPO,
     if (!all[name]) throw new Error(`no sheets listed for ${name}`);
     return all[name].sheets.map((x) => ({ ...x, site: name }));
   });
+  if (!rows.length) throw new Error('no sheets are listed');
   if (rows.some((x) => !x.stored)) throw new Error('a sheet was never kept');
   const s = await d.store(lane);
   try {
@@ -243,7 +241,9 @@ export function check(root = REPO) {
     ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
   if (!cases.length) throw new Error('no cases to check');
   const all = readIndex(root);
-  return cases.flatMap((f) => {
+  const gone = Object.keys(all).filter((s) => !cases.includes(`${s}.md`))
+    .map((s) => `${s}.md: listed, but no case`);
+  return gone.concat(cases.flatMap((f) => {
     const site = f.slice(0, -3);
     const plan = path.join(base(root), 'sheets', `${site}.json`);
     const spec = fs.existsSync(plan)
@@ -251,8 +251,11 @@ export function check(root = REPO) {
     const found = caseProblems(fs.readFileSync(path.join(dir, f), 'utf8'),
       all[site]?.sheets, spec);
     if (!spec) found.push('no sheet plan to compare part 3 with');
+    else if (all[site]) {
+      found.push(...planProblems(site, spec, all[site].sheets));
+    }
     return found.map((p) => `${f}: ${p}`);
-  });
+  }));
 }
 
 export async function main(argv, root = REPO) {
