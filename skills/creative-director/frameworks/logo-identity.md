@@ -12,8 +12,7 @@ for campaign lock-ups that borrow an existing logo.
 ## Logo principles
 
 1. **Simple.** It must survive at 16 px, in one colour, on a
-   noisy photo, and in a one-inch print. Test all four.
-2. **Distinct.** Pass the swap test: cover the name; does the form
+   noisy photo, and in a one-inch print. Test all four.2. **Distinct.** Pass the swap test: cover the name; does the form
    still say something about this brand? See
    [distinctive assets](distinctive-assets.md).
 3. **Appropriate.** It fits the category and audience, not your taste.
@@ -21,6 +20,8 @@ for campaign lock-ups that borrow an existing logo.
    in two years.
 5. **Flexible.** It works as a full logo, a compact mark, an app icon
    and an avatar.
+
+A new logo uses two colours at most.
 
 Logotype text has no contrast requirement under WCAG, but the logo
 must still be legible [S1]. If the logo is a link or control, it falls
@@ -48,7 +49,8 @@ under the 3:1 non-text rule [S2].
 ## Files the system needs
 
 - Primary logo (horizontal), stacked, compact mark, wordmark only.
-- Arabic, English and bilingual versions
+- Arabic, English and bilingual versions (Arabic only for an existing
+  Arabic name)
   ([Arabic and Latin type](typography-arabic-latin.md)).
 - Positive, reversed, one-colour, greyscale.
 - Formats: SVG, PDF vector, PNG with transparency, favicon set.

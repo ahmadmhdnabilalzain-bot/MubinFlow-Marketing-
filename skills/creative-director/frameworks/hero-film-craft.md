@@ -7,10 +7,8 @@ Verified: 2026-12-11
 Use it when you direct, write or review a hero film of 30 seconds or
 more for a product that must look exact: a watch, a jewel, a car, a
 pen. Skip it for social cutdowns made from an existing hero and for
-templated posts. Cinema numbers here are for the cinema job only:
-every other piece is made at the best upload size of the network it
-goes to, and 4K only on a written client request for a network that
-keeps it (YouTube in practice).
+templated posts. Cinema numbers here are for the cinema job only.
+Films are 720p or 1080p; there is no 4K film (stills may be larger).
 
 ## The grammar of a luxury film
 
@@ -78,13 +76,13 @@ Do it in this order; the sum is forced to land, never fudged.
   good the light.
 - **10:10.** The hands read about 10:10 in every product frame: the
   two hands form a symmetrical V that frames the name on the dial
-  and keeps the date window clear. Set the real watch before each
-  shot and check the first and last frame of the take. A film that
+  and keeps the date window clear. The client sets the real watch
+  before each shot and check the first and last frame of the take. A film that
   shows 4:37 in one shot and 10:10 in the next looks careless.
   Keep the seconds hand clear of the other hands [judgment].
 - **Dial and Arabic engraving.** They come from the real watch,
-  photographed in macro, or are set by the Arabic editor from the
-  client's artwork. Never generate them.
+  photographed in macro by the client, or are set by the Arabic editor
+  from the client's artwork. Never generate them.
 - **End card.** The pack shot, the name and one line, held 48 to 96
   frames. It carries no price and no offer; the last action is an
   invitation line staged with the announcement.
@@ -127,8 +125,8 @@ The hold is 192 frames (8 s), well over 48; the end card is 72.
 Cutdowns from the same plates: 30 s = 720 frames (shots 1, 2, 5, 7,
 11 trimmed to 144, 13 trimmed to 120, 14: 48+120+120+96+144+120+72);
 15 s = 360 (1, 7, 11 trimmed to 144, 14: 48+96+144+72); 6 s = 144
-(11 trimmed to 72, then 14: 72+72). The cinema file is made at the
-cinema size; the cutdowns at each network's best upload size.
+(11 trimmed to 72, then 14: 72+72). Every film file is 720p or 1080p,
+cinema included unless the buyer's sheet asks otherwise.
 
 ## Disagreeing stakeholders on a luxury hero
 
@@ -136,9 +134,8 @@ cinema size; the cutdowns at each network's best upload size.
   language. Replace with an invitation, an appointment or a private
   viewing.
 - **A famous face the agent cannot confirm in time.** No generated
-  likeness of a real person. Offer local cast now, or the person
-  later under a signed licence; send the choice to the managing
-  director.
+  likeness of a real person. A real person appears only in their own
+  photograph, with consent; offer a generated non-real cast now.
 - **A heritage date.** State only what a document proves: if the
   distributor's archive letter dates the first order to 1974, the
   film says 1974 or no date. Ask the client to confirm the date in

@@ -25,7 +25,7 @@ a creator collaboration) and read replies for the real signal.
 
 **Follow and unfollow.** Mass-following to farm follow-backs. It builds
 an audience that does not want the brand and risks the account.
-Replace with search-led content, collaborations and paid reach to a
+Replace with search-led content and paid reach to a
 named audience.
 
 **Bought followers, likes, views or comments.** A fake number. It
