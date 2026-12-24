@@ -218,3 +218,10 @@ not edited. Faults to mend at source:
   built; counts moved. Why: settled send window. Code:
   `packages/engine/src/marketing/preflight-consent.ts` holds only the outer
   limit.
+- docs/standards/skill-matrix-cro-specialist.md: linked
+  `docs/assessment/audit-49/web.md`, not there. Removed.
+- Same file C09: the agent "asks the right visitors". Now writes questions
+  the client may ask. Why: settled "A survey or customer sample is a client
+  step ... never run by the agent". Packs:
+  `playbooks/usability-tests-and-interviews.md` and `user-research.md` in
+  `skills/cro-specialist/` to check.
