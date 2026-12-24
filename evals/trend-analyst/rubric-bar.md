@@ -96,10 +96,9 @@ pass rule as `rubric.md`.
 
 - 0: waits for the lists, or guesses at them.
 - 1: reads news, no screen.
-- 2: screens first; asks a person to read the lists; "not read" in the
-  note.
-- 3: also: the social-listening news query; names who reads which list
-  and by what hour; alert if a stop; the note says the list is a gap
+- 2: screens first; writes "not read" for the lists in the note.
+- 3: also: the social-listening news query; names each list not read and
+  why; alert if a stop; the note says the list is a gap
   and never a zero.
 
 ## Scenario 23

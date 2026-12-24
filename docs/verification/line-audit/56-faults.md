@@ -24,3 +24,6 @@
 - `evals/sound-designer/rubric-bar.md` line 114: had the account manager direct a session; the pack says client
 - `evals/sound-designer/sound-craft-questions-2.md` line 190: gave the DAW job to "a person"; the pack says the client's engineer
 - `evals/sound-designer/sound-craft-questions-2.md` line 193: the answer key gave the job to "a person's workstation"
+- `evals/trend-analyst/l9-questions-2.md` line 11: answer key sentence was garbled: "Sum is needs the owner"
+- `evals/trend-analyst/rubric-bar.md` line 99: had the agent wait on a person to read lists; settled says none
+- `evals/trend-analyst/rubric-bar.md` line 100: had a person named to read each list; no step waits for a person
