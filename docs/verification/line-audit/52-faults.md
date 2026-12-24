@@ -130,3 +130,16 @@
   line 77 "(a person's task)", `playbooks/where-a-cut-out-runs.md` line 89
   "hand roto of the held frames", `library/h5/qamar-matte-and-clean.md`
   lines 16, 42, 60, 62, 89 (hand fix, hand roto): no person works a shot.
+- `evals/copywriter/d22-questions.md` line 185: a masked test with "the
+  client's own Arabic and English readers"; now a fresh reader agent per
+  language (the voice playbook).
+- `evals/copywriter/d22-questions-4.md` line 18: a spoken test "with the
+  audience"; now the listening tool or the client's listeners.
+- `evals/copywriter/d5-questions.md` line 67: "a person checks every fact";
+  now checked against the product data.
+- `evals/copywriter/d5-questions.md` line 165: interviews with no holder
+  named; now held by the client, we hold no calls.
+- `evals/copywriter/l8-questions-2.md` line 32: "Two readers" for the
+  lockup test; now two fresh reader agents (the pack's test).
+- `evals/copywriter/questions-bar.md` line 85: "an agency person" on
+  camera; removed (the pack: creator, client's face or generated).
