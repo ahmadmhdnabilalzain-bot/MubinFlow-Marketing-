@@ -5,7 +5,7 @@ and `cheap-look.md`. Our tools only: plain HTML, CSS, JavaScript and
 three 0.187.0 for 3D. No GSAP, Remotion, Lenis, OGL, no other 3D library,
 no smooth-scroll library. The code below ran in a browser at 1440 x 900
 and 390 x 844; the box in it stands for the client's own picture. Recipes are
-H1-H13; a bare B or C number is the blacklist's or the cheap list's.
+H1-H14; a bare B or C number is the blacklist's or the cheap list's.
 
 ## Base for every page
 ```css
@@ -24,7 +24,6 @@ Add `<meta name="viewport" content="width=device-width">`, self-host the
 brand's fonts (else Inter and IBM Plex Sans Arabic, `font-display:swap`).
 
 ## H1. Large type and one accent
-
 When: every page.
 1. Measured from the base: headline 115 px at 1440, 40 px at 390; second
    level 40 and 24 px; body 18 and 16.2 px.
@@ -36,7 +35,6 @@ Goes wrong: seven and more sizes (C20); tracked lowercase (C25). Case: zentry 1,
 chartogne-taillet 19-24.
 
 ## H2. A scene tied to the native scroll, both ways
-
 When: a change the visitor drives.
 1. A tall wrapper (300vh) holds a `position:sticky; top:0; height:100svh`
    stage. The page scrolls normally; nothing is locked. Every turn of the
@@ -66,7 +64,6 @@ take the scroll over (B26, C82). Reduced motion: see H8.
 Case: anduril 19-24, rivian 17-22.
 
 ## H3. A clip mask that grows
-
 When: one world opens into the next.
 1. H2's markup and script with `.track{height:250vh}`; `overflow:hidden`
    on the stage; two full layers inside it, the second on top.
@@ -97,7 +94,6 @@ Goes wrong: half-cut words mid-way (keep them clear of the edge's path).
 Case: rivian 17-22; oryzo 25-30.
 
 ## H4. Walking into a panel, landing on its own page
-
 When: a press on a product, room or service (R18).
 1. Both pages link this CSS; give the pressed panel and the next page's
    header the same `view-transition-name`.
@@ -287,14 +283,25 @@ None of the 54 cases is in Arabic: this comes from our own measured page.
 Measured: headline 115 on 184 px (1440), 40 on 64 (390); body 18 on 32.4
 and 16.2 on 29.1; link right, number left; no sideways scroll.
 
-## H13. Pictures and prepared parts
-1. Reason on file first (`how-to-think.md` T5). Models: Nano Banana 3,
-   Flux 3.1, Muse Image 2; film: Muse Video 2, Happy Wan.
-2. Ask for one light, one grade, one lens across a set (C51); a calm area
-   where words go; desktop and phone frames as separate pictures.
-3. Look at every picture at full size for hands, faces, letters (B17).
-4. Export WebP at the shown size times 2 at most; never stretched (C50).
-5. Air, water, smoke: filmed or made by a picture or film model; a shader
-   may only light or move that real plate (B14).
-6. Changes between stills: wipe, mask (H3), or plate, not a fade on
-   everything (C72). Case: springs 13-36; m2-clinic 17-22.
+## H13. Text and part entrances, and the script failing
+```html
+<script>document.documentElement.className='js'</script>
+<style>.js .in{opacity:0;transform:translateY(.4em);
+  transition:opacity .6s,transform .6s cubic-bezier(.2,.7,0,1)}
+.js .in.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .in{transform:none}}</style>
+<script type="module">const seen=new IntersectionObserver(l=>{
+  for(const x of l)if(x.isIntersecting){x.target.classList.add('on');
+    seen.unobserve(x.target);}},{threshold:.4});
+document.querySelectorAll('.in').forEach(e=>seen.observe(e));</script>
+```
+Words arrive whole, under 1 s, not the same rise everywhere (C72, C74).
+Hidden only under `.js`, so without script all text shows (measured). A
+model that fails to load leaves the poster and reports the error.
+
+## H14. Film scrubbed by the scroll
+Encode with a key frame every 6 frames (`-g 6 -an`); H2's wrapper, a
+`muted playsinline` video pinned, then per frame:
+`if(v.duration&&!v.seeking)v.currentTime=p*(v.duration-.05)`, asked again
+on `seeked`. Phone: a 720p or lighter cut; reduced motion: the still.
+Measured: 0 s, about 2.9 of 6 s at half, 0 again. Case: anduril 19-24.

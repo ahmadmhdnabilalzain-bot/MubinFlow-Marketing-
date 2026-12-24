@@ -31,6 +31,9 @@ ff('-i', 'raw.mp4', '-filter_complex', join, '-map', '[v]', '-map', '0:a',
   '-shortest', ...h264('26', 'loop-1080.mp4'));
 ff('-i', 'loop-1080.mp4', '-vf', 'scale=1280:-2',
   ...h264('27', 'loop-720.mp4'));
+// every few frames a key frame, so seeking by scroll lands quickly
+ff('-i', 'loop-1080.mp4', '-an', '-vf', 'scale=1280:-2', '-g', '6',
+  ...h264('27', 'scrub.mp4'));
 ff('-i', 'loop-1080.mp4', '-frames:v', '1', '-q:v', '5', 'poster.jpg');
 const types = { html: 'text/html; charset=utf-8', css: 'text/css',
   js: 'text/javascript', mp4: 'video/mp4', jpg: 'image/jpeg' };

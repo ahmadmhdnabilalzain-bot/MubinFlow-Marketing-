@@ -102,10 +102,50 @@ module.exports = {
     out.reducedSrc = await p.$eval('video', (v) => v.currentSrc);
     return out;
   },
+  entrances: async (p) => {
+    const op = () => p.$$eval('.in', (l) => l.map((e) => +getComputedStyle(e)
+      .opacity));
+    const out = { atStart: await op() };
+    const time = async (screens) => {
+      await scrollTo_(p, screens);
+      await p.waitForTimeout(700);
+      return p.$eval('video', (v) => +v.currentTime.toFixed(2));
+    };
+    out.scrubStart = await time(2);
+    out.scrubMid = await time(3);
+    out.scrubBack = await time(2);
+    out.afterJump = await op();
+    await scrollTo_(p, 1);
+    await p.waitForTimeout(900);
+    out.scrolledBack = await op();
+    out.columns = await p.$eval('.grid', (e) =>
+      getComputedStyle(e).gridTemplateColumns.split(' ').length);
+    const off = await p.context().browser().newContext(
+      { javaScriptEnabled: false });
+    const q = await off.newPage();
+    await q.goto(p.url());
+    out.noScript = await q.$$eval('.in', (l) => l.map((e) =>
+      +getComputedStyle(e).opacity));
+    await off.close();
+    return out;
+  },
   model: async (p) => {
     await p.waitForFunction(() => window.info, null, { timeout: 60000 });
     await p.mouse.move(10, 100);
     await p.waitForTimeout(1500);
-    return p.evaluate(() => window.info);
+    const out = await p.evaluate(() => window.info);
+    await p.route('**/bottle.glb', (route) => route.abort());
+    const failures = [];
+    p.removeAllListeners('pageerror');
+    p.on('pageerror', (e) => failures.push(e.message));
+    await p.reload();
+    await p.waitForTimeout(1500);
+    out.posterWhenModelFails = await p.$eval('.stage img',
+      (e) => !e.hidden);
+    out.failureReported = failures.length > 0;
+    await p.unroute('**/bottle.glb');
+    await p.reload();
+    await p.waitForFunction(() => window.info, null, { timeout: 60000 });
+    return out;
   },
 };

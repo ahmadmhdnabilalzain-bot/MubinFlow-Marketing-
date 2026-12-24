@@ -231,3 +231,29 @@ light passing and the silt gone (the way of m2-clinic, 11-16).
 | An open choice after the pick | a named agent decides, records why (R15) |
 | Reference sites, guides | the order step hands them; else report it |
 | A tool or guide | decide and offer a way forward; never stop (B46) |
+
+## T10. Pictures and prepared parts
+1. Reason on file first (T5). Models: Nano Banana 3,
+   Flux 3.1, Muse Image 2; film: Muse Video 2, Happy Wan.
+2. Ask for one light, one grade, one lens across a set (C51); a calm area
+   where words go; desktop and phone frames as separate pictures.
+3. Look at every picture at full size for hands, faces, letters (B17).
+4. Export WebP at the shown size times 2 at most; never stretched (C50).
+5. Air, water, smoke: filmed or made by a picture or film model; a shader
+   may only light or move that real plate (B14).
+6. Changes between stills: wipe, mask (`how-to-build.md` H3), or plate, not a fade on
+   everything (C72). Case: springs 13-36; m2-clinic 17-22.
+7. A product or place stays true: give the model the client's own photos
+   as references; check shape, label, colours, room and count against
+   them; remake if anything moved or appeared.
+
+## T11. Grid, pointer, opening, tools
+- Grid: 12 columns, gap 24; phone 4, gap 16; margins 5vw; width to about
+  1350 px (m2-clinic). Spacing 4, 8, 16, 24, 40, 64, 104.
+  `grid-template-columns:repeat(12,minmax(0,1fr))`.
+- Pointer: one object answers (C76): ease toward it each frame,
+  `turn+=(want-turn)*.12`, stop when close (`how-to-build.md` H5).
+- Opening: none needed; if one, 2 s at most, any press skips, page loaded
+  behind it (B27).
+- Lightest tool first: CSS, then a few lines of script, then film, then
+  three.
