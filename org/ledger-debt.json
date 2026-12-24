@@ -1538,6 +1538,21 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5ct",
+  "grade": "partial",
+  "unit": "w-clean-pool-shape",
+  "plan": [
+   "One folder a subject, small files, one map, nothing twice,",
+   "and a check that refuses anything else."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-shape.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cs",
   "grade": "partial",
   "unit": "w-clean-pool-entry",

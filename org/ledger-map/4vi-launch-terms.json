@@ -1750,6 +1750,15 @@
   "why": "the technical and hosting pages are being written"
  },
  {
+  "id": "5ct",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-shape.md"
+  ],
+  "why": "the folders and their check are being made"
+ },
+ {
   "id": "5cs",
   "class": "rule",
   "grade": "partial",

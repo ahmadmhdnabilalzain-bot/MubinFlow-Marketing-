@@ -20,7 +20,7 @@ there only; no pull request.
    one `used` record with the cases opened in the same job.
 2. `tools/clean-pool-entry.mjs check | add | status`. `check` fails on: a
    file with no row; a changed file whose row was not renewed; a proof path
-   that is missing or empty; reader = writer; a page over 300 lines or a
+   that is missing or empty; reader = writer; a page over 150 lines (a case may be longer) or a
    line over 80; the finder's own check failing; a claim twice with two
    values (figures and settings named by the same key in two pages). `add`
    refuses to write a row whose proof it cannot open. `status` counts what

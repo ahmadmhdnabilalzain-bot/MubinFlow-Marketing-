@@ -5476,3 +5476,12 @@ The owner's words are in
   Rule: nothing enters the clean pool unless it was tried for real, used by
   an agent on a job with the result looked at, and read by a second reader;
   a file without that record, or changed since, fails the check.
+- **5ct** (2026-12-24) Owner: "even the website part of the pool itself is
+  splitted into smaller files that are organized. So that when the agent,
+  let's say he want to check the blacklist, he will go into a specific area
+  ... He wants stuff related to 3D, he will directly go there. This makes
+  things much faster and easier to audit and easier to apply ... So you make
+  sure that nothing is mixed. It's very organized."
+  Rule: the clean pool is one folder a subject, small files of one matter
+  each, with one map at the front; nothing stands in two places; a file that
+  is not on the map, too long or in the wrong folder fails the check.
