@@ -128,3 +128,19 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/uae-media-buying/sources.md` line 3.
   Header gave one retrieval date; later blocks carry later dates (and a
   doubled word).
+- `skills/video-editing/artifacts-look-and-titles.md` line 7.
+  Claimed a check on a calibrated screen; no screen is calibrated.
+- `skills/video-editing/artifacts-look-and-titles.md` line 141.
+  Set Arabic 15 per cent larger though the pack states no ratio.
+- `skills/video-editing/colour-correction.md` line 8.
+  Grade notes link pointed at the sound artifacts file.
+- `skills/video-editing/colour-theory.md` line 139.
+  Asked for a look check on a calibrated screen we do not claim.
+- `skills/video-editing/cut-stages.md` line 124.
+  Called a trim after lock cheap, against its own list of costs.
+- `skills/video-editing/edit-bench-steps.md` line 72.
+  Told the agent to shoot; we do not shoot, the client films.
+- `skills/video-editing/export-and-delivery.md` line 107.
+  Told the agent to shoot vertical or 4K; the client films.
+- `skills/video-editing/export-review.md` line 98.
+  Assumed every order delivers both Arabic and English; language is asked.
