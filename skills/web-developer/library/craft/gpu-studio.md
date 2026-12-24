@@ -2,9 +2,9 @@
 
 Verified: 2026-12-15
 
-Site pictures are made by Nano Banana 3 only, as
-[Art ordering](art-ordering.md) says. There is no other picture model
-and no fallback.
+Picture models are Nano Banana 3, Flux 3.1 and Muse Image 2, chosen
+by the kind of picture. Site pictures whose layers are lifted out go
+to Nano Banana 3, as [Art ordering](art-ordering.md) says.
 
 When you need a real photograph-grade picture or a real 3D render for
 a page, read "Choose the tool", then the section of the tool you
@@ -30,8 +30,8 @@ review.
   recipes).
 - A diagram, chart, logo, icon or any words: neither. Use HTML, an
   SVG you can justify as a diagram, or the client's own file.
-- A real person's likeness or a real brand's logo: neither; ask the
-  owner.
+- A real person's likeness is never generated: use the client's own
+  photograph of them. A real brand's logo: the client's own file.
 
 Hand-drawn placeholder art is banned in every lab, recipe and build
 (owner, 4iy): no CSS or SVG blobs, arches, suns, waves, or label-only

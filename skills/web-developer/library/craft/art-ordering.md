@@ -40,8 +40,9 @@ A slot that needs art gets one of four things, in this order:
   file; nothing is ordered.
 
 A real person's likeness or a real brand's logo is never ordered:
-ask the account manager. Generated art is called "made", never
-"photographed" (see [GPU studio](gpu-studio.md), "Licence notes").
+use the client's own photograph or file (ask the account manager).
+Generated art is called "made", never "photographed" (see
+[GPU studio](gpu-studio.md), "Licence notes").
 
 ## Pictures, loops and textures: `media_make`
 
@@ -62,8 +63,9 @@ Which picture goes to which model, by case:
 | Pictures that carry words | `need: site-imagery` | Nano Banana 3 |
 | People and faces | `need: people` | Nano Banana 3 |
 
-Every picture is Nano Banana 3 (owner, 4pc). There is no fallback
-model: if the adapter is off, the call is refused and you report it.
+Picture models are Nano Banana 3, Flux 3.1 and Muse Image 2, chosen
+by kind (4zm); site pictures, whose layers are lifted out, go to Nano
+Banana 3. If the adapter is off, the call is refused: report it.
 
 1. List every art slot of the page first: name, size, wide and phone
    crop, light direction, palette, what sits over it. One list, all
@@ -71,8 +73,8 @@ model: if the adapter is off, the call is refused and you report it.
 2. The generation specialist writes and signs the generation plan.
    Each site picture is an asset with the setting
    `need: site-imagery`; that setting sends it to Nano Banana 3, as
-   does `need: people`. No other picture model exists and there is no
-   fallback: a plan that names another model is refused. You do not
+   does `need: people`. The site setting has no fallback: a plan that
+   names another model for a site picture is refused. You do not
    write the plan. If a slot is missing from it, ask for an
    amended plan; never ask the tool for what the plan does not name.
 3. Write each prompt with the rules in

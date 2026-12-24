@@ -16,6 +16,8 @@ the field and the reason: fix those fields and render again.
 - `seed`: a whole number from 0
 - `canvas`: `width`, `height` (even, 16 to 4096), `fps` (1 to 120), `seconds`
   (above 0, at most 60)
+- A film (draft or final) is never wider than 1920 px; cinematic film
+  is 24 fps, other motion 30 to 60. Stills may be larger.
 - `objects`: at least one object
 - `environment`: `kind`: `studio` or `color` (`color`, `intensity` optional)
 - `camera`: `position`, `lookAt`, `fov` (5 to 120)
