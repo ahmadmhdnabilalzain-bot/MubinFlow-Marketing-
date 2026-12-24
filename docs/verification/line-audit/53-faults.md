@@ -14,3 +14,8 @@
   screener and participants; the pack recruits no one. Keys follow it.
 - `evals/cro-specialist/questions-tools-2.md` Q31: "a lead for a person to
   check"; now a second source.
+- `evals/cro-specialist/rubric-bar.md` S22, S23: audience readers five to
+  six and a screener; now the client's own audience as research only, and no
+  screener or recruiting.
+- `evals/cro-specialist/rubric-stretch.md` S5: budget of "hours by task";
+  now tasks listed (no price is set by hours).
