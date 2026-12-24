@@ -136,9 +136,8 @@ async function realWriter(records, say) {
 }
 
 /** Whether the whole order was delivered; `say` takes each line. */
-export async function rehearse(say) {
+export async function rehearse(say, fakes = standIns()) {
   const folder = fs.mkdtempSync(path.join(os.tmpdir(), 'rehearsal-'));
-  const fakes = standIns();
   say('Social order 1, rehearsal on stand-ins (nothing spent or posted)');
   say('Posts and carousels are laid out per order (stand-in designer,');
   say('real renderer); the held design families are not used.');
