@@ -47,9 +47,9 @@ entrance is a fault the reviewer marks.
 - **MG-K4 One hero.** The hero word is the largest thing in the frame,
   64 to 96 px on a 1080 wide frame; support type is 44 px or more and at
   most two lines. Two equal heroes halve each other.
-- **MG-K5 Land on the sound.** A word lands on the voice word or the
-  beat, 0 to 2 frames after it, never before; type that arrives early
-  reads as a mistake. Made by `word-cascade` with the transcript times.
+- **MG-K5 Land on the sound.** A word enters 0.1 to 0.2 s before its voice
+word or on it, never after (at 30 fps, 3 to 6 frames early at most); on
+music it lands on the beat. Made by `word-cascade` with the transcript times.
 - **MG-K6 Rest frame.** The last frame of every type moment is a
   composed poster: the line at rest, inside the safe zone, on a ground
   of 4.5 to 1 contrast. Made by `preroll` on the clip.

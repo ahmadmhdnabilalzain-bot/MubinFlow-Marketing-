@@ -429,3 +429,14 @@ Line numbers are those of the text as read.
   Said: designer's [print framework](../graphic-designer/frameworks/print.md)
   Now: designer's print framework (the graphic-designer pack's print file)
   Why: linked outside the pack
+- skills/motion-design/worked-decisions.md line 22: said: "minus 2 (f4 and
+  f7). Rest at f16 and f19."; now: "minus 3 (f3 and f6). Rest at f15 and
+  f18."; why: README: words enter 0.1 to 0.2 s before the spoken word, never
+  after.
+- skills/motion-design/worked-decisions.md line 26: said: "(in at frame 4 + 18
+  = 22) is still moving at frame 49,"; now: "(in at frame 3 + 18 = 21) is
+  still moving at frame 48,"; why: README: words enter 0.1 to 0.2 s before the
+  spoken word, never after.
+- skills/motion-design/worked-decisions.md line 27: said: "not at frame 19
+  [S2]."; now: "not at frame 18 [S2]."; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
