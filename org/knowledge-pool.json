@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11389854
+   "bytes": 11390201
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6263936
+   "bytes": 6264283
   },
   "social-content/craft": {
    "files": 1615,
-   "bytes": 10643785
+   "bytes": 10644132
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6704261
+   "bytes": 6704608
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11183563
+   "bytes": 11183910
   },
   "ugc-photo-video/craft": {
    "files": 1514,
-   "bytes": 10287609
+   "bytes": 10287956
   },
   "website/order-steps": {
    "files": 61,
@@ -15747,9 +15747,9 @@
      "needs-method.md": [
       "What this order needs: the method",
       "Use this in every intake chat, for any business...",
-      "24450dc93a642930",
+      "d0d4057e9163d028",
       "craft",
-      4889
+      5236
      ],
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",

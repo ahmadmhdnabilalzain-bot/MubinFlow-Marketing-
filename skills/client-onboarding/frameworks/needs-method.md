@@ -60,6 +60,11 @@ close one or change one. Send the whole list each time.
 - Wrong or weak file: say what is wrong in it and name the one you
   need. Never file it.
 - Changes their mind: update the need, the brief and the list.
+- "I will send it later", or asked twice with no answer: do not hold
+  the order on it. Say what the work does without it and close it
+  `cannot` with `around`. A must stays `open` only when no concept could
+  honestly be made without it; a detail of the later build (terms, dates,
+  retention, a spelling still being checked) is not such a must.
 - Silent or off topic: repeat the one open matter as a plain choice.
 - Asks a question back: answer it first, briefly and honestly, then
   return to the open matter.
