@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14749956
+   "bytes": 14750069
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315108
+   "bytes": 11315221
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12978659
+   "bytes": 12978772
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13923564
+   "bytes": 13923677
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377688
+   "bytes": 11377677
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257002
+   "bytes": 6256944
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619391
+   "bytes": 10619333
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697287
+   "bytes": 6697229
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11215918
+   "bytes": 11215860
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10257762
+   "bytes": 10257704
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5557748
+   "bytes": 5557861
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624082
+   "bytes": 4624195
   },
   "social-content/rules": {
    "files": 33,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243514
+   "bytes": 1243509
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128006
+   "bytes": 1128001
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231044
+   "bytes": 1231039
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174499
+   "bytes": 1174494
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278061
+   "bytes": 1278056
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203879
+   "bytes": 1203874
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11637,9 +11637,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "0e818ee159841933",
+     "280098cc987f1fac",
      "craft",
-     14819
+     14760
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
@@ -11812,9 +11812,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "1ca7ca1e9906f255",
+     "eb98061621a6e3db",
      "craft",
-     13558
+     13559
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -33503,9 +33503,9 @@
      "signoff-website-launch.md": [
       "Checklist: sign off a website-launch",
       "For a whole site, in each order language. Evide...",
-      "86d00aac412065ca",
+      "59f0b0de34a81a85",
       "review-bar",
-      2325
+      2320
      ]
     },
     "examples": {
@@ -36902,9 +36902,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "e41931e7ca8ff748",
+       "7aeb399b8dfd87ea",
        "studies",
-       1757
+       1870
       ]
      }
     },
@@ -47235,9 +47235,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "6e06e57ad1dcdf5d",
+     "e590a0d81bd24c98",
      "craft",
-     13313
+     13360
     ],
     "uae.md": [
      "UAE specifics for the web developer",
