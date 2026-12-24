@@ -1790,5 +1790,39 @@
         "stored": "20261224-210716-b-hanwha-ocean-3-phone.webp"
       }
     ]
+  },
+  "terminal-industries": {
+    "sheets": [
+      {
+        "file": "terminal-industries-1-visit.webp",
+        "stills": [
+          1,
+          12
+        ],
+        "sha256": "b08e83267565a67a72f2539e854af64d8c1a76e9061760b74147be869d21e3e5",
+        "bytes": 465830,
+        "stored": "20261224-211151-b-terminal-industries-1-visit.webp"
+      },
+      {
+        "file": "terminal-industries-2-motion.webp",
+        "stills": [
+          13,
+          30
+        ],
+        "sha256": "fef2936001240d51eabe4263f25c4d1b5eae57182973f03b4d7991f2736e3aec",
+        "bytes": 476338,
+        "stored": "20261224-211200-b-terminal-industries-2-motion.webp"
+      },
+      {
+        "file": "terminal-industries-3-phone.webp",
+        "stills": [
+          31,
+          36
+        ],
+        "sha256": "6bbc3bc05480e18231192cc6c581dbbb634887cc889670425825f6c49110dfdd",
+        "bytes": 167934,
+        "stored": "20261224-211202-b-terminal-industries-3-phone.webp"
+      }
+    ]
   }
 }
