@@ -328,3 +328,6 @@ Line numbers are those of the text as read.
 
 - skills/ppc-specialist/examples/sahaab-plan.md
   - mended after the fresh read (reading-6, part C)
+
+- skills/platform-specs/refresh-procedure.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

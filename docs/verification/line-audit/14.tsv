@@ -84,33 +84,33 @@ skills/arabic-editor/templates/arabic-brand-sheet.md	113	605ddfbf7f5d	0577dafa41
 skills/arabic-editor/templates/assessment-arabic.md	100	54994f56b089	-	0	Fill the outside assessment that feeds the recommendation
 skills/arabic-editor/tools.md	131	cccd4dae773b	74be2b520156	3	Use the seven tools for review within their limits
 skills/arabic-editor/uae.md	102	337c4fc7df04	37863f7ff155	1	Apply UAE language facts to names, voices and readers
-skills/blender/SKILL.md	211	c7ece0846900	2f014052dab2	0	Load the finishing rules, limits and route into Blender files
-skills/blender/arabic-and-uae.md	118	ec1dc0bfe58f	304ec7affa30	1	Set Arabic outside Blender and mirror right-to-left films
-skills/blender/b4-abstract-loops.md	183	df0337d67e36	c8662bd8727f	1	Build loops whose maths closes exactly at the seam
-skills/blender/b4-daily-production-line.md	182	bddd6b960e92	8820cc0fba76	1	Run a templated daily film with budget, checks and recovery
-skills/blender/b4-generated-hybrid.md	162	7ed43585aab0	918a0c808d0e	4	Mix generated plates and textures without faking the product
+skills/blender/SKILL.md	211	2f014052dab2	86d0f37d2543	1	Load the finishing rules, limits and route into Blender files
+skills/blender/arabic-and-uae.md	119	304ec7affa30	44becbec7c1c	1	Set Arabic outside Blender and mirror right-to-left films
+skills/blender/b4-abstract-loops.md	182	0a7d53475a54	c3ce0d4bd057	1	Build loops whose maths closes exactly at the seam
+skills/blender/b4-daily-production-line.md	188	ce5b852a052d	edaee885d5e6	1	Run a templated daily film with budget, checks and recovery
+skills/blender/b4-generated-hybrid.md	166	3eafea5d5bb0	65b14a1e4109	1	Mix generated plates and textures without faking the product
 skills/blender/b4-index.md	46	1d6ee9d5e435	-	0	Find the product, loop, logo and daily line files
 skills/blender/b4-liquids-and-sims.md	249	743fea46450a	d91a9e050c80	2	Choose solver, resolution and cache for liquid and smoke shots
 skills/blender/b4-logo-and-type-3d.md	171	c7923d391b48	01b8b55f77a3	2	Turn vector logos into exact 3D stings with alpha
-skills/blender/b4-playbook-liquid.md	106	6599bc44824c	e27f74a86d2e	3	Follow the steps from liquid brief to finished pour film
+skills/blender/b4-playbook-liquid.md	108	e27f74a86d2e	e66118d3fbf6	1	Follow the steps from liquid brief to finished pour film
 skills/blender/b4-playbook-logo.md	94	4fa9c70139bb	4fbaf0c89fda	2	Follow the steps to a short logo sting with alpha
-skills/blender/b4-playbook-loop.md	95	e943997d2efe	b829ff785a96	4	Follow the steps to a seamless music-timed loop
-skills/blender/b4-playbook-product.md	112	17e1a7eee6ff	92d012c09684	2	Follow the steps to a product film from supplied models
+skills/blender/b4-playbook-loop.md	95	b829ff785a96	c56e980ce5ee	1	Follow the steps to a seamless music-timed loop
+skills/blender/b4-playbook-product.md	112	1c4642c0a7cf	9b7aff876b18	1	Follow the steps to a product film from supplied models
 skills/blender/b4-product-films.md	205	ab84b22417df	aeee6224f926	3	Light, turn, explode and shoot macros of glossy products
 skills/blender/city-buildings-procedural.md	185	a94738fb8498	403cd13d4443	2	Build test towers from node groups with seeded variation
 skills/blender/city-flythrough-camera.md	167	4dbca0de965e	41914ab62acd	3	Plan a flythrough shot table, lens, blur and clip distances
 skills/blender/city-materials-at-scale.md	181	d60aa14303fe	-	0	Share few materials across a skyline within texture memory
 skills/blender/city-render-cost.md	183	a57c0ce8cc91	b4b94f84158e	6	Set Cycles for a city and price the flythrough run
 skills/blender/city-scatter-and-instancing.md	149	d2c984c06f0e	-	0	Instance repeats and watch memory before rendering a city
-skills/blender/city-sky-light-atmosphere.md	171	cfadaed9bde1	-	0	Light a city by sky, haze, fog and night windows
+skills/blender/city-sky-light-atmosphere.md	173	ad4cac197c4f	045632759b16	1	Light a city by sky, haze, fog and night windows
 skills/blender/city-streets-blocks-terrain.md	169	2ce9dff9da0b	-	0	Lay out invented or mapped streets, terrain and water
 skills/blender/city-traffic-and-crowds.md	146	9c3af7991a3c	5c1dbe951cfa	1	Move cars and crowds cheaply along curves without simulation
 skills/blender/colour-ocio-aces.md	136	3ace3c436c62	-	0	Keep one colour pipeline and pick the view by content
-skills/blender/compositor-keying-masks.md	107	3c6abd2a243d	5936c1d4d921	1	Choose key or roto and check matte edges by numbers
+skills/blender/compositor-keying-masks.md	110	a6574a403511	d7591baf1378	1	Choose key or roto and check matte edges by numbers
 skills/blender/compositor-nodes-alpha-math-filters.md	300	6f0999a0f7ad	-	0	Look up alpha, maths, blur and glare node inputs
 skills/blender/compositor-nodes-color.md	209	cf8c0d5715c0	-	0	Look up grade node inputs and colour space choices
 skills/blender/compositor-nodes-io.md	150	1a546d93af23	-	0	Look up image input, file output and utility node settings
 skills/blender/compositor-nodes-matte-transform.md	282	d99f2530e2ec	-	0	Look up keying, mask and transform node inputs
 skills/blender/cycles-settings-measured.md	85	70e05afef182	bb045f368315	2	Pick samples and denoising from measured time against error
 skills/blender/cycles-settings.md	295	e769d77bbf35	-	0	Look up every Cycles property with default and range
-skills/blender/delivery-and-export.md	136	9f569b4fdf2d	-	0	Choose codec and tags and check the exported file
+skills/blender/delivery-and-export.md	136	9f569b4fdf2d	7f519cf3d21a	1	Choose codec and tags and check the exported file

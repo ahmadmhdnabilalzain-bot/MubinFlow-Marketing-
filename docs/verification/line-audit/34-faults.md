@@ -540,3 +540,40 @@ Line numbers are those of the text as read.
 
 - skills/operations-manager/examples/service-levels-manar.md
   - mended after the fresh read (reading-6, part C)
+
+- skills/operations-manager/SKILL.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/operations-manager/examples/service-levels-manar.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/operations-manager/frameworks/ai-agent-operations.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/operations-manager/playbooks/client-service-levels.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/operations-manager/playbooks/service-levels-arabic.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/SKILL.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/approvals-and-permits.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/daypart-and-weather.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/film-delivery-playbook.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/landscape-and-owners.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/led-wall-test-card.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/reading-a-spec-sheet.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/refresh-and-gaps.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/restricted-content-flags.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/review-checklist.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/static-and-print-files.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/type-and-contrast.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/out-of-home/worked-examples.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

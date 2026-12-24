@@ -297,3 +297,36 @@ Line numbers are those of the text as read.
   no strategy.
 - skills/logo-designer/playbooks/release-before-signature.md languages only as
   the client chose them (5bf).
+
+- skills/logo-designer/frameworks/colour-and-print.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/frameworks/marks-for-making.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/frameworks/marks-that-scale.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/frameworks/rights-and-fonts.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/frameworks/trade-mark-hand-over.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/j6/brand-elements.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/j7/ai-marks.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/j7/playbook-apply-the-mark.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/j7/signage-and-livery.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/m15/editable-masters-and-tools.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/m15/index.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/m15/playbook-edit-ready-master.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/library/m15/verbal-identity.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/playbooks/hand-over.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/playbooks/release-before-signature.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/playbooks/size-test-sheet.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

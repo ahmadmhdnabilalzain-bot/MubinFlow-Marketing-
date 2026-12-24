@@ -89,3 +89,12 @@
 
 - skills/media-generation/video-from-text.md
   - mended after the fresh read (reading-6, part C)
+
+- skills/media-generation/video-from-image.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/video-from-text.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/voice.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/worked-decisions.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

@@ -494,3 +494,78 @@ One entry a fault. Line numbers are those before the mend.
   - mended after the fresh read (reading-6, part C)
 - skills/media-generation/sound-finish.md
   - mended after the fresh read (reading-6, part C)
+
+- skills/generation-specialist/examples/najma-website-visuals.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/qahwa-pictures.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/rimal-film-three-shots.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/sahaab-picture-set.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/shot-plan-from-reports.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/sidra-court-programme.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/examples/tharwa-vat-post.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/ai-production-chain.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/automation-and-release-gate.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/craft-camera-colour-index.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/craft-continuity.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/craft-cutting-rhythm.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/gulf-method.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/model-facts.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/picture-lessons.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/provenance-text-in-post.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/sound-method-arabic-voice.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/sound-method-beats-and-timing.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/frameworks/sound-method.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/SKILL.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/cgi-compositing-and-plates.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/cgi-product-shots.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/cgi-vfx-review-bar.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/cgi-vfx-uae-briefs.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/fallbacks.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/request-sheet.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/media-generation/sound-and-music.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/bulk-programme.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/client-in-the-room.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/confirm-before-paid.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/mascot-held-across-clips.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/match-generated-to-live.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/series-identity-drift.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/speech-to-camera.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/website-pictures-from-concept.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/playbooks/write-the-generation-plan.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/generation-specialist/tools.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

@@ -197,3 +197,20 @@ row shows 0 faults although it has these (mended).
   line 391; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+- skills/taste/gulf-cliches.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/cards/fox-real-estate.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/cards/gulf-virgin-megastore.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/cards/index.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/cards/northzone.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/cards/seegno.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/slop-picture-film.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/websites/gulf-emaar.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

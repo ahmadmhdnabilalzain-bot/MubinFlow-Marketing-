@@ -16,7 +16,7 @@ skills/taste/defaults.md	287	9ddd8823920e	-	0	Replace the first lazy choice with
 skills/taste/great-hook-script-story.md	108	25b94ff20857	-	0	Build hook, script and story that hold a viewer
 skills/taste/great-visual.md	100	773c16a30ea2	38862f7d647b	1	Decide what makes a picture composition strong enough
 skills/taste/great-words.md	111	a7adabbbe5cc	-	0	Write headlines and copy that are specific and plain
-skills/taste/gulf-cliches.md	74	5c32a7765326	-	0	Cut tired Gulf imagery and replace with true local detail
+skills/taste/gulf-cliches.md	74	5c32a7765326	948dea62013b	1	Cut tired Gulf imagery and replace with true local detail
 skills/taste/library/cards/aka-hair.md	62	e109315aee94	-	0	Let one oversized letterform carry a salon card
 skills/taste/library/cards/black-sheep-studio.md	65	d58acc16f7e4	-	0	Turn a studio's name into the card's single joke
 skills/taste/library/cards/broadview-hotel.md	62	d06944de0f17	-	0	Draw a hotel card from the building's own details
@@ -27,7 +27,7 @@ skills/taste/library/cards/doctors-studio.md	72	403cb0ecb785	-	0	Keep a clinic c
 skills/taste/library/cards/echo-capital.md	67	da07c024bde7	-	0	Express a finance firm through one repeated line motif
 skills/taste/library/cards/elegante-press.md	64	8f084a78c28d	-	0	Show craft through press technique rather than decoration
 skills/taste/library/cards/erik-penser-bank.md	68	18c70ae51e1b	-	0	Make a private bank card restrained and typographic
-skills/taste/library/cards/fox-real-estate.md	65	dbedccd3b407	-	0	Build a property card around a simple fox mark
+skills/taste/library/cards/fox-real-estate.md	65	dbedccd3b407	88056f386afc	1	Build a property card around a simple fox mark
 skills/taste/library/cards/fracas.md	62	ca63675e13f0	-	0	Break the grid deliberately for a loud creative card
 skills/taste/library/cards/francina-models.md	60	7b3258f3bf29	-	0	Frame a model agency card like an editorial page
 skills/taste/library/cards/full-of-luck-club.md	63	5a3423189258	-	0	Carry a restaurant's luck story onto its card
@@ -40,13 +40,13 @@ skills/taste/library/cards/gulf-no57.md	54	a59be0f9214e	-	0	Mark a concept store
 skills/taste/library/cards/gulf-simply-brazilian.md	55	f9014b2cd4e7	-	0	Carry a food brand's colours across a small card set
 skills/taste/library/cards/gulf-sole-dxb.md	54	2f0702c5d3c8	-	0	Give an event card the energy of street culture
 skills/taste/library/cards/gulf-three-coffee.md	59	25ba8e509225	-	0	Turn a number name into a coffee card system
-skills/taste/library/cards/gulf-virgin-megastore.md	55	08f19313a2e2	-	0	Apply a retail brand's voice to staff cards
+skills/taste/library/cards/gulf-virgin-megastore.md	55	08f19313a2e2	3b025558f738	1	Apply a retail brand's voice to staff cards
 skills/taste/library/cards/gulf-wandersons.md	64	5396c0a9aabb	-	0	Use illustration to give a family business card warmth
 skills/taste/library/cards/gulf-wasl.md	66	8b669643c999	-	0	Lay out Arabic and Latin sides with equal weight
 skills/taste/library/cards/hatch-coffee.md	59	6ecac9a126ed	-	0	Make a hatching motif the coffee card's identity
 skills/taste/library/cards/helvetimart.md	60	f7432f1bbde4	-	0	Set a grocer card with strict Swiss order
 skills/taste/library/cards/henshaw-fox.md	62	be0b0c3b7b6c	-	0	Pair a double name with one quiet estate mark
-skills/taste/library/cards/index.md	283	848005f72454	391ee6ba9ba2	8	Choose which business card study fits the client's trade
+skills/taste/library/cards/index.md	283	391ee6ba9ba2	04a4ffe522cc	1	Choose which business card study fits the client's trade
 skills/taste/library/cards/kisume.md	62	20ea1aa52d7a	-	0	Let empty space and one mark set a restaurant card
 skills/taste/library/cards/little-italy-amman.md	64	b279e46d395d	-	0	Give a family trattoria card a playful local character
 skills/taste/library/cards/lov.md	62	4016fcb52df5	-	0	Express a vegetarian restaurant through soft organic shapes
@@ -54,7 +54,7 @@ skills/taste/library/cards/lux-capital.md	63	48603fec8afa	-	0	Signal a venture f
 skills/taste/library/cards/marina-cardoso.md	62	5ab5d558f278	-	0	Show a designer's own hand on a personal card
 skills/taste/library/cards/mere.md	61	20836cb6853e	-	0	Reduce a card to one word and fine stock
 skills/taste/library/cards/messina-law.md	71	3aa28a1b6bf0	-	0	Keep a law firm card formal yet recognisably its own
-skills/taste/library/cards/northzone.md	66	a6dd9de74d07	-	0	Build a fund's card around a directional graphic
+skills/taste/library/cards/northzone.md	66	a6dd9de74d07	7330fa789f1f	1	Build a fund's card around a directional graphic
 skills/taste/library/cards/nota-bene.md	62	bd88a6ca1c50	-	0	Use punctuation as the card's memorable device
 skills/taste/library/cards/omakase-room.md	63	d1fa1de408a4	-	0	Echo a chef's counter with sparse card design
 skills/taste/library/cards/on-rye.md	60	17be095b13ee	-	0	Use deli wit and type on a sandwich shop card
@@ -67,7 +67,7 @@ skills/taste/library/cards/rock-car-dealer.md	63	ca5ea250a4f3	-	0	Keep a car dea
 skills/taste/library/cards/rock-chew.md	63	860e952b3be1	-	0	Make a food card playful through bite shapes
 skills/taste/library/cards/rock-demir-energy.md	61	4bb55faca055	-	0	Give an energy firm a card from one symbol
 skills/taste/library/cards/rock-woods-strategy.md	65	a65d36005237	-	0	Present a consultant through restrained typographic structure
-skills/taste/library/cards/seegno.md	68	337c6863ac27	-	0	Turn a software firm's name into a card system
+skills/taste/library/cards/seegno.md	68	337c6863ac27	db3b9fa4c2fc	1	Turn a software firm's name into a card system
 skills/taste/library/cards/shoparound.md	63	aab336c99c8c	-	0	Vary card backs within one consistent retail grid
 skills/taste/library/cards/stevenson-systems.md	61	174ff5fd3a55	-	0	Order technical firm details with engineering clarity
 skills/taste/library/cards/stow-brothers.md	60	5e2ff9b1ec82	-	0	Make estate agent cards differ through local illustration
@@ -189,7 +189,7 @@ skills/taste/score-sheet.md	85	487ee5a69f0e	19e79e6a6ae8	2	Score a piece line by
 skills/taste/slop-arabic.md	97	1f21710198de	-	0	Remove stiff or translated phrasing from Arabic copy
 skills/taste/slop-design-sound.md	79	eade8da5d5ba	-	0	Reject filler design and sound habits before delivery
 skills/taste/slop-english.md	111	eb71b2f1ba33	-	0	Remove empty phrases and filler from English copy
-skills/taste/slop-picture-film.md	92	56e2df103d3b	29c2db179991	1	Catch generated picture and film faults before delivery
+skills/taste/slop-picture-film.md	92	29c2db179991	6bb7fa0776d7	1	Catch generated picture and film faults before delivery
 skills/taste/sources.md	150	4e171aba10e8	-	0	Trace which outside source each taste rule came from
 skills/trend-analyst/SKILL.md	235	1737c4585c94	e4556c66911a	1	work as the trend analyst, from daily scan to ride
 skills/trend-analyst/checklists/pre-handoff.md	42	81dce4b4c887	-	0	Check a trend note is dated, sourced and usable
@@ -209,7 +209,7 @@ skills/taste/library/websites/gulf-aldar.md	71	98e03e5769b3	-	0	Average contrast
 skills/taste/library/websites/gulf-bateel.md	107	7437b33740e3	a47e53adff91	1	Sells gift food by the box, asking the delivery place first.
 skills/taste/library/websites/gulf-ccad.md	83	17711e200660	2f3159e0f1bb	3	Opens a hospital page on tasks, contact bar and insurers.
 skills/taste/library/websites/gulf-dmcc.md	69	512b6bce7fda	-	0	Makes one word the hero and redraws it for Arabic.
-skills/taste/library/websites/gulf-emaar.md	84	e41fdc3906a5	e8de96f494cb	1	Puts property search and from-price facts on the first screen.
+skills/taste/library/websites/gulf-emaar.md	85	e8de96f494cb	424d589f3ccb	1	Puts property search and from-price facts on the first screen.
 skills/taste/library/websites/gulf-emirates-nbd.md	78	acf1da03f5b4	cfd0cc9fcdc2	1	Puts the working loan calculator and its rate up front.
 skills/taste/library/websites/gulf-jumeirah.md	80	dbc738027d81	-	0	Lets a known hotel name open with no headline, one button.
 skills/taste/library/websites/gulf-mashreq-neo.md	76	ea6306390e65	81ef9fed1edc	1	Sets the offer number at hero size with entry conditions.

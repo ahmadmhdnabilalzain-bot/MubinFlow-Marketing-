@@ -561,3 +561,98 @@ Line numbers are those of the text as read.
   designed, not mirrored.
 - skills/business-kit-designer/library/f2/colour-and-proofs.md no person of
   ours approves a physical sample.
+
+- skills/blender/judging-a-finish.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/lens-and-finish-effects.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/character-hair-cloth-crowds.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/character-looks-photoreal.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/character-mocap-retarget.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/character-modelling-retopo.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/playbook-char-2d-mixed.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/playbook-char-crowd-mocap.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/playbook-char-mascot-3d.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/playbook-char-toon-anime.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/characters/repos-b3.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/fire-smoke-explosions.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/playbook-car-film.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/playbook-destruction-explosion.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/playbook-shooter-style.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/repos-vehicles-action.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/speed-cues-and-camera.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/vehicle-materials-lighting.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/library/vehicles-action/vehicle-modelling-rigs.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-city-and-environment.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-creator.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-generated.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-live-action.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-motion-led.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/playbook-product.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/python-recipes.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/repos-and-add-ons.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/repos-b4.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/three-d-arabic-text.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/three-d-compositor-handoffs.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/three-d-marketing.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/tracking-and-stabilisation.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/vse-versus-resolve-premiere.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/SKILL.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/checklists/pre-handoff.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/examples/hadaf-book-plan.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/examples/lamsa-printed-error.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/examples/tharwa-card-and-letterhead.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/brochure-library.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/card-library-studios-and-services.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/card-library-uae-sectors.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/formats-and-libraries.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/kit-spec-table.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/print-arithmetic.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/sector-hospitality.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/frameworks/sign-arithmetic.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/f2/colour-and-proofs.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

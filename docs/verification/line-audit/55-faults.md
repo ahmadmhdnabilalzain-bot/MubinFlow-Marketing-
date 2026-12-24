@@ -732,3 +732,10 @@ One line a fault: file, line after mending, said, now, why.
   - mended after the fresh read (reading-6, closing)
 - evals/operations-manager/scenarios-stretch.md
   - mended after the fresh read (reading-6, closing)
+
+- evals/operations-manager/d36-questions.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- evals/operations-manager/rubric-stretch.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- evals/operations-manager/scenarios-stretch.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

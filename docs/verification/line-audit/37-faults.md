@@ -310,3 +310,68 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   - mended after the fresh read (reading-6, part C)
 - skills/project-manager/library/g10/lessons-register.md
   - mended after the fresh read (reading-6, part C)
+
+- skills/project-manager/checklists/cross-document-gate.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/checklists/go-live.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/checklists/pre-delivery-gate.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/examples/maisan-incident.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/examples/maktab-website-launch.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/examples/meeting-notes-rimal.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/frameworks/budget-and-commercials.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/frameworks/marketing-dependency-chains.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/frameworks/person-in-the-room-routes.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/frameworks/run-sheet-and-venue-file.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/frameworks/work-breakdown.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/event-delivery.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/g10-website-sahaab.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/lead-times-uae.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/lessons-register.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/procurement.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/production-coordination.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/g10/project-closure.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/library/worked-examples/dubai-grocery-push-hour.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/change-control.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/creator-waves.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/incident-response.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/launch-runbook.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/pre-delivery-gate.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/project-plan.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/recovery-plan.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/run-cadence.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/scope-and-acceptance.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/supplier-booking.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/playbooks/tender-costing.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/templates/website-launch.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/project-manager/uae.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

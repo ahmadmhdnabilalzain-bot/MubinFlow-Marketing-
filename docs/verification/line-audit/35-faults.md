@@ -426,3 +426,38 @@
 - `skills/performance-lead/tools.md` line 153: said "say who is looking and
   when the answer comes."; now "say that we are looking and when the answer
   comes."; 4er/4gi no person of ours in the loop.
+
+- skills/platform-specs/ads/amazon-ads.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/audio-ads.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/broadcast-cinema-and-anghami.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/dooh.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/google-bidding-edges.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/meta-ads.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/meta-advantage-creative.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/noon-talabat-careem.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/ads/tiktok-snap-ads.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/api-limits.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/encoding-settings.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/ai-content-labels.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/creator-partnerships.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/hashtags-and-handles.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/instagram.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/snapchat.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/platform-specs/organic/tiktok.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

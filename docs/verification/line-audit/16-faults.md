@@ -213,3 +213,28 @@ Line numbers are those of the text as read.
   was a fixed batch of questions with ticks.
 - skills/client-onboarding/examples/sahaab-client-brief.md the price was held
   back and worked from cost.
+
+- skills/business-kit-designer/library/f2/make-exhibition-graphics.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/f2/print-condition-data-sets.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/j3/sector-events.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/m7/email-client-feature-data-signature.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/m7/email-signature-clients.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/library/m7/office-cloud-fonts.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/playbooks/hand-off-to-print.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/playbooks/handle-a-printed-error.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/playbooks/make-the-business-card.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/playbooks/open-the-kit-job.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/business-kit-designer/tools.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

@@ -15,7 +15,7 @@ skills/motion-design/type-led-pieces.md	138	74971ffeb489	782cd54c7344	1	type siz
 skills/motion-design/vertical-composition.md	186	2979f31b2485	fde620bd28ea	2	use the whole 9:16 frame with zones and tests
 skills/motion-design/worked-decisions-2.md	161	13b66e08947f	f7068ec4461c	2	senior calls seven to twelve with evidence
 skills/motion-design/worked-decisions.md	147	cf493b78211c	0769d42f119c	3	senior calls one to six with evidence
-skills/operations-manager/SKILL.md	245	93c5c78a5eee	a7d0f2709f10	1	route operations work, release levels and escalations
+skills/operations-manager/SKILL.md	245	a7d0f2709f10	f3963540bb54	1	route operations work, release levels and escalations
 skills/operations-manager/checklists/access-review.md	28	0e334f520fc7	-	0	monthly account and admin review items
 skills/operations-manager/checklists/client-assurance-review.md	15	77e93adda1cd	-	0	checks before a security answer set is signed
 skills/operations-manager/checklists/pre-handoff.md	32	937ba9980a37	-	0	evidence checks before an ops review or SOP goes up
@@ -36,14 +36,14 @@ skills/operations-manager/examples/ops-review-rimal.md	170	6ffb7719c4a4	-	0	comp
 skills/operations-manager/examples/questionnaire-tharwa.md	73	9b3c687195b9	-	0	security questionnaire answers for an advisory firm
 skills/operations-manager/examples/replay-dubai-clinic.md	48	eb3f8177c55e	48afb978a80d	0	classifying queued reminders after an outage
 skills/operations-manager/examples/resource-confirmation-sahaab.md	106	a43269234104	-	0	people, hours, tools and start date for a clinic
-skills/operations-manager/examples/service-levels-manar.md	47	294da2d29d65	-	0	tiered response targets priced from the log
+skills/operations-manager/examples/service-levels-manar.md	47	294da2d29d65	d93be893eae2	1	tiered response targets priced from the log
 skills/operations-manager/examples/signoff-draw-video.md	44	8fcae9e798a2	-	0	sign-offs that overload a video editor
 skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure to slow paid search when technicians are full
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
 skills/operations-manager/frameworks/access-management.md	160	fb80c3d1fa03	-	0	joiners, leavers, client roles and urgent recovery
 skills/operations-manager/frameworks/ad-account-risk.md	96	3f542cc96dfd	-	0	preventing and appealing ad account restrictions
 skills/operations-manager/frameworks/agency-financials.md	292	a24a75aa7cdd	57a54f1808ed	6	margin, realisation, forecast and board numbers
-skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	90a950d99191	2	run logs, caps, retries, release levels and audit
+skills/operations-manager/frameworks/ai-agent-operations.md	233	90a950d99191	8235a90687a9	1	run logs, caps, retries, release levels and audit
 skills/operations-manager/frameworks/api-limits-and-errors.md	129	a0eec837374b	-	0	Claude API spend, ramp and size errors
 skills/operations-manager/frameworks/auto-adjust-ladder.md	122	f63dcb606a4e	3cc4a89e1bfe	1	four rungs of what may change without release
 skills/operations-manager/frameworks/business-continuity.md	83	685e6743b0c7	-	0	backup targets and single points of failure
@@ -84,7 +84,7 @@ skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0
 skills/operations-manager/playbooks/bottleneck.md	71	6957252deda9	-	0	Finding the constrained stage and acting on it first
 skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	-	1	Weekly load arithmetic, the eighty per cent line and fixes
 skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	-	0	Handing back client assets, access removal and the deletion list
-skills/operations-manager/playbooks/client-service-levels.md	199	c8768420599f	a7310041789b	1	Triage tiers, response targets, escalation and monthly breach report
+skills/operations-manager/playbooks/client-service-levels.md	199	98b38e515ebb	720335fafc3d	1	Triage tiers, response targets, escalation and monthly breach report
 skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	-	1	Confirming hours, seats, access and start date for new clients
 skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	-	0	Monthly cost per client, model spend and saving levers
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	9ab61f994d66	-	1	Cost per approved piece and WhatsApp send pricing advice
@@ -95,7 +95,7 @@ skills/operations-manager/playbooks/quality-system.md	93	5ab77d26a8aa	aa62a22652
 skills/operations-manager/playbooks/retention-schedule.md	118	c8c157a1382c	-	0	How long each class of client data is kept and removed
 skills/operations-manager/playbooks/reviews-in-the-room.md	160	f68fba2f76e7	-	4	Preparing review packs, hard questions and standards by influence
 skills/operations-manager/playbooks/scope-and-new-orders.md	223	c34049fab00c	-	2	Detecting creep from hours and approvals; new paid orders
-skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	-	0	Arabic service level lines and the editor hand-off note
+skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	102a16f439b0	1	Arabic service level lines and the editor hand-off note
 skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	058f5506b0db	1	What operations checks before accepting plans, builds and reports
 skills/operations-manager/playbooks/sop-writing.md	95	8ed9c86dcaa4	-	0	When an SOP is right and how to write and test it
 skills/operations-manager/playbooks/team-leadership.md	190	7d5f0381b91c	f042b55d8981	1	set objectives, coach reports and plan cover
@@ -111,24 +111,24 @@ skills/operations-manager/templates/sop.md	84	b56eabb9d50e	-	0	Shape of a standa
 skills/operations-manager/templates/usage-report.md	90	de6f1c146039	-	0	Shape of the usage report built from paid call records
 skills/operations-manager/tools.md	96	f38db5b5e9b8	-	0	Task, time, vault and automation tools and their limits
 skills/operations-manager/uae.md	94	f0dc05fa0c0d	-	0	apply UAE week, Ramadan hours, payment and data rules
-skills/out-of-home/SKILL.md	96	8b541394b901	8444361b941c	3	Outdoor and screen craft: scope, core rules and file router
-skills/out-of-home/approvals-and-permits.md	113	b6bf8eb4581b	-	0	Three approval layers, lead times and Dubai manual permit notes
+skills/out-of-home/SKILL.md	99	8444361b941c	3482f9d29d9e	1	Outdoor and screen craft: scope, core rules and file router
+skills/out-of-home/approvals-and-permits.md	113	b6bf8eb4581b	ed48bbfb959d	1	Three approval layers, lead times and Dubai manual permit notes
 skills/out-of-home/bilingual-lockups.md	126	7ab2862260be	-	0	Arabic and English order, size and bit counts on boards
-skills/out-of-home/daypart-and-weather.md	101	17fc011025c3	-	0	Scheduled, triggered and dynamic versions and Dubai message caps
-skills/out-of-home/film-delivery-playbook.md	91	d80823524c29	9ce2dd2ff078	1	Exporting and sending a silent film to a screen network
+skills/out-of-home/daypart-and-weather.md	101	17fc011025c3	fea59cb919f9	1	Scheduled, triggered and dynamic versions and Dubai message caps
+skills/out-of-home/film-delivery-playbook.md	92	9ce2dd2ff078	480b5da7cf41	1	Exporting and sending a silent film to a screen network
 skills/out-of-home/formats-and-networks.md	102	0c63036d91d2	d3d06e2015af	1	Format families, common screen specs and seller lead times
 skills/out-of-home/glance-reading.md	112	b46f92132a8d	-	0	Word counts, letter heights and read time at road speed
-skills/out-of-home/landscape-and-owners.md	92	803344b053ad	-	0	Who permits outdoor adverts in Dubai and Abu Dhabi
-skills/out-of-home/led-wall-test-card.md	80	eabb939b7930	-	0	Test card to run on a direct-view LED wall
+skills/out-of-home/landscape-and-owners.md	92	803344b053ad	0aebcc9c78f3	1	Who permits outdoor adverts in Dubai and Abu Dhabi
+skills/out-of-home/led-wall-test-card.md	80	eabb939b7930	7a4ffaeef424	1	Test card to run on a direct-view LED wall
 skills/out-of-home/loops-and-motion.md	116	4db38d4a0047	-	0	Motion levels, Dubai hold and frame rules, silent spots
-skills/out-of-home/reading-a-spec-sheet.md	80	56136b9b1fae	-	0	Request form to a media owner and reading replies
-skills/out-of-home/refresh-and-gaps.md	58	67cacc61c4f5	cbce780d1f74	1	When to re-read sources and what stays unknown
-skills/out-of-home/restricted-content-flags.md	112	b7b0a9df3d58	-	0	First-hour stops by category, emirate and national dress
-skills/out-of-home/review-checklist.md	70	85b01aa599ad	-	0	Pass or fail checks before outdoor hand-off
+skills/out-of-home/reading-a-spec-sheet.md	80	56136b9b1fae	6b2510f8cef7	1	Request form to a media owner and reading replies
+skills/out-of-home/refresh-and-gaps.md	58	cbce780d1f74	540185e2e9bc	1	When to re-read sources and what stays unknown
+skills/out-of-home/restricted-content-flags.md	112	b7b0a9df3d58	289c412f47c7	1	First-hour stops by category, emirate and national dress
+skills/out-of-home/review-checklist.md	70	85b01aa599ad	97367e7e871a	1	Pass or fail checks before outdoor hand-off
 skills/out-of-home/sources.md	287	0fc77ef963e9	-	0	Numbered sources behind the outdoor pack with read dates
-skills/out-of-home/static-and-print-files.md	72	9de085da1b5d	8d1bd00eb3d8	2	Print file, proof and shopfront sign notes for boards
-skills/out-of-home/type-and-contrast.md	112	5311ca3c40cd	-	0	Type, contrast and Dubai luminance limits in bright sun
-skills/out-of-home/worked-examples.md	93	c92969ddebc2	-	0	Five fixture client examples from brief to decision
+skills/out-of-home/static-and-print-files.md	73	8d1bd00eb3d8	57feea8954de	1	Print file, proof and shopfront sign notes for boards
+skills/out-of-home/type-and-contrast.md	112	5311ca3c40cd	738151174288	1	Type, contrast and Dubai luminance limits in bright sun
+skills/out-of-home/worked-examples.md	93	c92969ddebc2	c9e01cde6fc4	1	Five fixture client examples from brief to decision
 skills/performance-lead/SKILL.md	250	8a23e1f34633	9984680809af	2	Performance lead duties, autonomy limits, fee rule and file router
 skills/performance-lead/checklists/agency-vendor-contract.md	127	cb350642f6ef	ef0f551a25b5	2	What to check before an agency or vendor contract is signed
 skills/performance-lead/checklists/challenge-platform-structure.md	114	68a0cf02cc63	-	0	Questions on data, bid, structure and audience before approval

@@ -342,3 +342,26 @@ One line a fault: file, line after mending, said, now, why.
 ## gates-reach single-line mends
 
 - skills/blender/SKILL.md
+
+- skills/blender/SKILL.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/arabic-and-uae.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-abstract-loops.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-daily-production-line.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-generated-hybrid.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-playbook-liquid.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-playbook-loop.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/b4-playbook-product.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/city-sky-light-atmosphere.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/compositor-keying-masks.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/blender/delivery-and-export.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

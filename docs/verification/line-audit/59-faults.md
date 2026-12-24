@@ -319,3 +319,12 @@
   line 312; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+- skills/taste/library/websites/bennos-light.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/websites/good-meat.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/websites/messenger-abeto.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/taste/library/websites/santioni-spirits.md
+  - mended after the fresh read (reading-6, missed kinds part 2)

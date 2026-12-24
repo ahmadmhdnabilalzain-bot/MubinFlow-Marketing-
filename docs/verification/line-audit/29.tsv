@@ -47,24 +47,24 @@ skills/logo-designer/frameworks/bilingual-lockup-small.md	152	8af70646aa5d	-	0	T
 skills/logo-designer/frameworks/brand-architecture.md	157	b404b2420bd4	cf287b1d5aa0	2	Set group and company mark patterns and compact name forms.
 skills/logo-designer/frameworks/brief-and-routes-fields.md	109	6724cd950b10	c6623b475bbd	1	Fill the fields of the logo brief and routes documents.
 skills/logo-designer/frameworks/check-plan.md	127	3cb4b18ef38c	-	0	Plan each check with method, file, pass line and timing.
-skills/logo-designer/frameworks/colour-and-print.md	104	6544a0940702	-	0	State CMYK, Pantone, film and PDF/X references without claiming matches.
+skills/logo-designer/frameworks/colour-and-print.md	104	6544a0940702	3c4f3909c64c	1	State CMYK, Pantone, film and PDF/X references without claiming matches.
 skills/logo-designer/frameworks/construction-and-grids.md	125	43ad64d5c42f	82bcbe252314	3	Grid lettering and clean a generated symbol's vector master.
 skills/logo-designer/frameworks/earlier-marks-and-missed-sightings.md	105	9d11cbc59608	7cb5c5291f02	1	Rank earlier marks into tiers and own a missed sighting.
 skills/logo-designer/frameworks/file-matrix.md	121	ac3cfd563a7f	-	0	List each delivery file, who writes it and what is absent.
 skills/logo-designer/frameworks/judging-a-mark.md	162	f799b0f5c773	-	0	Rank marks by ordered questions and explain the pick.
 skills/logo-designer/frameworks/lettering-and-letterforms.md	139	c1f99d96f2a8	948d745a366d	1	Decide set, adjusted or custom letters and space them by area.
 skills/logo-designer/frameworks/logo-system.md	105	925a1138f4be	-	0	Cut lockups, small and one-colour forms from one signed mark.
-skills/logo-designer/frameworks/marks-for-making.md	232	8d5a0a252a2c	-	0	Compute smallest widths for foil, emboss, weave and thermal.
-skills/logo-designer/frameworks/marks-that-scale.md	165	76a8fd1a6997	-	0	Set minimum sizes and icon masters, including far-seen livery.
+skills/logo-designer/frameworks/marks-for-making.md	232	8d5a0a252a2c	b50159460b8d	1	Compute smallest widths for foil, emboss, weave and thermal.
+skills/logo-designer/frameworks/marks-that-scale.md	165	76a8fd1a6997	656b2dfa4cda	1	Set minimum sizes and icon masters, including far-seen livery.
 skills/logo-designer/frameworks/monograms.md	139	5e26137c1055	6a0136fc483e	1	Build initial marks that stay readable small in either script.
 skills/logo-designer/frameworks/motion-hand-off.md	102	d75aaf735537	-	0	Send a motion-ready master and keep animation outside the order.
 skills/logo-designer/frameworks/optical-correction.md	141	0b4b83f6f00e	363881d8d5d7	1	Correct overshoot, stroke and centring and record each change.
 skills/logo-designer/frameworks/revision-rules.md	108	21b118651b62	-	0	Judge feedback, apply two rounds and route new orders.
-skills/logo-designer/frameworks/rights-and-fonts.md	100	4a51f2411ee0	88ad09efa734	2	Clear faces for logo use and write the rights line.
+skills/logo-designer/frameworks/rights-and-fonts.md	99	88ad09efa734	49d4797b1b87	1	Clear faces for logo use and write the rights line.
 skills/logo-designer/frameworks/stakeholders-and-sponsors.md	126	f53d6c1ddfff	-	0	Route every voice through one approver and settle spellings by count.
-skills/logo-designer/frameworks/trade-mark-hand-over.md	138	cb64cb85d42c	-	0	Hand the client a search note without any registrability claim.
+skills/logo-designer/frameworks/trade-mark-hand-over.md	138	cb64cb85d42c	3d3d7852976c	1	Hand the client a search note without any registrability claim.
 skills/logo-designer/frameworks/what-the-library-teaches.md	171	ed502731475b	-	0	Apply nine judgements from studied marks without copying them.
-skills/logo-designer/library/j6/brand-elements.md	99	59951f99c8e2	-	0	Cut patterns, frames and icons from the signed mark geometry.
+skills/logo-designer/library/j6/brand-elements.md	99	59951f99c8e2	2d7be1bff5eb	1	Cut patterns, frames and icons from the signed mark geometry.
 skills/logo-designer/library/j6/build-a-responsive-family.md	59	2d62758cb7ce	-	0	Redraw step-down forms and check them on every ground.
 skills/logo-designer/library/j6/case-studies.md	62	cbe4a4d9e009	-	0	Write a six-block internal case study without invented results.
 skills/logo-designer/library/j6/choose-and-sketch-routes.md	62	c3808a4da770	d7e3ac01b731	1	Turn a signed brief into five typed, sign-labelled routes.
@@ -80,40 +80,40 @@ skills/logo-designer/library/j6/run-a-refresh-audit.md	50	52d9d48f00c4	0ada5e69a
 skills/logo-designer/library/j6/semiotics.md	107	489d33fcee48	163b0cb5a0a8	1	Name each concept icon, index or symbol and test it.
 skills/logo-designer/library/j6/sketching-method.md	79	edc678abfcba	863b00a95aa5	1	Diverge by volume, then cut ideas down by squint and pair tests.
 skills/logo-designer/library/j6/variants-by-background.md	92	f093131c12a8	6d60a9bf95e2	1	Give every ground a named variant and check its contrast.
-skills/logo-designer/library/j7/ai-marks.md	71	f90e88834cb1	21ad2b7eab59	1	Route generated symbols and client AI pictures and record them.
+skills/logo-designer/library/j7/ai-marks.md	69	21ad2b7eab59	eee475133659	1	Route generated symbols and client AI pictures and record them.
 skills/logo-designer/library/j7/colour-meaning.md	76	f257ce9bca78	-	0	Test a palette by luminance, colour blindness, grey and neighbours.
 skills/logo-designer/library/j7/cultural-review.md	71	777dbc600da5	372890b0b830	1	Run seven cultural lenses over each route and mark.
 skills/logo-designer/library/j7/custom-typeface.md	81	726f514738f0	a329a8019b58	1	Scope, build and validate a custom Arabic and Latin face.
 skills/logo-designer/library/j7/index.md	65	963519399601	4af9f2dc7c10	1	Route mark-in-use, risk, type and colour questions to files.
 skills/logo-designer/library/j7/mockups.md	66	c153e401db4d	c10c83fb245f	1	Build licence-clean mock-up scenes, identical for every route.
 skills/logo-designer/library/j7/naming-and-tagline-lockups.md	75	1fdd863252ba	7c0f056669cc	1	Test a name for seven risks and draw tagline lockups.
-skills/logo-designer/library/j7/playbook-apply-the-mark.md	77	90acf6351ff1	09780867c982	1	Plan signs, vehicles and scenes with letter heights and rules.
+skills/logo-designer/library/j7/playbook-apply-the-mark.md	75	09780867c982	80815784565e	1	Plan signs, vehicles and scenes with letter heights and rules.
 skills/logo-designer/library/j7/playbook-screen-the-mark.md	87	00b6a3bcf2b8	7224672a39c8	1	Screen names and marks for look-alikes and write the sheet.
 skills/logo-designer/library/j7/playbook-set-type-and-colour.md	88	ada2250f3e3c	2d5ec7aaba6c	1	Choose lettering and palette and prove every contrast pair.
-skills/logo-designer/library/j7/signage-and-livery.md	106	59f6a5aed1d5	-	0	Draw sign and vehicle lockups for zone and viewing distance.
+skills/logo-designer/library/j7/signage-and-livery.md	106	59f6a5aed1d5	d7059459cbf9	1	Draw sign and vehicle lockups for zone and viewing distance.
 skills/logo-designer/library/j7/sonic-logo.md	84	aeeeb14f271c	c53b032c4f9f	1	Advise on a sonic logo without selling or making it.
 skills/logo-designer/library/j7/tools-open-vector.md	75	bc8baa411a99	-	0	Run Inkscape, Potrace and FontForge for vector and type work.
 skills/logo-designer/library/j7/trade-mark-search.md	98	043d2c16e5c9	637167fe1679	1	Screen public sources for look-alikes and pass hits on.
-skills/logo-designer/library/m15/editable-masters-and-tools.md	93	7eb89070a21c	672acae05cda	1	Check and outline an editable SVG master before hand-over.
+skills/logo-designer/library/m15/editable-masters-and-tools.md	93	672acae05cda	14716b09030b	1	Check and outline an editable SVG master before hand-over.
 skills/logo-designer/library/m15/gulf-identity-cases.md	108	908031685c33	-	0	Answer eight questions before drawing near a government mark.
 skills/logo-designer/library/m15/identity-history.md	80	3806fb6aa453	fac14ed68b12	1	Cite at most two precedents, each for one decision.
 skills/logo-designer/library/m15/imagery-direction.md	87	31b9f7faf7da	b5fd0951bb3a	3	Write testable picture rules that protect the mark.
-skills/logo-designer/library/m15/index.md	48	a3439f0eeda9	-	0	Route voice, imagery, history and master questions to files.
-skills/logo-designer/library/m15/playbook-edit-ready-master.md	85	67ec08a27e70	f85d046f4633	0	Turn a signed or old file into a clean master.
+skills/logo-designer/library/m15/index.md	48	a3439f0eeda9	90ec6626018e	1	Route voice, imagery, history and master questions to files.
+skills/logo-designer/library/m15/playbook-edit-ready-master.md	85	f85d046f4633	c943dbd2aa47	1	Turn a signed or old file into a clean master.
 skills/logo-designer/library/m15/playbook-voice-and-image-rules.md	62	8e5a8f84d178	eb587371d364	1	Write one page of voice and one of image rules.
-skills/logo-designer/library/m15/verbal-identity.md	84	3af78b1dd36a	bf03fbc2f902	1	Make a one-page voice card beside the signed mark.
+skills/logo-designer/library/m15/verbal-identity.md	84	bf03fbc2f902	f85e1a5a3602	1	Make a one-page voice card beside the signed mark.
 skills/logo-designer/owner-terms.md	38	70357ee11de3	-	1	Hold payment, rounds and threats to the owner's terms.
 skills/logo-designer/playbooks/accept-and-build.md	97	9c146a28bcd4	4a8c23130e3a	1	Turn a signed route into the kit's checked file set.
 skills/logo-designer/playbooks/build-the-routes.md	149	d4da5382894a	afd1b25fb039	1	Draw five picked concepts to one plain level and test.
-skills/logo-designer/playbooks/hand-over.md	124	eb20dd81fc77	ff18a8542dd5	1	Assemble, release and pass on the signed logo folder.
+skills/logo-designer/playbooks/hand-over.md	125	ff18a8542dd5	247093a8b829	1	Assemble, release and pass on the signed logo folder.
 skills/logo-designer/playbooks/logo-method.md	131	1f4942d0a4ec	a5495d331232	1	Run the field, concept, build, test and show spine.
 skills/logo-designer/playbooks/open-the-job.md	145	7c6a1ff7283f	06dac9df83e8	1	Confirm brief, approver, uses and names before any drawing.
 skills/logo-designer/playbooks/present-the-routes.md	119	a6caaf9ccb45	8619680bad39	1	Show five routes to the client, recommendation first.
 skills/logo-designer/playbooks/read-the-field.md	135	e9bb01585178	-	0	List rival marks, clichés, look-alikes and the open space.
-skills/logo-designer/playbooks/release-before-signature.md	111	1977bf0f1e9c	9622277aaf31	1	Give a waiting party a placeholder, never the unsigned mark.
+skills/logo-designer/playbooks/release-before-signature.md	111	9622277aaf31	e9ebdc902c97	1	Give a waiting party a placeholder, never the unsigned mark.
 skills/logo-designer/playbooks/run-the-revision-rounds.md	88	6dd21eb264f0	-	0	Log, classify and apply client notes within two rounds.
 skills/logo-designer/playbooks/short-guidelines.md	94	4165c7fa40bd	6355d14fdcb7	1	Write the four to eight page guide from decision data.
-skills/logo-designer/playbooks/size-test-sheet.md	206	eb8b70c1916c	e378a67765ba	1	Render small, one-colour, blurred and shelf views and judge.
+skills/logo-designer/playbooks/size-test-sheet.md	206	e378a67765ba	60ee40d61adb	1	Render small, one-colour, blurred and shelf views and judge.
 skills/logo-designer/playbooks/when-a-mark-is-challenged.md	191	478eb2c44223	-	0	Answer a copying claim with facts, no legal view.
 skills/logo-designer/playbooks/when-a-step-fails.md	86	48f610ac9079	-	0	Retry once, take a second route, then escalate.
 skills/logo-designer/playbooks/write-the-concepts.md	135	e60e98e802f1	031bad4353a6	1	Write the default and concepts as sentences and pick five.

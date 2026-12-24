@@ -676,3 +676,8 @@ Line numbers are those of the text as read.
 ## Fresh read of the mended pages
 
 - skills/logo-designer/uae.md languages only as the client chose them (5bf).
+
+- skills/logo-designer/templates/logo-brief.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
+- skills/logo-designer/templates/logo-routes.md
+  - mended after the fresh read (reading-6, missed kinds part 2)
