@@ -138,8 +138,8 @@ test('corrected lines say the new rule', () => {
   has('playbooks/split-a-two-language-brief.md',
     '`compliance` and the Creative Director', 'the two-language ask');
   has('playbooks/review-and-brief-another-editor.md',
-    'two revision rounds per piece', 'the revision rule');
-  has('playbooks/change-after-lock.md', 'two revision rounds',
+    'one free round', 'the revision rule (5ba)');
+  has('playbooks/change-after-lock.md', 'one free round',
     'the revision rule');
   has('playbooks/versions-and-cover.md', 'safe form', 'the naming line');
 });

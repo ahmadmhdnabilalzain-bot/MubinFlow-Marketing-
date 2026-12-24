@@ -41,7 +41,8 @@ function nearBefore(words, playbookPath) {
 
 test("F1 sensitive season and wrong offer", () => {
   const f = "playbooks/escalation-handling.md";
-  has(f, "first contact is a call");
+  // 4qp: no calls; the first contact is written
+  has(f, "first contact is a written message");
   has(f, "posting window");
   has(f, "standing content rule");
   has(f, "never write or say that the offer was unauthorised");
@@ -113,8 +114,9 @@ test("F9 catalogue packages and campaign pricing", () => {
   for (const f of ["playbooks/pricing-and-packaging.md",
     "frameworks/ai-agency-pricing.md",
     "examples/positioning-and-catalogue-case.md"]) {
-    has(f, "all in one plus full rework");
-    has(f, "3,000");
+    // 4ro, 4vf: only the two content packages carry a price
+    has(f, "5,000");
+    has(f, "8,000");
   }
 });
 

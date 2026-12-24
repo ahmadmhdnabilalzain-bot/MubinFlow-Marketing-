@@ -106,7 +106,8 @@ test('the content service schedules and publishes (4ul, 4un)', () => {
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
   const skill = flat(read('skills/costing-analyst/SKILL.md'));
   assert.match(skill, /ads management is one service with its replies, price/);
-  assert.match(skill, /not set, quoted/);
+  // 4ro, 4qy: no quote; the price waits until its cost is measured
+  assert.match(skill, /price held until its cost is measured \(4ro\)/);
   assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
     'skills/costing-analyst/playbooks/estimate-a-package.md'));
