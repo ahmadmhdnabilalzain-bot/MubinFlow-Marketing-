@@ -114,7 +114,7 @@ describe("live writer", () => {
     };
     const specs = await planPackage("twice-a-week",
       liveWriter({ key: "k", direction: "d", post,
-        loop: { config: loopOf(false) } }));
+        loop: { config: loopOf(false) } }), {}, ["x"], ["en"]);
     expect(specs).toHaveLength(9);
   });
 });
