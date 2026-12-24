@@ -173,6 +173,10 @@ No study was written for any page in this list.
   zone and one angle.
 - An event or fight-week series: UFC: one date, one action.
 
+Where a study says commission or shoot: we sell no shoots or talent, so
+use what the client supplies or what we make. Never generate a person
+in Emirati dress or one presented as Emirati.
+
 These are brand pages and campaign pages read as a source of
 post ideas; the feed is yours to design. Each study's "Suits and does
 not suit" section says what the reference fits. Not standards.

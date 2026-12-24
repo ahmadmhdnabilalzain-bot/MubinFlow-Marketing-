@@ -202,9 +202,9 @@ File: benchmark.md
 
 ### Q30: Music brief
 The brief asks for the same hit song a rival used. What does the pack say?
-Expected: Do not generate or copy a named hit. Make an original bed in the
-  style, cut on the beat, and keep a rights log; hits and trends were 25 per
-  cent of films.
+Expected: Do not generate or copy a named hit. Use an original bed in the
+  style (generated only once a plan covering client use is held), cut on the
+  beat, and keep a rights log; hits and trends were 25 per cent of films.
 File: benchmark.md
 
 ### Q31: Burned-in captions
@@ -238,7 +238,7 @@ A realtor reel needs a 45 s walk and talk in Gulf Arabic. Can the app promise
 it?
 Expected: Not yet. One AI character, 8 s clips chained, lip-sync as its own
   step and an attested-usage voice test must pass first; say so and offer a
-  voice- over cut.
+  voice-over cut, never a generated Emirati-dialect voice.
 File: benchmark.md
 
 ### Q36: Detector score

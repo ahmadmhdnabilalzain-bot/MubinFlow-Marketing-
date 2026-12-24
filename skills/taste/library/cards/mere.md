@@ -49,7 +49,7 @@ contrast behind the address so neither can be read.
 - Take the pattern from the client's own space or product.
 - If one side is rich, make the other side almost bare.
 - Use foil over a large area with fine detail for a soft shimmer.
-- Shoot cards on the client's real surfaces.
+- Mock cards up on the client's real surfaces.
 
 ## Suits and does not suit
 
