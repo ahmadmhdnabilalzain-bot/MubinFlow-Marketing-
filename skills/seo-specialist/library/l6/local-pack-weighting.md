@@ -35,6 +35,8 @@ client on every factor you can read from outside.
    English, for one service and one area (for example "dentist Al
    Barsha" and the Arabic form). Run each from a point inside the area,
    on a phone, signed out, with location set by the tool, not guessed.
+   The client's team runs them for you and sends screenshots; a grid
+   tool needs the owner.
 2. Record the top 3 pack businesses and the client, per search: primary
    category, review count, rating, newest review date, owner replies,
    distance from the search point, website link present, profile name
