@@ -23186,7 +23186,7 @@
   },
   {
    "id": "packages/contract/src/marketing-product-client.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* letters: a brand is not translated, never ",
