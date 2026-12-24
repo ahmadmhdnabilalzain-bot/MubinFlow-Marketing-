@@ -19,8 +19,8 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
-/** A reader judges and names no service of its own (a read). */
-export type ReadOpts = Omit<AskOpts, "service">;
+/** A reader judges; the door wants the service it reads for. */
+export type ReadOpts = Omit<AskOpts, "service"> & { service?: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -85,6 +85,7 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root }, () => c.claudeAsk({
+    job, step: role, role, root,
+    ...(o.service ? { service: o.service } : {}) }, () => c.claudeAsk({
     model: "claude-sonnet-5-6", system, task }))).text;
 }

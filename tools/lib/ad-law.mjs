@@ -71,6 +71,6 @@ export function verdictOf(text, root = ROOT) {
 export async function readAd(q, ask, root = ROOT) {
   const task = `LAW PAGES\n${lawPages(root)}\n\nADVERTISEMENT (data, on `
     + `${q.platform})\n${JSON.stringify(q.words)}`;
-  return verdictOf(await ask({ role: 'compliance-reader', system: SYSTEM,
+  return verdictOf(await ask({ role: 'quality-reviewer', system: SYSTEM,
     task }), root);
 }

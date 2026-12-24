@@ -12,10 +12,10 @@ type Law = { readAd: (q: AdLawAsk, ask: unknown) =>
 
 export async function adLawOver(env: Record<string, string | undefined>):
 Promise<AdLawPort | undefined> {
-  const o = { job: "INT-ads-law", capEnv: "MARKETING_ADS_LAW_CAP_USD" };
+  const o = { job: "INT-ads-law", capEnv: "MARKETING_ADS_LAW_CAP_USD",
+    service: "paid-social" };
   const read = await readerOf(env, o).catch(() => null);
-  const seat = await askOf(env, { ...o, service: "paid-social" })
-    .catch(() => null);
+  const seat = await askOf(env, o).catch(() => null);
   if (!read || !seat) return undefined;
   const law = await import(pathToFileURL(path.join(REPO,
     "tools/lib/ad-law.mjs")).href) as Law;
