@@ -1,9 +1,9 @@
 # Typefaces, English and Arabic: pick the pair that sounds like the client
 
-The seat picks the face for each client (owner, 24 December); a client's own
-fonts come first. Two families at most: one Latin, one Arabic (B10, which
-still names Inter and IBM Plex Sans Arabic as the fall-back). All twelve were
-set at 104 px beside 18 px, in both scripts, and looked at at 1440 and 390.
+The seat picks the face for each client (owner's ruling 5cu); a client's own
+fonts come first. Two families at most: one Latin, one Arabic. All twelve
+were set at 104 px beside 18 px, in both scripts, and looked at at 1440 and
+390.
 
 | For | Latin, weight | Arabic, weight, `size-adjust` | Says |
 |---|---|---|---|
@@ -29,34 +29,34 @@ How to choose: say in a few words what the client sounds like, set their own
 headline in the two nearest rows, and look. Never pick by the trade alone.
 
 - Body text stays at weight 400 (600 where a face starts there).
-- Amiri at opening size needs a line height of 1.5, or marks touch the words
-  above.
+- Arabic at opening size needs room above the first line: line height 1.5
+  and `padding-top: .5em` (Amiri's shadda was cut off without it).
 - Jost at 300 is for large sizes; take 400 for body on a phone.
 
 Also held, for a plain page: Inter with IBM Plex Sans Arabic or Noto Sans
 Arabic, IBM Plex Sans, Manrope with Alexandria, Readex Pro, Instrument Sans
 with Noto Kufi Arabic.
 
-## The recipe we ran (fall-back pair, with the icon)
+## The recipe we ran (the bakery pair, with the icon)
 
-For another pair, change the files, family names and `size-adjust`.
+For another pair, change the files, family names, weights and `size-adjust`.
 
 ```html
 <!doctype html><meta charset=utf-8>
 <meta name=viewport content="width=device-width">
 <style>
-@font-face{font-family:Inter;font-weight:100 900;font-display:swap;
-  src:url(inter.woff2)}
-@font-face{font-family:PlexAr;font-weight:400;font-display:swap;
-  size-adjust:110%;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;
-  src:url(plex-400.woff2)}
-@font-face{font-family:PlexAr;font-weight:600;font-display:swap;
-  size-adjust:110%;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;
-  src:url(plex-600.woff2)}
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;
+  src:url(fraunces.woff2)}
+@font-face{font-family:Lemonada;font-weight:300 700;font-display:swap;
+  size-adjust:108%;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF;
+  src:url(lemonada.woff2)}
 body{margin:0;padding:24px;background:#f4f1ea;color:#1d1b18;
-  font:400 1.0625rem/1.55 Inter,PlexAr,sans-serif}
+  font:400 1.125rem/1.55 Fraunces,Lemonada,serif}
 [lang=ar]{line-height:1.8}
-h1{font-size:2rem;font-weight:600;line-height:1.3;margin:0 0 8px}
+/* display size; the padding keeps high Arabic marks off the edge */
+h1{font-size:clamp(2.75rem,8vw,6.5rem);font-weight:800;line-height:1.1;
+  margin:0 0 16px;padding-top:.5em}
+h1:lang(ar),[lang=ar] h1{font-weight:600;line-height:1.5}
 p{max-width:46ch;margin:0 0 16px}
 a{display:inline-flex;gap:8px;align-items:center;min-height:48px;
   padding:0 20px;border:1px solid;color:inherit;text-decoration:none}
@@ -72,14 +72,15 @@ a svg{width:24px;height:24px;stroke-width:1.5}
 <a href="#"><!--brand-whatsapp.svg-->اطلب عبر واتساب</a></div>
 ```
 
-Copy the three pinned font files beside the page as `inter.woff2`,
-`plex-400.woff2` and `plex-600.woff2`. Put the icon's SVG where the comment
+Copy the two pinned font files beside the page as `fraunces.woff2`
+(`fraunces-latin-wght-normal.woff2`) and `lemonada.woff2`
+(`lemonada-arabic-wght-normal.woff2`). Put the icon's SVG where the comment
 is (`icons.md`).
 
 A button that carries both languages: stack two lines, each in its own
 `lang` span; do not run them together on a phone.
 
-`size-adjust: 110%` and a 1.8 line height: at the same size Arabic reads
+`size-adjust` from the table and a 1.8 line height for body: at the same size Arabic reads
 smaller than Latin. No letter spacing on Arabic, ever: it breaks the joins.
 
 Looks cheap: a thin weight in Arabic body text; a display serif used for
