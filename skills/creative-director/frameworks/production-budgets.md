@@ -2,8 +2,12 @@
 
 ## When to use it
 
-Use it when scoping a shoot, choosing between formats or explaining a
+Use it when scoping a film, choosing between formats or explaining a
 scope to a client. Skip it for template-based static posts.
+
+**Shoot lines are advice only: we sell no shoot.** They help a client
+who films for themselves; our films are generated or cut from the
+client's own material.
 
 ## Where money shows
 
@@ -34,7 +38,7 @@ figure in dirhams. Scope levers that cut effort without cutting quality:
 - One camera and a skilled crew in place of a large unit.
 - Fewer locations, fewer wardrobe changes, one day not two.
 - Remote-edit; the rounds of the order are included (two for a website
-  or a logo, and two per social piece, 4qr), further rework
+  or a logo, one per social piece, 5ba), further rework
   is refused plainly.
 
 ## Scope review
@@ -118,8 +122,8 @@ When the client's budget is small, work from one retellable mechanism:
 ## Worked mini-example (Daleel Home Care)
 
 Budget goal: eight technician portraits and six 12-second clips.
-Plan: one half-day at the Abu Dhabi depot; real technicians as talent
-with signed consent forms; one camera, one sound recordist; shot list ties each
+Plan (the client's own filming): one half-day at the Abu Dhabi depot;
+real technicians with signed consent forms; one camera; shot list ties each
 clip to a service. Spend rises on sound and light, not on set.
 Outputs: 9:16 and 4:5 from one frame set.
 

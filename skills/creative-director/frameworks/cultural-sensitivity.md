@@ -26,8 +26,10 @@ of a public pull-down in the Gulf [judgment].
 - Press reports say the National Media Authority treats smart-made images
   of national symbols or public figures without prior approval as a
   breach, and reserves the Emirati kandura in promotional content for
-  Emirati citizens [S30]. Confirm the current rule on the official
-  page before relying on a press summary.
+  Emirati citizens [S30]. Our rule: no generated person wears kandura,
+  ghutra or agal or is presented as Emirati, and no generated
+  Emirati-dialect voice goes in an ad; a client may supply its own
+  Emirati people.
 
 Guidance for marketers, not legal advice; the client confirms with
 the regulator or its own counsel before acting. The agency does not
@@ -82,8 +84,7 @@ wait on a person of its own.
   asset, a fixed calligraphic "Ramadan Kareem" greeting as the whole
   idea, staged iftar families with identical dishes. Aim for a
   specific, human, local moment.
-- Check shoot dates: filming food in the fasting hours needs a
-  discreet set and crew briefing.
+- Client's own filming in fasting hours needs a discreet set.
 
 ## National Day (2 and 3 December) and similar
 
@@ -107,8 +108,8 @@ wait on a person of its own.
 - The UAE audience spans Emirati, Arab, South Asian, Filipino,
   African and Western communities. Reflect the client's real customers,
   not a quota or a stereotype.
-- Casting default for a mass-market brand: show at least two
-  nationalities across a campaign, never as props.
+- Cast age, look, clothes and manner from the brand and the role;
+  variety only breaks a tie. Generated casts are adults of 21 or over.
 - Avoid shorthand: the maid, the labourer, the sheikh. Show
   professionals, families and customers in ordinary roles.
 - Language: formal Arabic (Modern Standard) by default; a dialect only
@@ -150,8 +151,8 @@ wait on a person of its own.
   follow the entity's guidelines and the law [S27][S28][S29][S30].
 - Seasonal rules: fits Ramadan and National Day work; see the Ramadan
   frameworks.
-- Representation in a multinational market: fits all casts; vary
-  nationality and age, and do not use one look as "the UAE".
+- Representation in a multinational market: cast from the brand and
+  role; do not use one look as "the UAE".
 - When the standard move is wrong: record the reason and the approval.
 
 ## More traps
