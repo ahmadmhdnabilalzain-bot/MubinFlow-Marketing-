@@ -60,7 +60,8 @@ UAE, federal and emirate
   Files: central-bank-outsourcing-and-op-risk. Next: 2027-03-10.
 - Under-15 social media resolution: Cabinet Resolution 106 of 2026,
   issued 17 June 2026; in force the day after Gazette publication, then
-  12 months (official English text read 2026-12-24) [S30810]. The
+  12 months (official English text read 2026-12-24; law-firm notes
+  agree) [S30810][S30811]. The
   Gazette date was not read: quote no end date. Files:
   minors-capacity-and-age-rules, children-data. Next: 2027-03-10.
 
