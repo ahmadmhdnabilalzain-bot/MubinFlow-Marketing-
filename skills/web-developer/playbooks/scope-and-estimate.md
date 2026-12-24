@@ -150,7 +150,8 @@ client pays, and no price is stated.
 ## The usual bottlenecks
 
 - Client content and approvals (the first cause of delay).
-- Access to domain, hosting, tag manager, CRM.
+- Exports and platform connects for tags and CRM (no domain or
+  hosting sign-in, 4rz).
 - Regulator approvals for healthcare and finance claims.
 - Arabic copy and review.
 - Third-party integrations and payment onboarding.
@@ -170,7 +171,8 @@ the scores. [judgment]
 
 We sell no change orders and set no price by hand. New pages and
 languages are accepted in the order; other extra work is a new order the
-client places and pays first; fact corrections are free. Write the
+client places and pays first; fact corrections are never a round (4rl). Write
+the
 request, its effect on the launch date and the decision. Never absorb a
 change silently; the operations-manager signs any new date.
 
@@ -207,7 +209,7 @@ change silently; the operations-manager signs any new date.
 
 Goal: from direct orders to subscriptions. Option A (Shopify theme
 tune, subscription app vetted, tracking, 40 to 60 hours); Option B
-(A plus Arabic store, 70 to 100); Option C (B plus a custom product
+(A plus a second chosen language, 70 to 100); Option C (B plus a custom product
 configurator, 120 to 170). Assumptions: logins and photography ready,
 two rounds. Bottleneck: Arabic copy. Recommendation: B; the
 configurator goes to "later" until the subscription app shows 30 days

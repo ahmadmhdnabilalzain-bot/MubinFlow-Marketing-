@@ -24,7 +24,8 @@ when one is used, and an at-risk flag before the date.
    agent, decides what happens to a stuck job.
 4. **Chase a missing client input** with the account manager: a dated
    reminder each working day, with a default that will be used if the
-   client does not answer by the date stated. Never idle.
+   client does not answer by the date stated (never for the language, the
+   concept pick or a client fact). Never idle.
 5. **Flag risk early.** When a step will pass its date, flag the job at
    risk on the day you know, with the new date and the cause.
 6. **Never close the job.** It stays open until delivered. A scope
@@ -52,8 +53,9 @@ when one is used, and an at-risk flag before the date.
   link-based route, with the client told in plain words.
 - **Arabic review not ready**: the automated Arabic checks
   (text hygiene and dialect markers; the Arabic editor runs them)
-  run before launch; use the
-  English line until all pass. A line that fails twice is refused.
+  run before launch; hold the
+  release until all pass; never swap the language (5bf). A line that fails twice
+  is refused.
 - **Pre-launch check fails**: fix and re-run; go-live waits; never
   launch with a failed check.
 - **Our own tool or model is down**: the other route in the route
