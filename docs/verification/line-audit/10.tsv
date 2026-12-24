@@ -1,5 +1,5 @@
 docs/research/local-reads.md	342	bc0b04584381	-	0	Record of 11 Dec official reads: permits, Meta, VAT, WhatsApp rates
-docs/research/media-repos-build.md	182	fc73e586a7cf	-	0	Build backlog for media adapter from twelve public repositories
+docs/research/media-repos-build.md	182	fc73e586a7cf	68c15219f045	2	Build backlog for media adapter from twelve public repositories
 docs/research/media-repos.md	257	af8c35b2821d	2c070d503b5a	5	Verdicts on twelve media repositories, learn or build or skip
 docs/research/s3-benchmark-1.md	273	7c50b2db4a5c	-	0	Record: what Udjat, NinjaPromo, Kleosa publish, sell and price
 docs/research/s3-benchmark-2.md	300	d6e33ef5310a	-	0	Record: Digital Orks, Nexa, Chain Reaction pages and service table
@@ -10,10 +10,10 @@ docs/research/s3-billing.md	210	306742f67803	-	0	Record: Meta, TikTok, Google bi
 docs/research/s3-formats-1.md	124	6f9f85a5943e	-	0	Record: what Instagram, Facebook, TikTok APIs let apps publish
 docs/research/s3-formats-2.md	118	c357955058a9	-	0	Record: publish abilities on X, YouTube, LinkedIn, Snapchat, GBP
 docs/research/s3-formats.md	121	c0ca6ab919f8	-	0	Table of twelve content kinds across eight platforms
-docs/research/s3-media-1.md	201	ed84a3ff03d6	-	0	Record: ElevenLabs capabilities, costs, terms, keys, UAE
-docs/research/s3-media-2.md	208	ba7db92a7358	-	0	Record: Higgsfield API catalogue, jobs, costs, terms
-docs/research/s3-media-3.md	281	1edf73104166	-	0	Record: render, edit, speech, music and cutout tool options
-docs/research/s3-media.md	31	325a1433a8a9	-	0	Contents page for the media provider scout
+docs/research/s3-media-1.md	201	ed84a3ff03d6	a4b8f5faf71a	1	Record: ElevenLabs capabilities, costs, terms, keys, UAE
+docs/research/s3-media-2.md	208	ba7db92a7358	997cdf3b356f	1	Record: Higgsfield API catalogue, jobs, costs, terms
+docs/research/s3-media-3.md	281	1edf73104166	4de58c619f48	1	Record: render, edit, speech, music and cutout tool options
+docs/research/s3-media.md	31	325a1433a8a9	abe8a482b63d	1	Contents page for the media provider scout
 docs/research/s3-meta-1.md	146	3d3e3c2937aa	-	0	Record: Instagram and Facebook Pages API abilities, approval
 docs/research/s3-meta-2.md	109	6c44892a1b5d	-	0	Record: Threads and WhatsApp API abilities, pricing, rules
 docs/research/s3-meta-3.md	96	d60ea149634b	-	0	Record: Marketing API ads abilities, gaps and contradictions
@@ -29,31 +29,31 @@ docs/research/s3-reference-marketplaces-2.md	184	bcb038b9f852	-	0	Marketplace st
 docs/research/s3-reference-marketplaces-3.md	202	a64cd549cf85	-	0	Marketplace study tables: numbers, lettering, end cards, colour
 docs/research/s3-reference-marketplaces-4.md	146	1b70b2e9cd1d	-	0	Marketplace study notes: marketplace and procurement pieces
 docs/research/s3-reference-marketplaces-5.md	133	53bfda32a949	-	0	Marketplace study notes: software company pieces
-docs/research/s3-reference-marketplaces-6.md	158	a15ca39deaf2	-	0	Marketplace study closing lists and shot types
+docs/research/s3-reference-marketplaces-6.md	158	a15ca39deaf2	f19993c80166	1	Marketplace study closing lists and shot types
 docs/research/s3-reference-marketplaces.md	240	94f7460a5ef2	-	0	Marketplace study method, access, evidence and address index
 docs/research/s3-reference-sheet-form.md	159	ba1f4423a692	-	0	Blank form an agent fills from published reference videos
 docs/research/s3-routes.md	223	d3491c2abb1d	-	0	Record: unified social APIs and platform token custody rules
-docs/research/s3-scene-route.md	197	b82b8e0ae61f	-	0	How the scene render route works, limits, and what to add
+docs/research/s3-scene-route.md	197	b82b8e0ae61f	8b595235d1be	2	How the scene render route works, limits, and what to add
 docs/research/s3-schedulers-1.md	171	7c887d76719f	-	0	Record: Ayrshare, Zernio, bundle.social capabilities
 docs/research/s3-schedulers-2.md	192	e077b0e52b8f	-	0	Record: Blotato, Metricool, Publer capabilities
 docs/research/s3-schedulers.md	144	4bb0a8d7f12d	-	0	Scheduler comparison table and monthly price shape
 docs/research/s3-sound.md	231	cadc00cb14f3	6d149ac22284	1	Built sound engine: cues, mix, beat finder, measured only
 docs/research/s3-studio-effects-1-type.md	178	23cebcd7fa8d	49b777d4fc48	1	specifies type-in-motion components and their frame tests
-docs/research/s3-studio-effects-2-joins.md	169	c9d3e68f46e3	-	0	specifies scene joins, their timing and frame tests
-docs/research/s3-studio-effects-3-camera.md	176	a8e28ac56847	-	0	specifies camera, depth and 3D move components
+docs/research/s3-studio-effects-2-joins.md	169	c9d3e68f46e3	3058620a956a	1	specifies scene joins, their timing and frame tests
+docs/research/s3-studio-effects-3-camera.md	176	a8e28ac56847	6e30a303334c	1	specifies camera, depth and 3D move components
 docs/research/s3-studio-effects-4-picture.md	169	065253017534	b54ccb2a404a	1	specifies picture, mask and time-remap components
 docs/research/s3-studio-effects-5-finish.md	161	219d81884355	-	0	specifies grade, grain, bloom, optics and blur finish
 docs/research/s3-studio-effects-6-graphics.md	176	d552d6ebe75f	6bcbda58dd6c	1	specifies data, callout and brand element components
-docs/research/s3-studio-effects-7-core-sound.md	171	0e67e19bf18c	-	0	specifies motion curves, beat grid and sound cues
+docs/research/s3-studio-effects-7-core-sound.md	171	0e67e19bf18c	33ace239ba6c	1	specifies motion curves, beat grid and sound cues
 docs/research/s3-studio-effects-8-bar-and-questions.md	113	43c92ad4d5b4	b0ff87d0c9bf	1	lists the quality bar and unanswered viewing questions
 docs/research/s3-studio-effects.md	289	aa5099390d9c	cc3eac4474f2	2	ranks studio effects to build and flags licences
 docs/research/s3-studio-open-source-1.md	254	490de0380882	977534a62f7d	1	surveys open renderer, type, transition, 3D and effect libraries
-docs/research/s3-studio-open-source-2.md	208	f7523be65d43	-	0	surveys chart, map, player, framework and footage tools
-docs/research/s3-studio-open-source-3.md	245	46b5cf9eb4c0	-	0	surveys captions, audio, sound libraries, fonts, agent skills
+docs/research/s3-studio-open-source-2.md	208	f7523be65d43	f3fdec47750a	1	surveys chart, map, player, framework and footage tools
+docs/research/s3-studio-open-source-3.md	245	46b5cf9eb4c0	c511a9945635	1	surveys captions, audio, sound libraries, fonts, agent skills
 docs/research/s3-studio-open-source-4.md	261	e7658f37dfc7	233dc1b90161	1	records proofs run, licence traps and service needs
 docs/research/s3-studio-open-source.md	180	e9945df57a36	883f0c9260eb	2	shortlists open code to build into the studio
-docs/research/s3-three-d-2.md	224	0f612ecea585	-	0	records 3D renderer look rounds and timings
-docs/research/s3-three-d.md	297	10007af8292f	-	0	compares Blender and Three.js 3D shot engines
+docs/research/s3-three-d-2.md	224	0f612ecea585	faf4f9478eef	1	records 3D renderer look rounds and timings
+docs/research/s3-three-d.md	297	10007af8292f	f65d643250fe	1	compares Blender and Three.js 3D shot engines
 docs/research/s3-toolbox.md	275	33065a251cbb	5df835c8c688	1	records motion tools installed, rendered and their failures
 docs/research/s3-viewer-1.md	198	1bbad62ef5f5	-	0	records model video and audio inputs, prices, terms
 docs/research/s3-viewer-2.md	204	9d64944bea15	-	0	records other viewer models, measuring tools, known failures
@@ -77,4 +77,4 @@ docs/standards/ambition-copy.md	78	b57e4a741501	-	0	requires ambitious vision; n
 docs/standards/app-design-study.md	127	ea1f6ecd80ce	cda9cfa358fc	1	records measured type, shape and motion of leading products
 docs/standards/app-design.md	85	4fa01aa0ab9d	313f042eda87	1	sets the client app's colour, type, motion and components
 docs/standards/automated-review.md	214	ceadd1e28a60	2b4c5fa7f74a	1	defines machine checks replacing people and safe defaults
-docs/standards/card-bans.md	294	e443998968df	26c8b6e4c37e	1	bans 100 card layout faults with lead's rulings
+docs/standards/card-bans.md	294	e443998968df	771b5e9787ba	2	bans 100 card layout faults with lead's rulings

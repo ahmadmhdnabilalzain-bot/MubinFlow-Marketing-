@@ -125,8 +125,8 @@ Shared rules for the family:
 
 - Sees: (hears) music steps down under speech and returns; effects sit
   beneath the voice; the piece ends on a clean tail.
-- Params: duck depth 6 to 12 dB, attack 3 to 6 frames, release 12 to 24
-  frames, threshold from the voice, low-cut of music 100 to 200 Hz under
+- Params: duck depth 6 to 12 dB (music must end 12 to 18 dB under the
+  voice), attack 3 to 6 frames, release 12 to 24 frames, threshold from the voice, low-cut of music 100 to 200 Hz under
   the voice, loudness target per platform (the video-editing pack's),
   true-peak ceiling, fade out 15 to 45 frames.
 - Use: every piece with voice. Misuse: pumping (release under 6 frames);

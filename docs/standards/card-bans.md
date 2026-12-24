@@ -274,9 +274,8 @@ colours and two weights, and no rule, border or icon row.
    coloured stock is not ink; graphics, patterns and full-bleed
    pictures are (20).
 3. Item 93: the client's own palette leads (4sf: client work keeps
-   its concept's palette). Where the palette calls for black, use a
-   deep near-black such as #0A0A0C, never #000000; gold is the
-   owner's example, not a required accent.
+   its concept's palette). Pure black is allowed (5bb); the obsidian
+   and gold named are the owner's example, not a requirement.
 4. Item 56: the client is always asked the language, and the answer
    rules (5bf). Two faces, one per language, only when both are
    ordered; then only the bilingual wordmark may appear on both. Items
