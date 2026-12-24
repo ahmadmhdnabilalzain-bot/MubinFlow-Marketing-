@@ -2011,7 +2011,7 @@
           "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
         },
         {
-          "fact": "Social posts: you receive the month's posts and films in the app, approve each with one touch or say no with a comment; it then goes back to the maker and a new version comes, with one free round for each social post.",
+          "fact": "Social posts: you receive the month's posts and films in the app, approve each with one touch or say no with a comment; it then goes back to the maker and a new version comes, and one round of changes per social post is included.",
           "file": "apps/web/src/messages/en.json (me.waiting.lead, me.piece.withMaker); packages/engine/src/marketing/revisions.ts:13"
         },
         {
@@ -2048,22 +2048,31 @@
         "is enough",
         "replace",
         "replaces",
-        "live"
+        "live",
+        "free"
       ]
     },
     "MubinFlow - Insurance Brokers": {
       "say": [
         {
-          "fact": "The brokerage's screens and the client app are in English today.",
-          "file": "MubinFlow apps/web/src/broker-client/words.ts and broker-*/words.ts (Arabic parked by the owner)"
+          "fact": "Online sale is for individuals and families: they can buy online; a company starts a quote from a vehicle list, staff census or site schedule.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md"
         },
         {
-          "fact": "Book a walkthrough on the site form: it runs on your own lines of business.",
-          "file": "docs/briefs/site-v3-client/insurance-brokers.md:76"
+          "fact": "It keeps a full audit trail, client consent on every channel, and hides money amounts with one click.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md (A back office that ties out)"
+        },
+        {
+          "fact": "Book a demo on the site form: it runs on your own lines of business, and the form opens with MubinFlow - Insurance Brokers already chosen.",
+          "file": "claude/w-walk-in tools/lib/site-cta.mjs, site-build/pages/client/contact.js"
         }
       ],
       "never": [
         "Arabic",
+        "English",
+        "language",
+        "languages",
+        "walkthrough",
         "live"
       ]
     },
@@ -2076,6 +2085,10 @@
         {
           "fact": "Book a walkthrough: the site form opens with MubinFlow - Projects already chosen.",
           "file": "docs/briefs/site-v3-client/projects.md:148-151"
+        },
+        {
+          "fact": "The main contractor submits drawings and new revisions, for itself and its subcontractors; the consultant reviews one queue with due dates, then decides, signs and stamps; the developer sees progress and what is holding it up.",
+          "file": "docs/briefs/site-v3-client/projects.md:28 and views"
         }
       ],
       "never": [
@@ -2144,5 +2157,12 @@
       "to": "The walkthrough",
       "why": "no file shows that every request is answered; the words came from a review note handed to the writer, 2026-12-24"
     }
+  ],
+  "reviewDecided": [
+    "The pages name no language for Insurance Brokers until the owner answers.",
+    "A social post: \"one round of changes per social post is included\"; no page says \"free\".",
+    "Insurance Brokers calls the meeting a \"demo\"; Projects calls it a \"walkthrough\".",
+    "Online purchase is for individuals and families only; companies start a quote.",
+    "No page says that a team answers every request: no file shows it."
   ]
 }

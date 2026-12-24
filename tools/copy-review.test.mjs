@@ -30,8 +30,8 @@ test('every page asked about has a score, or the review fails', () => {
 test('a page under 90 goes to its writer once, with the reasons',
   async () => {
     const sent = [];
-    const io = { ask: async () => '## A\nSCORE: 93/100\nok\n## B\n'
-      + 'SCORE: 71/100\nno proof', rewrite: async (name, why) => {
+    const io = { ask: async () => '## A\nSCORE: 93/100\n1. ok\n## B\n'
+      + 'SCORE: 71/100\n1. no proof', rewrite: async (name, why) => {
       sent.push([name, why]);
       return page(name, 'new');
     } };
@@ -57,7 +57,7 @@ test('a refused rewrite is recorded and the other pages still go',
   async () => {
     const saved = [];
     const got = await reviewPages([page('A', 'a'), page('B', 'b')], {}, {
-      ask: async () => '## A\nSCORE: 50/100\nx\n## B\nSCORE: 60/100\ny',
+      ask: async () => '## A\nSCORE: 50/100\n1. x\n## B\nSCORE: 60/100\n1. y',
       rewrite: async (name) => {
         if (name === 'A') throw new Error('still wrong after 2 repairs');
         return page(name, 'new');
@@ -70,7 +70,7 @@ test('a refused rewrite is recorded and the other pages still go',
 
 test('any other failure of the writer stops the run', async () => {
   await assert.rejects(reviewPages([page('A', 'a')], {}, {
-    ask: async () => '## A\nSCORE: 50/100\nx',
+    ask: async () => '## A\nSCORE: 50/100\n1. x',
     rewrite: async () => { throw new Error('gateway down'); } }),
   /gateway down/);
 });
