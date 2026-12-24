@@ -30186,6 +30186,9 @@
     "adjusts it; a picture call without that record is refused ",
     "by a test."
    ],
+   "also": [
+    "tools/prompt-door.test.mjs"
+   ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
