@@ -87,3 +87,19 @@ test('a Ramadan film gets no bed and the seat is not asked', async () => {
     assert.match(bed.reason, /Ramadan/);
   }
 });
+
+test('a track whose record quotes no robots file or terms is refused',
+  () => {
+    const [ok] = library();
+    for (const gap of ['robots', 'terms']) {
+      const dir = tmpdir('bed-');
+      const t = { ...ok, site: 'x', [gap]: undefined };
+      fs.writeFileSync(path.join(dir, 'index.json'),
+        JSON.stringify({ sites: { x: 'https://x/' }, tracks: [t] }));
+      assert.throws(() => library(dir), new RegExp(`${ok.id}.*${gap}`));
+    }
+    for (const r of library()) {
+      assert.match(r.robots, /^User-agent: \* /, r.id);
+      assert.ok(r.terms.length > 20, r.id);
+    }
+  });
