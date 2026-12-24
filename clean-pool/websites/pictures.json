@@ -202,5 +202,39 @@
     "stored": "20261224-203622-f-sea-shepherd-no-fishing-net-3-phone.webp"
    }
   ]
+ },
+ "tracing-art": {
+  "sheets": [
+   {
+    "file": "tracing-art-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "cf612c616fe0bc16141d07c3bb9a17364be44e85a04011b4235b0d63751f3f20",
+    "bytes": 373524,
+    "stored": "20261224-204158-f-tracing-art-1-visit.webp"
+   },
+   {
+    "file": "tracing-art-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "a5ab38a71bbffed856e62f59c4d75995734988580d388d15de8ef4ed9ed095d6",
+    "bytes": 304516,
+    "stored": "20261224-204206-f-tracing-art-2-motion.webp"
+   },
+   {
+    "file": "tracing-art-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "be486ecaab5d0f209b3a687deb0cb802958f9728bd13374adee7c7da7dbaad73",
+    "bytes": 179956,
+    "stored": "20261224-204207-f-tracing-art-3-phone.webp"
+   }
+  ]
  }
 }
