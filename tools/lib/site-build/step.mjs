@@ -50,10 +50,20 @@ export function siteFiles(order, concept, deps) {
   const filed = screenAssetsOf(order).map((a) => a.file);
   const same = (f) => screens.some((s) => path.basename(s)
     === path.basename(f));
-  return [...(mark ? [mark] : []), ...screens,
-    ...filed.filter((f) => !same(f)),
+  const all = [...screens, ...filed.filter((f) => !same(f))];
+  return [...(mark ? [mark] : []), ...all, ...phoneTwins(all),
     ...pictures(order, 'website-visuals'),
     ...modelOf(order)];
+}
+
+/** The phone version filed beside a screen, `<name>-phone`, though the
+ * order lists only the screen: without it a narrow page can only shrink
+ * the desktop picture until its words cannot be read. */
+export function phoneTwins(files) {
+  const have = new Set(files.map((f) => path.basename(f)));
+  return files.map((f) => f.replace(/(\.[a-z0-9]+)$/i, '-phone$1'))
+    .filter((f) => !/-phone-phone\./.test(f)
+      && !have.has(path.basename(f)) && fs.existsSync(f));
 }
 
 /** The order's own 3D model of its product, when one is filed: the

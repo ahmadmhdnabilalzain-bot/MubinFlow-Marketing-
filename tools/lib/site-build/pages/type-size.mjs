@@ -18,8 +18,12 @@ const read = (dir) => {
 /** `screens`, each with its filed `type`, its phone twin's included.
  * `captures`: the order's screenAssets. */
 export function typed(screens, captures) {
-  const filed = Object.fromEntries(captures.map((a) => [a.id,
-    read(path.dirname(a.file))[a.id]]));
+  // the twin's own measure stands in the same folder, listed or not
+  const filed = Object.fromEntries(captures.flatMap((a) => {
+    const at = read(path.dirname(a.file));
+    const phone = `${a.id}-phone`;
+    return [[a.id, at[a.id]], ...(at[phone] ? [[phone, at[phone]]] : [])];
+  }));
   return Object.fromEntries(Object.entries(screens).map(([id, s]) => {
     const type = filed[id];
     const phone = s.phone && { phone: { ...s.phone,
