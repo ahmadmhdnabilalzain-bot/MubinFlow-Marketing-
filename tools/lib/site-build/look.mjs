@@ -59,9 +59,11 @@ export async function shoot(dir, files) {
   return out;
 }
 
-/** Every English page, and the Arabic home for the mirroring. */
+/** Every page in the first language, and in a site of two the Arabic
+ * home for the mirroring. */
 export const lookedAt = (pages) => [...pages.filter((p) => !p.legal)
-  .map((p) => p.files.en), ...(pages[0].files.ar ? [pages[0].files.ar] : [])];
+  .map((p) => Object.values(p.files)[0]),
+  ...(pages[0].files.en && pages[0].files.ar ? [pages[0].files.ar] : [])];
 
 const sha = (v) => crypto.createHash('sha256').update(JSON.stringify(v))
   .digest('hex').slice(0, 16);

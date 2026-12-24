@@ -55,28 +55,11 @@
       "languages": {
         "type": "object",
         "properties": {
-          "languages": {
-            "type": "array",
-            "prefixItems": [
-              {"type": "string", "const": "English"},
-              {"type": "string", "const": "Modern Standard Arabic"}
-            ],
-            "items": false,
-            "minItems": 2,
-            "maxItems": 2
-          },
-          "bothOn": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 100000,
-            "aim": 400
-          },
-          "defaultLanguage": {
-            "type": "string",
-            "enum": ["English", "Modern Standard Arabic"]
-          }
+          "languages": {"$ref": "#/$defs/__schema25"},
+          "bothOn": {"$ref": "#/$defs/__schema27"},
+          "defaultLanguage": {"$ref": "#/$defs/__schema26"}
         },
-        "required": ["languages", "bothOn", "defaultLanguage"],
+        "required": ["languages", "defaultLanguage"],
         "additionalProperties": false
       },
       "limits": {
@@ -158,8 +141,8 @@
               }
             ]
           },
-          "approver": {"$ref": "#/$defs/__schema25"},
-          "delegate": {"$ref": "#/$defs/__schema25"}
+          "approver": {"$ref": "#/$defs/__schema28"},
+          "delegate": {"$ref": "#/$defs/__schema28"}
         },
         "required": ["launchDate", "approver", "delegate"],
         "additionalProperties": false
@@ -876,6 +859,21 @@
         "additionalProperties": false
       },
       "__schema25": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema26"}
+      },
+      "__schema26": {
+        "type": "string",
+        "enum": ["English", "Modern Standard Arabic"]
+      },
+      "__schema27": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 100000,
+        "aim": 400
+      },
+      "__schema28": {
         "type": "object",
         "properties": {
           "name": {
