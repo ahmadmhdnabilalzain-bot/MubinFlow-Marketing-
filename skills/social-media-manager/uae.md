@@ -121,9 +121,9 @@ read each week from the competent authority's timetable [S189]
   Eid variants stated.
 - Numerals: one style in each post, Western or Arabic-Indic, never
   mixed in a line.
-- Hours: private-sector hours may be cut by two hours; shorten the
-  community cover window, say so in the bio ("replies 10:00 to 16:00,
-  and after iftar on request"), and brief the community manager.
+- Hours: private-sector hours may be cut by two. A client answering its
+  own inbox says so in the bio ("replies 10:00 to 16:00, after iftar on
+  request"); the ads management reply window does not change (4uo).
 - Charity: a charity appeal needs its authority; a brand that gives is
   quiet about it; no sale wrapped in giving ([brand safety](
   frameworks/brand-safety.md)).
