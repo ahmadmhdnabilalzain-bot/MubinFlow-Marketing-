@@ -116,3 +116,13 @@
 - skills/film-editor/playbooks/write-a-film-brief.md line 52: barred the
   client's own people; a named or real person is shown by their own photo or
   footage.
+- skills/film-editor/sources.md line 229: said every Premiere statement is
+  unverified, though later Adobe pages were read.
+- skills/film-editor/templates/rough-cut.md line 69: broken English in the
+  template instruction.
+- skills/film-editor/templates/video-deliverable.md line 11: stray quote marks
+  split the paragraph.
+- skills/film-editor/templates/video-deliverable.md line 88: listed a stock
+  clip as a thing to license; no stock is used.
+- skills/film-editor/tools.md line 94: read as if the agency cannot get timed
+  words; captions and the voice service give them.
