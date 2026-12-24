@@ -221,9 +221,7 @@ one (said so where it was).
 - copywriter/l8-index.md
 - copywriter/library/ambition/ambition-first-method.md
 
-### copywriter/library/ambition/before-after-first-screens.md
-
-- left: headline length is an aim, never a refusal (4zc)
+- copywriter/library/ambition/before-after-first-screens.md
 
 - copywriter/library/ambition/how-the-best-write.md
 - copywriter/library/ambition/index.md

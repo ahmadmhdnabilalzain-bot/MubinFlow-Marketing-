@@ -130,9 +130,7 @@ one (said so where it was).
   language.
 - rule: language is the client's answer, none added (5bf)
 
-### copywriter/owner-terms.md
-
-- left: generated from build-role.mjs (not in this unit); sent to lead
+- copywriter/owner-terms.md
 
 ### copywriter/playbooks/arabic-copy-and-transcreation.md
 
