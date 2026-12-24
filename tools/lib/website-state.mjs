@@ -32,7 +32,10 @@ export function stateOf(order, floorReady = true) {
   const due = launchDue(order);
   if (due) return { step: due, round: launchRound(order),
     ahead: due === LIVE ? [] : ['approve', 'hosting', LIVE] };
-  if (order.live === true) return { step: 'done', done: true };
+  // a client's finished files are handed over: nothing waits after that
+  if (order.live === true || (order.delivered && !order.ownSite)) {
+    return { step: 'done', done: true };
+  }
   const flow = nextStep(order, floorReady, doc).step;
   const signed = list(order.signed);
   let step = flow;
@@ -54,8 +57,9 @@ export function stateOf(order, floorReady = true) {
     ? 'website-build' : 'payment';
   else if (signed.includes('website-build')) {
     // the built site is compared with the approved picture first (4qh)
-    step = order.approved ? (order.hosting ? 'launch' : 'hosting')
-      : matchDue(order) ? 'build-match' : 'approve';
+    // only our own site has a launch; a client's ends at the hand-over
+    step = order.approved ? (order.hosting && order.ownSite ? 'launch'
+      : 'hosting') : matchDue(order) ? 'build-match' : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
   const round = list(order.records).filter((r) => r.artifact === step
@@ -75,7 +79,8 @@ export function stateOf(order, floorReady = true) {
 function aheadOf(order, step) {
   const seq = sequenceOf(order);
   const at = seq.indexOf(step);
-  const out = at < 0 ? [] : seq.slice(at + 1);
+  const out = (at < 0 ? [] : seq.slice(at + 1))
+    .filter((s) => s !== 'launch' || order.ownSite);
   return order.motion?.motion === 'live-3d'
     ? out.filter((s) => s !== 'website-motion') : out;
 }

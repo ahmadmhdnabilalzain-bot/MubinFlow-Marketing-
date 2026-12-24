@@ -214,7 +214,7 @@ describe("connecting the domain (LEDGER 4mb)", () => {
   });
 });
 
-describe("Cloudflare: the token given back on the job page", () => {
+describe("a client's DNS is the client's to change (4rz)", () => {
   const TOKEN = "cfut_web_secret_987";
   const ok = (ip: string): HostingDeps => ({
     http: async () => ({ status: 200, headers: {},
@@ -224,44 +224,15 @@ describe("Cloudflare: the token given back on the job page", () => {
     records: { ip: "192.0.2.10", cname: "site.host.test" },
     inviteTo: "ops@agency.test", redirectUri: "https://x.test/",
     lang: "en" });
-  const save = () => jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-    host: "cloudflare", registrar: "Cloudflare", domain: "kestrel.example",
-  }));
-  it("seals it, makes the two records, ends the grant, tells where to "
-    + "delete", async () => {
-    await save();
-    const cf = cfWorld({ token: TOKEN, zone: "kestrel.example" });
+  it("refuses a token, writes nothing and seals nothing", async () => {
+    await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
+      host: "cloudflare", registrar: "Cloudflare",
+      domain: "kestrel.example" }));
     const r = await connectCloudflare(w.kit, w.owner, CLIENT, w.job,
-      form({ token: TOKEN, hours: "24" }), ok("192.0.2.10"), cf.http);
-    expect(r).toEqual({ ok: true });
-    expect(cf.records.map((x) => x.type)).toEqual(["A", "CNAME"]);
-    const v = await view();
-    expect(v.grant).toMatchObject({ state: "ended",
-      domain: "kestrel.example" });
-    expect(v.grant?.advice).toMatch(/dash\.cloudflare\.com\/profile/);
-    expect(JSON.stringify(v)).not.toContain(TOKEN);
-    expect(JSON.stringify(v.grant)).not.toContain("secret:");
-  });
-  it("a wrong token is told plainly and nothing is made", async () => {
-    await save();
-    const cf = cfWorld({ token: TOKEN, zone: "kestrel.example" });
-    const r = await connectCloudflare(w.kit, w.owner, CLIENT, w.job,
-      form({ token: "cfut_wrong", hours: "open" }), ok("192.0.2.10"),
-      cf.http);
-    expect(r).toMatchObject({ ok: false, code: "token-refused" });
-    expect(JSON.stringify(r)).not.toContain("cfut_wrong");
-    expect(cf.writes()).toHaveLength(0);
-  });
-  it("no token in the field is refused, never read from the chat",
-    async () => {
-      await save();
-      const r = await connectCloudflare(w.kit, w.owner, CLIENT, w.job,
-        form({}), ok("192.0.2.10"), cfWorld({ token: TOKEN }).http);
-      expect(r).toMatchObject({ ok: false, code: "no-token" });
-    });
-  it("a member may not give a token for the client", async () => {
-    const r = await jobAct(w.member, CLIENT, w.job, "connectCloudflare",
-      form({ token: TOKEN }), ok("192.0.2.10"));
-    expect(r.ok).toBe(false);
+      form({ token: TOKEN, hours: "24" }), ok("192.0.2.10"));
+    expect(r).toMatchObject({ ok: false, code: "client-dns" });
+    expect(JSON.stringify(r)).not.toContain(TOKEN);
+    expect(r.ok ? "" : r.message).toContain("192.0.2.10");
+    expect((await view()).grant ?? null).toBeNull();
   });
 });

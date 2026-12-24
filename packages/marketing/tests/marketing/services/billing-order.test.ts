@@ -12,7 +12,7 @@ const sheet = { workMicros: 10_000_000, roundMicros: 2_000_000,
 async function setup() {
   const r = await rig();
   const billing = marketingBilling(r.ports, r.host.capabilities.billing,
-    r.settings, { serviceTerms: () => ({ version: "svc-1",
+    r.settings, { dryOrders: true, serviceTerms: () => ({ version: "svc-1",
       wordingHash: HASH }) });
   const est = (over: object = {}, session = r.owner) =>
     billing.orderEstimate({ session, client: r.client, id: uid(10),
@@ -173,7 +173,7 @@ describe("service order: pay in full first", () => {
     async () => {
       const r = await rig();
       const b = marketingBilling(r.ports, r.host.capabilities.billing,
-        r.settings);
+        r.settings, { dryOrders: true });
       await b.orderEstimate({ session: r.owner, client: r.client,
         id: uid(10), route: "logo", inquiry: "x", scope, sheet });
       expect(await b.orderService({ session: r.owner, client: r.client,

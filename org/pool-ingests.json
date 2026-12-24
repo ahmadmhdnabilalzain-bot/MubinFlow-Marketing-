@@ -187313,6 +187313,416 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/SKILL.md",
+   "sha": "62957edccdaa90e1",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/brand.md",
+   "sha": "f701ba4e49e9fa06",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/data-race.md",
+   "sha": "d79cd418105663b3",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/diagram.md",
+   "sha": "37a2dd4cf62d0174",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/graphics.md",
+   "sha": "e85af7dea02baaf1",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/picture-2.md",
+   "sha": "3775634ba8bb804c",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/picture.md",
+   "sha": "33637313f14c0348",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/recipes-2.md",
+   "sha": "257b96117d8a12f6",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/recipes.md",
+   "sha": "e492430ceb6d87b4",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/studio-catalogue/type-in-motion-2.md",
+   "sha": "bbe9e2ba9858090c",
+   "service": "website",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns"
+   ],
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 39,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 1762,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 14,
+    "3": 132,
+    "4": 24,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 7,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

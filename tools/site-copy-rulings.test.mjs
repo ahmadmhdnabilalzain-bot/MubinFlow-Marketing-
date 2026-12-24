@@ -25,7 +25,8 @@ test('1 the signed headline alone may be eight words or more', () => {
   assert.match(fails(LONG, ['Another line.']).join(), /headline of 10/);
   const bar = fs.readFileSync(
     'skills/creative-director/checklists/review-bar.md', 'utf8');
-  assert.match(bar.replace(/\s+/g, ' '), /signed concept's headline word/);
+  assert.match(bar.replace(/\s+/g, ' '),
+    /never fails by its word count alone/);
 });
 
 test('5bb: on a website no word count alone refuses a headline', () => {

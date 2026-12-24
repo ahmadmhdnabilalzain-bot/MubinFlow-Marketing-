@@ -8,7 +8,7 @@ import type { LaunchState } from "../src/launch/state";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, opts } from "./kit";
+import { CLIENT, opts, OWN } from "./kit";
 
 test("stopped after the deploy, then before the next one", async () => {
   const cf = fakeCloudflare(), kit = tools(), box = store();
@@ -17,7 +17,8 @@ test("stopped after the deploy, then before the next one", async () => {
   const input = (site: Site, stamp: string, http: Http,
     state: LaunchState = box.state,
     save = (s: LaunchState) => { box.state = structuredClone(s); }):
-    LiveInput => ({ site, stamp, tools: kit, options: opts(http), host,
+    LiveInput => ({ own: OWN, site, stamp, tools: kit,
+    options: opts(http), host,
     domain: "demo.example", registrar: "Demo Names",
     inbox: "inbox@demo.example", mailSending: true,
     approved: approvalOf(site), gates: "g",

@@ -2,6 +2,7 @@
 // staged build goes up where no visitor sees it, is proved, and is made
 // live by one switch (../switch). The delivered copy's forms post to
 // our receiver.
+import { clientSite, type OwnSite } from "../own-site";
 import { ok, refuse, type Answer, type Refusal } from "../answer";
 import type { SiteFile } from "../adapter";
 import type { KeptBackups } from "../backup";
@@ -24,6 +25,8 @@ export const MOST = 3;
 
 export type ElsewhereInput = { site: Site; tools: Pick<Tools, "now">;
   stamp: string; options: DeployOptions; host: HostRef; domain: string;
+  /** Given only for our own site. */
+  own?: OwnSite | undefined;
   inbox?: string | undefined;
   approved?: { fingerprint: string; at: string } | undefined;
   gates: string; state: LaunchState; save(s: LaunchState): void;
@@ -149,6 +152,8 @@ function failedAt(i: ElsewhereInput, fingerprint: string, o: Outcome,
 export async function goLiveElsewhere(i: ElsewhereInput):
   Promise<Answer<{ url: string; already: boolean; note?: string }>
     | Held> {
+  const theirs = clientSite(i.own);
+  if (theirs) return theirs;
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   const url = `https://${i.domain}`;
   if (i.state.live?.fingerprint === fingerprint) {

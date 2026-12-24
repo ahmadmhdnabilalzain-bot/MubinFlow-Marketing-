@@ -1,6 +1,7 @@
 // Go-live (steps 8 to 10). Every free check runs first; a refusal
 // names what is missing and nothing is written. Then: deploy, smoke
 // test, watch, and a rollback the moment a check fails.
+import { clientSite, type OwnSite } from "./own-site";
 import { type Answer, ok, refuse } from "./answer";
 import {
   type Backup, type Deployed, type HostAdapter, HostError, PartialDeploy,
@@ -67,6 +68,8 @@ export type GoLiveInput = {
   record: BackupRecord; release: ReleaseRecord | undefined;
   preLaunch: PreLaunch; stagingProved: boolean; smoke: Smoke;
   now: number;
+  /** Given only for our own site; a client's never goes live. */
+  own?: OwnSite;
   /** People's confirmations of the host's own backup, needed when the
    * publish overwrites files the restore point could not copy. */
   hostBackups?: BackupConfirm[];
@@ -169,6 +172,8 @@ async function formCheck(http: Http, i: GoLiveInput, forms: string[]):
 export async function goLive(
   o: DeployOptions, i: GoLiveInput,
 ): Promise<Answer<Live>> {
+  const theirs = clientSite(i.own);
+  if (theirs) return theirs;
   const free = freeChecks(i);
   if (!free.ok) return free;
   const forms = formActions(i.files);

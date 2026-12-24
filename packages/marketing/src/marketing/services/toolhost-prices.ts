@@ -11,7 +11,7 @@
 // enforced, as for the sizing.
 import {
   MARKETING_NO_PRICE_TEXT, marketingCostFault, marketingFilsToMoney,
-  marketingFixedPriceFils, marketingMoneyToFils,
+  marketingFixedPriceFils, marketingMoneyToFils, marketingPriceHeld,
 } from "@payroll/engine/marketing";
 import {
   MARKETING_LIFECYCLE, marketingClientWordIn,
@@ -80,7 +80,13 @@ function linesOf(t: PricedTier, c: Ctx): string | null {
       + "is the sum of its lines";
   }
   for (const s of t.services ?? []) {
+    // the words for a held price are always allowed
+    if (s.priceForPeriod === "price not set yet") continue;
     const item = SERVICE_ITEM[s.service];
+    if (item !== undefined && !c.sample && marketingPriceHeld(item)) {
+      return `the ${t.tier} tier prices ${s.service}: its price is held; write `
+        + '"price not set yet"';
+    }
     const fixed = item === undefined ? null : marketingFixedPriceFils(item);
     if (!fixed?.ok) {
       return `the ${t.tier} tier prices ${s.service} at AED `

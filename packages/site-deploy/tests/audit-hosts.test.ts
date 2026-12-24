@@ -3,7 +3,7 @@ import { backUp } from "../src/backup";
 import { withHost } from "../src/credential";
 import { goLive, PRE_LAUNCH } from "../src/golive";
 import { fingerprintOf } from "../src/release";
-import { file, hostRef, on, opts, reply, scripted } from "./kit";
+import { file, hostRef, on, opts, reply, scripted, OWN } from "./kit";
 
 type Page = { id: number; slug: string; status: string;
   content: { raw: string } };
@@ -93,6 +93,7 @@ describe("a deploy that stops part way is put back", () => {
         fileCount: 2, limits: [], rehearsal: { state: "done", ms: 1 } },
       release: { classId: "publish-page-or-site-change", by: "client-owner",
         at: "x", planHash: fingerprintOf(files, null, null) },
+      own: OWN,
       preLaunch: PASSED, stagingProved: true, now: 1,
       smoke: { base: "https://demo.example", pages: ["/"], marker: "m" } });
     expect(r).toMatchObject({ ok: false, code: "rolled-back" });
