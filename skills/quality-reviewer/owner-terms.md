@@ -17,7 +17,7 @@ OWNER_TERMS in build-role.mjs. Edit there. -->
    starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
    cancellation, refund, prorated settlement, goodwill credit or discount to
    keep a client. State no price figure for anything: the price is shown before
-   paying (4ro, 4qq, 5ca).
+   paying (4ro, 4qq, 5ca). We charge no VAT (4ru).
 2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
    front and counted; a swap to another logo route counts as one. A social piece
    gets one free round of changes (5ba), the preview mailed at once; 48 hours of

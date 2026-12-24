@@ -26,8 +26,9 @@ test('no other price is told', () => {
 
 test('the owner terms say so, with no lock and one social round', () => {
   const block = ownerTermsBlock().replace(/\s+/g, ' ');
-  assert.match(block, /AED 5,000/);
-  assert.match(block, /AED 8,000/);
+  // 5ca: the terms tell no figure
+  assert.match(block, /State no price figure/);
+  assert.doesNotMatch(block, /AED ?[58],000/);
   assert.doesNotMatch(block, /5-minute|locked/);
   assert.match(block, /social piece gets one free round/i);
   assert.doesNotMatch(block, /social included, get two/);
