@@ -89,7 +89,7 @@ passes from Enter to a usable village.
 - Sound: a note control, but sound starts after "Enter", unasked, and is
   heard from 25 to 139 s and on the plot page, not on menu or wines.
 - Phone: same pieces stacked upright; the red square sits top centre
-  (stills 26-29); labels overlap text on reading pages.
+  (stills 26-29); labels overlap text on reading pages (study).
 - Load (study): full load 6.6 s on phone, 17 s on desktop in a software browser.
 
 ## 9. Take this, go further, not ours
