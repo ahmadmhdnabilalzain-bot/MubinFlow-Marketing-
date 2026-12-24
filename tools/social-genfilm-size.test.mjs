@@ -30,5 +30,7 @@ test('a shot is priced at the size asked', () => {
   assert.equal(priceOf(planShots(film())), 400_000);
   assert.equal(priceOf(planShots(film('1080p'))), 800_000);
   const retry = { ...film('1080p'), retry: true };
-  assert.equal(estimate(retry).micros, 1_600_000);
+  // was 1.60: wrong, one render of the shot and nothing else. Parts
+  // 2.68, plate 0.13, take 2.88, the shot and its retake 1.28 each
+  assert.equal(estimate(retry).micros, 8_250_000);
 });

@@ -144,14 +144,16 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
 }
 
 /** The price of one film's parts at the table in code, a draft and a
- * final counted. `usd`: every picture passes first time and one paired
- * test take. `worstUsd`: every picture needs all its tries and the take
- * is made twice. */
+ * final counted, and no shot of the film itself (filmCost is the figure
+ * to show). `usd`: every picture passes first time and one paired test
+ * take with its blocking. `worstUsd`: every picture needs all its tries
+ * and the take is made twice. */
 export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
-  const pictures = LEAD_TAKES + (cast - 1) + cast * views + sides + 3 * props;
+  const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
+    + sides + 3 * props;
   const usd = (n, takes) => Math.round((n * PRICE.picture
-    + takes * PAIR_TAKE_USD) * 100) / 100;
+    + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
     worstUsd: usd(pictures * (AGAIN + 1), TAKES) };
 }
