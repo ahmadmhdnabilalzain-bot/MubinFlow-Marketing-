@@ -144,3 +144,38 @@ Line numbers are those of the text as read.
   allowlist.
 - skills/web-developer/library/w1/shadcn-base-layer.md:20:
   told the agent to add packages that are not on the install allowlist.
+
+## Unit W2 (scroll and motion)
+
+- skills/web-developer/library/w2/css-scroll-vt.md:39:
+  "Firefox is a week old" goes stale; now "Firefox is new".
+- skills/web-developer/library/w2/gsap-core.md:16-19:
+  the line map pointed past its headings; now their lines.
+- skills/web-developer/library/w2/open-twins.md:152:
+  anime.js read as installable; it is not on the site_workspace allowlist.
+- skills/web-developer/library/w2/page-transitions.md:15:
+  sent the agent to Astro, Next.js, SvelteKit or Swup, none on the install
+  allowlist; now says use native transitions or report it.
+- skills/web-developer/library/w2/playbook-case-study.md:133:
+  said our own site would follow this flat plan, with no source; the
+  sentence is cut.
+- skills/web-developer/library/w2/playbook-story-scroll.md:92:
+  asked for a trace on a real mid phone; we have none, so an emulated one,
+  labelled.
+- skills/web-developer/library/w2/repos-w2.md:8:
+  a use verdict read as installable; the workspace installs only its
+  allowlist.
+- skills/web-developer/library/w2/repos-w2.md:132:
+  chose dotLottie for a flat loop, against rive-lottie.md which picks the
+  Lottie light build.
+- skills/web-developer/library/w2/rive-lottie.md:14:
+  neither player is on the install allowlist; now says use a still or video
+  and report.
+- skills/web-developer/library/w2/rive-lottie.md:89:
+  asked to play on a mid phone; now an emulated one.
+- skills/web-developer/library/w2/scroll-recipes.md:23-24:
+  the line map was stale.
+- skills/web-developer/library/w2/scroll-sequence.md:23:
+  the line map was off by one.
+- skills/web-developer/library/w2/type-and-arabic.md:18-19:
+  the line map was stale for the type rules.

@@ -110,3 +110,19 @@ skills/web-developer/library/w1/index.md	134	a8afd19606be	8f9280b55c19	2	Routes 
 skills/web-developer/library/w1/our-effects-library.md	39	4e6cd510d93b	b792daa5c2a8	1	Takes galleries and beams from our own effects package
 skills/web-developer/library/w1/repos-w1.md	143	ba4f92a1e9d0	7cf1b884c815	1	Gives licence verdicts on 3D libraries before install
 skills/web-developer/library/w1/shadcn-base-layer.md	30	a1bc408c4a12	105bf96e4389	1	Starts React pages from copied shadcn components
+skills/web-developer/library/w2/css-scroll-vt.md	243	9198d399de69	27f55e44d069	1	Writes CSS scroll reveals and view transitions before script
+skills/web-developer/library/w2/cursor-micro.md	181	83e75adf4db1	-	0	Adds press, hover and cursor feedback safe for touch
+skills/web-developer/library/w2/gsap-core.md	248	996a31fdc277	cfbdd87971f4	1	Reads GSAP pins and reflows, then rebuilds without GSAP
+skills/web-developer/library/w2/gsap-plugins.md	239	fb7f5f8123d7	-	0	Judges GSAP plugin effects and picks the open twin
+skills/web-developer/library/w2/index.md	28	af7bbe98350e	-	0	Points to each motion, scroll and transition file
+skills/web-developer/library/w2/open-twins.md	169	c915787dbf76	378db9874991	1	Builds pinned and sideways stories with Motion and sticky
+skills/web-developer/library/w2/page-transitions.md	187	84ee5538fee4	c8f0927db18f	1	Climbs the page transition ladder, keeping scenes alive
+skills/web-developer/library/w2/playbook-case-study.md	133	98e2096868aa	c9d5787b0575	1	Builds a portfolio whose card grows into the next page
+skills/web-developer/library/w2/playbook-story-scroll.md	155	f2ff3a5f6235	d78821e6abd0	1	Builds a beat-by-beat launch story, static layout first
+skills/web-developer/library/w2/repos-w2.md	134	2b9f77a69af6	d3b046762b9a	2	Judges motion libraries by licence and upkeep
+skills/web-developer/library/w2/rive-lottie.md	191	8bee2c77314f	6ba05f99de8c	2	Chooses and mounts Lottie or Rive by weight and state
+skills/web-developer/library/w2/scroll-recipes.md	164	3915336b505d	d412cbc273f5	1	Turns stacked panels into sideways rows and reveal waves
+skills/web-developer/library/w2/scroll-sequence.md	132	849da2cead6f	81dabedadf0f	1	Draws a scroll-scrubbed frame sequence with a poster fallback
+skills/web-developer/library/w2/smooth-scroll.md	85	8b509cc9beff	-	0	Keeps native scroll and moves focus on anchor jumps
+skills/web-developer/library/w2/timing-easing.md	154	85809ad185f9	-	0	Sets durations, curves, springs and staggers for review
+skills/web-developer/library/w2/type-and-arabic.md	193	c32b3cc9adb0	119f6eae0fb9	1	Splits headlines by word so Arabic stays joined
