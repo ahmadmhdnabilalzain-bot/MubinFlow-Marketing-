@@ -379,7 +379,7 @@
   ]},
   {"file":
    "field-work-and-reshoot-mina-grill.md",
-   "hash":"ae0917c413",
+   "hash":"53d87c89de",
    "tags":[
    "photos","price","reshoot","shoots","order","session","words","again"
   ],"sections":[
@@ -481,9 +481,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"cf224818ef",
+   "hash":"8b683e6563",
    "tags":[
-   "hours","order","client","price","sheet","cost","invoice","media"
+   "hours","order","client","price","sheet","media","cost","invoice"
   ],"sections":[
    [1,1,"Framework: account financials"],
    [10,2,"When to use, and when not"],
@@ -494,8 +494,8 @@
    [82,2,"An over-serviced account"],
    [90,2,"Cost to serve arithmetic"],
    [111,2,"Contract before booking, float and deposits"],
-   [143,2,"Worked example: Daleel Home Care, April"],
-   [153,2,"Failure modes"]
+   [146,2,"Worked example: Daleel Home Care, April"],
+   [156,2,"Failure modes"]
   ]},
   {"file":
    "account-health-metrics.md",
@@ -1171,9 +1171,9 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"b4f0f75b0e",
+   "hash":"1b78821382",
    "tags":[
-   "renewal","notice","price","term","client","scope","date","meeting"
+   "renewal","notice","price","term","client","scope","date","meetings"
   ],"sections":[
    [1,1,"Renewal and retention motion"],
    [10,2,"Renewal calendar (packages)"],
@@ -1535,20 +1535,20 @@
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"016780e201",
+   "hash":"dd62f4778f",
    "tags":[
-   "lines","client","done","date","shoots","work","reshoot","words"
+   "lines","client","done","date","shoots","work","piece","reshoot"
   ],"sections":[
    [1,1,"Playbook: present the plan and the field work to a clie…"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [39,2,"Decision points"],
-   [50,2,"Quality gate"],
-   [55,2,"Output"],
-   [58,2,"Failure modes"],
-   [62,2,"Effort"],
-   [65,2,"Choosing"]
+   [40,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [56,2,"Output"],
+   [59,2,"Failure modes"],
+   [63,2,"Effort"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "preview-clock.md",
@@ -1665,10 +1665,9 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"02e58003cb",
+   "hash":"2a882995af",
    "tags":[
-   "client","rounds","orders","service","revision","asks","done",
-   "inquiry"
+   "client","rounds","orders","service","asks","done","inquiry","point"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],

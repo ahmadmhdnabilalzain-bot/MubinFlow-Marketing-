@@ -115,6 +115,9 @@ the topic files.
   or a generated shot.
 - **Speech speed**: 2.5 words a second is planned; 3 to 3.5 only when editing
   a real person's own footage.
+- **Words in a generated film**: none, as in a picture; code lays them.
+- **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
+  the code's own figure is an estimate and is marked so.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

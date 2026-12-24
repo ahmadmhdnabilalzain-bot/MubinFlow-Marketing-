@@ -10,7 +10,7 @@ restaurant for the opening, and to make the menu pieces ourselves from
 your menu. Tell us if you would rather use your own photos instead.
 The shoot is two hours in Dubai Marina, photos and video: AED 2,160.
 We book it first, and need your yes by Thursday 17 December to keep
-your opening date. Your package has two revision rounds on each piece:
+your opening date. Your package has one free round on each piece:
 wording, colour, order, a swap of a photo. A reshoot, such as a new
 day or a new look, is not in it; it is priced separately and paid
 before we book it. One line, the voice-over for the Arabic reel, is
