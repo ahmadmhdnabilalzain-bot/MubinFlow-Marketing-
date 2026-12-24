@@ -715,6 +715,18 @@
 "Government-only; Arabic stays IBM Plex Sans Arabic unless the",
 "client requires the system."
 ]
+},
+{
+"file": "skills/graphic-designer/uae.md",
+"line": 94,
+"says": "Government faces as a neutral default.",
+"becomes": "Only for a government client that requires the system."
+},
+{
+"file": "skills/graphic-designer/frameworks/arabic-type.md",
+"line": 35,
+"says": "Noto Kufi and Alexandria with no brand face.",
+"becomes": "Default is Inter and IBM Plex Sans Arabic."
 }
 ],
 "ownerDecides": [
@@ -939,6 +951,12 @@
 "line": 25,
 "says": "Window headline at least 100 mm from 3 m.",
 "becomes": "No change; a headline may exceed the floor."
+},
+{
+"file": "skills/graphic-designer/scripts/sign-size-check.mjs",
+"line": 9,
+"says": "Script: 25 mm per 3 m, 1.5 when moving.",
+"becomes": "No change; say it is for signs."
 }
 ]
 },
