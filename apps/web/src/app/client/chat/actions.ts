@@ -78,8 +78,8 @@ export async function handOverChat(f: FormData) {
 /** A reply from the thread, to the chat that takes it now. */
 export async function sendThread(f: FormData) {
   const seat = await requireClientPerson();
-  const chat = text(f, "chat") === "adjust" ? "adjust" as const
-    : "intake" as const;
+  const said = text(f, "chat");
+  const chat = said === "adjust" || said === "facts" ? said : "intake";
   const job = text(f, "job");
   const r = await threadSay(seat, seat.client, { chat,
     ...(job ? { job } : {}) }, text(f, "text"),

@@ -15,6 +15,7 @@ import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
+import { roundMeter } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 
 const ACTIONS = ['logo-mark'];
@@ -22,18 +23,20 @@ const src = (p) => new URL(`../../packages/${p}`, import.meta.url).href;
 const HELD = 'judging is held (4ts): no seat answers';
 
 /** The call under the job's meter. */
-async function metered(job, step, role, fn) {
+async function metered({ job, dir }, step, role, fn) {
   const { withUsage } = await import('./usage.mjs');
-  return withUsage({ actions: ACTIONS, job, step, role,
+  return withUsage({ actions: ACTIONS, job, dir, step, role,
     service: 'logo-and-identity' }, fn);
 }
 
 /** One metered seat call; `d.ask` stands in for the network. */
-async function seat({ job, d }, step, role, call) {
+async function seat({ job, d, dir }, step, role, call) {
+  if (!d.ask && !judgingOpenHere()) throw new Error(HELD);
+  // every port of an order carries its folder (symbolPorts)
+  if (dir) roundMeter(dir)('calls');
   if (d.ask) return d.ask(call);
-  if (!judgingOpenHere()) throw new Error(HELD);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return metered(job, step, role, () => claudeAsk({ ...call,
+  return metered({ job, dir }, step, role, () => claudeAsk({ ...call,
     actions: ACTIONS }));
 }
 
@@ -157,8 +160,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
     checklist: files, jobs: paidJobsDir(), references: [], planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)) };
-  const got = await metered(job, 'logo-symbol-picture', 'media-generation',
-    () => m.runFalOp(c, op));
+  const got = await metered({ job, dir }, 'logo-symbol-picture',
+    'media-generation', () => m.runFalOp(c, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
   keptThenLetGo(dir, got);
@@ -170,6 +173,8 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
  * the review leaves as it was is not paid for twice. */
 export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
+  // the loop writes one prompt for an idea; each candidate is drawn of it
+  const passed = new Map();
   return async (request) => {
     n += 1;
     const seed = n;
@@ -195,6 +200,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     const render = async ({ plan }) => {
       if (!drawn.has(plan)) {
         gate(plan);
+        roundMeter(dir)('pictures');
         const op = m.planFalEndpoint(request.endpoint, { ...request.body,
           prompt: plan, seed, output_format: 'png' },
         { check, uploads: [] });
@@ -212,10 +218,15 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       return { content: bytes, files: [{ name: 'symbol.png', bytes }],
         note: 'the picture', model, route: 'fal' };
     };
-    const r = await made({ job, d }, { kind: 'picture', madeBy: 'gateway',
-      id: `${job}:logo-symbol:${seed}`, premakeConfig: d.premake, model,
-      task: request.body.prompt }, 'logo-symbol-prompt', 'media-generation',
-    { render });
+    if (passed.has(request.id)) {
+      const again = await render({ plan: passed.get(request.id) });
+      return { bytes: again.content, costUsd };
+    }
+    const r = await made({ job, d, dir }, { kind: 'picture',
+      madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
+      premakeConfig: d.premake, model, task: request.body.prompt },
+    'logo-symbol-prompt', 'media-generation', { render });
+    passed.set(request.id, [...drawn.keys()].at(-1));
     return { bytes: r.content, costUsd };
   };
 }
@@ -223,7 +234,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
   rivals = [], d = {} }) {
-  return { model, maxUsd, rivals, judge: judgePort({ job, d }),
-    read: readPort({ job, d }), letter: letterPort({ job, d }),
+  return { model, maxUsd, rivals, judge: judgePort({ job, d, dir }),
+    read: readPort({ job, d, dir }), letter: letterPort({ job, d, dir }),
     picture: picturePort({ job, dir, maxUsd, model, d }) };
 }

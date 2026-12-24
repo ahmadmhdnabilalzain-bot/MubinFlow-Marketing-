@@ -20,7 +20,7 @@ measured.
 - Handover rewritten whole; join the night's reviews
 - Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 842 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 847 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes

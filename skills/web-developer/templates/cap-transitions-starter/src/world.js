@@ -44,7 +44,7 @@ export async function loadStations(scene, onEach) {
   return Promise.all(STATIONS.map(async (st, i) => {
     if (!st.model) return null;
     const gltf = await loader.loadAsync(
-      `/models/${st.model}/${st.model}.gltf`);
+      `${import.meta.env.BASE_URL}models/${st.model}/${st.model}.gltf`);
     const g = fit(gltf.scene, st.height);
     g.position.copy(st.at);
     g.traverse((o) => { o.castShadow = o.receiveShadow = !!o.isMesh; });

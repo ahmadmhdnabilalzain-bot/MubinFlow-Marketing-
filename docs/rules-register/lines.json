@@ -37421,9 +37421,9 @@
    ]
   },
   {
-   "id": "org/gen-loop-skip.json:303",
+   "id": "org/gen-loop-skip.json:310",
    "file": "org/gen-loop-skip.json",
-   "line": 303,
+   "line": 310,
    "words": [
     "\"why\": \"a test baseline, never delivered\","
    ],
@@ -41430,9 +41430,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:114",
+   "id": "org/option-sites.json:132",
    "file": "org/option-sites.json",
-   "line": 114,
+   "line": 132,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -41444,9 +41444,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:153",
+   "id": "org/option-sites.json:165",
    "file": "org/option-sites.json",
-   "line": 153,
+   "line": 165,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -41458,25 +41458,11 @@
    ]
   },
   {
-   "id": "org/option-sites.json:195",
+   "id": "org/option-sites.json:207",
    "file": "org/option-sites.json",
-   "line": 195,
+   "line": 207,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
-   ],
-   "kinds": "website",
-   "check": "code",
-   "evidence": [
-    "tools/option-keep.test.mjs"
-   ]
-  },
-  {
-   "id": "org/option-sites.json:234",
-   "file": "org/option-sites.json",
-   "line": 234,
-   "words": [
-    "\"why\": \"words library picks for a writer prompt; never ",
-    "shown to a client\""
    ],
    "kinds": "website",
    "check": "code",
@@ -41488,6 +41474,20 @@
    "id": "org/option-sites.json:246",
    "file": "org/option-sites.json",
    "line": 246,
+   "words": [
+    "\"why\": \"words library picks for a writer prompt; never ",
+    "shown to a client\""
+   ],
+   "kinds": "website",
+   "check": "code",
+   "evidence": [
+    "tools/option-keep.test.mjs"
+   ]
+  },
+  {
+   "id": "org/option-sites.json:258",
+   "file": "org/option-sites.json",
+   "line": 258,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -41740,7 +41740,7 @@
    "check": "code",
    "evidence": [
     "packages/engine/tests/marketing/proposal.test.ts",
-    "tools/landed-scheduling-bundles.test.mjs"
+    "packages/host-prod/tests/hw1.test.ts"
    ]
   },
   {

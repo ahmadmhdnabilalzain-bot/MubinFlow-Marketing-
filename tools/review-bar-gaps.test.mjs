@@ -12,6 +12,8 @@ import path from 'node:path';
 import { barHttp, withOrderFile, withSectorBar }
   from './lib/sector-bar-door.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
+import { metered } from './lib/make-host.mjs';
+import { barFor } from './lib/sector-bar.mjs';
 import { EventEmitter } from 'node:events';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
@@ -89,11 +91,25 @@ test('an agent sign-off is judging and its no is recorded', async () => {
   assert.deepEqual(lines.at(-1).bar.no, ['any-2']);
 });
 
-test('the runner hands a sign-off to the gateway as a review', () => {
-  const src = fs.readFileSync(new URL('./lib/make-host.mjs',
-    import.meta.url), 'utf8');
-  assert.match(src, /barJudge: \['sign-off', 'review'\]\.includes/);
-});
+test('the runner hands a sign-off to the gateway as a review',
+  async () => {
+    const points = barFor(ORDER).points;
+    let sent = '';
+    const inner = { run: async (r) => {
+      sent = `${r.system}\n${r.first}`;
+      r.emit({ kind: 'message', text: barAnswer({ bar: { points,
+        judging: true } }) });
+      return { costMicros: 1000, usage: { inputTokens: 1,
+        outputTokens: 1 } };
+    } };
+    const spec = { jobNumber: 'INT-runner', service: 'website',
+      agent: 'creative-director', artifact: 'website-concept',
+      kind: 'sign-off', name: 'design' };
+    await withSectorBar(() => ORDER, () => metered(inner, spec,
+      { jobsRoot: root }).run({ system: 's', first: 'f',
+      model: 'claude-opus-5-6', emit: () => {} }));
+    assert.match(sent, /You judge/);
+  });
 
 test('the expected tokens and the estimate count the block', async () => {
   const chars = [];

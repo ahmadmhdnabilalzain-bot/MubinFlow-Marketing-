@@ -6,6 +6,7 @@
 import { seatRepaired } from './site-seat.mjs';
 import { all } from './site-all.mjs';
 import { codeChanges } from './site-legal-subjects.mjs';
+import { chosenOf } from './scope-languages.mjs';
 import { joined, languageChanges, pluralOnly } from './site-legal-language.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -44,7 +45,8 @@ const notOffered = (f, sentence) => (sentence.match(PRODUCT) ?? [])
 /** Every filed sentence that names a product not live. */
 export function legalQuestions(f) {
   return Object.entries(f.legal ?? {}).flatMap(([page, text]) => LANGS
-    .flatMap((language) => sentences(text[language]).map((from) => ({
+    .flatMap((language) => sentences(chosenOf(f, text)[language])
+      .map((from) => ({
       page, language, from, names: notOffered(f, from) }))
       .filter((q) => q.names.length > 0)));
 }

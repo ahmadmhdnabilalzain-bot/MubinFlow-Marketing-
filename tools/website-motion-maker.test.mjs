@@ -17,6 +17,8 @@ import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { madeMedia } from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
+import { recordFile } from './lib/motion-model.mjs';
+import { createHash } from 'node:crypto';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
 import { main } from './visual-flow.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -30,10 +32,17 @@ const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const design = (kind) => ({ artifact: 'website-design', kind: 'make',
   design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work' }],
   references: ['https://example.com/'] } });
+/** A model's record as the road files it (motion-model.mjs). */
+const recorded = (file) => fs.writeFileSync(recordFile(file),
+  JSON.stringify({ madeBy: 'gateway-picture+image-to-3d+blender-clean',
+    source: 's', model: 'm', prompt: 'p', licence: { route: 'fal' },
+    sha256: createHash('sha256').update(fs.readFileSync(file))
+      .digest('hex') }));
 /** A model the approved path made for the order (made 3D needs one). */
 const modelled = () => {
   const glb = path.join(temp(), 'model.glb');
   fs.writeFileSync(glb, 'glb');
+  recorded(glb);
   return { artifact: 'model-3d', kind: 'make', files: [glb],
     madeBy: 'gateway-picture+image-to-3d+blender-clean' };
 };
@@ -82,13 +91,17 @@ const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
   camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
 const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
 const asked = [];
+let edge = false;
 const fakeRender = async (s, out) => {
   asked.push(s);
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = s.canvas;
   const size = `${width / 10}x${height / 10}`;
   const n = s.camera.views[0].count;
-  ff(['-f', 'lavfi', '-i', `testsrc=size=${size}:rate=1:duration=${n}`,
+  // a box on the ground; with `edge`, something also reaches the side
+  ff(['-f', 'lavfi', '-i', `color=c=0x101010:size=${size}:rate=1:duration=${n}`,
+    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill'
+      + (edge ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
     path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
@@ -112,6 +125,11 @@ test('made-3d: the scene is rendered and named as the source', async () => {
     [450, 900, 60]]);
   assert.ok(asked[2].camera.fit > (asked[1].camera.fit ?? 1.25));
   assert.match(rec.quickLook, /quick-look\.mp4$/);
+  // the floor only catches the shadow: the ground is one flat colour
+  for (const x of asked) {
+    assert.deepEqual(x.background, { transparent: true });
+    assert.equal(x.floor.shadowCatcher, true);
+  }
   assert.ok(!rec.files.includes(rec.quickLook));
   // the frame set the workspace door takes, counts declared
   const tar = rec.files.find((f) => f.endsWith('.frames.tar'));
@@ -121,6 +139,16 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   assert.deepEqual(JSON.parse(execFileSync('tar', ['-xOf', tar,
     'set.json']).toString()), { source: rec.renderedFrom,
     counts: { desk: 150, phone: 60 } });
+});
+
+test('a set where something but the subject reaches the side', async () => {
+  edge = true;
+  asked.length = 0;
+  const r = await maker({ ask: writer, motionRender: fakeRender })(
+    ctxOf(orderOf('made-3d')));
+  edge = false;
+  assert.match(r.message, /f1\.png: an edge reaches the side of the frame/);
+  assert.equal(asked.length, 1);
 });
 
 test('a quick look that shows nothing stops the full render', async () => {
@@ -151,11 +179,13 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
       + 'f 1 3 4\nf 2 3 4\n');
     order.records[1].files = [order.records[1].files[0]
       .replace(/glb$/, 'obj')];
-    // small sizes: the real sizes take over an hour of CPU
+    recorded(order.records[1].files[0]);
+    // small sizes: the real sizes take over an hour of CPU; not tiny,
+    // or a soft shadow steps as hard as an edge between two pixels
     const small = (width, height, count) => ({ width, height, count });
     const r = await maker({ ask: writer, motionSizes: {
-      quick: small(160, 90, 2), desk: small(160, 90, 3),
-      phone: small(90, 180, 2) } })(ctxOf(order));
+      quick: small(480, 270, 2), desk: small(480, 270, 3),
+      phone: { ...small(225, 450, 2), fit: 2 } } })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });
@@ -177,7 +207,7 @@ test('the film port asks the writer and uses the film road', async () => {
     paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
-    return { spendUsd: 0.7, holds: holdsOf(w.film) };
+    return { spendUsd: 0.7, holds: holdsOf(w.film, [4]) };
   };
   const film4 = maker({ filmRoad: road, filmPorts: async () => ({}),
     ask: async () => { written += 1; return { text: JSON.stringify(asked),

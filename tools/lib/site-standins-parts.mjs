@@ -17,8 +17,16 @@ const home = (task) => ({ heading: 'Who we are',
   closing: 'Talk to us', products: sent(task).write.map((product) =>
     ({ product, line: `${product} does its own work.` })) });
 
+/** The Arabic-only answers, written from the facts. */
+const arabicFirstSaid = (step, task) => (step.startsWith('home') ? {
+  heading: 'من نحن.', text: 'شركة واحدة لها منتجاتها.',
+  closing: 'تواصلوا معنا.', products: sent(task).write.map((product) =>
+    ({ product, line: 'يؤدي عمله لكم.' })) } : { faq: [1, 2, 3].map(() =>
+  ({ question: 'ماذا تقدمون لنا؟', answer: AR_ANSWER })) });
+
 /** The answer for a `faq-` or `home-` step. */
 export function partSaid(step, task) {
+  if (step.endsWith('-first-ar')) return arabicFirstSaid(step, task);
   if (/-en(-|$)/.test(step)) {
     return step.startsWith('home') ? home(task) : faq();
   }

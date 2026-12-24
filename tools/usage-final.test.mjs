@@ -14,7 +14,8 @@ const life = Object.assign({}, ...fs.readdirSync(
   .artifacts));
 const { services } = json("org/services.json");
 
-// What leaves the agency as the client's finished work.
+// What leaves the agency as the client's finished work. No email
+// campaign is one: we make none for clients (LEDGER 4uf).
 const FINAL = ["website-launch", "campaign-build", "seo-change-set",
   "landing-page-build", "business-kit",
   "service-update"];
