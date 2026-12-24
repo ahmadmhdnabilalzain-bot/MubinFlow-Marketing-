@@ -78,10 +78,8 @@ export function repeatFaults(pages, languages) {
   };
   for (const p of pages.filter((x) => !x.legal)) for (const lang
     of languages) {
-    const ar = lang === 'ar';
-    take('description', ar ? p.copy.seo.descriptionAr
-      : p.copy.seo.descriptionEn, p.name);
-    take('title', ar ? p.copy.seo.titleAr : p.copy.seo.titleEn, p.name);
+    take('description', p.copy.text[lang]?.seoDescription, p.name);
+    take('title', p.copy.text[lang]?.seoTitle, p.name);
     const doc = p.doc[lang];
     for (const n of [...doc.lead, ...doc.sections.flat()]) {
       if (n.k === 'p' && n.t.split(/\s+/).length >= 25) {
@@ -95,9 +93,10 @@ export function repeatFaults(pages, languages) {
 /** Faults of the signed words themselves: the builder cannot change a
  * word, so these stop the build before any seat is paid. */
 export function copyFaults(pages, checks) {
-  return pages.filter((p) => !p.legal).flatMap((p) => ['english',
-    'arabic'].flatMap((k) => {
-    const text = p.copy[k].split(/\n\s*-{3,}/)[0];
+  return pages.filter((p) => !p.legal).flatMap((p) => Object.entries(
+    p.copy.text).flatMap(([code, t]) => {
+    const text = t.body.split(/\n\s*-{3,}/)[0];
+    const k = code === 'ar' ? 'arabic' : 'english';
     return [...answerBlockFaults(text), ...checks(text)]
       .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
   }));

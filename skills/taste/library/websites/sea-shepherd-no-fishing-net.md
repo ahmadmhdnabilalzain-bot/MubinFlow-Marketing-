@@ -337,9 +337,10 @@ Principles:
 - Keep the scene behind panels so the place is never lost.
 - Make the problem state dark and the solved state light.
 
-A small client (a beach clean group): one object (their stretch of
-coast), one number at a time, one button; a slider where each sum
-clears more sand. Film only if they have their own footage.
+A small client (a beach clean group): one object (their stretch of coast), one
+number at a time, one button; a slider where each sum clears more sand. Depth
+is their own footage or a sequence rendered from a model (5bb); we sell no
+shoots.
 
 Recipe: a relief globe with a tiling problem texture; soft masks to
 clear it; small models (boat, birds); a slider mapped to mask size,

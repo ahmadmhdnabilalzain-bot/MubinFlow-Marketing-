@@ -313,19 +313,19 @@ about 19 MB on first load.
 - A colour per product family ties the whole catalogue.
 - Give the 404 a picture from the client's own world.
 
-A small client: ten clean renders or photographs, filters, one
-material block, an enquiry button and one download. Recipe: product
-renders; a filter grid; thumbnails on a looping depth path; photo
-wipes on scroll; a textured cube with one directional light and a slow
-turn; line art exported from the product drawings. The client supplies
-photographs, drawings, material samples and specifications.
+A small client: ten clean renders or photographs, filters, one material block,
+an enquiry button and one download. Recipe: product renders; a filter grid;
+thumbnails on a looping depth path; photo wipes on scroll; a rendered turn of
+the real material sample (5bc); line art exported from the product drawings.
+The client supplies photographs, drawings, material samples and
+specifications.
 
 ## Second look
 
 Second look by check-12, finished by w-study-close (r21), 2026-12-23.
 Not marked `studied`.
 
-Sheets seen of made, counted by `tools/sheets-seen.mjs`, at most eight
+Sheets seen of made, counted by the sheet counter, at most eight
 opened at once (counts include the sound pictures): main walk desktop
 98 of 98 sheets, phone 7 of 7 sheets; return desktop 30 of 30 sheets,
 phone 4 of 4 sheets, tablet 1 of 1 sheets; second visit desktop 31 of 31

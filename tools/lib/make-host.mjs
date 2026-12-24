@@ -22,6 +22,7 @@ import { intakeRecordOf } from './make-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
+import { byLanguage } from './site-page-text.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -105,6 +106,9 @@ function signedCreditsOf(order) {
   }
 }
 
+/** Whether the sector bar judges this run: a sign-off or a review. */
+export const barJudged = (spec) => ['sign-off', 'review'].includes(spec.kind);
+
 /** Whether a for-review submit needs a clean `artifact_check` (am-40).
  * Only a test run (node's own test runner sets NODE_TEST_CONTEXT) may
  * turn it off with MAKE_TEST_UNCHECKED=1: a real run never does, even
@@ -119,8 +123,10 @@ export async function docOf(w, artifact, version) {
   const l = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact
     && (version === undefined || d.envelope.version === version));
-  return l.ok ? l.records.sort((a, b) => b.record.envelope.version
+  const found = l.ok ? l.records.sort((a, b) => b.record.envelope.version
     - a.record.envelope.version)[0] : undefined;
+  return found && { ...found, record: { ...found.record,
+    body: byLanguage(artifact, found.record.body) } };
 }
 
 /** The task of a step, made in the store (or taken again after a run
@@ -163,7 +169,7 @@ function sinkOf(dir, spec, events) {
  * the order, also for a job of our own (INT-). `deps.model`: a trial
  * runs every agent on one model (workers run Sonnet, LEDGER 4ge); only
  * Claude is ever named (LEDGER 4na). */
-function metered(inner, spec, deps, lc) {
+export function metered(inner, spec, deps, lc) {
   const limits = deps.limits ?? LIMITS;
   return { run: (r) => withUsage({ job: spec.jobNumber,
     service: spec.service,
@@ -177,7 +183,7 @@ function metered(inner, spec, deps, lc) {
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
       // judged by the sector bar only: the door's own review rules and
       // the judging hold are `stepKind`'s
-      barJudge: ['sign-off', 'review'].includes(spec.kind) },
+      barJudge: barJudged(spec) },
     async (k) => {
       const said = [];
       const end = await barless(guideless(inner), said).run({ ...r, model,

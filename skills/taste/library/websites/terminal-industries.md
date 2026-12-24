@@ -242,20 +242,20 @@ A cheaper version uses stock yard video and an icon grid.
   proof and next step.
 - Principle: give one accent colour one job.
 - Recipe: a rendered scene (truck, yard) with a matched wire-and-point
-  version, cut as scroll-scrubbed video; typed words in the dark part;
-  grid and smoke layer as a bridge; page sections with notched cards; a
-  calculator with honest defaults. The client supplies the site layout,
-  real figures, logos with permission, one named quote.
-- A small client's site instead: one scene of its work that changes once on
-  scroll to show what the service adds, then proof, price or calculator, a
-  short form and answers.
+  version, cut as scroll-scrubbed video; typed words in the dark part; a grid
+  and a rendered smoke plate as a bridge (5bc); page sections with notched
+  cards; a calculator with honest defaults. The client supplies the site
+  layout, real figures, logos with permission, one named quote.
+- A small client's site instead: one filmed or rendered scene of its work
+  (5bb) that changes once on scroll to show what the service adds, then proof,
+  price or calculator, a short form and answers.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look
 
 23 December 2026, lane r11, from the stored recordings and one return
 visit. Every sheet of both walks was opened, at most eight a turn
-(tools/sheets-seen.mjs): desktop walk 231 of 231 sheets, phone walk 13 of
+(the sheet counter): desktop walk 231 of 231 sheets, phone walk 13 of
 13 sheets (each count includes its sound chart). The return recordings
 were read at one frame every two seconds.
 
@@ -277,6 +277,6 @@ the forms show after sending (nothing is sent); the social accounts
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 231 of 231,
+Sheets seen of made (the sheet counter): desktop walk 231 of 231,
 phone walk 13 of 13. Nothing is open beyond the "Unseen" line above. Not
 marked studied: that is the lead's step.

@@ -45,10 +45,6 @@ export const GREQS = [
     'counts only when the client confirmed it', probes: [fn(
     'tools/lib/brand-source.mjs', 'brandConditions',
     'tools/brand-source.test.mjs')] },
-  { id: 'ok-grant-client', ledger: '4mb', text: 'the client\'s grant is ' +
-    'recorded with its scope and expiry', probes: [fn(
-    'packages/domain-connect/src/grant.ts', 'marketingOpenGrant',
-    'packages/domain-connect/tests/grant.test.ts')] },
   { id: 'verify-loop', ledger: '4mb', text: 'records or site wrong: the ' +
     'client is told what is wrong and does the step again',
   probes: [fn('packages/domain-connect/src/plain.ts',

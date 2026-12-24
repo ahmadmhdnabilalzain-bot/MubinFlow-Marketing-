@@ -318,8 +318,8 @@ frames a second on the home page at rest.
   scenes. Good for a maker with several real photos or clips.
 - A route or feature drawn over a real photo explains better than
   text, and needs no 3D.
-- A small dealer: a drop of photos per paint for a picture-set "turn",
-  a fixed two-button bar on the phone.
+- A small dealer: a drop of photos per paint for a picture-set "turn", a short
+  film of the car (5bb), a fixed two-button bar on the phone.
 
 Recipe for a scene of this class: film or stills of the product in real
 use (client supplies or shoots them), one cut-out set of the product
@@ -360,7 +360,7 @@ sheets.
 
 ## Where this stands
 
-Sheets opened of made, by `tools/sheets-seen.mjs`: the main walks, phone,
+Sheets opened of made, by the sheet counter: the main walks, phone,
 tablet, first return walk and lane r1's return, all of them opened. The
 study is ready for the lead and is not marked studied.
 

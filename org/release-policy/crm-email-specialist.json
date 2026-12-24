@@ -45,32 +45,6 @@
       ]
     },
     {
-      "id": "send-in-approved-flow",
-      "what": "Send inside an approved flow: email, WhatsApp or SMS",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "standing",
-      "level2": "standing",
-      "standing": "approved-message-flow",
-      "person": "client",
-      "inProduct": false,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
-      "id": "send-one-off-campaign",
-      "what": "Send a one-off campaign: email, WhatsApp or SMS",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": false,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
       "id": "go-live-flow",
       "what": "Take a flow live",
       "owner": "crm-email-specialist",

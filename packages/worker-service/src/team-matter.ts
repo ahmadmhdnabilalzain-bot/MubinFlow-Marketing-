@@ -1,7 +1,7 @@
 // A job's matter on the team's queue (`senior-queue`), so a person sees
 // it. The host tells the team about it; this service sends nothing to
 // an operator.
-import type { JobEnv } from "./jobs";
+import type { JobEnv, JobState } from "./jobs";
 
 export const TEAM_MATTERS = "senior-queue";
 
@@ -40,6 +40,22 @@ export async function fileMatter(e: JobEnv, key: string, m: Matter):
   }
   await e.records.put(TEAM_MATTERS, key,
     { ...m, seat: "operations-manager", status: "open" });
+}
+
+const HELD_READ_BACK = "held-by-read-back";
+
+/** A paid website order waits for the read-back page of its brief. A
+ * person makes that page by command, so the hold goes to a person; it
+ * clears when the job is held no more. */
+export async function readBackMatter(e: JobEnv, now: JobState,
+  was: JobState | undefined, at: string): Promise<void> {
+  const key = `${now.client}/read-back/${now.job}`;
+  if (now.lastError?.includes(HELD_READ_BACK)) {
+    await fileMatter(e, key, { client: now.client,
+      kind: "read-back-waiting", at, reasons: [now.lastError] });
+  } else if (was?.lastError?.includes(HELD_READ_BACK)) {
+    await clearMatter(e, key);
+  }
 }
 
 /** The cause is gone: the matter is no longer waiting. */

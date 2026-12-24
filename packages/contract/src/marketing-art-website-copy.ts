@@ -1,3 +1,4 @@
+import { MarketingArabicRegister } from "./marketing-arabic-variety";
 import { z } from "zod";
 import { IsoDate, text } from "./primitives";
 import {
@@ -16,48 +17,52 @@ const Brief = marketingSection({
   concept: marketingProse(500),
   reader: marketingProse(500),
   singleAction: text(1, 200),
+  /** How the Arabic is written; only where Arabic was chosen. */
   arabic: marketingSection({
-    register: z.literal("msa"),
+    register: MarketingArabicRegister,
     digits: z.enum(["western", "arabic-indic"]),
     address: marketingProse(600),
-  }),
+  }).optional(),
   /** Filled by code for the signer (4yj, 4yk; the Arabic gate, 4me). */
   outlook: marketingProse(800).optional(),
   attentionCase: marketingProse(1200).optional(),
   records: marketingProse(2000).optional(),
 });
 
-const Both = z.strictObject({ en: text(1, 160), ar: text(1, 160) });
+const Code = z.enum(["en", "ar"]);
+/** A text by language code, holding the chosen codes only (5bf). */
+const byCode = <T extends z.ZodType>(of: T) =>
+  z.partialRecord(Code, of).refine((m) => Object.keys(m).length > 0,
+    "holds at least one language");
 
-const Line = z.strictObject({ en: text(1, 300), ar: text(1, 300) });
-const Passage = z.strictObject({ en: text(1, 600), ar: text(1, 600) });
+const Both = byCode(text(1, 160));
+const Line = byCode(text(1, 300));
+const Passage = byCode(text(1, 600));
 
 /** A length is the writer's aim, never a refusal (4za): the size here
  * only keeps a whole page out of the field. */
 const Meta = marketingProse(2000);
-const Seo = z.strictObject({
-  titleEn: Meta,
-  descriptionEn: Meta,
-  titleAr: Meta,
-  descriptionAr: Meta,
-});
-
 /** The client's own legal text is carried whole, so the aim is long. */
 const LEGAL_MAX = 30000;
 const LEGAL_PATH = /^\/(privacy|terms)/i;
+
+const PageText = z.strictObject({
+  body: marketingProse(LEGAL_MAX),
+  seoTitle: Meta,
+  seoDescription: Meta,
+});
 
 const Page = z.strictObject({
   heading: text(1, 120),
   path: boundedText(1, MARKETING_PATH_CHARS, "path"),
   purpose: marketingProse(300),
-  english: marketingProse(LEGAL_MAX),
-  arabic: marketingProse(LEGAL_MAX),
-  gloss: marketingProse(LEGAL_MAX),
+  text: byCode(PageText),
+  /** The Arabic in plain English, where there is Arabic. */
+  gloss: marketingProse(LEGAL_MAX).optional(),
   callsToAction: marketingTable(z.strictObject({
     label: Both,
     destination: text(1, 300),
   }), { min: 1 }),
-  seo: Seo,
   /** A product page's questions and answers, beside its text. */
   faq: z.array(z.strictObject({ question: Line, answer: Passage }))
     .min(1).optional(),
@@ -88,6 +93,8 @@ const ContactForm = z.strictObject({
   enquiry: Line,
   privacy: Line, message: Line, consent: Line, send: Line,
   success: Line, invalid: Line, failed: Line,
+  /** Offered where a product's button books a walkthrough (5bi). */
+  walkthrough: Line.optional(),
   /** The product choice's label; its options are the live products. */
   product: Line.optional(),
 });
@@ -105,7 +112,7 @@ const Home = z.strictObject({
  * words the client is asked to take out. The page stays as filed. */
 const LegalChange = z.strictObject({
   page: text(1, 40),
-  language: z.enum(["english", "arabic"]),
+  language: Code,
   from: text(1, 2000),
   to: text(1, 2000),
   names: z.array(text(1, 60)).min(1),
@@ -128,6 +135,7 @@ const Claim = z.strictObject({
 });
 
 type Body = {
+  brief: z.infer<typeof Brief>;
   pages: z.infer<typeof Page>[];
   claimsList: z.infer<typeof Claim>[];
 };
@@ -135,25 +143,61 @@ type Body = {
 function checkPages(b: Body, ctx: z.RefinementCtx) {
   const ids = b.claimsList.map((c) => c.id);
   b.pages.forEach((p, i) => {
-    if (!ARABIC.test(p.arabic)) {
-      ctx.addIssue({ code: "custom", path: ["pages", i, "arabic"],
-        message: "the Arabic text is written in Arabic script" });
+    const no = (at: (string | number)[], message: string) =>
+      ctx.addIssue({ code: "custom", path: ["pages", i, ...at], message });
+    const { en, ar } = p.text;
+    if (ar && !ARABIC.test(ar.body)) {
+      no(["text", "ar", "body"], "the Arabic text is written in Arabic script");
     }
-    if (!LEGAL_PATH.test(p.path) && ARABIC.test(p.english)) {
-      ctx.addIssue({ code: "custom", path: ["pages", i, "english"],
-        message: "the English text holds no Arabic script" });
+    if (en && !LEGAL_PATH.test(p.path) && ARABIC.test(en.body)) {
+      no(["text", "en", "body"], "the English text holds no Arabic script");
     }
     if (p.englishOnly && !LEGAL_PATH.test(p.path)) {
-      ctx.addIssue({ code: "custom", path: ["pages", i, "englishOnly"],
-        message: "only a legal page is published in English alone" });
+      no(["englishOnly"], "only a legal page is published in English alone");
     }
     p.evidence.forEach((x, j) => {
       if (!ids.includes(x)) {
-        ctx.addIssue({ code: "custom", path: ["pages", i, "evidence", j],
-          message: `${x} is not a row of the claims list` });
+        no(["evidence", j], `${x} is not a row of the claims list`);
       }
     });
   });
+}
+
+const isMap = (v: object) => Object.keys(v).length > 0
+  && Object.keys(v).every((k) => k === "en" || k === "ar");
+const codesOf = (m: object) => Object.keys(m).sort().join("+");
+
+/** Every by-code map below `node`, with its path. */
+function maps(node: unknown, at: (string | number)[],
+  out: { at: (string | number)[]; codes: string }[] = []) {
+  if (!node || typeof node !== "object") return out;
+  if (!Array.isArray(node) && isMap(node)) {
+    out.push({ at, codes: codesOf(node) });
+    return out;
+  }
+  for (const [k, v] of Object.entries(node)) {
+    maps(v, [...at, Array.isArray(node) ? Number(k) : k], out);
+  }
+  return out;
+}
+
+/** One set of languages through the whole document (5bf). */
+function checkCodes(b: Body, ctx: z.RefinementCtx) {
+  const wanted = [...new Set(b.pages.flatMap((p) => Object.keys(p.text)))]
+    .sort().join("+");
+  for (const m of maps(b, [])) {
+    if (m.codes !== wanted) {
+      ctx.addIssue({ code: "custom", path: m.at,
+        message: `holds ${m.codes}, the document is in ${wanted}` });
+    }
+  }
+  if (!wanted.includes("ar")) return;
+  const need = (at: (string | number)[], v: unknown) => {
+    if (!v) ctx.addIssue({ code: "custom", path: at,
+      message: "is needed where the copy has Arabic" });
+  };
+  need(["brief", "arabic"], b.brief.arabic);
+  b.pages.forEach((p, i) => need(["pages", i, "gloss"], p.gloss));
 }
 
 function checkClaims(b: Body, ctx: z.RefinementCtx) {
@@ -181,8 +225,7 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   contactForm: ContactForm.optional(),
   home: Home.optional(),
   /** Each language's name in its own script, for the switch. */
-  languageSwitch: z.strictObject({ ar: text(1, 40), en: text(1, 40) })
-    .optional(),
+  languageSwitch: byCode(text(1, 40)).optional(),
   legalChanges: z.array(LegalChange).optional(),
   /** One line under each screen of a product's scroll turn. */
   turns: z.array(z.strictObject({ product: text(1, 120),
@@ -192,6 +235,7 @@ export const MarketingWebsiteCopyBody = z.strictObject({
   }),
 }).superRefine((b, ctx) => {
   checkPages(b, ctx);
+  checkCodes(b, ctx);
   checkClaims(b, ctx);
 });
 export type MarketingWebsiteCopyBody =

@@ -120,7 +120,7 @@ export function briefOfBook(h: ProdHost) {
         + "language they want; ask before any work starts");
     }
     // a dialect asked for goes to the writer, which holds (5bf)
-    const dialect = await socialDialect(h.ports.store, c, o);
+    const dialect = await socialDialect(h.ports.store, forms, c, o);
     return profiled(profileRecords(h), h.ports.store, c,
       { ...briefOfBody(doc.body as BriefBody, c),
         ...(asked ? { languages: asked } : {}),
@@ -174,6 +174,7 @@ SocialOrderPorts {
     // script-first (4xa): used once the seams carry them
     ...(seams.makePlan ? { makePlan: seams.makePlan } : {}),
     ...(seams.makeVideo ? { makeVideo: seams.makeVideo } : {}),
+    ...(seams.filmPassed ? { filmPassed: seams.filmPassed } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),

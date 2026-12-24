@@ -1,0 +1,63 @@
+W-FRAME-SET: a scroll sequence is one import, 2026-12-24
+
+Live run through the real site_workspace tool and workspace (in-memory
+client files, builds run locally without docker): 210 invented AVIF
+frames (150 at 1440x900, 60 at 450x900) in one tar of 1,588,224 bytes.
+
+seed ok; install ok (lockfile); build before the import refused,
+naming the missing files; import ok in 14.4 s: 726 files (360 frames
+in AVIF and WebP, 6 stills), one import counted; build ok; preview ok.
+
+Weights in bytes (invented flat frames, lighter than real renders):
+desk-l  AVIF 1,159,676   WebP 1,482,702
+desk-s  AVIF   650,685   WebP   617,416
+phone   AVIF   263,604   WebP   299,846
+stills  WebP    46,234   workspace in all 4,561,170
+
+Preview server at /<id>/, Chromium:
+390x844: still first, then 60 phone frames; scroll 0, 0.5, 1 painted
+frames 0, 30, 59; 0 errors.
+1440x900: still first, then 150 desk-l frames; painted 0, 75, 149;
+0 errors. Screenshots looked at: the picture follows the scroll.
+
+The door's limits (AVIF): desk 8 MB, phone 2.5 MB, so that the set and
+its copies fit the workspace's 40 MB [judgment].
+
+Not done at first: media_render does not
+yet make a frame set.
+
+FULL-SIZE REAL RENDER, the same day (after the frame counts changed)
+The motion maker with real Blender (bpy 5.3.0, 4 CPUs), scene from
+docs/verification/site-motion/scene.json as the writer's answer (no
+paid call). The road then drew product shapes; it has since moved to
+models made for the order, so this measures render, pack and page,
+not the present model road.
+quick look 24 frames 1280x720: 213 s. desk 150 at 1920x1080: 3485 s.
+phone 60 at 450x900, own camera: 334 s. All, with packing: 4547 s.
+Frame tar 1,296,384 bytes; films 224,933 and 86,605; still 13,409.
+Imported through the site_workspace tool (source swapped for a client
+file): 727 files in 19.6 s. Bytes: desk-l AVIF 965,106, WebP
+1,853,552; desk-s 500,947 and 523,766; phone 176,357 and 245,138.
+390 and 1440: painted 0, 30, 59 and 0, 75, 149; 0 errors.
+Looked at: the bottle turns and stands whole on both framings. Two
+faults: the floor's edge shows in the middle desk frame, and the
+starter's dark headline cannot be read on this dark scene.
+
+The five gaps closed, 2026-12-24
+--------------------------------
+Real maker and Blender, 24 desk (960x540) and 24 phone (450x900) frames,
+a stand-in bottle model from lab/, once on a light ground, once on a dark:
+  light: desk 299 s, phone 226 s. dark: desk 309 s, phone 239 s.
+  (test sizes passed in; the delivered limits are unchanged)
+Each set through the workspace door (151 files), the scroll starter built
+and previewed, captured at 390x844 and 1440x900, scroll 0, 0.5 and 1:
+  painted 0, 12, 23 at both widths; 0 errors.
+  ink black on the light ground (contrast 6.7 to 13.6), white on the dark
+  (18). No floor or backdrop edge seen in any capture.
+The flow's scroll-film block, assembled on the same frame folder, at both
+widths: phone set at 390, desk-l at 1440; 0 errors; pictures looked at.
+media_render, mode frames, real three.js engine, 24 frames:
+  the studio's test shot: refused, "an edge reaches the side of the frame";
+  the same on a seamless sweep, camera back: accepted in 42 s.
+Not done: the long render at 150 and 60 frames through media_render; the
+whole-site composer places neither films nor frame sets.

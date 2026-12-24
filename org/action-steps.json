@@ -306,6 +306,14 @@
   "social-monitors": {"does": "judge", "actions": ["app-screen"]},
   "social-lock": {"does": "judge", "actions": ["picture-person"]},
   "social-describe": {"does": "judge", "actions": ["film-shot"]},
+  "film-prepare": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-prepare"]},
+  "film-blocking": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["film-prepare"]},
   "social-picture": {
    "does": "call",
    "artefact": "picture",

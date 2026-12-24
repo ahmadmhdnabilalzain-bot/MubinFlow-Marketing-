@@ -123,3 +123,37 @@ for (const m of PICTURES) {
     if (dir) fs.writeFileSync(`${dir}/${m.file}`, `${out.join('\n')}\n`);
   });
 }
+
+// Speech, effects and music: one guide, the writer and the judge.
+const SOUNDS = [
+  { kind: 'voice', model: 'eleven_v4' },
+  { kind: 'sound', model: 'eleven_text_to_sound_v3' },
+  { kind: 'sound', model: 'music_v2_5' },
+];
+
+test('5aw: the whole guide reaches every sound call', async () => {
+  const guide = records.find((r) => r.model === 'elevenlabs').guide;
+  const out = [];
+  for (const { kind, model } of SOUNDS) {
+    const log = [];
+    await generate(job({ premakeConfig: openGate(), madeBy: 'gateway',
+      kind, model }), { config: config(false),
+      model: fakeModel({}, log), render: fakeRender() });
+    assert.equal(log.length, 3, model);
+    for (const c of log) {
+      out.push(`== ${kind} ${model}, call: ${c.step}, ${c.task.length}`
+        + ' characters');
+      for (const g of guide) {
+        const whole = c.task.includes(
+          fs.readFileSync(`${ROOT}/${g}`, 'utf8').trim());
+        out.push(`whole ${g}: ${whole ? 'yes' : 'NO'}`);
+      }
+    }
+  }
+  assert.doesNotMatch(out.join('\n'), /: NO$/m);
+  const dir = process.env.GUIDE_PROOF_OUT;
+  if (dir) {
+    fs.writeFileSync(`${dir}/guide-calls-elevenlabs.txt`,
+      `${out.join('\n')}\n`);
+  }
+});

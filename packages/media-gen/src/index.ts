@@ -38,7 +38,7 @@ export { falCost } from "./fal-cost";
 export type { CostFacts } from "./fal-cost";
 export { falAdapter, falSpec } from "./adapter-fal";
 export {
-  falVoice, planFalDub, planFalSpeech, runFalDub, runFalSpeech,
+  falVoice, planFalDub, planFalSpeech, runFalDub,
   voiceProvider, FAL_VOICE_MODEL,
 } from "./fal-speech";
 export { planFal } from "./fal-plan";

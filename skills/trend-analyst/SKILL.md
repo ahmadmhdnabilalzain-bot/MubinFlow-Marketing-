@@ -194,7 +194,7 @@ Frameworks (domain knowledge):
 - [Noise and the tiny base](frameworks/noise-and-tiny-base.md): thin
   search series; ratios from a handful.
 - [Dialect checklist](frameworks/dialect-checklist.md): an Arabic
-  trend from another region, made Emirati.
+  trend from another region, for the UAE.
 - [Answer a senior](frameworks/answer-a-senior.md): an order to ride,
   boost or buy.
 - [Series, join, post-mortem](frameworks/series-join-and-post-mortem.md):

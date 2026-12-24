@@ -95,7 +95,7 @@ back. All thresholds are our own bar. [judgment]
 - One action on every screen (A: Launch a Fund; Kr: Book Demo; T: three
   buttons in the nav; N: a lime button that stays).
 - Proof with its source; a price or how to get one within one step (Kr
-  prints a monthly price and setup fee; T says it is priced as a service).
+  prints a recurring price and setup fee; T says it is priced as a service).
 - The form or demo step works up to the send button.
 - The offer can be understood with the scene switched off.
 
@@ -113,6 +113,8 @@ A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
 not ours: ours come from a real model, a picture model or the client, and
 code only moves and lights them (5bd). Lettering may be code, at top craft.
+Their libraries are their choice too: we never use GSAP, and we keep
+native scroll with no smooth-scroll library.
 
 "Seen" is from the study; "our reading" is how we would make it.
 

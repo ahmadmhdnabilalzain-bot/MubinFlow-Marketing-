@@ -13,7 +13,7 @@ description: >-
 Generated from the `WEB_BLOCKS` of each package by `npm run gen`. Do
 not edit by hand. The same list, as data, is `org/web-blocks.json`.
 
-106 blocks in 18 families.
+107 blocks in 18 families.
 
 ## How a block is placed
 
@@ -46,7 +46,7 @@ says.
 - [layers](layers.md): `blur-lens-effects`, `distort-effects`,
   `distort-feedback`, `layer-stack`
 - [media](media.md): `alpha-loop`, `ar-viewer`, `hls-film`,
-  `screen-device`
+  `screen-device`, `scroll-film`
 - [navigation](navigation.md): `nav-fx`
 - [pictures](pictures.md): `cloth-layer`, `cursor-image`, `depth-relight`,
   `gallery-fx`, `image-look`, `mark-3d`, `mockup-screen-clip` (not on client

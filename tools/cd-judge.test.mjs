@@ -194,13 +194,13 @@ test('focal points come from the capture layout', () => {
     viewport: { w: 1440, h: 900 }, sections }] });
   const calm = pieceFromCapture(m([sec({ heading: 'Tea', text: 'x',
     buttons: ['Book'], images: [{ box: box(720, 0, 720, 900) }] })]));
-  assert.equal(calm.focal.count, 3);
+  assert.equal(calm.focal.count, 1);
   assert.equal(calm.headline, 'Tea');
   assert.deepEqual(calm.ctas, ['Book']);
   const busy = pieceFromCapture(m([sec({ heading: 'Tea', buttons: ['Go'],
     images: [{ box: box(0, 0, 700, 450) }, { box: box(720, 0, 700, 450) },
       { box: box(0, 450, 700, 450) }] })]));
-  assert.equal(busy.focal.count, 5);
+  assert.equal(busy.focal.count, 3);
   assert.throws(() => pieceFromCapture(m([sec({})])), /no heading/);
 });
 

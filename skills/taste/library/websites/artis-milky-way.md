@@ -274,9 +274,10 @@ scene; long waits with nothing moving on the introduction.
 - Put a real photograph beside any invented scene.
 - Always let the visitor skip reading and loading.
 - A small client: three scales, three pictures, one carrier, one button.
-- Recipe: particle field and a few hero meshes, a scroll-driven camera, bloom,
-  a glass shader, narration with word timings. A continuous flight through
-  seven scenes is beyond a small budget.
+- Recipe: a supplied or rendered star field and hero models, a scroll-driven
+  camera, bloom, a glass material on the models, narration with word timings;
+  particles only move over a picture (5bc). A continuous flight through seven
+  scenes is beyond a small budget.
 
 ## Return visit
 
@@ -303,7 +304,7 @@ scene; long waits with nothing moving on the introduction.
 
 2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
 second, at most eight pictures at a time, and counted with
-`tools/sheets-seen.mjs` (each count includes the sound picture).
+the sheet counter (each count includes the sound picture).
 
 - Desktop walk: 171 of 171 sheets.
 - Phone walk: 18 of 18 sheets.

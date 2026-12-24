@@ -34,12 +34,17 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(claudeAsk, d.order)' },
   { file: 'tools/social-order-live.mjs', call: 'social copywriter (loop)',
     needle: 'orderAsk(claudeAsk, orderFile)' },
-  { file: 'tools/logo-live-run.mjs', call: 'logo order agents',
+  { file: 'tools/lib/logo-ports-order.mjs', call: 'logo order agents',
     needle: 'orderAsk(raw, orderFile)' },
+  { file: 'tools/lib/logo-symbol-ports.mjs', call: 'logo symbol seats',
+    needle: 'orderAsk(net, orderFile)' },
   { file: 'tools/lib/website-makers.mjs', call: 'picture makers',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/motion-write.mjs',
+    call: 'motion writers\' one seat (scene, film script, model)',
+    needle: 'withOrderTold(ctx, c)' },
   { file: 'tools/lib/website-motion-maker.mjs', call: '3D scene writer',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-seat.mjs', call: 'website document writers',
@@ -52,6 +57,14 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/sector-bar-seats-testkit.mjs',
+    why: 'a proof that the bar reaches the seats, its model a stand-in' },
+  { file: 'tools/lib/bed-cast-seat.mjs',
+    why: 'it picks one licensed track for the approved script; it writes '
+      + 'nothing of the order' },
+  { file: 'tools/lib/voice-cast-seat.mjs',
+    why: 'it picks one voice row for the character the prepared list, '
+      + 'written from the order, names; it writes nothing of the order' },
   { file: 'tools/lib/document-read.mjs',
     why: 'it reads a client\'s document into their profile, which the '
       + 'order context then carries; it makes nothing for an order' },

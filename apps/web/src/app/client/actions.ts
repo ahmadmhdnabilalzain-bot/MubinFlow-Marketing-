@@ -247,13 +247,6 @@ export async function approvePiece(f: FormData) {
       hash: text(f, "hash") }] }));
 }
 
-/** No to a held message: it is not sent. */
-export async function declineSend(f: FormData) {
-  const { s, base } = await seatOf();
-  back(text(f, "to") || "/client/waiting", await s.queue.decline({
-    ...base, action: text(f, "action") }));
-}
-
 /** How the connector's not-paused refusal opens (its NOT_PAUSED). */
 const NOT_PAUSED_STARTS = "We could not stop your Google Ads campaigns";
 
@@ -288,7 +281,7 @@ export async function sendHelp(f: FormData) {
   const r = await helpRaise(seat, seat.client, f);
   const to = page.startsWith("/client") ? page : "/client";
   const u = new URL(to, "http://x");
-  u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
+  u.searchParams.set("help", r.ok ? "sent"
     : r.code === "card-number-refused" ? "card" : "failed");
   redirect(local(u));
 }

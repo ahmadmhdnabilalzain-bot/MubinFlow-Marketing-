@@ -40,7 +40,6 @@
   "packages/host-prod/src/health.ts": [2, "d"],
   "packages/host-prod/src/kit-part.ts": [3, "d"],
   "packages/host-prod/src/mail-transport.ts": [2, "d"],
-  "packages/host-prod/src/messages-part.ts": [1, "i"],
   "packages/host-prod/src/operator.ts": [2, "d"],
   "packages/host-prod/src/runner-lease.ts": [1, "m"],
   "packages/host-prod/src/runner-mail.ts": [1, "d"],

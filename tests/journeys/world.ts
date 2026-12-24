@@ -19,6 +19,9 @@ import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
+import { logoEvents, standInMakers }
+  from "../../packages/worker-service/src";
 import { noPicture } from "./no-picture";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -86,12 +89,17 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
   // the flow's tools read the jobs root from the worker's environment
   if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
+  const records = pgRecords(h.db, h.time.iso);
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
       fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },
   // most walks drive the older council path, which orders opened
   // before the card path still take
   { conceptPath: o.conceptPath ?? "council",
+    // while judging is held (4ts) a real logo order only waits, so the
+    // walks give the stand-ins the host itself never imports
+    logoMakers: standInMakers(records, logoEvents(records).list,
+      keepLogoZip),
     ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;

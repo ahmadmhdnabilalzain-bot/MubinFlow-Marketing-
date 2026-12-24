@@ -65,9 +65,9 @@ export const MARKETING_RENDER_WEB_ROUTE = "shot" as const;
 export const MARKETING_RENDER_LIMITS = {
   maxFileChars: 60000, maxFiles: 12, maxTotalChars: 200000,
   maxStills: 12, maxSeconds: 600,
-  perTask: { stills: 6, draft: 3, final: 2, model: 3 },
+  perTask: { stills: 6, draft: 3, final: 2, model: 3, frames: 1 },
   /** Over every task of one piece, so revision rounds end. */
-  perPiece: { stills: 24, draft: 12, final: 6, model: 9 },
+  perPiece: { stills: 24, draft: 12, final: 6, model: 9, frames: 3 },
   /** Renders of one task that failed; then no more are started. */
   failedPerTask: 6,
 } as const;
@@ -82,10 +82,11 @@ export const MARKETING_MODEL_LIMITS = {
 export const MarketingRenderRoute = z.enum(["scene", "composition", "shot"]);
 export type MarketingRenderRoute = z.infer<typeof MarketingRenderRoute>;
 
-/** What a render makes: frames, a half-size draft, the final, or a
- * 3D model file (GLB; the `shot` route only). */
+/** What a render makes: stills, a half-size draft, the final, a 3D
+ * model file (GLB) or a scroll sequence's frame set (a tar for
+ * `workspace_import`); the last two from the `shot` route only. */
 export const MarketingRenderMode =
-  z.enum(["stills", "draft", "final", "model"]);
+  z.enum(["stills", "draft", "final", "model", "frames"]);
 export type MarketingRenderMode = z.infer<typeof MarketingRenderMode>;
 
 const L = MARKETING_RENDER_LIMITS;
@@ -140,6 +141,9 @@ function checkFiles(v: Draw, ctx: Ctx) {
 }
 
 function checkModel(v: Draw, ctx: Ctx) {
+  if (v.mode === "frames" && v.route !== "shot") {
+    fail(ctx, ["mode"], "a frame set is made from a shot (route shot) only");
+  }
   if (v.mode === "model" && v.route !== "shot") {
     fail(ctx, ["mode"], "a model is made from a shot (route shot) only");
   }

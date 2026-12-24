@@ -158,7 +158,7 @@
         {
           "id": "D5",
           "deliverable": "Email",
-          "artifactId": "email-campaign",
+          "artifactId": "content-calendar",
           "due": "2027-02-12",
           "state": "queued"
         }
@@ -374,7 +374,7 @@
         },
         {
           "id": "T25",
-          "task": "email-campaign build",
+          "task": "content-calendar build",
           "owner": "crm-email-specialist",
           "days": 5,
           "class": "build"

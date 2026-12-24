@@ -183,10 +183,11 @@ A cheaper version would put cut-outs on a beach photograph.
 - Principle: let the pointer reveal the brand's pattern on the world.
 - Principle: give each product a plinth, a name, one line and the shop link.
 - Recipe: sketch each room and its plan first; block it in grey; a few
-  textured rocks and simple white forms; a water shader; a trail mask drawn
-  from pointer positions that mixes the print into white materials; a camera
-  on a path driven by scroll; 360 on the hero product. The client supplies
-  product scans or photographs and the print.
+  textured rocks and simple white forms; a water plate from a render or a
+  picture model (5bc); a trail mask drawn from pointer positions that mixes
+  the print into white materials; a camera on a path driven by scroll; 360 on
+  the hero product. The client supplies product scans or photographs and the
+  print.
 - A small client's site: one place, three products with prices, the pattern
   trail on the floor.
 - Use these as ideas to adapt, never a scene to copy.
@@ -194,7 +195,7 @@ A cheaper version would put cut-outs on a beach photograph.
 ## Second look
 
 23 December 2026, lane r23. From films; the site was never visited. Sheets
-were opened at most eight at a time (tools/sheets-seen.mjs).
+were opened at most eight at a time (the sheet counter).
 
 - Film sheets: 57 of 57.
 - Close-up sheets at thirty a second (name rise, print trail, cross-fade):

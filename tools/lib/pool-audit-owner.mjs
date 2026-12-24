@@ -14,7 +14,16 @@ const NEG = re("\\b(never|banned?|bans?|not|no|refus\\w+|remove\\w*|",
   "outside|unlike|than)\\b");
 const LEDGERS = new Set(["LEDGER.md", "docs/ledger/rules-in-force.md"]);
 
-/** [owner entry, what it fixed, pattern, only these sources]. */
+/** The line with the prices that may stand taken out (4vf, 4ro): the two
+ * told packages, and a figure the text holds back until cost is measured. */
+const untold = (line, next = "") => {
+  const rest = line.replace(/AED ?(5,000|8,000)\b/g, "");
+  return /cost is measured|price held/i.test(`${line} ${next}`)
+    ? rest.replace(/AED ?3,000\b/g, "") : rest;
+};
+
+/** [owner entry, what it fixed, pattern, only these sources, and what
+ * to take out of a line first]. */
 export const PROBES = [
   ["4ud/4pa", "pictures only through Nano Banana 3; video makers Muse "
     + "Video 2.0 and Happy Wan: no other generator is taught",
@@ -25,7 +34,7 @@ export const PROBES = [
       "royalty-free )?stock (photos?|images?|photography)")],
   ["4qq/4qy", "pricing is parked: no AED figure or worked fee in the "
     + "costing pack", re("\\bAED ?\\d|\\d ?AED\\b"),
-  /costing-analyst/]];
+  /costing-analyst/, untold]];
 
 /** One item per pack line against an owner entry. */
 export function ownerItems(ctx) {
@@ -37,9 +46,10 @@ export function ownerItems(ctx) {
     const lines = fs.readFileSync(path.join(ctx.root, e.source), "utf8")
       .split("\n");
     lines.forEach((line, i) => {
-      for (const [id, fixed, pat, only] of PROBES) {
+      for (const [id, fixed, pat, only, strip] of PROBES) {
         if (only && !only.test(e.source)) continue;
-        if (pat.test(line) && !NEG.test(line)) out.push(`${e.source}:`
+        const read = strip ? strip(line, lines[i + 1]) : line;
+        if (pat.test(read) && !NEG.test(line)) out.push(`${e.source}:`
           + `${i + 1} | owner ${id} (${fixed}): ${line.trim()
             .slice(0, 100)}`);
       }

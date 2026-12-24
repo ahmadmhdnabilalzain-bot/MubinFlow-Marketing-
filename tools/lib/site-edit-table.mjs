@@ -1,5 +1,5 @@
 // The words of a website copy that a correction may touch, each with an
-// address ("pages/2/seo/titleEn"), and an edit put into the document.
+// address ("pages/2/text/en/seoTitle"), and an edit put into the document.
 // What the client filed (their legal text) and what code reads (paths,
 // ids, product names) has no address, so no edit can reach it.
 import { LEGAL } from './site-facts.mjs';
@@ -16,8 +16,12 @@ const isLegal = (v) => typeof v?.heading === 'string'
 export function editable(v, at = '') {
   if (typeof v === 'string') return [{ at, text: v }];
   if (!v || typeof v !== 'object') return [];
-  const shut = isLegal(v) ? ['english', 'arabic', 'heading'] : [];
-  return Object.entries(v).filter(([k]) => !CLOSED.has(k)
+  const shut = isLegal(v) ? ['heading'] : [];
+  // a legal page's words are the client's: only its search lines are ours
+  const open = isLegal(v) && v.text ? { ...v, text: Object.fromEntries(
+    Object.entries(v.text).map(([code, { body: _, ...seo }]) =>
+      [code, seo])) } : v;
+  return Object.entries(open).filter(([k]) => !CLOSED.has(k)
     && !shut.includes(k)
     && !(k === 'evidence' && Array.isArray(v[k])))
     .flatMap(([k, x]) => editable(x, at ? `${at}/${k}` : k));
@@ -47,5 +51,11 @@ export function edited(body, edits) {
 }
 
 /** The home page's headline is one text in three places. */
-export const sameEnglish = (at) => at.replace(/\/ar$/, '/en')
-  .replace(/Ar$/, 'En').replace(/\/arabic$/, '/english');
+export const sameEnglish = (at) => at.replace(/(^|\/)ar(?=\/|$)/g, '$1en');
+
+/** An edit kept before the words were held by language code. */
+export const newAddress = (at) => at
+  .replace(/\/(english|arabic)$/, (_, l) => `/text/${l.slice(0, 2) === 'ar'
+    ? 'ar' : 'en'}/body`)
+  .replace(/\/seo\/(title|description)(En|Ar)$/, (_, f, l) =>
+    `/text/${l.toLowerCase()}/seo${f[0].toUpperCase()}${f.slice(1)}`);

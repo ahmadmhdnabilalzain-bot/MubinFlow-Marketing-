@@ -10,7 +10,8 @@ type Record_ = Record<string, unknown>;
 const CODE: Record<string, string> = { english: "en", arabic: "ar" };
 
 function pageByLanguage(page: Record_) {
-  if (page.text) {
+  // a page in neither shape is left for the schema to refuse
+  if (page.text || !page.seo) {
     return page as Record_ & { text: Record<string, MarketingPageText> };
   }
   const { english, arabic, seo, ...rest } = page;
@@ -23,10 +24,26 @@ function pageByLanguage(page: Record_) {
 }
 
 export function marketingCopyByLanguage(body: Record_) {
+  if (!Array.isArray(body.pages)) return body;
   const changes = body.legalChanges as Record_[] | undefined;
   return { ...body,
     pages: (body.pages as Record_[]).map(pageByLanguage),
     ...(changes ? { legalChanges: changes.map((c) => ({ ...c,
       language: CODE[c.language as string] ?? c.language as string })) }
       : {}) };
+}
+
+export const MARKETING_OLD_COPY = "website copy text is held by language "
+  + "code: the old english and arabic fields are read, never written";
+
+/** Whether a document about to be written is a copy in the old shape. */
+export function marketingIsOldCopy(doc: unknown): boolean {
+  const d = doc as { envelope?: { artifact?: string };
+    body?: { pages?: unknown; legalChanges?: unknown } } | null | undefined;
+  if (d?.envelope?.artifact !== "website-copy") return false;
+  const list = (v: unknown) => (Array.isArray(v) ? v as Record_[] : []);
+  return list(d.body?.pages).some((p) => p?.seo !== undefined
+      || p?.english !== undefined || p?.arabic !== undefined)
+    || list(d.body?.legalChanges)
+      .some((c) => String(c?.language) in CODE);
 }

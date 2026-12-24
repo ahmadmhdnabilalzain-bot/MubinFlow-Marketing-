@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { LOUD, musicDoor } from './social-genfilm-finish.mjs';
+import { mixEffects } from './social-genfilm-effects.mjs';
 import { assemblePorts } from './social-genfilm-assemble-ports.mjs';
 
 const here = new URL('../../', import.meta.url);
@@ -43,16 +44,23 @@ export async function finishPorts(o = {}) {
     normalise: (file) => ln.normaliseLoudness(file, LOUD,
       { codec: 'AAC', kbps: 192 }),
     ...assemblePorts(o.assemble),
+    effects: mixEffects,
     ...(o.music ? { music: musicDoor(o) } : {}),
-    /** The bed under the film's own sound at a fifth of its level,
-     * faded out over the last second; the picture is copied. */
-    async mix(film, bed, secs) {
+    /** The bed under the film's own sound at `gainDb` (none: a fifth of
+     * its level), faded out over the last second; picture copied. */
+    async mix(film, bed, secs, gainDb) {
+      const level = gainDb === undefined ? '0.2' : `${gainDb}dB`;
       const tmp = path.join(path.dirname(film), `${path.basename(film)}.`
         + 'mix.mp4');
+      // a library bed goes on a film already at its peak limit: the sum
+      // is held 2 dB under, so the encoder cannot push it over
+      const held = gainDb === undefined ? '' : ',alimiter=limit=0.794:'
+        + 'level=false:latency=true';
       ffmpeg(['-i', film, '-i', bed, '-filter_complex',
-        `[1:a]volume=0.2,afade=t=out:st=${Math.max(0, secs - 1)}:d=1[b];`
-        + '[0:a][b]amix=inputs=2:duration=first:normalize=0[a]', '-map',
-        '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', tmp]);
+        `[1:a]volume=${level},afade=t=out:st=${Math.max(0, secs - 1)}:d=1[b];`
+        + `[0:a][b]amix=inputs=2:duration=first:normalize=0${held}[a]`, '-map',
+        '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k',
+        tmp]);
       fs.renameSync(tmp, film);
     } };
 }

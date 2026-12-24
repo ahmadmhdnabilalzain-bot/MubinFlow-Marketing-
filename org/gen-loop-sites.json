@@ -8,6 +8,13 @@
  "routes": [
   {
    "files": [
+    "tools/lib/motion-write.mjs"
+   ],
+   "kind": "website",
+   "why": "the website motion step's 3D scene and film script (5bb)"
+  },
+  {
+   "files": [
     "tools/lib/logo-symbol-ports.mjs"
    ],
    "kind": "picture",
@@ -157,7 +164,9 @@
   },
   {
    "files": [
-    "tools/lib/social-genfilm-ports.mjs"
+    "tools/lib/social-genfilm-ports.mjs",
+    "tools/lib/voice-cast-seat.mjs",
+    "tools/lib/bed-cast-seat.mjs"
    ],
    "kind": "film",
    "why": "generated film shots: the loop, or the proof path"

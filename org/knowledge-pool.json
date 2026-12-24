@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15786404
+   "bytes": 15791164
   },
   "logo-and-identity/studies": {
    "files": 2269,
-   "bytes": 11347045
+   "bytes": 11347923
   },
   "social-content/studies": {
    "files": 2538,
-   "bytes": 13024866
+   "bytes": 13026815
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13965314
+   "bytes": 13967219
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11375271
+   "bytes": 11377757
   },
   "logo-and-identity/craft": {
-   "files": 919,
-   "bytes": 6266738
+   "files": 918,
+   "bytes": 6259408
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10637493
+   "bytes": 10638940
   },
   "seo-geo/craft": {
    "files": 963,
-   "bytes": 6699582
+   "bytes": 6699698
   },
   "social-campaigns/craft": {
-   "files": 1699,
-   "bytes": 11221339
+   "files": 1698,
+   "bytes": 11218900
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10281476
+   "bytes": 10282924
   },
   "website/order-steps": {
    "files": 61,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378774
+   "bytes": 378747
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -888,11 +888,11 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 286944
+   "bytes": 286210
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5561344
+   "bytes": 5562415
   },
   "seo-geo/studies": {
    "files": 836,
@@ -900,51 +900,51 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262791
+   "bytes": 261837
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211353
+   "bytes": 210399
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226014
+   "bytes": 225060
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1244375
+   "bytes": 1244708
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128387
+   "bytes": 1128720
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231750
+   "bytes": 1232083
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174947
+   "bytes": 1175280
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278766
+   "bytes": 1279099
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204589
+   "bytes": 1204922
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240484
+   "bytes": 239530
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204361
+   "bytes": 203407
   },
   "website/taste": {
    "files": 91,
-   "bytes": 282500
+   "bytes": 282626
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -1248,9 +1248,9 @@
     "best-tools-2.md": [
      "The best model or tool for each kind of media (...",
      "Dated 2026-12-10. Part 1 is `best-tools.md` (me...",
-     "de1c9be1e2fe529e",
+     "b89241cc0dbb66f3",
      "studies",
-     12547
+     12679
     ],
     "best-tools.md": [
      "The best model or tool for each kind of media (...",
@@ -2517,16 +2517,16 @@
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
       "Read on 2026-12-11 from OpenAI's pages: the ima...",
-      "bc0ae2656740af15",
+      "47aa7cefca383ef6",
       "studies",
-      5686
+      5811
      ],
      "picture-index.md": [
       "Picture models from the makers: side by side",
       "Read on 2026-12-11. Detail in `picture-gpt-imag...",
-      "b9abfebd32918ed9",
+      "6e7bdbc6950bc836",
       "studies",
-      2323
+      2458
      ],
      "picture-muse-image-2-road.md": [
       "Muse Image 2: fields and limits",
@@ -2552,23 +2552,23 @@
      "picture-nano-banana-3.md": [
       "Nano Banana 3 (Google): the maker's guide, pict...",
       "Read 2026-12-24 (5aw). Own words only. Sources:...",
-      "a0001be64ba069a5",
+      "8fd9a8972f087a23",
       "studies",
-      5275
+      5511
      ],
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
       "Read on 2026-12-11 from BytePlus ModelArk's pag...",
-      "9905761db7f1527e",
+      "db20f88e34212ab5",
       "studies",
-      4925
+      5050
      ],
      "picture-soul.md": [
       "Soul (Higgsfield): what is stated",
       "Read on 2026-12-11 from Higgsfield's read-only...",
-      "f600a01ff450d8d3",
+      "9fa06dc41c04be9f",
       "studies",
-      2365
+      2490
      ],
      "routing-refresh.md": [
       "Routing refresh: best route per job, by price a...",
@@ -2720,9 +2720,9 @@
      "video-muse.md": [
       "Muse Video 2: how to write",
       "Meta's guide and cookbook, read 2026-12-24, in...",
-      "0d2559ffeb706588",
+      "276f41bfcfd38d73",
       "craft",
-      7062
+      7133
      ]
     },
     "melissaortarealtor-pieces-1.md": [
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "ba15008bc2c755f3",
+     "cd69b8181e2962f8",
      "order-steps",
      30416
     ]
@@ -11802,9 +11802,9 @@
     "judge-standards.md": [
      "Judge standards",
      "Generated by tools/gen-judge-standards.mjs from...",
-     "d935aa7b20571a48",
+     "9c278a36e01de12a",
      "review-bar",
-     123859
+     124031
     ],
     "knowledge-pack.md": [
      "Knowledge pack standard",
@@ -11823,58 +11823,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "c3779524f7423c16",
+     "1d5eb95879fda1c2",
      "rules",
-     5620
+     5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Launch or unpause a campaign",
-     "fdf16d3a9986baec",
+     "Auto-created ads and auto-set targeting",
+     "dff7d15025454852",
      "rules",
-     4865
+     5055
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Test programme.",
-     "6f7d3918e7ec6f6a",
+     "Research pull rules.",
+     "24417b3b99b53e13",
      "rules",
-     8065
+     8109
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person who makes the grant.",
-     "83c906c386b85917",
+     "Performed by: the client.",
+     "7b96756384884067",
      "rules",
-     9537
+     9470
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: request-routing needs service-plan (signed...",
-     "6d5ef7e35e84c333",
+     "Row: website-concept needs brand-guidelines (si...",
+     "96769a7a21ab2092",
      "rules",
-     9469
+     9489
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: once.",
-     "b1fa5f152b78db5b",
+     "3abb204c1862d61c",
      "rules",
-     8430
+     8336
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: organic-social. Cadence: weekly.",
-     "5e1fc5658ad4080f",
+     "Service: paid. Cadence: quarterly.",
+     "cc4ea13e518923b8",
      "rules",
-     8440
+     8380
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
-     "Service: logo-identity. Cadence: once.",
-     "c1a4c4d71b9cbd7a",
+     "Service: standalone. Cadence: weekly.",
+     "4b3664a9b2f39e3b",
      "rules",
-     966
+     218
     ],
     "product-policy.md": [
      "The product policy map",
@@ -12169,7 +12169,7 @@
    "cd-rubric.json": [
     "cd-rubric.json",
     "\"The creative director's rubric (LEDGER 4oh)....",
-    "186d238905770e3b",
+    "ab17ba16b11645d3",
     "review-bar",
     2769
    ],
@@ -12183,9 +12183,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "c2066e1fbd80a353",
+    "0a2347c9563afd8d",
     "rules",
-    7105
+    7096
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -18491,9 +18491,9 @@
       "comfyui-repair.md": [
        "ComfyUI for repair: inpaint, upscale and fill o...",
        "Verified: 2026-12-14",
-       "741a372e6db31c6a",
+       "9a9037aafda7a963",
        "studies",
-       3730
+       3963
       ],
       "compositing-colour-viewing.md": [
        "Colour in the compositor: view, working space a...",
@@ -18571,9 +18571,9 @@
      "brief-enlarge-and-repair.md": [
       "Playbook: brief enlargement and generated-foota...",
       "Verified: 2026-12-10",
-      "dafa389eacc699fa",
+      "94367e18ce84ab3d",
       "craft",
-      3200
+      3324
      ],
      "brief-the-desk.md": [
       "Playbook: brief the desk (roto, clean-up, relight)",
@@ -18613,9 +18613,9 @@
      "enlarge-and-add-frames.md": [
       "Playbook: enlarge and add frames",
       "Verified: 2026-12-06",
-      "0cf78201409154c7",
+      "aab015ad1176eb20",
       "craft",
-      3186
+      3356
      ],
      "glass-caustics-and-hero-finish.md": [
       "Playbook: glass, caustics and the hero finish",
@@ -20605,9 +20605,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "7aeed75d0cea99c3",
+      "dd61b5e09b36746e",
       "review-bar",
-      7179
+      7168
      ],
      "script-review.md": [
       "Checklist: script review",
@@ -21606,9 +21606,9 @@
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
      "campaign is offered or sent (4uf); only order s...",
-     "fb97c7f99c51c502",
+     "86f670298809ae6e",
      "craft",
-     14736
+     14658
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -21679,9 +21679,9 @@
      "rimal-lifecycle-report.md": [
       "Lifecycle report (`lifecycle-report`)",
       "AED 210,000 monthly revenue; flows made AED 30,...",
-      "72ae4752904e3dcb",
+      "6317f3baaff31f7d",
       "studies",
-      3753
+      3732
      ],
      "rimal-roastery-flows.md": [
       "Lifecycle map (`lifecycle-map`)",
@@ -22242,9 +22242,9 @@
      "email-campaign.md": [
       "Playbook: plan, build, check and send an email...",
       "is planned, quoted or sent for anyone.",
-      "16980cf212b95757",
+      "a9fab1f8e8b842e8",
       "craft",
-      4448
+      4403
      ],
      "incident-misend-deliverability.md": [
       "Playbook: mis-send and deliverability incidents",
@@ -22256,9 +22256,9 @@
      "launch-send.md": [
       "Playbook: the flagship launch send on a new pla...",
       "Verified: 2026-12-11",
-      "b45ad50066a79ad3",
+      "351e9b1bbb82006e",
       "craft",
-      5253
+      5207
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
@@ -22361,9 +22361,9 @@
      "whatsapp-marketing.md": [
       "Playbook: WhatsApp marketing",
       "is planned, quoted or sent for anyone.",
-      "3e0b41d4ea193c6d",
+      "22e26ef96e06d66b",
       "craft",
-      9306
+      9261
      ]
     },
     "sources.md": [
@@ -22381,13 +22381,6 @@
       "studies",
       3461
      ],
-     "email-campaign.md": [
-      "Template: email-campaign",
-      "Artifact `email-campaign`: a build sheet for on...",
-      "1563d5acc5fa5db0",
-      "craft",
-      3673
-     ],
      "lifecycle-map.md": [
       "Template: lifecycle-map",
       "Artifact `lifecycle-map`, produced by this role...",
@@ -22398,9 +22391,9 @@
      "lifecycle-report.md": [
       "Template: lifecycle-report",
       "Artifact `lifecycle-report`: the monthly email,...",
-      "78cdc9f61f1960b8",
+      "0048a1e6d0d58c68",
       "studies",
-      2708
+      2685
      ]
     },
     "tools.md": [
@@ -23806,16 +23799,16 @@
     "models-and-limits.md": [
      "Models and limits",
      "Verified: 2026-12-10",
-     "63407e9fe1f092bf",
+     "02d7718b358ad43a",
      "craft",
-     4760
+     4733
     ],
     "music-api.md": [
      "Music: the API",
      "Verified: 2026-12-10",
-     "d7ee6b1ff50250a4",
+     "86740188848873e0",
      "craft",
-     8247
+     8266
     ],
     "music-craft.md": [
      "Music: craft",
@@ -23862,9 +23855,9 @@
     "sources.md": [
      "Sources",
      "Every source opened and read for this pack. Ret...",
-     "2eb80adfc908172f",
+     "d20c1bf5bb024463",
      "studies",
-     16371
+     17209
     ],
     "speech-request.md": [
      "The speech request",
@@ -23896,10 +23889,10 @@
     ],
     "voice-design.md": [
      "Voice design and remix",
-     "Verified: 2026-12-14",
-     "b3edd26c1e89a1eb",
+     "Verified: 2026-12-24",
+     "8bdd9251d081e306",
      "craft",
-     4496
+     4874
     ],
     "voice-job-router.md": [
      "Which tool for a voice job: isolation, changer...",
@@ -23917,10 +23910,10 @@
     ],
     "voices.md": [
      "Voices",
-     "Verified: 2026-12-10",
-     "93d40f6d399e5440",
+     "Verified: 2026-12-24",
+     "4eb535b06a7d767f",
      "craft",
-     4477
+     4745
     ],
     "worked-examples.md": [
      "Worked examples",
@@ -27406,9 +27399,9 @@
      "cutouts-and-masters.md": [
       "Cut-outs, resizing, sharpening, TIFF, masters a...",
       "Verified: 2026-12-06",
-      "52c5967ca6063304",
+      "9fbadad1b101e424",
       "craft",
-      7614
+      7659
      ],
      "data-charts.md": [
       "Data and charts in graphics",
@@ -28898,9 +28891,9 @@
     "standards-ad.md": [
      "Standards for an ad",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "f64404bafc21c840",
+     "3df1fa15f7be8b1c",
      "review-bar",
-     4197
+     4240
     ],
     "standards-card-page.md": [
      "Standards for a card-page",
@@ -28954,16 +28947,16 @@
     "standards-page.md": [
      "Standards for a page",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "0c0b69e50d43285b",
+     "f9a1e17392cbff28",
      "review-bar",
-     9317
+     9360
     ],
     "standards-post.md": [
      "Standards for a post",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "2cc5210f8a8c2a41",
+     "6ae4b124cdd00012",
      "review-bar",
-     4105
+     4148
     ],
     "standards-report.md": [
      "Standards for a report",
@@ -28975,9 +28968,9 @@
     "standards-story.md": [
      "Standards for a story",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "36b04eda29e226c0",
+     "8a012fab293aa99b",
      "review-bar",
-     4206
+     4249
     ],
     "standards-ui-component.md": [
      "Standards for a ui-component",
@@ -32908,9 +32901,9 @@
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-23",
-     "c98d34c6493e8063",
+     "4c7e4a0cecfe7d27",
      "craft",
-     7077
+     7184
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -33055,16 +33048,16 @@
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "2e743213700bb668",
+     "1017b4600d75db94",
      "craft",
-     14149
+     14355
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
      "Verified: 2026-12-14",
-     "8376723199fb1a65",
+     "7c9020b13cdc55da",
      "craft",
-     8191
+     8260
     ],
     "video-from-image.md": [
      "Video from a still, or between frames",
@@ -35470,9 +35463,9 @@
     "delivery-ceilings.md": [
      "Delivery ceilings: the rule for choosing an output",
      "Verified: 2026-12-14",
-     "e48fdd4e58c1e9b9",
+     "7bf0077c674644c7",
      "craft",
-     8391
+     8409
     ],
     "email.md": [
      "Email: widths, weights, client quirks, dark mode",
@@ -40295,9 +40288,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "9a79849bebfc7e99",
+      "c4aefed17a8a94e8",
       "order-steps",
-      8047
+      8020
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -42456,9 +42449,9 @@
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
-       "e14b88549ac2a8ca",
+       "8fba21a4578395c5",
        "studies",
-       9867
+       9997
       ],
       "energy-industrial-engineering.md": [
        "Energy, industrial and engineering: the minimum...",
@@ -42470,9 +42463,9 @@
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "cad977db1c704817",
+       "484178913aeb1f41",
        "studies",
-       11404
+       11409
       ],
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
@@ -42491,9 +42484,9 @@
       "healthcare-biotech-wellness.md": [
        "Sector bar: healthcare, biotech and wellness",
        "The least a website of ours may be in this sect...",
-       "0d73c48d151c8f0d",
+       "d32c45bda8ebfa55",
        "studies",
-       7715
+       7829
       ],
       "index.md": [
        "Sector bars: what a website must reach",
@@ -42512,23 +42505,23 @@
       "museums-culture-education.md": [
        "Museums, culture and education: the minimum web...",
        "The owner's floor for this sector. No site of o...",
-       "a52f73acb2e81a31",
+       "7a32e3a55906ed72",
        "studies",
-       10929
+       10945
       ],
       "real-estate-architecture-hospitality.md": [
        "Sector bar: real estate, architecture and hospi...",
        "The least a website of ours may be in this sect...",
-       "b24c56eef591f7fa",
+       "688d195baf0f32ef",
        "studies",
-       7768
+       7882
       ],
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "33ffdb65bf9a7f38",
+       "5af17e901b95f0d9",
        "studies",
-       10376
+       10492
       ]
      },
      "social": {
@@ -42796,16 +42789,16 @@
       "anduril.md": [
        "Anduril",
        "a 768-wide tablet",
-       "0bad4865ca7e9ce0",
+       "a6c6247a98d37a8e",
        "studies",
-       14064
+       14060
       ],
       "anima-wellness.md": [
        "Anima (therapy practice world)",
        "no-code 3D builder, with invented practice content",
-       "4a3d500da0abc175",
+       "f06688bae4589c18",
        "studies",
-       12602
+       12594
       ],
       "arcord.md": [
        "Arcord Web Studio",
@@ -42817,9 +42810,9 @@
       "artis-milky-way.md": [
        "ARTIS, from the Milky Way to a microbe",
        "and families. The site is an unofficial concept...",
-       "683c45b60d329edc",
+       "a86a0470f8036da6",
        "studies",
-       17014
+       17081
       ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
@@ -42873,9 +42866,9 @@
       "casa-momo.md": [
        "Casa Momo",
        "film, warm photography, large type, one object...",
-       "06aa387049f08421",
+       "41b228fc9ad1624b",
        "studies",
-       11766
+       11802
       ],
       "cat-labs.md": [
        "Cat Labs",
@@ -42887,9 +42880,9 @@
       "chartogne-taillet.md": [
        "Chartogne-Taillet",
        "wine, history and contact pages",
-       "e424341a00f19d43",
+       "eb4177168e923436",
        "studies",
-       16050
+       16105
       ],
       "chef-masa.md": [
        "Chef Masa",
@@ -42922,23 +42915,23 @@
       "dior-dioriviera.md": [
        "Dioriviera (Christian Dior, collection world)",
        "NOT VISITED: the house's sites are barred to au...",
-       "036515767bdefc08",
+       "4f9dbb01b171abef",
        "studies",
-       8458
+       8494
       ],
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
        "NOT VISITED: the house's site is barred to auto...",
-       "93d51e75e5a63a18",
+       "77095ca3ed5577b5",
        "studies",
-       10394
+       10390
       ],
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "881b1b2e0f1a2109",
+       "709609019b61800c",
        "studies",
-       8815
+       8902
       ],
       "estheet.md": [
        "Estheet",
@@ -42950,9 +42943,9 @@
       "everswap.md": [
        "EverSwap",
        "pools; liquidity providers, traders and borrowers",
-       "707aa3930a651ad4",
+       "4d3d31f5ff0832e6",
        "studies",
-       13870
+       13903
       ],
       "explore-primland.md": [
        "Explore Primland",
@@ -42971,44 +42964,44 @@
       "floema.md": [
        "Floema",
        "and signage in recycled materials",
-       "21bc307e3cc731c9",
+       "06e45a3896e76a72",
        "studies",
-       16619
+       16604
       ],
       "forge-automotive.md": [
        "Forge Automotive",
        "(\"Powered by WRPD\"), both named in the menu",
-       "607b872c3346ae6c",
+       "7c229d54ef3535a1",
        "studies",
-       20247
+       20334
       ],
       "general-fusion.md": [
        "General Fusion",
        "a 768-wide tablet",
-       "38adf21afbfcb69c",
+       "872ac46ba79b51e4",
        "studies",
-       12589
+       12660
       ],
       "good-meat.md": [
        "GOOD Meat",
        "Times below are seconds in the desktop recordin...",
-       "4c472a7f2e2cfc88",
+       "b5068748a8c67b7b",
        "studies",
-       14268
+       14278
       ],
       "google-cloud-healthcare.md": [
        "Google Cloud healthcare demos",
        "address listed on the award page, now redirects...",
-       "fdeca39afd13ba35",
+       "cf91cd2565fe7715",
        "studies",
-       8460
+       8500
       ],
       "gucci-dive.md": [
        "Gucci Dive",
        "NOT VISITED: the house's site refuses automated...",
-       "3645571b4182f71e",
+       "60d8184870c7f6c8",
        "studies",
-       9197
+       9193
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -43090,9 +43083,9 @@
       "hanwha-ocean.md": [
        "Hanwha Ocean (FPSO)",
        "FPSO page: https://www.hanwhaocean.com/en/whatw...",
-       "e7b3aa2317870b57",
+       "f7b0851225025a3c",
        "studies",
-       12708
+       12704
       ],
       "hodl-swiss.md": [
        "HODL.swiss",
@@ -43104,23 +43097,23 @@
       "hubtown.md": [
        "Hubtown",
        "drawn city map of its projects, and ordinary co...",
-       "84257e10c61d1fff",
+       "c8e8b4a9e1a07332",
        "studies",
-       21440
+       21445
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
        "OverpassIP); partners, investors and followers...",
-       "a7f0ce3e9706bc71",
+       "c093605323124d67",
        "studies",
-       17272
+       17295
       ],
       "index.md": [
        "Websites: studied library",
        "Live sites studied by eye on 2026-12-11, each f...",
-       "f86e4a4b69d69d87",
+       "97ce6d13419d6848",
        "studies",
-       18277
+       18340
       ],
       "ironflow.md": [
        "Ironflow",
@@ -43139,9 +43132,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "25d40a5eda809db2",
+       "7c693224b2e1d0cc",
        "studies",
-       14040
+       14090
       ],
       "kpr.md": [
        "KPR",
@@ -43153,9 +43146,9 @@
       "kriss-ai.md": [
        "Kriss.ai",
        "3D clinic whose rooms are the product's uses",
-       "22ec104870dbe602",
+       "23f0bacd9720da84",
        "studies",
-       13513
+       13524
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -43167,9 +43160,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "2969d6b5402529a6",
+       "2f550bec2c49c870",
        "studies",
-       21377
+       21395
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -43181,9 +43174,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages; the maker does not say)",
-       "f1970ef35e1a42c6",
+       "0cb6b1fafb729f6f",
        "studies",
-       21255
+       21298
       ],
       "likuid-studio.md": [
        "Likuid Studio",
@@ -43216,30 +43209,30 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "ab3c72da4eeff027",
+       "7f212c2cb39662eb",
        "studies",
-       15094
+       15090
       ],
       "moncler-mondogenius.md": [
        "Moncler Mondogenius (nearest project found for...",
        "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
-       "9ca1c60d66052411",
+       "216ea93f47b166f2",
        "studies",
-       6473
+       6509
       ],
       "monet-100.md": [
        "100 Years Without Monet",
        "views, a catalogue of all works",
-       "cb889a77e60c937f",
+       "782cc6ddf96fb38d",
        "studies",
-       20975
+       21012
       ],
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "3cbf1e932e60bcc1",
+       "4eeaca77f5e56149",
        "studies",
-       24252
+       24287
       ],
       "motive-one.md": [
        "Motive",
@@ -43251,9 +43244,9 @@
       "navigate.md": [
        "Navigate",
        "Site of the Day 16 April 2025",
-       "ceabb00d8626b05e",
+       "95f3a1fa3bbe6e34",
        "studies",
-       7477
+       7544
       ],
       "nether.md": [
        "Nether Inc.",
@@ -43272,44 +43265,44 @@
       "on-energy.md": [
        "ON.energy",
        "units for AI data centres",
-       "40810be3fdf859f2",
+       "81120b38be89155c",
        "studies",
-       26644
+       26685
       ],
       "one-grain.md": [
        "One Grain",
        "from rock to city; the general public and schools",
-       "65d31a88607d73c3",
+       "6a65c48571906ad0",
        "taste",
-       2711
+       2772
       ],
       "oryzo.md": [
        "Oryzo AI",
        "brands its craft through a product that does no...",
-       "080a35bea01cd588",
+       "f41b59b9f0684722",
        "studies",
-       18659
+       18651
       ],
       "pebble.md": [
        "Pebble",
        "phone (520 x 1126 recorded), tablet (1024 x 136...",
-       "8920748cb9e7ec96",
+       "90ec00ab1d0b92ec",
        "studies",
-       17562
+       17613
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",
        "Times are seconds in the desktop recording (172...",
-       "f7e680bbfd89b96d",
+       "c869d35fa642bfc8",
        "studies",
-       16045
+       16122
       ],
       "polestar.md": [
        "Polestar",
        "https://www.polestar.com/global/concept-cars/ a...",
-       "aa43c7754a777922",
+       "4c35363a9dc32530",
        "studies",
-       24506
+       24554
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -43321,16 +43314,16 @@
       "rivian.md": [
        "Rivian",
        "says (the maker's name is the list's)",
-       "ba180772389c4e2e",
+       "4a7a7e3014217d4b",
        "studies",
-       18165
+       18190
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
        "390, tablet 768 and 1024 (to the world view)",
-       "294336084be39807",
+       "ccc005958cd232c4",
        "studies",
-       19163
+       19157
       ],
       "sail-racing.md": [
        "Sail Racing",
@@ -43349,16 +43342,16 @@
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
        "case page (makemepulse.com/case-study/no-fishin...",
-       "2518574e4320d68c",
+       "de916f96dc46027b",
        "studies",
-       16574
+       16621
       ],
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "61c1ba37677cf0a9",
+       "1e62a2769cf9922a",
        "studies",
-       17194
+       17212
       ],
       "shaky.md": [
        "Shaky Lab",
@@ -43370,16 +43363,16 @@
       "siena-film.md": [
        "Siena Film Foundation",
        "partners, viewers",
-       "efa46d2b07ae5936",
+       "4361546eb9e9369f",
        "studies",
-       14474
+       14504
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
        "investors and pharma partners",
-       "9bf7bfd89b78fcae",
+       "ef1ae3b3e20276f2",
        "taste",
-       3052
+       3117
       ],
       "slx-management.md": [
        "SLX Management",
@@ -43391,9 +43384,9 @@
       "springs.md": [
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
-       "339a81e157eb9923",
+       "69a4e9f9b6fb44f7",
        "studies",
-       12561
+       12539
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
@@ -43405,16 +43398,16 @@
       "star-atlas.md": [
        "Star Atlas",
        "a separate scroll flight in 3D (the \"Experien...",
-       "8bd1eb9c3e1b2eef",
+       "e9374fe1a8746424",
        "studies",
-       19196
+       19242
       ],
       "terminal-industries.md": [
        "Terminal Industries",
        "plain sales page",
-       "6e922b478ce3a191",
+       "73893839565da191",
        "studies",
-       12755
+       12791
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
@@ -43426,9 +43419,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "cd91169390d83e50",
+       "70b9c62944a315c5",
        "studies",
-       12489
+       12507
       ],
       "umami-land.md": [
        "Umami Land (studied from films, not visited)",
@@ -43517,16 +43510,16 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "7821bf18264dd122",
+       "68472405636a3053",
        "studies",
-       18274
+       18272
       ],
       "zettajoule.md": [
        "ZettaJoule",
        "hydrogen; industrial buyers, investors, recruits",
-       "043ec9adb5600b77",
+       "5222e411d9ce30ef",
        "studies",
-       17566
+       17603
       ]
      }
     },
@@ -43591,9 +43584,9 @@
     "SKILL.md": [
      "Trend and Culture Analyst",
      "You tell the agency what is rising in the Emira...",
-     "1737c4585c947775",
+     "e4556c66911adaa7",
      "craft",
-     11866
+     11865
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -45119,9 +45112,9 @@
     "SKILL.md": [
      "Web blocks",
      "Generated from the `WEB_BLOCKS` of each package...",
-     "399410734cff75c2",
+     "0fdbaebabd551db4",
      "craft",
-     3756
+     3771
     ],
     "background.md": [
      "Web blocks: background",
@@ -45175,9 +45168,9 @@
     "media.md": [
      "Web blocks: media",
      "Generated by `npm run gen`. Do not edit by hand.",
-     "0d99263d78831d76",
+     "65a473eab2134721",
      "craft",
-     3773
+     4387
     ],
     "navigation.md": [
      "Web blocks: navigation",
@@ -45196,9 +45189,9 @@
     "placeable.md": [
      "Web page build: the gates and the blocks",
      "Generated by `npm run gen` from the block catal...",
-     "cfe8c6d09096e773",
+     "09b4451258521312",
      "rules",
-     31382
+     31602
     ],
     "scene.md": [
      "Web blocks: scene",
@@ -45672,9 +45665,9 @@
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
       "Use when the owner or a client asks for a live...",
-      "66771e5f5d23f2de",
+      "f629bbac4b60f6fe",
       "craft",
-      7373
+      7360
      ],
      "scene-fallbacks-and-rtl.md": [
       "Scene fallbacks, reduced motion, and Arabic in...",
@@ -46034,9 +46027,9 @@
       "cap-scrollseq.md": [
        "Scroll sequence: pre-rendered frames or video u...",
        "Verified: 2026-12-14",
-       "5289ffdb495f3df6",
+       "eed450f5c270817a",
        "studies",
-       9338
+       9640
       ],
       "cap-shaders.md": [
        "Custom GLSL shaders: gradient, liquid, fluid, g...",
@@ -46963,11 +46956,11 @@
        4157
       ],
       "media-render.md": [
-       "`media_render`: 3D shots as frames, film or a m...",
-       "Verified: 2026-12-15 against the contract and t...",
-       "9ff10a7e0bd01e83",
+       "`media_render`: 3D shots as stills, film, model...",
+       "Verified: 2026-12-24 against the contract and t...",
+       "9f0cc7e63a920883",
        "studies",
-       3583
+       4080
       ],
       "shot-source.md": [
        "The shot `source` for `media_render`",
@@ -47007,9 +47000,9 @@
       "site-workspace.md": [
        "`site_workspace`: write, build and preview a site",
        "Verified: 2026-12-15 against the contract, the...",
-       "c12e17bc8bfd20f3",
+       "99f64680cb3b7b84",
        "studies",
-       5036
+       5250
       ],
       "web-capture.md": [
        "`web_capture`: pictures of an allowed page",
@@ -47768,9 +47761,9 @@
       "README.md": [
        "Scroll sequence starter",
        "A pinned canvas that shows a pre-rendered frame...",
-       "00a9fbabbff4820c",
+       "bf6ef3b4c97ce691",
        "craft",
-       999
+       1439
       ]
      },
      "cap-shaders-starter": {

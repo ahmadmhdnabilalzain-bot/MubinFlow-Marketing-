@@ -8,7 +8,6 @@ import { adsShownKey } from "../src/ads-preview";
 import { at, C, ORDER, own, rig, START } from "./ads-kit";
 
 const ARABIC = /[\u0600-\u06FF]/;
-
 async function changed(regulated: boolean) {
   const r = rig({ regulated });
   r.ports.preview.rewrite = async (_c, _o, old) => old;
@@ -24,7 +23,7 @@ async function changed(regulated: boolean) {
 
 describe("the mail of a changed ad", () => {
   for (const regulated of [false, true]) {
-    it(`is sent once, in Arabic too (regulated: ${regulated})`,
+    it(`is sent once, in both languages (regulated: ${regulated})`,
       async () => {
         const { all, told } = await changed(regulated);
         expect(all.filter((m) => m.key === adsShownKey(ORDER,
@@ -33,6 +32,8 @@ describe("the mail of a changed ad", () => {
         expect(told[0]!.ar).toMatch(ARABIC);
         expect(told[0]!.en).not.toMatch(ARABIC);
         expect(told[0]!.link).toBeDefined();
+        // the owner named no round for an ad: the notice promises none
+        expect(told[0]!.en).not.toMatch(/round/i);
         // no silence is promised to a client it can never approve for
         expect(told[0]!.en.includes("hours")).toBe(!regulated);
       });

@@ -4,7 +4,9 @@ Read on 2026-12-11. Detail in `picture-gpt-image-2-6.md`,
 `picture-nano-banana-3.md`, `picture-seedream-5-5.md`, `picture-soul.md`.
 
 Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
-lay lettering by code and use no generation upscaler.
+lay lettering by code.
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
 GPT Image, Seedream and Soul are compared as records only.
 
 | Point | GPT Image 2.6 | Nano Banana 3 | Seedream 5.5 | Soul 2.0 |
@@ -32,8 +34,8 @@ Image 2.6 and Seedream 5.5.
 - Arabic wording inside a picture is unproven for all four. Google
   names ar-EG for best results and BytePlus accepts Arabic prompts; no
   maker states that drawn Arabic letters join and run right to left
-  correctly. Rule: no words are generated inside a picture; code lays all
-  lettering, Arabic and English, and every glyph is proofed.
+  correctly. Rule: no words are generated inside a delivered picture; code
+  lays all lettering, Arabic and English, and every glyph is proofed.
 - Edit precision: use Nano Banana 3's hard mask or OpenAI's markup when
   an area must change and the rest must not; both makers still advise
   checking the rest.

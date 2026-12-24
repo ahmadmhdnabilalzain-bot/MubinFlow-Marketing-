@@ -97,11 +97,12 @@ test('live (stand-ins): one make record, the png written, then held',
       flow: flow(f, log), jobNumber: 'j', makers: makersFor(seams(log)) });
     assert.equal(r.ok, true, JSON.stringify(r));
     assert.deepEqual(log.map((x) => x.split(':')[0]),
-      ['ask', 'image', 'image', 'step']);
+      ['ask', 'image', 'step']);
     const o = JSON.parse(fs.readFileSync(f, 'utf8'));
     const rec = o.records.at(-1);
     assert.equal(rec.kind, 'make');
-    assert.equal(rec.costUsd, 0.5);
+    // one picture, not two
+    assert.ok(Math.abs(rec.costUsd - 0.3) < 1e-9, String(rec.costUsd));
     assert.ok(fs.existsSync(path.resolve(rec.files[0])));
     assert.equal(stateOf(o).step, 'ready-to-judge');
     assert.equal(stateOf(o).of, 'website-concept-pictures');

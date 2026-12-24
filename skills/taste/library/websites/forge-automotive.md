@@ -368,16 +368,17 @@ change and a bright gradient button.
   happens next.
 - Keep labels at 12 px or more; do not gate any page.
 
-For a small client: eight to twelve good photos, the two-colour ground,
-the serif, scroll reveals and one signature wipe; skip the gate.
+For a small client: eight to twelve good photos, the two-colour ground, the
+serif, scroll reveals, one signature wipe and a short film of one build; skip
+the gate.
 
-Recipe: 20 to 30 retouched photos from the client (details, service
-work, whole cars on a dark floor, the same cars outdoors); a display
-serif and a sans; scroll-bound move, mask and opacity steps; words and
-letters split for reveals; a flare-and-beam overlay bound to scroll; a
-page change that scales the old view into the menu (tiles clipped at
-the edges). No 3D is needed. The client supplies the photos, the
-builds' facts and the prices.
+Recipe: 20 to 30 retouched photos from the client (details, service work,
+whole cars on a dark floor, the same cars outdoors); a display serif and a
+sans; scroll-bound move, mask and opacity steps; words and letters split for
+reveals; a flare-and-beam overlay bound to scroll; a page change that scales
+the old view into the menu (tiles clipped at the edges). No live 3D is needed:
+the client's film or a rendered sequence is the depth (5bb). The client
+supplies the photos, the builds' facts and the prices.
 
 ## Second look
 
@@ -409,7 +410,7 @@ upload and a message; the earlier recordings are in the store.
 
 ## Where this stands
 
-Sheets seen of made, by `tools/sheets-seen.mjs`, all read by lane r1:
+Sheets seen of made, by the sheet counter, all read by lane r1:
 desktop 257 of 257 sheets, phone 31 of 31 sheets, tablet 8 of 8 sheets,
 return visit 37 of 37 sheets, last desktop return 34 of 34 sheets and
 tablet return 35 of 35 sheets. The tool also counts each folder's sound

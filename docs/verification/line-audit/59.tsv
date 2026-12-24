@@ -1,10 +1,62 @@
 skills/motion-design/film-titles.md	87	9fdc0314ae76	-	0	order a film's titles and cards at set lengths
 docs/benchmarks/makers/picture-flux-3-1-road.md	42	18479d5c2c05	-	0	use Flux 3.1 picture fields and prices on fal
 docs/benchmarks/makers/picture-muse-image-2-road.md	28	dc0efec8e794	-	0	send Muse Image fields and prices on fal
-docs/benchmarks/makers/picture-nano-banana-3-road.md	74	829a746922d3	-	0	use Nano Banana fields, layers and prices on fal
+docs/benchmarks/makers/picture-nano-banana-3-road.md	78	354c2f70442d	-	0	use Nano Banana 3 fields and prices on fal
 docs/benchmarks/makers/sound-elevenlabs.md	88	71cc19fa9fc7	-	0	direct speech, sound effects and music with ElevenLabs
 docs/benchmarks/makers/video-happy-wan-owner.md	50	ebf95c759c4e	-	0	let owner points override the Happy Wan maker's pages
 docs/benchmarks/makers/video-happy-wan-road.md	65	4dd3d59d1a70	-	0	send Happy Wan fields, files and billing on fal
 docs/benchmarks/makers/video-happy-wan.md	287	1dee097d93bb	-	0	write Happy Wan shots, references, acting and sound
 docs/benchmarks/makers/video-muse-owner.md	38	bb82ff155335	-	0	let owner points override the Muse Video maker's pages
 docs/benchmarks/makers/video-muse-road.md	47	1eb4a4d89473	-	0	send Muse Video fields, limits and input clips
+skills/taste/library/websites/anduril.md	295	0bad4865ca7e	a6c6247a98d3	1	Shows a defence maker's product pages built from filmed hardware.
+skills/taste/library/websites/anima-wellness.md	275	4a3d500da0ab	f06688bae458	1	Shows a wellness brand's calm product world and soft scroll chapters.
+skills/taste/library/websites/artis-milky-way.md	364	683c45b60d32	a86a0470f803	2	Turns a museum's galaxy lesson into a scroll flight with narration.
+skills/taste/library/websites/autopilot.md	282	16b277ebdff9	-	0	Launches an investing app with dot-screened 3D and short claims.
+skills/taste/library/websites/bbf.md	322	1113b092869a	-	0	Presents an investment firm through quiet type and restrained motion.
+skills/taste/library/websites/bennos-light.md	304	9a9c0ebcb6fe	-	0	Tells a testimony through light, stillness and careful reading pages.
+skills/taste/library/websites/cartier-le-choeur-des-pierres.md	353	865bb6e9f525	-	0	Stages a jewellery collection as a slow story of stones.
+skills/taste/library/websites/cartier-watches-and-wonders.md	418	cda194502099	-	0	Builds a watch fair campaign world with modelled rooms.
+skills/taste/library/websites/casa-momo.md	275	06aa387049f0	41b228fc9ad1	1	Sells a guest house with rooms, host, reviews and booking.
+skills/taste/library/websites/chartogne-taillet.md	344	e424341a00f1	eb4177168e92	1	Draws a champagne grower's plots as a line-art map.
+skills/taste/library/websites/dior-dioriviera.md	213	036515767bde	4f9dbb01b171	2	Builds a fragrance world from the collection's own print.
+skills/taste/library/websites/dior-rouge-dior.md	242	93d51e75e5a6	77095ca3ed55	1	Launches a lipstick with product turns and shade choices.
+skills/taste/library/websites/esa-eclipse-trio.md	214	881b1b2e0f1a	709609019b61	2	Turns eclipse dates and safety into ring-shaped navigation.
+skills/taste/library/websites/everswap.md	299	707aa3930a65	4d3d31f5ff08	2	Explains a finance protocol as a journey through landscape.
+skills/taste/library/websites/explore-primland.md	416	36be30502e0a	-	0	Lets visitors explore a resort on a modelled map.
+skills/taste/library/websites/floema.md	349	21bc307e3cc7	06e45a3896e7	2	Displays a materials maker's surfaces, filters, downloads and enquiries.
+skills/taste/library/websites/forge-automotive.md	420	607b872c3346	7c229d54ef35	3	Shows a workshop's builds through retouched photographs and reveals.
+skills/taste/library/websites/general-fusion.md	270	38adf21afbfc	872ac46ba79b	2	Explains a fusion machine with rendered film and controls.
+skills/taste/library/websites/good-meat.md	316	4c472a7f2e2c	b5068748a8c6	2	Argues a food brand's case in short claims and loops.
+skills/taste/library/websites/google-cloud-healthcare.md	204	fdeca39afd13	cf91cd2565fe	2	Demonstrates services as small machines the visitor operates.
+skills/taste/library/websites/gucci-dive.md	224	3645571b4182	60d8184870c7	1	Wraps a luxury campaign in a small browser game.
+skills/taste/library/websites/hanwha-ocean.md	274	e7b3aa231787	f7b085122502	1	Explains a ship builder's vessel part by part.
+skills/taste/library/websites/hubtown.md	385	84257e10c61d	c8e8b4a9e1a0	2	Presents a developer's projects on a drawn map and film.
+skills/taste/library/websites/kombu.md	311	25d40a5eda80	7c693224b2e1	2	Sells a few drink flavours, one screen each.
+skills/taste/library/websites/kpr.md	406	8b9bbae4aa23	-	0	Builds a collectible world with chapters and playful transitions.
+skills/taste/library/websites/kriss-ai.md	293	22ec104870db	0f8eca4a8120	2	Explains an AI product inside a cut-away building.
+skills/taste/library/websites/landonorris.md	407	2969d6b54025	2f550bec2c49	1	Sells an athlete's brand with portrait reveal and merchandise.
+skills/taste/library/websites/lightship.md	442	f1970ef35e1a	0cb6b1fafb72	1	Sells an electric trailer by showing states and use.
+skills/taste/library/websites/m2-clinic.md	324	1e3a6450c3c8	-	0	Introduces a clinic's services, team and booking in chapters.
+skills/taste/library/websites/messenger-abeto.md	312	ab3c72da4eef	7f212c2cb396	1	Offers a small 3D delivery game as studio calling card.
+skills/taste/library/websites/moncler-mondogenius.md	177	9ca1c60d6605	216ea93f47b1	2	Runs an online fashion show across themed worlds.
+skills/taste/library/websites/montfort.md	462	3cbf1e932e60	4eeaca77f5e5	2	Presents a trading group over a drifting modelled landscape.
+skills/taste/library/websites/navigate.md	192	ceabb00d8626	95f3a1fa3bbe	2	Explains a data platform with a drawn guide character.
+skills/taste/library/websites/on-energy.md	499	40810be3fdf8	81120b38be89	1	Explains energy storage by scrubbing a rendered product sequence.
+skills/taste/library/websites/oryzo.md	377	080a35bea01c	f41b59b9f068	1	Tells an AI product story with modelled objects and humour.
+skills/taste/library/websites/pebble.md	387	8920748cb9e7	90ec00ab1d0b	1	Sells an electric trailer with film, tour and ordering.
+skills/taste/library/websites/pendereckis-garden.md	325	f7e680bbfd89	c869d35fa642	2	Makes a scanned garden a musical walk through points.
+skills/taste/library/websites/polestar.md	475	aa43c7754a77	4c35363a9dc3	1	Sells electric cars with quiet studio pictures and ordering.
+skills/taste/library/websites/rivian.md	371	ba180772389c	4a7a7e301421	2	Sells vehicles through film of real use and configurator.
+skills/taste/library/websites/rspca-animal-futures.md	416	294336084be3	ccc005958cd2	1	Plays out animal welfare choices as a campaign game.
+skills/taste/library/websites/santioni-spirits.md	349	1133080818a2	-	0	Launches a spirit through an illustrated story and product.
+skills/taste/library/websites/sea-shepherd-no-fishing-net.md	372	2518574e4320	de916f96dc46	1	Raises funds by clearing nets from a globe scene.
+skills/taste/library/websites/seed.md	347	61c1ba37677c	1e62a2769cf9	2	Sells supplements with studio pictures, evidence and a quiz.
+skills/taste/library/websites/siena-film.md	307	efa46d2b07ae	4361546eb9e9	2	Turns a film body's titles into video navigation.
+skills/taste/library/websites/springs.md	278	339a81e157eb	69a4e9f9b6fb	3	Sells residence flats with renders, plans and travel times.
+skills/taste/library/websites/star-atlas.md	376	8bd1eb9c3e1b	e9374fe1a874	2	Introduces a space game with point-drawn ships and factions.
+skills/taste/library/websites/terminal-industries.md	282	6e922b478ce3	73893839565d	3	Shows yard software as rendered scenes turned into data.
+skills/taste/library/websites/tracing-art.md	277	cd91169390d8	70b9c62944a3	1	Traces artworks' histories through pinned pictures and a collection cloud.
+skills/taste/library/websites/umami-land.md	239	18f23b44a7ec	-	0	Teaches umami through a painted theme park with props.
+skills/taste/library/websites/vibrant-wellness.md	347	6491e246dacf	-	0	Lets visitors explore a body model to find tests.
+skills/taste/library/websites/zentry.md	397	7821bf18264d	68472405636a	2	Fronts a game platform with huge words and line object.
+skills/taste/library/websites/zettajoule.md	342	043ec9adb560	5222e411d9ce	1	Opens a reactor maker's single product with rendered cutaways.

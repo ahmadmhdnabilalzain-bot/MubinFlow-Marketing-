@@ -7,6 +7,12 @@
  ],
  "infra": [
   {
+   "why": "the film speech render: the loop's render port",
+   "files": [
+    "tools/lib/social-genfilm-speech.mjs"
+   ]
+  },
+  {
    "why": "the app-look dry run's scripted seat: no model is asked",
    "files": [
     "tools/lib/app-look/standin.mjs"
@@ -78,7 +84,8 @@
    "files": [
     "tools/lib/concept-testkit.mjs",
     "tools/lib/sector-bar-live-make-testkit.mjs",
-    "tools/lib/sector-bar-seats-testkit.mjs"
+    "tools/lib/sector-bar-seats-testkit.mjs",
+    "tools/lib/motion-model-testkit.mjs"
    ]
   },
   {
@@ -200,6 +207,12 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "free voice list reads: names, traits and expiry",
+   "files": [
+    "tools/lib/voice-cast.mjs"
+   ]
+  },
   {
    "why": "builds the symbol's picture request; sends nothing",
    "files": [

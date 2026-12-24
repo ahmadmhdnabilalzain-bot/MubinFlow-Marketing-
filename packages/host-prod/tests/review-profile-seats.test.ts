@@ -112,10 +112,11 @@ async function logo(): Promise<string[]> {
   const files: Record<string, unknown> = { "brief.json": { business: "D" },
     "sheet.json": { sector: "bakery", tradeName: { en: "Demo" } } };
   const st = { get: (k: string, d?: unknown) => files[k] ?? d,
+    dir: mkdtempSync(path.join(tmpdir(), "seat-logo-")),
     put: () => {}, save: () => {} };
-  await l.makers({ st, ask: a.ask, profile: { records: await held(),
-    client: CLIENT } }).routes(CLIENT, "o-1", 1)
-    .catch(() => undefined);
+  await l.makers({ st, ask: a.ask, symbols: {},
+    profile: { records: await held(), client: CLIENT } })
+    .routes(CLIENT, "o-1", 1).catch(() => undefined);
   return a.prompts;
 }
 

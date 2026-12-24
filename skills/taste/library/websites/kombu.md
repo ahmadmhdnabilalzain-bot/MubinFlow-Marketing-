@@ -275,7 +275,8 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
 
 - For three or four products: a screen each, own colour, price, button.
 - Design the change between products as one motion of about 2 s.
-- A small client: this structure with three products and no 3D.
+- A small client: this structure with three products, each with a short film
+  or a turn rendered from a model (5bb).
 - Recipe: product photos on transparent ground, fruit or ingredient cut-outs, a
   band layer distorted by a short wave shader or SVG filter, text fade, arrows
   and dots that change the flavour while scroll stays native, a shop cart. The
@@ -304,7 +305,7 @@ Unseen:
 Second look and second return visit, 2026-12-23. Ready for the lead;
 `studied` is not set here.
 
-- Counted with tools/sheets-seen.mjs, the sound picture included: desktop
+- Counted with the sheet counter, the sound picture included: desktop
   62 of 62 sheets, phone 14 of 14 sheets.
 - Return files read at one picture a second; close-ups cut at thirty for
   change, page change, add to cart, menu, footer, cart, swipe, tile hover

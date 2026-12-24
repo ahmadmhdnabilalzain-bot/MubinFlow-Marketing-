@@ -396,11 +396,6 @@
       "read": "Read it",
       "open": "Open the preview",
       "otherTitle": "An approval waits for you",
-      "sendEmail": "An email to your customers",
-      "sendWhatsapp": "A WhatsApp message to your customers",
-      "sendPeople": "Named to receive it: {n}",
-      "sendFailed": "This was not sent: {why}",
-      "sendNo": "Do not send",
       "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
@@ -1000,34 +995,7 @@
       "failed": "We could not send that. Please try again."
     },
     "agent": {
-      "sent": "Thank you. The help agent will answer you here.",
-      "stopped": "Stopped: the help agent is checking. Login kept 24 hours."
-    },
-    "assisted": {
-      "title": "Three ways to connect your domain",
-      "path": {
-        "grant": "Give us access from your provider, if it offers it.",
-        "guide": "Follow the picture guide yourself.",
-        "assisted": "We do it for you, with your login."
-      },
-      "ask": "I'm lost: please do it for me",
-      "askWords": "I am lost at the domain step. Please do it for me.",
-      "user": "Username or email",
-      "pass": "Password",
-      "passHint": "Only here. We do not show it again.",
-      "keep": "Keep it safely for 24 hours",
-      "start": "Connect my domain now",
-      "running": "We are adding your records. This page updates itself.",
-      "code": "Sign-in code",
-      "codeHint": "Your provider sent a code. Type it here; we keep none.",
-      "codeSend": "Send the code",
-      "done": "Done: {n} records added, site checked live, login deleted.",
-      "stopped": "We stopped; a person will look. Login kept 24 hours at most.",
-      "changePassword": "Please change your password with your provider now.",
-      "promise1": "Give your login in this form only, never in the chat.",
-      "promise2": "We lock it away for 24 hours at most.",
-      "promise3": "We delete it as soon as your site is checked live.",
-      "promise4": "We only open the pages for your domain."
+      "sent": "Thank you. The help agent will answer you here."
     },
     "account": {
       "title": "Your account",
@@ -1690,6 +1658,8 @@
     "action": "Pay the full amount",
     "waits": "Nothing after payment starts until it is paid.",
     "brief-not-confirmed": "Confirm your brief first. Then we ask for payment.",
+    "form-not-filled": "Your ads order needs its form filled in first.",
+    "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
     "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "Payment is not open yet. Your order waits here.",
     "no-price": "The price is not set yet. Your order waits here."

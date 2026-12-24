@@ -282,7 +282,7 @@ A cheap version would be a three-column feature grid with stock food.
 - A process page as numbered steps over one subject on black.
 - Page change: dark field, a brand line drawn, new page wiped in.
 - Keep the first screen's action (where to buy) in the first screen.
-- Small client: colour-block hero, three claims, where to buy.
+- Small client: a filmed or rendered hero (5bb), three claims, where to buy.
 - Recipe: photography, two short videos, CSS wipes and SVG lines; no 3D.
 
 Unseen:
@@ -309,7 +309,7 @@ Unseen:
 Second look and second return visit, 2026-12-23. Ready for the lead;
 `studied` is not set here.
 
-- Counted with tools/sheets-seen.mjs, the sound picture included: desktop
+- Counted with the sheet counter, the sound picture included: desktop
   82 of 82 sheets, phone 7 of 7 sheets.
 - Return files read at one picture a second; close-ups cut at thirty for
   menu, page change, arrow, words, play, FAQ panel, carousel, footer hover

@@ -5,6 +5,7 @@
 // "made for this order" is proven by the record that made the file (its
 // spend), never claimed on the page. A design with none of the three, or
 // a build that differs from it, is refused.
+import { modelProblems } from './motion-model.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -91,14 +92,39 @@ export function madeMedia(order) {
   return out;
 }
 
-/** The made films a build is given to place. */
-/** Every file the motion step made: the films and their still. */
-export const motionFiles = (order) => [...madeMedia(order).values()]
-  .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
+/** The latest motion record that holds a frame set on this machine. */
+export const frameRecord = (order) => {
+  const rec = list(order?.records).findLast((r) => r.kind === 'make'
+    && r.artifact === 'website-motion');
+  return rec?.frameSet && fs.existsSync(rec.frameSet.dir) ? rec : null;
+};
+
+/** What a build is given to place: the frame set's folder where the
+ * motion step made one, else its films and their still. */
+export function motionFiles(order) {
+  const set = frameRecord(order)?.frameSet;
+  return set ? [path.resolve(set.dir)] : [...madeMedia(order).values()]
+    .filter((m) => m.rec.artifact === 'website-motion').map((m) => m.file);
+}
 
 const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true })
   .flatMap((e) => (e.isDirectory() ? walk(path.join(dir, e.name))
     : [path.join(dir, e.name)]));
+
+/** One hash of every file of a folder, by name and content. */
+export const folderDigest = (dir) => crypto.createHash('sha256')
+  .update(walk(dir).map((f) => `${path.relative(dir, f).split(path.sep)
+    .join('/')} ${sha(f)}`).sort().join('\n')).digest('hex');
+
+/** The record's frame set as it stands in the build: its first still,
+ * the file every visitor's page loads. */
+function framesIn(dir, all, rec) {
+  if (!rec) return [];
+  return all.filter((f) => path.basename(f) === 'set.json'
+    && folderDigest(path.dirname(f)) === rec.frameSet.digest)
+    .map((f) => ({ file: path.relative(dir, path.join(path.dirname(f),
+      'still/desk-0.webp')).split(path.sep).join('/'), from: origin(rec) }));
+}
 
 const origin = (rec) => `${rec.artifact} record of this order`
   + (rec.renderedFrom ? `, rendered from ${rec.renderedFrom}` : '')
@@ -119,6 +145,18 @@ function filesOf(kind, dir, built, made) {
   });
 }
 
+/** A made-3d render stands only on models that carry their record. */
+function sceneProblems(made, root) {
+  const scenes = [...made.values()].flatMap((m) => m.rec.renderedFrom ?? []);
+  return [...new Set(scenes)].flatMap((f) => {
+    if (!fs.existsSync(f)) return [`website-build: the scene ${f} is gone`];
+    const { objects = [] } = JSON.parse(fs.readFileSync(f, 'utf8'));
+    if (!objects.length) return [`website-build: ${f} names no model`];
+    return objects.flatMap((o) => modelProblems(o.model ?? '', root)
+      .map((p) => `website-build: ${p}`));
+  });
+}
+
 /** The latest motion step's three files, as placed in the build. */
 function placedProblems(order, all, built) {
   const rec = list(order?.records).findLast((r) => r.kind === 'make'
@@ -132,7 +170,7 @@ function placedProblems(order, all, built) {
 
 /** What the built folder's plan must say, and why the build differs from
  * the design. { plan, problems } */
-export function planFromRecords(order, dir) {
+export function planFromRecords(order, dir, root) {
   const choice = designRich(order);
   const bad = richProblems(choice);
   if (bad.length) return { problems: bad };
@@ -146,7 +184,7 @@ export function planFromRecords(order, dir) {
   const all = walk(dir);
   const built = all.filter((f) => FILM.test(f) || STILL.test(f))
     .map((f) => ({ path: f, sha: sha(f) }));
-  const problems = [];
+  const problems = sceneProblems(made, root);
   const routes = choice.routes.map(({ kind, why }) => {
     if (kind === 'live-3d') {
       if (!liveModel(all)) {
@@ -155,7 +193,8 @@ export function planFromRecords(order, dir) {
       }
       return { kind, why };
     }
-    const found = filesOf(kind, dir, built, made);
+    const found = [...filesOf(kind, dir, built, made),
+      ...(kind === 'made-3d' ? framesIn(dir, all, frameRecord(order)) : [])];
     if (!found.length) {
       problems.push(`website-build: the design says ${kind} and no ${kind} `
         + 'file made for this order is in the build');
@@ -174,7 +213,9 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
-  problems.push(...placedProblems(order, all, built));
+  if (!frameRecord(order)) {
+    problems.push(...placedProblems(order, all, built));
+  }
   const pages = list(choice.pages);
   for (const key of pages) {
     if (!all.some((f) => path.basename(f) === `${key}.html`)) {

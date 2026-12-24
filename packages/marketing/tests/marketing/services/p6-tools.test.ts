@@ -3,7 +3,7 @@
 // rules bind them.
 import { describe, expect, it } from "vitest";
 import {
-  marketingBrandKitScripted, marketingMessagesScripted, marketingOk,
+  marketingBrandKitScripted, marketingOk,
   marketingRefuse, marketingToolHost, type MarketingToolParts,
 } from "../../../src/marketing";
 import { fx, uid } from "../kit";
@@ -14,7 +14,6 @@ import { standing } from "./worker-kit";
 const SIGNER: Record<string, string> = { "brand-guidelines":
   "account-manager", "community-rules": "account-manager",
   "paid-media-plan": "performance-lead",
-  "email-campaign": "performance-lead",
   "content-calendar": "account-manager" };
 const signed = (artifact: string) => ({ signOff: {
   by: SIGNER[artifact]!, date: "2026-12-06" } });
@@ -109,57 +108,6 @@ describe("brand_kit", () => {
       { parts: { brandKit: no } });
     expect(said(ask(await host.call("brand_kit", kit()))))
       .toMatch(/kit-refused: contrast: ink on paper is 2.1/);
-  });
-});
-
-const send = (over = {}) => ({ client: CLIENT, key: KEY,
-  campaign: { artifact: "email-campaign", version: 1 }, channel: "email",
-  audience: ["ana-1", "ben-2", "cy-3"], subject: "Eid hours",
-  body: "We are open from 8 until late.", ...over });
-
-// 4uf: no campaign is sold, so the specialist's own door refuses every
-// send; the order service mail goes out through the order flow alone.
-describe("message_send", () => {
-  const flow = () => standing("approved-message-flow", CLIENT, { level: 1,
-    limits: undefined, states: { audience: "email-campaign-1",
-      trigger: "x", hours: "x", "frequency cap": "x", "stop rules": "x" } });
-  const refused = async (over: Record<string, unknown>,
-    opts: Record<string, unknown> = {}) => {
-    const m = marketingMessagesScripted();
-    const { host } = await rig("email-campaign", "crm-email-specialist",
-      { parts: { messages: m }, people: true, ...opts });
-    const a = ask(await host.call("message_send", send(over)));
-    expect(a.ok).toBe(false);
-    expect(said(a)).toMatch(/action-refused/);
-    expect(said(a)).toMatch(/order service mail/);
-    expect(m.log.length).toBe(0);
-  };
-  it("refuses a one-off send", async () => {
-    await refused({});
-  });
-  it("refuses a send inside an approved flow, with a standing release",
-    async () => {
-      await refused({ flow: true, standingRelease: "rec-1" },
-        { standing: flow() });
-    });
-  it("refuses a WhatsApp send", async () => {
-    await refused({ channel: "whatsapp", subject: undefined,
-      template: "eid_hours" });
-  });
-  it("shape: whatsapp needs a template, email a subject", async () => {
-    const { host } = await rig("email-campaign", "crm-email-specialist",
-      { people: true });
-    const w = ask(await host.call("message_send",
-      send({ channel: "whatsapp", subject: undefined })));
-    expect(said(w)).toMatch(/template/);
-    expect(said(ask(await host.call("message_send",
-      send({ subject: undefined }))))).toMatch(/subject/);
-  });
-  it("refuses other roles", async () => {
-    const o = await rig("email-campaign", "ppc-specialist",
-      { people: true });
-    expect(said(ask(await o.host.call("message_send", send()))))
-      .toMatch(/not-your-task/);
   });
 });
 

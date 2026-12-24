@@ -15,11 +15,8 @@ const SECTORS = ["trade", "contracting", "professional-services",
   "hospitality", "health"];
 const ARABIC = /[\u0600-\u06FF]/;
 
-function languagesOf(say: string): ("en" | "ar")[] {
-  const both = /\bboth\b|كلا/i.test(say);
-  return [...(both || /english|انجليز|إنجليز/i.test(say) ? ["en"] : []),
-    ...(both || /arabic|عرب/i.test(say) ? ["ar"] : [])] as ("en" | "ar")[];
-}
+/** Reads a language answer (tools/lib/social-languages.mjs). */
+export type Asked = (text: string) => ("en" | "ar")[] | undefined;
 
 /** The Latin and Arabic parts of "Name / الاسم", each as written. */
 function split(say: string): { en: string; ar: string } {
@@ -44,10 +41,10 @@ function licenceOf(say: string) {
 
 const BRIEF = ["contact", "offer", "goal", "whyUs", "feel"] as const;
 
-export function logoSheet({ floor, sector, confirmedAt }: SheetInput):
-  LogoSheetMade {
+export function logoSheet({ floor, sector, confirmedAt }: SheetInput,
+  asked: Asked): LogoSheetMade {
   const say = (k: string) => (floor[k] ?? "").trim();
-  const languages = languagesOf(say("language"));
+  const languages = asked(say("language")) ?? [];
   const names = split(say("names"));
   const email = emailOf(say("publicEmail"));
   const tel = phones(say("publicPhone"));
@@ -68,7 +65,7 @@ export function logoSheet({ floor, sector, confirmedAt }: SheetInput):
     ...(languages.includes("ar") ? { ar: names.ar } : {}) };
   const legal = split(say("legalName"));
   const web = webOf(say("website"));
-  const sheet = { sector: sector!, tradeName: trade,
+  const sheet = { sector: sector!, tradeName: trade, languages,
     legalName: legal.en ? { en: legal.en,
       ...(trade.ar && legal.ar ? { ar: legal.ar } : {}) } : trade,
     address: { en: say("publicAddress"), status: "confirmed" },

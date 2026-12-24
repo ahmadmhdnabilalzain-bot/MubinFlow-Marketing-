@@ -64,3 +64,10 @@ test('approve and the step both refuse; black is asked by neither',
     assert.equal(got.ok, false);
     assert.match(got.message, /declares film and the build holds no film/);
   });
+
+test('a concept filed by its path from the working folder is read', () => {
+  const w = world('film');
+  const rec = w.order.records[0];
+  rec.files = [path.relative(process.cwd(), rec.files[0])];
+  assert.match(faults(w).join(' '), /declares film/);
+});

@@ -70,9 +70,9 @@ test('English only: no translation; the Arabic site links the English',
     const { document } = await websiteCopy(ORDER, facts, ctx);
     const got = document.body.pages[1];
     assert.equal(got.englishOnly, true);
-    assert.equal(got.english, BODY.trim());
-    assert.doesNotMatch(got.arabic, /##/);
-    assert.match(got.seo.titleAr, /بالإنجليزية/);
+    assert.equal(got.text.en.body, BODY.trim());
+    assert.doesNotMatch(got.text.ar.body, /##/);
+    assert.match(got.text.ar.seoTitle, /بالإنجليزية/);
     assert.match(document.envelope.openItems.map((o) => o.item).join(),
       /no Arabic original/);
     assert.ok(!ctx.calls.some((c) => c.includes('privacy')));
@@ -109,9 +109,9 @@ test('our Arabic beside a legal text passes the gate; the text does not go',
     const page = document.body.pages[1];
     assert.equal(sent.length, 3);
     assert.ok(!sent.some((t) => AR.includes(t) || t.includes(AR)));
-    assert.equal(page.seo.titleAr, `${sent[0]} ${sent[0]}`);
+    assert.equal(page.text.ar.seoTitle, `${sent[0]} ${sent[0]}`);
     assert.equal(page.callsToAction[0].label.ar, `${sent[1]} ${sent[1]}`);
-    assert.equal(page.arabic, AR.trim());
+    assert.equal(page.text.ar.body, AR.trim());
     await assert.rejects(websiteCopy(ORDER, facts,
       { ...ctxOf(dir()), pageGate: gate(false) }), /held by the Arabic/);
   });

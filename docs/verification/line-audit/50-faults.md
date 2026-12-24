@@ -62,3 +62,27 @@
 - skills/media-generation/still-requests.md line 91: said: "set a quality
   field to medium"; now: "only fields the model page lists"; why: no picture
   model has the field.
+
+## Sweep 7
+
+- skills/media-generation/still-requests.md line 166: said: no words go into
+  any picture prompt; now: a concept preview is the exception; why: 4yh.
+- skills/media-generation/still-requests.md line 198: said: "upscaling
+  afterwards" as a mask tip; now: removed; why: Only finished stills are
+  upscaled, for print.
+- skills/media-generation/still-requests.md line 214: said: 4K and 8K by
+  upscaling, with no rule of ours; now: "Make a still at the size needed.
+  Upscale only a finished still, for print past the model's largest size, last,
+  inventing no detail; never a face or a film."; why: Upscaling: one wording
+  everywhere (lead, sweep 7 ruling 1).
+- skills/media-generation/transformations.md line 102: said: an earlier
+  upscaling section; now: "Make a still at the size needed. Upscale only a
+  finished still, for print past the model's largest size, last, inventing no
+  detail; never a face or a film."; why: Upscaling: one wording everywhere
+  (lead, sweep 7 ruling 1).
+- skills/media-generation/transformations.md line 110: said: upscale routes
+  open to any use; now: routes are for print stills, under the rule; why: Same
+  rule.
+- skills/media-generation/transformations.md line 164: said: "upscale" offered
+  for a frame below the ceiling; now: only under the rule in "Upscaling"; why:
+  Same rule.

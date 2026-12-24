@@ -343,6 +343,9 @@ var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
+- scroll-film: A product that turns as the page scrolls, from the order's own
+rendered frame set: a phone set and two desktop sets. props:
+folder:string="assets/seq", alt:string="Product". Budget: 3.0 KB gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.

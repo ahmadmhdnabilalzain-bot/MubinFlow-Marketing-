@@ -365,9 +365,9 @@ a dead privacy page, and a loader longer than the loading.
   from the logo as page cover. The client supplies the portrait, the object
   or good photographs of it from all sides, a signature, dated photographs
   and results.
-- A small client's site would keep a plain photo with one masked reveal,
-  three chapter grounds, one statement a screen, captions of 14 px or more,
-  and the offer button always in the header.
+- A small client's site would keep a short film or rendered turn (5bb), one
+  masked reveal, three chapter grounds, one statement a screen, captions of 14
+  px or more, and the offer button always in the header.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

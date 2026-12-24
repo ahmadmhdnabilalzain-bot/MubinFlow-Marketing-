@@ -8,6 +8,7 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { distinctFrames, measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
@@ -153,7 +154,9 @@ export async function genFilmPorts(o) {
     'packages/host-prod/src/note-source.ts');
   const check = await motionNoteCheck()('agency');
   if (!check) throw new Error('the reference notes are not on disk');
-  const ctx = () => ({ client: 'agency', key: 'x', http: gatedHttp,
+  // `o.http` stands in for the providers in a run that must send nothing
+  const ctx = () => ({ client: 'agency', key: 'x',
+    http: o.http ?? gatedHttp,
     timeoutMs: 900_000, filmDelivery: 'inline', ceilings: {},
     checklist: CHECKLIST, references: [], planId: planIdOf(o.jobsRoot,
       o.job), sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
@@ -194,6 +197,8 @@ export async function genFilmPorts(o) {
     frameAt: async (f, at, out) => frameAt(f, at, out),
     join: async (files, out) => joinShots(files.map(withSound), out),
     probe: async (f) => probe(f),
+    rate: (f, holds) => measureRate('cinematic', f, holds),
+    distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
@@ -212,10 +217,26 @@ export async function genFilmPorts(o) {
     portrait: ({ look }) => metered('social-film-speaker', () =>
       judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
-    async speech({ text, voice, language }) {
-      const op = planned(m.planFalSpeech({ text, voice, language }));
-      const got = await send('social-film-voice', op, m.runFalSpeech);
-      return { bytes: Buffer.from(got.bytes), costUsd: got.cost / 1e6 };
+    /** The voice seat casts one voice from the live list (free reads),
+     * for the character in the prepared list, and says why. */
+    async castVoice({ film, list }) {
+      const { castVoice, voicePlan, wantOf } = await import(
+        './voice-cast.mjs');
+      await voicePlan({ read: o.account });
+      const { pickVoice } = await import('./voice-cast-seat.mjs');
+      return castVoice({ want: wantOf(film, list), list: o.voiceList,
+        pick: (rows, want) => pickVoice({ o, rows, want }) });
+    },
+    /** The sound seat picks the bed from the licensed library. */
+    async castBed({ film, rows }) {
+      const { pickBed } = await import('./bed-cast-seat.mjs');
+      return pickBed({ o, film, rows });
+    },
+    async speech(line) {
+      const { voicePlan } = await import('./voice-cast.mjs');
+      await voicePlan({ read: o.account });
+      const { speakFilm } = await import('./social-genfilm-speech.mjs');
+      return speakFilm(line, { o, ctx, metered, loop });
     },
     /** take-check of the made voice: its length against the words and
      * the words read back by Scribe on fal. A measure, not a verdict
@@ -274,13 +295,23 @@ export async function genFilmPorts(o) {
         component: 'film', kind: 'music', provider: 'elevenlabs',
         model: MUSIC_MODELS[0], requestSheet: '', asked: { format: 'mp3',
           lengthSeconds: Math.max(3, Math.ceil(secs)) } };
-      const sheet = { sheet: 1, kind: 'music', instrumental: true,
-        prompt: `${prompt} Instrumental only, no voice.` };
-      const got = await metered('social-film-score', () => elevenMusic
-        .generate({ ...ctx(), key }, req, sheet));
-      if (got.ok === false) throw new Error(got.message);
-      return { bytes: Buffer.from(got.made.bytes),
-        costUsd: got.made.cost / 1e6 };
+      // every take the loop renders is paid for, so all are counted
+      let spent = 0;
+      const made = async (text) => {
+        const sheet = { sheet: 1, kind: 'music', instrumental: true,
+          prompt: `${text} Instrumental only, no voice.` };
+        const got = await metered('social-film-score', () => elevenMusic
+          .generate({ ...ctx(), key }, req, sheet));
+        if (got.ok === false) throw new Error(got.message);
+        spent += got.made.cost / 1e6;
+        const bytes = Buffer.from(got.made.bytes);
+        return { content: bytes, bytes, files: [], note: 'the music bed' };
+      };
+      // the music producer's seat writes the prompt, the maker's guide
+      // before it and before its judge (5aw)
+      const bed = await loop('sound', prompt, made, {
+        model: MUSIC_MODELS[0], actions: ['music-sound'] });
+      return { bytes: bed.bytes, costUsd: spent };
     } })),
     /** The completed scene read through the media-gen film lint (free,
      * local): a refusal stops the film before any call is paid for;

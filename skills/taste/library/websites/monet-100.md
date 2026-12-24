@@ -376,10 +376,10 @@ particle shaders."
   floor, one slow push at the start; or plain full-width plates with the
   same three-column detail view.
 - Recipe: a box corridor, image planes with frame meshes and lamp glows, a
-  mirror and ripple floor shader, a camera on the scroll; statements as text
-  meshes with a noise dissolve; film scenes as layered paintings with depth;
-  word-by-word reveal over them; one ambient loop that plays only when its
-  switch is pressed.
+  rendered mirror floor with ripples from a render or generated plate (5bc), a
+  camera on the scroll; statements as text meshes with a noise dissolve; film
+  scenes as layered paintings with depth; word-by-word reveal over them; one
+  ambient loop that plays only when its switch is pressed.
 - The client supplies: the works at high resolution with their facts, the
   story in short paragraphs, rights to every image and to the sound.
 - Never copy the house, the corridor or the lily arch as they stand.
@@ -388,7 +388,7 @@ particle shaders."
 
 2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
 second, at most eight pictures at a time, and counted with
-`tools/sheets-seen.mjs` (each count includes the sound picture).
+the sheet counter (each count includes the sound picture).
 
 - Desktop walk: 94 of 94 sheets.
 - Phone walk: 17 of 17 sheets.

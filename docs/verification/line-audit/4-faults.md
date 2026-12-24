@@ -281,3 +281,39 @@ One entry a fault. Line numbers are those before the mend.
   Said: before the quote. Now: after payment and intake. Why: we send no quote.
 - skills/generation-specialist/tools.md line 32. Said: film held (4so). Now:
   film is made. Why: 4so holds UGC and shoots only.
+- docs/benchmarks/makers/video-muse.md line 138: said: "the dialect wanted ...
+  have a person check it"; now: "formal Arabic unless asked, never Emirati
+  voice, Arabic gate"; why: we hire no checker; dialect only when asked; no
+  Emirati voice in an ad.
+
+## Sweep 7
+
+- docs/benchmarks/makers/picture-gpt-image-2-6.md line 10: said: no upscaling
+  rule; now: "Make a still at the size needed. Upscale only a finished still,
+  for print past the model's largest size, last, inventing no detail; never a
+  face or a film."; why: Upscaling: one wording everywhere (lead, sweep 7
+  ruling 1).
+- docs/benchmarks/makers/picture-index.md line 7: said: no upscaling rule; now:
+  "Make a still at the size needed. Upscale only a finished still, for print
+  past the model's largest size, last, inventing no detail; never a face or a
+  film."; why: Upscaling: one wording everywhere (lead, sweep 7 ruling 1).
+- docs/benchmarks/makers/picture-index.md line 37: said: "no words are
+  generated inside a picture"; now: "inside a delivered picture"; why: A
+  concept preview carries letters (4yh).
+- docs/benchmarks/makers/picture-nano-banana-3.md line 11: said: no line on
+  letters in previews; now: letters allowed in a concept preview; final logo
+  letters and delivered copy are code; why: 4yh, 5bd (ruling 6).
+- docs/benchmarks/makers/picture-nano-banana-3.md line 17: said: "we use no
+  generation upscaler"; now: "Make a still at the size needed. Upscale only a
+  finished still, for print past the model's largest size, last, inventing no
+  detail; never a face or a film."; why: Upscaling: one wording everywhere
+  (lead, sweep 7 ruling 1).
+- docs/benchmarks/makers/picture-seedream-5-5.md line 10: said: no upscaling
+  rule; now: "Make a still at the size needed. Upscale only a finished still,
+  for print past the model's largest size, last, inventing no detail; never a
+  face or a film."; why: Upscaling: one wording everywhere (lead, sweep 7
+  ruling 1).
+- docs/benchmarks/makers/picture-soul.md line 9: said: no upscaling rule; now:
+  "Make a still at the size needed. Upscale only a finished still, for print
+  past the model's largest size, last, inventing no detail; never a face or a
+  film."; why: Upscaling: one wording everywhere (lead, sweep 7 ruling 1).

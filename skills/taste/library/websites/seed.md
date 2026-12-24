@@ -300,7 +300,8 @@ walls of claims.
   packaging model, ingredients and test reports, approved claims and a
   review source.
 - A small client's site would keep a product page, price, a simple order or
-  WhatsApp button, a short how-it-works picture and real reviews.
+  WhatsApp button, a short how-it-works film or rendered sequence (5bb) and
+  real reviews.
 - Never carry a health claim over; it must come from the client and be
   checked for the UAE market.
 - Use it as an idea to adapt, never a scene to copy.
@@ -308,10 +309,10 @@ walls of claims.
 ## Second look
 
 Walk sheets opened, at ten pictures a second: desktop 126 of 126 sheets and
-phone 14 of 14 sheets (tools/sheets-seen.mjs, sound picture too).
+phone 14 of 14 sheets (the sheet counter, sound picture too).
 
 Every kept recording was also cut at one picture a second (standing pictures
-dropped) and every sheet opened (tools/sheets-seen.mjs):
+dropped) and every sheet opened (the sheet counter):
 
 - desktop walk: 13 of 13 sheets
 - phone walk: 2 of 2 sheets

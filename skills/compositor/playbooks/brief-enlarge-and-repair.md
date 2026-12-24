@@ -22,8 +22,10 @@ upscaler or frame-adding model is used (4pa, 5ay).
 ## Enlargement and rate check
 
 - Films: no generation upscaler and nothing past 1080p; a small film
-  shot is enlarged by a plain resize (4pa, 5ay). Model enlargement is
-  briefed for stills only.
+  shot is enlarged by a plain resize (4pa, 5ay).
+- Make a still at the size needed. Upscale only a finished still, for print
+  past the model's largest size, last, inventing no detail; never a face or a
+  film.
 - Shot, frames, source size and rate, target size and rate, factor.
 - Factor: 720 x 1280 to 1080 x 1920 is 1.5 times, plain resize only.
 - Faces and labels: any change is a rejection.
@@ -70,4 +72,4 @@ that moves: reject and ask the Generation Specialist for a new take.
 
 - Treating a high score as proof that a face is the same.
 - Paying outside the signed estimate "because the test was small".
-- Using an upscaler or face-repair model at all.
+- Using a generation upscaler or face-repair model at all.
