@@ -97,8 +97,9 @@ it at that quality now.
 The owner will not pay for this study twice. Nothing paid for may be
 lost when your session ends:
 
-- save every Gemini answer in full, unedited, as
-  `docs/benchmarks/raw/<handle>/gemini/<piece-id>.md` (our own text);
+- save every Gemini answer in full, names masked and otherwise as
+  given, as `docs/benchmarks/raw/<handle>/gemini/<piece-id>.md` (our
+  own text); its header says "Gemini answer, names masked";
 - save the ScrapeCreators data as trimmed JSON in
   `docs/benchmarks/raw/<handle>/data.json`: per piece the id, link,
   date, type, duration, counts, music and audio fields, and the first

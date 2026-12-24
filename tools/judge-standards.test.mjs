@@ -142,3 +142,15 @@ test('4pg: reference notes are grouped by sector, no General group',
       JSON.stringify(ev));
     assert.throws(() => build(root), /no sectors on/);
   });
+
+test('5az: the generated standards hold the settled limits', () => {
+  const all = Object.values(buildJudgeStandards(ROOT)).join('\n')
+    .replace(/\s+/g, ' ');
+  assert.doesNotMatch(all, /1100 and 1420|more than seven entries/);
+  assert.doesNotMatch(all, /intake pop-up or video widget/);
+  assert.doesNotMatch(all, /Standards for a (ad|email)\b|\b1 sectors\b/);
+  assert.match(all, /1200 px/);
+  assert.match(all, /three or four links/);
+  assert.match(all, /language the client asked for/);
+  assert.match(all, /No pop-up, chat window or banner/);
+});
