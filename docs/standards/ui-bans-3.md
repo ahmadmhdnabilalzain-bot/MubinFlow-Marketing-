@@ -404,12 +404,14 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   above, -0.01 to -0.02 em on headings of 20 to 40 px. Never any
   letter-spacing on Arabic, which breaks the joins; ALL CAPS rules do
   not apply to Arabic.
-- 44 and 4sf: the void is #08080A (inside the 070709 to 0D0D11 band);
-  brand inks sit above it; at most three elevations (59).
+- 44 and 4sf: by 5bb pure black is allowed and no near-black band is
+  asked; pure white stays barred. Brand inks sit above the ground;
+  at most three elevations (59).
 - 67 against the 4sa WebGL rings: WebGL stays, with a budget: paused
   when off screen or the tab is hidden, device pixel ratio capped at
   2, a still fallback on low-power devices and under reduced motion,
-  60 fps on a mid-range phone or it is cut back.
+  at least 30 and at most 60 frames a second on a mid-range phone, or
+  it is made lighter.
 - 80 against 4sg: Nano Banana 3 pictures never show close-up faces
   standing for a real person or business; people appear at a distance,
   in part or from behind, and the machine-made judge (4se) rejects any

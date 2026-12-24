@@ -61,9 +61,9 @@ What they share:
    what the company is so the headline can be about the customer.
    Example shape: "Business software, built in the UAE". Done when
    it contains a noun a buyer would search for.
-2. **Headline** (aim for 2 to 4 words, one idea; 8 or more fails
-   review; words the client or owner approved stand as they are): what the
-   company makes
+2. **Headline** (aim for 2 to 4 words, one idea; on a website no word
+   count alone refuses one, 4qm, 4za; words the client or owner approved
+   stand as they are): what the company makes
    possible, for whom. Concrete verb, a business noun, no slogan
    grammar. Done when a stranger can state back what the company
    does and for whom without reading anything else.

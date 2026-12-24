@@ -1,0 +1,107 @@
+Second read, website lane (brief w-second-read), 2026-12-24.
+
+QUESTIONS
+24 questions of the websites section of RULINGS, plus the website lines
+of design (margin, favicon), words (title, headline, fail line, static
+words) and service (change window, rounds, language, hosting, price,
+meetings). Searches: 41 patterns over skills, evals, org and
+docs/standards (floor, bar, ledger, settled and generated files left
+out).
+
+Words searched (one pattern each): page weight, LCP, 3D budget, loading
+screen, sound, font families, scroll capture, live WebGL, fps, widths,
+tap target, consent, first-screen price, lab score, menu, form fields,
+header links, card row, actions, favicon, focus ring, line length,
+radios, form steps, side margin, best or first, compliance, AI words,
+hosting, rounds, price, meeting, both languages, 5-minute window, days
+to build, GSAP, low poly, flat bands.
+
+HOW FAR THE HITS WERE READ
+Read through: page weight, LCP, 3D budget, loading screen, sound, fonts,
+scroll, live WebGL, tap, consent, first-screen price, lab score, header
+links, card row, actions, focus ring, line length, radios, form steps,
+side margin, compliance, AI words, hosting, rounds, days, low poly, flat
+bands, favicon (lines with a size or file type only).
+Read only in part (NOT REACHED as a whole): fps (narrowed to web and
+phone lines), widths (narrowed), menu (narrowed to 5 lines), form fields
+(web packs), best or first (629 hits), price (4249), meeting (116),
+both languages (856: web and copy packs only), 5-minute window (476),
+GSAP (523).
+So not every question is closed: 28 of the 38 searches above were read
+through, 10 in part. Headline length and pure black were searched apart
+from the patterns (headline: web and copy packs and docs/standards).
+
+SETTLED ANSWERS MENDED
+words.json: headline fail line, static headline words, page title
+length. websites.json: captured scroll (no game-like exception).
+service.json: change window. more-copywriter.json: website headline fail
+line.
+
+LINES MENDED (old answer -> answer in force)
+- Pure black banned -> black allowed, pure white barred (5bb):
+  website-guide master-guide, anti-patterns-2, master-guide-2,
+  minimum-bar; web-developer cap-imagery, cap-layoutsys, svg-for-sites;
+  ui-bans-2, ui-bans-3 ruling; eval cases 1 and 2; role-notes;
+  lab manual-coverage.
+- Live 3D required -> one of live 3D, film, 3D made in advance (5bb):
+  website-guide, premium-brand-site, brief-to-build.
+- English and Arabic by default -> the client is asked (5bf):
+  website-order, copy run, site-text-we-write, copywriter uae, and
+  web-developer SKILL, uae, brief-to-build, pre-launch-qa, eight-widths,
+  pre-handoff, design-review, first-screen playbook.
+- Website headline of 8 words or more fails -> no word count alone
+  refuses (4qm, 4za): copywriter first-screen-company-site.
+- No dialect on a site -> unless the client asks (4rh, 5bf): copy run.
+- Headline 4 to 7 words -> 2 to 4 as the aim (4jh, 4zc); product in a
+  window frame -> never a fake frame (4jb): first-screen playbook.
+- Template or builder option -> never a ready-made template (4tj):
+  brief-to-build.
+- 5-minute window on a website -> no window (4yc): ui-bans-3.
+- Header 7 links fails -> 5 or more fails: master-guide-3.
+- Line length 55 -> 60 to 75: anti-patterns L4, eval case 4.
+- Favicon six files, 32x32 -> the code's seven, 48x48: graphic eval QW1.
+- 60 fps gate -> 30 to 60: ui-bans-3, spatial-starter, cap-layoutsys.
+
+FILES DRAWN AND READ WHOLE (random, seed 1224)
+First five: copy run (FAULT: Arabic assumed, dialect barred), first
+screen (FAULT: headline length, frame), pre-handoff (FAULT: both
+languages), eight-widths (clean), site-text-we-write (clean).
+Faults held, so ten more: brief-to-build (FAULT x3), pre-launch-qa
+(FAULT), cap-imagery (FAULT: width list without 390), ui-bans-3 (FAULT:
+black and fps rulings; part 2 only read), svg-for-sites, web-developer
+uae, design-review, web-developer SKILL, copywriter uae (clean),
+cap-layoutsys (clean; its width list is a record of one run).
+So 7 of 15 drawn files held a fault. A draw this dirty means more old
+lines are likely in files not read whole. The website-guide files and
+website-order were read whole apart from the draw. No separate draw was
+made for the design, words and service topics.
+
+CODE TO CHANGE (not touched)
+- tools/packs-match-rules.test.mjs, TEACH: still requires "English and
+  Arabic are always included" (4rs, replaced by 5bf). Fails now.
+- tools/lib/scope-languages.mjs, tools/scope-rules.test.mjs: the
+  bilingual default of 4rs.
+- tools/lib/build-role.mjs OWNER_TERMS: the 5-minute window wording; it
+  writes skills/web-developer/owner-terms.md line 28.
+- packages/site-check/src/bar/checks.mjs about 202 and 267-292: pure
+  black still fails; the canvas gate asks WebGL even for film or 3D made
+  in advance (5bb).
+- packages/site-check/src/bar/index.mjs line 111: the gate id.
+- tools/lib/ui-bans.mjs lines 33 and 36: pure-black, off-band-void.
+- docs/standards/judge-standards.md 1364 (and four more places):
+  'a headline of more than 8 words fails' (generated; change at source).
+- tools/floor-guidelines.mjs (writes org/floor-guidelines.json about 769
+  and 799): LCP 1 s or less, first page under 2 MB.
+
+FOR THE LEAD
+- account-manager templates, website motion choice: offers "static",
+  against 5bb depth on a brand site. Not decided here.
+- ui-bans-3 items 23 and 44 are the owner's words and were left; only
+  the ruling under them was changed.
+- docs/standards/card-bans.md 247 and 278 and the teamtailor logo note
+  speak of pure black outside websites: not my lane, left.
+- more-copywriter.json "places" text still says "per the lead's answer".
+- Generated files (knowledge index, pool, rules register, agent files)
+  were not committed: regenerate them after the merge.
+
+TEST RUN

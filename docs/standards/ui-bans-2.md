@@ -48,7 +48,7 @@ Space and grid
 Colour
 - The accent covers at most about 10 per cent of any view.
 - Neutrals are tinted with the brand hue; never flat grey such as
-  #888, never pure black #000 or pure white.
+  #888, and no pure white. Black is allowed (5bb).
 
 Components
 - Never ship a component library's defaults unstyled (the stock
