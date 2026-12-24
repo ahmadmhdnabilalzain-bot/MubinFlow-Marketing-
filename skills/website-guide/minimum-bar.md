@@ -109,12 +109,11 @@ brand page carries one of three: live 3D, film or 3D made in advance,
 5bb), `static
 fallback` (reduced motion stops the scene and a still stays, 4gv),
 `pure black or white` (opaque pure white in CSS fills, text and WebGL
-clear colours, 4jg; pure black is allowed, 5bb, though the gate keeps
-its old name), `preloader` (nothing covers the page, 4jg, 4sh; a
-short opening that can be skipped and holds nothing back is allowed, a
-loading screen that makes the visitor wait is not)
-and `cursor` (the native pointer stays on touch and under reduced
-motion, 4jg).
+clear colours, 4jg; pure black is allowed, 5bb: a black hit from
+this gate is no fault), `preloader` (nothing covers the page, 4jg, 4sh;
+a short opening that can be skipped and holds nothing back is allowed, a
+loading screen that makes the visitor wait is not) and `cursor` (the
+native pointer stays on touch and under reduced motion, 4jg).
 
 A release needs a clean `site_check` run (4el). `website-build`
 ships only when the cold review records, for each of the 21 items,

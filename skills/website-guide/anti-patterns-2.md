@@ -175,7 +175,7 @@ scroll that moves through it, and massive editorial type over it.
 
 ## Added from the master guide (LEDGER 4jg)
 
-Same format. Ids continue the S and M series of the lists above.
+Same format. Ids continue the series of the lists above.
 The guide's other avoid items already sit in items L1-L3, S1, S2,
 M1, M2, M4, I1, D1-D3 and C1; see [master guide, part 2](
 master-guide-2.md).

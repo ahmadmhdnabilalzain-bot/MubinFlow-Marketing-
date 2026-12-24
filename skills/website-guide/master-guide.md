@@ -13,8 +13,8 @@ How you check, with your own tools only:
 - `site_workspace`: read your own CSS, markup and scene code (act
   `read` or `list`) and look in them for a value or a property. Most
   items are checked here.
-- `site_check`: measured facts of the built page (contrast, overflow,
-  structure, timing).
+- `site_check`: measured facts of the built page (overflow, timing,
+  colours, names and roles). It does not measure contrast.
 - `web_capture` and `site_look`: pictures at desktop and phone size,
   and a video; judge them by eye, naming the frame.
 - Before hand-off write each G id as pass, fail (fixed, then pass) or
@@ -42,8 +42,10 @@ How you check, with your own tools only:
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
   allowed (G46).
-- Check: no `site_check` id covers it; read the styles and scene code
-  (`setClearColor`, `scene.background`) with `site_workspace`: zero.
+- Check: `site_check` `pure black or white` reads shown CSS and WebGL
+  clear colours (a black hit is no fault, 5bb); read the styles and scene
+  code (`setClearColor`, `scene.background`) with `site_workspace`: zero
+  pure white.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand
