@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"eada1926e4",
+   "hash":"c809f2c700",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
@@ -10,11 +10,11 @@
    [15,1,"Costing Analyst"],
    [17,2,"Role in brief"],
    [29,2,"Operating principles"],
-   [71,2,"Definition of done"],
-   [78,2,"Acting alone"],
-   [89,2,"Escalate"],
-   [101,2,"Task words, then file"],
-   [133,2,"Router"]
+   [69,2,"Definition of done"],
+   [76,2,"Acting alone"],
+   [87,2,"Escalate"],
+   [99,2,"Task words, then file"],
+   [131,2,"Router"]
   ]},
   {"file":
    "g3-index.md",

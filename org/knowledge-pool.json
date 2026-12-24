@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11251062
+   "bytes": 11250996
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128483
+   "bytes": 6128417
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512395
+   "bytes": 10512329
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568860
+   "bytes": 6568794
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154835
+   "bytes": 11154769
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152557
+   "bytes": 10152491
   },
   "website/order-steps": {
    "files": 61,
@@ -19865,9 +19865,9 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "a295bdacf11d2fb6",
+     "581ad1f1bc6b9185",
      "craft",
-     13777
+     13711
     ],
     "checklists": {
      "cost-sheet-checks.md": [
