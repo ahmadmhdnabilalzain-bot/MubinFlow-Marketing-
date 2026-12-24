@@ -38,6 +38,7 @@ walk are the recorder's own blank page):
 - 6.2 to 7 s: name, copy, nav and props fade and slide in.
 - Ready at about 7 s on desktop, 3 to 4 s on the phone. No button, gate or
   sound question. The loader is the coaster's outline, and becomes it.
+  [their choice, not ours: no loader or counter that holds content]
 
 ## 3. Shot list
 

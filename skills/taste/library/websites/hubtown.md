@@ -58,6 +58,7 @@
 - The scene opens w 10.2 to 11.0 through square tiles from the centre; headline
   and nav letters decode by w 11.3. No start button.
 - Later page loads: about 6 to 10 s, each with the same loader.
+  [their choice, not ours: no loader or counter that holds content]
 
 ## 3. Shot list
 A push starts the next chapter; text is centred low and decodes letter by

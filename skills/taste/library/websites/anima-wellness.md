@@ -166,6 +166,7 @@ A soft looping track starts by itself on the first press or touch anywhere
 while it plays; a press stops the track and flattens the bars to a line, the
 next press brings it back (both confirmed on the sound track). Not
 listened to, so no effects are told apart. Same button on the phone.
+[their choice, not ours: sound only after a control that names it]
 
 ## 15. Words
 

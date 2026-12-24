@@ -236,6 +236,7 @@ stills that move only with the scroll.
 "Sound" bottom right; a loader line asks for one click to enable it.
 Measured on the tracks, not heard: A has sound from 33 s (the boxes
 closed) until "Sound" was pressed off at 71 s; P from 27 to 52 s.
+[their choice, not ours: no loader or counter that holds content]
 
 ## 15. Words
 

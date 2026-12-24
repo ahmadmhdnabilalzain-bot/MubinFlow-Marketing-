@@ -275,6 +275,7 @@ desktop and phone, 93 requests, of which 14.3 MB data requests and
 and tablet. Built with Nuxt (Vue), three.js r181, GSAP with
 ScrollTrigger and Lenis smooth scrolling; pictures from Sanity's image
 store; a Cookiebot consent box (read from the page's own files).
+[their choice, not ours: native scroll, read and never taken over]
 
 ## 19. The owner's words
 

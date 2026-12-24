@@ -33,6 +33,9 @@ One page, no reloads; the states are its pages.
 | share | a poster card, copy link, two social buttons |
 | settings | sounds on or off, low graphics |
 
+[their choice, not ours: no loader or counter that holds content]
+
+
 There is no footer, legal page or menu of pages. A wrong address gives
 the web server's bare white "Not Found" (C 258 on, T 0): no designed
 not-found page.
@@ -49,6 +52,7 @@ not-found page.
   behind a mask (P 4.1 to 4.7).
 - The title waits for a click. Clouds drift and small sparks float;
   nothing else moves (A 11 to 40, T 20 to 33).
+  [their choice, not ours: no gate holds content (age only where needed)]
 - Refusing cookies lifts the dim in about 0.3 s (A 10.9 to 11.2).
 
 ## 3. Shot list

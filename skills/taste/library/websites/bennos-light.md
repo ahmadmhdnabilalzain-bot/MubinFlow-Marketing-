@@ -22,6 +22,7 @@ language menu, a cookie chip, sound. Chapters on the list: 1 Darkening Sky,
 6 The Light of Humanity. All six have been opened, as have the About page,
 language menu, privacy link and a wrong address (see "Return visit").
 Unseen: the end screen (it follows watching every chapter to its end).
+[their choice, not ours: no gate holds content (age only where needed)]
 
 ## 2. Arrival
 

@@ -28,6 +28,7 @@
 One page with states, no scrolling page behind it:
 
 1. Loader (leaf in a thin ring with an orbiting dot).
+   [their choice, not ours: no loader or counter that holds content]
 2. Welcome over the clouds, with a cookie card on a first visit.
 3. Gesture lessons ("Drag to move", "Scroll to zoom").
 4. Whole-estate map, in summer or autumn.
@@ -124,6 +125,7 @@ grey, light warms. The camera does not move.
 - Read from the page: Nuxt (Vue), Three.js r179 through TresJS, GSAP
   (SplitText, ScrollTrigger, drawSVG, morphSVG), Lenis, GLTF with Draco and
   Meshopt, KTX2 compressed textures, a post-effect composer.
+  [their choice, not ours: native scroll, read and never taken over]
 
 ## 5. Materials, light, effects
 

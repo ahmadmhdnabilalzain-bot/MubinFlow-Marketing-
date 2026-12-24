@@ -36,6 +36,7 @@ down arrow and side index "Home 01 .. 06". Phone: rings about 5.4 s
 every page change. Other loads ran from 2 s to 14 s; one directions
 page load held the rings for about 46 s. On the visit machine a home
 load held them for about 15 s.
+[their choice, not ours: no loader or counter that holds content]
 
 ## 3. Shot list
 

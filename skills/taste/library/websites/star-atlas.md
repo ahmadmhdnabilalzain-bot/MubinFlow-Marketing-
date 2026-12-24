@@ -179,6 +179,7 @@ Labs, Holosim), the pointed row fills cyan, and the list stays open while the
 page scrolls, until the pointer moves again (67.5 s to 1:58). Pointing at
 Experience marks it teal; a click gives a white flash, then the emblem loader,
 about 6 s to the enter prompt. Phone: a burger opens a plain dark list.
+[their choice, not ours: no loader or counter that holds content]
 
 ## 10. Page changes
 

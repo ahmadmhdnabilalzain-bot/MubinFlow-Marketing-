@@ -23,6 +23,7 @@ pink: that is the visit tool's frame-rate test page, not the site.
 One scrolling experience behind an age gate. In order: loader, gate, title
 screen, the comic, a redrawn title on red, a slogan screen, a verse card,
 the bottle screen, a stockists line, the footer. Nothing else was found.
+[their choice, not ours: no gate holds content (age only where needed)]
 
 - Top-right box: EXPERIENCE, a small red flourish, COLLECTION. The pointer
   stays a plain arrow over the flourish on three recordings, and nothing
@@ -218,6 +219,7 @@ runs throughout: an airy bed in the mist scene, and from the COLLECTION
 press onward a rhythmic piece that repeats about every 8 s through the
 bottle screen and footer, changing when EXPERIENCE is pressed. The phone
 file has sound from 4 s. Not heard by ear; drawn and measured only.
+[their choice, not ours: sound only after a control that names it]
 
 ## 15. Words
 

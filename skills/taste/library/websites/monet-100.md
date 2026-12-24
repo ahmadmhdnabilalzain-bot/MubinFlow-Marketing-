@@ -3,6 +3,7 @@
 - Link: https://100yearsmonet.com/
 - Kind: an immersive tribute: a gate, an intro film, a 3D gallery, painting
   views, a catalogue of all works
+  [their choice, not ours: no gate holds content (age only where needed)]
 - Business and audience: an independent non-commercial tribute; art lovers
 - Source: the owner's list; footer "Designed by Ubernatural"
 - Seen: 2026-12-23. RTX 4090, desktop 2560 x 1440 and a phone, past the
@@ -37,6 +38,7 @@ One scrolling page with views inside it:
 - 1.67 to about 3.1: both shutters swing open and show the windows.
 - 3.05 to 3.35: the ring ENTER and "Sound on" (moving bars) fade in. One
   can act at about 3.5 s. A disclaimer line sits at the foot throughout.
+  [their choice, not ours: sound only after a control that names it]
 - Idle, 3.5 to 12.9 s: only the foliage sways and the sound bars move.
 - Press (about 15.3): the camera pushes toward the door with blurred
   edges; "Without Monet" sinks and fades (15.4 to 16.0) while "100" grows

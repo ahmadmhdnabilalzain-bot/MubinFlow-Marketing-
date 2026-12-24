@@ -164,6 +164,9 @@ logo stays put; nothing else carries over.
 | Track chevron | | opens a list of about 25 works | |
 | Visited marker | icon | takes a tick | |
 
+[their choice, not ours: no gate holds content (age only where needed)]
+
+
 Inside the Manor (return): drifting markers for text, quotes and film; a
 compass bottom right; the chapter number and name; and a counter "You have
 discovered X% of this chapter" that climbs as markers are opened. A quote

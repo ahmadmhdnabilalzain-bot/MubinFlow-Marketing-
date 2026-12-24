@@ -42,6 +42,7 @@
   into the "contact us" pill (4.3 to 4.6); its words arrive by 5.3,
   arrow last. The tagline fades in at the foot meanwhile. The loader
   hands over to the header: nothing is thrown away.
+  [their choice, not ours: no loader or counter that holds content]
 - A small cookie card sits bottom right until answered. No start
   button, no sound switch. One can scroll from about 3 s.
 - A reload replays the whole loader; moving between pages does not.

@@ -199,6 +199,7 @@ other pages.
 
 - Same world, portrait: percentage loader, typed greeting, the house under
   it, the message, then the house with markers and a dot row.
+  [their choice, not ours: no loader or counter that holds content]
 - A first flick gives the front desk, card at the foot with title, text
   and button (the three points are dropped). Later rooms come by sideways
   swipe or by marker (point 9), each with the same short card.

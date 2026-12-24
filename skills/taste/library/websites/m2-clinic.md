@@ -253,6 +253,7 @@ picture 0.84 s. Seven 3D model files (.glb), 715 to 1 848 KB each. The
 loaded scripts name three.js, react-three-fiber, GSAP, Lenis, Draco, KTX2.
 Implant page (no 3D on it): 52 requests, 3 861 KB, first picture 1.0 s,
 load event 2.8 s on the desktop.
+[their choice, not ours: native scroll, read and never taken over]
 
 ## 19. The owner's words
 

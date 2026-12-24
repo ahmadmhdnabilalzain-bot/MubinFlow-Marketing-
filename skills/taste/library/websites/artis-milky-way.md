@@ -21,6 +21,7 @@ Volvox) and a menu to five areas (Aquarium, Rainforest, The park, Invisible,
 Stars). Links leave to artis.nl. The second visit opened the four area screens
 and the not-found page. No link to a legal page was seen: not on this
 site.
+[their choice, not ours: no loader or counter that holds content]
 
 - Aquarium: its own loader (name, clownfish, per cent), then an
   illustrated sea floor with named swimming animals and "To the coral

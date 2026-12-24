@@ -72,6 +72,7 @@ Kinds seen:
   (desktop-walk.mp4, 2.4 to 33.4 s); a later visit about 10 s
   (rec-20261223-185258-check-16-001-desktop1080.mp4, 5 to 15 s). Neither is
   a model to copy.
+  [their choice, not ours: no loader or counter that holds content]
 - The return visit's rec-20261223-205305-r9-001-desktop1080.mp4 gives no
   such time: recording began after the page had opened, with the loader
   already running; the line stands 5 s into the recording.

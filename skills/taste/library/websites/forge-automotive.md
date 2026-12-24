@@ -31,6 +31,9 @@
 | Not found | a red rear and twin tailpipes, "Back home" |
 | Menu | the way between them |
 
+[their choice, not ours: no gate holds content (age only where needed)]
+
+
 No about page is linked. A priced stock car has its own page (opened on the
 return visit), and so were the two other tabs and the film link.
 

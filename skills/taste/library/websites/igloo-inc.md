@@ -45,6 +45,7 @@ desktop 6.1 to 8.6 s, ring passage on phone 176.3 to 179.4 s, one of about
 From the room a half-way state shows rainbow rings on the floor, a ghost
 of the mountains and loose blocks, held up to 8 s.
 Seconds below are from rec-walk-desktop.mp4; frame names are in the store.
+[their choice, not ours: native scroll, read and never taken over]
 
 Ch 1, igloo (ch1-igloo-first/last.jpg)
 - Camera: high three-quarter, about 20 degrees down; dome a third of the
@@ -61,6 +62,7 @@ Change 1, about 6 s (change1-cloud.jpg)
   and cyan and fade; the picture smears into small square blocks.
 - 2 to 4 s: cloud fills the lower half; the camera drops and the igloo
   leaves through the top. Sound switch and logo never move.
+  [their choice, not ours: sound only after a control that names it]
 - 4 to 6 s: the first crystal rises from the foot and eases to centre.
 
 Ch 2 and 3, crystals (ch2-*, ch3-*.jpg)

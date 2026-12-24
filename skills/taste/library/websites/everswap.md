@@ -117,6 +117,8 @@ reads as brush painting, not photography. The camera alone tells the story.
 | Flows transition | flat lilac #8a82d4 |
 | Button and pills | pale lime |
 
+[their choice, not ours: no loader or counter that holds content]
+
 Themes turn by scroll: day sky, green valley, lilac, forest from above,
 violet, day again, dark green. No light and dark switch.
 

@@ -39,8 +39,10 @@ Not on this site: home/list/item pages, about, contact, buying, legal.
   In rec-001 a small white square with a ring of thin arcs sits on it
   (3.1 to 9.0 s); the main walk and both phone takes do not show it. A
   grey block also sits behind the Start button in rec-001.
+  [their choice, not ours: no gate holds content (age only where needed)]
 - The loader leaves by a cut to the sky (main walk 5.9 s); after a reload it
   opens as a circle from the centre (227.2 to 228.5 s, about 1.3 s).
+  [their choice, not ours: no loader or counter that holds content]
 - Loading took about 7 s in rec-001 and about 5 s in the main and phone
   walks.
 - The glass figure forms out of liquid blobs in about 0.6 s (main walk 6.9
@@ -49,6 +51,7 @@ Not on this site: home/list/item pages, about, contact, buying, legal.
   line by line (about 1 s); the four proof points slide in one after
   another; the toggle drops in and the start button rises.
 - A start button gates the content. Pressing it also turns sound on.
+  [their choice, not ours: sound only after a control that names it]
 
 ## 3. Shot list
 

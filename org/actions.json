@@ -703,6 +703,7 @@
    ]
   },
   "web-concept": {
+   "sectorBar": true,
    "is": "a website concept: the idea of a whole page design",
    "makes": ["text", "website"],
    "why": "a concept that is one more template loses to a plain chat",

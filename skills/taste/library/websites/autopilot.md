@@ -37,6 +37,7 @@
   dot-screen portrait fades in; the head turns; a peach dot sweep
   brings colour; the big name rises out of blur; cards and the Launch
   pill follow. Black to ready: 5.7 s (7.3 to 13.0 s).
+  [their choice, not ours: no loader or counter that holds content]
 - Phone: same order without the percent figure; 5.3 to 5.6 s.
 - No gate, no sound question. Inner pages opened by address or by a
   link replay the loader.
@@ -79,6 +80,7 @@ second time shows the same changes.
   ring of portrait cards round a bull of small blocks. 404 and
   sign-in: a steering wheel of blocks, one turn in about 4 s.
 - Libraries found in the page: Three.js, Lenis, Webflow, jQuery.
+  [their choice, not ours: native scroll, read and never taken over]
 
 ## 5. Materials, light, effects
 

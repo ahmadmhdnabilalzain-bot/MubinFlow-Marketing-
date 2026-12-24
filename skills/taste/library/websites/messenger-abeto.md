@@ -287,6 +287,9 @@ all opened by r3. Return visits by both (r3 021-desktop, 030-tablet).
 | 17 | tablet seen and walked; camera fault on the phone |
 | 11, 14 | outfit and tray behaviour; sound kinds from the spectrogram |
 
+[their choice, not ours: no loader or counter that holds content]
+
+
 ## Where this stands
 
 Sheets seen of made (tools/sheets-seen.mjs): main walk 61 of 61, phone 17
