@@ -9,8 +9,8 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-/** The cache lives five minutes from its last use. */
-export const WARM_MS = 5 * 60 * 1000;
+/** The cache lives one hour from its last use (`CACHE_TTL`). */
+export const WARM_MS = 60 * 60 * 1000;
 const file = () => process.env.MF_WARM_FILE
   ?? path.join(os.tmpdir(), "mf-prefix-warm.json");
 const key = (prefix, model) => crypto.createHash("sha256")

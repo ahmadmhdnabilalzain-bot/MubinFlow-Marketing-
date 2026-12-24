@@ -13,7 +13,7 @@ import {
   marketingFloorSeatsRefusal, marketingTestClock,
 } from "@payroll/marketing/marketing";
 import { marketingClaudeCouncilMember } from "./council-member";
-import { knowledgeSystem } from "./door-session";
+import { knowledgeMessage, knowledgeSystem } from "./door-session";
 
 // what these calls make or judge, for the guides (4zn)
 // by the phase, not the seat: every member both writes and reviews
@@ -54,9 +54,7 @@ export function marketingMeteredSeat(inner: MarketingCouncilMember,
         // system: a council question holds 2,000 characters
         const answer = await inner.ask({ ...a,
           system: [knowledgeSystem(a.system, k),
-            (k as { passageBlock?: string }).passageBlock,
-            (k as { guides?: string }).guides].filter(Boolean)
-            .join("\n\n") });
+            knowledgeMessage("", k)].filter(Boolean).join("\n\n") });
         return { costUsd: answer.costUsd, requestId: randomUUID(), answer,
           units: (answer as { units?: object }).units ?? claudeUnits({}) };
       }));

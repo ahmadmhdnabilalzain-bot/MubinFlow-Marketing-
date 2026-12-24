@@ -81,7 +81,13 @@ test('the same run serves another order', async () => {
 test('preflight lists every call and a worst case of two rounds', () => {
   const p = preflight(ownOrder(), MODELS);
   assert.equal(p.calls.length, 5);
-  assert.ok(p.oneRoundUsd > 0 && p.oneRoundUsd < 2);
+  // sized as sent (call-cost): filed calls of this step carried 254,739
+  // tokens and cost 2.14 USD each, so a round is not under 2 USD
+  for (const c of p.calls) {
+    assert.ok(c.tokens > 127_000 && c.tokens < 382_000, `${c.call}`);
+  }
+  assert.ok(Math.abs(p.oneRoundUsd - p.calls.reduce((n, c) => n + c.usd, 0))
+    < 1e-3);
   assert.equal(Math.round(p.worstCaseUsd * 1e3), Math.round(
     p.oneRoundUsd * 2e3));
 });
