@@ -2,7 +2,7 @@
 
 ROLE: WORKER
 
-Read `docs/briefs/attachments/lean-rules.md` first.
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
 
 Follow `docs/briefs/w-review.md`. Subject: `claude/w-study-inject-collect`
 (5465d1164c or later), which holds the bar lane too

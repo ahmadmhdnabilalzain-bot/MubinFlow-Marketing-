@@ -31,7 +31,7 @@ The control already orders at 2.0 per cent, so the variant must add
 | Control | 1,400 | 28 | 2.00% |
 | Variant | 1,400 | 37 | 2.64% |
 
-`node scripts/test-decision.mjs '{"control":[28,1400],
+`scripts/test-decision.mjs '{"control":[28,1400],
 "variant":[37,1400],"minLift":0.61}'` prints: lift 0.64 points, 95%
 interval -0.47 to 1.76, break-even 0.61: inside-noise.
 

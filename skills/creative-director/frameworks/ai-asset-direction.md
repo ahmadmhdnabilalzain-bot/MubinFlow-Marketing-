@@ -182,8 +182,8 @@ to quietly drop ([cutting a budget](production-budgets.md)).
 With no log, a shot with hands, readable text, crowds or faces takes
 the default hard class; an exact product pack is a composite or a real
 plate, not easy. Plan at the cap of two attempts per component (4k);
-a stem that names more is stated and re-planned at two. Run
-`node skills/creative-director/scripts/rework-plan.mjs <shots.jsonl>
+a stem that names more is stated and re-planned at two. Apply by reading
+`skills/creative-director/scripts/rework-plan.mjs <shots.jsonl>
 <cost per attempt> <reserve>`; it prints the total and whether it fits.
 
 Worked case (invented): ten shots, the team's log covers seven.

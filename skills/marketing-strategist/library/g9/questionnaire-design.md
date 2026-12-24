@@ -64,8 +64,8 @@ releases (see the pack's Acting alone).
 2. **Independent back-translation.** A second agent that has not seen
    the English translates the Arabic back; differences are listed by
    meaning unit: number, negation, scale words, time frame, quantifier
-   ([back-translation](
-   ../../../arabic-editor/library/m1/back-translation.md)). Done when
+   (back-translation (
+   `../../../arabic-editor/library/m1/back-translation.md`)). Done when
    every difference is settled and re-run if meaning moved.
 3. **Scale words checked by Arabic editor.** The ends and middle of each
    scale read as balanced in Arabic; "somewhat" and "quite" are not

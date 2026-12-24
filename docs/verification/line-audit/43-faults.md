@@ -188,3 +188,9 @@ One entry a fault. Line numbers are those before the mend.
   Treated only rising as a lift, which one series never reads.
 - `skills/trend-analyst/library/l9/index.md` line 48.
   Listed the old verdict names of the signal script.
+- skills/uae-market/languages.md: read as if we reply on WhatsApp; now the
+  client's own replies.
+- `skills/video-editing/edit-bench-steps.md`:
+  the key step said a real background "needs a model", though the repo has a
+  cut-out model for stills; now says the bench refuses it and to key a plain
+  screen

@@ -155,7 +155,7 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   const name = `${id}-prepared.json`;
   fs.writeFileSync(path.join(dir, name), `${JSON.stringify({ list,
     missing: why }, null, 1)}\n`);
-  if (!why.length) return { models: Object.fromEntries(shotList.map((e) =>
+  if (!why.length) return { list, models: Object.fromEntries(shotList.map((e) =>
     [e.shot, { model: e.model, modelReason: e.reason,
       said: saidOf(e) }])) };
   const rest = all.filter((x) => !x.startsWith('testTake')

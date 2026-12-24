@@ -4,7 +4,8 @@ A pinned canvas that shows a pre-rendered frame set chosen by scroll,
 with text beats tied to frame ranges and a stills fallback for reduced
 motion. Seed it, then add media and copy:
 
-1. Frames: `public/seq/desk-l/f000.avif|webp` (1440 wide, 150),
+1. Frames, each as `.avif` and `.webp` (the build waits for both):
+   `public/seq/desk-l/f000.avif` (1440 wide, 150),
    `desk-s` (720 wide, 150), `phone` (450x900, 60). Sizes and counts
    live in `SETS` in `src/seq.js`; change them with the media.
 2. Stills for reduced motion: `public/seq/still/desk-0.webp`,

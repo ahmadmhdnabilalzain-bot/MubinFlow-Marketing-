@@ -1,11 +1,11 @@
-skills/creative-director/frameworks/production-budgets.md	165	b48e15de50cb	-	0	Decide where film money shows on screen when scoping formats
-skills/creative-director/frameworks/production-quotes.md	139	d98dca971d31	-	0	Scope effort and say what dropping a film changes for client
+skills/creative-director/frameworks/production-budgets.md	165	b48e15de50cb	f05f14c1b2df	0	Decide where film money shows on screen when scoping formats
+skills/creative-director/frameworks/production-quotes.md	139	d98dca971d31	513cede83e52	0	Scope effort and say what dropping a film changes for client
 skills/creative-director/frameworks/ramadan-copy.md	83	9e3dc9aceef1	4ecba96c2b10	1	Brief the copywriter on Ramadan and Eid lines by client language
 skills/creative-director/frameworks/ramadan-image.md	91	7f0d5d42ceee	-	0	Brief Ramadan pictures with respectful, truthful imagery and timing cues
 skills/creative-director/frameworks/ramadan-phases.md	96	622220ee482c	-	0	Pick tone for each phase of Ramadan and Eid
 skills/creative-director/frameworks/ramadan-sound.md	137	e9682b93af23	46176b71db89	1	Direct seasonal music and sound, checked by measurement and listening tool
 skills/creative-director/frameworks/reference-analysis.md	149	b554a7dc2ad3	6690fb7636b9	1	Borrow a principle from references without copying the reference
-skills/creative-director/frameworks/render-plan-review.md	114	da8d633def03	d40b9eeef00c	1	Check another studio's Remotion plan as advice only, not sold
+skills/creative-director/frameworks/render-plan-review.md	114	1ab0778dcde3	-	1	Check another studio's Remotion plan as advice only, not sold
 skills/creative-director/frameworks/scope-and-automated-review.md	148	7427e25152f2	-	0	Refuse other markets and replace a second person with automated checks
 skills/creative-director/frameworks/sector-fmcg.md	155	cb0ad796d6f1	4af1389abeda	1	Judge FMCG creative; packaging and sampling stay advice only
 skills/creative-director/frameworks/sector-government.md	237	692f677f4f73	9f5da5d36eb9	3	Judge public-sector creative for authority and public benefit
@@ -13,7 +13,7 @@ skills/creative-director/frameworks/sector-hospitality.md	153	03a41ef9356d	c3bb2
 skills/creative-director/frameworks/sector-luxury.md	150	bb50a2ac4abd	-	0	Judge luxury creative where price has to signal status
 skills/creative-director/frameworks/sector-technology.md	134	382632734ad6	bac7b05421dc	4	Art direct software and AI brands for UAE buyers
 skills/creative-director/frameworks/short-form-loudness.md	113	043de5b5487a	f50c7f502a3a	1	Set loudness targets for short adverts, promos and stingers
-skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md	149	4f9b77ed70b8	-	0	Plan sign-off dates around closures and swap rights on slots
+skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md	149	4f9b77ed70b8	f02a036ca651	0	Plan sign-off dates around closures and swap rights on slots
 skills/creative-director/frameworks/single-minded-proposition.md	106	7414979f6742	aba08d2b1fac	1	Turn an insight into one proposition before any concept
 skills/creative-director/frameworks/small-budget-ideas.md	168	3767ce9b205b	4826867e7cf8	3	Spend a small budget on one idea and compute break-even
 skills/creative-director/frameworks/story-structures.md	224	1945ce347077	111304cf555d	1	Choose a story shape from six seconds to long form
@@ -59,8 +59,8 @@ skills/creative-director/library/m15/asset-libraries-and-ai.md	62	9a578beec882	6
 skills/creative-director/library/m15/copy-direction.md	101	388ea508ca45	-	0	Line-review copy to find the fault and direct a fix
 skills/creative-director/library/m15/design-and-whiteboard-tools.md	91	4db58c94402d	-	2	Choose design and board tools by who must edit them
 skills/creative-director/library/m15/index.md	49	4038aa6dd25f	124c9a885647	1	Index of line, tool, asset and route files in unit M15
-skills/creative-director/library/m15/playbook-line-review.md	73	5781ade8647e	-	0	Review a batch of bilingual lines from brief to hand-in
-skills/creative-director/library/m15/playbook-route-for-brief.md	67	037e6dffb53d	-	0	Decide production route once an idea is chosen
+skills/creative-director/library/m15/playbook-line-review.md	73	5781ade8647e	9e7abfe9a927	0	Review a batch of bilingual lines from brief to hand-in
+skills/creative-director/library/m15/playbook-route-for-brief.md	67	037e6dffb53d	4d33d14d5929	0	Decide production route once an idea is chosen
 skills/creative-director/library/m15/playbook-tools-and-asset-record.md	71	cda24d2f0d7c	e13c3a95bfca	2	Set where work lives and how assets are logged per job
 skills/creative-director/library/m15/review-and-annotation.md	77	8251e98880b0	9ef424bbc13e	3	Keep review notes in one place on cuts and layouts
 skills/creative-director/library/m15/route-choice.md	92	72e23cc02212	6622937ca221	2	Choose format, platform and production path before any generation
@@ -76,7 +76,7 @@ skills/creative-director/playbooks/creative-testing.md	210	cf6982611657	f5b91a08
 skills/creative-director/playbooks/meeting-creative-review.md	158	bfab9cca13ee	-	0	Chair a creative review meeting and record the verdict
 skills/creative-director/playbooks/meeting-ideas.md	164	351b216b382f	-	0	Chair an ideas session and keep every idea recorded
 skills/creative-director/playbooks/pitch-and-defend-an-idea.md	221	5910d3e0d6b4	8344d40c43a8	7	Pitch an idea and defend it under client pressure
-skills/creative-director/playbooks/production-direction.md	140	17afc702b328	eecfa65e35ce	1	Direct generated production and client footage; shoots are advice
+skills/creative-director/playbooks/production-direction.md	140	17afc702b328	1e8840149b35	1	Direct generated production and client footage; shoots are advice
 skills/creative-director/playbooks/ramadan-and-eid-creative.md	142	768a2d0de9ae	26498b1bb715	1	Produce Ramadan and Eid creative from lead-in to the holiday
 skills/creative-director/playbooks/review-decision.md	176	dcf994e3280e	-	0	Review deliverables and sign them off or decline with reasons
 skills/creative-director/playbooks/rights-clearance.md	150	e4acae27aba9	-	0	Clear stock, fonts, music and likeness rights before release

@@ -6,6 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { paidCalls } from './lib/social-genfilm-calls.mjs';
 import { forCall } from './lib/actions.mjs';
 import { craftFor } from './lib/craft-handover.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
@@ -96,7 +97,8 @@ test('no people or no product is said on the list, never skipped',
     const quiet = { shots: [{ scene: 'A tray of loaves', seconds: 4 }] };
     Object.assign(list, { cast: { none: 'no people' },
       clothes: { none: 'no people' }, props: { none: 'no product' } });
-    list.shotList = list.shotList.slice(0, 1);
+    list.shotList = list.shotList.slice(0, 1).map((e) => ({ ...e,
+      refs: [{ name: 'place', job: 'the room' }] }));
     assert.equal((await make(list, { film: quiet, dir })).r.error,
       undefined);
     const spoken = await make(list, { dir });
@@ -139,16 +141,18 @@ test('no test take before approval; a failed take allows one more',
     assert.equal(again.paid.length, 1);
   });
 
-test('a test take past the order cap is not sent', async () => {
-  const { dir, list } = whole();
-  const log = [];
-  const d = { ...real(log, dir), budget: async () => ({ capUsd: 0.1,
-    spentUsd: 0, dubMicros: () => 0 }) };
-  const r = await makeGenFilm({ w: { film: { ...FILM, prepared: list } },
-    plate: Buffer.from('p'), id: 'p1', dir, d, approved: true });
-  assert.match(r.error, /cap/);
-  assert.ok(!log.some((l) => l.name === 'shot'));
-});
+test('a cap holds no test take back before launch; it is counted',
+  async () => {
+    const { dir, list } = whole();
+    const log = [];
+    const d = { ...real(log, dir), budget: async () => ({ capUsd: 0.1,
+      spentUsd: 0, dubMicros: () => 0 }) };
+    await makeGenFilm({ w: { film: { ...FILM, prepared: list } },
+      plate: Buffer.from('p'), id: 'p1', dir, d, approved: true });
+    assert.ok(log.some((l) => l.name === 'shot'));
+    assert.ok(paidCalls(dir, 'p1').some((c) => c.what.startsWith(
+      'test take') && c.usd > 0));
+  });
 
 const person = (list) => Object.assign(list.shotList[0], { person: true,
   framing: 'close-up', model: 'happy_wan', placement: 'left third',

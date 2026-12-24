@@ -134,7 +134,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"bed8f4bfd7",
+   "hash":"a5fdc99c63",
    "tags":[
    "file","edit","finished","grade","look","draft","loudness","tools"
   ],"sections":[
@@ -175,7 +175,7 @@
  {"dir":"checklists","files":[
   {"file":
    "caption-check.md",
-   "hash":"d5557468fc",
+   "hash":"9318c0af2f",
    "tags":[
    "caption","arabic","line","files","words","digit","every","item"
   ],"sections":[
@@ -650,7 +650,7 @@
   ]},
   {"file":
    "reading-time.md",
-   "hash":"c098891003",
+   "hash":"2d873b23e7",
    "tags":[
    "words","line","hold","characters","second","arabic","reading",
    "caption"
@@ -1064,9 +1064,9 @@
   ]},
   {"file":
    "playbook-conform-by-otio.md",
-   "hash":"ce79d5621e",
+   "hash":"aa1f61efed",
    "tags":[
-   "reference","clip","conform","export","file","first","last","locked"
+   "reference","clip","conform","reads","export","file","first","last"
   ],"sections":[
    [1,1,"Playbook: hand a locked cut to another seat as an OTIO-…"],
    [8,2,"Brief"],
@@ -1131,7 +1131,7 @@
   ]},
   {"file":
    "content-credentials-handoff.md",
-   "hash":"13e1e6a4a8",
+   "hash":"d8059f77e3",
    "tags":[
    "manifest","file","export","signed","source","c2pa","carry","check"
   ],"sections":[
@@ -1201,7 +1201,7 @@
   ]},
   {"file":
    "photosensitivity-check.md",
-   "hash":"560c36148a",
+   "hash":"02d7f1cf3f",
    "tags":[
    "flash","test","area","script","fits","flash-measure","frame","luma"
   ],"sections":[
@@ -1637,7 +1637,7 @@
   ]},
   {"file":
    "keep-generated-sources.md",
-   "hash":"89f9df1200",
+   "hash":"f6562c7120",
    "tags":[
    "clips","sources","record","used","deleted","done","keep","plans"
   ],"sections":[
@@ -1809,7 +1809,7 @@
   ]},
   {"file":
    "versions-and-cover.md",
-   "hash":"975c470deb",
+   "hash":"e4f51d21e7",
    "tags":[
    "versions","name","cover","loop","shorts","done","film","destination"
   ],"sections":[
@@ -1827,7 +1827,7 @@
   ]},
   {"file":
    "words-and-captions.md",
-   "hash":"5e5259b3b8",
+   "hash":"45494eabcb",
    "tags":[
    "line","arabic","file","captions","digit","latin","every","render"
   ],"sections":[
@@ -1846,7 +1846,7 @@
   ]},
   {"file":
    "write-a-film-brief.md",
-   "hash":"a8240a0de4",
+   "hash":"8eca6dd859",
    "tags":[
    "lines","shot","blocks","done","arrival","brief","frame","place"
   ],"sections":[

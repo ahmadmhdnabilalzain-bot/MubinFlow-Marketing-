@@ -5,7 +5,7 @@ import { SRGBColorSpace } from 'three';
 
 const root = document.documentElement.style;
 
-export function applyLight(v, { key, lamp }, scene, floor) {
+export function applyLight(v, { key, lamp }, scene) {
   lamp.intensity = v.lamp;
   key.color.setRGB(v.keyC.r, v.keyC.g, v.keyC.b);
   key.intensity = v.keyI;
@@ -13,7 +13,6 @@ export function applyLight(v, { key, lamp }, scene, floor) {
   scene.environmentIntensity = v.env;
   const { r, g, b } = v.bgC;
   scene.background.setRGB(r, g, b, SRGBColorSpace);
-  floor.material.uniforms.bg.value.setRGB(r, g, b, SRGBColorSpace);
   tone(0.2126 * r + 0.7152 * g + 0.0722 * b);
 }
 

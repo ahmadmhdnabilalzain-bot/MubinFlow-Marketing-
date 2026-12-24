@@ -101,7 +101,7 @@ A few funded hours are a design, not a thinner copy of full cover.
 5. Name the gap: the hours with no route get the approved holding line
    inside the window and a stated gap ("nobody reads from Thursday 13:00
    to Saturday 09:00"). Done when the gap is in the report in hours.
-6. Run `node scripts/rates.mjs cover --hours ... --events ... --handling
+6. Apply by reading `scripts/rates.mjs cover --hours ... --events ... --handling
    <hours> --seat 40` for the events in the gap and the seats the
    handling needs, rounded up.
 

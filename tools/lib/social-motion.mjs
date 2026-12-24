@@ -135,9 +135,11 @@ export async function catalogueSummary() {
     + `plate picture you describe is the source id "${PLATE}"; a `
     + 'component that takes a source takes that id. The family `made` '
     + 'is made for the order before the film: liquid-flow, scene-3d and '
-    + 'pinned-label are drawn, shot or tracked by the order from the '
-    + 'props you give; never name their source or track. No object is '
-    + 'drawn in code: scene-3d takes only subject text or file. Text '
+    + 'pinned-label are cut, shot or tracked by the order from the '
+    + 'props you give; never name their source or track. No object or '
+    + 'liquid is drawn in code: scene-3d takes only subject text or file, '
+    + 'and liquid-flow takes only a clip of the order (supplied, a '
+    + 'Blender render or a generated plate). Text '
     + 'props are '
     + '{ text, lang } with lang "en" or "ar". Props outside what the '
     + 'component takes are refused.',

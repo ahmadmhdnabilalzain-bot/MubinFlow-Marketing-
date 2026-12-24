@@ -91,7 +91,7 @@ refresh cadence is how many redraws each film frame gets: refresh
 rate / frame rate. A whole number (60 Hz at 30 fps: 2) is even; a
 fraction (60 Hz at 25 fps: 2.4) gives an uneven pattern (2, 2, 3, 2,
 3) and judder on pans. Ask the venue the refresh rate, the accepted
-frame rates and whether it resamples; run
+frame rates and whether it resamples; apply by reading
 `scripts/refresh-cadence.mjs <refresh> <fps>`; prefer a delivery rate
 that divides the refresh rate. A venue master is made for that venue,
 never converted from another master; the beat grid and cue frames are

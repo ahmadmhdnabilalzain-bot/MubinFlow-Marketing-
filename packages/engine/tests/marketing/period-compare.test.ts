@@ -1,10 +1,10 @@
 // Owner rule 4wk: this period beside the previous one, the pacing
-// watch and the report's causes. Fixture figures are invented.
+// watch and the moving dates. Fixture figures are invented.
 import { describe, expect, it } from "vitest";
 import {
   COMPARE_MIN_DAYS, marketingChangeTone, marketingChangeWords,
   marketingComparePeriods, marketingCorrectivePlan, marketingPeriodPacing,
-  marketingPeriodReport, marketingSeasonsOver, marketingWeeklyPacingText,
+  marketingSeasonsOver, marketingWeeklyPacingText,
   PACING_MARGIN,
 } from "../../src/marketing";
 
@@ -121,31 +121,5 @@ describe("the report names seasons only when they apply", () => {
       { ...said("eid-al-fitr", "2027-03-09"), announcedOn: "2027-03-08" }]);
     expect(r.filter((s) => s.id === "ramadan" || s.id === "eid")
       .map((s) => s.estimate)).toEqual([false, false]);
-  });
-  it("the report says a moving date is an estimate", () => {
-    const c = marketingComparePeriods([...days("2027-01-01", 30, 100),
-      ...days("2027-02-15", 30, 80)], "reach", "2027-03-16", 30);
-    const [l] = marketingPeriodReport([{ platform: "instagram",
-      compare: c }]);
-    expect(l!.cause).toContain("an estimate until the official UAE "
-      + "announcement");
-  });
-  const fell = marketingComparePeriods([...days("2026-09-01", 30, 100),
-    ...days("2026-10-01", 30, 80)], "reach", "2026-10-30", 30);
-  it("never invents a cause", () => {
-    const [l] = marketingPeriodReport([{ platform: "instagram",
-      compare: fell }]);
-    expect(l!.cause).toBe("Cause: not known from our records; we do not "
-      + "guess.");
-  });
-  it("uses a known fact and an applying season, nothing else", () => {
-    const sum = marketingComparePeriods([...days("2026-06-01", 30, 100),
-      ...days("2026-07-01", 30, 80)], "reach", "2026-07-30", 30);
-    const [l] = marketingPeriodReport([{ platform: "instagram",
-      compare: sum }], [{ figure: "reach",
-      words: "the best post of last period was not repeated" }]);
-    expect(l!.cause).toContain("the best post of last period");
-    expect(l!.cause).toContain("the summer months");
-    expect(l!.direction).toBe("fell");
   });
 });

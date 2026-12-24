@@ -28,7 +28,7 @@ the risky path may not be the longest path of the static plan [S6505].
    kind ([estimation norms](../../frameworks/estimation-norms.md));
    p is the day you would be surprised to beat on a bad week, not a
    catastrophe [judgment].
-3. Run `node scripts/schedule-sim.mjs plan.json --seed 1 --due N`.
+3. Apply by reading `scripts/schedule-sim.mjs plan.json --seed 1 --due N`.
    It draws each duration from a triangular spread, walks the
    network 10,000 times and prints the days reached at 50, 80 and 90
    per cent, the single-point finish, the chance of the due day and

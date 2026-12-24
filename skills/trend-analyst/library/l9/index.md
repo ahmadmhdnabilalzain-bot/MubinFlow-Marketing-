@@ -44,6 +44,6 @@ Read this file to find the right method. Older files stay in
 ## Script
 
 The check runs on your text (`scripts/check-trend-signal.mjs`): it
-gives a verdict (sign, early-sign, watch, noise, tiny-base,
+gives a verdict (rising, early-sign, watch, noise, tiny-base,
 insufficient) with
 z, ratio, EWMA, limit and CUSUM.

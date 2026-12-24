@@ -43,6 +43,8 @@ export function lastRefusal(): string | null;
  * nothing sent: the refusal in words, or null. */
 export function capRefusal(ctx: UsageCaller, provider: string,
   nextUsd?: number): string | null;
+/** The caller of the paid call that is running. */
+export function usageContext(): UsageCaller;
 export function withUsage<T>(c: UsageCaller, fn: () => T): T;
 export function serviceOfJob(root: string | undefined, job: string):
   string | string[] | undefined;

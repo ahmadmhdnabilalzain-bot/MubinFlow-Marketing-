@@ -35,6 +35,7 @@ export type GbpOptions = {
 
 /** What a checker is asked, and answers. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "google-business-profile"; kind: string;
   file: string; bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

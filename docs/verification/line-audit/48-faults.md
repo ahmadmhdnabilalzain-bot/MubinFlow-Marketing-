@@ -131,3 +131,9 @@ Line numbers are those of the text as read.
   from the grid time; it does not; now compare by hand.
 - skills/zernio/time-zones-gulf.md:79: claimed the checker flags past dates;
   it does not; now read every date before queueing.
+- `skills/zernio/comments-api.md`:
+  owner rule listed what is never answered, with no urgent hand-over or
+  emergency-number reply. Added.
+- `skills/zernio/playbook-schedule-a-month.md`:
+  Safe-stop resumed on the managing director go; a restart is the client
+  release. Now says so.

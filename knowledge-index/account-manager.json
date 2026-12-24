@@ -842,7 +842,7 @@
   ]},
   {"file":
    "client-satisfaction.md",
-   "hash":"0d8818faaa",
+   "hash":"be92d65e4a",
    "tags":[
    "score","answer","client","margin","minus","question","detractors",
    "promoter"
@@ -1171,7 +1171,7 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"9a88428837",
+   "hash":"7fb18e9e10",
    "tags":[
    "renewal","notice","price","term","client","date","scope","read"
   ],"sections":[
@@ -1213,7 +1213,7 @@
  {"dir":"library/m11","files":[
   {"file":
    "capacity-promising.md",
-   "hash":"64f324e5dc",
+   "hash":"76b9ee24e6",
    "tags":[
    "dates","client","hours","cent","load","booked","buffer","manager"
   ],"sections":[
@@ -1266,7 +1266,7 @@
   ]},
   {"file":
    "client-crisis-desk.md",
-   "hash":"4a927f5dec",
+   "hash":"1eeb78afac",
    "tags":[
    "post","desk","minutes","adviser","clock","times","wait","approver"
   ],"sections":[

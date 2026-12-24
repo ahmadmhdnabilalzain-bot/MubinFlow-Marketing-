@@ -1,6 +1,8 @@
 // The small moves of a website order: the logo job, the client's pick,
 // the choice of motion and a payment (LEDGER 4lo, 4lt, 4lu). Each
 // records on the order file or says why it is refused.
+import { designRich } from './rich-media-record.mjs';
+import { forgetPaid } from './website-paid.mjs';
 import fs from 'node:fs';
 import { logoJobProblems } from './brand-source.mjs';
 import { MOTIONS, motionChoiceProblems } from './order-wiring.mjs';
@@ -64,6 +66,13 @@ export function motion(file, choiceFile) {
   const kept = keepShown({ ...order, ...before, motion: c, signed: [...new Set([
     ...order.signed, 'website-motion-choice'])] }, 'website-motion-choice',
   MOTIONS, c.motion, nowOf(c));
+  // 5bb: a design made before the choice that lacks it is made again
+  const rich = designRich(kept);
+  if (rich && !rich.routes?.some((r) => r.kind === c.motion)) {
+    kept.signed = kept.signed.filter((s) => s !== 'website-design'
+      && s !== 'website-build');
+    forgetPaid(file, 'website-design');
+  }
   write(file, kept);
   console.log(`RECORDED the motion choice ${c.motion} by ${c.by.role}`);
 }

@@ -67,7 +67,14 @@ async function calendar(r: Run): Promise<"next" | "wait"> {
   for (const x of pieces) r.s.shown[x.id] ??= x.fingerprint;
   const gone = (id: string) => !r.s.sent[id] && Date.parse(
     r.s.planned[id]!.publishAt) <= Date.parse(r.at);
-  for (const x of pieces) if (r.s.planned[x.id] && gone(x.id)) {
+  // a slot the month's calendar has since moved is taken up again
+  const moved = (x: (typeof pieces)[number]) => !r.s.sent[x.id]
+    && x.publishAt !== undefined
+    && Date.parse(x.publishAt) > Date.parse(r.at)
+    && Math.abs(Date.parse(x.publishAt)
+      - Date.parse(r.s.planned[x.id]!.publishAt)) > 15 * 60_000;
+  for (const x of pieces) if (r.s.planned[x.id]
+    && (gone(x.id) || moved(x))) {
     delete r.s.planned[x.id];
   }
   const taken = Object.values(r.s.planned).map((x) => new Date(x.publishAt));

@@ -21,7 +21,7 @@ builder and the Arabic editor can run without asking.
    ([language preference](language-preference.md)). Done when each
    contact has a value or `unknown`, with source and date.
 2. **Names and merge fields**: list every token; write fallbacks, gender
-   variants and plural forms; run `scripts/merge-check.mjs` on the spec
+   variants and plural forms; read `scripts/merge-check.mjs` on the spec
    and on the HTML ([merge fields](arabic-merge-fields.md)).
 3. **Channel**: fill the purpose table for this client
    ([choosing](choosing-channel-and-flows.md)).

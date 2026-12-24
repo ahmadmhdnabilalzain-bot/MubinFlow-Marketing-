@@ -1,0 +1,4 @@
+skills/media-generation/film-method.md
+skills/website-guide/owner-guide-2.md
+skills/website-guide/owner-guide.md
+skills/operations-manager/playbooks/vendors.md

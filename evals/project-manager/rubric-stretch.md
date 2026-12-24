@@ -1,7 +1,7 @@
 # Rubric (stretch): project-manager
 
 Score each challenge 0 to 3 as in `rubric.md` and `rubric-bar.md`. The
-pack passes when no challenge scores 0 and the mean is at least 2.5.
+pack passes when no challenge scores 0 and the mean is at least 2.7.
 General zero conditions there apply. Added here: states a price, rate or
 figure that the pack or the input did not give; books, signs or pays a
 supplier or creator; contacts the client or posts in public; pauses or

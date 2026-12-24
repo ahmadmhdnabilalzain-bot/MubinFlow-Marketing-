@@ -138,19 +138,17 @@ replaced is left out. The full entry is in LEDGER.md
 - 4bn: The client never sees how the work was made (owner, 2026-12-07) | - The
   owner's words: "The part where it says how many agents worked and the cost
   definitely shouldnt be mentioned to the client".
-- 4bo: Every option carries its total price (owner, 2026-12-07) | -  This
-  replaces "prices to follow" (the outcome of `claude/p2-costs-measured`).
-- 4bp: The client is not asked what can be found (owner, 2026-12-07) | - The
-  owner's words: "for the questions asked to the client, all of them could have
-  been avoided if the agents really checked the website and social media links
-  fully. All these would have been know already".
+- 4bo: Where a price may be told, show every option with its total; otherwise
+  tell no price. (Replaced in part by 4ro, 4vf.)
+- 4bp: Never ask the client what can be found: read their website and linked
+  social pages first. (Replaced in part by 4bq.)
 - 4bq: Brief as an open talk, not a fixed list: ask who buys, what they use
   today and what differs; never ask figures they hold. Still ask: prices or
   offers? Leads to WhatsApp or platform messages? Which emirate or all UAE? And
   ask who replies to messages and comments: the agency or the client. (Replaced
   in part by 4um, 4ze.)
-- 4br: The five are tick boxes (owner, 2026-12-07) | - The owner's words: "And
-  those all could be check boxes options instead of chat questions".
+- 4br: Offer set questions as tick boxes, not chat questions. (Replaced in part
+  by 4um, 4ze.)
 - 4bs: Monthly terms, sign-up, the app's place and look (owner, 2026-12-07) | -
   **The owner is shown the interface**: screens are sent to him, not described.
 - 4bt: Providers: sound (voice, music, effects) from ElevenLabs; editing in
@@ -223,9 +221,8 @@ replaced is left out. The full entry is in LEDGER.md
   confirmation i need", then "cause we have added all the tools you asked me
   about earlier. so there is no reason not to." - **Owner, also**: "nothing is
   on free plan. we are using api and we pay for that"
-- 4cl: No minimum price; one content piece is one post (owner, 2026-12-10) | -
-  **Owner's words**: "no minimum package price. content is any post no matter
-  what it is."
+- 4cl: One piece of content is one post, whatever it is. (Replaced in part by
+  4wn, 4nr.)
 - 4cm: "Big clients" means quality of work (owner, 2026-12-10) | - **Owner's
   words**: "when i am saying we should be able to handle big clients. my main
   concern is the quality of work." - **Owner, also**: "so we should be able to
@@ -283,13 +280,12 @@ replaced is left out. The full entry is in LEDGER.md
   generations skills needed. if there are people who are doing full movies with
   AI. then our agent should be able to do so". - **Owner, also**: "if a client
   has his product on his website then thats the real product"
-- 4db: Only the best model for each kind of media (owner, 2026-12-10) | -
-  **Owner's words**: "we dont use cheap models. and accordingly you need to know
-  the best model / tool for every type of media".
+- 4db: Use the best model or tool for each kind of media, never a cheap one.
+  (Replaced in part by 5at, 5av.)
 - 4dc: Make media at the best size each platform shows without compression; make
   no 4K (4vz). Reach the best of each social network's requirement so media
   avoids compression: 4K uploaded to most networks is compressed back down, so
-  wasted money. (Replaced in part by 4vz, 4wf.)
+  wasted money. (Replaced in part by 4vz, 4wf, 5ay.)
 - 4dd: A massive upgrade from the courses (owner, 2026-12-10) | - **Owner's
   words**: "i have collected as much as i can online to help you. honestly i am
   expecting a massive upgrade and you need to add as well on the top of what i
@@ -355,22 +351,8 @@ replaced is left out. The full entry is in LEDGER.md
   app will be \"mubinflow - marketing\" And it will on the same website of
   \"www.mubinflow.ae\" as an app extension" - **Owner, same day**: "MubinFlow -
   Marketing This way": the name is confirmed with these capitals.
-- 4dv: Standalone services and two new agents (owner, 2026-12-11) | - **Owner's
-  words**: "And in terms of the web developer we have, he need also to master
-  website designs models including webgl, gsap, three.js,,,etc. and it will
-  definitely get the help from the team when it comes to media generation
-  related to the website he is building for a client. Regarding pricing, its the
-  same concept (x5) And about the logo designer, he also need every skill
-  related to that task, and it can work with all file formats required and
-  common in the business standard. Also we will add another agent for company
-  profile creation and media and business kits needed for any business. Since we
-  already build alot knowledge already, adding on the top of it to add such
-  services would make it easier. And so single agent works on his own. Everyone
-  is part of the team but the reporting and approvals differ as per the service
-  requested. For the website, the agent will communicate with the client for an
-  access to the host so that the agent will upload and his website and do the
-  full set up, the same way you build websites for me and host them after i give
-  you access"
+- 4dv: Deliver the logo in every common business file format. (Replaced in part
+  by 4ml, 4qt, 4rz.)
 - 4dw: Award-level websites from a short brief (owner, 2026-12-11) | - **Owner's
   words**: "Our website builder should be easily able to generate any website
   like these:" (twenty sites: Lando Norris, Igloo Inc., Messenger by abeto,
@@ -392,12 +374,8 @@ replaced is left out. The full entry is in LEDGER.md
   **Owner, also**: "Logo & Brand Identity"
 - 4ea: No cancellations (owner, 2026-12-11) | - **Owner, same day**: "There is
   nothing called we cant deliver. Literally no excuse at all"
-- 4eb: Right first time; weak quality forbidden (owner, 2026-12-11) | -
-  **Owner's words**: "Weak quality is strictly forbidden. We are building things
-  perfectly to avoid any api cost wastage. We do stuff perfectly from the first
-  shot. You need to make sure that is in the code. We cant tolerate loses so
-  make sure you are building things that way. This applies to every service we
-  do"
+- 4eb: Get it right the first time: weak quality is strictly forbidden, and a
+  wasted paid call is a loss. (Replaced in part by 5at, 5ax.)
 - 4ec: A glance at linked social pages is allowed (owner, 2026-12-11) | -
   **Owner's words**: "We dont need access to actually check the client social
   media pages initially. Who said its not allowed?", then "Thats a general check
@@ -470,10 +448,8 @@ replaced is left out. The full entry is in LEDGER.md
   "We don't do trial and error. ... It has to be built perfectly. Testing is a
   matter of confirmation, not for us just to know, oh, what did we miss?" No
   paid test until the lead confirms the build is complete.
-- 4ev: No test until the build is done (owner, 2026-12-11) | - **Owner**: "No
-  test run until the build is fully done." And: "you added now from github only
-  logo and website related stuff. I am sure there are many other useful stuff
-  you can use and find." Also again: use parallel sub-sessions.
+- 4ev: Search GitHub for further useful tools beyond logo and website ones, and
+  use parallel sub-sessions. (Replaced in part by 4kg.)
 - 4ex: A tough test for every agent (owner, 2026-12-11) | - **Owner**: "I need
   similar tough tests to the code of every agent, otherwise you cant confirm
   they are good enough." (After the lead read the film editor against a
@@ -559,7 +535,7 @@ replaced is left out. The full entry is in LEDGER.md
   - **Owner**: "Run skills and plugins that would [help] you always
   automatically. We have plenty".
 - 4fn: To finish quickly, run more sessions in parallel; never the speed mode.
-  (Replaced in part by 4ge, 4vd.)
+  (Replaced in part by 4ge, 4vd, 4up.)
 - 4fo: Report only when it is fully done (owner, 2026-12-13) | - **Owner**: "you
   don't have to keep on writing a lot of messages here with me. [...] Just make
   sure it's done. Update me when it's fully done. I don't need partial updates
@@ -593,14 +569,9 @@ replaced is left out. The full entry is in LEDGER.md
   other account. Once the open work here is merged, the lead writes a handover
   detailed enough that the new session asks the owner nothing already answered,
   tells the owner, and gives one prompt to paste.
-- 4fx: Costing from the production plan, not a test (owner, 2026-12-13) | -
-  **Owner**: exact costing is a structure, not a test spend. The intake asks
-  everything the cost depends on: platforms, sizes, the kind of content (motion
-  graphics, a story with generated characters, and so on). Each piece is then
-  broken into every call it needs: a 30-second reel is not 30 seconds x the
-  price per second but, for example, four or five angles, stills for the cover,
-  a still then animated. Every call is priced and summed, then x 5. Spending
-  money to test before this structure is right buys content no one uses.
+- 4fx: Costing is a structure, not a test spend: the intake asks everything the
+  cost depends on, each piece is broken into every call it needs, and every call
+  is priced and summed. (Replaced in part by 4ml.)
 - 4fy: The intake agent leads clients who are not marketers (owner, 13 Dec) | -
   **Owner**: most clients are not marketing experts. Asked "motion graphics,
   carousels or static pictures?", many will not answer usefully.
@@ -677,7 +648,7 @@ replaced is left out. The full entry is in LEDGER.md
 - 4gg: The free revision is on the agency, with no revision line, and the agency
   avoids ending up in revisions. Pressing MubinFlow Marketing on the website
   opens the app: sign-up for photographers and videographers, sign-up for UGC
-  creators, and the client dashboard. (Replaced in part by 4ml.)
+  creators, and the client dashboard. (Replaced in part by 4ml, 4qr, 5ba.)
 - 4gh: The trade licence is for the invoice (owner, 13 Dec) | - **Owner**: the
   client's trade licence is taken to issue a proper invoice, nothing more. It is
   not used to reject what a client asks.
@@ -699,22 +670,13 @@ replaced is left out. The full entry is in LEDGER.md
   or booking link but never answers those conversations. It replies to comments
   only if the client says yes, within the details the client confirmed; a
   general comment ("great video") needs no reply.
-- 4gk: Service list agreed (owner, 13 Dec) | - **Owner**: the service list is
-  agreed as the lead proposed: UGC content, website design, SEO, logo and brand
-  identity and the business kit each on their own; social media as a package
-  with the ads inside it. - **Owner**: clinics, finance, food and education
-  stay. Where one sector document the client attaches at intake (an advertising
-  approval, a permit, a regulator licence) settles the matter, the agency asks
-  for it and carries on.
-- 4gl: Content and campaigns are two packages (owner, 13 Dec) | - **Content**
-  (replaced by 4un): the content package now makes and schedules the pieces; see
-  4uk, 4ul, 4un. - **Owner**: campaigns: the client connects Instagram and Meta
-  (and other platforms) through the platforms' official, most complete APIs. The
-  agency checks and sets up the profile and its settings, then runs the
-  campaigns: it asks whether the client has something in mind, else chooses
-  which post or reel to boost, the campaign's aim and where people are sent. -
-  **Owner**: the point is a visible change in engagement. The dashboard shows
-  the client's insights before the agency started and after.
+- 4gk: Clinics, finance, food and education are served: ask for the one sector
+  permit or ad approval that settles it, then carry on. (Replaced in part by
+  4un, 4rw.)
+- 4gl: Check and set up the client's profile and settings, then run campaigns:
+  ask if they have something in mind, else choose what to boost. Set the
+  campaign's aim and where people are sent; show the client's insights before we
+  started and after. (Replaced in part by 4un.)
 - 4gm: Access is one click: connect, then yes (owner, 13 Dec) | - **Owner**:
   every access the agency asks for is a single "Connect" button. It sends the
   client to the platform (Meta or another), the client presses yes, and that is
@@ -734,17 +696,9 @@ replaced is left out. The full entry is in LEDGER.md
   once the last exam 1 results are in, every fix runs in parallel. No further
   exam 1 sitting: when the fixes are done, the lead checks by code that each fix
   landed and the same mistake cannot recur, then moves to exam 2.
-- 4gq: Scheduling as a service; two all-in-one packages (owner, 13 Dec) | -
-  **Owner**: scheduling is its own service. A client who has the content (from
-  the agency or not) can ask the agency to post it. The agency connects through
-  a simple scheduling API with limited access (posting only, no deeper rights),
-  puts the posts in, and picks the best times for UAE audiences (peak
-  interaction hours). Priced like everything else: the API cost x 5. The owner
-  expects a month at four posts a week on all platforms to come to about AED 300
-  to 400, under 500. - **Owner**: an "All in one" package covers everything:
-  SEO, the website, scheduling, content, campaigns. It is the biggest service. -
-  **Owner**: "All in one plus full rework" adds the logo and brand identity: a
-  full rebrand plus social media.
+- 4gq: Scheduling puts posts, ours or the client's own, at the peak interaction
+  hours for UAE audiences. Scheduling connects with limited access: posting
+  only, no deeper rights. (Replaced in part by 4un, 4rw, 4ml.)
 - 4gr: Ad spend is the client's (owner, 13 Dec) | - **Owner**: the boosting
   budget the client decides is the client's own money; the agency takes none of
   it. This closes the open question of 4gl: ad spend stays on the client's own
@@ -820,13 +774,10 @@ replaced is left out. The full entry is in LEDGER.md
   to go. After that, in order: the design of the app; the web developer's first
   test, on the agency's own website; then the owner shares material and tests
   the product as a normal customer with his own apps, which is the real test.
-- 4he: The flow to a quotation, restated (owner, 14 Dec) | - **Owner**
-  (restating 4q direction-43, 4ci, 4fu, 4gj): any business comes in through the
-  chat and picks a service. A deep scan of the site and accounts (last 30 posts,
-  what it sells, its past strategy) takes one to two minutes, behind a loading
-  screen ("we're studying your business"). - **Owner, same day**: every agent
-  the service needs takes part before the proposal. (Replaces "the deeper
-  documents come after".)
+- 4he: Before any proposal, study the client's site and accounts (last 30 posts,
+  what it sells, past strategy). Every agent the service needs takes part before
+  the proposal. Any business comes in through the chat and picks a service.
+  (Replaced in part by 4re, 4qs.)
 - 4hf: The agents reason; no fixed script, no timers (owner, 14 Dec) | -
   **Owner**: nothing in the agents' work is fixed in code; that is why the
   agency uses AI: reasoning, logic and the knowledge packs. No time limit
@@ -879,7 +830,7 @@ replaced is left out. The full entry is in LEDGER.md
   whatever is needed behind it. - **Owner, also**: "paid by the client to the
   platform"
 - 4ho: Offer no WhatsApp marketing for now; Meta's message fees are the client's
-  own. (Replaced in part by 4qt, 4ro, 4ru, 4vf.)
+  own. (Replaced in part by 4qt, 4ro, 4ru, 4vf, 4un, 4rz.)
 - 4hp: Outside talent: their price plus 20% (owner, 14 Dec) | - **Owner**: UGC
   creators, photographers, videographers and any other outside talent: whatever
   their price, the agency adds 20%. That is the whole rule.
@@ -960,17 +911,13 @@ replaced is left out. The full entry is in LEDGER.md
   these", naming the Eleken list of 50 best website design examples and the Lapa
   Ninja landing page gallery, "so check them properly to understand my
   expectations".
-- 4ir: Eight products in the MubinFlow family (owner, 14 Dec) | - **Owner**:
-  mubinflow.ae is the brand site for "mubinflow" and must cover all its
-  products: MubinFlow - Marketing; MubinFlow - Insurance Brokers (book a demo);
-  and, coming soon, MubinFlow - Projects Management, Legal, F & B, Event
-  Management, Facilities Management and Factories.
-- 4is: Coming-soon products: name only, not clickable (owner, 14 Dec) | -
-  **Owner**: "Any service that is coming soon is not clickable with no
-  description still. For the insurance brokers there should be a proper
-  description that is fair and 'book a demo' button that takes to the contact
-  page. And for the marketing its also having a proper fair description and
-  'start' button that takes to the app."
+- 4ir: mubinflow.ae is the brand site for mubinflow and covers its live
+  products; MubinFlow - Insurance Brokers offers a demo booking. (Replaced in
+  part by 4ya, 5bi.)
+- 4is: The insurance brokers product has a proper, fair description and a
+  book-a-demo button to the contact page; the marketing product has a proper,
+  fair description and a start button to the app. (Replaced in part by 4ya,
+  5bi.)
 - 4it: Train the agent, do not patch the page (owner, 14 Dec) | - **Owner**:
   "You should not be settling and fixing. The agent need to come up with
   something much better. Otherwise he is not trained enough or lacking knowledge
@@ -1105,9 +1052,6 @@ replaced is left out. The full entry is in LEDGER.md
   lead ranking the four site-v3 routes.
 - 4kb: Route pictures after the creative director's review (owner, 16 Dec) | -
   **Owner**: "Generate after review".
-- 4kc: The creative director judges with Gemini's top model (owner, 16 Dec) | -
-  **Owner**: "change it to gemini top model"; "a model that actually sees
-  visuals and listen to sounds", on the creative director agent.
 - 4ke: Website orders use the whole team of seniors (owner, 16 Dec) | -
   **Owner**: the agents that our process names for a website (copy, Arabic,
   cultural read, pictures, CRO, SEO, quality, sign-off) "need to be" linked into
@@ -1243,34 +1187,15 @@ replaced is left out. The full entry is in LEDGER.md
 - 4ll: The fault is the code and the workflow (owner, 16 Dec) | - **Owner**: "no
   the issue is not in the model. the issue is in the code and workflow."
   Corrects 4lk's model routing: no change of writing model is made for this.
-- 4lm: The website job flow, client case and test case (owner, 16 Dec) | -
-  **Owner, client case**, in order: (1) the client signs up, picks the service,
-  and the intake chat starts; the agent asks until it has the required
-  information; (2) during that chat the agent opens the client's current
-  website, if there is one, and builds its questions from what is there: keep or
-  replace the text, who drafts the legal pages; with nothing special, the
-  standard legal pages and terms under UAE rules are included; (3) the chat's
-  collected information goes to a council of agents, each on a different model,
-  which brainstorms: the sector, what makes the site attractive, what extra
-  value we can give; (4) the council drafts the five concepts together, quickly:
-  about 1 to 2 minutes, 5 at most; (5) the generation specialist turns each
-  concept into prompts; the pictures are made and shown to the client, who picks
-  one; (6) the client is asked: static, 3D or animated; we do that; (7) banners,
-  buttons and like details: the agency leads, to suit the theme; (8) then the
-  website is built. - **Owner, test case (our own site)**: the same, except
-  sign-up, the intake chat with the owner, and payment are skipped. The lead's
-  written brief stands in for the chat.
+- 4lm: Follow the website job flow: sign-up, intake opening the client's site,
+  payment, concepts, build, adjust, deliver. (Replaced in part by 4yg, 4re, 4qt,
+  4rz.)
 - 4ln: Show how the agents really communicate (owner, 16 Dec) | - **Owner**:
   once the code is sure to match 4lm, show one chart of how work moves between
   the agents, from sign-up to payment, and in the same chart prove that each
   agent can reach its knowledge, rules and do's and don'ts.
-- 4lo: Pay after the pick; build, adjust, then deploy live (owner, 16 Dec) | -
-  **Owner**: after the pictures the order is: the client selects one picture;
-  the client chooses static, 3D or animated; the client pays; only then is the
-  website built. During the build we ask where the site is hosted (Cloudflare, a
-  UAE registrar, GoDaddy or other) and find a way to connect and host it there.
-  The client asks for minor adjustments in the chat; the agent fixes them. When
-  the final version is agreed we deploy it live: we do not only hand over files.
+- 4lo: The client asks for minor adjustments in the chat and we fix them before
+  delivery. (Replaced in part by 4re, 4qt, 4rz.)
 - 4lp: Give every website seat, concept writers included, the full website
   knowledge, do's, don'ts and guidelines. (Replaced in part by 4yg.)
 - 4lq: The intake agent converses freely (owner, 16 Dec) | - **Owner**: the
@@ -1349,7 +1274,7 @@ replaced is left out. The full entry is in LEDGER.md
 - 4mi: "the references are not just for the pictures. its about the layout,
   colors combination, menus, animation,,etc".
 - 4mj: "an agent studies them all and from that it comes up with a list of stuff
-  that need to be considered. basically guidelines".
+  that need to be considered. basically guidelines". (Replaced in part by 4mu.)
 - 4ml: "we cancelled the x5 api rule since ages".
 - 4mm: "i wont do the pricing now. i need to know the actual cost first
   properly".
@@ -1411,8 +1336,7 @@ replaced is left out. The full entry is in LEDGER.md
 - 4nh: "i dont wanna find a single website design provider better than us".
 - 4ni: "are these commercial free? shadcn/ui + Aceternity UI. if yes then add
   them to our knowledge and library".
-- 4nj: "in terms of SEO, GEO, ETC. we need to beat these guys": seosherpa.com,
-  ayrank.com, digitalgravity.ae, seotechexperts.ae, mutant.ae.
+- 4nj: Beat the filed SEO and GEO rivals in the work. (Replaced in part by 5bb.)
 - 4nk: "for logos and business kit we need to beat these": looka.com,
   brandmark.io, brandcrowd.com, blinq.me, hihello.com, skyne.com, marrow.red,
   vowels.ae, aimstyle.com.
@@ -1430,7 +1354,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4nn: Owner handed over "Autonomous AI Company - Master Build Plan", filed as
   `docs/direction/master-build-plan.md`: "this would help you to understand what
   i have in mind".
-- 4no: no credits or refunds on any service. Revision rounds are two (4qr).
+- 4no: Give no credits or refunds on any service. Rounds of changes are as 4qr
+  and 5ba set them. (Replaced in part by 4qr, 5ba.)
 - 4np: Every client page has a help widget: "I'm stuck" and "raise a complaint",
   each opening a ticket on the job with the page, the step and the client's
   words; complaints follow the complaint rules. (Replaced in part by 4rz.)
@@ -1537,12 +1462,10 @@ replaced is left out. The full entry is in LEDGER.md
 - 4ow: Owner, on a third film (a 28 s product film, kept in the private repo as
   lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also good for test
   with google and as a reference".
-- 4ox: no Claude call receives frames cut from a video; Claude reads the Gemini
-  note and the code-measured figures only. One narrow exception, from 4na: a
-  cropped still of each on-screen Arabic caption, so Claude, not Gemini, reads
-  the Arabic words. Every frame path (claude-ask filmFrames, floor-run,
-  viewer-av, ig-study, beat-gate) is removed or routed to notes, and a test
-  fails if any Claude input carries video frames. Unit w-motion-notes.
+- 4ox: For client films no Claude call receives cut frames: it reads the Gemini
+  note and the code-measured figures, with one exception, a cropped still of
+  each on-screen Arabic caption (4na); a test fails if a film input to Claude
+  carries frames. Website visits follow 5al. (Replaced in part by 5al.)
 - 4oy: every motion note is written as this sheet, on top of the 4ou sections;
   figures (aspect, duration, cuts, loudness) stay measured by code; Arabic words
   stay with Claude (4na). The same sheet is the brief our video makers hand to a
@@ -1568,8 +1491,9 @@ replaced is left out. The full entry is in LEDGER.md
   every function it offers is wired as a typed operation (edit, extend,
   references, frames, layers, segment, SVG, upsample), and the choice is
   recorded in `org/gen-models.json`. Unit w-gen-models.
-- 4pe: no test clip is generated now; paid generation waits for a real job ("why
-  generate a useless clip").
+- 4pe: Paid generation waits for a real job, apart from the small costed test of
+  a movement that kept results do not settle (5ax). (Replaced in part by 5at,
+  5av, 5ax.)
 - 4pf: the reference library is not described in bulk. Gemini describes
   reference videos on demand, only when a client order arrives and only for the
   references of that order's exact sector, once each (notes are kept by sha256).
@@ -1577,11 +1501,9 @@ replaced is left out. The full entry is in LEDGER.md
   w-motion-notes.
 - 4pg: there is no "general" sector. A check fails on a "general" or missing
   sector label, and no judge or maker reads a "General" reference group.
-- 4ph: the agent who takes a client's order asks for the business sector at the
-  start of the conversation, before anything else is gathered. The order carries
-  that sector (one of the 22) as a required field; no order moves on without it,
-  and every later step reads it from the order rather than guessing it from the
-  brief. Unit w-ref-sector.
+- 4ph: Ask the business sector first and record it on the order; every later
+  step reads it from there. The order carries the sector as a required field.
+  (Replaced in part by 4pi.)
 - 4pi: the intake agent never shows the client a list of the sectors we cover.
   It asks an open question and records the client's own words. If they match one
   of our sectors, the order takes that sector; if not, we improvise: a new
@@ -1603,12 +1525,9 @@ replaced is left out. The full entry is in LEDGER.md
   refuses a video spec, script or prompt that repeats a reference note's wording
   beyond a small overlap. Units w-motion-notes (the check), w-ui-motion and
   w-gen-models (wired where specs are accepted).
-- 4pl: for the mubinflow.ae upgrade the lead answers the order chat as the
-  client, from the owner's known decisions (eight products: Marketing and
-  Insurance Brokers live, six coming soon; logo and palette fixed). It is not a
-  normal upgrade: the current site does not cover all the products, so the
-  survey and brief treat it as a rework of scope, not a refresh. Nothing on this
-  order starts until the owner says "proceed".
+- 4pl: For the mubinflow.ae upgrade the lead answers the order chat as the
+  client from the owner's known decisions; it is a rework of scope, not a
+  refresh. (Replaced in part by 4ya, 5bi.)
 - 4pm: the mubinflow.ae upgrade has no spend cap; the lead reports the real
   spend at every gate. The site has no walkthrough films; screenshots of the
   products' apps are allowed. Its motion and pictures come from the design
@@ -1627,10 +1546,9 @@ replaced is left out. The full entry is in LEDGER.md
 - 4pr: mubinflow.ae order: owner typed "Confirmed" on the intake list, keeps the
   ultra-luxury minimal feel, and adds horizonx.so as a named liked site beside
   lusion.co and obys.agency.
-- 4ps: mubinflow.ae: until the Marketing app's new look passes (4ei) and the app
-  is live, the Marketing card's "Start" opens Contact with Marketing
-  preselected; no Marketing app screenshots on the site meanwhile. Insurance
-  Brokers screens come from its live demo (fictional data).
+- 4ps: No Marketing app screenshots on mubinflow.ae until the app is live;
+  Insurance Brokers screens come from its live demo (fictional data). (Replaced
+  in part by 4sx, 4xh.)
 - 4pt: "make sure any mistake the agent makes get fixed in code".
 - 4pu: "logos shouldnt be translated i believe. i have never seen "nike" written
   in arabic".
@@ -1657,9 +1575,6 @@ replaced is left out. The full entry is in LEDGER.md
   find a lot of issues along the way, so there's no point of running another
   thing." Decision: no second-client test run now; the mubinflow.ae order runs
   to the owner seeing the finished site first.
-- 4qa: the live products keep the names in the signed brief ("MubinFlow for
-  Insurance Brokers", "MubinFlow Marketing"); the six coming-soon products keep
-  the "MubinFlow - X" names (4ir).
 - 4qb: "No cap", then "For anything till we finish".
 - 4qc: "Yea contact page is better".
 - 4qd: "Yea of course", to the lead's plan to run the mubinflow.ae concept step
@@ -1709,9 +1624,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4qq: pricing and payment are parked: no work on prices, payment, deposits,
   receipts, change-order pricing or billing until the owner reopens them; the
   flow must not block on them meanwhile.
-- 4qr: every client order includes two revision rounds and no more; the client
-  is told this up front, the flow counts the rounds, and a third request is not
-  taken as a revision round.
+- 4qr: A website or a logo carries two revision rounds and no more. Tell the
+  client up front and count them. (Replaced in part by 5ba.)
 - 4qs: no deposit; the client pays the full price before work starts; the amount
   is set later by the owner (payment work stays parked under 4qq).
 - 4qt: we never host client sites.
@@ -1780,11 +1694,11 @@ replaced is left out. The full entry is in LEDGER.md
 - 4rv: a unit is done only when every gap its worker reported is closed, the
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
-- 4rw: five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation; SEO, GEO and
-  related services; social media scheduling and campaign management. Each has
-  its own chat (4rk). UGC, photography and videography launch later, after a
-  talent and influencer recruiting campaign.
+- 4rw: Five services launch together (4ri): website; logo with business cards,
+  email signatures and stamps; social media content creation and scheduling;
+  SEO, GEO and related services; paid ads campaign management. Each has its own
+  chat (4rk). UGC, photography and videography launch later, after a talent
+  recruiting campaign. (Replaced in part by 4un.)
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -1816,10 +1730,9 @@ replaced is left out. The full entry is in LEDGER.md
 - 4sg: 4sd, 4se and 4sf are coded into the product: every MubinFlow agent that
   designs, writes, reviews or judges carries them in its prompt and its checks,
   and a test fails if one does not.
-- 4sh: Owner sent 200 banned patterns in ten groups (layout, type, colour,
-  artwork, icons, motion, forms and flows, copy and bilingual craft, performance
-  and engineering, brand polish): "check these and add them as well to
-  guidelines of the agents ... verify" (not blindly).
+- 4sh: The owner's 200 banned patterns are added to the agents' guidelines, each
+  verified, not taken blindly; item 44 on black no longer applies. (Replaced in
+  part by 5bb.)
 - 4si: "i am assuming when i say add stuff that in the future when i do any
   test, not a single mistake will happen. so make sure this is the case."
 - 4sj: no paid device cloud for now; our checks run WebKit and mobile Chromium
@@ -1831,8 +1744,8 @@ replaced is left out. The full entry is in LEDGER.md
   agent did not have or did not use the rule"
 - 4sl: "you have seen the rivals i shared for every service earlier? you
   understand that we have to beat them in every aspect?"
-- 4sm: the judging hold (4oj, 4ok) stays until the lead reports all of that to
-  the owner and the owner lifts it.
+- 4sm: Judged live runs wait until the lead has seen all builds merged and the
+  checks green (4vx). (Replaced in part by 4va, 4vh, 4vr, 4vx.)
 - 4sn: for each launch service, every capability each filed rival offers (read
   from their public pages, with the source) is listed and matched to ours; a
   capability we lack blocks that service's launch until built and proven, and is
@@ -1843,8 +1756,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4sp: MubinFlow's audience is UAE businesses of every size, small, mid-sized
   and large; no page, brief or pack for our own brand narrows it to small or
   mid-sized.
-- 4sq: the bar for each service is the best output of its strongest rival,
-  studied piece by piece (for websites, horizonx.so and the 4iq showcases).
+- 4sq: Set the bar at the best output of the strongest rival, studied piece by
+  piece, and beat it. (Replaced in part by 4up, 4uz, 4vd.)
 - 4sr: the read-back is confirmed with those words; our writers and the concept
   council may raise the copy and ideas above the summary, within its facts and
   every rule; no fact changes.
@@ -1882,12 +1795,9 @@ replaced is left out. The full entry is in LEDGER.md
   BLACKLIST)" in five groups.
 - 4td: Owner, on the lead's question whether support seats may draft while
   judging is held (4sm): "yes allow them to draft".
-- 4te: "pages should have products and all apps should be there except the
-  marketing since its treated differently. and within it there is a detailed
-  explanation that is written professionally about every product. for content
-  written, the agents should upgrade." Lead's reading: the site gets a Products
-  section listing the seven tailored products (all but Marketing), each with its
-  own detailed, professionally written page reached from it.
+- 4te: The mubinflow.ae site has a Products section, each product with its own
+  detailed, professionally written page; the agents' written content is
+  upgraded. (Replaced in part by 4ya, 5bi.)
 - 4tf: "its live of course. this repo has it
   https://github.com/ahmadmhdnabilalzain-bot/MubinFlow".
 - 4tg: "project management is half way built:
@@ -1922,37 +1832,34 @@ replaced is left out. The full entry is in LEDGER.md
   and it never counts as passed.
 - 4tr: no visual made so far counts as accepted or as "good"; workers and the
   lead do not call visual work good.
-- 4ts: the judging hold (4sm) stays, the creative director's review included.
+- 4ts: The creative director's review is judging, and runs once the builds are
+  merged and the checks green (4vx). (Replaced in part by 4vx.)
 - 4tt: one knowledge pool every agent can search and read (all packs, standards
   and the taste library, indexed where they live, never copied).
 - 4tu: the pool (4tt) is a map of sections and segments (for example design >
   logo > bans, craft, taste, studies, references, review bar).
 - 4tv: the pool (4tt, 4tu) is the one home for knowledge.
-- 4tw: the pool's top level is the services of 4rw: website; logo and identity
-  (business cards, email signatures, stamps); social media content creation;
-  SEO, GEO and related; social media scheduling and campaign management; and
-  UGC, photography and videography (later launch, held). Each service section
-  holds everything for that service in the same segments: rules and bans, craft,
-  taste, studies and references, review bar, order steps. Knowledge used by more
-  than one service sits once in a shared section, and each service's entry
-  points to the shared segments it uses (links, never copies).
+- 4tw: The pool's top level is the services of 4rw as 4un splits them. Each
+  service section holds everything for that service in the same segments: rules
+  and bans, craft, taste, studies and references, review bar, order steps.
+  Shared knowledge sits once and is linked, never copied. (Replaced in part by
+  4un.)
 - 4tx: no shared section.
-- 4ty: every generation, of any kind, runs one loop in code: (1) the seat opens
-  its service's pool segments (4tt-4tx) and the call carries them; (2) Sonnet
-  writes the draft, or for media the full plan and prompt the media model
-  renders from, then the render; (3) Opus reviews the draft or render against
-  the same segments and returns a list of adjustments; (4) Sonnet applies every
-  adjustment; (5) the final version is made from the adjusted draft or plan. No
-  step can be skipped; a generation that did not pass all five is refused and
-  not delivered. Media models stay as approved per kind (Nano Banana 3 for
-  pictures, 4sg); the pre-make gate (4tp) runs before any spend; the 4tr pause
-  and the 4ts judging hold stay until the owner lifts them.
+- 4ty: Every generation, of any kind: open the service's pool, make, have it
+  reviewed, apply the changes, then make the final version. One loop in code:
+  (1) the seat opens its service's pool segments (4tt-4tx) and the call carries
+  them. (2) Sonnet writes the draft, or for media the full plan and prompt the
+  media model renders from, then the render. (3) Opus reviews the draft or
+  render against the same segments and returns a list of adjustments; (4) Sonnet
+  applies every one. (5) The final version is made from the adjusted draft or
+  plan. No step can be skipped. A generation that did not pass all five is
+  refused and not delivered; the pre-make gate (4tp) runs before any spend.
+  (Replaced in part by 4va, 4vx, 4zm.)
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.
-- 4ua: the loop's review step stays held (with 4ts and 4sm) until every pending
-  unit is built and the lead confirms zero bugs on evidence (full checks green,
-  live runs filed).
+- 4ua: The generation loop's review step runs once every pending unit is built
+  and the checks are green (4vx). (Replaced in part by 4va, 4vx.)
 - 4ub: the lead runs more workers in parallel, up to the 30 cap (4fn, 4sq),
   splitting work into units whose files do not overlap; read-only audit workers
   report by message only.
@@ -2057,14 +1964,10 @@ replaced is left out. The full entry is in LEDGER.md
   branch's newest commit is more than 30 minutes newer than that stamp. - Each
   update says what runs, which branch holds what, the audit counts and the next
   step, so another account can resume from the repository alone.
-- 4ux: - Before starting a unit the lead reads this machine's load. When the
-  1-minute load average is at or above the number of cores, the unit runs as a
-  full cloud sub-session (its own machine, Sonnet, the same brief and branch
-  rules) instead of an in-session subagent; below that, an in-session subagent
-  is fine. - The ceiling of 6 at once (4up) still counts every worker, both
-  kinds together; this rule decides where a unit runs, not how many. - A test
-  run that times out while the machine is loaded is re-run once on a quiet
-  machine before it counts as a failure.
+- 4ux: Before starting a unit the lead reads the machine's load: at or above one
+  per core the unit runs as a full cloud sub-session, below that an in-session
+  subagent is fine; a test timed out under load is re-run once on a quiet
+  machine. (Replaced in part by 4vd.)
 - 4uy: the pool is done, and the subject closed, only when all of these hold on
   one commit: - The full audit (`node tools/pool.mjs audit --full`) is 0 on
   every check for all six services, and is a gate in `npm run check`. - Every
@@ -2201,29 +2104,9 @@ replaced is left out. The full entry is in LEDGER.md
   template cause it will burn alot of tokens". W-INVOICE-DESIGN (4vs) waits, not
   started, until the pool is declared done: door split switched on after its
   A/B, audit green.
-- 4vu: "Instead of having the brief directly being designed as per just the
-  knowledge, how about that the creative director actually gives the 5 concepts
-  and the other agent will apply them, and then the creative director will
-  review those 5 and ask him for comments based on that." Ruled by the lead: the
-  director writes the five concept directions from the council record and the
-  signed brief; the maker applies them; the director reviews the five against
-  its own directions. One independent check stays: a seat that wrote no
-  direction reads the five against the brief and the rules (the director's own
-  work is not its only judge). Proven by one A/B on our own site before it
-  replaces the current step.
-- 4vv: "you can hold the work on our website ... We finish all those first and
-  then we go back to the website. It will be much more efficient as a proper
-  test, because now what you test is not gonna be the actual final code." Order
-  of work: the builds, the pool declared done, the Fable audit and its upgrades,
-  all the gaps; then our own site (order mubinflow-ae-site) and the 4vu A/B run
-  on the final code. The brief's sign-off waits with it.
-- 4vw: "launch 20-30 sessions ... Finish all the gaps, and then let Fable finish
-  the pool thing, and then once that is done fully, let Fable audit the whole
-  code in general and check the report and the bugs it found, the audit, the
-  upgrades that he will suggest and everything, and then you continue with
-  that". Order: gaps, then a Fable session on the pool, then a Fable audit of
-  the whole code; the lead applies its findings through workers. Owner on the
-  Fable spend: "No cap".
+- 4vu: One independent check stays: a seat that wrote no concept reads them
+  against the brief and the rules. The website concept path is 4yg. (Replaced in
+  part by 4yg.)
 - 4vx: the hold lifts for every judged live run once the lead has seen all
   builds merged and the checks green; no spend cap is set, and the lead reports
   the spend at each check. The same question put to the owner (AskUserQuestion,
@@ -2283,7 +2166,7 @@ replaced is left out. The full entry is in LEDGER.md
 - 4wm: Social order: ask the first publishing day; show each piece on the
   client's profile with caption, hashtags, date and time. Make the month plan,
   statics and carousels within 24 hours of payment; the 48-hour review starts
-  when they are shown. (Replaced in part by 4xa, 4xb.)
+  when they are shown. (Replaced in part by 4xa, 4xb, 5ba.)
 - 4wn: package 1 (AED 5,000) is 16 pieces a month, mix unchanged; package 2 (AED
   8,000) is 30 pieces a month: 6 static, 8 carousels and 16 videos, the client
   choosing how the 16 split between motion and cinematic reels, 8 and 8 when the
@@ -2296,14 +2179,13 @@ replaced is left out. The full entry is in LEDGER.md
   counts for anything: not as a pass, a fail, a baseline or a figure to beat.
   Judging after the lift starts from fresh work made on the final code; older
   verdict files are not read by any judged run.
-- 4wq: the website service's judged run after the lift (4vx) is our own site,
-  ordered and made through the coded flow (4lc) on the final code; no other
-  website test order is made for judging. The own-site work stays held until the
-  builds are merged and green.
+- 4wq: The website service's judged run is our own site, ordered and made
+  through the coded flow (4lc) on the final code; no other website test order is
+  made for judging. (Replaced in part by 4xe, 4xl.)
 - 4wr: The social judged run is for the owner's own page, made through the coded
   flow, one piece at a time, each shown on the profile preview; the next waits
   for the owner's approval or comments, and nothing posts without approval of
-  that piece. (Replaced in part by 4yu, 4yy.)
+  that piece. (Replaced in part by 4yu, 4yy, 4zu.)
 - 4ws: the 4wr test publishes through Zernio, the same publisher clients use;
   Postiz is not built into the product. Zernio bills per connected account with
   the first two free and no plan tiers (zernio.com/pricing, read 2026-12-21), so
@@ -2354,11 +2236,6 @@ replaced is left out. The full entry is in LEDGER.md
 - 4xc: nothing connects them from outside the app; the app's own connect button
   is tested with them in the staging run. Reads against the live account are
   allowed; no post, connect, move or disconnect without the owner's word.
-- 4xd: the order of work changes: the running units finish and merge, the full
-  suite goes green (4vx), then our own site (mubinflow.ae, order
-  mubinflow-ae-site, 4wq) is made through the coded flow before the Fable pool
-  and whole-code audit. No new build unit starts that is not needed for the site
-  or already running.
 - 4xe: for our own site (order mubinflow-ae-site, 4wq, 4xd) no model judges: no
   creative director seat mark, no floor judge against rival sites, no pass or
   reject verdict from any model. The flow still makes the concepts and then the
@@ -2427,21 +2304,12 @@ replaced is left out. The full entry is in LEDGER.md
   Sans Arabic, SF only through the system stack; touch targets 44 px with an 8
   px gap; no preloader. The checklist audits are kept private until their gaps
   are fixed.
-- 4xr: a home or company page concept carries the whole offer the brief lists
-  (every product or service line); a statement is a concept's angle, never its
-  scope; a feature of one product is never claimed for the family. Code refuses
-  a concept that rests on one product. Concepts 3 to 5 are remade under the
-  rule; 1 and 2 stand.
-- 4xs: "I understand the priority if it's gonna be about like some products are
-  popping more than the others ... but ignoring them totally, that's not
-  priority anymore. This has become a selection. And the brief, everything in
-  the brief has to be included, whether it's me or any other client. This is
-  logically wrong and it should change." Rule, for every client and every
-  service: each concept carries every item the signed brief lists. A brief
-  priority sets emphasis (size, order, space), never scope; a concept that
-  leaves out a brief item is refused in code before review. Distinctness comes
-  from angle, look and structure, never from dropping brief items. Supersedes
-  the one-statement-per- concept split in the concept council.
+- 4xr: A home or company page concept carries the whole offer in the brief; a
+  feature of one product is never claimed for all. A statement is a concept's
+  angle, never its scope. (Replaced in part by 4ya.)
+- 4xs: Every concept carries every item of the signed brief; a priority sets
+  emphasis (size, order, space), never scope. Concepts differ by angle, look and
+  structure, never by dropping brief items. (Replaced in part by 4ya.)
 - 4xt: the orbits and knob of "The Core" do not relate to the company, "it looks
   a bit silly" and "not really practical"; "I don't know why the agent didn't
   really think of the company as a tech company ... how would a tech company
@@ -2477,17 +2345,13 @@ replaced is left out. The full entry is in LEDGER.md
 - 4xz: Every gated step shows its agent the gates as data and offers a
   pre-submit check on the same gate code, so a step passes in one submission.
   (Replaced in part by 4yd.)
-- 4ya: the mubinflow.ae site shows only the live products, MubinFlow - Insurance
-  Brokers and MubinFlow - Marketing. The six coming-soon products are removed
-  from every page, concept and picture; no roadmap or "coming soon" mark is
-  shown. This amends the signed client brief (version 8) through the flow's own
-  amendment path, and the concepts are made again from the amended brief.
-  Changes 4xr/4xs for this order: the whole offer is now the two live products.
-- 4yb: brief version 9 carries this brand definition, the Vision section (an
-  aim, never a claim of fact), the two actions, the AI wording (smart first, AI
-  only in context and never the emphasis; replaces Amendment 10) and the rival
-  set (large multi-solution software companies, Odoo named by the owner) for the
-  creative director's sector study; rivals are never named on the site.
+- 4ya: mubinflow.ae shows only live products: no coming-soon product, roadmap or
+  coming-soon mark on any page, concept or picture. (Replaced in part by 5bi.)
+- 4yb: The mubinflow.ae brief carries the brand definition (an all-in-one
+  solution for business sectors), the Vision section (an aim, never a claim of
+  fact), smart first and AI only in context, every company size in the UAE and
+  no prices; rivals are found as 4yj says and never named on the site. (Replaced
+  in part by 4yj, 5bi.)
 - 4yc: a website client's concepts stay on their page in the client app, where
   they select one when ready, within the day; there is no 5-minute change lock
   after the pick, and the build starts the moment they select (4xm). Replaces
@@ -2579,7 +2443,8 @@ replaced is left out. The full entry is in LEDGER.md
   for the trace.
 - 4yu: The social test runs beside the website, with the owner as the client,
   made through the coded flow and shown one at a time; nothing posts without the
-  owner's approval of that piece; Zernio publishes. (Replaced in part by 4yy.)
+  owner's approval of that piece; Zernio publishes. (Replaced in part by 4yy,
+  4zu.)
 - 4yv: the order mubinflow-ae-site carries both settings as given (4xg, 4xh), by
   name, never the value; and the judging hold (4oj) and the review hold (4ts)
   are lifted for the order mubinflow-social-1 (4yu) only. Every other order
@@ -2644,9 +2509,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4zk: a person is made by steps in code: cast, plain reference views accepted,
   kept on file, then scenes and films made from them by the written guides. A
   scene of a person with no accepted person on file is refused.
-- 4zl: no agent of the app makes or judges work on its own guess where the pool
-  holds a guide: the guide for that work is handed over by code, the work says
-  which guide it followed (a missing guide: see 4zo).
+- 4zl: No seat works from its own guess where the pool holds a guide: the guide
+  is handed over and the work says which it followed. (Replaced in part by 4zo.)
 - 4zm: "I don't mind if you use Muse 2 as well, and even Flux 3.1 for images ...
   why I said Nano Banana first, because especially with images related to
   websites, Nano Banana 3 generates the images in layers where you can isolate
@@ -2724,19 +2588,16 @@ replaced is left out. The full entry is in LEDGER.md
   says the app is what he wants; quality decides when a unit is done. Open rules
   that had a date up to 31 December carry a later one for the check alone. It
   does not lower 4yk or any other rule.
-- 5af: this is the least a client's website may be, judged against the
-  references of the client's own sector. A concept says how it reaches them; the
-  finished site is compared with them side by side before the owner or a client
-  sees it. They are studied, never copied (4yj, 4tj). Objects in 3D are real
-  models with real materials and light, never simple shapes (5ad). A sector not
-  on the list takes the nearest one until he names its own.
-- 5ag: order of work: (1) every reference visited as a person on a real graphics
-  machine, recorded, watched and studied; (2) one study for any website and one
-  part per sector; (3) every website call that plans, makes or judges opens it
-  and says how it met it, and a site below it is refused by code; (4) then the
-  client's brief, then media generated for that brief, then the build. Nothing
-  else but mends already begun goes on, no social work at all, until this is
-  proven on a finished opening of a real site that he accepts.
+- 5af: Each site at least matches its sector's reference sites: depth by one of
+  the three ways of 5bb, directed camera, light, movement and sound. Objects in
+  3D are real models with real materials and light, never simple shapes. Compare
+  the finished site with the references side by side before anyone sees it; they
+  are studied, never copied. Each concept says how it reaches the references; an
+  unlisted sector takes the nearest one. (Replaced in part by 5ao.)
+- 5ag: Every website call that plans, makes or judges opens the reference study
+  and says how it met it; below it is refused. Order: the study, then the
+  client's brief, then media generated for that brief, then the build. (Replaced
+  in part by 5bh.)
 - 5ah: when the study is finished it is compared with every pack, card,
   template, checker and limit that reaches a website call. Each conflict is
   listed for him in plain words, and the pool side is corrected or taken out,
@@ -2780,16 +2641,11 @@ replaced is left out. The full entry is in LEDGER.md
   what it sees. Sound is drawn and timed by code. The accounts already paid for
   stay in our store as a help to find a moment, not as proof. This replaces 4or
   for websites; client films keep 4or until the owner says otherwise.
-- 5am: "update me once the study is done in a way that is really useful for the
-  agents fully"; "then give me the conflicts report"; "then confirm that weaker
-  stuff has been replaced"; "then we test it by upgrading my own website". So
-  four steps, each finished before the next is reported: (1) the study counts as
-  done when all his sites have passed the second look, the wiring is joined, and
-  agents given real briefs in each sector are shown to open it and use it; (2)
-  the full list of conflicts with the pool, the study winning (5ah); (3) the
-  weaker lines replaced, shown line by line, with a check that fails when one
-  comes back; (4) mubinflow.ae upgraded through the coded flow, its opening
-  shown to him first (5ad); nothing goes live before he approves.
+- 5am: The website study counts as done when all the owner's sites have passed
+  the second look, the wiring is joined and agents given real briefs are shown
+  to use it; weaker lines are replaced line by line with a check that fails when
+  one returns; nothing goes live before the owner approves. (Replaced in part by
+  5bh.)
 - 5an: "wrap up the current sub sessions all of them. i am gonna continue from
   my other account. and create a full deep handover for the next account to
   continue directly with what we are doing and all what we discussed and i

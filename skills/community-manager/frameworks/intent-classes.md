@@ -188,8 +188,8 @@ before you report a number.
 
 1. Check each item for five flags: wording or order details copied from
    another account's post; an account new to the page; few followers;
-   timing inside the surge; text identical to another item. Run
-   `node scripts/coordination-flags.mjs <file>` with the rows (id,
+   timing inside the surge; text identical to another item. Apply by reading
+   `scripts/coordination-flags.mjs <file>` with the rows (id,
    account age, followers, minute, text) and the order wording on file.
    Two or more flags and no order on file is coordinated: report it
    by the platform steps, do not reply, and keep it out of the customer

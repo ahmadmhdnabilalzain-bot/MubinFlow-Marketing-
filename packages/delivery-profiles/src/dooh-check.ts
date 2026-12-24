@@ -3,6 +3,9 @@
 // figure no page gives is listed under `confirm`, never judged. A
 // pass means "within the rules we hold", not an operator's
 // acceptance: the operator's own sheet decides.
+import type { RateClass } from "../../../tools/lib/frame-rate.mjs";
+import { NO_CLASS } from "./check";
+import { measureRate } from "../../../tools/lib/frame-measure.mjs";
 import { measureFile, type Measured } from "./measure";
 import { DOOH_SOURCES } from "./dooh-sources";
 import type { DoohProfile } from "./dooh-types";
@@ -113,7 +116,13 @@ DoohCheck {
 }
 
 /** Measures a file and holds it against a profile. */
-export async function checkDoohFile(file: string, p: DoohProfile):
-Promise<DoohCheck> {
-  return checkDoohMeasured(await measureFile(file), p);
+export async function checkDoohFile(file: string, p: DoohProfile,
+  rateClass?: RateClass): Promise<DoohCheck> {
+  const m = await measureFile(file);
+  const out = checkDoohMeasured(m, p);
+  if (m.kind !== "video") return out;
+  const faults = rateClass ? (await measureRate(rateClass, file)).faults
+    : [NO_CLASS];
+  const differences = [...out.differences, ...faults];
+  return { ...out, differences, ok: differences.length === 0 };
 }

@@ -1,7 +1,8 @@
 # Playbook: run an advocate programme
 
-> Advice only, within the ads management service (4uo): not a service
-> we sell on its own. Do not offer it.
+> Advice only: not a service we sell. Do not offer it.
+> Comment replies in our ads management service follow that service's
+> rules (LEDGER 4uo).
 
 ## Trigger
 

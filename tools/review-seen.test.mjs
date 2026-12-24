@@ -44,3 +44,11 @@ test('the Google answer states its media tokens by modality', async () => {
   assert.equal(none.mediaTokens, 0);
   assert.equal((await answered(res(undefined))).mediaTokens, undefined);
 });
+
+test('a short film with no media count is unknown, so refused', () => {
+  const short = { kind: 'video', durationS: 3 };
+  assert.match(unseenReasons({ tokensIn: 2000, promptChars: 2000,
+    piece: short })[0], /unknown/);
+  assert.deepEqual(unseenReasons({ tokensIn: 2000, promptChars: 2000,
+    mediaTokens: 400, piece: short }), []);
+});

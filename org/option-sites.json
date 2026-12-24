@@ -111,7 +111,7 @@
    "dir": "packages/marketing/src/marketing/services",
    "file": "intake-chat-shown.ts",
    "export": "marketingSectorListShown",
-   "why": "finds a sector list in our reply to refuse it (4pi); shows none"
+   "why": "refuses a reply that lists sectors; no set is shown to anyone"
   },
   {
    "dir": "tools/lib",

@@ -114,6 +114,13 @@ test('links: a broken in-pack link fails', () => {
   assertFails(out, 'links', 'one.md:5');
 });
 
+test('links: a broken link wrapped over two lines fails', () => {
+  const { out } = withBreak(ROLE, (k) => append(k,
+    'skills/role-pack/playbooks/one.md',
+    '\n[a long\nlabel](two-gone.md)\n'));
+  assertFails(out, 'links', 'one.md:5');
+});
+
 test('links: a link to ../other/file.md fails', () => {
   const { out } = withBreak(ROLE, (k) => append(k,
     'skills/role-pack/tools.md', '\n[x](../other/file.md)\n'));

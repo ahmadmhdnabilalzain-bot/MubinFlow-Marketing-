@@ -131,7 +131,7 @@ rule. Worked case: [fragrance test](../examples/fragrance-test-rule.md).
    orders needed; over the clicks the budget buys, that is the rate.
    Where the two differ, the second decides, because it carries the
    fixed costs. Say which decides and why.
-2. **The interval for the lift.** Run `scripts/test-decision.mjs` with
+2. **The interval for the lift.** Read `scripts/test-decision.mjs` with
    both arms and the break-even lift in points (break-even rate less the
    control's rate, never below zero). Done when lift and 95 per cent
    interval are written down.

@@ -81,7 +81,6 @@ Access grants:
 | Instagram | `social-media-manager` | agent | editor | 2026-12-21 | - |
 | Business Profile | `social-media-manager` | agent | manager | 2026-12-21 | - |
 | Google Ads | `ppc-specialist` | agent | standard | 2026-12-21 | - |
-| folder | Hana Qureshi, editor | freelancer | view | 2026-12-21 | 2027-02-28 |
 
 ## Start date
 

@@ -48,6 +48,10 @@ export async function CompareView({ cards, pacing }:
               change: n(c.change === null ? null : Math.abs(c.change)),
               pct: c.changePct === null ? "–" : Math.abs(Math.round(
                 c.changePct * 100)) })}</Badge></p>}
+        {c.seasons.map((s) => <p key={s.id} data-testid="season"
+          className="mt-1 text-xs text-ink-2">{t(`compare.season.${s.id}`,
+            { days: s.days })}{s.estimate
+            ? ` ${t("compare.estimate")}` : ""}</p>)}
       </Card></li>)}</ul>}
   </>;
 }

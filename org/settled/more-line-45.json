@@ -1,0 +1,41 @@
+{
+ "topic": "line-audit unit 45",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "hero-letter-geometry",
+   "question": [
+    "May a hero letter be extruded from a font outline?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: a supplied or generated letter model only, as the",
+    "spatial starter says."
+   ],
+   "sides": [
+    {
+     "file": "skills/web-developer/library/craft/cap-layoutsys.md",
+     "says": [
+      "build it with",
+      "`TextGeometry`, scaled to one unit tall."
+     ]
+    },
+    {
+     "file": "skills/web-developer/library/craft/spatial-starter.md",
+     "says": [
+      "lettering is real type, never an",
+      "extruded glyph."
+     ]
+    }
+   ],
+   "authority": [
+    "none yet: the lead's call"
+   ],
+   "places": []
+  }
+ ]
+}

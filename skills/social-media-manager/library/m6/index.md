@@ -37,6 +37,6 @@ Meta and TikTok help pages could not be read here and are marked.
 
 ## Script and questions
 
-`node skills/social-media-manager/scripts/capacity.mjs --reel 2
+`skills/social-media-manager/scripts/capacity.mjs --reel 2
 --static 3 --messages 40`. Questions with keys are in
 `evals/social-media-manager/m6-questions.md` and `m6-questions-2.md`.

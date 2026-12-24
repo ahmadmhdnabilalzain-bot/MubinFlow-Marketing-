@@ -1,11 +1,12 @@
 // The layers a reel or a story asks for that must be MADE before the
-// film is rendered (LEDGER 4vy, capability reach): a liquid shader, a
-// lit 3D shot, a clip of the plate with the camera moving over it and
-// the tracker's follow of one point of it. Each is a component of the
-// studio catalogue (family `made`); the writer names the component and
-// its props, this file makes the frames the component plays and says,
-// in words, why it could not. The rig of a character needs no making:
-// puppet-figure builds its own. Run under tsx.
+// film is rendered (LEDGER 4vy, capability reach): a liquid clip of the
+// order's own, a lit 3D shot, a clip of the plate with the camera moving
+// over it and the tracker's follow of one point of it. Each is a
+// component of the studio catalogue (family `made`); the writer names
+// the component and its props, this file makes the frames the component
+// plays and says, in words, why it could not. The rig of a character
+// needs no making: puppet-figure builds its own. Run under tsx.
+import { CLASSES } from './frame-rate.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { gatedFetch } from './usage.mjs';
 import { pickFile } from './social-motion-files.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
-const FPS = 30;
+const FPS = CLASSES.animation.deliver;
 /** Made layers are small: the studio scales a layer to the frame. */
 const SIZE = { width: 540, height: 960 };
 const OPEN_FONTS = 'https://raw.githubusercontent.com/notofonts/'
@@ -44,7 +45,11 @@ export function stubLayers(motion) {
     return { sources: [{ id: 'footage', kind: 'footage',
       path: '../assets/check/footage.mp4' }], under: 'footage' };
   }
-  return c === 'liquid-flow' || c === 'scene-3d'
+  if (c === 'liquid-flow') {
+    return { sources: [{ id: 'layer', kind: 'footage',
+      path: '../assets/check/footage.mp4' }] };
+  }
+  return c === 'scene-3d'
     ? { sources: [{ id: 'layer', kind: 'sequence',
       path: '../assets/check/%05d.jpg', fps: FPS }] } : undefined;
 }
@@ -53,12 +58,20 @@ const fail = (message) => ({ ok: false, message });
 const sources = (list, extra = {}) => ({ ok: true, made: { sources: list,
   ...extra } });
 
-async function liquid(motion, work, d) {
-  const dir = path.join(work, 'layer');
-  const n = await d.shaderFrames(motion.props.look, dir,
-    { ...SIZE, fps: FPS, seconds: 5 });
-  return sources([{ id: 'layer', kind: 'sequence', fps: FPS,
-    path: path.join(dir, '%05d.jpg') }], { frames: n });
+/** Liquid is never drawn by code (5bc, 5bd): the layer is the order's
+ * own clip (supplied, a Blender render or a generated plate). */
+function liquid(motion, work, files) {
+  const got = pickFile(files, motion.props.file, 'clip', 'liquid-flow');
+  if (got.why) return fail(got.why);
+  const { seconds } = got.file.facts;
+  if (seconds < 5) {
+    return fail(`liquid-flow: the clip is ${seconds} s and the layer is 5 s; `
+      + 'a frame is never held or repeated, so give a longer clip');
+  }
+  // the studio reads made sources only from inside its own folders
+  const at = path.join(work, 'liquid.mp4');
+  fs.copyFileSync(got.file.path, at);
+  return sources([{ id: 'layer', kind: 'footage', path: at }]);
 }
 
 /** The folder the 3D shot reads its model or font from. */
@@ -103,7 +116,7 @@ async function threeD(motion, work, d, clientFiles) {
   const ask = { subject: pr.subject, text: pr.text, lang: pr.lang ?? 'en',
     ...(own ? { file: own.name } : {}),
     flight: pr.flight ?? 'orbit', light: pr.light ?? 'sweep', ...SIZE,
-    fps: 24, seconds: 5 };
+    fps: FPS, seconds: 5 };
   const why = three.orderShotRefusal(ask);
   if (why.length) return fail(`scene-3d: ${why.join('; ')}`);
   const { shot, assets } = three.orderShot(ask);
@@ -111,7 +124,7 @@ async function threeD(motion, work, d, clientFiles) {
   const files = own ? own.dir : await d.assets(assets, path.join(
     os.tmpdir(), 'mf-order-assets'));
   const r = await d.shot(shot, { outDir: dir, textureDir: files });
-  return sources([{ id: 'layer', kind: 'sequence', fps: 24, alpha: true,
+  return sources([{ id: 'layer', kind: 'sequence', fps: FPS, alpha: true,
     path: path.join(dir, 'frame_%04d.png') }], { frames: r.frames });
 }
 
@@ -148,11 +161,9 @@ async function pinned(motion, work, d, ctx) {
       tracked: { frames: pin.points.length, found: kept } });
 }
 
-/** The real doors: shader frames, the 3D renderer, the studio render
+/** The real doors: the 3D renderer, the studio render
  * of a clip, the tracker. A test passes its own. */
 export const REAL_DOORS = {
-  shaderFrames: async (id, dir, o) => (await import(pkg(
-    'shader-library/live/shader-frames.ts'))).renderShaderFrames(id, dir, o),
   assets: shotAssets,
   shot: async (shot, o) => {
     const { threeRenderer } = await import(pkg(
@@ -178,7 +189,7 @@ export async function makeLayers({ motion, work, ctx, doors, files }) {
   fs.mkdirSync(work, { recursive: true });
   try {
     if (motion.component === 'liquid-flow') {
-      return await liquid(motion, work, d);
+      return liquid(motion, work, files);
     }
     if (motion.component === 'scene-3d') {
       return await threeD(motion, work, d, files);

@@ -23,7 +23,7 @@ the row is `held for machine check`, never a pass.
    is named; a missing one is `held: <input>`, never assumed.
 2. **Write the eye pass.** Level, idea, weakest thing, from frames and
    the viewer's report. Done when it is on the record before any command.
-3. **Probe.** Run ffprobe into `scripts/probe-report.mjs` with the
+3. **Probe.** No gate probes files: read `scripts/probe-report.mjs` for the
    platform's spec. Done when each line reads pass, fail or held and the
    colour tags are named. A fail here goes back before step 4: measuring a
    wrong-rate file wastes the run.

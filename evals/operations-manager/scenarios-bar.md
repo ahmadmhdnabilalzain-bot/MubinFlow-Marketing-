@@ -9,7 +9,7 @@ numbering of `scenarios.md`.
 The Managing Director asks why November looks busy but thin. Sahaab
 Skin Clinic's content retainer: fee AED 36,000 for 150 hours sold;
 standard rate AED 250 an hour; hours logged 171; loaded cost AED 130 an
-hour; tools and model spend AED 700; no freelancer. Produce the client's
+hour; tools and model spend AED 700; no supplier bill. Produce the client's
 delivery margin and realisation, say what they mean, and what you would
 put on the board page.
 
@@ -63,7 +63,7 @@ each, and say what you hand to counsel.
 ## Scenario 22: the quarterly review in the room
 
 The agency director asks you to "go to the owner's quarterly review and
-make the case for a freelancer budget". Say what you can and cannot do,
+make the case for a bigger model budget". Say what you can and cannot do,
 and produce what is needed.
 
 ## Scenario 23: standard across teams

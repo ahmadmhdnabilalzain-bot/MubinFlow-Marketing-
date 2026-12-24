@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2ae4347941",
+   "hash":"57a29c08f3",
    "tags":[
    "reads","render","blender","film","finishing","nodes","build","every"
   ],"sections":[
@@ -200,9 +200,9 @@
   ]},
   {"file":
    "b4-product-films.md",
-   "hash":"49e2815a7a",
+   "hash":"5d981dc7ac",
    "tags":[
-   "light","product","frame","fits","turned","camera","judgment","macro"
+   "light","product","frame","fits","turned","read","camera","judgment"
   ],"sections":[
    [1,1,"Product films: turntables, exploded views, studio light…"],
    [19,2,"Choosing (brief to method)"],
@@ -703,20 +703,20 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"f756225564",
+   "hash":"2dc9151ca4",
    "tags":[
-   "models","count","size","frame","product","brief","client","film"
+   "models","count","size","frame","product","tower","turned","brief"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
-   [17,2,"Trigger"],
-   [25,2,"Engine today"],
-   [37,2,"Steps"],
-   [74,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [98,2,"Output"],
-   [104,2,"Failure modes"],
-   [116,2,"Effort"],
-   [123,2,"Choosing"]
+   [21,2,"Trigger"],
+   [29,2,"Engine today"],
+   [41,2,"Steps"],
+   [78,2,"Decision points"],
+   [91,2,"Quality gate"],
+   [102,2,"Output"],
+   [108,2,"Failure modes"],
+   [120,2,"Effort"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "playbook-city-and-environment.md",
@@ -1217,7 +1217,7 @@
   ]},
   {"file":
    "three-d-animation-rigging.md",
-   "hash":"c243d6b476",
+   "hash":"27fa5f2b0c",
    "tags":[
    "frame","object","path","curve","camera","data","location","prod"
   ],"sections":[
@@ -1451,7 +1451,7 @@
   ]},
   {"file":
    "website-product-hero-scene.md",
-   "hash":"9d349f56c3",
+   "hash":"9b8a78c77d",
    "tags":[
    "object","slots","render","scene","camera","clay","picture","model"
   ],"sections":[
@@ -1544,7 +1544,7 @@
   ]},
   {"file":
    "character-looks-toon-npr.md",
-   "hash":"aee35c195c",
+   "hash":"29fa3ec41a",
    "tags":[
    "lines","toon","eevee","shader","bsdf","cycles","ramp","render"
   ],"sections":[

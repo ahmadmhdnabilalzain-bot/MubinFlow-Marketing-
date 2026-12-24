@@ -45,7 +45,8 @@ One request targets one or more accounts [S9][S15].
   2xx, so branch on the code or `post.status`, never on "did it
   throw" [S9].
 - `scheduledFor` set: `scheduled`. A time in the past publishes at
-  once, like `publishNow` [S9].
+  once, like `publishNow` [S9]. The product's post door refuses one,
+  so it is never sent.
 - `queuedFromProfile`: `scheduled`, with `scheduledFor` from the next
   free slot [S9].
 - Nothing set: `draft`. This is the quiet failure: a post meant for

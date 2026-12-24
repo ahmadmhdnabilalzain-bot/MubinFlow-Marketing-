@@ -1,3 +1,4 @@
+import { CLASSES, assertRate } from '../../../tools/lib/frame-rate.mjs';
 import { chain, rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, rmSync, statSync } from "node:fs";
@@ -26,16 +27,13 @@ export type GifResult = {
   attempts: number;
 };
 
-/** A GIF is motion like any other: 30 to 60 new frames a second. */
-const MIN_FPS = 30;
-const MAX_FPS = 60;
-
-/** Widths and palettes tried in turn, richest first. The rate is never
- * lowered to fit; where no setting fits, use `makeLoopMp4`. */
+/** Widths and palettes tried in turn, richest first. The rate is not
+ * a step: a loop stays under its cap by size or colours (rule 5ai). */
 const LADDER: { scale: number; colours: number }[] = [
-  { scale: 1, colours: 256 }, { scale: 1, colours: 192 },
-  { scale: 0.8, colours: 128 }, { scale: 0.6, colours: 96 },
-  { scale: 0.5, colours: 64 }, { scale: 0.4, colours: 48 },
+  { scale: 1, colours: 256 }, { scale: 0.8, colours: 192 },
+  { scale: 0.6, colours: 128 }, { scale: 0.5, colours: 96 },
+  { scale: 0.4, colours: 64 }, { scale: 0.3, colours: 48 },
+  { scale: 0.25, colours: 32 },
 ];
 
 const sourceFps = (src: string): number => {
@@ -45,11 +43,9 @@ const sourceFps = (src: string): number => {
   return Math.round((num! / den!) * 1000) / 1000;
 };
 
-function loopRate(src: string, asked = MIN_FPS): number {
-  if (!(asked >= MIN_FPS && asked <= MAX_FPS)) {
-    throw new RangeError(`a GIF runs at 30 to 60 frames a second, not `
-      + `${asked}`);
-  }
+function loopRate(src: string, wanted?: number): number {
+  const asked = assertRate("animation",
+    wanted ?? CLASSES.animation.deliver);
   const has = sourceFps(src);
   if (!(has >= asked - 0.05)) throw new RangeError(`${src} has ${has} `
     + `frames a second, under ${asked}: a frame is never repeated to reach `

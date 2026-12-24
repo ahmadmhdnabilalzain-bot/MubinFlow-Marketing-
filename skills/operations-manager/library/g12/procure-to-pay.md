@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Read when buying anything, paying a supplier or freelancer, or chasing
+Read when buying anything, paying a supplier, or chasing
 a client. Tax treatment of a purchase is confirmed by the adviser. This
 is not legal advice.
 
@@ -14,20 +14,20 @@ who requests, the one who approves and the one who pays.
 
 ## Approval limits (starting point, in AED)
 
-Up to 1,000: the budget owner. 1,000 to 10,000: operations manager
-agent. Above 10,000, or any recurring contract, or any tool touching
-client data: the managing director agent, after the vendor check
-([vendor register](vendor-risk-register.md)). Paid tools are marked
-"needs the owner" and wait for payment approval from the owner.
-Depart: lower the limits where fraud risk is high or budgets are tight
-[judgment].
+Any new paid tool, plan or service needs the owner, whoever asks. Spend
+inside an order's own budget is settled by the managing director agent
+(4gi). The starting limits for other repeat spend on what the owner has
+already approved [judgment]: up to 1,000 the budget owner, to 10,000 the
+operations manager agent, above that the managing director agent. A tool
+touching client data needs the vendor check first
+([vendor register](vendor-risk-register.md)).
 
 ## Steps
 
 1. Request: what, why, cost, which client or overhead, alternative
    (free or open-source option considered).
 2. Approve and issue a purchase order number.
-3. Receive: delivery proof; for freelancers, the accepted deliverable.
+3. Receive: delivery proof; for services, the accepted deliverable.
 4. Invoice: a valid tax invoice if the supplier is VAT registered
    (see UAE tax); three-way match.
 5. Pay: weekly run, by due date, from a payment file approved by a

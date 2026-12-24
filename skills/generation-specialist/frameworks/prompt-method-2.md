@@ -93,7 +93,7 @@ Dialect holds only what differs by family. Everything else is the
 grammar. If a dialect entry restates a grammar rule, delete it.
 
 - Muse Video 2.0: `mode`, duration 4 to 30 s, references by role; sound
-  is native and has no field; no start or end frame
+  is native and has no field; no end frame
   ([model facts](model-facts.md)).
 - Happy Wan: `duration` to 45 s, 50 images, ratio in the field not in
   words ([recipe](recipe-happy-wan.md)).
@@ -178,8 +178,9 @@ Taking a look from someone else's film is allowed; copying it is not
   fields, not words.
 - Seconds written in the text: beats may land late [to test]. Our beats
   timing in [prompt method](prompt-method.md) is unchanged.
-- Hand faults in stills: expect them; design the shot so no hand is in
-  frame.
+- Hand faults in stills: expect them. Show hands when the shot needs
+  them and check count, joints and contact; hide them only after failed
+  takes.
 
 ## Choosing
 
