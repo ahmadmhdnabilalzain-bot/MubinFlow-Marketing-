@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674101
+   "bytes": 15674128
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198616
+   "bytes": 11198609
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885061
+   "bytes": 12885088
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846898
+   "bytes": 13846925
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246800
+   "bytes": 11246805
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130065
+   "bytes": 6130104
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523367
+   "bytes": 10523372
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570594
+   "bytes": 6570599
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166361
+   "bytes": 11166366
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173738
+   "bytes": 10173743
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433144
+   "bytes": 5433171
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490780
+   "bytes": 4490807
   },
   "social-content/rules": {
    "files": 34,
@@ -19910,23 +19910,23 @@
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "e9c2d438873724ac",
+      "a9762165d09647f2",
       "studies",
-      2400
+      2397
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "d83551d01a3e2ec0",
+      "7637acf9961d3999",
       "studies",
-      2400
+      2398
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "0957b4294716fb64",
+      "3f2b3b57156ece6e",
       "studies",
-      2384
+      2382
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
@@ -20101,16 +20101,16 @@
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "1289698588f4b855",
+      "6f11dd7a76db952c",
       "studies",
-      12660
+      12694
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
       "Use when a sheet has a size line the card does...",
-      "0757d3bbf4bd16b2",
+      "c9d5ca0563c19d93",
       "craft",
-      3605
+      3615
      ],
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
@@ -20129,16 +20129,16 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "c39cc593bbb6f77e",
+      "00fbb87301cfa866",
       "craft",
-      8340
+      8339
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "55c00de5b8ec0718",
+      "2f2fa8d5ee62d0eb",
       "craft",
-      13687
+      13684
      ],
      "service-route-lines.md": [
       "Service route lines",
@@ -20150,7 +20150,7 @@
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
       "Use with [route lines](service-route-lines.md)....",
-      "b47d23c5e22651a6",
+      "78cfa154c9c83e44",
       "craft",
       3939
      ],
@@ -20178,9 +20178,9 @@
      "two-part-costing.md": [
       "Two-part costing",
       "Use on every sheet (owner, LEDGER 4hg). The cos...",
-      "284554a6115a73a0",
+      "a877d8a263f63729",
       "craft",
-      6990
+      6989
      ],
      "uae-benchmarks.md": [
       "UAE market benchmarks (parked)",
@@ -20414,7 +20414,7 @@
       "generation-pricing-per-vendor.md": [
        "Image, video and voice generation pricing per v...",
        "Verified: 2026-12-20",
-       "8c15cf504a5d3a31",
+       "d44c42d8b4ea8b38",
        "studies",
        2040
       ],
