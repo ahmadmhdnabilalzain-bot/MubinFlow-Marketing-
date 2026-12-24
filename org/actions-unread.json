@@ -7,6 +7,11 @@
  ],
  "groups": [
   {
+   "why": "the pages a client talk carries itself, on every reply",
+   "match": "^docs/standards/talk-",
+   "count": 2
+  },
+  {
    "why": "worked examples: reached by retrieval, not a rule to follow",
    "match": "/examples/|/worked/",
    "count": 335

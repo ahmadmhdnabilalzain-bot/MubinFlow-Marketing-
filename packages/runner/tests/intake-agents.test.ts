@@ -41,6 +41,7 @@ describe("the intake agent over the runner", () => {
         const f = await r.dispatch("read",
           { path: "client-onboarding/library/discovery/index.md" });
         expect(f.text).toMatch(/discovery meeting/);
+        expect(f.text).not.toMatch(/stage order/);
         await r.dispatch("reply", { say: "Hello, who am I speaking to?" });
       }, seen) }, stats);
     const t = await agent(input);

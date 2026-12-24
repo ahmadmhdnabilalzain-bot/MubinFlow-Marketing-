@@ -823,20 +823,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2826,
-   "bytes": 15666991
+   "files": 2828,
+   "bytes": 15669441
   },
   "logo-and-identity/studies": {
-   "files": 2247,
-   "bytes": 11195454
+   "files": 2249,
+   "bytes": 11197904
   },
   "social-content/studies": {
-   "files": 2516,
-   "bytes": 12873972
+   "files": 2518,
+   "bytes": 12876422
   },
   "social-campaigns/studies": {
-   "files": 2685,
-   "bytes": 13837721
+   "files": 2687,
+   "bytes": 13840171
   },
   "website/craft": {
    "files": 1724,
@@ -891,12 +891,12 @@
    "bytes": 286685
   },
   "ugc-photo-video/studies": {
-   "files": 966,
-   "bytes": 5425115
+   "files": 968,
+   "bytes": 5427565
   },
   "seo-geo/studies": {
-   "files": 814,
-   "bytes": 4488169
+   "files": 816,
+   "bytes": 4490619
   },
   "social-content/rules": {
    "files": 33,
@@ -12156,6 +12156,20 @@
      "craft",
      35026
     ],
+    "talk-role.md": [
+     "You, in a client talk",
+     "You are the account lead of a UAE marketing age...",
+     "a685c971a638fd07",
+     "studies",
+     1096
+    ],
+    "talk-rules.md": [
+     "Rules that bind a reply to a client",
+     "Carried on every reply of a client talk. Everyt...",
+     "8c52e09f33e159a1",
+     "studies",
+     1699
+    ],
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
@@ -15904,9 +15918,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "02896c8ee964237a",
+       "45db2b36e3fc7348",
        "studies",
-       5444
+       5433
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -15923,11 +15937,11 @@
        2059
       ],
       "staged-questions.md": [
-       "Staged questions: the owner's set for each service",
-       "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
+       "What each service usually needs",
+       "Verified: 2026-12-24",
+       "2f65a184c68a0de0",
        "studies",
-       2644
+       2310
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",

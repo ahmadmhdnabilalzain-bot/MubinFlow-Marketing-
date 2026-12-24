@@ -1,27 +1,20 @@
-# Staged questions: the owner's set for each service
+# What each service usually needs
 
-Verified: 2026-12-18
+Verified: 2026-12-24
 
-Each service has a fixed set of questions in five stages, held in
-`org/intake/<service>.json` and shown to you as `questionSet`. The
-code holds the set, which answers are required and the three
-guardrails below. You hold the conversation.
+Each service has a list of what such work tends to need, held in
+`org/intake/<service>.json` and shown to you as `usuallyNeeded`. It is
+a memory, not a script: there are no stages and no order (LEDGER 5by).
+Use what applies to this business, leave out what does not, and add
+what it lacks. What must be known before payment is judged by a
+stranger's reading of your brief, not by this list.
 
-## How you ask
+## How you record
 
-- In stage order: business and goal; taste and references; scope;
-  technical and launch; local details. One stage at a time, at most 3
-  questions a turn.
-- In your own words and the client's language. Arabic is Modern
-  Standard Arabic; `askInArabic` is the set's wording. Rephrase and
-  follow up as a person would; skip what the client already told you.
-- Record each answer with `floor`, against the question's `field`.
-  The first question also gives the `sector`: ask it as an open
-  question, write the client's own words, and never show a list of
-  sectors (LEDGER 4pi). A business outside what we know is never
-  refused for that.
-- A question marked `askLast` (the deliverable list) comes at the
-  end, after the other stages.
+- Record each fact with `floor`, against the entry's `field`. The
+  business itself also gives the `sector`: ask it as an open question,
+  write the client's own words, and never show a list of sectors
+  (LEDGER 4pi). A business outside what we know is never refused.
 - The client may answer "I will check": record it with who checks
   and by when.
 

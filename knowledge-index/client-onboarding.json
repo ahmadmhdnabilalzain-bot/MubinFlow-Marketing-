@@ -870,19 +870,19 @@
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"f1627af7c2",
+   "hash":"a96e05f164",
    "tags":[
-   "client","site","never","brief","questions","logo","list","read"
+   "client","site","never","brief","need","logo","business","listed"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [14,2,"First question: what the business does"],
-   [25,2,"What the code holds, and nothing else"],
+   [15,2,"First question: what the business does"],
+   [26,2,"What the code holds, and nothing else"],
    [43,2,"How long a turn is"],
-   [50,2,"Open items"],
-   [58,2,"First, the site"],
-   [65,2,"Coverage you must reach"],
-   [102,2,"Uploads"],
-   [110,2,"Site types"]
+   [49,2,"Open items"],
+   [57,2,"First, the site"],
+   [64,2,"What the work usually has to know"],
+   [100,2,"Uploads"],
+   [108,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -912,14 +912,14 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"ee9c69ce01",
+   "hash":"0d47722417",
    "tags":[
-   "client","questions","record","line","list","never","service","words"
+   "client","record","list","line","never","service","business","reading"
   ],"sections":[
-   [1,1,"Staged questions: the owner's set for each service"],
-   [10,2,"How you ask"],
-   [28,2,"Guardrails"],
-   [51,2,"Local details"]
+   [1,1,"What each service usually needs"],
+   [12,2,"How you record"],
+   [21,2,"Guardrails"],
+   [44,2,"Local details"]
   ]},
   {"file":
    "upgrade.md",

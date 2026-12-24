@@ -48,10 +48,13 @@ describe("the agent of a service", () => {
       expect(fields).not.toContain("enquiries");
       expect(Object.keys(props)).toEqual(expect.arrayContaining([
         "benchmarks", "directionPick", "assets", "deliverables"]));
-      expect(r.first).toMatch(/"questionSet"/);
+      expect(r.first).toMatch(/"usuallyNeeded"/);
+      expect(r.first).not.toMatch(/"stage"/);
       expect(r.first).toMatch(/Organic social/);
       expect(r.first).toMatch(/"answered": true/);
-      expect(r.system).toMatch(/stage order/);
+      expect(r.system).toMatch(/no stages, no order and no script/);
+      expect(r.system.length).toBeLessThan(20_000);
+      expect(reply.inputSchema["required"]).toContain("needs");
       expect(r.system).not.toMatch(/ordered a website/);
     });
 });
@@ -72,10 +75,13 @@ describe("a handle in the reply", () => {
 });
 
 describe("the rules", () => {
-  it("name the stages, the three guardrails and the confirming word",
+  it("hold a free talk, with the guardrails and the confirming word",
     () => {
       const t = stagedChatRules("website");
-      expect(t).toMatch(/stage order/);
+      expect(t).not.toMatch(/stage order|`questionSet`|staged-questions/);
+      expect(t).toMatch(/matters most for this business/);
+      expect(t).toMatch(/answer what the client asked/i);
+      expect(t).toMatch(/what they still owe/);
       expect(t).toMatch(/directionPick/);
       expect(t).toMatch(/placeholder/);
       expect(t).toMatch(/read-back comes last/);
@@ -110,7 +116,7 @@ describe("the rules", () => {
   });
   it("show the set with each question answered or not", () => {
     const d = stagedSetData(st("website", { contact: { value: "x", at } }));
-    const q = d.stages[0]!.questions;
+    const q = d.usuallyNeeded;
     expect(q.find((x) => x.id === "contact")!.answered).toBe(true);
     expect(q.find((x) => x.id === "offer")!.answered).toBe(false);
     expect(d.directions).toHaveLength(3);

@@ -3735,6 +3735,11 @@
  ],
  "sources": [
   {
+   "match": "docs/standards/talk-",
+   "services": "all",
+   "segment": "studies"
+  },
+  {
    "match": "skills/external/_bridge",
    "services": [
     "website",

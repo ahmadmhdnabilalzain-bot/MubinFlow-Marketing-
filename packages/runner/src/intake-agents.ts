@@ -4,6 +4,8 @@
 // one short run of the agent's own file and packs: it may read its
 // packs and must submit its answer with one tool. Nothing is scripted
 // here beyond how the answer is handed back.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { z } from "zod";
 import type { MarketingIntakeChatState } from "@payroll/contract";
 import type {
@@ -99,7 +101,8 @@ const replyTool = (st: MarketingIntakeChatState): SessionTool => ({
   + "reads, the answers the client just gave, changes to your draft "
   + "brief, and whether the brief is ready for review. Call it once.",
   // `remember` is asked for every turn: left out, what they said is lost
-  inputSchema: { type: "object", required: ["say", "remember"], properties: {
+  inputSchema: { type: "object",
+    required: ["say", "remember", "needs"], properties: {
     say: str, ...stagedReplyProps(st.service),
     brief: { type: "array", items: { type: "object", required: ["heading",
       "text"], properties: { heading: str, text: str } } },
@@ -138,6 +141,8 @@ type Run<T> = { value?: T; error?: string };
 /** More tools for one run: their definitions, the web tools the model
  * may use itself, and how the host answers a call to them. */
 export type RunnerExtra = { tools: SessionTool[];
+  /** A short role page sent in place of the agent's whole file. */
+  page?: string;
   /** Pictures the first message carries (a seat that judges a visual). */
   firstImages?: ToolReply["images"];
   native?: ("web_search" | "web_fetch")[];
@@ -157,7 +162,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   stats.calls += 1;
   try {
     const end = await cfg.session.run({
-      system: `${buildSystemPrompt(agent)}\n${rules}`, first,
+      system: `${extra?.page ?? buildSystemPrompt(agent)}\n${rules}`, first,
       model: cfg.model, tools: [...READ, ...(extra?.tools ?? []), tool],
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
@@ -222,13 +227,17 @@ export function newStats(): IntakeAgentStats {
 const dataOf = (from: string, v: unknown) =>
   asData(from, JSON.stringify(v, null, 1));
 
+// in a talk the agent carries a short page, and searches for the rest
+const talkRole = (root: string) => readFileSync(join(root,
+  "docs/standards/talk-role.md"), "utf8");
+
 /** The client-onboarding agent as the chat's agent. */
 export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats = newStats()): MarketingIntakeAgent {
   return async (i: MarketingIntakeAgentInput) => {
     const s = i.state;
     const first = ["The chat so far and what you hold:", dataOf("chat", {
-      scenario: s.scenario, questionSet: stagedSetData(s),
+      scenario: s.scenario, file: stagedSetData(s),
       sectorsWeHold: i.sectors,
       sectorRecorded: s.sector === undefined ? null : { words:
         s.sectorWords, id: s.sector, isNew: s.sectorNew === true },
@@ -254,7 +263,8 @@ export function runnerIntakeAgent(cfg: IntakeAgentsConfig,
       `${stagedChatRules(s.service)}\n${POSITIONING_CHAT_RULES}${
         i.profile ? `\n${PROFILE_CHAT_RULES}` : ""}\n${
         needsMethod(cfg.root)}`,
-      replyTool(s), Turn, first);
+      replyTool(s), Turn, first, { tools: [], page: talkRole(cfg.root),
+        call: async () => undefined });
     if (!r.value) throw new Error(r.error ?? "no turn");
     return r.value;
   };
