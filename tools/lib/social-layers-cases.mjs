@@ -87,7 +87,9 @@ out.plain = { ids: plain.sources.map((s) => s.id),
 out.refusals = {
   liquidOk: await motionRefusal(M('liquid-flow', { look: 'ink-marble' })),
   liquidBad: await motionRefusal(M('liquid-flow', { look: 'sky' })),
-  threeOk: await motionRefusal(M('scene-3d', { subject: 'bottle' })),
+  threeOk: await motionRefusal(M('scene-3d', { subject: 'text',
+    text: 'Dubai', lang: 'en' })),
+  threeDrawn: await motionRefusal(M('scene-3d', { subject: 'bottle' })),
   threeBad: await motionRefusal(M('scene-3d', { subject: 'text' })),
   pinOk: await motionRefusal(M('pinned-label', { text: { text: 'x',
     lang: 'en' } })),
@@ -102,8 +104,11 @@ out.catalogue = ['liquid-flow', 'scene-3d', 'pinned-label', 'puppet-figure',
 
 const dir = tmp();
 const plate = fs.readFileSync(path.join(os.tmpdir(), 'layers-plate.png'));
-const r = await renderMotion({ motion: M('puppet-figure', { motion: 'wave',
-  accent: '#1f6f5c' }), plate, id: 'pf', dir });
+const person = await renderMotion({ motion: M('puppet-figure', { motion:
+  'wave' }), plate, id: 'pf', dir });
+out.person = { ok: person.ok, message: person.message };
+const r = await renderMotion({ motion: M('liquid-flow', { look:
+  'ink-marble' }), plate, id: 'lq', dir });
 out.real = { ok: r.ok, frames: r.measures?.framesWritten,
   film: r.ok && fs.statSync(r.film).size > 10_000, message: r.message };
 console.log(JSON.stringify(out));

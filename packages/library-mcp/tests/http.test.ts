@@ -39,7 +39,7 @@ describe("HTTP face", () => {
       ["/.well-known/oauth-protected-resource", /json/],
       ["/llms-full.txt", /text/], ["/llms-catalog.txt", /text/],
       ["/robots.txt", /text/], ["/sitemap.xml", /xml/],
-      ["/r/registry.json", /json/], ["/r/effect-orb.json", /json/],
+      ["/r/registry.json", /json/], ["/r/effect-beams.json", /json/],
       ["/open-source", /markdown/], ["/r", /markdown/],
       ...MARKETING_CLIENTS.map((c): [string, RegExp] =>
         [`/mcp/${c}`, /markdown/])];

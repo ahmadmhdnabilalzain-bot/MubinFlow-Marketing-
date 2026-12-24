@@ -8,10 +8,10 @@ give it `motion` = { family, component, props } naming ONE component below
 (its family is the heading). The plate picture you describe is the source id
 "plate"; a component that takes a source takes that id. The family `made` is
 made for the order before the film: liquid-flow, scene-3d and pinned-label
-are drawn, shot or tracked by the order from the props you give, and
-puppet-figure builds its own rig; never name their source or track. Text
-props are { text, lang } with lang "en" or "ar". Props outside what the
-component takes are refused.
+are drawn, shot or tracked by the order from the props you give; never name
+their source or track. No object is drawn in code: scene-3d takes only
+subject text or file. Text props are { text, lang } with lang "en" or "ar".
+Props outside what the component takes are refused.
 
 ### type-in-motion
 - headline: The hook or hero line of a beat, built by line, by word or
@@ -75,16 +75,17 @@ component takes are refused.
   a brightness and saturation match to the plate. Needs: plate, source.
 
 ### graphics
-- gfx-stroke: A line, outline or path drawn from nothing along its length,
-  or a segment that travels along it, with echoes that follow at an offset.
+- gfx-stroke: A line or one of our marks drawn from nothing along its
+  length, or a segment that travels along it, with echoes that follow at an
+  offset.
 - gfx-chart: Bars, a line or a donut that build mark by mark on a solid
   designed panel: zero baseline, one scale, no overshoot, the value of each
   mark in after it settles. Needs: values, labels.
 - gfx-callout: A mark drawn round or to the thing it points at (a circle,
   underline, box, bracket, highlight or cross), with a leader line to one
   short label on a solid pill. Needs: x, y, w, h.
-- gfx-badge: A circle, burst, ribbon or tag with a price or percentage that
-  pops into place beside the product and then holds still. Needs: figure.
+- gfx-badge: A circle with a price or percentage that pops into place beside
+  the product and then holds still. Needs: figure.
 - gfx-counter: A figure that rolls to its value, odometer style, on a solid
   panel with a label, then holds exactly on the final figure. Needs: to.
 
@@ -105,7 +106,7 @@ component takes are refused.
 - recipe-price-count: Recipe P3: a price that counts up to its true figure
   in 30 frames with the currency before it; static for the rest. Needs: to,
   currency.
-- recipe-offer-badge: Recipe O1: an offer in a burst that pops in 9 frames
+- recipe-offer-badge: Recipe O1: an offer in a circle that pops in 9 frames
   and then stays still, three per cent overshoot. Needs: figure.
 - recipe-list-reveal: Recipe L1: up to four facts, each 14 frames, 8 apart,
   from the reading start with a short rule as the marker. Needs: items.
@@ -128,8 +129,8 @@ component takes are refused.
   seam shapes the outline from your text; give no outline props.
 
 ### path-morph
-- path-morph: One closed outline turns into another, such as a logo mark
-  into a circle and back.
+- path-morph: One of our fixed outlines, a box or a circle, turns into the
+  other and back.
 
 ### data-race
 - data-bar-race: A ranking that changes over steps: rows grow and overtake
@@ -140,19 +141,9 @@ component takes are refused.
 - text-warp: A hero line bent along an arc, a travelling wave, a flag pinned
   where reading starts, or a bulge. Needs: text.
 
-### geo
-- geo-route: A route drawn from one UAE city to another on a flat map, with
-  a dot at its head and both city names in English or Arabic.
-- geo-globe: A globe over the UAE with arcs drawn between its cities, each
-  arc ending on its city, the globe turning slowly.
-
 ### particles
 - particles: Confetti that bursts and falls, dust that drifts and glints, or
   sparks that fly and die, drawn on one canvas over the picture.
-
-### puppet
-- puppet: A flat character made of layers on joints: a hand waves, a head
-  nods, a cloth tail swings and settles. Needs: rig.
 
 ### physics2d
 - physics2d: Icons drop from above the frame, land, bounce and stack on the
@@ -171,17 +162,13 @@ component takes are refused.
 ### made
 - liquid-flow: Moving liquid behind or over the picture: a pool of liquid
   metal, a film of oil, a lava lamp or ink drifting in water. Needs: look.
-- scene-3d: A lit 3D object over the picture, filmed by a moving camera: a
-  model (bottle, sculpture or block) or a line of extruded type, with the
-  camera orbiting, pushing in or flying a curved path through keys. Needs:
-  subject.
+- scene-3d: A lit 3D subject over the picture, filmed by a moving camera:
+  the client's own model or a line of extruded type, with the camera orbiting,
+  pushing in or flying a curved path through keys. Needs: subject.
 - pinned-label: A label pinned to a point of the picture while the camera
   moves over it: the order makes a short clip of the plate with the camera
   drifting, follows your point through that clip with the tracker, and the
   label rides the track. Needs: text.
-- puppet-figure: A flat character built from five layers on joints (body,
-  head, arm, forearm and a cloth tail) painted in colours you choose: it
-  waves, nods, and the tail swings and settles.
 
 ### Steps of a motion (optional keys of `motion`, beside the one component)
 - finish: { kind, props }: a stylised look over the whole film: halftone,

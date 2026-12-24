@@ -4,9 +4,10 @@
 // uniform it drives (u_scroll, u_mouse, u_tex). Each control says
 // whether the exported snippet carries it ("exported") or it only
 // shapes the preview.
-import { MARKETING_DEMOS, MARKETING_EFFECT_NAMES, PRESET_NAMES,
-  buildPreset, marketingAtlasFile, type MarketingDemoSpec,
-  type PresetName } from "@payroll/marketing-site-shaders";
+import { MARKETING_DEMOS, MARKETING_OFFERED_EFFECTS, PRESET_NAMES,
+  buildPreset, marketingAtlasFile, marketingDrawnReason,
+  type MarketingDemoSpec, type PresetName }
+  from "@payroll/marketing-site-shaders";
 
 export type MarketingEditorControl =
   | { kind: "colour"; key: string; default: string; exported: true }
@@ -29,7 +30,7 @@ export type MarketingEditorSettings = Record<string, MarketingEditorValue>;
 
 const BACKGROUND_HEXES = ["#10151c", "#2b3fff", "#f4f2ee"];
 export const MARKETING_EDITOR_PRESETS: readonly PresetName[] = [
-  ...PRESET_NAMES, ...MARKETING_EFFECT_NAMES];
+  ...PRESET_NAMES, ...MARKETING_OFFERED_EFFECTS];
 
 const spec = (n: PresetName): MarketingDemoSpec | undefined =>
   MARKETING_DEMOS.find((d) => d.name === n);
@@ -67,6 +68,8 @@ function previewControls(frag: string): MarketingEditorControl[] {
  * layout of the preset's demo hero. */
 export function marketingEditorSchema(name: PresetName,
   section = false): MarketingEditorSchema {
+  const drawn = marketingDrawnReason(name);
+  if (drawn) throw new Error(drawn);
   if (!MARKETING_EDITOR_PRESETS.includes(name))
     throw new Error(`no editor schema for preset: ${String(name)}`);
   const s = spec(name);
@@ -81,9 +84,8 @@ export function marketingEditorSchema(name: PresetName,
     { kind: "range", key: "maxDpr", min: 1, max: 2, step: 0.25,
       default: 1.5, exported: !section },
     { kind: "toggle", key: "budget", default: true, exported: true });
-  const atlas = s && (s.atlas || s.env) ? marketingAtlasFile(s) : null;
-  if (atlas) controls.push({ kind: "toggle", key: "atlas",
-    default: true, exported: true });
+  // a card effect always carries its pictures: there is no switch
+  const atlas = s?.atlas ? marketingAtlasFile(s) : null;
   if (section && s) controls.push(...sectionControls(s));
   controls.push(...previewControls(frag));
   return { name, kind: section ? "section"

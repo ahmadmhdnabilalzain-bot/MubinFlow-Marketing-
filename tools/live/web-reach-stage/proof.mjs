@@ -40,7 +40,6 @@ const EV = '{"specs":[{"kind":"scrollInView","param":"amount","from":0,'
 const VARS = '{"variables":[{"name":"glow","kind":"number","min":0,'
   + '"max":1,"default":0.5}]}';
 const PAGES = { 'stage-a': [pic('cloth-layer'), pic('depth-relight'),
-  pic('sdf-solid', '{"material":"glass","shape":"gem"}'),
   pic('blur-lens-effects', '{"effect":"bloom"}'),
   pic('distort-effects', '{"effect":"distort-swirl"}'),
   pic('distort-feedback')],

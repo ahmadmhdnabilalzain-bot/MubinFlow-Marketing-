@@ -108,26 +108,24 @@ then replace every copy string and image slot before building.
 - [Art-directed imagery](cap-imagery.md): read when site images must
   share one grade and crop; starter `imagery-starter`.
 - [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
-  React Three Fiber with a scroll camera rail; starter
-  `spatial-starter`.
+  React Three Fiber with a scroll camera rail. Its starter is refused
+  (shapes).
 - [Glass hero](cap-layoutsys.md): read for a refractive glass glyph
   hero with an edge-to-edge headline that fits every width; starter
   `hero-glass-starter`.
 - [Page transitions](cap-transitions.md): read when a page change
   should be a camera move through one world, not a blink; starter
   `cap-transitions-starter`.
-- [Blender models](cap-blender-model.md): read when a product must
-  be a real modelled 3D object built by script; starter
-  `blender-products-starter`.
+- [Blender models](cap-blender-model.md): read to finish and check a
+  supplied 3D model. No model is built by script.
 - [Blender to the web](cap-blender-export.md): read to bake, export,
-  compress and load those models on a page; starter
-  `blender-products-starter`.
+  compress and load supplied models on a page.
 - [Real depth](cap-depth.md): read for layered plates, a camera in Z
   and moving light; starter `cap-depth-starter`.
 - [Performance and loading](cap-perf.md): read when a heavy WebGL
-  hero must load fast on any device; starter `cap-perf-starter`.
+  hero must load fast on any device (its starter is refused).
 - [Physics and tactile play](cap-physics.md): read for a Rapier pile,
-  pointer field or physical cards; starter `cap-physics-starter`.
+  pointer field or physical cards (its starter is refused).
 - [Scroll sequence](cap-scrollseq.md): read when a product should turn
   or open under scroll from pre-rendered frames; starter
   `cap-scrollseq-starter`.

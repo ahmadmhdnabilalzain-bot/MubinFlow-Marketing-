@@ -33,16 +33,23 @@ Optional keys: `surface`, `set`, `lighting`, `lights`, `simulation`,
 Each has an `id` (lowercase letters, digits, `-`; unique), a `model`,
 a `material`, a `physics` and a place.
 
-- `model.kind`: `bean`, `sphere` (`radius`), `box` (`size`), `can`
-  (`radius`, `height`) or `panel` (`width`, `height`; `image`, `glow`
-  and `finish`: `glass`, `plastic` or `anodised`).
+- `model.kind`: only these are accepted. A thing is never built from
+  shapes, so no other kind renders.
+  - `glb`: a supplied or generated 3D model. `file` (the order's file
+    reference), `size` (longest side in cm), `licence` and `source`
+    (where the model came from). Use a model with a record only.
+  - `text`: extruded type cut from a font file. `text`, `font` (the
+    order's TTF or OTF file reference), `licence`, `source`, `size`,
+    `depth`.
+  - `panel`: a flat panel showing the client's own picture: `width`,
+    `height`, `image` (the order's file reference), required.
 - `material`: `baseColor` is required; `roughness`, `metallic`,
-  `clearcoat`, `texture` (a file in the texture folder, wrapped round
-  a `can`) and others are optional, 0 to 1.
+  `clearcoat`, `texture` (an order file reference) and others are
+  optional, 0 to 1.
 - `physics.mode`: `dynamic` falls and settles, `static`, or `none`
   (placed; `spinPerSecond` turns it, `[x, y, z]` in rad/s).
 - Place: a `position`, or a `scatter` box (`center`, `size`) for a
-  `count` above 1 (up to 2,000), or a `pour` for beans.
+  `count` above 1 (up to 2,000).
 - A `dynamic` object needs a `surface` to land on.
 
 ## Light, set, camera
@@ -64,19 +71,21 @@ a `material`, a `physics` and a place.
 
 ## A small valid shot
 
-A gold can turning on a seamless dark floor, held in frame, 4 seconds,
-a portrait canvas. It was checked with the validator.
+A supplied jar turning on a seamless dark floor, held in frame,
+4 seconds, a portrait canvas. Replace `models/jar.glb` with the order's
+own file reference.
 
 ```json
 {
   "version": 1,
-  "name": "can-turn",
+  "name": "jar-turn",
   "seed": 7,
   "canvas": { "width": 1080, "height": 1350, "fps": 30, "seconds": 4 },
   "objects": [
     {
       "id": "pack",
-      "model": { "kind": "can", "radius": 3.3, "height": 12 },
+      "model": { "kind": "glb", "file": "models/jar.glb", "size": 12,
+        "licence": "client-supplied", "source": "the client's order" },
       "position": [0, 6, 0],
       "spinPerSecond": [0, 1.57, 0],
       "material": { "baseColor": "#c9a24b", "roughness": 0.3,

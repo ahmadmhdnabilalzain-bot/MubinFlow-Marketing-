@@ -12,9 +12,11 @@ import { prepareMotion } from './social-motion-steps.mjs';
 import { batchRefusal, dialogueOf } from './social-motion-after.mjs';
 import { standInPng } from './social-pictures.mjs';
 
-const route = { from: 'dubai', to: 'abu-dhabi', lang: 'en',
-  duration: 60 };
-const geo = { family: 'geo', component: 'geo-route', props: route };
+// `geo` is the plate motion these cases run; a headline stands where the
+// drawn map route did
+const geo = { family: 'type-in-motion', component: 'headline', props: {
+  text: { text: 'Dubai', lang: 'en' }, size: 96, y: 0.4 } };
+const route = geo.props;
 const word = (text, lang) => ({ family: 'write-on', component: 'write-on',
   props: { text: { text, lang }, y: 0.45 } });
 const out = {};
@@ -27,8 +29,8 @@ out.refusals = {
   finishBad: await motionRefusal({ ...geo, finish: { kind: 'sepia' } }),
   finishOk: await motionRefusal({ ...geo, finish: { kind: 'halftone',
     props: { strength: 0.5 } } }),
-  thenBad: await motionRefusal({ ...geo, then: { family: 'geo',
-    component: 'geo-route', props: route, join: { kind: 'wobble' } } }),
+  thenBad: await motionRefusal({ ...geo, then: { ...geo,
+    join: { kind: 'wobble' } } }),
   lottieBad: await motionRefusal({ ...geo, lottie: { make: 'film' } }),
   riveBad: await motionRefusal({ ...geo, rive: { file: 'nope' } }),
   keyBad: await motionRefusal({ ...geo, sparkle: true }),
@@ -50,7 +52,7 @@ out.outline = { en: [typeof en.props.outline, en.props.outlineWidth > 0,
 const ov = [{ source: { id: 'rive', kind: 'sequence', path: 'x/%05d.png',
   fps: 30, alpha: true }, place: { x: 0.5, y: 0.4, width: 0.5 } }];
 const c = buildComposition({ ...geo, finish: { kind: 'dither' },
-  then: { family: 'geo', component: 'geo-route', props: route,
+  then: { ...geo,
     join: { kind: 'ripple', frames: 20 } } }, 'p.png', 150, undefined, ov);
 out.comp = { finish: c.finish?.[0].kind, join: c.joins?.[0].kind,
   at: c.joins?.[0].at, clips: c.tracks[1].clips.map((k) => k.id),

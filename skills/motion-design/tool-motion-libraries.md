@@ -56,6 +56,7 @@ imports the second by relative path) and load as a module:
 <canvas id="th" width="1080" height="480"></canvas>
 <script type="module">
 import * as THREE from "./lib/three.module.js";
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const canvas = document.getElementById("th");
 const r = new THREE.WebGLRenderer({ canvas, antialias: true,
   preserveDrawingBuffer: true });
@@ -66,10 +67,10 @@ cam.position.set(0, 0, 8);
 scene.add(new THREE.AmbientLight(0xffffff, 0.5));
 const dl = new THREE.DirectionalLight(0xffffff, 2.5);
 dl.position.set(3, 4, 5); scene.add(dl);
-const box = new THREE.Mesh(new THREE.BoxGeometry(2, 2, 2),
-  new THREE.MeshStandardMaterial({ color: 0xffb400, roughness: 0.4 }));
-scene.add(box);
-function renderAt(t) { box.rotation.set(t * 0.9, t * 1.3, 0);
+const gltf = await new GLTFLoader().loadAsync('./supplied.glb');
+const model = gltf.scene;                  // a model with a record
+scene.add(model);
+function renderAt(t) { model.rotation.set(0, t * 1.3, 0);
   r.render(scene, cam); }
 renderAt(0);
 window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
