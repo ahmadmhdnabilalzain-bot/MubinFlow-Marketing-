@@ -11,7 +11,7 @@ import { mediaTexturePort } from "../src/textures/media-port";
 
 const real = globalThis.fetch;
 const KEYS = ["MF_JOBS_ROOT", "MF_USAGE_JOB", "MF_USAGE_STEP",
-  "MF_USAGE_ROLE", "MF_USAGE_SERVICE"];
+  "MF_USAGE_ROLE", "MF_USAGE_SERVICE", "MF_ORDER_FILE"];
 afterEach(() => {
   globalThis.fetch = real;
   KEYS.forEach((k) => delete process.env[k]);
@@ -27,6 +27,11 @@ it("buys past a dollar already spent, and logs the call", async () => {
   Object.assign(process.env, { MF_JOBS_ROOT: tmp, MF_USAGE_JOB: "INT-tex",
     MF_USAGE_STEP: "texture", MF_USAGE_ROLE: "media-generation",
     MF_USAGE_SERVICE: "website" });
+  // a website call names its order, as a command line names it
+  const order = path.join(tmp, "order.json");
+  fs.writeFileSync(order, JSON.stringify({ orderId: "o-test",
+    sector: "software", signed: [] }));
+  process.env.MF_ORDER_FILE = order;
   globalThis.fetch = (async () => new Response(JSON.stringify({
     candidates: [{ content: { parts: [{ inlineData: {
       data: Buffer.from("x").toString("base64") } }] } }] }),
