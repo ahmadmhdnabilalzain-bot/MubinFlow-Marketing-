@@ -1,0 +1,50 @@
+[0s] screen: busy  
+[12s] screen: busy studying 
+[22s] screen: done  
+[22s] agent (22s, spent $0.10): Hello, and thank you for choosing us for your website. To start, can you tell me in your own words what Kestrel Bakery does? For example, what you make, who buys it and how they get it from you, so the site fits how you really work.
+[32s] client: Just to correct the name, we're Salt and Fig, a home bakery in Ajman. We make birthday and Eid cakes, baked the day of delivery, because supermarket cake is dry by evening. Families order about thirty a month. They find us on Instagram, @saltandfig.example, order by WhatsApp, and we deliver. We're closed Fridays.
+[41s] client: are you there?
+[41s] screen: busy  client Just to correct the name, we're Salt and Fig, a home bakery in Ajman. We make birthday and Eid cakes, baked the day of delivery, because supermarket cake is dry by evening. Families order
+[43s] screen: busy studying client Just to correct the name, we're Salt and Fig, a home bakery in Ajman. We make birthday and Eid cakes, baked the day of delivery, because supermarket cake is dry by evening. Famili
+[53s] screen: done  
+[53s] agent (21s, spent $1.02): Thank you, and sorry for the wrong name: Salt and Fig it is, with cakes baked the day they arrive. I have +971500000000 as your number; is that right? Do you have a website today as well as Instagram? If so, please type its address, so we know whether we're replacing something or starting fresh.
+[60s] client: No website yet, so we're starting fresh. We have Instagram, @saltandfig.example, and take orders by WhatsApp. Please don't use that number until I've checked it; I'll send you the correct WhatsApp number.
+[68s] log: chat turn news: the turn was news
+[68s] client: Sorry, change that: we close Mondays, not Fridays.
+[68s] screen: busy  client are you there? | client No website yet, so we're starting fresh. We have Instagram, @saltandfig.example, and take orders by WhatsApp. Please don't use that number until I've checked it; I
+[72s] screen: busy studying client are you there? | client No website yet, so we're starting fresh. We have Instagram, @saltandfig.example, and take orders by WhatsApp. Please don't use that number until I've check
+[88s] screen: done  
+[88s] agent (28s, spent $1.47): Noted: this is a brand new site, you close on Mondays, and I won't use that number. Please send the correct WhatsApp number once you've checked it, as orders from the site will go there. Families will want to see your cakes before ordering, so could you send a few photos of your own birthday and Eid cakes? Daylight and a level shot work best, with no people in them unless they've agreed.
+[95s] client: Just one fix: we're closed on Fridays, not Mondays. I'll check the WhatsApp number and send it to you. I don't have any cake photos yet, but I'll take some of our birthday and Eid cakes in daylight, level, with no people in them, and send them over.
+[95s] screen: busy  client are you there? | client Just one fix: we're closed on Fridays, not Mondays. I'll check the WhatsApp number and send it to you. I don't have any cake photos yet, but I'll take some of our 
+[105s] screen: busy studying client are you there? | client Just one fix: we're closed on Fridays, not Mondays. I'll check the WhatsApp number and send it to you. I don't have any cake photos yet, but I'll take some
+[119s] screen: done  
+[119s] agent (24s, spent $1.67): Got it: you're closed on Fridays, not Mondays. Thank you for offering to take the cake photos; until your photos and WhatsApp number arrive, the site will show marked placeholders in their place. So that new families can trust you before ordering, what can you show that customers are happy with your cakes, such as a review, a thank-you message or a number?
+[119s] the client is away; the desk's clock moves on 24 hours
+[125s] client: A customer, Mariam, said: "the cake was still soft at nine at night." She agreed we can show it. We also get about thirty family orders a month, through Instagram @saltandfig.example.
+[125s] screen: busy  client are you there? | client A customer, Mariam, said: "the cake was still soft at nine at night." She agreed we can show it. We also get about thirty family orders a month, through Instagram 
+[135s] screen: busy studying client are you there? | client A customer, Mariam, said: "the cake was still soft at nine at night." She agreed we can show it. We also get about thirty family orders a month, through In
+[147s] screen: done  
+[147s] agent (22s, spent $1.86): Filed from your answer, word for word: "the cake was still soft at nine at night." - Mariam
+[152s] client: Yes, that's right. Mariam said it and agreed. Thank you.
+[152s] screen: busy  client are you there? | client Yes, that's right. Mariam said it and agreed. Thank you.
+[160s] screen: done  
+[160s] agent (8s, spent $2.01): You're welcome, and Mariam's words are noted as agreed. Is there anything the site shouldn't mention yet, such as a flavour, cake style or service you haven't started? This stops us advertising something families can't order, so if all is ready, just say "all ready".
+[166s] client: All ready. Just keep it to what I've told you: birthday and Eid cakes, baked the day of delivery, ordered by WhatsApp, closed Fridays.
+[166s] screen: busy  client are you there? | client All ready. Just keep it to what I've told you: birthday and Eid cakes, baked the day of delivery, ordered by WhatsApp, closed Fridays.
+[176s] screen: busy studying client are you there? | client All ready. Just keep it to what I've told you: birthday and Eid cakes, baked the day of delivery, ordered by WhatsApp, closed Fridays.
+[186s] screen: done  
+[186s] agent (20s, spent $2.21): Understood, the site will keep to what you've told us. Now for the look: which two or three websites do you like, from any kind of business, and what do you like about each? This helps us design something that feels right to you. If none come to mind, just say "show me three directions" and I'll describe three styles to pick from.
+[194s] client: I only have one: https://example.com/, which I like because it feels calm. Nothing else comes to mind, so please show me three directions.
+[194s] screen: busy  client are you there? | client I only have one: https://example.com/, which I like because it feels calm. Nothing else comes to mind, so please show me three directions.
+[204s] screen: busy studying client are you there? | client I only have one: https://example.com/, which I like because it feels calm. Nothing else comes to mind, so please show me three directions.
+[212s] screen: done  
+[212s] agent (18s, spent $2.40): Thank you, I've noted https://example.com/ for its calm feel. Here are three looks to choose from: - **Warm minimalist:** soft light tones, space and real photography. - **Clean Swiss tech:** crisp grid, plain type, one sharp accent. - **Dark editorial luxury:** deep tones, large type, slow reveals. Which feels most like Salt and Fig? I'd suggest warm minimalist, as it's calm and homely and would suit your own cake photos.
+[218s] client: Warm minimalist feels most like us: calm and homely, like https://example.com/. I don't have any cake photos or a logo yet, though, so please don't count on photos from me so far.
+[218s] screen: busy  client are you there? | client Warm minimalist feels most like us: calm and homely, like https://example.com/. I don't have any cake photos or a logo yet, though, so please don't count on photos
+[228s] screen: busy studying client are you there? | client Warm minimalist feels most like us: calm and homely, like https://example.com/. I don't have any cake photos or a logo yet, though, so please don't count o
+[238s] screen: done  
+[238s] agent (20s, spent $2.60): Warm minimalist it is, calm and homely. That's fine about photos and a logo: we won't count on them, and the site will use clearly marked placeholder pictures, never shown as your own cakes. Do you have any written text for the site or brand colours you already use, for example in your Instagram posts, or should we create them? This tells us what to keep and what to make new.
+[238s] stopped at the spend ceiling
+[238s] NOT finished: no list to approve
+[238s] 18 turns on the record; spent $2.60

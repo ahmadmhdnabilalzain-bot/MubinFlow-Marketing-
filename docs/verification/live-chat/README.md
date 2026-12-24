@@ -35,6 +35,17 @@ Times in `offline.txt`.
   what is half typed
 - 15: back, signed in again, sent by itself and answered
 
+Real agents in the browser, one made-up client to an approved list:
+`NODE_USE_ENV_PROXY=1 tsx scripts/live-chat-proof.ts <folder>`. The
+release gate is opened by `MARKETING_TEST_OPEN_RELEASE=1`, which a
+production server will not start with. Talk in `real-browser-talk.txt`.
+
+- 20 to 22: the agent opens, "are you there?", a change of mind mid-turn
+- 23, 23b: a day later, phone and laptop
+- 24 to 26: the list, approved, phone and laptop
+
+`real-desk-talk.txt` is the same desk outside the web app.
+
 Real agent turn times (`apps/web/scripts/live-chat-measure.ts`): first
 turn 19.0 s, replies 28.8 s and 25.7 s, one model call each; the
 "are you there?" judge 4.2 to 4.5 s.
