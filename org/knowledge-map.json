@@ -1439,70 +1439,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3a:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3b:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3c:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3i:",
-   "services": [
-    "lead"
-   ],
-   "why": "a superseded entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3l:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3o:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 3s:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4a:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4r:",
    "services": [
     "lead"
@@ -1564,30 +1500,6 @@
     "lead"
    ],
    "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bb:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4be:",
-   "services": [
-    "lead"
-   ],
-   "why": "the lead's conduct or the repository (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4bg:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -2679,14 +2591,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4we:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4wg:",
    "services": [
     "lead"
@@ -2775,14 +2679,6 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4xw:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4xy:",
    "services": [
     "lead"
@@ -2800,14 +2696,6 @@
   {
    "file": "docs/ledger/rules-in-force.md",
    "item": "- 4yd:",
-   "services": [
-    "lead"
-   ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
-  },
-  {
-   "file": "docs/ledger/rules-in-force.md",
-   "item": "- 4ye:",
    "services": [
     "lead"
    ],

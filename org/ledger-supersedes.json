@@ -6,7 +6,9 @@
   "no card of the old id reaches a door; or regex sources that no card",
   "text of it may match) and `why`. The check fails while a door still",
   "carries what was replaced. A row whose old entry has left the ledger",
-  "is dropped. The lead reviews every row."
+  "is dropped. The lead reviews every row.",
+  "A row replaced in part may give `stands` (lines joined by",
+  "a space): the rules-in-force list prints it in place of the old text."
  ],
  "supersedes": {
   "4dc": {
@@ -186,6 +188,371 @@
     "72 hours after payment"
    ],
    "why": "five working days now; videos wait for approved scripts"
+  },
+  "1a": {
+   "by": [
+    "4up",
+    "4vd",
+    "4yp",
+    "4yr"
+   ],
+   "gone": [
+    "sonnet 5\\.5",
+    "every 5 minutes",
+    "up to 20 sub"
+   ],
+   "why": "the model, the check interval and the session count changed",
+   "stands": [
+    "Workers apply the tasks; the lead leads, plans, reviews and is the",
+    "technical expert; check the Claude library and GitHub for useful",
+    "plugins and skills; the owner gives business direction only; the",
+    "lead has full permission for access and approvals."
+   ]
+  },
+  "4bt": {
+   "by": [
+    "4or",
+    "4pa",
+    "4ud"
+   ],
+   "gone": [
+    "seedance",
+    "higgsfield",
+    "omni",
+    "carbon"
+   ],
+   "why": "other video models and viewer",
+   "stands": [
+    "Providers: sound (voice, music, effects) from ElevenLabs; editing",
+    "in DaVinci Resolve Studio is deferred by the owner."
+   ]
+  },
+  "4dy": {
+   "by": [
+    "4qt",
+    "4rz"
+   ],
+   "gone": [
+    "fix the settings",
+    "run the website"
+   ],
+   "why": "we give guidance and never run the site",
+   "stands": [
+    "The client buys and pays for their own hosting and domain."
+   ]
+  },
+  "4fn": {
+   "by": [
+    "4ge",
+    "4vd"
+   ],
+   "gone": [
+    "opus writes",
+    "up to 20"
+   ],
+   "why": "no Opus workers; up to 30 workers",
+   "stands": [
+    "To finish quickly, run more sessions in parallel; never the speed",
+    "mode."
+   ]
+  },
+  "4gg": {
+   "by": [
+    "4ml"
+   ],
+   "gone": [
+    "x ?5",
+    "times five"
+   ],
+   "why": "the x5 price rule is cancelled",
+   "stands": [
+    "The free revision is on the agency, with no revision line, and the",
+    "agency avoids ending up in revisions. Pressing MubinFlow Marketing",
+    "on the website opens the app: sign-up for photographers and",
+    "videographers, sign-up for UGC creators, and the client dashboard."
+   ]
+  },
+  "4hg": {
+   "by": [
+    "4ml"
+   ],
+   "gone": [
+    "times five"
+   ],
+   "why": "the x5 price rule is cancelled",
+   "stands": [
+    "Cost in two parts: the agents' own runs as a fixed average per",
+    "package, and generation per piece by the footage generated, plus",
+    "GPU, voice, sound and effects. Agents run Sonnet; the managing",
+    "director and the writers of final generation prompts run Opus."
+   ]
+  },
+  "4ho": {
+   "by": [
+    "4qt",
+    "4ro",
+    "4ru",
+    "4vf"
+   ],
+   "gone": [
+    "\\bvat\\b",
+    "AED ?[0-9]",
+    "hosting",
+    "[0-9],[0-9]{3}"
+   ],
+   "why": "no hosting fee or VAT wording; other prices are held"
+  },
+  "4hs": {
+   "by": [
+    "4qt",
+    "4rz"
+   ],
+   "gone": "all",
+   "why": "the agency never hosts a client site"
+  },
+  "4in": {
+   "by": [
+    "5bb"
+   ],
+   "gone": [
+    "real 3D \\(Three"
+   ],
+   "why": "live 3D, film or pre-made 3D all count"
+  },
+  "4jg": {
+   "by": [
+    "5bb"
+   ],
+   "gone": [
+    "pure black"
+   ],
+   "why": "pure black is free to use"
+  },
+  "4np": {
+   "by": [
+    "4rz"
+   ],
+   "gone": [
+    "username",
+    "password",
+    "log in"
+   ],
+   "why": "no log-in with client credentials",
+   "stands": [
+    "Every client page has a help widget: \"I'm stuck\" and \"raise a",
+    "complaint\", each opening a ticket on the job with the page, the",
+    "step and the client's words; complaints follow the complaint",
+    "rules."
+   ]
+  },
+  "4or": {
+   "by": [
+    "5al"
+   ],
+   "gone": [
+    "watch all[^.]*website"
+   ],
+   "why": "website visits are no longer watched by Google"
+  },
+  "4rn": {
+   "by": [
+    "4yc"
+   ],
+   "gone": [
+    "can.t change the concept after 5"
+   ],
+   "why": "websites have no 5-minute change lock",
+   "stands": [
+    "On orders other than websites, a client may change the picked",
+    "concept for 5 minutes to another of the same set; then the pick is",
+    "locked, and no work starts before that."
+   ]
+  },
+  "4rs": {
+   "by": [
+    "5bf"
+   ],
+   "gone": "all",
+   "why": "the client is always asked the language"
+  },
+  "4ud": {
+   "by": [
+    "4zm",
+    "5al"
+   ],
+   "gone": [
+    "only by Nano Banana"
+   ],
+   "why": "two more picture models are allowed",
+   "stands": [
+    "Videos are watched (described) by Gemini Flash (4or); websites",
+    "follow 5al."
+   ]
+  },
+  "4up": {
+   "by": [
+    "4uz",
+    "4vd"
+   ],
+   "gone": [
+    "at most 6",
+    "6 sub-sessions"
+   ],
+   "why": "the count is 30, not 6",
+   "stands": [
+    "Sessions run lean: the lead checks running workers every 15 to 20",
+    "minutes, sooner only when one reports; a worker reads its brief,",
+    "not HANDOVER.md or LEDGER.md, and the brief quotes the rules it",
+    "needs; HANDOVER.md holds the current state only, older state goes",
+    "to docs/history/handover-archive.md; the owner turns off unused",
+    "plugins and connectors."
+   ]
+  },
+  "4uz": {
+   "by": [
+    "4vd"
+   ],
+   "gone": [
+    "up to 20"
+   ],
+   "why": "the count is 30, not 20",
+   "stands": [
+    "A worker opens only for a real unit whose files overlap no running",
+    "unit, with a brief that names its files; no session is opened to",
+    "fill a slot."
+   ]
+  },
+  "4vz": {
+   "by": [
+    "5ay"
+   ],
+   "gone": [
+    "month or so"
+   ],
+   "why": "no month after which 4K returns"
+  },
+  "4we": {
+   "by": [
+    "5ay",
+    "5ae"
+   ],
+   "gone": "all",
+   "why": "4K has no date until the owner asks"
+  },
+  "4wr": {
+   "by": [
+    "4yu",
+    "4yy"
+   ],
+   "gone": [
+    "16 pieces",
+    "postiz"
+   ],
+   "why": "the test order is smaller, not on Postiz",
+   "stands": [
+    "The social judged run is for the owner's own page, made through",
+    "the coded flow, one piece at a time, each shown on the profile",
+    "preview; the next waits for the owner's approval or comments, and",
+    "nothing posts without approval of that piece."
+   ]
+  },
+  "4xu": {
+   "by": [
+    "4yg"
+   ],
+   "gone": [
+    "no picture, preview or 3D is generated for a concept until"
+   ],
+   "why": "the website card path draws with the cards",
+   "stands": [
+    "For the owner's own site the concepts go to the owner, who acts as",
+    "the customer and is the judge (4xe); the website card path (4yg)",
+    "sets when pictures are made."
+   ]
+  },
+  "4xw": {
+   "by": [
+    "4xx"
+   ],
+   "gone": "all",
+   "why": "no spend cap stops a run"
+  },
+  "4xz": {
+   "by": [
+    "4yd"
+   ],
+   "gone": [
+    "one fable sub-session runs unit"
+   ],
+   "why": "the Fable session diagnoses only",
+   "stands": [
+    "Every gated step shows its agent the gates as data and offers a",
+    "pre-submit check on the same gate code, so a step passes in one",
+    "submission."
+   ]
+  },
+  "4ye": {
+   "by": [
+    "4yf"
+   ],
+   "gone": "all",
+   "why": "the fictional-client benchmark is withdrawn"
+  },
+  "4yp": {
+   "by": [
+    "4yr"
+   ],
+   "gone": [
+    "own seats keep"
+   ],
+   "why": "the app's own seats moved to 5.6 too",
+   "stands": [
+    "Every new worker sub-session is created on Sonnet 5.6; sessions",
+    "already running finish as they are."
+   ]
+  },
+  "4yu": {
+   "by": [
+    "4yy"
+   ],
+   "gone": [
+    "four pieces",
+    "one static post"
+   ],
+   "why": "three pieces per product, not four of one",
+   "stands": [
+    "The social test runs beside the website, with the owner as the",
+    "client, made through the coded flow and shown one at a time;",
+    "nothing posts without the owner's approval of that piece; Zernio",
+    "publishes."
+   ]
+  },
+  "4yz": {
+   "by": [
+    "5bf"
+   ],
+   "gone": "all",
+   "why": "the client is always asked the language"
+  },
+  "4zv": {
+   "by": [
+    "5ae"
+   ],
+   "gone": "all",
+   "why": "no date closes a unit"
+  },
+  "5aa": {
+   "by": [
+    "5ae"
+   ],
+   "gone": [
+    "due date"
+   ],
+   "why": "no date closes a unit",
+   "stands": [
+    "What cannot be finished without the owner (hosting, keys, invoice",
+    "details, approvals) is named to them in plain words."
+   ]
   }
  }
 }

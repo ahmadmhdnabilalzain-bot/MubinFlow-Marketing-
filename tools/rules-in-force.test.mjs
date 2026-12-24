@@ -52,10 +52,17 @@ test("a long rule is printed whole, never cut", () => {
     "m"));
 });
 
-test("an entry with a card prints the card", () => {
-  const r = root({ scope: { "5cc": "all" },
-    card: { "5cc": "Keep every word." } });
-  assert.match(listed(r), /^- 5cc: Keep every word\.$/m);
+test("a card fills in only where the entry has no rule text", () => {
+  const r = root({ scope: { "3z": "all", "5cc": "all" }, card: {
+    "3z": "State the source.", "5cc": "Keep every word." } });
+  assert.match(listed(r), /^- 3z: .*State the source\.$/m);
+  assert.doesNotMatch(listed(r), /Keep every word\./);
+});
+
+test("a part-replaced entry with no stands text prints its card", () => {
+  const r = root({ scope: { "5bb": "all" }, card: { "5bb": "Stay short." },
+    supersedes: { "5bb": { by: ["5ee"], why: "x", gone: ["\\bsix\\b"] } } });
+  assert.match(listed(r), /^- 5bb: Stay short\. \(Replaced in part by 5ee/m);
 });
 
 test("an entry with no rule text is left out", () => {
