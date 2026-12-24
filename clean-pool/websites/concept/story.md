@@ -20,8 +20,9 @@ NOT an order; a page that runs them as six blocks is the template (B1).
    page (the price that follows the choices).
 3. Across the five concepts no two answer them in the same order or the
    same form. Put the five side by side and check.
-4. Keep one device from first to last (a light bar, a mark, a path); it
-   answers, and carries between answers (C111, C112).
+4. Keep the device of T1 from first to last: it answers, and carries
+   between answers (C111, C112). A device that is on the first screen
+   only is a decoration.
 5. Every press into a product or service lands on its own page: what it
    is, who it is for, what it does, what to do next (R18).
 6. A true quote with a name may be one large line (C86), never a section.
@@ -32,6 +33,10 @@ NOT an order; a page that runs them as six blocks is the template (B1).
 
 Before any question is placed, choose the FORM from what the trade does.
 Write the verb, the form and why. The five concepts take five forms.
+The device of T1 is found first; the form is what that device needs.
+The table says how each form has been BUILT; it is not a list to pick
+the idea from. A form taken from it with no device of theirs in it is
+somebody else's page.
 
 | What their world does | Form of the whole page | Case |
 |---|---|---|
@@ -52,7 +57,9 @@ Write the verb, the form and why. The five concepts take five forms.
 - Two firms with different verbs must not get the same form.
 - The action need not be a transformed object: it may simply be there.
 
-Worked, not stacks. A night bakery: the page is one night, the scroll is
-the clock from 2 to 6; dough, oven, crate and van answer what, how fresh,
-and when to order. A pest control firm: a dark floor plan of a flat; the
-pointer is the torch, each room opens what hides there and what is done.
+No worked page is given here, on purpose: readers copied the ones that
+stood here. What may be copied is the way of deciding. Write three
+lines before the story: the verb of their trade; the device (T1) and
+what it lets the buyer work out; what the device does at the first
+screen, in the middle and at the action. If any of the three could be
+moved to another trade unchanged, it is not yet theirs.

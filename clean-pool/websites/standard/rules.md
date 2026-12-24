@@ -33,9 +33,11 @@ R10. An agent writes each picture prompt to the picture model maker's own
 R11. A concept is shown as its first screen, a picture by Nano Banana 3 given
   the real logo and screens, facts checked; code adds none, save typeset Arabic
   words [4yh, 4qg, 4qf, 4qj]
-R12. The client picks ONE depth: live 3D, film, or 3D made in advance. We advise
-  one, with why. Policy, form and buying pages need no 3D or film, still move
-  quietly [5bb]
+R12. Where a page has a moving moment, its depth is a choice of ONE: live 3D,
+  film, or 3D made in advance. We advise one, with why; the client picks. It
+  is never an order that each page must have one: a page whose idea is
+  carried by stills and type has none. Policy, form and buying pages need no
+  3D or film, still move quietly [5bb]
 R13. The client picks within the day; the pick is then final [4yc, 5cc]
 
 ## Build

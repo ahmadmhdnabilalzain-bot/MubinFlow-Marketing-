@@ -14,16 +14,57 @@ When: the first thing on every order, before any picture.
    morning", not "send photos" (R2). Never invent it (B20). Always ask:
    areas served, hours and weekend days, summer changes, the licence
    number, WhatsApp number, and consent for any face, a child's most.
-4. Pick one item from the fifth list. Write the idea in one sentence:
-   "<their thing> <does something the visitor can watch> so that <what the
-   visitor now believes>."
+4. Find the device (below) before any case is opened. Then write the
+   idea in one sentence: "<their thing> <does something the visitor can
+   watch> so that <what the visitor now believes>."
 5. Swap test: put a rival's name in. If the sentence still reads well,
    it is not theirs; go back to step 2 (C48, C91).
 6. Keep their logo, colours and agreed words (R3, B21).
 
+### The device: found in their trade, before any case
+
+A device is one real thing of theirs given a job on the page: it
+becomes the control, the clock, the path or the measure. A case opened
+first gives you that case's device; so the cases stay shut until this
+is filed.
+
+1. Walk their working day and write what is THERE, by name, at least
+   three under each: what they hold (tools, kit); what they count in
+   (their unit: days, metres, loads, sittings); what they write or hand
+   over (a ticket, a tag, a chalk mark, a slip); what the place has
+   that the eye knows (a hatch, a rail, a sign); the moments (the buyer
+   decides to call; work starts; it is handed over; the buyer comes
+   back).
+2. Write what THIS buyer is working out as they arrive: the one sum,
+   doubt or wait in their head (T13 gives the hurry).
+3. Cross the two. For each thing ask: could it carry that working-out
+   on the page? Write six or more crossings as "<their thing> becomes
+   <what the page does> so the buyer can <work it out>". Six, because
+   the first two are what anyone would write.
+4. Throw out, and write why:
+   - the trade's emblem, on every rival's sign already (C53);
+   - one that only decorates: take it away and the page works the same;
+   - one from no trade in particular (a plain timeline, a map with
+     pins, a slider), unless their own object is doing it;
+   - one that needs a thing they do not have and cannot snap (T9);
+   - one a rival could lift whole. Before dropping it, try to bind it
+     to a fact only this client has (who does the work, a rule they
+     keep, a number with its source). Bound, it stays.
+5. Choose among what is left by reason: which answers the buyer's
+   working-out soonest; which is made from what they have; which still
+   works under a thumb. File the one kept, two thrown out and why.
+6. Now open the cases, for HOW such a device is built and moved, never
+   for which device.
+
+The kinds of crossing that work, with no example to copy: their measure
+becomes the page's scale; their unit of time becomes its clock; their
+paper becomes the thing pressed; their route becomes the scroll; their
+test becomes what the visitor tries.
+
 Figures: one sentence; one main object or place; one action asked for.
 Goes wrong: the idea is a mood ("quality", "trust"); the object is a stock
 emblem of the trade (a tooth for every dentist, a skyline for UAE, C53);
-the idea cannot be filmed or modelled from what they have.
+the idea cannot be filmed or modelled from what they have; the device
+came from a case, or from an example on a page like this one.
 Case: m2-clinic, the tooth answers "what is inside?" (1-2, 11-16);
 sea-shepherd-no-fishing-net, your gift clears the net (18-23).

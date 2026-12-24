@@ -4,7 +4,8 @@
 
 When: soon after payment (R8). Never before full payment (B48).
 
-1. Write eight one-line ideas from T1's lists, then keep five.
+1. Write eight one-line ideas from T1's lists and devices, then keep
+   five. Five concepts are five devices, not one device dressed five ways.
 2. Give each a different answer on all four axes. Fill this table first:
 
    | Axis | What differs | Example choices |
@@ -36,7 +37,8 @@ Write each concept as this card. An empty line means it is not ready.
 2. Idea in one sentence (T1).
 3. Story: the parts in order (T4).
 4. Structure and visual world: light, material, ground, one accent.
-5. Depth advised: live 3D, film or 3D made in advance, and why (T6).
+5. Depth advised, if the page has a moving moment: live 3D, film or 3D
+   made in advance, and why; or none, and why (R12, T6).
 6. The four moments, each with the phone's answer (R9):
 
    | Moment | Desktop | Phone's answer |
