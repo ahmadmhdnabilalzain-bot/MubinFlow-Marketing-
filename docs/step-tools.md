@@ -10,42 +10,18 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 456
+- reachable: 464
 - works: 7
-- cannot-reach: 15
+- cannot-reach: 7
 
 ## Gaps
 
-- design-deliverable
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
 - rough-cut
   creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
+  size M: a film: no frames go to Claude (4ox)
 - video-deliverable
   creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- concept-preview
-  operations-manager/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- website-concept-pictures
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- website-visuals
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- website-design
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- website-build
-  operations-manager/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- logo-routes
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
-- business-kit
-  creative-director/sign-off/see-made
-  size M: signer has no tool that shows it the made pictures
+  size M: a film: no frames go to Claude (4ox)
 - logo-routes
   logo-designer/start/make-picture
   size M: media_make is closed to the logo designer
@@ -355,8 +331,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - design-deliverable sign-off: verdict
   signoff_decide: reachable
-- design-deliverable sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- design-deliverable sign-off: judge-made
+  artifact_read: reachable
 - production-plan sign-off: read-docs
   artifact_read: reachable
 - production-plan sign-off: verdict
@@ -405,8 +381,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - website-concept-pictures sign-off: verdict
   signoff_decide: reachable
-- website-concept-pictures sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- website-concept-pictures sign-off: judge-made
+  artifact_read: reachable
 - website-copy sign-off: read-docs
   artifact_read: reachable
 - website-copy sign-off: verdict
@@ -415,14 +391,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - website-visuals sign-off: verdict
   signoff_decide: reachable
-- website-visuals sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- website-visuals sign-off: judge-made
+  artifact_read: reachable
 - website-design sign-off: read-docs
   artifact_read: reachable
 - website-design sign-off: verdict
   signoff_decide: reachable
-- website-design sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- website-design sign-off: judge-made
+  artifact_read: reachable
 - website-motion sign-off: read-docs
   artifact_read: reachable
 - website-motion sign-off: verdict
@@ -435,14 +411,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - logo-routes sign-off: verdict
   signoff_decide: reachable
-- logo-routes sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- logo-routes sign-off: judge-made
+  artifact_read: reachable
 - business-kit sign-off: read-docs
   artifact_read: reachable
 - business-kit sign-off: verdict
   signoff_decide: reachable
-- business-kit sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- business-kit sign-off: judge-made
+  artifact_read: reachable
 
 ## crm-email-specialist
 
@@ -776,8 +752,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - concept-preview sign-off: verdict
   signoff_decide: reachable
-- concept-preview sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- concept-preview sign-off: judge-made
+  artifact_read: reachable
 - council-record sign-off: read-docs
   artifact_read: reachable
 - council-record sign-off: verdict
@@ -790,8 +766,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - website-build sign-off: verdict
   signoff_decide: reachable
-- website-build sign-off: see-made
-  media_make/site_look/site_check: cannot-reach (gap)
+- website-build sign-off: judge-made
+  artifact_read: reachable
 - website-launch sign-off: read-docs
   artifact_read: reachable
 - website-launch sign-off: verdict

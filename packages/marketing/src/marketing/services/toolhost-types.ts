@@ -120,6 +120,11 @@ export type MarketingToolOptions = {
    * the contract's if unset. */
   web?: MarketingWebTools;
   /** `app_walk`: a test serves its own pages; the store page's fetch. */
+  /** The bytes of a picture a document names by a path of the order,
+   * or null; a host that has no such files leaves it unset. */
+  pictureFile?: (name: string) => Uint8Array | null;
+  /** The names of the pictures the host holds as made for a document. */
+  madePictures?: (artifact: string) => string[];
   walk?: MarketingWalkHost;
   store?: MarketingStoreHost;
   webReads?: number;

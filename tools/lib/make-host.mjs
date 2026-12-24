@@ -25,6 +25,7 @@ import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
+import { orderPictures } from './order-pictures.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -95,6 +96,7 @@ export async function openMakeHost(file, order) {
   const pictures = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-shown-'));
   const tools = v.withPictures(m.marketingToolHost(ports, flagger,
     { stepGates, checkFirst: checkFirstOf(process.env),
+      ...orderPictures(path.dirname(path.resolve(file))),
       signedCredits: signedCreditsOf(order) }), ports.files, pictures);
   return { m, e, host, env, store: env.store, client, job, gates,
     clock, tools, close: () => { fs.rmSync(pictures,

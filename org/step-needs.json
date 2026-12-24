@@ -95,6 +95,15 @@
    ],
    "does": "make a picture or film"
   },
+  "judge-made": {
+   "tools": [
+    "artifact_read",
+    "media_make",
+    "site_look",
+    "site_check"
+   ],
+   "does": "see the pictures of the made thing it judges"
+  },
   "see-made": {
    "tools": [
     "media_make",
@@ -450,7 +459,7 @@
  },
  "review": {
   "design-deliverable": [
-   "see-made"
+   "judge-made"
   ],
   "video-deliverable": [
    "see-made"
@@ -459,25 +468,25 @@
    "see-made"
   ],
   "logo-routes": [
-   "see-made"
+   "judge-made"
   ],
   "business-kit": [
-   "see-made"
+   "judge-made"
   ],
   "website-design": [
-   "see-made"
+   "judge-made"
   ],
   "website-build": [
-   "see-made"
+   "judge-made"
   ],
   "website-visuals": [
-   "see-made"
+   "judge-made"
   ],
   "website-concept-pictures": [
-   "see-made"
+   "judge-made"
   ],
   "concept-preview": [
-   "see-made"
+   "judge-made"
   ]
  },
  "loops": {
@@ -504,54 +513,14 @@
  },
  "gaps": [
   {
-   "key": "design-deliverable/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
    "key": "rough-cut/creative-director/sign-off/see-made",
    "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
+   "why": "a film: no frames go to Claude (4ox)"
   },
   {
    "key": "video-deliverable/creative-director/sign-off/see-made",
    "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "concept-preview/operations-manager/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "website-concept-pictures/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "website-visuals/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "website-design/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "website-build/operations-manager/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "logo-routes/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
-  },
-  {
-   "key": "business-kit/creative-director/sign-off/see-made",
-   "size": "M",
-   "why": "signer has no tool that shows it the made pictures"
+   "why": "a film: no frames go to Claude (4ox)"
   },
   {
    "key": "logo-routes/logo-designer/start/make-picture",
