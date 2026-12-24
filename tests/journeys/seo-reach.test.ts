@@ -97,7 +97,7 @@ const walk = (lang: Lang) => async () => {
   const { client, order } = up as Required<typeof up>;
   say(`order ${order.id} for client ${client}; sign-up by e-mail code`);
   const form = { site: site.url, sector: "food", areas: ["dubai"],
-    goals: ["enquiries"] };
+    goals: ["enquiries"], languages: ["en", "ar"] };
   const f = await fileSearchOrder(rec, client, order.id, form, loopback);
   expect(f.ok).toBe(true);
   say("the brief filed: sector food, area dubai, goal enquiries");

@@ -90,13 +90,24 @@ describe("the social answers", () => {
       + "something else.")).toBeNull();
   });
 
-  it("makes only Emirati Arabic, Modern Standard Arabic or English", () => {
+  it("makes only Modern Standard Arabic or English voices", () => {
     const bad = marketingSocialTake({}, { voiceover: { voice: "female",
       language: "Arabic", dialect: "Egyptian" } });
-    expect(!bad.ok && bad.problems.join()).toMatch(/Emirati Arabic/);
+    expect(!bad.ok && bad.problems.join()).toMatch(/Modern Standard/);
     const ok = marketingSocialTake({}, { voiceover: { voice: "male",
-      language: "Arabic", dialect: "khaleeji" } });
-    expect(ok.ok && ok.answers.voiceover?.dialect).toBe("Emirati Arabic");
+      language: "Arabic", dialect: "fusha" } });
+    expect(ok.ok && ok.answers.voiceover?.dialect)
+      .toBe("Modern Standard Arabic");
+  });
+
+  it("never makes an Emirati voice, even when the client names it", () => {
+    for (const [language, dialect] of [["Arabic", "khaleeji"],
+      ["Arabic", "Emirati"], ["Emirati Arabic", ""]]) {
+      const r = marketingSocialTake({}, { voiceover: { voice: "male",
+        language, dialect } });
+      expect(!r.ok && r.problems.join(), `${language} ${dialect}`)
+        .toMatch(/no generated voice speaks Emirati dialect/);
+    }
   });
 });
 
@@ -109,19 +120,19 @@ describe("the social chat", () => {
       expect((await chat.start(OPEN)).ok).toBe(true);
     });
 
-  it("client 1, a family bakery: photos, calm music, Emirati voice",
+  it("client 1, a family bakery: photos, calm music, Arabic voice",
     async () => {
       const x = await rig([() => ({ say: "What do you do?" }),
         () => ({ say: "Do you have your own photos, music or a voice?" }),
         () => ({ say: "Anything else I should know?", social: {
           material: ["shop photos", "cake close-ups"], music: "calm",
           voiceover: { voice: "female", language: "Arabic",
-            dialect: "Emirati" } } }),
+            dialect: "Modern Standard Arabic" } } }),
         () => ({ ...FIN, social: { nothingElse: true } })]);
       log("agent", "What do you do?");
       await x.base.start(OPEN);
       for (const w of ["We bake cakes.", "Our own photos, calm music, an "
-        + "Emirati woman's voice.", "Nothing else."]) {
+        + "Arabic woman's voice.", "Nothing else."]) {
         log("client", w);
         const r = await x.chat.reply(w);
         log("agent", r.ok ? r.state.turns.at(-1)!.text
@@ -129,7 +140,7 @@ describe("the social chat", () => {
         expect(r.ok).toBe(true);
       }
       expect(x.form.get()).toMatchObject({ music: "calm", voiceover: {
-        voice: "female", dialect: "Emirati Arabic" } });
+        voice: "female", dialect: "Modern Standard Arabic" } });
       expect(x.form.get()?.material).toEqual(["shop photos",
         "cake close-ups"]);
       expect(at(x.seen, 1).social?.open.length).toBe(4);
@@ -167,7 +178,7 @@ describe("the social chat", () => {
       () => ({ say: "Music? None, calm, or tell me your own idea.",
         social: { voiceover: { voice: "male", language: "Arabic",
           dialect: "Egyptian" } } }),
-      () => ({ say: "Which Arabic: Emirati or Modern Standard?",
+      () => ({ say: "Shall the voice be in Modern Standard Arabic?",
         social: { material: ["phone photos"], music: { other:
           "oud and light percussion" }, voiceover: { voice: "male",
           language: "Arabic", dialect: "Modern Standard Arabic" },
@@ -179,7 +190,7 @@ describe("the social chat", () => {
     const r = await x.chat.reply(w);
     expect(r.ok).toBe(true);
     expect(at(x.seen, 2).notice).toMatch(/fixed list/);
-    expect(at(x.seen, 3).notice).toMatch(/Emirati Arabic, Modern/);
+    expect(at(x.seen, 3).notice).toMatch(/Modern Standard Arabic, English/);
     log("agent", r.ok ? r.state.turns.at(-1)!.text : r.message);
     log("client", "Fine, fusha and oud music.");
     const f = await x.chat.reply("Fine, fusha and oud music.");

@@ -53,14 +53,18 @@ export function stampSvg(sheet, shape, colour) {
   const l = stampLines(sheet), ink = INKS[colour];
   const round = shape === 'round', S = round ? 300 : 400;
   const H = round ? 300 : 220;
+  // one name line per chosen language (5bf); alone, it takes the middle
+  const two = sheet.languages.length > 1;
+  const name = (lang, y, w, h) => sheet.languages.includes(lang)
+    ? [lineD(l[lang], lang === 'ar', S / 2, y, w, h)] : [];
   const parts = round ? [ring(150, 150, 144, LINES.round.outer),
     ring(150, 150, 114, LINES.round.inner),
-    lineD(l.en, false, 150, 105, 170, 34),
-    lineD(l.ar, true, 150, 150, 150, 44),
+    ...name('en', two ? 105 : 130, 170, two ? 34 : 44),
+    ...name('ar', two ? 150 : 130, 150, 44),
     lineD(`No. ${l.no}`, false, 150, 200, 110, 22)]
     : [frame(6, 6, 388, 208, LINES.rect.frame),
-      lineD(l.en, false, 200, 58, 330, 36),
-      lineD(l.ar, true, 200, 116, 300, 44),
+      ...name('en', two ? 58 : 87, 330, two ? 36 : 48),
+      ...name('ar', two ? 116 : 87, 300, two ? 44 : 56),
       lineD(`No. ${l.no}`, false, 200, 178, 200, 26)];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${S} ${H}" `
     + `width="${S}" height="${H}"><title>${l.en}</title><path `

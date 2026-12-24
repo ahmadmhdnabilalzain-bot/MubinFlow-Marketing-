@@ -832,7 +832,7 @@
   },
   "social-content/studies": {
    "files": 2536,
-   "bytes": 13013564
+   "bytes": 13012981
   },
   "social-campaigns/studies": {
    "files": 2705,
@@ -43179,16 +43179,16 @@
      "trend-watch-rimal.md": [
       "Weekly trend watch (`trend-watch`)",
       "First weekly note after the baseline week, so r...",
-      "4e863e9e867a6481",
+      "6459f4a88ba52925",
       "studies",
-      6812
+      6578
      ],
      "trend-watch-sahaab.md": [
       "Weekly trend watch (`trend-watch`)",
       "Four weeks before Ramadan, for a regulated clin...",
-      "4357768bb4770951",
+      "2f6952ef8f21a768",
       "studies",
-      6002
+      5653
      ]
     },
     "frameworks": {
