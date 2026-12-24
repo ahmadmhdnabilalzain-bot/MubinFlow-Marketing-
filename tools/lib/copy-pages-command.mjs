@@ -27,13 +27,19 @@ export function pageProblems(order, facts, names) {
   return bad;
 }
 
-/** The named pages, one after another; each is filed as it is written. */
+/** The named pages, one after another; each is filed as it is written,
+ * and the pages not named stay as filed. */
 export async function writeInTurn(names, one, file) {
   const done = [];
+  const kept = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')).pages : [];
   for (const name of names) {
-    done.push(await one(name));
+    const page = await one(name);
+    done.push(page);
+    const i = kept.findIndex((p) => p.name === page.name);
+    if (i < 0) kept.push(page); else kept[i] = page;
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, `${JSON.stringify({ pages: done }, null, 2)}\n`);
+    fs.writeFileSync(file, `${JSON.stringify({ pages: kept }, null, 2)}\n`);
   }
   return done;
 }

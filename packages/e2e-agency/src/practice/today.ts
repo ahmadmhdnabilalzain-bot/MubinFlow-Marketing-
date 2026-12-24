@@ -14,6 +14,7 @@ import { createIntakeReader, sdkSee }
   from "@payroll/marketing-intake-reader";
 import type { PracticeClient } from "./client";
 import type { Interview, Said } from "./converse";
+import { asSeat } from "./sessions";
 
 export function todaysInterview(cfg: IntakeAgentsConfig,
   client: PracticeClient, watched: boolean) {
@@ -23,14 +24,19 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
   const notices: MarketingWatchNotice[] = [];
   // how long each reading of the watch took
   const watchMs: number[] = [];
-  const read = runnerIntakeWatch(cfg, stats);
+  // each seat carries its own knowledge and is billed as itself
+  const seat = <A extends unknown[], R>(role: string,
+    run: (...a: A) => Promise<R>) => (...a: A) =>
+    asSeat(role, client.service, () => run(...a));
+  const read = seat("account-manager", runnerIntakeWatch(cfg, stats));
   const timed: typeof read = async (i) => {
     const t0 = Date.now();
     try { return await read(i); } finally { watchMs.push(Date.now() - t0); }
   };
   const chat = marketingIntakeChat({ ports: host.ports,
-    agent: runnerIntakeAgent(cfg, stats),
-    reviewer: runnerIntakeReviewer(cfg, stats),
+    agent: seat("client-onboarding", runnerIntakeAgent(cfg, stats)),
+    reviewer: seat("account-manager",
+      runnerIntakeReviewer(cfg, stats)),
     release: marketingIntakeRelease({ kindOf: () => "practice",
       problems: async () => [] }),
     reader: createIntakeReader({ see: sdkSee(cfg.model) }).reader,

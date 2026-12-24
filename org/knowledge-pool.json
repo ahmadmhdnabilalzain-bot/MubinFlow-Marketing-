@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666982
+   "bytes": 15666991
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11195445
+   "bytes": 11195454
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873963
+   "bytes": 12873972
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837712
+   "bytes": 13837721
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11250996
+   "bytes": 11250904
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128417
+   "bytes": 6128325
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512329
+   "bytes": 10512225
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568794
+   "bytes": 6568702
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154769
+   "bytes": 11154665
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152491
+   "bytes": 10152399
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425106
+   "bytes": 5425115
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488160
+   "bytes": 4488169
   },
   "social-content/rules": {
    "files": 33,
@@ -19865,9 +19865,9 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "581ad1f1bc6b9185",
+     "50bbc43b7ed2a59f",
      "craft",
-     13711
+     13702
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19945,9 +19945,9 @@
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "6fe7c837b571b1a3",
+      "d8990328f8dd69f4",
       "studies",
-      3040
+      3049
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -20052,9 +20052,9 @@
      "method-and-formula.md": [
       "Method and formula",
       "Use for every sheet. Pricing is parked (LEDGER...",
-      "7f67854f3f22a21d",
+      "bd377b231a49f099",
       "craft",
-      5188
+      5195
      ],
      "pass-through-lines.md": [
       "Lines kept apart",
@@ -20101,9 +20101,9 @@
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
       "Use when a sheet has a size line the card does...",
-      "0757d3bbf4bd16b2",
+      "0ad83e0f4022fbdb",
       "craft",
-      3605
+      3560
      ],
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
@@ -28150,9 +28150,9 @@
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
       "Verified: 2026-12-14 (Instagram photo size read...",
-      "3d1152895c47f609",
+      "61b356cbb331099b",
       "craft",
-      7651
+      7639
      ],
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
@@ -28227,9 +28227,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "d71fcfb50be59b34",
+      "84537557f2b136a2",
       "craft",
-      7758
+      7746
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -28293,9 +28293,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "3f6bf6d0288f4f63",
+     "c032f78193b56336",
      "craft",
-     14614
+     14569
     ],
     "uae.md": [
      "The UAE angle for design",
