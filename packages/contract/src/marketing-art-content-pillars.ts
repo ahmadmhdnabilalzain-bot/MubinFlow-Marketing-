@@ -146,6 +146,9 @@ export const MarketingOrderStrategy = z.strictObject({
   objective: marketingProse(800),
   pillars: z.array(MarketingPillarDetail).min(1),
   notMaking: z.array(MarketingNotMaking).min(1),
+  // filed when a rivals study was read: what they all show, and our no
+  rivals: z.strictObject({ allShow: marketingTextList(300),
+    weDoNot: marketingProse(600) }).optional(),
   plain: z.strictObject({ en: z.string().trim().optional(),
     ar: z.string().trim().optional() }),
 });

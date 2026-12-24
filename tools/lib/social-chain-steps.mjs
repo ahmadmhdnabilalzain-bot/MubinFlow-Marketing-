@@ -12,6 +12,8 @@ import { languagesOf } from './social-languages.mjs';
 import { chainFaults, chainText, fileChain, judgeFaults, madeOf,
   planFaults, readChain, shaOf, strategyFaults }
   from './piece-chain.mjs';
+import { researchFor } from './social-research.mjs';
+import { seedLines, winnersOf } from './social-winners.mjs';
 
 const keyOf = (x) => crypto.createHash('sha256').update(JSON.stringify(x))
   .digest('hex');
@@ -37,29 +39,39 @@ export function chainDoors(k) {
     fileChain(jobDir(jobsRoot, jobOf(o)), x);
   };
 
-  const strategyOf = (c, o) => briefOf(c, o).then((brief) => filed(
+  const research = async (c, o, brief) => {
+    const win = await winnersOf(await k.performanceOf?.(c, o),
+      { metric: k.metric });
+    return researchFor(brief, win ? seedLines(win) : undefined);
+  };
+
+  const strategyOf = (c, o, brief, found) => filed(
     file(c, o, 'strategy.json'), keyOf([brief.positioning, brief.goals,
-      brief.offer]), async () => {
+      brief.offer, found.studies]), async () => {
       const said = await door('social-strategy', 'marketing-strategist', c,
-        o, () => chain.strategy({ brief, languages: languagesOf(brief) }));
-      const s = { positioning: brief.positioning, ...said };
+        o, () => chain.strategy({ brief, languages: languagesOf(brief),
+          studies: found.studies }));
+      const s = { positioning: brief.positioning, ...said,
+        missing: found.missing };
       const why = strategyFaults(s);
       if (why.length) {
         throw new Error(`no piece without a strategy: ${why.join('; ')}`);
       }
       return s;
-    }));
+    });
 
   /** The month's rows, one for each slot, from the filed strategy. */
   const monthPlan = async (c, o, days, forms) => {
-    const strategy = await strategyOf(c, o);
     const brief = await briefOf(c, o);
+    const found = await research(c, o, brief);
+    const strategy = await strategyOf(c, o, brief, found);
     const slots = days.map((day, i) => ({ day,
       form: forms?.[i] ?? 'the writer chooses' }));
     const rows = await filed(file(c, o, 'plan.json'),
       keyOf([strategy, slots]), () => door('social-plan',
         'marketing-strategist', c, o,
-        () => chain.plan({ brief, strategy, slots })));
+        () => chain.plan({ brief, strategy, slots,
+          calendar: found.calendar })));
     return { strategy, rows };
   };
 

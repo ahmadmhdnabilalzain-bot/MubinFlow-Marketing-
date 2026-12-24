@@ -29,7 +29,10 @@ const STRATEGY = 'You are the marketing strategist of a UAE agency. Before '
   + '"constraints": ["..."]}], "notMaking": [{"item": "what we will not '
   + 'make", "reason": "why"}], "plain": {"en": "", "ar": ""}}. Two to four '
   + 'pillars. `plain` says the strategy to the client in three or four '
-  + `plain sentences, in the order's languages only. ${HONEST}`;
+  + `plain sentences, in the order's languages only. Use the studies `
+  + 'given. With a rivals study, add "rivals": {"allShow": ["what every '
+  + 'rival shows"], "weDoNot": "what we therefore do not do, and why"}. '
+  + `${HONEST}`;
 
 const PLAN = 'You are the marketing strategist. Plan each piece of this '
   + 'month from the strategy. The days and forms are already set and sold: '
@@ -68,19 +71,23 @@ async function asked(ask, call, faultsOf) {
 }
 
 export const chainSeats = (ask) => ({
-  strategy: ({ brief, languages }) => asked(ask, {
+  strategy: ({ brief, languages, studies = {} }) => asked(ask, {
     model: models['marketing-strategist'],
     task: `${STRATEGY}\nThe order's languages: ${languages.join(', ')}.\n${
-      data('the signed brief', brief)}` },
+      data('the signed brief', brief)}\n${data('the studies', studies)}` },
   (x) => {
     const r = MarketingOrderStrategy.safeParse(x);
-    return r.success ? [] : r.error.issues.map((i) =>
-      `${i.path.join('.')}: ${i.message}`);
+    if (!r.success) {
+      return r.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`);
+    }
+    return studies.rivals && !x.rivals
+      ? ['say what the rivals all show and what we therefore do not'] : [];
   }),
-  async plan({ brief, strategy, slots }) {
+  async plan({ brief, strategy, slots, calendar }) {
     const got = await asked(ask, { model: models['marketing-strategist'],
       task: `${PLAN}\n${data('the strategy', strategy)}\n${
-        data('the slots', slots)}\n${data('the brief', brief)}` },
+        data('the slots', slots)}\n${data('the brief', brief)}${
+        calendar ? `\n${data('the UAE calendar', calendar)}` : ''}` },
     (x) => {
       const rows = x.pieces;
       if (!Array.isArray(rows) || rows.length !== slots.length) {

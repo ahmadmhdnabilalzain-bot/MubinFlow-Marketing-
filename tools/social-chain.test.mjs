@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import './lib/ts-load.mjs';
+import { researchFor } from './lib/social-research.mjs';
+import { chainSeats } from './lib/social-chain-seats.mjs';
 import { chainFaults, chainText, madeOf, readChain, shaOf }
   from './lib/piece-chain.mjs';
 const { chainDoors } = await import('./lib/social-chain-steps.mjs');
@@ -125,3 +127,36 @@ test('the film director reads the whole chain, not the words', async () => {
     scene: 's', model: 'a', faults: ['f'], models: ['a', 'b'] });
   assert.ok(seen[0].startsWith('STRATEGY: x\n\nYou direct'));
 });
+
+test('the strategist is handed rivals, sector page and calendar', () => {
+  const r = researchFor({ sector: 'food-drink' });
+  assert.ok(r.studies.rivals.study.howWeDoBetter);
+  assert.ok(r.studies.sector.length > 1000);
+  assert.ok(r.calendar.includes('Ramadan'));
+  assert.ok(r.missing.some((m) => m.includes('own site and posts')));
+});
+
+test('a sector with no study is named as missing, never filled', () => {
+  const r = researchFor({ sector: 'logistics' });
+  assert.equal(r.studies.rivals, undefined);
+  assert.ok(r.missing.some((m) => m.includes('local rivals')));
+});
+
+test('every study sector maps to pages that exist', () => {
+  const all = JSON.parse(fs.readFileSync('org/floor-guidelines.json',
+    'utf8')).sectors.map((s) => s.sector);
+  for (const sector of all) {
+    assert.ok(researchFor({ sector }).studies.sector, sector);
+  }
+});
+
+test('a rivals study read but not answered sends the strategy back',
+  async () => {
+    const said = { objective: 'o', pillars: [{ pillar: 'p', purpose: 'u',
+      proofSources: ['b'], formats: ['post'], topics: ['t'],
+      constraints: ['c'] }], notMaking: [{ item: 'i', reason: 'r' }],
+    plain: { en: 'x' } };
+    const ask = async () => ({ text: JSON.stringify(said) });
+    await assert.rejects(chainSeats(ask).strategy({ brief: {},
+      languages: ['en'], studies: { rivals: {} } }), /rivals all show/);
+  });
