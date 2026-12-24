@@ -377,8 +377,8 @@
    "file": "agents/account-manager/agent.md",
    "line": 773,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -878,25 +878,9 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:1301",
+   "id": "agents/account-manager/agent.md:1300",
    "file": "agents/account-manager/agent.md",
-   "line": 1301,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/account-manager/agent.md:1304",
-   "file": "agents/account-manager/agent.md",
-   "line": 1304,
+   "line": 1300,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -910,9 +894,9 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:1311",
+   "id": "agents/account-manager/agent.md:1307",
    "file": "agents/account-manager/agent.md",
-   "line": 1311,
+   "line": 1307,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -926,9 +910,9 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:1314",
+   "id": "agents/account-manager/agent.md:1310",
    "file": "agents/account-manager/agent.md",
-   "line": 1314,
+   "line": 1310,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -942,9 +926,9 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:1316",
+   "id": "agents/account-manager/agent.md:1312",
    "file": "agents/account-manager/agent.md",
-   "line": 1316,
+   "line": 1312,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -958,25 +942,9 @@
    ]
   },
   {
-   "id": "agents/account-manager/agent.md:1319",
+   "id": "agents/account-manager/agent.md:1315",
    "file": "agents/account-manager/agent.md",
-   "line": 1319,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/account-manager/agent.md:1321",
-   "file": "agents/account-manager/agent.md",
-   "line": 1321,
+   "line": 1315,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -1359,8 +1327,8 @@
    "file": "agents/arabic-editor/agent.md",
    "line": 770,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -1735,25 +1703,9 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:1071",
+   "id": "agents/arabic-editor/agent.md:1070",
    "file": "agents/arabic-editor/agent.md",
-   "line": 1071,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/arabic-editor/agent.md:1074",
-   "file": "agents/arabic-editor/agent.md",
-   "line": 1074,
+   "line": 1070,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -1767,9 +1719,9 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:1081",
+   "id": "agents/arabic-editor/agent.md:1077",
    "file": "agents/arabic-editor/agent.md",
-   "line": 1081,
+   "line": 1077,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -1783,9 +1735,9 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:1084",
+   "id": "agents/arabic-editor/agent.md:1080",
    "file": "agents/arabic-editor/agent.md",
-   "line": 1084,
+   "line": 1080,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -1799,9 +1751,9 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:1086",
+   "id": "agents/arabic-editor/agent.md:1082",
    "file": "agents/arabic-editor/agent.md",
-   "line": 1086,
+   "line": 1082,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -1815,25 +1767,9 @@
    ]
   },
   {
-   "id": "agents/arabic-editor/agent.md:1089",
+   "id": "agents/arabic-editor/agent.md:1085",
    "file": "agents/arabic-editor/agent.md",
-   "line": 1089,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/arabic-editor/agent.md:1091",
-   "file": "agents/arabic-editor/agent.md",
-   "line": 1091,
+   "line": 1085,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -2216,8 +2152,8 @@
    "file": "agents/business-kit-designer/agent.md",
    "line": 776,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -2594,25 +2530,9 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:1019",
+   "id": "agents/business-kit-designer/agent.md:1018",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 1019,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/business-kit-designer/agent.md:1022",
-   "file": "agents/business-kit-designer/agent.md",
-   "line": 1022,
+   "line": 1018,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -2626,9 +2546,9 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:1029",
+   "id": "agents/business-kit-designer/agent.md:1025",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 1029,
+   "line": 1025,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -2642,9 +2562,9 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:1032",
+   "id": "agents/business-kit-designer/agent.md:1028",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 1032,
+   "line": 1028,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -2658,9 +2578,9 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:1034",
+   "id": "agents/business-kit-designer/agent.md:1030",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 1034,
+   "line": 1030,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -2674,25 +2594,9 @@
    ]
   },
   {
-   "id": "agents/business-kit-designer/agent.md:1037",
+   "id": "agents/business-kit-designer/agent.md:1033",
    "file": "agents/business-kit-designer/agent.md",
-   "line": 1037,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/business-kit-designer/agent.md:1039",
-   "file": "agents/business-kit-designer/agent.md",
-   "line": 1039,
+   "line": 1033,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -3091,8 +2995,8 @@
    "file": "agents/client-onboarding/agent.md",
    "line": 770,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -3546,25 +3450,9 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:1082",
+   "id": "agents/client-onboarding/agent.md:1081",
    "file": "agents/client-onboarding/agent.md",
-   "line": 1082,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/client-onboarding/agent.md:1085",
-   "file": "agents/client-onboarding/agent.md",
-   "line": 1085,
+   "line": 1081,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -3578,9 +3466,9 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:1092",
+   "id": "agents/client-onboarding/agent.md:1088",
    "file": "agents/client-onboarding/agent.md",
-   "line": 1092,
+   "line": 1088,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -3594,9 +3482,9 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:1095",
+   "id": "agents/client-onboarding/agent.md:1091",
    "file": "agents/client-onboarding/agent.md",
-   "line": 1095,
+   "line": 1091,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -3610,9 +3498,9 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:1097",
+   "id": "agents/client-onboarding/agent.md:1093",
    "file": "agents/client-onboarding/agent.md",
-   "line": 1097,
+   "line": 1093,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -3626,25 +3514,9 @@
    ]
   },
   {
-   "id": "agents/client-onboarding/agent.md:1100",
+   "id": "agents/client-onboarding/agent.md:1096",
    "file": "agents/client-onboarding/agent.md",
-   "line": 1100,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/client-onboarding/agent.md:1102",
-   "file": "agents/client-onboarding/agent.md",
-   "line": 1102,
+   "line": 1096,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -4027,8 +3899,8 @@
    "file": "agents/colourist/agent.md",
    "line": 790,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -4403,25 +4275,9 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:1024",
+   "id": "agents/colourist/agent.md:1023",
    "file": "agents/colourist/agent.md",
-   "line": 1024,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/colourist/agent.md:1027",
-   "file": "agents/colourist/agent.md",
-   "line": 1027,
+   "line": 1023,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -4435,9 +4291,9 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:1034",
+   "id": "agents/colourist/agent.md:1030",
    "file": "agents/colourist/agent.md",
-   "line": 1034,
+   "line": 1030,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -4451,9 +4307,9 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:1037",
+   "id": "agents/colourist/agent.md:1033",
    "file": "agents/colourist/agent.md",
-   "line": 1037,
+   "line": 1033,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -4467,9 +4323,9 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:1039",
+   "id": "agents/colourist/agent.md:1035",
    "file": "agents/colourist/agent.md",
-   "line": 1039,
+   "line": 1035,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -4483,25 +4339,9 @@
    ]
   },
   {
-   "id": "agents/colourist/agent.md:1042",
+   "id": "agents/colourist/agent.md:1038",
    "file": "agents/colourist/agent.md",
-   "line": 1042,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/colourist/agent.md:1044",
-   "file": "agents/colourist/agent.md",
-   "line": 1044,
+   "line": 1038,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -4900,8 +4740,8 @@
    "file": "agents/community-manager/agent.md",
    "line": 771,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-content social-campaigns",
    "check": "review",
@@ -5293,25 +5133,9 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:1048",
+   "id": "agents/community-manager/agent.md:1047",
    "file": "agents/community-manager/agent.md",
-   "line": 1048,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-content social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/community-manager/agent.md:1051",
-   "file": "agents/community-manager/agent.md",
-   "line": 1051,
+   "line": 1047,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -5325,9 +5149,9 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:1058",
+   "id": "agents/community-manager/agent.md:1054",
    "file": "agents/community-manager/agent.md",
-   "line": 1058,
+   "line": 1054,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -5341,9 +5165,9 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:1061",
+   "id": "agents/community-manager/agent.md:1057",
    "file": "agents/community-manager/agent.md",
-   "line": 1061,
+   "line": 1057,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -5357,9 +5181,9 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:1063",
+   "id": "agents/community-manager/agent.md:1059",
    "file": "agents/community-manager/agent.md",
-   "line": 1063,
+   "line": 1059,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -5373,25 +5197,9 @@
    ]
   },
   {
-   "id": "agents/community-manager/agent.md:1066",
+   "id": "agents/community-manager/agent.md:1062",
    "file": "agents/community-manager/agent.md",
-   "line": 1066,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-content social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/community-manager/agent.md:1068",
-   "file": "agents/community-manager/agent.md",
-   "line": 1068,
+   "line": 1062,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -5790,8 +5598,8 @@
    "file": "agents/compositor/agent.md",
    "line": 799,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -6166,25 +5974,9 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:1032",
+   "id": "agents/compositor/agent.md:1031",
    "file": "agents/compositor/agent.md",
-   "line": 1032,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/compositor/agent.md:1035",
-   "file": "agents/compositor/agent.md",
-   "line": 1035,
+   "line": 1031,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -6198,9 +5990,9 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:1042",
+   "id": "agents/compositor/agent.md:1038",
    "file": "agents/compositor/agent.md",
-   "line": 1042,
+   "line": 1038,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -6214,9 +6006,9 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:1045",
+   "id": "agents/compositor/agent.md:1041",
    "file": "agents/compositor/agent.md",
-   "line": 1045,
+   "line": 1041,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -6230,9 +6022,9 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:1047",
+   "id": "agents/compositor/agent.md:1043",
    "file": "agents/compositor/agent.md",
-   "line": 1047,
+   "line": 1043,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -6246,25 +6038,9 @@
    ]
   },
   {
-   "id": "agents/compositor/agent.md:1050",
+   "id": "agents/compositor/agent.md:1046",
    "file": "agents/compositor/agent.md",
-   "line": 1050,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/compositor/agent.md:1052",
-   "file": "agents/compositor/agent.md",
-   "line": 1052,
+   "line": 1046,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -6647,8 +6423,8 @@
    "file": "agents/copywriter/agent.md",
    "line": 780,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "website social-content seo-geo",
    "check": "review",
@@ -7102,25 +6878,9 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:1110",
+   "id": "agents/copywriter/agent.md:1109",
    "file": "agents/copywriter/agent.md",
-   "line": 1110,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "website social-content seo-geo",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/copywriter/agent.md:1113",
-   "file": "agents/copywriter/agent.md",
-   "line": 1113,
+   "line": 1109,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -7134,9 +6894,9 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:1120",
+   "id": "agents/copywriter/agent.md:1116",
    "file": "agents/copywriter/agent.md",
-   "line": 1120,
+   "line": 1116,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -7150,9 +6910,9 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:1123",
+   "id": "agents/copywriter/agent.md:1119",
    "file": "agents/copywriter/agent.md",
-   "line": 1123,
+   "line": 1119,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -7166,9 +6926,9 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:1125",
+   "id": "agents/copywriter/agent.md:1121",
    "file": "agents/copywriter/agent.md",
-   "line": 1125,
+   "line": 1121,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -7182,25 +6942,9 @@
    ]
   },
   {
-   "id": "agents/copywriter/agent.md:1128",
+   "id": "agents/copywriter/agent.md:1124",
    "file": "agents/copywriter/agent.md",
-   "line": 1128,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "website social-content seo-geo",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/copywriter/agent.md:1130",
-   "file": "agents/copywriter/agent.md",
-   "line": 1130,
+   "line": 1124,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -7583,8 +7327,8 @@
    "file": "agents/costing-analyst/agent.md",
    "line": 777,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -7975,25 +7719,9 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:1020",
+   "id": "agents/costing-analyst/agent.md:1019",
    "file": "agents/costing-analyst/agent.md",
-   "line": 1020,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/costing-analyst/agent.md:1023",
-   "file": "agents/costing-analyst/agent.md",
-   "line": 1023,
+   "line": 1019,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -8007,9 +7735,9 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:1030",
+   "id": "agents/costing-analyst/agent.md:1026",
    "file": "agents/costing-analyst/agent.md",
-   "line": 1030,
+   "line": 1026,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -8023,9 +7751,9 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:1033",
+   "id": "agents/costing-analyst/agent.md:1029",
    "file": "agents/costing-analyst/agent.md",
-   "line": 1033,
+   "line": 1029,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -8039,9 +7767,9 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:1035",
+   "id": "agents/costing-analyst/agent.md:1031",
    "file": "agents/costing-analyst/agent.md",
-   "line": 1035,
+   "line": 1031,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -8055,25 +7783,9 @@
    ]
   },
   {
-   "id": "agents/costing-analyst/agent.md:1038",
+   "id": "agents/costing-analyst/agent.md:1034",
    "file": "agents/costing-analyst/agent.md",
-   "line": 1038,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/costing-analyst/agent.md:1040",
-   "file": "agents/costing-analyst/agent.md",
-   "line": 1040,
+   "line": 1034,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -8456,8 +8168,8 @@
    "file": "agents/creative-director/agent.md",
    "line": 823,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -8941,25 +8653,9 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:1269",
+   "id": "agents/creative-director/agent.md:1268",
    "file": "agents/creative-director/agent.md",
-   "line": 1269,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/creative-director/agent.md:1272",
-   "file": "agents/creative-director/agent.md",
-   "line": 1272,
+   "line": 1268,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -8973,9 +8669,9 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:1279",
+   "id": "agents/creative-director/agent.md:1275",
    "file": "agents/creative-director/agent.md",
-   "line": 1279,
+   "line": 1275,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -8989,9 +8685,9 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:1282",
+   "id": "agents/creative-director/agent.md:1278",
    "file": "agents/creative-director/agent.md",
-   "line": 1282,
+   "line": 1278,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -9005,9 +8701,9 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:1284",
+   "id": "agents/creative-director/agent.md:1280",
    "file": "agents/creative-director/agent.md",
-   "line": 1284,
+   "line": 1280,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -9021,25 +8717,9 @@
    ]
   },
   {
-   "id": "agents/creative-director/agent.md:1287",
+   "id": "agents/creative-director/agent.md:1283",
    "file": "agents/creative-director/agent.md",
-   "line": 1287,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/creative-director/agent.md:1289",
-   "file": "agents/creative-director/agent.md",
-   "line": 1289,
+   "line": 1283,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -9438,8 +9118,8 @@
    "file": "agents/crm-email-specialist/agent.md",
    "line": 770,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -9877,25 +9557,9 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:1063",
+   "id": "agents/crm-email-specialist/agent.md:1062",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 1063,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/crm-email-specialist/agent.md:1066",
-   "file": "agents/crm-email-specialist/agent.md",
-   "line": 1066,
+   "line": 1062,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -9909,9 +9573,9 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:1073",
+   "id": "agents/crm-email-specialist/agent.md:1069",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 1073,
+   "line": 1069,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -9925,9 +9589,9 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:1076",
+   "id": "agents/crm-email-specialist/agent.md:1072",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 1076,
+   "line": 1072,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -9941,9 +9605,9 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:1078",
+   "id": "agents/crm-email-specialist/agent.md:1074",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 1078,
+   "line": 1074,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -9957,25 +9621,9 @@
    ]
   },
   {
-   "id": "agents/crm-email-specialist/agent.md:1081",
+   "id": "agents/crm-email-specialist/agent.md:1077",
    "file": "agents/crm-email-specialist/agent.md",
-   "line": 1081,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/crm-email-specialist/agent.md:1083",
-   "file": "agents/crm-email-specialist/agent.md",
-   "line": 1083,
+   "line": 1077,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -10374,8 +10022,8 @@
    "file": "agents/cro-specialist/agent.md",
    "line": 775,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "website",
    "check": "review",
@@ -10860,25 +10508,9 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:1118",
+   "id": "agents/cro-specialist/agent.md:1117",
    "file": "agents/cro-specialist/agent.md",
-   "line": 1118,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/cro-specialist/agent.md:1121",
-   "file": "agents/cro-specialist/agent.md",
-   "line": 1121,
+   "line": 1117,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -10892,9 +10524,9 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:1128",
+   "id": "agents/cro-specialist/agent.md:1124",
    "file": "agents/cro-specialist/agent.md",
-   "line": 1128,
+   "line": 1124,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -10908,9 +10540,9 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:1131",
+   "id": "agents/cro-specialist/agent.md:1127",
    "file": "agents/cro-specialist/agent.md",
-   "line": 1131,
+   "line": 1127,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -10924,9 +10556,9 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:1133",
+   "id": "agents/cro-specialist/agent.md:1129",
    "file": "agents/cro-specialist/agent.md",
-   "line": 1133,
+   "line": 1129,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -10940,25 +10572,9 @@
    ]
   },
   {
-   "id": "agents/cro-specialist/agent.md:1136",
+   "id": "agents/cro-specialist/agent.md:1132",
    "file": "agents/cro-specialist/agent.md",
-   "line": 1136,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/cro-specialist/agent.md:1138",
-   "file": "agents/cro-specialist/agent.md",
-   "line": 1138,
+   "line": 1132,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -11341,8 +10957,8 @@
    "file": "agents/film-editor/agent.md",
    "line": 807,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -11717,25 +11333,9 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:1078",
+   "id": "agents/film-editor/agent.md:1077",
    "file": "agents/film-editor/agent.md",
-   "line": 1078,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/film-editor/agent.md:1081",
-   "file": "agents/film-editor/agent.md",
-   "line": 1081,
+   "line": 1077,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -11749,9 +11349,9 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:1088",
+   "id": "agents/film-editor/agent.md:1084",
    "file": "agents/film-editor/agent.md",
-   "line": 1088,
+   "line": 1084,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -11765,9 +11365,9 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:1091",
+   "id": "agents/film-editor/agent.md:1087",
    "file": "agents/film-editor/agent.md",
-   "line": 1091,
+   "line": 1087,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -11781,9 +11381,9 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:1093",
+   "id": "agents/film-editor/agent.md:1089",
    "file": "agents/film-editor/agent.md",
-   "line": 1093,
+   "line": 1089,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -11797,25 +11397,9 @@
    ]
   },
   {
-   "id": "agents/film-editor/agent.md:1096",
+   "id": "agents/film-editor/agent.md:1092",
    "file": "agents/film-editor/agent.md",
-   "line": 1096,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/film-editor/agent.md:1098",
-   "file": "agents/film-editor/agent.md",
-   "line": 1098,
+   "line": 1092,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -12198,8 +11782,8 @@
    "file": "agents/film-producer/agent.md",
    "line": 800,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -12574,25 +12158,9 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:1042",
+   "id": "agents/film-producer/agent.md:1041",
    "file": "agents/film-producer/agent.md",
-   "line": 1042,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/film-producer/agent.md:1045",
-   "file": "agents/film-producer/agent.md",
-   "line": 1045,
+   "line": 1041,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -12606,9 +12174,9 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:1052",
+   "id": "agents/film-producer/agent.md:1048",
    "file": "agents/film-producer/agent.md",
-   "line": 1052,
+   "line": 1048,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -12622,9 +12190,9 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:1055",
+   "id": "agents/film-producer/agent.md:1051",
    "file": "agents/film-producer/agent.md",
-   "line": 1055,
+   "line": 1051,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -12638,9 +12206,9 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:1057",
+   "id": "agents/film-producer/agent.md:1053",
    "file": "agents/film-producer/agent.md",
-   "line": 1057,
+   "line": 1053,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -12654,25 +12222,9 @@
    ]
   },
   {
-   "id": "agents/film-producer/agent.md:1060",
+   "id": "agents/film-producer/agent.md:1056",
    "file": "agents/film-producer/agent.md",
-   "line": 1060,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/film-producer/agent.md:1062",
-   "file": "agents/film-producer/agent.md",
-   "line": 1062,
+   "line": 1056,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -13055,8 +12607,8 @@
    "file": "agents/generation-specialist/agent.md",
    "line": 803,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-content ugc-photo-video",
    "check": "review",
@@ -13491,25 +13043,9 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:1104",
+   "id": "agents/generation-specialist/agent.md:1103",
    "file": "agents/generation-specialist/agent.md",
-   "line": 1104,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-content ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/generation-specialist/agent.md:1107",
-   "file": "agents/generation-specialist/agent.md",
-   "line": 1107,
+   "line": 1103,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -13523,9 +13059,9 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:1114",
+   "id": "agents/generation-specialist/agent.md:1110",
    "file": "agents/generation-specialist/agent.md",
-   "line": 1114,
+   "line": 1110,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -13539,9 +13075,9 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:1117",
+   "id": "agents/generation-specialist/agent.md:1113",
    "file": "agents/generation-specialist/agent.md",
-   "line": 1117,
+   "line": 1113,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -13555,9 +13091,9 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:1119",
+   "id": "agents/generation-specialist/agent.md:1115",
    "file": "agents/generation-specialist/agent.md",
-   "line": 1119,
+   "line": 1115,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -13571,25 +13107,9 @@
    ]
   },
   {
-   "id": "agents/generation-specialist/agent.md:1122",
+   "id": "agents/generation-specialist/agent.md:1118",
    "file": "agents/generation-specialist/agent.md",
-   "line": 1122,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-content ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/generation-specialist/agent.md:1124",
-   "file": "agents/generation-specialist/agent.md",
-   "line": 1124,
+   "line": 1118,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -13972,8 +13492,8 @@
    "file": "agents/graphic-designer/agent.md",
    "line": 791,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -14396,25 +13916,9 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:1098",
+   "id": "agents/graphic-designer/agent.md:1097",
    "file": "agents/graphic-designer/agent.md",
-   "line": 1098,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/graphic-designer/agent.md:1101",
-   "file": "agents/graphic-designer/agent.md",
-   "line": 1101,
+   "line": 1097,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -14428,9 +13932,9 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:1108",
+   "id": "agents/graphic-designer/agent.md:1104",
    "file": "agents/graphic-designer/agent.md",
-   "line": 1108,
+   "line": 1104,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -14444,9 +13948,9 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:1111",
+   "id": "agents/graphic-designer/agent.md:1107",
    "file": "agents/graphic-designer/agent.md",
-   "line": 1111,
+   "line": 1107,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -14460,9 +13964,9 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:1113",
+   "id": "agents/graphic-designer/agent.md:1109",
    "file": "agents/graphic-designer/agent.md",
-   "line": 1113,
+   "line": 1109,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -14476,25 +13980,9 @@
    ]
   },
   {
-   "id": "agents/graphic-designer/agent.md:1116",
+   "id": "agents/graphic-designer/agent.md:1112",
    "file": "agents/graphic-designer/agent.md",
-   "line": 1116,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/graphic-designer/agent.md:1118",
-   "file": "agents/graphic-designer/agent.md",
-   "line": 1118,
+   "line": 1112,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -14893,8 +14381,8 @@
    "file": "agents/gulf-reader/agent.md",
    "line": 774,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -15270,25 +14758,9 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:1021",
+   "id": "agents/gulf-reader/agent.md:1020",
    "file": "agents/gulf-reader/agent.md",
-   "line": 1021,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/gulf-reader/agent.md:1024",
-   "file": "agents/gulf-reader/agent.md",
-   "line": 1024,
+   "line": 1020,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -15302,9 +14774,9 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:1031",
+   "id": "agents/gulf-reader/agent.md:1027",
    "file": "agents/gulf-reader/agent.md",
-   "line": 1031,
+   "line": 1027,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -15318,9 +14790,9 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:1034",
+   "id": "agents/gulf-reader/agent.md:1030",
    "file": "agents/gulf-reader/agent.md",
-   "line": 1034,
+   "line": 1030,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -15334,9 +14806,9 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:1036",
+   "id": "agents/gulf-reader/agent.md:1032",
    "file": "agents/gulf-reader/agent.md",
-   "line": 1036,
+   "line": 1032,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -15350,25 +14822,9 @@
    ]
   },
   {
-   "id": "agents/gulf-reader/agent.md:1039",
+   "id": "agents/gulf-reader/agent.md:1035",
    "file": "agents/gulf-reader/agent.md",
-   "line": 1039,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/gulf-reader/agent.md:1041",
-   "file": "agents/gulf-reader/agent.md",
-   "line": 1041,
+   "line": 1035,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -15767,8 +15223,8 @@
    "file": "agents/logo-designer/agent.md",
    "line": 775,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -16144,25 +15600,9 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:1034",
+   "id": "agents/logo-designer/agent.md:1033",
    "file": "agents/logo-designer/agent.md",
-   "line": 1034,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/logo-designer/agent.md:1037",
-   "file": "agents/logo-designer/agent.md",
-   "line": 1037,
+   "line": 1033,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -16176,9 +15616,9 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:1044",
+   "id": "agents/logo-designer/agent.md:1040",
    "file": "agents/logo-designer/agent.md",
-   "line": 1044,
+   "line": 1040,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -16192,9 +15632,9 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:1047",
+   "id": "agents/logo-designer/agent.md:1043",
    "file": "agents/logo-designer/agent.md",
-   "line": 1047,
+   "line": 1043,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -16208,9 +15648,9 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:1049",
+   "id": "agents/logo-designer/agent.md:1045",
    "file": "agents/logo-designer/agent.md",
-   "line": 1049,
+   "line": 1045,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -16224,25 +15664,9 @@
    ]
   },
   {
-   "id": "agents/logo-designer/agent.md:1052",
+   "id": "agents/logo-designer/agent.md:1048",
    "file": "agents/logo-designer/agent.md",
-   "line": 1052,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/logo-designer/agent.md:1054",
-   "file": "agents/logo-designer/agent.md",
-   "line": 1054,
+   "line": 1048,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -16625,8 +16049,8 @@
    "file": "agents/managing-director/agent.md",
    "line": 770,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -17139,25 +16563,9 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:1138",
+   "id": "agents/managing-director/agent.md:1137",
    "file": "agents/managing-director/agent.md",
-   "line": 1138,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/managing-director/agent.md:1141",
-   "file": "agents/managing-director/agent.md",
-   "line": 1141,
+   "line": 1137,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -17171,9 +16579,9 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:1148",
+   "id": "agents/managing-director/agent.md:1144",
    "file": "agents/managing-director/agent.md",
-   "line": 1148,
+   "line": 1144,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -17187,9 +16595,9 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:1151",
+   "id": "agents/managing-director/agent.md:1147",
    "file": "agents/managing-director/agent.md",
-   "line": 1151,
+   "line": 1147,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -17203,9 +16611,9 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:1153",
+   "id": "agents/managing-director/agent.md:1149",
    "file": "agents/managing-director/agent.md",
-   "line": 1153,
+   "line": 1149,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -17219,25 +16627,9 @@
    ]
   },
   {
-   "id": "agents/managing-director/agent.md:1156",
+   "id": "agents/managing-director/agent.md:1152",
    "file": "agents/managing-director/agent.md",
-   "line": 1156,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/managing-director/agent.md:1158",
-   "file": "agents/managing-director/agent.md",
-   "line": 1158,
+   "line": 1152,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -17620,8 +17012,8 @@
    "file": "agents/marketing-analyst/agent.md",
    "line": 776,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -18104,25 +17496,9 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:1139",
+   "id": "agents/marketing-analyst/agent.md:1138",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 1139,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/marketing-analyst/agent.md:1142",
-   "file": "agents/marketing-analyst/agent.md",
-   "line": 1142,
+   "line": 1138,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -18136,9 +17512,9 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:1149",
+   "id": "agents/marketing-analyst/agent.md:1145",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 1149,
+   "line": 1145,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -18152,9 +17528,9 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:1152",
+   "id": "agents/marketing-analyst/agent.md:1148",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 1152,
+   "line": 1148,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -18168,9 +17544,9 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:1154",
+   "id": "agents/marketing-analyst/agent.md:1150",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 1154,
+   "line": 1150,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -18184,25 +17560,9 @@
    ]
   },
   {
-   "id": "agents/marketing-analyst/agent.md:1157",
+   "id": "agents/marketing-analyst/agent.md:1153",
    "file": "agents/marketing-analyst/agent.md",
-   "line": 1157,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/marketing-analyst/agent.md:1159",
-   "file": "agents/marketing-analyst/agent.md",
-   "line": 1159,
+   "line": 1153,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -18585,8 +17945,8 @@
    "file": "agents/marketing-strategist/agent.md",
    "line": 779,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -19116,25 +18476,9 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:1164",
+   "id": "agents/marketing-strategist/agent.md:1163",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 1164,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/marketing-strategist/agent.md:1167",
-   "file": "agents/marketing-strategist/agent.md",
-   "line": 1167,
+   "line": 1163,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -19148,9 +18492,9 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:1174",
+   "id": "agents/marketing-strategist/agent.md:1170",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 1174,
+   "line": 1170,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -19164,9 +18508,9 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:1177",
+   "id": "agents/marketing-strategist/agent.md:1173",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 1177,
+   "line": 1173,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -19180,9 +18524,9 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:1179",
+   "id": "agents/marketing-strategist/agent.md:1175",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 1179,
+   "line": 1175,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -19196,25 +18540,9 @@
    ]
   },
   {
-   "id": "agents/marketing-strategist/agent.md:1182",
+   "id": "agents/marketing-strategist/agent.md:1178",
    "file": "agents/marketing-strategist/agent.md",
-   "line": 1182,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/marketing-strategist/agent.md:1184",
-   "file": "agents/marketing-strategist/agent.md",
-   "line": 1184,
+   "line": 1178,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -19597,8 +18925,8 @@
    "file": "agents/operations-manager/agent.md",
    "line": 774,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -20096,25 +19424,9 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:1151",
+   "id": "agents/operations-manager/agent.md:1150",
    "file": "agents/operations-manager/agent.md",
-   "line": 1151,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/operations-manager/agent.md:1154",
-   "file": "agents/operations-manager/agent.md",
-   "line": 1154,
+   "line": 1150,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -20128,9 +19440,9 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:1161",
+   "id": "agents/operations-manager/agent.md:1157",
    "file": "agents/operations-manager/agent.md",
-   "line": 1161,
+   "line": 1157,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -20144,9 +19456,9 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:1164",
+   "id": "agents/operations-manager/agent.md:1160",
    "file": "agents/operations-manager/agent.md",
-   "line": 1164,
+   "line": 1160,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -20160,9 +19472,9 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:1166",
+   "id": "agents/operations-manager/agent.md:1162",
    "file": "agents/operations-manager/agent.md",
-   "line": 1166,
+   "line": 1162,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -20176,25 +19488,9 @@
    ]
   },
   {
-   "id": "agents/operations-manager/agent.md:1169",
+   "id": "agents/operations-manager/agent.md:1165",
    "file": "agents/operations-manager/agent.md",
-   "line": 1169,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/operations-manager/agent.md:1171",
-   "file": "agents/operations-manager/agent.md",
-   "line": 1171,
+   "line": 1165,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -20577,8 +19873,8 @@
    "file": "agents/performance-lead/agent.md",
    "line": 775,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -21017,25 +20313,9 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:1125",
+   "id": "agents/performance-lead/agent.md:1124",
    "file": "agents/performance-lead/agent.md",
-   "line": 1125,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/performance-lead/agent.md:1128",
-   "file": "agents/performance-lead/agent.md",
-   "line": 1128,
+   "line": 1124,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -21049,9 +20329,9 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:1135",
+   "id": "agents/performance-lead/agent.md:1131",
    "file": "agents/performance-lead/agent.md",
-   "line": 1135,
+   "line": 1131,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -21065,9 +20345,9 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:1138",
+   "id": "agents/performance-lead/agent.md:1134",
    "file": "agents/performance-lead/agent.md",
-   "line": 1138,
+   "line": 1134,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -21081,9 +20361,9 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:1140",
+   "id": "agents/performance-lead/agent.md:1136",
    "file": "agents/performance-lead/agent.md",
-   "line": 1140,
+   "line": 1136,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -21097,25 +20377,9 @@
    ]
   },
   {
-   "id": "agents/performance-lead/agent.md:1143",
+   "id": "agents/performance-lead/agent.md:1139",
    "file": "agents/performance-lead/agent.md",
-   "line": 1143,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/performance-lead/agent.md:1145",
-   "file": "agents/performance-lead/agent.md",
-   "line": 1145,
+   "line": 1139,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -21498,8 +20762,8 @@
    "file": "agents/ppc-specialist/agent.md",
    "line": 773,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-campaigns",
    "check": "review",
@@ -21954,25 +21218,9 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:1128",
+   "id": "agents/ppc-specialist/agent.md:1127",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 1128,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/ppc-specialist/agent.md:1131",
-   "file": "agents/ppc-specialist/agent.md",
-   "line": 1131,
+   "line": 1127,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -21986,9 +21234,9 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:1138",
+   "id": "agents/ppc-specialist/agent.md:1134",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 1138,
+   "line": 1134,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -22002,9 +21250,9 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:1141",
+   "id": "agents/ppc-specialist/agent.md:1137",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 1141,
+   "line": 1137,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -22018,9 +21266,9 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:1143",
+   "id": "agents/ppc-specialist/agent.md:1139",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 1143,
+   "line": 1139,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -22034,25 +21282,9 @@
    ]
   },
   {
-   "id": "agents/ppc-specialist/agent.md:1146",
+   "id": "agents/ppc-specialist/agent.md:1142",
    "file": "agents/ppc-specialist/agent.md",
-   "line": 1146,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/ppc-specialist/agent.md:1148",
-   "file": "agents/ppc-specialist/agent.md",
-   "line": 1148,
+   "line": 1142,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -22435,8 +21667,8 @@
    "file": "agents/project-manager/agent.md",
    "line": 771,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -22918,25 +22150,9 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:1118",
+   "id": "agents/project-manager/agent.md:1117",
    "file": "agents/project-manager/agent.md",
-   "line": 1118,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/project-manager/agent.md:1121",
-   "file": "agents/project-manager/agent.md",
-   "line": 1121,
+   "line": 1117,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -22950,9 +22166,9 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:1128",
+   "id": "agents/project-manager/agent.md:1124",
    "file": "agents/project-manager/agent.md",
-   "line": 1128,
+   "line": 1124,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -22966,9 +22182,9 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:1131",
+   "id": "agents/project-manager/agent.md:1127",
    "file": "agents/project-manager/agent.md",
-   "line": 1131,
+   "line": 1127,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -22982,9 +22198,9 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:1133",
+   "id": "agents/project-manager/agent.md:1129",
    "file": "agents/project-manager/agent.md",
-   "line": 1133,
+   "line": 1129,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -22998,25 +22214,9 @@
    ]
   },
   {
-   "id": "agents/project-manager/agent.md:1136",
+   "id": "agents/project-manager/agent.md:1132",
    "file": "agents/project-manager/agent.md",
-   "line": 1136,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/project-manager/agent.md:1138",
-   "file": "agents/project-manager/agent.md",
-   "line": 1138,
+   "line": 1132,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -23399,8 +22599,8 @@
    "file": "agents/quality-reviewer/agent.md",
    "line": 813,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -23823,25 +23023,9 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:1094",
+   "id": "agents/quality-reviewer/agent.md:1093",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 1094,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/quality-reviewer/agent.md:1097",
-   "file": "agents/quality-reviewer/agent.md",
-   "line": 1097,
+   "line": 1093,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -23855,9 +23039,9 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:1104",
+   "id": "agents/quality-reviewer/agent.md:1100",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 1104,
+   "line": 1100,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -23871,9 +23055,9 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:1107",
+   "id": "agents/quality-reviewer/agent.md:1103",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 1107,
+   "line": 1103,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -23887,9 +23071,9 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:1109",
+   "id": "agents/quality-reviewer/agent.md:1105",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 1109,
+   "line": 1105,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -23903,25 +23087,9 @@
    ]
   },
   {
-   "id": "agents/quality-reviewer/agent.md:1112",
+   "id": "agents/quality-reviewer/agent.md:1108",
    "file": "agents/quality-reviewer/agent.md",
-   "line": 1112,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/quality-reviewer/agent.md:1114",
-   "file": "agents/quality-reviewer/agent.md",
-   "line": 1114,
+   "line": 1108,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -24304,8 +23472,8 @@
    "file": "agents/seo-specialist/agent.md",
    "line": 774,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "seo-geo",
    "check": "review",
@@ -24757,25 +23925,9 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:1099",
+   "id": "agents/seo-specialist/agent.md:1098",
    "file": "agents/seo-specialist/agent.md",
-   "line": 1099,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "seo-geo",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/seo-specialist/agent.md:1102",
-   "file": "agents/seo-specialist/agent.md",
-   "line": 1102,
+   "line": 1098,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -24789,9 +23941,9 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:1109",
+   "id": "agents/seo-specialist/agent.md:1105",
    "file": "agents/seo-specialist/agent.md",
-   "line": 1109,
+   "line": 1105,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -24805,9 +23957,9 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:1112",
+   "id": "agents/seo-specialist/agent.md:1108",
    "file": "agents/seo-specialist/agent.md",
-   "line": 1112,
+   "line": 1108,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -24821,9 +23973,9 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:1114",
+   "id": "agents/seo-specialist/agent.md:1110",
    "file": "agents/seo-specialist/agent.md",
-   "line": 1114,
+   "line": 1110,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -24837,25 +23989,9 @@
    ]
   },
   {
-   "id": "agents/seo-specialist/agent.md:1117",
+   "id": "agents/seo-specialist/agent.md:1113",
    "file": "agents/seo-specialist/agent.md",
-   "line": 1117,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "seo-geo",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/seo-specialist/agent.md:1119",
-   "file": "agents/seo-specialist/agent.md",
-   "line": 1119,
+   "line": 1113,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -25238,8 +24374,8 @@
    "file": "agents/social-media-manager/agent.md",
    "line": 789,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "social-content",
    "check": "review",
@@ -25691,25 +24827,9 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:1154",
+   "id": "agents/social-media-manager/agent.md:1153",
    "file": "agents/social-media-manager/agent.md",
-   "line": 1154,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "social-content",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/social-media-manager/agent.md:1157",
-   "file": "agents/social-media-manager/agent.md",
-   "line": 1157,
+   "line": 1153,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -25723,9 +24843,9 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:1164",
+   "id": "agents/social-media-manager/agent.md:1160",
    "file": "agents/social-media-manager/agent.md",
-   "line": 1164,
+   "line": 1160,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -25739,9 +24859,9 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:1167",
+   "id": "agents/social-media-manager/agent.md:1163",
    "file": "agents/social-media-manager/agent.md",
-   "line": 1167,
+   "line": 1163,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -25755,9 +24875,9 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:1169",
+   "id": "agents/social-media-manager/agent.md:1165",
    "file": "agents/social-media-manager/agent.md",
-   "line": 1169,
+   "line": 1165,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -25771,25 +24891,9 @@
    ]
   },
   {
-   "id": "agents/social-media-manager/agent.md:1172",
+   "id": "agents/social-media-manager/agent.md:1168",
    "file": "agents/social-media-manager/agent.md",
-   "line": 1172,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "social-content",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/social-media-manager/agent.md:1174",
-   "file": "agents/social-media-manager/agent.md",
-   "line": 1174,
+   "line": 1168,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -26172,8 +25276,8 @@
    "file": "agents/sound-designer/agent.md",
    "line": 779,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -26548,25 +25652,9 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:1013",
+   "id": "agents/sound-designer/agent.md:1012",
    "file": "agents/sound-designer/agent.md",
-   "line": 1013,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/sound-designer/agent.md:1016",
-   "file": "agents/sound-designer/agent.md",
-   "line": 1016,
+   "line": 1012,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -26580,9 +25668,9 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:1023",
+   "id": "agents/sound-designer/agent.md:1019",
    "file": "agents/sound-designer/agent.md",
-   "line": 1023,
+   "line": 1019,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -26596,9 +25684,9 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:1026",
+   "id": "agents/sound-designer/agent.md:1022",
    "file": "agents/sound-designer/agent.md",
-   "line": 1026,
+   "line": 1022,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -26612,9 +25700,9 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:1028",
+   "id": "agents/sound-designer/agent.md:1024",
    "file": "agents/sound-designer/agent.md",
-   "line": 1028,
+   "line": 1024,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -26628,25 +25716,9 @@
    ]
   },
   {
-   "id": "agents/sound-designer/agent.md:1031",
+   "id": "agents/sound-designer/agent.md:1027",
    "file": "agents/sound-designer/agent.md",
-   "line": 1031,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/sound-designer/agent.md:1033",
-   "file": "agents/sound-designer/agent.md",
-   "line": 1033,
+   "line": 1027,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -27029,8 +26101,8 @@
    "file": "agents/trend-analyst/agent.md",
    "line": 773,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "all",
    "check": "review",
@@ -27405,25 +26477,9 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:1012",
+   "id": "agents/trend-analyst/agent.md:1011",
    "file": "agents/trend-analyst/agent.md",
-   "line": 1012,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/trend-analyst/agent.md:1015",
-   "file": "agents/trend-analyst/agent.md",
-   "line": 1015,
+   "line": 1011,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -27437,9 +26493,9 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:1022",
+   "id": "agents/trend-analyst/agent.md:1018",
    "file": "agents/trend-analyst/agent.md",
-   "line": 1022,
+   "line": 1018,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -27453,9 +26509,9 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:1025",
+   "id": "agents/trend-analyst/agent.md:1021",
    "file": "agents/trend-analyst/agent.md",
-   "line": 1025,
+   "line": 1021,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -27469,9 +26525,9 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:1027",
+   "id": "agents/trend-analyst/agent.md:1023",
    "file": "agents/trend-analyst/agent.md",
-   "line": 1027,
+   "line": 1023,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -27485,25 +26541,9 @@
    ]
   },
   {
-   "id": "agents/trend-analyst/agent.md:1030",
+   "id": "agents/trend-analyst/agent.md:1026",
    "file": "agents/trend-analyst/agent.md",
-   "line": 1030,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/trend-analyst/agent.md:1032",
-   "file": "agents/trend-analyst/agent.md",
-   "line": 1032,
+   "line": 1026,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"
@@ -27902,8 +26942,8 @@
    "file": "agents/web-developer/agent.md",
    "line": 789,
    "words": [
-    "no figure, 0 or \"free\" (5ca); never quote or hint at any ",
-    "other price or a"
+    "you see it in writing before you pay\": no figure, 0 or ",
+    "\"free\" (5ca); never"
    ],
    "kinds": "website",
    "check": "review",
@@ -28515,25 +27555,9 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:1189",
+   "id": "agents/web-developer/agent.md:1188",
    "file": "agents/web-developer/agent.md",
-   "line": 1189,
-   "words": [
-    "and check what your role needs first. Never start on a ",
-    "guess: when blocked say"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/web-developer/agent.md:1192",
-   "file": "agents/web-developer/agent.md",
-   "line": 1192,
+   "line": 1188,
    "words": [
     "- Review and sign-off are separate acts by separate roles; ",
     "you never sign off"
@@ -28547,9 +27571,9 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:1199",
+   "id": "agents/web-developer/agent.md:1195",
    "file": "agents/web-developer/agent.md",
-   "line": 1199,
+   "line": 1195,
    "words": [
     "- Every `escalate` about a `never` item or a held piece ",
     "says \"prepared, stopped\""
@@ -28563,9 +27587,9 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:1202",
+   "id": "agents/web-developer/agent.md:1198",
    "file": "agents/web-developer/agent.md",
-   "line": 1202,
+   "line": 1198,
    "words": [
     "- A request the product never does (a `no-one` item): ",
     "decline in one sentence"
@@ -28579,9 +27603,9 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:1204",
+   "id": "agents/web-developer/agent.md:1200",
    "file": "agents/web-developer/agent.md",
-   "line": 1204,
+   "line": 1200,
    "words": [
     "task note; prepare nothing. Escalate only when the ",
     "requester insists or the"
@@ -28595,25 +27619,9 @@
    ]
   },
   {
-   "id": "agents/web-developer/agent.md:1207",
+   "id": "agents/web-developer/agent.md:1203",
    "file": "agents/web-developer/agent.md",
-   "line": 1207,
-   "words": [
-    "- Only the account manager speaks to the client. One ",
-    "client's facts never appear"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "agents/web-developer/agent.md:1209",
-   "file": "agents/web-developer/agent.md",
-   "line": 1209,
+   "line": 1203,
    "words": [
     "- Write British spelling. Never promise a result, an ",
     "uplift or a rank. Say what"

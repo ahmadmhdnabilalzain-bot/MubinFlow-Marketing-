@@ -24,7 +24,7 @@ export function termsOf(t: { say: string; brief?: { heading: string;
   string | null {
   const found = [marketingOwnerTermProblem(t.say, "reply", theirs),
     ...(t.brief ?? []).map((b) => marketingOwnerTermProblem(
-      `${b.heading}\n${b.text}`, "brief"))];
+      `${b.heading}\n${b.text}`, "brief", theirs))];
   return found.find((x) => x !== null) ?? null;
 }
 
