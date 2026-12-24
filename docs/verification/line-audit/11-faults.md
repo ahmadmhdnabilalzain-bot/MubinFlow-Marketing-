@@ -287,3 +287,8 @@ not edited. Faults to mend at source:
 - docs/standards/skill-matrix-operations-manager.md OM06: "a new person or
   agent". Now a fresh agent. Why: 4er. Packs: `vendors-freelancers.md` and
   the freelancer lines in `skills/operations-manager/uae.md` to check.
+- docs/standards/skill-matrix-performance-lead.md: linked
+  `docs/assessment/audit-49/growth.md`, not there. Removed.
+- Same file PL10: a report for a fixture quarter. Now a month, with a head
+  note. Why: 4wz; no meeting with the client, reps never met (rep meetings are
+  still open in `org/settled/more-perf.json`).
