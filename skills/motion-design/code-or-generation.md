@@ -63,8 +63,8 @@ Cost and risk order the routes; it never says one is lesser work.
 
 Write the choice on the sheet: "code: <why>" or "photo with motion:
 <why>", beside media-generation's "template render: <why>". The why is
-a reason of the job. Delivering without a generation is a success.
-[judgment]
+a reason of the job. A visual is done only with a model call on its
+record (4yt).
 
 ## What code draws well
 

@@ -127,7 +127,7 @@ Meta's pricing page still charges by category and only for messages
 from businesses; non-template replies only inside an open 24-hour
 window; rate cards effective 1 October 2026; free entry-point
 windows and a free monthly service tier exist [S15054]. The rates are
-read on the day of each quote; none is printed here.
+read on the day of each estimate; none is printed here.
 
 ## Advanced method: the conversation trace
 

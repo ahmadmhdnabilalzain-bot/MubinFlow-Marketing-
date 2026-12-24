@@ -19,8 +19,8 @@ engine enforces it.
   plan cannot be added after the first call ([attempt
   budget](../../media-generation/attempt-budget.md)).
 - **Filmed route: a take.** A take is one run of the camera over a
-  set-up. Takes cost crew time, not per-call money, so the budget is
-  time on the day, set per set-up and per class below.
+  set-up. We sell no shoot (4so): the filmed numbers here are only
+  advice to a client who films with their own people.
 - **There are no planned drafts** on client work: no cheap-model first
   pass and no "try four and pick" (`LEDGER.md` 4db, 4eb). The aim is the
   first attempt right nine times in ten, won by the design of the shot,
@@ -92,7 +92,8 @@ design, not on volume.
 
 ## Filmed takes: the numbers a producer plans
 
-All [judgment] from working practice, except the first line.
+All [judgment] from working practice, except the first line. For a
+client who films with their own people only (4so).
 
 - Shooting ratio (footage shot to footage kept): 6:1 to 10:1 is typical on
   film stock; documentary runs well over 10:1; animation near 1:1

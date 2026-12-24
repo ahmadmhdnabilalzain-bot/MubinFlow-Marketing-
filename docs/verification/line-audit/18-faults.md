@@ -909,3 +909,10 @@ joined across line breaks and cut short where long.
 - skills/community-manager/library/j4/platform-choice.md
   (page reading, reading-4, second read): said WhatsApp channel as the default,
   owner unsaid; now the client's own; advice only.
+
+- skills/community-manager/frameworks/whatsapp-message-count-design.md (page
+  reading, left-407 A): said day of each quote; now day of each estimate. Rule
+  no quote.
+- skills/community-manager/library/j5/inbox-suites-and-studios.md (page reading,
+  left-407 A): said vendor trials, shared staff; now owner's yes, one queue.
+  Rule settled: new tool, hiring.

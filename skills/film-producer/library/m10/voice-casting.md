@@ -30,8 +30,8 @@ buy-out are in
    We clone no real person's
    voice.
 5. **Direct** with one line per note, in terms of effect ("slower, a
-   smile, lean on the price"), not mechanics. Generate three takes per
-   direction and keep the director's pick and a safe one.
+   smile, lean on the price"), not mechanics. Generate at most two
+   takes per line (4k) and keep the director's pick.
 6. **Pick-ups**: the script will change after the cut; keep the voice id
    and settings so a line can be made again.
 

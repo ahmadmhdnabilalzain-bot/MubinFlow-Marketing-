@@ -133,12 +133,12 @@ node.
 **Poly Haven** (polyhaven.com). Facts only: not used in client work.
 All assets CC0: any purpose,
 commercial included [S417]. HDRIs, textures and models. Verdict:
-**use**; record each file name in the job note.
+**study only**.
 
 **ambientCG** (ambientcg.com). Facts only: not used in client work.
 All assets CC0, free for any purpose,
 commercial included, without attribution [S425]. Textures and
-materials. Verdict: **use**.
+materials. Verdict: **study only**.
 
 **Headless render pipelines**: `kajisho5/blender-skill` (MIT, 2026-12-13,
 an agent skill for a local headless Blender pipeline) and

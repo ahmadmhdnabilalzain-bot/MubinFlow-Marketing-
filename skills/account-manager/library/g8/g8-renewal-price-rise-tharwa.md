@@ -14,7 +14,7 @@ The term ends on 31 March, so T-120 is 1 December: health check. T-90
 (31 December): written note; price stays the owner's. T-75 (15 January): QBR.
 T-60
 (30 January): proposal. T-30 (1 March): signature. The Ramadan period
-may fall inside; the account manager moves the signature call earlier.
+may fall inside; the account manager asks for the signature earlier.
 
 ## The numbers
 
@@ -41,6 +41,6 @@ There is no exception, and no agent sends this example to a client.
 ## What the example shows
 
 A fair reasoned rise, options that trade scope and timing but never the
-rate, and the floor known before the call.
+rate, and the floor known before any reply.
 
 Not legal advice; the signed contract governs notice and rate changes.

@@ -1,13 +1,13 @@
 skills/community-manager/frameworks/personal-data-in-a-crisis.md	75	b19cf307deb5	fbc567a8f5e2	1	Hides and hands up posts that expose another person's data.
 skills/community-manager/frameworks/platform-reply-rules.md	115	099a534ac139	edbfebb44b4d	1	States what a program may reply to, hide or message, per platform.
 skills/community-manager/frameworks/platform-report-steps.md	204	739cf89c0d9d	dc39893916d3	2	Gives reply, hide, delete and report steps on each platform.
-skills/community-manager/frameworks/religion-and-our-own-error.md	179	041eb9541de7	6c28598e9f05	14	Rates a religious error, tells whose it is and alerts urgently.
+skills/community-manager/frameworks/religion-and-our-own-error.md	178	758795371dc1	-	0	handles religious-post complaints: client decides, moderator hides insults only
 skills/community-manager/frameworks/reply-faults.md	99	c816e87819d2	-	0	Names common reply faults, their signs, causes and fixes.
 skills/community-manager/frameworks/response-windows.md	116	c0ad069390c6	26b33c69bd42	8	Sets first-reply windows and sizes the client's cover.
 skills/community-manager/frameworks/review-attacks-and-extortion.md	122	99460309583e	e91d2404d1ab	3	Keeps evidence, never pays, reports review extortion and fake waves.
 skills/community-manager/frameworks/voice-by-brand.md	109	32885d670298	3404d9246519	1	Takes the client's voice into short replies per sector.
 skills/community-manager/frameworks/whatsapp-economics-and-policy.md	259	62fd6a725243	5e60e5933733	6	Advises what WhatsApp replies cost and what Meta allows.
-skills/community-manager/frameworks/whatsapp-message-count-design.md	156	9df6d242f320	adab8fe63135	1	Advises flows that answer in fewer billed WhatsApp messages.
+skills/community-manager/frameworks/whatsapp-message-count-design.md	156	d515e241caa3	c3f96b46518f	1	advises fewer WhatsApp business messages and costs the client's bill
 skills/community-manager/library/j4/account-safety.md	74	912a373f2362	6ed07f0efb37	2	Keeps two client admins, two-factor and a takeover plan.
 skills/community-manager/library/j4/community-purpose-and-models.md	98	69457587d721	55dc421e53b6	1	Tests whether a community should exist and what it is for.
 skills/community-manager/library/j4/events-and-amas.md	100	f9f2f63b5980	5223d0acd331	1	Plans live and written member sessions backwards from the follow-up.
@@ -30,7 +30,7 @@ skills/community-manager/library/j5/comment-coding.md	88	2d3061d94467	fe25ac817a
 skills/community-manager/library/j5/discord-setup-and-moderation.md	110	a628600f6447	-	0	Sets a Discord server's safety layer before the first invite.
 skills/community-manager/library/j5/forums-discourse.md	65	06dd4abd443e	19c1078b3b6b	1	Decides when a forum beats chat and tunes its trust levels.
 skills/community-manager/library/j5/gulf-dialect-guide.md	90	131d6ec5bd0f	17e408d26838	3	Reads Emirati and Arabizi comments by intent, not single words.
-skills/community-manager/library/j5/inbox-suites-and-studios.md	48	97ec5ae3daa2	-	0	Chooses native inboxes or a paid suite for replies.
+skills/community-manager/library/j5/inbox-suites-and-studios.md	47	05a5d8e44d5a	5a298e18c0d9	2	chooses native inboxes or a paid suite for replies
 skills/community-manager/library/j5/index.md	62	f34b3442e5a9	-	0	Maps the channel, insight and season files.
 skills/community-manager/library/j5/minors-in-community.md	78	002407174f32	7bb5178fd44e	2	Protects child accounts and passes risk signs up urgently.
 skills/community-manager/library/j5/moderation-settings-by-platform.md	78	dc4929869ee4	-	0	Switches on each platform's filters and tests them on real comments.
@@ -43,14 +43,14 @@ skills/community-manager/library/j5/rumour-response.md	58	10884f18a387	58b8b833f
 skills/community-manager/library/j5/seasonal-moderation.md	78	32e871b1cc5d	-	3	Sets hours, tone and strictness a week before each season.
 skills/community-manager/library/j5/slack-communities.md	73	e5dcf1a08a65	a0a140e5775e	1	Fits Slack to professional communities with guest and archive limits.
 skills/community-manager/library/j5/telegram-groups-and-bots.md	82	75f9f031c099	8d9ce5b575d6	1	Sets Telegram channels, groups, invite links and bot limits.
-skills/community-manager/library/j5/ticketing-routing.md	85	f0196f886df7	0950a7434bf1	1	Routes matters with owners and clocks across several channels.
+skills/community-manager/library/j5/ticketing-routing.md	85	002ed6d892f0	-	0	routes enquiries as tickets or a sheet with reply clocks
 skills/community-manager/library/j5/value-narrative-and-spot-checks.md	65	a7a233857a14	-	0	Reports community value in counted lines, never unchecked sentiment.
 skills/community-manager/library/j5/whatsapp-business-setup.md	94	b87b0933dedc	79f50c2444a1	3	Advises the order of setting up a client's WhatsApp number.
 skills/community-manager/library/m11/choosing-channel-and-tool.md	116	3dee9320b5c0	c911184fcea2	2	Picks the lightest channel the client can staff.
 skills/community-manager/library/m11/comment-section-tactics.md	82	7e6387c0dd9f	26af03823d3f	1	Seeds, threads, pins and closes a post's comment section.
 skills/community-manager/library/m11/content-formats.md	94	a3b83168b156	-	0	Picks showcase, spotlight or question formats with consent.
 skills/community-manager/library/m11/creators-and-ambassadors-inside.md	80	b80ff98cdfac	-	0	Handles creators inside the space and their conflicts.
-skills/community-manager/library/m11/filter-lists-by-platform.md	94	ef662a0bf018	-	0	Builds and tests Arabic, English and Arabizi word lists.
+skills/community-manager/library/m11/filter-lists-by-platform.md	94	d71572bdc8af	-	0	builds and tests blocked-word lists per platform and harm
 skills/community-manager/library/m11/index.md	34	92e65b267a3d	-	0	Maps the sixth-wave community craft files.
 skills/community-manager/library/m11/playbook-run-a-member-content-month.md	78	7bb9a664a313	3ae7cb070976	2	Plans one month of member-made content for release.
 skills/community-manager/library/m11/posts-pins-and-starters.md	89	a9e00bc3d019	ee0d3df9a3c4	1	Writes pinned posts, starters, welcomes and notices.
@@ -74,7 +74,7 @@ skills/community-manager/playbooks/turn-messages-into-leads.md	73	05bb672d27d9	a
 skills/community-manager/playbooks/warm-up-and-follow-through.md	77	f5420eed0949	f8f0ce3299fe	2	Drafts honest peer comments for the client to send, no bulk.
 skills/community-manager/playbooks/write-community-rules.md	140	9095b5174432	44a3bdab709e	6	Writes classes, windows, moderation and alert routes for release.
 skills/community-manager/playbooks/write-reply-sets-and-holding-line.md	79	bdf17b7c04b3	1dc6d3600557	4	Writes every reply set and Arabic holding line before launch.
-skills/community-manager/sources.md	1364	792ea5b8b31b	-	0	Records every source, tier and what each one supports.
+skills/community-manager/sources.md	1363	0915a0c335af	-	0	records what each cited source supports and what stayed unread
 skills/community-manager/templates/community-rules.md	106	b98fd97d6dda	-	6	Gives the fill-in shape of a client's community rules.
 skills/community-manager/templates/engagement-log.md	87	c3166f4790eb	aaf6f8beb68a	1	Gives the fill-in shape of the weekly engagement log.
 skills/community-manager/tools.md	117	86d043d97d7a	74108c378e60	1	Lists the connector, platform tools and their limits.

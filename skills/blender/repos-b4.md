@@ -35,10 +35,12 @@ copy no code instead.
 - **gokayfem/video-to-blender** [S825]. MIT. Last push 2026-10-21.
   Gives: a tested node-group library, validation tools, a street built
   as one geometry-nodes modifier on a path curve. Verdict: use the
-  library; study the validation approach.
+  library for tests; study the validation approach. A delivered street
+  or scene is generated or supplied (5bd).
 - **natesute/audiomorph** [S826]. MIT. Last push 2026-04-30. Gives:
   librosa features keyframing a procedural Blender 5 scene, Eevee
-  render, bloom and grade. Verdict: use for audio-reactive loops.
+  render, bloom and grade. Verdict: study for audio-reactive timing; a
+  code-drawn scene is never delivered (5bd).
 - **eric-rolph/st-flip-blender** [S827]. MIT. Last push 2026-12-12.
   Gives: large-time-step FLIP liquid with optional CUDA, from a 2026
   paper. Very new, one named author; Blender 4.2 and later. Verdict: use
@@ -110,11 +112,9 @@ add-on that is shipped.
 
 - **Poly Haven** (facts only, not used in client work): HDRIs, textures and
   models, all CC0, commercial use
-  allowed [S814][S815]. Starting point for studio and sky HDRIs and for
-  surface textures. Record each asset's name and URL in the job note.
+  allowed [S814][S815]. For test scenes only.
 - **ambientCG** (facts only, not used in client work): PBR textures, HDRIs and
-  models, CC0 [S816]. Starting point
-  for tileable materials (fabric, concrete, metal, wood).
+  models, CC0 [S816]. For test scenes only.
 - Rule: take CC0 only; check the licence line on the asset page on the
   day, because libraries add mixed-licence items. [judgment]
 - Never a real brand's logo, pack or product from a library.

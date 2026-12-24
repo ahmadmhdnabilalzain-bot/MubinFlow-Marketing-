@@ -62,10 +62,11 @@ brand sheet, not from taste. [judgment]
   Roughness 0.1 for polish and 0.25 to 0.4 for brushed or satin. For
   brushed metal use Anisotropic 0.5 to 0.8 [S40][judgment].
 - **Printed label**: an image texture into Base Color, Roughness
-  0.4 to 0.6, Specular IOR Level lower than the body. Use a 4K map
-  for a label read at 100%; set the image colour space to sRGB for
+  0.4 to 0.6, Specular IOR Level lower than the body. Use a 2048 px
+  map for a label read at 100%; set the image colour space to sRGB for
   artwork and Non-Color for roughness or bump maps. [judgment]
-- **Liquid in a clear bottle**: a second inner mesh a hair inside the
+- **Liquid in a clear bottle**: the liquid part of the supplied or
+  generated model (never built by script, 5bd) sits a hair inside the
   glass with its own IOR (1.33 for water-like) and no gap, so rays
   pass glass to liquid to glass. A gap draws a bright air line.
   [judgment]
@@ -181,7 +182,7 @@ What to copy from it:
   add a gradient, dark cards and a rim light. For true refraction
   render in Cycles; EEVEE models one refraction event [S25][S40].
 - **A bright line round a liquid**: a gap between glass and liquid.
-- **Label blurry**: a small map or no filtering; use 4K and cubic
+- **Label blurry**: a small map or no filtering; use 2048 px and cubic
   interpolation. [judgment]
 - **Metal looks dull**: there is nothing to reflect; metal shows
   its surroundings, so give it a world or a light card
@@ -209,7 +210,7 @@ Deepened 2026-12-14.
 - A brand colour that must be exact: Base Color from the brand
   sheet under the Standard view transform, checked with the swatch
   script; not a graded look that moves the hue.
-- A label: an image texture at 4K for macros; not a small texture,
+- A label: an image texture at 2048 px for macros; not a small texture,
   which shimmers.
 - Near alternative: a procedural shader we build (never a free library), when
   the surface is common (wood, concrete) and

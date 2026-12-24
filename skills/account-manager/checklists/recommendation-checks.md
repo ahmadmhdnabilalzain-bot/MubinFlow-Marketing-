@@ -6,7 +6,7 @@ Run it yourself first. Each item passes or fails on evidence.
       the signed `cost-model` and all the assessments chosen for this
       client, each signed, with versions.
 - [ ] A social-media client has two packages (16 and 30 pieces a
-      month) at the fixed prices, package 1 listed as piece ids of
+      month), no price figure (5ca), package 1 listed as piece ids of
       package 2; package 2's videos are the client's pick, 8 motion
       and 8 cinematic by default.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client,
@@ -27,7 +27,7 @@ Run it yourself first. Each item passes or fails on evidence.
       what its sum buys.
 - [ ] Pieces are named as a client reads them; no price per piece; no
       model, provider or tool is named.
-- [ ] A price stands only where the price tool gives one; else it reads
+- [ ] No price figure stands in it (5ca): where a price would be it reads
       `price not set yet`, never a figure, a 0 or "free".
 - [ ] Nothing not sold is offered; extra work is a new order, paid first.
 - [ ] Each tier holds different actions and leaves out something.

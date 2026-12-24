@@ -385,21 +385,21 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"340cbf7bef",
+   "hash":"cc567bf2c3",
    "tags":[
-   "step","plan","attempt","shot","ceiling","class","second","takes"
+   "step","plan","attempt","shot","ceiling","class","filmed","second"
   ],"sections":[
    [1,1,"Takes and attempt budget"],
    [11,2,"The two routes count differently"],
    [29,2,"Shot classes and their budgets"],
    [68,2,"Budget arithmetic"],
    [93,2,"Filmed takes: the numbers a producer plans"],
-   [114,2,"How many second attempts to expect (computed 2026-12-14)"],
-   [134,2,"Choosing"],
-   [150,2,"Decision points"],
-   [165,2,"Quality gate"],
-   [173,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
-   [185,2,"What to check first when budgets run over"]
+   [115,2,"How many second attempts to expect (computed 2026-12-14)"],
+   [135,2,"Choosing"],
+   [151,2,"Decision points"],
+   [166,2,"Quality gate"],
+   [174,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
+   [186,2,"What to check first when budgets run over"]
   ]}
  ]},
  {"dir":"library/m10","files":[
@@ -561,9 +561,9 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"ee17e75f49",
+   "hash":"c039acb567",
    "tags":[
-   "voice","direction","read","casting","pack","recording","brand","fits"
+   "voice","read","casting","direction","line","pack","recording","brand"
   ],"sections":[
    [1,1,"Voice casting and direction"],
    [11,2,"Method"],
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"f801ff5c60",
+   "hash":"7e26c9c0f0",
    "tags":[
    "film","book","generation","frames","look","rules","frame","client"
   ],"sections":[
@@ -931,7 +931,7 @@
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
-   "hash":"163246e179",
+   "hash":"ca0b7112e2",
    "tags":[
    "shots","plan","done","versions","film","footage","trailer","card"
   ],"sections":[
@@ -939,15 +939,15 @@
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [91,2,"Versions from one master (2 min 08 s example)"],
-   [102,2,"Decision points"],
-   [113,2,"Quality gate"],
-   [119,2,"Output"],
-   [125,2,"Failure modes"],
-   [133,2,"Worked mini-example"],
-   [142,2,"Effort"],
-   [146,2,"Traps"],
-   [154,2,"Choosing"]
+   [90,2,"Versions from one master (2 min 08 s example)"],
+   [101,2,"Decision points"],
+   [112,2,"Quality gate"],
+   [118,2,"Output"],
+   [124,2,"Failure modes"],
+   [132,2,"Worked mini-example"],
+   [141,2,"Effort"],
+   [145,2,"Traps"],
+   [153,2,"Choosing"]
   ]},
   {"file":
    "plan-a-hero-film.md",

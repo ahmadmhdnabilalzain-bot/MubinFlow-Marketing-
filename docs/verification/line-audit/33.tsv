@@ -8,33 +8,33 @@ skills/measurement/utm-case-normalisation.md	58	67e7a2367041	be483989cf14	1	Merg
 skills/measurement/utm-convention.md	294	657321749257	9780c260789d	1	Name campaign links the same way every time
 skills/motion-design/SKILL.md	249	0ac7f6ead3f2	671a430d6263	1	route motion design work from idea to measured render
 skills/motion-design/animated-data.md	150	de9cead0d79a	d431ee519170	2	Animate charts and counters without misleading anyone
-skills/motion-design/callouts-and-highlights.md	145	2311855ad9b0	1ae834f450da	1	Point at one part of the frame with a mark
-skills/motion-design/catalogue/canvas-and-3d-1.md	293	b1f315837b95	deab3f81f890	3	Choose a canvas or three-dimensional effect for a page
-skills/motion-design/catalogue/canvas-and-3d-2.md	243	3c7893a61241	799aaac85e6a	3	Choose further drawn surface effects, with their limits
-skills/motion-design/catalogue/choosing.md	185	c16d5f22a18a	85078a362c44	2	Pick a catalogue effect by what it must do
-skills/motion-design/catalogue/index.md	300	03a376c0c525	2a8665687f0d	2	Find which catalogue file holds a named effect
+skills/motion-design/callouts-and-highlights.md	145	cde14fde6182	f3fb9ee3e8f7	1	times and sizes spotlights, rings, arrows and feature labels
+skills/motion-design/catalogue/canvas-and-3d-1.md	278	aa92f51d1aec	-	0	supplies tilt, flip, carousel, spotlight and shader-warp web snippets
+skills/motion-design/catalogue/canvas-and-3d-2.md	215	660f3e25e045	-	0	gives turntable, depth, morph and follower code; bars drawn effects
+skills/motion-design/catalogue/choosing.md	186	8c34a631245e	-	0	picks techniques by job, limits motion per screen, gives UAE examples
+skills/motion-design/catalogue/index.md	299	fb502a7158db	-	0	lists 87 techniques, curves, checker and licences for choosing motion
 skills/motion-design/catalogue/interface-controls-1.md	271	30db75b8b6bc	0bfd6ba749ef	1	Animate buttons, toggles and fields on a page
 skills/motion-design/catalogue/interface-controls-2.md	240	c966ac8d5f0b	5528531d6e2e	1	Animate menus, dialogs and notices that open and close
 skills/motion-design/catalogue/routes-and-lists-1.md	189	6c26582cff3a	1835257df67f	1	Move between pages and animate list changes
 skills/motion-design/catalogue/routes-and-lists-2.md	184	6cf1142f9cba	f2b22bafbc43	1	Animate shared elements and reordering between views
 skills/motion-design/catalogue/scroll-1.md	298	ec7cab147e24	367199dd706a	1	Tie a reveal or progress to page scrolling
 skills/motion-design/catalogue/scroll-2.md	210	8fe0426c266d	22c017bab43d	1	Pin sections and drive sequences while scrolling
-skills/motion-design/catalogue/scroll-3.md	281	ddb3dc548eef	83046686f1ff	1	Scrub pictures and horizontal rows with the scroll position
+skills/motion-design/catalogue/scroll-3.md	283	48fab6d3eaa3	-	0	supplies scroll counter, card stack, path draw and snap code
 skills/motion-design/catalogue/type-1.md	195	cb2f292b78c2	10211e16dcff	1	Animate headlines by line or word on a page
 skills/motion-design/catalogue/type-2.md	222	5497769ac53b	4c0ce920fcb1	3	Use number, typing and mask effects on lettering
-skills/motion-design/catalogue/vendor-reads.md	159	7135f76dff5a	9ebdfca28041	1	Know what was read from each vendor's own pages
+skills/motion-design/catalogue/vendor-reads.md	157	fd23cf465a0d	-	0	decides which web features need fallbacks before use
 skills/motion-design/catalogue/video-1.md	225	72259cdd30e6	040b19192f54	2	Lay captions and overlays on page video
 skills/motion-design/catalogue/video-2.md	196	af9b90b965a9	df5d7713fdd3	1	Play transparent and scroll-controlled video on a page
-skills/motion-design/character-and-rigs.md	166	c2ae98ebc859	-	1	Plan a character's parts, poses and mouth shapes
+skills/motion-design/character-and-rigs.md	170	0573d6eb211f	-	0	scopes character work, rigs supplied art, sets loops and lip sync
 skills/motion-design/choreography.md	153	65e0b9b925c2	-	0	Order several movements so one leads at a time
-skills/motion-design/code-or-generation.md	172	6ce1222b3ce4	bdd05cfb1bd5	3	Decide whether code, a model or footage makes each part
-skills/motion-design/compositing-basics.md	158	b54f277a8d26	-	0	Stack layers with matching light, edges and grain
+skills/motion-design/code-or-generation.md	178	dd764b824b5f	7082a6488601	1	routes each shot to code, client material or generation
+skills/motion-design/compositing-basics.md	158	35b10d471774	-	0	sets alpha, matte, blend and plate-matching numbers for layering
 skills/motion-design/craft-faults-and-fixes.md	154	59705c24ed5a	e2d34799bfa9	2	Match a named craft fault to its fix
 skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	-	0	Set the grid, margins and timing before building
 skills/motion-design/craft-lines.md	214	db73cd1fbe2f	23e19ae3520d	1	Check a piece against numbered motion craft lines
 skills/motion-design/craft-plates-by-model.md	189	1e9476efe05c	-	0	prompt picture and film models for plates with empty zones
 skills/motion-design/depth-and-richness.md	179	4d0320588960	b070f09da473	2	Judge whether a frame has enough depth and tone
-skills/motion-design/device-frames.md	138	2832e1cd153f	d9fb2c100824	7	Show a client's screen capture inside a phone or laptop
+skills/motion-design/device-frames.md	138	4c7fe167991c	4efe9cd74afb	3	frames screens in devices and turns them in perspective
 skills/motion-design/easing-and-springs.md	133	dc535f1f92b6	-	0	Choose a curve or spring and compute its progress
 skills/motion-design/end-cards.md	156	d0c1f3d92e8a	9907d6b5532d	1	Build a last card with time enough to read it
 skills/motion-design/faults-and-diagnosis.md	167	4a4bb6ddea67	ee58d5a79d09	1	Trace a fault seen in frames to its cause
@@ -46,11 +46,11 @@ skills/motion-design/interface-animation.md	174	f48fc192d6e3	1c32b67cdf74	1	Anim
 skills/motion-design/keying-and-roto.md	177	c000d4b80d17	d09c6c57f6da	4	Cut a subject from its background and check edges
 skills/motion-design/kinetic-type.md	159	4f8ac0f2df55	b141788b7a82	4	Time animated words to speech, music or reading
 skills/motion-design/library/styles/depth-and-material.md	91	748003deb582	4b292e3d4785	2	Build a look with volume, liquid, glass or miniatures
-skills/motion-design/library/styles/drawn-and-paper.md	96	58fabac640d6	16f92536d2dd	5	Build a hand-drawn, paper or printed look
+skills/motion-design/library/styles/drawn-and-paper.md	96	8879c2f3cde7	-	0	builds line boil, collage, whiteboard, pop-up and riso looks
 skills/motion-design/library/styles/flat-and-line.md	96	9703b293a8af	-	0	Build a look from flat shapes and lines
-skills/motion-design/library/styles/index.md	56	c5e41d0b5e55	fd2dc8d39eda	1	Pick a visual style by the client's trade
-skills/motion-design/library/styles/information.md	54	6c1871803f6d	-	0	Build a look that teaches a part, figure or place
-skills/motion-design/library/styles/type-and-screen.md	122	b5499dd97a35	f01bf28aa1f3	1	Build a look led by words, screens or an era
+skills/motion-design/library/styles/index.md	56	806b18bfa400	-	0	picks a visual style entry by the client's trade
+skills/motion-design/library/styles/information.md	54	2c88b6e8c21d	-	0	builds teardown, data story and map explainers from supplied art
+skills/motion-design/library/styles/type-and-screen.md	123	f18b62d77f54	3d2801cbe96b	2	builds caption, sticker, retro, pixel, interface and type looks
 skills/motion-design/logo-reveals.md	135	92aa99dfe414	-	0	Animate a mark without breaking its brand rules
 skills/motion-design/measuring-a-render.md	207	d5419f558b25	-	0	Judge a render from scores and frames, not by watching
 skills/motion-design/method-arabic-and-gulf.md	180	4b5bb2d2d9e9	68e6d2872671	3	Adapt motion for Arabic reading direction and joined script
@@ -66,12 +66,12 @@ skills/motion-design/recipes-hook-product.md	133	086b1d0670da	-	0	Copy a worked 
 skills/motion-design/recipes-proof-list-offer.md	134	84713e131313	-	0	Copy a worked shot for proof, lists or prices
 skills/motion-design/recipes-transition-end-arabic.md	168	ecca3f2febb9	-	0	Copy a worked join, end card or Arabic shot
 skills/motion-design/recipes.md	95	00c68e40feda	-	0	Pick a shot recipe by the job it does
-skills/motion-design/reduced-motion-and-lottie-weight.md	130	83a9551dbe5d	-	0	Give a calm variant and keep animation files light
-skills/motion-design/repo-patterns.md	238	697808f12c62	df7ffc782ff9	1	Borrow public repository patterns for generated and scroll films
+skills/motion-design/reduced-motion-and-lottie-weight.md	129	f782c8c3b377	-	0	specifies calm variants and Lottie or Rive weight limits
+skills/motion-design/repo-patterns.md	239	bb117cda53c7	da025d6e99e1	1	borrows film, scroll-page and gated-production patterns from repositories
 skills/motion-design/restraint.md	161	6b4dd17c4a1a	-	0	Set a motion level and keep the rest still
 skills/motion-design/sample-patterns.md	140	498312b183d9	-	1	Avoid faults seen in sampled generated animation
 skills/motion-design/scoring-sheet.md	230	7591f9f9ce49	7ba57d4b94f3	1	Score motion work line by line with hard gates
 skills/motion-design/sources.md	1583	8e300d88732b	-	0	Look up the source behind each motion fact
 skills/motion-design/studied-motion.md	222	c6a3c83d4947	-	0	Learn from studied pages how restraint and proof move
 skills/motion-design/templates-and-systems.md	134	b0afadbca4f3	-	0	Make a reusable motion system with tokens and fields
-skills/motion-design/three-d-literacy.md	139	2d8a7931c60a	453270043f4d	1	Specify camera, light and material for a shot in depth
+skills/motion-design/three-d-literacy.md	139	4ed92a30a543	-	0	sets camera, light and material values for judging 3D shots

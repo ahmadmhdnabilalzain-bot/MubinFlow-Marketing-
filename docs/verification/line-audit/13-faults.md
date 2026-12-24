@@ -1760,3 +1760,14 @@ joined across line breaks and cut short where long.
 
 - skills/arabic-editor/SKILL.md (page reading, reading-4): said reviews email
   campaigns; now advice only; client sends. Rule 4uf.
+
+- skills/account-manager/SKILL.md (page reading, left-407 A): said a price tool
+  figure may be given; now no price figure. Rule 5ca.
+- skills/account-manager/checklists/creative-review.md (page reading, left-407
+  A): said who is called in a crisis; now who is told in the app. Rule 4wz.
+- skills/account-manager/checklists/recommendation-checks.md (page reading,
+  left-407 A): said packages at fixed prices, tool figures; now no price figure.
+  Rule 5ca.
+- skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md (page
+  reading, left-407 A): said signature call, floor before the call; now asks in
+  writing. Rule 4wz.

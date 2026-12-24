@@ -387,3 +387,14 @@
 
 - `skills/film-editor/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/film-producer/frameworks/takes-and-attempt-budget.md (page reading,
+  left-407 A): said plan crewed takes; now advice for a client's own filming.
+  Rule 4so.
+- skills/film-producer/library/m10/voice-casting.md (page reading, left-407 A):
+  said three takes a line; now at most two. Rule 4k.
+- skills/film-producer/library/money-development/look-book.md (page reading,
+  left-407 A): said uses the one free round; now notes before the lock. Rule
+  5ba.
+- skills/film-producer/playbooks/plan-a-cinema-trailer.md (page reading,
+  left-407 A): said price four takes; now one attempt, ceiling two. Rule 4k.

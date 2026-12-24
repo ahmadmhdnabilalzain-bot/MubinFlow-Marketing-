@@ -255,9 +255,9 @@ Shutter and flicker on 50 Hz mains (UAE, 230 V at 50 Hz [S13925]):
 mains lamps pulse at 100 Hz, so a clean exposure is a whole multiple
 of 1/100 s. The 180 degree shutter is 1/48 at 24 fps, 1/50 at 25 fps
 (clean), 1/60 at 30 fps (bands), 1/100 at 50 fps (clean), 1/120 at 60
-fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: 25
-or 50 fps at the 180 degree shutter, or a fixed 1/100 s at up to
-60 fps, or a fixed 1/50 s at up to 50 fps. Daylight and flicker-free lamps
+fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: a
+fixed 1/100 s at 30 to 60 fps, or 1/50 s at 24 fps (a cinematic film);
+25 fps only where a station sheet asks (5ai). Daylight and flicker-free lamps
 have no limit.
 
 ## Choosing

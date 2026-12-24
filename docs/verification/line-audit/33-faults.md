@@ -532,3 +532,15 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+- skills/motion-design/callouts-and-highlights.md (page reading, left-407 A):
+  said label after its word; now label before the word. Rule settled: timing.
+- skills/motion-design/code-or-generation.md (page reading, left-407 A): said
+  no-generation visual is success; now needs a model call. Rule 4yt.
+- skills/motion-design/device-frames.md (page reading, left-407 A): said rebuild
+  and mirror app screens; now client records in Arabic. Rule 5bd.
+- skills/motion-design/library/styles/type-and-screen.md (page reading, left-407
+  A): said drawn invented screen, seeded data; now client's screen, real
+  figures. Rule 5bd.
+- skills/motion-design/repo-patterns.md (page reading, left-407 A): said ten to
+  fifteen tries; now two paid makes. Rule 4k.

@@ -30,15 +30,16 @@ from "Suites"; method choice from "Choosing".
 
 Sprout Social, Khoros and Sprinklr add one queue, assignments, tags, saved
 replies and reports across channels. Their prices and tiers were not read and
-change often: needs the owner [S8112] [unverified]. Ask each for a trial and
-judge by: does the queue show an item once, can a reply be claimed, can a
-saved reply carry Arabic right to left, are exports free of lock-in.
+change often: needs the owner [S8112] [unverified]. With the owner's yes,
+try each and judge by: does the queue show an item once, can a reply be
+claimed, can a saved reply carry Arabic right to left, are exports free of
+lock-in.
 
 ## Choosing
 
 - Native plus a sheet: fits one brand, one or two people, up to
   about 100 items a day.
-- Suite: fits an agency running 5 or more brands with shared staff.
+- Suite: fits an agency running 5 or more brands from one shared queue.
 - A suite does not remove the need for the agency's own rules on
   release and logging.
 

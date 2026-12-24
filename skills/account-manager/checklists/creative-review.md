@@ -42,7 +42,7 @@ craft first; this checklist covers what the Account Manager must verify. Use in
   audience; no clashes with sensitive dates.
 - [ ] Each slot has an owner, an approval date and an asset status.
 - [ ] Community rules state response times, tone, escalation triggers and who is
-  called for a crisis or a complaint.
+  told in the app of a crisis or a complaint; nobody phones (4wz).
 
 ## Client readiness
 

@@ -208,3 +208,7 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   line 4. Said: pass mark mean 2.5 of 3.
   Now: mean 2.7 of 3.
   Why: one pass mark, 90, everywhere (4uc).
+
+- evals/client-onboarding/rubric-4fy.md (page reading, left-407 A): said budget
+  ladder the client ticks; now examples answered in own words, no tick boxes.
+  Rule 4br.

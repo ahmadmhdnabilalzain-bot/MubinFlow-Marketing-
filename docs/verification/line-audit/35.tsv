@@ -99,7 +99,7 @@ skills/platform-specs/ads/amazon-ads.md	133	02ac581d7e47	90716b4f8ddc	1	Build Am
 skills/platform-specs/ads/audio-ads.md	113	f2fc2e2c7505	ca03ce944bb4	2	Master Spotify, Amazon and Anghami audio to each target.
 skills/platform-specs/ads/broadcast-cinema-and-anghami.md	131	875fd15420a9	822d90bdeca3	3	Master TV, cinema and radio files; ask for missing specs.
 skills/platform-specs/ads/ceilings-ads.md	115	aaf59c66f06d	-	0	State what each paid placement shows, not accepts.
-skills/platform-specs/ads/display-banners.md	100	5a438d2bce4d	-	0	Build banner sizes and HTML5 within weight caps.
+skills/platform-specs/ads/display-banners.md	101	251bf45d41ed	-	0	sizes and weighs display and HTML5 banner builds
 skills/platform-specs/ads/dooh.md	100	caa8c7ed83b7	a75a1b9694ed	2	Size out-of-home files to the owner sheet.
 skills/platform-specs/ads/google-ads.md	171	ce69ab2e3ed9	-	0	Write Google ad text and assets to limits.
 skills/platform-specs/ads/google-bidding-edges.md	116	fcdb4980f84c	-	0	Pin legal text; meet target ROAS and experiment rules.
@@ -116,7 +116,7 @@ skills/platform-specs/ads/tiktok-snap-ads.md	112	4fc3d40e1256	7405a4bfd62e	2	Bui
 skills/platform-specs/ads/youtube-ctv.md	121	f4e768c9b6db	-	0	Export YouTube and connected TV video to spec.
 skills/platform-specs/api-limits.md	123	471536a9144d	ccd81659bf56	1	Stay inside publishing, account and API caps.
 skills/platform-specs/delivery-ceilings.md	168	7bf0077c6746	cf8d3b55e42f	3	Pick the smallest master that meets every ceiling.
-skills/platform-specs/email.md	124	73f06f270c16	97366405b9e3	4	Advise on email build, clipping and dark mode.
+skills/platform-specs/email.md	124	96d2c05b1722	-	0	advises clients on email width, clipping and dark mode only
 skills/platform-specs/encoding-settings.md	241	07ae29c8ebfa	2509023a5620	2	Set bit rate, GOP and frame rate per destination.
 skills/platform-specs/organic/ai-content-labels.md	129	76083e8357cb	-	0	Turn on each platform's AI label where required.
 skills/platform-specs/organic/ceilings-organic.md	182	cad1e770ee2c	99bdfdd25d09	1	State what each organic placement shows.

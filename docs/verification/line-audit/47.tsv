@@ -92,9 +92,9 @@ skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	f2a7ee
 skills/web-developer/templates/spatial-starter/public/LICENCE.txt	5	b8288c0efb1f	-	0	Names the HDRI source and font licence files
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-noto-kufi.txt	93	631533375088	-	0	Carries the OFL text for Noto Kufi
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-playfair.txt	93	c052aafd2a71	-	0	Carries the OFL text for Playfair Display
-skills/web-library/SKILL.md	227	0d6744191607	6a1970224c7f	1	Looks up open techniques after the idea is chosen
+skills/web-library/SKILL.md	233	71340a044dd3	-	0	has developer look up a technique after choosing the idea
 skills/web-library/design-md.md	49	77df8966b6b3	-	0	Builds from the brand's generated DESIGN.md file only
-skills/web-library/open-3d-drei.md	272	c2b5012dd2ad	31d58952252b	1	Studies drei glass, shadows, scroll and view blocks
-skills/web-library/open-3d-drei-2.md	248	ac0bea92bcf5	e9553cfb4eaf	1	Studies drei splats, masks, performance and instance blocks
+skills/web-library/open-3d-drei.md	276	9d55362aaa8e	-	0	offers glass, shadow, scroll and view techniques for supplied models
+skills/web-library/open-3d-drei-2.md	252	274d80db3110	-	0	offers React 3D masks, labels, trails and performance blocks as study
 skills/web-library/open-3d-drei-3.md	36	0642a6fc38c0	ad291c5eb38c	1	Studies drei compressed textures and camera shake
 skills/web-developer/sources.md	10002	3f1f6c7fe4cd	-	0	Lets the builder trace each cited ID to its page and tier.

@@ -32,23 +32,23 @@
   ]},
   {"file":
    "b4-abstract-loops.md",
-   "hash":"a560931935",
+   "hash":"8dfe114d77",
    "tags":[
    "loops","frame","noise","fits","frames","grids","seam","point"
   ],"sections":[
    [1,1,"Abstract and satisfying loops, geometry-nodes motion de…"],
-   [15,2,"Choosing (brief to method)"],
-   [31,2,"1. What makes a loop seamless"],
-   [51,2,"2. Noise that loops"],
-   [66,2,"3. Ping-pong, swing and bounce"],
-   [74,2,"4. Kinetic grids and wave fields (geometry nodes)"],
-   [94,2,"5. Satisfying physics loops"],
-   [103,2,"6. Metaballs, morphing blobs and procedural forms"],
-   [112,2,"7. Audio-reactive scenes"],
-   [132,2,"8. When a clip cannot be periodic"],
-   [142,2,"9. Look: expensive-looking, cheap to render"],
-   [154,2,"10. Cost and finish"],
-   [167,2,"11. Choosing: what fits, what does not (4gx)"]
+   [19,2,"Choosing (brief to method)"],
+   [35,2,"1. What makes a loop seamless"],
+   [55,2,"2. Noise that loops"],
+   [70,2,"3. Ping-pong, swing and bounce"],
+   [78,2,"4. Kinetic grids and wave fields (geometry nodes)"],
+   [98,2,"5. Satisfying physics loops"],
+   [107,2,"6. Metaballs, morphing blobs and procedural forms"],
+   [116,2,"7. Audio-reactive scenes"],
+   [136,2,"8. When a clip cannot be periodic"],
+   [146,2,"9. Look: expensive-looking, cheap to render"],
+   [158,2,"10. Cost and finish"],
+   [171,2,"11. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-daily-production-line.md",
@@ -71,7 +71,7 @@
   ]},
   {"file":
    "b4-generated-hybrid.md",
-   "hash":"7e949f46a1",
+   "hash":"4fb032c4f0",
    "tags":[
    "generated","depth","fits","frame","move","camera","model","blender"
   ],"sections":[
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "b4-playbook-product.md",
-   "hash":"aeb2542f5e",
+   "hash":"d3d9079359",
    "tags":[
    "product","hero","label","macro","turn","ffmpeg","finish","frames"
   ],"sections":[
@@ -304,7 +304,7 @@
   ]},
   {"file":
    "city-sky-light-atmosphere.md",
-   "hash":"3971357343",
+   "hash":"2e2734a0ac",
    "tags":[
    "lighting","city","judgment","windows","hdri","scattering","trap",
    "haze"
@@ -892,10 +892,10 @@
   ]},
   {"file":
    "repos-and-add-ons.md",
-   "hash":"80075af91b",
+   "hash":"753995f54a",
    "tags":[
-   "licence","read","buildings","verdict","add-ons","files","blender",
-   "cities"
+   "licence","read","buildings","verdict","add-ons","blender","files",
+   "study"
   ],"sections":[
    [1,1,"Open repositories, add-ons and free libraries"],
    [18,2,"How to read a verdict"],
@@ -909,16 +909,16 @@
   ]},
   {"file":
    "repos-b4.md",
-   "hash":"f347ff80b3",
+   "hash":"6cd51a705a",
    "tags":[
-   "last","licence","verdict","push","study","gives","add-ons","code"
+   "last","licence","verdict","push","study","gives","test","add-ons"
   ],"sections":[
    [1,1,"Repositories and libraries for product, loops and daily…"],
    [23,2,"Use (commercial use allowed)"],
-   [53,2,"Use with care (GPL: runs as a tool, code not copied)"],
-   [84,2,"Study only (no code copied)"],
-   [100,2,"Reject"],
-   [109,2,"Free libraries (assets, not code)"],
+   [55,2,"Use with care (GPL: runs as a tool, code not copied)"],
+   [86,2,"Study only (no code copied)"],
+   [102,2,"Reject"],
+   [111,2,"Free libraries (assets, not code)"],
    [122,2,"Install and pin"],
    [132,2,"Re-read and Choosing (2026-12-14)"]
   ]},
@@ -1343,7 +1343,7 @@
   ]},
   {"file":
    "three-d-materials.md",
-   "hash":"369402f96c",
+   "hash":"fc432100ee",
    "tags":[
    "labels","render","roughness","glass","colour","brand","materials",
    "nodes"
@@ -1351,10 +1351,10 @@
    [1,1,"Materials and shader nodes: PBR, glass, metal, labels"],
    [17,2,"The Principled BSDF on 5.3.1"],
    [45,2,"Recipes"],
-   [73,2,"Script: the swatch, and a brand-colour check"],
-   [175,2,"Failure modes"],
-   [192,2,"Checks the agent can run"],
-   [200,2,"Choosing"]
+   [74,2,"Script: the swatch, and a brand-colour check"],
+   [176,2,"Failure modes"],
+   [193,2,"Checks the agent can run"],
+   [201,2,"Choosing"]
   ]},
   {"file":
    "three-d-modelling.md",
@@ -1585,24 +1585,23 @@
   ]},
   {"file":
    "character-modelling-retopo.md",
-   "hash":"5eebf384d0",
+   "hash":"5b02ff3ad7",
    "tags":[
-   "sculpt","characters","blender","starting","body","edge","scale",
-   "mesh"
+   "sculpt","characters","body","blender","edge","scale","mesh","never"
   ],"sections":[
    [1,1,"Characters: getting a body that can deform"],
    [23,2,"Choosing"],
    [38,2,"Methods at a glance"],
    [55,2,"Pick the route"],
-   [81,2,"Concept in 3D, then fix the line-up"],
-   [92,2,"Sculpt to production mesh"],
-   [112,2,"Topology that deforms"],
-   [135,2,"Scale, units and cleanup"],
-   [168,2,"Characters for a UAE audience"],
-   [189,2,"Cost on the rented GPU"],
-   [204,2,"FFmpeg finish"],
-   [211,2,"Failure modes"],
-   [219,2,"Quality gate"]
+   [80,2,"Concept in 3D, then fix the line-up"],
+   [91,2,"Sculpt to production mesh"],
+   [111,2,"Topology that deforms"],
+   [134,2,"Scale, units and cleanup"],
+   [167,2,"Characters for a UAE audience"],
+   [188,2,"Cost on the rented GPU"],
+   [203,2,"FFmpeg finish"],
+   [210,2,"Failure modes"],
+   [218,2,"Quality gate"]
   ]},
   {"file":
    "character-rigging-skinning.md",
@@ -1718,7 +1717,7 @@
   ]},
   {"file":
    "repos-b3.md",
-   "hash":"7149e25cd9",
+   "hash":"c9a6fc48d4",
    "tags":[
    "licence","headless","last","activity","link","verdicts","gives",
    "https"
@@ -1813,21 +1812,21 @@
   ]},
   {"file":
    "playbook-car-film.md",
-   "hash":"8022ef181a",
+   "hash":"cbbad4ba21",
    "tags":[
    "frames","shot","road","camera","done","ffmpeg","hero","note"
   ],"sections":[
    [1,1,"Playbook: car and vehicle film, brief to FFmpeg"],
-   [11,2,"Choosing"],
-   [24,2,"Trigger and inputs"],
-   [32,2,"Steps"],
-   [60,2,"Decision points"],
-   [71,2,"FFmpeg finish"],
-   [85,2,"Quality gate"],
-   [96,2,"Output"],
-   [101,2,"Failure modes"],
-   [107,2,"Effort"],
-   [112,2,"Worked example (invented client)"]
+   [12,2,"Choosing"],
+   [25,2,"Trigger and inputs"],
+   [33,2,"Steps"],
+   [61,2,"Decision points"],
+   [72,2,"FFmpeg finish"],
+   [86,2,"Quality gate"],
+   [97,2,"Output"],
+   [102,2,"Failure modes"],
+   [108,2,"Effort"],
+   [113,2,"Worked example (invented client)"]
   ]},
   {"file":
    "playbook-destruction-explosion.md",
@@ -1958,7 +1957,7 @@
   ]},
   {"file":
    "vehicle-modelling-rigs.md",
-   "hash":"5c582d1e08",
+   "hash":"0a496b6912",
    "tags":[
    "wheels","body","read","model","radius","fits","judgment","path"
   ],"sections":[
@@ -1966,9 +1965,9 @@
    [17,2,"Choosing"],
    [38,2,"Map"],
    [44,2,"Model or kit-bash"],
-   [69,2,"Wheels"],
-   [92,2,"Steering and body"],
-   [110,2,"Add-ons"]
+   [68,2,"Wheels"],
+   [91,2,"Steering and body"],
+   [109,2,"Add-ons"]
   ]},
   {"file":
    "vehicle-motion-paths.md",

@@ -32,7 +32,7 @@
   ]},
   {"file":
    "callouts-and-highlights.md",
-   "hash":"d3adc528fc",
+   "hash":"7b12a8769b",
    "tags":[
    "frames","callouts","label","ring","text","time","frame","arrow"
   ],"sections":[
@@ -84,7 +84,7 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"e70f9fce72",
+   "hash":"85a393bff0",
    "tags":[
    "generation","code","client's","real","footage","product","shot",
    "never"
@@ -204,9 +204,9 @@
   ]},
   {"file":
    "device-frames.md",
-   "hash":"d00e299763",
+   "hash":"7d84a8ac60",
    "tags":[
-   "screen","device","frame","picture","corner","text","filmed","frames"
+   "screen","device","frame","picture","corner","shows","text","filmed"
   ],"sections":[
    [1,1,"Device frames, screen replacement and perspective"],
    [10,2,"Frames: a picture of a device, or none"],
@@ -700,7 +700,7 @@
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"34bdac2091",
+   "hash":"7ee38fcace",
    "tags":[
    "shot","film","frame","page","generated","prompts","scroll","text"
   ],"sections":[
@@ -1636,7 +1636,7 @@
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"2e54284385",
+   "hash":"b4c4ccdbbc",
    "tags":[
    "judgment","s50001","arabic","frames","grid","line","build","fits"
   ],"sections":[
@@ -1646,8 +1646,8 @@
    [43,2,"Retro grid"],
    [61,2,"Pixel art"],
    [76,2,"Interface overlay"],
-   [93,2,"Dark keynote"],
-   [108,2,"Swiss type grid"]
+   [92,2,"Dark keynote"],
+   [107,2,"Swiss type grid"]
   ]}
  ]}
 ]}

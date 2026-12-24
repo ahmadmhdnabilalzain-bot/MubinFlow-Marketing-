@@ -10,6 +10,10 @@ scenes. Node-building from a script is in `three-d-geometry-nodes.md`;
 type and logos in `b4-logo-and-type-3d.md`; the daily line in
 `b4-daily-production-line.md`.
 
+For a client piece these loops move lettering only, or a generated or
+supplied picture or model (`LEDGER.md` 5bd). Grids, blobs, solids and
+liquids built here by code are study and test scenes, never delivered.
+
 Each method: rule, starting point, depart, trap.
 
 ## Choosing (brief to method)
@@ -105,7 +109,7 @@ fits and why the near alternatives do not (4gx).
 - Metaball families (lava lamp), a subdivided sphere displaced by a
   looping noise, or a metal ring displaced by a sine: all cheap and
   satisfying. **Starting point**: a displaced icosphere with a glossy metal
-  material in an HDRI, EEVEE, 240 frames.
+  material lit by light panels, EEVEE, 240 frames.
 - **Trap**: a high-frequency displacement turns to shimmer in the
   encode. Keep the detail size above 6 px at output size.
 
@@ -146,8 +150,8 @@ fits and why the near alternatives do not (4gx).
   [S813]; bloom from the glare node; subtle grain; vignette.
   Compositor and lens effects are in `lens-and-finish-effects.md`;
   colour in `colour-ocio-aces.md`.
-- Dark background plus glossy objects: HDRI reflections give richness
-  with few lights. CC0 HDRIs from Poly Haven [S814].
+- Dark background plus glossy objects: reflections from built
+  light panels give richness with few lights; no downloaded HDRI.
 - Cycles noise: threshold 0.05 plus the denoiser is enough for a
   motion piece; clamp indirect rather than raise samples [S809][S810].
 

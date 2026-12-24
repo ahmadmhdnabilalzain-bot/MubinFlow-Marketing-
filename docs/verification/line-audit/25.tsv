@@ -3,17 +3,17 @@ skills/elevenlabs/music-craft.md	119	473acec92ccd	-	0	Briefs a track and judges 
 skills/elevenlabs/normalisation-and-pronunciation.md	147	7f6d523b8cf9	d45876e78781	1	Fixes numbers and names so speech reads them right
 skills/elevenlabs/pricing-and-quotas.md	111	88e74a7f1bed	9b69229647e2	1	Costs a voice or music job from list prices
 skills/elevenlabs/prompting-and-audio-tags.md	137	60f1d7d81763	4f68d19b65b8	2	Writes scripts and tags to direct the voice
-skills/elevenlabs/recipes.md	115	30916ac03300	7a30ddeb20f9	3	Picks the route and checks for each audio piece
-skills/elevenlabs/sound-effects.md	112	d71d331941b4	c4cb0302a41d	2	Prompts and checks effects and ambience loops
+skills/elevenlabs/recipes.md	116	0fff0d75da73	8d5d07a375d2	2	gives settings and checks for each kind of audio piece
+skills/elevenlabs/sound-effects.md	113	864c743e02f6	-	0	makes sound effects and ambiences with parameters and checks
 skills/elevenlabs/sources.md	571	2eb80adfc908	d20c1bf5bb02	0	Lists the dated vendor pages behind the pack
 skills/elevenlabs/speech-request.md	130	a6b06452a166	b7f670a8e378	2	Builds a speech call and splits long scripts
 skills/elevenlabs/studio-and-agents.md	92	c26245f7a8a7	0c36fc5c31c8	2	Says when Studio or voice agents would be used
-skills/elevenlabs/terms-and-rights.md	150	937bd96a3c2b	-	0	Holds consent, rights and music plan limits
+skills/elevenlabs/terms-and-rights.md	147	917ba13f0576	b7c407cee8b1	1	states rights, commercial-use limits, consent and disclosure rules
 skills/elevenlabs/transcription-and-alignment.md	112	0da886781279	ce364b11179d	1	Checks generated words and times captions
 skills/elevenlabs/voice-design.md	93	ba1b381a9711	8bdd9251d081	2	Describes and saves a new designed voice
 skills/elevenlabs/voice-job-router.md	96	c55efbd8297f	-	0	Chooses isolation, voice change or dubbing for a recording
 skills/elevenlabs/voice-settings.md	102	b55d6455600f	d144981443e8	2	Sets and corrects voice settings from a named cause
-skills/elevenlabs/voices.md	102	88b708335342	4eb535b06a7d	3	Chooses a voice and keeps clone consent
+skills/elevenlabs/voices.md	107	8662e32cd02a	-	0	chooses a voice by automated listening and records its id
 skills/elevenlabs/worked-examples.md	140	23b76634aab7	-	0	Shows three complete voice jobs with costs and checks
 skills/external/_blender-bridge/SKILL.md	117	17e0d978db1e	a6477e27a682	1	Fits the Blender skills to our jobs and rules
 skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	blender-animation: record source, licence and file hashes

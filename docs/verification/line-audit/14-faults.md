@@ -380,3 +380,13 @@ One line a fault: file, line after mending, said, now, why.
   reading-4): said emails in scope; now client's own send. Rule 4uf.
 - skills/arabic-editor/playbooks/run-the-arabic-gate.md (page reading,
   reading-4): said render a film frame; now cropped caption still. Rule 4ox.
+
+- skills/blender/b4-abstract-loops.md (page reading, left-407 A): said code-made
+  shapes delivered, downloaded HDRIs; now study only, built light panels. Rule
+  5bd, 4sd.
+- skills/blender/b4-generated-hybrid.md (page reading, left-407 A): said CC0
+  texture for ordinary surfaces; now shader we build. Rule 4sd.
+- skills/blender/b4-playbook-product.md (page reading, left-407 A): said 4K
+  label texture; now 2048 px. Rule no 4K.
+- skills/blender/city-sky-light-atmosphere.md (page reading, left-407 A): said
+  stars drawn by noise; now generated night plate. Rule 5bc.

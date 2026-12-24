@@ -42,7 +42,7 @@ look; see `../../frameworks/format-and-look.md`.
 5. For a generated film, make test frames with the real tool and
    keep the prompt and seed with each; see `media-generation`.
 6. Show the client the book before any shoot or batch; take notes
-   (the one free round, 5ba).
+   before the lock.
 7. Lock the book. A change after lock is a change note.
 
 ## Rules

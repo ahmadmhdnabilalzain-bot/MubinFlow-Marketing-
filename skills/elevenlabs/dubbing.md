@@ -5,8 +5,8 @@ Verified: 2026-12-14 (overview page re-read)
 Dubbing translates audio or video into other languages with the original voices
 carried over and the background kept [S44]. The product's code holds a dubbing
 call (create, poll, fetch; see [adapter and gaps](adapter-and-gaps.md)).
-A dubbing job is scoped with the client first (languages, duration,
-price); this file says what to ask and what it costs.
+A dubbing job is scoped from the order first (languages, duration); this
+file says what to check and what it costs us.
 
 ## Models and what they allow
 
@@ -116,8 +116,8 @@ without; Dubbing Studio USD 0.50 and legacy [S11].
 - One voice-over made here, needing English and Arabic: re-generate
   from two scripts; dubbing adds a transcription and a cost for no
   gain.
-- A 90-minute interview in three languages: split by language and
-  check the 3-concurrent-job limit; ask the owner before the spend.
+- A 90-minute interview in three languages: subtitle it; dubbing would
+  clone the speakers' real voices.
 - A film that needs line-by-line control: not this tool on a plan;
   Enterprise only; on a plan, re-generate from a corrected script.
 - Free tier: watermarked; never for client work.

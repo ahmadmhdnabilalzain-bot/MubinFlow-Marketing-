@@ -254,3 +254,10 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+
+- skills/video-production/ai-video.md (page reading, left-407 A): said swap
+  dialect to MSA; dub own speech; now keep choice; captions. Rule 5bf, no
+  cloning.
+- skills/video-production/camera-movement-and-lenses.md (page reading, left-407
+  A): said 25 or 50 fps under mains; now fixed shutter, 30 to 60 or 24. Rule
+  5ai.

@@ -106,12 +106,12 @@ skills/ecommerce/store-platforms.md	117	fde93afe4de5	-	0	choose Shopify or WooCo
 skills/ecommerce/store-structure.md	133	717c7bf500e8	08de426b602c	2	structure menus, search, filters and home page
 skills/ecommerce/uae-landscape.md	101	0ba4849e7b3d	-	0	pick own store, marketplace, quick commerce or social routes
 skills/ecommerce/unit-economics.md	98	5af5dde6a1c4	-	0	compute contribution, break-even and acquisition cost per order
-skills/elevenlabs/SKILL.md	123	818fe9caee1d	-	0	route an audio job to its file and gate paid calls
+skills/elevenlabs/SKILL.md	122	f05f79d63045	c94572b94d15	1	routes all ElevenLabs audio work and sets operating principles
 skills/elevenlabs/adapter-and-gaps.md	147	35e4163655d2	d8cec6bdccbf	1	know what the product's audio adapter does and refuses
 skills/elevenlabs/arabic-and-gulf.md	140	85c1b2c84eac	b50115774374	1	write Arabic scripts, pick a voice and check delivery
 skills/elevenlabs/audio-isolation-and-effects.md	124	fe2c363a03c7	fd0fb9ac7b76	1	clean a recording, change a voice or add room sound
 skills/elevenlabs/dialogue.md	100	2c4f3c6f1a54	-	0	write and call two-voice audio within its limits
-skills/elevenlabs/dubbing.md	123	b4668a740b95	581c991bec34	1	scope and price a dub before any language run
+skills/elevenlabs/dubbing.md	123	7cb30a80741b	fdca16c848be	2	explains dubbing models, API flow, limits and cost
 skills/elevenlabs/errors-and-recovery.md	96	58a6e2449ddb	1f26439e1b7f	1	handle each audio API error without paying twice
 skills/elevenlabs/judging-output.md	111	65772f8420ee	261565540f55	2	measure and read back each clip before passing it
 skills/elevenlabs/models-and-limits.md	101	63407e9fe1f0	02d7718b358a	1	name the model, its limits and price before calling

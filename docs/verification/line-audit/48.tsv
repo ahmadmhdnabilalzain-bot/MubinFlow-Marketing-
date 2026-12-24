@@ -1,18 +1,18 @@
-skills/web-library/open-3d-libs.md	210	a81fb473fe90	5d2a96e5e676	1	Choose open 3D libraries and shader tools by licence for scenes
-skills/web-library/open-3d-sites.md	168	587d1b396bb6	-	0	Borrow techniques from open-source 3D website projects, rebuilt openly
-skills/web-library/open-3d-threejs-2.md	256	e2519b80a954	-	0	Apply three.js example techniques for materials, loaders and geometry
-skills/web-library/open-3d-threejs-3.md	258	c99a1f80e673	-	0	Apply three.js example techniques for lighting, post and particles
-skills/web-library/open-3d-threejs-4.md	155	4c674a275ee3	-	0	Apply three.js example techniques for physics, portals and instancing
-skills/web-library/open-3d-threejs.md	263	7be3bd9b672e	-	0	Start three.js scenes from the official examples for core techniques
+skills/web-library/open-3d-libs.md	214	b61a63a6ed7f	-	0	points to 3D tooling for compression, device tiers and viewers
+skills/web-library/open-3d-sites.md	172	32617115cf5b	2bbe23da621b	3	offers wobbling shader blobs behind a hero's page text
+skills/web-library/open-3d-threejs-2.md	260	ead355897388	-	0	studies colour grading, water, sky and portal examples for heroes
+skills/web-library/open-3d-threejs-3.md	262	b97bb7a5f333	-	0	offers material, lighting, loading and multi-view examples for models
+skills/web-library/open-3d-threejs-4.md	159	c444c82edc31	-	0	offers batching, picking, cutaway and GPU simulation examples as study
+skills/web-library/open-3d-threejs.md	267	08de835383b2	-	0	offers glass, variants, compression, instancing and post-effect examples
 skills/web-library/open-3d-transitions-2.md	69	3a6e5ac8cecc	-	0	Pick further open image and scene transition effects with licences
-skills/web-library/open-3d-transitions.md	277	ff33b9de3c38	-	0	Pick open shader transitions between images or pages
+skills/web-library/open-3d-transitions.md	281	887ab5bbc8ed	-	0	offers page transition ideas rebuilt with Motion, not GSAP
 skills/web-library/open-motion-grid.md	198	2bbf1fc99d8d	-	0	Build animated grid and gallery layouts from open demos
 skills/web-library/open-motion-hover.md	170	6b21a13e96a8	-	0	Design hover effects for links, images and cards openly
 skills/web-library/open-motion-libraries.md	93	a02ba76e4952	6ff225516487	1	Explains how Motion scroll, stagger and Open Props really work
 skills/web-library/open-motion-more.md	246	92970ea15678	4986e13f23eb	1	Offers slideshows, trails, menus and persistence, smooth scroll studied only
 skills/web-library/open-motion-pages.md	151	796035350a37	-	0	Plan page transitions from open demos using browser APIs
 skills/web-library/open-motion-platform.md	246	b3c3260eaa20	5085dfff71e2	2	Offers View Transitions, CSS scroll motion and bilingual Arabic patterns
-skills/web-library/open-motion-reveal.md	152	d9f27229eed7	-	0	Build reveal-on-scroll effects for images and text blocks
+skills/web-library/open-motion-reveal.md	156	c8e89c83b166	-	0	offers cursor, wipe, trail and tilt ideas to rebuild
 skills/web-library/open-motion-scroll.md	237	255cccbdddd4	-	0	Design scroll-driven motion sections that keep native scroll
 skills/web-library/open-motion-type.md	240	3702174e84f5	a8dc6f76b537	1	Offers letter and word effects with Arabic-safe handling
 skills/web-library/peachweb-agency.md	85	3895d57c76fc	6ff82070099a	1	Study agency and studio 3D sites for hero and layout technique
@@ -44,13 +44,13 @@ skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link 
 skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
 skills/zernio/errors-and-retries.md	124	78b472395e4a	-	0	Retry failed posts safely with idempotency keys
 skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	a052f1fcdcd8	2	copies worked scheduling months for a B2B firm and gym
-skills/zernio/examples-cafe-clinic.md	147	3da41f638b47	-	1	Follow worked scheduling examples for a cafe and clinic
+skills/zernio/examples-cafe-clinic.md	147	92443c94cb50	-	0	shows scheduling calls, scopes, traps and a reply rule
 skills/zernio/facebook-posting.md	77	606b3df31318	-	0	Post to Facebook Pages within format and cap rules
 skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, reel and story to Instagram
 skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format
 skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	2a483f2a0b1c	1	Upload media once and attach it within size limits
 skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, YouTube, Threads, X and other platforms
-skills/zernio/playbook-schedule-a-month.md	139	5366a0e12330	7a825f4be3e0	4	runs a client's scheduling month from connect to monthly note
+skills/zernio/playbook-schedule-a-month.md	139	93a969a8cdb5	-	0	connects, checks, gets release, queues and logs a client's month
 skills/zernio/posting-request.md	102	294ee431dee2	-	0	build a post request and read its status
 skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
 skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps

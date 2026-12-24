@@ -8,12 +8,11 @@ Verified: 2026-12-06
 
 ## When AI helps and when it does not
 
-Helps: concept visuals and animatics, B-roll of generic scenes,
-backgrounds, product-in-scene mockups clearly labelled, translation
-and dubbing of the client's own speech, Arabic and English voice-over
-of an approved script, captions, clean-up (noise). We use no upscaler: 720p
-footage in a 1080p
-film is enlarged by a plain resize.
+Helps: concept visuals and animatics, B-roll of generic scenes, backgrounds,
+product-in-scene mockups clearly labelled, translation of the client's
+speech into captions (no dubbed clone of a real voice), Arabic and English
+voice-over of an approved script, captions, clean-up (noise). We use no
+upscaler: 720p footage in a 1080p film is enlarged by a plain resize.
 
 Does badly (check every output): hands, text and logos, Arabic
 lettering, accurate product details, real places, real UAE dress and
@@ -108,7 +107,7 @@ policy only.
   gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`)); no model rates the
   accent (Gemini never touches Arabic), so write "accent not verified"
-  and use Modern Standard before the video is made public.
+  and keep the dialect the client chose, else Modern Standard (5bf).
 
 ## Rights
 

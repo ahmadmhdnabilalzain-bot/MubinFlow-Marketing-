@@ -140,3 +140,6 @@ Line numbers are those of the text as read.
 
 - skills/zernio/media-and-uploads.md (page reading, reading-4): said 30 fps; now
   film keeps its own rate. Rule 5ai.
+
+- skills/web-library/open-3d-sites.md (page reading, left-407 A): said code
+  blobs as hero background; now study only. Rule 5bc.

@@ -118,8 +118,8 @@ that misleads [S12].
   describe the sound.
 - A radio spot with generated music on a standard plan: radio is
   excluded; Enterprise music terms or a different source.
-- A clone made for one campaign reused on the next: the consent file
-  names the uses and the term; a new use needs a new signature.
+- A client's own voice clone reused on a later campaign: their consent
+  file must cover the use and the term. We make no clone.
 
 ## Choosing
 

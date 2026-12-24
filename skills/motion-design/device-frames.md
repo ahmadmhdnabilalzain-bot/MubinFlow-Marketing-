@@ -85,8 +85,8 @@ A device is filmed; its screen should show something else.
 
 An Arabic app renders right to left inside the frame: content flows
 from the right and the back icon points right. The device frame does
-not mirror. A rebuilt screen mirrors layout and motion together
-(video-editing `motion-numbers.md`) and keeps numerals as the product
+not mirror. The client records the screen with the product set to Arabic:
+we never mirror or rebuild it (5bd), and numerals stay as the product
 shows them; the machine Arabic check and the reader panel check the screens.
 
 ## Checks
@@ -107,7 +107,7 @@ From code measures and the watching note:
 - Content pinned to the old screen's average position but not tracked
   through the move: it slips.
 - A screen brighter than the room it lights.
-- A rebuilt screen with a version of the product that no longer
+- A recorded screen showing a version of the product that no longer
   exists.
 - Text too small to read, shown for 3 seconds because the frame is
   pretty.
@@ -130,8 +130,8 @@ Pick by the brief; the picks are judgment. [judgment]
 - Generic phone against a named model: use a generic device picture unless the
   client owns the product or has permission for the device's look;
   trademarks and trade dress are a rights question, not a craft one.
-- Right-to-left products: mirror the screen content and the gesture
-  arrows, never the device frame or the hardware buttons.
+- Right-to-left products: the client records the screen in Arabic; never
+  mirror or rebuild it (5bd), nor the frame or the hardware buttons.
 
 Traps: a frame that matches no real aspect ratio (a 9:16 screen in a
 9:19.5 body); text on the screen under 32 px at the canvas size; a

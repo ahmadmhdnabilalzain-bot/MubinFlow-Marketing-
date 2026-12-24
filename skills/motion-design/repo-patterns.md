@@ -188,7 +188,7 @@ generation](code-or-generation.md).
   colour line; quality bar; positive constraints. The descriptor is
   pasted verbatim; no negative-prompt block [S75].
 - Iterate by changing one line a version; log each take; only accepted
-  takes reach the edit; at ten to fifteen tries simplify the shot [S75].
+  takes reach the edit; after two paid makes simplify the shot (4k).
 - Take from it for our generation plan: the lock gate, the one-line-change
   rule and the selects-only edit; leave the folder names.
 

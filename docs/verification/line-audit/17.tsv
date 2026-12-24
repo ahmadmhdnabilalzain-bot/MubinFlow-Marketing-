@@ -81,7 +81,7 @@ skills/colourist/playbooks/client-review-session.md	148	6d1bf6620ae9	6500d339966
 skills/colourist/playbooks/deliver-for-platforms.md	96	0fa9c0b49112	-	0	Checks levels and tags before platform exports.
 skills/colourist/playbooks/deliver-hdr-or-not.md	146	22fae9726a3d	5fda58d131bd	2	Decides SDR only or HDR master with evidence.
 skills/colourist/playbooks/grade-a-film.md	103	5d21881390aa	-	0	Orders the full grade of a signed rough cut.
-skills/colourist/playbooks/grade-generated-footage.md	107	6f08cd0dabcc	-	0	Grades or refuses model-made footage.
+skills/colourist/playbooks/grade-generated-footage.md	107	573a0c6fafc5	060058e6afea	1	grades generated shots, cures faults, sends uncurable ones back
 skills/colourist/playbooks/grade-to-the-real-place.md	95	6dccf186a998	-	0	Grades to the real place, hour and person.
 skills/colourist/playbooks/hook-and-cover-frame.md	104	f0d94fa93ede	-	0	Makes first seconds and cover read on phones.
 skills/colourist/playbooks/keep-the-product-true.md	169	13c67018cba2	-	0	Holds product colour and refuses claim-creating grades.

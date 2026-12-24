@@ -94,7 +94,7 @@ From code measures and the watching note and the spec:
 Rimal Roastery, brewing gear, 9:16, 30 fps. Beat: the kettle spout
 named at frame 96. Spotlight in 9 frames from 90 (scrim 50 per cent,
 feather 12 px); ring draws on from 93 over 9 frames, stroke 4 px, accent
-`#C8742B`; label "Gooseneck spout" rises 6 frames later and holds 36
+`#C8742B`; label "Gooseneck spout" rises with it at 93 and holds 36
 frames; out 6 frames from 141. Next beat's lead starts at 144.
 
 ## Failure modes

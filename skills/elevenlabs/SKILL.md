@@ -57,11 +57,11 @@ release (the client releases: release level, LEDGER 4a).
 5. Change one setting at a time and keep the seed and the text
    fixed when comparing takes.
 6. The product never clones a real person's voice, consent or not.
-7. Arabic is a language with many spoken forms: say which form the audience
-   speaks, check the voice on the exact lines (free previews, transcript), and
-   let the gulf-reader's
-   attested-usage voice step (`../gulf-reader/frameworks/attested-usage.md`)
-   approve before release.
+7. Arabic has many spoken forms: Modern Standard unless the client asked
+   for a dialect on the order (4rh, 5bf); check the voice on the exact lines
+   (free previews, transcript), and let the gulf-reader's attested-usage voice
+   step (`../gulf-reader/frameworks/attested-usage.md`) approve before
+   release.
 8. Report what the platform does not say as unknown and name what
    to measure, never as a fact.
 9. One voice track per piece (ledger 4df): record or generate the

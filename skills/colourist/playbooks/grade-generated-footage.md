@@ -67,9 +67,9 @@ instead, and list the plate as an open item with both readings.
 
 ## Quality gate
 
-Each shot carries a verdict; the refused ones are listed with a
-person; the cures are within the numbers; the scene passes the strict
-table.
+Each shot carries a verdict; the refused ones are listed with the
+reason and go back to generation (within its two attempts); the cures are
+within the numbers; the scene passes the strict table.
 
 ## Output
 

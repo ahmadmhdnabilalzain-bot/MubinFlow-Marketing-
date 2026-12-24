@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"617b37fd5a",
+   "hash":"e968318cc7",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -227,7 +227,7 @@
   ]},
   {"file":
    "creative-review.md",
-   "hash":"899924b521",
+   "hash":"5a0ac4abd9",
    "tags":[
    "compliance","dates","claims","creative","rules","brand","calendar",
    "numbers"
@@ -273,9 +273,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"f25ec7d9c6",
+   "hash":"65340b286e",
    "tags":[
-   "client","action","names","price","reads","claim","first","month"
+   "client","price","action","names","reads","claim","figure","first"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -963,9 +963,9 @@
   ]},
   {"file":
    "g8-renewal-price-rise-tharwa.md",
-   "hash":"f7d1089250",
+   "hash":"bc69822252",
    "tags":[
-   "price","march","rate","scope","term","clients","example","full"
+   "price","march","rate","scope","term","asks","clients","example"
   ],"sections":[
    [1,1,"Example: a renewal with a price rise (Tharwa Advisory)"],
    [11,2,"Calendar"],

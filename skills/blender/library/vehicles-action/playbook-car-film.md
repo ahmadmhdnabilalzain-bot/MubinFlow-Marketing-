@@ -5,8 +5,9 @@ Verified: 2026-12-14 (read in full; arithmetic re-done: 12 s of 3D at
 with 20 per cent, AED 10.6; the encode flags run on FFmpeg 6.1.1).
 
 Read for: a car, van, bus or bike film for a client: a rental or
-dealer reel, a launch teaser, a chase, a road-trip ad. All vehicles
-are invented designs.
+dealer reel, a launch teaser, a chase, a road-trip ad. A client's
+own vehicles come from their photographs or supplied models; any other
+vehicle is an invented design.
 
 ## Choosing
 
@@ -118,7 +119,7 @@ Arabic and English.
 - Shots (450 frames): 1 low front wheel pass (2 s); 2 chase camera,
   90 km/h (3 s); 3 side tracking (2 s); 4 drone orbit (3 s); 5 rear
   with heat shimmer (2 s); 6 end card (3 s, 2D).
-- Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, HDRI sunset,
+- Settings: Cycles, shutter 0.5, denoised, 1080 x 1920, built sunset sky,
   shake from Camera Shakify [S623]. Sample timing 22 s a frame on an
   L40S (an example; measure yours): 360 3D frames x 22 s = 7,920 s,
   2.2 h, USD 2.40, plus 20% = USD 2.88, about AED 11; two re-renders

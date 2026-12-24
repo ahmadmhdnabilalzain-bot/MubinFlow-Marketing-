@@ -878,3 +878,9 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/playbooks/wireframe-and-component-rules.md, line 130.
   Said: footer links and toolbars from 24 px. Now: 44 px on a phone. Why: the
   page's own phone target.
+
+- skills/elevenlabs/SKILL.md (page reading, left-407 A): said say which form the
+  audience speaks; now client's choice, else MSA. Rule 4rh, 5bf.
+- skills/elevenlabs/dubbing.md (page reading, left-407 A): said price with
+  client, owner approves spend, dub an interview; now order scope, budget,
+  subtitle. Rule 5ca, 4gi, no cloning.

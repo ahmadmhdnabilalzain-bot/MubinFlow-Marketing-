@@ -5,38 +5,38 @@ skills/blender/engine-support.md	97	ef31889d13be	cf43dcefd595	2	See which edits 
 skills/blender/headless-troubleshooting.md	153	56fe5cd13085	-	0	Diagnose a Blender run that fails without a screen
 skills/blender/judging-a-finish.md	136	809736eb63ac	63051ff7e399	3	Judge a rendered finish on stills and numbers before passing
 skills/blender/lens-and-finish-effects.md	140	bc43875376fa	-	0	Add bloom, grain, vignette and lens effects in measured amounts
-skills/blender/library/characters/character-grease-pencil-2d.md	178	6bfb06a64f8b	-	0	Draw and animate flat two-dimensional characters with Grease Pencil
+skills/blender/library/characters/character-grease-pencil-2d.md	178	ae7d8281cb69	-	0	animates generated or supplied 2D art; script never draws the character
 skills/blender/library/characters/character-hair-cloth-crowds.md	263	3cf9934db970	7b93d5a4fbab	1	Cost hair, cloth and crowd work before promising a character
 skills/blender/library/characters/character-lipsync.md	197	bf9215a1cb45	d92dcd31e612	5	Turn supplied speech into timed mouth shapes on a rig
-skills/blender/library/characters/character-looks-photoreal.md	170	676b298c35a9	6d34d5fe2d11	3	Know what a realistic human look needs and its limits
+skills/blender/library/characters/character-looks-photoreal.md	170	3b70ac45b1a0	-	0	shades and lights invented faces; never a digital double or Emirati
 skills/blender/library/characters/character-looks-toon-npr.md	207	f9a656b8e7e5	-	0	Shade cartoon characters with outlines and flat colour bands
 skills/blender/library/characters/character-mocap-retarget.md	216	603cefc4cdd2	8af7ed9ff9d2	1	Move licensed motion capture onto another character skeleton
-skills/blender/library/characters/character-modelling-retopo.md	221	d3d95c10c7a5	fd0aad31e6dd	1	Prepare a character mesh so that it bends cleanly
+skills/blender/library/characters/character-modelling-retopo.md	224	07ada4b64603	cacf0cc58afa	3	picks a route to a deformable body and checks its topology
 skills/blender/library/characters/character-rigging-skinning.md	260	d353e2871ff3	-	0	Build a skeleton and weights and test the poses
 skills/blender/library/characters/index.md	58	7c17670ae089	43ac1a8652aa	1	Route a character request to the right study and playbook
 skills/blender/library/characters/playbook-char-2d-mixed.md	81	69fceff74272	-	0	Run a flat character over three-dimensional or filmed backgrounds
 skills/blender/library/characters/playbook-char-crowd-mocap.md	87	2eb121fd030d	-	0	Fill a scene with repeated animated people from licensed motion
-skills/blender/library/characters/playbook-char-lipsync-talker.md	94	4608f093df19	-	0	Deliver a talking character from a checked voice track
+skills/blender/library/characters/playbook-char-lipsync-talker.md	95	47a49376bfe8	-	0	voices an invented guide with a synthetic voice and keys mouth cues
 skills/blender/library/characters/playbook-char-mascot-3d.md	108	9d67ad1e67df	-	0	Build and animate a brand mascot from a supplied model
 skills/blender/library/characters/playbook-char-toon-anime.md	79	2f51b7e59d5e	116eca1629fb	1	Deliver a cel-shaded character shot and check its lines
-skills/blender/library/characters/repos-b3.md	300	1c7955da7c37	b2fda9b4a722	2	Choose character add-ons and sources by licence and state
+skills/blender/library/characters/repos-b3.md	300	f9b76b2c9461	86aa51e60917	5	registers character and capture repositories with use or reject verdicts
 skills/blender/library/vehicles-action/destruction.md	181	37d64d1fa2a6	-	0	Break objects into pieces and bake a controlled collapse
 skills/blender/library/vehicles-action/fire-smoke-explosions.md	194	b59c2311bc77	f8e19fc9aaa7	2	Simulate fire and smoke within a known disk and time cost
 skills/blender/library/vehicles-action/index.md	52	b050fe17b2bf	-	0	Route a vehicle or action request to its study
-skills/blender/library/vehicles-action/playbook-car-film.md	134	7d3936bf4075	-	0	Run a car film from supplied model to checked frames
+skills/blender/library/vehicles-action/playbook-car-film.md	134	9c8df4f3b40a	763373b45305	2	takes a car reel from shot list to encoded file
 skills/blender/library/vehicles-action/playbook-destruction-explosion.md	137	587b15272b7e	2740b1ded424	2	Run a blast or collapse shot with safety and cost limits
-skills/blender/library/vehicles-action/playbook-shooter-style.md	128	e7dff6e95493	7770e2c2a36e	1	Make an original first-person action shot without copying games
+skills/blender/library/vehicles-action/playbook-shooter-style.md	130	b64aa24b202a	-	0	builds non-graphic game-style action reels with invented props and safe flashes
 skills/blender/library/vehicles-action/repos-vehicles-action.md	184	8aa784d23d65	1a3e17d64b9f	1	Choose vehicle and effect add-ons by licence and state
 skills/blender/library/vehicles-action/shooter-style-action.md	132	2dee7499edfa	90338fcffe1f	2	Stage gun-view camera moves, flashes and tracers in code
 skills/blender/library/vehicles-action/sim-caches-and-cost.md	134	02bca9310d4f	9a5e7373daa1	3	Price simulation bakes and caches before quoting a shot
 skills/blender/library/vehicles-action/speed-cues-and-camera.md	152	8e4f85a0dea5	045b430a2178	8	Make a vehicle look fast by camera, blur and ramps
-skills/blender/library/vehicles-action/vehicle-materials-lighting.md	126	ae26fa6bba4c	-	0	Shade paint, glass and tyres and light them like adverts
-skills/blender/library/vehicles-action/vehicle-modelling-rigs.md	131	229fab5ec03f	0723260701d0	1	Rig a supplied vehicle so wheels and steering behave
+skills/blender/library/vehicles-action/vehicle-materials-lighting.md	126	310aed5296c3	-	0	shades paint, chrome and glass; lights studio, night and wet road
+skills/blender/library/vehicles-action/vehicle-modelling-rigs.md	132	f9734c447f00	283ffcd13516	1	rigs wheels, steering and body on a supplied or generated vehicle
 skills/blender/library/vehicles-action/vehicle-motion-paths.md	126	ad4c412b8f67	cccc54f124f9	1	Drive a vehicle along a curve with matched wheel spin
 skills/blender/playbook-3d-routes.md	141	f8e6f99ce364	5cfe7b99a23f	1	choose turntable, gem macro or tower routes from a supplied model
-skills/blender/playbook-city-and-environment.md	207	8d7c6f5ebc4c	-	1	Run a city or landscape flythrough from brief to delivery
+skills/blender/playbook-city-and-environment.md	207	4df777dd369d	-	0	orders a city job from layout to render, with budget stops
 skills/blender/playbook-creator.md	102	b6675401d657	-	0	Edit a creator's own footage in the video sequence editor
-skills/blender/playbook-generated.md	118	d22498e9010b	d38afa331a3f	1	Finish generated pictures and clips inside Blender with disclosure
+skills/blender/playbook-generated.md	118	fe287c697b6c	-	0	conforms, grades and labels approved generated clips into one film
 skills/blender/playbook-live-action.md	120	274e29178e35	42b370390032	1	Cut filmed footage with tracking, grade and titles
 skills/blender/playbook-motion-led.md	102	ee0f53721ce1	-	0	Build a motion graphic piece where type leads the film
 skills/blender/playbook-product.md	116	08434e207a49	5d77c56654c6	2	Render a supplied product model as a short advert
@@ -44,10 +44,10 @@ skills/blender/python-headless.md	162	1c879ebaeaf8	-	0	Write Blender scripts tha
 skills/blender/python-recipes.md	172	f770c16740a5	dee1f592a9c8	2	Copy tested script patterns for common Blender jobs
 skills/blender/render-engines-and-cost.md	132	1bb6fea8f363	-	0	Choose a render engine and price the render hours
 skills/blender/render-output-settings.md	289	8dccc096538c	-	0	Look up resolution, frame rate, format and film settings
-skills/blender/repos-and-add-ons.md	220	f1e106dfbb94	292ce70e38ce	3	Vet add-ons and asset sources before a client piece
-skills/blender/repos-b4.md	146	ad1d550c2e37	0e2ee4edef47	1	Vet further tools for cities, fluids and tracking by licence
+skills/blender/repos-and-add-ons.md	225	d8c546fc42cf	bc2197aa3be8	2	registers city, building, map and render tools with verdicts
+skills/blender/repos-b4.md	148	ddc5b3e625ec	8a3068781f0e	4	points product and loop work to add-ons and free libraries
 skills/blender/sound-in-blender.md	104	8b516a8d81ea	9f78ec0c83e5	2	Place and check a soundtrack inside the video sequence editor
-skills/blender/sources.md	2420	5b283acf70c0	-	0	Look up the source behind each numbered claim in Blender files
+skills/blender/sources.md	2420	18fe17b654bb	-	0	lists the cited pages and what each one supports
 skills/blender/strip-reference.md	292	ba3670477c87	-	0	Look up every sequencer strip property with its range
 skills/blender/three-d-animation-rigging.md	264	a6179542445c	-	2	Keyframe objects and simple rigs and read the curves
 skills/blender/three-d-arabic-text.md	256	f1c42e6fad77	-	0	Get shaped Arabic into a scene as picture or outline
@@ -57,7 +57,7 @@ skills/blender/three-d-grease-pencil.md	177	532a6b0920a9	d0d1f19ef968	1	Make dra
 skills/blender/three-d-lighting-camera-choosing.md	35	b58f8566da7c	0d14ec90e629	1	Choose a lighting setup and lens for the shot's purpose
 skills/blender/three-d-lighting-camera.md	300	9abd0de5ba7c	-	0	Set lights, lenses, focus and camera moves with numbers
 skills/blender/three-d-marketing.md	123	f93bd7245787	5a4661311923	1	Plan a three-dimensional advert from brief to finished shots
-skills/blender/three-d-materials.md	216	c2f14554b8e2	-	0	Build shader materials and check them under light
+skills/blender/three-d-materials.md	216	56c151e45c6f	3dc752396356	4	sets product-shot materials, including a scripted inner liquid
 skills/blender/three-d-modelling.md	208	26f3962b3bb2	7902244246fa	1	Prepare and check geometry for tests and supplied models
 skills/blender/three-d-simulations.md	259	ab860b2c8b46	4a94072f49a5	2	Choose and bake cloth, rigid body and fluid simulations
 skills/blender/tracking-and-stabilisation.md	101	39c7ac1ebf33	-	0	Track filmed footage and steady or attach elements to it

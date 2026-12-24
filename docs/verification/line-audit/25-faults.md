@@ -108,3 +108,8 @@
 - skills/external/_bridge/SKILL.md (page reading, reading-4): said no line on
   app screens or drawn pictures; now own capture; nothing drawn by code. Rule
   5bc, 5bd.
+
+- skills/elevenlabs/recipes.md (page reading, left-407 A): said deliver phone
+  prompt, consented voice; now client converts, designed voice. Rule no cloning.
+- skills/elevenlabs/terms-and-rights.md (page reading, left-407 A): said reuse a
+  clone on new signature; now we make no clone. Rule no cloning.

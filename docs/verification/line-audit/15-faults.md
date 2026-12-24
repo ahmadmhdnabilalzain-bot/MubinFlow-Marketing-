@@ -549,3 +549,22 @@ Line numbers are those of the text as read.
   own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
   own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
   [S521...". Why: contradicts another page.
+
+- skills/blender/library/characters/character-modelling-retopo.md (page reading,
+  left-407 A): said free MPFB bodies in client films; now generated or supplied;
+  MPFB study only. Rule 4sd, 5bd.
+- skills/blender/library/characters/repos-b3.md (page reading, left-407 A): said
+  USE free assets; our own performer; now study only; client's capture. Rule
+  4sd, 4so.
+- skills/blender/library/vehicles-action/playbook-car-film.md (page reading,
+  left-407 A): said downloaded HDRI; all vehicles invented; now built sky;
+  client's own from photos. Rule 4sd, 5bd.
+- skills/blender/library/vehicles-action/vehicle-modelling-rigs.md (page
+  reading, left-407 A): said free-library cars as props; now none in client
+  work. Rule 4sd.
+- skills/blender/repos-and-add-ons.md (page reading, left-407 A): said verdict
+  use on free libraries; now study only. Rule 4sd.
+- skills/blender/repos-b4.md (page reading, left-407 A): said free textures
+  start point; code scenes used; now tests only. Rule 4sd, 5bd.
+- skills/blender/three-d-materials.md (page reading, left-407 A): said scripted
+  liquid mesh, 4K maps; now model's own liquid, 2048 px. Rule 5bd, no 4K.

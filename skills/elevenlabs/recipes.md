@@ -29,8 +29,8 @@ route is stated where it limits the recipe (see
 ## 3. Phone or IVR prompt
 
 - Route: speech with a telephony format, `ulaw_8000` or `alaw_8000`,
-  or pcm at 8 kHz or 16 kHz [S2]. The adapter makes mp3 only; deliver mp3
-  and let the client convert.
+  or pcm at 8 kHz or 16 kHz [S2]. The adapter makes mp3 only; the client
+  converts it for their phone system.
 - Script: complete sentences, no tags, short menu options, digits spoken
   one by one with commas [S8][judgment].
 - A phone prompt is not a service we sell: advice only. The adapter
@@ -84,8 +84,9 @@ route is stated where it limits the recipe (see
 
 ## 10. Voice change for a presenter
 
-- Route: voice changer with a consented target voice and a clean take
-  [S17]. In the code (`eleven-convert.ts`): run it through the router.
+- Route: voice changer with a designed or library target voice and a clean
+  take [S17]; never a real person's voice, consent or not. In the code
+  (`eleven-convert.ts`): run it through the router.
 
 ## 11. Captions for a generated voice-over
 

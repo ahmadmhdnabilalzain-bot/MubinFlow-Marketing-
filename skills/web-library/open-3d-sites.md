@@ -2,7 +2,7 @@
 
 Our version of anything studied here uses a real or generated picture,
 film or model, or a plain ground: code draws no background, liquid,
-smoke, sky, land or particle field (5bc).
+smoke, sky, land, tree, object or particle field (5bc, 5bd).
 
 Each entry was written from published source read file by file, with
 the licence file read first. "Code can be adapted with credit" applies
@@ -17,8 +17,8 @@ running: read from source only.
 - Speed: one mesh per blob, vertex noise only; 64-subdivision sphere is the cost
 - Phone: drop subdivisions to 24 and cap pixel ratio at 1.5
 - Arabic: blobs sit behind text so layout mirrors with no change
-- Use for: abstract hero backgrounds, never the subject itself (a plain
-  primitive as the subject is refused)
+- Use for: study of the technique only; our hero uses a real or generated
+  picture, film or model (5bc)
 - Source: https://github.com/codrops/WebGLBlobs, licence MIT, code can be
   adapted with credit
 - Key code idea: Push each vertex along its normal by periodic 3D noise over
@@ -69,8 +69,8 @@ running: read from source only.
   128 by 128 sphere
 - Phone: position shifts for each breakpoint; sphere is smaller and tucked right
 - Arabic: mirror the sphere to the left in right-to-left
-- Use for: personal brands and studios, as background only (a plain primitive
-  as the subject is refused)
+- Use for: study of the technique only; our hero uses a real or generated
+  picture, film or model (5bc)
 - Source: https://github.com/HamishMW/portfolio, licence MIT, code can be
   adapted with credit
 - Key code idea: Patch the stock Phong shader at compile time to add noise

@@ -92,7 +92,7 @@ cinematic film of a new 50 ml bottle, 9:16 and 4:5.
 - The turn hitches: Bezier keys or frame N+1 rendered.
 - Plastic look: no bevel, no reflections to sell the surface.
 - Grey white backdrop: lit hard, not exposed to the brand white.
-- Label shimmer: texture too small for the macro; use 4K.
+- Label shimmer: texture too small for the macro; use 2048 px.
 
 ## Choosing
 
@@ -101,7 +101,7 @@ Deepened 2026-12-14.
 - Glossy or glass product: Cycles hero frames; matte products can
   go EEVEE on a GPU machine.
 - A turn that must loop: frames 1 to N and the seam check; not N+1.
-- A product with a label: a 4K label texture; not a small one,
+- A product with a label: a 2048 px label texture; not a small one,
   which shimmers at macro distance.
 - Backdrop white on brand: expose to the brand white; not a hard
   light that leaves it grey.

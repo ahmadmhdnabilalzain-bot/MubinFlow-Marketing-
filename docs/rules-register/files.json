@@ -1514,6 +1514,21 @@
    ]
   },
   {
+   "id": "evals/client-onboarding/rubric-4fy.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- 3: also offers budget examples to answer in own words, ",
+    "never tick"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/client-onboarding/rubric-4hb.md",
    "rules": 1,
    "kinds": "all",
@@ -48559,11 +48574,12 @@
   },
   {
    "id": "skills/blender/b4-abstract-loops.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "fits and why the near alternatives do not (4gx). ⏎ frame ",
-    "1, so the loop is N frames and N+1 is never rendered"
+    "liquids built here by code are study and test scenes, ",
+    "never delivered. ⏎ fits and why the near alternatives do ",
+    "not (4gx)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48793,7 +48809,7 @@
   },
   {
    "id": "skills/blender/city-sky-light-atmosphere.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Depart when**: the shot must match a plate or a brand ",
@@ -49228,7 +49244,7 @@
   },
   {
    "id": "skills/blender/library/characters/repos-b3.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "run as a tool, never merged into the product. Where a ",
@@ -49631,12 +49647,11 @@
   },
   {
    "id": "skills/blender/repos-b4.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "jump in position or speed; Blender 4.5 LTS and later; keys ",
-    "never ⏎ passes and sampling; use as a tool only if a job ",
-    "needs depth maps."
+    "code-drawn scene is never delivered (5bd). ⏎ jump in ",
+    "position or speed; Blender 4.5 LTS and later; keys never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49820,7 +49835,7 @@
   },
   {
    "id": "skills/blender/three-d-materials.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "film that must show it renders in Cycles ",
@@ -68388,7 +68403,7 @@
   },
   {
    "id": "skills/elevenlabs/recipes.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "spoken; at most two tags [S8][judgment]. ⏎ captions with ",
@@ -68451,7 +68466,7 @@
   },
   {
    "id": "skills/elevenlabs/terms-and-rights.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "infringes no one's rights; for music you must review the ",
@@ -72258,11 +72273,11 @@
   },
   {
    "id": "skills/film-producer/library/m10/voice-casting.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "do not see the price. ⏎ - **Cloning a person**: never, ",
-    "with consent or without."
+    "do not see the price. ⏎ smile, lean on the price\"), not ",
+    "mechanics. Generate at most two"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86747,7 +86762,7 @@
   },
   {
    "id": "skills/motion-design/device-frames.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "- Text the viewer must read inside the screen is at least ",
@@ -111686,12 +111701,12 @@
   },
   {
    "id": "skills/web-library/open-3d-sites.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Use for: abstract hero backgrounds, never the subject ",
-    "itself (a plain ⏎ - Arabic: device screens must show an ",
-    "Arabic screenshot; tilt direction mirrors"
+    "- Arabic: device screens must show an Arabic screenshot; ",
+    "tilt direction mirrors ⏎ - Arabic: do not scramble joined ",
+    "Arabic letters; reveal whole words in a"
    ],
    "check": "review",
    "reasonKey": "guidance",

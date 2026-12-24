@@ -31,19 +31,19 @@
   ]},
   {"file":
    "ai-video.md",
-   "hash":"1010c1f97a",
+   "hash":"8335ba08b7",
    "tags":[
    "real","voice","client","compliance","content","checked","tools",
    "arabic"
   ],"sections":[
    [1,1,"AI-generated video, voice and avatars"],
    [9,2,"When AI helps and when it does not"],
-   [29,2,"Workflow"],
-   [54,2,"Disclosure and labels"],
-   [91,2,"Voice and avatars"],
-   [113,2,"Rights"],
-   [124,2,"Failure modes"],
-   [137,2,"Choosing"]
+   [28,2,"Workflow"],
+   [53,2,"Disclosure and labels"],
+   [90,2,"Voice and avatars"],
+   [112,2,"Rights"],
+   [123,2,"Failure modes"],
+   [136,2,"Choosing"]
   ]},
   {"file":
    "budgets-and-roles.md",
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"82ab4a0dad",
+   "hash":"eaf926ce74",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[

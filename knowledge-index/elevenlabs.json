@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4f2315660f",
+   "hash":"6cd43a14af",
    "tags":[
    "read","voice","calls","models","audio","every","music","speech"
   ],"sections":[
@@ -75,7 +75,7 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"c9c869da50",
+   "hash":"5ac8295989",
    "tags":[
    "dubbing","language","project","target","languages","transcript",
    "audio","video"
@@ -222,9 +222,9 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"c2f356d0ea",
+   "hash":"d7fdcc0555",
    "tags":[
-   "route","speech","voice","judgment","adapter","check","prompt",
+   "route","voice","speech","judgment","adapter","check","prompt",
    "dialogue"
   ],"sections":[
    [1,1,"Recipes by piece"],
@@ -238,9 +238,9 @@
    [71,2,"8. Ambience loop"],
    [78,2,"9. UI or product sound set"],
    [85,2,"10. Voice change for a presenter"],
-   [90,2,"11. Captions for a generated voice-over"],
-   [95,2,"Choosing between routes (decision rules)"],
-   [107,2,"Traps"]
+   [91,2,"11. Captions for a generated voice-over"],
+   [96,2,"Choosing between routes (decision rules)"],
+   [108,2,"Traps"]
   ]},
   {"file":
    "sound-effects.md",
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"7dd393d81f",
+   "hash":"8da7298ce7",
    "tags":[
    "music","voice","terms","plan","rights","client","consent","output"
   ],"sections":[

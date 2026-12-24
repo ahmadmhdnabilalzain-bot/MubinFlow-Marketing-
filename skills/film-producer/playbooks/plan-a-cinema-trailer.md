@@ -68,10 +68,9 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
    (`generation-specialist`, `fault-catalogue.md`). Done when no row
    is blank.
 9. Budget attempts per shot class (`frameworks/takes-and-attempt-
-   budget.md`). The cost sheet's takes (3:1 for hero shots at a 0.9
-   first-pass aim is four takes) price the shot; paid calls stop at two
-   on each step, and the piece never passes twice its estimate. Done when
-   the sum of declared steps equals the estimate.
+   budget.md`). Price each generated shot at one attempt, ceiling two
+   (4k); paid calls stop at two on each step, and the piece never passes twice
+   its estimate. Done when the sum of declared steps equals the estimate.
 10. Plan the versions from the master: see the table below. Markets:
     UAE only; foreign rows are removed, not priced, and the version
     count is UAE-only. Done when each version has a length, a ratio,

@@ -75,14 +75,13 @@ colour fields, gradients, wipes and bars of real figures may be code.
 
 ## Interface overlay
 
-- Fits: a tech product, smart-home, fleet or analytics story, drawn as
-  an invented screen. Not for: any piece that could read as security,
-  police or surveillance work. [judgment]
+- Fits: a tech product, smart-home, fleet or analytics story, over the
+  client's own screen recording or picture (5bd). Not for: any piece that
+  could read as security, police or surveillance work. [judgment]
 - Recognised by: thin cyan or one-colour linework, rings, brackets that
   snap onto a subject, numbers that roll and settle. [S50001]
-- Build: stroke draw-on in layers, seeded data, a bracket scaling 1.4
-  to 1.0 with a fast out; label every figure as illustration unless
-  real. [S50001][judgment]
+- Build: stroke draw-on in layers, real figures only (5bd), a bracket
+  scaling 1.4 to 1.0 with a fast out. [S50001][judgment]
 - Timing: digits roll 3 to 5 frames before settling; one alert colour
   change at the peak. [S50001]
 - Faults: tiny text nobody can read on a phone; a fake map of real

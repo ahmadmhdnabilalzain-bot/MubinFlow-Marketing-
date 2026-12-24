@@ -44,7 +44,7 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - last activity: pushed 2026-12-12
 - gives: human base meshes, clothes, rigs, poses, expressions
 - headless in 5.3: unverified; has a Python API
-- verdict: USE assets and output; tool not vendored
+- verdict: STUDY ONLY; free assets, not used in client work
 
 ## 3. MediaPipe
 - link: https://github.com/google-ai-edge/mediapipe
@@ -68,7 +68,7 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - last activity: live site
 - gives: HDRIs, textures, models
 - headless in 5.3: assets only
-- verdict: USE
+- verdict: STUDY ONLY; free assets, not used in client work
 
 ## 6. Blender Studio characters (Rex)
 - link: https://studio.blender.org/characters/rex/v1/
@@ -77,7 +77,7 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - gives: production rig with poses and expressions
 - headless in 5.3: the page now says it requires Blender 3.3 to 3.6 and
   may break on higher versions (read 2026-12-14) [S736]; test
-- verdict: USE with credit after a 5.3 test; study its layout
+- verdict: STUDY ONLY; study its layout, not used in client work
 
 ## 7. GameRig
 - link: https://github.com/Arminando/GameRig
@@ -292,9 +292,9 @@ and the lip-sync data it produces belongs to the user.
 - Motion capture from video: a permissive pose model (MediaPipe,
   Apache-2.0) with the agency's own retarget; not an AGPL stack
   shipped inside a client product.
-- Bodies: MPFB2 with its licence read per asset; not an unreviewed
-  mix of bundled assets.
+- Bodies: a generated, scanned or supplied model (5bd); MPFB2 only to
+  study, never in client work.
 - Rigs: Rigify (bundled), or GameRig as a tool for a game export;
   not a rig built by hand for one shot.
-- Near alternative: hand keys or our own capture from a consenting
-  performer; Mixamo is rejected above (terms not read).
+- Near alternative: hand keys, or the client's own supplied capture
+  (nobody of ours performs, 4so); Mixamo is rejected above (terms not read).

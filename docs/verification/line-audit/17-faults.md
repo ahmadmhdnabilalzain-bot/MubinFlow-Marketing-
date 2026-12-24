@@ -268,3 +268,6 @@
 - skills/community-manager/frameworks/incident-run-sheet.md
   (page reading, reading-4): said a further line to honest anger; now no further
   line. Lead's ruling.
+
+- skills/colourist/playbooks/grade-generated-footage.md (page reading, left-407
+  A): said refused shots go to a person; now back to generation. Rule 4er.
