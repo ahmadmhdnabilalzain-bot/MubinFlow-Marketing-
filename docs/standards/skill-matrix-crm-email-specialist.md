@@ -215,8 +215,7 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 - Backed by: packages/connect-whatsapp/src/rules.ts,
   packages/connect-whatsapp/src/estimate.ts,
   packages/connect-whatsapp/tests/proof.test.ts,
-  packages/connect-whatsapp/tests/edges.test.ts,
-  skills/crm-email-specialist/playbooks/whatsapp-marketing.md
+  packages/connect-whatsapp/tests/edges.test.ts
 - Gap: Tests read and pass for each clause, including a fresh and an addressed
   rate table and a stale one refused. The live read is skipped; template
   approval is Meta's and none is made here.
@@ -261,7 +260,6 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
   with every step recorded; 0 further sends after the stop.
 - State: partly built
 - Backed by: skills/crm-email-specialist/checklists/incident-containment.md,
-  skills/crm-email-specialist/playbooks/incident-misend-deliverability.md,
   skills/crm-email-specialist/frameworks/stop-rules.md,
   packages/connect-email/src/once.ts
 - Gap: No timed drill has run; the once-only guard stops a repeat send but the

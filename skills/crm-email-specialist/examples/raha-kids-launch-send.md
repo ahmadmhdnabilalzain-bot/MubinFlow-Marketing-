@@ -8,7 +8,6 @@
 - Status: draft for sign-off by `performance-lead`
 - Release: the client's authorised user releases each send below
   (LEDGER 4a); the agent sends nothing
-- Playbook: [launch send](../playbooks/launch-send.md)
 
 Today is Monday 12 July 2027. The old platform shuts Friday 6 August.
 The sale opens Monday 23 August and runs to Friday 27 August. The new

@@ -250,29 +250,3 @@ Expected: Store: Klaviyo, events and flows; Mailchimp's plan caps steps (4 on
   its steps; Klaviyo's event model adds set-up it will not use.
 
 File: frameworks/platform-klaviyo-mailchimp.md
-
-### D60-Q28 (expert)
-A template turns red twice in a month. What happens at each pause and the
-third time?
-
-Expected: Paused 3 hours, then 6 hours, then disabled; edits send it back to
-  review.
-
-File: playbooks/whatsapp-marketing.md
-
-### D60-Q29 (selection)
-A person taps an ad and writes in. Choose a template or a free-form reply and
-say why not the other.
-
-Expected: Free-form inside the 24-hour customer service window; no template is
-  needed while it is open.
-
-File: playbooks/whatsapp-marketing.md
-
-### D60-Q30 (basic)
-When does Cloud API stop carrying marketing messages, and from when can new
-accounts not send them there?
-
-Expected: 13 October 2027; accounts created from 13 April 2027.
-
-File: playbooks/whatsapp-marketing.md

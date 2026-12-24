@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13967219
+   "bytes": 13964916
   },
   "website/craft": {
    "files": 1742,
@@ -855,8 +855,8 @@
    "bytes": 6699698
   },
   "social-campaigns/craft": {
-   "files": 1698,
-   "bytes": 11218900
+   "files": 1693,
+   "bytes": 11179628
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -928,7 +928,7 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1279099
+   "bytes": 1279038
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
@@ -11991,9 +11991,9 @@
     "skill-matrix-crm-email-specialist.md": [
      "Skill matrix: the CRM and email specialist",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "5bd4aee772d7c77c",
+     "fc382e202c8e1764",
      "craft",
-     16098
+     15960
     ],
     "skill-matrix-cro-specialist.md": [
      "Skill matrix: the CRO specialist",
@@ -21605,10 +21605,10 @@
    "crm-email-specialist": {
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
-     "campaign is offered or sent (4uf); only order s...",
-     "86f670298809ae6e",
+     "tool.** We send nothing to a client's customers...",
+     "4fa4ce35b9427cb0",
      "craft",
-     14658
+     13278
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -21628,9 +21628,9 @@
      "incident-containment.md": [
       "Checklist: incident containment",
       "Use from the first minute of a mis-send or deli...",
-      "4d172044d71bed1b",
+      "e465da254f31c043",
       "review-bar",
-      2227
+      2166
      ],
      "pre-send.md": [
       "Checklist: pre-send",
@@ -21665,9 +21665,9 @@
      "raha-kids-launch-send.md": [
       "Launch send plan: Raha Kids, \"School Week\" (f...",
       "(LEDGER 4a); the agent sends nothing",
-      "cac2e1c0282a66d5",
+      "99744f2011b7840c",
       "studies",
-      7347
+      7292
      ],
      "rimal-assessment-lifecycle.md": [
       "Lifecycle assessment (`assessment-lifecycle`)",
@@ -21723,9 +21723,9 @@
      "chatbots-ai-replies.md": [
       "Framework: chatbots and AI replies",
       "Verified: 2026-12-06",
-      "72e140e5b743cc01",
+      "c6f0875190b1a953",
       "craft",
-      3157
+      3107
      ],
      "conversions-to-ad-platforms.md": [
       "Framework: sending CRM outcomes back to ad plat...",
@@ -21828,9 +21828,9 @@
      "health-reminders-recycled-numbers.md": [
       "Health reminders on WhatsApp and SMS, and recyc...",
       "Verified: 2026-12-13",
-      "60aa4e2e30bbe366",
+      "87efeea2462c9902",
       "craft",
-      4159
+      4053
      ],
      "inline-images-cid.md": [
       "Inline images: Content-ID and the `cid:` reference",
@@ -21947,9 +21947,9 @@
      "whatsapp-cost-model.md": [
       "Framework: WhatsApp cost model",
       "Verified: 2026-12-14 (rules; UAE rates read tha...",
-      "3b4273d522b525c6",
+      "99efe5ed2dd6a89b",
       "craft",
-      14075
+      14059
      ]
     },
     "library": {
@@ -21964,23 +21964,23 @@
       "chatbot-voice-callback.md": [
        "Chatbot design, voice and callback",
        "Verified: 2026-12-14",
-       "3d4a5ca324b542ad",
+       "d8d8bd23d7e7f970",
        "studies",
-       6865
+       6810
       ],
       "choosing-channel-and-flows.md": [
        "Choosing the channel, the flow set and recordin...",
        "Verified: 2026-12-14",
-       "8d17bf203c1dc988",
+       "fc0a94f859e778a6",
        "studies",
-       4894
+       4898
       ],
       "crm-calendar-uae.md": [
        "CRM send calendar for the UAE: windows, holiday...",
        "Verified: 2026-12-14",
-       "a6c50b91058e41aa",
+       "e3f306ac3fa1f066",
        "studies",
-       6436
+       6389
       ],
       "index.md": [
        "E3 index: UAE content rules for the CRM and ema...",
@@ -22022,9 +22022,9 @@
       "build-and-test-an-email.md": [
        "Playbook: build, test and hand in an email",
        "Verified: 2026-12-13",
-       "f2e0355168cf6e80",
+       "e4db5979bca7529b",
        "studies",
-       2925
+       2847
       ],
       "build-najd-dates-eid-email.md": [
        "Example: Najd Dates, a bilingual Eid gift-box e...",
@@ -22169,9 +22169,9 @@
       "whatsapp-template-api.md": [
        "WhatsApp template API: fields, limits, categori...",
        "Verified: 2026-12-13; fundamentals, limits, pac...",
-       "8d6a493853c345a7",
+       "1d9fee9159cbfd2f",
        "studies",
-       7293
+       7230
       ],
       "wire-a-crm-flow.md": [
        "Playbook: wire a lead from form to CRM to first...",
@@ -22200,9 +22200,9 @@
      "assess-from-outside.md": [
       "Playbook: assess a new client from outside",
       "Trigger: the client brief is signed, a site add...",
-      "495603728d665a59",
+      "4552a3a5cc4aa604",
       "craft",
-      6014
+      5986
      ],
      "consent-and-preferences.md": [
       "Playbook: consent, preferences and unsubscribes",
@@ -22239,27 +22239,6 @@
       "craft",
       9197
      ],
-     "email-campaign.md": [
-      "Playbook: plan, build, check and send an email...",
-      "is planned, quoted or sent for anyone.",
-      "a9fab1f8e8b842e8",
-      "craft",
-      4403
-     ],
-     "incident-misend-deliverability.md": [
-      "Playbook: mis-send and deliverability incidents",
-      "Verified: 2026-12-10",
-      "42207f2f8c554116",
-      "craft",
-      14038
-     ],
-     "launch-send.md": [
-      "Playbook: the flagship launch send on a new pla...",
-      "Verified: 2026-12-11",
-      "351e9b1bbb82006e",
-      "craft",
-      5207
-     ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
       "Verified: 2026-12-06",
@@ -22277,9 +22256,9 @@
      "lifecycle-map.md": [
       "Playbook: map the lifecycle",
       "Trigger: a new client, a new offer or channel,...",
-      "c8a0995f83dc234c",
+      "12678c46f9177c6e",
       "craft",
-      7098
+      7091
      ],
      "lifecycle-report.md": [
       "Playbook: the monthly lifecycle report",
@@ -22291,9 +22270,9 @@
      "mentoring-governance.md": [
       "Playbook: mentoring, training and governance",
       "Verified: 2026-12-10",
-      "ec616c62330d297c",
+      "c81565eef6b26225",
       "craft",
-      6749
+      6698
      ],
      "platform-build-handoff.md": [
       "Playbook: from the build sheet to the client's...",
@@ -22344,34 +22323,20 @@
       "craft",
       4390
      ],
-     "sms-marketing.md": [
-      "Playbook: SMS marketing",
-      "Verified: 2026-12-06",
-      "acc884b58a6f507a",
-      "craft",
-      4416
-     ],
      "upgrade-flow.md": [
       "Playbook: upgrade and free-to-paid flow",
       "Verified: 2026-12-10",
-      "e462ac69f9997978",
+      "011747d9a910b942",
       "craft",
-      4289
-     ],
-     "whatsapp-marketing.md": [
-      "Playbook: WhatsApp marketing",
-      "is planned, quoted or sent for anyone.",
-      "22e26ef96e06d66b",
-      "craft",
-      9261
+      4236
      ]
     },
     "sources.md": [
      "Sources",
      "day of the quote, never copied into the pack",
-     "5548605cabeb2e4b",
+     "e55d6786f8e163d6",
      "studies",
-     98155
+     96146
     ],
     "templates": {
      "assessment-lifecycle.md": [
@@ -22406,9 +22371,9 @@
     "uae.md": [
      "UAE: what changes for the email, CRM and automa...",
      "Verified: 2026-12-13. Shared facts on people, c...",
-     "332479b45578c165",
+     "0bfef5b8c6ee02fe",
      "craft",
-     6817
+     6754
     ]
    },
    "cro-specialist": {
@@ -34772,9 +34737,9 @@
      "risk-controls.md": [
       "Risk controls: caps, alerts and the change log",
       "Verified: 2026-12-14 (Google bidding pages read...",
-      "bd778d00eb46ed97",
+      "5b988bb6f9b4f79b",
       "craft",
-      8958
+      8903
      ],
      "seasonality-auction.md": [
       "Seasonality adjustments and auction dynamics",

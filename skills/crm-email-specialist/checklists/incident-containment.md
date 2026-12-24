@@ -2,8 +2,8 @@
 
 **Advice only: not a service we sell.**
 
-Use from the first minute of a mis-send or deliverability incident
-([playbook](../playbooks/incident-misend-deliverability.md)). Tick with
+Use from the first minute of a mis-send or deliverability incident.
+Tick with
 a time; a gap is written as "not known".
 
 ## Contain

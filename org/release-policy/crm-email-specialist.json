@@ -45,58 +45,6 @@
       ]
     },
     {
-      "id": "go-live-flow",
-      "what": "Take a flow live",
-      "owner": "crm-email-specialist",
-      "kind": "live-change",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
-      "id": "send-above-release-gate",
-      "what": "Any send above the release gate",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
-      "id": "restart-sends-or-flows",
-      "what": "Restart sends or flows after a stop",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
-      "id": "use-new-segment-for-send",
-      "what": "Use a new segment for a send",
-      "owner": "crm-email-specialist",
-      "kind": "sent-to-people",
-      "level0": "person",
-      "level1": "person",
-      "level2": "person",
-      "standing": null,
-      "person": "client",
-      "inProduct": true,
-      "from": ["skills/crm-email-specialist/SKILL.md"]
-    },
-    {
       "id": "upload-audience-or-outcomes-to-ad-platform",
       "what": "Upload an audience or outcomes to an ad platform",
       "owner": "crm-email-specialist",
