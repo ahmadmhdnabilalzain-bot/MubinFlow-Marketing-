@@ -189,7 +189,7 @@ Needs: website-concept-pictures.
 Service: website. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
-Needs: website-concept, arabic-brand-sheet.
+Needs: website-concept, arabic-brand-sheet (piece-carries-arabic).
 
 #### `website-visuals`
 Service: website. Cadence: once.

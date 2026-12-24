@@ -115,7 +115,7 @@ skills/platform-specs/ads/noon-talabat-careem.md	119	de8e791ce0f6	eedc51e3f498	2
 skills/platform-specs/ads/tiktok-snap-ads.md	112	4fc3d40e1256	7405a4bfd62e	2	Build TikTok and Snapchat paid creative and safe zones.
 skills/platform-specs/ads/youtube-ctv.md	121	f4e768c9b6db	-	0	Export YouTube and connected TV video to spec.
 skills/platform-specs/api-limits.md	123	471536a9144d	-	0	Stay inside publishing, account and API caps.
-skills/platform-specs/delivery-ceilings.md	168	b8c41ad85bd4	e48fdd4e58c1	1	Pick the smallest master that meets every ceiling.
+skills/platform-specs/delivery-ceilings.md	168	e48fdd4e58c1	7bf0077c6746	2	Pick the smallest master that meets every ceiling.
 skills/platform-specs/email.md	124	73f06f270c16	97366405b9e3	4	Advise on email build, clipping and dark mode.
 skills/platform-specs/encoding-settings.md	241	07ae29c8ebfa	2509023a5620	2	Set bit rate, GOP and frame rate per destination.
 skills/platform-specs/organic/ai-content-labels.md	129	76083e8357cb	-	0	Turn on each platform's AI label where required.

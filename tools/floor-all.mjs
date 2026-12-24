@@ -9,6 +9,9 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //   node --import tsx tools/floor-all.mjs --kind card-page --job INT-x
 //     --subject <piece> --ours a.png [b.png ...] --out verdict.json
 //     [--seed n] [--runs n] [--capture dir] [--probe dir] [--film file]
+//     [--arabic yes|no]
+// The arabic aspect is scored only when the order holds Arabic:
+// --arabic says so; without it, --lang ar does.
 // With --runs n the judge runs n times (orders differ) and the verdict
 // is the median of the runs (each run is kept as <out>.run<i>.json).
 // Motion, interaction, speed and the phone (LEDGER 4nt) are judged from
@@ -58,7 +61,7 @@ export const FIT_KINDS = CD_KINDS.filter((k) => k !== 'effect');
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const FLAGS = ['--kind', '--job', '--subject', '--out', '--seed',
   '--runs', '--capture', '--probe', '--film', '--piece', '--brief',
-  '--lang', '--business', '--sector', '--order'];
+  '--lang', '--business', '--sector', '--order', '--arabic'];
 const LOOSE = ['--ours', '--copy'];
 
 function checkRubricArgs(a) {
@@ -68,6 +71,10 @@ function checkRubricArgs(a) {
   }
   a.lang ??= 'en';
   if (!['en', 'ar'].includes(a.lang)) throw new Error('--lang is en or ar');
+  a.arabic ??= a.lang === 'ar' ? 'yes' : 'no';
+  if (!['yes', 'no'].includes(a.arabic)) {
+    throw new Error('--arabic is yes or no');
+  }
   const covered = CD_KINDS.includes(a.kind);
   if (covered && !a.brief) throw new Error('--brief is required: the '
     + `creative director's rubric covers a ${a.kind}`);
@@ -202,6 +209,7 @@ export async function main(argv) {
     input: { kind: a.kind, subject: a.subject,
       version: pictureVersion(a.ours[0]), ours: a.ours.map(file), pictures,
       evidence, live, unreachable: refusedIds,
+      arabic: a.arabic === 'yes',
       ...(cd ? { cd } : {}) } });
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);

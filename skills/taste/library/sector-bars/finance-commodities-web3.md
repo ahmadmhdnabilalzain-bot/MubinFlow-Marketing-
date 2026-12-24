@@ -93,7 +93,7 @@ back. All thresholds are our own bar. [judgment]
   goods move, and let the camera travel through it.
 - Give each claim a real object: a ship, a globe, a product, a place.
 - Hide each cut inside something the world would do: cloud, water, light.
-- Use one shape from the mark for loader, wipes, frames and buttons.
+- Use one shape from the mark for the opening, wipes, frames and buttons.
 - Keep words few and still while the scene moves.
 - One accent colour, spent on the single action.
 

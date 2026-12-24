@@ -85,7 +85,9 @@ read 2026-12-10). Instrumental: Mureka V8 1167; Suno V5 1159; Lyria 3 Pro
 
 ## 8. Upscaling
 
-No upscaler is used and no film is made or enlarged past 1080p (5ay); a
+Make a still at the size needed. Upscale only a finished still, for print past
+the model's largest size, last, inventing no detail; never a face or a film.
+No film is made or enlarged past 1080p (5ay); a
 720p shot is enlarged to 1080p by a plain resize. The rows below are what
 was seen on 2026-12-10, not picks.
 
