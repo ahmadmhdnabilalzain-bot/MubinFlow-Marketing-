@@ -1,0 +1,171 @@
+{
+ "pages": [
+  {
+   "url": "bfl:guides/prompting_layout.md",
+   "read": "2026-12-24",
+   "sha256": "6002fd5d70a9f8e2e52126172f730c94b013e1820ae53764bb9bcbf5e8ee3b00",
+   "advice": [
+    {
+     "say": "Caption with medium, light, relations and ids",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Also say positions in words",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Desc holds appearance; names short and unique",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "A row for each text block with quoted words",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Choose aspect ratio first; size and overlap boxes",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Rows as [top,left,bottom,right] 0-1000 in the prompt",
+     "leftOut": "fal takes bounding_boxes 0 to 1 by x and y instead; see road"
+    },
+    {
+     "say": "A background box may cover the whole frame",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Check ids, coordinate order and size if misplaced",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Start from a short idea drafted by a language model",
+     "leftOut": "our own writer drafts the prompt; no extra step"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_overview.md",
+   "read": "2026-12-24",
+   "sha256": "2f00383e0afa70cf821519267addf2855914274c2e4ed3b8aae5bffd8b7b00a8",
+   "advice": [
+    {
+     "say": "Write the change as an instruction; no mode or mask",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Up to 10 images, first is image 1",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Auto keeps image 1 shape; match_input keeps size",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "Check colour and unchanged pixels when they matter",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Give each reference a role",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Boxes when several things match or a place is needed",
+     "in": "picture-flux-3-1.md#Edits"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_single_reference.md",
+   "read": "2026-12-24",
+   "sha256": "514181197cc2745febfb08386cd0eb7be089f54e822361dfe318a4ab36a83650",
+   "advice": [
+    {
+     "say": "Name target so only one thing matches, and what it becomes",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Name details that must stay",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Hex colour, quoted text, region of frame",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Edit record: operation, each change with place, keep list",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Say what stays element by element",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Background change: describe new setting and its light",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "Style transfer: say what keeps its shape",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Catalog of example edits from FLUX.2 and FLUX 3",
+     "leftOut": "example prompts; their rule is in the lines above"
+    },
+    {
+     "say": "Vague to specific: change, value, kept detail, place",
+     "in": "picture-flux-3-1.md#Edits"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_editing_multi_reference.md",
+   "read": "2026-12-24",
+   "sha256": "3a600b4ca387a37329842f3823b2e2ac3e5c71abc9a8c6cf87df87bf19d29fab",
+   "advice": [
+    {
+     "say": "Up to 10 images, 256 px to 16 MP each",
+     "in": "picture-flux-3-1-road.md#Sizes and references"
+    },
+    {
+     "say": "Use the same words for a picture each time",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Say what each supplies: subject, product, setting, style",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Say positions and interactions, not only parts",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Put the base image first; it sets the ratio",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Box rows place a reference object; placement is a hint",
+     "in": "picture-flux-3-1.md#Layouts"
+    },
+    {
+     "say": "Say product label faces the camera and the light",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Example composites made partly with FLUX.2",
+     "leftOut": "example prompts; rule already covered"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_usecases.md",
+   "read": "2026-12-24",
+   "sha256": "6a75eb473857e5b912b256e82b999fd0e111a730a866ddd31c1414c7c5575762",
+   "advice": [
+    {
+     "say": "An index of use cases made with FLUX.2",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  }
+ ]
+}

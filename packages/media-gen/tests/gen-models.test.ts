@@ -55,7 +55,7 @@ describe("what the code holds is on the list", () => {
       expect(genModelIds("video")).toContain(r.id);
     }
     expect(Object.keys(DIALECTS).sort())
-      .toEqual(["happy-wan", "muse", "nano-banana"]);
+      .toEqual(["flux", "happy-wan", "muse", "nano-banana"]);
   });
   it("prices only the three models on the route table", () => {
     const models = new Set(routeTable().map((r) => r.model));

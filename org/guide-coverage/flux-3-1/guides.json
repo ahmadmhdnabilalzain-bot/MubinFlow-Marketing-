@@ -1,0 +1,250 @@
+{
+ "pages": [
+  {
+   "url": "bfl:guides/prompting_summary.md",
+   "read": "2026-12-24",
+   "sha256": "853d691d37381b589a33f5f537fbeab7c37e515509866ba10520ce0be78570c7",
+   "advice": [
+    {
+     "say": "Describe subject, setting, style, light and composition",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Name inputs by position and add boxes for placement",
+     "in": "picture-flux-3-1.md#References"
+    },
+    {
+     "say": "Guide is written for FLUX 3 Image; older tips are elsewhere",
+     "leftOut": "a note about which page serves which model; no advice"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_basics.md",
+   "read": "2026-12-24",
+   "sha256": "af1e67a58f40b81031fe6a3fb8d08615ba045a693c2ceac4aed92a39dcf4d89b",
+   "advice": [
+    {
+     "say": "No negative prompt, guidance or seed field",
+     "in": "picture-flux-3-1.md#Say what is there"
+    },
+    {
+     "say": "A short prompt is expanded; write more for what you control",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Medium first, positions, pose, small details, light effect",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Only visible things; no beautiful or masterpiece",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "A subject, location, style, camera template is not strict",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Use sentences for relations, phrases for style and light",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Quote text, say where it goes and how it looks",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "Change one detail at a time and compare several results",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Draft at the small size, then edit step by step",
+     "leftOut": "fal has no 768sq size; we make the piece at the size wanted"
+    },
+    {
+     "say": "Up to 10 references, named image 1, image 2; give roles",
+     "in": "picture-flux-3-1.md#References"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_building.md",
+   "read": "2026-12-24",
+   "sha256": "fd28b842e508e15b628ee1b58c83fc23ed70f380f06060ecdf61ea74be9dd543",
+   "advice": [
+    {
+     "say": "Name subject, setting, light and framing, then add detail",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Start short; long prompts suit several subjects or layout",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Order: medium, subject, setting, light, framing and detail",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Say relationships between subjects directly",
+     "in": "picture-flux-3-1.md#Subject, people and setting"
+    },
+    {
+     "say": "Be specific about the subject",
+     "in": "picture-flux-3-1.md#Subject, people and setting"
+    },
+    {
+     "say": "Name medium and style early and concretely",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Framing words and lens terms matter for photographs",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Put subject and framing first if the frame pulls wide",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Name the light source and what it does",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Say a palette in words",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "One or two effects only",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "One realism cue at most; describe what a camera records",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Not every component must be filled",
+     "in": "picture-flux-3-1.md#Order and length"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_style.md",
+   "read": "2026-12-24",
+   "sha256": "3e3acfeff63fdf2477b59c18fe3bdb4e80a9d6e24affbd674cf7e07ad1ba1490",
+   "advice": [
+    {
+     "say": "Specify medium, texture and light, not \"aesthetic\"",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Name camera or film stock and its effect",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Art styles: name it and its visual traits",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Style plus mood tags at the end",
+     "leftOut": "documented for FLUX.2 klein"
+    },
+    {
+     "say": "Send a style picture when words fail",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Light: source, quality, direction, temperature, effect",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Named portrait and cinema lighting setups",
+     "leftOut": "terms for an earlier model; the general rule covers it"
+    },
+    {
+     "say": "Hex codes tied to one named object in edits",
+     "in": "picture-flux-3-1.md#Style, colour and effects"
+    },
+    {
+     "say": "Quote exact words, place each block, describe the type",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "Text blocks get own boxes; mark line breaks; proofread",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "Japanese quoted directly in an English prompt",
+     "in": "picture-flux-3-1.md#Text in pictures"
+    },
+    {
+     "say": "Typography effect words list",
+     "leftOut": "a phrase list; TXT covers type"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_technical.md",
+   "read": "2026-12-24",
+   "sha256": "7255ac71170e32f4b9af00c84f758be0be57e125ae639c4e89a35bb0051ccd05",
+   "advice": [
+    {
+     "say": "15 ratios or auto; auto with no reference is 1:1",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "Ratio and prompt should agree; fill a wide frame",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Sizes 768sq to 4k, match input, exact width and height",
+     "leftOut": "maker API only; fal takes 1k, 2k, 4k"
+    },
+    {
+     "say": "Replace negatives by describing the wanted scene",
+     "in": "picture-flux-3-1.md#Say what is there"
+    },
+    {
+     "say": "Put the replacement early and give it material and place",
+     "in": "picture-flux-3-1.md#Say what is there"
+    },
+    {
+     "say": "Removing in an edit is an instruction",
+     "in": "picture-flux-3-1.md#Say what is there"
+    },
+    {
+     "say": "No negative_prompt or prompt_upsampling field",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/prompting_unified_reference.md",
+   "read": "2026-12-24",
+   "sha256": "06b23ac2cb37e3b5a4701aa9ff6a5625749b7ffa9a7063d3f62477046efd3fe4",
+   "advice": [
+    {
+     "say": "Lens, f-number and lighting cheat sheets",
+     "in": "picture-flux-3-1.md#Light, camera and framing"
+    },
+    {
+     "say": "Composition terms: thirds, leading lines, negative space",
+     "leftOut": "general terms any model knows; the framing rule covers it"
+    },
+    {
+     "say": "FLUX 3 quick reference: short start, image N, boxes",
+     "in": "picture-flux-3-1.md#Order and length"
+    },
+    {
+     "say": "Edit records: modify, replace, keep the rest unchanged",
+     "in": "picture-flux-3-1.md#Edits"
+    },
+    {
+     "say": "No negative, seed or guidance fields; unknown fields fail",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "FLUX.2 and Kontext sections",
+     "leftOut": "another model"
+    }
+   ]
+  }
+ ]
+}

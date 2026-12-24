@@ -1,0 +1,224 @@
+{
+ "pages": [
+  {
+   "url": "bfl:guides/usecases_editing_character_consistency.md",
+   "read": "2026-12-24",
+   "sha256": "da24fa0562004dcc59f2f9e8187eb427a9161bf8e2745dccb4fa1ace07573903",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_clothing_tryon.md",
+   "read": "2026-12-24",
+   "sha256": "57d165d8de9ed2c0b241ce9f3ca8a987d2922e2ae7c5eb5b6483d261f1aaaf25",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_controlnets.md",
+   "read": "2026-12-24",
+   "sha256": "681be1d1d6c9b118951bb3bbace9b24a40912625fb11d1b3dd02d81b68013e86",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_drawing_rendering.md",
+   "read": "2026-12-24",
+   "sha256": "01c4d81b22c255aa7b7cf216be5ffd7bdc50fde3f60c4942b083112ea06cf43d",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_interior_design.md",
+   "read": "2026-12-24",
+   "sha256": "7c3f3cf63821a3b2e2d4af34e5d41869f757258a6280fcfb4ad814051e6061a2",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_lighting_weather.md",
+   "read": "2026-12-24",
+   "sha256": "539dbb0d9020a6e2f800fdf4571886802493d0a483e66e9cef82fff073d0b9c8",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_multi_image_compositing.md",
+   "read": "2026-12-24",
+   "sha256": "42cff3f095a2db3206f40758ec705ae033b7e527fb7f74979b0b034aa517e2da",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_object_removal.md",
+   "read": "2026-12-24",
+   "sha256": "dd450f1cd17d321635df9b5107585ed698c633ba20d9cccd9aa9d136aedcfb22",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_person_in_scene.md",
+   "read": "2026-12-24",
+   "sha256": "6343d84015a97729b358957e6cf1c8d4f90db646bcab881072549ca28eb207e2",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_product_consistency.md",
+   "read": "2026-12-24",
+   "sha256": "948d68b279b437b8b27f0acda1640c0b5ac3ecce089014e76e16abebf4f2f4e4",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_editing_style_transfer.md",
+   "read": "2026-12-24",
+   "sha256": "7f07b176e0cfa95b7778b47b0719e5994c0be1fe7eaa9214da04860eabc5ec5f",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_hex_color_prompting.md",
+   "read": "2026-12-24",
+   "sha256": "03ee936e51c9dddef9be2b4e4d7b0f37f845dfccb2bd9a431615360cb90993b8",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_infographics.md",
+   "read": "2026-12-24",
+   "sha256": "2cc88b93ae787f6edefddc576c20ae3a686367ccef76982fb7a395683f0fa402",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_json_prompting.md",
+   "read": "2026-12-24",
+   "sha256": "9d2cf3d10dc955871b215f5b9a6e82eb3e584dbd5da086e96c292392cfcafd15",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_multi_language.md",
+   "read": "2026-12-24",
+   "sha256": "7acae01c610d967cb159343f97788c9b6e2aa1366a05198590ef54073ef03027",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_photorealistic.md",
+   "read": "2026-12-24",
+   "sha256": "53df14a6c6ab8bdb6462b2283dea03184cfe82c5c6588c38b33fc82b730abb72",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_product_mockups.md",
+   "read": "2026-12-24",
+   "sha256": "cc5e5eb4874553b2c790eb38d4694233988935d6e8ced0d6ece621460d82547b",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_typography_design.md",
+   "read": "2026-12-24",
+   "sha256": "9c0bdf7741620767f519d482aac3212abeb0df154aaa4c56f5fad7f4ed3fae5b",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_ui_mockups.md",
+   "read": "2026-12-24",
+   "sha256": "a8bffa5668609746c6c62062c51f1dd31174351a3a64ef10846c5041f1d12646",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  },
+  {
+   "url": "bfl:guides/usecases_t2i_world_knowledge.md",
+   "read": "2026-12-24",
+   "sha256": "eee58bb5befa3629df2df659bad3e0c8d19833708a11b12ac94b351e08bdcf7e",
+   "advice": [
+    {
+     "say": "Example prompts of this use case",
+     "leftOut": "FLUX.2 or earlier model example, another model"
+    }
+   ]
+  }
+ ]
+}

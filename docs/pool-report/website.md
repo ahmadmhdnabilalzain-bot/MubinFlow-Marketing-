@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 3086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3097 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4944 sources, 27832 KB.
+4946 sources, 27839 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1745 | 11111 KB |
+| craft | 1745 | 11115 KB |
 | taste | 95 | 309 KB |
-| studies | 2769 | 14417 KB |
+| studies | 2771 | 14420 KB |
 | review-bar | 242 | 1295 KB |
 | order-steps | 61 | 418 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 3086 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1795 sources (10721 KB) are common to every service and copied into this one;
-2387 (12492 KB) are shared with some services; 762 (4619 KB) are this
+1795 sources (10726 KB) are common to every service and copied into this one;
+2389 (12495 KB) are shared with some services; 762 (4619 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121037 |
+| make | 473 KB | 121031 |
 | review | 292 KB | 74643 |
 | plan | 256 KB | 65532 |
-| study | 610 KB | 156276 |
+| study | 611 KB | 156348 |
 | all | 248 KB | 63615 |
 
 - make opens: rules, craft, taste

@@ -18,9 +18,9 @@ const two = (family: FilmFamily, o: Partial<FilmSpec> = {}) => film({
       action: "breaks the crust with both thumbs" })], ...o });
 
 describe("every family has a dialect", () => {
-  it("names the three models and no other", () => {
-    expect(Object.keys(DIALECTS).sort()).toEqual(["happy-wan", "muse",
-      "nano-banana"]);
+  it("names the allowed models and no other", () => {
+    expect(Object.keys(DIALECTS).sort()).toEqual(["flux",
+      "happy-wan", "muse", "nano-banana"]);
   });
   it("refuses a family it has no dialect for", () => {
     for (const f of ["toString", "seedance", "kling", "veo", "wan"]) {

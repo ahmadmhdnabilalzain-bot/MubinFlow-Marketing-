@@ -1,0 +1,42 @@
+{
+ "pages": [
+  {
+   "url": "fal:blackforestlabs/flux-3.1/text-to-image/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "01ebfebe120ee84bd357a9549ea7d273f08668e76a4a5fbe2ce03f5c436b3c13",
+   "advice": [
+    {
+     "say": "Prompt, boxes, ratio, size tier, expansion, safety, format",
+     "in": "picture-flux-3-1-road.md#Fields on fal"
+    },
+    {
+     "say": "Boxes: x and y 0 to 1, label, description",
+     "in": "picture-flux-3-1-road.md#Boxes"
+    },
+    {
+     "say": "Price by size tier",
+     "in": "picture-flux-3-1-road.md#Price"
+    }
+   ]
+  },
+  {
+   "url": "fal:blackforestlabs/flux-3.1/edit-image/llms.txt",
+   "read": "2026-12-24",
+   "sha256": "8025843bfb5a5252650618132a0612727617fdd1ff0bad45897309ba25cab0fc",
+   "advice": [
+    {
+     "say": "image_urls 1 to 10, at least 256 px, shrunk to 4 MP",
+     "in": "picture-flux-3-1-road.md#Sizes and references"
+    },
+    {
+     "say": "Edit boxes keep, move, resize, remove or add",
+     "in": "picture-flux-3-1-road.md#Boxes"
+    },
+    {
+     "say": "Same price for any number of references",
+     "in": "picture-flux-3-1-road.md#Price"
+    }
+   ]
+  }
+ ]
+}

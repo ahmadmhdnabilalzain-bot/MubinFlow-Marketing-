@@ -616,44 +616,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2769,
-   "bytes": 14762940
+   "files": 2771,
+   "bytes": 14766093
   },
   "logo-and-identity/studies": {
-   "files": 2264,
-   "bytes": 11328801
+   "files": 2266,
+   "bytes": 11331954
   },
   "social-content/studies": {
-   "files": 2531,
-   "bytes": 12992270
+   "files": 2533,
+   "bytes": 12995423
   },
   "social-campaigns/studies": {
-   "files": 2700,
-   "bytes": 13937357
+   "files": 2702,
+   "bytes": 13940510
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378013
+   "bytes": 11382198
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6256695
+   "bytes": 6260880
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10618514
+   "bytes": 10622699
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6696890
+   "bytes": 6701075
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11215519
+   "bytes": 11219704
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10257877
+   "bytes": 10262062
   },
   "website/order-steps": {
    "files": 61,
@@ -2293,12 +2293,26 @@
       "studies",
       3383
      ],
+     "picture-flux-3-1-owner.md": [
+      "Flux 3.1: the owner's rules beside the maker's...",
+      "From the owner's decisions, checked against the...",
+      "8a72711d77f63c73",
+      "studies",
+      947
+     ],
+     "picture-flux-3-1-road.md": [
+      "Flux 3.1 on fal: fields, sizes and price",
+      "Read 2026-12-24 from fal's two endpoint pages a...",
+      "99e632536c4fd0dc",
+      "studies",
+      2206
+     ],
      "picture-flux-3-1.md": [
-      "Flux 3.1 Image (Black Forest Labs): the maker's...",
-      "Read 2026-12-22 for people in pictures (4zi, 4z...",
-      "0577bd0684b74f42",
+      "Flux 3.1: how to write for it",
+      "Read 2026-12-24 from Black Forest Labs' own pag...",
+      "452ca7c200ff4595",
       "craft",
-      1265
+      5450
      ],
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
