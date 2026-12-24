@@ -143,7 +143,8 @@ you report each G id. Every item binds.
 - Do: shaders, fonts and textures never pop in unstyled, and no
   preloader, counter or curtain holds the page (4sh item 117); a short
   opening that can be skipped and delays neither the headline nor the
-  main action is allowed. The headline text and the poster are in the first paint (T5); the scene
+  main action is allowed.
+  The headline text and the poster are in the first paint (T5); the scene
   compiles (`renderer.compileAsync`) and `document.fonts.ready` resolves
   behind the poster, and the scene fades in over it when ready, within
   the page budget (LCP 2.5 s or less on a throttled phone; 1 s
