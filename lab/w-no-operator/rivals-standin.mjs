@@ -33,7 +33,7 @@ for (const city of ['Ras Al Khaimah', 'Fujairah']) {
     read: async (url) => {
       if (url.includes('stand-2.')) throw new Error('robots.txt disallows');
       return { title: `Stand-in cafe ${url[14]}`,
-        markdown: `${city} menu. `.repeat(200) };
+        markdown: `${city} menu, AED 20. `.repeat(200) };
     },
     ask: async (a) => {
       call = `${a.system.length + a.task.length} characters, about ${

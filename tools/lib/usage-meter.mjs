@@ -253,9 +253,11 @@ const secondsOf = (j, dflt) => {
 function perUnitEstimate(r, row, dflt) {
   const p = priceRow(row);
   if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
-  const n = p.unit === "second" ? secondsOf(r.json, dflt) : 1;
+  // the number asked is priced, not one
+  const asked = Number(r.json?.num_images ?? r.json?.batch_size) || 1;
+  const n = p.unit === "second" ? secondsOf(r.json, dflt) : asked;
   return { micros: p.micros * n, units: p.unit === "second"
-    ? { seconds: n } : { images: 1 }, rows: [row],
+    ? { seconds: n } : { images: n }, rows: [row],
   basis: p.floor ? "floor" : "estimate" };
 }
 

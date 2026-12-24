@@ -24,7 +24,8 @@ function rig(refused, texts = ['We are in Ras Al Khaimah']) {
       if (refused.some((n) => url.includes(`//${n}.`))) {
         throw new Error('robots.txt disallows this page');
       }
-      return { title: `Cafe ${url[8]}`, markdown: 'menu, Ras Al Khaimah' };
+      return { title: `Cafe ${url[8]}`, markdown:
+        'Ras Al Khaimah. Call 07 222 3333.' };
     } };
   return { o, asked, file: () => JSON.parse(fs.readFileSync(
     path.join(dir, 'rivals.json'), 'utf8')) };
@@ -74,6 +75,32 @@ test('an error page is not an opened page', async () => {
   const got = await briefWithRivals(BRIEF, r.o);
   assert.equal(got.rivals.list.length, 0);
   assert.match(r.file().notOpened[0].why, /answered 405/);
+});
+
+test('a review about a place is a source, never a rival', async () => {
+  const r = rig([]);
+  r.o.read = async () => ({ status: 200, title: 'A cafe in town',
+    markdown: 'Ras Al Khaimah. As a coffee lover myself, I was there. '
+      + 'Call 07 222 3333.' });
+  const got = await briefWithRivals(BRIEF, r.o);
+  assert.equal(got.rivals.list.length, 0);
+  assert.match(r.file().sources[0].why, /review/);
+});
+
+test('the lookup is booked once; a refused one is not', async () => {
+  const r = rig([]);
+  const booked = [];
+  r.o.book = (n) => booked.push(n);
+  await briefWithRivals(BRIEF, r.o);
+  assert.deepEqual(booked, [1]);
+  const s = rig([]);
+  s.o.book = r.o.book;
+  s.o.env = { HTTPS_PROXY: 'http://p' };
+  s.o.find = async () => ({ places: [],
+    note: 'google maps: refused (HTTP 401)' });
+  const got = await briefWithRivals(BRIEF, s.o);
+  assert.deepEqual(booked, [1]);
+  assert.match(got.rivals.note, /NODE_USE_ENV_PROXY=1/);
 });
 
 test('no city: asked, and the order goes on as before', async () => {

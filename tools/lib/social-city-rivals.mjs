@@ -6,6 +6,7 @@
 // keeps to robots.txt. No paid service beyond the seat that studies.
 import fs from 'node:fs';
 import path from 'node:path';
+import { notOwn } from './own-site.mjs';
 import { pickRivals } from './rivals.mjs';
 import { studySystem } from './study-door.mjs';
 
@@ -42,7 +43,7 @@ const listOf = (text) => {
  * city. What the search gave of a place is not kept beyond its id (the
  * terms of the service): the name is the opened page's own title. */
 async function opened(places, read, city) {
-  const out = [], not = [];
+  const out = [], not = [], sources = [];
   for (const c of places) {
     if (out.length >= WANTED) break;
     if (!c.website) continue;
@@ -56,6 +57,12 @@ async function opened(places, read, city) {
         not.push({ placeId: c.id, why: `the page does not name ${city}` });
         continue;
       }
+      // a review or guide is read and kept, never counted as a rival
+      const other = notOwn(c.website, page.markdown);
+      if (other) {
+        sources.push({ placeId: c.id, url: c.website, why: other });
+        continue;
+      }
       out.push({ placeId: c.id, url: c.website, title: page.title ?? '',
         page: String(page.markdown).slice(0, PAGE) });
     } catch (e) {
@@ -63,7 +70,14 @@ async function opened(places, read, city) {
         .replace(c.website, 'the page') });
     }
   }
-  return { out, not };
+  return { out, not, sources };
+}
+
+/** Node's fetch skips a proxy unless told: the key is added there. */
+function proxyHint(note, env = process.env) {
+  return /HTTP 40[13]/.test(note) && (env.HTTPS_PROXY || env.https_proxy)
+    && env.NODE_USE_ENV_PROXY !== '1' ? '. Set NODE_USE_ENV_PROXY=1 and '
+    + 'run again: the call went past the proxy that adds the key' : '';
 }
 
 /** Rivals from the local search; `unsearched` says why there is none. */
@@ -71,18 +85,23 @@ async function found(o) {
   if (!o.find) return { unsearched: 'the local search is not connected' };
   const { places, note } = await o.find(
     o.sector.replace(/-/g, ' '), o.city);
+  // a lookup the service answered is billed, even an empty answer
+  if (places.length || !/google maps:/i.test(note)) await o.book?.(1);
   // many small businesses have only a social page: kept to look at, by
   // id (the service's terms forbid keeping its names)
   const toLook = places.filter((p) => !p.website).map((p) => ({
     placeId: p.id, why: 'no website: look at its public social page' }));
-  if (!places.length) return { unsearched: `the local search gave no `
-    + `business: ${note}` };
-  const { out, not } = await opened(places, o.read, o.city);
+  if (!places.length) {
+    return { unsearched: `the local search gave no business: ${note}${
+      proxyHint(note, o.env)}` };
+  }
+  const { out, not, sources } = await opened(places, o.read, o.city);
   const studies = out.length ? listOf(await o.ask({
     role: 'marketing-strategist', system: studySystem(),
     task: JSON.stringify({ sector: o.sector, city: o.city, rivals: out
       .map(({ url, title, page }) => ({ url, title, page })) }) })) : [];
   return { source: 'local search, opened pages', notOpened: not, toLook,
+    sources,
     rivals: out.map((r) => ({ placeId: r.placeId, name: r.title,
       study: studies.find((s) => s.url === r.url)?.study ?? '' })) };
 }

@@ -36,7 +36,8 @@ export function costNote(l) {
   if (l.outcome === 'pending') {
     const most = Math.max(l.estimateUsd ?? 0, l.atMostUsd ?? 0);
     return `paid call: ${at}: expected up to USD ${usd(most)}${
-      l.expectedTokensIn ? ` (${l.expectedTokensIn} tokens in)` : ''}`;
+      l.expectedTokensIn ? ` (${l.expectedTokensIn} tokens in)` : ''}${
+      l.basis === 'no-row' ? ' (NO PRICE ROW: a placeholder)' : ''}`;
   }
   return `paid call: ${at}: expected ${usd(l.estimateUsd)}, actual ${
     usd(l.costUsd)}${l.flag ? `, ABOVE: ${l.flag.reasons.join('; ')}` : ''}`;

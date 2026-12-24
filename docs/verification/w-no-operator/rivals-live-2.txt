@@ -16,3 +16,10 @@ found by the check: a site's error page was returned as its content;
 since this run an answer of 400 or above is "not opened"
 not in the spend ledger: the Places lookup, which does not go through
 the usage gateway (1,000 a month are free, then USD 0.035 each)
+
+# Afterwards, on the same pages (no paid call)
+a rival now counts only when its page is the business's own (contact,
+menu, booking or its own locations): the review-like page is kept as a
+source; mado.ae and mymezcafe.com still count
+the run's one Places lookup was then booked in the spend ledger:
+USD 0, inside the free 1,000 a month
