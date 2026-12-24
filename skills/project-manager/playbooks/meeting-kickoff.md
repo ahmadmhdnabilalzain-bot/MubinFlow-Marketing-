@@ -26,7 +26,7 @@ five, swapped by scope:
 - `account-manager`: holds what the client said, decides and expects.
 - `marketing-strategist`: owns the logic the plan must keep.
 - `creative-director`: sizes the creative load and review slots.
-- `performance-lead`: any paid, search or email work, and tracking.
+- `performance-lead`: any paid or search work, and tracking.
 - `social-media-manager`: owns the channels, the calendar, the gaps.
 
 Swap in `web-developer` for a site, `costing-analyst` for a vendor or

@@ -8,6 +8,12 @@ cheapest route to that same model. No draft, Flash, Lite, Mini or 480p
 route is offered for client work. No 4K unless the client asks in
 writing (4dc). Topaz is out (4do).
 
+Later rulings replace several picks below (`org/settled`): pictures by
+Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; video by Muse Video
+2 or Happy Wan only; no upscaler and nothing past 1080p (5ay); no
+lip-sync tool moves a mouth on a finished clip. Sections 1 to 4, 6 and 7
+keep their prices as a record of 2026-12-11, not as routes to use.
+
 ## Jobs and the price unit
 
 The jobs are the kinds in `model-families.md`. "Voice" here means
@@ -25,14 +31,14 @@ superseded 2026-12-11.
 
 | Job | Model (4db) | Route | Price, stated unit |
 |---|---|---|---|
-| Picture | GPT Image 2.6 Sunburst | Higgsfield | 2 credits (2K, high) |
-| Edit | GPT Image 2.6 Sunburst | Higgsfield | same as picture |
-| Film from words | Wan 3.0 (standard) | fal.ai, test first | 0.20 a s, 1080p |
-| Film from a still | Seedance 2.5 | Higgsfield API | 0.118 a s (to test) |
+| Picture | Nano Banana 3, Flux 3.1, Muse Image 2 | fal.ai | not read |
+| Edit | Nano Banana 3, with a mask | fal.ai | not read |
+| Film from words | Muse Video 2 or Happy Wan | per shot | test first |
+| Film from a still | Muse Video 2 or Happy Wan | per shot | test first |
 | Speech | Eleven v4 | ElevenLabs direct | 0.08 per 1,000 chars |
-| Upscale (on request) | SeedVR2 | fal.ai | 0.001 per MP |
-| Lip-sync | Sync sync-3 | Higgsfield `sync_so` | credits not found |
-| Voice | ElevenLabs dub, changer | ElevenLabs direct | 0.12 a min changer |
+| Upscale | none (5ay) | plain resize to 1080p | none |
+| Lip-sync | none | speech made in the shot or off screen | none |
+| Voice | ElevenLabs, sound only | ElevenLabs direct | 0.12 a min changer |
 
 Detail, evidence and limits for each job follow.
 
@@ -55,8 +61,8 @@ text to image: 1266 (1253-1279) against Nano Banana 3 at 1212
   estimate for max decides (`model-families.md`).
 - Limits: Higgsfield's public API list does not name it on the page
   read (`model-families.md` [S26]); the connector route is the one held.
-- Recommended: Higgsfield. No route is cheaper at the same model, and
-  it is the route already held. Not a price win, a no-loss.
+- Withdrawn: the recommendation of this route. The model is not one of
+  the three picture models.
 
 ## 2. Edit
 
@@ -74,8 +80,8 @@ Best quality: GPT Image 2.6 Sunburst, tied first on the editing board
 - Nano Banana 3 (hard mask, the fall-back): Higgsfield 1.25 credits;
   Google 0.0504 at 2K; fal about 17.6 percent dearer than Google
   (`picture-nano-banana-3.md`, `fal-gaps.md`).
-- Recommended: Higgsfield, GPT Image 2.6 Sunburst. Where an edit can be
-  masked and composited, that outranks any model (`best-tools.md` 1c).
+- Withdrawn: GPT Image for edits. Use Nano Banana 3 with a mask; where an
+  edit can be masked and composited, that outranks any model.
 
 ## 3. Film from words
 
@@ -101,11 +107,8 @@ Agnes Video 3.0 Preview and Utopai X rank above and are not reachable.
   and key must sit in one region. 2 to 30 s, 1080p default, no 2.39:1.
   No prompt guide for Wan 3.0 is read in the pack, no Arabic note, and
   the maker says the same seed is not perfectly repeatable.
-- Recommended: fal.ai standard Wan 3.0 at 1080p, after one proof clip.
-  It matches the maker's price, needs no Alibaba account or region
-  matching, and Higgsfield's cheapest read is the dearer Prime tier.
-  Until the proof passes, Seedance 2.5 from words on Higgsfield is the
-  fall-back (`best-tools.md` 3j).
+- Withdrawn: Wan 3.0 and Seedance 2.5. Video is Muse Video 2 or Happy
+  Wan, chosen per shot (`best-tools.md` 3).
 
 ## 4. Film from a still
 
@@ -128,9 +131,7 @@ with MAGI-2 at 1162; last frame, 30 images, sound in one pass
 - Limits: the API page says up to 1080p while the app says 4K: the
   pages disagree, 4K is unproven and not set (4dc). Not offered in the
   US; UAE availability is not confirmed (`model-families.md`).
-- Recommended: Higgsfield, API route where our code calls it, else the
-  connector. Before the first client use, take the host estimate for
-  the exact 1080p request and log it against the 0.118 figure.
+- Withdrawn: Seedance 2.5. Video is Muse Video 2 or Happy Wan.
 
 ## 5. Speech (voice-over)
 
@@ -175,13 +176,10 @@ sharpening). That is one clip; FLUX 3 was not in it.
 - FLUX 3 faithful is "most faithful named" by wording; no test ranks it
   (judgment). A vendor note says SeedVR2 can over-sharpen clean
   generated clips; the viewed clip did not.
-- Recommended: fal.ai SeedVR2, with FLUX 3 faithful as the named
-  challenger in the first proof clip, before and after at 100 per cent,
-  hands and type checked. Upscaling repairs size, not faults.
-- Image: no blind board. Keep GPT Image 2.6 at the asked size for a
-  generated still; a supplied photograph goes to the Higgsfield image
-  upscaler (2 credits for 4x on one file). fal image upscalers mostly
-  state no price. Nothing better found.
+- Withdrawn: no upscaler is used (5ay). A 720p shot is resized plainly
+  to 1080p.
+- Image: a still for print is generated at that size; a supplied
+  photograph is not upscaled by a model.
 
 ## 7. Lip-sync
 
@@ -202,15 +200,15 @@ mouths: judgment, proof clip first (`best-tools-2.md` 5).
 - Sync's estimate call is free and takes `duration` and `fps`
   (`finish-sync.md`). FAILED jobs are not charged. NO_OP billing and
   rounding are with unit SY1.
-- Recommended: Higgsfield `sync_so` while it is the held route; read
-  the host estimate. If it exceeds direct sync-3 at 0.133 a second,
-  tell the owner: a Sync key is an account and a cost (owner's call).
+- Withdrawn: no lip-sync tool moves a mouth on a finished clip. Speech is
+  made in the shot by Muse Video 2 or Happy Wan with the recorded voice,
+  or the voice is off screen.
 
 ## 8. Voice (voice change and dubbing)
 
 Best quality: ElevenLabs. Voice changer v2 (speech and singing) and
-dubbing; no rival is ranked in any file. Seed Audio 1.5 video
-translation lists `ar` and is the fall-back (`best-tools-2.md` 5).
+dubbing; no rival is ranked in any file. Used for the sound only: a new
+voice on finished footage is voice-over.
 
 | Route | Price | Source |
 |---|---|---|
@@ -229,6 +227,9 @@ translation lists `ar` and is the fall-back (`best-tools-2.md` 5).
   where our code sets language, cloning strength and watermark.
 
 ## Pack and code changes this implies (for the lead to brief)
+
+Withdrawn by the rulings above: every item that adds a Seedance, Wan 3.0,
+upscaler or lip-sync route.
 
 Packs and files:
 

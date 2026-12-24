@@ -69,9 +69,9 @@ Run later the same day (same cut, same tool versions):
 - AAF write failed on a hand-built timeline: `Cannot find mob ID for
   clip`. The adapter writes clips whose media came from an AAF; a clip
   with only a file path has no mob id. Read side: it reads files made by
-  an NLE. So "write an AAF from the cut" is not a route here; the
-  Pro Tools seat is served by the sound designer's own export of a
-  session, or by the NLE's own AAF export [S14901].
+  an NLE. So "write an AAF from the cut" is not a route here; a
+  Pro Tools seat gets the sound designer's stems, and an AAF comes only
+  from a person's own NLE [S14901].
 - EDL kept the 2x speed change as an `M2` line in this run and the marker
   as a `LOC` comment; the audio track was not written at all.
 - FCP 7 XML wrote and read both tracks and the 01:00:00:00 start; the

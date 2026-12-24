@@ -30,9 +30,8 @@ Advertising and short films:
   most used of the 27 (134 million characters in a year); notice 90;
   moderated.
 - Khalifa Emirati, `pu898dCezKb5nwKM5RJV`: man, middle-aged,
-  narration; notice 730; moderated. Not cast unless the
-  speech-to-text read-back and the Arabic gate (4me) passes it on the
-  client's own line. [judgment]
+  narration; notice 730; moderated. Never cast for
+  an advert.
 - Mohammed, "Emirati", `cWKuRwIA5GW57OPMLC3A`: man, middle-aged,
   narration; notice 730; moderated.
 - Yousuf, "Cinematic Emirati Narrator", `WcswLmU3iGeMrhxfWXKN`: man,
@@ -90,8 +89,8 @@ in the script (see [spoken Arabic](../playbooks/spoken-arabic.md)).
 
 ## Re-reading the list (monthly, or before each casting)
 
-Ask the host's tool for the listing with these filters, or give the
-person who runs it this spec: language `ar`; accent `gulf`; sort by
+Ask the host's tool for the listing with these filters, or put this spec in the
+brief to the `generation-specialist`: language `ar`; accent `gulf`; sort by
 use over a year; page size 100; `min_notice_period_days` 365 to
 see only stable voices. Record the date, the count, and any
 voice that has left. A change of count by more than 3 is written in
@@ -119,7 +118,7 @@ Daleel Home Care asks for a Gulf voice for an Abu Dhabi spot. The sheet
 says formal Arabic (MSA) with one Gulf greeting (not Emirati). Shortlist:
 Fares, Sahl and Hamad (no voice is scored, 4mn). Each reads the price line ("من
 مئتين وتسعين درهماً"), the
-brand name and the phone line. Khalid's reader (Mariam) reads the script;
+brand name and the phone line. The `arabic-editor` reads the script;
 the Scribe transcript fills the sheet (accent not verified); Sahl wins on the
 number line and calm tone. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.

@@ -46,11 +46,10 @@ The top four overlap: a tie.
 
 ## 5. Lip-sync and dubbing
 
-- Video is made only by Muse Video 2 or Happy Wan (4pa). Whether a lip-sync
-  tool may touch a finished clip is open for the lead
-  (`org/settled/more-line-1.json`); until ruled, none is picked. Footage
-  already cut takes a new voice as voice-over (ElevenLabs dubbing, `ara`,
-  for the sound only).
+- Video is made only by Muse Video 2 or Happy Wan (4pa). No lip-sync tool
+  moves a mouth on a finished clip: speech is made in the shot with the
+  recorded voice, or is off screen. Footage already cut takes a new voice
+  as voice-over (ElevenLabs dubbing, `ara`, for the sound only).
 - Proof: one 15 s Arabic clip, mouth read on ayn, ha, qaf, emphatic
   consonants.
 
@@ -250,7 +249,7 @@ research. Each is set against the boards and the catalogue, not accepted.
   head, one or two characters), Seed Audio 1.5 video translation (`ar`),
   ElevenLabs dubbing (`ara`). Seedance 2.5 takes a voice as an audio
   reference; Higgsfield's guide calls it sound-led.
-- No lip-sync tool is picked while the question in section 5 is open. A
+- No lip-sync tool is picked (section 5). A
   mouth in a Muse Video 2 or Happy Wan clip is proved with one 15 s Arabic
   clip, read on ayn, ha, qaf and the emphatic consonants by the
   gulf-reader's attested-usage check. The sync.so demos covered Hindi and

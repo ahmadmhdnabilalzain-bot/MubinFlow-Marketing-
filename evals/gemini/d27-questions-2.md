@@ -25,7 +25,7 @@ Expected answer: they route to Gemini 4 Carbon at Carbon rates (USD
 File: `prices-and-quotas.md`
 
 ### Q4 (select)
-Resolution for a client Omni deliverable and when to quote 4K?
+May Gemini make a client's film, and when is 4K quoted?
 
 Expected answer: Gemini makes no client film (4pa: Muse Video 2.0 or
 Happy Wan). A film is 1080p or 720p and never 4K, even in writing (5ay).

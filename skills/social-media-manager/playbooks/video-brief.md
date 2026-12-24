@@ -70,8 +70,9 @@ location, client approver for claims.
    frame offset; list a missing cover as an issue (vertical cutdowns,
    "Reel cover"). Reels conform: probe first;
    re-mux (`-c copy`) only when the rate is already 23 to 60 and
-   constant and the container is wrong; repeat or drop frames
-   (re-encode) when the rate is variable or outside 23 to 60.
+   constant and the container is wrong; re-encode to a
+  constant rate when it varies. Under 23, make true in-between frames or
+  refuse the take.
    Frame rate: a cinematic film runs at 24, all other motion at 30 to
    60 (5ai); keep the source's rate through every cut-down and export.
    Instagram and TikTok accept 23 to 60 fps. [S38004][S84]

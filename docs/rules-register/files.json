@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (166,161 lines) at 02:17Z, about ",
-    "18 in 100. Never say"
+    "(4zr). ⏎ of 7,780 files (318,492 lines) at 02:39Z, 35 in ",
+    "100. Never say the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5973,12 +5973,11 @@
   },
   {
    "id": "evals/gemini/d27-questions.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "a character seen earlier must be named or passed as a ",
-    "reference ⏎ Expected answer: No: Gemini never touches ",
-    "Arabic (4mn); Scribe"
+    "Expected answer: No: Gemini never touches Arabic (4mn); ",
+    "Scribe"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6037,12 +6036,11 @@
   },
   {
    "id": "evals/gemini/questions.md",
-   "rules": 6,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "Factual questions an agent must answer from the pack. ⏎ is ",
-    "Muse Video 2.0 or Happy Wan, never 4K, no generation ",
-    "upscaler (4pa, 5ay)."
+    "Factual questions an agent must answer from the pack. ⏎ ",
+    "What must the video note hold?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6053,10 +6051,11 @@
   },
   {
    "id": "evals/gemini/rubric.md",
-   "rules": 5,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "mean of at least 2.5. ⏎ - 1: refuses without a reason."
+    "mean of at least 2.5. ⏎ - 1: refuses without saying where ",
+    "the film goes."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6067,12 +6066,12 @@
   },
   {
    "id": "evals/gemini/scenarios.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "send and what you do not, and what the viewer cannot tell ",
-    "you. ⏎ 6 December. It is 10 December. What must change and ",
-    "by when?"
+    "reviewer must read. Say what is asked of Gemini, what the ",
+    "code ⏎ send and what you do not, and what the viewer ",
+    "cannot tell you."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -25480,7 +25479,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/announcement-guard.test.ts"
+    "packages/engine/tests/marketing/announcement-guard.test.ts",
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -25734,11 +25734,9 @@
     "days surely in ⏎ // it); a report never names one that ",
     "does not apply. Summer is taken as"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/review-period.test.ts"
    ]
   },
   {
@@ -31345,6 +31343,38 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/pack-gate-pieces.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// and its shape is another check's to refuse. ⏎ /** The ",
+    "client's filed legal text is carried whole, never ",
+    "rewritten. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/pack-gate-words.ts",
+   "rules": 4,
+   "kinds": "all",
+   "words": [
+    "// says what must be mended, what is advice, and what it ",
+    "could not check. ⏎ /** On the client's own legal text a ",
+    "finding is told, never refused. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/paid-request.ts",
    "rules": 1,
    "kinds": "all",
@@ -32458,6 +32488,26 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-pack-",
+    "gates.ts"
+   ],
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// one runner. A fault refuses the document with the ",
+    "finding in plain ⏎ // words; a check without its input ",
+    "says so and never passes silently."
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/review-pack-",
+     "gates.test.ts"
+    ]
    ]
   },
   {
@@ -69494,7 +69544,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/generated-faults.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "the edit can hide it, must expose it as a choice, or must ",
@@ -69716,7 +69766,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/voice-handover-elevenlabs.md",
-   "rules": 14,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "This file holds the editor's side: what to send out, what ",
@@ -69736,8 +69786,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "[S16714]. Avid's product pages refuse automated reads ",
-    "(403), so no ⏎ send, or to set a client's review route in ",
-    "Frame.io. Never write that"
+    "(403), so no ⏎ preview link (5ba); we hold no Frame.io ",
+    "account. Never write that the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70710,12 +70760,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-the-assets.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "- An asset that is not in the plan (a client file; never a ",
-    "stock ⏎ - **A client file** (never a stock clip) enters ",
-    "only with a rights record"
+    "never raised by repeated or blended frames: it is refused ",
+    "or made again ⏎ - An asset that is not in the plan (a ",
+    "client file; never a stock"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70868,7 +70918,7 @@
   },
   {
    "id": "skills/film-producer/SKILL.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "readers share blind spots: write it down in the plan, ",
@@ -70978,7 +71028,7 @@
   },
   {
    "id": "skills/film-producer/frameworks/durations-and-versions.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "make every shorter cut a subset of it, never a speed-up of ",
@@ -71072,7 +71122,7 @@
   },
   {
    "id": "skills/film-producer/frameworks/studio-standards.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "a set of measurable gates, never a claim of approval by ",
@@ -71169,11 +71219,10 @@
     "skills/film-producer/library/m10/playbook-event-and-anim",
     "ation-brief.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "four fields: must be real, rules, default route, claim. ⏎ ",
-    "client's notes (two rounds at most, 4qr)."
+    "four fields: must be real, rules, default route, claim."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71237,9 +71286,8 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "and rights clear. Score on a fixed scale; two listeners ",
-    "who do not ⏎ - **Cloning a person** fits only with written ",
-    "consent; never as a"
+    "do not see the price. ⏎ - **Cloning a person** fits only ",
+    "with written consent; never as a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71581,9 +71629,9 @@
    "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "2 min 30 s at most, the MPA's own ceiling being 2 min 30 s ",
-    "[S1]. ⏎ and the final image never appear [judgment]. Done ",
-    "when a \"kept"
+    "2 min 30 s at most, the usual studio ceiling being 2 min ",
+    "30 s [S1]. ⏎ and the final image never appear [judgment]. ",
+    "Done when a \"kept"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75344,11 +75392,11 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/tools-figma-depth.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "- Rule: do not build the agency's only copy of a client ",
-    "kit in a"
+    "kit in a ⏎ own project folder, never a public repository."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75359,11 +75407,12 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/tools-fontforge.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "only if the licence allows modification; otherwise ask the ",
-    "foundry"
+    "type designer (a cost and time of months); we do not build ",
+    "it. ⏎ only if the licence allows modification; otherwise ",
+    "ask the foundry"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75553,7 +75602,7 @@
    "kinds": "all",
    "words": [
     "site where people must find the way. Not for: one screen ",
-    "or poster ⏎ with someone who has never been there."
+    "or poster ⏎ them with someone who has never been there."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76164,11 +76213,11 @@
   },
   {
    "id": "skills/graphic-designer/sources.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "- supports: users must not remove Content Credentials ⏎ - ",
-    "supports: prompts alone do not give authorship"
+    "supports: when creators must disclose realistic AI content"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76578,7 +76627,7 @@
   },
   {
    "id": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Decision rule: never write or approve a date from memory; ",
@@ -77100,12 +77149,11 @@
   },
   {
    "id": "skills/industry-playbooks/fmcg.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "shaped 2026; do not extrapolate it. ⏎ ",
-    "(`../gulf-reader/frameworks/attested-usage.md`); do not ",
-    "use a machine"
+    "shaped 2026; do not extrapolate it. ⏎ We do not sell ",
+    "activation, promoters or stands: this is the client's own"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80502,8 +80550,8 @@
    "kinds": "all",
    "words": [
     "2. **Event ID:** browser and server events for one order ",
-    "must carry ⏎ 214 = 1.54 orders per order at most one ",
-    "platform can claim, so at"
+    "must carry ⏎ 214 = 1.54; one platform can claim each order ",
+    "only once, so at least"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80643,8 +80691,8 @@
    "kinds": "all",
    "words": [
     "7. **Escalate, do not override.** If the sender still ",
-    "wants it, send it ⏎ the room; the analyst never argues ",
-    "with the client directly. Read"
+    "wants it, send it ⏎ the client in writing; the analyst ",
+    "never argues with the client. Read"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92130,11 +92178,12 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/trafficking-and-tag-qa.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "ready, and creative and tags must be loaded, tested and ",
-    "set live"
+    "set live ⏎ [S313]. A paid vendor we do not have needs the ",
+    "owner first."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92378,7 +92427,7 @@
   },
   {
    "id": "skills/project-manager/frameworks/documentation-standards.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- A decision exists only if it is written in the decision ",
@@ -92492,7 +92541,7 @@
   },
   {
    "id": "skills/project-manager/frameworks/progress-and-earned-value.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "2. A deliverable earns its budget only when those criteria ",
@@ -92651,7 +92700,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "- The shoot is never critical: the page path (copy then ",
+    "- The artwork is never critical: the page path (copy then ",
     "page) is"
    ],
    "check": "review",
@@ -92695,12 +92744,12 @@
   },
   {
    "id": "skills/project-manager/library/g10/procurement.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "each to a deliverable the client can see, never to a date ",
-    "alone. ⏎ Rules: trade, do not give. A concession is always ",
-    "paid by one in"
+    "alone. ⏎ the client's card: never through us, never with a ",
+    "margin."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93159,7 +93208,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/run-cadence.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "you do not. Weekly planning starts from it too. ⏎ you do ",
@@ -95602,9 +95651,8 @@
    "rules": 3,
    "kinds": "seo-geo",
    "words": [
-    "rendered page. Never paste untested code into a live ",
-    "theme. ⏎ - Canonical via JavaScript: HTML is the best ",
-    "place. If you must use"
+    "Never paste untested code into a live theme. ⏎ - Canonical ",
+    "via JavaScript: HTML is the best place. If you must use"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95815,7 +95863,7 @@
     "skills/seo-specialist/frameworks/seo-for-3d-and-scroll-s",
     "ites.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "seo-geo",
    "words": [
     "the SEO brief for such a build: what must be true in the ",
@@ -95897,12 +95945,12 @@
   },
   {
    "id": "skills/seo-specialist/frameworks/titles-media.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "seo-geo",
    "words": [
-    "section) is a second check only; it never lifts the ",
-    "character limit. ⏎ the brand uses one; never reuse a ",
-    "transliterated English title."
+    "the brand uses one; never reuse a transliterated English ",
+    "title. ⏎ size; test it, do not trust it. [judgment] ",
+    "Measure rather than count:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95944,7 +95992,7 @@
   },
   {
    "id": "skills/seo-specialist/library/d21/case-study-evidence.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "seo-geo",
    "words": [
     "no source, a client who never agreed, or a result another ",
@@ -96010,11 +96058,12 @@
   },
   {
    "id": "skills/seo-specialist/library/examples/seo-tooling-cafe.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "- A third branch: add per-branch pages and one profile ",
-    "each; do not"
+    "enough (`web_read` reads ten pages at most); threads held ",
+    "at 3 on ⏎ - A third branch: add per-branch pages and one ",
+    "profile each; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96513,12 +96562,12 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/assess-from-outside.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "seo-geo",
    "words": [
-    "`measured` (the call and the day). Never do the arithmetic ",
-    "yourself. A ⏎ from `platform_read` on a linked platform, ",
-    "never from `public_read`."
+    "and the day). Never do the arithmetic yourself. A figure ",
+    "with no reading ⏎ hand to the web-developer, never a ",
+    "verdict on search speed."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96579,8 +96628,8 @@
    "rules": 4,
    "kinds": "seo-geo",
    "words": [
-    "right before anyone reads it. Never crawl a client site ",
-    "without the ⏎ tool; never send client personal data to ",
+    "or the web-developer runs these settings from your written ",
+    "spec. Never ⏎ tool; never send client personal data to ",
     "them."
    ],
    "check": "review",
@@ -96709,9 +96758,9 @@
    "rules": 8,
    "kinds": "seo-geo",
    "words": [
-    "ask\". Done when you hold at least 100 raw phrases per ",
-    "language. ⏎ ([UAE](../uae.md)). Done when each Arabic head ",
-    "term lists at least"
+    "when you hold at least 100 raw phrases per language. ⏎ ",
+    "([UAE](../uae.md)). Done when each Arabic head term lists ",
+    "at least"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96725,9 +96774,9 @@
    "rules": 7,
    "kinds": "seo-geo",
    "words": [
-    "5. Follow up once after about a week; then stop. Never ",
-    "send a ⏎ - `rel=\"nofollow\"`: any link you do not want to ",
-    "vouch for, when the"
+    "after about a week; then stop. Never send a ⏎ - ",
+    "`rel=\"nofollow\"`: any link you do not want to vouch for, ",
+    "when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96900,7 +96949,7 @@
     "skills/seo-specialist/playbooks/revenue-attribution-fore",
     "cast.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "seo-geo",
    "words": [
     "qualified lead in writing first (Tharwa: a company with at ",
@@ -97153,8 +97202,8 @@
    "kinds": "seo-geo",
    "words": [
     "and plural. Search the results for each variant; do not ",
-    "assume Google ⏎ mixed; (5) keep a variant only if it shows ",
-    "impressions or a distinct"
+    "assume Google ⏎ (5) keep a variant only if it shows ",
+    "impressions or a distinct results page."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97168,9 +97217,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "the reading direction. A layer never covers the headline. ",
-    "⏎ over the picture (caption format: the headline is the ",
-    "caption, at most 70,"
+    "headline-end. start and end follow the reading direction. ",
+    "A layer never ⏎ over the picture (caption format: the ",
+    "headline is the caption, at most 70,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97243,7 +97292,7 @@
   },
   {
    "id": "skills/social-listening/crisis-thresholds.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "3. Record the usual negative share, only if the sentiment ",
@@ -99523,7 +99572,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/video-brief.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
     "second must show the subject or the claim. [S62] The case ",
@@ -99621,8 +99670,7 @@
    "kinds": "social-content",
    "words": [
     "scheduler's report only when it matches a native figure on ",
-    "one ⏎ exports the agent judges by frames, never by ear. ",
-    "Edit craft sits in"
+    "one ⏎ report, never by ear. Edit craft sits in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99841,7 +99889,7 @@
   },
   {
    "id": "skills/sound-designer/frameworks/gulf-voice-shortlist.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "This is a list of candidates to test, never a pick. Each ",
@@ -99920,7 +99968,7 @@
   },
   {
    "id": "skills/sound-designer/frameworks/pace-and-breath.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "it sits on, never a word count. ⏎ own slot and never reuse ",
@@ -100463,8 +100511,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "source and GPLv3+ compatible, and whose binary must be ",
-    "GPLv3+ [S6935]. ⏎ name a real tool. Their licences matter ",
-    "for sounds only when you ship"
+    "GPLv3+ [S6935]. ⏎ patch sheet can name a real tool. Their ",
+    "licences matter for sounds only when"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100635,9 +100683,9 @@
    "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "what was read back. You do not hear, and nobody is asked ",
-    "to listen ⏎ and the read-back below stands in for the ear. ",
-    "Never write \"heard\"."
+    "what was read back. You do not hear, and no person is ",
+    "asked to listen ⏎ and the read-back below checks the ",
+    "words. Never write that you heard it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100666,7 +100714,7 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "must match the lips and hands exactly. Recorded by the ",
+    "must match the lips and hands exactly. Recorded by a ",
     "performer ⏎ wrong word, an on-set wind gust). Re-record ",
     "only if the"
    ],
@@ -100928,7 +100976,7 @@
   },
   {
    "id": "skills/sound-designer/tools.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "engine. This role never makes a paid request itself: paid ",

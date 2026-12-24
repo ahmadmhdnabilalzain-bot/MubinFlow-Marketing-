@@ -193,6 +193,8 @@ and DNS back.
 
 Use the client's local time (UAE is UTC+4). Pick a low-traffic day and
 a morning start, so the team works in daylight with the vendor awake.
+Rows marked SEO are yours to specify and read; the client's admin or the
+web-developer runs the property, sitemap and URL actions.
 
 | Time | Step | Owner | Done when |
 | --- | --- | --- | --- |

@@ -8,6 +8,9 @@ that wreck totals. Cleaning Search Console exports first:
 
 Verified: 2026-12-14.
 
+You have no shell: the web-developer or marketing-analyst runs what is
+here from your written spec, and you read the output.
+
 Decision rule: use Python when the job repeats, passes 100,000 rows or
 joins three or more sources; keep a sheet for one-off views under a few
 thousand rows that the client must edit.

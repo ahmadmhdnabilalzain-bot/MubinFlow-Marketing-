@@ -49,7 +49,7 @@ not visible
 
 ## product
 
-Dark green BMW X5 40 SUV (license plate M MX 6001) with brown leather
+Dark green BMW X5 40 SUV (license plate [plate]) with brown leather
 interior.
 
 ## set_location
@@ -100,6 +100,6 @@ with the BMW logo; no explicit CTA.
 ## ai_generation_notes
 
 AI would struggle with the exact masked foreground-over-background
-compositing, consistent license plate/badging ('X5 40', 'M MX 6001'), and
+compositing, consistent license plate/badging ('X5 40', '[plate]'), and
 accurate interior UI details. Needs the real vehicle for exact trim, lighting
 reflections, and interior ergonomics.

@@ -1,0 +1,136 @@
+# Line audit unit 31: faults
+
+- `skills/marketing-analyst/frameworks/llm-assisted-analysis.md` line 107: had a
+  human run the query; no person of ours does
+- `skills/marketing-analyst/frameworks/mix-model-spec.md` line 133: implied a
+  person of ours reviews the model
+- `skills/marketing-analyst/frameworks/opportunity-sizing.md` line 106:
+  conclusion was backwards: 55 from search leaves only 17 of headroom
+- `skills/marketing-analyst/frameworks/platform-vs-analytics.md` line 67:
+  sentence was garbled
+- `skills/marketing-analyst/frameworks/report-completeness.md` line 49: planned
+  reports across two countries with their clocks (4fq)
+- `skills/marketing-analyst/frameworks/report-completeness.md` line 100:
+  "markets" meant other countries (4fq)
+- `skills/marketing-analyst/frameworks/staged-budget-format.md` line 52: said
+  order value where the rule is cost per order
+- `skills/marketing-analyst/frameworks/stakeholder-challenge.md` line 27: had
+  the Account Manager hold a meeting room; we hold no meetings
+- `skills/marketing-analyst/library/g7/bayesian-reading.md` line 50: p-value was
+  wrong for the figures given (two-sided 0.066)
+- `skills/marketing-analyst/library/g7/example-rfm-najm-pharmacy.md` line 25:
+  counted the held-out members among the reminded
+- `skills/marketing-analyst/library/g7/index.md` line 4: build notes about our
+  briefs and checks, no use to an agent
+- `skills/marketing-analyst/library/g7/promotion-lift.md` line 49: log-log
+  arithmetic: 0.9 to the power -1.73 is 1.20
+- `skills/marketing-analyst/library/g7/regression.md` line 58: pointed to notes
+  the script does not have
+- `skills/marketing-analyst/library/g7/social-influencer-lift.md` line 57:
+  profit lift was wrong: 230 sales at AED 88 is 20,240
+- `skills/marketing-analyst/library/l7/index.md` line 25: a build note where the
+  when-to-read belongs
+- `skills/marketing-analyst/library/l7/python-recipes.md` line 17: W-MON ends
+  weeks on Monday (run here); weeks ran Tuesday on
+- `skills/marketing-analyst/library/l7/python-recipes.md` line 32: same wrong
+  week code in the recipe
+- `skills/marketing-analyst/playbooks/anomaly-alerts.md` line 192: a link with
+  no target
+- `skills/marketing-analyst/playbooks/dashboard-build.md` line 131: planned a
+  client call; we hold none
+- `skills/marketing-analyst/playbooks/experiment-analysis.md` line 103: said the
+  tools file names it; it does not
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 160: fitted
+  a deck to a live meeting; we hold none
+- `skills/marketing-analyst/playbooks/monthly-learning-log.md` line 23: doubled
+  words
+- `skills/marketing-analyst/templates/client-report.md` line 89: offered the
+  riyal, another country's money (4fq)
+- `skills/marketing-analyst/templates/client-report.md` line 83: "market" read
+  as country (4fq)
+- `skills/marketing-analyst/uae.md` line 61: pointed to a dashboard with no link
+- `skills/marketing-analyst/uae.md` line 83: told the agent to train people; we
+  sell no training
+- `skills/marketing-analyst/sources.md` line 1136: "Retention overview" pointed
+  at the key events page; now the retention report, link checked
+- `skills/marketing-analyst/sources.md` line 1388: "Audiences in GA4" pointed at
+  the key events page; limits read on the audiences page
+- `skills/marketing-analyst/sources.md` line 1761: Wikipedia marked primary; the
+  standard marks it X
+- `skills/marketing-analyst/sources.md` line 1801: Wikipedia marked primary; the
+  standard marks it X
+- `skills/marketing-strategist/SKILL.md` line 59: two reviews required; its own
+  line 24, the template and the hand-off list name one
+- `skills/marketing-strategist/examples/audience-survey-daleel-home-care.md`
+  line 25: the poll to a list did not say who sends; we send to no list
+- `skills/marketing-strategist/examples/creator-programme-rimal-roastery.md`
+  line 18: six at AED 350 plus twelve bags at AED 57.96 came to AED 2,796, not
+  2,520
+- `skills/marketing-strategist/examples/creator-programme-rimal-roastery.md`
+  line 45: saves "inside" a multiple; the framework measures cost per saved view
+- `skills/marketing-strategist/examples/dossier-daleel-home-care.md` line 198:
+  gave the agent interviews to hold; the client makes such calls
+- `skills/marketing-strategist/examples/dossier-daleel-home-care.md` line 120:
+  one leader in a signed dossier where five, or a trail of twelve, are due
+- `skills/marketing-strategist/examples/dossier-website-only-wadi-dental.md`
+  line 102: three leaders signed off where five, or a trail of twelve, are due
+- `skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md`
+  line 96: a send to a list did not say whose it is; we send to no list
+- `skills/marketing-strategist/examples/offline-plan-daleel-home-care.md` line
+  34: read as a weekly meeting with the client's dispatcher; none is held
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 38: a
+  list platform shown as ours; sends are the client's own
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 57:
+  planned a monthly email as our format
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 107: a
+  four-email campaign listed as our idea
+- `skills/marketing-strategist/examples/pillars-tharwa-advisory.md` line 111: a
+  four-email campaign to the CRM; we offer no email service
+- `skills/marketing-strategist/examples/plan-for-a-non-marketer-noor-bakery.md`
+  line 14: mix summed to 7 pieces of 8
+- `skills/marketing-strategist/examples/roadmap-daleel-home-care.md` line 33: a
+  "mystery call" with no caller; we call nobody
+- `skills/marketing-strategist/examples/strategy-sahaab-clinic.md` line 77:
+  basis "25,000 / bookings" gives 357 and 227 for floor and stretch
+- `skills/marketing-strategist/examples/win-plan-rimal-roastery.md` line 40:
+  counted all five leaders' posts though Leader 3 was not read
+- `skills/marketing-strategist/examples/win-plan-rimal-roastery.md` line 61:
+  planned a mail to a list as our work
+- `skills/marketing-strategist/frameworks/brand-and-activation.md` line 103:
+  listed a send to the contact list without saying it is the client's
+- `skills/marketing-strategist/frameworks/content-planning.md` line 147: cut
+  versions with no word on the client's chosen languages
+- `skills/marketing-strategist/frameworks/content-planning.md` line 154: the
+  agent dropped a language version on its own return sum
+- `skills/marketing-strategist/frameworks/content-planning.md` line 163: worked
+  case dropped a language without the client's answer
+- `skills/marketing-strategist/frameworks/creator-programme.md` line 92: implied
+  we have creators of our own; creator work is advice only
+- `skills/marketing-strategist/frameworks/derive-the-plan.md` line 94: "which
+  source supplies the figures" is not the media source of line 55
+- `skills/marketing-strategist/frameworks/emerging-channels.md` line 61: read as
+  our WhatsApp and email pilot; we send to no list
+- `skills/marketing-strategist/frameworks/growth-models.md` line 47: planned a
+  message to customers without saying the client sends it
+- `skills/marketing-strategist/frameworks/gulf-audience-research.md` line 148:
+  did not say who phones; we hold no call with anyone
+- `skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md`
+  line 167: cut from brand search and retargeting now, though both must wait
+- `skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md`
+  line 245: sent the agent to a platform representative; written questions only
+- `skills/marketing-strategist/frameworks/playbook-shapes.md` line 31: budget
+  share for "email to CRM" did not say whose send it is
+- `skills/marketing-strategist/frameworks/playbook-shapes.md` line 53: budget
+  share for email did not say whose send it is
+- `skills/marketing-strategist/frameworks/recruitment-and-employer.md` line 35:
+  did not say who interviews staff; we hold no interview
+- `skills/marketing-strategist/frameworks/recruitment-and-employer.md` line 101:
+  direct outreach unattributed; the agency contacts no candidate
+- `skills/marketing-strategist/frameworks/research-methods.md` line 39: did not
+  say who places a mystery call or message
+- `skills/marketing-strategist/frameworks/research-methods.md` line 76: told the
+  agent to interview customers; we hold no calls
+- `skills/marketing-strategist/frameworks/sequencing-and-refresh.md` line 28:
+  planned a message to buyers without saying the client sends it
+- `skills/marketing-strategist/frameworks/sequencing-and-refresh.md` line 101:
+  worked case sent buyer prompts without saying by whom

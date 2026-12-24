@@ -5,10 +5,9 @@ Verified: 2026-12-21
 Read when a short ad, reel or title needs a transition sound, a build
 into a reveal, a hit on a hero frame or a sting at the end. It
 extends [effects vocabulary](effects-vocabulary.md) (families, the
-seven engine cues) and [effects to picture](../playbooks/effects-to-
-picture.md) (sync). Lines carry ids (`SFX1`) so a plan can name the
-lines it used. Numbers assume 30 fps and are starting points.
-[judgment]
+seven engine cues) and [effects to picture](../playbooks/effects-to-picture.md)
+(sync). Lines carry ids (`SFX1`) so a plan can name the lines it used. Numbers
+assume 30 fps and are starting points. [judgment]
 
 ## What each sound is for
 
@@ -98,12 +97,12 @@ lines it used. Numbers assume 30 fps and are starting points.
 
 - A motion join in a built reel: the engine's whoosh or hit, free and
   frame-exact. A physical event or a signature sting: a generated or
-  licensed effect (prompts in [prompt patterns](sound-prompt-patterns-
-  by-model.md)).
+  licensed effect (prompts in
+  [prompt patterns](sound-prompt-patterns-by-model.md)).
 - A count of cues: at 15 s no more than 5 accents; at 30 s no more
   than 8; the first cut when the count falls is the third whoosh.
-- When a cue is in doubt, mute it and play the cut: if the cut loses
-  nothing, leave it out.
+- When a cue is in doubt, mute it and give the cut to the listening tool: if the
+  cut loses nothing, leave it out.
 
 ## Failure modes
 
