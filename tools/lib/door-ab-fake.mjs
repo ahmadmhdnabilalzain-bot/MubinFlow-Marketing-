@@ -4,9 +4,6 @@
 import { EventEmitter } from "node:events";
 import { PassThrough, Writable } from "node:stream";
 
-const IDS = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
-  haiku: "claude-haiku-5-5" };
-
 export const FAKE_TEXT = "A plain answer in words. ".repeat(12).trim();
 
 /** A spawn stand-in: `textOf(message)` is the reply. */
@@ -14,7 +11,7 @@ export function fakeSeat(textOf = (m) => m.includes('"stronger"')
   ? JSON.stringify({ stronger: 1, why: ["one", "two", "three"],
     faults: { 1: [], 2: ["a fault"] } }) : FAKE_TEXT) {
   return (_cmd, args) => {
-    const model = IDS[args[args.indexOf("--model") + 1]];
+    const model = args[args.indexOf("--model") + 1];
     const p = new EventEmitter();
     p.stdout = new PassThrough(); p.stderr = new PassThrough();
     let got = "";

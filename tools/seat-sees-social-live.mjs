@@ -29,7 +29,7 @@ const post = { kind: 'post', platform: 'instagram', day: '2026-12-23',
     + 'من الاثنين إلى الجمعة، في القوز.' } };
 const plate = path.join(out, 'p1.png');
 fs.writeFileSync(plate, standInPng(64));
-const model = 'sonnet';
+const model = 'claude-sonnet-5-6';
 const agents = runnerSocialAgents({ root: repo, model,
   session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });

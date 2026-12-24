@@ -40,9 +40,10 @@ test('4td: every claude command is lean, unless it asks for the repo',
   () => {
     const seen = [];
     const fake = (cmd, args) => { seen.push(args); return { on() {} }; };
-    spawnClaude(['-p', '--model', 'sonnet'], {}, fake);
-    spawnClaude(['-p', '--strict-mcp-config'], {}, fake);
-    spawnClaude(['-p'], { repo: true }, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], {}, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6',
+      '--strict-mcp-config'], {}, fake);
+    spawnClaude(['-p', '--model', 'claude-sonnet-5-6'], { repo: true }, fake);
     for (const f of LEAN) assert.ok(seen[0].includes(f), f);
     assert.equal(seen[1].filter((x) => x === '--strict-mcp-config').length,
       1);

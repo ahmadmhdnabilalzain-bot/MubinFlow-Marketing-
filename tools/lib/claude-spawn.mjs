@@ -7,6 +7,7 @@ import { spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { PIN_ENV, pinned } from "./claude-pair.mjs";
 import { CACHE_ENV } from "./prompt-cache.mjs";
 
 /** The directory the command runs in, and whether it is ours to remove. */
@@ -79,11 +80,15 @@ export function spawnClaude(args, opts = {}, start = standIn ?? spawn) {
   if (args.some((x) => FAST.test(String(x)))) {
     throw new Error('the speed mode is not turned on (4fn)');
   }
+  const at = args.indexOf("--model");
+  // a call that names no model would run on the machine's own default
+  pinned(at < 0 ? undefined : args[at + 1]);
   const { dir, temp } = claudeCwd(opts);
   const made = fileArgs(opts.repo ? args : leanArgs(args));
   // the 1 hour prompt cache, whatever the sign-in's own default
   const p = start("claude", made.args, { stdio: ["pipe", "pipe", "pipe"],
-    cwd: dir, env: { ...process.env, ...CACHE_ENV } });
+    cwd: dir, env: { ...process.env, ...CACHE_ENV,
+      ...PIN_ENV } });
   const clean = () => {
     if (temp) fs.rmSync(dir, { recursive: true, force: true });
     for (const f of made.files) {
