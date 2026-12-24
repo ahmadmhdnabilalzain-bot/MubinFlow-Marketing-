@@ -88,7 +88,8 @@ fits and why the near alternatives do not (4gx).
 ## 3. Time: slow motion without wrecking it
 
 - Time Scale below 1 is slow motion in the solver [S800]. For a slow
-  pour, set 0.2 to 0.5 and keep the scene at 24 fps.
+  pour, set 0.2 to 0.5 and keep the scene at the film's rate (30; 24
+  only for a cinematic film).
 - **CFL number** is the largest move per step in cells; a higher
   value gives fewer steps and less exact fast flow; a lower value is
   slower and better at fast collisions. When lowering CFL raise the
@@ -221,8 +222,10 @@ fits and why the near alternatives do not (4gx).
 ## 10. FFmpeg finish
 
 - Encode from the PNG sequence at the sim's frame rate:
-  `ffmpeg -framerate 24 -i f_%04d.png -c:v libx264 -crf 16
-  -pix_fmt yuv420p out.mp4` (`tool-ffmpeg-assembly.md`).
+  `ffmpeg -framerate 30 -i f_%04d.png
+  -c:v libx264 -crf 16
+  -pix_fmt yuv420p out.mp4` (24 for a cinematic film)
+  (`tool-ffmpeg-assembly.md`).
 - A speed ramp (slow then fast) is two clips with different
   `setpts` factors joined with a short dissolve; do it only on a
   clip baked at enough frame rate, or use frame blending

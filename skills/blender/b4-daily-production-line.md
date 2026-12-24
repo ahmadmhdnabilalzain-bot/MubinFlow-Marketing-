@@ -128,7 +128,8 @@ All ordered by effect per cost [judgment unless cited]:
 - Keep a log; never repeat the same pair of axes within 10 days.
 - Series for UAE brands: local objects and places only in invented
   forms (a dallah-shaped vessel, mashrabiya patterns, a skyline of
-  invented towers), no real tower or brand copied
+  invented towers), no real tower or brand copied, as
+  generated or supplied models; no object is built by code
   (`arabic-and-uae.md`).
 
 ## 6. Batch rendering and recovery
