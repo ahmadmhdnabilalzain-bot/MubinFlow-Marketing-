@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -17069,7 +17069,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 28,
+   "rules": 29,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -18080,6 +18080,21 @@
    "evidence": [
     "packages/arabic-gate/tests/audit-figures.test.ts",
     "packages/arabic-gate/tests/brand-kept.test.ts"
+   ]
+  },
+  {
+   "id": "packages/arabic-gate/src/judged-lines.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// judged: a line is covered only when that very line (id, ",
+    "Arabic and"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
