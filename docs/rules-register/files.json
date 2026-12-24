@@ -40166,6 +40166,21 @@
    ]
   },
   {
+   "id": "packages/site-workspace/src/built-files.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// TODO: a file over this is not read, and the page checks ",
+    "refuse it by"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/site-workspace/src/confine.ts",
    "rules": 1,
    "kinds": "website",
@@ -105242,7 +105257,7 @@
   },
   {
    "id": "skills/web-developer/SKILL.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "never-ship list, hero reviewed cold, eight widths). Build ",
