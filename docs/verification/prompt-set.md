@@ -34,3 +34,22 @@ No live run of this command is filed: no actual cost or output, and the
 seat's model is unchanged. The planted break is shown with a stand-in
 reader (`tools/prompt-set.test.mjs`), which proves the path, not the
 model's judgement.
+
+## Paying for a set prompt (4tz)
+
+A set writer's call carries no pool, so a render names it as its plan and
+the job's usage lines must also hold a rule reading that carried the
+pool's `rules` sections and passed the very words sent. The gateway
+writes both marks on the reading's line (`rules`, `read`, `passed`).
+Records written before these marks are refused; read them again, writing
+nothing anew, in the same jobs folder:
+
+    node tools/prompt-set.mjs <set.json> --reread <records.json>
+
+`node tools/prompt-pair-scenario.mjs`, on the five filed furniture
+records, stand-in reader and vendor:
+
+- as filed: 5 refused, "no rule reading of a set prompt in this job"
+- reread: 5 passed, 37 files and 7,344 lines held
+- each with words added after the reading: 5 refused
+- each as read: 5 paid; vendor calls that went out: 5
