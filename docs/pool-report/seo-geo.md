@@ -5,7 +5,10 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+137 commits touched the pool's map, scope, cards or door in the last day:
+- Reach every pool file: judge's pages, step guides, unsold pages
+- 5bq: prompts by an agent from the guide; the five pictured again [skip ci]
+- 5bp: concept 1 picked; every concept round read against the rules [skip ci]
 - Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
 - Handover, lead notes, chat record; composer joined [skip ci]
 - Refreshed files
@@ -15,9 +18,6 @@ token is counted as four characters unless a line says it was measured.
 - The owner approves his site's brief, with one word off (5bk)
 - Send the concept step its own rules, once, under a cap
 - Two stale rows out of the lists
-- Leave the line audit's registry out of the pool, with a reason
-- Line sweep 8: seven changed files read whole, two faults mended
-- Regenerate after joining the integration branch
 
 Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
@@ -29,10 +29,10 @@ Ingest journal: 293 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 26 | 205 KB |
-| craft | 963 | 6542 KB |
+| craft | 944 | 6408 KB |
 | taste | 41 | 131 KB |
-| studies | 836 | 4517 KB |
-| review-bar | 215 | 1148 KB |
+| studies | 814 | 4382 KB |
+| review-bar | 256 | 1417 KB |
 | order-steps | 21 | 144 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 304 KB | 77857 |
-| review | 213 KB | 54460 |
-| plan | 181 KB | 46322 |
-| study | 289 KB | 73945 |
-| all | 178 KB | 45637 |
+| make | 302 KB | 77309 |
+| review | 217 KB | 55668 |
+| plan | 181 KB | 46317 |
+| study | 286 KB | 73271 |
+| all | 178 KB | 45632 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 278559 | 69640 |
+| stable door prefix (cached) | 278539 | 69635 |
 | pack list after it | 462 | 116 |
 
 By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
