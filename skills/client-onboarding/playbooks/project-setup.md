@@ -22,7 +22,8 @@ the intake screen.
    definitions from the brief.
 4. Set the communication rules: the client's inbox in the product is
    the channel; write the response times, the escalation route and
-   the weekly update. Done when the client can read the rules on the
+   the report dates (content package: once a period, 48 hours after it
+   ends; ads management: a written monthly report and a live dashboard). Done when the client can read the rules on the
    set-up screen.
 5. Prepare the timeline hand-off to the project manager: milestones,
    client dependencies (access, approvals, assets), fixed dates
@@ -72,8 +73,8 @@ A 2-day closure adds 2 calendar days. Arithmetic: 4 + 12.5 + 2 =
 18.5, call it 19 days against 12 asked. Header: "window asked: 12
 days; arithmetic: 19 days. Critical path: approver feedback. Client
 bottleneck: approver hours." Both go to the project manager and the
-account manager; the plan is not squeezed. Access request unanswered
-on day 3: one chase; on day 7 it goes to the account manager.
+account manager; the plan is not squeezed. Access request unanswered:
+one reminder every 24 hours; on day 7 it goes to the account manager.
 
 ## Folder tree and naming
 

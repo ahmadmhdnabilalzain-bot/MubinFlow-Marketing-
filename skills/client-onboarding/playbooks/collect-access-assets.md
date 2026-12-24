@@ -42,9 +42,9 @@ is asked of them; the agency handles whatever sits behind it.
    first, then ads, site, social. The client presses Connect and says
    yes on the platform's own page through the link screen. Done when
    the order is on the screen.
-6. Reminders go in the inbox on day 3 and day 6 (the reminder messages
-   of the signed flow); on day 7 the account manager is told by inbox
-   item. Done when each row has a status and date.
+6. One reminder every 24 hours to the sign-up email (the reminder
+   messages of the signed flow); on day 7 the account manager is told by
+   inbox item. Done when each row has a status and date.
 7. Verify each grant by acting as the agency user. Done when each row
    records "verified by" with what you could and could not see.
 8. Inventory brand assets with the
@@ -55,8 +55,8 @@ is asked of them; the agency handles whatever sits behind it.
 
 ## The reply sheet (ads management service, LEDGER 4uo)
 
-The ads management service includes daily replies to comments and
-direct messages on the client's own social accounts (WhatsApp stays
+The ads management service includes replies, within 15 minutes at any
+hour, to comments and direct messages on the client's own social accounts (WhatsApp stays
 out); the content creation and scheduling service has none.
 Ask these before the first reply; the answers are the reply sheet the
 community manager works inside. One question at a time, in the
@@ -119,8 +119,8 @@ credential.
   invite us as an admin.
 - Platform needs identity documents for verification: the owner
   supplies them directly to the platform; the agency never holds them.
-- An access request not answered on day 3 gets one chase; on day 7 it
-  goes to the account manager.
+- An access request not answered gets one reminder every 24 hours; on
+  day 7 it goes to the account manager.
 - Client has one owner login and no backup: request a second admin
   first; it protects the account.
 

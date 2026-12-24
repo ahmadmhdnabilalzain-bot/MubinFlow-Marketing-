@@ -21,7 +21,7 @@ Inputs: the intake files, links and notes; the triage note; the
    goal reads as one sentence with all four, or is marked open.
 3. Economics. Value of a customer, margin, close rate, capacity
    ceiling, seasonality. Client margin informs the budget ratio only;
-   our price is the owner's fixed price. Done when each has a number, a
+   our price is fixed, and only the two social package prices are told. Done when each has a number, a
    range or `unknown` with an owner for finding it. Add the business model,
    what drives revenue, and the offer's eligibility, limits and
    commercial terms: they set what the plan may promise.
@@ -39,14 +39,18 @@ Inputs: the intake files, links and notes; the triage note; the
    list of accounts that exist, who owns them, what is missing.
    An account the client's own site links to is the client's own:
    record it as "linked from the site" with the confirmation
-   "asked", and put it to the client in the read-back (step 8) to
+   "asked", and put it to the client in the read-back (step 9) to
    confirm or to say it is not theirs. Done also when no account is
    treated as confirmed that the client has not confirmed.
-7. Constraints: permits, approvals, claims the client forbids,
+7. Language: ask which languages the order is made in (5bf). No default,
+   none added, none dropped; for an ads order say that Federal Law 15 of
+   2020, article 26, asks for Arabic in adverts to consumers, with other
+   languages beside it. Done when the choice is recorded.
+8. Constraints: permits, approvals, claims the client forbids,
    blackout dates, brand red lines, reputation, strategic priorities,
    who approves what. Done when the approver is named and the
    turnaround stated.
-8. Write the read-back into the brief: goals, budget and approver in
+9. Write the read-back into the brief: goals, budget and approver in
    plain words, for the client to correct on the intake screen. Done
    when the brief shows each as a line the client can change.
 
