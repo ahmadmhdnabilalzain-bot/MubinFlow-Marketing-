@@ -40,6 +40,7 @@ import { passedOf } from "./set-marks.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
 import { outsiderCall } from "./outsider-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
+import { wordsOnlyCall } from "./film-start.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
@@ -605,6 +606,9 @@ export async function gatedFetch(url, init = {}) {
     : "GET");
   const r = readRequest(href, method, bodyOf(init), init.meter);
   if (!r) return fetch(url, init);
+  // no film from words alone, on the direct road too (5at)
+  const bare = wordsOnlyCall(r);
+  if (bare) fail(bare);
   const held = heldReason(r);
   if (held) fail(held);
   const c = usageContext();
