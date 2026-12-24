@@ -44690,12 +44690,12 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:39",
+   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:42",
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
-   "line": 39,
+   "line": 42,
    "words": [
-    "never AED times a number; an item in neither says \"no ",
-    "price: the"
+    "measured\" (4ro); never AED times a number; no floor, no ",
+    "added"
    ],
    "kinds": "all",
    "check": "review",
@@ -44706,12 +44706,11 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:56",
+   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:59",
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
-   "line": 56,
+   "line": 59,
    "words": [
-    "- [ ] A shoot is the shooter's price + 20%, never cost ",
-    "times a number; before"
+    "price + 20%, never cost times a number; before"
    ],
    "kinds": "all",
    "check": "review",
@@ -44722,9 +44721,9 @@
    ]
   },
   {
-   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:82",
+   "id": "skills/costing-analyst/checklists/cost-sheet-checks.md:85",
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
-   "line": 82,
+   "line": 85,
    "words": [
     "- **Refuse to drop**: the price rule (the owner's fixed ",
     "price, no discount), the"

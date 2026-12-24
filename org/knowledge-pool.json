@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14718167
+   "bytes": 14720579
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11291777
+   "bytes": 11294103
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12955174
+   "bytes": 12957586
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13894984
+   "bytes": 13897396
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11346426
+   "bytes": 11347493
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6251617
+   "bytes": 6252958
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10601141
+   "bytes": 10602123
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6691982
+   "bytes": 6692964
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11198084
+   "bytes": 11199066
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10237429
+   "bytes": 10238647
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5547162
+   "bytes": 5549574
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4613240
+   "bytes": 4615652
   },
   "social-content/rules": {
    "files": 33,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1320926
+   "bytes": 1321021
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1206066
+   "bytes": 1206161
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1308520
+   "bytes": 1308615
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1252388
+   "bytes": 1252483
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1355521
+   "bytes": 1355616
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1281401
+   "bytes": 1281496
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -19560,61 +19560,61 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "1fcb87a76a1a81bc",
+     "e23d4d401ead0372",
      "craft",
-     13563
+     13748
     ],
     "checklists": {
      "cost-sheet-checks.md": [
       "Checklist: cost sheet",
       "Each item passes or fails on evidence in the sh...",
-      "7f1ce5b5efebf655",
+      "0f24f22c3160a023",
       "review-bar",
-      4898
+      4993
      ]
     },
     "examples": {
      "field-work-restaurant-jewellery.md": [
       "Example: field work for a restaurant and a jewe...",
       "Invented clients, invented figures, USD. Date r...",
-      "04a54fa88dfb29f6",
+      "6f311523fd109d92",
       "studies",
-      1218
+      1346
      ],
      "fit-to-budget-bakehouse.md": [
       "Fit to a budget: Sidr Bakehouse",
       "Client: Sidr Bakehouse (fictional). Card read 2...",
-      "57c250f300069789",
+      "bf7e4e7dd1b19965",
       "studies",
-      3412
+      3543
      ],
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
       "Client: Sahil Surf School (fictional). Card rea...",
-      "93cfb6f97fb62f0a",
+      "5e55f14805c86eea",
       "studies",
-      2822
+      2950
      ],
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "684e4e2f2da30c6c",
+      "4d719822a4ed95be",
       "studies",
-      2191
+      2322
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "84139a128ba0a8e1",
+      "c837b3f35aa8bdb4",
       "studies",
-      2191
+      2322
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "cd2ecc4143a04e94",
+      "f734e01d0ab33beb",
       "studies",
-      2175
+      2306
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
@@ -19633,16 +19633,16 @@
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",
       "director signs off after review",
-      "50d4c4b46f86206b",
+      "f43b7d09b1945ae6",
       "studies",
-      1667
+      1682
      ],
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
       "Client: Sadaf Fitness (fictional gym). Card rea...",
-      "e1109a17d560349f",
+      "d8990328f8dd69f4",
       "studies",
-      2918
+      3049
      ],
      "variance-part-month.md": [
       "Variance note: a part month (day 19 of 31)",
@@ -19684,9 +19684,9 @@
      "cost-to-serve.md": [
       "Cost to serve, client profitability and break-even",
       "Verified: 2026-12-13. Read when a client's mont...",
-      "f078b33d61f1bb9f",
+      "f1c58c2b832d202a",
       "craft",
-      6129
+      6127
      ],
      "coverage-and-film-seconds.md": [
       "Coverage and film seconds",
@@ -19705,37 +19705,37 @@
      "deliverable-to-service-map.md": [
       "Deliverable to services",
       "Use to turn a post type into calls. A post is o...",
-      "0dbe75304cddd999",
+      "406dc8d70bf3921d",
       "craft",
-      3365
+      3390
      ],
      "discount-ladder.md": [
       "Discounts, ladders by cost and disguised discounts",
       "Verified: 2026-12-20. Read when a client asks f...",
-      "df7f3cc35bf61f2d",
+      "4b9741a86a26dd70",
       "craft",
-      4730
+      4778
      ],
      "field-work-card.md": [
       "Field-work card: shoots and other real-world se...",
       "Use when a piece needs real footage, real photo...",
-      "d295fbb4a53718eb",
+      "397b00c9baf996ff",
       "craft",
-      4036
+      4309
      ],
      "gpu-render-lines.md": [
       "GPU render lines",
       "Use for a rendered or 3D shot: a Blender packsh...",
-      "a4d967ae7b41b91a",
+      "8f85487c4009bed7",
       "craft",
-      5261
+      5244
      ],
      "hybrid-shoot-and-quotes.md": [
       "Hybrid shoot, third-party quotes and fees",
       "Use when a package holds live footage a product...",
-      "454974872a9cb10f",
+      "b6402590be9af6b1",
       "craft",
-      5405
+      5513
      ],
      "media-rates.md": [
       "Media rates and reach planning (K11)",
@@ -19781,17 +19781,17 @@
      ],
      "price-rule.md": [
       "Price rule: no price in the cost pack, no discount",
-      "It works out the cost of making a package, in U...",
-      "2bc576ee29ea57b5",
+      "The two social packages have set prices: AED 5,...",
+      "3779678da43e047e",
       "craft",
-      1667
+      2171
      ],
      "rate-card.md": [
       "Rate card",
       "Rates read: 2026-12-14 (earlier readings kept a...",
-      "f554154072b0c8b4",
+      "796445aab7ac81eb",
       "studies",
-      12420
+      12506
      ],
      "resolution-and-resizes.md": [
       "Resolution, 4K and resizes",
@@ -19803,9 +19803,9 @@
      "retries-and-rejects.md": [
       "Generation pass rate and revisions",
       "Use to set the allowance on every generation li...",
-      "a4b4b6ef37e839de",
+      "e7bff166241b2997",
       "craft",
-      4136
+      3932
      ],
      "reverse-costing-and-vat.md": [
       "Reverse costing (a budget is a ceiling; no VAT)",
@@ -19824,23 +19824,23 @@
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "8bfde246d460ba45",
+      "7cd45d5d2cdefdff",
       "craft",
-      13436
+      13437
      ],
      "service-route-lines.md": [
       "Service route lines",
       "Use when an inquiry for a standalone service is...",
-      "b9893bd652cce567",
+      "4ace796d4495d931",
       "craft",
-      4630
+      4531
      ],
      "service-run-counts.md": [
       "Run counts for logo, website and kit work",
       "Use with [route lines](service-route-lines.md)....",
-      "0f3c8d6cdca9a0f3",
+      "4b2b1fd2fee8d29a",
       "craft",
-      3868
+      3863
      ],
      "shared-and-fixed-costs.md": [
       "Shared and fixed costs",
@@ -19852,9 +19852,9 @@
      "terms-and-over-budget-offers.md": [
       "Terms and over-budget offers (LEDGER 4qr)",
       "Use when a small client of a standalone service...",
-      "b4d35d7c13221c0b",
+      "965feaae206c56f4",
       "craft",
-      3793
+      3790
      ],
      "token-budgets.md": [
       "Token counts",
@@ -19880,9 +19880,9 @@
      "variance-split.md": [
       "Variance split",
       "Use at month end, after the actuals are on one...",
-      "e71db6ed9c57639d",
+      "89cecb001ea406ef",
       "craft",
-      5548
+      5536
      ],
      "vendor-benchmarking.md": [
       "Vendor benchmarking, quote terms and savings ra...",
@@ -19918,23 +19918,23 @@
       "cost-a-shoot-with-licences.md": [
        "Playbook: cost a shoot and its licences, brief...",
        "Verified: 2026-12-13",
-       "9cb0476256e50eaa",
+       "b3ec15a63fcfb5e0",
        "studies",
-       2089
+       2211
       ],
       "example-bakehouse-creator.md": [
        "Worked example: a creator campaign for Layali B...",
        "Fictional client. Follows the [shoot playbook](",
-       "9bb69b1b6c1d0222",
+       "2f86d987aa76d53a",
        "studies",
-       1407
+       1535
       ],
       "example-surf-club-film.md": [
        "Worked example: a shoot and licences for Marina...",
        "Fictional client. Follows the [shoot playbook](",
-       "a7621a0b651ede89",
+       "8b9cd2cc18678339",
        "studies",
-       1613
+       1741
       ],
       "index.md": [
        "G5 index: production and licence costing",
@@ -19946,9 +19946,9 @@
       "influencer-and-creator-fees.md": [
        "Influencer and creator fees",
        "Verified: 2026-12-13",
-       "dea2107f9318f9f7",
+       "7f6ffbd03138f5fc",
        "studies",
-       2647
+       2775
       ],
       "licence-chain-costing.md": [
        "Licence chains: third-party rights behind one d...",
@@ -19995,16 +19995,16 @@
       "talent-usage-and-buyouts.md": [
        "Talent, usage and buy-outs",
        "Verified: 2026-12-13",
-       "4b7f35d9b052550b",
+       "92c92b56ccaecec1",
        "studies",
-       2995
+       3123
       ],
       "uae-crew-and-permit-rates.md": [
        "UAE crew day rates, permits and who pays",
        "Verified: 2026-12-13",
-       "b6ed27ea4cce06f2",
+       "a4bc1c7bc253c54c",
        "studies",
-       3142
+       3270
       ]
      },
      "m5": {
@@ -20158,9 +20158,9 @@
       "quote-validity-and-new-orders.md": [
        "Quote validity, terms and request-routing pricing",
        "Verified: 2026-12-14",
-       "d0030b647bc84178",
+       "80cc14c082c195eb",
        "studies",
-       2783
+       2917
       ],
       "saas-seats-and-quotas.md": [
        "SaaS seats, annual prepay, quotas and limit costs",
@@ -20189,23 +20189,23 @@
      "cost-a-hybrid-shoot.md": [
       "Playbook: cost a hybrid shoot",
       "A package holds film the client's production ho...",
-      "540414ef858e4fd4",
+      "511d57095c8943fd",
       "craft",
-      2726
+      2854
      ],
      "cost-a-multi-month-package.md": [
       "Playbook: cost a multi-period package",
       "A client asks for a package over two or more pe...",
-      "caac2d82de4b457c",
+      "68ed260c10523618",
       "craft",
-      3383
+      3393
      ],
      "cost-field-work.md": [
       "Playbook: cost the field work of a package",
       "The plan has a piece whose media is a shoot, or...",
-      "6ff2854eef25e182",
+      "54b0034919779934",
       "craft",
-      2675
+      2948
      ],
      "cost-the-post-mix.md": [
       "Playbook: cost the post mix",
@@ -20217,23 +20217,23 @@
      "estimate-a-package.md": [
       "Playbook: estimate a package",
       "A package is offered to a client, or the Managi...",
-      "a1af13ee3b2c1dd2",
+      "a77a6ff156ca0bbd",
       "craft",
-      5245
+      5237
      ],
      "estimate-from-an-inquiry.md": [
       "Playbook: estimate from an inquiry",
       "A client of a standalone service (website, logo...",
-      "7c67e08fe94d53eb",
+      "5e0c7f9cf89dbd86",
       "craft",
-      3411
+      3372
      ],
      "fit-a-package-to-a-budget.md": [
       "Playbook: fit a package to a budget",
       "A client states a ceiling (a figure with \"VAT...",
-      "7342a1f3d8793a8a",
+      "094a90d60a2cad2e",
       "craft",
-      2800
+      2818
      ],
      "monthly-variance-check.md": [
       "Playbook: monthly variance check",
@@ -20252,9 +20252,9 @@
      "run-a-price-study.md": [
       "Playbook: run a price study and hand it in",
       "Verified: 2026-12-13. Trigger: the managing dir...",
-      "b6b88d4a4246e04f",
+      "b11b4ec2bef62f9b",
       "craft",
-      4228
+      4214
      ]
     },
     "sources.md": [
@@ -20275,9 +20275,9 @@
      "review-cost-sheet.md": [
       "Template: cost sheet",
       "Not a catalogued artifact: an internal sheet th...",
-      "8c7b2daa50efaf90",
+      "d476871c6626c971",
       "craft",
-      1788
+      1776
      ]
     },
     "tools.md": [
@@ -36449,9 +36449,9 @@
     "SKILL.md": [
      "Project Manager",
      "You turn the strategy and roadmap into one sche...",
-     "984a3beeddb3a949",
+     "5b3b9689602c45f9",
      "craft",
-     13721
+     13750
     ],
     "checklists": {
      "brief-coverage.md": [
@@ -36529,9 +36529,9 @@
      "maktab-website-launch.md": [
       "Website launch: go-live sign-off and client app...",
       "and English pages.",
-      "674f9480db0f930e",
+      "2a13b2c6aee00fcf",
       "studies",
-      1699
+      1720
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -36543,9 +36543,9 @@
      "rimal-status-report.md": [
       "Status report (`status-report`)",
       "2027-03-03 against the committed 2027-03-01; th...",
-      "a82bddd90e554dca",
+      "ffe9848565d12d14",
       "studies",
-      3169
+      3181
      ],
      "sahaab-permit-chain.md": [
       "Worked example: a regulated launch chain and a...",
@@ -36556,26 +36556,26 @@
      ],
      "tamar-service-plan.md": [
       "Service plan (`service-plan`)",
-      "together); 1 final mark file set (vector, print...",
-      "8d20ad05d704a34d",
+      "Arabic and Latin drawn together); 1 final mark...",
+      "edffd9cce51684ba",
       "studies",
-      1858
+      1879
      ],
      "tamar-service-update.md": [
       "Service update (`service-update`)",
-      "Two logo routes are ready and waiting for your...",
-      "611fa7e32232216b",
+      "Five logo routes are ready and waiting for your...",
+      "081b6cb85c915c3a",
       "studies",
-      841
+      843
      ]
     },
     "frameworks": {
      "budget-and-commercials.md": [
       "Budget, forecast and revenue recognition",
       "Role split: the Project Manager owns the projec...",
-      "3cb01c22d60ae6bf",
+      "339ded2033d9b8e1",
       "craft",
-      10475
+      10338
      ],
      "capacity-and-flow.md": [
       "Capacity and flow",
@@ -36608,37 +36608,37 @@
      "estimate-at-completion.md": [
       "Estimate at completion: a range, and is it beli...",
       "Use when a status needs a forecast to finish (...",
-      "78d3da34044bf8cb",
+      "e6acb3f6b60826c0",
       "craft",
-      10054
+      9825
      ],
      "estimation-norms.md": [
       "Estimation and turnaround norms",
       "Every number in the norms table is agency judge...",
-      "69885ffae41528b3",
+      "44a0de3462e48629",
       "craft",
-      4579
+      4624
      ],
      "marketing-dependency-chains.md": [
       "Marketing dependency chains",
       "Use when drawing the links in a plan. These are...",
-      "a23fabdd7e8dc115",
+      "b5cc25bbfa4d5000",
       "craft",
-      8353
+      8451
      ],
      "methodology-choice.md": [
       "Choosing a methodology",
       "Use when a project starts, or a project's shape...",
-      "830d33400fff3442",
+      "efbec1f24b8cb854",
       "craft",
-      5361
+      5322
      ],
      "person-in-the-room-routes.md": [
       "Routes: work that needs a person in the room",
       "The Project Manager is an agent. It cannot stan...",
-      "09486f8e2c3a5fe3",
+      "c58e1fadbaa79f6c",
       "craft",
-      8355
+      8525
      ],
      "pmo-and-standards.md": [
       "PMO practice, governance and standards",
@@ -36650,9 +36650,9 @@
      "progress-and-earned-value.md": [
       "Progress and earned value when acceptance is co...",
       "Use when someone asks \"how far along are we\"...",
-      "719df2b460e3f1f8",
+      "dbfa83f3a7f0ef3c",
       "craft",
-      8369
+      8361
      ],
      "reporting-culture.md": [
       "Why status stays green, and making red safe to...",
@@ -36670,10 +36670,10 @@
      ],
      "run-sheet-and-venue-file.md": [
       "Run-sheet and venue file",
-      "Provisional until the venue's own pack is seen....",
-      "4b1683b114af4ad0",
+      "Advice only: not a service we sell (shoots and...",
+      "6fe565bebe51629f",
       "craft",
-      4233
+      4290
      ],
      "status-and-alerts.md": [
       "Status and alert rules",
@@ -36708,31 +36708,31 @@
       ],
       "event-delivery.md": [
        "Event and activation delivery",
-       "Verified: 2026-12-13",
-       "f5c7032983182a89",
+       "Advice only: not a service we sell (shoots and...",
+       "18ab4111826239f0",
        "studies",
-       4948
+       5005
       ],
       "g10-charter-tharwa.md": [
        "Example: charter for Tharwa Advisory",
        "Verified: 2026-12-13",
-       "62ab61c17f405bc3",
+       "957971864641e8f5",
        "studies",
-       1982
+       2004
       ],
       "g10-closure-noor.md": [
        "Example: closure note, Noor Hotel Apartments",
        "Verified: 2026-12-13",
-       "6c58125a8232fc65",
+       "001ce714492587c6",
        "studies",
-       1682
+       1715
       ],
       "g10-event-rimal.md": [
        "Example: Rimal tasting event, delivery extract",
-       "Verified: 2026-12-13",
-       "d533a28c7fb6ec55",
+       "Advice only: not a service we sell (shoots and...",
+       "43cda7f5d3d2e8f4",
        "studies",
-       1922
+       1979
       ],
       "g10-schedule-sim-rimal.md": [
        "Example: Rimal gift-box launch, schedule risk run",
@@ -36744,16 +36744,16 @@
       "g10-website-sahaab.md": [
        "Example: Sahaab clinic site, UAT cases and live...",
        "Verified: 2026-12-13",
-       "ac429edc62b906df",
+       "f571b177a565d734",
        "studies",
-       2071
+       2097
       ],
       "index.md": [
        "Planning toolkit and delivery types: files (uni...",
        "Verified: 2026-12-13",
-       "03e9b570a10ceb81",
+       "e63960ca79a0b2a8",
        "studies",
-       2280
+       2342
       ],
       "lead-times-uae.md": [
        "Lead times in the UAE: a table for plans",
@@ -36778,24 +36778,24 @@
       ],
       "production-coordination.md": [
        "Production coordination: shoots, call sheets an...",
-       "Verified: 2026-12-13",
-       "34fd331b8f52d020",
+       "Advice only: not a service we sell (no shoots u...",
+       "8d3687a47b18f3be",
        "studies",
-       4722
+       4793
       ],
       "project-charter.md": [
        "Project charter, business case, benefits and st...",
        "Verified: 2026-12-13",
-       "f38ac3c5eacdf00c",
+       "d97564cb3e4b7c9e",
        "studies",
-       6262
+       6264
       ],
       "project-closure.md": [
        "Project closure, final account and hand-over",
        "Verified: 2026-12-13",
-       "c5b2c6f557caba12",
+       "e0bb32fe0d5a5158",
        "studies",
-       4521
+       4520
       ],
       "quality-plan.md": [
        "Quality plan, audits and defect trends",
@@ -36821,9 +36821,9 @@
       "website-delivery.md": [
        "Website and app delivery",
        "Verified: 2026-12-13",
-       "6ba0bceba87fb070",
+       "9c1a9b80079e00e7",
        "studies",
-       5221
+       5323
       ]
      },
      "m4": {
@@ -36874,9 +36874,9 @@
       "fujairah-change-batch.md": [
        "Example: a Fujairah batch of four requests (inv...",
        "Client: Bayt Al Zaitoun Olive Oil, Fujairah. Th...",
-       "65c00a42515bba5f",
+       "3a0ec8d2f74d5706",
        "studies",
-       1127
+       1156
       ],
       "index.md": [
        "Worked examples for the E1R3 methods",
@@ -36888,9 +36888,9 @@
       "rak-launch-date-cannot-hold.md": [
        "Example: Ras Al Khaimah launch, a date that can...",
        "Client: Qasr Al Bahr Seafood, a new restaurant...",
-       "ea7fd9de50a821d5",
+       "9b4acea15dfaf119",
        "studies",
-       1976
+       1969
       ],
       "retainer-turnaround-clause.md": [
        "Example: a two-day turnaround clause (invented)",
@@ -36902,9 +36902,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "e4699b8ba6f8e9ae",
+       "e41931e7ca8ff748",
        "studies",
-       1762
+       1757
       ]
      }
     },
@@ -36919,30 +36919,30 @@
      "change-control.md": [
       "Control change",
       "Read this first when a client says \"can we go...",
-      "a57e0e66fa66710e",
+      "ec746cc583264be1",
       "craft",
-      8270
+      8337
      ],
      "client-input-chasing.md": [
       "Chase blocked client inputs",
       "An input the client owes (access, assets, facts...",
-      "56b1ee9209803ba1",
+      "a90c002f898382d8",
       "craft",
-      4467
+      3993
      ],
      "consolidate-feedback.md": [
       "Consolidating feedback, rounds and versions",
       "WhatsApp, voice note, email, and from more than...",
-      "20365939343420d9",
+      "b76da20a8a604d48",
       "craft",
-      6060
+      6182
      ],
      "creator-waves.md": [
       "Launch with creator waves",
-      "A campaign uses many creators posting in groups...",
-      "78fef8b8f17704e6",
+      "Advice only: not a service we sell (until talen...",
+      "64c98eee98e439fd",
       "craft",
-      3840
+      3901
      ],
      "estimate-and-schedule.md": [
       "Estimate and schedule",
@@ -36968,9 +36968,9 @@
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
       "Verified: 2026-12-11",
-      "9c7276fc44077ee0",
+      "054ff1da1f028fee",
       "craft",
-      6262
+      6333
      ],
      "meeting-wip.md": [
       "Playbook: chair the weekly work-in-progress mee...",
@@ -36989,9 +36989,9 @@
      "multi-market-adaptation.md": [
       "Bilingual plans: Arabic and English for the UAE",
       "asks for a campaign outside the UAE. **Output:*...",
-      "d670a6d1221dda2c",
+      "4ac5216ffe702751",
       "craft",
-      7604
+      7579
      ],
      "pre-delivery-gate.md": [
       "Pre-delivery quality gate",
@@ -37031,37 +37031,37 @@
      "run-cadence.md": [
       "Run the cadence",
       "A new working day or week, or a `status-report`...",
-      "7200005a6efc5998",
+      "8a430792175496b6",
       "craft",
-      4912
+      4906
      ],
      "scope-and-acceptance.md": [
       "Scope, requirements and acceptance",
       "is added; a client says \"that was always inclu...",
-      "9c4a82d17ba61bed",
+      "3840917dfb2bedc3",
       "craft",
-      6933
+      7094
      ],
      "stakeholder-map-and-contact-report.md": [
       "Template: stakeholder map, agenda, minutes and...",
       "The Account Manager owns the client relationshi...",
-      "551b95b11462649f",
+      "fe6ad9dd1b9acaaa",
       "craft",
-      5251
+      5432
      ],
      "supplier-booking.md": [
       "Supplier and vendor booking",
-      "photographer, videographer, production house, v...",
-      "12f605c3c1727a7a",
+      "We book no shoots, UGC or influencers until tal...",
+      "ca23b99c73813ae1",
       "craft",
-      6460
+      6573
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
       "tender, request for quotation or a new-business...",
-      "c175c37d4c642d13",
+      "b8a3749d03abf311",
       "craft",
-      7805
+      7848
      ]
     },
     "sources.md": [
@@ -37089,16 +37089,16 @@
      "service-plan.md": [
       "Template: service-plan",
       "Artifact id `service-plan`. Producer: Project M...",
-      "5d83ae27fd84e13f",
+      "a30d0e503c4199f2",
       "craft",
-      1888
+      1946
      ],
      "service-update.md": [
       "Template: service-update",
       "Artifact id `service-update`. Producer: Project...",
-      "240ea34bc7da138c",
+      "9531ac0d7ed3aae4",
       "craft",
-      1312
+      1346
      ],
      "status-report.md": [
       "Template: status-report",
@@ -37117,9 +37117,9 @@
      "website-launch.md": [
       "Template: website-launch",
       "Artifact id `website-launch`. Producer: Project...",
-      "020020388e7e7bbd",
+      "9e02111afe26d13e",
       "craft",
-      2276
+      2281
      ]
     },
     "tools.md": [
@@ -37132,9 +37132,9 @@
     "uae.md": [
      "The UAE in the schedule",
      "Verified: 2026-12-06",
-     "f52092431594f560",
+     "f74aa466bc99cb20",
      "craft",
-     8901
+     8922
     ]
    },
    "quality-reviewer": {

@@ -3559,7 +3559,7 @@
   },
   {
    "id": "evals/costing-analyst/questions.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ",
@@ -11159,11 +11159,11 @@
   },
   {
    "id": "evals/project-manager/questions-bar.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Expected: 15 minutes; at most eight hours. ⏎ Expected: ",
-    "give days and ask; never invent a rate."
+    "website, logo, brief, payment or regulated piece never is ",
+    "by silence. ⏎ Expected: 15 minutes; at most eight hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59374,11 +59374,11 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/retries-and-rejects.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "([rate card](rate-card.md)); do not plan on it either. ⏎ ",
-    "## A counted round: on the agency, never a line (LEDGER ",
+    "## Included rounds: on the agency, never a line (LEDGER ",
     "4gg)"
    ],
    "check": "review",
@@ -59437,12 +59437,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-route-lines.md",
-   "rules": 7,
+   "rules": 11,
    "kinds": "all",
    "words": [
+    "the included rounds never a line ⏎ ",
     "([method](method-and-formula.md)). Provider fees are never ",
-    "a line ⏎ offer the terms do not sell: ",
-    "[terms](terms-and-over-budget-offers.md)."
+    "a line"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59453,11 +59453,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-run-counts.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "host, gateway and shop are never a line. ⏎ counted. Never ",
-    "leave the agent out: a missing run is a missing"
+    "- Round cost (information only, never a line): Logo ",
+    "Designer revision run ⏎ host, gateway and shop are never a ",
+    "line."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60158,8 +60159,8 @@
    "kinds": "all",
    "words": [
     "Strategist who wrote it) with the missing fields named; do ",
-    "not ⏎ set, it is quoted, with the daily replies, never ",
-    "worked from the"
+    "not ⏎ never worked from its cost lines (profile audit, ",
+    "build, launch,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60170,11 +60171,11 @@
   },
   {
    "id": "skills/costing-analyst/playbooks/estimate-from-an-inquiry.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "questions and do not price. A thin inquiry is asked, never ",
-    "⏎ 6. Show the client counts and the price, never cost."
+    "⏎ 6. Show the client counts, never cost."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92444,8 +92445,8 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "Lower the time-to-live to a few minutes at least 48 hours ",
-    "before the"
+    "9. Go-live: we do not host or sell domains. The client's ",
+    "administrator"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92593,9 +92594,8 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "3. **Chase on a ladder** (all through the Account Manager, ",
-    "never ⏎ - The input is a regulated review (medical claims, ",
-    "tax content): never"
+    "3. **Chase in writing** (never by call, never by the ",
+    "Project Manager ⏎ piece never is."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92606,7 +92606,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/consolidate-feedback.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "voice and takes the sheet back to the client; you never ",
@@ -92689,8 +92689,9 @@
    "rules": 15,
    "kinds": "all",
    "words": [
-    "you never contact the client. ⏎ Do not call it for ",
-    "one-discipline work: use `assign-and-brief`."
+    "questions go in writing through the Account Manager. You ",
+    "never contact ⏎ Do not call it for one-discipline work: ",
+    "use `assign-and-brief`."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92846,8 +92847,8 @@
    "kinds": "all",
    "words": [
     "outcome), who accepts it, what would make them refuse it, ",
-    "what ⏎ runs it, you prepare the question list. You never ",
-    "contact the client."
+    "what ⏎ meetings or calls with a client. You prepare the ",
+    "list and never"
    ],
    "check": "review",
    "reasonKey": "guidance",
