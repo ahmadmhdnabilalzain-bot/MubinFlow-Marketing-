@@ -748,7 +748,7 @@
   ]},
   {"file":
    "rights-and-fonts.md",
-   "hash":"3134791f92",
+   "hash":"7864c730be",
    "tags":[
    "face","licence","logo","fonts","mark","client","outlining","artwork"
   ],"sections":[
@@ -1526,23 +1526,23 @@
   ]},
   {"file":
    "release-before-signature.md",
-   "hash":"a7464f0288",
+   "hash":"cee2dfa8d4",
    "tags":[
-   "signature","approver","named","route","done","mark","name","needs"
+   "signature","approver","route","done","mark","name","named","needs"
   ],"sections":[
    [1,1,"Playbook: release before signature"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"The rules [judgment]"],
    [26,2,"Steps"],
-   [59,2,"Decision points"],
-   [69,2,"Quality gate"],
-   [74,2,"Output"],
-   [79,2,"Failure modes"],
-   [85,2,"Effort"],
-   [89,2,"Choosing"],
-   [101,2,"What the standards add, read 14 Dec 2026"],
-   [108,2,"More traps"]
+   [60,2,"Decision points"],
+   [70,2,"Quality gate"],
+   [75,2,"Output"],
+   [80,2,"Failure modes"],
+   [86,2,"Effort"],
+   [90,2,"Choosing"],
+   [102,2,"What the standards add, read 14 Dec 2026"],
+   [109,2,"More traps"]
   ]},
   {"file":
    "run-the-revision-rounds.md",

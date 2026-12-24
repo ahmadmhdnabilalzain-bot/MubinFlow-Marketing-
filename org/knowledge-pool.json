@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676677
+   "bytes": 15676768
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199370
+   "bytes": 11199390
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885323
+   "bytes": 12885343
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847853
+   "bytes": 13847873
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249878
+   "bytes": 11250176
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128992
+   "bytes": 6129041
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10524214
+   "bytes": 10524512
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565841
+   "bytes": 6565842
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168685
+   "bytes": 11169009
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173942
+   "bytes": 10174240
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433324
+   "bytes": 5433344
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491430
+   "bytes": 4491450
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527988
+   "bytes": 1528002
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410731
+   "bytes": 1410745
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1515224
+   "bytes": 1515238
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457529
+   "bytes": 1457543
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562326
+   "bytes": 1562340
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1488025
+   "bytes": 1488039
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -944,7 +944,7 @@
   },
   "website/taste": {
    "files": 91,
-   "bytes": 282671
+   "bytes": 282740
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -14097,9 +14097,9 @@
     "b4-playbook-liquid.md": [
      "Playbook: liquid, steam and splash shot",
      "Verified: 2026-12-14 (read in full; fluid domai...",
-     "e66118d3fbf6efa1",
+     "c7b4d99d849c39f2",
      "craft",
-     5122
+     5226
     ],
     "b4-playbook-logo.md": [
      "Playbook: logo sting and 3D type",
@@ -14111,16 +14111,16 @@
     "b4-playbook-loop.md": [
      "Playbook: abstract and satisfying loop",
      "Verified: 2026-12-14 (read in full; the worked...",
-     "c56e980ce5ee18ef",
+     "566074dcf6218399",
      "craft",
-     4408
+     4491
     ],
     "b4-playbook-product.md": [
      "Playbook: product film (turntable, exploded vie...",
      "Verified: 2026-12-13 (a design from the manual...",
-     "9b7aff876b185659",
+     "2c948f3fc8dbab06",
      "craft",
-     5269
+     5361
     ],
     "b4-product-films.md": [
      "Product films: turntables, exploded views, stud...",
@@ -14509,9 +14509,9 @@
     "playbook-city-and-environment.md": [
      "Playbook: a city or large environment, from bri...",
      "Verified: 2026-12-13 (bpy 5.3.1, run headless;...",
-     "f67b0395676af9ee",
+     "0552528878b1156b",
      "craft",
-     8952
+     8970
     ],
     "playbook-creator.md": [
      "Playbook: creator-style film",
@@ -29213,9 +29213,9 @@
      "rights-and-fonts.md": [
       "Framework: rights, fonts and generated images",
       "Verified: 2026-12-14",
-      "49d4797b1b876ab3",
+      "12ce09a4679e4c7a",
       "craft",
-      4706
+      4725
      ],
      "stakeholders-and-sponsors.md": [
       "Framework: stakeholders, sponsors and the one a...",
@@ -29573,9 +29573,9 @@
      "release-before-signature.md": [
       "Playbook: release before signature",
       "A route is \"approved\" in a way that is not a...",
-      "e9ebdc902c971710",
+      "e4ea12daac86697b",
       "craft",
-      4889
+      4918
      ],
      "run-the-revision-rounds.md": [
       "Playbook: run the revision rounds",
@@ -34541,9 +34541,9 @@
     "worked-examples.md": [
      "Worked examples",
      "Verified: 2026-12-10",
-     "c9e01cde6fc4c4f3",
+     "2955dcce19babc71",
      "craft",
-     4458
+     4484
     ]
    },
    "performance-lead": {
@@ -36734,9 +36734,9 @@
      "cross-document-gate.md": [
       "Checklist: cross-document gate",
       "Run once when a set of files goes to the client...",
-      "add23b0aca80416e",
+      "b0f938d60f205a05",
       "review-bar",
-      2721
+      2735
      ],
      "go-live.md": [
       "Checklist: go-live",
@@ -36864,9 +36864,9 @@
      "delivery-metrics.md": [
       "Delivery metrics",
       "Use at every weekly report and every retrospect...",
-      "09a079299263439a",
+      "222c2de5d7d2fc19",
       "craft",
-      3828
+      3829
      ],
      "documentation-standards.md": [
       "Documentation standards",
@@ -36979,9 +36979,9 @@
       "event-delivery.md": [
        "Event and activation delivery",
        "Advice only: not a service we sell (shoots and...",
-       "f3bbf2455a44f7e0",
+       "bb947ad8ccad018e",
        "studies",
-       5022
+       5023
       ],
       "g10-charter-tharwa.md": [
        "Example: charter for Tharwa Advisory",
@@ -37028,9 +37028,9 @@
       "lead-times-uae.md": [
        "Lead times in the UAE: a table for plans",
        "Verified: 2026-12-13",
-       "56f9d583c038d823",
+       "28499d839a46a13c",
        "studies",
-       5211
+       5218
       ],
       "lessons-register.md": [
        "Lessons register, decision log and issue log",
@@ -37165,9 +37165,9 @@
       "retainer-turnaround-clause.md": [
        "Example: a two-day turnaround clause (invented)",
        "Client: Marina Physio Group, package tender. Th...",
-       "ba0f85f6f6ca189d",
+       "9a14cfb070c31437",
        "studies",
-       1040
+       1052
       ],
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
@@ -43293,9 +43293,9 @@
       "oryzo.md": [
        "Oryzo AI",
        "brands its craft through a product that does no...",
-       "f41b59b9f0684722",
+       "3e1a9c7c7b171b35",
        "studies",
-       18651
+       18665
       ],
       "pebble.md": [
        "Pebble",
@@ -43433,9 +43433,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "70b9c62944a315c5",
+       "6167745f43932843",
        "studies",
-       12507
+       12514
       ],
       "umami-land.md": [
        "Umami Land (studied from films, not visited)",
@@ -43461,16 +43461,16 @@
       "vibrant-wellness.md": [
        "Vibrant Wellness (interactive body)",
        "Our version of anything studied here uses a rea...",
-       "67411e76649adf85",
+       "8360c68a8958799d",
        "studies",
-       17141
+       17191
       ],
       "weflash-studio.md": [
        "WEFLASH Studio",
        "automation to small and mid-sized firms; owners...",
-       "e5da0c8fccc6ee92",
+       "c69f892a5253234e",
        "taste",
-       2968
+       2983
       ],
       "wf-flipcards.md": [
        "Flipping Cards (Webflow demo)",
@@ -43503,9 +43503,9 @@
       "wix-studio-agency.md": [
        "Wix Studio for Agency (Japan)",
        "agency owners and producers",
-       "2a5a814fc3ef1e62",
+       "f5e5bcbcd78dccfe",
        "taste",
-       2913
+       2967
       ],
       "woodbase.md": [
        "Woodbase",

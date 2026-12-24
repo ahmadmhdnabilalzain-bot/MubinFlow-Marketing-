@@ -140,7 +140,7 @@
   ]},
   {"file":
    "cross-document-gate.md",
-   "hash":"7390390da1",
+   "hash":"5b1c7fb2cc",
    "tags":[
    "files","figure","check","counts","every","line","reads","dates"
   ],"sections":[
@@ -402,9 +402,9 @@
   ]},
   {"file":
    "delivery-metrics.md",
-   "hash":"451750bdff",
+   "hash":"a31e649bf2",
    "tags":[
-   "item","cent","weekly","count","finished","on-time","rework","time"
+   "item","cent","weekly","finished","count","on-time","rework","time"
   ],"sections":[
    [1,1,"Delivery metrics"],
    [3,2,"When to use it"],
@@ -662,9 +662,9 @@
   ]},
   {"file":
    "event-delivery.md",
-   "hash":"6fd817acc9",
+   "hash":"a36b63683c",
    "tags":[
-   "venue","event","licence","file","lead","times","licenses","number"
+   "venue","event","lead","licence","file","times","licenses","number"
   ],"sections":[
    [1,1,"Event and activation delivery"],
    [7,2,"Trigger"],
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "lead-times-uae.md",
-   "hash":"f20c253c3b",
+   "hash":"ed92d29af5",
    "tags":[
    "plans","permit","times","working","date","days","event","dubai"
   ],"sections":[
@@ -989,7 +989,7 @@
   ]},
   {"file":
    "retainer-turnaround-clause.md",
-   "hash":"aeb15622a1",
+   "hash":"11cae2e790",
    "tags":[
    "item","days","working","client","clock","commit","stopped","while"
   ],"sections":[

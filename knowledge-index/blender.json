@@ -140,7 +140,7 @@
   ]},
   {"file":
    "b4-playbook-liquid.md",
-   "hash":"bcdb66ac57",
+   "hash":"c3b27b31e0",
    "tags":[
    "liquid","bake","pour","domain","splash","steam","divisions","glass"
   ],"sections":[
@@ -150,8 +150,8 @@
    [41,2,"FFmpeg finish"],
    [51,2,"Quality gate"],
    [60,2,"Worked example (invented business)"],
-   [85,2,"Failure modes"],
-   [94,2,"Choosing"]
+   [88,2,"Failure modes"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "b4-playbook-logo.md",
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "b4-playbook-loop.md",
-   "hash":"864c8a8766",
+   "hash":"71797c0db3",
    "tags":[
    "loop","frames","frame","beat","seam","grid","read","render"
   ],"sections":[
@@ -180,12 +180,12 @@
    [47,2,"FFmpeg finish"],
    [58,2,"Quality gate"],
    [65,2,"Worked example (invented business)"],
-   [83,2,"Failure modes"],
-   [90,2,"Choosing"]
+   [86,2,"Failure modes"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "b4-playbook-product.md",
-   "hash":"58d688d9fb",
+   "hash":"236735195d",
    "tags":[
    "product","hero","label","macro","turn","ffmpeg","finish","frames"
   ],"sections":[
@@ -195,8 +195,8 @@
    [48,2,"FFmpeg finish"],
    [63,2,"Quality gate"],
    [72,2,"Worked example (invented business)"],
-   [93,2,"Failure modes"],
-   [100,2,"Choosing"]
+   [96,2,"Failure modes"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "b4-product-films.md",
@@ -721,7 +721,7 @@
   ]},
   {"file":
    "playbook-city-and-environment.md",
-   "hash":"587eb28d33",
+   "hash":"7fcebf017f",
    "tags":[
    "frame","step","script","tests","render","blender","city","buildings"
   ],"sections":[

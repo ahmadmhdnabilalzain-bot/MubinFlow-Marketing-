@@ -51757,6 +51757,22 @@
    ]
   },
   {
+   "id": "skills/project-manager/checklists/cross-document-gate.md:25",
+   "file": "skills/project-manager/checklists/cross-document-gate.md",
+   "line": 25,
+   "words": [
+    "The client sees \"checked by automated readers\", never a ",
+    "person."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/checklists/cross-document-gate.md:46",
    "file": "skills/project-manager/checklists/cross-document-gate.md",
    "line": 46,
@@ -60839,9 +60855,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:323",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:324",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 323,
+   "line": 324,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -60854,12 +60870,28 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:327",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:328",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 327,
+   "line": 328,
    "words": [
     "2026-12-23, lane r13. Sheets opened, at most eight at ",
     "once: desktop 119 of"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/weflash-studio.md:62",
+   "file": "skills/taste/library/websites/weflash-studio.md",
+   "line": 62,
+   "words": [
+    "- Two paths may be offered; ours are the chat and the ",
+    "tour, never a booked"
    ],
    "kinds": "website",
    "check": "review",
@@ -60953,6 +60985,22 @@
    "words": [
     "- Do not ship navigation that hides every destination ",
     "behind unlabelled boxes:"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/wix-studio-agency.md:60",
+   "file": "skills/taste/library/websites/wix-studio-agency.md",
+   "line": 60,
+   "words": [
+    "- Pass a glass or lens shape (a supplied or rendered ",
+    "model, never drawn by"
    ],
    "kinds": "website",
    "check": "review",
