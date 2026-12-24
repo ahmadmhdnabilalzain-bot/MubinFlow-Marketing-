@@ -34,3 +34,20 @@
   weeks on Monday (run here); weeks ran Tuesday on
 - `skills/marketing-analyst/library/l7/python-recipes.md` line 32: same wrong
   week code in the recipe
+- `skills/marketing-analyst/playbooks/anomaly-alerts.md` line 192: a link with
+  no target
+- `skills/marketing-analyst/playbooks/dashboard-build.md` line 131: planned a
+  client call; we hold none
+- `skills/marketing-analyst/playbooks/experiment-analysis.md` line 103: said the
+  tools file names it; it does not
+- `skills/marketing-analyst/playbooks/monthly-client-report.md` line 160: fitted
+  a deck to a live meeting; we hold none
+- `skills/marketing-analyst/playbooks/monthly-learning-log.md` line 23: doubled
+  words
+- `skills/marketing-analyst/templates/client-report.md` line 89: offered the
+  riyal, another country's money (4fq)
+- `skills/marketing-analyst/templates/client-report.md` line 83: "market" read
+  as country (4fq)
+- `skills/marketing-analyst/uae.md` line 61: pointed to a dashboard with no link
+- `skills/marketing-analyst/uae.md` line 83: told the agent to train people; we
+  sell no training

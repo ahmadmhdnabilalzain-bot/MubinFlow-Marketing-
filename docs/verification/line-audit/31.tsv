@@ -53,3 +53,26 @@ skills/marketing-analyst/library/l7/playbook-ecommerce-report.md	85	7447b6d82d5b
 skills/marketing-analyst/library/l7/playbook-warehouse-build.md	88	d9059bd0e923	-	0	Build reporting tables from the GA4 export.
 skills/marketing-analyst/library/l7/python-recipes.md	64	a5111540b188	08d2fadb4b2e	2	Script cleaning and modelling in Python or R.
 skills/marketing-analyst/library/l7/report-data-protection.md	55	e8b0afc2d779	-	0	Keep person-level data out of reports.
+skills/marketing-analyst/playbooks/anomaly-alerts.md	206	1fb625b45546	ef77962ffb5d	1	Set alert rules, triage and raise verified anomalies.
+skills/marketing-analyst/playbooks/attribution-incrementality.md	140	8f8cdfb09135	-	0	Compare attributed and incremental views before moving budget.
+skills/marketing-analyst/playbooks/dashboard-build.md	148	63283165a6d8	662b95853a15	1	Design, test and hand over a dashboard.
+skills/marketing-analyst/playbooks/data-collection.md	129	0e3e26c22432	-	0	Join sources at one grain, currency and time zone.
+skills/marketing-analyst/playbooks/deep-dive.md	131	e1d2e7070411	-	0	Answer one decision with hypotheses, counts and intervals.
+skills/marketing-analyst/playbooks/effectiveness-case.md	142	773729f00771	-	0	Write an effectiveness case from baseline and evidence.
+skills/marketing-analyst/playbooks/experiment-analysis.md	183	193e34d50467	39c806a9a23c	1	Check design, read effect, decide by the preset rule.
+skills/marketing-analyst/playbooks/forecast-and-pacing.md	192	ba627819ccec	-	0	Forecast with a range and judge pacing to date.
+skills/marketing-analyst/playbooks/measurement-method.md	144	a23bf99c857b	-	0	Pick the method, check limits, claim no more.
+skills/marketing-analyst/playbooks/measurement-plan.md	212	4353e708b427	-	0	Write the measurement plan with scripted checks.
+skills/marketing-analyst/playbooks/monthly-client-report.md	172	625c3ebf1871	524b16584445	1	Build the monthly report for Account Manager sign-off.
+skills/marketing-analyst/playbooks/monthly-learning-log.md	114	5b4fb9e20252	bde60789bfe5	1	Log tests, findings and recurring corrections monthly.
+skills/marketing-analyst/playbooks/report-automation.md	115	c182f590186d	-	0	Automate a stable report behind gates, internal delivery.
+skills/marketing-analyst/playbooks/tracking-audit.md	199	421954ba8553	-	0	Audit events, consent and settings by script.
+skills/marketing-analyst/playbooks/weekly-analysis.md	137	aacdd67e9b72	-	0	Write the weekly read with bridge and verdicts.
+skills/marketing-analyst/templates/client-report.md	95	b110c522d0fc	9628736dd06e	2	Shape the client report and Arabic summary.
+skills/marketing-analyst/templates/effectiveness-case.md	90	62ba78cd368c	-	0	Shape an effectiveness case in four parts.
+skills/marketing-analyst/templates/learning-log.md	68	e2292cee746a	-	0	Shape the monthly learning log.
+skills/marketing-analyst/templates/measurement-plan.md	108	a9e79e2294d5	-	0	Shape the measurement plan.
+skills/marketing-analyst/templates/performance-dashboard.md	73	651b408bba9b	-	0	Shape a dashboard specification.
+skills/marketing-analyst/templates/performance-report.md	55	6eb524e89a02	-	0	Shape the internal weekly report.
+skills/marketing-analyst/tools.md	142	c1f502074b91	-	0	Use GA4, dashboards, sheets and ad reports within limits.
+skills/marketing-analyst/uae.md	146	11c2aacdf559	c133c5fd97b9	2	Apply AED, Gulf time, UAE calendar and data law.

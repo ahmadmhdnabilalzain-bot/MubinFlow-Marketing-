@@ -157,9 +157,9 @@ Half a day per client per month once weekly work is in place.
 - Written report with a summary: fits a monthly review with a story to
   tell; does not fit a client who only checks numbers daily, where a
   dashboard fits.
-- Slide deck: fits a meeting where the client will decide live; a
-  written report fits a client who forwards it; do not send both with
-  different numbers.
+- Slide deck: fits a client who asks for slides to show inside their
+  own team; a written report fits a client who forwards it; do not send
+  both with different numbers.
 - Short note and scorecard: fits a quiet month with no decision;
   a full report fits a month with a miss, a test result or a budget
   decision.
