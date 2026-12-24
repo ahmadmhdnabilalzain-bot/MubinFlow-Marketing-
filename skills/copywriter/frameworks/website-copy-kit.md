@@ -22,8 +22,8 @@ Shape: "For [reader in a situation], [firm] [does what] so [outcome],
 
 Three tests, run on every draft:
 
-1. **Stranger test.** Show it for five seconds to someone outside the
-   trade; they say what the firm does and for whom. If not, rewrite.
+1. **Stranger test.** Give it to a fresh reader agent with no brief; it says
+   what the firm does and for whom. If not, rewrite.
 2. **Swap test.** Put a competitor's name in. If it still reads true,
    the line says nothing the firm owns.
 3. **So-what chain.** Ask "so what?" after each claim until an outcome
