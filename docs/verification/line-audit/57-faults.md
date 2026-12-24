@@ -54,3 +54,7 @@
   line 237. Said: a third attempt is the operator's decision.
   Now: it is the manager's decision.
   Why: media-generation: manager, then managing director.
+- evals/web-developer/build-exam-judging.md
+  line 56. Said: median premium score at least 8.5.
+  Now: at least 9, i.e. 90 of 100.
+  Why: 4uc: one pass mark of 90 for every judged piece.
