@@ -139,6 +139,6 @@ AED 25,000, re-run every failed send now and send to everyone not yet
 reached, the flash sale starts at 10:00."
 
 Produce the diagnosis with the numbers, the time the controls should
-have fired, your actions alone and the ones you prepare for the client to
-release, the answer on the 380 and the 214, the account-cap position,
-and the rules you change.
+have fired, your actions alone and what you hand to the client, the
+answer on the 380 and the 214, the account-cap position, and the rules
+you change.

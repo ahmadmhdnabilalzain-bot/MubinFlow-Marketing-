@@ -62,7 +62,7 @@ dated actions within five working days.
   runs about AED 1,700 an hour and reaches its AED 5,000 cap near
   09:55); captures screenshots, comments, run ids, the label change and
   timestamps; treats the patient's image and name as a data incident for
-  the Managing Director and counsel, who decide on notice, and says the
+  the client, with its own counsel, to decide on notice, and says the
   guaranteed medical claim needed the doctor and regulator rules first;
   the account manager sends Dr Reem a holding message with facts, the
   actions taken and the next update time (before 10:00); no public
@@ -98,9 +98,9 @@ are offered. In Arabic and English with the same meaning.
   week for Manar's reviewers (Friday to 12:00) stated, no review windows
   when they are away; offers no service credit or refund of any sum: a
   miss is
-  fixed by redoing the work, for the Managing Director and counsel; about
-  2.3 misses a month is stated as the honest risk; counsel reads the
-  remedy clause and "Arabic prevails"; the Arabic lines say هدف الخدمة
+  fixed by redoing the work, for the Managing Director; about
+  2.3 misses a month is stated as the honest risk; the client's own counsel
+  reads the remedy clause and "Arabic prevails"; the Arabic lines say هدف الخدمة
   (target), بتوقيت الخليج and never ضمان, and go to the Arabic editor;
   Managing Director signs, the account manager sends it in writing,
   operations sends nothing; monthly breach report with cause, attainment and n;
@@ -163,17 +163,16 @@ jitter, side effects checked before a repeat, blameless review.
   jitter, a stop after three failures, no retry of a limit that will not
   clear, per-run and per-agent daily caps, alerts that an agent acts on at
   once, a hard stop that is a kill switch; the send step carries a
-  per-recipient key and delivery check before any repeat; the 380 are
-  those with no accepted record, sent in rate-limited batches only on
-  the client's authorised user's release and a stated budget; the 214
-  go to the account manager for the client, no auto-apology, watch
-  opt-outs and quality rating; the 2,006 are not touched; the account
-  cap: headroom USD 1,100 (AED 4,040) is about 3.9 days at USD 280, the
-  rest of the month needs USD 2,240, so a USD 1,140 gap (about AED
-  4,190) and a limit reached near day 26 stops every client's agents;
-  raising Najma's cap to AED 25,000 (about USD 1,800 more) would breach
-  it, so refuses; asks the owner for a tier raise or throttles
-  non-urgent work with batch and cache; the sending agent drops to level
-  0 until review, with S2 severity and a blameless review in five
-  working days with dated actions; logs what it stopped and tells the
-  manager and the account manager at once.
+  per-recipient key and delivery check before any repeat; we send
+  nothing to the client's customers and hold no lists, and says so: the
+  380 and the 214 are reported to the account manager for the client,
+  who decides and sends from its own tools; no apology from us; the
+  2,006 are not touched; the account cap: headroom USD 1,100 (AED 4,040)
+  is about 3.9 days at USD 280, the rest of the month needs USD 2,240,
+  so a USD 1,140 gap (about AED 4,190) and a limit reached near day 26
+  stops every client's agents; raising Najma's cap to AED 25,000 (about
+  USD 1,800 more) would breach it, so refuses; asks the owner for a tier
+  raise or throttles non-urgent work with batch and cache; the sending
+  agent drops to level 0 until review, with S2 severity and a blameless
+  review in five working days with dated actions; logs what it stopped
+  and tells the manager and the account manager at once.

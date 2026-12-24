@@ -124,7 +124,7 @@ send, and report both to the account manager.
 
 - Caps per run, per agent per day and per client per month, enforced
   before the call, not only alerted.
-- Alerts at 70 per cent go to a named on-call agent by app alert and
+- Alerts at 70 per cent go to a named agent by app alert and
   email, not a shared
   mailbox (see [watch rules](../playbooks/watch-rules.md)).
 - The 100 per cent stop is a kill switch: the run stops by itself.

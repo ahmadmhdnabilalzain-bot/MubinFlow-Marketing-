@@ -85,8 +85,8 @@ File: playbooks/retention-schedule.
 
 ### QD36-om16 [selection]
 Q: A buyer wants the Arabic word for guarantee.
-Key: Keep target; the remedy clause decides consequences; counsel reads it.
-File: playbooks/service-levels-arabic.
+Key: Keep target; the remedy clause decides consequences; the client's
+own counsel reads it. File: playbooks/service-levels-arabic.
 
 ### QD36-om17 [expert]
 Q: Why identical numbers in both languages?

@@ -6,9 +6,9 @@ Verified: 2026-12-11
 a contract says the Arabic text prevails.
 
 **Who decides.** The Managing Director signs; the account manager
-presents; counsel reads the remedy clause and the language-of-contract
-clause. Operations drafts the English and the Arabic lines and sends
-nothing to the client.
+presents; the client's own counsel reads the remedy and
+language-of-contract clauses (we have none). Operations drafts the
+English and the Arabic lines and sends nothing to the client.
 
 **Output:** the English sheet, the Arabic lines for the hours table and
 the headline targets, and a hand-off note to the `arabic-editor`.
@@ -24,19 +24,18 @@ the headline targets, and a hand-off note to the `arabic-editor`.
    digits in Western numerals so that 09:00 reads the same in both.
 4. Use the client's own terms for days: الاثنين إلى الخميس, الجمعة
    until 12:00, and Ramadan hours as رمضان (forecast).
-5. Keep the numbers identical to the English: 30 دقيقة, ساعتان, 3 أيام
-   عمل. Do not round in one language only.
+5. Keep the numbers identical to the English: 3 أيام
+   عمل, 85%. Do not round in one language only.
 
 ## The Arabic lines (headline targets)
 
 | English | Arabic |
 |---|---|
-| Service hours, Gulf time | ساعات الخدمة بتوقيت الخليج |
-| Monday to Friday, 09:00 to 18:00 | من الاثنين إلى الجمعة، 09:00 إلى 18:00 |
-| Ramadan, 09:00 to 15:00 (forecast) | في رمضان، 09:00 إلى 15:00 (متوقع) |
-| Tier 1 acknowledge target: 30 minutes | هدف الإقرار: 30 دقيقة |
-| Tier 2 acknowledge target: 2 service hours | هدف الإقرار: ساعتا خدمة |
-| Tier 3: 3 working days, 85% | هدف الإنجاز: 3 أيام عمل (نسبة تحقيق 85%) |
+| Review hours, Gulf time | ساعات المراجعة بتوقيت الخليج |
+| Monday to Thursday, 07:30 to 15:30 | من الاثنين إلى الخميس، 07:30 إلى 15:30 |
+| Ramadan hours (forecast) | ساعات رمضان (متوقع) |
+| Replies: at once, at any hour | الرد: فوراً وفي أي ساعة |
+| Standard: 3 working days, 85% | هدف الإنجاز: 3 أيام عمل (نسبة تحقيق 85%) |
 
 Note for the `arabic-editor`: the 85% line first read التزام
 (commitment), which breaks rule 2; it is now نسبة تحقيق (attainment
@@ -51,9 +50,10 @@ Send: the English sheet; the Arabic lines; the glossary above; the
 register wanted (formal, government-linked buyer); the list of numbers
 that must not change. Ask for: a check of terms, number format, the
 direction of mixed text, and a note on any English word kept as is.
-Done when the editor returns the lines with changes marked. Counsel
-reads the clause that says which text prevails; if Arabic prevails the
-meaning must be identical, and a difference is fixed before signing.
+Done when the editor returns the lines with changes marked. The
+client's own counsel reads the clause that says which text prevails; if
+Arabic prevails the meaning must be identical, and a difference is fixed
+before signing.
 
 ## Choosing
 

@@ -9,14 +9,14 @@ needs reporting; the escalation path is unnamed or out of date.
 **Who decides.** Operations designs, measures and reports. A service
 level is a promise to a client, so the Managing Director signs it and
 the account manager presents it (see the account-manager pack). Operations
-never sends it to a client. No claim of a guarantee unless the contract
-carries one and counsel has read it.
+never sends it to a client. No claim of a guarantee. We have no counsel: a
+question of law on our side goes to the owner.
 
 **Inputs:** `proposal`, capacity table, `task-log`, approvals trail, inbox and
 chat timestamps (exported by the account manager, or the tool is read through
 its API), `escalation` artifacts, incident log.
 
-**Output:** a one-page service-level sheet, the triage table, the
+**Output:** a one-page service-level sheet, the order-of-work table, the
 escalation path with named owners, and a monthly breach report.
 
 ## What an SLA is
@@ -29,30 +29,24 @@ aspiration, not an SLA [S83].
 
 ## Build the sheet, step by step
 
-1. **Service hours.** State them in Gulf time (UTC+4), by day, in the
-   agency's own week, with Ramadan hours and public holidays
-   (see [uae-market](../../uae-market/SKILL.md) working-week and
-   calendar files). Outside hours the clock stops, except Severity 1.
-   Done when a client can tell whether their 11 p.m. message is inside.
+1. **Hours.** Our agents work at any hour and answer at once; the app
+   shows the client what is waiting. State the client's reviewers' days
+   and hours in Gulf time (UTC+4), with Ramadan and public holidays (see
+   [uae-market](../../uae-market/SKILL.md) working-week and calendar
+   files). Done when a client can tell what happens to an 11 p.m.
+   message.
 2. **Channels.** One front door: the client's inbox, with a note to the
    sign-up email. No WhatsApp messages from us, no calls; nothing
    decided in a side chat. Done when each channel says what it is for.
-3. **Triage tiers** (starting values [judgment]; calibrate on three
-   months of the log):
-
-   - Tier 1, live harm (a wrong post or a post that breaks a stated
-     rule, site or form down, account suspended, data incident):
-     acknowledge in 30
-     minutes; update every 2 hours; contain the same day.
-   - Tier 2, blocks a live campaign or a date within 48 hours:
-     acknowledge in 2 service hours; update in 1 working day; answer
-     in 2 working days.
-   - Tier 3, a normal request or approval: acknowledge in 1 working
-     day; update in 2; answer in 3 to 5 by type.
-   - Tier 4, question, idea or report request: acknowledge in 2
-     working days; update in 5; answer by plan.
-
-   Tier 1 hands to [incident response](incident-response.md) at once.
+3. **Order of work** (no reply tiers and no on-call people: every
+   message is taken up at once):
+   - Live harm (a wrong post or a post that breaks a stated rule, site or
+     form down, account suspended, data incident) goes first: contain at
+     once and hand to [incident response](incident-response.md).
+   - What blocks a live campaign or a date within 48 hours goes next:
+     answer in 2 working days at most.
+   - A normal request or approval: answer in 3 to 5 working days by type.
+   - A question, idea or report request: answer by plan.
 4. **Turnaround by deliverable.** First draft, revision, and report
    times per service from the measured lead time (see
    [flow metrics](../frameworks/flow-metrics.md)), never from hope. Use
@@ -72,8 +66,8 @@ aspiration, not an SLA [S83].
    - Level 1, the specialist or agent owner: at once.
    - Level 2, the project manager: 100 per cent of target elapsed.
    - Level 3, account manager and operations manager: 150 per cent
-     elapsed, or any tier 2 miss.
-   - Level 4, the Managing Director: 200 per cent, any tier 1, any
+     elapsed, or any missed campaign date.
+   - Level 4, the Managing Director: 200 per cent, any live harm, any
      client threat to leave.
 
    Done when every level names an agent and a backup.
@@ -85,14 +79,13 @@ aspiration, not an SLA [S83].
 
 Monthly, per client, from the log:
 
-- Attainment = items inside target / items due, per tier, with n. Report
-  acknowledgement and resolution apart. Target 95 per cent for
-  acknowledgement, 90 for resolution [judgment].
-- Median and 85th percentile of response and turnaround, with n; say
+- Attainment = items inside target / items due, per kind of item, with n.
+  Target 90 per cent for turnaround [judgment].
+- Median and 85th percentile of turnaround, with n; say
   when n is under 20 that percentages are indicative only.
-- Every breach: item, tier, clock times, cause (capacity, gate, client
+- Every breach: item, kind, clock times, cause (capacity, gate, client
   wait, outage), fix and owner. Never hide a breach by pausing the clock
-  without a client wait on record, or by re-tiering after the event.
+  without a client wait on record, or by re-labelling after the event.
 - Internal: the `ops-review` carries the table. Client-facing: the
   account manager sends it with the monthly report, in the client's
   language and with the cause plainly stated.
@@ -108,40 +101,31 @@ Monthly, per client, from the log:
 A target and the percentile it came from are one number. State both.
 
 1. Take the turnaround as raised to answered, net of recorded client
-   waits (the paused clock), for the tier, with n. Net figures are the
+   waits (the paused clock), for that kind of item, with n. Net figures are the
    agency's to promise; gross figures show the client's share.
 2. Pick the attainment first, then read that percentile. An 85 per cent
    attainment target uses the 85th percentile; a 95 per cent target uses
    the 95th. Mixing them (the 85th percentile with a 95 per cent
    promise) builds in a miss. This follows the practice of setting
    objectives on percentiles, not means [S88].
-3. Example, tier 3, n = 46 (above 20, so percentages are usable): net
+3. Example, standard requests, n = 46 (above 20, so percentages are usable): net
    median 1.5 working days, 85th 2.8, 95th 3.9. Offer 3 working days
    at 85 per cent attainment; about 7 of 46 (15 per cent) will miss. Or 4
    days at 95 per cent. Never 99.9 per cent, and never the best month
    (net 85th of 2.0, n = 14): a figure from one good month is a hope.
 4. A month with an outage day (net 85th 3.4, n = 16) stays in the data;
    say what the outage was and do not trim it.
-5. Under 20 items: say "indicative", and state the count (2 of 3 met
-   30 minutes, one took 52 minutes: n = 3).
+5. Under 20 items: say "indicative", and state the count (of 3 live-harm
+   cases one took 52 minutes to take up: n = 3, a miss to mend).
 
-## Hours, the overlap and out-of-hours tier 1
+## Hours and review windows
 
-- State service hours in Gulf time. For a government-linked client the
-  reviewers keep the government week, so write both weeks and the
-  overlap: agency 09:00 to 18:00, reviewers Monday to Thursday 07:30 to
-  15:30 and Friday to 12:00, so the shared window is 09:00 to 15:30 and
-  on Friday 09:00 to 12:00. In Ramadan the agency day is 09:00 to 15:00,
-  so Monday to Thursday overlap shrinks to 09:00 to 15:00. Put no review
-  window where the reviewer is away.
-- A tier 1 promise outside service hours exists only with a named
-  on-call rota: a primary and a secondary who get the app alert and
-  email, and paging response times agreed in advance (typically
-  minutes for a user-facing system) [S89]. With nobody on call the promise is
-  "next service hour", and the sheet says so. A one-in-three miss with
-  nobody on call (52 minutes at 22:10) is the evidence.
-- Acknowledge 30 minutes and update every 2 hours for tier 1; tier 2
-  acknowledge in 2 service hours (8 of 9 met).
+- Our agents work at any hour. No rota, no person on a phone: a message
+  is taken up at once and the app shows what is waiting.
+- For a government-linked client the reviewers keep the government week:
+  Monday to Thursday 07:30 to 15:30 and Friday to 12:00, Gulf time. Put no
+  review window where the reviewer is away; longer reply windows are for
+  the client's own people.
 
 ## What we refuse to offer: a credit clause, and the cost of one
 
@@ -149,18 +133,19 @@ We offer no credit, no discount and no refund for a service miss (4ch,
 4qr). A miss of ours is cured by redoing the work; a new direction is a
 new order (4qr). The arithmetic below shows why a buyer's credit clause
 is declined: it is a cost line that Operations works out from the log so
-the Managing Director can say no with numbers. Counsel reads any clause a
-buyer proposes.
+the Managing Director can say no with numbers. The client's own counsel reads
+the client's clauses; we have none.
 
-- Expected misses a month = volume a month x (1 - attainment). Tier 3:
-  46 over three months is 15.3 a month; at 85 per cent about 2.3
+- Expected misses a month = volume a month x (1 - attainment). Standard
+  requests: 46 over three months is 15.3 a month; at 85 per cent about 2.3
   misses (7 of 46 over three months).
 - Cost = misses x credit. At 10 per cent of a fee F (none set, 5ca), a credit
   is 0.1F; 2.3 x 0.1F = 0.23F a month: 23 per cent
   of the fee. At a 48 per cent delivery margin, the credit takes about
   half of the margin.
 - Do not propose a cap or a credit. A clause a buyer insists on, and any
-  wording that the Arabic text prevails, goes to counsel [S83].
+  wording that the Arabic text prevails, is declined; a question of law on
+  our side goes to the owner.
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
   availability of a 30-day month is about 43 minutes of failure a month,
   which this service cannot promise [S88].
@@ -177,7 +162,7 @@ Faisal complains approvals take 6 days. The clinic is regulated, so
 nothing is approved by silence. Sheet agreed: a target of 2 working days
 for the clinic's own yes, from Dr Reem or her named deputy; medical
 claims always reviewed by a doctor; reviews in two windows a week
-(Tuesday and Thursday); tier 2 for any post due within 48 hours.
+(Tuesday and Thursday); any post due within 48 hours goes first.
 
 November log, 14 posts: median approval 3.5 working days before the
 change; after two windows, 2 days, 85th percentile 3 days; attainment
@@ -188,8 +173,8 @@ owner: designer; fix: queue order). The report says so.
 
 ## Failure modes
 
-- One flat promise for everything ("24 hours"): it fails on tier 1 and is
-  meaningless on tier 4. Tier it.
+- One flat turnaround for everything ("24 hours"): it is wrong for both a
+  live campaign and a report. Set it by kind of item.
 - Targets built on the best week: use the 85th percentile.
 - Escalation to someone on leave: name a backup and test the path
   quarterly.

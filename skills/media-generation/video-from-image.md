@@ -44,7 +44,7 @@ pushes in very slightly. Everything else stays still."
 - Portrait clips: subtitles appear more often in portrait than
   landscape and cannot be avoided 100 per cent; text in a reference
   image should be removed first.
-  Check frames for subtitles on every portrait result; do not
+  Read the watching note for subtitles on every portrait result; do not
   reference images that contain text.
 
 ## First and last frames
@@ -102,11 +102,10 @@ scene; for turning points cut separate clips (segmented stitching).
    ten steps: up to twenty calls. The ceiling stays twice the piece's
    estimate; one bad clip costs one retry of that clip. Declare the
    count in the header, or take a template route (fallbacks.md).
-4. A long take cannot be checked for drift from sparse frames: the
-   analysis samples frames, and a change between samples is
-   invisible. Ask for the difference scores at full frame rate, and
-   accept only when the viewer's report is sure about continuity or
-   the reader panel has confirmed it (judging.md).
+4. A long take's drift does not show in figures, and no Claude call
+   receives frames (4ox): take the difference scores at full frame rate,
+   and accept only when the watching note is sure about continuity
+   (judging.md).
 5. Cut and join in editing (video-production pack).
 
 ## Worked piece: the Reel clip (fictional client Rimal Roastery)
@@ -134,13 +133,11 @@ calls. Route: plate and composite (still-requests.md).
   generate a logo. Do not generate a watermark."
 - The request names only the cup and steam, which the still
   contains; no new object.
-- Judge: first, middle and last frames vs the still for cup
-  position and clear space (frames); shot boundaries none;
-  technical data 5.0 s, 9:16, 1080p, no audio track; no subtitle
-  in any frame. Smoothness and flicker of the steam: confirmed by
-  the viewer's report if sure, otherwise a measured check (judging.md). The
-  difference scores between consecutive frames at full frame rate
-  show jumps, not whether the motion looks natural.
+- Judge: the watching note for cup position, clear space and subtitles;
+  code figures for shot boundaries (none), 5.0 s, 9:16, 1080p and no audio
+  track. Smoothness and flicker of the steam: confirmed by the viewer's
+  report if sure, otherwise a measured check (judging.md). Difference
+  scores show jumps, not whether the motion looks natural.
 
 ## People and movement
 

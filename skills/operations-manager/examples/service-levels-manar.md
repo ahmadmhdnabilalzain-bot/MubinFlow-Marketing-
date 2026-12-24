@@ -40,8 +40,8 @@ cent, a
 10 per cent of F = 23 per cent of the fee, about half of the
 margin: this is what the buyer's credit would cost, so it is declined.
 The remedy is a redo of our own miss, or a new order for a new direction; no
-credit, no discount (4ml, 4qr). Counsel
-reads any remedy clause and "Arabic prevails";
+credit, no discount (4ml, 4qr). The client's own
+counsel reads any remedy clause and "Arabic prevails";
 the Arabic lines (see
 [service levels in Arabic](../playbooks/service-levels-arabic.md)) go to
 the `arabic-editor`. Operations sends nothing to Manar.
