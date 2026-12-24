@@ -4,7 +4,7 @@
 // Only the code half is run here (free). An eye reviewer's answers are
 // marked from a file: {"r01": ["C71"], ...}. No model is called.
 // Run: node tools/clean-pool-exam.mjs [--block dir] [--cases dir]
-//      [--named file.json]
+//      [--named file.json] [--extra dir]  (extra: more answer files)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -107,7 +107,8 @@ async function main(argv) {
     'tools/lib/cheap-look', f)).href;
   const lines = (await import(lib('list.mjs'))).readList();
   const tags = Object.fromEntries(lines.map((l) => [l.id, l.tag]));
-  const pieces = loadPieces();
+  const extra = opt('extra', null);
+  const pieces = [...loadPieces(), ...(extra ? loadPieces(extra) : [])];
   const named = opt('named', null);
   let marks;
   if (named) {

@@ -42,3 +42,29 @@ run (list 42c36cc9f, two pieces) was stopped and is void.
 pictures read as filler tiles, small codes read as tiny text, a floating
 bar in a scrolled frame read as overlap), 3 matters of judgement. So the
 list, more than the reader, was at fault; the new list frees some.
+
+## Second round: what passes
+
+- Pass: every rejected piece stopped, and no held-out good one stopped. A
+  miss is reported as a miss with the piece's name, never argued away.
+- The 12 master sheets are no longer blind: the builders were told which
+  lines are true of them (`true-on-good.md`).
+- Ten held-out good cases, from the other 42, stand in. Their answers are
+  untracked until the run is over (`--extra <dir>`); sha256 of the file
+  held back: 432a97bae885bae5934df9ec81b33ea6
+  94fbc364483ecbec170486256b07395a
+- No pair sheet shown beside a piece may be of the same site.
+- First three rejected (r06, r08, r09) and three held-out good ones.
+
+## The owner's words, piece by piece
+
+The reasons the block gives should agree with these by meaning.
+
+| Pieces | His words |
+|---|---|
+| r01 to r04 | "The pictures are horrible. 1 out of 10 for me" (4iy) |
+| r05, r06 | "3 out of 10" (4jl) |
+| r07 | "Why the people in the picture looks fake?" (4zi) |
+| r08, r09 | "the screenshot from app looks very cheap" (5ce) |
+| r10, r11 | "way too far from my standard" (5cf) |
+| r12 to r14 | "we dont use such cheap quality" (5ad) |

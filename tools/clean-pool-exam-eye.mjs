@@ -5,7 +5,7 @@
 // block's tree, which holds no answers, under neutral picture names.
 //
 //   node tools/clean-pool-exam-eye.mjs --block <tree> --pictures <dir>
-//     --out named.json [--only r01,m01]
+//     --out named.json [--only r01,m01] [--extra dir]
 //
 // Then mark: node tools/clean-pool-exam.mjs --named named.json
 import { execFileSync } from 'node:child_process';
@@ -116,7 +116,9 @@ async function main(argv) {
   const { launchLook } = await lib('cheap-look/page.mjs');
   process.env.MF_ORDER_FILE = cardOrder();
   const only = opt('only')?.split(',');
-  const pieces = loadPieces().filter((p) => !only || only.includes(p.id));
+  const extra = opt('extra');
+  const pieces = [...loadPieces(), ...(extra ? loadPieces(extra) : [])]
+    .filter((p) => !only || only.includes(p.id));
   const browser = await launchLook();
   const ctx = { job: 'INT-cheap-look-exam', step: 'eye', service: 'website',
     role: 'creative-director', root: ROOT };
