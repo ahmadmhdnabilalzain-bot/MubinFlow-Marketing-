@@ -104,7 +104,7 @@ test on the render machine first.
 ## Choosing
 
 Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`. Exit codes seen:
-bad `-map` 234, unknown filter 8, missing input 183 (command-
+bad `-map` 234, unknown filter 8, missing input 254 (command-
 anatomy.md); `-n` with an existing output returned 0 and wrote
 nothing [S13900].
 

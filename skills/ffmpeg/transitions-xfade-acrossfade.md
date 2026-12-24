@@ -94,7 +94,7 @@ subtracting the earlier transitions; the third clip then arrives
 
 ## Choosing the transition
 
-This build has 57 names, among them `fade`, `fadeblack`, `fadewhite`,
+This build has 58 names, among them `fade`, `fadeblack`, `fadewhite`,
 `dissolve`, `wipeleft`, `slideleft`, `smoothleft`, `circleopen`,
 `radial`, `pixelize`; list them with `ffmpeg -h filter=xfade` [S2]. Rule: `fade`
 or `dissolve` for time passing,

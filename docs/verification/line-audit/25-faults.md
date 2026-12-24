@@ -38,3 +38,23 @@
   with no word that we do not sell it.
 - skills/external/_blender-bridge/SKILL.md line 84: did not answer the
   brought-in "listen for drift and clipping" step.
+- skills/ffmpeg/command-anatomy.md line 143: said a missing input exits 183;
+  rerun on this build gives 254 (183 is unreadable data); now 254
+- skills/ffmpeg/command-anatomy.md line 126: said an unknown option exits 1;
+  rerun gives 8; now 8
+- skills/ffmpeg/analysis-ffprobe.md line 133: same wrong exit code for a
+  missing input; now 254 missing, 183 bad data
+- skills/ffmpeg/troubleshooting.md line 107: repeated the wrong missing-input
+  code 183; now 254
+- skills/ffmpeg/stream-selection-and-map.md line 45: said a bad -map exits 1;
+  rerun gives 234, as command-anatomy says; now 234
+- skills/ffmpeg/transitions-xfade-acrossfade.md line 97: said 57 transitions;
+  the filter help lists 58 (0 to 57) plus custom; now 58
+- skills/ffmpeg/analysis-quality-metrics.md line 11: "the way a person does"
+  against the pack rule that the viewer is a reviewing agent; now viewer
+- skills/ffmpeg/analysis-filters-detectors.md line 134: "by listening" asked a
+  person; agents check sound, now the listening tool
+- skills/ffmpeg/audio-codecs-layouts-rates.md line 126: "judge by ear": no
+  person's ear checks sound; now the listening tool
+- skills/ffmpeg/audio-codecs-layouts-rates.md line 138: required a listen on
+  earbuds and phone, which no agent can do; now the listening tool

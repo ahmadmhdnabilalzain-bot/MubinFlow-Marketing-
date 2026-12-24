@@ -88,3 +88,49 @@ skills/external/status-report/SKILL.md	66	8af8835874cc	-	0	Report status, metric
 skills/external/sound-effects/LICENSES.md	132	4e917f4899db	-	0	Credits and licences of sounds left out
 skills/external/sound-effects/PROVENANCE.md	54	e75d82f7e2f5	-	0	Record of the sound pass skill source
 skills/external/sound-effects/SKILL.md	112	e621636ef2dc	-	0	Cue, beat-grid, place effects and measure loudness
+skills/ffmpeg/SKILL.md	224	79ff8363c5c2	-	0	load before FFmpeg work; probe, map, tag, measure, judge output
+skills/ffmpeg/alpha-and-sequences.md	159	651d50fa1ba4	-	0	keep alpha in ProRes 4444, PNG or VP9, verify data
+skills/ffmpeg/analysis-ffprobe.md	166	c75d407359da	94dbc57510e7	1	probe inputs and outputs as JSON; count frames
+skills/ffmpeg/analysis-filters-detectors.md	173	b637726fb171	0c13cad3366a	1	detect black, freeze, silence, scenes; then look
+skills/ffmpeg/analysis-quality-metrics.md	140	2b62c3f90398	db72844c90ee	1	compare encodes by SSIM, PSNR, worst frame
+skills/ffmpeg/arabic-captions-libass.md	229	ca3aa52d47c3	-	0	burn Arabic with libass, embed marks, ship font
+skills/ffmpeg/audio-codecs-layouts-rates.md	150	edfd4426c698	7c8343921794	2	48 kHz AAC 192k stereo; Opus web; PCM masters
+skills/ffmpeg/audio-loudness.md	217	790d0aa46d19	-	0	two-pass loudnorm to house targets, measure after encode
+skills/ffmpeg/audio-mixing-and-ducking.md	176	186ba03cf527	-	0	music 12 to 18 dB under voice, sidechain duck
+skills/ffmpeg/colour-conversion-and-tonemap.md	188	7beaab952792	-	0	convert once with zscale; tone map HDR, hable
+skills/ffmpeg/colour-tags-and-range.md	189	cfbccc25920e	-	0	tag BT.709 limited range on every file
+skills/ffmpeg/command-anatomy.md	169	e15e08e8d4a0	3b88e3fe0876	2	order options by file; check exit codes and outputs
+skills/ffmpeg/cutting-and-stream-copy.md	215	83289cc59a67	-	0	re-encode for exact cuts; copy only on keyframes
+skills/ffmpeg/encoding-h264.md	182	cfe488a1c38f	-	0	H.264 CRF 20 to 23, yuv420p, faststart delivery
+skills/ffmpeg/encoding-h265.md	150	0b6563b545c0	-	0	HEVC only on stated need, tag hvc1
+skills/ffmpeg/encoding-prores-and-masters.md	157	21d6e281b99d	-	0	one ProRes 422 HQ master, variants from it
+skills/ffmpeg/encoding-vp9-av1.md	157	175368b9670a	-	0	VP9 for WebM alpha; AV1 on request only
+skills/ffmpeg/filtergraphs.md	159	0d4d3c8ba41e	-	0	label pads, use filter_complex for two inputs
+skills/ffmpeg/frame-rate-conversion.md	159	0e1411dab30d	-	0	one rate per job; true in-between frames only
+skills/ffmpeg/gif-webp-avif.md	136	aab9c7c8a5e6	-	0	video first, WebP next, GIF last, 30 fps
+skills/ffmpeg/hardware-encoders-and-licence.md	138	0c9a33d09c43	-	0	software for delivery; no licence claims
+skills/ffmpeg/headless-at-scale.md	171	8bf9a9fe3226	-	0	nostdin, own log, temp name, check output
+skills/ffmpeg/joining-concat.md	183	620af5a7fac8	-	0	normalise then concat filter; probe every join
+skills/ffmpeg/judging-an-ffmpeg-output.md	130	3fb8660f3ac2	-	0	measure, hold judged items for reviewing agent
+skills/ffmpeg/overlays-and-logos.md	153	5c5b4b71793a	-	0	scale logo, place inside safe area, fade it
+skills/ffmpeg/pixel-formats-profiles-faststart.md	130	756a8df7ba84	-	0	deliver yuv420p with faststart; thicker red type
+skills/ffmpeg/platform-handoff.md	134	14bb6aac6ae8	-	0	one 2 s closed GOP file per destination
+skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	-	0	matrix per placement, encode from master, spec check
+skills/ffmpeg/playbook-archive-master.md	135	022b88567b31	-	0	FFV1 or ProRes archive, hashes, checksum, sidecars
+skills/ffmpeg/playbook-bilingual-captioned-master.md	133	67a477cb362f	-	0	soft tracks plus burned versions, Arabic gate
+skills/ffmpeg/playbook-generated-assembly.md	129	ea079c5e44f9	-	0	probe, detect, normalise, join generated clips
+skills/ffmpeg/playbook-podcast-audiogram.md	129	a0ffcd751f41	-	0	level speech, cut clips, waveform plus captions
+skills/ffmpeg/playbook-social-cutdown.md	137	f29824660204	-	0	cut lengths, reframe, caption, check each file
+skills/ffmpeg/prores-data-rates.md	125	a43344a5067a	-	0	budget disk from rate table and sample
+skills/ffmpeg/rate-control-and-gop.md	150	c3c92aba2bf5	-	0	CRF by default, cap on stated ceiling, 2 s GOP
+skills/ffmpeg/reframing-social-ratios.md	160	abc5f7cc5b59	-	0	crop people, blurred fit graphics, safe areas
+skills/ffmpeg/scaling-and-aspect.md	162	b5c082104f4e	-	0	lanczos once, setsar 1, pad or crop
+skills/ffmpeg/scripts/readme.md	45	45f9ebd4931c	-	0	run spec checker and loudnorm second-pass helper
+skills/ffmpeg/seeking-and-keyframes.md	133	d7d1e37589f3	-	0	input -ss when encoding; keyframes before copy
+skills/ffmpeg/stills-and-contact-sheets.md	139	7c0ac55021f8	-	0	grab frames and sheets to check renders
+skills/ffmpeg/stream-selection-and-map.md	145	f8c8b29efb0a	f1ea888a8316	1	map every stream explicitly, one default track
+skills/ffmpeg/subtitles-soft-and-burned.md	171	95daf8c3103c	-	0	burn for social, soft for masters, size by frame
+skills/ffmpeg/test-bench.md	73	1188b31b932a	-	0	reproduce commands on generated sources, check build
+skills/ffmpeg/timestamps-and-variable-frame-rate.md	162	eacea162db64	-	0	make VFR sources constant before editing
+skills/ffmpeg/transitions-xfade-acrossfade.md	182	540791164612	f3d77be44757	1	normalise, compute offsets, set d on fades
+skills/ffmpeg/troubleshooting.md	118	a626778aef6a	a7b2275a8d09	1	read first error, isolate on short sample
