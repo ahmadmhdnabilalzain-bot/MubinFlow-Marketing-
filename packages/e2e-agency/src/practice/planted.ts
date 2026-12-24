@@ -5,7 +5,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { marketingServiceTerms, marketingSoldServices } from "@payroll/marketing/marketing";
+import { marketingServiceTerms,
+  marketingSoldServices } from "@payroll/marketing/marketing";
 import { newStats, runnerIntakeWatch } from "@payroll/marketing-runner";
 import {
   conversationPass, filedText, INTERVIEW_MODEL, PRIVATE_DIR, ROUND_DIR,
