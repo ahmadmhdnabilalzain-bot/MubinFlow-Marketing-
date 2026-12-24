@@ -4,12 +4,11 @@ Advice only: not a service we sell. We send no campaign or bulk email
 and no WhatsApp marketing; this reads a list the client sends itself.
 
 ## When to use
-Weekly for any client that sends email or keeps a CRM list, and
-before any email result enters a report. The CRM and email specialist
-sends and fixes; the analyst reads the numbers, judges the trend and
-says what the data cannot see. Method for sending lives in the
-crm-email-specialist pack (deliverability playbook, metrics after mail
-privacy protection).
+Weekly for any client that sends email or keeps a CRM list, and before any
+email result enters a report. The client sends; the CRM and email specialist
+advises on fixes; the analyst reads the numbers, judges the trend and says
+what the data cannot see. Sending advice lives in the crm-email-specialist
+pack (deliverability playbook, metrics after mail privacy protection).
 
 ## What a senior does, in order
 1. **Pull the send table** by send: sent, delivered, hard and soft
@@ -94,17 +93,17 @@ type and weekday; a newsletter and a flash sale differ by nature.
   seconds of delivery; filter where the platform allows.
 
 ## Worked example: Rimal Roastery newsletter, week 48
-The send: 18,400 sent, 17,800 delivered (600 bounces: 258 hard, 342
-soft). Hard bounce 258 / 18,400 = 1.4 per cent: inside the line. The
-mailbox dashboard shows spam rate 0.18 per cent: above 0.10, below
-0.30. Unique clicks 4.1 per cent of delivered, up from 3.6; orders
-from the CRM 61 (AED 8,400). Reading: healthy outcomes, one early
-warning. 31 per cent of sends went to people with no click in 180
-days, and the extra complaints sit there. Action: the CRM and email
-specialist suppresses the sunset pool from promotional sends and runs
-one re-permission email; owner and date set; recheck spam rate in two
-sends. Gap named: Apple Mail opens are not used, and the dashboard
-covers only mailbox users of one provider.
+The send: 18,400 sent, 17,800 delivered (600 bounces: 258 hard, 342 soft).
+Hard bounce 258 / 18,400 = 1.4 per cent: inside the line. The mailbox
+dashboard shows spam rate 0.18 per cent: above 0.10, below 0.30. Unique
+clicks 4.1 per cent of delivered, up from 3.6; orders from the CRM 61 (AED
+8,400). Reading: healthy outcomes, one early warning. 31 per cent of sends
+went to people with no click in 180 days, and the extra complaints sit
+there. Action: the CRM and email specialist advises the client to suppress
+the sunset pool from promotional sends and run one re-permission email;
+owner and date set; recheck spam rate in two sends. Gap named: Apple Mail
+opens are not used, and the dashboard covers only mailbox users of one
+provider.
 
 ## Re-read 2026-12-14: what the Gmail guideline page says [S14103]
 The sender page for Gmail, read today, is the primary source for the
@@ -138,8 +137,8 @@ page can now be read [S14104]. What both pages state:
    to check SPF, DKIM, DMARC alignment and PTR first.
 3. **Size gate.** At 5,000 or more a day to one provider, the DMARC and
    one-click rules apply; below it they are still the safe default.
-4. **Sunset first, re-permission second.** Suppress the never-engaged
-   pool from promotions, then run one re-permission send; do not
+4. **Sunset first, re-permission second.** Advise the client to suppress
+   the never-engaged pool, then run one re-permission send; do not
    delete rows until the CRM owner confirms the consent record.
 
 ## Traps
