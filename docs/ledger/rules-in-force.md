@@ -2134,3 +2134,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   asked to recall it.
 - 5ba: each social piece carries one free round of changes; a website or a logo
   keeps two (4qr). Silence still approves a social piece after 48 hours (4ry).
+- 5bb: pure black is free to use, in any piece, and no check fails for it
+  (replaces the black part of 4jg and 4sh-44); a brand website carries one of
+  three: live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is slow:
+  each is optimised as far as it goes and stays inside the...
