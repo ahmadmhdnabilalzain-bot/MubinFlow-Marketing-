@@ -12,11 +12,11 @@ strictly in this pack:
 
 Each step may be attempted twice at most, and a piece's total actual
 cost may not pass twice its estimate, whichever bites first. The
-engine refuses a third attempt. Two paid makes of a take are the
-ceiling (4k): no seat allows a third, not the managing director
-either. The agent never asks a provider for a third, never splits a
-piece to reset a count, and never uses another tool to hide a retry.
-Why the cap exists, and the cost rule, are in the product, not here.
+engine refuses a third attempt, and no seat may allow one (4k): at most
+two makes of a take. The agent never asks a provider for a
+third, never splits a piece to reset a count, and never uses another
+tool to hide a retry. Why the cap exists, and the cost rule, are in
+the product, not here.
 
 ## Steps are fixed before money moves
 

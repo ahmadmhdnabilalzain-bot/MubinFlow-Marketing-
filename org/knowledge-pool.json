@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250182
+   "bytes": 11250050
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129308
+   "bytes": 6129304
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10524435
+   "bytes": 10524303
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565951
+   "bytes": 6565947
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168970
+   "bytes": 11168838
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174148
+   "bytes": 10174046
   },
   "website/order-steps": {
    "files": 61,
@@ -25784,9 +25784,9 @@
      "takes-and-attempt-budget.md": [
       "Takes and attempt budget",
       "Verified: 2026-12-14",
-      "181130e44b842d2c",
+      "74813e957f04aa7a",
       "craft",
-      9726
+      9756
      ]
     },
     "library": {
@@ -32852,16 +32852,16 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "ebdd1c85d606464a",
+     "79fa2be5cbf933fa",
      "craft",
-     9116
+     9112
     ],
     "attempt-budget.md": [
      "The attempt budget",
      "Read first. Every other file assumes this rule....",
-     "0b92f7afbb188af4",
+     "e5b0afd630cb4024",
      "craft",
-     6289
+     6245
     ],
     "cgi-compositing-and-plates.md": [
      "Compositing, clean plates, set extension and tr...",
@@ -32915,9 +32915,9 @@
     "fallbacks.md": [
      "Fallbacks and what the client is told",
      "Fallbacks run in order of cost, cheapest first....",
-     "c9ffbab23955c7c6",
+     "74874c28fadb3f78",
      "craft",
-     4325
+     4244
     ],
     "film-method.md": [
      "A film is prepared before any request is written",
@@ -33097,9 +33097,9 @@
     "worked-decisions.md": [
      "Worked decisions",
      "Frames of a video: no Claude agent reads them (...",
-     "d53d733aac51830b",
+     "d51e618b2e0733dc",
      "craft",
-     5848
+     5845
     ]
    },
    "motion-design": {

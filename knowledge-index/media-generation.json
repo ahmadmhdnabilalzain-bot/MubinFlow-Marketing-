@@ -2,21 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"5544a5823b",
+   "hash":"61582f1617",
    "tags":[
-   "read","request","shot","generation","piece","model","judging","never"
+   "read","request","shot","generation","model","piece","judging","never"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
-   [38,2,"What the agent can and cannot do"],
-   [54,2,"Operating principles"],
-   [83,2,"Definition of done"],
-   [88,2,"Acting alone"],
-   [101,2,"Router"]
+   [39,2,"What the agent can and cannot do"],
+   [55,2,"Operating principles"],
+   [84,2,"Definition of done"],
+   [89,2,"Acting alone"],
+   [102,2,"Router"]
   ]},
   {"file":
    "attempt-budget.md",
-   "hash":"69710e5dee",
+   "hash":"4251d5bd42",
    "tags":[
    "attempt","step","call","request","failed","first","piece","same"
   ],"sections":[
@@ -152,18 +152,18 @@
   ]},
   {"file":
    "fallbacks.md",
-   "hash":"962240f242",
+   "hash":"c45f51a8ff",
    "tags":[
-   "piece","fallbacks","template","client's","real","shot","words",
+   "piece","template","fallbacks","client's","real","shot","words",
    "attempt"
   ],"sections":[
    [1,1,"Fallbacks and what the client is told"],
    [10,2,"The order"],
    [25,2,"When to go straight to a template (no generation)"],
    [42,2,"When a second attempt fails"],
-   [55,2,"What the client is told"],
-   [76,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [54,2,"What the client is told"],
+   [75,2,"Failure modes"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "film-method.md",
@@ -633,13 +633,13 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"130b4e0166",
+   "hash":"625f25d4fb",
    "tags":[
-   "senior","junior","options","situation","words","attempt","clip",
-   "generate"
+   "senior","junior","options","situation","words","attempt","generate",
+   "calls"
   ],"sections":[
    [1,1,"Worked decisions"],
-   [13,2,"1. A printed coffee pack in a clip"],
+   [13,2,"1. A printed coffee pack in a Reel"],
    [24,2,"2. A price card: do not generate"],
    [37,2,"3. A listed car: do not generate"],
    [49,2,"4. First result: one wrong thing, one change"],

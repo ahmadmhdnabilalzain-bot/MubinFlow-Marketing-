@@ -14,13 +14,13 @@ engine enforces it.
   shot is an attempt of that step. Hard rules from the product, not
   negotiable in a plan: at most two attempts per step; a piece's actual
   cost never passes twice its estimate; a batch is always one output; a
-  multi-shot call is one step and one attempt; there is no third
-  attempt, and no seat allows one (4k); a step not in the
+  multi-shot call is one step and one attempt; no seat may allow a
+  third (4k); a step not in the
   plan cannot be added after the first call ([attempt
   budget](../../media-generation/attempt-budget.md)).
 - **Filmed route: a take.** A take is one run of the camera over a
-  set-up. Takes cost crew time, not per-call money, so the budget is
-  time on the day, set per set-up and per class below.
+  set-up. We sell no shoot (4so): the filmed numbers here are only
+  advice to a client who films with their own people.
 - **There are no planned drafts** on client work: no cheap-model first
   pass and no "try four and pick" (`LEDGER.md` 4db, 4eb). The aim is the
   first attempt right nine times in ten, won by the design of the shot,
@@ -92,7 +92,8 @@ design, not on volume.
 
 ## Filmed takes: the numbers a producer plans
 
-All [judgment] from working practice, except the first line.
+All [judgment] from working practice, except the first line. For a
+client who films with their own people only (4so).
 
 - Shooting ratio (footage shot to footage kept): 6:1 to 10:1 is typical on
   film stock; documentary runs well over 10:1; animation near 1:1

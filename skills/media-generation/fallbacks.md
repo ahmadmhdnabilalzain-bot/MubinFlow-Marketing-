@@ -48,9 +48,8 @@ generation is a success. [judgment]
 3. Otherwise take fallback 1 if the client's pictures serve; else
    fallback 2, if the header holds the step and the ceiling allows
    it; else fallback 3.
-4. There is no third attempt (4k): two paid makes of a take are the
-   ceiling and no seat allows another. If no fallback serves, the piece
-   is dropped and the reason goes to your manager. [judgment]
+4. There is no third attempt: no seat may allow one (4k). Report the
+   sheet and the reason to your manager. [judgment]
 
 ## What the client is told
 

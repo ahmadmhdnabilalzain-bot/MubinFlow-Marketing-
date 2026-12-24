@@ -10,9 +10,9 @@ why, and what a junior would have done. All clients are fictional.
 Every threshold is a judgment [judgment] unless a file it points to
 carries a source.
 
-## 1. A printed coffee pack in a clip
+## 1. A printed coffee pack in a Reel
 
-Situation: Rimal Roastery, clip, 5 seconds, the bag with its print
+Situation: Rimal Roastery, Reel, 5 seconds, the bag with its print
 must show beside steam. Assets: a sharp cut-out photo of the bag.
 Options: (a) generate the bag from the photo in a scene; (b) text to
 video of "a coffee bag"; (c) plate and composite.
@@ -115,8 +115,8 @@ Options: one more try; reframe without hands within the header;
 template with a still; drop.
 Senior: refuse the third; a reframing step is made only if the
 header already holds it; otherwise a template render from the client's
-pictures, with the client told in plain words. There is no exception
-to ask anyone for (fallbacks.md).
+pictures, with the client told in plain words. No exception exists:
+no seat may allow a third (4k).
 Junior: tries again and breaks the ceiling.
 
 ## Choosing

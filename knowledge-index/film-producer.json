@@ -385,21 +385,21 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"6722772074",
+   "hash":"bf5d670485",
    "tags":[
-   "step","attempt","plan","shot","ceiling","class","second","takes"
+   "step","plan","attempt","shot","ceiling","class","filmed","second"
   ],"sections":[
    [1,1,"Takes and attempt budget"],
    [11,2,"The two routes count differently"],
    [29,2,"Shot classes and their budgets"],
    [68,2,"Budget arithmetic"],
    [93,2,"Filmed takes: the numbers a producer plans"],
-   [114,2,"How many second attempts to expect (computed 2026-12-14)"],
-   [134,2,"Choosing"],
-   [150,2,"Decision points"],
-   [165,2,"Quality gate"],
-   [173,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
-   [185,2,"What to check first when budgets run over"]
+   [115,2,"How many second attempts to expect (computed 2026-12-14)"],
+   [135,2,"Choosing"],
+   [151,2,"Decision points"],
+   [166,2,"Quality gate"],
+   [174,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
+   [186,2,"What to check first when budgets run over"]
   ]}
  ]},
  {"dir":"library/m10","files":[
