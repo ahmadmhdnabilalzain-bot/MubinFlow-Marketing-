@@ -7,6 +7,7 @@ import { codeChanged } from './site-code-rows.mjs';
 import { factsOf, factsProblems } from './site-facts.mjs';
 import { docOf } from './make-host.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
+import { byLanguage } from './site-page-text.mjs';
 import { uaeToday } from './uae-today.mjs';
 import { waitFile } from './wait-file.mjs';
 import { conceptOf } from './website-makers.mjs';
@@ -24,7 +25,8 @@ export function staleFile(fileName, order, wait) {
   const facts = factsOf(order);
   if (factsProblems(facts).length > 0) return null;
   const file = waitFile(fileName, order, wait.doc);
-  const { body } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const body = byLanguage(wait.artifact,
+    JSON.parse(fs.readFileSync(file, 'utf8')).body);
   // the client's later wording is in the facts: read the document with it
   return codeChanged(wait.artifact, facts, withWording(conceptOf(order),
     order), withWording(body, order)) ? file : null;

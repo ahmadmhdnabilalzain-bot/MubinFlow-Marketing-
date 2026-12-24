@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { enquiryAt } from './site-cta.mjs';
+import { textOf as pageText } from './site-page-text.mjs';
 
 /** A filed text as it was filed; a changed one is refused. */
 function read(entry) {
@@ -98,14 +99,15 @@ export function legalRow(f, name, lines) {
   const about = ABOUT[keyOf(name)];
   return { heading: EN_NAME[keyOf(name)] ?? name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
-    english: en.trim(), arabic: ar ? ar.trim() : said('notice'),
+    text: pageText({ english: en.trim(),
+      titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
+      descriptionEn: about?.en ?? `The ${name} page.`,
+      arabic: ar ? ar.trim() : said('notice'),
+      titleAr: titled(f, said('title')),
+      descriptionAr: said(about ? 'description' : 'title') }),
     gloss: ar ? en.trim() : ONLY,
     ...(ar ? {} : { englishOnly: true }),
     callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
       destination: enquiryAt(f) }],
-    seo: { titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
-      descriptionEn: about?.en ?? `The ${name} page.`,
-      titleAr: titled(f, said('title')),
-      descriptionAr: said(about ? 'description' : 'title') },
     evidence: [] };
 }

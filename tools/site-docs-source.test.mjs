@@ -10,6 +10,7 @@ import { whole } from './lib/site-sentences.mjs';
 import { guardFaults } from './lib/site-guard.mjs';
 import { ctxOf } from './lib/site-testkit.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
+import { byLanguage } from './lib/site-page-text.mjs';
 
 const BRIEF = { sectorWords: 'Cakes and classes.',
   snapshot: { business: 'Sources: Amendments 1 to 2. Pages: Home, Bake - '
@@ -85,6 +86,7 @@ test('the guard passes the four rebuilt samples', () => {
     'arabic-brand-sheet', 'website-copy']) {
     const doc = JSON.parse(fs.readFileSync(
       `lab/w-site-docs/samples/${a}.json`, 'utf8'));
+    doc.body = byLanguage(a, doc.body);
     assert.deepEqual(guardFaults(order, a, doc), [], a);
   }
 });

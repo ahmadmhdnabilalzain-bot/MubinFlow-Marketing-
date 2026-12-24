@@ -7,6 +7,8 @@ import path from 'node:path';
 import { buildSite } from '../lib/site-build/maker.mjs';
 import { workCache } from '../lib/site-build/work-cache.mjs';
 import { AR, EN, PRICES, PROOF, SECTIONS } from './site-blocks-copy.mjs';
+import { marketingCopyByLanguage }
+  from '../../packages/contract/src/marketing-website-copy-languages.ts';
 
 const sharp = createRequire(new URL('../../packages/asset-pipe/'
   + 'package.json', import.meta.url))('sharp');
@@ -93,9 +95,9 @@ function docs(ids, brand, extra) {
     ar: 'صفحة تجريبية لأقسام الموقع' }, {
     en: ids.map((id) => SECTIONS[id].en), ar: ids.map((id) => SECTIONS[id].ar),
   }, seoOf(`${brand} stand-in`, 'صفحة تجريبية'));
-  return { 'website-brief': brief, 'website-copy': {
+  return { 'website-brief': brief, 'website-copy': marketingCopyByLanguage({
     languageSwitch: { ar: 'العربية', en: 'English' },
-    pages: [home, ...(extra ? MORE.map(more) : [])] } };
+    pages: [home, ...(extra ? MORE.map(more) : [])] }) };
 }
 
 /** The filed proof and price list a stand-in order holds. */
