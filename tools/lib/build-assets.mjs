@@ -43,7 +43,8 @@ export function buildInputs(order, concept, deps = {}) {
   const uses = [frames && `the product's frame set stands on ${pages}, and `
     + `no other: one scroll-film block, <div data-mf-block="scroll-film" `
     + `data-mf-props='{"folder":"${seq}","alt":"…"}'> holding `
-    + `<img src="${seq}/still/desk-0.webp" alt="…">, and no video`,
+    + `<img loading="lazy" src="${seq}/still/desk-0.webp" alt="…">, `
+    + 'and no video',
   films.length && `the motion files stand on ${pages}, `
     + 'and no other: one <video> with the still as its poster, preload="none", '
     + 'controls, never autoplay, and a data-src <source> each for the phone '

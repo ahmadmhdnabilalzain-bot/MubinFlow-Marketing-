@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createRequire } from 'node:module';
 import { register } from 'tsx/esm/api';
+import { chromium } from 'playwright';
 import { assemble, assembledFaults } from './lib/web-assemble.mjs';
 import { folderDigest, motionFiles, planFromRecords }
   from './lib/rich-media-record.mjs';
@@ -78,4 +80,76 @@ test('the scroll-film block mounts on the order\'s own folder', async () => {
   const no = await assemble(page({ folder: 'assets/other', alt: 'x' }),
     { dir: out, files });
   assert.match(no.faults.join(' '), /scroll-film: .*assets\/other/);
+});
+
+const sharp = createRequire(new URL('../packages/site-workspace/'
+  + 'package.json', import.meta.url))('sharp');
+
+/** A built page with the block far down (past the browser's own distance
+ * for lazy pictures), and real frames. */
+async function built() {
+  const out = temp();
+  const pic = (w, h) => sharp({ create: { width: w, height: h, channels: 3,
+    background: '#456' } });
+  const dir = path.join(out, 'assets/seq');
+  put(dir, 'set.json', '{"desk":8,"phone":8}');
+  for (const s of ['desk-l', 'desk-s', 'phone']) {
+    for (let i = 0; i < 8; i++) {
+      put(dir, `${s}/f00${i}.avif`, await pic(32, 18).avif().toBuffer());
+    }
+  }
+  put(dir, 'still/desk-0.webp', await pic(32, 18).webp().toBuffer());
+  const files = fs.readdirSync(out, { recursive: true }).filter((f) =>
+    fs.statSync(path.join(out, f)).isFile());
+  const html = page({ folder: 'assets/seq', alt: 'x' })
+    .replace('<h1>Hi</h1>', '<h1>Hi</h1><div style="height:900vh"></div>')
+    .replace('<img ', '<img loading="lazy" ');
+  const r = await assemble(html, { dir: out, files });
+  assert.equal(r.ok, true, JSON.stringify(r.faults));
+  fs.writeFileSync(path.join(out, 'index.html'), r.html);
+  return out;
+}
+
+/** Opens the page; the frame set's files asked so far, by name. */
+async function visit(browser, out, o) {
+  const p = await browser.newPage(o);
+  const asked = [];
+  await p.route('http://site.test/**', (route) => {
+    const rel = new URL(route.request().url()).pathname.slice(1)
+      || 'index.html';
+    if (rel.startsWith('assets/seq/')) asked.push(rel.slice(11));
+    const type = { html: 'text/html', js: 'text/javascript' }[
+      rel.split('.').pop()];
+    const file = path.join(out, rel);
+    return fs.existsSync(file) ? route.fulfill({ path: file,
+      ...(type ? { contentType: type } : {}) })
+      : route.fulfill({ status: 404 });
+  });
+  await p.goto('http://site.test/');
+  await p.waitForFunction('window.__mf?.done === true');
+  await p.waitForTimeout(300);
+  const near = () => p.locator('[data-mf-block]').scrollIntoViewIfNeeded()
+    .then(() => p.waitForTimeout(800));
+  return { p, asked, near };
+}
+
+test('the block loads nothing until it is near; a phone takes the phone '
+  + 'set; reduced motion takes one still', async () => {
+  const out = await built();
+  const browser = await chromium.launch();
+  try {
+    const phone = await visit(browser, out,
+      { viewport: { width: 390, height: 844 } });
+    assert.deepEqual(phone.asked, []);
+    await phone.near();
+    assert.ok(phone.asked.some((f) => f.startsWith('phone/')), 'phone');
+    assert.ok(!phone.asked.some((f) => f.startsWith('desk-')), 'no desk');
+    const still = await visit(browser, out, { reducedMotion: 'reduce',
+      viewport: { width: 1440, height: 900 } });
+    await still.near();
+    await still.p.mouse.wheel(0, 2000);
+    await still.p.waitForTimeout(500);
+    const frames = still.asked.filter((f) => f.startsWith('desk-l/'));
+    assert.deepEqual([...new Set(frames)], ['desk-l/f000.avif']);
+  } finally { await browser.close(); }
 });
