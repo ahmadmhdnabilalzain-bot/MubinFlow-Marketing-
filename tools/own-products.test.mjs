@@ -22,7 +22,7 @@ import { gatedFetch, readUsage, withUsage } from './lib/usage.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 
 const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  'jobs/fixtures-own-site/order.json', 'utf8'));
 const LIVE = ['MubinFlow - Insurance Brokers', 'MubinFlow - Marketing',
   'MubinFlow - Projects'];
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
@@ -179,7 +179,7 @@ const flow = (...args) => spawnSync(process.execPath,
   ['tools/visual-flow.mjs', ...args], { encoding: 'utf8' });
 const orderCopy = () => {
   const dir = tmp();
-  fs.cpSync('jobs/mubinflow-ae-site', dir, { recursive: true });
+  fs.cpSync('jobs/fixtures-own-site', dir, { recursive: true });
   return path.join(dir, 'order.json');
 };
 

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { pickedIdOf } from './concept-set.mjs';
 import { SCREENS, briefFixture, copyFixture } from './site-build-fixture.mjs';
 import { byLanguage } from './site-page-text.mjs';
+import { ownSite } from './own-site.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -58,8 +59,8 @@ const SOCIAL = [
 ].map(([platform, url]) => ({ platform, url }));
 
 /** { file, order, deps } for the build maker. */
-export function standInOrder(dir, job = path.join(ROOT,
-  'jobs/mubinflow-ae-site'), { samples } = {}) {
+export function standInOrder(dir, job = path.join(ROOT, ownSite()),
+  { samples } = {}) {
   fs.mkdirSync(path.join(dir, 'docs'), { recursive: true });
   const write = (name, v) => {
     const f = path.join(dir, 'docs', name);

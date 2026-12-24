@@ -68,7 +68,7 @@ test('the marquee follows the language of its own part of the page',
 
 test('the page pause control is Arabic on an ar-AE page',
   { skip }, async () => {
-    const pg = await open('ar-AE', '<div data-mf-block="fluid-ink" '
+    const pg = await open('ar-AE', '<div data-mf-block="shader-vortex" '
       + 'style="min-height:240px"><p>كلمات</p></div>');
     assert.equal(await pg.locator('[data-mf-pause]')
       .getAttribute('aria-label'),

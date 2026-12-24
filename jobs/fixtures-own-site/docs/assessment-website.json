@@ -1,0 +1,355 @@
+{
+  "envelope": {
+    "artifact": "assessment-website",
+    "client": "mubinflow-ae-site",
+    "version": 2,
+    "date": "2026-12-18",
+    "author": "web-developer",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 4
+      },
+      {
+        "artifact": "assessment-website",
+        "version": 1
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "operations-manager",
+      "date": "2026-12-18"
+    },
+    "openItems": [
+      {
+        "item": "Client sets the form inbox address in the order account; form delivery cannot be judged until then.",
+        "owner": "client",
+        "due": "2026-12-23",
+        "point": "form-inbox"
+      },
+      {
+        "item": "Rival scan on three pages the buyer also sees, before concepts.",
+        "owner": "marketing-strategist",
+        "due": "2026-12-24",
+        "point": "rival-scan"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "account-manager",
+        "next": "Take this assessment into the recommendation.",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "marketing-strategist",
+        "next": "Read it into the win plan; the current page sells HR, payroll and finance, not the eight sector products. Run the rival scan.",
+        "by": "2026-12-21"
+      },
+      {
+        "to": "creative-director",
+        "next": "Read it before the concepts; the current page is one long text page with no sector structure, and the type is one geometric sans.",
+        "by": "2026-12-21"
+      }
+    ],
+    "answers": [
+      {
+        "point": "s1-1",
+        "done": "Added the rule f7 rests on: a dense, catalogue-style page in one geometric sans does not meet the signed ultra-luxury, minimal, calm feel. Kept grade inferred."
+      },
+      {
+        "point": "s1-2",
+        "done": "Re-read signed brief v4 (six pages, Start and Book a demo to Contact with product preselected, email form only, footer, no prices) and re-looked at the site. f1 to f3 and o1 to o3 still hold; o2 now names both actions."
+      },
+      {
+        "point": "s1-3",
+        "done": "Split the evidence so each finding quotes only figures from its own line. f2 and f5 use phone figures; f3 uses /contact figures; home form fields moved to new finding f9 on the phone line. Desktop figures sit under f4 and f6."
+      },
+      {
+        "point": "s1-4",
+        "done": "Kept open: the client sets the form inbox in the order account; form delivery stays in notAssessed."
+      },
+      {
+        "point": "s1-5",
+        "done": "Kept open: rival scan on three pages the buyer also sees, owner marketing-strategist, before concepts; no rival is judged here."
+      }
+    ],
+    "ledger": [
+      {
+        "id": "s1-1",
+        "by": "operations-manager",
+        "version": 1,
+        "text": "Finding f7 is graded inferred but states no rule. Add the rule it rests on (for example: a dense, catalogue-style layout and a single geometric sans do not meet the signed 'ultra-luxury, minimal, calm' feel), or regrade it. Checklist item 4.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "operations-manager",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-2",
+        "by": "operations-manager",
+        "version": 1,
+        "text": "The assessment is built from client-brief v1, but the signed brief is v2 (pages, actions, tools and footer changed). Re-read v2, rebuild from it, and check that findings f1 to f3 and opportunities o1 to o3 still match.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "operations-manager",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-3",
+        "by": "operations-manager",
+        "version": 1,
+        "text": "Evidence for f2, f3 and f5 cites figures from views other than the line named in restsOn (desktop figures under a phone line; home form fields under the /contact line). Name the matching line for each figure, or list both lines.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "operations-manager",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-4",
+        "by": "operations-manager",
+        "version": 1,
+        "text": "Keep open: client sets the form inbox address in the order account (cannot be judged until then).",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "operations-manager",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-5",
+        "by": "operations-manager",
+        "version": 1,
+        "text": "Keep open: rival scan on three pages the buyer also sees, before concepts.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "operations-manager",
+        "closedIn": 2
+      }
+    ],
+    "returns": 1,
+    "changed": [
+      "findings",
+      "notAssessed",
+      "opportunities"
+    ]
+  },
+  "body": {
+    "looked": [
+      {
+        "what": "Home page, English, phone view, top and three further screens",
+        "where": "https://mubinflow.ae/",
+        "how": "seen",
+        "when": "2026-12-18"
+      },
+      {
+        "what": "Home page, English, desktop view, top and three further screens",
+        "where": "https://mubinflow.ae/",
+        "how": "seen",
+        "when": "2026-12-18"
+      },
+      {
+        "what": "Address /contact, phone view (the contact route the order names)",
+        "where": "https://mubinflow.ae/contact",
+        "how": "seen",
+        "when": "2026-12-18"
+      }
+    ],
+    "findings": [
+      {
+        "id": "f1",
+        "finding": "The current home page sells HR, payroll, finance, sales and supply as one system. It does not show the eight sector products, Insurance Brokers, or the Marketing and coming-soon cards the order is built around.",
+        "evidence": "Title and description name HR, payroll, finance, sales and supply and the WPS salary file; headings run People, Payroll, Books, Tax, Inventory and more. No sector product heading.",
+        "restsOn": "Home page, English, desktop view, top and three further screens",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f2",
+        "finding": "The home page is one very long text page: about 1,190 words under 40 or more headings and 12,195 px tall on a phone. A visitor cannot grasp the offer in seconds.",
+        "evidence": "Phone view: page height 12,195 px; 1,189 words; headings from 'People and records' to 'Every figure shows its working'.",
+        "restsOn": "Home page, English, phone view, top and three further screens",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f3",
+        "finding": "There is no Contact page. /contact returns 'Page not found' and carries no form, so the Marketing Start and Insurance Brokers Book a demo routes to Contact cannot work as they stand.",
+        "evidence": "/contact phone view: status 404, title 'Page not found', robots noindex, no form, no buttons.",
+        "restsOn": "Address /contact, phone view (the contact route the order names)",
+        "grade": "observed",
+        "weight": "high"
+      },
+      {
+        "id": "f4",
+        "finding": "The visitor-count script from Cloudflare is blocked by the site's own security policy, so any visit counting it was meant to do probably does not run. No other counter was seen.",
+        "evidence": "Desktop view console message: loading static.cloudflareinsights.com beacon violates script-src 'self'. Structured data block present but names no type.",
+        "restsOn": "Home page, English, desktop view, top and three further screens",
+        "grade": "observed",
+        "weight": "medium"
+      },
+      {
+        "id": "f5",
+        "finding": "The home page loads light in one lab look: about 122 KB over 14 requests, first paint near 0.4 seconds. This is a strength to keep when richer pictures and motion are added.",
+        "evidence": "Phone view: 122,328 bytes, 14 requests, first paint 395 ms, load 433 ms. One lab look, not field speed.",
+        "restsOn": "Home page, English, phone view, top and three further screens",
+        "grade": "observed",
+        "weight": "low"
+      },
+      {
+        "id": "f6",
+        "finding": "The ink wordmark in the page header has no alternative text. The other 12 listed pictures have it.",
+        "evidence": "Desktop view: 13 pictures listed, 1 without alt: the ink wordmark svg.",
+        "restsOn": "Home page, English, desktop view, top and three further screens",
+        "grade": "observed",
+        "weight": "low"
+      },
+      {
+        "id": "f7",
+        "finding": "The type is one geometric sans (Montserrat) with a mono face for figures, and the page is a dense feature list. This reads as a product catalogue, not the ultra-luxury, minimal, calm feel the client asked for. Arabic type was not seen.",
+        "evidence": "Fonts measured on the desktop home view: Montserrat Variable, IBM Plex Mono; about 40 headings in one scroll. Rule it rests on: a dense, catalogue-style layout in a single geometric sans, with no space or pacing between sections, does not meet the signed 'ultra-luxury, minimal, calm' feel, which rests on restraint, generous space and one idea per screen.",
+        "quote": "Ultra-luxury and minimal, with modern motion; calm and premium, never loud",
+        "quotedFrom": "Signed intake, feel",
+        "restsOn": "Home page, English, desktop view, top and three further screens",
+        "grade": "inferred",
+        "weight": "medium"
+      },
+      {
+        "id": "f8",
+        "finding": "The site is set up in English and Arabic: language tags for en, ar and a default are present, and a sitemap and robots file exist. The Arabic page's quality and right-to-left layout are untested.",
+        "evidence": "hreflang en, ar, x-default; sitemap and robots both return 200; intake lists languages ar and en. Arabic page not looked at.",
+        "restsOn": "Home page, English, desktop view, top and three further screens",
+        "grade": "assumed",
+        "weight": "low"
+      },
+      {
+        "id": "f9",
+        "finding": "The only form sits on the home page. Its choices are Book a demo, Privacy request and Something else; it has no product choice, so a request cannot say whether it is for Marketing or Insurance Brokers.",
+        "evidence": "Phone view form fields: name, e-mail, three subject radios, message, company website, consent box; one button, 'Send request'.",
+        "restsOn": "Home page, English, phone view, top and three further screens",
+        "grade": "observed",
+        "weight": "high"
+      }
+    ],
+    "opportunities": [
+      {
+        "id": "o1",
+        "action": "Rebuild the home page around the eight product cards: Insurance Brokers live, Marketing Start to Contact, six Coming soon. Keep the offer to a few short sections.",
+        "because": [
+          "f1",
+          "f2",
+          "f7"
+        ],
+        "effect": "A visitor can see in seconds what MubinFlow is and which products are live, with the long feature list no longer between them and the action.",
+        "effort": "large",
+        "needs": "Finished English and Arabic copy, the two product descriptions, and the made pictures.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o2",
+        "action": "Build a real Contact page, English and Arabic, with a product choice, and links from the Marketing Start and the Insurance Brokers Book a demo that arrive with the product preselected. Remove the 404 on /contact.",
+        "because": [
+          "f3",
+          "f9"
+        ],
+        "effect": "Both stated actions reach one form, and the team can tell which product each request is for.",
+        "effort": "medium",
+        "needs": "The team inbox address, which the client sets in the order account.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o3",
+        "action": "Fix visit and form-request counting: allow the analytics script in the security policy, or use one that fits it, and count a sent Contact form by product.",
+        "because": [
+          "f4"
+        ],
+        "effect": "The team can later see requests by product instead of working blind.",
+        "effort": "small",
+        "needs": "Analytics choice and consent wording agreed with the client; no consent is added or bypassed.",
+        "canStart": "needs-client"
+      },
+      {
+        "id": "o4",
+        "action": "Add alternative text to the header wordmark and keep the lean load weight as pictures and motion are added.",
+        "because": [
+          "f5",
+          "f6"
+        ],
+        "effect": "Keeps the quick first paint and removes a small access gap.",
+        "effort": "small",
+        "needs": "Nothing from the client.",
+        "canStart": "now"
+      }
+    ],
+    "notAssessed": [
+      {
+        "what": "Pages other than the English home page and /contact, including whether Insurance Brokers and About pages exist",
+        "why": "Only those two addresses were seen.",
+        "wouldLetItBe": "A look at each page by kind in a later pass."
+      },
+      {
+        "what": "Field speed (real visitors)",
+        "why": "Only one lab look was taken from outside.",
+        "wouldLetItBe": "Real-visitor figures from a speed service, or the client's analytics export once counting works."
+      },
+      {
+        "what": "Real tag behaviour",
+        "why": "Tags can only be read from outside, not tested.",
+        "wouldLetItBe": "Read access to the tag setup, or a client screenshot of it."
+      },
+      {
+        "what": "Form delivery",
+        "why": "No form was filled and the inbox is not set.",
+        "wouldLetItBe": "The client's inbox address and a test send at build."
+      },
+      {
+        "what": "Backups",
+        "why": "Not visible from outside.",
+        "wouldLetItBe": "A statement from the client or host of what is kept."
+      },
+      {
+        "what": "Domain ownership",
+        "why": "Not visible from outside; the client says it owns mubinflow.ae and its team points it.",
+        "wouldLetItBe": "The client's confirmation at launch."
+      },
+      {
+        "what": "Anything behind a login",
+        "why": "No login was tried or given.",
+        "wouldLetItBe": "A client export or screenshots."
+      },
+      {
+        "what": "Arabic home page and right-to-left layout",
+        "why": "Only the English home page was seen.",
+        "wouldLetItBe": "A look at the Arabic page in a later pass."
+      },
+      {
+        "what": "Legal pages (Privacy, Terms)",
+        "why": "Carried over unchanged; not judged here.",
+        "wouldLetItBe": "The client's own review."
+      }
+    ],
+    "doNot": [
+      {
+        "what": "Do not carry the long feature list onto the new home page.",
+        "why": "It hides the eight-product offer and the one action (f1, f2)."
+      },
+      {
+        "what": "Do not label Marketing as live, and do not use Marketing screenshots.",
+        "why": "The client has not said it is live."
+      },
+      {
+        "what": "Do not promise visit, request or speed gains.",
+        "why": "Only one outside look was taken; no baseline is held."
+      }
+    ],
+    "topThree": [
+      "o2",
+      "o1",
+      "o3"
+    ]
+  }
+}

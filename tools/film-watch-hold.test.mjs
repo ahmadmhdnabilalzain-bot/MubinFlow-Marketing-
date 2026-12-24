@@ -2,14 +2,16 @@
 // run never reaches a paid door. No paid call.
 import './lib/gate-testkit.mjs';
 import test from 'node:test';
+import { spawnSync } from 'node:child_process';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { docsDir } from './lib/card-record.mjs';
-import { assertStudyWatch, filmWatchHeld, FilmWatchHeld }
+import { assertStudyWatch, claimAudit, filmWatchHeld, FilmWatchHeld }
   from './lib/film-watch-hold.mjs';
 import { auditProblems } from './lib/film-audit.mjs';
+import { describeVideo } from './lib/motion-gemini.mjs';
 import { falAsk } from './social-study-read.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { reviewOf } from './lib/picture-judge.mjs';
@@ -91,3 +93,35 @@ test('5au: an audit that skips a shot or runs over a cut is refused', () => {
   assert.match(audit([shot(0, 4.5), shot(4.5, 9)]).join(';'),
     /runs over the cut at 3 s/);
 });
+
+test('5au: after the yes, one film\'s audit is paid and shown before any '
+  + 'other is paid', () => {
+  const root = ledger('- **9zz** (2026-12-24) Owner: "yes, Flash may watch '
+    + 'the films".\n- **9zy** (2026-12-24) Owner: "i read the first one".');
+  fs.mkdirSync(path.join(root, 'org'));
+  fs.writeFileSync(path.join(root, 'org', 'film-audits.json'),
+    '{ "audits": [] }\n');
+  const yes = by('9zz');
+  claimAudit('film-one', { cfg: yes, root });
+  claimAudit('film-one', { cfg: yes, root });
+  assert.throws(() => claimAudit('film-two', { cfg: yes, root }),
+    /one film's audit is shown to the owner/);
+  // a flag or a made-up id is not the owner's word
+  for (const firstShownBy of [true, '1abc', 'yes']) {
+    assert.throws(() => claimAudit('film-two', { root, cfg: { filmWatch:
+      { liftedBy: '9zz', firstShownBy } } }), FilmWatchHeld);
+  }
+  claimAudit('film-two', { root, cfg: { filmWatch: { liftedBy: '9zz',
+    firstShownBy: '9zy' } } });
+});
+
+test('5au: the shared study door refuses before anything is asked',
+  async () => {
+    const clip = path.join(temp(), 'c.mp4');
+    assert.equal(spawnSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
+      'testsrc=s=64x64:r=24:d=1', '-pix_fmt', 'yuv420p', clip]).status, 0);
+    for (const askFn of [undefined, falAsk]) {
+      await assert.rejects(describeVideo(clip, { askFn, date:
+        '2026-12-24' }), FilmWatchHeld);
+    }
+  });

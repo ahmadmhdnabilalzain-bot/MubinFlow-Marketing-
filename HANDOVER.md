@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T12:17Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T13:05Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -57,25 +57,34 @@ a phone, once the lead has found it equal to the picture he picked.
 1. AUDIT, NOT DONE. The line audit read every file whole but passed pages
    that offer what he refused (code-drawn liquid backgrounds, seen by him
    on 24 Dec). Told to him plainly. Now rule by rule over the whole pool,
-   `docs/briefs/w-rule-hunt.md`: branches `claude/w-hunt-visuals`,
-   `-website`, `-content`, `-service`. Code-drawn pictures in builder and
-   pool: 2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`. The second reader
-   (a6c4c776aa515ec30) still shortens rule cards and stamps changed files,
-   `claude/w-line-sweep-16`. Never say "audited" before the hunts pass.
+   `docs/briefs/w-rule-hunt.md`, started 12:47Z, prefix 013JoX:
+   2gM1nS9LG5xqCTht5z `claude/w-hunt-visuals`, 2ciitCvbN4zt2nGcSD
+   `-website`, 2cecaUN1QdzffLB6bQ `-content`, 2dakwh5asjG3Mb2v2x
+   `-service`. Code-drawn pictures in builder and pool:
+   2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`, ruled: no shader,
+   aurora, bolt, particle or pattern for a client; a flat or two-colour
+   ground stays. The second reader (a6c4c776aa515ec30) shortens rule
+   cards and stamps changed files, `claude/w-line-sweep-16`; 12 files
+   wait for a stamp. Never say "audited" before the hunts pass.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
    RULINGS.md generated; new clashes in `org/settled/more-*.json`.
-3. STUDIES. Joined. Left: scenes drawn by code out of the site builder,
-   2fvXskcZi83fPzAoo3 (`claude/w-website-conflicts-3`).
+3. STUDIES. Joined, conflicts read again and joined
+   (`claude/w-website-conflicts-3`, 7901c7fa31): most drawn scenes are
+   cut; its open points went to code-backgrounds. Still open: a webp
+   upload turned to png has no record, so hand-over refuses it;
+   product.glb ships with no licence line.
 4. PROOF. `node --import tsx tools/pool-proof.mjs`. Every pool file now
    reaches some call (354 unreached before, 0 now). The per-agent proof
    waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
-5. OWN SITE. 2cdbKbznsfPMquDmZo on `claude/w-own-site-go`: the full
-   concept of card-b-1 with the chosen screens, one picture, two tries at
-   most. His pick on the order stands; nothing is filed in his name
-   again: 5bs and 5bt reach the makers as the lead's note. 2fSHW2wf5vguEizvWB
-   on `claude/w-walk-in`: the opening in live 3D works on a laptop; the lead
-   looked and sent back its look (thick separate handhelds, a screen with
-   black bars; the picture shows one slim folio), then the phone.
+5. OWN SITE. 2cdbKbznsfPMquDmZo on `claude/w-own-site-go`: concept 1
+   written in full and approved in review; its redrawn picture is HELD
+   for good (garbled small text, three thick tablets): no more money on
+   it. A live 3D order files the opening's own still instead. His pick
+   stands; nothing is filed in his name again. 2fSHW2wf5vguEizvWB on
+   `claude/w-walk-in`: the opening in live 3D with real screens; phone
+   and the way back were mended at 12:51Z, final recording running. The
+   lead looks at laptop and phone against the picked picture, then he
+   tries it, before anything more is built.
 
 ## Sessions running, none pays anything but 2cdbK
 
@@ -90,15 +99,14 @@ a phone, once the lead has found it equal to the picture he picked.
 - AFTER THE PICK: 2dA6Ng8JydKWHCLXun `claude/w-live-3d-step`;
   2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (free run, pick to site,
   lists every place that needed a person).
-- RULES AND MONEY: 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`;
+- RULES AND MONEY: 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`
+  (99d894879 joined; the site, search and ad gates still judge by word);
   2grhxeC5FEeqwbHE8U `claude/w-prompt-door` (no agent's prompt, no
   payment); 2cidvc2yT79PdCtRuQ `claude/w-review-today`
-  (first half joined; five open points on the read-back page).
-- RED LIST: 2fESNBNYMWT69qiY9d `claude/w-red-tools-1`;
-  2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`.
-- OTHERS: 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`; 2dRPNkMGN2ZGjRrjYe
-  `claude/w-pool-reach` (joined, full check still to report);
-  2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
+  (first half joined; now 5ca, all prices to 0).
+- RED LIST: 2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`; red-tools-1 is
+  joined whole, 2fESNBNYMWT69qiY9d is free.
+- OTHERS: 2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
   `claude/w-film-debts` (rules due 25 December; the lead enters grades).
 
 ## Code
@@ -106,7 +114,9 @@ a phone, once the lead has found it equal to the picture he picked.
 - Pull request 69 was red on d715b2abb8 (journeys, types, package and
   tools tests); the red list sessions mend it. Merge to `main` when green
   (4bb); `main` is still of 23 December.
-- Joined since 11:50Z: profile-kept, call-cost, pool-reach, concept-gates,
+- Joined since 12:17Z: models-5-6, own-site-go and prompt-door (first
+  parts), film-debts, website-conflicts-3, meaning-check (part),
+  red-tools-1. Before: profile-kept, call-cost, pool-reach, concept-gates,
   review-today (first half), line-sweep-15, red-tools-1 (e317f2c5e4).
 - Tests must read frozen fixtures, never our own live orders: many reds
   of 12:00Z came from that; 2fcmH mends them.
@@ -196,7 +206,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cb. A push of notes alone carries [skip ci].
+- Next ledger number: 5cc. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

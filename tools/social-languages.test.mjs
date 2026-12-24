@@ -1,5 +1,6 @@
 // LEDGER 5bf: a social piece is made in the languages the client chose;
 // with no answer nothing is made.
+import './lib/own-site-fixture.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
