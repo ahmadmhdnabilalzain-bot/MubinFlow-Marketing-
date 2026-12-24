@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13949345
+   "bytes": 13949307
   },
   "website/craft": {
    "files": 1742,
@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11178760
+   "bytes": 11178609
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -880,7 +880,7 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308693
+   "bytes": 308673
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
@@ -928,7 +928,7 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1279038
+   "bytes": 1279030
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e698131c72e16db2",
+   "456f07520771020f",
    "rules",
-   289312
+   289738
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "e8efd5f201634617",
+     "b251ff97a39ac096",
      "order-steps",
      30416
     ]
@@ -21621,9 +21621,9 @@
      "incident-containment.md": [
       "Checklist: incident containment",
       "Use from the first minute of a mis-send or deli...",
-      "e465da254f31c043",
+      "6f949816f582d41c",
       "review-bar",
-      2166
+      2178
      ],
      "pre-send.md": [
       "Checklist: pre-send",
@@ -21634,19 +21634,19 @@
      ],
      "signoff-review.md": [
       "Checklist: sign-off review (performance lead)",
-      "Use when reviewing a `lifecycle-map` or `email-...",
-      "e7a3ce0083b9f2da",
+      "Use when reviewing a `lifecycle-map` before the",
+      "eb0de9d7c719eb39",
       "review-bar",
-      1120
+      1100
      ]
     },
     "examples": {
      "daleel-renewal-email.md": [
-      "Email or WhatsApp campaign build sheet (`email-...",
+      "Email or WhatsApp campaign build sheet",
       "one sheet per message of an automated flow.",
-      "05e67b318f87e23c",
+      "7bce4f67fe167ffc",
       "studies",
-      5225
+      5206
      ],
      "fanar-micro-budget.md": [
       "90-day plan: Fanar Tailoring, Ajman (fictional)",
@@ -21684,11 +21684,11 @@
       6709
      ],
      "sahaab-whatsapp-campaign.md": [
-      "Email or WhatsApp campaign build sheet (`email-...",
+      "Email or WhatsApp campaign build sheet",
       "approval in the project folder",
-      "b42f721a7f5ca0b7",
+      "6f2ef55d7bb9ee64",
       "studies",
-      5503
+      5484
      ],
      "tharwa-nurture-scoring.md": [
       "Lifecycle map (`lifecycle-map`)",
@@ -22200,9 +22200,9 @@
      "consent-and-preferences.md": [
       "Playbook: consent, preferences and unsubscribes",
       "Verified: 2026-12-06",
-      "3ea17ef37d637a6c",
+      "50c46e89b34d2394",
       "craft",
-      4332
+      4284
      ],
      "core-flows.md": [
       "Playbook: core e-commerce flows",
@@ -22221,16 +22221,16 @@
      "deliverability.md": [
       "Playbook: deliverability",
       "Verified: 2026-12-06",
-      "bdb5422c49c5f9b8",
+      "5c42425ed52048e5",
       "craft",
-      6320
+      6300
      ],
      "dm-funnels.md": [
       "Playbook: social commerce and DM funnels",
       "and DM replies are sold inside paid ads: within...",
-      "682d03d7eef113a2",
+      "7bd48aeec57c9033",
       "craft",
-      9197
+      9173
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
@@ -22256,23 +22256,23 @@
      "lifecycle-report.md": [
       "Playbook: the monthly lifecycle report",
       "Trigger: the first five working days of each mo...",
-      "622904a442fdf87e",
+      "f273cbede97513ba",
       "craft",
-      5853
+      5810
      ],
      "mentoring-governance.md": [
       "Playbook: mentoring, training and governance",
       "Verified: 2026-12-10",
-      "c81565eef6b26225",
+      "b8a256f8cc510586",
       "craft",
-      6698
+      6682
      ],
      "platform-build-handoff.md": [
       "Playbook: from the build sheet to the client's...",
       "Verified: 2026-12-10",
-      "66aafbd8f3326427",
+      "9fe1c69ce70bcf44",
       "order-steps",
-      5024
+      5004
      ],
      "platform-migration.md": [
       "Playbook: move to a new sending platform",

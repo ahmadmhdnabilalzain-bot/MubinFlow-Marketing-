@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ 2fYekHvJ85akpxwXHs reads them ",
-    "(`claude/w-line-sweep-11`). Never say"
+    "(4zr). ⏎ reader. Every later join must bring it back to 0 ",
+    "(a changed guide or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64617,9 +64617,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "Trigger: a signed `lifecycle-map` or `email-campaign` must ",
-    "be built in ⏎ - Credentials never pass through the agent ",
-    "or a chat. Seats are named,"
+    "Trigger: a signed `lifecycle-map` must be built in ⏎ - ",
+    "Credentials never pass through the agent or a chat. Seats ",
+    "are named,"
    ],
    "check": "review",
    "reasonKey": "guidance",

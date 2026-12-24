@@ -20,7 +20,7 @@ measured.
 - Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
 
-Ingest journal: 842 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 852 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -67,9 +67,9 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | step | size | tokens (about) |
 | --- | --- | --- |
 | make | 407 KB | 104246 |
-| review | 236 KB | 60442 |
+| review | 236 KB | 60441 |
 | plan | 198 KB | 50753 |
-| study | 548 KB | 140215 |
+| study | 548 KB | 140209 |
 | all | 193 KB | 49302 |
 
 - make opens: rules, craft, taste

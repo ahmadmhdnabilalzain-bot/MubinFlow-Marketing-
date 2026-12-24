@@ -1549,5 +1549,14 @@
    "org/runtime.json",
    "tools/runtime-models.test.mjs"
   ]
+ },
+ {
+  "id": "5bo",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "his words are filed; the signature and new round are being made"
  }
 ]
