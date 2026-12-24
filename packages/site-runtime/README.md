@@ -1,7 +1,8 @@
 # site-runtime
 
 The web runtime for client sites (round 32, unit WR4). Open tools only
-(`LEDGER.md` 4dx): Motion, Lenis and Three.js, all MIT, pinned. No GSAP.
+(`LEDGER.md` 4dx): Motion and Three.js, both MIT, pinned. No GSAP.
+No Lenis: scrolling is the browser's own, and pinned pieces read it.
 React Three Fiber is not used yet; add it only where a section needs it.
 
 ## What is here
@@ -13,7 +14,6 @@ React Three Fiber is not used yet; add it only where a section needs it.
   reported; bad input is refused with a reason.
 - `capabilities.ts`: what the browser can do, and the fallback ladder
   (scene, video, poster). The poster is the floor.
-- `smooth-scroll.ts`: Lenis, off for reduced motion and touch.
 - `reveal.ts`: scroll reveals; content shows without scripts, and
   everything shows at once under reduced motion. Mirrors for RTL.
 - `split-text.ts`: split by word, line or character. Cursive scripts

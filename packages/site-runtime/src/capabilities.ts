@@ -60,12 +60,6 @@ export function chooseTier(env: Env, hasVideo: boolean): TierChoice {
   return { tier: "scene", reason: "full" };
 }
 
-// Smooth scroll is off for reduced motion and for touch screens,
-// where the native feel is already smooth.
-export function smoothScrollAllowed(env: Env): boolean {
-  return !env.reducedMotion && !env.coarsePointer;
-}
-
 // The pixel ratio is the biggest single saving on a phone.
 export function pixelRatioCap(env: Env): number {
   const phone = env.coarsePointer || env.width < 700;

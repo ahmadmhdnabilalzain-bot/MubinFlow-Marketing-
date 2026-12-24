@@ -5,34 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-86 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the merge
+119 commits touched the pool's map, scope, cards or door in the last day:
+- Refreshed files
+- Six bare approvals and asides print no rule; check it
+- Regenerate after removing the password run
+- Refreshed files after eight joins; handover
+- A type, and refreshed files after seven joins
 - Refresh generated files
-- Join the Muse Video 2 guide and the title kit
-- Refresh generated files; one card per rule
-- Refresh generated files; handover
-- Two rule cards keep every clause in short lines
-- Mend two links of the packs; a worker refreshes the row of what it edits
-- Record the edited files as ingested; refresh generated files
-- Handover rewritten whole; join the night's reviews
-- Mend the red list: cards, product screens, limits, types, stand-ins
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
+- Handover, chat record, two types and refreshed files
+- Mend pool audit checks 3, 4 and 5
+- Apply the rulings: an aside is no rule; rivals by service
+- Join languages, dates and the film's own approval; refresh
+- Regenerate after the merge
+- Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 4075 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4114 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5012 sources, 28729 KB.
+5012 sources, 28730 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 282 KB |
-| craft | 1742 | 11117 KB |
+| rules | 32 | 281 KB |
+| craft | 1742 | 11118 KB |
 | taste | 91 | 276 KB |
-| studies | 2844 | 15420 KB |
-| review-bar | 242 | 1215 KB |
+| studies | 2844 | 15421 KB |
+| review-bar | 242 | 1216 KB |
 | order-steps | 61 | 419 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,7 +45,7 @@ Ingest journal: 4075 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2393 (12523 KB) are shared with some services; 826 (5567 KB) are this
+2393 (12525 KB) are shared with some services; 826 (5567 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 478 KB | 122333 |
-| review | 297 KB | 76062 |
-| plan | 262 KB | 67055 |
-| study | 625 KB | 159988 |
-| all | 254 KB | 65138 |
+| make | 477 KB | 122095 |
+| review | 296 KB | 75823 |
+| plan | 261 KB | 66816 |
+| study | 624 KB | 159749 |
+| all | 254 KB | 64900 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 414915 | 103729 |
+| stable door prefix (cached) | 413950 | 103488 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

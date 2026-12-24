@@ -697,10 +697,10 @@
   ]},
   {"file":
    "cutouts-and-masters.md",
-   "hash":"09763392e4",
+   "hash":"d2f29e0125",
    "tags":[
-   "background","sizes","masters","framework","sharpening","edges",
-   "subject","real"
+   "sizes","background","masters","framework","sharpening","edges",
+   "subject","crops"
   ],"sections":[
    [1,1,"Cut-outs, resizing, sharpening, TIFF, masters and safe …"],
    [5,2,"When to use"],

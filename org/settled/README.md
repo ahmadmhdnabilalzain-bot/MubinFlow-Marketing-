@@ -29,6 +29,8 @@ the topic files.
   television station's own sheet wins for its file only.
 - **Capture**: live footage may be shot larger to crop from; the export is
   1080p or 720p. A still picture may be larger when print needs it.
+- Make a still at the size needed. Upscale only a finished still, for print
+  past the model's largest size, last, inventing no detail; no face, no film.
 - **Headlines on a website**: aim for 2 to 4 words (4jh); words the client
   or the owner approved stand as they are (4zc). On a static ad or post
   picture: 7 at most.

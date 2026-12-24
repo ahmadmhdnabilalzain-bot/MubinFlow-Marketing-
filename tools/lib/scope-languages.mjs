@@ -60,7 +60,7 @@ export function orderLanguages(order) {
 const CODES = /^[a-z]{2,3}(,[a-z]{2,3})*$/;
 
 /** Why `--languages` cannot be recorded; [] when it can or is absent. */
-export function languageOptionProblems(said, signed) {
+export function languageFlagProblems(said, signed) {
   if (said === undefined) return [];
   if (signed) {
     return ['--languages is for an order with no signed intake: the '

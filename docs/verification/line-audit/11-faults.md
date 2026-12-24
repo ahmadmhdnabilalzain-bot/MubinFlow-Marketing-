@@ -357,3 +357,15 @@ not edited. Faults to mend at source:
 - `docs/standards/hand-offs.md`:
   Said a one-off SMS to a list is released by a person. Now: no SMS goes to
   a list; settled, no sends to a list on any channel.
+
+## Sweep 7
+
+- docs/standards/judge-standards.md line 1251: said: the arabic aspect with no
+  condition (four kinds); now: "scored only when the order holds Arabic"; why:
+  Ruling 3; mended at source, code skips it too.
+- docs/standards/product-policy-6.md line 41: said: website-copy always needs
+  the Arabic brand sheet; now: needed when the piece carries Arabic; why:
+  Ruling 2; mended in org/lifecycle/production.json.
+- docs/standards/product-policy-8.md line 192: said: "Needs: website-concept,
+  arabic-brand-sheet"; now: "arabic-brand-sheet (piece-carries-arabic)"; why:
+  Ruling 2; mended in org/lifecycle/production.json.

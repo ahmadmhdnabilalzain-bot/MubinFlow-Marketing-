@@ -396,11 +396,6 @@
       "read": "اقرأها",
       "open": "افتح المعاينة",
       "otherTitle": "اعتماد ينتظرك",
-      "sendEmail": "رسالة بريد إلكتروني إلى عملائك",
-      "sendWhatsapp": "رسالة WhatsApp إلى عملائك",
-      "sendPeople": "عدد المرسل إليهم: {n}",
-      "sendFailed": "لم تُرسل هذه الرسالة: {why}",
-      "sendNo": "لا ترسلوها",
       "nothingLead": "كل ما يحتاج إلى كلمتك يظهر هنا أولاً."
     },
     "ask": {
@@ -1656,9 +1651,9 @@
     "action": "ادفع المبلغ كاملًا",
     "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
     "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
-    "form-not-filled": "Your ads order needs its form filled in first.",
-    "arabic-logo-not-ready": "Arabic only logo kits are not ready yet.",
-    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
+    "form-not-filled": "يلزم أولًا ملء نموذج طلب الإعلانات.",
+    "arabic-logo-not-ready": "حزم الشعار بالعربية وحدها ليست جاهزة بعد.",
+    "dialect-held": "طلبك باللهجة ينتظر: نراجع العربية الفصحى وحدها.",
     "payments-off": "باب الدفع لم يُفتح بعد. يبقى طلبك هنا.",
     "no-price": "لم يُحدَّد السعر بعد. يبقى طلبك هنا."
   },

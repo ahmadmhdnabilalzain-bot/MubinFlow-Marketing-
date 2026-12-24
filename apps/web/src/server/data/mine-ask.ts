@@ -69,16 +69,6 @@ export async function asksOf(seat: Seat, client: string):
         why: e.why.message, sort: dates.get(e.id) ?? "" });
       continue;
     }
-    if (p.payload?.type === "send" && p.payloadRecord) {
-      const m = p.payloadRecord as { channel: "email" | "whatsapp";
-        subject?: string; words: string; audience: string[] };
-      out.push({ type: "send", action: e.id, hash: p.payload.hash,
-        why: e.why.message, channel: m.channel, words: m.words,
-        ...(p.state === "failed" ? { failed: e.why.message } : {}),
-        ...(m.subject ? { subject: m.subject } : {}),
-        people: m.audience.length, sort: String(p.dueAt ?? "") });
-      continue;
-    }
     const post = p.payload?.type === "post" ? postOf(p.payloadRecord, back)
       : null;
     out.push(post ? { type: "piece", action: e.id,

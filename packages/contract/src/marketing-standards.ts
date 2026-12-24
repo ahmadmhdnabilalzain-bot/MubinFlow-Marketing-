@@ -32,7 +32,8 @@ export const MARKETING_ASPECT_DEFINITIONS: Record<MarketingFloorAspect,
     + "action",
   interaction: "buttons, links, forms and their states",
   forms: "fields, labels, errors and their states",
-  arabic: "right-to-left text set well, in the same quality as English",
+  arabic: "right-to-left text set well, in the same quality as English; "
+    + "scored only when the order holds Arabic",
   speed: "how fast it loads, from the measured figures",
   phone: "the phone experience as a whole",
 };

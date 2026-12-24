@@ -16843,7 +16843,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -21894,6 +21894,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-arabic-variety.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// asks for by name, never a \"white dialect\". Nothing ",
+    "infers a dialect."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-agency-recommendation.ts",
    "rules": 2,
    "kinds": "all",
@@ -22229,7 +22244,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-copy.test.ts",
-    "packages/contract/tests/website-copy-by-code.test.ts"
+    "packages/contract/tests/no-white-dialect.test.ts"
    ]
   },
   {
@@ -28401,7 +28416,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-runner-pace.test.ts"
+    "packages/host-prod/tests/review-runner-pace.test.ts",
+    "packages/host-prod/tests/six-orders.test.ts"
    ]
   },
   {
@@ -31866,36 +31882,6 @@
    "check": "code",
    "evidence": [
     "packages/marketing/tests/limits/allowed-cuts.json"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/queue-allow.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a send stays held: the tool sends it, never the action ",
-    "worker"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/queue-decline.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// same action a release would name. A declined send never ",
-    "goes."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35923,8 +35909,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// only when the form is not \"static\", and after the first ",
-    "paint. ⏎ // but never longer than a second and a half."
+    "// Three.js loads only when the form is not \"static\", ",
+    "after first paint. ⏎ // but never longer than a second and ",
+    "a half."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57125,10 +57112,12 @@
   },
   {
    "id": "skills/compositor/library/m9/comfyui-repair.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "for you [S10813]; pad no more than needed."
+    "for you [S10813]; pad no more than needed. ⏎ the model's ",
+    "largest size, last, inventing no detail; never a face or a ",
+    "film."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57282,11 +57271,12 @@
   },
   {
    "id": "skills/compositor/playbooks/brief-enlarge-and-repair.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "3. Write what the result must be; check two seconds first. ",
-    "⏎ the rate or refused (5ai). Never across a cut."
+    "⏎ past the model's largest size, last, inventing no ",
+    "detail; never a face or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57375,12 +57365,12 @@
   },
   {
    "id": "skills/compositor/playbooks/enlarge-and-add-frames.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "3. A film is delivered at 1080p or 720p and never enlarged ",
-    "past 1080p ⏎ 4. No generation upscaler is used (4pa, 5ay). ",
-    "A still that must be"
+    "past 1080p ⏎ 4. No generation upscaler is used on film ",
+    "(4pa, 5ay). A still that must be"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74981,7 +74971,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/cutouts-and-masters.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "design must become many sizes. File types, profiles and ",
@@ -85446,7 +85436,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -85749,7 +85739,7 @@
   },
   {
    "id": "skills/media-generation/still-requests.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "2. **Edit from the client's photo.** Use when the product ",
@@ -85765,7 +85755,7 @@
   },
   {
    "id": "skills/media-generation/transformations.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "change media that already exists. Each is a step: it must ",
@@ -90355,7 +90345,7 @@
   },
   {
    "id": "skills/platform-specs/delivery-ceilings.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "5. Never upscale to reach a ceiling. A source smaller than ",

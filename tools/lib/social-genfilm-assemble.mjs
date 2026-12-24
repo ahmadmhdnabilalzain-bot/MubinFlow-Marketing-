@@ -203,8 +203,9 @@ export async function captioned({ film, made, cut, out, id, dir, d }) {
   const { shot, start, lang } = spokenAt({ film, made, cut });
   const plain = path.join(dir, `${id}-plain.mp4`);
   fs.copyFileSync(out, plain);
+  const script = film.shots[Number(shot.id.slice(1)) - 1].line;
   const got = await tried(() => d.captions({ source: shot.file, start,
-    lang, film: plain, out, dir, id }));
+    lang, film: plain, out, dir, id, script }));
   if (got.verdict) { fs.rmSync(plain, { force: true }); return got; }
   return { verdict: 'burned', lang, shot: shot.id, startS: start, ...got,
     plain: path.basename(plain) };
@@ -218,7 +219,9 @@ export function assemblyText(fin) {
     + `${b.limitMs} ms of a beat (${b.bpm} bpm).` : '';
   const ct = c?.verdict === 'burned' ? ` Captions burned in (${c.lang}, `
     + `${c.captions} cues from ${c.words} words).${c.readingFaults?.length
-    ? ` Too fast to read: ${c.readingFaults.join('; ')}.` : ''}` : '';
+    ? ` Too fast to read: ${c.readingFaults.join('; ')}.` : ''}${c.findings
+    ?.length ? ` The voice differs from the script: ${c.findings.map((f) =>
+      `"${f.script}" heard as "${f.heard}"`).join('; ')}.` : ''}` : '';
   const no = (what, x) => x?.verdict === 'not run'
     ? ` ${what}: ${x.reason}.` : '';
   return `${bt}${ct}${no('Cuts not fitted to a beat', b)}${no(

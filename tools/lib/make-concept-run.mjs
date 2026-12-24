@@ -53,6 +53,7 @@ import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
 import { withNo } from './sector-bar-concept.mjs';
+import { sharedOf } from './make-text.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -187,7 +188,9 @@ async function startOf(w, order, base, kept, extra, bench0, version,
   const screens = [...new Set(kept.flatMap((c) => c.screenIds))].join(', ');
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
-    shared: makerShared(base.shared, order, kept, extra, bench0,
+    // the order context follows, so the block repeats none of it
+    shared: makerShared(sharedOf(order, undefined, false, true), order, kept,
+      extra, bench0,
       screens || 'none named', distinct0,
       [directions, elementNote()].filter(Boolean).join('\n')) };
 }

@@ -215,7 +215,8 @@ describe("with payments off", () => {
     for (const m of [en, ar] as const) {
       const me = m.me as unknown as Record<string, Record<string, string>>;
       expect(me.agent?.sent).toBeTruthy();
-      expect(me.agent?.stopped).toBeTruthy();
+      // 4rz: no client password is held, so no "login kept" words
+      expect(me.agent?.stopped).toBeUndefined();
       expect(JSON.stringify(me.chat)).not.toMatch(/design team|فريق التصميم/);
     }
   });
