@@ -64,3 +64,15 @@
   generated person; agency rule forbids national dress.
 - `evals/generation-specialist/rubric-bt.md` T8: a generated music bed reaching
   the client; none until the plan covering agency use is in place.
+- `evals/graphic-designer/d13-questions.md` Q5: "240 is the safe working
+  figure when nobody has said"; settled: 300 coated, 280 uncoated, 240 only
+  when the paper is unknown.
+- `evals/graphic-designer/qf-questions.md` Q1: prompts written "before the
+  quote ... until the client accepts"; we send no quote: after payment and
+  intake, pictures once the plan is approved.
+- `evals/graphic-designer/questions-bar.md` Q13: agent "cannot run sessions";
+  it runs blind model visitors and never says people tested. Q35: "a
+  reader's review" of Arabic; now the automated meaning check.
+- `evals/graphic-designer/questions.md` Q2 and Q20: tests on a person
+  ("someone outside the project", "five people"); the agency runs model
+  viewers and recruits no real people.
