@@ -186,7 +186,7 @@ describe("after the senior seat's second read (4er)", () => {
   it("a question only the client can answer reaches them", async () => {
     const q = { en: "Which day are you closed?", ar: "في أي يوم تغلقون؟" };
     const r = await stop(`make-asks-client: ${JSON.stringify(q)}`);
-    expect((await queuedMessages(r.e.records)).filter((m) =>
+    expect((await queuedMessages(r.records)).filter((m) =>
       m.kind === "question").map((m) => [m.en, m.ar]))
       .toEqual([[q.en, q.ar]]);
   });
