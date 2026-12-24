@@ -270,5 +270,39 @@
     "stored": "20261224-204842-f-zentry-3-phone.webp"
    }
   ]
+ },
+ "oryzo": {
+  "sheets": [
+   {
+    "file": "oryzo-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "fb3c3c5dcace40cde46382d11ebb101b802d15da96478c5649e06ca3a8378b0a",
+    "bytes": 538802,
+    "stored": "20261224-205158-f-oryzo-1-visit.webp"
+   },
+   {
+    "file": "oryzo-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "e2d903e533d817ca89db95c6a115c98deae60ba29250544f404d4af0bb0a8f78",
+    "bytes": 252500,
+    "stored": "20261224-205204-f-oryzo-2-motion.webp"
+   },
+   {
+    "file": "oryzo-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "120bc57b46cbfe896962c1308dae9c5af72b2d9a9204dcb543db3c9e0e2b2149",
+    "bytes": 259980,
+    "stored": "20261224-205206-f-oryzo-3-phone.webp"
+   }
+  ]
  }
 }
