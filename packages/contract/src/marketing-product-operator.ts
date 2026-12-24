@@ -7,6 +7,9 @@ import {
   MarketingSigner,
 } from "./marketing-product-ids";
 
+/** LEDGER 4k: two paid makes of a take at most; nothing allows a third. */
+export const MARKETING_MOST_MAKES = 2;
+
 const Tax = z.discriminatedUnion("status", [
   z.strictObject({ status: z.literal("not-registered") }),
   z.strictObject({
@@ -26,7 +29,8 @@ const unit = z.number().min(0).max(1);
  * differ from the script before an unsure transcript counts as a failed
  * one; a transcript passes only when it is the script word for word. */
 export const MarketingOperatorSettings = z.strictObject({
-  attemptsPerStep: z.number().int().min(1).default(2),
+  attemptsPerStep: z.number().int().min(1).max(MARKETING_MOST_MAKES)
+    .default(MARKETING_MOST_MAKES),
   pieceCeilingFactor: z.number().int().min(1).default(2),
   masterKeptDays: z.number().int().min(1).default(30),
   batchWindowDays: z.number().int().min(1).default(7),

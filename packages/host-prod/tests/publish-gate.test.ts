@@ -25,10 +25,10 @@ const act = (by: unknown) => [{ payload: { type: "post", ref: "p1" },
 const person = act({ by: "person", release: "r1" });
 const theirs = { personKind: "client" };
 
-async function send(s: never) {
+async function send(s: never, dueAt = "2026-12-10T08:00:00Z") {
   const publish = vi.fn(async () => ({ ok: true }));
   const r: any = await deliveryGate({ publish } as never, s).publish(
-    {} as never, "c", { post: { id: "p1", builtFrom: [{
+    {} as never, "c", { post: { id: "p1", dueAt, builtFrom: [{
       artifact: "content-calendar", version: 1 }] } } as never);
   return { r, sent: publish.mock.calls.length };
 }
@@ -85,5 +85,38 @@ describe("a post built from the monthly calendar", () => {
   });
   it("planted, only another period paid: nothing is sent", async () => {
     expect((await run("2027-01-06", "paid")).sent).toBe(0);
+  });
+});
+
+// Both months hold a released calendar v1: only the post's own counts.
+describe("two months, June paid, July not", () => {
+  const month = (start: string) => ({ period: `${start}-30d`, envelope: {
+    status: "released", artifact: "content-calendar", version: 1 } });
+  const two = (extra: object[] = []) => {
+    const rows: Rows = { action: person, document: [month("2026-06-01"),
+      month("2026-07-01"), ...extra], "signup-order": ["2026-06-01",
+      "2026-07-01"].map((start) => ({ id: `c-${start}`, client: "c",
+      period: { start, end: start, days: 30 } })) };
+    const s = store(rows, theirs) as any;
+    return { ...s, get: async (c: string, kind: string, id: string) =>
+      kind === "signup-order" ? { ok: true, record: { state:
+        id === "c-2026-06-01" ? "paid" : "awaiting-payment" } }
+        : s.get(c, kind, id) } as never;
+  };
+  it("sends June's post", async () => {
+    expect((await send(two(), "2026-06-10T08:00:00Z")).sent).toBe(1);
+  });
+  it("planted, July's post is refused on June's payment", async () => {
+    expect((await send(two(), "2026-07-10T08:00:00Z")).sent).toBe(0);
+  });
+  it("an unrelated job's document does not hold June's back", async () => {
+    const job = { jobNumber: "J9", envelope: { status: "released",
+      artifact: "content-calendar", version: 1 } };
+    expect((await send(two([job]), "2026-06-10T08:00:00Z")).sent).toBe(1);
+  });
+  it("planted, one unpaid order among two refuses", async () => {
+    const wide = { ...month("2026-07-01"), period: "2026-06-01-60d" };
+    expect((await send(two([wide, { ...month("2026-06-05"),
+      period: "2026-07-01-30d" }]), "2026-07-10T08:00:00Z")).sent).toBe(0);
   });
 });

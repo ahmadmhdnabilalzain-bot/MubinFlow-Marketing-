@@ -1,4 +1,5 @@
-import { marketingJobCharged } from "@payroll/contract";
+import { MARKETING_MOST_MAKES, marketingJobCharged }
+  from "@payroll/contract";
 import type {
   MarketingJobVia as JobViaSchema,
   MarketingMediaJobState as JobStateSchema,
@@ -187,6 +188,11 @@ export function marketingMayAttempt(r: MarketingAttemptRequest):
   if (!Number.isSafeInteger(led.cost + r.callEstimate)) return tooLarge();
   const mine = r.history.filter((a) => a.step === r.step);
   const { out, paid } = reasons(r, mine, led.cost);
+  // a third paid make of a take is refused outright: no release, no
+  // decision and no setting allows it (4k)
+  if (paid >= MARKETING_MOST_MAKES) {
+    return marketingRefuse("third-attempt", MESSAGES["third-attempt"]);
+  }
   if (out.length === 0) {
     return { ok: true, attemptNumber: paid + 1, beyondRules: [] };
   }

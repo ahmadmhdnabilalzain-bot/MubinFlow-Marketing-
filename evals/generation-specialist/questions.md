@@ -27,9 +27,9 @@ names its evidence and could fail.
 File: `accept-rows.md`
 
 ### Q11
-What does `attempts` allow, and who decides a third?
+What does `attempts` allow, and who may allow a third?
 
-Expected answer: 1 or 2; a third attempt is the operator's decision and the
+Expected answer: 1 or 2; nobody: no seat may allow a third (4k) and the
 host refuses it.
 File: `write-the-generation-plan.md`
 

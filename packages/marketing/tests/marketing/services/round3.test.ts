@@ -130,6 +130,13 @@ describe("a release is used up by the write that uses it", () => {
     await addJob(r, 11, uid(1), { attempt: 2 });
     return r;
   }
+  // one make paid, and the ceiling too low for another without authority
+  async function dear() {
+    const r = await rig();
+    await addPiece(r, 1, { estimate: 400000 });
+    await addJob(r, 10, uid(1), { attempt: 1 });
+    return r;
+  }
   const start = (r: any, n: number) => r.meter.startAttempt({
     client: r.client, piece: uid(1), step: "shot-1-gen", job: job(n) });
   async function release(r: any) {
@@ -140,20 +147,20 @@ describe("a release is used up by the write that uses it", () => {
         piece: uid(1), step: "shot-1-gen" } }, cur.version);
   }
   it("three starts at once on one release: one job", async () => {
-    const r = await twoUsed();
+    const r = await dear();
     await release(r);
     const all: any[] = await Promise.all([20, 21, 22].map((n) =>
       start(r, n)));
     expect(all.filter((x) => x.ok)).toHaveLength(1);
     expect(all.filter((x) => !x.ok).every((x) =>
-      ["third-attempt", "job-in-flight"].includes(x.code))).toBe(true);
+      ["past-ceiling", "job-in-flight"].includes(x.code))).toBe(true);
     const l: any = await r.host.ports.store.list(r.client, "media-job");
-    expect(l.records).toHaveLength(3);
+    expect(l.records).toHaveLength(2);
     const made = l.records.map((x: any) => x.record)
-      .find((j: any) => j.attempt === 3);
+      .find((j: any) => j.attempt === 2);
     expect(made).toMatchObject({ state: "queued",
       via: { release: { release: uid(40) } },
-      beyondRules: ["third-attempt"] });
+      beyondRules: ["past-ceiling"] });
     const cur: any = await r.host.ports.store.get(r.client, "media-job",
       made.id);
     await r.host.ports.store.replace(r.client, "media-job",
@@ -164,16 +171,24 @@ describe("a release is used up by the write that uses it", () => {
   });
   it("starts nothing from the check, and refuses without a release",
     async () => {
-      const r = await twoUsed();
+      const r = await dear();
       expect(await start(r, 20)).toMatchObject(
-        { ok: false, code: "third-attempt" });
+        { ok: false, code: "past-ceiling" });
       await release(r);
       const c: any = await r.meter.mayAttempt({ client: r.client,
         piece: uid(1), step: "shot-1-gen", callEstimate: 900000 });
-      expect(c).toMatchObject({ ok: true, attemptNumber: 3 });
+      expect(c).toMatchObject({ ok: true, attemptNumber: 2 });
       const l: any = await r.host.ports.store.list(r.client, "media-job");
-      expect(l.records).toHaveLength(2);
+      expect(l.records).toHaveLength(1);
     });
+  it("planted, a release starts no third job (4k)", async () => {
+    const r = await twoUsed();
+    await release(r);
+    expect(await start(r, 20)).toMatchObject(
+      { ok: false, code: "third-attempt" });
+    const l: any = await r.host.ports.store.list(r.client, "media-job");
+    expect(l.records).toHaveLength(2);
+  });
   it("makes a first attempt a plain queued job", async () => {
     const r = await rig();
     await addPiece(r, 1);

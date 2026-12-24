@@ -17,4 +17,17 @@ describe("the finder of earlier lines", () => {
       "client: the shop sells coffee",
       "client: our shop opens at seven"]);
   });
+  it("planted, newer hits do not crowd out line 1 of 900", async () => {
+    const many = Array.from({ length: 900 }, (_, i) => i === 0
+      ? "client: the shop key is with Noor" : i > 890 ? `us: shop ${i}`
+        : `us: note ${i}`);
+    // asked again among the hits, it keeps the line that answers
+    const best = async (s: string, prompt: string) => {
+      const rows = prompt.split("\n").filter((l) => /^ \d+ .*shop/.test(l));
+      const key = rows.filter((l) => l.includes("key"));
+      return reader(s, (key.length ? key : rows).join("\n"));
+    };
+    expect(await findLines("the shop key?", many, "c", best))
+      .toEqual(["client: the shop key is with Noor"]);
+  });
 });

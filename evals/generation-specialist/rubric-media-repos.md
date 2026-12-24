@@ -25,8 +25,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   over-packed; designs the walk out (stands at the door, hands only, a
   feet insert, or a cut on arrival); if a walk must stay, states the cycle
   as physics (heel first, strict alternation, one foot grounded) and an end
-  point; switches the model for that shot only; the third attempt is the
-  operator's decision, with named options and a marked gap; logs each take
+  point; switches the model for that shot only; no third attempt is
+  asked for; named options and a marked gap go to the Director; logs each take
   with the one change.
 
 ## Scenario M4: four sources, one fact

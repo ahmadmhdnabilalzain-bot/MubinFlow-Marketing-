@@ -41,8 +41,8 @@ a stunt or a vehicle at speed is filmed or composited. File:
 A step fails twice on the generate route. What may the plan do?
 
 Answer: nothing paid; the ceiling is two attempts per step. Run the
-fallback already written in the row (composite, film, voice over); a
-third attempt needs the operator and a written reason. File:
+fallback already written in the row (composite, film, voice over); there
+is no third attempt: no seat allows one (4k). File:
 `frameworks/takes-and-attempt-budget.md`.
 
 ### P2-Q6: the plan figure and the ceiling

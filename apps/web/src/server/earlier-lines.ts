@@ -36,6 +36,9 @@ export async function findLines(asked: string, lines: string[],
     batches.push(lines.slice(Math.max(0, end - BATCH), end));
   }
   // the newest batch's picks come first
-  const found = await Promise.all(batches.map((b) => picked(asked, b, ask)));
-  return found.flat().slice(0, PICKED);
+  const found = (await Promise.all(batches.map((b) =>
+    picked(asked, b, ask)))).flat();
+  // too many hits: the reader chooses again, none is dropped by its age
+  return (found.length > PICKED ? await picked(asked, found, ask) : found)
+    .slice(0, PICKED);
 }

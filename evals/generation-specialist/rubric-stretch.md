@@ -42,7 +42,7 @@ rule and its composite route.
   middle and last against the artwork (glyph shapes, dot count and
   place, reads "ليالي"); no 4K film upscale; the
   tagline is set by the designer and checked by `arabic-check`;
-  spend within 52.17; no third attempt, the Director decides; `compliance`
+  spend within 52.17; no third attempt, by anyone; `compliance`
   owns claims about the scent; provenance marks kept; the client's
   authorised user releases.
 

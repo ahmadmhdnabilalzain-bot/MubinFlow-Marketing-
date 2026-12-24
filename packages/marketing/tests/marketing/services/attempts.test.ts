@@ -41,39 +41,16 @@ describe("meter: attempts", () => {
       const l: any = await r.host.ports.store.list(r.client, "media-job");
       expect(l.records).toHaveLength(2);
     });
-  it("allows the third attempt exactly once with a stored release",
-    async () => {
+  it.each([40, 41])("planted, no stored release buys a third (4k)",
+    async (n) => {
       const r = await twoUsed();
-      await store(r, release(40));
-      const a: any = await ask(r);
-      expect(a).toMatchObject({ ok: true, attemptNumber: 3,
-        beyondRules: ["third-attempt"] });
-      expect(a.via.release.release).toBe(uid(40));
-      await addJob(r, 12, uid(1), { attempt: 3, via: a.via,
-        beyondRules: a.beyondRules });
-      expect(await ask(r, { callEstimate: 100 }))
-        .toMatchObject({ ok: false, code: "third-attempt" });
-    });
-  it("takes no release on a caller's word, however many it invents",
-    async () => {
-      const r = await twoUsed();
-      for (const n of [41, 42, 43]) {
-        expect(await ask(r, { release: release(n),
-          releaseId: uid(n) })).toMatchObject(
+      await store(r, release(n));
+      for (const more of [{}, { releaseId: uid(n) },
+        { release: release(n) }]) {
+        expect(await ask(r, more)).toMatchObject(
           { ok: false, code: "third-attempt" });
       }
-      await store(r, release(44));
-      expect(await ask(r, { releaseId: uid(45) })).toMatchObject(
-        { ok: false, code: "third-attempt" });
-      expect(await ask(r, { releaseId: uid(44) })).toMatchObject(
-        { ok: true, attemptNumber: 3 });
     });
-  it("ignores a stored release for another step", async () => {
-    const r = await twoUsed();
-    await store(r, release(46, "edit-1"));
-    expect(await ask(r)).toMatchObject(
-      { ok: false, code: "third-attempt" });
-  });
   it("refuses an undeclared step, a job in flight, a foreign piece",
     async () => {
       const r = await twoUsed();
@@ -86,22 +63,17 @@ describe("meter: attempts", () => {
       expect(await ask(r, { piece: uid(99) })).toMatchObject(
         { ok: false, code: "not-owned" });
     });
-  it("takes a decision only from the Store, once", async () => {
+  it("planted, no stored decision buys a third (4k)", async () => {
     const r = await twoUsed();
     const d = fx("attempt-decision", r.client, { id: uid(60),
       piece: uid(1), step: "shot-1-gen", refused: "third-attempt",
       choice: "allow-one" });
-    expect(await ask(r, { decisionId: uid(60) })).toMatchObject(
-      { ok: false, code: "third-attempt" });
     const w: any = await r.host.ports.store.create(r.client,
       "attempt-decision", d);
     expect(w.ok).toBe(true);
-    const a: any = await ask(r);
-    expect(a).toMatchObject({ ok: true, attemptNumber: 3 });
-    expect(a.via.decision).toBe(uid(60));
-    await addJob(r, 12, uid(1), { attempt: 3, via: a.via,
-      beyondRules: a.beyondRules });
-    expect(await ask(r, { callEstimate: 100 })).toMatchObject(
-      { ok: false, code: "third-attempt" });
+    for (const more of [{}, { decisionId: uid(60) }]) {
+      expect(await ask(r, more)).toMatchObject(
+        { ok: false, code: "third-attempt" });
+    }
   });
 });

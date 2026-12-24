@@ -42,7 +42,9 @@ describe("the block", () => {
       for (const r of marketingReferencesOf(kind)) {
         expect(b, `${kind} ${r.id}`).toContain(r.id);
       }
-      expect(flat(b)).toContain(MARKETING_PICTURE_FIT_RULE);
+      // a bare logo is judged by its own bar: no picture rule
+      expect(flat(b).includes(MARKETING_PICTURE_FIT_RULE), kind)
+        .toBe(kind !== "logo");
     }
   });
   it("carries the floor guidelines it is given", () => {

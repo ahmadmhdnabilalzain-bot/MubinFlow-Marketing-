@@ -38,8 +38,8 @@ describe("output profile", () => {
 describe("media job (rules 2 and 3)", () => {
   checkRecord("media-job", MarketingMediaJob, [
     ["an attempt of zero", "attempt", 0],
-    ["a third attempt with no release or decision", "attempt", 3, "via"],
-    ["a fifth attempt with no release or decision", "attempt", 5, "via"],
+    ["a third attempt", "attempt", 3],
+    ["a fifth attempt", "attempt", 5],
     ["a step not declared with no release or decision", "beyondRules",
       ["undeclared-step"], "via"],
     ["a cost past the ceiling with no release or decision", "beyondRules",
@@ -112,19 +112,15 @@ describe("media job (rules 2 and 3)", () => {
     j.asked.format = "mov";
     expect(issuePath(MarketingMediaJob, j)).toBe(null);
   });
+  const beyond = (via: unknown) => ({ ...product("media-job"),
+    beyondRules: ["past-ceiling"], via });
   const third = (via: unknown) => withPath(withPath(
     product("media-job"), "attempt", 3), "via", via);
-  it("accepts a third attempt with an operator release", () => {
-    expect(issuePath(MarketingMediaJob, third({ release: OPREL })))
-      .toBe(null);
-  });
-  it("accepts a third attempt with an attempt decision by id", () => {
-    expect(issuePath(MarketingMediaJob, third({ decision: REL })))
-      .toBe(null);
-  });
-  it("accepts a release and a decision together", () => {
-    expect(issuePath(MarketingMediaJob,
-      third({ release: OPREL, decision: REL }))).toBe(null);
+  it.each([["an operator release", { release: OPREL }],
+    ["an attempt decision", { decision: REL }],
+    ["both together", { release: OPREL, decision: REL }],
+  ])("planted, refuses a third attempt even with %s", (_n, via) => {
+    expect(issuePath(MarketingMediaJob, third(via))).toBe("attempt");
   });
   it("accepts an undeclared step or a cost past the ceiling with via", () => {
     for (const why of ["undeclared-step", "past-ceiling"]) {
@@ -139,7 +135,7 @@ describe("media job (rules 2 and 3)", () => {
     ["a release for another piece", "via.release.piece", REL],
     ["a release for another step", "via.release.step", "edit-1"],
   ])("rejects %s", (_n, path, value) => {
-    const j = third({ release: OPREL });
+    const j = beyond({ release: OPREL });
     expect(issuePath(MarketingMediaJob, withPath(j, path, value)))
       .toBe(path);
   });

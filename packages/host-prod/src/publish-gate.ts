@@ -8,12 +8,12 @@ import type {
   MarketingConnector, MarketingStore,
 } from "@payroll/marketing/marketing";
 import {
-  marketingOrderPlanKey, type MarketingPost,
+  marketingOrderPlanKey, marketingPeriodHas, type MarketingPost,
 } from "@payroll/contract";
 import { isOwnOrder } from "@payroll/marketing-worker-service/own-order";
 
 const SILENCE_HOURS = 48;
-type Post = Pick<MarketingPost, "id" | "builtFrom">;
+type Post = Pick<MarketingPost, "id" | "builtFrom" | "dueAt">;
 
 async function periodOrders(store: MarketingStore, client: string,
   period: string | undefined): Promise<string[]> {
@@ -24,8 +24,11 @@ async function periodOrders(store: MarketingStore, client: string,
 }
 
 /** The orders behind a post: by the released documents it is built from
- * and the jobs those were made for. A document of no job (the monthly
- * calendar) belongs to the sign-up order for its period. */
+ * and the jobs those were made for. Every month files the same names and
+ * versions, so a document of a period counts only when the post's day is
+ * in it; one with no period counts where no period's document does. A
+ * document of no job (the monthly calendar) belongs to the sign-up order
+ * for its period. */
 export async function ordersOfPost(store: MarketingStore, client: string,
   post: Post): Promise<string[]> {
   const docs = await store.list(client, "document", (d) =>
@@ -33,8 +36,16 @@ export async function ordersOfPost(store: MarketingStore, client: string,
       r.artifact === d.envelope.artifact
       && r.version === d.envelope.version));
   if (!docs.ok) return [];
+  const all = docs.records.map(({ record }) => record);
+  const mine = post.builtFrom.flatMap((r) => {
+    const of = all.filter((d) => d.envelope.artifact === r.artifact
+      && d.envelope.version === r.version);
+    const dated = of.filter((d) => d.period
+      && marketingPeriodHas(d.period, post.dueAt));
+    return dated.length ? dated : of.filter((d) => !d.period);
+  });
   const orders = new Set<string>();
-  for (const { record } of docs.records) {
+  for (const record of mine) {
     if (!record.jobNumber) {
       for (const id of await periodOrders(store, client, record.period)) {
         orders.add(id);
@@ -68,11 +79,13 @@ async function released(store: MarketingStore, client: string,
 export async function postFacts(store: MarketingStore, client: string,
   post: Post): Promise<{ approved: boolean; paid: boolean }> {
   const orders = await ordersOfPost(store, client, post);
-  const own = orders.some(isOwnOrder);
-  let paid = own;
+  const own = orders.length > 0 && orders.every(isOwnOrder);
+  // every order behind it must be paid, not any one
+  let paid = orders.length > 0;
   for (const o of orders) {
+    if (isOwnOrder(o)) continue;
     const g = await store.get(client, "signup-order", o);
-    if (g.ok && g.record.state === "paid") paid = true;
+    if (!g.ok || g.record.state !== "paid") paid = false;
   }
   return { approved: await released(store, client, post.id, own), paid };
 }
