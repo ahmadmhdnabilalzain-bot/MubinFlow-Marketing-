@@ -10,6 +10,7 @@ import { laidBed, libraryBed, library } from
   './lib/social-genfilm-bed.mjs';
 import { measureTrack } from './lib/bed-measure.mjs';
 import { tmpdir } from './lib/genfilm-proof-doors.mjs';
+import { finishOf, finishText } from './lib/social-genfilm-finish.mjs';
 
 const FILM = { sector: 'cafe', shots: [{ scene: 'A cup', seconds: 5,
   line: 'Come in.' }] };
@@ -102,4 +103,26 @@ test('a track whose record quotes no robots file or terms is refused',
       assert.match(r.robots, /^User-agent: \* /, r.id);
       assert.ok(r.terms.length > 20, r.id);
     }
+  });
+
+test('the finished mix is normalised last, and its reading is filed',
+  async () => {
+    const order = [];
+    let lufs = -14.5;
+    const file = path.join(tmpdir('bed-'), 'b.mp3');
+    fs.writeFileSync(file, 'x');
+    const d = { loudness: async () => ({ integratedLufs: lufs,
+      truePeakDb: -1.5 }), speechSpans: () => [[0, 2]],
+    mix: async () => { order.push('mix'); lufs = -15; },
+    normalise: async () => { order.push('normalise'); lufs = -14.1;
+      return {}; } };
+    const film = { speaker: { voice: { language: 'en' } },
+      shots: [{ line: 'Come in.' }] };
+    const fin = await finishOf({ film, out: 'f.mp4', grade: [], d,
+      bed: { file, track: library()[0] }, dir: tmpdir('bed-'), id: 'p1',
+      made: [{ id: 's1', seconds: 5, spoken: true, file: 's.mp4' }] });
+    // -15 is inside the tolerance, and is still brought to the aim
+    assert.deepEqual(order, ['mix', 'normalise']);
+    assert.equal(fin.bed.film.integratedLufs, -14.1);
+    assert.match(finishText(fin), /mix measures -14.1 LUFS \(aim -14\)/);
   });
