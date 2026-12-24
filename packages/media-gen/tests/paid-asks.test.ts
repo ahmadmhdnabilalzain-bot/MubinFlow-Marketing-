@@ -1,0 +1,88 @@
+// Every paid send of fal and ElevenLabs (pictures, the symbol, film,
+// voice, dub, music, effects all pass one of the two) goes out twice at
+// most for the same ask of an order; then it is held with the reason.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+import { withUsage } from "../../../tools/lib/usage.mjs";
+import { planFalOp, runFalOp } from "../src";
+import { elevenSend } from "../src/eleven-call";
+import { CLIENT, json, scripted } from "./kit";
+
+beforeAll(() => injectGate(openGate()));
+const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), "asks-"));
+const ctx = (http: any, jobs: string): any => ({ client: CLIENT, key: "a:b",
+  http, jobs, timeoutMs: 100, sleep: async () => {}, planId: "p",
+  ceilings: {}, references: [], filmDelivery: "inline" });
+const posts = (seen: { method: string }[]) =>
+  seen.filter((r) => r.method === "POST").length;
+
+const DOORS = {
+  "fal (picture, symbol, film, speech, dub)": (c: any) => runFalOp(c,
+    planFalOp("nano_banana_3", "generate", { prompt: "a loaf" },
+      { check: { notes: [], sections: [] } }) as any),
+  "elevenlabs (voice, music, effects, dub)": (c: any) => elevenSend(c,
+    { method: "POST", path: "/v1/music", json: { prompt: "a tune" } }),
+};
+
+describe.each(Object.entries(DOORS))("%s", (_name, send) => {
+  it("is sent twice at most, then held with the reason", async () => {
+    const s = scripted(() => json(400, { detail: "the maker is down" }));
+    const jobs = dir();
+    const out: any[] = [];
+    for (let i = 0; i < 5; i++) {
+      out.push(await withUsage({ job: "INT-asks" }, () =>
+        send(ctx(s.http, jobs))));
+    }
+    expect(posts(s.seen)).toBe(2);
+    expect(out[4].ok).toBe(false);
+    expect(out[4].message).toContain("failed twice");
+    expect(out[4].message).toContain("HTTP 400");
+  });
+
+  it("is another ask for another order", async () => {
+    const s = scripted(() => json(400, { detail: "down" }));
+    const jobs = dir();
+    for (const job of ["INT-a", "INT-a", "INT-a", "INT-b"]) {
+      await withUsage({ job }, () => send(ctx(s.http, jobs)));
+    }
+    expect(posts(s.seen)).toBe(3);
+  });
+
+  it("does not count a refused key: nothing was bought", async () => {
+    const s = scripted(() => json(401, { detail: "no" }));
+    const jobs = dir();
+    for (let i = 0; i < 4; i++) await send(ctx(s.http, jobs));
+    expect(posts(s.seen)).toBe(4);
+  });
+});
+
+// Every file of this package that sends a POST, and what holds it to two.
+// A new one fails here until it is under the limit or named with a reason.
+const SENDS: Record<string, string> = {
+  "queue-film.ts": "limited: every fal send (picture, symbol, film, voice)",
+  "eleven-call.ts": "limited: elevenSend",
+  "eleven-common.ts": "limited: the adapters' voice and music",
+  "google-common.ts": "limited: google pictures and film",
+  "stt-scribe.ts": "limited: transcription",
+  "stt-gemini.ts": "limited: the second transcription",
+  "runpod-studio-film.ts": "limited: a new film on the GPU studio",
+  "eleven-convert.ts": "through elevenSend",
+  "eleven-dub.ts": "through elevenSend",
+  "eleven-pron.ts": "through elevenSend",
+  "eleven-speak.ts": "through elevenSend",
+};
+
+it("lists every door that sends, each under the limit", () => {
+  const src = path.join(import.meta.dirname, "../src");
+  const text = (f: string) => fs.readFileSync(path.join(src, f), "utf8");
+  const found = fs.readdirSync(src).filter((f) => f.endsWith(".ts")
+    && /method: ("POST"|s\.method)/.test(text(f))).sort();
+  expect(found).toEqual(Object.keys(SENDS).sort());
+  for (const [file, how] of Object.entries(SENDS)) {
+    expect(text(file), file).toContain(how.startsWith("limited")
+      ? "limited(" : "elevenSend(");
+  }
+});

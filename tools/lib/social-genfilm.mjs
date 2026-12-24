@@ -60,7 +60,9 @@ async function genFilm({ w, plate, id, dir, d: doors, files,
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models, list: gate.list });
   } catch (e) {
-    return { error: String(e?.message ?? e) };
+    // a spent door holds the film: no writer is asked to mend it
+    return { ...(e?.unprepared ? { unprepared: true } : {}),
+      error: String(e?.message ?? e) };
   }
 }
 
