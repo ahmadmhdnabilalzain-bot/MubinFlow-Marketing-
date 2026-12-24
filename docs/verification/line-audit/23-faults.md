@@ -202,3 +202,59 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/frameworks/survey-design.md, line 115: said "five to six
   users per group"; now "five to six task-visitor runs, no recruiting". The user
   research playbook rules out recruiting.
+- skills/cro-specialist/library/examples/cro-tooling-gym.md, line 18: said "no
+  consent setting in the plan"; now "loadsBeforeConsent false". Recording tags
+  need opt-in first.
+- skills/cro-specialist/library/examples/cro-tooling-gym.md, line 27: said
+  "health notes recorded under Strict only"; now "health field never recorded;
+  opt-in first". The pack says never record health data.
+- skills/cro-specialist/library/examples/cro-tooling-shop.md, line 18: said "no
+  consent setting in the plan"; now "loadsBeforeConsent false". Recording tags
+  need opt-in first.
+- skills/cro-specialist/library/examples/cro-tooling-shop.md, line 49: said "no
+  consent line"; now "opt-in before the tag". Same rule.
+- skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md, line 13: said
+  "15 participants"; now "15 task-visitor runs". We recruit no one.
+- skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md, line 77: said
+  "10 people"; now "10 runs". We recruit no one.
+- skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md, line 93: said
+  "answered by 15 people by form"; now "answered by 15 task-visitor runs". We
+  recruit no one.
+- skills/cro-specialist/library/f5/channel-scent.md, line 95: said "AED 3,000
+  threshold unmarked"; now "marked [judgment]". A figure without a source must
+  say it is judgment.
+- skills/cro-specialist/library/f5/growthbook-rollouts-and-ramps.md, line 62:
+  said "(CLAUDE.md release rules)"; now "removed". A file working agents do not
+  read; no such section.
+- skills/cro-specialist/library/f5/headline-and-value-prop.md, line 12: said
+  "signed by the brand owner"; now "creative-director signs off, client
+  chooses". The linked file names who signs.
+- skills/cro-specialist/library/f5/headline-and-value-prop.md, line 72: said "50
+  people"; now "50 task-visitor runs". We recruit no one.
+- skills/cro-specialist/library/f5/index.md, line 3: said "a note about a brief
+  and a checker file name"; now "removed". Build note an agent cannot use.
+- skills/cro-specialist/library/f5/jtbd-and-language-mining.md, line 16: said
+  "use user research with prospects"; now "use it on what prospects wrote". We
+  contact no one.
+- skills/cro-specialist/library/f5/jtbd-and-language-mining.md, line 20: said
+  "interview recent buyers"; now "take what recent buyers said". The same file
+  says we interview no one.
+- skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md, line 25: said "7
+  words"; now "4 words". The headline has four.
+- skills/cro-specialist/library/f5/site-search-analysis.md, line 14: said
+  "before interviewing anyone"; now "before any other research". We interview no
+  one.
+- skills/cro-specialist/library/f5/site-search-analysis.md, line 71: said
+  "interviews are cheaper"; now "call notes and chats are cheaper". We interview
+  no one.
+- skills/cro-specialist/library/f5/subscription-flows.md, line 70: said
+  "consumer rules apply to automatic renewals"; now "no renewal rule was read".
+  The header says renewal rules are unread.
+- skills/cro-specialist/library/f5/test-build-and-launch.md, line 52: said
+  "never longer than 4 weeks"; now "past 4 weeks only as test statistics
+  allows". The statistics file allows 5 to 8 weeks for large changes.
+- skills/cro-specialist/library/f5/test-build-marsa-furniture.md, line 19: said
+  "3 full weeks, read once at 26,032"; now "4 full weeks, read once". 36,000 a
+  month gives about 25,000 in 3 weeks, short of 26,032.
+- skills/cro-specialist/library/f5/video-on-page.md, line 68: said "broken link
+  split across lines"; now "working link". The file is in frameworks.

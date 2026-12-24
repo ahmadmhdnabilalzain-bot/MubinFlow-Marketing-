@@ -102,3 +102,40 @@ skills/cro-specialist/frameworks/survey-design.md	139	e6cdcaf4d9cf	6284c286572a	
 skills/cro-specialist/frameworks/test-statistics.md	291	38829ad23c9e	-	0	Size, stop and read A/B tests without false winners.
 skills/cro-specialist/frameworks/trust-and-social-proof.md	138	e7b5c86b8497	-	0	Choose verifiable proof and place it where doubt arises.
 skills/cro-specialist/frameworks/wallet-and-bnpl-tests.md	128	a8200079c0c8	-	0	Test wallets and pay-later options on contribution, not revenue.
+skills/cro-specialist/library/examples/cro-tooling-clinic.md	38	85154b9f49b6	-	0	Sets recording tool settings for a clinic booking form.
+skills/cro-specialist/library/examples/cro-tooling-gym.md	38	19b02ffa61f2	e281239387e1	2	Sets recording tool settings for a low-traffic gym page.
+skills/cro-specialist/library/examples/cro-tooling-shop.md	53	581033100772	46f89e8cf3de	2	Sets a sequential delivery-promise test with guardrails for a shop.
+skills/cro-specialist/library/examples/index.md	7	9369801513b3	-	0	Points to the three worked tooling plans.
+skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md	102	e67bd0b25da2	d8c40d6a81e1	3	Run card sorts and tree tests to fix a menu.
+skills/cro-specialist/library/f5/channel-scent.md	104	21c1a52e5bb4	d1a6024a45a2	1	Match each ad channel to the first screen it lands on.
+skills/cro-specialist/library/f5/experiment-qa.md	77	f0ff228cc0b9	-	0	Inspect devices, consent and tracking before a test goes live.
+skills/cro-specialist/library/f5/feature-flags.md	98	bc0f990deea2	-	0	Use flags to split, expose, ramp and retire changes.
+skills/cro-specialist/library/f5/first-click-and-five-second.md	79	cdae43b087df	-	0	Test first-screen clarity with simulated visitor runs before traffic.
+skills/cro-specialist/library/f5/growthbook-decisions-bandits-holdouts.md	137	662c0d349e15	-	0	Set stop rules, bandits and holdouts in GrowthBook.
+skills/cro-specialist/library/f5/growthbook-rollouts-and-ramps.md	98	244b7febfb7a	82e09ff835da	1	Ramp a fix with guardrails and handle stalled steps.
+skills/cro-specialist/library/f5/growthbook-setup.md	76	fd3ae53894f3	-	0	Define attributes, assignment and exposure for a first experiment.
+skills/cro-specialist/library/f5/headline-and-value-prop.md	93	07a9617f2da6	3a97da4da493	2	Write and test a headline naming the buyer outcome.
+skills/cro-specialist/library/f5/index.md	70	7652c781c2de	99dff3b1ec7b	1	Route to the right research, engineering or page-craft method.
+skills/cro-specialist/library/f5/jtbd-and-language-mining.md	116	51a8c82e6d09	b0bbf40455c6	2	Mine client records for buying forces and the buyers' words.
+skills/cro-specialist/library/f5/merchandising-tests.md	85	d759c13429e3	-	0	Fix category filters and sorting before testing product order.
+skills/cro-specialist/library/f5/multivariate-and-bandits.md	85	2ad03b2be68f	-	0	Decide whether to cross elements or shift traffic.
+skills/cro-specialist/library/f5/page-craft-brief.md	63	ea1e9ef4c4d8	-	0	Run headline, price, delivery and scent decisions for one page.
+skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md	66	962d5d75c153	19138e142698	1	Works a gym landing page through promises, price and first test.
+skills/cro-specialist/library/f5/pricing-page-tests.md	98	a1c4e2ee35a2	-	0	Choose price presentation and test tiers on revenue.
+skills/cro-specialist/library/f5/research-led-model.md	73	2468badad8d9	-	0	Build a test backlog needing two kinds of evidence.
+skills/cro-specialist/library/f5/research-sprint-noor-dental.md	73	d418e2e3a1a5	-	0	Works a dental research sprint into ranked evidence rows.
+skills/cro-specialist/library/f5/research-sprint.md	77	f7b6177868d5	-	0	Turn a business question into an evidence-backed backlog in steps.
+skills/cro-specialist/library/f5/segmentation.md	86	a820d948aaed	-	0	Split results by pre-chosen segments and read cohorts.
+skills/cro-specialist/library/f5/shipping-and-delivery-messaging.md	92	5b045887e6ad	-	0	Show delivery cost early and set a free-delivery threshold.
+skills/cro-specialist/library/f5/site-search-analysis.md	93	e4c3f76311f4	e2c4f86a25c1	2	Read search logs to find missing pages and words.
+skills/cro-specialist/library/f5/subscription-flows.md	101	7af2ab290648	9928f5a0faae	1	Design an easy-to-leave subscribe and cancel flow.
+skills/cro-specialist/library/f5/test-build-and-launch.md	69	ba9a0ea80b18	7bf00ca0c580	1	Take a planned test from build record to stop.
+skills/cro-specialist/library/f5/test-build-marsa-furniture.md	62	028ad13962c7	966f65553a18	1	Works a delivery-cost test build, sizing and failure.
+skills/cro-specialist/library/f5/test-engineering.md	97	0199abd25c74	-	0	Choose client, server or platform delivery and limit flicker.
+skills/cro-specialist/library/f5/video-on-page.md	84	bc758dcfc582	e1ea8de17ac7	1	Decide whether video belongs on a page and test it.
+skills/cro-specialist/library/j8/b2b-pages.md	69	c7dfc7559f96	-	0	Judge B2B pages by accepted enquiries and committee proof.
+skills/cro-specialist/library/j8/bayesian-reading.md	96	28b5deed3dcf	-	0	Read chance to win with a pre-written loss threshold.
+skills/cro-specialist/library/j8/cart-recovery-on-site.md	61	3c072227bb93	-	0	Fix abandonment causes before adding cart overlays.
+skills/cro-specialist/library/j8/cuped-worked.md	81	e79322d7ff45	-	0	Cut test variance using pre-assignment history, with checks.
+skills/cro-specialist/library/j8/index.md	45	2cfba7f42947	-	0	Route to statistics, other business models and programme files.
+skills/cro-specialist/library/j8/listing-tests.md	67	1556ec0550cc	-	0	Test app store listing assets, as advice only.
