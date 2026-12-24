@@ -8,16 +8,21 @@ made by script and may be a few off.
 
 | Case | Statements | Held | Found | Mended | Open |
 |------|-----------:|-----:|------:|-------:|-----:|
-| bennos-light | 68 | 63 | 5 | 0 | 5 |
-| landonorris | 66 | 62 | 4 | 0 | 4 |
-| messenger-abeto | 65 | 64 | 1 | 0 | 1 |
-| rspca-animal-futures | 63 | 62 | 2 | 0 | 2 |
-| sea-shepherd-no-fishing-net | 64 | 61 | 3 | 0 | 3 |
-| tracing-art | 62 | 60 | 2 | 0 | 2 |
+| bennos-light | 68 | 62 | 6 | 5 | 1 |
+| landonorris | 66 | 62 | 4 | 4 | 0 |
+| messenger-abeto | 65 | 64 | 1 | 1 | 0 |
+| rspca-animal-futures | 63 | 62 | 2 | 2 | 0 |
+| sea-shepherd-no-fishing-net | 64 | 61 | 3 | 3 | 0 |
+| tracing-art | 62 | 59 | 3 | 2 | 1 |
 | zentry | 66 | 66 | 0 | 0 | 0 |
-| oryzo | 69 | 67 | 2 | 0 | 2 |
-| igloo-inc | 75 | 73 | 2 | 0 | 2 |
-| all | 598 | 578 | 21 | 0 | 21 |
+| oryzo | 69 | 66 | 3 | 2 | 1 |
+| igloo-inc | 75 | 73 | 2 | 2 | 0 |
+| all | 598 | 575 | 24 | 21 | 3 |
+
+Re-read at 2a5f57d3d4: the 21 faults first found are mended. The mends'
+new type sizes were held against the sheets and gave three more (B6, T3,
+O3). Re-timed speeds were not re-timed by this reader. The lines below are
+kept as first found.
 
 ## bennos-light
 - B1, part 4, "warning screen about noise and gunfire, one button."
@@ -35,6 +40,8 @@ made by script and may be a few off.
   how long the recorder held, not a site speed. Right: "not timed".
 - B5, part 6, "release early and it drains." Not in the study or on any
   picture. Right: drop it.
+- B6, part 7, "title capitals about 210 px" (new). The background name in
+  picture 2 is larger. Right: add "the background name's about 345".
 
 ## landonorris
 - L1, part 4, "0 to 7 s: navy, then flat lime". The study says the navy is
@@ -75,7 +82,8 @@ made by script and may be a few off.
 - T2, part 5, "Dive into the paint ... about 5 s". The study says about
   8 s of scroll; picture 23, at 188 s, is still not full. Right: "about 8 s
   of scroll".
-
+- T3, part 7, "story text about 30" (new). That is capital height; the set
+  size is about 45. Right: "story capitals about 30".
 ## zentry
 No fault, 66 statements held.
 
@@ -85,7 +93,8 @@ No fault, 66 statements held.
 - O2, part 8, "ready about 7 s" reads as desktop and phone. The study gives
   3 to 4 s on the phone. Right: "ready about 7 s on desktop, 3 to 4 s on
   the phone."
-
+- O3, part 7, "name capitals 140 px" at 1440 wide (new). Picture 1 gives
+  about 125.
 ## igloo-inc
 - I1, part 5, "Dome, snow, words ... about 4 s". Part 4 runs them from 2 s
   to 7 s. Right: "about 5 s".
