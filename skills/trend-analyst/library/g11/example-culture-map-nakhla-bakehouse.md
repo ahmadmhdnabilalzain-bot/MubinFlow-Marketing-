@@ -33,8 +33,8 @@ family weighs heavily in big decisions; a loaf is small, so test].
 - Hospitality: bread shared with Arabic coffee. Carrier: the owner,
   who is a resident, not an Emirati. Break: staging an Emirati
   majlis. Test: owned 1, invited 0 (not tested), specific 1,
-  reversible 1: score 3, so use the coffee, not the majlis, and
-  invite a customer to host.
+  reversible 1: one fail, so do not ride this code: no coffee-and-majlis
+  staging; show the bread itself until the model readers pass it.
 - Giving in Ramadan: out of scope for January.
 
 ## Calendar strip

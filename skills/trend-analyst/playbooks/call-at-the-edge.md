@@ -2,11 +2,11 @@
 
 ## Trigger
 
-A row is one step from a line: a rate of 1.9 against a rule of 2.0,
-four of five fit tests with the failure in a place the rule does not
-cover, a client clause that orders the rows, a window that closes
-before the make chain. Output: one call (ride, adapt or drop), with
-the line it sat on and a "by" hour in Gulf time.
+A row is one step from a line: a rate of 1.9 against a rule of 2.0, four
+of five fit tests with the failure in a place the rule does not cover, a
+client clause that orders the rows, a window that closes before the make
+chain. Output: one call (ride, adapt, watch, calendar or drop), with the
+line it sat on and a "by" hour in Gulf time.
 
 ## Inputs
 
@@ -44,9 +44,9 @@ dossier clauses; the speed chain.
 - Ride when the row clears steps 1 to 5 whole.
 - Adapt when it clears 1, 2, 3 and 5 and fails one fit test that can
   be cut (the sound, the claim, the face).
-- Drop when a gate is red, the rule is missed with no second kind,
-  the window is shorter than the make chain, or the fit is three or
-  fewer.
+- Watch when the rule is missed, by any amount.
+- Drop when a gate is red, the window is shorter than the make chain, or
+  the fit is three or fewer.
 - A clause that says "always ride the number one list item" is
   answered with the gate and the rule, in writing; the Account
   Manager decides whether the clause stays.
@@ -57,9 +57,9 @@ Sahaab Skin Clinic (fictional). A "get ready with me" format: search
 rate 1.9 (rule 2.0), three accounts posted it (rule met), so one rule
 met and one missed: a sign. Fit: four of five, Product fails. The
 dossier clause says "rank rows by reach". Steps: gate claims amber (no
-results shown); rule missed by 0.1; kinds: posts only. Call: `adapt`
-as a labelled test in an open slot, no result shot, re-read Thursday
-18:00 Gulf. The clause orders it behind two rows that cleared the rule.
+results shown); rule missed by 0.1; kinds: posts only. Call: `watch`,
+re-read Thursday 18:00 Gulf. The clause orders only rows that passed,
+so it does not place this one.
 
 ## Failure modes
 

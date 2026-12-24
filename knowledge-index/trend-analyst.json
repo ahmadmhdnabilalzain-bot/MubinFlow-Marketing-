@@ -562,9 +562,9 @@
   ]},
   {"file":
    "cultural-codes.md",
-   "hash":"458d1579f0",
+   "hash":"d9bf45c95c",
    "tags":[
-   "codes","brand","group","read","test","majlis","arabic","fail"
+   "codes","brand","group","read","test","fail","majlis","arabic"
   ],"sections":[
    [1,1,"Cultural codes and the authenticity test"],
    [13,2,"What a code is"],
@@ -589,10 +589,10 @@
   ]},
   {"file":
    "example-culture-map-nakhla-bakehouse.md",
-   "hash":"1624ca84f0",
+   "hash":"be2970233b",
    "tags":[
-   "arabic","emirati","groups","test","instagram","invented","january",
-   "neighbourhood"
+   "arabic","emirati","groups","test","breads","codes","instagram",
+   "invented"
   ],"sections":[
    [1,1,"Example: culture map for Nakhla Bakehouse (invented)"],
    [9,2,"Question"],
@@ -953,9 +953,9 @@
   ]},
   {"file":
    "call-at-the-edge.md",
-   "hash":"c1f2e4544d",
+   "hash":"441b69c76f",
    "tags":[
-   "rule","clause","gate","ride","line","tests","kinds","drop"
+   "rule","clause","gate","ride","line","tests","watch","drop"
   ],"sections":[
    [1,1,"Playbook: the call when a row sits at the edge of a rule"],
    [3,2,"Trigger"],
@@ -1107,19 +1107,19 @@
   ]},
   {"file":
    "refresh-category-rivals.md",
-   "hash":"4a16075e45",
+   "hash":"bcccea5bb8",
    "tags":[
-   "accounts","entry","category","five","read","posts","done","dubai"
+   "accounts","entry","read","category","five","posts","city","done"
   ],"sections":[
    [1,1,"Playbook: refresh the stored top five of a category"],
    [5,2,"Trigger"],
    [13,2,"Inputs"],
-   [20,2,"What an entry holds"],
-   [27,2,"Steps"],
-   [54,2,"Decision points"],
-   [64,2,"Failure modes"],
-   [71,2,"Effort"],
-   [76,2,"Choosing"]
+   [22,2,"What an entry holds"],
+   [29,2,"Steps"],
+   [56,2,"Decision points"],
+   [66,2,"Failure modes"],
+   [73,2,"Effort"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "replay-a-query.md",

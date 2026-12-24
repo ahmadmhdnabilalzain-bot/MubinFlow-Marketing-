@@ -62,8 +62,8 @@ Score each test 0 or 1 and write the evidence line.
    and lose nothing sacred? Anything touching religion or a ruler
    fails here.
 
-Score 4: ride. 3: ride with a member leading. 2 or under: do not.
-Any fail on "Invited" overrides the score.
+All four pass: ride, a member leading where the voice is the group's.
+Any one fail: do not ride.
 
 ## Choosing
 
@@ -80,4 +80,4 @@ Any fail on "Invited" overrides the score.
 ## Quality check
 
 Every code names its rule, its carrier and its break; the score has
-evidence; a 2 or under has a written "do not".
+evidence; any fail has a written "do not".

@@ -10,11 +10,11 @@ playbook keeps it current and repeats none of it.
 
 For a new social-media client, once after payment and intake, from the
 signed `client-brief` alone: cite the stored top five of its category
-(`org/category-rivals.json`, Dubai the bar) and add only the client's
-gap; no rival search is made. After that, the first working week of
-each month, before the Social Media Manager plans the calendar and the
-PPC Specialist the paid plan. Earlier when a
-client or the Performance Lead reports a rival move that cannot wait.
+(`org/category-rivals.json`; social and ads: the client's own city) and
+add only the client's gap; no rival search is made. After that, the first
+working week of each month, before the Social Media Manager plans the
+calendar and the PPC Specialist the paid plan. Earlier when a client or
+the Performance Lead reports a rival move that cannot wait.
 
 For the agency's own research, also read Altara
 (https://altarasocial.ae), the direct rival the owner named on 23
@@ -192,7 +192,7 @@ thresholds the move waits for the monthly note.
 
 - Every rival fact links to a page, ad or review that was opened, with
   the date it was read. No spend or revenue figure for a rival appears
-  unless a source states it.
+  unless a source states it or it is a range labelled `[judgment]`.
 - Nothing is copied; no sign-in, purchase or contact was used.
 - Each implication names an agent and a date, and cites evidence.
 - At least one over-reading is named; none of the findings relies on a
@@ -224,5 +224,5 @@ time for a new rival's first reading. Send it for review the same week.
   library shows active paid-partnership content [S19610].
 - Ads for alcohol or gambling are hidden when logged out [S19610]; say
   which view you saw before judging a regulated rival.
-- Skip the watch for a client with no rival active on paid channels.
+- Skip the ad-library checks for a client with no rival on paid media.
 Why not the others: a screenshot without date and view misleads.

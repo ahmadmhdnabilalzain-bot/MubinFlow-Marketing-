@@ -19,8 +19,9 @@ Verified: 2026-12-06. Read before quoting any number to a client.
 - A cost per lead tells nothing without close rate and margin: derive
   the allowable cost from the client's own unit economics first.
 - Replace every range with the client's own data by day 45 to 60.
-- Global and agency lists are a sanity check only, never a target or a
-  figure quoted to a client.
+- Global and agency lists are a sanity check only: never a target, never
+  quoted to a client as their result; a sector figure may be given with
+  its source.
 
 ## Search ads by sector [S1]
 
@@ -49,8 +50,8 @@ rate, conversion rate, cost per lead.
 ## What the pattern says
 
 - High-ticket, high-trust sectors (legal, real estate, finance) pay
-  more per lead and convert fewer clicks; service call-outs (auto
-  repair, home) convert more because intent is urgent [judgment].
+  more per lead and convert fewer clicks; auto repair call-outs
+  convert more because intent is urgent [judgment].
 - Entertainment and food are cheap per click and per lead, and the
   limit is the value of an order, not the lead cost.
 

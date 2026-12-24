@@ -14,8 +14,10 @@ in the file, signed by the marketing-strategist.
 
 The category (named as the client's line of business), the current
 entry if one exists, the public read of accounts (`public_read`), the
-video reader, and the UAE file. Dubai is the bar for every client,
-including one in another emirate; no other country is searched.
+video reader, and the UAE file. The bar for websites is the best
+anywhere we studied; for social and ads it is the client's own city.
+This list is social: it is read for the client's city, named in
+`source`.
 
 ## What an entry holds
 
@@ -26,7 +28,7 @@ client sees: the file is the agency's own working paper.
 
 ## Steps
 
-1. Find the field. List Dubai accounts that sell what the category
+1. Find the field. List accounts in that city that sell what the category
    sells, with a public Instagram page the platform shows as verified
    or that the brand's own site links. Done when at least eight are
    listed with the reason each is in the field, not next door.
@@ -53,8 +55,8 @@ client sees: the file is the agency's own working paper.
 
 ## Decision points
 
-- Fewer than five fit the field in Dubai: take the nearest kind of
-  account in Dubai and say so in `source`; never another country.
+- Fewer than five fit the field in the city: take the nearest kind of
+  account there and say so in `source`.
 - An account hides its figures: use what is read; name `notRead`.
 - A reading is cut by the provider: `complete` false, and the entry
   says which account.
@@ -65,13 +67,13 @@ client sees: the file is the agency's own working paper.
 
 - Copying last month's five without reading again.
 - Five accounts of one size, none that sets the standard.
-- An account from outside Dubai because it is more famous.
+- An account from outside the city because it is more famous.
 - A client's name or figures in the entry.
 
 ## Effort
 
 One category: five accounts of 30 posts, about two hours. It is
-shared by every client of that category until it is stale.
+shared by every client of that category and city until it is stale.
 
 ## Choosing
 

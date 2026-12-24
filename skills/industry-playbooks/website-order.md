@@ -36,16 +36,17 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
 
 Each step needs the one before it signed off. Nothing starts early.
 
-0. **Intake and payment.** The first question is "Do you have a
-   website?" (4lz): no site is a new site, a site is an upgrade (4ls).
-   The sector is an open question kept in the client's words; no list
-   of sectors is shown and a sector outside ours is added, never
-   refused (4ph, 4pi). The stages: business and goal; brand taste (two
-   or three liked sites become the order's benchmarks, or three style
-   directions when none are named); scope and tools; launch logistics;
-   local details, and
-   the language question (5bf). Missing assets are flagged and filled with
-   placeholder copy and Nano Banana 3 pictures; the deliverable list is
+0. **Intake and payment.** Intake is an open talk: no fixed first question
+   and no stages (5by, over the first question of 4lz). Whether the client
+   has a website, taken from what they say, decides new site or upgrade
+   (4ls). The sector is kept in their words; no list of sectors is shown
+   and a sector outside ours is added, never refused (4ph, 4pi). Before
+   building the talk must give: business and goal, brand taste (two or
+   three liked sites become the order's benchmarks, or three style
+   directions when none are named), scope and tools, launch logistics,
+   local details and the language answer (5bf). Missing assets are flagged
+   and filled with placeholder copy and Nano Banana 3 pictures; the
+   deliverable list is
    confirmed by the client's word "Confirmed" before building (4pj). An
    upgrade records a change list against the current site, each page,
    product and service marked keep, change, remove or add (4py).
@@ -84,20 +85,20 @@ Each step needs the one before it signed off. Nothing starts early.
    then the chat agent asks for feedback and adjusts one concept. On our own
    site the five are shown to the owner with a recorded go (4ld).
 3. **Concept pictures** (LEDGER 4kp, 4qf, 4qj). No picture call before
-   five concepts are approved. The generation-specialist, who makes
-   them and does not sign, turns each approved concept into one prompt
-   that exactly represents it and reviews it before a paid call; Nano
-   Banana 3 makes one picture per concept, through fal (4qi): the
-   first screen of the landing page as a 16:9 desktop shot, with one
-   rendered 3D centrepiece and a few floating glass data cards, the
-   real wordmark and the concept's palette and type. No Arabic text
-   goes in a picture or its prompt (4qg); the concept's Arabic headline
-   sits beside the picture as text. Blender only where a real object
-   must keep its exact shape. The creative-director ranks the pictures
-   against the references, each `premium` or `not premium` (a `not
-   premium` picture returns). Artifact `website-concept-pictures`.
-   Reviewers: quality-reviewer (spelling, artefacts), marketing-
-   strategist (fit to the business read). Sign-off: creative-director.
+   five concepts are approved. The generation-specialist, who makes them
+   and does not sign, turns each approved concept into one prompt that
+   exactly represents it and reviews it before a paid call; Nano Banana 3
+   makes one picture per concept, through fal (4qi): the first screen of
+   the landing page as a 16:9 desktop shot, with one rendered 3D
+   centrepiece and a few floating glass data cards, the real wordmark and
+   the concept's palette and type. No Arabic text goes in a picture or its
+   prompt (4qg); an Arabic headline, where the client chose Arabic, sits
+   beside the picture as text. Blender only where a real object must keep
+   its exact shape. The creative-director ranks the pictures against the
+   references, each `premium` or `not premium` (a `not premium` picture
+   returns). Artifact `website-concept-pictures`. Reviewers:
+   quality-reviewer (spelling, artefacts), marketing- strategist (fit to
+   the business read). Sign-off: creative-director.
    The client sees the five pictures and picks one: the pick and
    comments are recorded and a picture turned down feeds the lessons.
    The client picks when ready, within the day; the build starts the

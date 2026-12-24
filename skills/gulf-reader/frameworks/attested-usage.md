@@ -11,9 +11,12 @@ Modern Standard line win where nothing settles it.
 
 ## The seven steps
 
-Before launch no new paid model run is made (`LEDGER.md` 4wa): Arabic
-the gate has not already passed shows English. The Claude Opus reads in
-steps 1 and 2 run in the weekly upgrades after launch.
+Before launch no new paid model run is made (`LEDGER.md` 4wa); the
+Claude Opus reads in steps 1 and 2 run in the weekly upgrades after
+launch. The language the client chose is always made (5bf): an Arabic
+piece the gate has not passed is held and says so; it never silently
+becomes English. Dialect only when the client asks (4rh, 4um); else
+Modern Standard.
 
 1. **Two blind reads.** The gulf-reader reads the text for the named
    buy. Claude Opus (the `arabic-second` seat of `org/runtime.json`)
@@ -35,9 +38,9 @@ steps 1 and 2 run in the weekly upgrades after launch.
 5. **Voice.** For audio, ElevenLabs Scribe transcribes the generated
    audio; the transcript must match the script word for word, and every
    mispronounced name and number is flagged. No model rates the accent
-   (Gemini never touches Arabic): write "accent not verified" and use
-   Modern Standard. Any mismatch is regenerated or rewritten, not
-   argued.
+   (Gemini never touches Arabic): write "accent not verified"; the voice
+   speaks Modern Standard unless the client asked for a dialect. Any
+   mismatch is regenerated or rewritten, not argued.
 6. **Record.** One sheet per piece:
    [the sheet](../templates/review-attested-usage-sheet.md).
 7. **Never claim a person.** No client is told, in any document or

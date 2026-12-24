@@ -254,18 +254,18 @@
   ]},
   {"file":
    "attested-usage.md",
-   "hash":"51a6261107",
+   "hash":"b9d65fc222",
    "tags":[
    "line","read","source","word","attested","dated","plain","attestation"
   ],"sections":[
    [1,1,"The attested-usage check"],
    [12,2,"The seven steps"],
-   [46,2,"What counts as a source"],
-   [60,2,"Reading the result"],
-   [72,2,"A small panel of people is a signal, not a source"],
-   [84,2,"Limits to state"],
-   [92,2,"Choosing how much attestation a line needs"],
-   [109,2,"Traps and a worked case"]
+   [49,2,"What counts as a source"],
+   [63,2,"Reading the result"],
+   [75,2,"A small panel of people is a signal, not a source"],
+   [87,2,"Limits to state"],
+   [95,2,"Choosing how much attestation a line needs"],
+   [112,2,"Traps and a worked case"]
   ]},
   {"file":
    "dialect-markers-by-country.md",

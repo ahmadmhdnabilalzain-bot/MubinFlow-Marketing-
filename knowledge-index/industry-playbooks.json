@@ -467,17 +467,17 @@
   ]},
   {"file":
    "sector-benchmarks.md",
-   "hash":"d5eb5112ee",
+   "hash":"621b029911",
    "tags":[
    "page","cent","health","education","figure","global","sample","states"
   ],"sections":[
    [1,1,"Sector benchmarks and UAE market facts"],
    [5,2,"How to use these numbers"],
-   [25,2,"Search ads by sector [S1]"],
-   [49,2,"What the pattern says"],
-   [57,2,"UAE counter-figures: what exists"],
-   [99,2,"UAE market facts used across the pack"],
-   [117,2,"Calendar facts"]
+   [26,2,"Search ads by sector [S1]"],
+   [50,2,"What the pattern says"],
+   [58,2,"UAE counter-figures: what exists"],
+   [100,2,"UAE market facts used across the pack"],
+   [118,2,"Calendar facts"]
   ]},
   {"file":
    "sources.md",
@@ -638,18 +638,18 @@
   ]},
   {"file":
    "website-order.md",
-   "hash":"2060fac85d",
+   "hash":"96bc8b906b",
    "tags":[
-   "concept","round","client","never","every","picture","step","approves"
+   "client","concept","round","never","every","picture","step","approves"
   ],"sections":[
    [1,1,"The website order: who makes, who reviews, what done me…"],
    [7,2,"The rule that comes first"],
    [35,2,"The steps, in order"],
-   [162,2,"The order file (LEDGER 4kh)"],
-   [177,2,"The loop: back and forth until everyone agrees (LEDGER …"],
-   [211,2,"What \"done\" means"],
-   [222,2,"The record"],
-   [235,2,"Common mistakes"]
+   [163,2,"The order file (LEDGER 4kh)"],
+   [178,2,"The loop: back and forth until everyone agrees (LEDGER …"],
+   [212,2,"What \"done\" means"],
+   [223,2,"The record"],
+   [236,2,"Common mistakes"]
   ]}
  ]}
 ]}

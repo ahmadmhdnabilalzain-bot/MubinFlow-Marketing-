@@ -77362,12 +77362,12 @@
   },
   {
    "id": "skills/gulf-reader/frameworks/attested-usage.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "Arab resident of another nationality. Gemini never touches ",
-    "Arabic ⏎ literally, with the gender it hears. The English ",
-    "must match the"
+    "piece the gate has not passed is held and says so; it ",
+    "never silently ⏎ becomes English. Dialect only when the ",
+    "client asks (4rh, 4um); else"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78371,7 +78371,7 @@
    "kinds": "all",
    "words": [
     "never as a promise or a target. ⏎ - Global and agency ",
-    "lists are a sanity check only, never a target or a"
+    "lists are a sanity check only: never a target, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78412,7 +78412,7 @@
   },
   {
    "id": "skills/industry-playbooks/website-order.md",
-   "rules": 24,
+   "rules": 25,
    "kinds": "website",
    "words": [
     "dialect only when the client asks for it. The ",
@@ -103233,7 +103233,7 @@
     "skills/trend-analyst/library/g11/example-culture-map-nak",
     "hla-bakehouse.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "neighbourhood WhatsApp groups; insider word: \"starter\"; ",
@@ -103730,7 +103730,7 @@
   },
   {
    "id": "skills/trend-analyst/playbooks/refresh-category-rivals.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "or that the brand's own site links. Done when at least ",
