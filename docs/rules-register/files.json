@@ -56604,7 +56604,7 @@
   },
   {
    "id": "skills/compliance/people-consent-in-media.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "sections 3 and 4; do not restate it here. The labels for ",
@@ -76758,9 +76758,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "1. Decide if AI is right. Do not use AI for: the logo or ",
-    "core brand ⏎ 5. Make at most two, the request written to ",
-    "pass (4k); reject on a"
+    "1. Decide if AI is right. Do not use this playbook for: a ",
+    "logo (its symbol is ⏎ 5. Make at most two, the request ",
+    "written to pass (4k); reject on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85957,12 +85957,12 @@
   },
   {
    "id": "skills/media-generation/judging.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "gives, against the brief, with evidence, and cite it: ",
-    "never say you ⏎ the transcriber may be wrong. Do not spend ",
-    "an attempt until the"
+    "never say you ⏎ reference; in video, by the watching note, ",
+    "never by frames (4ox)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86084,7 +86084,7 @@
   },
   {
    "id": "skills/media-generation/references-consistency.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "for files it stores; the agent never uploads a client's ",

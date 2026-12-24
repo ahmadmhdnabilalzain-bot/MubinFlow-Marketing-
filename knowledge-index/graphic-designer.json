@@ -864,9 +864,9 @@
   ]},
   {"file":
    "licensing.md",
-   "hash":"21e16a64d0",
+   "hash":"e4a3f81383",
    "tags":[
-   "fonts","licence","arabic","terms","file","image","asset","client"
+   "fonts","licence","arabic","file","terms","image","asset","client"
   ],"sections":[
    [1,1,"Licensing: stock, fonts, icons, AI output"],
    [5,2,"When to use"],
@@ -874,12 +874,12 @@
    [17,2,"Pictures"],
    [28,2,"Fonts"],
    [49,2,"Icons, illustrations, music, video"],
-   [58,2,"AI output"],
-   [71,2,"Worked mini-example"],
-   [78,2,"Failure modes"],
-   [85,2,"If results are bad, check first"],
-   [93,2,"Choosing"],
-   [106,2,"Traps"]
+   [56,2,"AI output"],
+   [69,2,"Worked mini-example"],
+   [76,2,"Failure modes"],
+   [83,2,"If results are bad, check first"],
+   [91,2,"Choosing"],
+   [104,2,"Traps"]
   ]},
   {"file":
    "make-then-filter.md",
@@ -1034,21 +1034,21 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"f47d77e723",
+   "hash":"8547c4138f",
    "tags":[
-   "screens","product","frame","labels","shows","capture","design","live"
+   "screens","product","capture","frame","design","labels","real","shows"
   ],"sections":[
    [1,1,"Product interface in design: screens, labels, figures, …"],
    [5,2,"When to use"],
    [15,2,"The rule"],
    [22,2,"Method"],
-   [58,2,"Device frames"],
-   [81,2,"Dark mode, language, region"],
-   [90,2,"Worked mini-example"],
-   [102,2,"Failure modes"],
-   [110,2,"If results are bad, check first"],
-   [116,2,"Choosing"],
-   [127,2,"Traps"]
+   [57,2,"Device frames"],
+   [80,2,"Dark mode, language, region"],
+   [89,2,"Worked mini-example"],
+   [101,2,"Failure modes"],
+   [109,2,"If results are bad, check first"],
+   [115,2,"Choosing"],
+   [126,2,"Traps"]
   ]},
   {"file":
    "register.md",
@@ -2205,7 +2205,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"8fddf63e22",
+   "hash":"8f9210b638",
    "tags":[
    "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
@@ -2213,14 +2213,14 @@
    [6,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [68,2,"Repair route for a flawed picture"],
-   [90,2,"Time for the compliant alternative"],
-   [96,2,"Decision points"],
-   [105,2,"Quality gate"],
-   [111,2,"Output"],
-   [115,2,"Failure modes"],
-   [122,2,"Effort"],
-   [129,2,"Choosing"],
+   [67,2,"Repair route for a flawed picture"],
+   [89,2,"Time for the compliant alternative"],
+   [95,2,"Decision points"],
+   [104,2,"Quality gate"],
+   [110,2,"Output"],
+   [114,2,"Failure modes"],
+   [121,2,"Effort"],
+   [128,2,"Choosing"],
    [144,2,"Traps"]
   ]},
   {"file":
@@ -2266,9 +2266,9 @@
   ]},
   {"file":
    "banners.md",
-   "hash":"a314a2214b",
+   "hash":"c62b8a57ee",
    "tags":[
-   "sizes","animated","read","networks","display","file","page","small"
+   "sizes","animated","read","networks","display","file","html5","page"
   ],"sections":[
    [1,1,"Playbook: display banner set, static and animated"],
    [6,2,"Trigger"],
@@ -2304,7 +2304,7 @@
   ]},
   {"file":
    "build-a-modular-kit.md",
-   "hash":"76d04c6107",
+   "hash":"de534e8d7e",
    "tags":[
    "master","test","copy","campaign","done","lock","field","arabic"
   ],"sections":[
@@ -2459,7 +2459,7 @@
   ]},
   {"file":
    "piece-with-pages.md",
-   "hash":"876e95fea1",
+   "hash":"d242d1f897",
    "tags":[
    "cover","spread","done","pages","chart","device","edition","every"
   ],"sections":[

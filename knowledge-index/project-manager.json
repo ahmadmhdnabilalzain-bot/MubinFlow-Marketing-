@@ -757,9 +757,9 @@
   ]},
   {"file":
    "lessons-register.md",
-   "hash":"2c011b3927",
+   "hash":"38fb341cc6",
    "tags":[
-   "lessons","project","decision","reviewed","register","date","issue",
+   "lessons","project","reviewed","decision","register","date","issue",
    "read"
   ],"sections":[
    [1,1,"Lessons register, decision log and issue log"],

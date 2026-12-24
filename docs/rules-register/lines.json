@@ -43618,6 +43618,19 @@
    ]
   },
   {
+   "id": "org/pool-ingests.json:264617",
+   "file": "org/pool-ingests.json",
+   "line": 264617,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,
