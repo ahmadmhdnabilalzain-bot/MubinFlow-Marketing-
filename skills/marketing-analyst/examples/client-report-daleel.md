@@ -62,14 +62,14 @@ is outside this report and there is no rebate or mark-up.
      cost per job is AED 82.2.
    - So what: 31% of first-time customers book again within twelve
      months, so paid cost is the figure to improve.
-   - Now what: `ppc-specialist` tightens keywords and adds negatives by
+   - Now what: we tighten keywords and add negatives by
      2026-04-10; expect paid cost below AED 70 `[judgment]`.
    - Evidence: the channel figures above.
 2. Growth is real once Ramadan is aligned.
    - What: 14.7 jobs a day on Ramadan days in 2026 against 12.1 in 2025,
      +22%; the raw month gives +16.5%.
    - So what: the calendar hid some of the improvement.
-   - Now what: `marketing-analyst` keeps event-aligned comparisons in
+   - Now what: we keep event-aligned comparisons in
      every report, from the 2026-05-04 report.
    - Evidence: 2026 Ramadan days 1 to 19 March, 280 jobs; Eid days 20 to
      22, 36 jobs (12.0 a day); days 23 to 31, 136 jobs (15.1 a day).
@@ -94,12 +94,12 @@ is outside this report and there is no rebate or mark-up.
 ## Recommendations
 Each: recommendation; owner; cost (AED); expected effect; deadline; client
 decides.
-1. Move AED 1,500 a month from Al Ain ads to reviews; `ppc-specialist`;
+1. Move AED 1,500 a month from Al Ain ads to reviews; us;
    AED 1,500 a month; loses about 26 ad jobs a month (1,500 / 58.1) and
    must add more in Al Ain; 2026-04-14; client decides: yes.
-2. Add a response-time tile for emergency calls; `marketing-analyst`;
+2. Add a response-time tile for emergency calls; us;
    no added spend; measures time to answer; 2026-04-20; client decides: no.
-3. Agree the April to September capacity plan; `account-manager`; no added
+3. Agree the April to September capacity plan; us; no added
    spend;
    marketing can slow when technicians are full; 2026-04-30; client
    decides: yes.
@@ -113,8 +113,8 @@ decides.
   September); no Eid in April.
 - Risk: technician capacity in the peak; we slow ads when the dispatcher
   reports full days.
-- Risk: paid cost above AED 90 for two days; the alert goes to
-  `performance-lead` the same day.
+- Risk: paid cost above AED 90 for two days; we act the same
+  day.
 - Risk: calls before 2026-03-06 were not tracked; we keep rates from that
   date only.
 
@@ -135,8 +135,8 @@ decides.
 |---|---|---|
 | Client decision on Al Ain reviews | Khalid (owner) | 2026-04-14 |
 | Contracts column in the job log | Mariam (dispatcher) | 2026-04-15 |
-| Judge Al Ain jobs per dirham (8 weeks) | `marketing-analyst` | 2026-06-09 |
-| Answer: why paid cost is AED 82.2 | `marketing-analyst` | 2026-04-06 |
+| Judge Al Ain jobs per dirham (8 weeks) | Us | 2026-06-09 |
+| Answer: why paid cost is AED 82.2 | Us | 2026-04-06 |
 
 ## Hand-off
 | To | What they do next | By |

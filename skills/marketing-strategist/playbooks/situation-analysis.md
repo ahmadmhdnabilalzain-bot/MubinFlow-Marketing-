@@ -50,9 +50,10 @@ CRM or booking records.
    factor of 2 or the gap is explained.
 4b. **Costed reach test.** For a niche, a platform's reach figure is
    relative size, not people. Do not size the audience from it.
-   1. Run a small costed reach test: a stated spend over a stated
-      number of days, and the unique people it reached (from the
-      platform's own reach count for that campaign).
+   1. Use a reach test the client has already run: its spend, days and
+      unique people reached (the platform's own reach count). If none,
+      write it as a proposed test (spend, days) for the client to
+      approve, and leave the verdict open until it has run.
    2. Cost per person = spend over unique people. Note the average
       frequency of the test.
    3. Cost to reach the share wanted at the frequency wanted = audience
@@ -159,5 +160,5 @@ wrong in a stated way. The goal arithmetic appears on page one.
 ## Effort
 
 Two to four working days for a new account; one day for a refresh.
-Interviews and data access are the usual delay: request them on day
-one.
+Data access and written answers are the usual delay: ask in the app on
+day one.

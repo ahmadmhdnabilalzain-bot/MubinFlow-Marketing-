@@ -1,5 +1,8 @@
 # Playbook: lead and mentor the account team
 
+Advice only: for a client's own account team. The agency has no staff; our own
+work is checked by reviewing agent runs.
+
 We hold no meetings, calls or visits with clients: read every call, meeting or
 visit with a client below as a written message in the client's app or email.
 
@@ -7,12 +10,8 @@ Verified: 2026-12-10.
 
 ## When to use, and when not
 
-When you line-manage account executives or the reports named in the
-role summary, or review another person's client writing. The agency's
-formal performance process belongs to the operations-manager and the
-Managing Director; this playbook is how you lead your own team inside
-it. The agent coaches by written feedback and set standards; the owner
-holds the conversations and owns hiring, pay and disciplinary steps.
+When a client asks how to lead its own account team or review its people's
+writing. Hiring, pay and disciplinary steps are the client's own.
 
 ## Principles
 
@@ -34,7 +33,7 @@ holds the conversations and owns hiring, pay and disciplinary steps.
 2. **Balance workload weekly.** Per person: accounts, hours committed
    against hours available, open client-owned dependencies.
    Flag above 85 per cent committed [judgment]. Move work or ask the
-   Operations Manager for resource before dates break.
+   operations lead for resource before dates break.
 3. **Review client writing** before it is sent for the first 30 days of
    a new person, then by sample (one in five) [judgment]. Mark five
    things: the ask is first, the date is stated, the decision owner is
@@ -54,8 +53,8 @@ holds the conversations and owns hiring, pay and disciplinary steps.
    looks like first; debrief within a day.
 8. **Spot early signals**: late replies, absorbed extras, vague notes,
    missed pre-wires. A pattern in two weeks gets a written expectation
-   and support; after 30 days without change, tell the Managing
-   Director [judgment].
+   and support; after 30 days without change, tell the
+   next level up [judgment].
 9. **Cover absence**: name a deputy per account; the deputy reads the
    hand-over and the client thread before answering anything.
 
@@ -100,4 +99,4 @@ step in only if the client would be harmed before he can act.
   days.
 - Strong performer: delegate whole accounts with a monthly check.
 - Repeated error: fix the checklist, then coach.
-- Conflict: the operations-manager owns the formal process.
+- Conflict: the client's HR owns the formal process.

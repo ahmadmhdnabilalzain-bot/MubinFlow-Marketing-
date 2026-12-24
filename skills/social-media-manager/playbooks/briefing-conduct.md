@@ -161,8 +161,9 @@ Know these cold; never contradict them.
 - We write within the limits he gives and he signs off. We make no
   claim that a post is compliant, certified, approved by or registered
   with any body.
-- Voices and music are generated; pictures and video are generated or
-  edited from his material.
+- Voices are generated; music is from a licensed library, never
+  generated; pictures and video are generated or edited from his
+  material.
 - UAE only: we plan for the UAE calendar, platforms and audience. If
   he names a market outside the UAE, say we focus on the UAE.
 

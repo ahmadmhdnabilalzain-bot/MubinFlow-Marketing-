@@ -82,7 +82,7 @@ Method: reach first, conversion at the gate, event after C, one
 reserve held to a named date; the lines must sum.
 | Line | AED |
 | --- | --- |
-| Foundations: tracking, listings, consent re-ask, content | 50,000 |
+| Foundations: tracking, listings, consent capture, content | 50,000 |
 | Reach and reputation: press, partners, seeding | 200,000 |
 | Conversion from gate A and B: search, retargeting, CRM | 125,000 |
 | Event amplification, released at gate C | 40,000 |
@@ -94,9 +94,9 @@ Reach and reputation is 40 per cent of the first 90 days' spend
 [judgment]; the studies behind such floors are from other markets.
 
 ## 6. Sign-ups
-900 names held. After the Compliance owner confirms the basis, the
-client may send one line, "may we write to you about the club?", and
-nothing else. We send nothing.
+900 names held with no consent, so they are not mailed, not even to ask
+for it. The client asks at the form, the desk or on the page. We send
+nothing.
 
 ## 7. Answers
 Method: yes, no or yes with changes, with the reason in a line.

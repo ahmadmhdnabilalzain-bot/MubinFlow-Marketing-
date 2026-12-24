@@ -2,6 +2,8 @@
 
 Advice only: clients pay in full before work, and no agent offers or negotiates
 a price.
+Advice for a CLIENT'S own renewals only: the agency has no term and no renewal
+(4nr).
 
 Invented client, invented figures. Tharwa Advisory pays a package fee P
 per period (no price is set yet, 5ca), term ending 31 March. Uses

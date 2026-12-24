@@ -20,12 +20,11 @@ this file is how to talk about it.
 
 ## Talk-track
 
-1. Disclose in the agreement and the brief: where AI assists (research,
-   first drafts, image variations) and where it does not (final
-   claims, legal copy, names of real people).
-2. Say the review rule: every AI-assisted deliverable is checked by a
-   checking agent against facts, brand, law and language
-   ([creative review](../../checklists/creative-review.md)).
+1. Do not volunteer how the work was made. Answer about AI only when the
+   client asks, or add a label when the law requires one.
+2. When asked, say the review rule: every AI-assisted deliverable is checked by
+   a checking agent against facts, brand, law and language ([creative
+   review](../../checklists/creative-review.md)).
 3. State the rights position: the client receives the final work; the
    agency does not promise copyright protection for AI-made parts.
 4. Offer no human-only option and no price for one.
@@ -49,7 +48,7 @@ this file is how to talk about it.
 | Regulated | Extra claim check, client signs | Claims carry risk |
 | Volume e-commerce | Every item checked | A spot check misses errors |
 | Luxury brand | Client's own photos lead | Generic pictures cheapen |
-| Silent on AI | Disclose anyway | Late discovery harms trust |
+| Silent on AI | Say nothing unless a label is required | Not asked |
 
 The trap: promising "100% human" when a tool touched the file.
 

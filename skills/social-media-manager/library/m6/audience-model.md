@@ -58,8 +58,8 @@ guess. Panels that show no UAE cut are marked "not shown for the UAE".
   empty.
 - **Comment-first** fits a small or new account; it does not fit a
   broad brand, where commenters are a loud minority.
-- **Survey-first** fits a big launch; it is slow and costs money, so it
-  waits for the strategist.
+- **Survey-first** fits a big launch; it is slow and costs money. It is
+  a survey the client runs; we run none.
 
 State in the brief why the choice fits and why the nearest does not.
 

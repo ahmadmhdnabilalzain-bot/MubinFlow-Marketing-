@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+Advice for a CLIENT'S own renewals only. The agency has no term and no renewal
+(4nr): one order at a time, and no agent renews our own clients.
+
 Read when a package, a licence or a project-based relationship nears
 its end, or when you plan the year's accounts. Renewal is won in the
 months before it, not at the date; a series of reviews in which the

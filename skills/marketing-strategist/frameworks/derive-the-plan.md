@@ -80,8 +80,9 @@ out X." A vague wish is not a request. A request that seems wrong but
 is clear still wins; name the risk once.
 
 ## Worked
-Jabal Accounting (referral-led, four people): asked for motion
-graphics on TikTok. Choice: LinkedIn and Instagram, 50% carousels and
+Jabal Accounting (referral-led, four people): wondered about
+"something moving, maybe TikTok" (a vague wish, not a request).
+Choice: LinkedIn and Instagram, 50% carousels and
 40% pictures. Then "pictures only": carousels stay (they are
 pictures), reels drop, and the line says it leaves out films of the
 owner.

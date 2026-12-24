@@ -7,7 +7,7 @@ Verified: 2026-12-10.
 ## When to use, and when not
 
 When a signed-off brief becomes assets for print, digital, broadcast
-or retail, and when finished assets go to the client or a media owner.
+or retail, and when finished assets go to the client.
 Craft rules sit in the owning packs: film in video-production and
 film-editor, design in graphic-designer, formats in
 [platform-specs](../../platform-specs/SKILL.md), outdoor in
@@ -45,11 +45,11 @@ logged.
 7. **Final delivery pack**: approved masters, all adaptations, source
    files if the contract gives them, rights and usage note, expiry
    dates, a README of names and versions, a checksum list for large
-   files. Delivered through the client's agreed route (shared drive or
-   the media owner's portal), never by personal chat.
+   files. Delivered to the client in the app; the client sends them to any
+   media owner. Never by personal chat.
 8. **Delivery log**: asset, version, recipient, route, date and hour,
-   confirmation of receipt. Chase unconfirmed deliveries for outdoor
-   and broadcast the same day; their cut-off dates are fixed.
+   confirmation of receipt by the client. For outdoor and broadcast the
+   client sends and chases; remind it of the fixed cut-off dates.
 9. **Retire and archive**: expiry dates for rights and offers diarised;
    old versions marked superseded, never deleted from the record.
 
@@ -91,7 +91,7 @@ broadcast or cinema, the supplier's technical delivery sheet governs.
 
 ## Worked example: Rimal Roastery capsule launch
 
-One master film (30 s, 16:9). Tracker rows: 9:16 reel (15 s), 1:1
+One master film (30 s, 16:9). Tracker rows: 9:16 reel (30 s), 1:1
 paid (10 s), Arabic subtitles, an in-store poster (A2), an email header.
 The Arabic subtitle row is returned once: the roast name had been
 translated, not transliterated. The QC gate catches a QR code on the

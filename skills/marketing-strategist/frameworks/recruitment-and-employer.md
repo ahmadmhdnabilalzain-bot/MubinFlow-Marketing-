@@ -66,8 +66,8 @@ line, and is never hidden inside customer metrics.
   must be the client's approved facts. Job advertising rules and
   discrimination limits in adverts go to the compliance owner
   ([compliance](../../compliance/SKILL.md)); this pack states none.
-- The agency does not contact candidates. Outreach to named people
-  waits for the client's release (LEDGER 4a).
+- The agency does not contact candidates. The client does any outreach
+  to named people; we never do.
 
 ## Worked mini-example: Daleel Home Care (fictional)
 

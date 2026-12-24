@@ -13,12 +13,12 @@ rest is method, marked `[judgment]`.
    Keep the schema flat; use `required` fields and `enum`s for results
    [S16].
 3. Ask for, per question: result (`answered`, `not-applicable`,
-   `not-answered`), whether a problem was found, a plain-words answer,
-   confidence 0 to 1, and the `from` and `to` times [judgment].
+   `not-answered`), a plain-words description of what is seen or
+   heard, confidence 0 to 1, and the `from` and `to` times [judgment].
 4. Allow "not-answered" explicitly and say that a guess is worse than a
    gap; the model fills silence otherwise [judgment].
 5. Do not tell the model who made the film or what it should be;
-   judge what is seen and heard [judgment].
+   it describes what is seen and heard [judgment].
 6. Put a system instruction in `system_instruction` for the stable
    rules, and the questions in `input` [S17].
 
@@ -33,35 +33,33 @@ rest is method, marked `[judgment]`.
   been scored [judgment]. Gemini judges nothing (4nb): no
   decision model is used for yes, no or score answers.
 
-## Two viewers
+## Who finds faults
 
-Ask two different viewers (two model families, both watching the film; no
-frames go to Claude, 4ox) and keep the stricter answer per question: a found
-problem beats a clean answer; a lower confidence is kept; a viewer that cannot
-hear does not veto sound [judgment]. Disagreement of one grade or more goes to
-the reviewing Claude seat for a verdict; Gemini decides nothing.
+Gemini only describes (4nb; [boundaries](boundaries.md)). The reviewing
+Claude seat reads the note and the code-measured figures and finds the
+faults; no frames go to Claude (4ox). Where the note and a measurement
+disagree, the measurement wins [judgment].
 
 ## Scoring the viewer itself [judgment]
 
 - Keep ten films with known faults (a typo in a title, a dropped
-  audio, a wrong price, a cut at 00:07) and score recall each time the
-  model string or prompt changes.
-- Report: found, missed, false alarms. A viewer with recall under 80
-  percent on a fault class is not used alone for that class.
+  audio, a wrong price, a cut at 00:07) and score, each time the model
+  string or prompt changes, whether the note describes each one.
+- Report: described, missed, invented. Where recall is under 80 percent
+  on a fault class, rely on code measures for that class.
 - Re-run on a model change, including a routed one (`platform-map.md`).
 
 ## Choosing the model [judgment]
 
-Hydrogen first; send to Carbon only the films where the two disagree
-with an earlier viewer or where the fault class is subtle (small
-print, fast action). Record cost per film for each; stop upgrading when
-the extra recall costs more than a second viewer pass.
+Hydrogen first; send to Carbon only the films with subtle detail to
+describe (small print, fast action). Record cost per film for each; stop
+upgrading when the extra recall is not worth its cost.
 
 ## What goes wrong
 
 1. Fluent but unspecific answers ("the pacing is energetic"): demand a
    time and a quoted word or described frame.
-2. Over-flagging: the model finds a problem in every film. Add known
+2. Invented detail: the note reports what is not there. Add known
    clean films to the test set.
 3. Missed small text at default resolution: re-run the clip at `high`.
 4. Sound questions answered from the picture: ask for a heard quote.

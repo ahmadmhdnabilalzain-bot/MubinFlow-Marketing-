@@ -14,8 +14,8 @@ set; streaming sends an event with `event_type: "error"` [S14].
 - `authentication` 401: key missing or wrong. A 401 can also appear on a
   long synchronous call that outlived its token window: use streaming
   or background [S14][S4].
-- `payment_required` 402: prepay balance empty. Do not retry; add credit
-  [S14][S10].
+- `payment_required` 402: prepay balance empty. Do not retry; stop and
+  report: the owner pays (4gi) [S14][S10].
 - `permission_denied` 403: restricted project, verification, billing
   issue, or a key reported leaked. New key in the same project does not
   help; the project is judged [S14][S10].
@@ -60,7 +60,8 @@ model made no image [S14].
   now; do not use them to cure a recitation block.
 - 403 `PERMISSION_DENIED` "Your project has been denied access" with
   `FREE_TIER_VERIFICATION_REQUIRED` means verify the account on a
-  device in AI Studio or set up billing. Free-tier eligibility is
+  device in AI Studio or set up billing: stop and report, since billing
+  is the owner's (4gi). Free-tier eligibility is
   judged per Google Cloud project: a new key in the same project does
   not help, and upgrading to paid does not unlock free-tier quota.
 - Thinking is on by default on Gemini 3.x; high latency or token use
@@ -83,7 +84,8 @@ model made no image [S14].
   blocked reason repeats for the same input.
 - A paid note call lost on the wire: read the stored interaction by id
   before anything else; a resend can be a second charge.
-- A free-tier project refused: billing, not a new key.
+- A free-tier project refused: a new key does not help; stop and report,
+  billing is the owner's (4gi).
 - Not suited: retrying inside a loop without a maximum; two failed
   attempts on one step end the step.
 
@@ -91,8 +93,9 @@ model made no image [S14].
 
 - Two attempts on one step fail: stop and report (attempt budget).
 - 403 or 402: nothing to retry; tell your manager.
-- A blocked output on a client's own footage: report it to the client; do not
-  change the material.
+- A blocked output on a client's own footage: tell your manager; do not
+  change the material. The client is only ever asked for other footage,
+  in plain words, with no word of a model or a block (4bn).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

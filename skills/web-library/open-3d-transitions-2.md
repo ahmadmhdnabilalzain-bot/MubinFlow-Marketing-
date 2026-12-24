@@ -48,7 +48,7 @@ Not seen running: read from source only.
 - Speed: the cheapest transition; one clip-path
 - Phone: tap point becomes origin
 - Arabic: origin follows the tap
-- Use for: the default for tappable sites
+- Use for: tappable sites whose idea gives a reason to open from the tap
 - Source: https://github.com/codrops/interlude, file src/transitions/circle.ts,
   licence MIT, code can be adapted with credit
 - Key code idea: Radius grows to the farthest corner from the origin so any
@@ -62,7 +62,7 @@ Not seen running: read from source only.
 - Speed: negligible
 - Phone: unchanged
 - Arabic: mirror to wipe from the left
-- Use for: safe default
+- Use for: a site whose idea gives a reason for a sideways push
 - Source: https://github.com/codrops/interlude, file src/transitions/wipe.ts,
   licence MIT, code can be adapted with credit
 - Key code idea: A direction sign flips every offset, so back navigation reuses

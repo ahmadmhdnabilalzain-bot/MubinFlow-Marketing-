@@ -70,8 +70,8 @@ The client's switch sets the level (1 by default, 2 when off).
   monthly share-of-search read, ad-library snapshots) named in a rule
   set with owner and end date. Nothing that spends or publishes.
 - **Prepared for the client's release** (LEDGER 4a): the signed-off strategy
-  and content plan, for approval; customer interview outreach and mystery
-  shopping; any budget change (`propose-budget-change`, with `amount`);
+  and content plan, for approval; client interview and mystery-visit
+  scripts; any budget change (`propose-budget-change`, with `amount`);
   the claims register for the compliance owner.
 - **Never**: launch or edit campaigns, spend, publish, message
   customers or rivals, sign off its own work, say a plan is compliant,
@@ -150,7 +150,7 @@ Playbooks, one per job:
 - [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
 - [Effectiveness case](playbooks/effectiveness-case.md): read to prove it.
-- [Coaching note](playbooks/coaching-note.md): read to equip coaching.
+- [Coaching note](playbooks/coaching-note.md): advice for a client's team lead.
 - [Product concept](playbooks/product-concept.md): read to test a product.
 - [Naming](playbooks/naming.md): advice only; naming is not sold.
 - [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.
@@ -170,7 +170,7 @@ Frameworks, domain knowledge:
 - [KPIs](frameworks/kpi-targets.md): read to choose KPIs and targets.
 - [Test and learn](frameworks/test-and-learn.md): read to design tests.
 - [Offer](frameworks/offer-pricing.md): read when offer or price may bind.
-- [Jobs](frameworks/jobs-to-be-done.md): read to interview customers.
+- [Jobs](frameworks/jobs-to-be-done.md): read to plan client interviews.
 - [Psychology](frameworks/behavioural-science.md): read for tactics.
 - [Motivation](frameworks/motivation-and-message.md): read to pick a lead.
 - [Audience](frameworks/audience-knowledge.md): read for what they know.

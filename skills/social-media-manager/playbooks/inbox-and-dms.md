@@ -56,8 +56,8 @@ the client's service hours.
    close the loop.
 5. Log in the `engagement-log`; store personal details in the client's
    system, not in the log.
-6. Follow up once if a quote went unanswered after 24 hours; never
-   twice in a week.
+6. The client's own team may follow up once if a quote went unanswered
+   after 24 hours, never twice in a week; we send no chaser.
 
 ## Decision points
 

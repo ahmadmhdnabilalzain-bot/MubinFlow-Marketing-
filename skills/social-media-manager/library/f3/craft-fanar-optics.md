@@ -26,15 +26,15 @@ eye test before school restarts." Languages: Arabic and English.
 
 ## Step 2: pacing
 
-Model **B** (problem, method, result), 28 seconds, 6 beats.
+Model **B** (problem, method, result), 30 seconds, 6 beats.
 
 - 0 to 3 s: the question on screen, optometrist in frame, no logo.
 - 3 to 21 s: three steps, one beat each, the step number on screen
   (20-20-20 rule is general eye-care advice; the optometrist states
   it in her own words and signs the script).
-- 21 to 27 s: the action: "book before school restarts".
-- 27 to 28 s: hold on the booking line.
-Model A (hook-proof-close) was too short for three steps; model C
+- 21 to 28 s: the action: "book before school restarts".
+- 28 to 30 s: hold on the booking line.
+Model A (hook-proof-close) holds one proof, not three steps; model C
 (story) has no turn.
 
 ## Step 3: caption and the check
@@ -42,7 +42,7 @@ Model A (hook-proof-close) was too short for three steps; model C
 Instagram caption (English block):
 
 > How many hours of screens is too many for a seven-year-old?
-> Dr Huda, our optometrist, answers in 28 seconds.
+> Dr Huda, our optometrist, answers in 30 seconds.
 >
 > Book a child's eye test before school restarts: link in bio.
 

@@ -23,8 +23,8 @@ differ where they should.
      (`../../gulf-reader/frameworks/attested-usage.md`) attests it.
    - Names, places and units: local (Dh, km, Gulf place names).
    - Visual references: faces, clothes, settings, food and gestures
-     shown fit the audience of each variant; test the Arabic cover
-     with a reader on a phone. [S20]
+     shown fit the audience of each variant; check the Arabic cover
+     with the Arabic gate at phone width. [S20]
    - Calendar: Ramadan, Eid, National Day and school holidays differ
      from the English-speaking source market; see [UAE](../uae.md).
 3. Two variants, one asset: if the video has a voice, record each

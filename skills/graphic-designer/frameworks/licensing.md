@@ -40,8 +40,8 @@ Done when every image, font, icon, music or template has a line.
   installed on servers, nor offered as user-selectable fonts in
   products [S26].
 - Foundry fonts: desktop, web, app, e-book and broadcast licences are
-  separate; the seat count and page-view count matter. Buy the
-  licence for the final use and the client's name on it [judgment].
+  separate; the seat count and page-view count matter. A paid font
+  needs the owner: name it and ask; nothing is bought (4gi).
 - Convert to outlines for logo files only.
 - Approved fonts, substitutes and who may add one: see the fonts
   framework; this file holds the licence terms.
@@ -62,8 +62,8 @@ placement cannot show it, choose another. Music and footage go through
   output and any indemnity.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
-  found [unverified]. Treat AI output as possibly unprotectable: tell the
-  client, and claim no exclusive ownership of a symbol [judgment].
+  found [unverified]. Treat AI output as possibly unprotectable: record it
+  internally and claim nothing about owning a mark beyond our terms.
 - Do not remove embedded Content Credentials [S32].
 - Do not generate real people, trademarks or other brands' styles in
   a way that could confuse.

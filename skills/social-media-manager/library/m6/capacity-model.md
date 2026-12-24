@@ -12,15 +12,18 @@ when a calendar slips and when a client team will take over part of the
 work. Do not use it to bill: the costing analyst prices; this file
 counts hours.
 
+The hours model is for the client's own team. Ours is agent runs, the
+queue and an honest new date; we hire no one.
+
 ## Method
 
 Hours per week = sum over formats (count x hours per piece) + inbox
 (messages x minutes per message) + reporting + planning + meetings.
 Load = hours divided by the productive hours of the people on the
 account. Productive hours per person per week are a [judgment]: start
-at 30 of a 40-hour week and fix them from timesheets.
+at 30 of a 40-hour week and fix them from the client's timesheets.
 
-Starting hours per piece [judgment], to replace with the agency's own
+Starting hours per piece [judgment], to replace with the client's own
 timesheets after four weeks: static post 1.5; carousel 3; reel 5;
 story set 1; live 6 with rehearsal; creator post 2 of management time.
 Inbox: 3 minutes per message. Weekly report 2. Planning 2.

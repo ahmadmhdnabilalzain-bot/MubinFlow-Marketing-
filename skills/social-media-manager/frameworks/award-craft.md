@@ -47,7 +47,7 @@ Aim at a page and a half; write each part to be quoted alone.
 2. The insight: the data point, its source and date (60 words).
 3. The idea: one sentence, then one paragraph (80 words).
 4. The execution: the series recipe, platforms, languages, what was
-   made by whom, what was real, what was generated (150 words).
+   real, staged or labelled as generated (150 words).
 5. The results: each claim with its baseline, its control and its
    rung ([proof](proof-and-holdout.md)); spend stated (150 words).
 6. The record: permits, releases, labels, who approved (40 words).

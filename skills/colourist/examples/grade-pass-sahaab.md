@@ -22,8 +22,8 @@
 - Reference frames: face s2 at 50 per cent; room s1 at 25 per cent; a
   dark shot is not applicable: the film has no dark shot.
 - Delivery checks: peak 91 per cent, floor 4 per cent; BT.709 on all
-  three tags; phone check at half and full brightness passed on all
-  faces.
+  three tags; phone-class emulation at half and full brightness passed
+  on all faces (no real screen measured).
 - Rejected alternatives:
   - Chosen: CDL per shot, no LUT. Rejected: a cool LUT on all shots.
     Why: a look on skin could suggest a treatment result. Evidence:

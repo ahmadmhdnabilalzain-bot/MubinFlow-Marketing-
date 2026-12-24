@@ -49,6 +49,6 @@ How chosen: self-selected followers of the brand.
   take 7", not "travellers want". Grade: observed on followers.
 
 Cheapest test that can fail: two ad images, hard-shell against
-soft-sided, equal budget, stop at 30 purchases in each cell or 14
-days. If hard-shell does not win by a margin larger than the noise,
+soft-sided, equal budget, run at least 14 days and until each cell
+has 30 purchases. If hard-shell does not win by a margin larger than the noise,
 the claim is dropped.

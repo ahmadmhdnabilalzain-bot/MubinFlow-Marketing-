@@ -16,10 +16,11 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
 
 - Rule: one written brief per job. Quantity, size, stock and weight,
   colours (CMYK, spot), finish, file format, delivery date and place,
-  proof type, who signs it. Ask the vendor to confirm in writing.
-- Ask each vendor: which standard they print to, which press profile to
-  use, what file format they want, their proof type, their lead time,
-  their approval step. [judgment]
+  proof type, who signs it. The client sends it and collects the
+  vendor's written confirmation.
+- Through the client, ask each vendor: which standard they print to,
+  which press profile to use, what file format they want, their proof
+  type, their lead time, their approval step. [judgment]
 - Standards: offset sheet printing in the ISO 12647 family; Fogra
   publishes the process standards and profiles (a revision of ISO
   12647-2 was announced for training in January 2027), and ECI lists

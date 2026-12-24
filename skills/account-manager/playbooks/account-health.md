@@ -6,7 +6,7 @@ visit with a client below as a written message in the client's app or email.
 ## Trigger
 
 Monthly (health score), quarterly (business review and `account-plan` refresh),
-120 days before a renewal, and whenever a churn signal or an upsell trigger
+near the end of an order, and whenever a churn signal or an upsell trigger
 fires. Metrics and definitions are in
 [Account health metrics](../frameworks/account-health-metrics.md).
 
@@ -16,7 +16,7 @@ Artifact ids consumed: `account-plan` (prior), `client-report`,
 `engagement-log`, `agency-scorecard`, `status-report`, `client-brief` (Goal,
 target, ceiling, lead definition; Baseline).
 
-Contract and renewal date, invoices and payment history, the last three
+Order and its end date, invoices and payment history, the last three
 `client-report` and `client-update` documents, response-time and approval-time
 logs, satisfaction pulse results, stakeholder map, margin on the account.
 
@@ -45,7 +45,7 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    Lead checks the results. Three parts: (1) results
    against each goal, with status and cause; (2) what we learned and the plan
    for next quarter, with the expected range; (3) the decisions needed and
-   the renewal outlook. One page. Done when the
+   the next-order view. One page. Done when the
    buyer has approved the next quarter's focus in writing.
 6. **Spot upsell triggers** and test the fit: a goal met early, a new product or
    branch, a budget increase, a channel gap that blocks the goal. Numeric
@@ -54,10 +54,9 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    that caps results. Stop rule: no upsell while the primary goal is below 90
    percent of target or the health score is below 60; offer a diagnostic only.
    Done when each proposal states the business case in the client's goal metric.
-7. **Prepare renewal 120 days ahead.** Set the review date, collect the proof of
-   results, agree the next-year scope, check payment history. Done when the
-   renewal note has been answered and an outcome is logged at least 60 days
-   before the end date.
+7. **Show the results at delivery.** We have no term and no renewal: one order
+   at a time. After delivery the client may place a new order. Done when the
+   results are shown and any new order is logged.
 8. **Close the loop.** Share what changed since the last review and thank the
    client. Done when the next review date is set.
 
@@ -67,14 +66,13 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   cash: payment is in advance, so hold new work until paid; keep the work
   that drives the client's results running to the paid end [judgment].
 - Over-serviced account (hours above the sheet for three months): move the
-  extras to new order, with the data, before the
-  renewal.
+  extras to new order, with the data.
 - Single-threaded relationship (only one contact): add a second relationship in
   30 days by adding the next level to the written review.
 - Champion leaves: write to the successor within 10 working days, restate the
   value
   with the results record; see [roster review](roster-review.md).
-- Client asks for a discount to renew: none is given; renew at the owner's fixed
+- Client asks for a discount on a next order: none is given; the owner's fixed
   price or a smaller package (see
   [Negotiation and scope economics](../frameworks/negotiation-scope.md)).
 - Upsell while results are behind: fix first; offer only a diagnostic.
@@ -82,13 +80,12 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
 ## Quality gate
 
 Health scores are repeatable (a second person would score within one band),
-every red account has a named save owner, every renewal inside 120 days has a
-dated plan.
+every red account has a named save owner.
 
 ## Output
 
 `account-plan` (signed off by the Managing Director), QBR deck and notes,
-renewal outcome in the CRM.
+next orders in the CRM.
 
 ## Failure modes
 
@@ -97,7 +94,6 @@ renewal outcome in the CRM.
   termination email. Fix: the one-working-day rule.
 - Upselling to an unhappy client. Detect: a proposal in the same month as a
   missed target.
-- Treating renewal as a date, not a project.
 - Discounting without a trade. Detect: a lower fee with the same scope.
 
 For the client's open work and what is blocked, read `artifact_read`,
@@ -115,4 +111,5 @@ Monthly scoring 30 minutes per account; quarterly plan and QBR 4 hours.
   next report; no upsell.
 - Red: executive reset and a save play (scope, timing or format; never
   rate); prepare the close pack in parallel.
-- Contract ending inside 120 days: use [renewal](../library/g8/renewal.md).
+- Order nearly delivered: show the results; the client may place a new
+  order.

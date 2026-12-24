@@ -44,9 +44,10 @@ layer cannot be read while an earlier one is broken.
    ([creative lever](../frameworks/creative-lever.md)). If click-
    through rate is healthy but conversion is low, move on.
 4. **Offer.** Compare price and terms with competitors' live ads and
-   with the offer the audience sees; ask sales what objections arise
-   in calls and WhatsApp. If objections are about price, delivery
-   time or trust, the ads are fine and the offer is the issue.
+   with the offer the audience sees; read the objections in the lead
+   log, and send any gap to the Account Manager as a written ask of the
+   client. If objections are about price, delivery time or trust, the
+   ads are fine and the offer is the issue.
 5. **Landing page.** Compare mobile and desktop conversion, load
    time, form length, WhatsApp and call prominence, Arabic parity.
    Hand a hypothesis list to the CRO specialist

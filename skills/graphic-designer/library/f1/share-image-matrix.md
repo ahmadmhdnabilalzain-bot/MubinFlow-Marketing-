@@ -53,8 +53,8 @@ inside the central 1000 x 500 px [judgment], and test the crop at
    under 200 KB so slow previews load [judgment]; sRGB.
 6. Name: `og-<page-slug>-1200x630.jpg`; one per page type, not per
    page, unless the page is a product or an article.
-7. Test with the platform's debugger tools, then in a real chat on a
-   phone. Done when the preview shows in WhatsApp and one other.
+7. Test with the platform's debugger tools. Done when they show the
+   preview; with no chat check, write "not checked in a chat".
 
 ## Tags and caches
 
@@ -74,8 +74,8 @@ inside the central 1000 x 500 px [judgment], and test the crop at
   Not a lifestyle scene; the thumbnail loses the product.
 - Event: date and place large; a face only if it is the draw
   (`covers-thumbnails.md`).
-- Homepage: the brand mark and one line; a generic share image is
-  honest.
+- Homepage: the brand mark and one line saying what this business
+  does, and for whom.
 - Arabic page: the headline right aligned, the mark on the left; test
   that the crop does not cut the first Arabic word at the right.
 

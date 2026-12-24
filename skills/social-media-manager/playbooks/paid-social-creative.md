@@ -65,7 +65,7 @@ single boost are in [boost hand-off](boost-handoff.md).
 
 Rimal Roastery: the organic reel with 6,000 views and 210 saves is
 tested as a Spark Ad with three hooks and Arabic and English captions;
-PPC Specialist sets budget; after 7 days the hook with the lowest cost
+PPC Specialist sets budget; after 14 days the hook with the lowest cost
 per tap is the base of the next batch.
 
 ## Advanced method: the creative family

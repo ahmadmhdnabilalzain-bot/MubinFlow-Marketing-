@@ -112,7 +112,7 @@ it, not against it.
 ## Worked mini-example
 
 Sahaab Skin Clinic, idea: "what the doctor checks first". Series
-"First look": a 20-second reel each Sunday. Fixed: Dr Reem's hands
+"First look": a 30-second reel each Sunday. Fixed: Dr Reem's hands
 and a lamp, the same chair, the opening line "The first thing I
 look at is...", Arabic voice with English captions. Variable: the
 concern (pigmentation, acne scars, ingrown hair, sun damage).

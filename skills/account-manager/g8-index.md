@@ -43,7 +43,8 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 
 ## Growth, retention and money talk (M1-08)
 
-- [Renewal and retention](library/g8/renewal.md): calendar, signals, save plays.
+- [Renewal and retention](library/g8/renewal.md): advice for a client's own
+  renewals.
 - [Quarterly business review](library/g8/qbr.md): steps, agenda, deck outline.
 - [Client satisfaction](library/g8/client-satisfaction.md):
   NPS, pulse, closing the loop.
@@ -77,7 +78,7 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 - A gift is offered: gifts-and-hospitality.
 - A ministry or large buyer: large-buyer-procurement.
 - The client changes the ask again: difficult-client, then scope change.
-- Renewal in 120 days: renewal, then qbr.
+- A client asks about its own renewals: renewal (advice only).
 - Fees must rise: price-rise-talk.
 - An order is unpaid: commercial-basics, "An order not yet paid".
 - A client mark-up arrives: clause-reading.

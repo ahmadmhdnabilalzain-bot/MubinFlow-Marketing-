@@ -43,7 +43,7 @@ permit wants"; lead times from "Time"; the method from "Method".
   a cross-section and material specification, and a mock-up showing
   the sign on the building; it states 4 working days to deliver and
   fees by sign type [S10609]. Other emirates and authorities differ;
-  ask the site owner which applies [unverified].
+  the client asks the site owner which applies [unverified].
 - So the artwork pack for a sign carries: scaled elevation, material
   and finish callouts, colour references, a photo mock-up, and the
   Arabic and English wording as the client confirmed it. Build the

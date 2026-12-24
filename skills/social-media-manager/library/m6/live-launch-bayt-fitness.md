@@ -9,9 +9,9 @@ live with the coach and a Q and A.
 - Settings: YouTube and Instagram; 1080p at 30 fps, 5 to 14 Mbps on
   YouTube [S10500]; second phone as backup; cable to the router.
 - Capacity: live 6 hours, three reels 15 hours, inbox 60 messages for
-  3 hours, report 2: 26 hours, one person at 87 per cent, flagged; a
-  second person added for the week. Planning and meetings are left out
-  of this sum; count them in a real one.
+  3 hours, report 2: 26 hours, one person at 87 per cent, flagged; the
+  client adds a person of its own for the week. Planning and meetings
+  are left out of this sum; count them in a real one.
 - Result record: panel terms and windows noted; replay posted day two.
 
 **Advice only: not a service we sell.** Live streaming and event
@@ -25,10 +25,11 @@ platform: YouTube takes RTMP or RTMPS, constant bitrate and AAC or MP3
 audio with a bitrate by resolution and frame rate [S15009]; an
 Instagram Live needs a public account with 1,000 followers or more
 [S15008]. The capacity sum flagged one person at 87 per cent and
-added a second.
+the client added one.
 
 ## Choosing (additional)
 
 - A 40-minute live with a Q and A: a live, then cut reels. Not reels
   only.
-- A load above 85 per cent: add a person. Not extend hours.
+- A load above 85 per cent: the client adds a person of its own. Not
+  extend hours.

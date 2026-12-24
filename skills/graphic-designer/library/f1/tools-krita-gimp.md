@@ -84,8 +84,8 @@ Traps:
   them (5bd); Krita is for a client's own artist.
 - 200 product images to resize and convert: a script (ImageMagick
   or GIMP batch), not an interface.
-- A cut-out from a hard-to-select subject (hair, glass): paid tools
-  or a generative cut-out lead; GIMP is slow here
+- A cut-out from a hard-to-select subject (hair, glass): a generative
+  cut-out leads (a paid tool needs the owner); GIMP is slow here
   (`cutouts-and-masters.md`).
 - CMYK artwork for press: finish in Scribus or send a PDF to the
   printer for conversion; do not paint in CMYK in either tool.

@@ -75,9 +75,10 @@ inside the reporting week.
 10. **Refuse what the media cannot control.** A guaranteed sales
     number is refused; give low, base and high as a range
     ([forecasting](../frameworks/forecasting-ranges.md)). A package of
-    "guaranteed leads" is refused as leads: accept qualified visits
-    booked, at a stated price, or decline. De-duplicate against the
-    agents' leads by phone number and cost the net-new lead only.
+    "guaranteed leads" is refused: we take no pay-per-result deal and
+    state no price; a vendor's pay-per-visit offer is the client's to
+    decide. De-duplicate against the agents' leads by phone number and
+    cost the net-new lead only.
 
 ## Choosing
 

@@ -76,8 +76,9 @@ needs a second route; if it is above the high, change the goal.
 ## Sanity checks
 
 - Niche audience: a platform's audience figure is relative size, not
-  people. Buy a small test and cost it ([Costed reach test](
-  ../playbooks/situation-analysis.md), step 4b) before sizing from it.
+  people. Use a reach test the client has run, or propose one for them
+  to approve ([Costed reach test](../playbooks/situation-analysis.md),
+  step 4b), before sizing from it.
 - Search-led: monthly category searches multiplied by realistic click
   share (about 30 to 40% of searches click an organic result and fewer
   click ads; judge from your own Search Console data) and conversion

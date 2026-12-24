@@ -27,10 +27,11 @@ level 3: no spread outside the audience. Rated at 10:25.
   "Correction: the deadline
   depends on your financial year end; the date below is for year ends
   on 31 December." Hessa approved the text.
-- 11:00 Replied once to the critic: thanks, the post was corrected and
-  the rule is stated with its effective date; no defence.
-- 11:05 Added a pinned comment with the corrected rule and the date it
-  applies from; no tax outcome promised.
+- 11:00 Replied once to the critic, wording released by Hessa: thanks,
+  the post was corrected and the rule is stated with its effective
+  date; no defence.
+- 11:05 Added a pinned comment, wording released by Hessa, with the
+  corrected rule and the date it applies from; no tax outcome promised.
 - 11:30 Hessa, the client, released the restart; the schedule resumed
   with a non-tax post.
 

@@ -112,8 +112,9 @@ deny, reload, and watch the network calls.
   conversions; no extra windows work.
 - A long cycle (property, clinic courses): windows set from lag,
   offline upload on, leads as the optimisation event.
-- A client with no banner and heavy iOS traffic: server events first,
-  banner second, since measurement loss and a legal gap both bite.
+- A client with no banner and heavy iOS traffic: banner and opt-in first,
+  then server events for those who accept, since measurement loss and a
+  legal gap both bite.
 Write why the chosen window fits this client and why the near
 alternative (the default) does not.
 

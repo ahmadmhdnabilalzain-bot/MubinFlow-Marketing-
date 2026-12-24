@@ -42,8 +42,9 @@ the ads service, which replies.
 8. Check for platform changes: a metric definition change (for example
    the Shorts view definition on 2025-03-31 [S38]) can look like a
    performance change.
-9. Pick boost candidates: posts above 1.5 times their job median with a
-   conversion path; hand to the PPC Specialist
+9. Only when the order has the ads service, pick boost candidates: posts
+   above 1.5 times their job median
+   with a conversion path; hand to the PPC Specialist
    ([boost hand-off](boost-handoff.md)).
 10. Run the [report review checklist](../checklists/report-review.md);
     send.

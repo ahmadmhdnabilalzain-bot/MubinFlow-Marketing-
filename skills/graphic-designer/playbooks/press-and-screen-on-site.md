@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+Outdoor and venue-screen adverts are advice only: not a service we sell
+(4vi). An outdoor size is drawn only inside an identity order.
+
 ## Trigger
 
 A print run, a large-format banner or wrap, a pack with finishes or

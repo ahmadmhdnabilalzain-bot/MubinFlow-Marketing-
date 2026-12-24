@@ -91,16 +91,16 @@ language and the data.
 
 ## Deliverable
 
-A scoping note: question, data audit with gaps, method, cost in days,
-decision it would change, and the go or no-go. A model that cannot
+A scoping note: question, data audit with gaps, method, cost of data
+and tools, decision it would change, and the go or no-go. A model that cannot
 change a decision is not worth buying.
 Trap: collinear channels (every channel up in Ramadan) make the split
 unreliable; say what the model cannot separate.
 
 ## Choosing
 
-- Full MMM: fits large multi-channel clients; paid analyst time beyond the
-  team needs the owner.
+- Full MMM: fits large multi-channel clients; a new paid data source or
+  tool needs the owner.
 - Geo or lift tests: fit mid-size clients; do not give a full mix view.
 - Pre-post with a control: fits small ones; weak on cause.
 Why not the others: a model on thin data returns confident noise.

@@ -10,6 +10,9 @@ or the [platform strategy](../../playbooks/platform-strategy.md) scores a
 platform
 high and its depth file is needed. One platform per run.
 
+**Advice only: not a service we sell.** A Group, Community, Lens, Shop
+or LIVE is run by the client; this playbook writes the advice.
+
 ## Inputs
 
 `client-brief`, `marketing-strategy`, `content-pillars`, the

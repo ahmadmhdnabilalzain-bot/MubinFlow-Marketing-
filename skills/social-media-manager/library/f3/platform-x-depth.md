@@ -61,6 +61,8 @@ rules; the agency posts for them only on a written brief.
 
 **Communities**
 
+**Advice only: not a service we sell.** The client runs it.
+
 1. **Rule.** A Community needs a topic that people already argue
    about and a moderator who will remove off-topic posts on day one.
 2. **Start.** Rules in both languages in the first post; seed with
@@ -72,6 +74,8 @@ rules; the agency posts for them only on a written brief.
    private; its posts are public and searchable. [S19404]
 
 **Spaces (live audio)**
+
+**Advice only: not a service we sell.** The client runs it.
 
 1. **Rule.** One host, one guest, one question list, one clip plan.
 2. **Start.** 30 to 45 minutes [judgment], schedule it and announce

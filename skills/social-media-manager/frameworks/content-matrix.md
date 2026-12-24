@@ -37,7 +37,7 @@ in one line is not a pillar).
 - Trust: behind-the-scenes, team and doctor or technician faces,
   customer story with consent, process in 20 seconds, FAQ answered.
 - Action: offer post with an expiry, booking walkthrough, proof plus
-  link, story with link sticker (added by hand).
+  link, story with link sticker (the client adds it in its own app).
 
 ## Format by KPI
 

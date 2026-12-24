@@ -63,8 +63,8 @@ and ends with the verdict (won, lost, unclear) and the sample.
 |---|---|---|---|
 
 Owner: agent id or named person with role. Include experiments with
-their decision date, and a boost candidate as a row with the boost
-brief's date.
+their decision date, and, on ads service orders only, a boost candidate
+as a row with the boost brief's date.
 
 ## Open items
 

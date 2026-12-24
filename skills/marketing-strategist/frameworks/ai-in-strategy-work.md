@@ -48,7 +48,7 @@ only accuracy. See the measurement pack's test statistics.
 ## Missing and dirty data, in order
 
 1. Ask if gaps are random or patterned; patterned gaps bias the answer.
-2. Recover from another record or the customer.
+2. Recover from another record, or ask the client.
 3. Carry over a like value (same period last year).
 4. Model fill. Average fill last; it only confirms what you know.
 5. Delete rows only when the set is large.

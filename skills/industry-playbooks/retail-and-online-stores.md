@@ -108,6 +108,8 @@ only the marketing consequence is stated here.
 
 - Angles: the product in use; the maker; the origin story; unboxing for
   gifts; before-and-after of a routine (not a medical claim).
+- Starting points only: each piece names whom it is for, what it must
+  change and its scenario from this client's read.
 - Proof: customer photos, review counts, delivery speed promise kept,
   freshness date (for Rimal, roast-to-door within five days).
 
@@ -137,7 +139,7 @@ only the marketing consequence is stated here.
   budget toward 9 pm to 11 pm and the midday burst during it [S12];
   gift offers with a "delivered by" date two weeks before Eid; slow
   prospecting after the festival ends on 17 January and rely on
-  email for the reorder window [judgment].
+  the client's own email for the reorder window [judgment].
 - Store traffic: tourist-heavy malls peak in the cooler months
   (October to April) [judgment]; run store-visit offers then, and
   online-only offers in summer when residents travel.
@@ -202,10 +204,11 @@ here are net of VAT, as in the ecommerce pack.
 
 ## The first 90 days
 
-1. Weeks 1 to 2: tracking and feed audit; confirm cash-on-delivery by
-   WhatsApp; build welcome, cart and post-purchase flows.
+1. Weeks 1 to 2: tracking and feed audit; the client confirms
+   cash-on-delivery by WhatsApp and builds and sends its own welcome,
+   cart and post-purchase flows.
 2. Weeks 3 to 8: test three offers and five creatives; push card
-   payment; start reorder reminders.
+   payment; the client starts its own reorder reminders.
 3. Weeks 9 to 12: prepare Ramadan stock and creative eight weeks
    ahead; report contribution margin and reorder rate.
 
@@ -213,8 +216,8 @@ here are net of VAT, as in the ecommerce pack.
 
 - Ad spend rises while contribution falls: refusals, returns and free
   delivery eat margin. Check order-level margin first.
-- The list is never emailed: revenue left on the table; 9,400 contacts
-  with one welcome email is the fixture example.
+- The client never emails its own list: revenue left on the table;
+  9,400 contacts with one welcome email is the fixture example.
 - Stock outs during a gifting peak waste the ad budget.
 - Marketplace price undercut: a reseller lists Rimal's bag below the
   store price. Signal: store conversion falls while marketplace rank

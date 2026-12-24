@@ -65,7 +65,8 @@ Files: `dal_c0412_img_4x5_en_v1.jpg` (control) and
 - Variants that differ in quality (one rushed). Winners then reflect
   polish, not the idea. Give every variant the same finish.
 - The platform's delivery system favours early winners; do not read a
-  result before the minimum impressions agreed with `measurement`.
+  result before the minimum impressions agreed with `measurement`, and
+  never before 14 days.
 
 ## If results are bad, check first
 
@@ -94,4 +95,5 @@ page and the offer before the creative.
 - One placement with a weaker crop: the winner is the better crop, not
   the idea.
 - Stopping on the first lead: read at the minimum impressions agreed
-  with `measurement`, not when one variant is ahead.
+  with `measurement` and 14 days at least, not when one variant is
+  ahead.

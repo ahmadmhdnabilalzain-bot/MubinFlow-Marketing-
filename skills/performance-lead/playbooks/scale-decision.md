@@ -76,7 +76,8 @@ raising the same budget. Scale horizontally:
 2. **New angle, same audience.** Brief a new pain point or proof in
    a new format ([creative lever](../frameworks/creative-lever.md)).
 3. **New market or language** only when the channel's landing page,
-   follow-up and WhatsApp desk can serve it.
+   follow-up and WhatsApp desk can serve it, and only a language the
+   order chose.
 
 Give each branch its own read date and stop-loss. Never judge a
 branch on the parent's numbers, and never edit the winner to make

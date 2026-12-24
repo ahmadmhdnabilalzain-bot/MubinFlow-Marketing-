@@ -73,7 +73,7 @@ question). Trust: 5 (a doctor explains a consultation step by step, a
 clinic tour, staff introductions with consent, two carousels). Action:
 2 (the consultation page with the doctor-approved wording, a
 reviews-based post with written patient consent). Every reach reel ends
-with the same next step: "send SKIN on WhatsApp for the checklist".
+with the same next step: "the checklist is in the pinned post".
 Failure to catch: a third action post in week four to hit the
 booking target; move it to paid retargeting instead.
 

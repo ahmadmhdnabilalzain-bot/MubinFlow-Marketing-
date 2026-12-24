@@ -37,7 +37,7 @@ technicians in Abu Dhabi and Al Ain.
 
 - Carry: Google Search with call extensions and call tracking; Google
   Business Profile per city; WhatsApp click-to-chat; referral and
-  contract renewals by SMS or WhatsApp.
+  contract renewals by the client's own SMS or WhatsApp.
 - Local Services Ads: Google limits them by category and location, so
   check eligibility before planning on them [S13].
 - Waste: broad keywords with no negatives (jobs, courses, DIY, parts);
@@ -87,6 +87,8 @@ technicians in Abu Dhabi and Al Ain.
 
 - Angles: the problem in the customer's words ("AC not cooling"); the
   technician on time; the clean finish; summer-ready homes.
+- Starting points only: each piece names whom it is for, what it must
+  change and its scenario from this client's read.
 - Proof: review count by city, technician photo and name, before-and-
   after of a unit cleaned, licensed-company details, warranty on work.
 
@@ -178,12 +180,13 @@ card fees, travel and callbacks when the client's ledger shows them.
   tracking, negatives, the client's own WhatsApp flow. AED 8,000 at AED 45 is
   about 178 booked jobs; at AED 100, 80.
 - Medium, AED 18,000 (Daleel): search by service and city, retargeting,
-  review drive, contract campaign to past customers, dayparting. At
-  AED 45, 400 booked jobs; at AED 90, 200: the call-tracking data
-  decides which, and the goal of 380 to 600 needs the first.
-- Larger, AED 40,000 and above: more cities, landlord outreach, CRM and
-  dispatch integration. At AED 45, 889 jobs, above capacity in peak,
-  so the spend belongs in March and October, not July.
+  review drive, the client's own contract sends to past customers (we
+  do not do them), dayparting. At AED 45, 400 booked jobs; at AED 90,
+  200: the call-tracking data decides which, and the goal of 380 to 600
+  needs the first.
+- Larger, AED 40,000 and above: more cities, the client's own landlord
+  outreach, CRM and dispatch integration. At AED 45, 889 jobs, above
+  capacity in peak, so the spend belongs in March and October, not July.
 
 ## The first 90 days
 
@@ -191,10 +194,10 @@ card fees, travel and callbacks when the client's ledger shows them.
    form to name, phone and job; reply scripts in the client's languages.
 2. Weeks 3 to 6: split campaigns by service and city; fix Al Ain
    Profile reviews (4.1 from 73 against 4.6 from 540 in Abu Dhabi).
-3. Weeks 7 to 12: contract offer to one-off customers at 30 days; set a
-   capacity stop rule: when spare slots reach zero the paid specialist
-   makes a safe stop on its own campaigns; starting again is a release
-   by the client (release level, LEDGER 4a).
+3. Weeks 7 to 12: the client's own contract offer to one-off customers
+   at 30 days; set a capacity stop rule: when spare slots reach zero the
+   paid specialist makes a safe stop on its own campaigns; starting again
+   is a release by the client (release level, LEDGER 4a).
 
 ## How it goes wrong
 
@@ -218,8 +221,8 @@ many, each a late or cancelled job. The paid specialist caps its
 budget near AED 22,500 under the stop rule and safe-stops at zero spare
 slots; the performance lead orders any further pause, prepared for the
 client's release, as is any restart. Send the next 100 enquiries to
-August and keep the saved AED 4,500 (100 x 45) for the March
-contract-renewal push.
+August and keep the saved AED 4,500 (100 x 45) for March
+contract-renewal ads.
 
 ## Lead platforms
 

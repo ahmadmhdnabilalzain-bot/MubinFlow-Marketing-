@@ -28,16 +28,14 @@ record builds the timeline others rely on [S6320].
 - No passwords, payment data or secrets in notes.
 - Attach or link the signed document, not a copy that can drift.
 - Tag the account with its health
-  ([account health](../../playbooks/account-health.md)) and renewal date.
+  ([account health](../../playbooks/account-health.md)).
 - Give each record an owner and a back-up; handover takes minutes.
 - Review quarterly: merge duplicates, archive leavers, update authority.
 
 ## Set-up in a free CRM
 
-Create the properties above as custom fields; use one pipeline for
-renewals; add a task template for the renewal calendar
-([renewal](renewal.md)); set a rule that a deal cannot close without a
-renewal date. [unverified: field names differ by tool and plan; test in
+Create the properties above as custom fields.
+[unverified: field names differ by tool and plan; test in
 the tool before relying on it.]
 
 ## Choosing

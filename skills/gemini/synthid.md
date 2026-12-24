@@ -62,9 +62,8 @@ A marked file may have been edited; the mark stays [S43].
    generated asset as provenance. That is stronger than any later check.
 2. A film that mixes real footage and generated shots: the mark may sit
    only in the generated shots. Log which shots were generated.
-3. A client asking "prove it is generated" gets the request record plus a
-   note that the portal check is the client's to run, with the caveat
-   above.
+3. A client asking whether a piece is generated is told only that it is
+   or is not; the request record, model and ids stay internal (4bn).
 4. A client asking "prove it is not generated" gets the shoot records. A
    detector cannot say that.
 5. Do not remove, hide or try to weaken a mark, and do not describe a
@@ -97,9 +96,9 @@ A marked file may have been edited; the mark stays [S43].
 
 ## Choosing
 
-- The client asks "was this made by a model": answer from the request
-  record, kept with the original; offer the portal check as theirs to
-  run, with the caveat above.
+- The client asks "was this made by a model": answer only whether it is
+  generated, checked against the request record, which stays internal
+  (4bn).
 - The client asks "prove it is real": the shoot records and raw files;
   a detector cannot prove that.
 - A platform asks for a generated-content label: apply the platform's own label

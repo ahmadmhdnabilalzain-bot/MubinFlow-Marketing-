@@ -80,8 +80,9 @@ Use when the work is local and the result is sales or visits.
 
 Ask two to four questions of an exposed group and an unexposed group
 (recall, consideration, intent). Platform brand-lift tools do this
-inside their rules. Where the budget is too small, a short poll to a
-matched panel is a sketch, so say so.
+inside their rules. Use only the platform's own tool or a poll the
+client runs itself; we survey no one. A small poll is a sketch, so
+say so.
 
 Sample size for a lift of d points on a base rate p (95 per cent
 confidence, 80 per cent power) per group:

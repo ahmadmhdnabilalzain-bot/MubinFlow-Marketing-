@@ -54,9 +54,10 @@ category far from it.
 **An idea or a logo on a rectangle.** Ask what the card is: a swatch
 (`oteyza.md`), a price sticker (`shoparound.md`), a record button
 (`capt.md`), a headline (`northzone.md`). The idea is found in the
-name or the trade, and said once. A candidate with a fine logo,
-tidy type and no answer to "what is it" is the average card, however
-well it is printed.
+name or the trade, and said once. Our own cards carry no slogan or
+headline: a card headline is studied here, not copied. A candidate with a fine
+logo, tidy type and no answer to "what is it" is the average card, however well
+it is printed.
 
 **One job per side.** One side for feeling, one for facts
 (`echo-capital.md`, `seegno.md`, `different-beast.md`). The weak

@@ -58,12 +58,11 @@ the settings the product's adapters should send. Reading films is in
 
 These are the values the code should send.
 
-1. `thinking_level`: `medium` as the default for a whole-film review on
-   Hydrogen. Use `low` for a single-fact check (a price, a phone number,
-   a disclaimer present or not). Use `high` for the second, stricter
-   viewer and for disputed answers. Never `xhigh`, never leave it
+1. `thinking_level`: `medium` as the default for a whole-film note on
+   Hydrogen. Use `low` for a single-fact question (is a price, a phone
+   number or a disclaimer on screen). Never `xhigh`, never leave it
    unset: Hydrogen defaults to `high`, the dearest sensible setting.
-2. `max_output_tokens`: 16,384 for a review of up to 20 questions.
+2. `max_output_tokens`: 16,384 for a note of up to 20 questions.
    The platform advises testing at 65,536 so a cap never cuts answers,
    then lowering [S26]. Test once at 65,536, record the largest
    `total_output_tokens` plus `total_thought_tokens`, and set the cap at
@@ -99,9 +98,8 @@ Re-read 2026-12-14 [S17411]: Neon and Hydrogen default to `high`;
 Carbon defaults to `medium`; `xhigh` is for hard multi-step work and
 can exhaust `max_output_tokens` on simple tasks.
 
-- A single-fact check of a film (a price, a phone number): `low`.
-- A whole-film viewing: `medium`.
-- A second, stricter viewing or a disputed answer: `high`; never
-  `xhigh`, and never leave the level unset.
+- A single fact asked of a film (a price, a phone number): `low`.
+- A whole-film note: `medium`; never `xhigh`, and never leave the level
+  unset.
 - To cut cost: lower the level, not `max_output_tokens`; a small cap
   truncates and still bills.

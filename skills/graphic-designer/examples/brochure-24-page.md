@@ -6,8 +6,8 @@ A4 portrait, glued spine, 2,000 copies.
 1. Pages: 24 is a 16-page signature plus an 8-page signature, so the
    count works without a loose leaf. The printer confirms the fold.
 2. Binding: the Arabic section is bound on the right; the English
-   section reads from the other end. A blank dummy was folded and the
-   folios read aloud before building.
+   section reads from the other end. Folios were checked on the
+   imposition file before building; the printer's proof confirms.
 3. Spread loss: the printer's sheet gives no figure. A centre-spread
    photograph of a waiting room crosses the fold on pages 12 and 13.
    With no loss given, hold about 3 mm each side [judgment]: a

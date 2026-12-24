@@ -78,5 +78,5 @@ of the day.
 - Brand lead: TikTok is kept at three posts a week for 90 days, the
   cadence the team can feed; the second half of the money is decided
   on the data on 23 September.
-- Creator's manager: the post waits for the release minute and
-  carries the label first.
+- Creator's manager (the client tells them): the post waits for the
+  release minute and carries the label first.

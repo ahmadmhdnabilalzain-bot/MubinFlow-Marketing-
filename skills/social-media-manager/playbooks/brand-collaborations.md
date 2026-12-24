@@ -6,7 +6,8 @@ Verified: 2026-12-10
 
 Use when a client proposes a joint reel, collab post, co-hosted live or
 joint competition with another business. For paid creators use
-[creators](creator-collaboration.md).
+[creators](creator-collaboration.md). A co-hosted live is advice only: not a
+service we sell; the client runs it.
 
 ## Inputs
 

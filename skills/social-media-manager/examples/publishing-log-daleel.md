@@ -12,14 +12,14 @@
 - `pub_dal_202704_031`: calendar id dal_202704_014; instagram; planned
   2027-04-14 19:00; published 2027-04-14 19:02; native scheduler.
 - `pub_dal_202704_034`: calendar id dal_202704_016; instagram; planned
-  2027-04-16 12:30; published 2027-04-16 13:10; by hand, after the
-  scheduler timed out once.
+  2027-04-16 12:30; published 2027-04-16 13:10; retried by the
+  scheduler after it timed out once.
 
 ## Content as published
 
 | log id | format and length | assets | caption languages |
 |---|---|---|---|
-| pub_dal_202704_031 | reel, 27 seconds | dal_c0061_vid_9x16_ar_v1 | both |
+| pub_dal_202704_031 | reel, 32 seconds | dal_c0061_vid_9x16_ar_v1 | both |
 | pub_dal_202704_034 | carousel, 5 slides | dal_c0063_car_4x5_ar_v1 | both |
 
 ## Tracking

@@ -21,8 +21,8 @@ other figure is the owner's.
 - A tender, request for quotation or direct award each carry their own
   rules; the buyer's document governs, not the agency's template.
 - Many large buyers run an annual vendor review and re-tender a
-  contract at its end even when happy. Treat renewal as a bid
-  ([renewal](renewal.md)).
+  contract at its end even when happy. Expect no automatic next
+  order from them.
 
 ## Checklist for a first large-buyer account
 

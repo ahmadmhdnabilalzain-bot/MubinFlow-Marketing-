@@ -5,7 +5,7 @@ visit with a client below as a written message in the client's app or email.
 
 ## Trigger
 
-A client says they are leaving, pauses the package, or the paid term
+A client says they are leaving, pauses the package, or the paid order
 ends (there is no notice period and no auto-renewal). Also when the health score
 shows a leave signal and the
 managing-director agent decides to prepare a close ([account
@@ -28,7 +28,7 @@ our own order of work [judgment].
 
 The signed contract and scope, the client's message and its date, the
 `engagement-log`, open `work-request` and `request-routing` items, the
-latest `client-report`, the month position (see
+latest `client-report`, the order position (see
 `packages/engine/src/marketing/money-views.ts`), the access list from
 onboarding, and the licence record for assets
 ([compliance](../../compliance/media-access-and-retention.md)).
@@ -44,7 +44,7 @@ onboarding, and the licence record for assets
 ## Steps
 
 1. **Fix the facts and the date.** Quote the contract line, the end of
-   the paid term and the last working day. Done when the end date is written,
+   the paid order and the last working day. Done when the end date is written,
    with the contract line it comes from.
 2. **Hold the tone.** Reply the same day: thank them, confirm the
    date, say you will close cleanly. Never argue or sell in this
@@ -54,11 +54,9 @@ onboarding, and the licence record for assets
    status: finished, finishing before the end date, stopped. For each
    stopped piece say what is owed and what the client keeps. Done when
    no item is "in progress" without a decision.
-4. **Settle the month.** Take the month position: fees invoiced and paid,
-   media spend, hours used against the pool. State the
-   amount due or owed in AED (no VAT is charged), and
-   the due date. Done when the figures match the ledger and the
-   owner has the proposal for any write-off.
+4. **List each order.** For each one: paid, delivered, still owed to the
+   client. Payment is in advance, so nothing is billed at the close and there
+   is no write-off. Done when the list matches the ledger.
 5. **Hand back access, in this order.** List every platform from the
    onboarding access list: ad accounts, analytics, tag manager, pages
    and profiles, search console, domain and hosting, email and CRM,
@@ -95,9 +93,9 @@ onboarding, and the licence record for assets
 
 | Item | State | Date | Evidence |
 |---|---|---|---|
-| End of paid term | | | contract line |
+| End of paid order | | | contract line |
 | Open work | | | engagement-log |
-| Month position | | | ledger |
+| Order position | | | ledger |
 | Access, per platform | | | user list read back |
 | Files returned | | | sent list |
 | Data returned or erased | | | record |
@@ -121,8 +119,8 @@ onboarding, and the licence record for assets
   remove.
 - A shared login left alive. Detect: a user the client does not know
   in the list. Fix: step 5, row by row.
-- Money left vague. Detect: the client asks "what do I owe?". Fix:
-  step 4 with a dated figure.
+- Orders left vague. Detect: the client asks "what am I still owed?". Fix:
+  step 4 with a dated list.
 - Data kept "just in case". Detect: no return or erase date. Fix:
   step 7.
 
@@ -136,7 +134,7 @@ wait for the owner.
 
 - Pause of one to three months: freeze scope, keep access, agree a
   restart date.
-- Term ends and client leaves: full close pack and the final report.
+- Order ends and client leaves: full close pack and the final report.
 - Client leaving with an unpaid order: it never started; close the case.
 - Client wants a data deletion: the client confirms what is theirs;
   the owner approves the deletion of live data.

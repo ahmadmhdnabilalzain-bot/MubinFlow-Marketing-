@@ -38,8 +38,8 @@ the escalation steps from "Escalating".
 - Marketing-led client with a team: written options with
   trade-offs for the team; does not fit a client who wants one
   answer.
-- Sceptical or hostile client: facts and dates first, a named senior
-  from the agency, a short written recap (see
+- Sceptical or hostile client: facts and dates first, a short
+  written recap (see
   [difficult client](../g8/difficult-client.md)).
 
 ## Escalating

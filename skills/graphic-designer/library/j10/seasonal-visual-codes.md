@@ -41,7 +41,7 @@ These are practice, not rules [judgment]; verify against the audience.
   daylight in public-facing ads. [S8645] states the fast from dawn to
   dusk; the visual rule follows from it.
 - Eid: celebration and gifting. Brighter colour, new clothes, gifts,
-  sweets, family gathering; greetings in Arabic and English.
+  sweets, family gathering; greetings in the order's chosen languages.
 - National Day (2 and 3 December): the national flag colours red,
   green, white and black are used with respect; flag and emblem use is
   governed by official rules which were not read here; get them on the

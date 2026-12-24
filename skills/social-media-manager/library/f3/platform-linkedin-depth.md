@@ -27,6 +27,8 @@ a paid media admin role for ads. [S5304]
 
 ## Newsletters
 
+**Advice only: not a service we sell.** The client writes and sends it.
+
 A newsletter can be made as a person or as a Page, and each edition
 notifies subscribers by push, in-app and email. [S5310]
 

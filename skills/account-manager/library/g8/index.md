@@ -36,7 +36,7 @@ The files of unit G8. The index with "which file for which brief" is
 
 ## Growth, retention and money talk (M1-08)
 
-- [Renewal and retention](renewal.md): calendar, signals, save plays.
+- [Renewal and retention](renewal.md): advice for a client's own renewals.
 - [Quarterly business review](qbr.md): steps, agenda, deck outline.
 - [Client satisfaction](client-satisfaction.md): NPS, pulse, closing the loop.
 - [Upsell and expansion](upsell-method.md): trigger, proof, pilot.

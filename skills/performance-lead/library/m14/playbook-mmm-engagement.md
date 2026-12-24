@@ -23,8 +23,9 @@ document the client's finance lead can read.
    [S11340] and [S11342]. Output: go, no-go, or "test first".
 2. Data build: one table, one row per week, a data dictionary, and
    a tie-out of media spend to invoices within 2 per cent [judgment].
-3. Fit two ways: a Robyn run and a Meridian run (or one tool and a
-   simple regression with the same controls); compare the stories.
+3. Ask the client's analyst for two fits: a Robyn run and a Meridian run
+   (or one tool and a simple regression with the same controls); read them
+   and compare the stories.
 4. Calibrate with the lift tests; where none exist, say which channel
    needs one and write the test (see experiments at scale).
 5. Out-of-sample check on the last 8 to 12 weeks; record the error.

@@ -39,8 +39,8 @@ was not found it says so.
   note it only for a client targeting those members.
 
 Trap: a 250-row list of VIP clients fails twice: below the 300-row
-upload floor, and below the 300-member match floor. Pad with the full
-CRM list, not with look-alike names.
+upload floor, and below the 300-member match floor. Pad with the full list
+of contacts with consent on record, not with look-alike names.
 
 ## LinkedIn: lead forms (specifications)
 
@@ -160,7 +160,8 @@ client arranged itself.
 ## Numbered checks before sign-off
 
 1. List size: at least 300 rows (LinkedIn) or 1,000 entries (TikTok)
-   before upload; ask for the full CRM export, not a hand-picked list.
+   before upload; ask for the full list of contacts with consent on
+   record, not a hand-picked list.
 2. Time: allow 48 hours before the list can serve; do not book a launch
    on the day of upload.
 3. Forms: headline at most 60, details at most 160, at most 12 fields,

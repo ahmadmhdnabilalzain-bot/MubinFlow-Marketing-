@@ -93,13 +93,13 @@ Other free routes: a flicker fix with `deflicker` or `tmidequalizer`
 (`../../tools.md` for the draft-engine limit); a mask by qualifier and
 window rather than clicks; relight with a window and a power curve
 (`../h3/relight-and-primaries.md`). Nothing here replaces Magic Mask
-on a moving person; say so and offer the cost.
+on a moving person; say so: a licence needs the owner.
 
 ## Choosing
 
 - A noisy low-light phone clip for a social cut: `hqdn3d` or
   `nlmeans` in the draft engine, crop checked. Not Studio noise
-  reduction unless the client pays for the licence.
+  reduction unless the owner has bought the licence.
 - A person to be graded apart on a moving shot: Magic Mask, needs the
   owner. Not a hand-tracked window for twenty shots: slower and edges
   fail.

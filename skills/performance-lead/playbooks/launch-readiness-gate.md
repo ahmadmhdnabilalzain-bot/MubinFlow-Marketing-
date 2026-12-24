@@ -17,8 +17,9 @@ data: spend without tracking is lost learning.
 
 1. **Tracking.** Conversion events fire once, count the outcome the
    client values, and arrive in the platform and the analytics tool.
-   Test a real call, a WhatsApp click and a form submission and see
-   each in the platform within the expected delay. Server-side or
+   The client's own person places a test call, WhatsApp click and form
+   submission and sends the evidence; see each in the platform within
+   the expected delay. Server-side or
    offline paths are ready for lead outcomes
    ([lead quality loop](lead-quality-loop.md)).
 2. **Budgets and limits.** Daily budgets, monthly caps and the payment

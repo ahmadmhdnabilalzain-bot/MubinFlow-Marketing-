@@ -22,7 +22,8 @@ competitors and category terms in Arabic and English.
   `packages/listening` (the ScrapeCreators pack is held, 4ic), and where
   neither reaches a surface, mark it "not available". [judgment]
 - Paid listening tools exist (Brandwatch, Meltwater and others); check
-  Arabic coverage before buying: Brandwatch's product page lists no
+  Arabic coverage before proposing one (buying is the owner's decision):
+  Brandwatch's product page lists no
   Arabic in its language selector [S8]; Meltwater
   offers an Arabic interface but the page does not list Arabic search
   coverage. [S9]
@@ -79,7 +80,8 @@ and retire trend types that failed three times.
 ## Traps
 
 - Reading only the platform's trend page and missing local creators.
-- Paying for a listening tool before checking Arabic coverage [S8][S9].
+- Proposing a listening tool before checking Arabic coverage [S8][S9];
+  buying is the owner's decision.
 - Joining on a restricted sound [S88].
 - A trend suggestion that arrives after the trend's window.
 - Posting outside a released calendar without the fast lane.

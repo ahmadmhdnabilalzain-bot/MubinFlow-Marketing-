@@ -86,7 +86,8 @@ Never say "you are wrong"; say "this serves your goal because...".
 ## Phrases a senior uses [judgment]
 
 - "The brief asks for X. This version does X by..."
-- "I can test both. It costs two days and the answer is in the data."
+- "I can test both. It takes at least 14 days and the answer is in
+  the data."
 - "That change moves the focus to Y; is Y what we want a visitor to
   do first?"
 - "That colour pair is 2.8:1; it will not be readable for many people.
@@ -111,8 +112,9 @@ the whole request. Offer a fair test, in writing, with a floor.
    the result, A ships. A small audience gives a direction, not proof:
    say so.
 5. Log the question, the result and who decided.
-Phrase: "Both versions can run side by side. The test costs two days
-and the answer is in the data; until then the finding stays first."
+Phrase: "Both versions can run side by side. The test takes at least
+14 days and the answer is in the data; until then the finding stays
+first."
 
 ## Quality gate
 
@@ -127,8 +129,8 @@ post and for gold text. Kind 4 and a floor: gold on cream is 3.1:1, below
 size the logo takes the first read (`brand-presence.md`). Gold text
 fails for readers (3.1:1); I have used gold as a fill and navy for the
 text. If you want more presence, I can run both versions as a two-post
-test next week and read the saves." The `account-manager` sends it in
-writing.
+test over at least 14 days and read the saves." The `account-manager`
+sends it in writing.
 
 ## Failure modes
 

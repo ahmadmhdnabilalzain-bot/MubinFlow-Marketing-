@@ -7,7 +7,7 @@ and pays on the order page (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 30
-pieces, each at the price tool's figure or `price not set yet`, no VAT
+pieces, no price figure (5ca): `price not set yet`, no VAT
 charged), taken from the one
 planned calendar. Read
 by the client: plain words. No result is guaranteed.
@@ -64,7 +64,9 @@ by the client: plain words. No result is guaranteed.
   tier's total: AED <figure the client gave at intake> for the period, paid
   by the client to the platform. One line: keep that amount available
   on your card; after you Connect, we spend up to it, never above.
-- Lean: content AED <sum> for the period; boosting AED <sum> for the period.
+- A social-media client's tiers are the two packages (16 and 30). Other
+  services: a job or package for one order, no monthly fee (4nr).
+- Lean: content `price not set yet`; boosting: the client's own ad spend.
   Holds
   actions: <which>. Leaves out: <what>.
   - Plan: <n> <picture posts | carousels | reels | short films |
@@ -79,12 +81,11 @@ by the client: plain words. No result is guaranteed.
     line that prices follow.
   - Services apart from content (SEO and GEO, website, logo, paid
     ads): one line each with its plain name and,
-    as its price, `price not set yet`: only the two
-    social packages' prices may be told; every
-    other price is held, and scheduling is inside the content package.
-    We never host a site and never put it on a host: the client gets the zip
-    and the guide, and we answer questions in the chat (4qt, 4rz).
-    Email and WhatsApp campaigns are not offered.
+    as its price, `price not set yet`: no price figure is told, the two
+    social packages included (5ca), and scheduling is inside the content
+    package. We never host a site and never put it on a host: the client gets
+    the zip and the guide, and we answer questions in the chat (4qt, 4rz). Email
+    and WhatsApp campaigns are not offered.
   - Other work: work that makes no piece (set up, a claims sheet) is
     priced by the operator's price screen; the sum is not forced to
     equal pieces.
@@ -101,12 +102,8 @@ by the client: plain words. No result is guaranteed.
   it is read; a measure without a source says "no basis yet" and what
   is missing. A target is aimed at and stated as a target; no result is
   guaranteed.
-- The client's sums are ceilings, not prices. A tier's content total is
-  the sum of its priced lines for a period (the product refuses another
-  figure); its boosting stays at or under the sum entered. Where a tier
-  is under a sum entered, one line says what is left unspent. The
-  client's choice writes the tier's own totals as the period's
-  budgets.
+- The client's sums are ceilings, not prices. Boosting stays at or under the
+  sum entered; where a tier is under it, one line says what is left unspent.
 
 ## What is measured
 - From the first day: <what, from what the client already reports or

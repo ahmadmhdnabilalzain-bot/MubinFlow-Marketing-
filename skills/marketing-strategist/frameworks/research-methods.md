@@ -34,7 +34,8 @@ change it.
 - **Surveys**: measure how many, not why. See limits below.
 - **Interviews**: find why and how; do not count. 8 to 12 per
   segment usually exhausts the main themes; stop when two consecutive
-  interviews add nothing new. [judgment]
+  interviews add nothing new. [judgment] The client runs every interview,
+  survey and pilot; we write the guide.
 - **Mystery shopping**: of the client's own sites and staff, for speed to
   answer, price handling and sales script; the client places any call or
   message. Never of a rival: that is pretext ([competitor
@@ -53,7 +54,8 @@ change it.
   [judgment]
 - People over-claim intent. Treat "would buy" as an upper bound; scale by
   a factor of 0.3 or less unless a behavioural check exists. [judgment]
-- Avoid leading and double-barrelled questions; pilot with five people.
+- Avoid leading and double-barrelled questions; the client pilots with
+  five people.
 - Give Arabic and English versions, the Arabic through the gulf-reader's
   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`).
 
@@ -64,8 +66,8 @@ Search: query volumes in Arabic for "قهوة مختصة" (speciality coffee) ar
 read in Keyword Planner as ranges; Trends shows Arabic about a fifth
 of the English index for the same intent, a shape not a size. Orders
 by language preference from the Shopify export show 22% in Arabic and a
-higher average order. Interviews with six Arabic-speaking customers
-reveal a gifting use. Decision: build Arabic gifting landing pages and
+higher average order. The client's interviews with six Arabic-speaking
+customers reveal a gifting use. Decision: build Arabic gifting landing pages and
 test; do not translate the whole site yet. The conclusion rests on
 three sources of different kinds, none of them alone.
 

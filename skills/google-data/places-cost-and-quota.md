@@ -117,8 +117,9 @@ client work. No USD 200 monthly credit appears on the page.
   USD 0.035, 20 Details at Enterprise cost USD 0.40.
 - Recurring monthly tracker: put it on its own project with a daily
   quota cap, so one loop cannot spend the month.
-- Over 100,000 events a month: ask Google about a subscription
-  before quoting list price [S14308].
+- Over 100,000 events a month: a subscription may beat list price
+  [S14308]; it is a new paid plan, so the Managing Director takes it to
+  the owner.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

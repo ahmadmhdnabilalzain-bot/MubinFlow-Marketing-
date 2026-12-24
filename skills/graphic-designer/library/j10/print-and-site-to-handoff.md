@@ -4,6 +4,8 @@ Verified: 2026-12-14 (steps link to the topic files, which hold the
 settings and sources; sign floor is [judgment] in
 `scripts/sign-size-check.mjs`; ECI, Fogra, Ghent [S8636][S8637][S8638]).
 
+Signs and stands are advice only: not a service we sell (4vi).
+
 **Trigger**: a brief for signs, a stand, a printed run with brand
 colour, a seasonal campaign or a flow with money in it. Topic files are
 in [index](index.md).

@@ -134,7 +134,7 @@ case: 1 to 2 days, mostly step 5 and the client's release.
   before and after with a control fits a case with a clean comparison
   group; before and after alone is a last resort.
 - Short case (one page): fits a package review; the full chain fits an
-  award, a pitch or a renewal.
+  award, a pitch or a new order.
 - Brand objectives: need a survey or search-share read over 8 weeks;
   sales objectives can read in 4.
 Choose the claim by the rung the evidence reaches.

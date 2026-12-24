@@ -38,7 +38,7 @@ the client's production capacity.
    - X: 3 a week, daily for news.
    - YouTube: 1 long-form a month plus Shorts.
    - Google Business Profile: 1 a week.
-   - Threads, Snapchat, Pinterest, WhatsApp Channels: 1 to 3 a week.
+   - Threads, Snapchat, Pinterest: 1 to 3 a week.
    On a bought plan of 16 or 30 pieces a month the count is fixed and the
    same pieces go to every ticked platform at no extra price (4df, 4uk,
    4wn); the cadences are for planning beyond that.

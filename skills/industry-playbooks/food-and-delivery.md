@@ -76,8 +76,10 @@ and labelled fictional.
 
 ## Creative angles and proof buyers want
 
-- Angles: one signature dish filmed in under 15 seconds; the kitchen
+- Angles: one signature dish in a 30 to 60 second reel; the kitchen
   and chef; the sound and steam; a family table.
+- Starting points only: each piece names whom it is for, what it must
+  change and its scenario from this client's read.
 - Proof: real photos, recent reviews, honest delivery times, and the
   hygiene grade where the restaurant holds one (see Regulatory flags;
   show only what the municipality has issued to that outlet).

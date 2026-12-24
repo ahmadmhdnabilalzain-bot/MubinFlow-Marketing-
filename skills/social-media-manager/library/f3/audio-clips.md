@@ -62,7 +62,7 @@ Not run here: no recording or editor in this environment.
 
 ## Choosing
 
-- **Quote clip (15 to 30 s)** fits a strong sentence from a named
+- **Quote clip (30 to 45 s)** fits a strong sentence from a named
   expert; not a nuanced answer.
 - **Story clip (45 to 90 s)** fits an anecdote with a turn; not a
   list.

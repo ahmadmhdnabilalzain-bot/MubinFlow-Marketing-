@@ -35,7 +35,8 @@ write a number here.
 - Web hero: BT.709 SDR, tagged; poster still in sRGB; two browsers.
 - Broadcast TV: we make no broadcast master (5ay); work only to a
   station's own sheet if the client brings one.
-- Cinema: a DCP is a Studio output in Resolve [S23]; its own render
+- Cinema (advice only, not a service we sell): a DCP is a Studio output
+  in Resolve [S23]; its own render
   in P3, gamma 2.6, 48 cd per square metre, never a retagged SDR file
   ([cinema and HDR finishing](cinema-and-hdr-finishing.md)); ask for the
   cinema's spec and measure the master against it (the client's own
@@ -66,7 +67,7 @@ Write one line per master (space; transfer; range; white; check;
 owner), never one file for three screens:
 
 - Cinema: P3 with DCI white; gamma 2.6; full range in the package;
-  48 cd/m2; probed to the spec supplied; file owner Film Editor.
+  48 cd/m2; advice only, not a service we sell.
 - Lobby wall: BT.709; BT.709 transfer; limited range; SDR white;
   probed, wall spec asked for; file owner Film Editor.
 - Social 9:16: BT.709; BT.709 transfer; limited; SDR white; probed,

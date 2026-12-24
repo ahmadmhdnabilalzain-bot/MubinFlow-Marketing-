@@ -69,6 +69,8 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 
 - Angles: the doctor explaining a concern in 30 seconds; a process
   walkthrough; myth versus fact; what recovery looks like.
+- Starting points only: each piece names whom it is for, what it must
+  change and its scenario from this client's read.
 - Proof: doctor name and licence, equipment brand with its purpose,
   review count, and patient stories only with documented consent [S3].
 - Before-and-after images must come from the same patient, same lens,
@@ -125,7 +127,8 @@ single-branch dermatology and aesthetics clinic in Jumeirah, Dubai.
 - Pre-event offers: run a "before Eid" prep plan three to four weeks
   ahead; Eid Al Fitr 2027 is forecast for 9 or 10 March [S6].
 - Summer travel lowers consultations in July and August; use it for
-  reviews, recall of past patients and content approvals [judgment].
+  reviews, the clinic's own recall of past patients and content
+  approvals [judgment].
 
 ## Regulatory flags
 
@@ -177,7 +180,8 @@ patient. The cost per booking will rise as spend scales.
   tests. At AED 260: 96 bookings, 69 attend, 33 treated, about
   AED 139,000 revenue, AED 84,000 gross profit; matches the goal of 95.
 - Larger, AED 60,000 and above: multi-branch geo splits, Arabic and
-  English tracks, CRM with recall flows. At AED 350 per booking:
+  English tracks, the clinic's own CRM recall flows. At
+  AED 350 per booking:
   171 bookings, 59 treated, about AED 248,000 revenue.
 
 ## The first 90 days

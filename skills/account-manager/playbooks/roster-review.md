@@ -10,7 +10,7 @@ evidence and the sums.
 
 A new marketing chief arrives at an existing client, or the client
 announces a roster review or a pitch among agencies, usually with
-demands on fee, notice, ownership and reporting. For a normal renewal
+demands on fee, notice, ownership and reporting. For ordinary review
 use [account health](account-health.md).
 
 ## The first ten working days

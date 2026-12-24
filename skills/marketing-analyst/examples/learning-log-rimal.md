@@ -15,7 +15,7 @@
   clicks over one that shows the offer. Variable: subject line.
   Variants: roast date; offer. Audience: consented subscribers, 6,100
   addresses; the client sent both
-  emails itself. Dates: 2027-02-08 to 2027-02-15. Result: winner. Sample:
+  emails itself. Dates: 2027-02-08 to 2027-02-22. Result: winner. Sample:
   6100 count. Enough: yes. Limits: click rate 3.1% against 2.4%; opens
   are not used, as 62% of opens come from Apple Mail, which preloads
   them. Decision: adopt.

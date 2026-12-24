@@ -25,8 +25,9 @@ built on a claim that cannot run is a rebuild.
    text or the client's compliance officer, read on the day.
 3. **Approval path.** Rule: write the steps, owner and days to approve;
    the media permit, for one, is deemed rejected if no decision comes
-   in 15 working days [S9200]; ask each regulator for its own clock and
-   put the days into the roadmap before any date is promised.
+   in 15 working days [S9200]; the client asks each regulator for
+   its own clock, we read its public pages, and put
+   the days into the roadmap before any date is promised.
 4. **Audience limits.** Rule: some products cannot be targeted by
    age, health or finances; set audiences from the allowed list, not
    from the platform's defaults.

@@ -52,7 +52,8 @@ real strengths and proof.
    ([compliance](../../compliance/SKILL.md)). Done when the claims
    register is attached.
 8. **Test.** Run a message test: two or three headline routes in a
-   small paid test, a poll or five-second tests. Pick on the lead metric
+   small paid test; the client runs any poll or five-second test. Pick
+   on the lead metric
    (see [test and learn](../frameworks/test-and-learn.md)). Done when a
    winner is chosen or the test is in the roadmap.
 
@@ -63,7 +64,8 @@ For a new name, use the [naming playbook](naming.md).
 - Customers do not understand the offer: reposition from review and sales
   language first; a new tagline is the last step.
 - New product in a crowded category: find the open space on two axes
-  customers trade off; test the promise with a small costed reach test.
+  customers trade off; test the promise with a small costed reach test,
+  proposed for the client to approve.
 - Two audiences with different needs: one position per audience only if
   they never meet in the same channel; otherwise one promise.
 - Regulated claims: the signer approves the promise before any creative.

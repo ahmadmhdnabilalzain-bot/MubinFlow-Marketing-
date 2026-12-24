@@ -126,9 +126,12 @@ the next whole run of shots, with its timing inside `length`. The seat is
 then given a sheet of every shot against what the film's description shows;
 a shot the film does not show returns the piece with that reason.
 
+Syntax only, never a piece: this fragment has no `prepared`, runs far
+short of 30 seconds and its words are placeholders.
+
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
 thirties in a plain long-sleeved blouse, at a bakery counter", "voice": {
 "language": "en" } }, "shots": [ { "scene":
 "She stands at the counter in morning light and greets the camera",
 "seconds": 5, "line": "Fresh from the oven at seven, come by." }, {
-"scene": "The tray of loaves slides onto the counter", "seconds": 3 } ] } }
+"scene": "The tray of loaves slides onto the counter", "seconds": 4 } ] } }

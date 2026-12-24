@@ -61,9 +61,9 @@ exit. Tie to the [contract checklist][contract].
 Two clients bidding on the same auctions or competing for one
 audience: tell both before launch and keep their data and creative
 apart. Take no rebate or commission from a platform or vendor; if one
-arrives, tell the client in writing and pass it on to the client. A client's
-fee that rewards spend while the advice is to cut spend is a conflict:
-say so. Our own price does not move.
+arrives, tell the client in writing and hand the money question to the
+owner. A client's fee that rewards spend while the advice is to cut spend
+is a conflict: say so. Our own price does not move.
 
 ## Choosing (reading a client's other contracts; we offer none)
 

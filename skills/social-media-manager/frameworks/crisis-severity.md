@@ -21,8 +21,10 @@ evidence in the table.
   not control, negative comments at three times the account's normal
   hourly rate, a wrong or offensive post with sustained criticism, a
   false rumour, or a creator partner in trouble. Safe-stop the
-  schedule, alert the Account Manager and client contact within 30
-  minutes, draft a statement for sign-off and client approval.
+  schedule and hand it over at once, marked urgent: the client's named
+  person gets an app alert and an email in the same minute, repeated
+  every 15 minutes until answered. Tell the Account Manager; draft a
+  statement for sign-off and client approval.
 - Level 4, severe: press or regulator involved, a safety incident,
   a legal threat, a data leak, impersonation of the client with
   financial harm, a post that insults religion or the state, or harm
@@ -90,10 +92,11 @@ privacy rule and the minute table are in the
 Daleel Home Care: a customer posts a video of a water leak after a
 plumbing job and tags the page; it is reposted by a neighbourhood
 account. Rate: Level 3 (reposted, spreading). Safe-stop the schedule;
-Mariam checks the job record; reply in the comments within 30
-minutes: acknowledgement, a named person, a phone number, a promise
-of a visit today. Pin nothing; do not argue the fault. Resolve by
-phone; once the customer agrees, ask if they would update the post.
+Mariam checks the job record; one holding line goes in the comments
+in her released wording, and our other replies in the thread wait. Pin
+nothing; do not argue the fault. Mariam phones the customer and makes
+any promise of a visit; once the customer agrees, she asks if they
+would update the post.
 Detail on tone is in the [crisis playbook](../playbooks/crisis.md).
 
 ## Platform routes at each level (read 2026-12-14)

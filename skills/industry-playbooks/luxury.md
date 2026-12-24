@@ -179,8 +179,8 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
 ## Hand-offs
 
 creative-director, copywriter and graphic-designer
-`frameworks/sector-luxury.md`; social-media-manager for creators;
-crm-email-specialist for lists and WhatsApp; arabic-editor for the
+`frameworks/sector-luxury.md`; creators, lists and WhatsApp are the
+client's own work, with no hand-off; arabic-editor for the
 Arabic wordmark and lines; measurement for lift tests;
 retail-and-online-stores.md and beauty-spa-fitness.md for related
 sector facts.

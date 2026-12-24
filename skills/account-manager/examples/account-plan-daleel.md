@@ -12,11 +12,10 @@
 
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
 management, landing pages, booking-link lead handling. Start date: 2025-09-01.
-Term:
-12 months. Fee: F per period (none set, 5ca). Media budget: AED 18,000 a
-month. Renewal
-date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
-The client says: "We want the phone to ring and the dispatcher not to drown."
+One order at a time, no renewal. Fee: F per period (none set, 5ca). Media
+budget: AED 18,000 a month. Current order ends: 2026-08-31. Team:
+`account-manager`, `performance-lead`, `web-developer`. The client says: "We
+want the phone to ring and the dispatcher not to drown."
 
 ## Goals and results
 
@@ -94,10 +93,10 @@ Last signed `roadmap-90d`: v1, 3 objectives, one row each.
 
 Stop: absorbing tweak requests without a note. Start: the offer page and a
 second client contact. Continue: the weekly update and the bookings cap (the
-`performance-lead` pauses new bids when open jobs exceed 140). Renewal proof
-pack: the bookings curve, cost per job and review growth. Renewal review date:
-2026-05-03, 120 days before renewal. Trade: scope or timing only, at the owner's
-fixed price; no discount, whatever the term.
+`performance-lead` pauses new bids when open jobs exceed 140). Proof of
+results: the bookings curve, cost per job and review growth. Review date:
+2026-05-03. Trade: scope or timing only, at the owner's
+fixed price; no discount.
 
 ## Open items
 
@@ -113,4 +112,4 @@ fixed price; no discount, whatever the term.
 
 | To | What they do next | By |
 |---|---|---|
-| `managing-director` | Sign off; join the renewal review | 2026-05-09 |
+| `managing-director` | Sign off; join the account review | 2026-05-09 |

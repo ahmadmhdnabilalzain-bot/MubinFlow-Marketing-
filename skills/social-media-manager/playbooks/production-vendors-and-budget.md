@@ -23,8 +23,9 @@ is the client's release.
    tripod, a lavalier microphone, a soft light, a reflector, spare
    batteries and storage, a clip-on and a shotgun for room sound, a
    clean backdrop. Items the client owns come first.
-4. Vendors: get two quotes for each of crew, edit, studio hire and
-   props; ask for a day rate, what is included (editing, music,
+4. Vendors: the client gets two quotes for each of crew, edit, studio
+   hire and props; list what each
+   must cover: a day rate, what is included (editing, music,
    exports), a revision count, a delivery date and the licence for
    footage. Check portfolio in the right language and sector.
 5. Budget lines: crew, talent and usage, location and permits,

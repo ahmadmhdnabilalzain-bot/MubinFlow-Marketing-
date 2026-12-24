@@ -18,7 +18,7 @@ change. The Arabic is drafted by the agent from the English, then
 reviewed by the arabic-editor and put through the gulf-reader's attested-usage
 check (`../../gulf-reader/frameworks/attested-usage.md`) before it is shown; the
 agent does not release its own Arabic unreviewed. Voice notes and late-hour asks
-in the app chat get a short written recap in this shape the next morning.
+in the app chat get a short written recap in this shape as they arrive.
 
 ## Rules
 
@@ -114,16 +114,15 @@ dated options. The Arabic is reviewed by the arabic-editor and
 gulf-reader before it is shown. Next step: the 13:00 note with the dated options
 is drafted by Thursday 2027-02-25 17:00.
 
-## Late-night asks: log, hold, reply at the hour
+## Late-night asks: log and reply at once
 
-1. **Tonight**: log the note word for word (voice notes: the
-   transcript and the audio reference). Send nothing substantive; at
-   most one line promising a written reply at a stated hour (for
-   example 09:00).
+1. **At once**: log the note word for word (voice notes: the
+   transcript and the audio reference). Reply as it arrives, at any hour,
+   with what is clear; hold only what waits on the client.
 2. **Never confirm in the dark.** A decision on a late ask is not
    confirmed until the figures are clear and the right people have
    seen it.
-3. **Next morning**: one memo; the decision first.
+3. **When the answer is in**: one memo; the decision first.
 
 ## An unclear transcribed figure
 
@@ -153,12 +152,12 @@ Worked case (invented): a florist's owner writes at 22:10 on Thu
 2027-08-16 12:00.
 1. Resolve "Sunday": the next is Sun 2027-08-15 (too near: the cut-off
    comes first); the one meant is Sun 2027-08-29, three days after
-   the Thursday. Check it against the client's week and our own:
-   Sunday is a weekend day for our team and the media buyers.
+   the Thursday. Check it against the client's week: Sunday may be a
+   weekend day for the client's people and its media owners.
 2. Offer dated options, each with its trade: A, keep Thursday
    2027-08-26 (artwork and print as planned); B, Sunday 2027-08-29
-   (event staffing and ad approvals booked for a weekend; media
-   owners asked by Fri 2027-08-13 14:00); C, Monday 2027-08-30, the
+   (the client staffs its event and asks its own media owners by Fri
+   2027-08-13 14:00); C, Monday 2027-08-30, the
    first working day after.
 3. Plan to the cut-off: Fri 2027-08-13 09:00 memo, in both languages
    with the same weekday and ISO date; 10:00 written question on which

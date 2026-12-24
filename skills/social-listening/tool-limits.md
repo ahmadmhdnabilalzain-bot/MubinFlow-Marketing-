@@ -69,7 +69,7 @@ wrong, or a client question the tool cannot answer.
 ## 6. What to tell the client
 
 One paragraph: what the tool can see, what the test showed (counts,
-verdict), what is agent-read, what is not measured, and what would close
+verdict), how many posts were read, what is not measured, what would close
 the gap. Show the client no cost or hours (4bn, 5ca); a new paid tool
 needs the owner.
 

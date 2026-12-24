@@ -45,9 +45,9 @@ on signature, 50 per cent on posting; insights screenshots at 7 and
   34 per cent who reorder within 90 days) and cost per saved-or-shared
   view is inside 1.5 times the account's paid-social average.
 - Whitelisting test: best post as a partnership ad against the
-  founder's best Meta ad for seven days at equal spend; pass if cost
+  founder's best Meta ad for 14 days at equal spend; pass if cost
   per purchase is 15 per cent lower. Result: to measure in the first
-  real job.
+  real job. [judgment]
 
 ## Hand-offs
 

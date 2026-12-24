@@ -218,7 +218,7 @@ time for a new rival's first reading. Send it for review the same week.
 
 ## Choosing
 
-- Library check weekly: fits a rival that advertises on Meta; a ready
+- Library check monthly: fits a rival that advertises on Meta; a ready
   list of active ads and start dates.
 - Branded-content check: fits a rival who works with creators; the
   library shows active paid-partnership content [S19610].

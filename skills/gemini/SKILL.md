@@ -36,9 +36,8 @@ live key: recipes are marked `[judgment]` until a real brief proves them.
    in the record, never rely on an alias (`platform-map.md`).
 2. One call, one charge: a call is not repeated blindly. The code holds
    the cost and returns an estimate; read `errors-and-recovery.md` first.
-3. A viewer's answer is evidence, not a verdict: ask for times and
-   confidence, and let the stricter of two viewers win
-   (`viewer-method.md`).
+3. A viewer's answer is a description, not a verdict: ask for times and
+   confidence; a Claude seat finds the faults (`viewer-method.md`).
 4. Nothing leaves for Google unless the client's record allows it and
    the key is on the paid tier (`terms-and-rights.md`).
 5. Google's usage fields are the truth; record them and flag a difference

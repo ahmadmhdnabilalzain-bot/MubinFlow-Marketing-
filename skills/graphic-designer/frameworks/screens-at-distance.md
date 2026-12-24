@@ -6,7 +6,8 @@ Verified: 2026-12-14
 
 Use for anything shown on a large or distant screen, to a room or to
 passers-by: presentation slides, event stage and exhibition screens,
-retail or lobby signage, lift and roadside displays. A phone feed is
+retail or lobby signage, lift and roadside displays (outdoor adverts
+are advice only, drawn inside an identity order, 4vi). A phone feed is
 the small-screen framework; printed posters and roll-ups are in print
 basics. Moving content for a screen (loops, transitions) is `motion-
 design` and `video-editing` craft. Screen sizes, safe areas and file

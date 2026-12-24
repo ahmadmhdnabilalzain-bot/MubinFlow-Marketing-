@@ -46,13 +46,15 @@ people answer [judgment].
   ladder level 2; a second report of the same product or place within
   seven days is level 3; a child, a hospital visit, or a press,
   regulator or lawyer word is level 4 [judgment]. Minutes from the
-  first report (T0): safe-stop your posts and paid at T0+5; alert the
-  client contact and the Account Manager inside 2 hours at level 2,
-  30 minutes at level 3, 15 minutes at level 4 (then also the managing
-  director); details are asked privately, never in public; no cause,
-  no reassurance, no refund in public; keep the batch details and
-  date; log it. Handler levels (L0 to L4) and ladder levels are
-  different scales: write which.
+  first report (T0): safe-stop your posts and paid at T0+5; at level 2
+  alert the client contact and the Account Manager inside 2 hours; at
+  levels 3 and 4 hand it over at once, marked urgent: the client's
+  named person gets an app alert and an email in the same minute,
+  repeated every 15 minutes until answered; tell the Account Manager
+  (at level 4 also the managing director); details are asked privately,
+  never in public; no cause, no reassurance, no refund in public; keep
+  the batch details and date; log it. Handler levels (L0 to L4) and
+  ladder levels are different scales: write which.
 - Rumour or false claim about the client: L3 decides; if the claim is
   false and checkable, one factual public reply with evidence, then
   stop.
@@ -60,7 +62,8 @@ people answer [judgment].
 - Spam, scam links, impersonation: hide or delete, report; L0 may do
   this when the rule list names the pattern.
 - Press, regulator, lawyer, threat, self-harm, child safety, data
-  leak: L4 immediately; stop public replies; see the
+  leak: L4 immediately; stop public replies,
+  except the emergency-number line to a person in danger; see the
   [crisis severity ladder](crisis-severity.md).
 - Competitor mention: L2; never disparage; answer facts about our
   own offer only.

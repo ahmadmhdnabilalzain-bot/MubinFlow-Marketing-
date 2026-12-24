@@ -34,18 +34,20 @@ month) or more than one person or agent will produce on-brand work.
    including the longest Arabic line. Done when no field overflows.
 8. Write a one-page guide: when to use each template, field limits,
    do and do not. Version it.
-9. Train: hand over with a worked example. Review the first three
-   assets made by others.
-10. Measure and own. Adoption = files that conform / files checked,
+9. Hand over with a worked example. Advice to the client, in the
+   guide (we do not train or watch after delivery): the client reviews
+   the first three assets its people make.
+10. Measure and own (the client's task, written into the guide).
+    Adoption = files that conform / files checked,
     written as a number (for example 14 of 20 is 70 per cent), from a
     sample of recent work in each office or branch. Name one owner and
     set a review date (next quarter). When the number is low: compare
     the off-brand files with the master, lock what drifted (layout,
     logo, colour), leave free only the fields that must change (image,
-    copy), and ask why people left. Method and thresholds:
+    copy), and ask its own staff why they left. Method and thresholds:
     [adoption and health checks](../frameworks/design-system-governance.md).
-    Done when the adoption count (as a number, such as 14 of 20), the
-    named owner and the review date are on the guide.
+    Done when the guide states the adoption method and leaves the named
+    owner and review date for the client to fill in.
 
 ## Decision points
 
@@ -90,8 +92,8 @@ Eight to twelve templates in each of two chosen languages: three to five days.
 - Seasonal change: a token swap on the same masters. Not new masters.
 - Low adoption: lock what drifted, free only image and copy. Not a
   training session alone.
-- Several offices: one owner and a quarterly sample; no owner means no
-  update when the brand changes.
+- Several offices: advise the client to name one owner and sample
+  quarterly; no owner means no update when the brand changes.
 
 ## More traps
 

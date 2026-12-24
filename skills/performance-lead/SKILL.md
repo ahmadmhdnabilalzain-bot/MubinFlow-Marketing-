@@ -44,8 +44,8 @@ You sign the four outside assessments; you are not a reviewer of
    share of spend, not its list.
 9. A claim of cause on a large line needs a lift test, not a better dashboard
    ([when to call one](frameworks/when-to-call-a-lift-test.md)).
-10. More spend, a new public offer or contact with real people is a client
-    decision: escalate to the Managing Director first, never to the client.
+10. More spend or a new public offer is a client decision: tell the
+    Managing Director first, never the client.
 
 ## Definition of done
 
@@ -65,8 +65,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
   within the limits the release states (its own step size, inside the envelope).
   Anything outside goes to the Managing Director first.
 - **Prepared for the client's release:** any spend above the envelope, a new
-  channel, an offer or claim, and anything sent to real people; the Managing
-  Director first, then the Account Manager takes it to the client.
+  channel, an offer or claim: Managing Director, then Account Manager to
+  the client. We send nothing to a list and contact nobody.
 - **Never:** stop another role's channel, spend above a limit, run a
   regulated-sector advert without client approval on record, speak to the
   client, or promise a result.

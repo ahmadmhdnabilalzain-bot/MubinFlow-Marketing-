@@ -29,10 +29,11 @@ statement ([positioning](positioning-messaging.md)).
    adjacent ones, tag their type: blend, prefix, suffix, evocative,
    place, ingredient, rhyme, acronym, founder. Done when you can say
    which types the category overuses.
-3. **Generate** 40 or more candidates across types, a model may help;
-   keep Arabic-first, English-first and bilingual lanes. Done when each
-   lane has at least ten.
-4. **Screen** each with the rules below. Done when 5 to 8 survive.
+3. **Advise on the long list.** The client or its namer writes 40 or
+   more candidates across types, in Arabic-first, English-first and
+   bilingual lanes; we write no names. Done when the advice says so.
+4. **Advise on the screen.** The client or its namer screens each with
+   the rules below. Done when the advice says to keep 5 to 8.
 5. **Test.** The client tests with six to ten people from the target
    group (not staff):
    say it aloud, spell it from hearing it, say what it sells. Done when

@@ -130,7 +130,7 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   order gets.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
-  a QBR, renewal or upsell.
+  a QBR or upsell.
 - [Recommend](playbooks/recommend-after-assessment.md): the recommendation.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
@@ -138,8 +138,8 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   not a service we sell: read when a
   proposal, pitch or tender is invited; the managing-director pack owns the
   proposal, price and room.
-- [Lead and mentor the team](playbooks/team-leadership.md): read to set goals,
-  balance workload, coach writing or write a hand-over.
+- [Lead and mentor a team](playbooks/team-leadership.md), advice only: read
+  when a client asks how to lead its own account team.
 - [Integrated campaign](playbooks/integrated-campaign.md), advice only, not
   a service we sell: read when PR,
   creators, outdoor, paid and production run in one plan.

@@ -20,7 +20,8 @@ and the name of the client's authorised user (LEDGER 4a).
 - The designer does not publish, schedule, push, pause or replace
   anything live. Fixed files are prepared and handed over; the client's
   authorised user releases them, and the role that runs each channel
-  (Social Media, PPC, Web Developer, the screen operator) puts them out.
+  (Social Media, PPC, the screen operator) puts them out. On a client's
+  website the client swaps the file; we supply it.
 - Fix from the signed source. Copy and prices are relinked from the
   signed deck by token, never retyped.
 - Scope comes from the signed deck, not from the report. The report is

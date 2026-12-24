@@ -63,8 +63,9 @@ Pages: [S12][S3][S6][S1][S10].
 
 - Google's video maker, which we do not use, refuses to upload or edit
   some recognisable people [S1].
-- Anywhere: a real person's face or voice in a generated film needs
-  their written consent and the client's release before generation; the
+- A real or named person is shown only by their own photograph or
+  footage, never as a generated likeness (4cq, 4zb, 5ad). Their face or
+  voice needs written consent and the client's release before use; the
   agent prepares the request and waits [judgment].
 
 ## Client material leaving for Google

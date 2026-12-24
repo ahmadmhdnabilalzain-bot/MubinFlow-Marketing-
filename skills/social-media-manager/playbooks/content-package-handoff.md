@@ -8,8 +8,8 @@ posts, 4 carousels, 4 motion reels, 4 cinematic reels) or 30 (6
 static posts, 8 carousels, 16 videos, 8 and 8 by default). Pieces are made,
 then scheduled and published through the client's connected accounts
 ([scheduling](scheduling-service.md)). This playbook covers only the item that
-cannot go through a connection: a platform that refuses one (a WhatsApp
-Channel, a platform with no connect screen) or an account the client has not
+cannot go through a connection: a platform that refuses one (one with no
+connect screen) or an account the client has not
 yet connected. The agency still makes it and packs it as files. Every piece,
 posts included, is also made as a story (4ul).
 
@@ -78,9 +78,10 @@ Effort: 45 minutes per month of content.
 
 ## Advanced method: the cold-read test
 
-Hand the folder to someone who did not make it and ask them to post
-week one from it alone. Anything they ask about is added to the
-hand-off note. A pack the client can post without a call is finished.
+Have a second agent, which did not make it, read the folder cold and
+plan week one from it alone; nothing is posted. Anything it has to ask
+is added to the hand-off note. A pack the client can post without a call is
+finished.
 
 ## Traps
 

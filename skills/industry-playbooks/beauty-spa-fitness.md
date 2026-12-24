@@ -76,7 +76,7 @@ client's own data by day 60.
 
 ## Creative angles and proof buyers want
 
-- Angles: the transformation process in 15 seconds; the stylist or
+- Angles: the transformation process; the stylist or
   coach by name; the room and cleanliness; community and classes.
 - Proof: dated work photos with client consent, reviews, qualifications
   of coaches, hygiene practice, and real opening hours.
@@ -225,7 +225,7 @@ Gym, using AED 28 per lead and 7.0 per cent lead to join:
   on each new one. Signal: marketplace-found clients rebook less than
   direct ones; compare the fee with the AED 106 cap [S157].
 - Trials booked but not held. Signal: trial show-rate below 60 per
-  cent; add a call the evening before.
+  cent; the client's desk calls the evening before.
 
 ## Lead platforms
 

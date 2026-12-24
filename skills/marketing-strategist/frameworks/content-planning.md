@@ -64,8 +64,8 @@ Rules for a small account:
 
 - **Evergreen**: true in a year; search-fed; re-promoted. In the
   calendar it gets a review date (six months, or sooner if a price or
-  rule is in it), and a re-run slot in a quiet week. It is the filler
-  and the reserve.
+  rule is in it), and a re-run slot in a quiet week. It is the reserve:
+  each piece names whom it is for and what it must change.
 - **Time-sensitive**: tied to a date, event, offer or rule that
   changes. In the calendar it is placed first, fixed, with a start, an
   end and a take-down or archive date, and a note of what replaces it.
@@ -74,8 +74,8 @@ Rules for a small account:
   Tharwa's tax explainer carries the rule's date and a review date, and
   is updated or retired when the rule changes.
 - Fill the calendar in this order: fixed dates, time-sensitive pieces,
-  then evergreen into the gaps. Keep about 60% evergreen for a small
-  team so a missed week never leaves it empty. [judgment]
+  then evergreen where a piece has its reader and aim; else the slot
+  stays empty. Keep about 60% evergreen for a small team. [judgment]
 
 ## A recurring series
 
@@ -123,7 +123,7 @@ October.
   before adding new ones; accurate, current pages and clear structure.
   Near alternative: reviews and listings that supply the same facts.
 - A calendar built by a tool or by AI: keep the planning and the client's
-  facts; every piece needs a named person who can verify it.
+  facts; every fact in a piece has a source an agent can check.
 - Large archive: audit before adding (content inventory file); prune
   or merge thin pages.
 

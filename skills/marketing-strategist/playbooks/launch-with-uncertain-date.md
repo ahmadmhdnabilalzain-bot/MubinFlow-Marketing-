@@ -62,8 +62,9 @@ the owner's and the manager's asks.
      get the spread of outcomes for it; place this project in that spread
      [S19607]. For a small client the class is the builder's and the authority's
      last five handovers, taken from the client's own files; with fewer than
-     five say so, and widen the range [judgment]. Ask two people who do not gain
-     from the date to write their dates before they see the builder's [S19606].
+     five say so, and widen the range [judgment]. The client asks two of its
+     people who gain nothing from the date to write theirs before they see
+   the builder's [S19606].
 4. **Write the fallback ladder.** A table of slip size against action:
    what moves (event, first-sale date, offers), what is held, what is
    cancelled and at what cost. Always: no sale of stays or orders
@@ -83,10 +84,10 @@ the owner's and the manager's asks.
    inside Ramadan; push after Eid al-Fitr. Done when no push is dated
    inside the fasting month or inside the latest-date range.
 7. **Handle the list.** A sign-up list with no consent wording or no
-   timestamp is held. The only message the client may send it is a
-   one-line consent re-ask, after the Compliance owner confirms the basis
-   ([electronic marketing](../../compliance/electronic-marketing.md)).
-   Done when the owner and the date for the consent answer are named.
+   timestamp is held and not mailed, not even to ask for consent. The
+   client asks at the form, till or page (advice only; we send nothing;
+   [electronic marketing](../../compliance/electronic-marketing.md)).
+   Done when the client's owner and date for that wording are named.
 8. **Unit economics for a direct booking.** Contribution of a stay =
    nights x rate x margin. If the stay is new demand it earns that. If
    it displaces an agent booking, it earns only the commission saved

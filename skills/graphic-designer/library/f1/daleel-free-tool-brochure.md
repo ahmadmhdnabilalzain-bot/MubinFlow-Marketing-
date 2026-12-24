@@ -36,9 +36,9 @@ route](free-tool-route.md).
   density, a price table on page 12 with decimal-aligned dirham figures;
   three emphasis levels.
 - Icons: twelve service icons, 24 px grid, 1.25 px stroke, one cap and
-  corner, drawn in Inkscape; the ten-hard-first rule starts with
-  settings, water drop, bolt, snowflake and calendar. Exported as plain
-  SVG, `--export-plain-svg`, and PDF with text outlined.
+  corner, made by the picture models and cleaned as vectors; the ten-hard-first
+  rule starts with settings, water drop, bolt, snowflake and calendar. Exported
+  as plain SVG, `--export-plain-svg`, and PDF with text outlined.
 - Colour: the brand blue and orange in CMYK values set in Scribus; the
   printer's profile is requested; GIMP photographs stay RGB until the
   Scribus export converts them.

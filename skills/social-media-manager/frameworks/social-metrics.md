@@ -140,9 +140,9 @@ spam or bot follower removal. Log the cause; do not chase the count.
 ## Conversion path
 
 Social rarely closes. Log the path: view, profile visit, link or DM,
-booking. Use UTM from the measurement pack; for DMs and WhatsApp ask
-"how did you hear of us" and log it; give the Marketing Analyst the
-raw log for attribution.
+booking. Use UTM from the measurement pack; for DMs and WhatsApp the
+client's people ask "how did you hear of us" and record it; give the
+Marketing Analyst the raw log for attribution.
 
 ## Worked mini-example
 

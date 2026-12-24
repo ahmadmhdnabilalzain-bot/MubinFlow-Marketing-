@@ -1,22 +1,22 @@
 # Promising with the Project Manager: utilisation-aware dates
 
 Use when a client asks "can you do it by Thursday" and the answer
-depends on the team's load. Not for who owns what between you and the
+depends on the queue of agent runs. Not for who owns what between you and the
 Project Manager (see
 [working with the PM](../../frameworks/working-with-pm.md)).
 
 Decision rule: never promise from a plan alone. Promise from the plan,
-the load on the people named, and a buffer for the client's own delay.
+the queue of agent runs, and a buffer for the client's own delay.
 
 Map: three checks from "Three checks"; the buffer from "Buffer"; the
 script from "Run it"; choice from "Choosing".
 
 ## Three checks
 
-1. Hours: the work's estimate, in hours, per person, from the Project
-   Manager. Not days.
-2. Load: hours already booked for the same people in the same window
-   as a share of their available hours. Above about 85 per cent booked
+1. Hours: the work's estimate, in run hours, from the Project Manager.
+   Not days.
+2. Load: run hours already queued in the same window as a share of the
+   window's room. Above about 85 per cent booked
    there is no slack for a revision [judgment].
 3. Dependencies: what the client owes (copy, approval, access) and
    by when. A client dependency moves the date; say so in writing.
@@ -43,7 +43,7 @@ is the estimate.
 ## Run it
 
 `skills/account-manager/scripts/capacity-check.mjs` takes the
-hours needed, the people's available and booked hours, a buffer and the
+hours needed, the queue's room and queued hours, a buffer and the
 client's due days, and says whether the date can be promised and with
 what condition.
 
@@ -54,12 +54,12 @@ what condition.
 - Offer a smaller scope: fits a fixed date that the client cannot
   move; does not fit a client who values the full scope.
 - Offer a later date: fits a full scope with a flexible date.
-- Refuse: fits load over 100 per cent with no one to add; the
-  Operations Manager decides on adding resources, not you.
+- Refuse: fits load over 100 per cent; nobody is hired or added. Give an
+  honest new date.
 
 ## Failure modes
 
 - A date promised in a thread before the plan. Detect: the Project
   Manager learns it from the client.
-- The same person booked on three promises. Detect: the script shows
+- The same queue slot promised three times. Detect: the script shows
   over 100 per cent.

@@ -31,13 +31,15 @@ One line per ask, by where it goes (4rk): inside this order (a new page, an
 extra language, a fact correction: no round used); a counted round; another
 service, so a link to that service's own chat; refused (a round past the limit,
 a
-change of a locked pick). Hours and dates are a delivery plan only. No price
+change of a locked pick). Dates are a delivery plan only. No price
 appears.
 
 ## Effect
-Four labelled lines: schedule (dates moved); resources (hours, people);
-results or budget; account margin (percentage points). Each only a
-value, or "Not known:" and who will find out by when.
+Four labelled lines: schedule (dates moved); resources (what the client must
+supply, never hours or people of ours); results or budget; account margin
+(on this record always "Not known: held internally"). Each only a value, or
+"Not known:" and who will find out by when. Hours and margin go in an internal
+note, never on the client's record.
 
 ## Options
 Two or three for the client. Each: offer worded "we can do X if you do Y";

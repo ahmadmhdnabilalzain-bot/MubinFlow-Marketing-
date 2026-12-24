@@ -14,8 +14,7 @@ next quarter's goals [S6328]. Use [the template](qbr-template.md).
 
 ## Trigger
 
-Every quarter for packages above the agency's review threshold, and
-before any renewal.
+Every quarter for packages above the agency's review threshold.
 
 ## Steps
 

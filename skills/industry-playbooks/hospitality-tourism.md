@@ -118,6 +118,8 @@ and labelled fictional.
 
 - Angles: one signature experience per property; arrival moment; the
   room view; a specific day itinerary for tours.
+- Starting points only: each piece names whom it is for, what it must
+  change and its scenario from this client's read.
 - Proof: recent guest photos, review scores, awards named with year,
   and transparent fees.
 

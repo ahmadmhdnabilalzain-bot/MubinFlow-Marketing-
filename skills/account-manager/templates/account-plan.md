@@ -17,8 +17,10 @@ and on any red status; two pages. Process:
 - Sign-off: `managing-director`, YYYY-MM-DD
 
 ## Account summary
-Sector; services; start date (YYYY-MM-DD); term in months; fee (AED a period);
-media budget (AED a month); renewal date (YYYY-MM-DD); team as agent ids.
+Sector; services; start date (YYYY-MM-DD); length of the current order in
+months (`termMonths`); fee (`price not set yet` until set); media budget (AED a
+month); end date of the current order (`renewalDate`; we have no renewal,
+one order at a time); team as agent ids.
 One line of the client's own words.
 
 ## Goals and results
@@ -54,8 +56,9 @@ result (or "Not known:" and how it is found); source of the result (a
 document and version); what changes next quarter.
 
 ## Next quarter
-What we stop, start and continue; the renewal proof pack; the review date
-(YYYY-MM-DD, 120 days before renewal); what we trade in negotiation.
+What we stop, start and continue; the proof of results
+(`renewalProofPack`); the review date (YYYY-MM-DD, 120 days before the
+current order ends); what we trade in negotiation.
 
 ## Open items
 | Item | Owner | Due |

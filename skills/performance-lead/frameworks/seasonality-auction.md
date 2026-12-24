@@ -162,7 +162,7 @@ Last year's pre-Eid week indexed CPC at 1.35 and conversion rate at
 new-customer CPA is AED 59.84
 ([unit economics](unit-economics.md)); the current CPA is AED 52, so
 the peak CPA of 52 x 1.11 = AED 57.54 still fits under it. Decision:
-lift budget by 25 per cent for the ten days before Eid, then step back
+lift budget by 20 per cent for the ten days before Eid, then step back
 down over a week.
 
 ## Failure modes

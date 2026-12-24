@@ -190,8 +190,8 @@ cost per activated card rises past the AED 450 ceiling when spend grows.
    steps.
 2. Weeks 3 to 8: test one product on search and one on partners;
    measure funded accounts.
-3. Weeks 9 to 12: build lifecycle messages to raise activation; report
-   cost per funded account.
+3. Weeks 9 to 12: the client's own lifecycle messages raise
+   activation; report cost per funded account.
 
 ## How it goes wrong
 

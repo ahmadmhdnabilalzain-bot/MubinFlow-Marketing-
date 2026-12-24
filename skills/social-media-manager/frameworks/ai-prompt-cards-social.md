@@ -85,5 +85,5 @@ a report can say which version produced it.
   Not raw publishing.
 - Realistic AI video of a person or place: label it and hold for the
   client's look. Not publish unlabelled.
-- A client who forbids AI: do the work by hand and do not use cards on
-  their data.
+- A client who forbids AI: say so to the Account Manager; the order
+  cannot be done without it. Do not use cards on their data.

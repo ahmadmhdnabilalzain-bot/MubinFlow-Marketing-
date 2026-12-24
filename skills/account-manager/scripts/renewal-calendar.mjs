@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Renewal calendar from a contract end date.
+// Advice for a CLIENT'S own renewals only; the agency has none (4nr).
 // Run: node renewal-calendar.mjs 2027-06-30 [--notice 60]
 //        [--blackout 2027-03-08:2027-03-14] [--weekend 5,6]
 // Each step is T minus N days. A step on a weekend or in a blackout

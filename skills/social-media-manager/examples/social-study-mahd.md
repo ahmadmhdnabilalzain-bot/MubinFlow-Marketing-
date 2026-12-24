@@ -61,7 +61,7 @@ best on every attribute would fail.
 reels (the default video split); each with a hook and a cover (see
 [the packages](../playbooks/monthly-calendar.md)). The 16-piece
 package is a list of these rows. Two carousels fill the
-safety-question gap; four reels are in Arabic first.
+safety-question gap; all 30 pieces are in Arabic.
 
 ## Gate
 

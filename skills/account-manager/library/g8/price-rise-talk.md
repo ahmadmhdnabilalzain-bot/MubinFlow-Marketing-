@@ -6,7 +6,7 @@ Never sent by an agent: the owner sets and announces any price change.
 
 Verified: 2026-12-13
 
-Read when fees must rise at renewal, after scope growth, or because of
+Read when fees must rise, after scope growth, or because of
 costs. Costs and rates are planned in
 [account financials](../../frameworks/account-financials.md);
 this file is how to say it.
@@ -21,7 +21,7 @@ this file is how to say it.
    general, unforeseeable events: the old Civil Transactions Law had
    this at article 249 and the new law at article 224
    [S6327][S8806]; do not threaten it, and let counsel advise.
-3. Give notice early: at least 90 days before renewal, and at the date
+3. Give notice early: at least 90 days ahead, and at the date
    the contract names.
 4. Tell the reason once, with facts: what changed (the scope, the costs
    of talent, the added value), and what stays.

@@ -64,8 +64,9 @@ Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
   Treat tool sentiment as untested until it passes the 200-post UAE
   test in the [social-listening](../social-listening/SKILL.md) pack; see
   social-listening sentiment-test-design.md.
-- **Survey tools** (form and panel tools): use for n of 200 or more
-  and for closed questions; note panel skew in the UAE market
+- **Survey tools** (form and panel tools), advice only: the client runs
+  any survey; we field none. Fit for n of 200 or more and closed
+  questions; note panel skew in the UAE market
   ([research methods](frameworks/research-methods.md)).
 - **Review exports**: Business Profile and marketplaces; read by
   hand; coding in a spreadsheet.

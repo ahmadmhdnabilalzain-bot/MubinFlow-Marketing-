@@ -44,7 +44,7 @@ belong to the platform files are linked, not copied.
 
 Worked case, a juice bar, 40 s master, 1080 x 1920, Reel, Story and
 TikTok bought. Cut-downs: 40 s master (all fit: Reel 3 s to 15 min,
-Story 3 to 60 s, TikTok up to 3 min); 15 s for the Reel
+Story 3 to 60 s, TikTok up to 3 min); 30 s for the Reel
 and the Story; 8 s for a Story card. Safe box: x 65 to 1015, y 269
 to 1248, so 950 x 979 px (1920 minus 672 is 1248). The price line at
 y 1500 sits in the bottom 35%: move it to y 1100 or cut it from the

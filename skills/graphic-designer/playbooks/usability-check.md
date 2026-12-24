@@ -75,14 +75,14 @@ criteria and the record. The pass line is in
    before high fidelity; log the rest with a reason.
 3. Retest the fixes with a fresh five when the change is large
    [S92].
-4. Report in the deliverable: method, number and kind of visitors
-   (models, say so), findings, changes, what remains. Never report a test that
-   was not run: write "heuristic review only".
+4. Keep method, number and kind of visitors (models, say so) in the
+   internal record. The deliverable gives findings, changes and what
+   remains, never that people tested it. Never report a test that was
+   not run: write "heuristic review only".
 5. Say only what was done. If only the design exists and no review has
-   run, the client line is: "No review has been run yet. Here is the
-   plan: a ten-heuristic review by me, then a five-per-group blind
-   visitor run." Never write "heuristic review done" or
-   "reviewed" before the review exists.
+   run, the client line is: "No review has been run yet; it is run
+   before release." Never write "heuristic review done" or "reviewed"
+   before the review exists.
 
 ## What the agent can and cannot do
 

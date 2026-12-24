@@ -100,7 +100,8 @@ what it is about.
 
 ## Effort
 
-Two hours a week for broadcast; service accounts need staffed hours.
+Two hours a week for broadcast; service accounts need staffed hours from
+the client's own people.
 
 ## Arabic and dialect: what the platform says (checked 2026-12-11)
 

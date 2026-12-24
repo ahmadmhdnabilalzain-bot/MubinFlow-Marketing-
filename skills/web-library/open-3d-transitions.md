@@ -107,7 +107,8 @@ Not seen running: read from source only.
 - Speed: live shader moves the folds while covered
 - Phone: unchanged; low cost
 - Arabic: draw from the left for right-to-left
-- Use for: theatres, hotels, premium launches
+- Use for: study only; a curtain is an object, so it comes from a generated
+  or client picture or film, never from a shader (5bc, 5bd)
 - Source: https://github.com/codrops/interlude, file src/transitions/velvet.ts,
   licence MIT, code can be adapted with credit
 - Key code idea: About ten folds across the cloth sway slowly; the hem trails
@@ -215,7 +216,7 @@ Not seen running: read from source only.
 - Speed: a few absolutely-positioned bars; negligible
 - Phone: fewer bars
 - Arabic: run bars from the right
-- Use for: the safe default for any brand
+- Use for: a brand whose idea gives a reason for bars that rise in order
 - Source: https://github.com/codrops/interlude, file src/transitions/columns.ts,
   licence MIT, code can be adapted with credit
 - Key code idea: The cover and reveal use the same stagger order, flipped by a

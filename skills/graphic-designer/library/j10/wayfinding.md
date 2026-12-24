@@ -3,6 +3,8 @@
 Verified: 2026-12-14 (Wikipedia pages on wayfinding, ISO 7001 and ISO
 7010 read; no UAE authority sign code could be read; sign script run).
 
+Advice only: not a service we sell (4vi).
+
 Use when: a brief is a building, mall, clinic, campus, park or event
 site where people must find the way. Not for: one screen or poster
 (see [screens at distance](../../frameworks/screens-at-distance.md));
@@ -45,8 +47,8 @@ from "Choosing".
   driver or a walker in a crowd [judgment]. Apply by reading
   `scripts/sign-size-check.mjs` over the sign schedule.
 - A UAE authority or building owner may set its own sizes and colours:
-  get the code and the approval route on the day from the landlord or
-  authority and record the document. Not read here.
+  ask the client to get the code and the approval route on the day from
+  the landlord or authority; record the document. Not read here.
 - Mounting height, glare and lighting change legibility more than the
   size rule; test at night if the site is used at night. [judgment]
 

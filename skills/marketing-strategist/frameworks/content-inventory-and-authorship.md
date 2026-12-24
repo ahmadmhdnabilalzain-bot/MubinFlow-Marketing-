@@ -62,8 +62,9 @@ advisers). Rules:
 - Pages written by staff with first-hand knowledge: keep, add the author's
   role and a review date; people-first questions pass more easily
   [S15704].
-- AI-assisted drafts: allowed only with a named human who checks facts and
-  adds what the client alone knows [S15705]; no scaled production.
+- AI-assisted drafts: an agent checks each fact against the client's
+  sources and adds what the client alone has told us; the client releases
+  [S15705]; no scaled production.
 - Several authors with one voice: a short author guide and a review step.
 - Content with a regulated claim: the named signer before publication.
 

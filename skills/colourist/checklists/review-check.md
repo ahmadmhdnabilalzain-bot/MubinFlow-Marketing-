@@ -10,8 +10,8 @@ colleague. Each item passes or fails on evidence.
       matches the table within one point.
 - [ ] Flip two neighbouring shots in cut order: no visible jump unless
       the pass names the reason.
-- [ ] Faces on a phone at half and full brightness: on the skin line,
-      not grey, not orange.
+- [ ] Faces on the phone-class emulation at half and full brightness: on the
+      skin line, not grey, not orange.
 - [ ] White and black dress keep their detail.
 - [ ] The product matches its reference within the allowed shift.
 - [ ] Nothing in the grade implies a result the client cannot claim.
@@ -25,7 +25,7 @@ colleague. Each item passes or fails on evidence.
       is not called clipped legal white (frameworks/reading-scopes.md).
 - [ ] Each "Rejected alternatives" entry has evidence that says what
       the entry claims; re-read one source or measure yourself.
-- [ ] A window or key edge is checked on a phone at full brightness,
+- [ ] A window or key edge is checked on the phone-class emulation,
       on the first, middle and last frame of the shot.
 - [ ] No legaliser was applied before the grade was finished
       (EBU R 103 caution).

@@ -35,17 +35,17 @@ seconds, then fit the seconds.
 
 ## Four models: rule, start, depart, trap
 
-**A. Hook-proof-close (10 to 15 seconds)**
-- Rule: hook 0 to 2 s; one proof 2 to 10 s; close 10 to 15 s with one
-  action.
-- Start: 5 to 6 beats. Fits a product shot, an offer, a before and
+**A. Hook-proof-close (30 to 35 seconds)**
+- Rule: hook 0 to 2 s; one proof, shown in stages, 2 to 24 s; close in
+  the last 6 s with one action.
+- Start: 10 to 14 beats. Fits a product shot, an offer, a before and
   after.
 - Depart when the proof needs a result shown: go to model B.
 - Trap: a close that adds a second action.
 
-**B. Problem-method-result (20 to 35 seconds)**
-- Rule: problem in 0 to 3 s; method in 3 to 22 s as numbered steps;
-  result 22 to 30 s.
+**B. Problem-method-result (30 to 45 seconds)**
+- Rule: problem in 0 to 3 s; method from 3 s to the last 8 s as
+  numbered steps; result in the last 8 s.
 - Start: 3 steps, one beat each; the step number is on screen.
 - Depart when there are more than 5 steps: make a carousel.
 - Trap: a method with no visible result.
@@ -58,7 +58,7 @@ seconds, then fit the seconds.
   turn earlier or cut the middle.
 - Trap: the strongest shot saved for the end; the viewer left.
 
-**D. Loop (6 to 12 seconds)**
+**D. Loop (6 to 12 seconds; a story card, never a reel)**
 - Rule: the last frame leads to the first, so a replay is not seen
   as a replay.
 - Start: one action that resets (a pour, a door, a step); check the

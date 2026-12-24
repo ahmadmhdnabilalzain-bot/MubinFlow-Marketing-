@@ -35,9 +35,9 @@ grade as something you can apply. Say so in the pass, once.
    move only the quantity that failed (luma of sky, hue of cup).
    Face windows move at most 6 points of luma; cloth 5 to 10 per cent
    [judgment] (skin-and-dress).
-4. If Resolve is not passed: send the area as a separate pass to the
-   person who holds it, with the shot, the mask description, the
-   quantity and the numbers; or retake or regenerate the shot.
+4. If Resolve is not passed: retake or regenerate the shot, or refuse
+   the local grade, naming the shot, the mask, the quantity and the
+   numbers.
    Never fake a local grade with a global one that moves skin.
 5. Prove no flicker: ten seconds at 100 per cent, key edge steady,
    luma of the keyed area within 1.5 per cent frame to frame
@@ -161,8 +161,8 @@ The question is which tool isolates the thing, from the brief.
   on a frame where the subject is fully in view; stroke position
   matters more than length. Check the matte on three frames. Not for
   smoke, glass or fine hair: say so.
-- No Resolve: do not fake it; send the area as a separate pass (see
-  step 4). A global grade that moves skin is not a secondary.
+- No Resolve: do not fake it; regenerate the shot or refuse the local
+  grade (see step 4). A global grade that moves skin is not a secondary.
 
 Traps: a key that passes on frame 1 and chatters at frame 90 (check the
 last frame and the middle); a tracked window left at full strength

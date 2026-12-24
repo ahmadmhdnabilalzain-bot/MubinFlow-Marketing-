@@ -15,11 +15,12 @@ score swings on one answer: use it with the open comment.
    reason for your score?". Keep it to two or three questions.
 2. Use neutral, clear language; avoid double-barrelled questions and
    unbalanced scales; do not ask the client to predict behaviour [S6313].
-3. Send to the sponsor and the day-to-day lead, not only one; name who
+3. Ask the sponsor and the day-to-day lead, not only one; name who
    answered (do not hide it for a small base).
 4. Timing: after a milestone and at the QBR; not in the week of a crisis
    or an invoice dispute. Avoid Ramadan's last days and Eid weeks.
-5. Channel: a short email or form in the client's language; no calls.
+5. Channel: a short question in the client's app, in the client's language;
+   no email or form survey, no calls.
 
 ## How far to trust a score (computed, run 2026-12-14)
 
@@ -57,8 +58,8 @@ Three limits to state in the report [S12170]:
 - Same client, same people, same wording each time; a changed word
   breaks the trend.
 - Say who did not answer. A sponsor who stays silent for two rounds is
-  a risk signal ([renewal](renewal.md)), worth more than a 9 from a
-  junior.
+  a risk signal ([account health](../../playbooks/account-health.md)), worth
+  more than a 9 from a junior.
 - Arabic wording is written by an Arabic editor and passes the
   automated Arabic checks before it goes out; scale labels (0 not at all likely,
   10

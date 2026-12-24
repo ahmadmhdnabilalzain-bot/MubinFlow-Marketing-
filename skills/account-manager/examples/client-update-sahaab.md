@@ -9,7 +9,7 @@
 
 ## Headline
 
-Bookings run at 61 a month against a month-six target of 95. The landing page
+Bookings are behind the month-six target. The landing page
 rebuild is the main lever and is on track for 2026-06-19. One client approval
 from Dr Reem is on the critical path.
 
@@ -43,13 +43,7 @@ None: we hold no meetings; this update is written only.
 
 ## Results this week
 
-- Booked consultations: value 14; target 18; window 2026-06-01 to 2026-06-07.
-  Tracking counts only forms and WhatsApp clicks, so the true figure is higher.
-- Cost per booked consultation: value AED 318; target at most AED 260; window
-  2026-06-01 to 2026-06-07. Not comparable until calls are counted.
-- Google Business Profile rating: value 4.3 stars; target 4.5 stars; window
-  2026-06-01 to 2026-06-07. Meaning: 212 reviews in all, 6 of them new this
-  week.
+Not due: figures come in the package report or the monthly ads report.
 
 ## Open items
 

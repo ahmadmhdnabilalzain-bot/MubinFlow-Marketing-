@@ -3,6 +3,8 @@
 Verified: 2026-12-14 (visitor-flow and symbol pages read; no UAE venue
 exhibitor manual could be read from this session).
 
+Advice only: not a service we sell (4vi).
+
 Use when: a brief is a stand at a UAE trade show, a pop-up in a mall
 or a booth at an event. Not for: the whole venue's signs (see
 [wayfinding](wayfinding.md)); print files (see [print vendor and

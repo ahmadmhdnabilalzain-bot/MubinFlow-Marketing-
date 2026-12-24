@@ -128,8 +128,8 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
   the last. Start with the opening that repeats the title. Depart when
   the video is under a minute, where the curve is a Short's. Trap:
   comparing a 3-minute explainer with a 20-minute tour.
-- Thumbnail and title test. Change one element at a time and wait for
-  a full week of impressions before reading click-through; judge it
+- Thumbnail and title test. Change one element at a time and wait at
+  least 14 days before reading click-through; judge it
   against the channel's own median for the same format [judgment].
   Trap: re-uploading the thumbnail daily hits the upload limit and
   resets the read.

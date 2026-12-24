@@ -82,8 +82,8 @@ a calendar; if the slots exceed the hours, cut slots, not review.
 Convert every constraint to slots before the month: shoot day = 8 to
 12 reels; expert hours = review slots (see the worked example);
 designer day = 4 carousels. The month is the smallest of these, not
-the sum. Where one constraint is the smallest, buy that constraint
-(a second shoot day, a reviewer) or cut slots.
+the sum. Where one constraint is the smallest, cut slots or give a
+new date; the client may add its own reviewer.
 
 ## Traps
 

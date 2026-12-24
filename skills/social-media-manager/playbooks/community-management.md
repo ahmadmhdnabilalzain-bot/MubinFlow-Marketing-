@@ -32,8 +32,8 @@ service hours, the [response matrix](../frameworks/response-matrix.md).
    filters are on and the list has a review date.
 5. Write escalation paths from the
    [crisis severity ladder](../frameworks/crisis-severity.md) with named
-   people and phone numbers; test one call. Done when the client has
-   answered a test message.
+   people; send a test message in the app. Done when the client has
+   answered it.
 6. Set machine boundaries: what may be automated within the
    [API limits](../frameworks/api-limits.md); the stop switch.
 7. Review the rules against the playbook and send them to the Account

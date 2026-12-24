@@ -11,8 +11,7 @@ work for a sister company, "while you are at it".
 
 ## The rules that bind this playbook
 
-- Never quote or hint at a price (4qq), except the two content packages'
-  told prices.
+- Never quote or hint at a price (4qq, 5ca).
 - There are no new orders that carry a price and no manual price
   adjustment (4qy). A request outside the signed scope is a new order
   the client places, priced from the set price list when the owner sets
@@ -61,8 +60,8 @@ account health score.
    with `release_request`, naming the record's `ref`. Prepare the
    message to the client the same day for release, in the
    client's channel, using the formula: "Yes, we can do that. It sits outside
-   the current scope, so here is what it takes: hours, date, and the
-   option to swap with X." Done when the client has options, not a refusal.
+   the current scope, so here is what it takes: a new order or a swap with
+   X, and the date." Done when the client has options, not a refusal.
 6. **Record the client approval** (who, when, where the proof is). Done when
    it sits in the project tool and the scope document reflects it.
 7. **Brief the work** only after client approval and, for a new order, after
@@ -89,8 +88,8 @@ account health score.
   or the new order as a business choice and let them choose.
 - Request affects results (more channels dilute budget): involve the Performance
   Lead before agreeing.
-- Pattern of creep: show three months of extra hours and move them to new
-  orders from the client.
+- Pattern of creep: list three months of extra items (no hours) and move them
+  to new orders from the client.
 - Genuine agency miss disguised as scope: if the original brief covered it, it
   is a fix; do not charge.
 

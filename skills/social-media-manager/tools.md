@@ -84,9 +84,10 @@ change often and none is quoted. Platform limits are in
   this pack states nothing about its API; ask the vendor for the
   documentation before choosing it. [unverified]
 
-Selecting a scheduler [judgment]: choose the one whose approval flow
-fits the sign-off chain, whose Arabic text handling you tested in a
-phone-size preview, and that publishes your formats natively; run one test
+Our publishing runs on our own route; a new paid tool needs the owner.
+Advising on a client's own scheduler [judgment]: choose the one whose
+approval flow fits the sign-off chain, whose Arabic text handling you tested
+in a phone-size preview, and that publishes your formats natively; run one test
 post on a spare account.
 
 ## Listening and trend tools
@@ -98,13 +99,13 @@ post on a spare account.
 - Meltwater: Arabic interface available; Arabic search coverage not
   shown. [S9]
 - Meta Content Library: research only, not commercial. [S6]
-- Platform trend screens and creative centres: read by hand on the
+- Platform trend screens and creative centres: read on the
   public page (the ScrapeCreators pack is held, 4ic) and measured with
   `packages/listening`; where neither
   reaches a screen, say "not available". Availability by region is
   [unverified].
 Test any paid tool on 20 Arabic queries (dialect spellings, brand
-names in Arabic script) before buying.
+names in Arabic script) before proposing it to the owner.
 Query and sentiment testing for listening tools are in the
 [social-listening](../social-listening/SKILL.md) pack.
 

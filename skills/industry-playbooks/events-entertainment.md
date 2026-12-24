@@ -141,8 +141,9 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
   party-style events not permitted; classical, jazz and blues, country
   and opera, theatre, comedy, circus and award ceremonies allowed
   [S90][S91]. They differ in detail and date (2023 and 2026). Rule:
-  ask DET in writing for the current Ramadan categories before any
-  announcement. Abu Dhabi: not found; ask DCT [unverified].
+  the organiser asks DET in writing for the current Ramadan categories
+  before any announcement. Abu Dhabi: not found; the organiser asks DCT
+  [unverified].
 - First weekend after Eid Al Fitr 2027: Eid is 1 to 3 Shawwal, and day
   30 of Ramadan also counts if the month has 30 days. If Eid starts
   Tue 9 or Wed 10 March (estimates) the holiday ends by Fri 12, so
@@ -198,7 +199,8 @@ Abu Dhabi, 5,000 capacity, average ticket AED 250. Assumptions
    presale list and tracking.
 2. Weeks 3 to 8: announce, presale, then on-sale; monitor the curve
    weekly.
-3. Weeks 9 to 12: post-event content, survey, and next edition list.
+3. Weeks 9 to 12: post-event content; the organiser surveys buyers
+   and keeps the next-edition list.
 
 ## How it goes wrong
 

@@ -49,16 +49,16 @@ printer's spec sheet.
    file.
 7. Finishes: build each as its own spot layer, named as the printer
    asks, with a note on what it does. Foil is 100% black on its own
-   layer; ask the foil house for line, gap and type minimums (Arabic
-   included) and thicken or deboss anything under them. Done when the
-   printer confirms the layer names and a foil sample of the real
-   lettering on the real stock is approved.
+   layer; ask the foil house, through the client, for line, gap and
+   type minimums (Arabic included) and thicken or deboss anything
+   under them. Done when the printer confirms the layer names and a
+   foil sample of the real lettering on the real stock is approved.
 8. Black and ink: set body text under 12 pt in K100; take the total
-   ink limit for each stock from the printer in writing (uncoated is
-   lower than coated), one profile per stock. Spot against CMYK, with
-   a written tolerance on the job stock, is decided here (`print.md`).
-   Done when the preflight shows no text under the rule in four-colour
-   black and the limit is on file.
+   ink limit for each stock from the printer in writing, through the
+   client (uncoated is lower than coated), one profile per stock. Spot
+   against CMYK, with a written tolerance on the job stock, is decided
+   here (`print.md`). Done when the preflight shows no text under the
+   rule in four-colour black and the limit is on file.
 9. Export PDF/X: supply the flavour the printer names (X-1a for CMYK
    with flattened transparency, X-4 for live transparency) [S13].
    When the printer is silent, send CMYK PDF/X-3 from our kit,

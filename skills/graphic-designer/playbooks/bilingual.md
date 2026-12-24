@@ -70,8 +70,8 @@ each for the reading direction and text length.
   social (language targeting and cleaner reading); one for print.
 - Logo: use the Arabic lockup on Arabic assets if the brand has one;
   do not mix a Latin wordmark into an Arabic line unless the brand does.
-- Dialect: the Copywriter decides; if the copy is in a local Arabic dialect,
-  letterforms stay standard; no phonetic spellings invented by design.
+- Dialect: formal Arabic; a dialect only when the client asks (4rh).
+  Letterforms stay standard; no phonetic spellings invented by design.
 
 ## Quality gate
 

@@ -10,9 +10,9 @@ reads the current one on the day and states it by name and date.
 
 ## The rule (everyone, every output)
 
-1. **Provenance**: each output states what was drafted by a model,
-   what came from a source, and what was judged. Facts carry a
-   source id and date; judgments carry [judgment].
+1. **Provenance**: an internal record notes what a model drafted, what
+   came from a source and what was judged. The output carries only
+   source ids and dates for facts, and [judgment] for judgments.
 2. **No invented evidence**: a model never supplies a statistic, a
    quote, a case, a law or a source. Every figure is traced to a
    page read, or removed. A claim that cannot be traced is labelled
@@ -50,18 +50,19 @@ interviews; reusing a client's output text for another client.
 ## Depart when
 
 The client bars AI use in its contract or data policy: follow the
-client's rule, do the work by hand, and record the exception.
+client's rule; the Account Manager tells the client we cannot take the
+work on those terms, and the case is recorded.
 
 ## Choosing
 
 - Drafting a 90-day plan from verified inputs. Fits: model drafts,
-  second agent checks numbers. Does not fit: no check. Near
-  alternative: hand-written plan: slower, same checks.
+  second agent checks numbers. Does not fit: no check, or a client who
+  bars AI (decline).
 - Estimating the size of a UAE market. Fits: sourced build-up from
   pages read. Does not fit: asking a model for the figure. Near
   alternative: an expert's range tagged [judgment].
 - Summarising 200 survey comments in Arabic. Fits: model clusters,
   reader panel checks against the raw text. Does not fit:
-  unchecked themes. Near alternative: coding a sample by hand.
+  unchecked themes. Near alternative: an agent codes a sample one by one.
 
 [ai]: ../../frameworks/ai-in-strategy-work.md

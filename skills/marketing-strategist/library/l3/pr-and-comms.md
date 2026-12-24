@@ -39,7 +39,7 @@ move and what they should do, not from the list of outlets.
    interview.
 6. **Pitching.** Rule: pitch the outlet's own beat with an exclusive
    or a data point; one follow-up, not five. The client's team sends;
-   the agency contacts no journalist without the client's release.
+   the agency contacts no journalist.
 7. **Timing.** Rule: avoid clashes with national days and the holy
    month's rhythm (the uae-market pack's calendar; see
    [UAE](../../uae.md)); check the date on the day.

@@ -41,11 +41,11 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
 | Gift-box landing page | `cro-specialist` | 2027-02-05 |
-| Meta prospecting with creator content | `ppc-specialist` | 2027-01-15 |
+| Meta prospecting with own or AI content | `ppc-specialist` | 2027-01-15 |
 | WhatsApp confirmation of cash orders | Omar, operations | 2027-01-15 |
 
 - Total monthly budget: AED 35,000 media. First 30 days: flows,
-  tracking, consent check, creator briefs.
+  tracking, consent check, content briefs.
 
 ## Objectives and KPI tree
 - Business goal: AED 400,000 revenue a month by 2027-09-06 with
@@ -142,7 +142,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 |Meta retargeting|Convert|Visitors|Reason 3|CAC|3,000|`ppc-specialist`|
 | TikTok | Reach | Brewers | Reason 2 | CAC | 5,000 | `ppc-specialist` |
 |Search, Shopping|Capture|Brewers|Promise|CAC|8,000|`ppc-specialist`|
-|Creator boosts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
+|Gifter boosts|Reach|Gifters|Reason 1|CAC|4,000|`social-media-manager`|
 |Email, WhatsApp|Retain|Customers|CTA, return|Reorder|0|`client`|
 
   Rows sum to AED 35,000 a month, the total monthly budget (email
@@ -155,7 +155,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Discount-led acquisition | Payback | Cost above AED 71.80 |
 
 ## Brand and activation balance
-- Split: about 69% reach (prospecting, TikTok and creator boosts, AED 24,000)
+- Split: about 69% reach (prospecting, TikTok and gifter boosts, AED 24,000)
   and 31% conversion (search and retargeting, AED 11,000). The 60:40 finding is
   award data from outside the UAE and does not decide this case.
 - Evidence grade: assumed.
@@ -206,7 +206,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Optimistic | Total added; revenue 454,900 | AED | 244,900 |
 
 - Efficiency: total marketing AED 45,000 (media 35,000; email platform
-  2,500, creator fees and seeding 5,000, content 2,500). Base 400,000 /
+  2,500, sampling and seeding 5,000, content 2,500). Base 400,000 /
   45,000 = 8.9; pessimistic 7.4; optimistic 10.1, all above 4 and the
   break-even of 2.58. Base contribution after marketing: 400,000 / 138 x
   53.59 = 155,333, less 45,000 = AED 110,333 a month.
@@ -241,7 +241,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 
 | Test | Hypothesis | Metric | Stop date |
 | --- | --- | --- | --- |
-|Gift page vs product page|Gift page converts higher|conv. rate|2027-02-05|
+|Gift page vs product page|Gift page converts higher|conv. rate|2027-02-26|
 | Bundle vs free sample | Bundle lifts subscribing | take-up | 2027-02-26 |
 | Arabic vs English page | Arabic lifts orders | conv. rate | 2027-03-05 |
 | WhatsApp cash confirmation | Fewer refusals | refusal rate | 2027-02-26 |

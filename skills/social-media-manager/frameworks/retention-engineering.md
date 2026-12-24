@@ -93,7 +93,7 @@ metrics](social-metrics.md#noise-and-the-sample-floor).
 
 ## Worked mini-example
 
-Daleel Home Care, "Why your AC drips", 28 seconds. Frame one: water
+Daleel Home Care, "Why your AC drips", 30 seconds. Frame one: water
 dripping from a unit with the caption "Your AC is crying". Line at
 1.5 seconds: "Three reasons, the second costs nothing." B-roll for each
 reason; a cut every 2.5 seconds; music under voice; the end shows the

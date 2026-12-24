@@ -167,7 +167,7 @@ date read before acting.
   and cost per new customer are both inside 1.5 times the paid-social
   average of the same weeks; stop below that after two posts. [judgment]
 - Whitelisting test: run the best post as a partnership ad against the
-  brand's own best ad for seven days at equal spend. Pass line: cost
+  brand's own best ad for at least 14 days at equal spend. Pass line: cost
   per result at least 15 per cent lower, otherwise keep brand ads.
   Result: to measure in the first real job.
 

@@ -59,7 +59,7 @@ Illustrative figures for a fictional client; no real data.
 
 ## 5. Evidence and limits
 - Sources: dispatcher log, call tracking, Google Ads, price list,
-  weather log; each recomputed 2027-10-03 by `quality-reviewer`.
+  weather log; each recomputed 2027-10-03 and checked by us.
 - Limits: weather lift is not isolated; the Al Ain test ran six weeks.
 - Consent and data: no personal data in the case. Daleel owner
   approved the figures and name, 2027-10-02.

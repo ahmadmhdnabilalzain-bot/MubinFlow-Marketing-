@@ -34,7 +34,8 @@ consent), `brand-guidelines`, the shots' readings.
    window; keep it from grey. Done when the waveform shows detail
    above the floor and the face is unchanged.
 6. Check jewellery and gold: hue stays gold, not lemon or orange.
-7. Check on a phone at two brightnesses. Done when faces read in both.
+7. Check on the phone-class emulation at two brightnesses. Done when faces read
+   in both.
 8. Record in `skin`: each person, shade, readings, the moves.
 
 ## Decision points
@@ -150,7 +151,8 @@ in `perShot`. The colour rendering of the light itself is
 ## Quality gate
 
 Each person within their bands; no person lightened or darkened beyond
-correction; cloth detail kept; phone check passed at both brightnesses.
+correction; cloth detail kept; phone-class emulation passed at both
+brightnesses.
 
 ## Output
 

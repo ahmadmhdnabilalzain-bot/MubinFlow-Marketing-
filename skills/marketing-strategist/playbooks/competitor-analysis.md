@@ -30,9 +30,11 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    (doing it in-house, a friend, a marketplace). Keep five to eight.
    Done when each has a one-line reason for inclusion.
 
-   **For a client whose work is social media** the set is the top five
-   UAE rivals in the same line of business, each with a verified
-   Instagram account, chosen by evidence:
+   **For a client whose work is social media or ads** the set is the top
+   five rivals in the client's city, same line of business, each with a
+   verified Instagram account. A new social-media client gets no search:
+   the stored list is used ([watch](competitor-watch.md), Trigger).
+   Otherwise choose by evidence:
    1. Write the product kind in one line from the client's own site
       (what is sold, to whom). Same line means the same product kind,
       not merely the same audience: for a baby furniture shop the set is
@@ -40,8 +42,8 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    2. Collect candidates from evidence, not memory: the first page of
       five head queries in English and Arabic, marketplace and map
       listings for the product kind, each ad library, and the client's
-      own named rivals. Keep only businesses that sell in the UAE (AED
-      prices, a UAE phone or address, delivery in the UAE).
+      own named rivals. Keep only businesses that sell in the client's
+      city (AED prices, an address or delivery there).
    3. Rank by evidence and write the numbers: first-page presence,
       review count and rating, brand-term search interest, the count of
       active ads, and the count of listings. The top five by that
@@ -49,7 +51,7 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    4. Verify the Instagram account: the handle is linked from the
       rival's own site or listing, the name and contact details match,
       the account is the brand's (not a fan, reseller or personal
-      page), based in the UAE, and has posted in the last 30 days.
+      page), serving that city, and has posted in the last 30 days.
       Record the address and the date read. A rival with no account that
       passes is replaced by the next on the ranking, and the dossier
       says so.
@@ -58,9 +60,9 @@ review pages, rivals' sites and price lists. Tools: see [tools](../tools.md).
    Done when five rivals each show the ranking numbers and a verified
    account address, or the shortfall is stated.
 2. **Map the offer.** For each rival record what is sold, price or price
-   signal, guarantee, booking route, hours and speed to respond. Never
-   phone or message a rival under a false role (customer, caterer,
-   jobseeker); see [pretext](competitor-watch.md). Done
+   signal, guarantee, booking route, hours and speed to respond (only
+   as its pages state it). Never phone or message a rival; see
+   [pretext](competitor-watch.md). Done
    when a side-by-side offer table exists with the client in it.
 3. **Map positioning.** Read each home page, top ads and bio. Write the
    promise in one sentence each, then place them on two axes chosen from

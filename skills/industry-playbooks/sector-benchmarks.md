@@ -15,7 +15,7 @@ Verified: 2026-12-06. Read before quoting any number to a client.
   for health and fitness and for career and employment: treat that one
   with extra care.
 - Currency: figures are in US dollars as published. State that when you
-  quote them; convert with the current rate rather than a remembered one.
+  use them; convert with the current rate rather than a remembered one.
 - A cost per lead tells nothing without close rate and margin: derive
   the allowable cost from the client's own unit economics first.
 - Replace every range with the client's own data by day 45 to 60.
@@ -64,7 +64,7 @@ rate, conversion rate, cost per lead.
   metadata shows first publication on 2023-09-19 and a last change on
   2025-02-28. Each figure below is printed as dollars and dirhams on
   the page, and the page itself says the dirham values may not be
-  exact. Quote them as "one agency's UAE data, sample not stated".
+  exact. Label them "one agency's UAE data, sample not stated".
 - CPC as on the page, USD and AED:
   - Apparel and footwear: USD 3.34, AED 12.27.
   - Automotive: USD 8.27, AED 30.38.
@@ -93,8 +93,9 @@ rate, conversion rate, cost per lead.
 - Other agency blogs give AED ranges that disagree with each other
   [unverified]. For a real number, use Keyword Planner on the client's
   own terms and the client's own account history.
-- Rule: quote a UAE figure with its publisher and "sample not stated";
-  never average it with the global one.
+- Rule: in our working a UAE figure carries its publisher and "sample
+  not stated"; never quote it to a client or average it with the global
+  one.
 
 ## UAE market facts used across the pack
 

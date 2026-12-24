@@ -21,7 +21,7 @@ price; the terms of the order; the delivered items.
 1. Take the inquiry: short brief, colours, reference links. Missing
    items are asked at once, by date, never guessed. Done when the
    costing analyst has a whole inquiry.
-2. Show the terms (no price beyond the two social packages, 4vf):
+2. Show the terms (no price figure, 5ca):
    payment in full in advance, no cancellation, the included rounds of
    clear feedback, more as a new order. Done when the owner has them on
    one screen.

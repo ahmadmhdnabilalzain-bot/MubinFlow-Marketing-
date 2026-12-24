@@ -234,8 +234,8 @@ and the latest reviews read; an assessment of two to four pages.
   Instagram [S157]. The assessment says "not seen" for reach, saves and
   audience figures and asks for the screenshots, dated.
 - Instagram's Account Status shows reach limits from originality and
-  other rules [S15003]; ask the client's admin for it in the first
-  call. A flat account may be a limited one.
+  other rules [S15003]; ask the client's admin for it in the
+  chat. A flat account may be a limited one.
 - A creator or partner label on the client's posts is visible
   [S15005]; count unlabelled paid-looking posts as a risk.
 

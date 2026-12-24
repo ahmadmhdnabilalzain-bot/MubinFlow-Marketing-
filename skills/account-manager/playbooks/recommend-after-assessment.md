@@ -1,8 +1,8 @@
 # Playbook: the agency recommends, after assessing a client
 
-> Only the two content packages' prices below are told; every other price
-> is held (LEDGER 4qq, 4wn). Paid in full in advance, no deposit; nobody
-> sets or adjusts a price by hand.
+> No price figure is written, the two content packages included (LEDGER 5ca).
+> Paid in full in advance, no deposit; nobody sets or adjusts a price by
+> hand.
 
 Verified: 2026-12-14
 
@@ -33,9 +33,8 @@ this path.
 ## Social media: two packages from one plan
 
 The calendar was planned once, for the 30-piece month. You do not
-re-plan. You offer two packages, counted per period, at the prices the
-price tool gives (plain AED, no VAT is charged, LEDGER 4io, 4wn; while
-it says not set, write `price not set yet`):
+re-plan. You offer two packages, counted per period, with no price figure
+(5ca): where a price would be, write `price not set yet` (no VAT is charged):
 
 - **Package 1, 16 pieces per period**: 4 static posts, 4
   carousels, 4 motion-graphics reels and 4 cinematic reels.
@@ -49,7 +48,7 @@ show what each package holds, with no figure. The signed
 `cost-model` is made first because it checks the margin; if the
 costing analyst flags a plan whose cost passes half the price, the
 managing-director sees it before the recommendation goes out. Done when each
-package lists its piece ids, its fixed price and what the client
+package lists its piece ids and what the client
 receives.
 
 ## Steps
@@ -109,23 +108,22 @@ receives.
    what the product does now; `after-connection` names the connection;
    `not-yet` says so. Check against the service list, never from
    memory or from what a maker hopes. [judgment]
-10. **Bound the tiers by the product.** For each of three monthly
-    sums, ask `intake_read` with part `sizing` for the sum (and the
-    days if the client's term is not thirty). The answer is the
-    ceiling of what a sum can hold, never the plan: a ceiling is not
-    a rhythm an account keeps. If the answer says it is not
-    available because a cost "is not yet set by the operator or
-    measured", do not price: write each tier's plan with its reasons
-    and counts, mark the tier `pricesToFollow`, state no price and a
-    content sum of 0.00, and say in the summary that prices follow
-    once the operator has set the cost. A real client's tier cannot
-    be chosen until its prices are stated.
-    Done when you hold an answer for each sum, dated.
+10. **Bound the tiers by the product.** For each sum the client stated for
+    this order (never a monthly fee: per job or package, 4nr), ask `intake_read`
+    with part `sizing` for the sum (and the days if the client's term is not
+    thirty). The answer is the ceiling of what a sum can hold, never the plan: a
+    ceiling is not a rhythm an account keeps. If the answer says it is not
+    available because a cost "is not yet set by the operator or measured", do
+    not price: write each tier's plan with its reasons and counts, mark the tier
+    `pricesToFollow`, state no price and a content sum of 0.00, and say in the
+    summary that prices follow once the operator has set the cost. A real
+    client's tier cannot be chosen until its prices are stated. Done when you
+    hold an answer for each sum, dated.
 11. **Plan the tiers.** For a social-media client the tiers are the
     two packages above (16 and 30 pieces), picked from the one
     calendar. For other services: `lean`, `standard`, `ambitious`:
-    a monthly
-    sum for content and a monthly sum for boosting; which programme
+    each a job or package for one order, with the client's own ad spend
+    apart; which programme
     actions it holds; what it leaves out. A tier that holds a
     publishing action states its plan: the kinds of piece and how
     many a week, each made once and published on every platform the
@@ -137,13 +135,9 @@ receives.
     publishing action names no piece and says in one line what its
     sum buys. Name each piece as a client reads it: picture post,
     carousel, reel, short film or creator-style film (with its length
-    in seconds), story. Put the price of one from the product, never
-    your own sum: it is the owner's price, never worked from cost, and
-    the product refuses another. For a social client the price is
-    the package's fixed price, never worked out per client. Services
-    apart from content take `price not set yet`, as does any package the
-    price tool gives no figure for: never a figure of your own, a 0 or
-    "free". Scheduling is inside the content
+    in seconds), story. Write no price figure (5ca): where a price would
+    be, write `price not set yet`, never a 0 or "free".
+    Scheduling is inside the content
     package. We charge no VAT. Website orders: we never host
     and never put the site on a host; the client gets the zip and the guide,
     and we answer questions in the chat (4qt, 4rz). Email and WhatsApp
@@ -153,8 +147,8 @@ receives.
     never names a model, a provider or a tool; the product refuses it. A tier
     leaves out something real. Nothing in a tier is priced from your
     memory of the agency's fees. The client's stated sums are
-    ceilings: a tier's content total is the sum of its lines for a
-    month, its boosting stays at or under the sum entered, and where a
+    ceilings: a tier's content total is the sum of its lines for the
+    order, its boosting stays at or under the sum entered, and where a
     tier is under either it says in one line what is left unspent.
     Each tier carries its own targets: the rows the performance lead or
     the analyst made for that tier with `targets_project`, unchanged

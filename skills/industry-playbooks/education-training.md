@@ -233,8 +233,8 @@ enquiry rises as spend widens.
 ## The first 90 days
 
 1. Weeks 1 to 2: audit enquiry handling and ratings; fix the tour page.
-2. Weeks 3 to 8: run search plus two tour offers; call every lead
-   within a day.
+2. Weeks 3 to 8: run search plus two tour offers; the client's
+   admissions desk calls every lead within a day.
 3. Weeks 9 to 12: map waiting-list conversion; plan next admission
    window.
 

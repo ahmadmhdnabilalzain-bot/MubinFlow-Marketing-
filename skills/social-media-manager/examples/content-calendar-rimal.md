@@ -25,9 +25,8 @@
 - Package: 16 pieces (the rows below are an extract); each piece goes
   to every ticked platform.
 - Platforms and cadence: Instagram and TikTok, the same 4 pieces a
-  week, plus daily Instagram stories; reels 19:30 and carousels 12:30, moving
-  to 21:30 and 20:30
-  from 8 Feb [judgment]; WhatsApp
+  week, Instagram stories only as counted pieces; reels 19:30 and carousels
+  12:30, moving to 21:30 and 20:30 from 8 Feb [judgment]; WhatsApp
   Channel, 1 post a week at 12:30. Gulf Standard Time.
 - Pillar mix target: brewing craft 45%, the roastery 30%,
   subscription and gifting 25%.
@@ -113,7 +112,7 @@
 | rim_202702_002 | reel | craft | reach | 60-second brew | generated |
 | rim_202702_003 | story-set | subscription | action | one-off | studio |
 | rim_202702_004 | video | craft | reach | one-off | studio |
-| rim_202702_005 | static | roastery | trust | Roast day | generated |
+| rim_202702_005 | static | roastery | trust | Roast day | studio |
 | rim_202702_006 | reel | craft | reach | Evenings | studio |
 | rim_202702_007 | carousel | subscription | action | Evenings | studio |
 
@@ -134,7 +133,8 @@
   changes the cup. en. Call to action: none.
   UTM: Not applicable: no link.
 - `rim_202702_005`: "Omar checks the roast date on every bag before it
-  leaves." The people behind the roast; Omar has given consent. en.
+  leaves." The people behind the roast; made from Omar's own photograph,
+  with his consent. en.
   Call to action: none. UTM: Not applicable: no link.
 - `rim_202702_006`: "After iftar, four minutes that are only yours."
   The iftar-hour brew; no daytime eating or drinking on screen. Arabic

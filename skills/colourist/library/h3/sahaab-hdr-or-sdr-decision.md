@@ -8,7 +8,7 @@ clients.md`). Figures marked "worked example" are invented; those marked
 
 ## Brief
 
-A 20-second film of the clinic's reception and a doctor speaking, shot
+A 30-second film of the clinic's reception and a doctor speaking, shot
 on a recent iPhone in HLG, to play on a lobby screen and on Instagram.
 The lobby screen's model is not yet known. No claims about treatment
 results appear in the film (`../../examples/grade-pass-sahaab.md` holds

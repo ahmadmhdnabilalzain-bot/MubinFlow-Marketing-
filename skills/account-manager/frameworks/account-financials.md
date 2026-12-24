@@ -9,8 +9,8 @@ Verified: 2026-12-10.
 
 ## When to use, and when not
 
-Monthly, for each account, before the status meeting; and before a
-renewal, a new order or a price talk. You do not set prices, issue
+Monthly, for each account, before the status meeting; and before
+a new order or a price talk. You do not set prices, issue
 invoices or move money; finance and the Managing Director do. You read
 the numbers, forecast, schedule billing with the client and pace media.
 Fee models and invoice facts live in
@@ -39,8 +39,7 @@ extras above 10 per cent of fee; any order placed and still unpaid
 2. Add new orders paid; add pending ones at a stated probability
    (placed and unpaid 50 per cent, discussed 25) [judgment].
 3. Subtract known cuts: a pause or a scope reduction.
-4. Show base and downside; a renewal inside 120 days is shown at its
-   health-score probability, never as certain.
+4. Show base and downside.
 5. Reconcile each month; explain any variance over 10 per cent.
 
 ## Billing schedule
@@ -79,8 +78,8 @@ extras above 10 per cent of fee; any order placed and still unpaid
 
 ## An over-serviced account
 
-Three months of flags: show the client the hours by task and the
-extras, and move the extras to new order, paid
+Three months of flags: show the client the extra items (no hours, no
+margin), and move the extras to new order, paid
 first. The price of the base scope stays the owner's fixed price; no
 discount, fee review or retention offer is made. Go through the
 Managing Director; present with the data, in writing.

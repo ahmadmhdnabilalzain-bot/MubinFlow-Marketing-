@@ -38,9 +38,8 @@ a loss against a card to the Managing Director as a pricing question.
 4. **Send the hours to the costing analyst**; the price is the owner's
    (AED, no discount); the sheet shows cost and margin. Never multiply hours by
    a rate.
-5. **Check capacity**: the Project Manager shows who is free, in which
-   weeks. A bottleneck is the person whose hours exceed 85 per cent in a
-   week; resolve by moving, phasing or a swap.
+5. **Check capacity**: the Project Manager shows the queue of agent runs.
+   Where it is full, move, phase or swap, and give an honest new date.
 6. **Phase**: Phase 1 (minimum viable): what proves the goal at the least
    cost and time, with a measure and a decision date. Phase 2: what to
    add if the measure is met. Phase 3: the later releases. Each phase
@@ -61,7 +60,7 @@ Specialists replace these with their own numbers; they are not rates.
 | Landing-page copy, one page, two languages | 5 to 8 |
 | Monthly report with commentary | 6 to 10 |
 
-## Triage when the team is full
+## Triage when the queue is full
 
 Rank requests by cost of delay against goal. Do, defer, decline or
 re-price: say which to the client, with a date, in writing. Never hide
@@ -90,7 +89,7 @@ gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 - Known work with a past estimate: scale it; not a new bottom-up.
 - Unknown work: phase it, estimate phase one firmly and the rest as a
   range.
-- Team full: apply the triage; drop or defer scope, never compress
+- Queue full: apply the triage; drop or defer scope, never compress
   review.
 - Client wants a fixed price on unknown scope: offer the nearest fixed
   service; no discovery phase is sold or priced by hand.

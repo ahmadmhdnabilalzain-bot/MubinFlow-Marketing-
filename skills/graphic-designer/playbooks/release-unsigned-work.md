@@ -32,8 +32,8 @@ unreleased work), the deadline and who is waiting.
    the record names. Done when both names and the state of each
    (signed, not signed, who last wrote) sit in one line.
 2. Find who may sign for an absent signer. Only a delegate named in
-   writing before the absence counts; none named means the Account
-   Manager asks the Managing Director for a named delegate the same day.
+   writing before the absence counts; none named means the work waits
+   and the Account Manager tells the client's authorised user that day.
    Done when a name and the written delegation are on the record, or
    the gap is reported to the Account Manager.
 3. Decide the kind of release the recipient needs:

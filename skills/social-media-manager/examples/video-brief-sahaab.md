@@ -41,16 +41,16 @@ The case is in the `creative-brief`; this document adds its own part.
 
 - Master ratio: 9x16.
 - Arabic: the client's brief asked for both languages.
-- Length: 36 seconds; cut-down for TikTok, 15 seconds; story set, 3
+- Length: 36 seconds; cut-down for TikTok, 30 seconds; story set, 3
   frames of 5 seconds.
 - Language: ar voice with en subtitles; second master en voice with
   ar subtitles.
 - Resolution and frame rate: 1080 x 1920 pixels, filmed by the
   clinic at 30 fps (the Instagram API takes 23 to 60); every cut-down
   keeps 30 fps.
-- Cut-down derivation: TikTok 15 seconds lifts beats 1, 2 and 3 of
-  the master, then a new 2-second end card; story frames are stills
-  from beats 2, 4 and 5.
+- Cut-down derivation: TikTok 30 seconds lifts beats 1, 2 and 3 of
+  the master and 8 seconds of beat 4, then a new 2-second end card;
+  story frames are stills from beats 2, 4 and 5.
 - Deliverables: master, TikTok cut, three story frames, cover frame,
   caption in each language, alt text.
 - Dates: clinic filming 2027-02-03, first cut 2027-02-05, review (Dr Reem)

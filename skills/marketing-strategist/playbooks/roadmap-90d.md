@@ -47,9 +47,9 @@ client approval times, access status.
 4. **Build in approval time.** Add real lead times: regulator approval
    for health ads, client approval, legal on claims, translation and
    Arabic review. Done when each has days attached from the client's
-   history. [judgment] Lodge every regulator or client approval request in
-   the first week, in parallel with drafting, with the claims register
-   as the submission; never wait until the work is finished to apply.
+   history. [judgment] Prepare each regulator or client approval request,
+   with the claims register, for the client to lodge in the first week,
+   in parallel with drafting; never wait until the work is finished to apply.
    Done when each approval has a submission date inside week 1.
 5. **Set milestones with owners.** A milestone is an observable state
    ("conversion tracking verified on three events") with owner, date,

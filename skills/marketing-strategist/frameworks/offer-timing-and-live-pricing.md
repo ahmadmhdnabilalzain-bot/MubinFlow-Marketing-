@@ -60,8 +60,9 @@ margin floor. Otherwise do not start.
   religion, nationality or health. Prices are shown in AED, final,
   with fees ([S62]). A price changed after a customer has accepted it
   is not live pricing, it is a breach.
-- **Log** every change with the input that caused it; the Account
-  Manager reads the log weekly and the client can switch it off.
+- **Log** every change with the input that caused it; the client's own
+  person reads the log weekly and can switch it off. Advice only: we run
+  no pricing.
 - Price controls on listed essential goods bind first; the consumer
   protection page covers price control [S62]. Check with compliance
   before any test on such goods.

@@ -105,9 +105,9 @@ rules in `community-rules`.
 2. Use real photos; add new photos monthly (team, premises, work).
 3. Add the most specific call-to-action button the platform offers
    (book, call, order).
-4. Reply to every review within 48 hours [judgment], personalised and
-   short, no promotion, no personal details; flag policy-violating
-   reviews. [S52]
+4. The client replies to reviews, we do not: advise a reply within 48
+   hours [judgment], personalised and short, no promotion, no personal
+   details; flag policy-violating reviews to the client. [S52]
 5. Log posts and replies.
 
 ## Rules on reviews

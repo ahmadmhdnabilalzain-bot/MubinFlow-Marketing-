@@ -91,7 +91,7 @@ times in the log. Money-moving public errors follow this order.
   recap the same evening.
 
 Order of the same evening: holding line; message; escalation note to the
-Managing Director before they land or wake; written recap; options
+Managing Director; written recap; options
 with owners; follow-ups booked (day 7, day 30); review inside five
 working days.
 
@@ -125,8 +125,7 @@ know (K).
 - Holding line in the app: K + 10 minutes, with the next update time
   inside the hour.
 - Escalation note to the Managing Director: K + 45 minutes, or before
-  the client message, whichever comes first; the Managing Director reads
-  it on landing, so it must stand alone.
+  the client message, whichever comes first; it must stand alone.
 - Written recap to the client: the same evening, never later than 22:00.
   Facts fixed after 21:00 get a one-line message that night and the recap
   by 09:00.

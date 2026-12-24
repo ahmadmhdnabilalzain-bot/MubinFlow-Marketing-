@@ -59,9 +59,9 @@ All three shots take the look LUT after their CDL.
   against the dusk; her face was left alone by the look through the
   protection. Waxy skin on her cheeks: fine grain at 1.5 per cent, skin
   saturation -4 per cent, local contrast +4 on the face at a small
-  radius; no sharpening. Phone check at half and full brightness
-  passed; ashy highlight at full brightness noted and cured by lowering
-  the highlight lift by 3 per cent.
+  radius; no sharpening. Phone-class emulation at half and full
+  brightness passed (no real screen measured); ashy highlight at full brightness
+  noted and cured by lowering the highlight lift by 3 per cent.
 
 ## Consistency
 - Sheet: `rimal_c0155_grade-sheet_v2.png`, three frames per shot at 25,

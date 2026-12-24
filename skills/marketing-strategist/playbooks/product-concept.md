@@ -29,9 +29,9 @@ purpose checked, see [UAE](../uae.md)). Cost to serve from the client.
    claims, permit lead time ([compliance](../../compliance/SKILL.md)),
    Arabic and English names (see [naming](naming.md)). Done when each
    concept has pass or fail on each.
-5. **Live test** the best two or three: pre-order page, waiting list,
-   a priced message test. Done when each has a stop date and a
-   decision rule.
+5. **Live test** the best two or three: pre-order page or waiting list;
+   any priced message is the client's own send. Done when each has a stop
+   date and a decision rule.
 6. **Write the recommendation**: one concept to build, one to hold,
    the rest dropped with reasons, the price logic
    ([offer and live pricing](../frameworks/offer-timing-and-live-pricing.md))

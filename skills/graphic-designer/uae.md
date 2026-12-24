@@ -28,8 +28,8 @@ changes in the designer's craft.
 6. Numerals: Western digits are the written default for UAE government
    guidance in both languages [unverified]; follow the client's own style when
    it differs.
-7. Dialect: local Arabic in copy is the Copywriter's call; design
-   respects the letters as written and never alters spellings.
+7. Dialect: formal Arabic; a dialect only when the client asks (4rh).
+   Design respects the letters as written and never alters spellings.
 
 ## Imagery norms [judgment unless tagged]
 

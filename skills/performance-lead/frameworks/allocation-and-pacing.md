@@ -104,7 +104,7 @@ planned AED 8,400: ratio 0.75. Diagnosis: the single campaign is limited by a
 AED 30 target CPA that the auction no longer clears in peak season. Action:
 raise target CPA to AED 38 in two steps of at most 15 per cent, one per week;
 forecast month-end AED 15,700 to 17,300, not the full AED 18,000, and tell the
-client the unspent AED 700 to 2,300 is returned to the reserve.
+account manager the unspent AED 700 to 2,300 is returned to the reserve.
 
 ## Failure modes
 

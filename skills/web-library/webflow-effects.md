@@ -92,7 +92,8 @@ and weight. Effects inferred, not source. Technique only.
 - Phone: keep native scroll, drop pinning if it fights the browser bar
 - Arabic: scroll stays vertical; mirror the layout and any sideways travel; keep
   Arabic headings joined, never split by letter
-- Use for: launch pages and short pitches
+- Use for: launch pages and short pitches; sections settle softly, never a
+  stepped page
 
 ### Moving Gradient Backgrou (https://moving-gradient-background-kl.webflow.io/)
 - Sector: effect demo

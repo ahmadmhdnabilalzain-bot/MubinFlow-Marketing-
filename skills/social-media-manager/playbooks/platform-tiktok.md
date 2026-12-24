@@ -70,8 +70,8 @@ prohibited paid categories (see below).
 ## Advanced methods
 
 - Hook ladder. Make three versions of one idea: a spoken claim, a
-  visual-first opening and a text-first opening; post across a week and
-  compare hook rate (see [hooks](../frameworks/hooks.md)) above the
+  visual-first opening and a text-first opening; post across at least
+  14 days and compare hook rate (see [hooks](../frameworks/hooks.md)) above the
   sample floor in [social metrics](../frameworks/social-metrics.md).
 - Sound plan. Business accounts see only commercial sounds [S88]; plan
   two original sounds (voice, brand audio) per month so repeats do not
@@ -87,8 +87,8 @@ prohibited paid categories (see below).
   prohibited paid category.
 - A product with a visible use: show the use in frame one. Not a slide
   show of stills: a hook needs motion or a person [judgment].
-- A launch with a fixed date: a three-version hook test the week before.
-  Not one version posted once.
+- A launch with a fixed date: a three-version hook test, run for at
+  least 14 days before it. Not one version posted once.
 - An agency that wants to automate posting: TikTok's own scheduler or
   an audited partner. Not a home-built uploader. [S81]
 - A clinic or advisory firm: organic educational posts only. Not

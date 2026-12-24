@@ -49,7 +49,8 @@ account's story insights.
 ## Steps
 
 1. Set the weekly jobs: one proof story, one question, one behind the
-   scenes, one action (link sticker, added by hand) as a floor
+   scenes, one action (link sticker, added by the
+   client in the app) as a floor
    [judgment]. Done when
    each has a slot in `content-calendar`.
 2. Write each story as an arc of three to five frames: hook frame,
@@ -105,7 +106,7 @@ About 3 hours a week for four to five stories, with assets supplied.
 Open each story's per-frame view counts and mark the first frame where
 views fall by more than half. If it is frame one, the topic line is
 wrong; if frame three or later, the arc is too long. Change one thing
-the next week, and read at seven days. A story set read only by total
+the next week, and read at 14 days. A story set read only by total
 views hides where the arc breaks.
 
 ## Traps

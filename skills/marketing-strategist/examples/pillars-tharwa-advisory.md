@@ -54,7 +54,7 @@ client names stay confidential, so cases are anonymised.
   example facts, dated at publication: corporate tax is 0% up to AED
   375,000 of taxable income and 9% above [S18]; the mandatory VAT
   registration threshold is AED 375,000 [S19].
-- Formats: LinkedIn posts, two-minute explainers, the client's own
+- Formats: LinkedIn posts, 30 to 60 s explainers, the client's own
   monthly email.
 - Ten topics: new filing deadlines; who must register for corporate tax;
   who must register for VAT; what the AED 375,000 thresholds mean; filing

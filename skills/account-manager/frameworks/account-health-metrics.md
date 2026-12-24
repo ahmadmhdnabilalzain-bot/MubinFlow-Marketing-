@@ -119,8 +119,8 @@ consultation, orders, qualified leads.
 
 A written review of one page to the economic buyer. Order:
 goals and results; what we learned; what we changed; the plan for next quarter;
-investment needed and expected range; the renewal view; the client's questions.
-Output: written approval of next quarter's focus.
+investment needed and expected range; the next-order view; the client's
+questions. Output: written approval of next quarter's focus.
 
 ## Worked mini-example
 

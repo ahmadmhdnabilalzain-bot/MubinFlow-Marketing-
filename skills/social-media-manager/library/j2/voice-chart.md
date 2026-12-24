@@ -60,7 +60,8 @@ the Arabic editor.
 
 ## Advanced method: the sample-line test
 
-Hide the platform labels from ten sample lines and ask two readers to
+Hide the platform labels from ten sample lines and have two agent
+readers, reading cold,
 place each line on the right platform and score its four dimensions.
 Lines that readers misplace or score far from the band are rewritten.
 A band that readers cannot hear is a number, not a voice. Repeat when

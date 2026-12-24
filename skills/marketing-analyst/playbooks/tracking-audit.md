@@ -83,9 +83,10 @@ the data layer and network calls instead and the gap is logged.
 | `purchase` | thank-you | once; refresh adds none | 1 call, AED | pass |
 | `add_to_cart` | button click | assert items and value | 1 call | fail |
 
-1. **Name the test order**: a low-value test order or booking the
-   script places and marks in the order system, so it can be excluded
-   afterwards.
+1. **Name the test order**: an order or booking the script places in
+   the payment gateway's test mode and marks in the order system, so it
+   can be excluded afterwards. With no test mode, the script stops before
+   payment; any real payment is the client's to make.
 2. **Run the journey** by script with consent granted: view, add to cart, begin
    checkout, pay, land on the thank-you page, then refresh it.
 3. **In the tag manager preview and the property's debug view**, expect

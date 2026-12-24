@@ -22,7 +22,7 @@ growth section of [the account plan](../../templates/account-plan.md).
 4. Size it small first: a pilot with a stop rule and a result date.
 5. Name the fixed-price package or a new order; no price is made by hand.
    Present options with a recommendation.
-6. Time it: after a QBR, after a win, 60 to 90 days before renewal.
+6. Time it: after a QBR or after a win.
    Not during a complaint or an unpaid invoice.
 7. Ask the right person: the sponsor for scope and budget; finance for
    payment. Put the ask in a one-page note
@@ -54,6 +54,6 @@ time. Every added service goes through the estimate method
 | New sponsor | Hold till first review | Early pitch is pushy |
 
 The trap: adding services to raise fees while the first service is
-underperforming. The client sees through it at renewal.
+underperforming. The client sees through it.
 
 Not legal advice; new work needs a signed change or order.

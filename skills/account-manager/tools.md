@@ -6,7 +6,7 @@ relying on one.
 ## CRM (HubSpot used as the reference)
 
 - Use: one record per client company; contacts with roles from the stakeholder
-  map; deals for renewals and upsells; tickets for escalations and complaints;
+  map; deals for new orders and upsells; tickets for escalations and complaints;
   notes for every written decision.
 - HubSpot keeps contacts, companies, deals and tickets as standard objects;
   tickets hold support requests with status, priority and logged communication
@@ -15,9 +15,9 @@ relying on one.
   events, with groups such as engagement and support tickets; it needs a Service
   Hub Professional or Enterprise subscription [S10]. If the CRM has no feature,
   keep the score in the account record and recalculate monthly.
-- Settings that matter: owner field, renewal date, fee, stakeholder roles,
+- Settings that matter: owner field, order end date, fee, stakeholder roles,
   health score, last contact date, next review date.
-- Pitfall: a CRM with no renewal date or stakeholder roles is a contact list.
+- Pitfall: a CRM with no stakeholder roles is a contact list.
   Check it monthly.
 - Data: contact lists are personal data (see [UAE considerations](uae.md)).
 

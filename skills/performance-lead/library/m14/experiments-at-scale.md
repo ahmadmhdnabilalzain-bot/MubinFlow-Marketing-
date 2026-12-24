@@ -71,7 +71,7 @@ and a wide range, and say it is weak); the change cannot be randomised
 
 ## Choosing
 
-- 12 creative variants, one audience, a week. Fits: a screen with
+- 12 creative variants, one audience, 14 days or more. Fits: a screen with
   Benjamini-Hochberg, then a confirm test of the top two. Does not
   fit: calling every "significant" cell a win. Near alternative: a
   bandit, which moves spend early but weakens the clean read.
