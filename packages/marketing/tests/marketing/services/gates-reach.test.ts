@@ -82,3 +82,14 @@ describe("reach 1: no gate can say not run", () => {
     expect(r.faults.join()).toMatch(/too many hashtags/);
   });
 });
+
+describe("reach 4: an Arabic headline on a picture", () => {
+  it("is counted as Arabic words, not English ones", async () => {
+    const r = await marketingRunPackGates("copy-deliverable", {
+      assets: [{ heading: "Instagram static post", headline: [{ words:
+        "واحد اثنان ثلاثة أربعة خمسة ستة سبعة ثمانية" }] }] });
+    const said = [...r.faults, ...r.advice].join();
+    expect(said).not.toMatch(/English has/);
+    expect(said).toMatch(/Arabic has 8 words/);
+  });
+});

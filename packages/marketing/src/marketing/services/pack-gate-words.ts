@@ -79,7 +79,9 @@ const headline: Adapter = (m, body, artifact) => {
   }
   for (const a of assetsOf(body).filter((x) => ON_PICTURE.test(x.said))) {
     for (const words of a.headlines) {
-      const got = m.checkLine!({ en: words, ar: "" }, { maxWords: 7 });
+      const row = /[\u0600-\u06ff]/.test(words)
+        ? { en: "", ar: words } : { en: words, ar: "" };
+      const got = m.checkLine!(row, { maxWords: 7 });
       for (const x of got as string[]) {
         if (x === "no Arabic line") continue;
         const hard = /has \d+ words|more than one/.test(x);
