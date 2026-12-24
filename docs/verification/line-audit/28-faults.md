@@ -42,3 +42,40 @@
   hand (5bd) and a shoot as the near option.
 - skills/graphic-designer/playbooks/banners.md, "Traps": text floor 24 px on
   small sizes, against the same file's 14 px. Now 14 px.
+- skills/graphic-designer/playbooks/flows-and-wireframes.md, "Tools" and steps
+  5, 8: "a person builds", a colleague and a human tester. Now the client's
+  designer builds and blind models read.
+- skills/graphic-designer/playbooks/image-prompts-before-the-quote.md: whole
+  framing was prompts before a quote, a recommendation gate, a 16-piece
+  package marking, "the agency presses generate". Now after payment and intake,
+  pictures once the plan is approved; we send no quote. Filename unchanged.
+- skills/graphic-designer/SKILL.md (outside this unit): said the same prompts
+  were "pre-quote". Now "after intake".
+- skills/graphic-designer/playbooks/logo-identity.md, "Choosing": new marks
+  drawn in vector from a sentence, and auto-trace for a client's rough mark.
+  Now model-made symbol (5be) and trace only for our own symbol.
+- skills/graphic-designer/playbooks/plan-a-media-piece.md: treated a shoot as
+  plannable. Now object: none can be ordered yet (4so).
+- skills/graphic-designer/playbooks/prepare-print-files.md, steps 1 and 12: the
+  agent got the spec sheet from and sent files to the printer. Now through the
+  client.
+- skills/graphic-designer/playbooks/present-and-defend-design.md: live meeting
+  held by account lead or director, "Rounds: two". Now no meetings or calls
+  (written only) and the settled round counts.
+- skills/graphic-designer/playbooks/press-and-screen-on-site.md: "a person from
+  the agency side" at the press; agent sent questions and booked. Now the
+  client, or someone it hires.
+- skills/graphic-designer/playbooks/release-unsigned-work.md, step 4: calendar
+  path `../uae-market` did not resolve. Now `../../uae-market`.
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md: "two rounds"
+  for every job, and a stock picture as an option. Now rounds by order type and
+  no stock (4sg).
+- skills/graphic-designer/playbooks/small-printed-piece.md: paper dummies and a
+  printer's quote we collect. Now renders and the client's quote.
+- skills/graphic-designer/playbooks/social-carousel.md: prompts before the
+  quote, "open a test post" by us, video "costs a shoot". Now after intake, the
+  client checks, a video order.
+- skills/graphic-designer/playbooks/template-system.md, "Quality gate": proved
+  by an untrained person we do not have. Now a blind model reader.
+- skills/graphic-designer/playbooks/web-visuals.md, "Inputs": message and email
+  flows as ours. Now ones the client runs (4uf).

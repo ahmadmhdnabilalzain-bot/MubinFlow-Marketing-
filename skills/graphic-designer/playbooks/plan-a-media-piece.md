@@ -49,12 +49,13 @@ Under an hour.
 - A still or set of stills: review the production plan against the
   brief and the rights table. Not the film producer's checks.
 - A generated picture in the plan: the fidelity and AI rules apply.
-- A shoot: the shot list per frame (see that playbook).
+- A plan naming a shoot: object; none can be ordered until the talent
+  is registered (4so).
 - An item missing from the plan (rights, Arabic check): send it back.
 - Near alternative: approve with named exceptions; it costs a risk
   that must be written down.
 
 ## Traps
 
-- A plan that costs only the shoot, not the retouch and the Arabic
+- A plan that costs only the generation, not the retouch and the Arabic
   check.
