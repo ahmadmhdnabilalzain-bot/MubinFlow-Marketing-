@@ -25,3 +25,7 @@
   or Happy Wan".
 - `docs/benchmarks/pumame.md` line 75: sound mix with no condition on
   generated music; now states none goes in a client piece until the plan.
+- docs/benchmarks/raw/apple/pending.md, line 3: said "Retry when
+  Gemini calls succeed again; large files via Files API." under an empty
+  list. Now "None: all 30 pieces were viewed". Out of date: cost.md and
+  apple.md show all 30 viewed, so the retry order had nothing to act on.
