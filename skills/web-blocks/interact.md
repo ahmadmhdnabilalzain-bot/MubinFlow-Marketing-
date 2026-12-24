@@ -43,9 +43,9 @@ pointer.
 Props (JSON):
 
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, bit-arrow, ghost, silky, dot-trail, text-flag, shockwave,
-  flashlight, rope, squish, magnet-lines, crosshair, dot-ring, figma,
-  magnetic, liquid-glass, liquid-glass-trail, variable-type
+  custom-pointer, bit-arrow, ghost, silky, text-flag, shockwave, flashlight,
+  rope, squish, magnet-lines, crosshair, dot-ring, figma, magnetic,
+  liquid-glass, liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
 

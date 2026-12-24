@@ -10,7 +10,8 @@ const over = (id, inner) => ({ id, inner, propsText: '{}' });
 const IMG = '<img src="media/shop.png" alt="The shop">';
 const MOUNTS = (inner) => [over('shader-ripples', inner),
   over('distort-feedback', inner), over('stylise-picture', inner),
-  lens('liquid-glass', inner), lens('liquid-glass-trail', inner)];
+  lens('liquid-glass', inner), lens('liquid-glass-trail', inner),
+  lens('shockwave', inner)];
 
 test('over a real picture of the order, the effect is kept', () => {
   assert.deepEqual(drawnFaults(MOUNTS(IMG), { files: ['media/shop.png'] }),

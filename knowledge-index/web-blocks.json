@@ -44,7 +44,7 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"ef4c51c54f",
+   "hash":"a3fc105153",
    "tags":[
    "string","number","integer","product","boolean","media","mode",
    "colour"
@@ -91,7 +91,7 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"0022c2e365",
+   "hash":"70471d8765",
    "tags":[
    "default","values","string","bytes","motion","package","budget",
    "fallback"
@@ -166,7 +166,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"70a633d978",
+   "hash":"62d2a6fb1b",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[

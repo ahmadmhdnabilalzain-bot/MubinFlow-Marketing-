@@ -6,24 +6,14 @@ export const CSS_SURFACES = `
 border-radius:var(--mf-r3);background-color:var(--mf-bg);
 box-shadow:0 0 0 1px var(--mf-hair);overflow:hidden;}
 .mfb-sf p{margin:0;font-weight:620;}
-.mfb-sf-rings{background-image:repeating-radial-gradient(circle at 50% 50%,
-transparent 0 16px,var(--l) 16px 17px,transparent 17px 32px);}
-.mfb-sf-bands{background-image:repeating-linear-gradient(90deg,transparent 0
-48px,color-mix(in oklch,var(--mf-accent) 8%,transparent) 48px 96px,
-transparent 96px 144px);}
-.mfb-sf-vignette{background-image:radial-gradient(ellipse at 50% 50%,
-transparent 55%,color-mix(in oklch,var(--mf-fg) 8%,transparent) 100%,
-var(--l) 100%);}
-.mfb-sf-spot{background-image:radial-gradient(ellipse at 50% 0,
-color-mix(in oklch,var(--mf-accent) 18%,transparent),transparent 70%);}
+.mfb-sf-vignette{position:relative;}
+.mfb-sf-vignette:has(img)::after{content:"";position:absolute;inset:0;
+pointer-events:none;background:radial-gradient(ellipse at 50% 50%,
+transparent 55%,color-mix(in oklch,#000 28%,transparent) 100%);}
 .mfb-sf-corner{background-image:radial-gradient(circle at 0 0,
 color-mix(in oklch,var(--mf-accent) 20%,transparent),transparent 60%);}
 [dir="rtl"] .mfb-sf-corner{background-image:radial-gradient(circle at 100% 0,
 color-mix(in oklch,var(--mf-accent) 20%,transparent),transparent 60%);}
-.mfb-sf-zig{background-image:linear-gradient(135deg,var(--l) 25%,transparent
-25%,transparent),linear-gradient(225deg,var(--l) 25%,transparent 25%,
-transparent);
-background-size:24px 24px;background-position:0 0,12px 0;}
 .mfb-sf-plain{background-color:var(--mf-surface);}
 .mfb-bd{--bg:var(--mf-accent);--k:var(--mf-on-accent);display:inline-flex;
 align-items:center;gap:8px;padding:4px 12px;border-radius:99px;

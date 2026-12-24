@@ -55,9 +55,9 @@ const DRAWN = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly',
   'fluid', 'fluid-smoke', 'ink-fluid', 'cloth',
   // fields, trails and bursts drawn in code are pictures too
   'stardust', 'particle-web', 'ascii-field', 'swirl', 'pixel-trail',
-  'click-burst', 'dot-grid-warp'];
+  'click-burst', 'dot-grid-warp', 'dot-trail'];
 
-const LENS = ['liquid-glass', 'liquid-glass-trail'];
+const LENS = ['liquid-glass', 'liquid-glass-trail', 'shockwave'];
 
 test('every cursor that draws no object is placed', async () => {
   const lib = await import('../packages/cursor-library/src/cursors/index.ts');

@@ -58,10 +58,10 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (19): aero-arrow, custom-pointer, bit-arrow,
-  ghost, silky, dot-trail, text-flag, shockwave, flashlight, rope, squish,
-  magnet-lines, crosshair, dot-ring, figma, magnetic, liquid-glass,
-  liquid-glass-trail, variable-type
+- cursor:string="silky", one of (18): aero-arrow, custom-pointer, bit-arrow,
+  ghost, silky, text-flag, shockwave, flashlight, rope, squish, magnet-lines,
+  crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
+  variable-type
 
 ## depth-relight
 

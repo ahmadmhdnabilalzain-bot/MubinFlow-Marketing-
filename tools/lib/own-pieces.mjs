@@ -40,7 +40,8 @@ export const COMPONENT_SHOWS = {
 export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'butterfly', 'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow',
   'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid', 'fluid-smoke',
-  'ink-fluid', 'cloth', 'stardust', 'particle-web', 'ascii-field', 'swirl',
+  'ink-fluid', 'cloth', 'dot-trail',
+  'stardust', 'particle-web', 'ascii-field', 'swirl',
   'pixel-trail', 'click-burst', 'dot-grid-warp'];
 
 /** Shaders that draw a liquid or a solid thing themselves (5bc). */

@@ -464,48 +464,6 @@
    }
   },
   {
-   "id": "bank-surface.sf-rings",
-   "kind": "ui-elements",
-   "family": "surfaces",
-   "madeBy": "code: packages/ui-library/src/elements/bank-surface",
-   "path": [
-    "code:ui-library"
-   ],
-   "madeAt": "2026-12-24",
-   "costUsd": 0,
-   "inputs": [],
-   "licence": "ours-never-sold",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "bank-surface.sf-bands",
-   "kind": "ui-elements",
-   "family": "surfaces",
-   "madeBy": "code: packages/ui-library/src/elements/bank-surface",
-   "path": [
-    "code:ui-library"
-   ],
-   "madeAt": "2026-12-24",
-   "costUsd": 0,
-   "inputs": [],
-   "licence": "ours-never-sold",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
    "id": "bank-surface.sf-vignette",
    "kind": "ui-elements",
    "family": "surfaces",
@@ -527,49 +485,7 @@
    }
   },
   {
-   "id": "bank-surface.sf-spot",
-   "kind": "ui-elements",
-   "family": "surfaces",
-   "madeBy": "code: packages/ui-library/src/elements/bank-surface",
-   "path": [
-    "code:ui-library"
-   ],
-   "madeAt": "2026-12-24",
-   "costUsd": 0,
-   "inputs": [],
-   "licence": "ours-never-sold",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
    "id": "bank-surface.sf-corner",
-   "kind": "ui-elements",
-   "family": "surfaces",
-   "madeBy": "code: packages/ui-library/src/elements/bank-surface",
-   "path": [
-    "code:ui-library"
-   ],
-   "madeAt": "2026-12-24",
-   "costUsd": 0,
-   "inputs": [],
-   "licence": "ours-never-sold",
-   "checks": {
-    "ui-bans": "pass",
-    "record": "pass",
-    "not-copied": "pass",
-    "responsive": "pass",
-    "arabic": "pass",
-    "quality": "held"
-   }
-  },
-  {
-   "id": "bank-surface.sf-zig",
    "kind": "ui-elements",
    "family": "surfaces",
    "madeBy": "code: packages/ui-library/src/elements/bank-surface",

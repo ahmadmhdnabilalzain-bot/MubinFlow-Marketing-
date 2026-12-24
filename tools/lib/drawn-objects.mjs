@@ -74,7 +74,7 @@ export const DRAWN_VALUES = {
 export const OVER_PICTURE = ['shader-ripples', 'distort-feedback',
   'stylise-picture'];
 /** Cursors that only bend a real picture: the mount must hold one. */
-const LENS_CURSORS = ['liquid-glass', 'liquid-glass-trail'];
+const LENS_CURSORS = ['liquid-glass', 'liquid-glass-trail', 'shockwave'];
 /** Pieces that hang pictures: without them the shader draws scenery. */
 const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
 

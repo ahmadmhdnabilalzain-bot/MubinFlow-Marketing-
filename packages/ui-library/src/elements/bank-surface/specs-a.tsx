@@ -44,17 +44,10 @@ const C: Row[] = [
     + "a body."],
 ];
 const S: Row[] = [
-  ["sf-rings", "Ring surface", "calm,editorial", "Concentric rings "
-    + "from the centre."],
-  ["sf-bands", "Tonal bands", "calm,editorial", "Wide bands of "
-    + "tint."],
-  ["sf-vignette", "Vignette", "calm,quiet", "Edges darkened a "
-    + "little."],
-  ["sf-spot", "Spot surface", "calm,editorial", "A soft pool of "
-    + "accent at the top."],
+  ["sf-vignette", "Vignette", "calm,quiet", "Edges of a picture "
+    + "darkened a little."],
   ["sf-corner", "Corner surface", "editorial,bold", "A pool of "
     + "accent in one corner."],
-  ["sf-zig", "Zigzag surface", "playful,bold", "A zigzag band."],
   ["sf-plain", "Plain surface", "quiet,calm", "Only a tint."],
 ];
 const B: Row[] = [
