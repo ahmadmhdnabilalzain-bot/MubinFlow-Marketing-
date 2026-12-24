@@ -21,7 +21,8 @@ describe("a regulated post", () => {
   it("shows an ordinary one with no question", async () => {
     const { r } = world(async () => ({ verdict: "fine" }));
     await r.tick();
-    expect((await r.state())!.pieces.map((p) => p.status))
+    expect((await r.state())!.pieces
+      .map((p: { status: string }) => p.status))
       .toEqual(["waiting", "waiting", "waiting"]);
   });
 
@@ -30,7 +31,8 @@ describe("a regulated post", () => {
     await r.tick(); r.hours(1); await r.tick();
     const asked = (await r.keys()).filter((k) => k.includes("permit"));
     expect(asked).toHaveLength(1);
-    const before = (await r.state())!.pieces.map((p) => p.status);
+    const before = (await r.state())!.pieces
+      .map((p: { status: string }) => p.status);
     expect(before).toEqual(["held", "waiting", "waiting"]);
     act(s, { piece: "p1", kind: "permit-number", need: "medical-ad-permit",
       text: "MOH-48213" } as never);
