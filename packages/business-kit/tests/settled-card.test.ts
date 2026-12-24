@@ -44,7 +44,7 @@ describe("card rules as settled", () => {
   });
   it("lays the editable card inside the same rules", () => {
     for (const id of ["card-band", "card-type"] as const) {
-      const t = template(id, "ar");
+      const t = template(id, "ar", "Kuthban Naskh");
       expect(t.safe).toBe(6);
       const small = t.styles.find((s) => s.name === "Small")!;
       expect(small.size).toBeGreaterThanOrEqual(7.5);
