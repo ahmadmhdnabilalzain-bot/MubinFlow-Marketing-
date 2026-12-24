@@ -30412,6 +30412,36 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bz",
+   "source": {
+    "ledger": "5bz",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"just make sure that there is a sign of a loader or ",
+    "something in the conversation, or the agent will tell the ",
+    "customer, can you hold up with me for some time? ... such ",
+    "things should happen in maximum 2-3 minutes ... never, ",
+    "never, ever a chat gets refreshed or gone or something. It ",
+    "stays even for 1 day ... The moment he texts, it carries ",
+    "on straight away ... The agent will tell him, yes, I'm ",
+    "still with you ... It has to be programmed ... all those ",
+    "need to be archived in his profile properly. So t"
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Words kept at once, the turn runs behind, live signs, a ",
+    "word within 3 minutes, one history; a check that no code ",
+    "resets a chat."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

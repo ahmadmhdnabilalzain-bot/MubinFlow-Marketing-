@@ -109420,7 +109420,7 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-shaders-glsl-tsl.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "- Never branch on large loops; a loop of 64 texture reads ",
