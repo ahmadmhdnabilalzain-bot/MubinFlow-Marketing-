@@ -71,8 +71,8 @@
         "Does a website headline of 8 words or more fail review?"
       ],
       "answer": [
-        "Open. words.json headline-fail-line says it fails unless signed;",
-        "owner-1 n17 (LEDGER 4qm, 4za, 4zc) says no word count refuses it."
+        "No. On a website no word count alone refuses a headline: the",
+        "reviewer asks for a shorter one past 2 to 4 words."
       ],
       "condition": [
         "Both keep 2 to 4 words as the aim."

@@ -24,7 +24,7 @@ product large [unverified].
 ## Anatomy
 
 From top to bottom, desktop first:
-1. **Header**: logo left, 4 to 6 links (Products, Sectors, About,
+1. **Header**: logo left, 3 or 4 links (Products, Sectors, About,
    Contact), a language switch, one button. Done when the whole
    header fits one line at 1280 px.
 2. **Eyebrow**: 3 to 6 words, small, above the headline. Names the

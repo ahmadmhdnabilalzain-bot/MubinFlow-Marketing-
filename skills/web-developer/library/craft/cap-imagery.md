@@ -75,7 +75,7 @@ shoot. Fields:
   mm for objects) and one depth of field.
 - **Light**: one direction, one hour of day, one softness.
 - **Grade**: the look row from `looks.js`, black and white points,
-  the one accent colour; no pure black or white.
+  the one accent colour; no pure white.
 - **Texture**: the grain amount and the surface words (plaster, teak,
   linen) that recur.
 - **Ground**: the backdrop or surface, one per set.
