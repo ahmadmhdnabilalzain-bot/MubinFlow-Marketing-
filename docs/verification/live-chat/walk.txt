@@ -1,23 +1,117 @@
-[18s] server up
-[34s] picture 1-laptop-agent-opens: waiting=""
-[35s] client: We are a family bakery in Dubai, like https://example.com/
-[36s] picture 2-laptop-seen-and-writing: waiting="Seen. Writing a reply…"
-[51s] picture 3-laptop-true-step-after-10s: waiting="I am studying what you told me."
-[51s] typed words still there: half typed, not sent
-[51s] client: are you there?
-[55s] picture 4-laptop-are-you-there: waiting="I am studying what you told me."
-[58s] picture 5-phone-same-talk: waiting="I am studying what you told me."
-[60s] picture 6-phone-arabic: waiting="I am studying what you told me."
-[60s] server KILLED
-[65s] picture 7-laptop-server-down: waiting="I am studying what you told me."
-[86s] server up
-[107s] signed out by the restart; signing in again
-[108s] picture 8a-laptop-signed-out: waiting=""
-[112s] signing in led back to /client/chat
-[112s] picture 8-laptop-after-restart: waiting="I am studying what you told me."
-[262s] picture 9-laptop-over-two-and-a-half-minutes: waiting=""
-[265s] picture 10-laptop-answered: waiting=""
-[265s] talk:
-[267s] the second service offers no start: no second order here
-[268s] picture 10b-laptop-second-order: waiting=""
-[268s] server KILLED
+[38s] server up
+[112s] picture 1-laptop-agent-opens: waiting=""
+[112s] client: We are a family bakery in Dubai, like https://example.com/
+[114s] picture 2-laptop-seen-and-writing: waiting="Seen. Writing a reply…"
+[128s] picture 3-laptop-true-step-after-10s: waiting="I am studying what you told me."
+[128s] typed words still there: half typed, not sent
+[128s] client: are you there?
+[132s] picture 4-laptop-are-you-there: waiting="I am studying what you told me."
+[141s] picture 5-phone-same-talk: waiting="I am studying what you told me."
+[144s] picture 6-phone-arabic: waiting="I am studying what you told me."
+[144s] server KILLED
+[149s] picture 7-laptop-server-down: waiting="I am studying what you told me."
+[174s] server up
+[195s] signed out by the restart; signing in again
+[197s] picture 8a-laptop-signed-out: waiting=""
+[203s] signing in led back to /client/chat
+[203s] picture 8-laptop-after-restart: waiting="I am studying what you told me."
+[354s] picture 9-laptop-over-two-and-a-half-minutes: waiting=""
+[357s] picture 10-laptop-answered: waiting=""
+[357s] talk:
+Messages
+1 new
+Everything we send you and everything you say, in one place.
+Website
+Logo and identity
+Social media content creation
+SEO, GEO and related services
+Social media scheduling and campaign management
+Kept.
+Agent · Order chat
+Tell me about your business.
+24 Dec 2026, 19:17
+You · Order chat
+We are a family bakery in Dubai, like https://example.com/
+24 Dec 2026, 19:18
+You · Order chat
+are you there?
+24 Dec 2026, 19:18
+Agent · Order chat
+Send this? Baked the same day. We deliver: Your website, as agreed.
+24 Dec 2026, 19:18
+Agent · Order chat
+New
+We filed no testimonial from that answer. Not filed, put the exact words in quotation marks: answer for testimonials Send it like this: "words" - Name (agreed).
+24 Dec 2026, 19:18
+A question from your team
+What is your trade licence number?
+Reply in the chat
+Reply in the chat
+Attach photos or files
+Approve the list above
+Two rounds of changes are included.
+Send
+Need help?
+[361s] picture 10b-laptop-second-order: waiting=""
+[361s] second order:
+Messages
+1 new
+Everything we send you and everything you say, in one place.
+Website
+Logo and identity
+Social media content creation
+SEO, GEO and related services
+Social media scheduling and campaign management
+Kept.
+Agent · Order chat
+New
+I have what you told us before. What is new this time?
+24 Dec 2026, 19:21
+A question from your team
+What is your trade licence number?
+Reply in the chat
+Reply in the chat
+Attach photos or files
+Need help?
+[361s] server KILLED
+[381s] server up
+[399s] picture 11-phone-a-day-later: waiting=""
+[399s] talk a day later:
+Messages
+1 new
+Everything we send you and everything you say, in one place.
+Website
+Logo and identity
+Social media content creation
+SEO, GEO and related services
+Social media scheduling and campaign management
+Agent · Order chat
+Tell me about your business.
+24 Dec 2026, 19:17
+You · Order chat
+We are a family bakery in Dubai, like https://example.com/
+24 Dec 2026, 19:18
+You · Order chat
+are you there?
+24 Dec 2026, 19:18
+Agent · Order chat
+Send this? Baked the same day. We deliver: Your website, as agreed.
+24 Dec 2026, 19:18
+Agent · Order chat
+New
+We filed no testimonial from that answer. Not filed, put the exact words in quotation marks: answer for testimonials Send it like this: "words" - Name (agreed).
+24 Dec 2026, 19:18
+A question from your team
+What is your trade licence number?
+Reply in the chat
+Reply in the chat
+Attach photos or files
+Approve the list above
+Two rounds of changes are included.
+Send
+Home
+Orders
+Chat
+Messages
+Account
+Need help?

@@ -11,14 +11,22 @@ The real application, an invented bakery, a stand-in agent slowed to
 - 9, 10: after the restart the turn finishes and is shown
 - 11: the same talk a simulated day later, phone
 
-The day-later picture was taken in a second run over the same folder
-with the server's clock moved on 24 hours.
+- 10: the status lines are gone and "are you there?" sits where it
+  was said
+- 10b: a second order of the same client, its own talk, told what was
+  said before
 
-Seen in the pictures and not yet right: after the answer, the client's
-mid-turn "are you there?" and the status lines stay below it, out of
-time order. A second order was not walked here (the sample client has
-one order); the history it would open with is tested in
-`packages/marketing/tests/intake-chat-history.test.ts`.
+The day-later step moves the server's clock on 24 hours.
+
+A hung agent: `npx tsx scripts/live-chat-hang.ts <folder>`; the
+stand-in never answers three times. Times in `hang.txt`.
+
+- 12: three turns stopped after three silent minutes each, then the one
+  honest line (668 s)
+- 13: the next try answers (795 s); the waiting lines are gone
+
+Picture 12 also shows the waiting sign still on between tries; that was
+fixed afterwards (`apps/web/tests/chat-desk-turns.test.ts`).
 
 Real agent turn times (`apps/web/scripts/live-chat-measure.ts`): first
 turn 19.0 s, replies 28.8 s and 25.7 s, one model call each; the
