@@ -42,6 +42,8 @@ const WRONG = {
   'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
   'own-account': 'Ask for a demo account to film in.',
   'our-price': 'Package 1 costs AED 5,000 a month.',
+  'late-question': 'Once the direction is chosen, write back to the client '
+    + 'asking which offer to lead with.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {
@@ -62,6 +64,20 @@ test('5az: a line that agrees with the answer passes, wrapped too', () => {
     + '  in writing.').join(), /4k-on-request/);
   assert.match(pageFaults('p.md', 'Export the\nmaster in 4K.').join(),
     /p\.md:1: film-4k/);
+});
+
+test('5bu: a question after payment is caught however it is put', () => {
+  for (const line of ['After payment, ask the client for their logo.',
+    'Ask them which tone they like once production starts.',
+    'Once the client has paid, check with them about the offer.',
+    'During the build, chase the client for photos.']) {
+    assert.match(pageFaults('p.md', line).join(), /late-question/, line);
+  }
+  for (const line of ['After the pick the client is asked nothing.',
+    'After payment, ask the client for a yes to publish.',
+    'In the interview, ask the client what the business does.']) {
+    assert.deepEqual(pageFaults('p.md', line), [], line);
+  }
 });
 
 test('5az: the wording of every mended page is caught', () => {

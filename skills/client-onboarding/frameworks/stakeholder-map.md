@@ -13,7 +13,7 @@ meeting, and what you ask once.
 ## What a senior does, and refuses
 
 - Maps people, not titles, from the intake, the licence copy and the
-  client's public pages, then asks one question to close the rest.
+  client's public pages, and takes the rest from what the client says.
 - Refuses to start the calendar without one named approver with a
   turnaround. Refuses an approver who is "the team".
 - Never writes a person's influence or attitude as fact. A role from
@@ -58,8 +58,7 @@ role" [judgment].
    restaurant group they may be one. Done when each has a turnaround
    in working hours and what silence means: a social piece is approved
    after 48 hours, never for a regulated client; nothing else is ever.
-4. In the interview talk find out who else will want to see this before we
-   start and who is copied on the budget. Record the approver chain.
+4. In the interview talk find out who approves. Ask for no other name or role.
 5. Record for each person: language (Arabic, English, both), who passes
    our inbox and email notes on, best hours in UAE time, Friday pattern.
 6. Mark each decision to its owner: scope, budget, brand, claims,
@@ -81,7 +80,7 @@ and the replace-by date for an assumed row.
 - No named approver, or "the team": flag 2 in
   [risk flags](risk-flags.md); the calendar waits.
 - Approver unreachable for more than three working days at a stretch
-  (travel, retreat): ask for a named deputy with the same authority.
+  (travel, retreat): the calendar waits for the named approver.
 - Claims approver missing in a regulated sector: the permit route in
   `uae.md` and the compliance pack (file `healthcare-advertising`)
   applies; no claim is drafted without them.
@@ -91,8 +90,8 @@ and the replace-by date for an assumed row.
   day-to-day contact to merge, as the account manager's feedback-round
   method says; set that at set-up, not after the first dispute.
 - A relative or adviser is mentioned once and never again: record as
-  the after-the-meeting decider; ask for their preferred language and
-  channel through the day-to-day contact; do not contact them directly
+  the after-the-meeting decider; do not ask about them and do not contact them
+  directly
   [judgment].
 - Release rule: nothing goes to the after-the-meeting decider before
   the day-to-day contact has seen it. Draft for the decider, hand it
@@ -131,17 +130,14 @@ Intake names Dr Reem (medical director) and Faisal (operations).
 Licence copy lists the owner-doctor as manager. Map: manager is the
 signatory and budget holder (observed from licence); Dr Reem is the
 claims approver (stated); Faisal is the day-to-day contact (stated).
-The intake does not say who approves a post's look. Question, once:
-"Who approves how a post looks, and who else should see it before we
-start?" If the answer is "the owner and her sister, who runs the
-Instagram", the sister is recorded as brand holder, assumed until she
-confirms; turnaround for Dr Reem is set at 24 hours because every
-claim waits for her. Open item: deputy for Dr Reem during leave.
+The intake does not say who approves a post's look. Question, once, in
+the talk: "Who approves how a post looks?" The answer is recorded as the
+approver with a turnaround of 24 hours, as every claim waits for Dr Reem.
 
 ## Common failures and how to catch them
 
-- Two approvers with opposite taste and no tie-break: ask who breaks
-  a tie; write it down.
+- Two approvers with opposite taste and no tie-break: the named approver breaks
+  the tie.
 - The map is right in week 1 and stale in week 8: refresh at the
   30-day review in the
   [onboarding metrics](../checklists/onboarding-metrics.md).

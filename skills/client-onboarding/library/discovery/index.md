@@ -12,21 +12,22 @@ person who has to design, write and build the work would need is what
 you find out; what they would not need you leave out. What such work
 usually needs is listed in [usually needed](staged-questions.md).
 
-## First question: what the business does
+## What must be known before payment
 
-Before anything else, ask one open question: what does the business
-do, and which industry is it in. Never show the client a list of
-sectors. Record `sector` with the client's own words and the sector
-you judge they match from `sectorsWeHold` (the list is yours, never
-the client's). When none fits, make a new kebab-case id (for example
-`falconry-supplies`); the order is never refused for being outside
-our list, and its guidelines and references are gathered before the
-makers start. `general` is not a sector.
+In whatever order the talk takes (LEDGER 5by): what the business does and
+its industry; whether it has a website, and the address; what the site
+must do; languages; words and pictures; the brand source; who approves;
+how to reach them. Never show the client a list of sectors. Record
+`sector` with the client's own words and the sector you judge they match
+from `sectorsWeHold` (the list is yours, never the client's). When none
+fits, make a new kebab-case id (for example `falconry-supplies`); the
+order is never refused for being outside our list, and its guidelines and
+references are gathered before the makers start. `general` is not a
+sector.
 
 ## What the code holds, and nothing else
 
-- The sector comes first (above); the code takes nothing else
-  before it.
+- The sector is one of the facts to hold (above).
 - A few facts the order cannot be filed without (`requiredStillMissing`:
   for a website the contact, the site fact, the language and so on).
   Record each as soon as the client gives it, when it fits the talk.
@@ -53,13 +54,6 @@ gap if the brief records what, who checks it and by when. Write it
 that way. Only what truly blocks concepts or the build (what the
 business is, who it is for, the pages, the brand source) must be
 settled before review.
-
-## First, the site
-
-Settle first whether the client has a website, and its address (in your
-own words; the code keeps only this one question fixed). Until `site`
-is recorded nothing goes in the brief: the answer sets the scenario
-and decides everything after it.
 
 ## What the work usually has to know
 

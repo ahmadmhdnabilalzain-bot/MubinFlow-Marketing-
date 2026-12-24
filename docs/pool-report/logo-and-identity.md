@@ -22,19 +22,19 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 662 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 669 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3602 sources, 19155 KB.
+3602 sources, 19154 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 900 | 5984 KB |
+| craft | 900 | 5983 KB |
 | taste | 141 | 393 KB |
-| studies | 2247 | 10936 KB |
+| studies | 2247 | 10935 KB |
 | review-bar | 250 | 1377 KB |
 | order-steps | 34 | 228 KB |
 

@@ -89,7 +89,7 @@ skills/client-onboarding/examples/property-permit-ask-worked.md	54	061f36defe40	
 skills/client-onboarding/examples/regulated-launch-worked.md	152	c2e2ac59a5d5	-	0	Works a licence-gated clinic launch backward from opening.
 skills/client-onboarding/examples/rimal-onboarding-pack.md	112	e89c06484db1	-	0	Shows a finished welcome, set-up walk-through and timeline.
 skills/client-onboarding/examples/sahaab-client-brief.md	212	668168003286	f8910ad04679	1	Shows a finished regulated-sector client brief with open questions.
-skills/client-onboarding/examples/takeover-worked.md	84	beb0693c0aec	36a1227a2b89	0	Tests an inherited return claim against VAT, returns, renewals.
+skills/client-onboarding/examples/takeover-worked.md	84	beb0693c0aec	4c7484fb1015	0	Tests an inherited return claim against VAT, returns, renewals.
 skills/client-onboarding/examples/tharwa-triage.md	53	5f67167d831b	-	0	Qualifies a lead request while refusing any guaranteed number.
 skills/client-onboarding/examples/visibility-baseline-worked.md	127	5cab2b3da4a1	610f9b0e335a	0	Records search visibility as not known until tools run.
 skills/client-onboarding/frameworks/access-limits-and-states.md	136	b3eb3b731bbe	-	0	Names platform limits that block an access request.
@@ -117,9 +117,9 @@ skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	28e4ca09421
 skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	e4cf222d8dc6	1	Gives Meta portfolio, verification and WhatsApp set-up steps.
 skills/client-onboarding/frameworks/setup-other-platforms.md	158	72469bb403e6	8ccda96f6ce0	0	Sets up only the other platforms the plan buys.
 skills/client-onboarding/frameworks/setup-search-console.md	107	e792f85bab66	11ea10e41512	0	Gives Search Console property forms, verification and checks.
-skills/client-onboarding/frameworks/stakeholder-map.md	162	6ee3cc9a80e5	2e185cb189e9	0	Maps signer, approvers and decider from the intake.
+skills/client-onboarding/frameworks/stakeholder-map.md	162	6ee3cc9a80e5	c81571c8def6	0	Maps signer, approvers and decider from the intake.
 skills/client-onboarding/g1-index.md	48	df66b9245b4a	-	0	Points to set-up guides, tracking audit and worked examples.
-skills/client-onboarding/library/discovery/index.md	116	02896c8ee964	45db2b36e3fc	0	Runs website discovery chat one topic at a time.
+skills/client-onboarding/library/discovery/index.md	116	02896c8ee964	ddf85ea09f4e	0	Runs website discovery chat one topic at a time.
 skills/client-onboarding/library/discovery/new-site.md	32	2988f93a5b24	-	0	Draws out business facts when no website exists.
 skills/client-onboarding/library/discovery/site-types.md	45	abcc242a07c8	-	0	Covers what each site type needs from discovery.
 skills/client-onboarding/library/discovery/staged-questions.md	57	a7cc97c016af	c671ffd87f54	0	Asks the owner's staged questions and locks scope.
@@ -148,5 +148,5 @@ skills/client-onboarding/library/l4/workshop-clinic-tala.md	74	a11999c7e2ce	b376
 skills/client-onboarding/library/l4/workshop-method.md	65	7d114d02d020	dc302b2c2a9f	1	Designs a workshop the client runs itself.
 skills/client-onboarding/playbooks/baseline-snapshot.md	154	2b588433c72a	e75e8d3a776e	2	Records starting numbers before anything changes.
 skills/client-onboarding/playbooks/blocked-account-recovery.md	134	5d05ebaabe1d	-	0	Recovers disabled ad accounts without taking over ownership.
-skills/client-onboarding/playbooks/collect-access-assets.md	150	6d02a3a1640a	f5327665a258	1	Collects access through Connect and takes reply-sheet answers.
+skills/client-onboarding/playbooks/collect-access-assets.md	150	6d02a3a1640a	a9492eadce93	1	Collects access through Connect and takes reply-sheet answers.
 skills/client-onboarding/playbooks/contract-scope-handoff.md	116	af5d32e3b6b3	-	0	Checks terms, scope and approval before work starts.

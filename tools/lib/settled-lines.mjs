@@ -9,6 +9,19 @@ import { OFF_LIST } from './gen-models.mjs';
 const NO = new RegExp('\\b(no|not|never|nothing|without|don\'?t|refused?|'
   + 'banned|avoid|instead of|rather than|nor)\\b', 'i');
 
+// the moment past which the client is asked nothing, and ways of asking
+const LATE = '(?:(?:after|once|following) (?:the |a |their )?'
+  + '(?:client(?:\'s)? )?(?:has )?(?:payment|paying|paid|pays?|'
+  + 'pick(?:s|ed)?|cho(?:ice|oses?|sen)|interview(?: has)? '
+  + '(?:closes|closed|ends|ended)|(?:direction|concept) is '
+  + '(?:chosen|picked)|(?:build|work|production) (?:starts|has started|'
+  + 'has begun|begins))|(?:during|in) (?:production|the build))';
+const ASKING = '(?:(?:ask|chase|survey|question|quiz|poll)(?:s|ing)?|write '
+  + 'back to|check with|confirm with|go back to)\\b[^.;]{0,30}?\\b(?:the '
+  + 'client|them)\\b(?![^.;]{0,40}\\b(?:yes|approv\\w+|pay\\w*)\\b)';
+const LATE_QUESTION = new RegExp(`\\b${LATE}\\b[^.]{0,90}\\b${ASKING}|`
+  + `\\b${ASKING}[^.;]{0,90}\\b${LATE}\\b`, 'i');
+
 export const HELD = [
   { id: 'film-model-choice', says: 'the model is chosen per shot from kept '
     + 'results (5av)', bad: new RegExp('\\b(Muse( Video)?( 2(\\.0)?)?|Happy '
@@ -124,6 +137,8 @@ export const HELD = [
       + '\\bAED ?[58],000\\b|\\bAED ?5,000\\b[^.;|]{0,20}\\b(16 pieces|'
       + 'and\\s+(AED ?)?8,000)\\b|\\btwo (content |social )?package prices',
       'i') },
+  { id: 'late-question', says: 'after payment or the pick the client is asked '
+    + 'nothing but a yes or a payment (5bu)', bad: LATE_QUESTION },
 ];
 
 /** Sentences of a page, each with the line it starts on. */

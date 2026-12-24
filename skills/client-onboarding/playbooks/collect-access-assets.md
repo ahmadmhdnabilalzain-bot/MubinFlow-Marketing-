@@ -42,9 +42,8 @@ is asked of them; the agency handles whatever sits behind it.
    first, then ads, site, social. The client presses Connect and says
    yes on the platform's own page through the link screen. Done when
    the order is on the screen.
-6. One reminder every 24 hours to the sign-up email (the reminder
-   messages of the signed flow); on day 7 the account manager is told by
-   inbox item. Done when each row has a status and date.
+6. The app shows the client what is waiting; no person or agent chases. Done
+   when each row has a status and date.
 7. Verify each grant by acting as the agency user. Done when each row
    records "verified by" with what you could and could not see.
 8. Inventory brand assets with the
@@ -99,8 +98,8 @@ access, and the client says yes on Meta's own page.
    the date; a declined Shopify request is not re-sent.
 Done when every row names its limit check and its state.
 Worked: Google Ads row "link sent 12 Dec, waiting"; checked: the
-client user holds standard access, only admin accepts; row now says
-"blocked: needs admin, name asked 15 Dec".
+client user holds standard access, only admin accepts; row now says "blocked:
+needs admin, waiting in the app".
 
 ## When a client offers a password
 
@@ -120,8 +119,8 @@ credential.
   invite us as an admin.
 - Platform needs identity documents for verification: the owner
   supplies them directly to the platform; the agency never holds them.
-- An access request not answered gets one reminder every 24 hours; on
-  day 7 it goes to the account manager.
+- An access item not connected stays shown as waiting in the app; nobody chases
+  it, and no password is taken.
 - Client has one owner login and no backup: request a second admin
   first; it protects the account.
 

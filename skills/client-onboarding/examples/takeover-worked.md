@@ -23,9 +23,9 @@ last one, not the first.
   founder's statement; 2026-12-14; partial (stated); analyst when
   the backend is granted.
 - Returns: 12 per cent, stated; "Not known:" by order until the
-  backend is granted; asked of Hind; chase 2026-12-17.
+  backend is granted; shown in the app as waiting.
 - Renewals: 31 per cent of orders, stated; share of revenue "Not
-  known:" until the backend is granted; chase 2026-12-17.
+  known:" until the backend is granted.
 - Claimed ROAS 5.0: "stated by the previous agency, untested".
 
 ## The reconciliation
@@ -61,10 +61,10 @@ changed before the snapshot is dated.
 ## "Not known:" register
 
 - Returns by order and renewals by revenue: shop backend; Hind;
-  asked 2026-12-14; chase 2026-12-17; meanwhile the stated figures,
+  waiting on Connect, shown in the app; meanwhile the stated figures,
   labelled stated and assumed.
-- Google Ads spend and conversions: not granted; Hind; asked
-  2026-12-14; chase 2026-12-17; meanwhile Meta only.
+- Google Ads spend and conversions: not granted; waiting on Connect, shown in
+  the app; meanwhile Meta only.
 
 ## Reply to Hind (about 100 words)
 

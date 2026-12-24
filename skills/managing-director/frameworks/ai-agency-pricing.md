@@ -42,11 +42,8 @@ assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
-Real-world work is not on the sheet. A shoot (not sold until talent
-signs up) is the shooter's price + 20% (LEDGER 4gc), never cost times a
-number; every other real-world
-service is its own line at the higher end of three dated UAE sources,
-with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
+Real-world work is not on the sheet: we film nobody and state no price
+([checks](../checklists/plan-and-field-work-checks.md)).
 
 - Scheduling is inside the social content package, with no price of
   its own (4ul). Ads management is separate and quoted nowhere yet

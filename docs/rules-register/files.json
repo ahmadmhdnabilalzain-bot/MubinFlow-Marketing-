@@ -52403,12 +52403,11 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/index.md",
-   "rules": 13,
+   "rules": 15,
    "kinds": "all",
    "words": [
-    "do, and which industry is it in. Never show the client a ",
-    "list of ⏎ you judge they match from `sectorsWeHold` (the ",
-    "list is yours, never"
+    "## What must be known before payment ⏎ must do; languages; ",
+    "words and pictures; the brand source; who approves;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79871,7 +79870,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/ai-agency-pricing.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "> held data, never quoted to a client; the amount is set ",

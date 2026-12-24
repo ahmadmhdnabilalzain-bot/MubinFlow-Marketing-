@@ -48,8 +48,8 @@ each step with the time it takes and what it ends with.
 1. Intake: confirm the brief. Ends with the brief confirmed or edited,
    goals, budget and approver as the client states them.
 2. Terms: accept the terms of service. Ends with acceptance on record.
-3. Set-up, budgets: set the content creating budget and the boosting
-   and others budget. Ends with a figure and a cap for each.
+3. Set-up, budgets: the ad budget is the client's own figure, asked in the
+   talk; no default or example figure. Ends with their figure as a cap.
 4. Link: press Connect for each platform the client ticked, say yes
    on the platform's own page and pick the assets. Ends with each
    connected or blocked, with a reason. A content package client

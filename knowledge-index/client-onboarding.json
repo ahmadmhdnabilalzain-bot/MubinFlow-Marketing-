@@ -381,9 +381,9 @@
   ]},
   {"file":
    "takeover-worked.md",
-   "hash":"6787e82ed1",
+   "hash":"03231ad40c",
    "tags":[
-   "orders","return","revenue","claim","hind","month","shop","stated"
+   "orders","return","revenue","claim","month","shop","stated","backend"
   ],"sections":[
    [1,1,"Example: takeover baseline for Rumman Pet Supplies (fic…"],
    [18,2,"Numbers (value, definition, window, source, date, class…"],
@@ -847,41 +847,40 @@
   ]},
   {"file":
    "stakeholder-map.md",
-   "hash":"7c4100cba6",
+   "hash":"451bf9a186",
    "tags":[
-   "approver","contact","claims","day-to-day","licence","name","owner",
-   "role"
+   "approver","contact","claims","name","role","licence","copy",
+   "day-to-day"
   ],"sections":[
    [1,1,"Framework: stakeholder and approver map"],
    [13,2,"What a senior does, and refuses"],
    [23,2,"The nine roles to look for"],
    [48,2,"Method"],
-   [69,2,"The map table (write this into the brief's stakeholder …"],
-   [79,2,"Risks the map exposes"],
-   [103,2,"UAE specifics"],
-   [119,2,"Tools"],
-   [128,2,"Worked example: Sahaab Skin Clinic"],
-   [141,2,"Common failures and how to catch them"],
-   [150,2,"Choosing"],
-   [158,2,"Traps"]
+   [68,2,"The map table (write this into the brief's stakeholder …"],
+   [78,2,"Risks the map exposes"],
+   [102,2,"UAE specifics"],
+   [118,2,"Tools"],
+   [127,2,"Worked example: Sahaab Skin Clinic"],
+   [137,2,"Common failures and how to catch them"],
+   [146,2,"Choosing"],
+   [154,2,"Traps"]
   ]}
  ]},
  {"dir":"library/discovery","files":[
   {"file":
    "index.md",
-   "hash":"a96e05f164",
+   "hash":"b76bf6924d",
    "tags":[
-   "client","site","never","brief","need","logo","business","listed"
+   "client","site","never","need","brief","logo","hold","listed"
   ],"sections":[
    [1,1,"Website discovery: the meeting, held by you"],
-   [15,2,"First question: what the business does"],
-   [26,2,"What the code holds, and nothing else"],
-   [43,2,"How long a turn is"],
-   [49,2,"Open items"],
-   [57,2,"First, the site"],
-   [64,2,"What the work usually has to know"],
-   [100,2,"Uploads"],
-   [108,2,"Site types"]
+   [15,2,"What must be known before payment"],
+   [28,2,"What the code holds, and nothing else"],
+   [44,2,"How long a turn is"],
+   [50,2,"Open items"],
+   [58,2,"What the work usually has to know"],
+   [94,2,"Uploads"],
+   [102,2,"Site types"]
   ]},
   {"file":
    "new-site.md",
@@ -1264,20 +1263,20 @@
   ]},
   {"file":
    "collect-access-assets.md",
-   "hash":"0d9052bac1",
+   "hash":"e413c9d0cd",
    "tags":[
-   "client","accounts","access","connect","done","manager","platform",
+   "client","accounts","connect","access","done","platform","manager",
    "never"
   ],"sections":[
    [1,1,"Playbook: collect access and assets"],
    [25,2,"Steps"],
-   [56,2,"The reply sheet (ads management service, LEDGER 4uo)"],
-   [85,2,"Check the limits before you ask"],
-   [105,2,"When a client offers a password"],
-   [113,2,"Decision points"],
-   [128,2,"Quality gate"],
-   [133,2,"Failure modes"],
-   [142,2,"Choosing"]
+   [55,2,"The reply sheet (ads management service, LEDGER 4uo)"],
+   [84,2,"Check the limits before you ask"],
+   [104,2,"When a client offers a password"],
+   [112,2,"Decision points"],
+   [127,2,"Quality gate"],
+   [132,2,"Failure modes"],
+   [141,2,"Choosing"]
   ]},
   {"file":
    "contract-scope-handoff.md",
@@ -1456,10 +1455,10 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"c972636aa6",
+   "hash":"2ac2de9eea",
    "tags":[
-   "client","welcome","set-up","account","connect","done","ends",
-   "client's"
+   "client","welcome","set-up","account","client's","connect","done",
+   "ends"
   ],"sections":[
    [1,1,"Playbook: welcome sequence and set-up walk-through"],
    [12,2,"The welcome sequence"],

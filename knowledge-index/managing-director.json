@@ -494,20 +494,20 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"3fe6bd173a",
+   "hash":"16fabd6cce",
    "tags":[
    "price","cost","sheet","package","client","never","pricing","pieces"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
    [34,2,"2. The price rule and the output packages"],
-   [80,2,"2b. When a brief gives other costs"],
-   [119,2,"3. Actual spend against the sheet"],
-   [138,2,"3b. Cost to serve against the rule price"],
-   [169,2,"4. The reply to \"AI made it cheaper, so discount it\""],
-   [184,2,"5. Results-linked fees: not offered"],
-   [192,2,"6. Context: the holding companies and outcome pricing"],
-   [211,2,"Failure modes"]
+   [77,2,"2b. When a brief gives other costs"],
+   [116,2,"3. Actual spend against the sheet"],
+   [135,2,"3b. Cost to serve against the rule price"],
+   [166,2,"4. The reply to \"AI made it cheaper, so discount it\""],
+   [181,2,"5. Results-linked fees: not offered"],
+   [189,2,"6. Context: the holding companies and outcome pricing"],
+   [208,2,"Failure modes"]
   ]},
   {"file":
    "ai-operated-agency.md",

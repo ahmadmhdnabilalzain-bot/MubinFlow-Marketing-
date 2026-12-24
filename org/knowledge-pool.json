@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674858
+   "bytes": 15674675
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198015
+   "bytes": 11197832
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884385
+   "bytes": 12884202
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846571
+   "bytes": 13846388
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246645
+   "bytes": 11246097
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127580
+   "bytes": 6127032
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521060
+   "bytes": 10520512
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568655
+   "bytes": 6568107
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11164861
+   "bytes": 11164313
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171246
+   "bytes": 10170698
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430812
+   "bytes": 430830
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233573
+   "bytes": 233591
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379173
+   "bytes": 379191
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148241
+   "bytes": 148259
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308886
+   "bytes": 308904
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260321
+   "bytes": 260339
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432273
+   "bytes": 5432090
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490194
+   "bytes": 4490011
   },
   "social-content/rules": {
    "files": 34,
@@ -15689,9 +15689,9 @@
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
       "Date: Monday 14 December 2026. Rumman Pet Suppl...",
-      "36a1227a2b896d73",
+      "4c7484fb1015bc7f",
       "studies",
-      3859
+      3835
      ],
      "tharwa-triage.md": [
       "Example: triage note for Tharwa Advisory (ficti...",
@@ -15894,9 +15894,9 @@
      "stakeholder-map.md": [
       "Framework: stakeholder and approver map",
       "Verified: 2026-12-10. Use at intake, before the...",
-      "2e185cb189e9b555",
+      "c81571c8def613bc",
       "craft",
-      7705
+      7401
      ]
     },
     "g1-index.md": [
@@ -15911,9 +15911,9 @@
       "index.md": [
        "Website discovery: the meeting, held by you",
        "Verified: 2026-12-16",
-       "45db2b36e3fc7348",
+       "ddf85ea09f4ec7fd",
        "studies",
-       5433
+       5274
       ],
       "new-site.md": [
        "Discovery for a new site: the client has none",
@@ -16119,9 +16119,9 @@
      "collect-access-assets.md": [
       "Playbook: collect access and assets",
       "Trigger: the intake is read and the terms are a...",
-      "f5327665a258ad65",
+      "a9492eadce93e095",
       "craft",
-      7509
+      7433
      ],
      "contract-scope-handoff.md": [
       "Playbook: check the terms and scope before work...",
@@ -16203,9 +16203,9 @@
      "welcome-and-setup.md": [
       "Playbook: welcome sequence and set-up walk-through",
       "Trigger: the terms are accepted and the scope a...",
-      "b838184d368924e6",
+      "3fada84ce8e8eadc",
       "craft",
-      6562
+      6579
      ],
      "write-client-brief.md": [
       "Playbook: write the client brief",
@@ -29807,9 +29807,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "a1256c38d4f27d8b",
+      "3bcaa179ef55bd52",
       "craft",
-      11455
+      11270
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -34291,9 +34291,9 @@
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "9554deaf377174eb",
+      "d71572709ca3d953",
       "order-steps",
-      11207
+      11225
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",
