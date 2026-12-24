@@ -1036,16 +1036,16 @@
   ]},
   {"file":
    "analogy-and-parametric.md",
-   "hash":"a8abf5c4a3",
+   "hash":"70863a37a3",
    "tags":[
-   "counting","posts","cost","rows","sheet","closed","rate","shoot"
+   "counting","posts","rows","sheet","cost","closed","rate","shoot"
   ],"sections":[
    [1,1,"Parametric and analogy estimating from past packages"],
    [9,2,"The store"],
    [20,2,"Two methods"],
    [29,2,"Rule, start, depart, trap"],
    [40,2,"Worked"],
-   [48,2,"Choosing"]
+   [49,2,"Choosing"]
   ]},
   {"file":
    "audit-trail-and-sign-off.md",
@@ -1130,18 +1130,18 @@
   ]},
   {"file":
    "example-clinic-range.md",
-   "hash":"36489ad3cd",
+   "hash":"6b14379568",
    "tags":[
-   "cost","posts","films","range","lines","class","counts","languages"
+   "cost","posts","films","range","counts","lines","class","languages"
   ],"sections":[
    [1,1,"Example: a range for a dental clinic's first inquiry"],
    [8,2,"Class and store"],
-   [16,2,"Counted films"],
-   [22,2,"Range"],
-   [29,2,"Cost at risk"],
-   [35,2,"Reply (what the client sees)"],
-   [42,2,"Non-expert version"],
-   [47,2,"Choosing"]
+   [17,2,"Counted films"],
+   [23,2,"Range"],
+   [30,2,"Cost at risk"],
+   [36,2,"Reply (what the client sees)"],
+   [43,2,"Non-expert version"],
+   [48,2,"Choosing"]
   ]},
   {"file":
    "example-month-forecast.md",

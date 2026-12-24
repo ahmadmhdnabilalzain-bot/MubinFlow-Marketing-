@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637597
+   "bytes": 15637722
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194284
+   "bytes": 11194409
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873141
+   "bytes": 12873266
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836727
+   "bytes": 13836852
   },
   "website/craft": {
    "files": 1723,
@@ -852,7 +852,7 @@
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562229
+   "bytes": 6562258
   },
   "social-campaigns/craft": {
    "files": 1692,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431728
+   "bytes": 431757
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424277
+   "bytes": 5424402
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487534
+   "bytes": 4487659
   },
   "social-content/rules": {
    "files": 32,
@@ -20288,9 +20288,9 @@
       "analogy-and-parametric.md": [
        "Parametric and analogy estimating from past pac...",
        "Verified: 2026-12-14",
-       "13cb4c4349637c6b",
+       "8a1b58fecea9f9b1",
        "studies",
-       2159
+       2223
       ],
       "audit-trail-and-sign-off.md": [
        "Audit trail and evidence for each rate",
@@ -20337,9 +20337,9 @@
       "example-clinic-range.md": [
        "Example: a range for a dental clinic's first in...",
        "Verified: 2026-12-14. Fictional business; inven...",
-       "152500a230105507",
+       "eeb4d1ed6f104e8b",
        "studies",
-       1793
+       1854
       ],
       "example-month-forecast.md": [
        "Example: a gym's month, forecast, flag and bridge",
@@ -39158,9 +39158,9 @@
      "site-order-seo-brief.md": [
       "Playbook: the SEO brief for a new website order",
       "Verified: 2026-12-16. Trigger: a client orders...",
-      "ab173d58bd29e61a",
+      "1f8e44364e5e296a",
       "order-steps",
-      5622
+      5651
      ],
      "speed-schema-bing-tools.md": [
       "Playbook: PageSpeed, structured data tests and...",

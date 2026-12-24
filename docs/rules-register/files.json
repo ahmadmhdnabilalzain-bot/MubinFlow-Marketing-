@@ -97646,11 +97646,12 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/site-order-seo-brief.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
     "Late SEO means rework: titles that do not fit, a scene ",
-    "with no text, one"
+    "with no text, one ⏎ recommendation. A comparison page ",
+    "names categories, never another company"
    ],
    "check": "review",
    "reasonKey": "guidance",

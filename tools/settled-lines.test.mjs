@@ -16,6 +16,9 @@ const WRONG = {
   remotion: 'Render it with Remotion.',
   'stock-video': 'Buy stock footage for the street.',
   'pure-black': 'Never use pure black as a ground.',
+  'language-default': 'Write the captions in English by default.',
+  'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'package-count': 'We sell 12 posts a month to small shops.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

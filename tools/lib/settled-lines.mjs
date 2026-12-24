@@ -28,6 +28,19 @@ export const HELD = [
   // the answer here is that there is no such ban, so "never" is the fault
   { id: 'pure-black', says: 'pure black is not banned (5bb)', forbids: true,
     bad: /\b(never|avoid|banned?|no)\b[^.;]{0,20}\bpure black\b/i },
+  // the words family of the rule hunt (5bf, 4uf, 4ho, 4wn)
+  { id: 'language-default', says: 'the client is asked every order; no '
+    + 'language is assumed (5bf)', bad: new RegExp('\\b((in|keep|add|use) '
+    + '(English|Arabic|both languages)( only)? by default|by default,? in '
+    + '(English|Arabic|both)\\b|English unless (the )?(brief|client) '
+    + 'asks)', 'i') },
+  { id: 'campaign-offer', says: 'no email or WhatsApp campaign service '
+    + '(4uf, 4ho)', bad: new RegExp('\\b(we (send|run|manage|offer|launch)'
+    + '\\b[^.;]{0,30}\\b(e-?mail|whatsapp)( marketing)? (campaigns?|'
+    + 'marketing|broadcasts?)|(e-?mail|whatsapp)\\b[^.;]{0,40}\\bcoming '
+    + 'soon)\\b', 'i') },
+  { id: 'package-count', says: 'we sell 16 or 30 pieces a month (4wn)',
+    bad: /\bwe sell\b[^.;]{0,40}\b(?!16\b|30\b)\d+ (pieces|posts)\b/i },
 ];
 
 /** Sentences of a page, each with the line it starts on. */

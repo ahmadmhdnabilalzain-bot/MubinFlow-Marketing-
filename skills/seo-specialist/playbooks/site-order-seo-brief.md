@@ -107,9 +107,10 @@ attested-usage check; you supply queries and constraints, not Arabic copy.
 
 ## 8. Owner decisions
 
-Domain or subdomain structure, public pricing, comparison pages naming
-other companies, and any claim, certification or customer name are the
-client's or owner's calls. Bring a recommendation.
+Domain or subdomain structure, public pricing, and any claim,
+certification or customer name are the client's or owner's calls. Bring a
+recommendation. A comparison page names categories, never another company
+(4yb, 4zf).
 
 Done when: keyword map, URL plan, templates, indexing plan and launch
 gates exist in both languages, and the web-developer has the

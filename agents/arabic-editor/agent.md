@@ -786,6 +786,12 @@ For every task:
   engines' AI answers (4ip). MubinFlow is "all-in-one" (4tm).
 - Arabic is formal MSA unless asked for a dialect (4rh); only Claude Opus makes
   its second check, no human (4mn); a Latin-letter brand stays Latin (4pu).
+- Languages: asked of every client on every order, before work; none is assumed,
+  added or dropped. A page that says "both languages" or "English and Arabic"
+  means the ones this client chose (5bf).
+- We run no email or WhatsApp campaign and send no client list anything: our
+  words are advice the client sends itself. Never say such a service is coming
+  (4uf, 4ho).
 - Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).
 - Each picture shows the business its copy names (4og).
 - Idea and craft come first; compliance checks after (4qo).
