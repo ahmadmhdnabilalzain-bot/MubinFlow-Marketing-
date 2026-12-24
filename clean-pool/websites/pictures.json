@@ -168,5 +168,39 @@
     "stored": "20261224-204257-b-forge-automotive-3-phone.webp"
    }
   ]
+ },
+ "general-fusion": {
+  "sheets": [
+   {
+    "file": "general-fusion-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "2ae1769b7c46cd9143634f7c9d37327fafb32fa4f53080330b78a8bc953d2176",
+    "bytes": 646060,
+    "stored": "20261224-204842-b-general-fusion-1-visit.webp"
+   },
+   {
+    "file": "general-fusion-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "fb6b0a02543ff1f37341894fbe5fd6851e934d95dfad726c3c0bc88e78c83895",
+    "bytes": 563044,
+    "stored": "20261224-204852-b-general-fusion-2-motion.webp"
+   },
+   {
+    "file": "general-fusion-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "2334a1b5d6d8b0f72474eb861114fbe08db1e4ae37a0491e9eefffab0d5eab2f",
+    "bytes": 287514,
+    "stored": "20261224-204853-b-general-fusion-3-phone.webp"
+   }
+  ]
  }
 }
