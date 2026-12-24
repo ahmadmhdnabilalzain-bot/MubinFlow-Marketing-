@@ -6,7 +6,10 @@ and page checks, and reviews open in the test configuration only. No paid
 call, nothing live. Network to any paid host was cut. Driver:
 `lab/w-own-rehearsal/tests/rehearse.mjs` (run it only in a scratch copy).
 
-RESULT-LINE
+**It does not yet reach the end.** From the pick it runs to
+`website-build`, passes the page checks, and stops at the last gate, the
+page-weight budget. `build-match`, `bar-compare`, `approve`, hosting and
+the phone and laptop look are not proven.
 
 ## Steps
 
@@ -25,7 +28,8 @@ Cost is what the same step was logged at on this order's earlier runs
 | website-copy | ran | 46 |
 | one client approval of the three | stops, as meant | 0 |
 | website-design | ran | 5 |
-BUILD-ROWS
+| website-build | **stopped: page-weight budget** | 15 |
+| build-match, bar-compare (owner), approve, hosting | not reached | 0 |
 
 Total about 100. The Arabic headline check and a 3D opening are not in
 any logged figure, so neither is estimated.
@@ -46,6 +50,16 @@ any logged figure, so neither is estimated.
 The stand-in text now has real length and varies line to line; no check
 was loosened for it.
 
+## The open stop (ours, not yet mended)
+
+- Ten product screens are placed as PNG over 300 KB, in one size. The
+  budget asks for WebP or AVIF with a size per screen width. Real screens,
+  so the real run stops here too.
+- With live 3D, the home page loads 718 KB of script at once. The budget
+  asks for it to be split and loaded when needed.
+
+Seen with the real product screens and a stand-in model and Lighthouse.
+
 ## What waits for the owner
 
 1. **One of three.** "Which should mubinflow.ae carry: live 3D, or 3D
@@ -65,6 +79,8 @@ was loosened for it.
 - A local clone of the product repository named by `MF_MATERIALS_ROOT`
   at the commit the order names, or it stops at its materials (the
   rehearsal emptied them on the scratch copy).
+- Lighthouse on the machine that builds (`LIGHTHOUSE_BIN`) and Chromium
+  (`CHROME_PATH`): Lighthouse is not part of the repository.
 - The one typed client approval of brief, brand sheet and copy.
 - The directed 3D opening (`docs/briefs/w-site-3d.md`) is not wired into
   the order: the pick's opening is built with the builder's own layouts.
