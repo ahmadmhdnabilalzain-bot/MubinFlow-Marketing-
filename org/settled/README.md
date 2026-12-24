@@ -109,9 +109,9 @@ the topic files.
 - **Pure black** is not a rule (5bb): allowed as ground, fill or text
   colour in any piece. Lines that ban it, or that set a band of near-blacks,
   go. Contrast, and surfaces that can be told apart, stay as craft.
-- **Depth of a brand website** (5bb): one of three, picked for the idea and
-  recorded: live 3D, film, or 3D made in advance (stills or a sequence from
-  real models). None of the three is a fail; so is a flat page.
+- **Depth of a brand website** (5bb): one of three, picked by the client, with
+  the one we advise and why: live 3D, film, or 3D made in advance (stills or
+  a sequence from real models). None of the three is a fail; so is a flat page.
 - **Speed** (5bb): the score of 90 is an aim, reported, never a fail by
   itself. No page is slow: main content within 2.5 s, layout shift 0.1 at
   most, blocking 200 ms at most, smooth scroll on an ordinary laptop and

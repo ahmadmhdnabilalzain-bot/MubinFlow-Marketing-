@@ -884,8 +884,8 @@ the README settles it.
   visitor's speed are allowed. (Applies to pages; a game-like experience the
   client asks for is the open point.)
 - **Must a brand page carry a live WebGL scene?** No. A brand site carries one
-  of three, picked for the idea and recorded: live 3D, film, or 3D made in
-  advance (5bb). (None of the three, or a flat page, is refused.)
+  of three, picked by the client, with the one we advise: live 3D, film, or
+  3D made in advance (5bb). (None of the three, or a flat page, is refused.)
 - **Are simple or low-poly shapes allowed in 3D?** Plain primitives as the
   subject are refused. A modelled, lit, low-poly world made as one style is
   allowed. (Objects a client sells are real models with real materials.)
