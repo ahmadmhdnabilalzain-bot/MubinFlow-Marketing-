@@ -560,7 +560,7 @@ sector.
 
 - software-product-in-first-screen: The first screen shows the real product
   with believable sample content, cropped so it still reads on a phone, or a
-  drawn mechanism with figures on it.
+  film of it with real figures only.
 - software-working-action: The first action does some work: a labelled field,
   a prompt box with example chips, or the sign-in the buyer already uses, not
   only a bare button.

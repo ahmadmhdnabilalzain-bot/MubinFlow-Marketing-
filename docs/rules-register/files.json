@@ -108986,12 +108986,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/software.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",
-    "them on the named ⏎ 5. Type: at most two families; mono ",
-    "labels or quotes are one of the two"
+    "them on the named ⏎ with real figures only; never drawn in ",
+    "code (5bc)."
    ],
    "check": "review",
    "reasonKey": "guidance",

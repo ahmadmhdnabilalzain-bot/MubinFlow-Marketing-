@@ -40063,6 +40063,35 @@
    ]
   },
   {
+   "id": "org/floor-guidelines.json:3782",
+   "file": "org/floor-guidelines.json",
+   "line": 3782,
+   "words": [
+    "\"Liquid, smoke, scenes and objects are never drawn by ",
+    "code\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
+   "id": "org/floor-guidelines.json:3800",
+   "file": "org/floor-guidelines.json",
+   "line": 3800,
+   "words": [
+    "\"with real figures only; never drawn in code (5bc).\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
    "id": "org/gen-loop-skip.json:340",
    "file": "org/gen-loop-skip.json",
    "line": 340,
