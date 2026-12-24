@@ -165,7 +165,8 @@ describe("the real adapters", () => {
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") });
       const p: SearchPorts = { ...ports(), audit: read,
         geoRead: read.geoRead, store: folderStore(dir) };
-      const o = newOrder("G-2", "c1", site.url, false, BRIEF, ["en", "ar"]);
+      // English only: a set with a line whose Arabic is held waits (4er)
+      const o = newOrder("G-2", "c1", site.url, false, BRIEF, ["en"]);
       for (const [s, proof] of [["brief"], ["readback", "yes"],
         ["payment", "evt"]] as const) clientStep(o, s, proof);
       await tick(o, p, "2026-12-21", rules);

@@ -1,0 +1,7 @@
+# An Arabic search set with an unpassed line is held, 2026-12-24
+# cd packages/worker-service && npx vitest run tests/search-revise \
+#   tests/search-jobs -t 'Arabic|holds'
+# A local fixture site; no model, no paid call.
+ ✓ tests/search-jobs.test.ts > the real adapters > holds a set in Arabic with a line not yet passed, and says so
+ ✓ tests/search-revise.test.ts > a returned change set is rewritten from the note > holds an Arabic client's set, never English in its place
+      Tests  2 passed | 12 skipped (14)

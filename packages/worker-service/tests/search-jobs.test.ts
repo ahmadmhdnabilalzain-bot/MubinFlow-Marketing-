@@ -189,8 +189,9 @@ describe("the real adapters", () => {
       const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
       store: folderStore(dir), storeZip: folderZip(dir) });
+      // English only: a site's findings reach lines whose Arabic is held
       await startSearchOrder(r.records, "c1", "S1", site.url, false, undefined,
-        ["en", "ar"]);
+        ["en"]);
       await r.tick(); await pay(r); await r.tick();
       await approve(r); await r.tick();
       const o = (await r.records.get<SearchOrder>("search-order",
@@ -198,10 +199,30 @@ describe("the real adapters", () => {
       expect(o.stuck).toBeUndefined();
       expect(o.set!.items.length).toBeGreaterThan(3);
       const files = readdirSync(path.join(dir, "c1", "S1")).sort();
-      expect(files).toContain("change-set.ar.md");
+      expect(files).toContain("change-set.en.md");
       expect(files).toContain("search-pack.zip");
       expect(site.hits.every((h) => ["GET", "HEAD"].includes(h.method)))
         .toBe(true);
     } finally { await site.close(); }
   }, 60_000);
+  it("holds a set in Arabic with a line not yet passed, and says so",
+    async () => {
+      const site = await fixture();
+      const dir = mkdtempSync(path.join(tmpdir(), "search-pack-"));
+      try {
+        const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
+          maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
+        store: folderStore(dir), storeZip: folderZip(dir) });
+        await startSearchOrder(r.records, "c1", "S1", site.url, false,
+          undefined, ["en", "ar"]);
+        await r.tick(); await pay(r); await r.tick();
+        const o = (await r.records.get<SearchOrder>("search-order",
+          "c1/S1"))!;
+        expect(o.stuck).toContain("Arabic");
+        expect(o.done).not.toContain("handover");
+        const told = (await queuedMessages(r.records, "c1"))
+          .filter((m) => m.en.includes("English in its place"));
+        expect(told).toHaveLength(1);
+      } finally { await site.close(); }
+    }, 60_000);
 });

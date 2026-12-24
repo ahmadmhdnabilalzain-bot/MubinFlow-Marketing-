@@ -38,6 +38,8 @@ export type PageToWrite = { id: string; kind: "area" | "goal";
 
 export type ChangeSet = { site: string; at: string; items: ChangeItem[];
   pages?: PageToWrite[]; arabicShown: boolean; approval?: Approval;
+  /** A line was rewritten: its Arabic has not passed the gate. */
+  arabicRewritten?: boolean;
   /** The client's answer (5bf): what is delivered, and nothing else. */
   languages: MarketingLang[] };
 
@@ -147,6 +149,17 @@ export const arabicAloneReady = (): boolean =>
   marketingClientArabicShown("search")
   && marketingClientArabicShown("search-weekly")
   && !Object.keys(held.lines.search).some((k) => HELD.test(k));
+
+/** True when the client chose Arabic and a line of the set has none
+ * that passed the gate: English never stands in unsaid (4er, 4me). */
+export function arabicUnshown(s: ChangeSet): boolean {
+  if (!s.languages.includes("ar")) return false;
+  const keys = [...s.items.flatMap((i) => [`search.title.${i.id}`,
+    `search.fix.${i.id}`]), ...(s.pages ?? []).flatMap((p) =>
+    p.needs.map((n) => `search.${n}`))];
+  return !s.arabicShown || s.arabicRewritten === true
+    || keys.some(marketingClientLineHeld);
+}
 
 /** Why a change set is not ready for the approving seat; [] when it is.
  * Every item has words in each chosen language, in a section, with

@@ -2,7 +2,7 @@
 // stand-in writer and reader: no model is asked.
 import { describe, expect, it } from "vitest";
 import { searchRevise, type SearchAsk } from "../src/search-revise";
-import type { ChangeSet } from "../src/search-set";
+import { arabicUnshown, type ChangeSet } from "../src/search-set";
 
 const set: ChangeSet = { site: "https://cafe.example", at: "t",
   arabicShown: false, languages: ["en"], items: [{ id: "title-missing",
@@ -31,6 +31,15 @@ describe("a returned change set is rewritten from the note", () => {
     expect(got.items[0]!.title.en).toBe("Say where the cafe is");
     expect(got.items[0]!.evidence).toEqual(set.items[0]!.evidence);
   });
+  it("holds an Arabic client's set, never English in its place",
+    async () => {
+      const ask: SearchAsk = async (a) => a.role === "quality-reviewer"
+        ? '{"ok":true}' : lines("Say where the cafe is");
+      const got = await searchRevise(ask)({ ...set, arabicShown: true,
+        languages: ["en", "ar"] }, ["say where we are"]);
+      expect(arabicUnshown(got)).toBe(true);
+      expect(arabicUnshown(set)).toBe(false);
+    });
   it("tries again when the fresh read refuses", async () => {
     const r = rig([lines("One"), lines("Two")], [false, true]);
     expect((await r.run()).items[0]!.title.en).toBe("Two");

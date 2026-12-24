@@ -44660,11 +44660,12 @@
   },
   {
    "id": "packages/worker-service/src/search-revise.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// managing director writes it once. Ids, evidence and ",
-    "counts never move."
+    "counts never move. ⏎ * written here has not passed the ",
+    "gate, so it is never shown: the set"
    ],
    "check": "code",
    "evidence": [
@@ -44673,7 +44674,7 @@
   },
   {
    "id": "packages/worker-service/src/search-set.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* names the store lines it is written from (all must have ",

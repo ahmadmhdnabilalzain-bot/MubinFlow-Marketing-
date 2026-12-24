@@ -26,7 +26,7 @@ import {
 } from "./search-placements";
 import { geoFilesOf, type GeoRead } from "./search-geo";
 import {
-  changeSetOf, inLanguages, packFiles, setProblems, unwritten,
+  arabicUnshown, changeSetOf, inLanguages, packFiles, setProblems, unwritten,
   type Approval, type ChangeSet, type FindingIn,
 } from "./search-set";
 
@@ -229,6 +229,13 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
       : back && p.revise ? await p.revise(back, back.approval!.notes)
         : changeSetOf(o.site, at, o.findings, o.brief, o.languages);
     delete o.request;
+    if (arabicUnshown(o.set)) {
+      await p.tell?.(o, `search/${o.id}/arabic-held`, "stage",
+        ARABIC_HELD, at);
+      o.stuck = "change-set: the Arabic has not passed its gate";
+      o.stuckAt = at;
+      return false;
+    }
     const bad = setProblems(o.set);
     if (bad.length > 0) throw new Error(bad.join("; "));
   } else if (s.id === "approval") {
@@ -263,6 +270,11 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
   }
   return true;
 }
+
+const ARABIC_HELD = { en: "Your search changes are held: their Arabic is "
+  + "not ready yet. We have not sent you English in its place.",
+ar: "تغييرات البحث الخاصة بكم محفوظة لدينا لأن نصها العربي لم يجهز بعد. "
+  + "ولم نرسل لكم الإنجليزية بدلاً منه." };
 
 /** The senior seat approves; a return sends the order back to the
  * change set; after the allowed returns the escalation seat decides. */
