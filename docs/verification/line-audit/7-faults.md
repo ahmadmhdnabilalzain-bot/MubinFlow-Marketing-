@@ -1,6 +1,7 @@
 # Unit 7 faults
-- `.../drivenproperties/gemini/DghuGgCAGQl.md` lines 14-23, 54: named a rival's
-  adviser ("Yana") although line 7 and 28 redact it to "[Adviser]", in a public
+- docs/benchmarks/raw/drivenproperties/gemini/DghuGgCAGQl.md
+  lines 14-23, 54: named a rival's
+  adviser although line 7 and 28 redact it to "[Adviser]", in a public
   repository. Now "[Adviser]" everywhere (one line rewrapped). The same name
   stands in `docs/benchmarks/drivenproperties-pieces-2.md` lines 17, 20, 22,
   23, 57 (unit 3's file): redact there too.
