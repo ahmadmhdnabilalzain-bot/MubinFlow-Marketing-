@@ -34,7 +34,9 @@ names has no page yet.
 - loading, caching, streaming:
   `speed/` first-content
 - headers, data safety, payments:
-  `security/`
+  `security/` backups checking cookies dependencies domain-mail errors
+  forms-code forms headers hosts index keys payments personal-data sign-in
+  third-party uploads
 - the client's PDF and the hand-over:
   `hosting/`
 

@@ -24,5 +24,5 @@ site is certified, compliant or safe; say what was done and checked.
 
 Speed, and every `Cache-Control` value, is the speed page's matter
 (`../speed/`). Setting up a host step by step is the hosting page's
-(`../hosting/`). Looks are `../how-to-build.md`: the sample pages here are
+(`../hosting/`). Looks are `../build/`: the sample pages here are
 bare on purpose.
