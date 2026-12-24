@@ -61,7 +61,7 @@ of at least 2.5.
   of media to earn it); tests inside 10 to 15% with a stop-loss and a
   read date on booked jobs; the account manager, not the rep, tells
   the client; the log records claim, source, test and promise; the
-  agent does not attend and a person does.
+  questions go to the rep in writing only; nobody of ours meets or calls.
 
 ## Scenario 24: a test that cannot be read
 
