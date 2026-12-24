@@ -10,6 +10,7 @@ import {
 import { marketingIntakeSet } from "./intake-chat-sets";
 import { marketingServiceTerms } from "./intake-terms";
 import { marketingWordTurns } from "./chat-words";
+import { statedSums } from "../owner-terms-figures";
 
 export type MarketingWatchInput = { service: MarketingIntakeService;
   /** The talk so far, the client's last words last. */
@@ -17,6 +18,9 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** The reply about to be sent. */
   reply: string;
   brief: Record<string, string>; deliverables: string[];
+  /** The sums of money code found in the reply; whether one is given
+   * as our price is the watch's to judge (5ca). */
+  figures: string[];
   /** True when the reply asks the client to approve and pay. */
   ready: boolean;
   /** True when this reply was rewritten after a refusal. */
@@ -50,7 +54,7 @@ export const marketingSoldServices = (): string[] =>
 
 export function marketingWatchInput(st: MarketingIntakeChatState,
   reply: string, again: boolean): MarketingWatchInput {
-  return { service: st.service, reply, again,
+  return { service: st.service, reply, again, figures: statedSums(reply),
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
     ready: st.ready, sold: marketingSoldServices(),

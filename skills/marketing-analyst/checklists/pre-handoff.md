@@ -28,8 +28,8 @@ or fails on evidence.
 - [ ] Each finding has what, why (with confidence), so what, now what.
 - [ ] Recommendations ranked, with owner role, AED range, deadline.
 - [ ] Gaps named with estimated size (phone, WhatsApp, consent).
-- [ ] British spelling; metric defined at first use; Arabic summary
-      supplied where the client asked for Arabic.
+- [ ] British spelling; metric defined at first use; the whole
+      report is in the language the client chose (5bf).
 
 ## Safety
 - [ ] No names, phone numbers, emails or medical details in the file.

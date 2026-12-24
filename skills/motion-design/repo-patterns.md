@@ -29,8 +29,8 @@ generation](code-or-generation.md).
   shot list plans quick cuts and a kept result shows the model keeps the
   order.
 - Default for a new launch film: 15 seconds, 16:9, 30 fps, licensed
-  instrumental music (no generated music in a client piece before the
-  Scale plan) with matching effects, no narration unless asked [S72].
+  instrumental music (no generated music goes into a client piece) with
+  matching effects, no narration unless asked [S72].
 - Reference pictures are optional for type and abstract motion, but the
   film is still prepared first and never made from a prompt alone (5ax);
   real assets when a product's look must match; a style frame only to

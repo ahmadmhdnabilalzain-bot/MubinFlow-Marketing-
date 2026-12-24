@@ -69,7 +69,7 @@ Add the lineage when a challenge arrives
 
 ## Choosing
 
-- One precedent, one decision: fits a client meeting; does not fit a
+- One precedent, one decision: fits a note to the client; does not fit a
   case-study write-up, which needs primary sources.
 - Lineage note in a challenge reply: fits a mark accused of copying;
   does not fit one with a real look-alike (apply the screen).

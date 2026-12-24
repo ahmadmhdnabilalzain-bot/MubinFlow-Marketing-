@@ -176,7 +176,8 @@ https://daleelhome.example/go/van
 &utm_campaign=dal_auh_awr_ooh_van-wrap_always
 ```
 
-WhatsApp broadcast (opted-in list) for Sahaab Skin Clinic:
+WhatsApp broadcast for Sahaab Skin Clinic (the client's own, to an
+opted-in list; we run no bulk sends):
 ```
 https://sahaab.example/book
 ?utm_source=whatsapp&utm_medium=whatsapp

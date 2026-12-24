@@ -12,14 +12,14 @@ written. Each line is pass or fail; a fail is named in the note.
 - [ ] Need written: output, languages, dates, AED band, usage.
 - [ ] Three candidates from three sources; credit lines read.
 - [ ] Trial paid (if over about AED 15,000 or a new vendor).
-- [ ] One reference called who is not on the vendor's list.
+- [ ] The client calls one reference who is not on the vendor's list.
 - [ ] Brief carries stage gates, rounds, no-gos and credit terms.
 - [ ] Fee by milestone; kill fee; usage letter; source files.
 - [ ] Trade licence or freelance permit named, with who applies;
       filming permits are in the shoot row's `permit`; the vendor's
       documents are on file and read by the compliance pack's checks.
-- [ ] Hire or long freelance engagement: sent to the managing
-      director; short freelance: to the operations manager.
+- [ ] Any hire or freelance engagement is the client's own decision;
+      the agency hires no one.
 
 ## At each gate
 

@@ -33,7 +33,8 @@ async function watched(f: Fault) {
     service: "website", turns, reply,
     brief: { Business: f.brief }, deliverables: f.deliverables,
     ready: f.ready, again: false, sold: marketingSoldServices(),
-    terms: marketingServiceTerms("website") }));
+    terms: marketingServiceTerms("website"),
+    figures: statedSums(reply) }));
   return { watch, watchMs: Date.now() - t0 };
 }
 

@@ -34,6 +34,8 @@
    "match": "^docs/standards/app-look",
    "count": 4
   },
+  { "match": "^docs/standards/talk-rules\\.md$", "count": 1,
+    "why": "read whole on every client talk reply (tools/lib/talk-core.mjs)" },
   {
    "why": "standards: the door carries rules; the rest build standards",
    "match": "^docs/standards/",

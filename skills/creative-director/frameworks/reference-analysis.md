@@ -1,5 +1,9 @@
 # References and moodboards: analyse, then borrow a principle
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## When to use it
 
 Use it when a brief names references, when a client sends "make it like

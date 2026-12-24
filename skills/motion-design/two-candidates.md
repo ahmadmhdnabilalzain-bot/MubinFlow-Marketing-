@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read to pick three ideas from eight, to pick the piece to finish,
 to choose what to show, and to review someone else's motion. The
 unit of judgement is a pair: two candidates for the same brief,

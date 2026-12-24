@@ -34,8 +34,8 @@ named only) and the ppc-specialist `disapproval` playbook.
 
 1. Contain (same hour). Stop other spend that depends on the
    account; check the client's other accounts for the same cause;
-   change shared passwords if access is in doubt. Done when the
-   exposure is stated in AED per day.
+   tell the client to secure their own sign-in if access is in doubt. Done
+   when the exposure is stated in AED per day.
 2. Classify from the notice: policy (which policy), billing,
    security, verification. The route differs. Done when one class is
    named and the notice text is filed.
@@ -55,8 +55,9 @@ named only) and the ppc-specialist `disapproval` playbook.
 6. Wait without rebuilding elsewhere. Do not open a new account to
    keep spending [S9010]. Run the client's demand through channels
    that are unaffected, with the owner told the cost.
-7. After return: rebuild campaigns in order of value; ask the client
-   whether the cause came from the agency or from the client's page.
+7. After return: rebuild campaigns in order of value; read our change
+   log and page captures to say whether the cause was on our side or the
+   client's page.
    Done when the first week is spend-capped at half the old level.
 8. Prevention: fill the list in [billing](billing.md) (roles, two
    admins, cards); a pre-launch policy read per

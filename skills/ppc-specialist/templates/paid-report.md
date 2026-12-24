@@ -18,7 +18,7 @@ structure is the fenced block.
 - Built from: `paid-media-plan` v<n>, `measurement-plan` v<n>
 - Reviews: `marketing-analyst`: agree | change | object, YYYY-MM-DD
 - Sign-off: `performance-lead`, YYYY-MM-DD
-- Release: one named person, YYYY-MM-DD, level <n>
+- Release: <who>, YYYY-MM-DD, level <n>
 
 ## Headline
 - Three sentences: result against goal, what drove it, what happens

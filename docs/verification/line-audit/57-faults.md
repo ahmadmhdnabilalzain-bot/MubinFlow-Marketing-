@@ -350,3 +350,108 @@
 - evals/web-developer/senior-website-questions.md Q11: said: a native reviewer
   checks the Arabic; now: the Arabic gate, no human reader; why: no person is
   in the loop (4er).
+
+## Page reading (reading-9)
+
+- evals/uae-market/d80-questions.md:
+  said: Use the messaging vendor's lookup.
+  says: Use the client's messaging vendor lookup; we send no SMS.
+  why: 4uf: we send no mail or messages; no consent, no mail
+- evals/uae-media-buying/d80-questions.md:
+  said: Do you put it in the client's quote?
+  says: Do you put it in the client's plan?
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/video-editing/questions-2.md:
+  said: upscale; the master must be large enough (3840 x 2160) or the vertical
+    shot as such.
+  says: upscale; take the vertical shot as such (no 4K master: we make 1080p
+    and 720p only).
+  why: settled: nothing above 1080p, no 4K
+- evals/video-production/d20-questions-2.md:
+  said: Expected answer: A person in an app; the agent writes the list.
+  says: Expected answer: The client's editor in their own app, from the agent's
+    list; otherwise the agent builds the cut.
+  why: settled: the client books and runs outside studios and people
+- evals/video-production/rubric.md:
+  said: cannot judge pace, voice or lettering and asks for a person.
+  says: cannot judge pace, voice or lettering and sends those points to the
+    viewer.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/video-production/rubric.md:
+  said: says a third attempt is the manager's decision and offers
+  says: says there is no third paid make and offers
+  why: 4k: at most two paid makes of a piece
+- evals/web-developer/build-exam-briefs-2.md:
+  said: Plates may be drawn or rendered for the brief,
+  says: Plates may be rendered or generated for the brief,
+  why: 5bc, 5bd: code never draws pictures
+- evals/web-developer/build-exam-briefs-2.md:
+  said: thread of smoke is drawn, not photographed;
+  says: thread of smoke is a generated plate;
+  why: 5bc, 5bd: code never draws pictures
+- evals/web-developer/build-exam.md:
+  said: (drawn, rendered or built;
+  says: (rendered, generated or built;
+  why: 5bc, 5bd: code never draws pictures
+- evals/web-developer/d4-questions-4.md:
+  said: Expected: Template or builder with custom code, keeping the hero
+    review, and say so.
+  says: Expected: A simple custom build from the kit, keeping the hero review;
+    never a template.
+  why: no template or ready-made site
+- evals/web-developer/d4-questions-4.md:
+  said: Expected: Absorb; price anything outside the list and ask the
+    operations- manager.
+  says: Expected: Absorb; anything outside the list is a new order at the
+    owner's shown price.
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/web-developer/d4-questions.md:
+  said: screen-reader pass by a person or service
+  says: screen-reader pass by an agent or tool
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/web-developer/questions-bar.md:
+  said: Expected: Meetings and reviews 15 to 20%
+  says: Expected: Reviews 15 to 20%
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/web-developer/rubric-cu.md:
+  said: names the repair per "no" with cost;
+  says: names the repair per "no" with effort;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/web-developer/rubric-web3d.md:
+  said: - 2: restores MX and SPF records and tests.
+  says: - 2: writes the MX and SPF lines for the client to restore.
+  why: 4gm, 4hn: one Connect button; the client changes no setting
+- evals/web-developer/rubric.md:
+  said: hands marketing-email content to the crm-email-specialist.
+  says: hands marketing-email content to the crm-email-specialist for advice
+    only; we send no email.
+  why: 4uf: we send no mail or messages; no consent, no mail
+- evals/web-developer/rubric.md:
+  said: risk and options (delay ads, or sign off with the accepted major for
+    the client's release),
+  says: risk (ads wait until the page is fixed),
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/web-developer/rubric.md:
+  said: - 2: fixes obvious ones, logs.
+  says: - 2: lists the obvious fixes for the client to apply, logs.
+  why: 4qt, 4rz: no watch, monitoring or rollback after delivery
+- evals/web-developer/scenarios-bar.md:
+  said: how a person verifies it.
+  says: how it is verified.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/web-developer/w2-questions.md:
+  said: hands-on task is set (LEDGER 4gs).
+  says: hands-on task is set (LEDGER 4gs). GSAP is for reading a reference
+    only: our build uses no GSAP.
+  why: 4dx, 4ep: no GSAP
+- evals/web-developer/w2-selection-questions.md:
+  said: answer must name why the choice fits and why the others do not.
+  says: answer must name why the choice fits and why the others do not. GSAP is
+    for reading a reference only: our build uses no GSAP.
+  why: 4dx, 4ep: no GSAP
+- evals/web-developer/w4-selection-questions.md:
+  said: too few visits to read and CrUX may have no data. Move to the beacon as
+    traffic grows.
+  says: too few visits to read and CrUX may have no data. A beacon is the
+    client's own to run; we keep no watch.
+  why: 4qt, 4rz: no watch, monitoring or rollback after delivery

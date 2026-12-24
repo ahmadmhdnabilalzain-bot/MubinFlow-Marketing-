@@ -16,7 +16,7 @@ technology sites in the teardown (`docs/benchmarks/web-award-sites/tech.md`).
 **Trigger**: a software product, app or developer tool needs a landing
 or home page that explains and converts.
 **Inputs**: the one-line promise, a real product screen or recording,
-three proofs, pricing or the demo action, Arabic and English copy.
+three proofs, pricing or the demo action, copy in the chosen languages.
 **Output**: the page in the `landing-page-build`, the QA report, the
 tracking plan.
 
@@ -99,7 +99,8 @@ invoices in Arabic and English.
   not fit when one screen already does; a loop adds weight for nothing.
 - **3D accent** (aim 0.5 MB): the product is spatial (a device, a
   sensor). Does not fit software; a decorative object that explains
-  nothing is the failure mode in the teardown.
+  nothing is the failure mode in the teardown. A brand or sales page still
+  carries one of the three depths (5bb): film or 3D made in advance.
 - **Rive** for an interactive explainer; **video** for a recording of a
   real flow; **CSS scroll timeline** for reveals. Choose the lightest
   that shows the flow.

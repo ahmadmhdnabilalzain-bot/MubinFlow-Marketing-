@@ -40,8 +40,9 @@ fits and why the near alternatives do not (4gx).
 
 ## 2. Generated texture to material
 
-- **Rule**: use CC0 PBR sets first [S814][S815]; generate a texture
-  only for a pattern that does not exist (an invented geometric
+- **Rule**: build procedural materials first; generate a texture only for a
+  pattern that shaders cannot make, never from a free library (an invented
+  geometric
   pattern in a mashrabiya style, for example) [judgment].
 - Steps: generate square, at least 2048; make it tile (offset by half,
   blend the seam) or use it unrepeated on one object; derive roughness

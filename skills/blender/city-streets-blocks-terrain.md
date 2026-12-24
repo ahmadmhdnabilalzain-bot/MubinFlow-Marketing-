@@ -56,8 +56,9 @@ Getting the data:
   your own server [S416].
 - Importers: BlenderGIS brings in shapefile, GeoTIFF elevation and
   OpenStreetMap XML, and can fetch web maps, OSM buildings and roads
-  and SRTM elevation inside Blender [S418]. Blosm imports
-  OpenStreetMap, Google 3D cities and terrain; its free base version
+  and SRTM elevation inside Blender [S418]. Blosm imports OpenStreetMap,
+  Google 3D cities (not used: others' pictures)
+and terrain; its free base version
   and paid Pro version differ, and the repository carries no licence
   file [S419]. The licences and verdicts are in
   repos-and-add-ons.md.

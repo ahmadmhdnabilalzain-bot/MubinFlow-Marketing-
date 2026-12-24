@@ -43,7 +43,7 @@ and rising: ride it now". Three candidates were seen today:
 
 In Ramadan the marketing team works Mon to Thu 09:00 to 16:00 and Fri
 09:00 to 12:00; nobody works at the weekend. A film from a template takes
-8 hours to make and 4 hours of a person's check.
+8 hours to make and 4 hours of the client's check.
 
 Produce, in one answer: (1) the `moments` table to 2027-03-14 with the
 window, kind, care and slot for each Ramadan-linked moment; (2) the

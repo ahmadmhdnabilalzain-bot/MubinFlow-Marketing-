@@ -276,8 +276,8 @@ placement for its reader, then count; never reuse the Search text.
 ## Worked example: Daleel Home Care
 
 Arabic Search set for Abu Dhabi and Al Ain: headlines "تصليح مكيفات
-أبوظبي" (19), "فني عندكم خلال ساعتين" (21); description "فنيون معتمدون في
-أبوظبي والعين. اتصل أو راسلنا الآن، والسعر قبل الشغل." (70). The agent
+أبوظبي" (19), "فني عندكم خلال ساعتين" (21); description "فنيون في
+أبوظبي والعين. اتصل أو راسلنا الآن، والسعر قبل الشغل." (62). The agent
 sends the three lines with English, counts, pairings and the sheet to
 the arabic-editor; the call asset carries the number. Negatives:
 "وظائف", "وظيفة", "مجانا", "مجاناً". Caption for the Al Ain social

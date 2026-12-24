@@ -355,14 +355,12 @@ the README settles it.
 - **May live footage be shot in 4K to crop from?** The client's own footage
   may be any size; what we make and deliver is 1080p or 720p. (Real camera
   footage only; shoots are not sold yet (4so).)
-- **Which music plan may the agency make client music on?** None of ours yet:
-  no generated music in a client piece until the plan that covers agency use
-  is in place. (Music only; applies before any generated track reaches a
-  client.)
+- **Which music plan may the agency make client music on?** None: a generated
+  music bed is closed for client work (lead ruling, 24 December). Use the
+  client's licensed track or a licensed library.
 - **May generated music go on film, TV or radio?** No, not on any standard
   plan. The maker allows it only on Enterprise Music; use licensed library
-  music there. (Online and other commercial use is covered, subject to the
-  plan entry above.)
+  music there. (No generated track goes to a client at all: entry above.)
 - **How far under speech does music sit?** 12 to 18 dB under speech, never
   less than 12. (A calm wordy piece may go to 20; a cinema trailer's third act
   may come to 6 in a calibrated room. These are studio judgement, not a

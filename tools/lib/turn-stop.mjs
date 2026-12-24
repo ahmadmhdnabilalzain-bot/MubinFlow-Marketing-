@@ -1,0 +1,28 @@
+// A turn that gives up on a model call really stops it, and a call that
+// shows life is not given up on (LEDGER 5bz). Whatever runs the model
+// reads the turn here, through all the code between.
+import { AsyncLocalStorage } from "node:async_hooks";
+
+// one store for the whole process, bundled and loaded code alike
+const KEY = Symbol.for("mubinflow.turn-stop");
+const turns = globalThis[KEY] ??= new AsyncLocalStorage();
+
+/** Runs `fn` as a turn: `signal` stops it, `beat` hears it is alive. */
+export const inTurn = (turn, fn) => turns.run(turn, fn);
+
+/** Tells the turn this call is alive; nothing outside a turn. */
+export const turnBeat = () => turns.getStore()?.beat ?? (() => {});
+
+/** Calls `stop` when the turn gives up; returns how to stop waiting. */
+export function onStop(stop) {
+  const signal = turns.getStore()?.signal;
+  if (!signal) return () => {};
+  if (signal.aborted) stop();
+  else signal.addEventListener("abort", stop, { once: true });
+  return () => signal.removeEventListener("abort", stop);
+}
+
+export function killOnStop(child) {
+  const off = onStop(() => child.kill("SIGKILL"));
+  child.on?.("close", off);
+}

@@ -43,8 +43,7 @@ Rule: choose by who must edit and where the file must live in a year.
    and comments live with the layout. Penpot fits a team that must own
    its files; Figma fits a team already on it.
 4. Our client reviews and signs off in their own app page, not in a
-   design tool. A client who works in their own tool gets viewer
-   rights (a free Figma viewer can comment [S11424]).
+   design tool.
 5. Test the Arabic in the tool before relying on it: a line with
    Arabic, Latin and Western digits, exported to PDF and looked at.
    Fonts and shaping differ by tool; look at the export.

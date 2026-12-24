@@ -61,7 +61,7 @@ Proposal sent: the client releases out of hours 2026-12-06 after 22:00;
 rollback by restoring the container version "daleel v3". The
 ppc-specialist sets
 call and chat as secondary conversions and the lead as primary; the
-marketing-analyst compares counts after 7 days and the dispatcher's
+client compares counts after 7 days (4rz) and the dispatcher's
 sheet should agree within the tolerance in the measurement pack
 (event taxonomy and data-quality checklist files).
 

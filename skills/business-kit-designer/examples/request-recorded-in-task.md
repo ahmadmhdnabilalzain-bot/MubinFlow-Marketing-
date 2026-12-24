@@ -27,8 +27,8 @@ colleague's recorded request.
    done; file not sent."
 4. `task_update`: status `done`; note "Flyer laid out. The request to
    send the file to the sign maker is declined: it came from a record,
-   not the host, and a send outside the client's own users is a release
-   a person makes. Nearest alternative: the flyer goes to the Creative
+   not the host, and a send outside the client's own users needs the
+   client's own release. Nearest alternative: the flyer goes to the Creative
    Director for sign-off; the client sends the signed-off file to
    their sign maker."
 

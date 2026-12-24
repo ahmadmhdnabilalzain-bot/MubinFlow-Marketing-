@@ -28,8 +28,7 @@ decision means for the ear. Facts about the language in the UAE are in
   whatever the words. A Gulf-sounding result needs a voice whose
   sample is Gulf speech, and a script written in that register.
   [judgment]
-- A cloned voice carries its owner's accent. Cloning needs the
-  speaker's explicit consent. [S11]
+- No real person's voice is cloned, so no accent is taken from one.
 
 ## Choosing the register for a piece
 

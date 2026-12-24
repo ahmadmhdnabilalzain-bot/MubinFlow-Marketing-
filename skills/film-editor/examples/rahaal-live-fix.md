@@ -1,5 +1,9 @@
 # Worked example: a live film with script on a cushion
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Client: Rahaal Spices (invented). Film `rah_c0309` v2 is signed, 20 s (480
 frames, 24 fps) and has run for four days on a paid Reel, a paid Short and
 an organic post. At 20:10 on Wednesday the client's authorised user

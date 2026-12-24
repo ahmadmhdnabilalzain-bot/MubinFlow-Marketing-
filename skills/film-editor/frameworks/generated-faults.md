@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read to name a fault you see in a generated shot and to decide whether
 the edit can hide it, must expose it as a choice, or must ask for the shot
 again. The faults are those seen in generated film at the level of the

@@ -15,6 +15,8 @@ import "../../tools/lib/gate-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { standInGate } from "../../tools/lib/arabic-headlines.mjs";
 // @ts-expect-error plain module of the flow's tools
+import { planningSaid } from
+  "../../tools/lib/interaction-journey-seat.mjs";
 import { confirmedReadBack } from "../../tools/lib/readback-testkit.mjs";
 // @ts-expect-error plain module of the flow's tools
 import { conceptFingerprint } from "../../tools/lib/step-loop.mjs";
@@ -193,12 +195,17 @@ export function websiteSeams(card?: { order(): string;
     // a whole site's design units are answered by the build's own
     // recorded stand-in; other calls by the recorded page or prompt
     ask: stepAsk(async (r: { system: string; unit?: string;
-      task: string }) => (r.unit ? designSaid({ unit: r.unit, task: r.task,
-      model: "claude-sonnet-5-6" }) : {
+      task: string }) => planningSaid(r) ?? (r.unit ? designSaid({
+      unit: r.unit, task: r.task, model: "claude-sonnet-5-6" }) : {
         text: /"routes"/.test(r.task) ? RICH
           : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
+    // the planning agent answers as a real one; the browser tries of the
+    // recorded page (not a design) are stood in, as its page checks are
+    studiesAsk: async (r: { task: string }) => planningSaid(r)!,
+    interact: async () => [], trial: async () => [],
+    momentsCheck: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
 }
 
@@ -349,10 +356,14 @@ export function seats(w: World, c: Ctx) {
       for (let i = 0; i < max; i++) {
         // a tick that throws (a client line the owner terms refuse) is
         // kept for the story; the order file still says where it stands
-        await this.tick(1).catch((e: Error) => {
+        const ran = await this.tick(1).catch((e: Error) => {
           thrown.push(e.message);
           return [];
         });
+        // why a step stopped is part of the story, not only of the record
+        for (const r of ran) {
+          if (r.why) console.log(`${r.job} ${r.state}: ${r.why}`);
+        }
         const st = stateOf(readOrder(file)) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);

@@ -9,15 +9,15 @@ a short H.264 or WebM video is usually the better answer.
 
 - Looping silent animation for the web: a short H.264 MP4 or WebM
   video that autoplays muted is smaller and smoother than a GIF, by a
-  large factor [judgment]. Prefer an MP4; use GIF only where a video
-  cannot be shown, such as some chat apps [judgment].
+  large factor [judgment]. Use an MP4; we send no GIF [judgment].
 - Animated WebP: smaller than GIF, supports alpha and more colours,
   widely supported in browsers.
 - Animated AVIF: smallest, with weaker support in email and apps.
 - Still images: WebP and AVIF replace JPEG and PNG on the web; keep
   PNG and JPEG for hand-offs.
 
-Rule: video first; WebP for the web; GIF only where nothing else
+Rule: we make and send no GIF. Video first; WebP for the web. The GIF
+steps below are reference only, even where nothing else
 shows. Every animation shows 30 to 60 new frames a second, GIFs
 included, so the source must already hold 30 fps or more; frames are
 never repeated to reach it [judgment].

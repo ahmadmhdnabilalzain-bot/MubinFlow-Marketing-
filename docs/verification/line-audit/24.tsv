@@ -37,7 +37,7 @@ skills/cro-specialist/playbooks/store-conversion.md	111	67907644f16d	3621b00ff26
 skills/cro-specialist/playbooks/test-platform-statistics.md	164	f30449c3887b	d8cf7e45c974	3	configure each testing engine's thresholds, or refuse to test
 skills/cro-specialist/playbooks/usability-tests-and-interviews.md	192	06b8a79a7309	00b04bb8a2ed	4	run task-visitor runs and write up what failed
 skills/cro-specialist/playbooks/user-research.md	133	05c2eca1677d	28241240bbf4	3	gather questions from data, recordings and the client's own surveys
-skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	d91f99fafb10	c9d4405c327a	1	write page structure and component states as text for builders
+skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	d91f99fafb10	1daf9611d15c	1	write page structure and component states as text for builders
 skills/cro-specialist/sources.md	3105	4d9c44e3b6e1	-	0	look up the page behind every source tag in this pack
 skills/cro-specialist/templates/assessment-conversion.md	89	9df9481fb35b	-	0	fill the outside-look conversion assessment for a new client
 skills/cro-specialist/templates/cro-audit.md	88	2bdeca3d5738	69f4a5f94bc4	1	fill every field of the conversion audit artifact
@@ -49,7 +49,7 @@ skills/design-foundations/SKILL.md	170	0b74003c982f	5672fad0fb98	1	load shared t
 skills/design-foundations/experience/architecture-and-flows.md	115	ab70a2e5fea0	4c9d53912057	2	plan a sitemap or booking flow and cut its friction
 skills/design-foundations/experience/feedback-and-trust.md	95	0ed7461a1e61	d38967468a88	2	choose feedback per event and put real proof near actions
 skills/design-foundations/experience/heuristics.md	109	3e7d4664bb16	37f1aafeded0	3	score top tasks against ten heuristics and explain fixes
-skills/design-foundations/experience/senior-page-review.md	95	54a07d332978	4bc9bf408357	0	run nine pass-or-fail passes before handing a page over
+skills/design-foundations/experience/senior-page-review.md	97	4bc9bf408357	655dbd922127	1	run nine pass-or-fail passes before handing a page over
 skills/design-foundations/fonts/catalogue-arabic-display-serif.md	136	813d2b37b946	e1d74e9e7f67	1	pick an Arabic headline or Naskh face from measured families
 skills/design-foundations/fonts/catalogue-arabic-sans.md	140	3ca6b0cae951	85755df0d13e	2	pick an Arabic body or interface sans from measured families
 skills/design-foundations/fonts/catalogue-latin-sans.md	213	f396c5e04c39	febf2d28332f	3	pick a Latin sans by sector fit and known weakness
@@ -73,7 +73,7 @@ skills/design-foundations/phone/thumb-zones-and-targets.md	116	cb732323df84	7d89
 skills/design-foundations/sources.md	1265	9a353f8d9a49	-	0	look up the page behind each design tag
 skills/design-foundations/space/breakpoints-and-containers.md	111	2d8dfca4a559	c4e18935f8b3	1	set breakpoints where the layout breaks and query containers
 skills/design-foundations/space/density-alignment-optical.md	102	9825935c9d0c	-	0	pick row density and centre labels by measured ink
-skills/design-foundations/space/grids-and-widths.md	112	6a74103df566	1ffd4ab755fb	1	choose columns, content width and card grids
+skills/design-foundations/space/grids-and-widths.md	116	2c982c636be1	6b983bced6fe	2	choose columns, content width and card grids
 skills/design-foundations/space/rtl-mirroring.md	99	bcb4bf1ad668	210e432b45a5	1	decide what flips in Arabic and build it once
 skills/design-foundations/space/spacing-scale.md	130	c564669d77ba	6bd3bf6fdf9c	2	space everything from one scale and check off-scale values
 skills/design-foundations/space/widths-and-dimensions.md	93	5f3b84cebdeb	-	0	look up test widths, component widths and image sizes

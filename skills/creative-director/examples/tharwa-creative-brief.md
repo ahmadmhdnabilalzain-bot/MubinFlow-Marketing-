@@ -16,7 +16,8 @@
 - Makers: `copywriter` and `graphic-designer`.
 - Business owner: Hessa, managing partner.
 - Approver: Hessa, managing partner, in writing, for every tax statement.
-- Round dates: round 1 due 2026-12-14; round 2 due 2026-12-17.
+- Round dates: round 1 due 2026-12-14; round 2 (the landing-page hero
+  only) due 2026-12-17.
 
 ## Objective
 
@@ -57,7 +58,7 @@ and the full case of the chosen route; every other document points to it.
 
 ### Route 1: One date
 
-- Hook, in full: en "From 1 July, check this one thing before you file."
+- Hook, in full: en "From 1 July, check this before filing."
 - Stops because: it names one dated rule and the one check to make today.
 
 ### Route 2: Ask your accountant
@@ -83,7 +84,7 @@ and the full case of the chosen route; every other document points to it.
 
 ### The case of the chosen route
 
-- Hook, in full: en "From 1 July, check this one thing before you file."
+- Hook, in full: en "From 1 July, check this before filing."
 - Who stops, and why: founders and finance managers who fear missing a deadline.
   It opens a stake: a dated rule with a filing consequence, and one check they
   can do today
@@ -112,7 +113,7 @@ and the full case of the chosen route; every other document points to it.
 ## Tone and voice
 
 - Traits: direct, not blunt; calm, not alarmist; exact, not fussy.
-- Sample line: "From 1 July, check this one thing before you file."
+- Sample line: "From 1 July, check this before filing."
 - Language: english. The Arabic landing hero for owners who prefer
   Arabic gets its own brief, written in Arabic by the copywriter, not
   translated.

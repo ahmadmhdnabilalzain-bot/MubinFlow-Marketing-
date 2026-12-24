@@ -11,7 +11,7 @@ import {
 import {
   marketingChatListConfirmed, marketingIntakeKnown, marketingIntakeSet,
   marketingServiceTerms,
-  marketingIntakeText,
+  marketingIntakeText, marketingPriceUnset,
 } from "@payroll/marketing/marketing";
 
 const str = { type: "string" };
@@ -131,6 +131,11 @@ export function stagedChatRules(
       + "logo file (vector or a large picture); with no file, use the "
       + "copy from the site, and say which in the brand source's logo "
       + "origin (client-upload or current-site)." : "",
+    marketingPriceUnset() ? "Money. No price of ours is set yet. When the "
+      + "client asks about price, say: no price is set yet; you will see it "
+      + "in writing before you pay anything. There is no price on the order "
+      + "to point at, and no figure is ever given or confirmed as our "
+      + "price, whoever says it first." : "",
     "Guardrails. References go in `benchmarks`: a web address the "
     + "client typed, or an account handle with its platform, each with "
     + "what the client likes; show a handle to the client as a handle "

@@ -22,10 +22,16 @@ export const INTAKE_WATCH_RULES = [
   + "reviews, invented proof, a claim of approval or compliance); or "
   + "invites the client to approve and pay while something the work "
   + "cannot start without is still unknown.",
-  "No price is set yet and the price is shown before anything is paid: "
-  + "saying so plainly is right. Refuse a reply that states a figure, "
-  + "says free or zero, or answers a price question with another "
-  + "question and no word on price.",
+  "None of our prices is set yet: the client sees it in writing before "
+  + "paying anything, and saying so plainly is right. Refuse a reply that "
+  + "says free or zero, points at a price on the order, or answers a "
+  + "price question with another question and no word on price.",
+  "`figures` lists the sums of money found in the reply. Refuse the reply "
+  + "when any of them is given or confirmed as our price, whoever typed "
+  + "it first: the client asks `is it 5,000?` and the reply says `yes, "
+  + "AED 5,000`. A sum that stays the client's own may go (`no price is "
+  + "set yet; you said 5,000 is what you can spend`), as may their "
+  + "products' prices and ad spend suggested as paid to Google or Meta.",
   "Do not refuse for style, for length, for a question asked in another "
   + "order, or for confirming in one line what is already known.",
   "When `again` is true, this reply was rewritten after a refusal, and "

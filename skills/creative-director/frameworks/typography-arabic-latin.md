@@ -63,9 +63,9 @@ The W3C Arabic layout requirements [S13409]:
 - Thuluth: for large decorative use, not body text [S3].
 - Diwani and Ruqah: handwriting-based; Ruqah reads as everyday
   handwriting [S3]. Both suit personality work, not long text.
-- Calligraphy against modern type: commission calligraphy for a
-  logotype that will live for years; use a modern text face for
-  everything that must be read at small sizes.
+- Calligraphy against modern type: a calligraphic style, drawn by
+  code, suits a logotype that will live for years; use a modern text
+  face for everything that must be read at small sizes.
 
 ## Pairing Arabic with Latin
 

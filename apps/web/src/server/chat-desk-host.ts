@@ -1,12 +1,16 @@
 // The chat desk on this host (LEDGER 5bz): its records, the chats it
 // drives, the small "are you there?" judge, the team's notice and the
 // ticker that keeps talks alive and takes up what a restart left.
+import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
-import { marketingKeyedId } from "@payroll/marketing/marketing";
+import {
+  marketingKeyedId, marketingUseLineFinder,
+} from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
 import { kit } from "./host";
+import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
 import { records } from "./chat";
 
@@ -42,12 +46,24 @@ async function team(client: string, talk: string, cause: string) {
  * folder (the run folder when none is named), as every service does;
  * memory only when no folder exists at all. */
 export async function deskRecords() {
+  // the database is named only once the host is open
+  if (process.env["MARKETING_HOST"] === "prod") await kit();
   const m = await loadServer<typeof import("./social-view-node")>(
     "social-view-node.ts");
-  return m.serviceRecords() ?? records();
+  const kept = m.serviceRecords();
+  if (kept) return kept;
+  const refusal = talkStoreRefusal(process.env, "file");
+  if (refusal) throw new Error(refusal);
+  return records();
 }
 
 async function make(): Promise<ChatDesk> {
+  // old lines are picked by meaning; a stand-in host has no model
+  if (!chatStandIn()) {
+    marketingUseLineFinder(async (asked, lines, client) => (await
+      loadServer<typeof import("./earlier-lines")>("earlier-lines.ts"))
+      .findLines(asked, lines, client));
+  }
   return chatDesk({ records: await deskRecords(), engine: deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
@@ -71,4 +87,10 @@ export function startChatDesk(): void {
       console.error(`chat desk: ${String(e)}`));
   }, TICK_MS);
   slot.timer.unref();
+}
+
+/** A chat's turns with what was asked while we worked, in its place. */
+export async function placed<T extends { from: string; text: string }>(
+  client: string, talk: string, turns: T[]): Promise<T[]> {
+  return withAsides(turns, await (await desk()).asides(client, talk));
 }

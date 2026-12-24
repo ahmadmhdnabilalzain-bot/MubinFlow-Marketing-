@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 A real pack, label and logo stay true. This is the strongest rule of
 the pack and it is a hard gate: a frame in which the product's shape,
 label or colour is wrong is a failed attempt, however good the rest is

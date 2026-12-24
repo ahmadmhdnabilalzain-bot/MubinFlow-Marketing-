@@ -1,0 +1,12 @@
+# End to end: the maker follows the road, 2026-12-24
+# node tools/tmp.mjs --tsx node --test tools/second-read.test.mjs
+# The maker is a stand-in that repeats itself unless its task carries
+# the road; the signer passes only what followed. No paid call.
+ok 1 - another road: remade once and signed by the same seat
+ok 2 - a second stop files nothing and says so for the owner
+ok 3 - only the client knows: a plain question, in both languages
+ok 4 - an answer that names no road is refused, never guessed
+ok 5 - a maker that would repeat itself follows the road
+ok 6 - the client's answer is taken once, into the amendments
+# pass 6
+# fail 0

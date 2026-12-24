@@ -38,15 +38,15 @@ rule exists to prevent. Never "submit to see".
 4. The brief names the piece, destination, language and use.
 5. The claim is true and approved; no generated picture proves a
    claim (never-in-a-request.md).
-6. A real person or voice has a consent record id on file. Missing:
-   stop.
+6. A real person has a consent record id on file. Missing: stop. A real
+   voice is never cloned.
 7. The piece is not one the template route can do (fallbacks.md).
    Evidence: one line saying why generation is needed.
 
 ## C. Route, model and parameters
 
-8. Route chosen: plate and composite, client photo, still then
-   motion, or text only; the shot does not hit two of the weaknesses
+8. Route chosen: plate and composite, client photo, or still then motion
+   (never text only); the shot does not hit two of the weaknesses
    in choosing-models.md.
 9. Parameters come from the host's list for the model, or from
    model-parameters.md with "pack, <its Verified date>" written on

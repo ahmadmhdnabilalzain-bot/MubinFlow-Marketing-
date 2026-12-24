@@ -44,8 +44,8 @@ pages before summer" and a budget for the season.
 - Why not 300 pages: the policy names many pages without added value
   as scaled abuse, and the batch test failed.
 - Why not Ramadan blocks: demand follows heat; event flags added noise.
-- Why not BigQuery: history under two years and the volume do not
-  justify billing; monthly exports are kept.
+- Why not BigQuery: the volume does not justify billing; monthly exports
+  are kept.
 - Why not Trends alone for the forecast: the client's own data existed.
 
 ## Result at hand-off

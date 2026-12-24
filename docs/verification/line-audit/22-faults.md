@@ -399,3 +399,167 @@ Line numbers are those of the text as read.
 - skills/crm-email-specialist/examples/daleel-renewal-email.md line 1:
   said: (`email-campaign`); now: no
   id; why: artefact removed.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/creative-director/frameworks/ramadan-copy.md L11: was ""Ramadan
+  Kareem" and "Ramadan Mubarak" before and during the month;"; now ""Ramadan
+  Kareem" and "Ramadan Mubarak" from the announcement evening and during the
+  month;". Why: contradicts ramadan-phases.md L20-22 (fine only from the
+  announcement evening).
+- skills/creative-director/frameworks/scope-and-automated-review.md L70: was
+  "b. **Raise the risk of no human signer** in writing to the managing director
+  only (4gi)..."; now "b. **Seek no human signer.** No piece is held, and no
+  exception is made, for want of a...". Why: no person on our side is ever
+  waited for.
+- skills/creative-director/frameworks/scope-and-automated-review.md L78: was
+  "Done when the review-decision shows the check's tool, date and result, and
+  the risk not..."; now "Done when the review-decision shows the check's tool,
+  date and result.". Why: no person on our side is ever waited for.
+- skills/creative-director/frameworks/scope-and-automated-review.md L103: was
+  "6. **A demand for a human read** goes to the managing director in writing,
+  with the rea..."; now "6. **A demand for a human read** is answered at once:
+  we have no Arabic reviewer (4vi)....". Why: no Arabic reviewer or native
+  reader exists; nothing waits for a person.
+- skills/creative-director/frameworks/sector-fmcg.md L81: was "- Arabic on pack
+  is read first by many; set it by an Arabic typographer, with the produ...";
+  now "- Arabic on pack is read first by many; code sets it, checked letter by
+  letter, with th...". Why: Who does the work: no designer or native reader of
+  ours; Arabic is checked by tools and agents.
+- skills/creative-director/frameworks/sector-luxury.md L77: was "luxury codes;
+  Arabic is not decoration. Give it a proper line, set by an Arabic
+  typogra..."; now "luxury codes; Arabic is not decoration. Give it a proper
+  line, set by code, with a call...". Why: Who does the work: no designer or
+  native reader of ours.
+- skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md L31: was
+  "3. **List three working patterns:** the client approver's, the seller's and
+  your own pr..."; now "3. **List two working patterns:** the client approver's
+  and the seller's (our own work...". Why: Who does the work: no person on our
+  side is waited for, we hire no staff.
+- skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md L109:
+  was "3. **If it does not fit,** name the honest date or the overtime."; now
+  "3. **If it does not fit,** name the honest date.". Why: Money: no manual
+  price, no change orders, no price stated by an agent.
+- skills/creative-director/frameworks/signoff-dates-and-fixed-slots.md L117:
+  was "1 hour short: say so, with the next window or the overtime price."; now
+  "1 hour short: say so, with the next window.". Why: Money: no manual price,
+  no change orders, no price stated by an agent.
+- skills/creative-director/frameworks/small-budget-ideas.md L74: was "6. Voice
+  note and image for WhatsApp, 30 s: Sara's own voice reading the minute.
+  "Hear..."; now "6. Story clip and image, 30 s: Sara's own voice reading the
+  minute. "Hear it from her."". Why: Services: no WhatsApp or SMS marketing.
+- skills/creative-director/frameworks/typography-arabic-latin.md L66: was "-
+  Calligraphy against modern type: commission calligraphy for a logotype that
+  will live..."; now "- Calligraphy against modern type: a calligraphic style,
+  drawn by code, suits a logotyp...". Why: Who does the work: we hire no staff,
+  nobody of ours contacts anyone; code draws lettering.
+- skills/creative-director/library/j1/brief-a-craft-direction.md L100: was "-
+  **Verbal briefing on a call.** Only as a supplement; never the record."; now
+  "- **Spoken briefing.** Not available: there are no calls; the brief is
+  written.". Why: Who does the work: nobody of ours phones, meets or calls
+  anyone; no briefing meeting.
+- skills/creative-director/library/j1/cgi-vfx-direction.md L74: was "rounds are
+  used (one on a social piece, two on a website or logo)."; now "rounds are
+  used (one on a social piece, two on a website or logo); offer the way on:
+  a...". Why: Who does the work: never refuse a client outright; offer a way.
+- skills/creative-director/library/j1/insight-mining.md L29: was "2.
+  **Interview the situation, not the opinion.** Ask for the last time,"; now
+  "2. **Read the client's interviews by situation, not opinion.** Look for the
+  last time,". Why: Who does the work: nobody of ours meets or calls anyone;
+  contradicts same page L16.
+- skills/creative-director/library/j1/insight-mining.md L54: was
+  "([uae-market](../../../uae-market/SKILL.md)). Run interviews in the
+  participant's langu..."; now "([uae-market](../../../uae-market/SKILL.md)).
+  Ask the client to run interviews in the p...". Why: Who does the work: nobody
+  of ours meets or calls anyone; contradicts same page L16.
+- skills/creative-director/library/j1/insight-mining.md L58: was "## Starting
+  points - Interview"; now "## Starting points for the client's own research -
+  Interview". Why: Who does the work: nobody of ours meets or calls anyone;
+  contradicts same page L16.
+- skills/creative-director/library/j1/set-and-suite-practice.md L10: was "Use
+  it when you are on set, on a call with the director, or in the edit and grade
+  revie..."; now "Use it when advising on a set, or reviewing cuts and grades
+  of our films.". Why: Who does the work: nobody of ours meets or calls anyone.
+- skills/creative-director/library/j1/set-and-suite-practice.md L74: was "-
+  **Edit-suite review in person.** Fits cuts where rhythm matters."; now "-
+  **Review played through in order.** Fits cuts where rhythm matters.". Why:
+  Who does the work: nobody of ours meets or calls anyone.
+- skills/creative-director/library/j9/partnership-ideas.md L19: was "- Rule:
+  score the partner on audience overlap, value overlap and conflict
+  (exclusivity,..."; now "- Rule: score audience overlap, value overlap and
+  freedom from conflict (3 = none; excl...". Why: contradiction.
+- skills/creative-director/library/j9/partnership-ideas.md L68: was "values 2,
+  conflict 0 (score 5 of 9)"; now "values 1, freedom from conflict 2 (score 5
+  of 9)". Why: contradiction.
+- skills/creative-director/library/j9/playbook-platform-brief.md L21: was "8.
+  Capacity pass: [studio capacity](studio-capacity.md); run the script."; now
+  "8. Capacity pass, only for a client's own team: [studio
+  capacity](studio-capacity.md);...". Why: contradiction / no staff.
+- skills/creative-director/library/j9/playbook-platform-brief.md L32: was "-
+  Capacity: hours, utilisation."; now "- Capacity (client's own team only):
+  hours, utilisation.". Why: contradiction / no staff.
+- skills/creative-director/library/j9/playbook-platform-brief.md L41: was "-
+  Hours fit under the utilisation line."; now "- A client team's hours fit
+  under the utilisation line.". Why: contradiction / no staff.
+- skills/creative-director/library/m15/copy-direction.md L69: was "An advert or
+  post headline of 8 or more fails review unless approved."; now "An advert or
+  post headline of 8 or more fails review.". Why: 7 words at most on a static
+  ad or post.
+- skills/creative-director/library/m15/design-and-whiteboard-tools.md L46: was
+  "design tool. A client who works in their own tool gets viewer rights (a free
+  Figma view..."; now "design tool.". Why: client never sees how work was made;
+  no Figma connection.
+- skills/creative-director/playbooks/client-presentation.md L63: was "head, a
+  counsel, a sponsor). Route each disagreement before the meeting:"; now "head,
+  a counsel, a sponsor). Route each disagreement before you reply:". Why: no
+  meeting with a client.
+- skills/creative-director/playbooks/client-presentation.md L99: was "-
+  Presenting five options. Detect: the client chooses the safest."; now "-
+  Options with no recommendation. Detect: the client chooses the safest.". Why:
+  contradiction.
+- skills/creative-director/playbooks/creative-brief.md L97: was "18. **Order
+  the client's questions:** scope and what is being made come first, then
+  for..."; now "18. **Ask only what the work needs,** in open talk that follows
+  the client (5by), one s...". Why: open interview, no fixed list, no stages.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md L121: was "-
+  Say at the start which parts are smart-made and which tools made them; never
+  let the..."; now "- Say at the start which parts are concept frames or
+  generated scenes, and never name t...". Why: client never sees how work was
+  made or model names.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md L124: was "-
+  Show the human decisions: who chose, who edited, who checked rights."; now "-
+  Show what was chosen, what was cut and why the rights are clear.". Why: never
+  say a person checked something; no human team claimed.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md L149: was
+  "once (4yc) (4rk, `request-routing`)."; now "once (4yc) (4rk,
+  `request-routing`). The way on (4gi): a new piece from the package or...".
+  Why: never refuse a client outright; offer a way.
+- skills/creative-director/playbooks/production-direction.md L51: was "prompt
+  as brief, human finishing, log."; now "prompt as brief, finishing, log.".
+  Why: no person on our side is waited for; no human team.
+- skills/creative-director/playbooks/review-decision.md L146: was "2. Run `node
+  tools/media-review.mjs --role creative-director --task task.md
+  --framework..."; now "2. The step loop runs `tools/media-review.mjs` (you do
+  not run it) with your role, the...". Why: scripts are run by the step loop,
+  never "run it".
+- skills/creative-director/playbooks/rights-clearance.md L22: was "2.
+  **Stock.** We add no stock or free-library picture to our work. For a
+  client-supplie..."; now "2. **Stock.** We add no stock or free-library
+  picture to our work (4sg). A client who o...". Why: no stock; contradiction;
+  money goes to the owner.
+- skills/creative-director/templates/website-concept.md L5: was "(`LEDGER.md`
+  4lj, 4ll): it is written from the signed strategy and brand, before any
+  ro..."; now "(`LEDGER.md` 4lj, 4ll): it is written from the client brief and
+  the current-site study,...". Why: contradiction.
+- skills/creative-director/templates/website-concept.md L60: was "five
+  approved; five are needed before the set is shown to the client. Each
+  concept"; now "five approved; five are needed before pictures are made. Each
+  concept". Why: contradiction (client never sees how work was made;
+  concept-pictures 2a).
+- skills/creative-director/tools.md L21: was
+  "([rights](playbooks/rights-clearance.md)). A program can create, edit and
+  export design..."; now "([rights](playbooks/rights-clearance.md)). Canva's
+  image generator". Why: contradicts L14 "The agents hold none of these
+  programs"; no design-program connection.

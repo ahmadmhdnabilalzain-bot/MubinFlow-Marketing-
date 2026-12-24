@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 When you need X, read from the line of Y:
 - Write the rejected routes into a pass: "Rule" and "The block".
 - Judge a pass someone else wrote: "Review".

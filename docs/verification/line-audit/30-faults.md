@@ -618,3 +618,57 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/managing-director/examples/scorecard-example.md line 3: said: "11
   staff, freelancers AED 14,000, a person"; now: "agents only, no freelancers";
   why: we hire nobody.
+- `skills/marketing-analyst/checklists/pre-handoff.md` line 31: said "Arabic
+  summary supplied where the client asked for Arabic."; now "the whole report
+  is in the language the client chose (5bf)."; 5bf the client chooses the
+  language.
+- `skills/marketing-analyst/checklists/report-review.md` line 38: said "An
+  Arabic summary, where the client asked for one, matches the English
+  meaning."; now "The whole report is in the language the client chose (5bf);
+  an Arabic summary matches the meaning of the figures."; 5bf the client
+  chooses the language.
+- `skills/marketing-analyst/examples/arabic-summary-wajeeh.md` line 45: said
+  "المسؤول: مدير الأداء."; now "المسؤول: فريقنا."; 4bn client never sees seat
+  names or how work is made.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 101: said
+  "AED 0; measures time to answer;"; now "no added spend; measures time to
+  answer;"; 5ca no price stated and no zero.
+- `skills/marketing-analyst/examples/client-report-daleel.md` line 102: said
+  "`account-manager`; AED 0;"; now "`account-manager`; no added spend;"; 5ca no
+  price stated and no zero.
+- `skills/marketing-analyst/examples/effectiveness-case-daleel.md` line 52:
+  said "against an added media and tracking cost of AED 2,300 and the package
+  share AED 4,000: positive."; now "against an added media and tracking cost of
+  AED 2,300: positive, also after the package fee."; 5ca no price stated and no
+  zero.
+- `skills/marketing-analyst/examples/geo-limits-qasr.md` line 43: said "owner
+  Performance Lead.""; now "run by us.""; 4bn client never sees seat names or
+  how work is made.
+- `skills/marketing-analyst/examples/measurement-plan-sahaab.md` line 80: said
+  "source `meta`, `google`, `tiktok`, `email`;"; now "source `facebook`,
+  `instagram`, `google`, `tiktok`, `email`;"; follow the UTM convention.
+- `skills/marketing-analyst/examples/measurement-plan-sahaab.md` line 92: said
+  "Meta Ads: account id Not known: Faisal (operations manager) sends it on
+  2027-01-09;"; now "Meta Ads: account id: read from the connection once the
+  client presses Connect;"; 4bp read from the connection.
+- `skills/marketing-analyst/examples/measurement-plan-sahaab.md` line 95: said
+  "Google Ads: account id Not known: same date;"; now "Google Ads: account id:
+  read from the connection;"; 4bp read from the connection.
+- `skills/marketing-analyst/examples/measurement-plan-sahaab.md` line 97: said
+  "GA4: property id Not known: same date;"; now "GA4: property id: read from
+  the connection;"; 4bp read from the connection.
+- `skills/marketing-analyst/examples/wrong-sign-zaytoun.md` line 42: said
+  "owner Performance Lead, start date"; now "run by us, start date"; 4bn client
+  never sees seat names or how work is made.
+- `skills/marketing-analyst/frameworks/creative-test-reading.md` line 162: said
+  "the team decides,"; now "the ads agent decides,"; 4er/4gi no person of ours
+  in the loop.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/logo-designer/uae.md L67: was "ask the client's landlord or the
+  emirate's authority for the page of the day;"; now "have the client ask their
+  landlord or the emirate's authority for the page of the day;". Why: nobody of
+  ours contacts real people.

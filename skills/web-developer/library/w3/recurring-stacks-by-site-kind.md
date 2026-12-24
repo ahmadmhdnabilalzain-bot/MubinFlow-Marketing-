@@ -110,8 +110,8 @@ requests; set a request budget too.
 
 No award teardown covers these. Defaults are judgment, DOM-first, no 3D
 engine unless the client's idea needs one; a brand page still carries
-film or 3D made in advance (5bb). [judgment] UAE only; Arabic
-and right-to-left in each.
+film or 3D made in advance (5bb). [judgment] UAE only; where
+Arabic is chosen, right-to-left.
 
 - **Industrial B2B with technical data**: static or server-rendered
   pages, one product page per item with a spec table (`th scope`,

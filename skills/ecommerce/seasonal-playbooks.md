@@ -58,11 +58,11 @@ delivery capacity at minus 2, brief customer service at minus 1.
   working day before that roast, at the batching time. Check roast to
   delivery stays within five days.
 - Rimal example (carrier dates assumed; the latest Eid forecast is
-  Tuesday 9 March): last delivery Monday 8 March;
-  transit up to 2 days gives last collection Friday 5 March; roast
-  Thursday 4 March; last safe order Wednesday 3 March at 2 pm. Roast to
-  door is at most 4 days. Show the date on the product page and in the
-  cart.
+  Wednesday 10 March; a day is kept spare): last delivery Monday 8
+  March; transit up to 2 days gives last collection Friday 5 March;
+  roast Thursday 4 March; last safe order Wednesday 3 March at 2 pm.
+  Roast to door is at most 4 days. Show the date on the product page and
+  in the cart.
 - Messages: warm, no hard-sell tone. Ads, social and websites are in
   the language or languages the client chose.
 - Rimal Roastery: shift ad bids to 9 pm to 1 am; launch an

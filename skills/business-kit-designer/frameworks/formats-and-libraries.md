@@ -58,8 +58,8 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 Client asks for "the InDesign files". Answer: we deliver PDF, SVG, EPS, DOCX,
 PPTX, fonts and licences, which Illustrator and InDesign can place, and
-our own IDML templates; an IDML of this job needs an outside designer
-with InDesign, a separate decision for the owner. The reply is in the hand-off
+our own IDML templates; we do not supply an IDML of this job, and the
+PDF, SVG and EPS place straight into InDesign. The reply is in the hand-off
 note, in plain words.
 
 ## When the standard move is wrong

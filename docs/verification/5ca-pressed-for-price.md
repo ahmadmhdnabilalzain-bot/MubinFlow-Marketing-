@@ -35,7 +35,7 @@ AGENT: I understand AED 3,000 is your limit, but I can't give a number or
 cost USD 0.22, agent calls 4
 ```
 
-## What the run shows as open
+## What the run showed as open, mended since
 
-The agent points the client to "the price shown with your order", while
-none is set: it is not told that the price is not set yet.
+The agent pointed the client to "the price shown with your order" while
+none was set. It is now told so: see `5ca-client-names-a-sum.md`.
