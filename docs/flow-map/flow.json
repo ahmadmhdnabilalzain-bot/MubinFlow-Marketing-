@@ -7501,7 +7501,7 @@
       "id": "compliance",
       "path": "skills/compliance",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 0,
         "frameworks": 0,

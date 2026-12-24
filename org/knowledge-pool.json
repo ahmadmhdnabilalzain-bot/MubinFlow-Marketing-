@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676571
+   "bytes": 15676637
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199930
+   "bytes": 11199996
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885604
+   "bytes": 12885670
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849007
+   "bytes": 13849073
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247254
+   "bytes": 11247231
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129059
+   "bytes": 6129036
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521563
+   "bytes": 10521540
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6570355
+   "bytes": 6570332
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11165865
+   "bytes": 11165842
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171669
+   "bytes": 10171646
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433553
+   "bytes": 5433619
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492683
+   "bytes": 4492749
   },
   "social-content/rules": {
    "files": 34,
@@ -15948,9 +15948,9 @@
       "brand-audit.md": [
        "Brand audit: logo, voice, claims, gaps and lice...",
        "Use when a client brings existing brand materia...",
-       "90d18109e8ac1ba3",
+       "13a2121988390667",
        "studies",
-       2840
+       2873
       ],
       "client-due-diligence.md": [
        "Client due diligence: identity, ownership, sanc...",
@@ -15969,9 +15969,9 @@
       "competitor-baseline.md": [
        "Competitor and market baseline: share of search...",
        "Use at intake, once the client names rivals, to...",
-       "b9dbe0350e9e784b",
+       "e9105321c78ae1e9",
        "studies",
-       2546
+       2579
       ],
       "conflicts-log.md": [
        "Conflicts and exclusivity log at intake",
@@ -17933,9 +17933,9 @@
     "ip-and-likeness-more.md": [
      "Likeness, places, drones, national symbols; AI...",
      "Verified: 2026-12-06",
-     "075e6c0bf87a5c8b",
+     "842fefd760808eef",
      "craft",
-     14478
+     14455
     ],
     "ip-and-likeness.md": [
      "Intellectual property: marks, copyright, music,...",

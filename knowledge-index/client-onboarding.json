@@ -937,7 +937,7 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"d69a26c9a7",
+   "hash":"f504db3a94",
    "tags":[
    "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[
@@ -974,7 +974,7 @@
   ]},
   {"file":
    "competitor-baseline.md",
-   "hash":"73fe5c1c06",
+   "hash":"a6c8d4ac63",
    "tags":[
    "search","brand","libraries","tool","share","date","client","record"
   ],"sections":[
