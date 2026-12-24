@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305194
+   "bytes": 11305147
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553817
+   "bytes": 10553770
   },
   "seo-geo/craft": {
    "files": 956,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152670
+   "bytes": 11152623
   },
   "ugc-photo-video/craft": {
    "files": 1505,
-   "bytes": 10192877
+   "bytes": 10192830
   },
   "website/order-steps": {
    "files": 61,
@@ -32822,9 +32822,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "5ba2e02baa44f2ab",
+     "d059cca27a2dab29",
      "craft",
-     12684
+     12637
     ],
     "animated-data.md": [
      "Animated data",
