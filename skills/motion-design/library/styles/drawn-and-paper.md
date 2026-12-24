@@ -34,8 +34,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   torn paper strips, wrong scale on purpose, stop-motion steps.
   [S50001]
 - Build: cutout layers (`cutout-in-scene`) with a white stroke of 2 to
-  4 px, `halftone` over photographs only; use only pictures the client
-  owns or a licence in the library covers. [S50001][judgment]
+  4 px, `halftone` over photographs only; use only the client's own
+  pictures or ones we generate (4sd). [S50001][judgment]
 - Timing: a new frame every time at 30 to 60 a second (5ai), jitter
   plus or minus 2 px, a paper flip or a hand laying the next piece as
   the join. [S50001]
