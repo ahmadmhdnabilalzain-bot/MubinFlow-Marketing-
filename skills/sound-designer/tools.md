@@ -53,7 +53,7 @@ brief; read the result.
 - Pitfalls: the plan's media rights and eligibility; no film, TV or
   radio on most plans; attribution on the free plan. [S10] The
   repository's adapter prices music per minute and states a 5-minute
-  limit, and it must send a current model id (see report).
+  limit, and it always names a current model id.
 
 ## ElevenLabs isolation, voice changer and dubbing
 
