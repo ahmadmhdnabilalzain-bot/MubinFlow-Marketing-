@@ -124,7 +124,7 @@ Person: client.
 
 #### `write-copy-inside-approved-flow`
 Copy that matches an approved message flow
-Agent: copywriter. Kind: internal. In product: no.
+Agent: copywriter. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: approved-message-flow.
 Person: client.
