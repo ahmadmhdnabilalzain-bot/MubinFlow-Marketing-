@@ -782,7 +782,7 @@ For every task:
 
 - Only the two content packages may be told: AED 5,000 (16 pieces) and AED 8,000
   (30) a month; never quote or hint at any other price or a discount (4ro, 4vf,
-  4qq). We charge no VAT (4ru). A discount request: say none, plainly.
+  4qq, 4qy). We charge no VAT (4ru). A discount request: say none, plainly.
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:

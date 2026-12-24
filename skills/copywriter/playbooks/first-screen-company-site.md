@@ -160,7 +160,7 @@ six are coming. Product names are invented.
    nothing there; do not guess.
 10. **Before**: "Built for your business." (fits every company)
     **After**: "One app for UAE retailers." Lead: "Stock, sales and
-    VAT invoices." Names the sector and the real jobs.
+    invoices." Names the sector and the real jobs.
 11. **Before**: Button "Learn more" / "Get started".
     **After**: "See the products" and "Explore by sector".
 12. **Before**: "Digital transformation, simplified."
