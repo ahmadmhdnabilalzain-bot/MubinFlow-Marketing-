@@ -93,7 +93,8 @@ when the model is known. [judgment]
   hands; slow moves only.
 - Digital stabilisation crops the frame; leave a margin and do not
   use it at the widest setting for architecture.
-- Fix a locked shot by reshooting, not by stabilising in the edit.
+- A locked shot that shakes is not stabilised: ask the client for
+  another file or generate the shot. We never reshoot.
 - Rolling shutter: a phone reads the picture line by line, so a fast
   pan bends verticals and a fast subject leans (jelly). Keep pans slow
   and verticals out of whip moves. [judgment]

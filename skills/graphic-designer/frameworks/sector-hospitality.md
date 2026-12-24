@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Load this file when the brief is a hotel, restaurant, attraction,
 menu or room imagery.
 

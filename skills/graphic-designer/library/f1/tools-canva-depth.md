@@ -66,7 +66,7 @@ Nothing goes live or public without a release
   test every Arabic line.
 - Vector control: limited node editing; use Inkscape for shapes
   (`tools-inkscape.md`).
-- Stock and AI content has its own licence; follow `licensing.md`.
+- No stock content; AI content follows `licensing.md`.
 
 ## Choosing
 

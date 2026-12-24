@@ -118,10 +118,11 @@ fix that breaks the idea. Do not defend; diagnose.
 
 ## Present smart-made work honestly
 
-- Say at the start which parts are smart-made and which tools made them;
-  never let the client discover it. Done when the first slide says so
+- Say at the start which parts are concept frames or generated scenes,
+  and never name tools or models (4bn); never let the client discover
+  it. Done when the first slide says so
   in a line.
-- Show the human decisions: who chose, who edited, who checked rights.
+- Show what was chosen, what was cut and why the rights are clear.
 - Never present smart work as a finished production: label it as a
   concept frame or animatic until it passes the review and the rights
   check ([smart assets](../frameworks/ai-asset-direction.md),
@@ -146,7 +147,8 @@ or rate card, and no discount is offered.
    as a round; a social piece has one round (5ba). A further round is
    refused plainly, and a new direction after the pick is refused because the
    logo pick is locked after 5 minutes (4rn) and a website build starts at
-   once (4yc) (4rk, `request-routing`). A correction
+   once (4yc) (4rk, `request-routing`). The way on (4gi): a new piece
+   from the package or a new order. A correction
    of the
    client's own facts is free and never a round (4rl).
 3. **State what is not in scope:** media, the client's own approvals

@@ -26,7 +26,8 @@ need ("people want value"). Form: "[Who], when [situation], want
    surveys), do (search, sales, behaviour), buy (category data) and
    feel in a place (visits, diaries). They disagree; the gap is the
    lead, because what users say and what they do differ [S7709].
-2. **Interview the situation, not the opinion.** Ask for the last
+2. **Read the client's interviews by situation, not opinion.** Look
+   for the last
    time, in order: what happened, what they tried, what they did
    instead. Avoid "would you". Five to eight interviews per segment
    surface the main patterns [judgment].
@@ -51,11 +52,11 @@ need ("people want value"). Form: "[Who], when [situation], want
 
 Sample the audience as it is: nationals, long-term residents and
 newer arrivals differ in family, language and routine
-([uae-market](../../../uae-market/SKILL.md)). Run interviews in the
-participant's language; the Arabic editor reads the notes. Get the
-UAE fact on the day.
+([uae-market](../../../uae-market/SKILL.md)). Ask the client to run
+interviews in the participant's language; the Arabic editor reads the
+notes. Get the UAE fact on the day.
 
-## Starting points
+## Starting points for the client's own research
 
 - Interview 30 to 45 minutes; record with consent; two people, one
   asks and one notes.

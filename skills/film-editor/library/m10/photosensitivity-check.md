@@ -1,6 +1,11 @@
 # Photosensitivity: the flash measure in the edit
 
 Verified: 2026-12-14. Topic T76. The accessibility rules for captions
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 and contrast are in `video-production/accessibility.md`. The quality
 reviewer holds `flash-window.mjs`, which counts flashes you supply.
 This file adds how to get the numbers from a cut, the definition they

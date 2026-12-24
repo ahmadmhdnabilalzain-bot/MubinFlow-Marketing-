@@ -74,16 +74,16 @@
   ]},
   {"file":
    "clean-rooms-and-tag-gateway.md",
-   "hash":"e2186ded32",
+   "hash":"42385a1d08",
    "tags":[
-   "data","rooms","google","gateway","clean","path","client","rules"
+   "data","rooms","google","gateway","clean","client","path","rules"
   ],"sections":[
    [1,1,"Clean rooms and the Google tag gateway"],
    [12,2,"Clean rooms"],
    [38,2,"Google tag gateway for advertisers"],
-   [64,2,"Read again on 2026-12-14"],
-   [87,2,"Choosing"],
-   [101,2,"Traps"]
+   [67,2,"Read again on 2026-12-14"],
+   [90,2,"Choosing"],
+   [104,2,"Traps"]
   ]},
   {"file":
    "consent-and-privacy.md",
@@ -411,24 +411,24 @@
   ]},
   {"file":
    "gtm-server-side.md",
-   "hash":"56724c33db",
+   "hash":"08a2dc267a",
    "tags":[
-   "server","event","client","tagging","preview","container","google",
+   "server","event","client","container","preview","google","tagging",
    "cloud"
   ],"sections":[
    [1,1,"GTM server container: when, how and what it costs"],
    [12,2,"Map"],
    [18,2,"Decision"],
-   [42,2,"How it works"],
-   [57,2,"Hosting and cost"],
-   [80,2,"Domain and cookies"],
-   [96,2,"Clients, tags and transformations"],
-   [113,2,"Preview and release"],
-   [123,2,"Quality gate"],
-   [134,2,"Failure modes"],
-   [144,2,"Read again on 2026-12-14"],
-   [164,2,"Choosing"],
-   [180,2,"Traps"]
+   [33,2,"How it works"],
+   [48,2,"Hosting and cost"],
+   [71,2,"Domain and cookies"],
+   [87,2,"Clients, tags and transformations"],
+   [104,2,"Preview and release"],
+   [114,2,"Quality gate"],
+   [127,2,"Failure modes"],
+   [137,2,"Read again on 2026-12-14"],
+   [157,2,"Choosing"],
+   [169,2,"Traps"]
   ]},
   {"file":
    "gtm-web-container.md",
@@ -606,7 +606,7 @@
   ]},
   {"file":
    "offline-events-to-ga4.md",
-   "hash":"969c4185ac",
+   "hash":"2145b4c715",
    "tags":[
    "events","upload","hours","session","send","time","conversion","data"
   ],"sections":[
@@ -693,7 +693,7 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"6005229487",
+   "hash":"ee31917c82",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
    "client"
@@ -727,7 +727,7 @@
   ]},
   {"file":
    "server-side-and-dedup.md",
-   "hash":"d88e97baa0",
+   "hash":"73a71ced0a",
    "tags":[
    "events","server","browser","order","same","pixels","test","match"
   ],"sections":[
@@ -739,11 +739,11 @@
    [92,3,"Worked example (Rimal Roastery, fictional week)"],
    [110,2,"Customer information and match quality"],
    [126,2,"Where server events run"],
-   [140,2,"What server-side does not do"],
-   [150,2,"Failure modes"],
-   [164,2,"Read again on 2026-12-14"],
-   [194,2,"Choosing"],
-   [208,2,"Traps"]
+   [141,2,"What server-side does not do"],
+   [151,2,"Failure modes"],
+   [165,2,"Read again on 2026-12-14"],
+   [195,2,"Choosing"],
+   [209,2,"Traps"]
   ]},
   {"file":
    "small-sample-decisions.md",
@@ -1207,9 +1207,9 @@
   ]},
   {"file":
    "tracking-stack.md",
-   "hash":"5bc9777f02",
+   "hash":"1abdafd496",
    "tags":[
-   "event","conversions","data","google","consent","pixels","tagging",
+   "event","conversions","data","google","pixels","tagging","consent",
    "days"
   ],"sections":[
    [1,1,"Tracking stack"],
@@ -1221,12 +1221,12 @@
    [103,2,"Enhanced conversions (Google)"],
    [121,2,"Consent mode (Google)"],
    [143,2,"Server-side tagging"],
-   [162,2,"Offline conversion import"],
-   [198,2,"Call and chat tracking"],
-   [219,2,"Build order for a new client (days)"],
-   [231,2,"Failure modes"],
-   [245,2,"Choosing"],
-   [259,2,"Traps"]
+   [159,2,"Offline conversion import"],
+   [195,2,"Call and chat tracking"],
+   [216,2,"Build order for a new client (days)"],
+   [228,2,"Failure modes"],
+   [242,2,"Choosing"],
+   [256,2,"Traps"]
   ]},
   {"file":
    "unit-economics.md",
@@ -1322,7 +1322,7 @@
   ]},
   {"file":
    "tracking-build-clinic.md",
-   "hash":"42f5029a27",
+   "hash":"a313e6b138",
    "tags":[
    "bookings","first","true","events","visit","consent","days","false"
   ],"sections":[
@@ -1338,9 +1338,9 @@
   ]},
   {"file":
    "tracking-build-home-services.md",
-   "hash":"44837a1625",
+   "hash":"11da19a5ad",
    "tags":[
-   "calls","true","consent","counted","events","false","mode","tracking"
+   "calls","counted","true","consent","events","false","mode","tracking"
   ],"sections":[
    [1,1,"Example: tracking build, Home cleaning and AC servicing…"],
    [5,2,"The business"],
@@ -1354,7 +1354,7 @@
   ]},
   {"file":
    "tracking-build-shop.md",
-   "hash":"d10d061b72",
+   "hash":"70bb25d48c",
    "tags":[
    "events","order","true","consent","days","page","server","checkout"
   ],"sections":[
@@ -1363,16 +1363,16 @@
    [10,2,"Decisions the numbers serve"],
    [16,2,"Events"],
    [26,2,"Choices and why"],
-   [36,2,"Settings read 2026-12-14"],
-   [52,2,"Choosing"],
-   [61,2,"Plan and checker"],
-   [122,2,"Non-expert version"]
+   [35,2,"Settings read 2026-12-14"],
+   [51,2,"Choosing"],
+   [60,2,"Plan and checker"],
+   [121,2,"Non-expert version"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "gtm-ga4-build.md",
-   "hash":"4049a5ad41",
+   "hash":"501a423456",
    "tags":[
    "event","done","client","data","consent","booking","property","steps"
   ],"sections":[
@@ -1381,11 +1381,11 @@
    [15,2,"Inputs"],
    [24,2,"Steps"],
    [81,2,"Hand-in"],
-   [92,2,"Quality gate"],
-   [107,2,"Settings this playbook sets, read 2026-12-14"],
-   [127,2,"Choosing"],
-   [139,2,"Departure rules"],
-   [151,2,"Failure modes"]
+   [91,2,"Quality gate"],
+   [106,2,"Settings this playbook sets, read 2026-12-14"],
+   [126,2,"Choosing"],
+   [138,2,"Departure rules"],
+   [150,2,"Failure modes"]
   ]}
  ]}
 ]}

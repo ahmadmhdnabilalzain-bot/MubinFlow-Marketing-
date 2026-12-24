@@ -57,7 +57,7 @@ throughout, except the ceiling, which is the product's rule.
 - **Class H, voice track** (the whole script is one step): plan 1,
   ceiling 2; a rewritten script is attempt 2 of the same step.
 - **Class I, music or sound bed**: plan 1, ceiling 2. No generated music
-  in a client piece until the music plan covers agency use; a licensed
+  in a client piece; a licensed
   library track is not a paid attempt.
 
 A video maker's own long production has been reported to keep one shot

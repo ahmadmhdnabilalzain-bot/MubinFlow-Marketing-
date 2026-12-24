@@ -24,7 +24,7 @@ the platforms the client uses, the client's approved copy.
    a circle crop at 40 px. Done when it reads at that size.
 4. Templates: post and story layouts with live text areas the client can
    edit in PPTX or PNG with fonts listed. A Canva or Figma link is the
-   client's choice; we ship files unless they supply an account.
+   client's choice to build; we ship files.
    Done when a template accepts a long Arabic line without overflow.
 5. WhatsApp Business app: it offers a business profile, a catalogue, a
    greeting message and an away message [unverified]. Kit items: a

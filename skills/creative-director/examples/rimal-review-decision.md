@@ -1,5 +1,9 @@
 # Review decision (`review-decision`)
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-15
 - Author: `creative-director`

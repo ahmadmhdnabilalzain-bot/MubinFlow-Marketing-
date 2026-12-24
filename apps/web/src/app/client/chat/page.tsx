@@ -32,7 +32,7 @@ import {
 import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
 import { TALK_WORDS } from "../../../lib/talk-words";
-import { desk } from "../../../server/chat-desk-host";
+import { desk, placed } from "../../../server/chat-desk-host";
 import { WordGuard }
   from "../../../components/client/word-guard";
 
@@ -52,7 +52,7 @@ export default async function Messages({ searchParams }: {
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const chats = await desk();
   const r = await threadOf(seat, seat.client, sid,
-    await chats.asides(seat.client, sid));
+    (talk) => chats.asides(seat.client, talk));
   const th = r.ok ? r.value : null;
   const teamQ = await openQuestionFor(seat, seat.client);
   // what was unread is shown as new now, and is read from here on
@@ -88,6 +88,9 @@ export default async function Messages({ searchParams }: {
   const sceneJob = th?.reply?.chat === "adjust" ? th.reply.job : null;
   const scene = sceneJob
     ? await sceneCard(seat, seat.client, sceneJob) : null;
+  const sceneTurns = scene?.ok && sceneJob
+    ? await placed(seat.client, `scene:${sceneJob}`, scene.value.turns)
+    : [];
   const sceneLive = sceneJob
     ? await chats.view(seat.client, `scene:${sceneJob}`) : undefined;
   return <div className="rise">
@@ -191,7 +194,8 @@ export default async function Messages({ searchParams }: {
         : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
-        card={scene.value} lang={lang} live={sceneLive} /> : null}
+        card={{ ...scene.value, turns: sceneTurns }} lang={lang}
+        live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>

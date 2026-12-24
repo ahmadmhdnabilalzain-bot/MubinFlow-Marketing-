@@ -147,11 +147,10 @@ async function view(d: DeskDeps, client: string,
   // the record is read only to tell whether a taken message is in it
   const turns = t.said.some((m) => m.state === "taken")
     ? await d.engine.turns(client, service) : [];
-  // an answered question takes its place in the intake's talk
-  const placed = !service.includes(":");
+  // an answered question leaves here for its place in the talk
   const open = pending(t).length > 0;
   const shown = t.said.filter((m) =>
-    (m.state === "aside" && (open || !placed))
+    (m.state === "aside" && open && !m.settled)
     || m.state === "waiting" || (m.state === "taken"
     && !turns.slice(m.base).some((x) => x.from === "client")));
   const extras: Extra[] = [...shown.filter((m) => m.text || m.files)
@@ -173,8 +172,9 @@ async function view(d: DeskDeps, client: string,
 async function asides(d: DeskDeps, client: string,
   service: string): Promise<Aside[]> {
   const t = await d.records.get<Talk>(DESK, talkKey(client, service));
-  if (!t || pending(t).length > 0) return [];
-  return t.said.flatMap((m) => m.state === "aside"
+  if (!t) return [];
+  const idle = pending(t).length === 0;
+  return t.said.flatMap((m) => m.state === "aside" && (m.settled || idle)
     ? [{ base: m.base ?? 0, text: m.text }] : []);
 }
 

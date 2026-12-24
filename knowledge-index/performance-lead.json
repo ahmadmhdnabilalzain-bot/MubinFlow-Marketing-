@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"84d597fdaa",
+   "hash":"543a462904",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -12,15 +12,15 @@
    [30,2,"Operating principles"],
    [50,2,"Definition of done"],
    [56,2,"Acting alone"],
-   [79,2,"Our fee"],
-   [91,2,"Escalate"],
-   [97,2,"Router"]
+   [80,2,"Our fee"],
+   [92,2,"Escalate"],
+   [98,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"394e892dec",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -237,21 +237,21 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"0390e97d34",
+   "hash":"acf324d430",
    "tags":[
-   "read","reporting","platform","conversions","spend","change","client",
+   "read","reporting","client","platform","conversions","spend","change",
    "budget"
   ],"sections":[
    [1,1,"Tools the Performance Lead operates"],
    [8,2,"Ad platform reporting"],
    [35,2,"Analytics and CRM"],
    [47,2,"What reaches the agent, and what does not"],
-   [73,2,"The allocation model (spreadsheet)"],
-   [97,2,"Alerting"],
-   [106,2,"Choosing"],
-   [121,2,"More traps"],
-   [126,2,"What programs can do through APIs"],
-   [136,2,"spendwatch (the agency's own tool)"]
+   [74,2,"The allocation model (spreadsheet)"],
+   [98,2,"Alerting"],
+   [109,2,"Choosing"],
+   [124,2,"More traps"],
+   [129,2,"What programs can do through APIs"],
+   [139,2,"spendwatch (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
@@ -275,10 +275,10 @@
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"ababaecb58",
+   "hash":"6cc2995310",
    "tags":[
-   "client's","data","client","platform","media","accounts","contracts",
-   "exit"
+   "client's","data","client","platform","media","contracts","exit",
+   "terms"
   ],"sections":[
    [1,1,"Checklist: agency and vendor contracts"],
    [15,2,"Parties and scope"],
@@ -727,22 +727,22 @@
   ]},
   {"file":
    "new-brand-split-and-tests.md",
-   "hash":"79857596f4",
+   "hash":"04782c0020",
    "tags":[
    "results","channel","test","meta","tiktok","monthly","cost","brand"
   ],"sections":[
    [1,1,"New brand, several platforms: the split and the test de…"],
    [12,2,"The rule"],
    [42,2,"Worked split: Noor Kitchenware (fictional), AED 60,000"],
-   [58,2,"Test design for the new brand"],
-   [85,2,"When the standard move is wrong"],
-   [93,2,"Failure modes"]
+   [59,2,"Test design for the new brand"],
+   [86,2,"When the standard move is wrong"],
+   [94,2,"Failure modes"]
   ]},
   {"file":
    "our-fee.md",
-   "hash":"8d94e6fcbd",
+   "hash":"9f629a54c0",
    "tags":[
-   "advice","bonus","price","client","leave","offers","asks","checklist"
+   "bonus","advice","price","client","leave","offers","asks","checklist"
   ],"sections":[
    [1,1,"Our fee: when a client offers a bonus or asks for a cut"]
   ]},
@@ -780,20 +780,20 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"63bb37cab3",
+   "hash":"81ad429a80",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
    [1,1,"Risk controls: caps, alerts and the change log"],
    [11,2,"The five controls"],
    [56,2,"Responding to a spend anomaly"],
-   [80,2,"Hand-off table: a fault found while the channel owner i…"],
-   [123,2,"Worked example: Daleel Home Care"],
-   [134,2,"Platform limits that shape the caps, read 2026-12-14"],
-   [148,2,"Choosing"],
-   [159,2,"More traps"],
-   [164,2,"When the standard move is wrong"],
-   [171,2,"Failure modes"]
+   [81,2,"Hand-off table: a fault found while the channel owner i…"],
+   [124,2,"Worked example: Daleel Home Care"],
+   [135,2,"Platform limits that shape the caps, read 2026-12-14"],
+   [149,2,"Choosing"],
+   [160,2,"More traps"],
+   [165,2,"When the standard move is wrong"],
+   [172,2,"Failure modes"]
   ]},
   {"file":
    "seasonality-auction.md",
@@ -888,7 +888,7 @@
   ]},
   {"file":
    "attribution-windows-consent.md",
-   "hash":"678fe24fbe",
+   "hash":"c66a841d6a",
    "tags":[
    "windows","sale","days","platform","banner","consent","conversion",
    "read"
@@ -920,25 +920,25 @@
   ]},
   {"file":
    "conversion-setup-by-platform.md",
-   "hash":"ac89c9afa7",
+   "hash":"a5fb5e3476",
    "tags":[
-   "events","data","conversion","server","fits","sends","form","route"
+   "events","data","conversion","server","sends","fits","form","route"
   ],"sections":[
    [1,1,"Conversion set-up by platform: events, server data, off…"],
    [18,2,"1. The rule"],
    [28,2,"2. Choosing the route"],
    [48,2,"3. Google Ads"],
    [111,2,"4. Meta"],
-   [148,2,"5. TikTok"],
-   [159,2,"6. Snapchat"],
-   [167,2,"7. LinkedIn"],
-   [177,2,"8. Values"],
-   [188,2,"9. Offline upload practice"],
-   [203,2,"10. The hand-in"]
+   [146,2,"5. TikTok"],
+   [157,2,"6. Snapchat"],
+   [165,2,"7. LinkedIn"],
+   [175,2,"8. Values"],
+   [186,2,"9. Offline upload practice"],
+   [201,2,"10. The hand-in"]
   ]},
   {"file":
    "example-marsa-conversion-plan.md",
-   "hash":"475abd705c",
+   "hash":"b160f6f8b9",
    "tags":[
    "bookings","lead","clinic's","events","patient","uploads","weekly",
    "conversion"
@@ -1018,7 +1018,7 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"73c4ba39f1",
+   "hash":"5ba73f0afc",
    "tags":[
    "account","billing","card","client","monthly","payments","platform",
    "invoicing"
@@ -1027,9 +1027,9 @@
    [11,2,"Roles and access (Google Ads wording)"],
    [30,2,"Payment models"],
    [53,2,"UAE angle: currency, VAT and invoices"],
-   [65,2,"Billing failures that suspend accounts"],
-   [74,2,"Billed-cost report (Google Ads, monthly invoicing only)"],
-   [87,2,"Choosing"]
+   [64,2,"Billing failures that suspend accounts"],
+   [73,2,"Billed-cost report (Google Ads, monthly invoicing only)"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "conversion-adjustments.md",
@@ -1528,7 +1528,7 @@
   ]},
   {"file":
    "peak-day-command.md",
-   "hash":"b236e48697",
+   "hash":"893dfaafca",
    "tags":[
    "orders","hour","numbers","pace","plan","store","budget","return"
   ],"sections":[
@@ -1536,11 +1536,11 @@
    [17,2,"Principles"],
    [29,2,"Choosing"],
    [39,2,"Steps"],
-   [89,2,"Days 2 to 5"],
-   [96,2,"Re-opening"],
-   [102,2,"Worked example"],
-   [107,2,"Failure modes"],
-   [115,2,"Effort"]
+   [90,2,"Days 2 to 5"],
+   [97,2,"Re-opening"],
+   [103,2,"Worked example"],
+   [108,2,"Failure modes"],
+   [116,2,"Effort"]
   ]},
   {"file":
    "peak-season-plan.md",
@@ -1604,7 +1604,7 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"a904b114d8",
+   "hash":"8060d4498b",
    "tags":[
    "credits","written","spend","test","terms","lift","price","writing"
   ],"sections":[
@@ -1769,9 +1769,9 @@
  {"dir":"worked","files":[
   {"file":
    "dental-clinic-fee-case.md",
-   "hash":"3977dc5059",
+   "hash":"a521436261",
    "tags":[
-   "price","booked","paid","bonus","buys","case","parked","account"
+   "price","booked","paid","bonus","buys","case","parked","back"
   ],"sections":[
    [1,1,"Fee case: a dental clinic offers a bonus (fictional)"],
    [10,2,"The request"],

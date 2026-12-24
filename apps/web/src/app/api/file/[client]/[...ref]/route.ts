@@ -2,7 +2,9 @@ import { NextResponse } from "next/server";
 import { Readable } from "node:stream";
 import {
   fileAllowed, parseRange, sizeOfFile, streamFile,
+  typeOf,
 } from "../../../../../server/files";
+import { copyOfRef } from "../../../../../server/release-ref";
 import { currentSeat } from "../../../../../server/seat";
 
 /** A kept file (a picture, a frame, a film), if the seat may open it.
@@ -20,6 +22,19 @@ export async function GET(req: Request, ctx: { params: Promise<
   }
   if (!(await fileAllowed(seat, client, key))) {
     return new NextResponse("not allowed", { status: 403 });
+  }
+  // a client gets our work clean only once approved and paid (4kv); the
+  // agency's own people are not a delivery
+  if (seat.reader !== "operator") {
+    const type = typeOf(key);
+    const copy = await copyOfRef(client, key, type);
+    if (copy === null) return new NextResponse("not found",
+      { status: 404 });
+    if (copy !== "clean") {
+      return new NextResponse(new Uint8Array(copy.bytes), { headers: {
+        "Content-Type": copy.type, "Cache-Control": "private, no-store",
+        "X-Content-Type-Options": "nosniff" } });
+    }
   }
   const size = await sizeOfFile(client, key);
   if (size === null) return new NextResponse("not found", { status: 404 });

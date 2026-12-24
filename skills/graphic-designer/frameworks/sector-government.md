@@ -39,7 +39,7 @@ Layout
 - The identity manual is the layout. Take logo lockup, clear space,
   grid and template from it; a designer's job is to apply it, not to
   improve it. A proposed change goes to the Creative Director, who
-  takes it to the entity's brand office.
+  puts it to the client to take to the entity's brand office.
 - Co-branding: place the partner's mark only where the manual allows
   it; never combine the entity's logo with another logo inside one
   shape [S79].

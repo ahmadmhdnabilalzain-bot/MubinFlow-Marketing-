@@ -37,7 +37,8 @@ size; films 1080p or 720p only, never 4K (5ay).
 Sheets cost each kind on the dearer of the allowed models.
 - Happy Wan, 1080p: USD 0.20 a second (fal's page, 2026-12-18; 480p
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
-- Nano Banana 3, 4K: USD 0.133 an image on fal (35.294 a million
+- Nano Banana 3, 2K: USD 0.059 an image on fal (4K, for print only:
+  USD 0.133) (35.294 a million
   image tokens, 2026-12-18), the only route (4pc; kept in
   `org/packages.json`). Google's own list, not our route: 1K 0.0336,
   2K 0.0504, 8K 0.3402 [S35494].

@@ -12,7 +12,7 @@ import { COSTING_MICROS_PER_S, planShots } from "./shots";
 
 export const USD_AED = 3.6725;
 /** Picture model for slides, stills and covers: the dearer of the two
- * picture models, at 4K (3,780 image tokens), LEDGER 4hi. */
+ * picture models, at 2K (1,680 image tokens), LEDGER 4hi. */
 export const PICTURE_MODEL = "Nano Banana 3";
 export const PICTURE_ROW = "google/nano-banana-3:out-image";
 /** Seconds of sound effect cut for each beat. */
@@ -98,9 +98,9 @@ export function pictureCount(spec: PieceSpec): number {
 
 function pictureLines(spec: PieceSpec, rate: number): Line[] {
   const n = pictureCount(spec);
-  return [media("pictures", `pictures (${PICTURE_MODEL} 4K)`, n,
+  return [media("pictures", `pictures (${PICTURE_MODEL} 2K)`, n,
     "picture", priceOf(FAL_PRICES, PICTURE_ROW,
-      n * FAL_IMAGE_TOKENS["4K"]!) / rate)];
+      n * FAL_IMAGE_TOKENS["2K"]!) / rate)];
 }
 
 const EDIT_BASE = { reel: 3, motion: 2, carousel: 0.5, picture: 0.5,

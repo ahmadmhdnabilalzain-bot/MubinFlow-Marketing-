@@ -7,6 +7,15 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 `claude/adoring-rubin-ijyjx6` (the integration branch), pull request 69
 (draft, watched). The owner must never repeat himself (4zr).
 
+
+## FREEZE (24 Dec, 16:20Z)
+
+73 of the last 100 GitHub runs were cancelled by the lead's own pushes, so
+faults stayed hidden and piled up. Until PR 69 is green and merged, only
+mends of the main check are joined (red-tools-2 owns the green, live-3d-step
+owns website-launch). Reported work waits on its branch and then joins a few
+branches at a time, each run whole first.
+
 ## THE ORDER IN FORCE (5bh)
 
 1. Finish the full audit of the pool, line by line (5bg).

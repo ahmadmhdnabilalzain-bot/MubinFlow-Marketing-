@@ -308,17 +308,17 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"6224f5e7db",
+   "hash":"f667d7456f",
    "tags":[
-   "client","report","result","owner","page","review","appendix",
-   "campaign"
+   "client","report","result","page","review","appendix","campaign",
+   "case"
   ],"sections":[
    [1,1,"Checklist: report review"],
    [6,2,"Does it answer the client's question?"],
    [11,2,"Are the numbers sound?"],
    [26,2,"Is the reasoning sound?"],
    [32,2,"Is it usable?"],
-   [41,2,"Is it safe?"]
+   [42,2,"Is it safe?"]
   ]},
   {"file":
    "review-and-coaching.md",
@@ -375,21 +375,23 @@
   ]},
   {"file":
    "client-report-daleel.md",
-   "hash":"09e99897c8",
+   "hash":"bc55ee059c",
    "tags":[
-   "jobs","cost","source","monthly","against","days","spend","booked"
+   "jobs","cost","source","monthly","client","against","days","spend"
   ],"sections":[
    [1,1,"Monthly client report (client-report)"],
-   [14,2,"Executive summary"],
-   [26,2,"Results against goal"],
-   [43,2,"Channel performance"],
-   [59,2,"The story of the month"],
-   [87,2,"Learnings and tests"],
-   [94,2,"Recommendations"],
-   [107,2,"Next month"],
-   [121,2,"Appendix"],
-   [133,2,"Open items"],
-   [141,2,"Hand-off"]
+   [3,2,"Client part (the only part released to the client)"],
+   [8,2,"Executive summary"],
+   [20,2,"Results against goal"],
+   [37,2,"Channel performance"],
+   [53,2,"The story of the month"],
+   [81,2,"Learnings and tests"],
+   [88,2,"Recommendations"],
+   [100,2,"Next month"],
+   [113,2,"Appendix"],
+   [125,2,"Internal part (never shown to the client)"],
+   [136,2,"Open items"],
+   [144,2,"Hand-off"]
   ]},
   {"file":
    "dashboard-tharwa.md",
@@ -552,14 +554,14 @@
   ]},
   {"file":
    "report-bridge-dibba.md",
-   "hash":"e1e3167d10",
+   "hash":"14abf04a29",
    "tags":[
    "booking","client","date","figure","page","bridge","hotel","line"
   ],"sections":[
    [1,1,"Worked example: Dibba Cove Hotel, a corrected month"],
    [8,2,"The situation"],
    [13,2,"The bridge from the figure quoted before"],
-   [30,2,"The four next steps, each with a role and a date"]
+   [30,2,"Client part: the four next steps, each with who and a d…"]
   ]},
   {"file":
    "setting-change-bayan.md",
@@ -749,7 +751,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"6e4556ef15",
+   "hash":"35601e9472",
    "tags":[
    "consent","data","users","modelling","banner","dates","mode","report"
   ],"sections":[
@@ -759,11 +761,11 @@
    [35,2,"Detecting a consent effect"],
    [49,2,"What to do"],
    [62,2,"UAE note"],
-   [73,2,"Worked mini-example"],
-   [80,2,"Re-read 2026-12-14: consent mode and the UAE portal [S1…"],
-   [103,2,"Decision rules"],
-   [119,2,"Traps"],
-   [130,2,"Choosing"]
+   [72,2,"Worked mini-example"],
+   [79,2,"Re-read 2026-12-14: consent mode and the UAE portal [S1…"],
+   [102,2,"Decision rules"],
+   [118,2,"Traps"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "creative-test-reading.md",
@@ -998,7 +1000,7 @@
   ]},
   {"file":
    "personal-data-reports.md",
-   "hash":"c353cdd8d9",
+   "hash":"20f1a89adc",
    "tags":[
    "data","reports","personal","email","names","basis","fits","link"
   ],"sections":[
@@ -1142,9 +1144,9 @@
   ]},
   {"file":
    "sql-and-bigquery.md",
-   "hash":"d1ab78f0c6",
+   "hash":"fe3225b06d",
    "tags":[
-   "join","order","query","read","table","cost","date","events"
+   "join","query","read","order","table","cost","date","first"
   ],"sections":[
    [1,1,"Framework: SQL and BigQuery methods"],
    [3,2,"When to use"],
@@ -1152,7 +1154,7 @@
    [17,2,"What a senior does, in order"],
    [38,2,"GA4 export facts"],
    [50,2,"Patterns (write these, adapt names)"],
-   [86,2,"Checks to ask the runner for"],
+   [86,2,"Checks to run with the query"],
    [93,2,"UAE and Gulf specifics"],
    [104,2,"Tools"],
    [115,2,"Common failures and how to catch them"],
@@ -1391,9 +1393,9 @@
   ]},
   {"file":
    "playbook-customer-analytics.md",
-   "hash":"bc506d294c",
+   "hash":"5699569f96",
    "tags":[
-   "lists","holdout","calibration","contact","action","customer","read",
+   "lists","holdout","calibration","contact","customer","action","read",
    "sizes"
   ],"sections":[
    [1,1,"Playbook: customer segments and ranked lists"],
@@ -1597,9 +1599,9 @@
   ]},
   {"file":
    "gtm-reference.md",
-   "hash":"c36cbddad6",
+   "hash":"4462b29b1a",
    "tags":[
-   "event","data","container","trigger","layer","names","tags","variable"
+   "event","container","data","trigger","layer","names","tags","variable"
   ],"sections":[
    [1,1,"Google Tag Manager reference"],
    [11,2,"Parts"],
@@ -1661,7 +1663,7 @@
   ]},
   {"file":
    "playbook-ecommerce-report.md",
-   "hash":"fc7f1c3e26",
+   "hash":"fd92a52f02",
    "tags":[
    "orders","contribution","monthly","cost","gross","refunds","client",
    "report"
@@ -1672,10 +1674,10 @@
    [28,2,"Failure modes"],
    [32,2,"Choosing"],
    [39,2,"Contribution arithmetic, run 2026-12-14"],
-   [51,2,"Methods"],
-   [62,2,"Decision rules"],
-   [69,2,"Traps"],
-   [77,2,"Choosing"]
+   [50,2,"Methods"],
+   [61,2,"Decision rules"],
+   [68,2,"Traps"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "playbook-warehouse-build.md",
@@ -1709,9 +1711,9 @@
   ]},
   {"file":
    "report-data-protection.md",
-   "hash":"962967dfc7",
+   "hash":"d1c0cf6b29",
    "tags":[
-   "reports","data","rules","client's","email","name","access","client"
+   "data","reports","rules","email","name","access","client","client's"
   ],"sections":[
    [1,1,"UAE data protection in reports"],
    [14,2,"What the law is, in short"],
@@ -1946,7 +1948,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"a1e807889a",
+   "hash":"47d3bf559d",
    "tags":[
    "client","monthly","report","decision","figure","summary","date",
    "done"
@@ -1955,17 +1957,17 @@
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [16,2,"Steps"],
-   [63,2,"Decision points"],
-   [76,2,"Escalations"],
-   [81,2,"Quality gate"],
-   [85,2,"Output"],
-   [88,2,"Local profile section"],
-   [94,2,"Failure modes"],
-   [102,2,"Effort"],
-   [105,2,"Methods from the reading record (read 2026-12-14)"],
-   [131,2,"Decision rules"],
-   [146,2,"Traps"],
-   [156,2,"Choosing"]
+   [64,2,"Decision points"],
+   [77,2,"Escalations"],
+   [82,2,"Quality gate"],
+   [86,2,"Output"],
+   [89,2,"Local profile section"],
+   [95,2,"Failure modes"],
+   [103,2,"Effort"],
+   [106,2,"Methods from the reading record (read 2026-12-14)"],
+   [132,2,"Decision rules"],
+   [147,2,"Traps"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "monthly-learning-log.md",
@@ -2055,7 +2057,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"a9ece80cb7",
+   "hash":"abef077bc1",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"

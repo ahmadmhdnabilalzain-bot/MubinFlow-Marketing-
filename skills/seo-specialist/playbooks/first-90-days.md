@@ -13,9 +13,10 @@ work on a site that cannot be indexed is wasted money.
 
 ## Days 1 to 14: access, baseline, safety
 
-1. Obtain access and tracking verification. Done when Search Console
-   (domain property), analytics, tag manager and CMS are confirmed and
-   the conversion events fire (the client's team sends one test lead).
+1. Get the data and check tracking; we take no login (4rz). Done when
+   the client has sent its Search Console and analytics exports in the
+   chat (or said it has none) and the client's team has sent one test
+   lead that fired the conversion event.
 2. Agree in writing what counts as a qualified lead (for example, for
    Tharwa: a company with at least AED 3 million turnover that booked a
    discovery call) and which analytics event records it; no reporting

@@ -2,6 +2,9 @@
 
 Verified: 2026-12-11
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Built on [composite or generate](../playbooks/composite-or-generate.md)
 and [photo request](../playbooks/photo-request-and-clock.md). The bottle
 is the real product to the pixel; the generator makes what moves around

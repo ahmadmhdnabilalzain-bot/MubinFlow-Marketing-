@@ -28,9 +28,9 @@ full, read the negotiation checklist and buying procedure in
    start) carries a flexible slot of three days either side
    ([2027 planner](../../uae-market/planner-2027.md)); count the
    worst case of the range.
-3. **List three working patterns:** the client approver's, the
-   seller's and your own producer's. A private firm picks its own
-   week, so ask the approver, never assume
+3. **List two working patterns:** the client approver's and the
+   seller's (our own work is queued runs). A private firm picks its
+   own week, so ask the approver, never assume
    ([working week](../../uae-market/working-week.md)).
 4. **Walk back from the live date** with each step on its owner's
    calendar: live date, seller's material deadline (in working days
@@ -106,7 +106,7 @@ for the earliest finish or the fail.
 2. **Place every step,** QC and export included, only inside a
    window; sum the hours needed against the hours open. Done when the
    table shows each step in a window.
-3. **If it does not fit,** name the honest date or the overtime.
+3. **If it does not fit,** name the honest date.
 4. **The message to the client must match the table line for line.**
 
 Worked case (invented, Najm Pools): the approver is open Mon 1 March
@@ -114,7 +114,7 @@ Worked case (invented, Najm Pools): the approver is open Mon 1 March
 hours, QC and export 1. Hours open from Mon 09:00: 6; needed: 4. Edit
 Mon 10:00 to 12:00 (2 hours), the last edit hour and QC and export
 Tue 10:00 to 12:00. Finish Tue 2 March 12:00. A 7-hour job would be
-1 hour short: say so, with the next window or the overtime price.
+1 hour short: say so, with the next window.
 
 ## Failure modes
 

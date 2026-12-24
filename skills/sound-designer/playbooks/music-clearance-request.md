@@ -123,8 +123,7 @@ removed is a risk: re-check the day before posting. [judgment]
 - Client says "our DJ plays it in the shop": a venue use is another
   licence from the venue's; not a licence for the film.
 - Trending sound on a brand account: decline; offer the platform's
-  commercial route or a licensed library track; no generated music goes
-  in until the agency's music plan allows it.
+  commercial route or a licensed library track; no generated music goes in.
 - A track "like" a famous song: decline sound-alikes.
 - Ramadan or national day tracks: no anthem, no scripture as a bed.
 

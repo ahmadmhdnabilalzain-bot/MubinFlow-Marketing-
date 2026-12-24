@@ -5,6 +5,7 @@ import {
   addLine, edit, LEASE_MS, pending, retryIn, TOLD_AFTER_FAILS,
   type Msg, type Step, type Talk,
 } from "./chat-desk-state";
+import { inTurn } from "../../../../tools/lib/turn-stop.mjs";
 import type {
   DeskDeps, DeskSaid, Held, Wanted, Why,
 } from "./chat-desk";
@@ -68,7 +69,8 @@ async function perform(d: DeskDeps, client: string, service: string,
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
   nextTry: 0, lease: null, run: null, cleared: t.lines.length,
   said: t.said.map((m) =>
-    ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
+    m.state === "aside" ? { ...m, settled: true }
+      : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
 
 /** Writes how the turn went, unless another worker now holds it. */
 async function finish(d: DeskDeps, client: string, service: string,
@@ -118,7 +120,16 @@ async function requeue(d: DeskDeps, client: string, service: string,
 /** One try of the turn, which the desk may stop while it runs. */
 function attempt(d: DeskDeps, client: string, service: string,
   mine: Msg[], held: Held): Promise<DeskSaid> {
-  let live = true;
+  let live = true, beaten = d.now();
+  const ctl = new AbortController();
+  // the model's own sign of life, written at most once a second
+  const beat = () => {
+    if (!live || d.now() - beaten < 1_000) return;
+    beaten = d.now();
+    void edit(d.records, client, service, (t) => t.run
+      ? { ...t, run: { ...t.run, beat: beaten } } : undefined)
+      .catch((e) => d.log?.(`chat beat: ${String(e)}`));
+  };
   const step = (s: Step) => {
     if (!live) return;
     void edit(d.records, client, service, (t) => t.run
@@ -128,10 +139,12 @@ function attempt(d: DeskDeps, client: string, service: string,
   const stopped = new Promise<DeskSaid>((resolve) => {
     held.stop = (why: Why) => {
       live = false;
+      ctl.abort();
       resolve({ ok: false, code: why, message: `the turn was ${why}` });
     };
   });
-  const done = perform(d, client, service, mine, step, () => live).catch(
+  const done = inTurn({ signal: ctl.signal, beat }, () =>
+    perform(d, client, service, mine, step, () => live)).catch(
     (e: unknown): DeskSaid => ({ ok: false, code: "thrown",
       message: e instanceof Error ? e.message : String(e) }));
   return Promise.race([done, stopped]);

@@ -76,7 +76,6 @@ date read before acting.
   talent, 4hp).
 - A licence the client asked for: an apart line with the issuer's
   quote and its dates. A track the agency's own music tool makes: no
-  licence line (the card prices the generation); none goes to a client
-  until the agency holds the music plan that covers it.
+  licence line (the card prices the generation); none goes to a client.
 - Near alternative, folding a small licence into a service line:
   tidier, but the quote would be marked up; refused.

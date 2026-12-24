@@ -735,3 +735,12 @@ Each entry: file, line as read, what it said, what it says now, why.
   decide."; now "Where the consent text is not clear, keep the stricter setting
   and go on."; lead's ruling (g): hold the claim, take the safe wording, wait
   for nobody.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/logo-designer/uae.md L67: was "ask the client's landlord or the
+  emirate's authority for the page of the day;"; now "have the client ask their
+  landlord or the emirate's authority for the page of the day;". Why: nobody of
+  ours contacts real people.

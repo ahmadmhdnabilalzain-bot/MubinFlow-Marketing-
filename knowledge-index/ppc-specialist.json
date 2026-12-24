@@ -19,9 +19,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"394e892dec",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -1306,7 +1306,7 @@
   ]},
   {"file":
    "trademark-policy.md",
-   "hash":"b3a0b9ee19",
+   "hash":"de018ae206",
    "tags":[
    "resellers","page","s4101","complaint","name","restricts","trademarks",
    "google"
@@ -1806,7 +1806,7 @@
   ]},
   {"file":
    "meta-capi-quality.md",
-   "hash":"5218036afe",
+   "hash":"e7ae7c0d89",
    "tags":[
    "event","server","match","meta","quality","s9151","browser",
    "deduplication"
@@ -1889,7 +1889,7 @@
   ]},
   {"file":
    "signal-quality-sprint.md",
-   "hash":"a1124edee7",
+   "hash":"9b6c129639",
    "tags":[
    "meta","events","leads","google","conversions","quality","week",
    "actions"
@@ -1960,7 +1960,7 @@
   ]},
   {"file":
    "example-sama-rescue.md",
-   "hash":"caf732976c",
+   "hash":"a49e3a6245",
    "tags":[
    "booked","tracking","visit","campaigns","search","spends","ceiling",
    "clinic"
@@ -2011,7 +2011,7 @@
   ]},
   {"file":
    "rescue-an-account.md",
-   "hash":"316f6359ff",
+   "hash":"78d0325182",
    "tags":[
    "account","spend","tracking","result","campaign","cost","rules","stop"
   ],"sections":[
@@ -2020,8 +2020,8 @@
    [25,2,"Steps"],
    [53,2,"Decision rules"],
    [69,2,"Quality gate"],
-   [77,2,"Hand-in"],
-   [83,2,"Choosing"]
+   [78,2,"Hand-in"],
+   [84,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[

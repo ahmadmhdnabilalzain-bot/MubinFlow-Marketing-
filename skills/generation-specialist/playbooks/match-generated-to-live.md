@@ -74,7 +74,7 @@ agrees with nothing in the live footage.
 - Live and generated differ in frame rate: the editor decides between
   frame blending, re-time or choosing another model's rate; you say which
   rate the model offers [S31].
-- The match fails twice: stop generating; ask the producer for a re-shot insert
+- The match fails twice: stop generating; ask the producer for another file
   from the client ([stall plan](stall-plan-no-photographs.md)).
 
 ## Quality gate

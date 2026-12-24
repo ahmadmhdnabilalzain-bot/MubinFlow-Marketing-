@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1633228386",
+   "hash":"7e5bfa2db3",
    "tags":[
    "read","video","planning","consent","scripts","captions","client",
    "editing"
@@ -31,7 +31,7 @@
   ]},
   {"file":
    "ai-video.md",
-   "hash":"d4a3c0e0c7",
+   "hash":"1010c1f97a",
    "tags":[
    "real","voice","client","compliance","content","checked","tools",
    "arabic"
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"1ae926be2d",
+   "hash":"82ab4a0dad",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[
@@ -70,13 +70,13 @@
    [45,2,"Speed and motivation"],
    [59,2,"Focal length, distance and what it does"],
    [86,2,"Stabilisation"],
-   [101,2,"Frame rate and shutter"],
-   [158,2,"What a phone can and cannot do"],
-   [183,2,"The UAE's practical problems"],
-   [199,2,"Failure modes and what to check first"],
-   [210,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
-   [223,2,"Numbers for lenses and depth of field (computed 2026-12…"],
-   [262,2,"Choosing"]
+   [102,2,"Frame rate and shutter"],
+   [159,2,"What a phone can and cannot do"],
+   [184,2,"The UAE's practical problems"],
+   [200,2,"Failure modes and what to check first"],
+   [211,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
+   [224,2,"Numbers for lenses and depth of field (computed 2026-12…"],
+   [263,2,"Choosing"]
   ]},
   {"file":
    "captions.md",
@@ -247,27 +247,27 @@
   ]},
   {"file":
    "framing-composition.md",
-   "hash":"142ecba059",
+   "hash":"81f66bff44",
    "tags":[
-   "frame","person","subject","shot","judgment","wide","phone","close"
+   "frame","person","shot","subject","judgment","wide","phone","close"
   ],"sections":[
    [1,1,"Cinematography: framing and composition"],
-   [18,2,"What the agent does and what a person does"],
-   [27,2,"Shot sizes and what each is for"],
-   [56,2,"Headroom, lead room, eyelines"],
-   [84,2,"Thirds, and when to break them"],
-   [101,2,"Depth, layers, leading lines"],
-   [117,2,"Vertical, horizontal, and framing once for two shapes"],
-   [151,2,"Cuts, screen direction and shooting for the edit"],
-   [179,2,"Arabic and right-to-left"],
-   [197,2,"Subject recipes: the two or three compositions that work"],
-   [199,3,"Product"],
-   [212,3,"Food"],
-   [224,3,"Interior"],
-   [235,3,"People (staff, founder, customer with consent)"],
-   [248,2,"Common faults and fixes"],
-   [268,2,"Worked mini-example (fictional: Rimal Roastery, 20 seco…"],
-   [281,2,"Choosing"]
+   [21,2,"What the agent does and what a person does"],
+   [30,2,"Shot sizes and what each is for"],
+   [59,2,"Headroom, lead room, eyelines"],
+   [87,2,"Thirds, and when to break them"],
+   [104,2,"Depth, layers, leading lines"],
+   [120,2,"Vertical, horizontal, and framing once for two shapes"],
+   [154,2,"Cuts, screen direction and shooting for the edit"],
+   [182,2,"Arabic and right-to-left"],
+   [200,2,"Subject recipes: the two or three compositions that work"],
+   [202,3,"Product"],
+   [215,3,"Food"],
+   [227,3,"Interior"],
+   [238,3,"People (staff, founder, customer with consent)"],
+   [251,2,"Common faults and fixes"],
+   [271,2,"Worked mini-example (fictional: Rimal Roastery, 20 seco…"],
+   [284,2,"Choosing"]
   ]},
   {"file":
    "light-numbers.md",
@@ -280,22 +280,22 @@
   ]},
   {"file":
    "light.md",
-   "hash":"30a1de2b1c",
+   "hash":"cf42386eb2",
    "tags":[
    "light","face","white","lamp","window","side","judgment","phone"
   ],"sections":[
    [1,1,"Cinematography: light"],
-   [14,2,"The four properties of light, in plain terms"],
-   [42,2,"Three-point light and the small-business version"],
-   [70,2,"Exposure for the skin tones of the region"],
-   [104,2,"Mixed light"],
-   [120,2,"Reflective products and glass"],
-   [144,2,"Night, interiors and the UAE's light"],
-   [179,2,"What to ask a client to do with a phone and a window"],
-   [198,2,"Failure modes and what to check first"],
-   [211,2,"More tools a senior reaches for"],
-   [233,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
-   [245,2,"Choosing"]
+   [17,2,"The four properties of light, in plain terms"],
+   [45,2,"Three-point light and the small-business version"],
+   [73,2,"Exposure for the skin tones of the region"],
+   [107,2,"Mixed light"],
+   [123,2,"Reflective products and glass"],
+   [147,2,"Night, interiors and the UAE's light"],
+   [182,2,"What to ask a client to do with a phone and a window"],
+   [201,2,"Failure modes and what to check first"],
+   [214,2,"More tools a senior reaches for"],
+   [236,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
+   [248,2,"Choosing"]
   ]},
   {"file":
    "live.md",
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "music-and-sound.md",
-   "hash":"d47407ae0b",
+   "hash":"3019d4b652",
    "tags":[
    "music","licence","sound","track","library","audio","cleared","video"
   ],"sections":[
@@ -320,12 +320,12 @@
    [8,2,"What a business account may use"],
    [39,2,"Decision rules"],
    [55,2,"Generated music and our targets"],
-   [62,2,"Voice-over"],
-   [74,2,"Mixing"],
-   [79,2,"Live audio"],
-   [84,2,"Why bother with sound"],
-   [90,2,"Failure modes"],
-   [102,2,"Choosing"]
+   [61,2,"Voice-over"],
+   [73,2,"Mixing"],
+   [78,2,"Live audio"],
+   [83,2,"Why bother with sound"],
+   [89,2,"Failure modes"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "performance-creative.md",
@@ -384,7 +384,7 @@
   ]},
   {"file":
    "phone-shooting.md",
-   "hash":"7ba4700176",
+   "hash":"16db2e8b3b",
    "tags":[
    "judgment","phone","edit","films","focus","person","subject","camera"
   ],"sections":[
@@ -395,8 +395,8 @@
    [55,2,"Sound"],
    [67,2,"Stability"],
    [74,2,"Judging footage the agent receives"],
-   [83,2,"Failure modes"],
-   [91,2,"Choosing"]
+   [84,2,"Failure modes"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "photography.md",
@@ -485,7 +485,7 @@
   ]},
   {"file":
    "quality-checklist.md",
-   "hash":"9d29a52ce6",
+   "hash":"083631dda6",
    "tags":[
    "file","client","checked","approval","captions","claims","fails",
    "line"
@@ -680,19 +680,19 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"6712fb4adc",
+   "hash":"41749756e0",
    "tags":[
    "hook","second","first","action","line","video","pay-off","beats"
   ],"sections":[
    [1,1,"Short-form structure: hook, hold, pay-off"],
-   [12,2,"The hook window"],
-   [22,2,"The three beats"],
-   [37,2,"Hook types to choose from"],
-   [55,2,"Rules the agent applies"],
-   [72,2,"Reading a retention curve"],
-   [99,2,"Worked mini-example (fictional: Rimal Roastery)"],
-   [110,2,"Failure modes"],
-   [122,2,"Choosing"]
+   [15,2,"The hook window"],
+   [25,2,"The three beats"],
+   [40,2,"Hook types to choose from"],
+   [58,2,"Rules the agent applies"],
+   [75,2,"Reading a retention curve"],
+   [102,2,"Worked mini-example (fictional: Rimal Roastery)"],
+   [113,2,"Failure modes"],
+   [125,2,"Choosing"]
   ]},
   {"file":
    "talking-head.md",
@@ -712,7 +712,7 @@
   ]},
   {"file":
    "ugc-and-rights.md",
-   "hash":"38788cadab",
+   "hash":"2463528adf",
    "tags":[
    "creator","rights","permit","client","content","posted","briefing",
    "judgment"
@@ -720,11 +720,11 @@
    [1,1,"Creator-made and customer-made content"],
    [10,2,"Three kinds of content"],
    [19,2,"Brief a creator"],
-   [53,2,"Reuse a customer's content"],
-   [66,2,"Rights in plain terms"],
-   [78,2,"Decision points"],
-   [91,2,"Failure modes"],
-   [98,2,"Choosing"]
+   [54,2,"Reuse a customer's content"],
+   [67,2,"Rights in plain terms"],
+   [79,2,"Decision points"],
+   [92,2,"Failure modes"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions.md",

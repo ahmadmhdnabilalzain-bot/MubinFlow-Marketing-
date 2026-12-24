@@ -8,15 +8,15 @@ Verified: 2026-12-14.
 
 Inputs: `client-brief` (goals, markets, languages, conversion events the
 client tracks), `access-checklist`, `measurement-plan`,
-read access to Search Console and analytics, a full-site crawl, server
+Search Console and analytics exports sent in the chat, a full-site crawl, server
 logs if obtainable, staging access if a build is planned.
 
 ## Steps
 
-1. Confirm access and scope. Done when you hold Search Console (every
-   property: domain, each language folder), analytics, CMS read access
-   and a list of hosts. Missing access is a finding, not a blocker.
-2. Pull the baseline from Search Console and analytics: 16 months of
+1. Confirm data and scope; we take no login (4rz). Done when you hold
+   the client's exports (Search Console for each property, analytics)
+   and a list of hosts. A missing export is a finding, not a blocker.
+2. Take the baseline from those exports: 16 months of
    clicks and impressions, brand and non-brand split, top pages, device
    split, country split. Done when the scorecard in the template has
    no blank cells. See [reports](../frameworks/search-console-reports.md).

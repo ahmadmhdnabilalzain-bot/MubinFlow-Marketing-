@@ -1,5 +1,9 @@
 # Plates and elements by model
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when writing the picture request or film clip prompt for a
 background plate, backdrop, looping steam or texture clip, transparent
 element or logo reveal clip, made by Muse Video 2.0, Happy Wan or Nano
@@ -105,8 +109,10 @@ ending.
 
 **Pattern D: looping ambient backdrop (8 s)**
 
+Patterns D to F each start from a made and checked first picture.
+
 ```
-family: muse   mode: text   aspect: 9:16   seconds: 8
+family: muse   mode: image   aspect: 9:16   seconds: 8
 ending: loop-seam   sound: off
 shot: size wide, move locked-off,
   subject "a bowl of Arabic coffee beans on a marble counter",
@@ -121,7 +127,7 @@ loop is checked on the seam by the studio's `loop` check, not trusted.
 **Pattern E: reveal plate for a logo (4 s)**
 
 ```
-family: muse   mode: text   aspect: 16:9   seconds: 4
+family: muse   mode: image   aspect: 16:9   seconds: 4
 ending: reveal   sound: off
 shot: size medium, move push-in, speed slow,
   subject "a dark stone slab",
@@ -142,7 +148,7 @@ The builder flags both.
 **Pattern F: texture or cloth plate (6 s)**
 
 ```
-family: happy-wan   mode: text   aspect: 9:16   seconds: 6
+family: happy-wan   mode: image   aspect: 9:16   seconds: 6
 ending: hero-hold   sound: off
 shot: size close-up, move locked-off,
   subject "folds of ivory silk",

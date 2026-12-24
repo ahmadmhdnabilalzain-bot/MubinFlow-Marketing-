@@ -118,7 +118,8 @@ director no way to cut on the day.
 - Specifying a look the tool cannot produce.
 - A script with no spoken test.
 - No B-roll for a claim.
-- A voice-over cloned from a real person without consent.
+- A voice-over cloned from a real person, with
+  consent or without.
 - A drone shot with no cleared route.
 
 ## Choosing (additional)

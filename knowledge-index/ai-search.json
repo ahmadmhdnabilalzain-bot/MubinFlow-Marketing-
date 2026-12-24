@@ -393,22 +393,22 @@
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"b421483fbc",
+   "hash":"6c56da2872",
    "tags":[
-   "access","facts","page","search","check","steps","test","arabic"
+   "facts","page","access","search","check","steps","test","arabic"
   ],"sections":[
    [1,1,"Playbook: AI visibility audit"],
    [6,2,"Inputs"],
-   [12,2,"Steps"],
-   [48,2,"Settings and commands, read or run 2026-12-14"],
-   [73,2,"Advanced methods"],
-   [87,2,"More Choosing"],
-   [98,2,"More traps"],
-   [105,2,"Decision points"],
-   [113,2,"Quality gate"],
-   [118,2,"Output"],
-   [125,2,"Failure modes"],
-   [132,2,"Choosing the depth"]
+   [13,2,"Steps"],
+   [49,2,"Settings and commands, read or run 2026-12-14"],
+   [74,2,"Advanced methods"],
+   [88,2,"More Choosing"],
+   [99,2,"More traps"],
+   [106,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [119,2,"Output"],
+   [126,2,"Failure modes"],
+   [133,2,"Choosing the depth"]
   ]},
   {"file":
    "first-90-days.md",

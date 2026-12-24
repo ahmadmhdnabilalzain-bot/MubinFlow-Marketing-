@@ -64,8 +64,8 @@ date read before acting.
   per cent of the sign area, and a second language in Latin letters;
   no third-party product may appear [S8307]. For an Abu Dhabi shopfront
   the lockup must be drawn for that content, not the full brand sheet.
-  Dubai and the other emirates have their own rules: ask the client's
-  landlord or the emirate's authority for the page of the day; this pack
+  Dubai and the other emirates have their own rules: have the client ask
+  their landlord or the emirate's authority for the page of the day; this pack
   has read only the Abu Dhabi text.
 - Federal Decree-Law No. 36 of 2021 governs trade marks; the practice
   guide names the kinds of mark the register takes and says the register

@@ -1,5 +1,8 @@
 # Cinematography: framing and composition
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read when planning what is in the frame: shot sizes, where the
 subject sits, how to frame for vertical and horizontal, and how to
 frame a product, food, an interior or a person. The agent writes the

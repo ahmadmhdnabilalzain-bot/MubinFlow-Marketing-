@@ -45,7 +45,7 @@
 The case is in the `creative-brief`; this document adds its own part.
 
 - Case of: `creative-brief` v1.
-- Copy asset whose hook is shown: `sah_c0310_img_4x5_en_v1`.
+- Copy asset whose hook is shown: `sah_c0311_img_4x5_en_v1`.
 - First frame (first two seconds): the reception image with the question line
   across its top third.
 
