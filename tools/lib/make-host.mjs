@@ -6,6 +6,7 @@
 // kept. Run under tsx; the packages' TypeScript loads on first use.
 import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
+import { barless } from './sector-bar-door.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { inScope } from './scope-languages.mjs';
@@ -175,13 +176,15 @@ function metered(inner, spec, deps, lc) {
     const got = await gatedCommand({ provider: 'anthropic', model,
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits) },
     async (k) => {
-      const end = await guideless(inner).run({ ...r, model,
+      const said = [];
+      const end = await barless(guideless(inner), said).run({ ...r, model,
         system: withKnowledge(r.system, k),
         first: withPassages(r.first, k) });
       return { costUsd: end.costMicros == null ? null
         : end.costMicros / 1e6, units: unitsOf(end),
         followed: end.followed,
-        requestId: randomUUID(), answer: end };
+        requestId: randomUUID(), answer: end,
+        barSaid: said.join('\n') };
     });
     return got.answer;
   }) };

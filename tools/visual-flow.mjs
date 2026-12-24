@@ -51,6 +51,7 @@ import {
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
 import { NO_REFERENCES, optionsOf } from './lib/visual-flow-args.mjs';
 import { runCommand } from './lib/visual-flow-commands.mjs';
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = readOrderFile, write = writeOrderFile; // stamped (4aj)
@@ -260,7 +261,10 @@ export async function main(argv) {
     await run(file, opts);
     await intakeRivalStep(file); // LEDGER 4yj
   } else {
-    await runCommand(cmd, file, rec, opts, { ...makeDeps(), step, build });
+    // every website call of the command carries the order's sector
+    // bar (5af): the order is the file the command names
+    await withOrderFile(file, () => runCommand(cmd, file, rec, opts,
+      { ...makeDeps(), step, build }));
   }
 }
 
