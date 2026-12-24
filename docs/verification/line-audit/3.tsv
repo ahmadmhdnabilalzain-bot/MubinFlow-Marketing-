@@ -53,3 +53,17 @@ docs/benchmarks/higgsfield/image-main-models.md	81	f3af86523233	31fe9ef831f4	1	D
 docs/benchmarks/higgsfield/image-other-models.md	44	248291ba9e26	b72b34061b68	1	Describes other picture models' limits and marketing studio options.
 docs/benchmarks/higgsfield/image-tools-and-studios.md	72	02f0441fe301	2a05485077ef	1	Lists cut-out, outpaint, enlargement and studio picture tools.
 docs/benchmarks/higgsfield/index.md	30	0fa01022e1ed	-	0	Indexes the files in the Higgsfield benchmark folder.
+docs/benchmarks/higgsfield/reference-the-fall-edit.md	271	473993de7088	-	0	Breaks the reference film into cuts, shot lengths and sound timing.
+docs/benchmarks/higgsfield/reference-the-fall.md	213	297cd75a6fad	608ca569d7bb	1	Keeps the reference film's full prompt and first marks verbatim.
+docs/benchmarks/higgsfield/samples-cinema-kling-2.md	275	9f4fe5e0cb2d	-	0	Records cinema and Kling film samples seven to fourteen, marked.
+docs/benchmarks/higgsfield/samples-cinema-kling-3.md	277	aad19a03fafb	-	0	Records Kling samples fifteen to twenty-two with drone walkthroughs.
+docs/benchmarks/higgsfield/samples-cinema-kling-4.md	84	1d29ce57c426	-	0	Records three Turbo and reference-edit samples with their faults.
+docs/benchmarks/higgsfield/samples-cinema-kling.md	251	2508a8e08496	-	0	Records first six Cinema Studio samples with prompts and faults.
+docs/benchmarks/higgsfield/samples-happy-wan-2.md	200	7132f60adf6f	-	0	Records long Happy Wan Prime music video samples with palette locks.
+docs/benchmarks/higgsfield/samples-happy-wan.md	255	9d1e424bb47c	-	0	Records Happy Wan multi-shot samples in film, anime and toy styles.
+docs/benchmarks/higgsfield/samples-other-video-2.md	273	5d0f31082b71	-	0	Records MiniMax paper diorama and Veo samples with timed cuts.
+docs/benchmarks/higgsfield/samples-other-video-3.md	191	ba26b1e06a42	-	0	Records Veo, FLUX and Grok video samples with prompt lessons.
+docs/benchmarks/higgsfield/samples-other-video.md	241	284631299f4a	-	0	Records MAGI-2 animation and photoreal samples with shot timings.
+docs/benchmarks/higgsfield/samples-pictures-2.md	275	1641039add22	-	0	Records still picture samples nine to seventeen across two models.
+docs/benchmarks/higgsfield/samples-pictures-3.md	265	06354edfddde	-	0	Records still picture samples eighteen to twenty-six with faults.
+docs/benchmarks/higgsfield/samples-pictures-4.md	271	5878aceae151	-	0	Records Seedream still samples twenty-seven to thirty-five with marks.

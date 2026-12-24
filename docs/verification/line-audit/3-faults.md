@@ -58,8 +58,13 @@ Line numbers are those of the text as read.
   default and Seedance beside Happy Wan. Now marked superseded.
 - docs/benchmarks/higgsfield/audio-models.md lines 41-49: music bed with no
   plan condition. Now states it.
-- docs/benchmarks/higgsfield/apps-marketing-studio-presets.md and
-  apps-viral-presets.md: said pick presets that choose their own model. Now
-  marked as looks to study only.
+- docs/benchmarks/higgsfield/apps-marketing-studio-presets.md line 57: said
+  pick presets that choose their own model. Now marked as looks to study only,
+  since only the named models are used.
+- docs/benchmarks/higgsfield/apps-viral-presets.md line 68: said pick presets
+  for client work that choose their own model. Now marked as looks to study
+  only, for the same reason.
 - docs/benchmarks/higgsfield/apps-match-cut-tracelab.md: a music option with
   unfound licence and no warning. Now says set it off.
+- docs/benchmarks/higgsfield/reference-the-fall.md line 5: linked a pattern
+  file that does not exist. Now links skills/motion-design/sample-patterns.md.
