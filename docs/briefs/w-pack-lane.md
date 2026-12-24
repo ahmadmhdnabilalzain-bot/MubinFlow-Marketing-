@@ -14,9 +14,17 @@ must be able to use it.
 
 ## Do
 
-1. Read `org/settled/README.md`, then every file of `org/settled/`. The
-   README's rulings stand above the topic files. What it lists as open, and
-   any entry marked for the owner, is left alone.
+1. Read `org/settled/README.md`, then `org/settled/ANSWERS.md` whole. The
+   README's rulings stand above everything there, also where a line says
+   OWNER or open. Only the three things the README itself lists as open are
+   left alone. For the places in your packs, search the topic files for the
+   pack's name; you need not read those files whole.
+   We sell: website, logo and brand kit, social content (with its
+   scheduling), search and AI search, paid ads with replies. Not sold: email
+   or WhatsApp campaigns, hosting or domains, shoots, UGC and influencers
+   until talent signs up, naming, change orders. A playbook wholly about
+   something not sold is kept, marked at its top "Advice only: not a service
+   we sell", and nothing sends an agent to offer it.
 2. Read EVERY file of your packs from first line to last: not a search. Keep
    a list as you go (`docs/verification/pack-lane-<lane>.txt`: file, whole
    or not, what was mended).

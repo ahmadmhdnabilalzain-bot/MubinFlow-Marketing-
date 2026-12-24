@@ -124,6 +124,12 @@
             "8 words or more, signed headline exempt (and the",
             "other four judge-standards files)"
           ]
+        },
+        {
+          "file": "skills/creative-director/checklists/review-bar.md",
+          "line": 10,
+          "says": "8 words or more fails, bar the signed concept's",
+          "becomes": "stands"
         }
       ]
     },
@@ -218,6 +224,12 @@
           "line": 188,
           "says": "hook 4 to 6",
           "becomes": "Condition: hook"
+        },
+        {
+          "file": "skills/creative-director/checklists/script-review.md",
+          "line": 29,
+          "says": "every on-screen line is 4 to 6 words",
+          "becomes": "for script hooks only"
         }
       ]
     },
@@ -345,6 +357,12 @@
           "line": 36,
           "says": "2.5 to 3",
           "becomes": "Plan at 2.5"
+        },
+        {
+          "file": "skills/creative-director/checklists/script-review.md",
+          "line": 36,
+          "says": "explainer: at most 2.5 words a second, 3 in one line",
+          "becomes": "stands as the explainer condition"
         }
       ]
     },
@@ -649,6 +667,18 @@
           "file": "packages/engine/src/marketing/preflight-words.ts",
           "line": 25,
           "says": "a claim needing a substantiation record",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 54,
+          "says": "only and first need whole-market proof; avoid",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/stop-rules.md",
+          "line": 59,
+          "says": "stop when no evidence file",
           "becomes": "stands"
         }
       ]
@@ -1052,6 +1082,24 @@
             "legal"
           ],
           "becomes": "formal but warm MSA unless asked"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "arabic-register.md"
+          ],
+          "line": 8,
+          "says": "MSA default; dialect only when the client asks (4rh)",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
+          ],
+          "line": 34,
+          "says": "MSA warm, or Khaleeji when brand voice calls for it",
+          "becomes": "a dialect only when the client asks (4rh)"
         }
       ]
     },
@@ -1210,6 +1258,12 @@
           "line": 196,
           "says": "hold and ask",
           "becomes": "Refused; say the category"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 71,
+          "says": "naming a rival is stop-and-ask",
+          "becomes": "stands"
         }
       ]
     },
@@ -1719,6 +1773,12 @@
           "line": 125,
           "says": "chance-game regulator not read",
           "becomes": "read now"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 26,
+          "says": "says the executive regulation was not opened",
+          "becomes": "cite Art 33, read since (local-reads s8)"
         }
       ]
     },
@@ -1866,6 +1926,120 @@
           "line": 92,
           "says": "full seven steps for a slogan or name",
           "becomes": "after launch"
+        }
+      ]
+    },
+    {
+      "id": "instagram-hashtag-limit",
+      "question": "How many hashtags may an Instagram caption carry?",
+      "answer": "At most 5; use 3 to 5.",
+      "condition": [
+        "A platform ad guide page lists 30 for feed video ads",
+        "only."
+      ],
+      "authority": [
+        "Instagram Help Center as cited S156/S126 in the",
+        "packs"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "hashtags-and-keywords.md"
+          ],
+          "line": 16,
+          "says": "one number: five",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/platform-specs/organic/instagram.md",
+          "line": 195,
+          "says": "over 5 blocks the post",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "vertical-cutdowns.md"
+          ],
+          "line": 77,
+          "says": "reference gives 30",
+          "becomes": "say 5 for an organic post"
+        },
+        {
+          "file": "skills/platform-specs/quick-reference.md",
+          "line": 10,
+          "says": "an ads guide page lists 30",
+          "becomes": "keep, marked as ads only"
+        }
+      ]
+    },
+    {
+      "id": "arabic-check-name",
+      "question": "Which check must Arabic pass before it is served?",
+      "answer": [
+        "The Arabic gate with the Opus second check (4me,",
+        "4mn)."
+      ],
+      "condition": [
+        "The three-reader panel is an extra read; alone it",
+        "passes nothing."
+      ],
+      "authority": "LEDGER.md 4me and 4mn (owner, 16 and 17 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
+          "line": 8,
+          "says": "the gate is the check",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/preflight-check.md",
+          "line": 113,
+          "says": "names the older 4er checks",
+          "becomes": "name the Arabic gate"
+        },
+        {
+          "file": "skills/compliance/child-product-claims.md",
+          "line": 59,
+          "says": "names the older 4er checks",
+          "becomes": "name the Arabic gate"
+        },
+        {
+          "file": "skills/blender/arabic-and-uae.md",
+          "line": 40,
+          "says": "frames pass read-back, shaping and the panel",
+          "becomes": "add the Arabic gate record"
+        }
+      ]
+    },
+    {
+      "id": "copy-playbook-count",
+      "question": [
+        "How many copywriter playbooks may a deliverable",
+        "name?"
+      ],
+      "answer": [
+        "Any playbook in the folder; the template's count is",
+        "out of date."
+      ],
+      "condition": null,
+      "authority": "the folder skills/copywriter/playbooks, read 24 Dec",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/templates/copy-deliverable.md",
+          "line": 32,
+          "says": "says ten playbooks; the folder holds more",
+          "becomes": "drop the number"
         }
       ]
     }
