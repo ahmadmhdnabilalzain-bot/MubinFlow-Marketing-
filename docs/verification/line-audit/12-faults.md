@@ -136,3 +136,5 @@ Line numbers are those of the text as read.
 - org/service-scope.json line 80: said "hosting" is one of the priced, costed
   services; now NOT EDITED: remove, with its row in org/prices.json and
   tools/prices.test.mjs. Why: 4rz: we never host.
+- docs/standards/skill-matrix-project-manager.md: said the pack still
+  describes a call with people; it no longer does.

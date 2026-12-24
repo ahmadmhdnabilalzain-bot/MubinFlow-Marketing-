@@ -2,7 +2,7 @@ docs/standards/creative-director-matrix-part-2.md	189	fd57e15fb22d	7c2dc2d133e0	
 docs/standards/external-skills.md	49	1a85af7e8e22	-	0	Governs importing public skills: licence, strip, record, check
 docs/standards/fixture-clients.md	130	b36216945ecb	-	0	Gives the four invented clients' figures for examples and sums
 docs/standards/hand-offs.md	388	be5fd2304160	601d0aff27c0	4	Decides who signs off, releases, and what never happens automatically
-docs/standards/judge-standards.md	2886	be52b00b45cf	-	10	Scores every piece: floor guidelines, rubric weights and references per kind
+docs/standards/judge-standards.md	2234	8bb5989fcf8b	-	11	Scores every piece: floor guidelines, rubric weights and references per kind
 docs/standards/knowledge-pack.md	301	419c90f1b36b	d42e98a9f90b	2	Sets how every pack is built, sourced, evaluated and accepted
 docs/standards/logo-bans.md	381	094e2eeb95b5	-	3	Blacklists 150 logo faults that designers and judges must refuse
 docs/standards/product-policy.md	296	c9dc7cc33d5c	-	3	Says which agents act alone, standing, or need a person
@@ -17,7 +17,7 @@ docs/standards/product-policy-9.md	113	4e89d423b24c	-	1	Lists lifecycle rows for
 docs/standards/quality-bar.md	324	fb831920f08c	c91842279452	2	scores each finished piece against references, failures refuse it
 docs/standards/seo-geo-answer-blocks.md	32	fa537e81f39e	c8465f88d020	2	put a plain answer paragraph under every heading
 docs/standards/seo-geo-bans.md	493	7bb5e00734a4	df9f19515e0e	2	never break any of the owner's search bans
-docs/standards/skill-matrix-account-manager.md	301	f0aae2a43047	0e818ee15984	3	turn requests into briefs, keep scope, report, escalate
+docs/standards/skill-matrix-account-manager.md	302	280098cc987f	-	3	turn requests into briefs, keep scope, report, escalate
 docs/standards/skill-matrix-app-marketing.md	224	4e859f26cc74	9e5992ee4956	1	prove app listing, ads, retention and launch skills
 docs/standards/skill-matrix-app.md	499	81e475a5d38b	f38d1df2b925	4	prove each client and operator screen works, safely, well
 docs/standards/skill-matrix-arabic-editor.md	360	0cf26bdac7f0	87ab4c6308d2	2	find and fix Arabic faults before anything leaves
