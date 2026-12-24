@@ -170,45 +170,45 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"f29da2b555",
+   "hash":"73d8a2f2d4",
    "tags":[
-   "films","cost","client","counted","rate","claude","lines","month"
+   "films","client","cost","counted","rate","claude","licensed","month"
   ],"sections":[
    [1,1,"Cost sheet: Package C, daily, 30 posts in the period (3…"],
    [8,2,"Assumed mix (change here only)"],
-   [16,2,"Lines (USD, one period)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [17,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [56,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"e6dbb29e3d",
+   "hash":"17871d9221",
    "tags":[
-   "films","cost","client","counted","rate","claude","lines","month"
+   "films","client","cost","counted","rate","claude","licensed","month"
   ],"sections":[
    [1,1,"Cost sheet: Package B, four times a week, 17 posts in t…"],
    [8,2,"Assumed mix (change here only)"],
-   [16,2,"Lines (USD, one period)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [17,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [56,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"a21e571d09",
+   "hash":"9a31bc40ea",
    "tags":[
-   "films","cost","client","counted","rate","claude","lines","month"
+   "films","client","cost","counted","rate","claude","licensed","month"
   ],"sections":[
    [1,1,"Cost sheet: Package A, twice a week, 9 posts in the per…"],
    [8,2,"Assumed mix (change here only)"],
-   [16,2,"Lines (USD, one period)"],
-   [36,2,"How the cost moves"],
-   [41,2,"Apart, at cost, not multiplied"],
-   [44,2,"Unverified and assumptions"],
-   [54,2,"Re-estimate when"]
+   [17,2,"Lines (USD, one period)"],
+   [37,2,"How the cost moves"],
+   [42,2,"Apart, at cost, not multiplied"],
+   [45,2,"Unverified and assumptions"],
+   [56,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",

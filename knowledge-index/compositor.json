@@ -788,35 +788,35 @@
   ]},
   {"file":
    "nakhil-screen-and-solve.md",
-   "hash":"aa9125449c",
+   "hash":"20f8431b11",
    "tags":[
-   "screen","track","phone","solve","needs","plane","show","table"
+   "screen","track","phone","solve","show","needs","plane","table"
   ],"sections":[
    [1,1,"Example: Nakhil Pay, app screen and 3D title"],
    [8,2,"Brief"],
-   [14,2,"Reading the brief"],
-   [25,2,"Route chosen"],
-   [41,2,"Alternatives rejected"],
-   [52,2,"Gate and hand-in"],
-   [57,2,"Choosing"],
-   [78,2,"Traps"],
-   [89,2,"Decision rule"]
+   [16,2,"Reading the brief"],
+   [27,2,"Route chosen"],
+   [43,2,"Alternatives rejected"],
+   [54,2,"Gate and hand-in"],
+   [59,2,"Choosing"],
+   [80,2,"Traps"],
+   [91,2,"Decision rule"]
   ]},
   {"file":
    "qamar-matte-and-clean.md",
-   "hash":"867c759e9a",
+   "hash":"e649819254",
    "tags":[
    "edge","model","hand","wall","matte","patch","plate","reading"
   ],"sections":[
    [1,1,"Example: Qamar Cafe, model matte and a clean plate"],
    [8,2,"Brief"],
-   [14,2,"Reading the brief"],
-   [22,2,"Route chosen"],
-   [38,2,"Alternatives rejected"],
-   [49,2,"Gate and hand-in"],
-   [55,2,"Choosing"],
-   [75,2,"Traps"],
-   [85,2,"Decision rule"]
+   [16,2,"Reading the brief"],
+   [24,2,"Route chosen"],
+   [40,2,"Alternatives rejected"],
+   [51,2,"Gate and hand-in"],
+   [57,2,"Choosing"],
+   [77,2,"Traps"],
+   [87,2,"Decision rule"]
   ]},
   {"file":
    "relight-with-depth.md",

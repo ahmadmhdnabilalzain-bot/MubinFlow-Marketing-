@@ -1224,7 +1224,7 @@
   ]},
   {"file":
    "reference-analysis.md",
-   "hash":"46e1ffdde2",
+   "hash":"85c945a6fd",
    "tags":[
    "reference","principle","work","brief","frame","line","assets","board"
   ],"sections":[
@@ -1234,11 +1234,11 @@
    [39,2,"2. Separate the principle from the work"],
    [72,2,"3. Build the moodboard so it steers"],
    [86,2,"Worked example (Sahaab Skin Clinic)"],
-   [100,2,"Using the Meta Ad Library as a reference source"],
-   [113,2,"Failure modes"],
-   [123,2,"What the sources add, read 14 Dec 2026"],
-   [133,2,"Choosing"],
-   [146,2,"More traps"]
+   [102,2,"Using the Meta Ad Library as a reference source"],
+   [115,2,"Failure modes"],
+   [125,2,"What the sources add, read 14 Dec 2026"],
+   [135,2,"Choosing"],
+   [148,2,"More traps"]
   ]},
   {"file":
    "render-plan-review.md",

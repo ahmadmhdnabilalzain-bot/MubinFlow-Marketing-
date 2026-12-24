@@ -49179,7 +49179,7 @@
   },
   {
    "id": "skills/blender/library/characters/playbook-char-crowd-mocap.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "do not (LEDGER 4gx). ⏎ client's video of a performer who ",
@@ -57477,8 +57477,9 @@
    "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "customer must come out of the cafe plate. ⏎ - No screen: ",
-    "the matte must come from a model or hand roto."
+    "customer must come out of the cafe plate. It is for nearby ",
+    "office staff who ⏎ - No screen: the matte must come from a ",
+    "model or hand roto."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60367,6 +60368,51 @@
     "and a cheaper shape lowers the cost and never the amount. ",
     "⏎ client. Method: say so plainly; never cost a person we ",
     "do not hire."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/costing-analyst/examples/package-daily.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Generated music never goes to a client. The licensed ",
+    "track has no known"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/costing-analyst/examples/package-four-times-a-week.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Generated music never goes to a client. The licensed ",
+    "track has no known"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/costing-analyst/examples/package-twice-a-week.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "- Generated music never goes to a client. The licensed ",
+    "track has no known"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72208,10 +72254,12 @@
     "skills/film-producer/library/m10/playbook-event-and-anim",
     "ation-brief.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "four fields: must be real, rules, default route, claim."
+    "four fields: must be real, rules, default route, claim. ⏎ ",
+    "lets a child try the chair before any treatment; the films ",
+    "must get the parent"
    ],
    "check": "review",
    "reasonKey": "guidance",

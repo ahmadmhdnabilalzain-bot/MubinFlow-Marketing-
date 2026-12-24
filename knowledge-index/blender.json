@@ -52,7 +52,7 @@
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"a684717515",
+   "hash":"778e610007",
    "tags":[
    "film","fits","rendering","template","cost","frame","defaults",
    "formats"
@@ -62,12 +62,12 @@
    [36,2,"1. Why the fast creators are fast"],
    [44,2,"2. The kit (build once, reuse)"],
    [65,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
-   [87,2,"4. Settings that look expensive and cost little"],
-   [122,2,"5. Variation without sameness"],
-   [136,2,"6. Batch rendering and recovery"],
-   [153,2,"7. Quality gate (every film, every day)"],
-   [166,2,"8. What to improve each week"],
-   [173,2,"9. Choosing: what fits, what does not (4gx)"]
+   [89,2,"4. Settings that look expensive and cost little"],
+   [124,2,"5. Variation without sameness"],
+   [138,2,"6. Batch rendering and recovery"],
+   [155,2,"7. Quality gate (every film, every day)"],
+   [168,2,"8. What to improve each week"],
+   [175,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-generated-hybrid.md",
@@ -744,7 +744,7 @@
   ]},
   {"file":
    "playbook-creator.md",
-   "hash":"7a06adf451",
+   "hash":"3a43cf4539",
    "tags":[
    "captions","first","sound","vertical","clips","hook","reframe","check"
   ],"sections":[
@@ -778,20 +778,20 @@
   ]},
   {"file":
    "playbook-live-action.md",
-   "hash":"901a146775",
+   "hash":"30fe29734f",
    "tags":[
    "clips","film","camera","file","grade","look","interviews","shot"
   ],"sections":[
    [1,1,"Playbook: live-action film"],
-   [15,2,"Trigger"],
-   [20,2,"Engine today"],
-   [30,2,"Steps"],
-   [68,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [90,2,"Output"],
-   [95,2,"Failure modes"],
-   [104,2,"Effort"],
-   [110,2,"Choosing"]
+   [17,2,"Trigger"],
+   [22,2,"Engine today"],
+   [32,2,"Steps"],
+   [70,2,"Decision points"],
+   [83,2,"Quality gate"],
+   [92,2,"Output"],
+   [97,2,"Failure modes"],
+   [106,2,"Effort"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "playbook-motion-led.md",
@@ -813,20 +813,20 @@
   ]},
   {"file":
    "playbook-product.md",
-   "hash":"1de30fb007",
+   "hash":"a8fe4e8a1f",
    "tags":[
    "product","film","packshots","colour","hero","pack","shot","brand"
   ],"sections":[
    [1,1,"Playbook: product film"],
-   [15,2,"Trigger"],
-   [22,2,"Engine today"],
-   [32,2,"Steps"],
-   [67,2,"Decision points"],
-   [79,2,"Quality gate"],
-   [87,2,"Output"],
-   [91,2,"Failure modes"],
-   [99,2,"Effort"],
-   [105,2,"Choosing"]
+   [16,2,"Trigger"],
+   [24,2,"Engine today"],
+   [34,2,"Steps"],
+   [69,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [89,2,"Output"],
+   [93,2,"Failure modes"],
+   [101,2,"Effort"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "python-headless.md",
@@ -1654,18 +1654,18 @@
   ]},
   {"file":
    "playbook-char-crowd-mocap.md",
-   "hash":"700b09240e",
+   "hash":"dcf0f3cfac",
    "tags":[
-   "hero","crowds","read","capture","clothes","extras","files","overlay"
+   "hero","crowds","read","capture","clothes","extras","ffmpeg","files"
   ],"sections":[
    [1,1,"Playbook: captured motion and crowds"],
    [17,2,"Choosing"],
    [26,2,"Trigger"],
    [34,2,"Steps"],
-   [59,2,"Decision points"],
-   [65,2,"Quality gate"],
-   [71,2,"Worked example: Rimal Roastery"],
-   [84,2,"Failure modes"]
+   [61,2,"Decision points"],
+   [67,2,"Quality gate"],
+   [73,2,"Worked example: Rimal Roastery"],
+   [89,2,"Failure modes"]
   ]},
   {"file":
    "playbook-char-lipsync-talker.md",

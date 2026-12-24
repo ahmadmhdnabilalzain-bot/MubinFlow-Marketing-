@@ -402,7 +402,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "action-cut-rules.md",
-   "hash":"51f1290acc",
+   "hash":"ee095e6603",
    "tags":[
    "shot","frame","reference","action","rules","film","dust","fits"
   ],"sections":[
@@ -433,7 +433,7 @@
   ]},
   {"file":
    "attention-in-the-emirates.md",
-   "hash":"2eeca940f9",
+   "hash":"1212deb190",
    "tags":[
    "filmed","read","first","fits","opening","faces","five","leaders"
   ],"sections":[
@@ -441,9 +441,9 @@
    [11,2,"What the pieces share"],
    [31,2,"What it does not tell you"],
    [40,2,"Rules for the cut"],
-   [53,2,"Using the five leaders"],
-   [62,2,"Choosing"],
-   [76,2,"Traps"]
+   [54,2,"Using the five leaders"],
+   [63,2,"Choosing"],
+   [77,2,"Traps"]
   ]},
   {"file":
    "cinema-master-route.md",
@@ -1051,7 +1051,7 @@
   ]},
   {"file":
    "playbook-auto-assembly.md",
-   "hash":"62dbddd584",
+   "hash":"eca322c1ec",
    "tags":[
    "shots","note","first","list","watching","detector","minimum","brief"
   ],"sections":[

@@ -244,19 +244,19 @@
   ]},
   {"file":
    "camera-specs-and-flicker.md",
-   "hash":"c00e693ea5",
+   "hash":"b1d1026849",
    "tags":[
    "prores","arriraw","alexa","format","drive","bodies","s38800","xtreme"
   ],"sections":[
    [1,1,"Camera bodies: rates, codecs, media, temperature, licen…"],
    [9,2,"Rules first"],
    [28,2,"Body summary [S38800] [S38801] [S34201]"],
-   [53,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
-   [77,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
-   [103,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
-   [139,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
-   [158,2,"Worked case: a 2-second action at 24 fps playback"],
-   [173,2,"Checks"]
+   [55,2,"Licences (ALEXA 35 and Xtreme Base bodies) [S38800] [S3…"],
+   [79,2,"ALEXA 35: maximum fps by format and codec [S38800]"],
+   [105,2,"ALEXA 35 Xtreme: maximum fps by format and codec [S3880…"],
+   [141,2,"ALEXA Mini LF (large format, 4448 x 3096) [S34201]"],
+   [160,2,"Worked case: a 2-second action at 24 fps playback"],
+   [175,2,"Checks"]
   ]},
   {"file":
    "durations-and-versions.md",
@@ -505,16 +505,16 @@
   ]},
   {"file":
    "playbook-event-and-animation-brief.md",
-   "hash":"c077d8de49",
+   "hash":"21c48b8eb3",
    "tags":[
-   "plan","animated","event","film","sectors","animatic","camera","lock"
+   "plan","animated","film","event","sectors","animatic","camera","lock"
   ],"sections":[
    [1,1,"Playbook: plan an event film or an animated film"],
    [9,2,"Brief to hand-in"],
    [15,2,"Steps"],
    [28,2,"Quality gate"],
    [35,2,"Worked example (invented firm: Marsa Dental, Dubai)"],
-   [47,2,"Choosing"]
+   [49,2,"Choosing"]
   ]},
   {"file":
    "playbook-plan-a-hybrid-film.md",
@@ -911,7 +911,7 @@
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"5efcd9fba1",
+   "hash":"b1c10a25b3",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
@@ -925,9 +925,9 @@
    [130,2,"Output"],
    [135,2,"Failure modes"],
    [146,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
-   [157,2,"Effort"],
-   [161,2,"Traps"],
-   [169,2,"Choosing"]
+   [158,2,"Effort"],
+   [162,2,"Traps"],
+   [170,2,"Choosing"]
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
@@ -951,7 +951,7 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"8cd050b1fe",
+   "hash":"e9494ff8b1",
    "tags":[
    "plan","shot","film","done","master","client's","person","versions"
   ],"sections":[
@@ -965,9 +965,9 @@
    [109,2,"Output"],
    [114,2,"Failure modes"],
    [122,2,"Worked mini-example"],
-   [133,2,"Effort"],
-   [138,2,"Traps"],
-   [146,2,"Choosing"]
+   [135,2,"Effort"],
+   [140,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "plan-a-multi-shot-action-film.md",

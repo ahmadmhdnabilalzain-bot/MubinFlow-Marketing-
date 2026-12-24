@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15670069
+   "bytes": 15671253
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11197324
+   "bytes": 11197666
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12879513
+   "bytes": 12880697
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13841895
+   "bytes": 13843079
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11242103
+   "bytes": 11242733
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129797
+   "bytes": 6129927
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10516814
+   "bytes": 10517444
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571104
+   "bytes": 6571234
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11161216
+   "bytes": 11161846
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10164582
+   "bytes": 10165541
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431019
+   "bytes": 431150
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379058
+   "bytes": 379189
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308764
+   "bytes": 308895
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260196
+   "bytes": 260327
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5427449
+   "bytes": 5428633
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4489541
+   "bytes": 4489883
   },
   "social-content/rules": {
    "files": 34,
@@ -14062,9 +14062,9 @@
     "b4-daily-production-line.md": [
      "The daily production line: a new Blender film e...",
      "Verified: 2026-12-14 (read in full; Blender 5.3...",
-     "412e7a7eb4d0cd04",
+     "db961cd052c12704",
      "craft",
-     9228
+     9336
     ],
     "b4-generated-hybrid.md": [
      "Combining Blender with generated footage, textu...",
@@ -14372,9 +14372,9 @@
       "playbook-char-crowd-mocap.md": [
        "Playbook: captured motion and crowds",
        "Read: 2026-12-13; method from the character fil...",
-       "aa0dd5c4938c8c56",
+       "cd937399a783ee4d",
        "studies",
-       3691
+       4034
       ],
       "playbook-char-lipsync-talker.md": [
        "Playbook: a talking character with an ElevenLab...",
@@ -14516,9 +14516,9 @@
     "playbook-creator.md": [
      "Playbook: creator-style film",
      "Verified: 2026-12-10.",
-     "0e4284e331476112",
+     "cc7bde7031f1716a",
      "craft",
-     3959
+     4013
     ],
     "playbook-generated.md": [
      "Playbook: generated film",
@@ -14530,9 +14530,9 @@
     "playbook-live-action.md": [
      "Playbook: live-action film",
      "Verified: 2026-12-10 (engine note read the same...",
-     "179522729d574c21",
+     "f9876f1096b53cbd",
      "craft",
-     5121
+     5276
     ],
     "playbook-motion-led.md": [
      "Playbook: motion-led film",
@@ -14544,9 +14544,9 @@
     "playbook-product.md": [
      "Playbook: product film",
      "Verified: 2026-12-10.",
-     "b075125a01a25647",
+     "94dda8453d052231",
      "craft",
-     4782
+     4965
     ],
     "python-headless.md": [
      "Python and headless Blender",
@@ -18454,16 +18454,16 @@
       "nakhil-screen-and-solve.md": [
        "Example: Nakhil Pay, app screen and 3D title",
        "Verified: 2026-12-14",
-       "0a4adbf2d2ef3477",
+       "366efebc18b7404e",
        "studies",
-       3800
+       3929
       ],
       "qamar-matte-and-clean.md": [
        "Example: Qamar Cafe, model matte and a clean plate",
        "Verified: 2026-12-14",
-       "0ff9428d7ce0738c",
+       "de62bdcbde1b9ce6",
        "studies",
-       3535
+       3666
       ],
       "relight-with-depth.md": [
        "Relight with depth, light wrap, spill from the...",
@@ -19910,23 +19910,23 @@
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
       "Client: Sahaab Skin Clinic (fictional). Rate ca...",
-      "f92eb4a04e140085",
+      "d202042e6594c730",
       "studies",
-      2398
+      2512
      ],
      "package-four-times-a-week.md": [
       "Cost sheet: Package B, four times a week, 17 po...",
       "Client: Daleel Home Care (fictional). Rate card...",
-      "78e1dc4bb964c76f",
+      "144aac4a25c2c4d4",
       "studies",
-      2398
+      2512
      ],
      "package-twice-a-week.md": [
       "Cost sheet: Package A, twice a week, 9 posts in...",
       "Client: Rimal Roastery (fictional). Rate card r...",
-      "f85132cf03e1b053",
+      "224e1bce5e13ac20",
       "studies",
-      2385
+      2499
      ],
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
@@ -21001,9 +21001,9 @@
      "reference-analysis.md": [
       "References and moodboards: analyse, then borrow...",
       "Use it when a brief names references, when a cl...",
-      "e0da29f7a6a44c04",
+      "0da120f6f63820d0",
       "craft",
-      6952
+      7082
      ],
      "render-plan-review.md": [
       "Reviewing a render plan for code-built video (R...",
@@ -24959,9 +24959,9 @@
      "action-cut-rules.md": [
       "Action cut rules: six decisions",
       "Verified: 2026-12-14",
-      "07bc2293bbc61be4",
+      "a69f127f50181c09",
       "craft",
-      8398
+      8399
      ],
      "after-effects-and-capcut-routes.md": [
       "After Effects and CapCut: routes",
@@ -24973,9 +24973,9 @@
      "attention-in-the-emirates.md": [
       "What holds attention here",
       "Verified: 2026-12-14",
-      "1d1e6547791e2ae5",
+      "114b570785b8abdd",
       "craft",
-      3434
+      3482
      ],
      "cinema-master-route.md": [
       "Cinema master route",
@@ -25258,9 +25258,9 @@
       "playbook-auto-assembly.md": [
        "Playbook: a first assembly from detected shots",
        "Verified: 2026-12-14",
-       "064188fe62d2ef0b",
+       "44170b96a83851d3",
        "studies",
-       2158
+       2234
       ],
       "playbook-conform-by-otio.md": [
        "Playbook: hand a locked cut to another seat as...",
@@ -25728,9 +25728,9 @@
      "camera-specs-and-flicker.md": [
       "Camera bodies: rates, codecs, media, temperatur...",
       "Read to write the camera line of a plan, to che...",
-      "b0de550dc8fab5e3",
+      "3262e1dfde071821",
       "craft",
-      8083
+      8185
      ],
      "durations-and-versions.md": [
       "Durations and versions",
@@ -25843,9 +25843,9 @@
       "playbook-event-and-animation-brief.md": [
        "Playbook: plan an event film or an animated film",
        "Verified: 2026-12-14. Topics T72, T73, T74. Met...",
-       "3ce997a2aa92c2b2",
+       "5504e323f1c2ab53",
        "studies",
-       2021
+       2184
       ],
       "playbook-plan-a-hybrid-film.md": [
        "Playbook: plan a hybrid film, brief to cleared...",
@@ -26030,9 +26030,9 @@
      "dialogue-and-action-coverage.md": [
       "Playbook: dialogue and action coverage",
       "Verified: 2026-12-14",
-      "5807ab8fd7f79874",
+      "74b8d89b227758f0",
       "craft",
-      8588
+      8672
      ],
      "plan-a-cinema-trailer.md": [
       "Playbook: plan a cinema trailer",
@@ -26044,9 +26044,9 @@
      "plan-a-hero-film.md": [
       "Playbook: plan a hero film",
       "Verified: 2026-12-14",
-      "275138cfa8c52aad",
+      "a5e3b0a09316ac9d",
       "order-steps",
-      7284
+      7415
      ],
      "plan-a-multi-shot-action-film.md": [
       "Playbook: plan a multi-shot action film",
@@ -44886,9 +44886,9 @@
     "capture-fundamentals.md": [
      "Capture fundamentals: exposure, sensor, focus,...",
      "Read when briefing a person who films, choosing...",
-     "1a2acb1eea4caec2",
+     "2b5fd171b43e43e4",
      "craft",
-     9915
+     10009
     ],
     "capture-sound-and-voice.md": [
      "Capturing sound and directing a voice",

@@ -97,7 +97,7 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"74801f25da",
+   "hash":"b043777a2e",
    "tags":[
    "light","focus","judgment","frame","phone","aperture",
    "camera-movement-and-lens","shutter"
@@ -110,7 +110,7 @@
    [121,2,"Codec, bit depth and chroma subsampling at capture"],
    [153,2,"What to check first when footage looks wrong at capture"],
    [164,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
-   [176,2,"Choosing"]
+   [178,2,"Choosing"]
   ]},
   {"file":
    "capture-sound-and-voice.md",
