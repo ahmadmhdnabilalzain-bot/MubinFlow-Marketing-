@@ -54,3 +54,42 @@ test('our task and gates are capped; the order\'s words are not counted',
     assert.throws(() => ownTokens('t'.repeat(60_000), []),
       /task and gates are \d+ tokens, over the 20000/);
   });
+
+// each seat of these steps: what it carries, and where a cut guide goes
+for (const [step, role, service] of [
+  ['web-concept', 'creative-director', 'website'],
+  ['website-design', 'graphic-designer', 'website'],
+  ['social-design', 'graphic-designer', 'social-content']]) {
+  test(`${step}: cut by action tag only, each guide still sent at its `
+    + 'step', () => {
+    const extra = ['film-script', 'client-question', 'music-sound',
+      'motion-style-information'];
+    const call = (ruleStep, actions) => withActions({ ruleStep }, () =>
+      assemble(role, undefined, { service, actions, query: 'the piece' }));
+    const all = [...map.steps[step], ...extra];
+    const whole = call('none', all), made = call(step, all);
+    const acts = (k) => new Set(k.pool.guides.opened.map((x) => x.action));
+    for (const dropped of ['film-script', 'client-question']) {
+      assert.ok(!acts(made).has(dropped), `${dropped} leaves`);
+      assert.ok(acts(call('none', [dropped])).has(dropped), dropped);
+    }
+    assert.ok(acts(made).has('motion-style-information'));
+    const files = (k) => new Set(k.pool.guides.opened.map((x) => x.file));
+    for (const a of map.steps[step]) {
+      for (const f of files(call('none', [a]))) {
+        assert.ok(files(made).has(f), `${a}: ${f}`);
+      }
+    }
+    const rows = (n) => map.rows.find(([re]) => new RegExp(re).test(n));
+    const out = heads(whole).filter((n) => !heads(made).includes(n)
+      && rows(n));
+    for (const name of out) {
+      const [, tags] = rows(name);
+      const action = map.groups[tags[0]]?.[0] ?? tags[0];
+      assert.ok(heads(call('none', [action])).includes(name), name);
+    }
+    console.log(`SIZE ${step} (${role}): rules ${whole.prefix.length} -> ${
+      made.prefix.length}, guides ${whole.guides.length} -> ${
+      made.guides.length}; leave: ${out.join(', ')}`);
+  });
+}

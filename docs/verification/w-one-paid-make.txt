@@ -34,8 +34,24 @@ typed by hand, same checksum: [
 ℹ pass 17
 ℹ fail 0
 
-Related suites (224 files): 1,873 pass, 14 fail, 1 skipped before the last
-fixes. Mine were mended and re-run (the dry run, one 3D test, one turned
-website test); three render tests passed after a fresh install. The rest
-fail on the lead branch without this work: action-steps, knowledge-pool,
-website-film-script, social-motion-files, Arabic gate, strategy script.
+3. Tries and the lock (gen-loop-tries): the real usage gate with a vendor
+that answers 422, and two real processes making one thing.
+
+✔ three tries the vendor never accepted stop with its message; the next run may try again
+✔ a try is not a make: the second go is make 1
+✔ accepted or unknown is a make; only a turning away is a try
+✔ through the real gate: a vendor's 422 is not counted
+✔ two processes at once buy the thing once
+✔ a lock left by a dead run is stale
+ℹ pass 6
+ℹ fail 0
+
+The film road's loop renders need no shelf of their own: its record
+(social-genfilm-paid.mjs) already files every shot, speech, music and
+restyle answer under the exact words and pictures, and takes it again up
+to four times.
+
+Related suites (314 files) on the joined lead head: 2,689 pass, 4 fail,
+1 skipped. One was the dry run's stand-in frames (now moving; 4 of 4). The
+other three fail on the lead head without this work: knowledge-pool,
+logo-bans-order, logo-live-run.

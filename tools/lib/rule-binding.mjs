@@ -67,6 +67,16 @@ export function stepBlocks(blocks, step, root) {
   return ids ? blocks.filter(([name]) => binds(map, name, ids)) : blocks;
 }
 
+/** Whether an action's guides are sent at a step with a row: its own
+ * actions, a motion style and the document's own guides. */
+export function stepKeeps(step, root) {
+  const ids = step && json(root, "rule-actions.json")?.steps?.[step];
+  return (id) => {
+    const bare = id.replace(/^judge:/, "");
+    return !ids || ids.includes(bare) || /^(motion-style|doc-)/.test(bare);
+  };
+}
+
 /** A paragraph this long is worth sending only once. */
 const REPEAT_MIN = 200;
 

@@ -1,6 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 9.
+Part 3 of 8.
 
 #### `auto-create-ads-or-targeting`
 Auto-created ads and auto-set targeting
@@ -155,26 +155,12 @@ Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
 
-#### `read-and-back-up-client-host`
-Read and back up the client's host after their grant
-Agent: web-developer. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 alone, level 2 alone.
-Standing release: none.
-Person: client.
-
 #### `change-dns-and-mail-records`
-Change only the DNS records in the approved go-live plan
+Change only our own site's DNS records in the approved plan
 Agent: web-developer. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
-Person: client.
-
-#### `delete-stored-host-access`
-Delete the stored host access once it is not needed
-Agent: web-developer. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none.
-Person: none.
+Person: managing director (host queue `operator`).
 
 ### logo-designer
 
@@ -286,3 +272,15 @@ Test programme.
 Agent: cro-specialist. In product: yes.
 Based on: landing-page-spec. From level 2.
 Must state: named pages, traffic share, guardrails, owner, end date.
+
+#### `research-pull-rules`
+Research pull rules.
+Agent: marketing-strategist. In product: yes.
+Based on: none. From level 2.
+Must state: named pulls, sources, owner, limits, end date.
+
+#### `ops-queue-rules`
+Queue and WIP rules.
+Agent: operations-manager. In product: yes.
+Based on: none. From level 2.
+Must state: WIP caps, queue rules, extra checks, owner, end date.
