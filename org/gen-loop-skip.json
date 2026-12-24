@@ -576,6 +576,12 @@
    "files": [
     "tools/lib/visit/rent.mjs"
    ]
+  },
+  {
+   "files": [
+    "tools/lib/screen-choice-command.mjs"
+   ],
+   "why": "picks screens on file, then reads them blind; makes nothing"
   }
  ]
 }

@@ -72,6 +72,7 @@
   ],
   "tools/lib/gen-loop-chat.mjs": ["judge:client-message"],
   "tools/lib/card-preview-command.mjs": ["judge:picture-product"],
+  "tools/lib/screen-choice-command.mjs": ["website-guide", "app-screen"],
   "tools/lib/build-match-command.mjs": ["judge:page-layout"],
   "tools/lib/bar-judge.mjs": ["judge:page-layout"],
   "tools/lib/bar-fresh.mjs": ["judge:page-layout"],
