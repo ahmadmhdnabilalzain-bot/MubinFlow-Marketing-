@@ -71,3 +71,9 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   pack and `d51-questions.md` give four, UK included.
 - `evals/arabic-editor/m1-questions.md` 109: "a native listener decides
   accent"; no person is asked, the pack says the Arabic gate decides.
+- `evals/blender/b3-questions-2.md` 59-60: keyed a native reader check of
+  Arabic lip sync; the pack says none is used.
+- `evals/blender/b3-questions.md` 215-216: keyed a native reader muted and
+  unmuted check; now cue-time frame checks.
+- `evals/blender/d20-questions-4.md` 90: "a person decides the look"; the
+  pack says the viewer, a Claude agent, decides.

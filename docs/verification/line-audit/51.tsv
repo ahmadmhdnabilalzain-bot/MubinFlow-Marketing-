@@ -66,3 +66,26 @@ evals/arabic-editor/scenarios-u12.md	44	fa759d0e1b03	-	0	tasks: vowelling, names
 evals/arabic-editor/scenarios-w3.md	17	e9670c917084	-	0	tasks: subtitle quoted names, duplicate direction settings
 evals/arabic-editor/scenarios.md	137	032c889cfbbd	-	0	tasks: captions, adverts, titles, voice script, replies
 evals/arabic-editor/website-questions.md	134	d71d138fa9d8	-	0	quiz: website register, typography, insurance terms
+evals/blender/b2-questions-2.md	61	af3a7287ede9	-	0	quiz: choosing car movement, slow motion, smoke and roads
+evals/blender/b2-questions.md	278	673e0a248e95	-	0	quiz: car rigs, motion blur, fire, rigid bodies, repos
+evals/blender/b3-questions-2.md	95	be2192abe455	43107a4ae9ac	1	quiz: choosing rigs, capture, crowds, lip sync, likeness
+evals/blender/b3-questions.md	297	923617a707f2	ab8e0e525928	1	quiz: rigging, retopology, toon lines, retargeting, lip sync
+evals/blender/b4-questions-2.md	86	19e050029e78	-	0	quiz: choosing turntable, sim, loop, composite or build
+evals/blender/b4-questions.md	283	679e91e22ac4	-	0	quiz: turntables, studio light, fluids, loops, logos
+evals/blender/d20-questions-2.md	205	f71cff9f4eb1	-	0	quiz: compositor, lip sync, EEVEE passes, strip names
+evals/blender/d20-questions-3.md	227	0aada270daf7	-	0	quiz: output settings, playbooks for creator, product, loop
+evals/blender/d20-questions-4.md	157	a31ee4268ab3	f45ea63247b3	1	quiz: Arabic, sound, sequencer, judging, troubleshooting
+evals/blender/d20-questions-5.md	231	95e6c7e0d289	-	0	quiz: materials, lighting, rigging, repo licences, feet
+evals/blender/d20-questions.md	216	f86ad8f3ef44	-	0	quiz: Cycles measurements, engines, recipes, licences
+evals/blender/d71-questions.md	119	0fad32f6bae8	-	0	quiz: modelling, alpha checks, loops, licences, fracture
+evals/blender/d83-questions.md	167	b43d6dec81e7	-	0	quiz: city instancing, liquid bakes, FFmpeg retiming traps
+evals/blender/questions-2.md	161	ed946ec3370c	-	0	quiz: headless failures, compositor nodes, sequencer options
+evals/blender/questions-3.md	200	8334061ebc1f	-	0	quiz: 3D animation, geometry nodes, Arabic text, sims
+evals/blender/questions-4.md	177	e41bba61032b	-	0	quiz: city instancing, skies, fog, map data licences
+evals/blender/questions-5.md	169	fa97ddc30c24	-	0	quiz: city camera, traffic, crowds, textures, costing
+evals/blender/questions-6.md	129	e64362ac7481	-	0	quiz: choosing city methods, haze, crowds, add-ons
+evals/blender/questions-website.md	50	26802c97c8a9	-	0	quiz: website packshot camera, slots and failure modes
+evals/blender/questions.md	252	9710c3b59ff8	-	0	quiz: headless flags, colour, sequencer, stabilising, output
+evals/blender/rubric-4k.md	11	d9c479834591	-	0	marks refusing 4K films and recording size
+evals/blender/scenarios-4k.md	8	8b8332fbe08a	-	0	task: set a pack-shot loop size and cost rule
+evals/blender/scenarios-bg1.md	60	aa475f9f272e	-	0	tasks: turntable, stone count, gem macro, Arabic title
