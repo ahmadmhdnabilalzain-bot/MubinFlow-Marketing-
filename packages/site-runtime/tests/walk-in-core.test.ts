@@ -255,6 +255,7 @@ describe("the opening's panels", () => {
   it("mark each leaf as a link to its page, holding its screen", () => {
     const s = parseWalkIn(spec());
     const html = pageHtml(s);
+    expect(html.match(/data-mf-panel/g)).toHaveLength(3);
     for (const l of s.leaves) {
       expect(html).toMatch(new RegExp(`<a[^>]*data-mf-panel[^>]*href="${
         l.page}"[^>]*><img src="${l.screen.file}"`));
