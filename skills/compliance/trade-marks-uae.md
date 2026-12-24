@@ -134,8 +134,8 @@ covers the belief that it is registered [S30805].
 
 1. Never name a rival or its mark in a headline, copy or hashtag: name
    the category ([comparative](comparative-and-endorsements.md)).
-2. Before a new product name goes into paid media, run the register
-   search and file the same week; filing date fixes the right.
+2. Before a new product name goes into paid media, tell the client to
+   search the register and file that week; filing date fixes the right.
 3. A client's logo made by AI is not safe to file without the lawyer
    check in the [AI content](ai-generated-content.md) file.
 4. An owner outside the UAE needs an agent and a notarised power of
