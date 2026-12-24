@@ -8,6 +8,13 @@
  "routes": [
   {
    "files": [
+    "tools/lib/logo-symbol-ports.mjs"
+   ],
+   "kind": "picture",
+   "why": "a logo's symbol picture and its lettering change"
+  },
+  {
+   "files": [
     "tools/lib/app-look/seat.mjs"
    ],
    "kind": "website",

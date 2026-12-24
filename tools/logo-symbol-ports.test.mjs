@@ -10,6 +10,16 @@ import { buildSymbolRequest } from './lib/logo-symbol.mjs';
 import { shapePicture, standInGuide, standInIdea } from
   './lib/logo-symbol-sample.mjs';
 import { config } from './lib/pre-make.mjs';
+import { config as loop, emptyReview } from './lib/gen-loop-testkit.mjs';
+
+/** The loop's seats: the draft answers `draft`, the review adjusts
+ * nothing. `calls` collects every ask. */
+const seats = (draft, calls = []) => async (c) => {
+  calls.push(c);
+  return c.step === 'review' && c.carried ? emptyReview(c)
+    : { text: typeof draft === 'function' ? draft(c) : draft,
+      model: c.model };
+};
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ports-'));
 const says = (text) => ({ d: { ask: async () => ({ text }) } });
@@ -43,36 +53,49 @@ test('the picture port plans the fal call, one seed a candidate',
     const { request } = buildSymbolRequest(standInIdea(0), 'nano_banana_3',
       standInGuide(tmp()));
     const picture = picturePort({ job: 'C-1-J1', dir, maxUsd: 1,
-      d: { run, premake: open } });
+      d: { run, premake: open, loop: loop(false),
+        ask: seats(request.body.prompt) } });
     await picture(request);
     await picture(request);
     assert.notEqual(ran[0].planId, ran[1].planId);
     assert.equal(fs.readdirSync(path.join(dir, 'symbols')).length, 2);
+    // a review that changes nothing pays for no second picture
+    assert.equal(ran.length, 2);
   });
+
+test('a picture the loop holds is no symbol', async () => {
+  const { request } = buildSymbolRequest(standInIdea(0), 'nano_banana_3',
+    standInGuide(tmp()));
+  const picture = picturePort({ job: 'C-1-J1', dir: tmp(), maxUsd: 1,
+    d: { run: async () => ({ bytes: shapePicture(0), costUsd: 0.06 }),
+      premake: { ...config(), visualMaking: { paused: false } },
+      loop: loop(true), ask: seats(request.body.prompt) } });
+  await assert.rejects(picture(request), /review held/);
+});
 
 test('the lettering is picked by one seat and judged on the drawing',
   async () => {
     const calls = [];
-    const ask = async (call) => {
-      calls.push(call);
-      return { text: call.files
-        ? '{"verdict":"approve","reasons":[]}'
-        : `{"choice":"${/^([a-z]+-\d+):/m.exec(call.task)[1]}",`
-          + '"why":"it suits the name well"}' };
-    };
-    const got = await letterPort({ d: { ask } })({ name: 'Mira',
-      face: 'poppins', about: 'a cafe' });
+    const pick = (c) => `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
+      + '"why":"it suits the name well"}';
+    const ask = seats((c) => (c.files?.length
+      ? '{"verdict":"approve","reasons":[]}' : pick(c)), calls);
+    const got = await letterPort({ d: { ask, loop: loop(false) } })({
+      name: 'Mira', face: 'poppins', about: 'a cafe' });
     assert.equal(got.ok, true, got.faults?.join());
-    assert.equal(calls[1].files[0].type, 'image/png');
-    assert.notEqual(calls[0].model, calls[1].model);
+    // the pick is drafted and reviewed by the loop, then judged drawn
+    assert.deepEqual(calls.map((c) => c.step), ['draft', 'review',
+      'review']);
+    assert.equal(calls.at(-1).files[0].type, 'image/png');
+    assert.notEqual(calls[0].model, calls.at(-1).model);
   });
 
 test('a lettering the judge does not clearly approve fails closed',
   async () => {
-    const ask = async (call) => ({ text: call.files ? 'nice'
-      : `{"choice":"${/^([a-z]+-\d+):/m.exec(call.task)[1]}",`
-        + '"why":"it suits the name well"}' });
-    const got = await letterPort({ d: { ask } })({ name: 'Mira',
-      face: 'poppins' });
+    const ask = (c) => (c.files?.length ? 'nice'
+      : `{"choice":"${/^([a-z]+-\d+):/m.exec(c.task)[1]}",`
+        + '"why":"it suits the name well"}');
+    const got = await letterPort({ d: { ask: seats(ask, []),
+      loop: loop(false) } })({ name: 'Mira', face: 'poppins' });
     assert.equal(got.ok, false);
   });

@@ -1,5 +1,6 @@
 // The drawn name in the made routes (LEDGER 5bd): asked for before any
 // picture is paid, and never replaced by typed text in a lockup or kit.
+import { weightFaults } from './lib/lettering-weight.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -15,10 +16,10 @@ import { cafeSheet } from './lib/logo-fixture.mjs';
 
 const symbols = () => standInSymbols(standInGuide(fs.mkdtempSync(
   path.join(os.tmpdir(), 'letter-'))));
-const make = (extra, set = standInRoutes(1)) => makeRoutes({
+const make = (extra, set = standInRoutes(1), names = {}) => makeRoutes({
   brief: 'a cafe', name: 'Zaytoon Cafe', nameAr: 'مقهى زيتون',
   ask: async () => JSON.stringify(set), sector: 'hospitality',
-  symbols: extra });
+  symbols: extra, ...names });
 
 test('each made route carries its drawn names into its lockup',
   async () => {
@@ -68,9 +69,21 @@ test('a face too heavy for the Arabic is refused before any picture',
     set.routes[2].font = 'bebas';
     let paid = 0;
     const ports = symbols();
+    // a name whose Latin line still outweighs the heaviest Arabic
     const r = await make({ ...ports, picture: async (q) => { paid += 1;
-      return ports.picture(q); } }, set);
+      return ports.picture(q); } }, set,
+    { name: 'Bustan', nameAr: 'بستان' });
     assert.equal(r.ok, false);
     assert.match(r.problems.join(), /bebas sits badly beside the Arabic/);
     assert.equal(paid, 0);
   });
+
+test('the Arabic lettering face fits a set of three', async () => {
+  const fit = [];
+  for (const f of ['inter', 'poppins', 'bebas', 'archivo']) {
+    if (!(await weightFaults(f, { en: 'Sama', ar: 'سما' })).length) {
+      fit.push(f);
+    }
+  }
+  assert.ok(fit.length >= 3, `only ${fit}`);
+});

@@ -1,9 +1,10 @@
 // The paid ports of the symbol road, through the doors the picture
 // orders use: the fal picture by the typed plan of packages/media-gen,
-// the judge and the letter reader as metered Claude seats. Every call
-// is under the order's job and its usage gateway. While judging or
-// picture making is held the port refuses: nothing answers in its
-// place. `d` replaces the network seams (tests).
+// the judge and the letter reader as metered Claude seats. What is made
+// (the picture's prompt, the lettering's change) is made by generate()
+// (4ty). Every call is under the order's job and its usage gateway.
+// While judging or picture making is held the port refuses: nothing
+// answers in its place. `d` replaces the network seams (tests).
 import './logo-tsx.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -34,6 +35,18 @@ async function seat({ job, d }, step, role, call) {
   const { claudeAsk } = await import('./claude-ask.mjs');
   return metered(job, step, role, () => claudeAsk({ ...call,
     actions: ACTIONS }));
+}
+
+/** A maker's job through the five-step loop: its calls are the seat's
+ * calls, named by step. A held review is no result (4ts). */
+async function made(ctx, spec, step, role, ports = {}) {
+  const { generateWith } = await import('./gen-loop-ports.mjs');
+  const r = await generateWith({ actions: ACTIONS,
+    service: 'logo-and-identity', ...spec },
+  (c) => seat(ctx, `${step}-${c.step}`, role, c),
+  { config: ctx.d.loop, ...ports });
+  if (r.held) throw new Error('review held (4ts): nothing is final');
+  return r;
 }
 
 const jsonOf = (text) => {
@@ -90,12 +103,14 @@ async function seen(svg) {
 /** The names of one route drawn: the draft seat picks the change, code
  * makes it, the review seat judges the drawing (5bd). */
 export const letterPort = (ctx) => async ({ name, face, about }) => {
-  const { draft, review } = loopConfig().models;
+  const { review } = loopConfig().models;
   const system = 'You are a senior lettering designer. Reply with JSON '
     + 'only.';
+  let n = 0;
   return letterName({ name, face, about,
-    ask: async (task) => (await seat(ctx, 'logo-lettering-pick',
-      'graphic-designer', { model: draft, step: 'draft', system, task })).text,
+    ask: async (task) => (await made(ctx, { kind: 'logo', task,
+      id: `${ctx.job}:lettering:${face}:${n += 1}` }, 'logo-lettering-pick',
+    'graphic-designer')).content,
     judge: async ({ svg, change }) => {
       const r = await seat(ctx, 'logo-lettering', 'creative-director', {
         model: review, step: 'review', system,
@@ -127,36 +142,58 @@ async function falRun({ job, dir, maxUsd, op, planId, files }) {
   return { bytes: Buffer.from(got.files[0]), costUsd: got.cost / 1e6 };
 }
 
-/** One picture of a built request. Each candidate has its own seed, so
- * three asks of one request are three pictures. */
-export function picturePort({ job, dir, maxUsd, d = {} }) {
+/** One candidate: the loop writes the prompt from the built request,
+ * the render port is the fal call. One seed a candidate, so a prompt
+ * the review leaves as it was is not paid for twice. */
+export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
   return async (request) => {
     n += 1;
+    const seed = n;
     const { guidelinesOf } = await import('./plan-guidelines.mjs');
     const cfg = d.premake ?? config();
     const files = guidelinesOf(cfg).files;
-    const refused = premake({ kind: 'pictures', madeBy: 'gateway',
-      inputs: [], prompt: request.body.prompt, checklist: files },
-    { config: cfg });
-    if (refused.length) {
-      throw new Error(`picture making is refused (${refused[0].rule}): `
-        + refused[0].why);
-    }
+    const gate = (prompt) => {
+      const no = premake({ kind: 'pictures', madeBy: 'gateway',
+        inputs: [], prompt, checklist: files }, { config: cfg });
+      if (no.length) {
+        throw new Error(`picture making is refused (${no[0].rule}): `
+          + no[0].why);
+      }
+    };
+    gate(request.body.prompt);
     const m = await import(src('media-gen/src/index.ts'));
     const { motionNoteCheck } = await import(src(
       'host-prod/src/note-source.ts'));
     const check = await motionNoteCheck()('agency');
     if (!check) throw new Error('the reference notes are not on disk');
-    const op = m.planFalEndpoint(request.endpoint, { ...request.body,
-      seed: n, output_format: 'png' }, { check, uploads: [] });
-    if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
-    const planId = sha(`${request.id}:${n}`).slice(0, 32);
-    const got = await (d.run ?? falRun)({ job, dir, maxUsd, op, planId,
-      files });
-    fs.mkdirSync(path.join(dir, 'symbols'), { recursive: true });
-    fs.writeFileSync(path.join(dir, 'symbols', `${planId}.png`), got.bytes);
-    return got;
+    const drawn = new Map();
+    let costUsd = 0;
+    const render = async ({ plan }) => {
+      if (!drawn.has(plan)) {
+        gate(plan);
+        const op = m.planFalEndpoint(request.endpoint, { ...request.body,
+          prompt: plan, seed, output_format: 'png' },
+        { check, uploads: [] });
+        if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
+        const planId = sha(`${request.id}:${seed}:${plan}`).slice(0, 32);
+        const got = await (d.run ?? falRun)({ job, dir, maxUsd, op, planId,
+          files });
+        costUsd += got.costUsd;
+        fs.mkdirSync(path.join(dir, 'symbols'), { recursive: true });
+        fs.writeFileSync(path.join(dir, 'symbols', `${planId}.png`),
+          got.bytes);
+        drawn.set(plan, got.bytes);
+      }
+      const bytes = drawn.get(plan);
+      return { content: bytes, files: [{ name: 'symbol.png', bytes }],
+        note: 'the picture', model, route: 'fal' };
+    };
+    const r = await made({ job, d }, { kind: 'picture', madeBy: 'gateway',
+      id: `${job}:logo-symbol:${seed}`, premakeConfig: d.premake, model,
+      task: request.body.prompt }, 'logo-symbol-prompt', 'media-generation',
+    { render });
+    return { bytes: r.content, costUsd };
   };
 }
 
@@ -165,5 +202,5 @@ export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
   rivals = [], d = {} }) {
   return { model, maxUsd, rivals, judge: judgePort({ job, d }),
     read: readPort({ job, d }), letter: letterPort({ job, d }),
-    picture: picturePort({ job, dir, maxUsd, d }) };
+    picture: picturePort({ job, dir, maxUsd, model, d }) };
 }

@@ -20,7 +20,9 @@ export const FACES = { inter: KIT('Inter-Bold.otf'),
   archivo: LIB('ArchivoBlack-Regular.ttf'),
   script: LIB('GreatVibes-Regular.ttf'),
   blackletter: LIB('PirataOne-Regular.ttf'),
-  arabic: KIT('NotoSansArabic-Bold.ttf') };
+  // the heaviest of the family: beside a bold Latin face the Arabic
+  // line must not look the lighter one (ban 142)
+  arabic: KIT('NotoSansArabic-Black.ttf') };
 
 export const isArabic = (s) => /[\u0600-\u06FF]/.test(s);
 
