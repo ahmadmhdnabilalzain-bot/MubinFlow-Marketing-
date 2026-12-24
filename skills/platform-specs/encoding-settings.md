@@ -124,7 +124,7 @@ Accepted rates, read 2026-12-14 (ranges are inclusive):
   re-timed or look less smooth: test one clip before a campaign.
 - Facebook Reels by API: 24 to 60 FPS, fixed frame rate; error 1363129
   outside it [S37233].
-- TikTok: 23 to 60 FPS [S39]. X: 60 or less; 30 or 60 recommended
+- TikTok: 23 to 60 FPS [S39]. X: 40 or less [S29]; 30 recommended
   [S16601]. Threads video: 23 to 60 [S36].
 - LinkedIn organic video: 10 to 60 FPS [S21]. LinkedIn video ads: less
   than 30 FPS [S37235]; a 30 fps source needs a 29.97 or lower export
@@ -179,13 +179,14 @@ Published rules:
   Reels API [S41].
 - YouTube: keep the recorded rate; 24, 25, 30, 48, 50 and 60 are
   common [S44].
-- X: 30 or 60 recommended; 60 maximum [S81].
+- X: 40 maximum [S29]; 30 recommended [S81].
 - LinkedIn: 10 to 60 for posts [S82]; under 30 for ads [S26].
 - TikTok: 23 to 60 on the API [S39].
 - Meta Reels ads: a fixed frame rate [S12].
 
 Choose by reason:
-1. 30 fps is the default for social. It meets Instagram's 30 minimum,
+1. 30 fps is the default for social motion, 24 for a cinematic film;
+   30 to 60 other motion. 30 meets Instagram's 30 minimum,
    Facebook's 30 or lower, and X's recommendation [S7][S79][S81].
    Done when each file's rate is stated; for footage keep the recorded
    rate (section 2b).
@@ -203,7 +204,7 @@ Choose by reason:
    pans, smooth UI. It doubles rendered frames and, on YouTube, the
    bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
    under 30 and Facebook for 30 or lower [S26][S79]. Use 60 for
-   YouTube, X, TikTok or Instagram only [judgment].
+   YouTube, TikTok or Instagram only [judgment].
 5. LinkedIn ad: render 30 and conform to 29.97 for the ad file, which
    is under 30 [S26][judgment]; rendering 25 breaks the Instagram
    minimum.

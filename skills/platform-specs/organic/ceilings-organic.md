@@ -36,9 +36,7 @@ Reels and Stories video
 - Pixels: no page gives a delivered size. The creators page says
   playback is prioritised up to 2K at 60 fps for video exported
   from Instagram's Edits app [S83]. For a Reel not made there, the
-  master is 1080 x 1920 [judgment]. Test: upload 1080 x 1920 and
-  1440 x 2560 of one clip, view both on a phone, keep the smaller if
-  no difference shows.
+  master is 1080 x 1920 [judgment]; no 1440 or 4K film is made.
 - Frame rate: app minimum 30; API up to 60 (see the Reels block).
   Master at the recorded rate [judgment].
 - Bit rate, codec, audio: the API figures in the Reels block are
@@ -59,8 +57,8 @@ Carousel: each image follows Feed image above [S74][S38].
   MP4 or MOV; width at most 4,000 px, dimensions divisible by 16;
   30 fps or lower; stereo audio at 44.1 kHz; no edit lists [S79].
 - The Reels API shows 24 to 60 fps and 48 kHz audio [S41]. Where the
-  two differ, use the help page: 30 fps, and resample sound at
-  export [S79].
+  two differ: 30 fps either way; sound 48 kHz when published by API,
+  44.1 kHz when uploaded by hand [S41][S79].
 - A master of 1080 x 1920 sits inside the 4,000 px limit and meets
   the Reels API recommendation [S41][S79].
 - Cover and profile images: sizes are in the accepts file [S40].
@@ -118,13 +116,12 @@ Carousel: each image follows Feed image above [S74][S38].
 - Video: up to 1080p playback for Premium uploads; 720p playback for
   others [S81]. Master 1280 x 720 or 720 x 1280 for standard
   accounts; 1920 x 1080 only when posting from a Premium account.
-- Recommended: H.264 High profile, 30 or 60 fps, at least 5 Mbps,
+- Recommended: H.264 High profile, 30 fps, at least 5 Mbps,
   AAC-LC at 128 kbps or more, mono or stereo [S81].
 - X says every upload is processed for optimisation and may have its
   resolution and bit rate changed on playback [S81][S30].
-- Help-page caps: 1920 x 1200, 40 fps, 25 Mbps [S29], not readable
-  today (bot check). The API page, read 2026-12-14, gives 32 x 32 to
-  1280 x 1024, 60 fps and 1:3 to 3:1 [S16601]. Use the lower figures.
+- Ceiling: 1920 x 1200, 40 fps, 25 Mbps [S29] (help page, not readable
+  today); ratio 1:3 to 3:1 [S16601].
 - Photo: no delivered size on a page read [unverified]; a single
   photo from 2:1 to 3:4 shows in full (see the accepts file) [S28].
 
@@ -161,6 +158,8 @@ Carousel: each image follows Feed image above [S74][S38].
   720p when the piece is for this profile only [judgment].
 
 ## Choosing
+- Sound: social master -14 LUFS (within 2 LU), true peak -1 dBTP
+  [judgment].
 - Producing for all organic channels: master 1080 x 1920 at 30 fps; add
   a 1080 x 1350 cut for feed and a 1:1 cover.
 - Document post for LinkedIn: 1080 x 1350 pages, under 100 MB.

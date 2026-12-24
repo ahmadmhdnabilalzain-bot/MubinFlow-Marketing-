@@ -146,7 +146,7 @@ hours) and the Shorts text were re-read and match.
   1080p at 8 Mbps, custom 16:9 thumbnail with a face and under six
   words [judgment]. Add subtitles as a track, not burned in, so
   captions can be edited.
-- A product film for a showroom screen: 4K at 35 to 45 Mbps, but
+- A product film for a showroom screen: 1080p at 8 Mbps, but
   deliver the file through the client, not YouTube, if it will play
   offline [judgment].
 - Music or sports clip with licensed content: expect a claim at
