@@ -168,5 +168,39 @@
     "stored": "20261224-203457-e2-hubtown-3-phone.webp"
    }
   ]
+ },
+ "kpr": {
+  "sheets": [
+   {
+    "file": "kpr-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "f861dfec169dc6ee4c13971dd174a50f1e1870955446f480ad9c87a2a6f30d61",
+    "bytes": 480202,
+    "stored": "20261224-203937-e-kpr-1-visit.webp"
+   },
+   {
+    "file": "kpr-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "75702266c377cc7e7f829f6e2e46a28a880b1df94e8134e418a56d0c2970dc67",
+    "bytes": 423696,
+    "stored": "20261224-203946-e-kpr-2-motion.webp"
+   },
+   {
+    "file": "kpr-3-phone.webp",
+    "stills": [
+     31,
+     38
+    ],
+    "sha256": "c76cd076b3b3c2e1623f5f2ff271e4243103a59a1842abc2cf0e1cb968cbd13e",
+    "bytes": 270506,
+    "stored": "20261224-203948-e-kpr-3-phone.webp"
+   }
+  ]
  }
 }
