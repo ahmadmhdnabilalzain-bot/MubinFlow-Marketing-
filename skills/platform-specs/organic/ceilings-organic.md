@@ -36,9 +36,8 @@ Reels and Stories video
 - Pixels: no page gives a delivered size. The creators page says
   playback is prioritised up to 2K at 60 fps for video exported
   from Instagram's Edits app [S83]. For a Reel not made there, the
-  master is 1080 x 1920 [judgment]. Test: upload 1080 x 1920 and
-  1440 x 2560 of one clip, view both on a phone, keep the smaller if
-  no difference shows.
+  master is 1080 x 1920 [judgment]. Films are never made larger
+  than 1080p.
 - Frame rate: app minimum 30; API up to 60 (see the Reels block).
   Master at the recorded rate [judgment].
 - Bit rate, codec, audio: the API figures in the Reels block are

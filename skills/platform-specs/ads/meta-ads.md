@@ -68,7 +68,8 @@ an "Ad" label.
 
 ## Instagram Reels ads
 
-- Ratio 9:16; recommended 1440 x 2560 px; MP4 or MOV [S12].
+- Ratio 9:16; make 1080 x 1920 px (the page names a larger size, but
+  films are never above 1080p); MP4 or MOV [S12].
 - Settings: H.264, square pixels, fixed frame rate, progressive
   scan, stereo AAC at 128 kbps or more [S12].
 - Length up to 15 minutes; max 4 GB; minimum width 250 px under 30
@@ -88,7 +89,8 @@ an "Ad" label.
 
 ## Facebook Feed video
 
-- Ratio 4:5, 1440 x 1800 px; MP4, MOV or GIF [S13].
+- Ratio 4:5; make 1080 x 1350 px (films are never above 1080p); MP4,
+  MOV or GIF [S13].
 - Length 1 second to 241 minutes; max 4 GB; min 120 x 120 px [S13].
   The carousel page says 240 minutes [S10]; both are published, so
   plan any Feed video under 240 minutes.

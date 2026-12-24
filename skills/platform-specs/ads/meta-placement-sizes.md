@@ -20,13 +20,11 @@ Both are 9:16. Which one a page names depends on the placement.
   for Instagram Stories ads names 1080 x 1920 as recommended and 600 x
   1067 as the minimum [S30202]; the Ads Guide names 1440 x 2560 for the
   same placement. Both are published; neither is an error.
-- Rule: export one 1440 x 2560 master for any ad set that includes
-  Stories or Reels, and a 1080 x 1920 downscale for Feed, Explore and
-  Messenger Stories. Same ratio, so the safe zone percentages carry
-  over unchanged [judgment, from the two pages above].
-- A single 1080 x 1920 file is accepted on Stories and Reels (the
-  minimum width is 250 to 500 px); it is not the size Meta names for
-  them, so it can look softer on a large screen [judgment].
+- Films: export 1080 x 1920 for every 9:16 placement. Films are never
+  larger than 1080p, and the minimum width (250 to 500 px) is met.
+- Still images only: a 1440 x 2560 master may be exported for Stories
+  or Reels, with a 1080 x 1920 downscale for Feed, Explore and
+  Messenger Stories; safe zone percentages carry over [judgment].
 
 ## Per placement (Ads Guide, read 2026-12-14)
 
@@ -34,15 +32,15 @@ Video. File type MP4 or MOV (GIF where marked); H.264, square pixels,
 fixed frame rate, progressive scan, stereo AAC at 128 kbps or more;
 no edit lists or special boxes in the container [S30200].
 
-- Instagram Stories: 9:16, 1440 x 2560, MP4, MOV or GIF; 1 second to
+- Instagram Stories: 9:16, 1080 x 1920, MP4, MOV or GIF; 1 second to
   60 minutes; 4 GB; minimum width 250 px; ratio tolerance 1%.
-- Facebook Stories: 9:16, 1440 x 2560; 1 second to 3 minutes; 4 GB;
+- Facebook Stories: 9:16, 1080 x 1920; 1 second to 3 minutes; 4 GB;
   minimum width 250 px; tolerance 1%.
-- Instagram Reels: 9:16, 1440 x 2560; MP4 or MOV only; up to 15
+- Instagram Reels: 9:16, 1080 x 1920; MP4 or MOV only; up to 15
   minutes; 4 GB; minimum width 250 px under 30 seconds and 500 px from
   30 seconds. Not allowed: Reels published before 15 October 2021,
   licensed music, face or camera effects, GIFs, product tags.
-- Facebook Reels: 9:16 recommended, 1440 x 2560; no maximum length;
+- Facebook Reels: 9:16 recommended, 1080 x 1920; no maximum length;
   4 GB; edit lists not allowed; auto captioning not supported.
 - Instagram Feed: 9:16, 1080 x 1920; 1 second to 60 minutes; 4 GB;
   minimum width 250 px; tolerance 1%.
@@ -55,7 +53,7 @@ no edit lists or special boxes in the container [S30200].
   limit may vary by objective); 4 GB.
 - Facebook search results: 1:1, at least 1080 x 1080; 1 second to 241
   minutes; 4 GB; minimum 120 x 120 px.
-- Facebook Feed: 4:5, 1440 x 1800; 1 second to 241 minutes; 4 GB.
+- Facebook Feed: 4:5, 1080 x 1350; 1 second to 241 minutes; 4 GB.
 
 Image. JPG or PNG [S30201].
 

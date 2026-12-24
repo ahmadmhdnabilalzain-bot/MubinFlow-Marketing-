@@ -269,8 +269,8 @@ one, because names move between versions.
 - `--frames`: `0` is one still; `0-99` a range; from 4.0.502 a list such
   as `0,30-59,90-` renders those frames only. Use it to check the
   three or four frames a reviewer will judge before a full render.
-- `--scale`: above 0, up to 16; fonts and markup gain detail. Render a
-  1080 composition at 2 for a 4K master, not a second build.
+- `--scale`: above 0, up to 16; fonts and markup gain detail. Use it
+  for a large still; a film is never rendered above 1080p.
 - `--muted`, `--enforce-audio-track` (for chunks to be joined),
   `--gop`, `--hardware-acceleration` (off by default; `required`
   fails with no encoder).
