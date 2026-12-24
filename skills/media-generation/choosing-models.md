@@ -1,6 +1,6 @@
 # Choosing a model and a mode
 
-Verified: 2026-12-14
+Verified: 2026-12-23
 
 Pictures are Nano Banana 3, Flux 3.1 or Muse Image 2 through fal and
 film is Muse Video 2.0 or Happy Wan; no other generator is a route
@@ -31,6 +31,7 @@ Done when the sheet states route and reason in one line.
   portrait, a plate): Nano Banana 3, Flux 3.1 or Muse Image 2 through
   fal by the kind of picture (LEDGER 4zm; Nano Banana 3 where layers
   are lifted), made by the generation specialist.
+  The model per use is in `org/craft-handover.json` (`pictureModels`).
 - Short clip from a still: Happy Wan image to video, with the end
   frame when the ending is fixed (2 to 45 seconds, up to 1080p).
 - Clip between two chosen frames: Happy Wan with the last-frame field;
@@ -41,9 +42,12 @@ Done when the sheet states route and reason in one line.
 - Clip from text alone: Muse Video 2.0 text to video (4 to 30
   seconds, 720p), or Happy Wan text to video. Use only where no still
   can exist.
-- Multi-shot sequence: one clip is one take. Plan each shot as its
-  own call and cut them in the edit (video-from-image.md, sequences);
-  each call is one step and one attempt.
+- Multi-shot sequence: both film models take several shots in one
+  take (Happy Wan up to 45 s, shot by shot with time ranges). Use one
+  take when one cast and world must hold through it; make separate
+  calls and cut them in the edit when a face or product must be exact
+  in each shot, or a fault would cost the whole take
+  (video-from-image.md, sequences).
 - Clip that must follow reference images, video or audio: Muse Video
   2.0 (up to 20 pictures, 5 videos, 5 audio files) or Happy Wan (up to
   50, 10 and 10).
@@ -98,8 +102,10 @@ These are craft judgments from practice unless tagged. [judgment]
   (official). A test saw no gain from 4K to 8K [S17633] (reported). Fields:
   `generation-specialist`,
   `frameworks/makers-picture-nano-banana.md`.
-- Sound: both models can make native sound. Set the flag in every
-  request; generated sound is a separate decision (sound-and-music.md).
+- Sound: both models can make native sound. Happy Wan has an `audio`
+  field (default on): set it in every request. Muse Video 2 has no such
+  field: ask for sound, or none, in words;
+  generated sound is a separate decision (sound-and-music.md).
 - A model's preview or alpha name (for example "2.0 Alpha") signals
   change; avoid for the single-shot-must-land case unless it is the
   only one that takes the references you need. [judgment]

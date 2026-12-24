@@ -187,6 +187,10 @@
  ],
  "exemptions": [
   {
+   "path": "org/pool-ingests.json",
+   "reason": "record of study file names and hashes; not a generation path"
+  },
+  {
    "path": "org/craft-handover.json",
    "reason": "names the maker pages that are kept unread, and why"
   },
@@ -241,6 +245,10 @@
   {
    "path": "org/rival-gaps/",
    "reason": "findings about rival tools; makes no picture or film"
+  },
+  {
+   "path": "org/guide-coverage/",
+   "reason": "lists every page of a maker's index, not allowed ones too"
   }
  ],
  "recorded": [

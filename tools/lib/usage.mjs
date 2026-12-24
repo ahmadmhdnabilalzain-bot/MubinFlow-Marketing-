@@ -21,6 +21,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
+import { noteWorked } from "./worked-from.mjs";
+import { keepAnswer } from "./answer-keep.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
@@ -433,6 +435,7 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const text = typeof a?.text === "string" ? a.text
     : typeof a?.answer?.text === "string" ? a.answer.text : null;
   if (text === null) return;
+  keepAnswer(dir, callId, text);
   const faults = reviewFaults(c, await answerFaults(c, text,
     (t) => checkOutput(k, t)));
   if (faults.length === 0) return;
@@ -639,6 +642,7 @@ export async function gatedFetch(url, init = {}) {
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
+    noteWorked(door, cut.followed, textOfAnswer(r.provider, buf));
     const costUsd = a.micros == null ? null : a.micros / 1e6;
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
@@ -738,9 +742,12 @@ export async function gatedCommand(spec, run) {
   }
   // the guides the seat says it followed, off the answer and onto the
   // call's record (4zn)
-  const followed = shaped(stripAnswer(a) ?? a?.followed);
+  const said = stripAnswer(a) ?? a?.followed;
+  const followed = shaped(said);
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
+  noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
+    .filter(Boolean).join("\n"));
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }

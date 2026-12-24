@@ -791,6 +791,10 @@
    "lines.window-changed-wait": [
     "Your answer time has changed. Nothing waiting for you is ",
     "approved without your answer."
+   ],
+   "ui.hint": [
+    "Tell us what to change. Each post has one free round of ",
+    "changes."
    ]
   },
   "ads-order": {
@@ -866,6 +870,7 @@
    ]
   },
   "order": {
+   "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."
@@ -1671,6 +1676,11 @@
    "reminder-wait": [
     "A reminder: a piece is waiting for you. Sign in to approve it ",
     "or send your comments. It stays waiting until you answer."
+   ],
+   "preview": [
+    "A new piece is ready. Sign in to see it, then approve it or ",
+    "send your comments. You have one free round of changes on ",
+    "each piece. If we hear nothing in {hours} hours, we approve it."
    ]
   },
   "commerce-owner": {

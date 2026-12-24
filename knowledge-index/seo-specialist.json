@@ -1304,7 +1304,7 @@
  {"dir":"library/l6","files":[
   {"file":
    "arabic-url-design.md",
-   "hash":"8ff0f4ebb5",
+   "hash":"93c172585b",
    "tags":[
    "arabic","slugs","form","s9503","case","encodes","link","strings"
   ],"sections":[
@@ -1485,7 +1485,7 @@
   ]},
   {"file":
    "pagination-and-urls.md",
-   "hash":"19de68ef72",
+   "hash":"b35eb2c11d",
    "tags":[
    "pages","link","s9502","item","list","load","numbered","pattern"
   ],"sections":[
@@ -1574,18 +1574,18 @@
   ]},
   {"file":
    "technical-recipes-brief.md",
-   "hash":"8eed1330e7",
+   "hash":"e283c71e80",
    "tags":[
    "crawl","list","header","urls","rules","brief","changes","done"
   ],"sections":[
    [1,1,"Playbook: technical recipes brief"],
    [11,2,"Steps"],
-   [35,2,"Quality gate"],
-   [42,2,"Failure modes"],
-   [49,2,"Settings read from Google, 2026-12-14"],
-   [59,2,"Advanced methods"],
-   [73,2,"More traps"],
-   [79,2,"Choosing"]
+   [34,2,"Quality gate"],
+   [41,2,"Failure modes"],
+   [48,2,"Settings read from Google, 2026-12-14"],
+   [58,2,"Advanced methods"],
+   [72,2,"More traps"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "uae-citation-directories.md",
@@ -2004,7 +2004,7 @@
   ]},
   {"file":
    "keyword-competitor-data.md",
-   "hash":"2656c37f3d",
+   "hash":"3694388a1f",
    "tags":[
    "search","keyword","terms","competitor","console","read","data","page"
   ],"sections":[
@@ -2283,7 +2283,7 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"4aad562d1f",
+   "hash":"b1f42d88c8",
    "tags":[
    "indexed","pages","property","request","crawl","report","urls","reads"
   ],"sections":[

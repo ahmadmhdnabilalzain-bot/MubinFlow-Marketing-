@@ -111,3 +111,15 @@ test('an Arabic-only kit and a sheet with no answer are refused',
     delete s.languages;
     await assert.rejects(makeKit(withSvg(), s), /no language answer/);
   });
+
+test('the kit sets Arabic in IBM Plex Sans Arabic', async () => {
+  const id = identityOf(route(), cafeSheet());
+  assert.equal(id.wordmark.arabic.font, 'ibm-plex-sans-arabic-bold');
+  assert.equal(id.type.arabic.heading, 'ibm-plex-sans-arabic-bold');
+  assert.equal(id.type.arabic.body, 'ibm-plex-sans-arabic-bold');
+  const F = await import(new URL(
+    '../packages/brand-kit/src/fonts.ts', import.meta.url).href);
+  const f = F.fontRecord('ibm-plex-sans-arabic-bold');
+  assert.equal(f.family, 'IBM Plex Sans Arabic');
+  assert.ok(F.shape(f.id, 'سدرة').cmds.length > 0);
+});

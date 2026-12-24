@@ -33,7 +33,7 @@ test("the registry names only scripts that exist, each once", () => {
 test("every gate has a runner, and the submit checks call them", () => {
   const dir = "packages/marketing/src/marketing/services/";
   const runners = read(`${dir}pack-gate-words.ts`)
-    + read(`${dir}pack-gate-other.ts`);
+    + read(`${dir}pack-gate-other.ts`) + read(`${dir}pack-gate-builds.ts`);
   for (const s of gated) assert.ok(runners.includes(`"${s}":`), s);
   assert.match(read(`${dir}toolhost-submit-checks.ts`),
     /run: marketingPackGateCheck/);

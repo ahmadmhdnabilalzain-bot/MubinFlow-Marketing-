@@ -43,8 +43,8 @@ chance-corrected agreement before trusting the count:
    other. Done when both lists cover the same items.
 2. Raw agreement = matches over items. Expected by chance = sum, over
    causes, of the two coders' shares of that cause multiplied.
-   Kappa = (raw - chance) / (1 - chance). Run
-   `node skills/operations-manager/scripts/agreement-kappa.mjs <file>`
+   Kappa = (raw - chance) / (1 - chance). Apply by reading
+   `skills/operations-manager/scripts/agreement-kappa.mjs <file>`
    (two columns of codes).
 3. Read kappa, not raw agreement: below about 0.6 the cause codes are
    not yet reliable; do not rank causes or act on the ranking.

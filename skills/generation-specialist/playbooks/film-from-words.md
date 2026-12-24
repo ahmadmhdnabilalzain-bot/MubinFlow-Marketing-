@@ -9,6 +9,9 @@ is a movement or a place no picture of the client holds (a journey, an
 establishing shot of a city morning, a mood sequence), and the production
 plan marks it generated. Prefer film from a still wherever a still can
 exist; film from words leaves all the look to the model [judgment].
+It is one shot inside a prepared film, never a film from a prompt alone:
+the prepared list and a complete guide record are on file first ([film
+method](../../media-generation/film-method.md), 5ax, 5aw).
 
 ## Inputs
 
@@ -39,9 +42,10 @@ anatomy](../frameworks/prompt-method.md).
    16:9 default is the commonest first-attempt loss.
 7. Add the audio line and the exclusions: no subtitles, no text, no music
    when a music bed is added later [judgment].
-8. No draft or Flash pass on client work (`LEDGER.md` 4db): settle the
-   camera move and the composition in the prompt and the storyboard
-   still, then render once with the chosen model.
+8. No Flash or cheaper model (`LEDGER.md` 4db): settle the camera move
+   and the composition in the prompt and the storyboard still; a hard
+   movement gets one cheap test take in the same model (5ax). Then one
+   call a shot, two paid takes at most.
 9. Write accept rows: the one arc happens in order; the count of people
    or objects is as written; no text appears; the end state is reached;
    no hands or faces in a state the catalogue lists; sound as asked.
@@ -64,7 +68,7 @@ anatomy](../frameworks/prompt-method.md).
   consent on file
   ([people and consent](people-and-consent.md)).
 - A landmark must be recognised: generated look-alikes are generic; use the
-  client's or a licensed photograph as a still or reference [judgment].
+  client's own photograph as a still or reference [judgment].
 - A crowd: three figures or fewer, or backs and silhouettes [judgment].
 - A long scene: generate beats as separate assets and let the editor join
   them; one 30-second prompt multiplies the risks of every beat [judgment].
@@ -72,7 +76,7 @@ anatomy](../frameworks/prompt-method.md).
 ## Quality gate
 
 Aspect ratio field set; one arc per clip; every stage with an end state;
-audio decision made; no draft pass planned (4db).
+audio decision made; the movement test is the only trial (5ax).
 
 ## Output
 

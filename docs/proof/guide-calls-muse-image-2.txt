@@ -1,0 +1,105 @@
+== call: draft, 26021 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: review, 22904 characters
+craft pages: docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: adjust, 26123 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== start of the guide as the writer receives it
+# Muse Image 2 (Meta): how to write
+
+Meta's image skill, guide and recipes, read 2026-12-24, in our words.
+Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
+
+## Writing
+
+- Official: describe subject, setting, style and framing; put every word
+  that must appear in quotes.
+- Official: for a ratio that only suits, say it in words; for a fixed
+  ratio or size, set it as a field.
+- Official: keep an illustrated or animated subject in its own style; the
+  photo method below is for stills meant to look shot, and for frames a
+  film starts from.
+
+## Realistic photographs
+
+- Official: keep the asked subject, genre, mood and strength; build
+  around the main subject or action.
+- Official: a flexible order: shot, scene, physical evidence, context,
+  finish.
+- Official: name the photographic genre first, then viewpoint, distance,
+  framing and light; describe what they do, not a
+== the same job as an edit
+== call: draft, 18261 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: review, 22904 characters
+craft pages: docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: adjust, 18363 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== start of the guide as the writer receives it
+# Muse Image 2 (Meta): how to write
+
+Meta's image skill, guide and recipes, read 2026-12-24, in our words.
+Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
+
+## Writing
+
+- Official: describe subject, setting, style and framing; put every word
+  that must appear in quotes.
+- Official: for a ratio that only suits, say it in words; for a fixed
+  ratio or size, set it as a field.
+- Official: keep an illustrated or animated subject in its own style; the
+  photo method below is for stills meant to look shot, and for frames a
+  film starts from.
+
+## Realistic photographs
+
+- Official: keep the asked subject, genre, mood and strength; build
+  around the main subject or action.
+- Official: a flexible order: shot, scene, physical evidence, context,
+  finish.
+- Official: name the photographic genre first, then viewpoint, distance,
+  framing and light; describe what they do, not a
+== fal plan {"endpoint":"meta/muse-image-2","model":"muse_image_2","fn":"generate","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5"},"cost":10000,"uploads":[]}
+== fal plan {"endpoint":"meta/muse-image-2/edit","model":"muse_image_2","fn":"edit","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5","image_urls":["https://example.com/a.png"]},"cost":10000,"uploads":[]}

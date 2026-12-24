@@ -31,6 +31,22 @@ describe("this period beside the previous one", () => {
     expect(c).toMatchObject({ direction: "not-compared", now: null,
       change: null, minDays: 7, daysNow: 3 });
   });
+  it("names the seasons the dates touch, a moving one as an estimate",
+    () => {
+      const [summer] = compareCards(loaded([...run("2026-06-01", 30,
+        100), ...run("2026-07-01", 30, 80)]), "2026-07-30", 30);
+      expect(summer!.seasons).toEqual([
+        { id: "summer", days: 30, estimate: false }]);
+      const [moon] = compareCards(loaded([...run("2027-01-01", 30, 100),
+        ...run("2027-02-15", 30, 80)]), "2027-03-16", 30);
+      expect(moon!.seasons).toContainEqual(expect.objectContaining(
+        { id: "ramadan", estimate: true }));
+    });
+  it("names no season beside figures that were not compared", () => {
+    const [c] = compareCards(loaded([...prev, ...run("2026-07-01", 3,
+      70)]), "2026-07-30", 30);
+    expect(c!.seasons).toEqual([]);
+  });
   it("lists no card for a figure nobody read", () => {
     expect(compareCards(loaded([]), "2026-10-30", 30)).toEqual([]);
   });

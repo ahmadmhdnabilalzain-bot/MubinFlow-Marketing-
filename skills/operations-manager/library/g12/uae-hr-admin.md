@@ -36,16 +36,6 @@ uae-market pack.
 4. Leaver: cancel the visa and permit, final pay, device and access
    steps the same day ([secrets and devices](secrets-and-devices.md)).
 
-## Freelancers and contractors
-
-A person who works only for the agency, on its schedule, under its
-control looks like an employee whatever the contract says. Use
-permit holders or licensed businesses for freelancers; ask for the
-licence or permit copy; write deliverable-based work orders, not
-hours; confirm the status question with counsel for any long
-engagement. [unverified] See
-[vendors and freelancers](../../playbooks/vendors-freelancers.md).
-
 ## Company filings (calendar owner: operations)
 
 Keep one dated calendar: trade licence renewal, office lease (the
@@ -70,5 +60,3 @@ encryption state; replace laptops on a 3-year cycle [judgment].
   forever: learn the steps so a mistake is seen. Why not do all
   yourself: a missed renewal stops payroll.
 - Co-working versus lease: see above; why not lease early: cash.
-- Employee versus freelancer for a role: employ when the work is
-  continuous and under direction; freelancer for a bounded deliverable.

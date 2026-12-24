@@ -2,8 +2,8 @@
 
 Dated 2026-12-11. Part of [fault causes](fault-causes.md); the layers and
 the five-question trace are there. Counts are mentions across the 81 film
-samples that had a fault line. Case rows: [film cases](
-fault-causes-cases-film.md). Evidence is "stated" when a sample's own
+samples that had a fault line. Case rows are not held in
+this pack. Evidence is "stated" when a sample's own
 notes name it, else "inferred"; no cause was tested by generation.
 
 Each code gives: how it looks, the cause chain, the layer, a test that
@@ -190,7 +190,7 @@ status. Sources: [prompt method 2](prompt-method-2.md), "What never to
 write" (read 2026-12-11), and [film lessons](prompt-method.md) section 3.
 
 **Rule words** (the pack says never write them). The film lint warns on
-each; it never refuses.
+each and never refuses; the social film's scene check does refuse them.
 
 | Word | Fault it brings | Code | Write instead |
 |---|---|---|---|

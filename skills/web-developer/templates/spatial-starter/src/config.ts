@@ -29,5 +29,4 @@ export const PALETTE = {
   tint: '#ff7a5c',
 } as const;
 
-export const FRAGMENT_COUNT = { low: 20, medium: 40, high: 60 } as const;
 export const DEFAULT_LOCALE: Locale = 'en';

@@ -338,3 +338,7 @@ One line a fault: file, line after mending, said, now, why.
 - skills/arabic-editor/templates/arabic-brand-sheet.md line 33: said: a
   "white-dialect" register choice; now: msa, or gulf or emirati when asked;
   why: that register was removed.
+
+## gates-reach single-line mends
+
+- skills/blender/SKILL.md

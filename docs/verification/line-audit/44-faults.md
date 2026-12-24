@@ -239,3 +239,7 @@ wrong in each goes to the lead in the report.
   Now: design and build.
   Why: LEDGER rule in org/settled: after delivery we hold no access and keep
   no watch on a client website.
+
+## gates-reach single-line mends
+
+- skills/web-developer/SKILL.md

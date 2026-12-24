@@ -35,7 +35,7 @@ const dubLog = b.log.find((l) => l.name === 'dubRelip');
 out.dub = { ...(b.r.dub ?? {}), error: b.r.error,
   seconds: dubLog?.arg.seconds,
   joined: b.log.find((l) => l.name === 'join')?.files
-    .some((f) => /-ar(-beat)?\.mp4$/.test(f)) ?? false };
+    .some((f) => /-ar(-beat|-cut)?\.mp4$/.test(f)) ?? false };
 const m = await import(new URL('../../packages/media-gen/src/index.ts',
   import.meta.url).href);
 out.relipMin = m.relipLimits().min;

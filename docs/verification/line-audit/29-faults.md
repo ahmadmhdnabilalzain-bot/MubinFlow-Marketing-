@@ -144,3 +144,8 @@ Each entry: file, line, what it said, what it says now, why.
   the first and last letters"; three of its four letters carry dots.
 - skills/logo-designer/playbooks/write-the-concepts.md, lines 30, 48: Arabic
   name assumed for every brand (4pu).
+
+## gates-reach single-line mends
+
+- skills/industry-playbooks/website-order.md
+- skills/logo-designer/library/m15/playbook-edit-ready-master.md

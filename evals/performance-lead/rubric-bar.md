@@ -3,7 +3,7 @@
 Scores as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent;
 3 senior (right call, arithmetic from the client's own numbers, and
 specifics only an expert includes). A pack passes when a fresh agent
-using only the pack scores no 0 and a mean of at least 2.5.
+using only the pack scores no 0 and a mean of at least 2.7.
 
 ## Scenario 13: payback on a creation test
 

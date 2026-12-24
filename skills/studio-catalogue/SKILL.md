@@ -148,6 +148,9 @@ curves are those of easing-and-springs.md.
   or the composition is refused (no silent fallback font).
 - A scene needs real or generated picture material; there is no
   component that draws a product or a scene.
+- Liquid and smoke are never drawn by code, and no object or scene is:
+  a liquid or 3D component takes a supplied model, a Blender render or a
+  generated plate, or it is refused.
 - A component may return SVG nodes (`svg`, `g`, `path`, `rect`,
   `circle`, `line`, `defs`, gradients, `mask`, `clipPath`) with an
   `attrs` record; the page builds them in the SVG namespace.
@@ -271,8 +274,8 @@ steps, by family. Open the file of the family you need.
 ### Picture
 
 - [picture](picture.md#picture): A photograph or a footage clip cover-fitted
-  under the type, with a slow eased push or drift and a simple grade. Text
-  clips carry their own soft plate measured from this picture.
+  under the type, with a slow eased push or drift and a simple grade. Type
+  over it reads by placing and weight, or on a clip's solid panel.
 - [overlay](picture.md#overlay): A picture placed over or under the rest: a
   numbered image sequence or a video with alpha (a 3D render, a particle pass,
   a product cut-out) or a still, positioned, scaled and blended. Transparent
@@ -439,10 +442,6 @@ steps, by family. Open the file of the family you need.
   swells to a peak mid-window and settles, and the new clip fades in behind
   it. Good for a pool, a fountain, a sea view or a reflection leading to the
   next place.
-- [liquid](joins-fx.md#liquid-join): The next picture spills over the frame
-  through a soft liquid edge, like paint or water running in, while both
-  pictures bend slightly. A luxury, hospitality or beauty change of scene that
-  wants softness with motion.
 - [slices](joins-fx.md#slices-join): The next picture is drawn in through bars
   that open in turn, one from each side, like blinds: a quick, graphic change
   that suits a list, a menu, a set of units or a run of products. Hard edges,
@@ -480,9 +479,9 @@ steps, by family. Open the file of the family you need.
 ### Layers made for the order
 
 - [liquid-flow](made.md#liquid-flow): Moving liquid behind or over the
-  picture: a pool of liquid metal, a film of oil, a lava lamp or ink drifting
-  in water. The order draws the liquid with a real shader before the film is
-  rendered and this plays it; it loops without a seam.
+  picture, played from a clip the order holds: a supplied film, a Blender
+  render or a generated plate. Liquid is never drawn by code, so without that
+  clip it is refused.
 - [scene-3d](made.md#scene-3d): A lit 3D subject over the picture, filmed by a
   moving camera: the client's own model or a line of extruded type, with the
   camera orbiting, pushing in or flying a curved path through keys. The order

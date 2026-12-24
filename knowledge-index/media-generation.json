@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"817d5e6477",
+   "hash":"3a670c432e",
    "tags":[
-   "model","shot","video","still","happy","muse","take","film"
+   "model","shot","video","take","happy","still","muse","film"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
    [28,2,"Step 2: choose by shot type"],
-   [55,2,"Step 3: what each family does badly"],
-   [87,2,"Step 4: mode inside a model"],
-   [107,2,"Decision rule when two models fit"],
-   [116,2,"Failure modes"],
-   [123,2,"Choosing"]
+   [59,2,"Step 3: what each family does badly"],
+   [91,2,"Step 4: mode inside a model"],
+   [113,2,"Decision rule when two models fit"],
+   [122,2,"Failure modes"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -254,7 +254,7 @@
   ]},
   {"file":
    "photographed-people.md",
-   "hash":"c696cf2306",
+   "hash":"193de22fdf",
    "tags":[
    "light","person","camera","picture","skin","hair","source","cloth"
   ],"sections":[
@@ -262,8 +262,8 @@
    [14,2,"What makes a human real, under any camera"],
    [23,2,"The photographer's brief"],
    [47,2,"Kinds of picture"],
-   [64,2,"Character sheet first"],
-   [75,2,"Tells that mark a picture as made"]
+   [65,2,"Character sheet first"],
+   [78,2,"Tells that mark a picture as made"]
   ]},
   {"file":
    "preflight.md",
@@ -565,9 +565,9 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"c0372062b4",
+   "hash":"9c31a6d76e",
    "tags":[
-   "still","clip","moves","shot","camera","frame","frames","step"
+   "still","clip","shot","moves","camera","frame","frames","step"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],
@@ -576,10 +576,10 @@
    [66,2,"Loops"],
    [81,2,"Edit and extend"],
    [91,2,"Sequences longer than one shot (the 15-second case)"],
-   [111,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [144,2,"People and movement"],
-   [154,2,"Failure modes"],
-   [161,2,"Choosing"]
+   [112,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [145,2,"People and movement"],
+   [155,2,"Failure modes"],
+   [162,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",

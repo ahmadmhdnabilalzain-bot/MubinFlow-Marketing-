@@ -11,7 +11,7 @@ const FONTS = await import(new URL(
   '../../packages/brand-kit/src/fonts.ts', import.meta.url).href);
 export const INKS = { blue: '#1d3f8f', black: '#111111' };
 export const SHAPES = ['round', 'rect'];
-const LATIN = 'inter-bold', ARABIC = 'noto-sans-arabic-bold';
+const LATIN = 'inter-bold', ARABIC = 'ibm-plex-sans-arabic-bold';
 
 const f2 = (n) => Math.round(n * 100) / 100;
 

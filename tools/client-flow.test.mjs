@@ -170,8 +170,8 @@ test('amendments are read back as the order\'s facts', () => {
     { kind: 'language', action: 'remove', name: 'en' }, { kind: 'brand',
       action: 'change', name: 'tagline', to: 'Calm', was: 'Loud' }] }] };
   assert.equal(launchDateOf(order), '2099-03-01');
-  // LEDGER 4rs: English is never taken out of scope
-  assert.deepEqual(languagesOf(order).sort(), ['ar', 'en', 'ur']);
+  // LEDGER 5bf: what the client takes out is out
+  assert.deepEqual(languagesOf(order, ['en', 'ar']).sort(), ['ar', 'ur']);
   assert.equal(brandChangesOf(order)[0].to, 'Calm');
   assert.match(amendmentsText(order), /\(to "Calm"\)/);
 });

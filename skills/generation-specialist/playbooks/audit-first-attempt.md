@@ -13,8 +13,8 @@ accepted at the first attempt falls below the target.
   measure, `LEDGER.md` 4bd). In bulk, 10 to 20 per cent redone is accepted:
   so the alarm line is 80 per cent over a month, never below [judgment].
 - The unit: an asset of a signed plan. First-attempt pass = the reviewer
-  accepted attempt 1. There are no planned drafts on client work (`LEDGER.md`
-  4db); the plan states which attempt is the one counted.
+  accepted attempt 1. A film's one cheap movement test (5ax) is not an
+  attempt at the asset; the plan states which attempt is counted.
 - Read it by kind (picture, film from still, film from words, voice,
   effects, music), by model, by subject (food, interior, car, fashion,
   property, person) and by risk score.

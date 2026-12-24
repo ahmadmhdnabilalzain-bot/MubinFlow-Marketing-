@@ -45,6 +45,14 @@ async function fileHeroAsset(h: ProdHost, client: string, job: string,
       .update(hero.bytes).digest("hex"), at: h.time.iso() } as never);
 }
 
+/** The order file says the files are with the client, so the order is
+ * done: we never host or launch a client's site. */
+function markDelivered(file: string, at: string): void {
+  const order = JSON.parse(fs.readFileSync(file, "utf8")) as object;
+  fs.writeFileSync(file, `${JSON.stringify({ ...order,
+    delivered: { at } }, null, 2)}\n`);
+}
+
 type Due = OrderDeps & { deliver: Deliver; builds: string };
 
 const builtFiles = (root: string, job: string) => {
@@ -97,6 +105,7 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   }
   await h.db.query("insert into host_kv values ('runner-done', $1, "
     + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);
+  markDelivered(file, h.time.iso());
   return job;
 }
 

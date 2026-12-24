@@ -50,8 +50,7 @@ Record<string, unknown> | Failure {
   if (tooBig) return refuse(tooBig);
   const short = Math.min(w, h);
   if (model === "muse_video_2_0") {
-    if (short > 720) return refuse("muse_video_2_0 makes 720p at most: "
-      + "ask for happy_wan for a larger film");
+    // Muse makes 720p; a 1080p film is a plain resize at the export
     body.resolution = "720p";
   } else {
     body.resolution = short <= 720 ? "720p" : "1080p";

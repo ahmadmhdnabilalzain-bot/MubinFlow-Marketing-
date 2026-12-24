@@ -42,7 +42,7 @@ from "Choosing".
 
 - The pack's floor is about 25 mm of letter height per 3 m of reading
   distance [judgment], and 1.5 times more for a moving viewer such as a
-  driver or a walker in a crowd [judgment]. Run
+  driver or a walker in a crowd [judgment]. Apply by reading
   `scripts/sign-size-check.mjs` over the sign schedule.
 - A UAE authority or building owner may set its own sizes and colours:
   get the code and the approval route on the day from the landlord or

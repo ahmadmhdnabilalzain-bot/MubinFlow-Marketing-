@@ -2,6 +2,7 @@ import { join } from "node:path";
 import type { Browser } from "playwright-core";
 import { isPhoneWidth, pageHeight, SITE_WIDTHS }
   from "../../contract/src/site-widths.mjs";
+import { sideways } from "../../contract/src/site-overflow.mjs";
 import { open } from "./browser";
 import { pageUrl, slug } from "./run";
 import type { Locale } from "./types";
@@ -16,7 +17,9 @@ export interface WidthRun { page: string; locale: Locale; width: number;
   clipped: string[]; shot: string }
 
 // Runs in the page. A string so no build step can rewrite it.
-export const WIDTH_SCRIPT = String.raw`(() => {
+/** Read in the page; `W` is the width asked for, not `innerWidth`,
+ *  which a phone widens to fit whatever overflows. */
+export const widthScript = (W: number): string => String.raw`((W) => {
   const nm = (e) => e.tagName.toLowerCase()
     + (typeof e.className === 'string' && e.className.trim()
       ? '.' + e.className.trim().split(/\s+/)[0] : '');
@@ -35,7 +38,8 @@ export const WIDTH_SCRIPT = String.raw`(() => {
     && (n.textContent || '').trim());
   const wide = els.filter((e) => {
     const r = box(e);
-    return (r.right > innerWidth + 1 || r.left < -1) && !clipper(e)
+    return (r.right + scrollX > W + 1 || r.left + scrollX < -1)
+      && !clipper(e)
       && getComputedStyle(e).position !== 'fixed';
   }).map((e) => nm(e) + ' (' + Math.round(box(e).left) + ' to '
     + Math.round(box(e).right) + ')');
@@ -56,10 +60,8 @@ export const WIDTH_SCRIPT = String.raw`(() => {
     return cut && seen;
   }).map((e) => nm(e) + ': "' + (e.textContent || '').trim().slice(0, 40)
     + '"');
-  return { scrollWidth: document.documentElement.scrollWidth,
-    overflowX: document.documentElement.scrollWidth > innerWidth + 1,
-    wide: wide.slice(0, 6), clipped: clipped.slice(0, 6) };
-})()`;
+  return { wide: wide.slice(0, 6), clipped: clipped.slice(0, 6) };
+})(`.concat(`${W})`);
 
 /** Render one page at each settled width; flag sideways scroll
  *  and clipped text; save a screenshot of each. */
@@ -75,8 +77,10 @@ export async function widthSweep(b: Browser, base: string, page: string,
     await op.page.goto(pageUrl(base, page, l, o));
     await op.page.waitForLoadState("load");
     await op.page.waitForTimeout(500);
-    const r = await op.page.evaluate(WIDTH_SCRIPT) as Omit<WidthRun,
-      "page" | "locale" | "width" | "shot">;
+    const across = await op.page.evaluate(sideways, width);
+    const r = { ...await op.page.evaluate(widthScript(width)) as Pick<
+      WidthRun, "wide" | "clipped">, scrollWidth: across.width,
+    overflowX: across.over };
     const s = slug(page);
     const shot = join(o.out, `width-${width}-${l}${s ? `-${s}` : ""}.png`);
     await op.page.screenshot({ path: shot });

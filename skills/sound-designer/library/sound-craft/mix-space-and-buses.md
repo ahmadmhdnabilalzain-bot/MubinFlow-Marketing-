@@ -125,7 +125,7 @@ lines end 0.4 s before the next. Room 0.5 s, pre-delay 20 ms, send
 -20 dB.
 
 ```
-node scripts/mix-space.mjs tail 0.5 0.4 -20 0.02
+scripts/mix-space.mjs tail 0.5 0.4 -20 0.02
 ```
 
 The script reports the tail at the next line start. At -20 dB send and

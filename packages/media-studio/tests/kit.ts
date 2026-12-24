@@ -110,7 +110,7 @@ export const COMPOSITION = JSON.stringify({
 /** A shot: a supplied model turning under one light, a second long. */
 export const SHOT = JSON.stringify({
   version: 1, name: "tiny", seed: 1,
-  canvas: { width: 90, height: 160, fps: 10, seconds: 1 },
+  canvas: { width: 90, height: 160, fps: 24, seconds: 1 },
   objects: [{ id: "item", count: 1, model: { kind: "glb",
     file: "supplied.glb", size: 5, licence: "client-supplied",
     source: "made up for the test" },

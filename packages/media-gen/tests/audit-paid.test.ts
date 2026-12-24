@@ -1,6 +1,6 @@
 // Money that has been spent stays on the record, and a finished file is
 // not thrown away over one failed read. Providers are scripted.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { dubAudio } from "../src/dub-relip";
 import { falSpec } from "../src/adapter-fal";
 import { runQueued } from "../src/queue-film";
@@ -9,6 +9,10 @@ import { matteRunpod, type RunpodDeps } from "../src/matte-runpod";
 import type { CallContext, Http } from "../src/types";
 import { CLIENT, falQueue, json, MP4, rig as host, scripted }
   from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const ctx = (http: Http): CallContext => ({ client: "demo-bakery",
   planId: "plan-call-1", key: "stand-in-key", http, timeoutMs: 1000,

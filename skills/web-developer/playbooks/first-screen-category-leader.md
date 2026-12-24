@@ -104,10 +104,10 @@ by the tag alone.
 5. Live and soon are distinguishable by tag; no dead link.
 6. Contrast, focus rings and tap targets pass
    [accessibility AA](../frameworks/accessibility-aa.md).
-7. Compared beside a category leader's page, nothing looks like a
-   template.
-Run the [hero first](hero-first.md) checks and the
-[eight widths](eight-widths.md) captures on the built page.
+7. Compared beside a category leader's page, nothing looks like a template. Run
+   the [hero first](hero-first.md) checks and the [every width of the
+   list](eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px and a phone held
+   sideways) captures on the built page.
 
 ## Failure modes
 

@@ -48,6 +48,7 @@ export type PinOptions = {
 /** What a checker is asked, and answers. `kind` is `image` or
  * `video`, the placement of the delivery profile. */
 export type FileCheck = (i: {
+  rateClass?: string | undefined;
   client: string; platform: "pinterest"; kind: string; file: string;
   bytes: Uint8Array;
 }) => Promise<{ ok: true } | { ok: false; differences: string[] }>;

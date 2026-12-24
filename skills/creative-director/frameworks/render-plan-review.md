@@ -95,7 +95,7 @@ for the studio's version (`npx remotion versions`) [S32002].
 ## Worked case
 
 Plan: `npx remotion render Spot out/spot.mov --crf 16 --video-bitrate
-8M` for a review copy to the client, 1080 by 1920, 25 fps.
+8M` for a review copy to the client, 1080 by 1920, 30 fps.
 
 - `.mov` selects ProRes; a CRF does not apply to ProRes, and the
   client wanted a small review file. Fault 1.

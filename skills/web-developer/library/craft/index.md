@@ -96,31 +96,25 @@ Each recipe below comes with a code starter in
 then replace every copy string and image slot before building.
 
 - [Camera choreography](cap-camera.md): read when a 3D object should
-  be shown by a moving camera on scroll; starter `cap-camera-starter`
-  (the build refuses it as it stands: a code-built floor).
+  be shown by a moving camera on scroll; starter `cap-camera-starter`.
 - [DOM to WebGL](cap-domgl.md): read when page images must bend, warp
   or move into 3D in step with the layout; starter `domgl-starter`.
 - [Kinetic type](cap-kinetic.md): read when type itself is the hero
   or must react to scroll and pointer; starter `kinetic-starter`.
 - [Microinteractions](cap-micro.md): read for button, form, filter
-  and route states that give feedback; starter `micro-starter` (the
-  build refuses it as it stands: SVG written in code).
+  and route states that give feedback; starter `micro-starter`.
 - [Custom shaders](cap-shaders.md): read for a live shader backdrop,
-  hover reveal or cursor fluid; starter `cap-shaders-starter` (the
-  build refuses it as it stands: a code-built surface).
+  hover reveal or cursor fluid; starter `cap-shaders-starter`.
 - [Art-directed imagery](cap-imagery.md): read when site images must
   share one grade and crop; starter `imagery-starter`.
 - [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
-  React Three Fiber with a scroll camera rail. The build refuses its
-  starter as it stands (it extrudes a glyph).
+  React Three Fiber with a scroll camera rail; starter `spatial-starter`.
 - [Glass hero](cap-layoutsys.md): read for a refractive glass glyph
-  hero with an edge-to-edge headline that fits every width; starter
-  `hero-glass-starter` (the build refuses it as it stands: code-built
-  solids).
+  hero with an edge-to-edge headline that fits every width. No starter:
+  seed `spatial-starter` and supply the letter as a model.
 - [Page transitions](cap-transitions.md): read when a page change
   should be a camera move through one world, not a blink; starter
-  `cap-transitions-starter` (the build refuses it as it stands: a
-  code-built floor).
+  `cap-transitions-starter`.
 - [Blender models](cap-blender-model.md): read to finish and check a
   supplied 3D model. No model is built by script.
 - [Blender to the web](cap-blender-export.md): read to bake, export,
@@ -130,7 +124,7 @@ then replace every copy string and image slot before building.
 - [Performance and loading](cap-perf.md): read when a heavy WebGL
   hero must load fast on any device; starter `cap-perf-starter`.
 - [Physics and tactile play](cap-physics.md): read for a Rapier pile,
-  pointer field or physical cards (its starter is refused).
+  pointer field or physical cards; starter `cap-physics-starter`.
 - [Scroll sequence](cap-scrollseq.md): read when a product should turn
   or open under scroll from pre-rendered frames; starter
   `cap-scrollseq-starter`.

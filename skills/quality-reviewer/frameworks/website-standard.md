@@ -52,8 +52,8 @@ here. [judgment]
    the entry; no script error that blocks the task. Fail: any one.
 5. **Security and SEO foundations.** Evidence: the response
    headers, the page source and the rendered text. HTTPS only; the
-   security headers in [the web security
-   basics](../../web-developer/frameworks/security-basics.md) set; no
+   security headers in the web security
+   basics (`../../web-developer/frameworks/security-basics.md`) set; no
    secret in the source; one title and one description per page;
    canonical, sitemap and social preview present; the claims are text
    a crawler can read, not only a canvas. Fail: any one.
@@ -83,8 +83,8 @@ the ten lines.
    purposeful and consistent. 2: decorative. 4: motion carries the idea.
 4. **3D or rendered depth.** A brand website has depth: live 3D, a
    film, or pre-made 3D (stills or a sequence), the lightest route
-   that serves the idea ([3D ladder](
-   ../../web-developer/frameworks/award-techniques.md)). A flat page
+   that serves the idea (3D ladder (
+   `../../web-developer/frameworks/award-techniques.md`)). A flat page
    or none scores 0. 3: one piece, well made, with a poster.
 5. **Type.** Two faces at most, a clear scale, correct rendering,
    readable at 200% zoom. 3: a pairing chosen for the brand.

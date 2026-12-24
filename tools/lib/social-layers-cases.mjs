@@ -2,6 +2,7 @@
 // social-layers.test.mjs reads the JSON this prints. The doors are
 // stand-ins that record what they were asked; the last case renders for
 // real through the studio's composition route.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -16,8 +17,6 @@ const ctx = { canvas: { width: 1080, height: 1920, fps: 30 },
   plateFile: '../assets/plates/x.png', frames: 150 };
 const calls = [];
 const doors = {
-  shaderFrames: async (id, dir, o) => { calls.push(['shader', id, dir, o]);
-    return 150; },
   assets: async (need) => { calls.push(['assets', need]); return '/a'; },
   shot: async (shot, o) => { calls.push(['shot', shot, o]);
     return { frames: 120 }; },
@@ -29,18 +28,29 @@ const doors = {
   pin: async (t) => ({ width: t.width, height: t.height, fps: t.fps,
     points: t.frames.map((f) => [f.x, f.y]) }),
 };
-const make = (motion, d = doors) => makeLayers({ motion, work: tmp(), ctx,
-  doors: d });
+// the order's liquid clip: a test pattern stands in for a generated plate
+const clipOf = (seconds) => {
+  const at = path.join(tmp(), 'ink.mp4');
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i',
+    `testsrc2=size=540x960:rate=30:duration=${seconds}`, '-pix_fmt',
+    'yuv420p', at]);
+  return { id: 'ink-plate', kind: 'clip', path: at, facts: { seconds } };
+};
+const files = { 'ink-plate': clipOf(5) };
+const make = (motion, d = doors, given = files) => makeLayers({ motion,
+  work: tmp(), ctx, doors: d, files: given });
 
 out.made = ['liquid-flow', 'scene-3d', 'pinned-label', 'puppet-figure',
   'picture'].map((c) => isMade(M(c, {})));
 out.stubs = ['liquid-flow', 'scene-3d', 'pinned-label', 'puppet-figure']
   .map((c) => stubLayers(M(c, {}))?.sources[0]?.kind ?? null);
 
-const liq = await make(M('liquid-flow', { look: 'ink-marble' }));
-out.liquid = { ok: liq.ok, sources: liq.made.sources,
-  call: calls.find((c) => c[0] === 'shader').slice(1, 2),
-  size: calls.find((c) => c[0] === 'shader')[3] };
+const liq = await make(M('liquid-flow', { file: 'ink-plate' }));
+out.liquid = { ok: liq.ok, sources: liq.made.sources };
+out.liquidNone = await make(M('liquid-flow', { file: 'ink-plate' }), doors,
+  {});
+out.liquidShort = await make(M('liquid-flow', { file: 'ink-plate' }), doors,
+  { 'ink-plate': clipOf(4) });
 
 calls.length = 0;
 const t3 = await make(M('scene-3d', { subject: 'text', text: 'Dubai',
@@ -85,8 +95,8 @@ out.plain = { ids: plain.sources.map((s) => s.id),
   under: plain.tracks[0].clips[0].props.source };
 
 out.refusals = {
-  liquidOk: await motionRefusal(M('liquid-flow', { look: 'ink-marble' })),
-  liquidBad: await motionRefusal(M('liquid-flow', { look: 'sky' })),
+  liquidOk: await motionRefusal(M('liquid-flow', { file: 'ink-plate' })),
+  liquidBad: await motionRefusal(M('liquid-flow', { look: 'ink-marble' })),
   threeOk: await motionRefusal(M('scene-3d', { subject: 'text',
     text: 'Dubai', lang: 'en' })),
   threeDrawn: await motionRefusal(M('scene-3d', { subject: 'bottle' })),
@@ -107,8 +117,8 @@ const plate = fs.readFileSync(path.join(os.tmpdir(), 'layers-plate.png'));
 const person = await renderMotion({ motion: M('puppet-figure', { motion:
   'wave' }), plate, id: 'pf', dir });
 out.person = { ok: person.ok, message: person.message };
-const r = await renderMotion({ motion: M('liquid-flow', { look:
-  'ink-marble' }), plate, id: 'lq', dir });
+const r = await renderMotion({ motion: M('liquid-flow', { file:
+  'ink-plate' }), plate, id: 'lq', dir, files });
 out.real = { ok: r.ok, frames: r.measures?.framesWritten,
   film: r.ok && fs.statSync(r.film).size > 10_000, message: r.message };
 console.log(JSON.stringify(out));

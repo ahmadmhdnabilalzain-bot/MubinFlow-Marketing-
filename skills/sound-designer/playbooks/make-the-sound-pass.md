@@ -186,8 +186,8 @@ ledger shows both before you agree. Worked example:
    came, ask for the lossless master (a lossy file adds encoder delay
    and overshoot); write what was measured and on what. Done when
    every spot has three figures and a file type.
-2. For every gain proposed: peak after = peak + gain. Run
-   `node scripts/peak-ledger.mjs gain <peak> <gain> [ceiling]` and
+2. For every gain proposed: peak after = peak + gain. Apply by reading
+   `scripts/peak-ledger.mjs gain <peak> <gain> [ceiling]` and
    paste the output. The excess over the ceiling is the reduction a
    limiter must supply. When it is more than about 3 dB [judgment],
    it is a re-mix at stem level, not a repair: name the stem to

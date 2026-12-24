@@ -149,7 +149,7 @@ serve (review-heavy packages, many rounds, Arabic checks).
    rest from the Costing Analyst's sheet, or mark the missing line as
    a gap for the Costing Analyst. A human reviewer rate is never used.
 2. **Run it for every package** in the brief, not only the one
-   called a problem: `node scripts/agency-sums.mjs cost-to-serve
+   called a problem: `scripts/agency-sums.mjs cost-to-serve
    --sheet S --checks K --reruns R --pieces N`. It prints price,
    cost to serve, and the gap per period and per piece.
 3. **Compare** with the price for the agreed count, per period.

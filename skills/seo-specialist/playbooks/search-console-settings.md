@@ -228,7 +228,7 @@ the launch or change date, and the question being asked.
 
 ## Quality gate
 
-Have the web-developer run `scripts/check-seo-tooling.mjs` on the
+Apply by reading `skills/seo-specialist/scripts/check-seo-tooling.mjs` on the
 plan, then the specialist reviews each setting against the list.
 
 ## Hand-off

@@ -110,15 +110,6 @@
       "inProduct": true
     },
     {
-      "id": "maintenance-mandate",
-      "name": "Maintenance mandate for a site",
-      "owner": "web-developer",
-      "basedOn": "seo-change-set",
-      "mustState": ["sites", "listed fixes", "limits", "owner", "end date"],
-      "fromLevel": 2,
-      "inProduct": true
-    },
-    {
       "id": "routine-client-updates",
       "name": "Routine client updates",
       "owner": "account-manager",
@@ -128,21 +119,6 @@
         "recipients",
         "frequency",
         "limits",
-        "owner",
-        "end date"
-      ],
-      "fromLevel": 2,
-      "inProduct": false
-    },
-    {
-      "id": "freelancer-roster",
-      "name": "Freelancer roster",
-      "owner": "operations-manager",
-      "basedOn": null,
-      "mustState": [
-        "named freelancers",
-        "rate",
-        "monthly hour limit",
         "owner",
         "end date"
       ],

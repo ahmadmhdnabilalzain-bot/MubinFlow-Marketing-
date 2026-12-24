@@ -11,7 +11,7 @@ afterAll(() => fs.rmSync(films.dir, { recursive: true, force: true }));
 
 async function frames(name: string, o: object = {}) {
   const outDir = path.join(films.dir, name);
-  const r = await extractFrames({ source: films.a, outDir, fps: 10, ...o });
+  const r = await extractFrames({ source: films.a, outDir, fps: 30, ...o });
   if (!r.ok) throw new Error(r.message);
   return { outDir, m: r.value };
 }
@@ -34,24 +34,24 @@ describe("probe", () => {
 describe("extractFrames", () => {
   it("writes numbered frames and a manifest of what it wrote", async () => {
     const { outDir, m } = await frames("webp");
-    expect(m.frames).toMatchObject({ count: 20, width: 160, height: 90,
-      format: "webp", pattern: "frame-%05d.webp", fps: 10 });
+    expect(m.frames).toMatchObject({ count: 60, width: 160, height: 90,
+      format: "webp", pattern: "frame-%05d.webp", fps: 30 });
     expect(m.files[0]!.name).toBe("frame-00000.webp");
     expect(m.files[19]!.name).toBe("frame-00019.webp");
     expect(m.source.sha256).toBe(sha256(films.a));
     expect(m.totalBytes).toBe(m.files.reduce((a, f) => a + f.bytes, 0));
-    expect(fs.readdirSync(outDir)).toHaveLength(20);
+    expect(fs.readdirSync(outDir)).toHaveLength(60);
     expect(verifyFrames(outDir, m).ok).toBe(true);
     expect(sourceMatches(films.a, m)).toBe(true);
     expect(sourceMatches(films.red, m)).toBe(false);
   });
   it("never widens a film past its own width", async () => {
     const outDir = path.join(films.dir, "wide");
-    const r = await extractFrames({ source: films.wide, outDir, fps: 5,
+    const r = await extractFrames({ source: films.wide, outDir, fps: 24,
       width: 1280 });
     if (!r.ok) throw new Error(r.message);
     expect(r.value.frames.width).toBe(320);
-    const n = await extractFrames({ source: films.wide, outDir, fps: 5,
+    const n = await extractFrames({ source: films.wide, outDir, fps: 24,
       width: 160 });
     if (!n.ok) throw new Error(n.message);
     expect(n.value.frames).toMatchObject({ width: 160, height: 46 });
@@ -62,13 +62,13 @@ describe("extractFrames", () => {
     expect(m.files[0]!.name).toBe("frame-00000.jpg");
   });
   it("replaces an earlier run in the same folder", async () => {
-    await frames("again", { fps: 10 });
-    const { outDir, m } = await frames("again", { fps: 5 });
-    expect(m.frames.count).toBe(10);
-    expect(fs.readdirSync(outDir)).toHaveLength(10);
+    await frames("again", { fps: 30 });
+    const { outDir, m } = await frames("again", { fps: 24 });
+    expect(m.frames.count).toBe(48);
+    expect(fs.readdirSync(outDir)).toHaveLength(48);
   });
   it("refuses more frames than the cap", async () => {
-    const r = await extractFrames({ source: films.a, fps: 10, maxFrames: 5,
+    const r = await extractFrames({ source: films.a, fps: 30, maxFrames: 5,
       outDir: path.join(films.dir, "cap") });
     expect(r).toMatchObject({ ok: false, code: "too-many-frames" });
   });
@@ -85,10 +85,10 @@ describe("extractFrames", () => {
     expect(r).toMatchObject({ ok: false, code: "tool-missing" });
   });
   it("builds the arguments to be read", () => {
-    const a = extractArgs({ source: "in.mp4", outDir: "o", fps: 18,
+    const a = extractArgs({ source: "in.mp4", outDir: "o", fps: 30,
       width: 1280, quality: 78, format: "webp" });
     expect(a).toContain("libwebp");
-    expect(a.join(" ")).toContain("fps=18");
+    expect(a.join(" ")).toContain("fps=30");
     expect(a[a.length - 1]).toBe("o/frame-%05d.webp");
   });
 });

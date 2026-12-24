@@ -53,4 +53,4 @@ when to depart, the trap and a "Choosing" part.
 - "We are shooting": not sold; production coordination is advice only.
 - "The project is over": project closure, then lessons register.
 
-Script: `node scripts/schedule-sim.mjs plan.json --seed 1 --due N`.
+Script: `scripts/schedule-sim.mjs plan.json --seed 1 --due N`.

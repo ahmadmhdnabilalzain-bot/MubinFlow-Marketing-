@@ -8,11 +8,12 @@ reveal as you scroll. Recipe: `library/craft/cap-shaders.md`.
 
 ## Seed and build
 
-With `site_workspace`: act `seed` this folder into the project, then
-`install`, `build` and `preview`. Check the result with `site_check`
-(eight widths) and look at it with `site_look`. The preview must show
-the moving field, not the still poster; the poster appears only when
-motion is reduced or the device has no usable graphics.
+With `site_workspace`: act `seed` this folder into the project, then `install`,
+`build` and `preview`. Check the result with `site_check` (every width of the
+list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and look at
+it with `site_look`. The preview must show the moving field, not the still
+poster; the poster appears only when motion is reduced or the device has no
+usable graphics.
 
 ## What to edit
 

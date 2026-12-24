@@ -198,8 +198,8 @@ Properties:
   spoken word shows.
 - `radius` (number, 0.2 to 0.5, default 0.35): Pill corner as a share of its
   height, up to 0.5.
-- `lead` (whole number, 0 to 6, default 2): Frames the accent comes before the
-  word.
+- `lead` (whole number, 2 to 6, default 2): Frames the accent starts before
+  the word; 2 lights it on the word, never after.
 - `keep` (whole number, 0 to 10, default 3): Frames the accent stays after the
   word.
 

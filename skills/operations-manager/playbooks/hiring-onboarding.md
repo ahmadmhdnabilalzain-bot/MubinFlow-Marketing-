@@ -1,7 +1,7 @@
 # Hiring and onboarding support
 
 **Trigger:** a role is needed (capacity table shows sustained load
-above 80 per cent for six weeks [judgment]); a person, freelancer or
+above 80 per cent for six weeks [judgment]); a person or
 agent joins, moves or leaves.
 
 **Inputs:** capacity table, role description, access matrix, SOP set,
@@ -11,12 +11,12 @@ tool inventory.
 
 ## Decide whether to hire
 
-Check in order: is the constraint a policy (fix it); is demand
-temporary (use a freelancer); can an agent take the repeatable part
-(see [resource models](../frameworks/resource-models.md)); is the
-load sustained and skilled (hire). Present the cost per accepted
-item for each option. The Managing Director settles it under
-the standing rules, on operations' preparation.
+The agency hires nobody for order work. Check in order: is the constraint a
+policy (fix it); can an agent take the repeatable part (see
+[resource models](../frameworks/resource-models.md)); if neither, queue the
+work and give the honest date. Taking a person on at all needs the
+owner; operations prepares it with the cost per accepted item, and the
+steps below are the facts for that case.
 
 ## Role request
 
@@ -26,8 +26,8 @@ needed (least privilege); budget (loaded cost, see
 [agency financials](../frameworks/agency-financials.md)); Emiratisation
 check (below). Done when each outcome is measurable. Recruiting,
 contracts and visas are done by the people and legal side;
-Operations supplies the need, the plan and the checklist below. The
-Managing Director decides every hire.
+Operations supplies the need, the plan and the checklist below. Every
+hire needs the owner.
 
 Write the 30-60-90 plan as three measurable lists, each with a number
 from the log: day 30 shadows two tasks and finishes one reviewed task
@@ -101,7 +101,7 @@ a contract is signed. Re-read the portal each year.
    lists each step and date in the onboarding plan; the people side or
    corporate service provider files them. Working before the permit is
    illegal [S33]; never give access on day 1 to a person without a
-   permit or a valid freelance or part-time arrangement [S60]. Health
+   permit [S60]. Health
    insurance rules differ by emirate [unverified]; ask the provider.
 4. **Wages.** Registered establishments pay through the Wage Protection
    System, by bank, exchange house or approved institution, on the due
@@ -149,7 +149,7 @@ leaver after 4.5 years would be owed 21 x 4.5 = 94.5 days at (12,000 /
 AED 37,800, so the accrual is about AED 700 a month [judgment] and goes
 in the loaded rate. Headcount 17 plus one: below 20, so no Emiratisation
 duty yet; note the threshold. Probation reviews at day 30 and day 150.
-The Managing Director decides; counsel drafts; the provider files the
+The hire needs the owner; counsel drafts; the provider files the
 permit.
 
 **Effort:** two hours of preparation per hire; one more for the legal

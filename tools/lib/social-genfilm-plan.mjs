@@ -136,6 +136,13 @@ export const fitSeconds = (voiceSeconds, asked = 0) => Math.min(
   LIMITS.maxShot, Math.max(LIMITS.minShot, asked,
     Math.ceil(voiceSeconds + 0.4)));
 
+/** Seconds ordered beyond the planned cut (whole seconds, the least that
+ * gives 0.5 s), so a cut can move later onto a beat. After a spoken line
+ * the handle is silence filmed in the shot. An extension is ordered as
+ * planned: its file is the source and the new seconds together. */
+export const HANDLE = 1;
+export const handleOf = (s) => s.extends ? 0 : HANDLE;
+
 /** The shots as planned: which are spoken, how each one starts, the
  * model and the call. A silent shot after a shot starts from that
  * shot's last frame (`start: "last-frame"`); the first silent shot

@@ -177,12 +177,10 @@ month and at least 85 per cent of wages due must be paid on time. File:
 library/g12/uae-hr-admin.md.
 
 ### QG30 [selection]
-Q: A freelancer works only for the agency on its schedule. Employee or
-freelancer?
-Key: Treat as an employee-like relationship: continuous work under direction
-suggests employment; freelancers fit bounded deliverables. Counsel confirms.
-Why not freelancer: status follows reality, not the contract. File:
-library/g12/uae-hr-admin.md.
+Q: A vendor offers to put one of its people on a client order. Accept?
+Key: No. A vendor supplies a tool or a service; no person works on an order
+and nobody is hired. Why not accept: agents do the order work. File:
+playbooks/vendors.md.
 
 ### QG31 [core]
 Q: Within how many working days is the month closed, and what is never done to

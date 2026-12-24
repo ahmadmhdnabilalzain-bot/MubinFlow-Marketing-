@@ -1,4 +1,5 @@
 HDRI studio_small_09 (1k): Poly Haven, author Sergej Majboroda, CC0 1.0.
 Source: https://polyhaven.com/a/studio_small_09
 Retrieved 2026-12-14 through the Poly Haven public API.
+models/stand-in.glb: our own placeholder, to be replaced.
 Fonts: SIL Open Font Licence 1.1, see OFL-*.txt in public/fonts.

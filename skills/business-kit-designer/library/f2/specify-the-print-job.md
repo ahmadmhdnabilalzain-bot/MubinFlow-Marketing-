@@ -36,7 +36,7 @@ date from the job note, the client's quantity range, the data sheet.
 5. Fix colour with [colour and proofs](colour-and-proofs.md):
    the profile in writing, spot or CMYK, the proof type. Done when
    one master colour and one swatch book are named.
-6. Size to the sheet with [imposition](imposition.md); run
+6. Size to the sheet with [imposition](imposition.md); apply by reading
    `scripts/print-checks.mjs fit` for each size under consideration, and
    `stitch` or `spine` for a booklet. Done when the yield and the sheets
    for the quantity are on the spec, with the printer's spoilage left as

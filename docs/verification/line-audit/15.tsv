@@ -9,7 +9,7 @@ skills/blender/library/characters/character-grease-pencil-2d.md	178	6bfb06a64f8b
 skills/blender/library/characters/character-hair-cloth-crowds.md	263	3cf9934db970	7b93d5a4fbab	1	Cost hair, cloth and crowd work before promising a character
 skills/blender/library/characters/character-lipsync.md	197	bf9215a1cb45	d92dcd31e612	5	Turn supplied speech into timed mouth shapes on a rig
 skills/blender/library/characters/character-looks-photoreal.md	170	676b298c35a9	6d34d5fe2d11	3	Know what a realistic human look needs and its limits
-skills/blender/library/characters/character-looks-toon-npr.md	207	ba47d4b0df66	-	0	Shade cartoon characters with outlines and flat colour bands
+skills/blender/library/characters/character-looks-toon-npr.md	207	f9a656b8e7e5	-	0	Shade cartoon characters with outlines and flat colour bands
 skills/blender/library/characters/character-mocap-retarget.md	216	603cefc4cdd2	8af7ed9ff9d2	1	Move licensed motion capture onto another character skeleton
 skills/blender/library/characters/character-modelling-retopo.md	221	d3d95c10c7a5	fd0aad31e6dd	1	Prepare a character mesh so that it bends cleanly
 skills/blender/library/characters/character-rigging-skinning.md	260	d353e2871ff3	-	0	Build a skeleton and weights and test the poses
@@ -34,7 +34,7 @@ skills/blender/library/vehicles-action/vehicle-materials-lighting.md	126	ae26fa6
 skills/blender/library/vehicles-action/vehicle-modelling-rigs.md	131	229fab5ec03f	0723260701d0	1	Rig a supplied vehicle so wheels and steering behave
 skills/blender/library/vehicles-action/vehicle-motion-paths.md	126	ad4c412b8f67	cccc54f124f9	1	Drive a vehicle along a curve with matched wheel spin
 skills/blender/playbook-3d-routes.md	137	f4e5475bb11e	af2790937842	12	Pick turntable, jewel or tower job from a supplied model
-skills/blender/playbook-city-and-environment.md	205	f4bf328389b8	0d70edb0a3bd	1	Run a city or landscape flythrough from brief to delivery
+skills/blender/playbook-city-and-environment.md	207	8d7c6f5ebc4c	-	1	Run a city or landscape flythrough from brief to delivery
 skills/blender/playbook-creator.md	102	b6675401d657	-	0	Edit a creator's own footage in the video sequence editor
 skills/blender/playbook-generated.md	118	d22498e9010b	d38afa331a3f	1	Finish generated pictures and clips inside Blender with disclosure
 skills/blender/playbook-live-action.md	120	274e29178e35	42b370390032	1	Cut filmed footage with tracking, grade and titles
@@ -49,7 +49,7 @@ skills/blender/repos-b4.md	146	ad1d550c2e37	0e2ee4edef47	1	Vet further tools for
 skills/blender/sound-in-blender.md	104	8b516a8d81ea	9f78ec0c83e5	2	Place and check a soundtrack inside the video sequence editor
 skills/blender/sources.md	2420	5b283acf70c0	-	0	Look up the source behind each numbered claim in Blender files
 skills/blender/strip-reference.md	292	ba3670477c87	-	0	Look up every sequencer strip property with its range
-skills/blender/three-d-animation-rigging.md	264	c6c94dea139e	4e52b1119333	2	Keyframe objects and simple rigs and read the curves
+skills/blender/three-d-animation-rigging.md	264	a6179542445c	-	2	Keyframe objects and simple rigs and read the curves
 skills/blender/three-d-arabic-text.md	256	f1c42e6fad77	-	0	Get shaped Arabic into a scene as picture or outline
 skills/blender/three-d-compositor-handoffs.md	267	802629693899	-	0	Hand render passes to the edit with alpha and colour right
 skills/blender/three-d-geometry-nodes.md	269	acd9cdce6f56	44d67df13849	1	Scatter and vary objects with geometry node scripts
@@ -64,7 +64,7 @@ skills/blender/tracking-and-stabilisation.md	101	39c7ac1ebf33	-	0	Track filmed f
 skills/blender/vse-cutting.md	115	b5fd090f8874	9951f6014914	3	Cut, ramp and join strips in the sequence editor
 skills/blender/vse-proxies-sync-framerates.md	74	7234bd921aa3	-	0	Use proxies and keep sound in step across frame rates
 skills/blender/vse-versus-resolve-premiere.md	94	26e0eb747f39	13b38ca98b24	1	Say what the sequence editor lacks and the answer to it
-skills/blender/website-product-hero-scene.md	110	a26591acfebe	-	0	Render a looping product scene for a website header
+skills/blender/website-product-hero-scene.md	110	a26591acfebe	d164921a465a	0	Render a looping product scene for a website header
 skills/business-kit-designer/SKILL.md	250	e3856ea310fc	-	4	Find one idea and run a kit job from signed sheet
 skills/business-kit-designer/checklists/pre-handoff.md	57	e31afbd972bd	-	0	Pass a kit on evidence before the Creative Director sees it
 skills/business-kit-designer/checklists/review-check.md	36	de0355993abc	-	0	Review another maker's kit from the data sheet outwards

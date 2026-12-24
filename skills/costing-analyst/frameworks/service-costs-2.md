@@ -124,7 +124,8 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Protected logins, if any (counted, worst case)*: web dev. S,
   2 x 2.060 = 4.12
 - Logins check*: quality rev. S, 1 x 0.547 = 0.55
-- Phone testing, eight widths and devices*: quality rev. S, 2 x 1.093 = 2.19
+- Phone testing, every width of the list (320, 390, 768, 1024, 1440, 1920 px and
+  a phone held sideways) and devices*: quality rev. S, 2 x 1.093 = 2.19
 - Launch checks, pre-launch QA*: quality rev. S, 1 x 1.093 = 1.09
 - Live smoke test after release: quality rev. S, 1 x 0.547 = 0.55
 - Hand-over to the client: account mgr S, 1 x 0.424 = 0.42

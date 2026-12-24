@@ -60,7 +60,7 @@ row is a control failure.
 
 1. Keep a running tally of concessions: one row per concession, per
    client. Done when every sent concession has a row.
-2. Run `node scripts/agency-sums.mjs tally --limit L
+2. Apply by reading `scripts/agency-sums.mjs tally --limit L
    client:aed:date ...` with L set to 0. Any sum over 0 is a control
    failure.
 3. **Test the lock** with a seeded offer above the limit on a test

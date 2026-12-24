@@ -59,7 +59,7 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    inside it: count singles x the single rate plus packages x the
    package rate, never both on the same file. (c) Fix one reading, say
    it in a line ("package replaces the version check"), and keep it
-   through the sum. (d) Run `scripts/qc-minutes.mjs <spec.json>`: files
+   through the sum. (d) Read `scripts/qc-minutes.mjs <spec.json>`: files
    with runtime and package, the single fixed check, each package's
    fixed check, and it returns the total. Done when the line is written
    and the total is the script's.

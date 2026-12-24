@@ -240,3 +240,9 @@ Their faults are in the sections above, under the short names.
 - docs/references/website/rv-s2-first-screen-craft.md
 - docs/research/ai-film-1.md
 - docs/research/ai-film-2.md
+- `docs/ledger/rules-in-force.md`:
+  4lo "we deploy it live" stands unmarked though 4qt replaces it. Left:
+  generated file.
+- `docs/ledger/rules-in-force.md`:
+  4dv uploads a client's website, unmarked though 4rz replaces it. Left:
+  generated file.

@@ -107,10 +107,6 @@
     "ui.captionAr": "Caption in Arabic",
     "ui.approve": "Approve this post",
     "ui.change": "Ask for a change",
-    "ui.hint": [
-      "Tell us what to change. Each post has two revision ",
-      "rounds."
-    ],
     "ui.send": "Send the change",
     "ui.standIn": [
       "This picture is a placeholder; the final one is made ",
@@ -223,9 +219,6 @@
     "ui.captionAr": "النص بالعربية",
     "ui.approve": "اعتمد هذا المنشور",
     "ui.change": "اطلب تغييرًا",
-    "ui.hint": [
-      "أخبرنا بما تريد تغييره. لكل منشور جولتا تعديل."
-    ],
     "ui.send": "أرسل التعديل",
     "ui.standIn": [
       "هذه الصورة مؤقتة؛ تُصنع لك الصورة النهائية."

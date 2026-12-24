@@ -15,7 +15,7 @@ Languages: en and ar.
 
 Properties:
 
-- `steps` (list of text {text, lang}, 1 or 2, required): One label for each
+- `steps` (list of text {text, lang}, 2 or more, required): One label for each
   step, 2 or more, same language; \n for a second line.
 - `cols` (whole number, 1 to 4, default 2): Boxes in a row (1 for a column, 2
   for a snake).

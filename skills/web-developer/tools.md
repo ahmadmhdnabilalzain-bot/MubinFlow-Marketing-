@@ -84,8 +84,9 @@ program can do, pitfalls.
 - Security scanner: the MDN HTTP Observatory. [S128]
 - Structured data: Rich Results Test. [S36]
 - Program access: PageSpeed Insights and Lighthouse can run from the
-  command line or an API; Search Console has an API. Use for scheduled
-  checks; do not hammer production. [unverified]
+  command line or an API; Search Console has an API. Use for checks
+  before hand-over (after it we watch nothing); do not hammer
+  production. [unverified]
 
 ## WordPress
 
@@ -163,8 +164,8 @@ and the `preview` of `site_check`.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address`, `view` (`desktop` or `mobile`) and, if wanted,
-  `widths` (any of the eight: 320, 375, 414, 768, 1024, 1280, 1440,
-  1920), each adding a picture and a sideways-scroll flag.
+  `widths` (any width of the list: 320, 390, 768, 844 sideways, 1024,
+  1440, 1920), each adding a picture and a sideways-scroll flag.
 - Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, your

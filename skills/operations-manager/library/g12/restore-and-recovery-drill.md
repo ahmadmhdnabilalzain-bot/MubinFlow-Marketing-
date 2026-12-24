@@ -12,7 +12,7 @@ retention, the agency's counsel confirms.
 State two targets per system: recovery point (how much data may be
 lost, in hours) and recovery time (how long it may be down, in
 minutes). Prove both by restoring into a scratch place, comparing
-with the source and timing it. Log the result; run
+with the source and timing it. Log the result; apply by reading
 `scripts/restore-check.mjs` on the log.
 
 ## Starting point: backups with restic
@@ -71,7 +71,7 @@ login cannot delete.
 
 ## Checker and worked log
 
-`node scripts/restore-check.mjs log.json` takes `now`, `backups`,
+`scripts/restore-check.mjs log.json` takes `now`, `backups`,
 `drills`, `rpoHours`, `rtoMinutes`. It reports an old good backup, no
 passing restore test, a test older than 90 days, or a restore slower
 than the target. Run on the three-case test in

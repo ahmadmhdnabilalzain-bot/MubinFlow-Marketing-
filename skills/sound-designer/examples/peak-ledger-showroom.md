@@ -25,7 +25,7 @@ C is measured on a compressed file: ask for the lossless master
 
 ## 2. The gain, run
 
-`node scripts/peak-ledger.mjs gain -5 4 -1` prints: peak after gain
+`scripts/peak-ledger.mjs gain -5 4 -1` prints: peak after gain
 -1 dBTP; no limiter needed. The peak passes. The loudness does not:
 integrated -22.8 + 4 = -18.8, which is 4.2 LU above the -23 plus 1
 limit, and the short-term maximum lands on -18.0, the limit itself.

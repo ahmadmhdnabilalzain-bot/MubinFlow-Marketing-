@@ -1,0 +1,22 @@
+Review of W-FILM-PARTS (4vd), 24 December 2026. Mended faults only.
+
+1. The parts doors did not name the order's jobs root for their calls.
+2. A take whose judge failed could never be judged again.
+3. A pair verdict naming no model was filed and left the shot unbacked.
+4. A list sent by the writer skipped the drawing and the judging.
+5. The writer was not told the client's photographs, so could name none.
+6. A place was asked for without the film's light and colour.
+7. Passed prop angles and lead candidates were bought again after a hold.
+
+Test for each: tools/review-film-parts.test.mjs (8 pass).
+node --test on it and tools/social-genfilm*.test.mjs: 202 pass, 4 fail;
+the same 4 fail on the branch before these changes.
+vitest, worker-service film-rehearsal: 11 pass. tsc --noEmit there: clean.
+
+Live free run (no paid door open, fal USD 0.0000):
+node --import tsx tools/social-film-live.mjs --free
+final: p1:reel:held
+film: the film is not prepared: paid door: parts picture
+paid doors reached: parts.picture cast
+The list the producer wrote passed the gate on its words: one cast, one
+place, five props, five shots, three to six seconds but the first at eight.

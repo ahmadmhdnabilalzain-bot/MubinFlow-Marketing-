@@ -8,7 +8,7 @@ import { documentActions, judging } from './actions.mjs';
 import { guideless } from './guideless.mjs';
 import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
-import { inScope } from './scope-languages.mjs';
+import { answeredLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -281,6 +281,12 @@ export async function confirmWordOf(order) {
   return (typed) => m.marketingIsConfirmWord(set, typed);
 }
 
+/** An order that records no answer (a stand-in) seeds both. */
+const profileLanguages = (order) => {
+  const said = answeredLanguages(order);
+  return said.length ? said : ['en', 'ar'];
+};
+
 /** The client's account facts the tool host reads before it keeps a
  * document (profile, switch, settings, content choice, the website
  * order): taken from the order, never invented. The names come from
@@ -295,7 +301,7 @@ async function seedAccount(m, store, order, at) {
     sector: String(order.sector ?? 'website client'),
     regulated: { ...profile.regulated, verdict: 'not-regulated',
       value: false }, cameBy: studied ? 'self-serve' : 'proposal',
-    languages: inScope(order.languages), links: [] });
+    languages: profileLanguages(order), links: [] });
   await put('switch', { ...f('switch'), pauses: [] });
   await put('settings', f('client-settings'));
   await put('content-choice', f('content-choice'));

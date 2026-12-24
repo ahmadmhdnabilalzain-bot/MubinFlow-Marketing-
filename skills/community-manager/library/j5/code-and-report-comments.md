@@ -8,7 +8,7 @@ question about what people say.
 1. Export the month from the inbox or connector as one sheet: id,
    channel, date, text, language. Done when no item is missing a date.
 2. Fix the code book ([coding](comment-coding.md)); 8 intents, topics.
-3. Two coders code 50 items; run `scripts/coding-agreement.mjs`.
+3. Two coders code 50 items; apply by reading `scripts/coding-agreement.mjs`.
    Done when kappa is 0.6 or more; else fix the book and repeat.
 4. Code the set; spot-check 30 per code, and use hand coding if over
    10 percent are wrong.

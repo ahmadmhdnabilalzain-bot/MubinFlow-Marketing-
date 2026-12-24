@@ -212,7 +212,7 @@
   ]},
   {"file":
    "price-study-gulf-clinic.md",
-   "hash":"7f505a7dfe",
+   "hash":"a84980fa82",
    "tags":[
    "variant","discount","price","sheet","step","clinic","films","range"
   ],"sections":[
@@ -532,9 +532,9 @@
   ]},
   {"file":
    "price-research.md",
-   "hash":"6bb89813bd",
+   "hash":"fd997a16ee",
    "tags":[
-   "price","package","respondents","cheap","points","questions","read",
+   "price","package","respondents","cheap","read","points","questions",
    "range"
   ],"sections":[
    [1,1,"Price research: Van Westendorp, Gabor-Granger, conjoint"],
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"ca2b8b0046",
+   "hash":"c5b078d3d2",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -650,8 +650,8 @@
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [144,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [158,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [145,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [159,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",
@@ -1062,7 +1062,7 @@
   ]},
   {"file":
    "build-an-estimate-with-range.md",
-   "hash":"9ed0a3a7b8",
+   "hash":"d1297e4638",
    "tags":[
    "count","lines","sheet","class","range","price","rate","validity"
   ],"sections":[
@@ -1471,7 +1471,7 @@
   ]},
   {"file":
    "monthly-variance-check.md",
-   "hash":"7bf63ef80d",
+   "hash":"926781c2c1",
    "tags":[
    "sheet","monthly","rates","line","actual","client","date","done"
   ],"sections":[
@@ -1488,7 +1488,7 @@
   ]},
   {"file":
    "refresh-rate-card.md",
-   "hash":"9890b6def2",
+   "hash":"9fc2169a03",
    "tags":[
    "read","date","page","card","price","sheet","line","rate"
   ],"sections":[
@@ -1505,9 +1505,9 @@
   ]},
   {"file":
    "run-a-price-study.md",
-   "hash":"43144e0b30",
+   "hash":"5c60b39a4f",
    "tags":[
-   "price","package","study","done","data","discount","read","rule"
+   "price","package","study","done","read","data","discount","rule"
   ],"sections":[
    [1,1,"Playbook: run a price study and hand it in"],
    [18,2,"Steps"],

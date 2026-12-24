@@ -163,7 +163,7 @@ person's own materials, add nothing.
 - Endearments from a brand: none to a stranger; allow only inside a
   reply from a named person in a friendly thread.
 - Persona with no Emirati origin: clear Modern Standard sentences
-  (white dialect only if asked), never Emirati slang.
+  (a dialect only if asked), never Emirati slang.
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.

@@ -13,8 +13,12 @@ const pictureOf = (r: Row, i: number) => String(r.fileName
   ?? r.assetId ?? i).toLowerCase().replace(/\.[a-z0-9]+$/, "")
   .replace(/_\d+x\d+/g, "").replace(/_v\d+$/, "");
 
+/** The language tags a file name may carry: the languages clients here
+ * write in (5bf). Other two-letter words in a name are not languages. */
+const TAGGED = /_(ar|en|fr|hi|ur|ru|zh|tl|ml|fa|de|es|bn|ta)(?=_|\.|$)/;
+
 const otherLanguage = (r: Row, lang: string) => {
-  const tag = /_(ar|en)(?=_|\.|$)/.exec(
+  const tag = TAGGED.exec(
     String(r.fileName ?? "").toLowerCase())?.[1];
   return !!tag && !marketingLanguageCodes(lang).includes(tag);
 };

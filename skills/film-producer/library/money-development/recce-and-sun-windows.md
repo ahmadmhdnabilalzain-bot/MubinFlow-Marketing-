@@ -37,7 +37,7 @@ accepts. [judgment]
 
 ## The sun window
 
-1. Run `scripts/sun-times.mjs <date> dubai` or `abu-dhabi`, or give
+1. Apply by reading `scripts/sun-times.mjs <date> dubai` or `abu-dhabi`, or give
    `lat,lon` for a place.
 2. Read sunrise, end of the morning golden window, start of the
    evening one, sunset, and civil dawn and dusk.
