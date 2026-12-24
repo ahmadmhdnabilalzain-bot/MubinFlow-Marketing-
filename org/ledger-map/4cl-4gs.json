@@ -997,7 +997,7 @@
   "grade": "enforced",
   "evidence": [
    "tools/rules-u01.test.mjs: 4gi no escalation to the owner",
-   "tools/money-seats.test.mjs: 4gi: no page under skills/ lets an agent seat approve one"
+   "tools/money-seats.test.mjs: 4gi: no page lets a seat buy"
   ]
  },
  {

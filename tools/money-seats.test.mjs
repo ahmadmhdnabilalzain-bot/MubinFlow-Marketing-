@@ -44,6 +44,6 @@ test('4gi: the owner, order budgets and the client\'s money pass', () => {
   for (const line of FINE) assert.deepEqual(seatSpends(line), [], line);
 });
 
-test('4gi: no page under skills/ lets an agent seat approve one', () => {
+test('4gi: no page lets a seat buy', () => {
   assert.deepEqual(packSpends(ROOT), []);
 });

@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
+import { seatSpends } from "./lib/money-seats.mjs";
 
 const PACK = "skills/client-onboarding";
 const LIB = join(PACK, "library", "l4");
@@ -44,10 +45,12 @@ test("2 runs are stated and paid tools marked", () => {
   assert.ok(dm.includes("Own run on 2026-12-14"));
   const ex = flat(read(join(LIB, "intake-risk-najma-jewellery.md")));
   assert.ok(ex.includes("on 2026-12-14 gave"));
-  assert.ok(flat(read(join(LIB, "brand-audit.md")))
-    .includes("need the managing-director agent"));
-  assert.ok(flat(read(join(LIB, "competitor-baseline.md")))
-    .includes("needs the managing-director agent"));
+  for (const [page, words] of [["brand-audit.md", "need the owner"],
+    ["competitor-baseline.md", "needs the owner"]]) {
+    const text = read(join(LIB, page));
+    assert.ok(flat(text).includes(words), page);
+    assert.deepEqual(seatSpends(text), [], page);
+  }
   assert.ok(flat(read(join(LIB, "competitor-baseline.md")))
     .includes("not run here"));
 });
