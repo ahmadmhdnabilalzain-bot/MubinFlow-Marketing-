@@ -16,6 +16,7 @@ import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
 import type { SurveyOptions } from "./survey";
+import type { MarketingWatch } from "./intake-chat-watch";
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
@@ -83,6 +84,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   research?: MarketingPositioningResearcher;
   /** The client's one profile (4zq): read at the start, filed after. */
   profile?: MarketingDossierPort | undefined;
+  /** Reads every reply before the client does (see the watch file). */
+  watch?: MarketingWatch | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 

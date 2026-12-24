@@ -1,0 +1,75 @@
+// The watch on a live conversation: before a reply reaches the client a
+// second agent reads the talk and the reply. A reply it refuses goes
+// back to the chat agent once, with the reason; refused again, or a
+// client that is lost or angry, takes the safe road: one honest line,
+// nothing sold, nothing charged, a record and a notice to our team.
+import {
+  MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
+  type MarketingIntakeChatState, type MarketingIntakeService,
+} from "@payroll/contract";
+import { marketingIntakeSet } from "./intake-chat-sets";
+import { marketingWordTurns } from "./chat-words";
+
+export type MarketingWatchInput = { service: MarketingIntakeService;
+  /** The talk so far, the client's last words last. */
+  turns: { from: "client" | "agent"; text: string }[];
+  /** The reply about to be sent. */
+  reply: string;
+  brief: Record<string, string>; deliverables: string[];
+  /** True when the reply asks the client to approve and pay. */
+  ready: boolean;
+  /** The services we sell today, by name. */
+  sold: string[] };
+export type MarketingWatchVerdict = { ok: boolean;
+  /** The client has given up, or is too angry to be sold to. */
+  lost: boolean; reason: string };
+export type MarketingWatchNotice = { client: string; order: string;
+  service: MarketingIntakeService; reason: string; turn: number };
+export type MarketingWatch = {
+  read: (i: MarketingWatchInput) => Promise<MarketingWatchVerdict>;
+  /** Tells our team that a conversation left the normal road. */
+  notify: (n: MarketingWatchNotice) => Promise<void> };
+
+const HONEST = { en: "I want to get this right for you, so I am passing "
+  + "your request to a person on our team. Nothing is sold and nothing "
+  + "is charged.",
+ar: "أريد أن يكون طلبك صحيحًا، لذلك أحيله إلى أحد أفراد فريقنا. لم يُبَع "
+  + "شيء ولن يُخصم أي مبلغ." };
+export const MARKETING_SAFE_ROAD = "a person of our team has this "
+  + "conversation now; nothing is sold and nothing is charged";
+
+export const marketingSoldServices = (): string[] =>
+  MARKETING_SIGNUP_SERVICES.filter((s) => !(MARKETING_SIGNUP_COMING as
+    readonly string[]).includes(s))
+    .map((s) => marketingIntakeSet(s as MarketingIntakeService).name.en);
+
+export function marketingWatchInput(st: MarketingIntakeChatState,
+  reply: string): MarketingWatchInput {
+  return { service: st.service, reply,
+    turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
+    brief: st.brief, deliverables: st.deliverables?.list ?? [],
+    ready: st.ready, sold: marketingSoldServices() };
+}
+
+/** The record of a conversation put on the safe road, and the line. */
+export async function marketingSafeRoad(watch: MarketingWatch,
+  st: MarketingIntakeChatState, reason: string, at: string):
+  Promise<MarketingIntakeChatState> {
+  const last = st.turns.filter((t) => t.from === "client").at(-1)?.text ?? "";
+  const line = /[\u0600-\u06FF]/.test(last) ? HONEST.ar : HONEST.en;
+  const turn = st.turns.length;
+  const why = reason.slice(0, 400) || "the watcher gave no reason";
+  let told = true;
+  try {
+    await watch.notify({ client: st.client, order: st.order,
+      service: st.service, reason: why, turn });
+  } catch (e) {
+    told = false;
+    console.error(JSON.stringify({ event: "intake-safe-road-notice-failed",
+      order: st.order, service: st.service,
+      error: e instanceof Error ? e.message : "failed" }));
+  }
+  const { notice: _n, ...rest } = st;
+  return { ...rest, ready: false, safeRoad: { at, reason: why, turn, told },
+    turns: [...st.turns, ...marketingWordTurns("agent" as const, line, at)] };
+}

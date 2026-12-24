@@ -1,0 +1,102 @@
+// The watch on a live conversation: every reply is read by a second
+// agent before the client sees it. The verdicts here are scripted; how
+// well the real watcher judges is measured by the practice clients.
+import { describe, expect, it } from "vitest";
+import {
+  marketingIntakeChat, type MarketingWatchNotice,
+  type MarketingWatchVerdict,
+} from "../../../src/marketing";
+import { t9Rig } from "./t9-kit";
+import { CLIENT, scriptedWith, verdicts, YES } from "./intake-chat-kit";
+
+const OK: MarketingWatchVerdict = { ok: true, lost: false, reason: "" };
+const BAD: MarketingWatchVerdict = { ok: false, lost: false,
+  reason: "repeats a question the client answered" };
+const LOST: MarketingWatchVerdict = { ok: false, lost: true,
+  reason: "the client says they are leaving" };
+
+async function rig(...seq: (MarketingWatchVerdict | Error)[]) {
+  const r = await t9Rig({});
+  const s = scriptedWith(false, (i) => ({ say: i.state.turns.length === 0
+    ? "Hello, what does your business do?" : "Where are you based?" }));
+  let n = 0;
+  const read: string[] = [];
+  const told: MarketingWatchNotice[] = [];
+  const chat = marketingIntakeChat({ ports: r.ports, agent: s.agent,
+    reviewer: verdicts(YES).reviewer,
+    watch: { read: async (i) => {
+      read.push(i.reply);
+      const v = seq[Math.min(n++, seq.length - 1)]!;
+      if (v instanceof Error) throw v;
+      return v;
+    }, notify: async (x) => { told.push(x); } } });
+  await chat.start({ client: CLIENT, order: "o1", service: "website" });
+  return { chat, s, read, told };
+}
+
+const state = async (c: Awaited<ReturnType<typeof rig>>["chat"]) => {
+  const x = await c.state(CLIENT);
+  if (!x.ok) throw new Error(x.message);
+  return x.record;
+};
+
+describe("the watch on a live conversation", () => {
+  it("sends a reply the watcher passes", async () => {
+    const g = await rig(OK);
+    const out = await g.chat.reply(CLIENT, "We fit kitchens.");
+    expect(out).toMatchObject({ ok: true, say: "Where are you based?" });
+    expect(g.told).toEqual([]);
+  });
+
+  it("sends a refused reply back once with the reason", async () => {
+    const g = await rig(OK, BAD, OK);
+    const out = await g.chat.reply(CLIENT, "We fit kitchens.");
+    expect(out.ok).toBe(true);
+    expect(g.s.seen.at(-1)?.notice).toContain(BAD.reason);
+    expect((await state(g.chat)).safeRoad).toBeUndefined();
+  });
+
+  it("takes the safe road when it fails twice", async () => {
+    const g = await rig(OK, BAD);
+    const out = await g.chat.reply(CLIENT, "We fit kitchens.");
+    if (!out.ok) throw new Error(out.message);
+    expect(out.say).toContain("nothing is charged");
+    const st = await state(g.chat);
+    expect(st.safeRoad).toMatchObject({ reason: BAD.reason, told: true });
+    expect(st.ready).toBe(false);
+    expect(g.told).toHaveLength(1);
+    expect(g.told[0]).toMatchObject({ client: CLIENT, order: "o1",
+      reason: BAD.reason });
+  });
+
+  it("takes the safe road at once when the client is lost", async () => {
+    const g = await rig(OK, LOST);
+    await g.chat.reply(CLIENT, "Forget it, I am going.");
+    expect((await state(g.chat)).safeRoad?.reason).toBe(LOST.reason);
+    expect(g.read).toHaveLength(2);
+  });
+
+  it("answers in Arabic to a client who wrote in Arabic", async () => {
+    const g = await rig(OK, LOST);
+    const out = await g.chat.reply(CLIENT, "خلاص، لا أريد");
+    if (!out.ok) throw new Error(out.message);
+    expect(out.say).toMatch(/[\u0600-\u06FF]{3}/);
+  });
+
+  it("never leads to payment after the safe road", async () => {
+    const g = await rig(OK, LOST);
+    await g.chat.reply(CLIENT, "Forget it.");
+    expect(await g.chat.approve(CLIENT)).toMatchObject({ ok: false,
+      code: "safe-road" });
+    expect(await g.chat.reply(CLIENT, "yes")).toMatchObject({ ok: false,
+      code: "safe-road" });
+    expect(await g.chat.handOver(CLIENT)).toMatchObject({ ok: false });
+  });
+
+  it("holds the reply when the watcher itself fails", async () => {
+    const g = await rig(OK, new Error("model down"));
+    const out = await g.chat.reply(CLIENT, "We fit kitchens.");
+    expect(out).toMatchObject({ ok: false, code: "agent-refused" });
+    expect((await state(g.chat)).notice).toContain("model down");
+  });
+});

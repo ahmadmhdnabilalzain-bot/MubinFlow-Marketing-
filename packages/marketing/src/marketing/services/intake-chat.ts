@@ -34,6 +34,7 @@ import {
 } from "./intake-chat-sets";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
@@ -140,6 +141,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const st = held.record;
+      if (st.safeRoad) {
+        return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
+      }
       const set = marketingIntakeSet(st.service);
       const problems = marketingChatProblems(st, true);
       const sa = await socialOf(st);
