@@ -412,6 +412,12 @@ takes. A value outside a list is refused.
   swell-layers-dune, dune-bands-dune, dune-bands-rose, dune-bands-night,
   cymatic-plate-cool, cymatic-plate-lagoon, cymatic-plate-dune
 
+## site-film
+
+- desk:string="assets/site-desktop.mp4"
+- phone:string="assets/site-phone.mp4"
+- still:string="assets/site-still.webp"
+
 ## site-utils
 
 - mode:progress|hide|share|squircle|keys|exit="progress"

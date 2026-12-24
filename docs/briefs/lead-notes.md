@@ -691,3 +691,13 @@ outfits; then film. Modest dress stays.
   the second reading still found faults the first had missed.)
 - A clash in the audit's own rows: keep both fault lists; for a row take
   the one whose hash fits the file on disk.
+
+## 24 December, 10:15Z
+
+- A message to a session deep in a long command is read only when that
+  command ends. When the owner has just answered, send it with priority
+  "now" and look a minute later that the work has truly begun; only then
+  tell the owner it is running.
+- Archive a finished session in the same turn its branch is joined: a
+  finished one shows to the owner as waiting for input.
+- A worker closes on the tests of its own files; GitHub runs the whole.
