@@ -6,9 +6,9 @@ token is counted as four characters unless a line says it was measured.
 ## What was upgraded (from git)
 
 88 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the merge
 - Keep the tested social rule; refresh generated files
 - Refresh generated files
-- Regenerate after the merge
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover

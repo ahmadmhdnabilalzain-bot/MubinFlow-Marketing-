@@ -6,9 +6,9 @@ token is counted as four characters unless a line says it was measured.
 ## What was upgraded (from git)
 
 88 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the merge
 - Keep the tested social rule; refresh generated files
 - Refresh generated files
-- Regenerate after the merge
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Ledger cards: end the clauses that contradicted later entries
 - Mend the red list: cards, product screens, limits, types, stand-ins
 
-Ingest journal: 170 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 171 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2104 sources, 12692 KB.
+2104 sources, 12691 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 207 KB |
 | craft | 964 | 6548 KB |
 | taste | 41 | 131 KB |
-| studies | 836 | 4516 KB |
+| studies | 836 | 4515 KB |
 | review-bar | 215 | 1147 KB |
 | order-steps | 21 | 144 KB |
 
