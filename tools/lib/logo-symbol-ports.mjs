@@ -36,10 +36,11 @@ async function seat({ job, orderFile, d, dir }, step, role, call) {
   if (!d.ask && !judgingOpenHere()) throw new Error(HELD);
   // every port of an order carries its folder (symbolPorts)
   if (dir) roundMeter(dir)('calls');
-  if (d.ask) return d.ask(call);
+  const told = (net) => (call.step === 'read' ? net
+    : orderAsk(net, orderFile));
+  if (d.ask) return told(d.ask)(call);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  const ask = call.step === 'read' ? claudeAsk
-    : orderAsk(claudeAsk, orderFile);
+  const ask = told(claudeAsk);
   return metered({ job, dir }, step, role, () => ask({ ...call,
     actions: ACTIONS }));
 }

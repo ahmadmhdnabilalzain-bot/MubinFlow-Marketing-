@@ -121,7 +121,7 @@ const stated = (r, inputs) => {
  * row replaced in part drops its title, which may state the old rule. */
 function inForce(r, inputs) {
   const sup = inputs.supersedes?.[r.id];
-  if (sup?.gone === "all") return "";
+  if (sup?.gone === "all" || inputs.noRule?.[r.id]) return "";
   // the whole rule is the entry's own, unless part of it is replaced
   const text = sup ? joined(sup.stands ?? "") || cardsOf(r.id, inputs)
     || stated(r, inputs) : stated(r, inputs) || cardsOf(r.id, inputs);
@@ -137,8 +137,8 @@ export function ruleInputs(root) {
     return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : {};
   };
   const { card, more } = read("org/ledger-scope.json");
-  const { supersedes } = read("org/ledger-supersedes.json");
-  return { card, more, supersedes };
+  const { supersedes, noRule } = read("org/ledger-supersedes.json");
+  return { card, more, supersedes, noRule };
 }
 
 /** The generated text of docs/ledger/rules-in-force.md. */

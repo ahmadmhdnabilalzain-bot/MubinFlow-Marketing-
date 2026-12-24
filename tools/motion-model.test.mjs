@@ -13,7 +13,7 @@ import { motionMaker } from './lib/website-motion-maker.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 import { jobDir, readUsage } from './lib/usage.mjs';
 import { dryRun, fakeRender, findBpy, orderCtx }
-  from './lib/motion-model-kit.mjs';
+  from './lib/motion-model-testkit.mjs';
 
 const bpy = findBpy();
 
@@ -26,23 +26,25 @@ test('a dry run files the model, renders it and passes the build check',
     const { r, ctx, root, calls } = run;
     assert.ok(r.records, r.message);
     const glb = path.join(path.dirname(ctx.file), 'motion/model/model.glb');
-    assert.deepEqual(modelProblems(glb), []);
+    assert.deepEqual(modelProblems(glb, root), []);
     const rec = JSON.parse(fs.readFileSync(recordFile(glb), 'utf8'));
     assert.match(rec.prompt, /Studio product photograph/);
     assert.equal(rec.licence.termsUrl, 'https://fal.ai/terms');
     // two pictures and one mesh were asked, each on a priced usage line
     const lines = readUsage(jobDir(root, ctx.jobNumber));
-    assert.equal(calls.filter((u) => /nano-banana/.test(u)).length, 2);
+    // one picture and one mesh: nothing is bought twice
+    assert.equal(calls.filter((u) => /nano-banana/.test(u)).length, 1);
+    assert.equal(calls.filter((u) => /hunyuan/.test(u)).length, 1);
     const fal = lines.filter((l) => l.provider === 'fal' && l.costUsd > 0);
-    assert.equal(fal.length, 4, JSON.stringify(lines));
+    assert.equal(fal.length, 2, JSON.stringify(lines));
     assert.ok(r.cost >= 0.375, `cost ${r.cost}`);
     const plan = planFromRecords({ ...ctx.order,
-      records: [...ctx.order.records, ...r.records] }, run.build(r));
+      records: [...ctx.order.records, ...r.records] }, run.build(r), root);
     assert.deepEqual(plan.problems, []);
     // the model changed since it was filed: the build refuses it
     fs.appendFileSync(glb, 'x');
     const after = planFromRecords({ ...ctx.order,
-      records: [...ctx.order.records, ...r.records] }, run.build(r));
+      records: [...ctx.order.records, ...r.records] }, run.build(r), root);
     assert.match(after.problems.join(' '), /checksum/);
   });
 
@@ -69,6 +71,7 @@ test('an unfiled model on the order is not used: the road is asked',
     let asked = 0;
     const r = await motionMaker({ motionRender: async () => {},
       blenderClean: () => {}, config: null,
+      jobsRoot: path.dirname(ctx.file),
       ask: async () => { asked += 1; throw new Error('road asked'); } })(ctx);
     assert.match(r.message, /road asked/);
     assert.equal(asked, 1);

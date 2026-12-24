@@ -1,14 +1,14 @@
 // Review of the website motion step (LEDGER 5bb): what code holds about
 // the made film, its first frame and made 3D.
 // No paid call.
-import { createHash } from 'node:crypto';
+import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
+import { config, fakeModel, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
@@ -73,8 +73,10 @@ test('made 3D of invented shapes is refused as code-drawn', async () => {
   // files it (picture tool, image-to-3D); no shape is ever invented
   const r = await motionMaker({ motionRender: () => assert.fail('rendered'),
     blenderClean: () => assert.fail('cleaned'), premake: openGate(),
+    jobsRoot: temp(), loopConfig: config(false),
     modelCall: async () => { throw new Error('the picture tool is asked'); },
-    ask: async () => ({ text: 'a bread basket' }) })(ctx(order('made-3d')));
+    ask: stepAsk(async () => ({ text: 'a bread basket' })) })(
+    ctx(order('made-3d')));
   assert.match(r.message, /the picture tool is asked/);
 });
 
@@ -90,10 +92,7 @@ test('a film starts only from a signed-off picture', async () => {
 test('the scene writer drafts, is reviewed and mends in the loop', async () => {
   const glb = write(temp(), 'm.glb', 'glb');
   // turned: a model is used only with its record beside it
-  write(path.dirname(glb), 'm.record.json', JSON.stringify({ source: 's',
-    model: 'm', prompt: 'p', licence: { route: 'fal' },
-    madeBy: 'gateway-picture+image-to-3d+blender-clean',
-    sha256: createHash('sha256').update('glb').digest('hex') }));
+  fileTestModel(glb);
   const made = { artifact: 'model-3d', kind: 'make', files: [glb],
     madeBy: 'gateway-picture+image-to-3d+blender-clean' };
   const scene = (z) => JSON.stringify({ objects: [{ id: 'a', model: 'm1',
@@ -106,6 +105,8 @@ test('the scene writer drafts, is reviewed and mends in the loop', async () => {
   log);
   let used;
   const r = await motionMaker({ loop: config(false), ask: say,
+    // both stand in, so no Blender is asked for
+    blenderClean: () => assert.fail('cleaned'),
     motionRender: (spec) => { used = spec; throw new Error('stop here'); } })(
     ctx(order('made-3d', [made])));
   assert.match(r.message, /stop here/);

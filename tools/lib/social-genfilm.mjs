@@ -243,6 +243,10 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const sound = soundPlan(film, planShots(film),
     { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
+  // cast first: what stops the voice stops the film before anything paid
+  if (film.shots.some((s) => s.line !== undefined)) {
+    await castOf({ film, list, id, dir, d });
+  }
   const speaker = await speakerOf({ film, id, dir, d, list });
   const guest = (film.guest && castPicture(list, dir, 1))
     ?? await guestOf({ film, id, dir, d });

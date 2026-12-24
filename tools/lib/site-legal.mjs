@@ -81,11 +81,13 @@ export function legalLines(f, name) {
   const own = arName(f, name);
   const title = EN_NAME[keyOf(name)] ?? name;
   const about = ABOUT[keyOf(name)];
-  return [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
+  const lines = [{ id: 'title', ar: ar ? own : `${own} (بالإنجليزية)`,
     en: ar ? title : `${title} (in English)` },
   { id: 'cta', ar: 'تواصلوا معنا', en: 'Contact us' },
   ...(about ? [{ id: 'description', ar: about.ar, en: about.en }] : []),
   ...(ar ? [] : [{ id: 'notice', ar: AR_ONLY, en: ONLY }])];
+  // with no English site, our Arabic is gated as it stands
+  return wants(f, 'en') ? lines : lines.map(({ en: _ref, ...l }) => l);
 }
 
 /** The page row of the client's own text. `lines`: what the Arabic gate

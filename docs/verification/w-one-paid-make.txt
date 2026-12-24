@@ -1,0 +1,31 @@
+W-ONE-PAID-MAKE: live free proof, 24 December (no vendor was paid).
+
+1. The model road end to end: the real maker, loop, usage gate and Blender
+clean-up; a stand-in vendor, seat and render.
+
+== judge passes | maker: ok
+paid picture calls 1 | paid mesh calls 1
+count written: {"job":"INT-made3d:model","n":1,"of":2,"at":"2026-12-24T07:34:08.
+filed record: []
+typed by hand, same checksum: [
+  "model.glb: its record names no mesh call on the job's usage record: hand-writ
+]
+
+2. Vendor calls per kind (node --test tools/gen-loop-once.test.mjs).
+
+✔ picture: one vendor call when it passes, two when it fails once
+✔ 3d: one vendor call when it passes, two when it fails once
+✔ film: one vendor call when it passes, two when it fails once
+✔ sound: one vendor call when it passes, two when it fails once
+✔ voice: one vendor call when it passes, two when it fails once
+✔ two at most: a thing still faulty is refused, never a third
+✔ the sheet is reviewed before any vendor call
+✔ the count is written before the call, so a failed call counts
+✔ held (4ts): no vendor call at all
+ℹ pass 9
+ℹ fail 0
+
+Related suites (204 files) after joining the lead branch: 1,761 pass,
+3 fail, 1 skipped. One failure was the dry run above, mended since (9 of 9);
+the other two also fail without this work: the Arabic gate records and the
+strategy statements script.

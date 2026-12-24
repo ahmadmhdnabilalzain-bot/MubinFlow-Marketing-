@@ -87,15 +87,8 @@ export const NODES = [
     col: 1, codeAgents: ['step:guide'], reqs: ['host-guide'] }),
   d('host-ok', 'Records and site right?', { col: 1,
     makers: ['website-launch'], reqs: ['host-verify'] }),
-  n('host-grant', 'One link: the client grants access', {
-    codeAgents: ['step:connection'],
-    reqs: ['host-grant'] }),
-  n('host-set', 'Agent sets the DNS and hosting', {
-    codeAgents: ['step:dns-change'], reqs: ['host-set'] }),
   n('host-check', 'Live check of the site', { artifacts: ['qa-report'],
     reqs: ['live-check'] }),
-  n('host-revoke', 'Grant revoked or expired', {
-    codeAgents: ['step:grant-close'], reqs: ['host-revoke'] }),
   d('changes', 'Client wants changes?', { actors: ['client'],
     makers: ['website-build'], reqs: ['changes-loop'] }),
   d('free', 'Revision round left?', { col: 1, makers: ['website-build'],
@@ -126,8 +119,6 @@ export const NODES = [
     ['ok-motion-client']),
   ap('ok-copy', 'details', 'client', 'Client approves the copy',
     ['ok-copy-client']),
-  ap('ok-grant', 'host-grant', 'client', 'Client grants access',
-    ['ok-grant-client']),
   ap('ok-final', 'live', 'client', 'Client\'s final approval',
     ['ok-final-client']),
   ap('ok-launch', 'live', 'operations-manager', 'Launch sign-off',
@@ -172,8 +163,6 @@ export const EDGES = [
   e('shortlist', 'pick'), e('pick', 'motion-choice'),
   e('motion-choice', 'details'),
   e('details', 'build'), e('build', 'hosting'),
-  e('hosting', 'host-grant', 'next', { label: 'after providers ' +
-    'approve us' }),
   e('hosting', 'guide-have', 'next', { label: 'today: until then',
     reqs: ['guide-have'] }),
   e('guide-have', 'host-guide', 'yes', { label: 'yes: send it',
@@ -184,9 +173,8 @@ export const EDGES = [
   e('host-ok', 'host-guide', 'loop', { label: 'wrong: the client is ' +
     'told what to fix', reqs: ['verify-loop'] }),
   e('host-ok', 'host-check', 'yes', { label: 'yes', reqs: ['host-verify'] }),
-  e('host-grant', 'host-set'),
-  e('host-set', 'host-check'), e('host-check', 'host-revoke'),
-  e('host-revoke', 'changes'),
+  // we hold no access to a client's host, so no grant follows (4rz)
+  e('host-check', 'changes'),
   e('changes', 'adjust', 'yes', { label: 'yes',
     reqs: ['changes-loop'] }),
   e('adjust', 'free'),

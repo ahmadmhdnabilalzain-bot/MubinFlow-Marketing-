@@ -147,6 +147,11 @@ async function sayWhat(h: ProdHost, env: Env, tools: unknown,
   await reportMail(h, mail?.transport ?? null, mail?.why ?? "");
 }
 
+const motionNote = (m: { motion: boolean; made3d: boolean }) => !m.motion
+  ? "motion is not joined (a named gap: the client is not offered it)"
+  : `motion is joined; ${m.made3d ? "made 3D can be rendered here"
+    : "made 3D is not offered: no Blender was found on this host"}`;
+
 /** What a test may stand in at the edge of the wiring: the model and
  * picture seams of the website makers, and the bar's ports. */
 export type WiringSeams = { website?: object; bar?: BarPorts;
@@ -159,11 +164,12 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
-  const made = tools ? await websiteMakers(env, seams.website)
+  // the makers put a job's frame set among the client's own files
+  const made = tools ? await websiteMakers(env,
+    { clientFiles: h.ports.files, ...seams.website })
     .catch(() => null) : null;
   if (tools) h.setPart("runner:website-makers", made ? "on" : "not-connected",
-    made ? `the makers run on the host's model door; motion is ${made.motion
-      ? "joined" : "not joined (a named gap: the client is not offered it)"}`
+    made ? `the makers run on the host's model door; ${motionNote(made)}`
       : "MF_JOBS_ROOT is not set: no website maker is connected");
   const social = await socialOf(h, env).catch(() => undefined);
   const ask = env.MARKETING_SEARCH_OUT

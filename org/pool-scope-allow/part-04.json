@@ -83,15 +83,6 @@
       "reason": "hand-off to another role, no how-to taught"
     },
     {
-      "dir": "skills/social-media-manager",
-      "file": "uae.md",
-      "text": [
-        "and after iftar on request\"), and brief the"
-      ],
-      "services": ["social-content"],
-      "reason": "hand-off to another role, no how-to taught"
-    },
-    {
       "dir": "skills/trend-analyst/playbooks",
       "file": "listen-to-replies.md",
       "text": [
@@ -120,7 +111,6 @@
       "dir": "skills/uae-market",
       "file": "working-week.md",
       "text": [
-        "Read when scheduling posts, calls, launches,",
         "Rule: schedule B2B outreach Monday to Thursd"
       ],
       "services": [
@@ -138,7 +128,7 @@
       "text": [
         "- **Reply to a comment or question.** Reuses"
       ],
-      "services": ["social-content","ugc-photo-video","website"],
+      "services": ["social-content", "ugc-photo-video", "website"],
       "reason": "video format idea built on a viewer question"
     },
     {
@@ -147,7 +137,7 @@
       "text": [
         "Trial reels need a follower minimum, and sch"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -156,7 +146,7 @@
       "text": [
         "- Auto-post bug sends the wrong language to"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "unrelated: feed, playlist, code or calendar schedule"
     },
     {
@@ -165,7 +155,7 @@
       "text": [
         "calendar is a standing release for a schedul"
       ],
-      "services": ["social-campaigns","ugc-photo-video","website"],
+      "services": ["social-campaigns", "ugc-photo-video", "website"],
       "reason": "platform feature fact, not a how-to"
     },
     {

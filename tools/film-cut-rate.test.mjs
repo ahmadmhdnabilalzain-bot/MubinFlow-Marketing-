@@ -7,7 +7,8 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { cutHolds, rated } from './lib/film-cut-rate.mjs';
+import { cutHolds, keptFrames, rated } from './lib/film-cut-rate.mjs';
+import { restyleFilm } from './lib/social-genfilm-restyle.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { standInPng } from './lib/social-pictures.mjs';
@@ -15,6 +16,11 @@ import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cut-rate-'));
 const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
+const write = (d, name, text) => {
+  const f = path.join(d, name);
+  fs.writeFileSync(f, text);
+  return f;
+};
 /** `moving` seconds of movement, then `still` seconds of its last frame. */
 function shot(name, moving, still = 0) {
   const out = path.join(dir, `${name}.mp4`);
@@ -75,4 +81,28 @@ test('the film road refuses a film the check refuses', async () => {
     id: 'INT-road', dir: at, d, files: {} });
   assert.match(r.error, /outside the frame rate: freeze from 1 s/);
   assert.equal(seen.length, 1);
+});
+
+test('a restyled clip keeps every distinct frame of the source', async () => {
+  const source = shot('src30', 2);
+  ff(['-f', 'lavfi', '-i', 'testsrc2=size=320x240:rate=30:duration=2',
+    '-pix_fmt', 'yuv420p', source]);
+  const fewer = shot('made24', 2);
+  await assert.rejects(keptFrames({ source, out: fewer, d: ports }),
+    /48 distinct frames, the client's clip has 60/);
+  assert.deepEqual(await keptFrames({ source, out: source, d: ports }),
+    { frameRate: { sourceFrames: 60, madeFrames: 60 } });
+});
+
+test('the restyle road refuses a result that lost frames', async () => {
+  const at = fs.mkdtempSync(path.join(dir, 'restyle-'));
+  const clip = write(at, 'clip.mp4', 'clip');
+  const d = { restyle: async () => ({ bytes: Buffer.from('mp4'),
+    costUsd: 0 }), probe: async () => ({ lengthMs: 4000 }),
+  distinct: async (f) => (f === clip ? 120 : 96) };
+  const files = { v1: { id: 'v1', kind: 'clip', name: 'clip.mp4',
+    path: clip, sha256: 'x', rights: 'ours', facts: { seconds: 4 } } };
+  const r = await restyleFilm({ film: { from: 'v1', mode: 'restyle',
+    scene: 'warm evening light' }, files, id: 'INT-r', dir: at, d });
+  assert.match(r.error, /96 distinct frames, the client's clip has 120/);
 });

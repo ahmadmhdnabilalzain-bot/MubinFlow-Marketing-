@@ -5,6 +5,10 @@ import { Refusal } from "../../../../components/refusal";
 import { Button } from "../../../../components/app";
 import { jobOf } from "../../../../server/data/mine-job";
 import { motionCard } from "../../../../server/data/mine-motion";
+import { scriptCard } from "../../../../server/data/mine-film";
+import { JobFilmScript }
+  from "../../../../components/client/job-film-script";
+import { approveScriptAction, changeScriptAction } from "./actions";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
 import { typedOf } from "../../../../server/job-typed";
@@ -47,6 +51,7 @@ export default async function JobPage({ params, searchParams }: {
   const typed = q.e || q.la ? await typedOf(seat.signer.userId, job) : {};
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
+  const script = await scriptCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
   // closed for no reply: nothing of it is handed over, nothing is asked
   const shut = v.ended === "closed";
@@ -67,6 +72,9 @@ export default async function JobPage({ params, searchParams }: {
     {v.staging ? <JobStaging staging={v.staging} labels={labels} />
       : null}
     {motion.ok ? <JobMotion job={job} card={motion.value} /> : null}
+    {script.ok && script.value ? <JobFilmScript job={job} lang={lang}
+      card={script.value} approve={approveScriptAction}
+      edit={changeScriptAction} /> : null}
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} typed={typed} />

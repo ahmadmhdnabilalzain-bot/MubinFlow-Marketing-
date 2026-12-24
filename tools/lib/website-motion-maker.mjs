@@ -10,19 +10,22 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { orderContext } from './order-context.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { motionAsk, motionSeat } from './motion-write.mjs';
 import { conceptText, WRITER } from './preview-prompt.mjs';
-import { designRich } from './rich-media-record.mjs';
+import { designRich, folderDigest } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
+import { measureRate } from './frame-measure.mjs';
 import { blenderClean, fileModel } from './motion-model.mjs';
-import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
+import { approvedModels, safeScene, sceneTask }
+  from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
 import { checkEdges, framesOf, packFrames, sceneFor, showsSomething,
-  SIZES }
+  SIZES, thinned }
   from './website-frames.mjs';
 
 const kit = () => import(new URL(
@@ -71,15 +74,40 @@ function joined(frames, out, each) {
 
 /** The order's models; with none yet, the one road files one (5ad). */
 async function modelsFor(ctx, deps, k, python) {
-  const have = approvedModels(ctx.order);
+  const have = approvedModels(ctx.order, [], deps.jobsRoot);
   if (have.length) return { models: have, costUsd: 0 };
   const filed = await fileModel({ what: conceptText(k.concept), ask: k.seat,
     dir: path.join(k.dir, 'model'), job: ctx.jobNumber, deps,
-    root: deps.jobsRoot, spend: ctx.order.spend,
+    root: deps.jobsRoot ?? process.env.MF_JOBS_ROOT, spend: ctx.order.spend,
     clean: deps.blenderClean ?? blenderClean(python) });
   if (filed.message) return filed;
-  return { models: approvedModels(ctx.order, [filed.file]),
+  return { models: approvedModels(ctx.order, [filed.file], deps.jobsRoot),
     costUsd: filed.costUsd };
+}
+
+/** A file of the job put among the client's own; its reference. */
+async function upload(files, client, file, extension) {
+  const got = await files.put(client, { purpose: 'media', extension,
+    bytes: fs.readFileSync(file) });
+  if (!got.ok) throw new Error(`the client's files: ${got.message}`);
+  return got.ref;
+}
+
+/** The set as a site holds it, for the build to copy: the same files the
+ * workspace door makes of the tar. */
+async function unpacked(tar, dir, shape) {
+  const door = await import(new URL(
+    '../../packages/site-workspace/src/frame-set.ts', import.meta.url).href);
+  const { files } = await door.frameFiles(fs.readFileSync(tar),
+    shape ?? door.FRAME_SHAPE);
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const f of files) {
+    const to = path.join(dir, f.path);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, f.data);
+  }
+  return { dir: path.relative(process.cwd(), dir),
+    digest: folderDigest(dir) };
 }
 
 /** The quick look, then the desk set and the phone set, and the films
@@ -99,31 +127,56 @@ async function allSets(spec, deps, k) {
   await checkEdges(quick);
   const look = at(`${k.id}-quick-look.mp4`);
   fs.copyFileSync(joined(quick, at('quick'), 0.125), look);
+  const from = Date.now();
   const desk = await set('desk');
+  const deskRender = { frames: desk.length,
+    seconds: Math.round((Date.now() - from) / 1000) };
   const phone = await set('phone');
   await checkEdges([...desk, ...phone]);
   const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
-  return { renderedFrom, quickLook: path.relative(process.cwd(), look),
-    source: joined(desk, at('desk'), 1 / 24),
-    upright: joined(phone, at('phone'), 1 / 10),
-    frames: await packFrames({ desk, phone, source: renderedFrom,
-      out: at(`${k.id}-site.frames.tar`) }) };
+  const source = joined(desk, at('desk'), 1 / 24);
+  const upright = joined(phone, at('phone'), 1 / 24);
+  for (const film of [source, upright]) {
+    const v = await measureRate('cinematic', film);
+    if (!v.ok) {
+      return { message: `the made film is outside the frame rate: ${v.faults
+        .join('; ')}` };
+    }
+  }
+  const scene = deps.clientFiles
+    ? await upload(deps.clientFiles, k.client, at('desk/scene.json'), 'json')
+    : renderedFrom;
+  const packed = await packFrames({ desk,
+    phone: thinned(phone, 60), source: scene,
+    out: at(`${k.id}-site.frames.tar`) });
+  const client = deps.clientFiles && { source: scene,
+    tar: await upload(deps.clientFiles, k.client, packed, 'tar') };
+  const frameSet = await unpacked(packed, at('seq'), deps.frameShape);
+  return { renderedFrom, deskRender, frameSet,
+    ...(client ? { clientFiles: client } : {}),
+    quickLook: path.relative(process.cwd(), look),
+    source, upright,
+    frames: packed };
 }
+
+/** A test's render and clean stand in for Blender. */
+const stands = (deps) => Boolean(deps.motionRender && deps.blenderClean);
+const bpyOf = async (deps) =>
+  (deps.findBpy ?? (await kit()).findBpyPython)();
+
+/** True where 3D made in advance can be rendered: Blender (bpy) is
+ * found on this host (it renders and cleans the models). */
+export const canRender = async (deps = {}) => stands(deps)
+  || Boolean(await bpyOf(deps));
 
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
 async function rendered(ctx, deps, k) {
-  // the render and the clean need Blender: asked before anything is paid
-  const stood = deps.motionRender && deps.blenderClean;
-  const python = !stood
-    && (deps.findBpy ?? (await kit()).findBpyPython)();
-  if (!stood && !python) {
-    return { message: 'no render machine is on: install Blender (bpy)' };
-  }
+  const python = !stands(deps) && await bpyOf(deps);
   const filed = await modelsFor(ctx, deps, k, python);
   if (filed.message) return filed;
   const { models } = filed;
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    task: sceneTask(k.concept, models),
+    task: `${sceneTask(k.concept, models)}\n\n${orderContext(ctx.order)}`,
     files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
@@ -134,8 +187,9 @@ async function rendered(ctx, deps, k) {
 
 async function filmed(ctx, deps, k) {
   const make = deps.motionFilm ?? siteFilm(deps);
-  const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber });
-  return got.refusal ? { message: got.refusal }
+  const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber,
+    file: ctx.file });
+  return got.refusal ? { message: got.refusal, waits: got.waits }
     : { source: got.file, costUsd: got.costUsd ?? 0, holds: got.holds };
 }
 
@@ -149,6 +203,13 @@ export function motionMaker(deps = {}) {
       return stop(`website-motion: the design names no ${kind}: the order `
         + 'goes back to the design');
     }
+    // asked before anything is paid; the step waits, never fails, so the
+    // lead is told and the client is not the one waited for
+    if (kind === 'made-3d' && !await canRender(deps)) {
+      return { ok: false, code: 'not-connected', message: 'website-motion: '
+        + 'made 3D waits for a host that can render it: no Blender (bpy) '
+        + 'was found here' };
+    }
     const started = Date.now();
     const concept = conceptOf(ctx.order, deps.read);
     const dir = path.join(dirOf(ctx.file), 'motion');
@@ -157,11 +218,15 @@ export function motionMaker(deps = {}) {
     // the model road runs its own loop: it takes the seat, not motionAsk
     const seat = motionSeat(ctx, deps);
     const k = { ask, seat, concept: concept ?? { id: 'none', centralIdea: '' },
-      dir, id: `${ctx.jobNumber}-hero` };
+      dir, client: ctx.order.client,
+      id: `${ctx.jobNumber}-hero` };
     try {
       const made = kind === 'film' ? await filmed(ctx, deps, k)
         : await rendered(ctx, deps, k);
-      if (made.message) return stop(`website-motion: ${made.message}`);
+      const said = `website-motion: ${made.message}`;
+      // the client's answer is waited for: nothing failed, nothing filed
+      if (made.waits) return { waits: true, message: said };
+      if (made.message) return stop(said);
       made.design = concept?.id;
       return { records: [record(ctx, made, started,
         [...compressed(made.source, dir, `${k.id}-site`, made.upright),
@@ -177,7 +242,10 @@ function record(ctx, made, started, files) {
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom,
-      quickLook: made.quickLook } : {}),
+      quickLook: made.quickLook,
+      deskRender: made.deskRender } : {}),
+    ...(made.frameSet ? { frameSet: made.frameSet } : {}),
+    ...(made.clientFiles ? { clientFiles: made.clientFiles } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,

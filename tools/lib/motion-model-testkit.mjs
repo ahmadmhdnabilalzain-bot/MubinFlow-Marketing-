@@ -43,17 +43,20 @@ function meshGlb(python) {
 }
 
 const small = (width, height, count) => ({ width, height, count });
-/** Small frame sets: the real ones take over an hour of CPU. */
-const SMALL = { quick: small(160, 90, 2), desk: small(160, 90, 3),
-  phone: small(90, 180, 2) };
+/** Small frame sets: the real ones take over an hour of CPU; not tiny,
+ * or a soft shadow steps as hard as an edge between two pixels. */
+const SMALL = { quick: small(480, 270, 2), desk: small(480, 270, 3),
+  phone: { ...small(225, 450, 2), fit: 2 } };
 
-/** A render stood in: frames of a test card, as scene-kit reports them. */
+/** A render stood in: a box clear of the frame's edges on a dark
+ * ground, reported as scene-kit reports frames. */
 export async function fakeRender(spec, out) {
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = spec.canvas;
   const n = spec.camera.views[0].count;
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
-    `testsrc=size=${width}x${height}:rate=1:duration=${n}`,
+    `color=c=0x101010:size=${width}x${height}:rate=1:duration=${n}`,
+    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill',
     path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };

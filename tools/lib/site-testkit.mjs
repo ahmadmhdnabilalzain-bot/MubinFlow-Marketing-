@@ -37,7 +37,7 @@ export function ctxOf(cacheDir, die = null) {
     if (step === die) throw new Error(`died at ${step}`);
     calls.push(step);
     if (step === 'headline-ar') return JSON.stringify({ arabic: AR });
-    if (step === 'contact-form-ar') return formSaid(task);
+    if (/^contact-form(-first)?-ar$/.test(step)) return formSaid(task);
     if (step.startsWith('legal-language-')) return '{"changes":[]}';
     if (/^(faq|home)-/.test(step)) {
       return JSON.stringify(partSaid(step, task));

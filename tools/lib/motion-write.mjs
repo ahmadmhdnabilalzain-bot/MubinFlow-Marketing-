@@ -9,14 +9,20 @@ import { withUsage } from './usage.mjs';
 const ACTIONS = ['motion-script'];
 const ROLE = 'web-developer';
 
-/** One call of the motion step's seat: this job's, metered and capped,
- * the order's context first (4px). The model road (motion-model.mjs)
- * runs its own loop over it. */
+/** The call with the order it is made for (4px), told once. */
+function withOrderTold(ctx, c) {
+  const told = orderContext(ctx.order);
+  return c.task.includes(told) ? c
+    : { ...c, task: `${c.task}\n\n${told}` };
+}
+
+/** One call of the motion step's seat: this job's, metered and capped.
+ * The model road (motion-model.mjs) runs its own loop over it. */
 export const motionSeat = (ctx, deps, actions) => (c) => withUsage({
   actions, job: ctx.jobNumber, step: `website-motion-${c.step}`,
   role: ROLE, service: 'website', root: deps.jobsRoot,
   spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)(
-  { ...c, task: `${orderContext(ctx.order)}\n\n${c.task}` }));
+  withOrderTold(ctx, c)));
 
 /** ask({ task }) → { text, costUsd }. Throws while the review is held:
  * a draft alone is never used. */

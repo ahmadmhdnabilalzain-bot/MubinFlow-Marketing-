@@ -1,10 +1,14 @@
 // No client password is ever asked, taken or stored (LEDGER 4rz): no
 // field, parameter or store for one, anywhere in the product's code.
-// A masked field for an access token is not a password.
+// A client's order is handed over as a zip and a guide, so no road of
+// theirs takes a host key or an application password either (4qt).
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import test from 'node:test';
+import { takeClientActs } from './lib/pick-lock.mjs';
 
 const WORD = '(?:pass|passwd|password)';
 const RULES = [
@@ -20,15 +24,21 @@ const RULES = [
 const OURS = new RegExp('review\\??: \\{ user: string; pass: string \\}|'
   + 'basicAuth = \\(user: string, pass: string\\)', 'g');
 
+// the pages and their server: every one of them is a client's road
+const ROADS = [
+  ['a masked field', /type=["']password["']/],
+  ['a host key kept for a client',
+    /job-host-access|HOST_PURPOSE|giveAccess/],
+  ['an application password', /connect-wordpress|appPassword/],
+];
+
 /** What in one file asks, takes or stores a client password. */
 function faultsIn(file, text) {
   const code = text.replace(OURS, '');
-  const found = RULES.filter(([, re]) => re.test(code))
+  const rules = /^apps\/[^/]+\/src\//.test(file)
+    ? [...RULES, ...ROADS] : RULES;
+  const found = rules.filter(([, re]) => re.test(code))
     .map(([name]) => `${file}: ${name}`);
-  const masked = text.match(/<[Ii]nput\b[^>]*type="password"/g) ?? [];
-  if (masked.some((m) => !m.includes('name="token"'))) {
-    found.push(`${file}: a masked field that is not a token's`);
-  }
   return found;
 }
 
@@ -41,11 +51,10 @@ test('the check names each way a password could come back', () => {
     'f.get("pass")', 'type In = { user: string; pass: string }',
     'password?: string', '"assisted-login"',
     '"We do it for you, with your login."',
-    '<Input name="key" dir="ltr" type="password" />']) {
+    '<Input name="token" type="password" />', 'get(c, "job-host-access", j)',
+    'import x from "@payroll/marketing-connect-wordpress"']) {
     assert.equal(faultsIn('apps/web/src/x.tsx', planted).length, 1, planted);
   }
-  assert.deepEqual(faultsIn('apps/web/src/x.tsx',
-    '<Input name="token" type="password" />'), []);
   assert.deepEqual(faultsIn('packages/x/src/a.ts',
     'review: { user: string; pass: string };'), []);
 });
@@ -55,4 +64,13 @@ test('no client password field, parameter or store in the product', () => {
   assert.ok(files.length > 500, `only ${files.length} files read`);
   assert.deepEqual(files.flatMap((f) =>
     faultsIn(f, fs.readFileSync(f, 'utf8'))), []);
+});
+
+test("a client's host access never reaches their order", () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'road-')),
+    'order.json');
+  fs.writeFileSync(file, '{"client":"demo"}');
+  assert.equal(takeClientActs(file, { access: { secretRef: 'r' } }), false);
+  assert.equal(JSON.parse(fs.readFileSync(file, 'utf8')).hostAccess,
+    undefined);
 });

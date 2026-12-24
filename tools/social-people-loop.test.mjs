@@ -41,10 +41,11 @@ test('each frame runs draft, review, adjust around the render',
     assert.equal(set.ok, true);
     assert.deepEqual(set.frames.map((f) => f.standIn), [false, false]);
     // the person's two views first, then the two scenes from them
-    const one = ['draft', 'review', 'adjust'];
+    // the sheet is drafted and reviewed; the made picture is judged
+    const one = ['draft', 'review', 'adjust', 'review'];
     assert.deepEqual(log.asked.map((a) => a.step), [...one, ...one, ...one,
       ...one]);
-    assert.equal(log.runs, 8, 'a draft and a final render each');
+    assert.equal(log.runs, 4, 'one paid make each');
   });
 
 test('planted: while the review is held no frame is final', async () => {
