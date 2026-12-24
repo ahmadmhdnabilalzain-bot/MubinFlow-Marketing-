@@ -203258,6 +203258,42 @@
     "social-campaigns",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/generated-film-for-reels.md",
+   "sha": "c4aefed17a8a94e8",
+   "service": "social-content",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 24,
+    "5": 3,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 135,
+    "4": 24,
+    "5": 3,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }

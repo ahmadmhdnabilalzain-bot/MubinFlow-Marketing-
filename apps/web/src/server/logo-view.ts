@@ -38,6 +38,20 @@ export async function ideaPicture(seat: Seat, client: string,
     : undefined;
 }
 
+/** The client's logo order that waits for a fact of theirs, if any. */
+export async function orderAskingFact(seat: Seat, client: string) {
+  const s = await seatFor(seat, client, ["client-owner"]);
+  if (!s.ok) return undefined;
+  const all = await s.value.ports.store.list(client, "signup-order",
+    (o) => o.service === "logo-identity");
+  for (const { record } of all.ok ? all.records : []) {
+    if (await (await node()).waitsForFact(client, record.id)) {
+      return record.id;
+    }
+  }
+  return undefined;
+}
+
 /** The code of a refusal the client has words for, or "ok". */
 export async function logoDo(seat: Seat, client: string, order: string,
   a: LogoAct): Promise<string> {

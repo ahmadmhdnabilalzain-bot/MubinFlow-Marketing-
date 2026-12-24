@@ -10,13 +10,10 @@ const good = (s) => typeof s.hold?.name === 'string' && s.hold.name.trim()
 export const holdFault = (s) => s.hold === undefined || good(s) ? ''
   : 'hold is { name, seconds }, no longer than the shot';
 
-/** [{ from, to, name }] in the film's own time, from the planned shot
- * lengths. */
-export function holdsOf(film) {
-  let end = 0;
-  return (film.shots ?? []).flatMap((s) => {
-    end += seconds(s);
-    return s.hold && good(s)
-      ? [{ from: end - s.hold.seconds, to: end, name: s.hold.name }] : [];
-  });
+/** [{ from, to, name }]: each named hold at its shot's end. `ends` are
+ * the shots' end times on the film's own clock, as cut. */
+export function holdsOf(film, ends) {
+  return (film.shots ?? []).flatMap((s, i) => s.hold && good(s)
+    ? [{ from: ends[i] - s.hold.seconds, to: ends[i], name: s.hold.name }]
+    : []);
 }

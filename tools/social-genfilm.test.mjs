@@ -77,7 +77,8 @@ test('the film is made in order: previs, speaker, voice, shots, '
   assert.equal(r.route, 'generated');
   assert.equal(r.animatic, 'p2-animatic.mp4');
   assert.deepEqual(r.voice, { id: 'v-en-1', language: 'en',
-    seconds: 3.2, file: 'p2-voice.mp3' });
+    name: 'Test Voice', reason: 'fits the character', seconds: 3.2,
+    file: 'p2-voice.mp3' });
   assert.equal(r.shots[0].seconds, 4);
   assert.deepEqual(r.checks.sync, { verdict: 'pass', reason:
     'within the working limits' });

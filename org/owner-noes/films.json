@@ -125,6 +125,24 @@
     "file": "tools/website-motion-maker.test.mjs",
     "test": "the film port asks the writer and uses the film road"
    }
+  },
+  {
+   "id": "films-unnamed-freeze",
+   "no": "5ai",
+   "words": [
+    "no freeze in a film the shot list does not name"
+   ],
+   "instead": [
+    "name the hold on its shot"
+   ],
+   "block": {
+    "file": "tools/lib/film-cut-rate.mjs",
+    "fn": "rated"
+   },
+   "attempt": {
+    "file": "tools/film-cut-rate.test.mjs",
+    "test": "a freeze the shot list does not name is refused"
+   }
   }
  ]
 }
