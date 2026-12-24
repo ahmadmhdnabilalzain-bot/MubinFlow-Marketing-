@@ -272,18 +272,18 @@
   ]},
   {"file":
    "rimal-logo-routes.md",
-   "hash":"0ce7fc00cf",
+   "hash":"a8da4a736e",
    "tags":[
-   "arabic","names","colour","form","marks","grain","latin","sheet"
+   "arabic","names","colour","form","grain","marks","latin","route"
   ],"sections":[
    [1,1,"Logo routes (logo-routes)"],
    [16,2,"Search before drawing"],
    [65,2,"Built and dropped"],
    [72,2,"Routes"],
-   [135,2,"Check plan"],
-   [145,2,"Choice"],
-   [153,2,"Open items"],
-   [160,2,"Hand-off"]
+   [139,2,"Check plan"],
+   [149,2,"Choice"],
+   [157,2,"Open items"],
+   [164,2,"Hand-off"]
   ]},
   {"file":
    "tamar-logo-brief.md",
@@ -321,7 +321,7 @@
   ]},
   {"file":
    "tharwa-logo-routes.md",
-   "hash":"285e9dcc7f",
+   "hash":"ae5df5cc17",
    "tags":[
    "arabic","route","tested","colours","marks","gold","holds","line"
   ],"sections":[
@@ -329,10 +329,10 @@
    [16,2,"Search before drawing"],
    [29,2,"Built and dropped"],
    [37,2,"Routes"],
-   [79,2,"Check plan"],
-   [85,2,"Choice"],
-   [93,2,"Open items"],
-   [100,2,"Hand-off"]
+   [83,2,"Check plan"],
+   [89,2,"Choice"],
+   [97,2,"Open items"],
+   [104,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[

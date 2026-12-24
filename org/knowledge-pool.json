@@ -828,7 +828,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194836
+   "bytes": 11195223
   },
   "social-content/studies": {
    "files": 2516,
@@ -28973,9 +28973,9 @@
      "rimal-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "Fictional client, made-up marks: Rimal Roastery...",
-      "929f03d978e2d1d2",
+      "58b678f2f66b2ba7",
       "studies",
-      8111
+      8317
      ],
      "tamar-logo-brief.md": [
       "Logo brief (`logo-brief`)",
@@ -28994,9 +28994,9 @@
      "tharwa-logo-routes.md": [
       "Logo routes (`logo-routes`)",
       "Fictional client, made-up marks: Tharwa Advisor...",
-      "c2e34198c0fdd355",
+      "e83c8c7d8772d80a",
       "studies",
-      4916
+      5097
      ]
     },
     "frameworks": {

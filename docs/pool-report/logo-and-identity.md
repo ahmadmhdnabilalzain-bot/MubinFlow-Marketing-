@@ -20,7 +20,7 @@ measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 540 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 542 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -32,7 +32,7 @@ Ingest journal: 540 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 28 | 234 KB |
 | craft | 899 | 5979 KB |
 | taste | 141 | 393 KB |
-| studies | 2247 | 10932 KB |
+| studies | 2247 | 10933 KB |
 | review-bar | 249 | 1371 KB |
 | order-steps | 34 | 228 KB |
 

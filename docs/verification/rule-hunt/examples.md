@@ -23,6 +23,18 @@ depth = `tools/examples-rules.test.mjs`, linked =
 | `najma-website-motion.md` | 5bb | silent | 3D in advance | none |
 | `coffee-store-qa-report.md` | 4qt, 4rz | we read later | client does | none |
 | `cap-shaders-starter/README.md` | 5bb | hero field | a ground only | none |
+| `najma-website-design` | website taste | 3 cards | 1 lead, 2 | contract |
+| `rimal` recommendation | 4qt, 4rz, 4uf | silent | zip; no sends | none |
+| `rimal-film-three-shots.md` | Arabic MSA | Gulf register | formal MSA | none |
+| `daleel-film-audit.md` | Arabic MSA | Gulf register | formal MSA | none |
+| website launch, 2 pages | 4qt, 4rz | site goes live | zip; client | depth |
+| Sahaab landing spec | website taste | card per doctor | stacked | none |
+| micro and kinetic starter READMEs | 5bb | brand page | a ground only | depth |
+| Tharwa draft and proposal | 4qt | live page | zip and guide | none |
+| `nakhla-reel-beats-field.md` | 4wi | 24 s | 36 s | depth |
+| `budget-trend-bahar.md` | 4wi | 20 s | 30 s | depth |
+| `video-brief-sahaab.md` | 4wi | 24 s | 36 s | depth |
+| logo routes, 4 pages | 5be, 5bd | silent | no letters | depth |
 
 `reach` is "every settled answer stands" in `tools/pool-reach.test.mjs`;
 `exam` is the pool exam case test.

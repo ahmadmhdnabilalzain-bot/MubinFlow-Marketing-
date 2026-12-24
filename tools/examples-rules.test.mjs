@@ -38,3 +38,50 @@ test('a flat website page is found', () => {
   assert.ok(!namesDepth(`${flat}- Depth: none, a weekend grade.\n`));
   assert.ok(namesDepth(`${flat}- Depth: film. A short loop.\n`));
 });
+
+// We never host (LEDGER 4qt, 4rz): a launch ends with the zip and guide.
+test('a website launch leaves going live to the client', () => {
+  const launches = pages.filter((f) => /website-launch/.test(f));
+  assert.equal(launches.length, 2);
+  for (const file of launches) {
+    assert.match(read(file), /Released?:? [^\n]*zip and/i, file);
+    assert.doesNotMatch(read(file), /then code releases it: the\s+site/, file);
+  }
+});
+
+// A logo symbol comes from a picture model, without letters (LEDGER 5be).
+test('a logo routes page says how its symbol is made', () => {
+  const routes = pages.filter((f) => /logo-routes\.md$/.test(f));
+  assert.ok(routes.length >= 2, routes.join(' '));
+  for (const file of routes) {
+    assert.match(read(file),
+      /picture model[\s\S]{0,80}(without|no)\s+letters/, file);
+  }
+});
+
+// A reel runs 30 to 45 s as standard, up to 60 (LEDGER 4wi).
+const REELS = {
+  'skills/quality-reviewer/examples/nakhla-reel-beats-field.md':
+    /a (\d+)-second reel/,
+  'skills/trend-analyst/examples/budget-trend-bahar.md':
+    /a weekly (\d+)-second reel/,
+  'skills/social-media-manager/examples/video-brief-sahaab.md':
+    /- Length: (\d+) seconds/,
+};
+
+test('a reel in these examples has the settled length', () => {
+  for (const [file, pattern] of Object.entries(REELS)) {
+    const seconds = Number(read(file).match(pattern)?.[1]);
+    assert.ok(seconds >= 30 && seconds <= 60, `${file}: ${seconds}`);
+  }
+});
+
+test('a starter for a brand site says it is not the whole depth', () => {
+  const root = 'skills/web-developer/templates';
+  const starters = fs.readdirSync(path.join(ROOT, root))
+    .map((d) => `${root}/${d}/README.md`)
+    .filter((f) => fs.existsSync(path.join(ROOT, f))
+      && /(brand|studio) (site|page)/i.test(read(f).slice(0, 300)));
+  assert.ok(starters.length >= 2, starters.join(' '));
+  assert.deepEqual(starters.filter((f) => !read(f).includes('5bb')), []);
+});
