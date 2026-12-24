@@ -28,6 +28,8 @@ const IDLE_MS = 10 * 60_000;
 
 type Live = { walk: Walk; dir: string; idle: NodeJS.Timeout };
 const open = new Map<string, Live>();
+/** Keeps moves of one instant in the order they were made. */
+let sequence = 0;
 
 /** For tests and live runs that serve their own pages on this machine:
  * `ownHosts` stand for the client's. Unset in every real host. */
@@ -93,7 +95,8 @@ async function trail(env: MarketingToolEnv, v: WalkView,
   if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
   const made = await env.ports.store.create(env.run.client, "web-walk-step",
     { client: env.run.client, task: env.run.task.id,
-      id: `${now.instant}-${randomUUID().slice(0, 8)}`, at: now.instant,
+      id: `${now.instant}-${String(sequence++).padStart(8, "0")}-${
+        randomUUID().slice(0, 4)}`, at: now.instant,
       move: i.do, what: line(what, 200), why: i.why, status: v.status,
       note: v.why === null ? null : line(v.why, 300),
       url: v.url.slice(0, MARKETING_URL_CHARS), ref });

@@ -497,7 +497,11 @@
    ]
   }
  },
- "proofs": {},
+ "proofs": {
+  "walk-app": "docs/proofs/order-pictures/made-up/run.md",
+  "file-material": "docs/proofs/order-pictures/own-site/run.md",
+  "video-stills": "docs/proofs/order-pictures/recording/run.md"
+ },
  "gaps": [
   {
    "key": "design-deliverable/creative-director/sign-off/see-made",

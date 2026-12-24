@@ -9,11 +9,16 @@ import { promisify } from "node:util";
 import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const run = promisify(execFile);
-const W = 64;
-const H = 64;
+/** Large enough that a line of text on an app screen still shows. */
+export const STILL_THUMB = { w: 256, h: 160 } as const;
+const W = STILL_THUMB.w;
+const H = STILL_THUMB.h;
 const MOST = 24;
-/** Mean grey difference under which two thumbnails show the same. */
-const SAME = 6;
+/** A pixel has changed when its grey moved more than this. */
+const MOVED = 32;
+/** Share of changed pixels under which two thumbnails show the same: a
+ * cursor, not a line of text. */
+const SAME = 0.0025;
 
 export class StillsError extends Error {}
 
@@ -31,10 +36,14 @@ async function thumbs(video: string): Promise<Buffer[]> {
     (_, i) => all.subarray(i * size, (i + 1) * size));
 }
 
+/** The share of pixels that changed. An average would call two white
+ * screens with different text the same. */
 export function difference(a: Uint8Array, b: Uint8Array): number {
-  let sum = 0;
-  for (let i = 0; i < a.length; i += 1) sum += Math.abs(a[i]! - b[i]!);
-  return sum / a.length;
+  let moved = 0;
+  for (let i = 0; i < a.length; i += 1) {
+    if (Math.abs(a[i]! - b[i]!) > MOVED) moved += 1;
+  }
+  return moved / a.length;
 }
 
 /** Spread of grey: a blank screen has none. */

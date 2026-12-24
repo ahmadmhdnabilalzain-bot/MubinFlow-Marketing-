@@ -10,7 +10,8 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 463
+- reachable: 456
+- works: 7
 - cannot-reach: 15
 
 ## Gaps
@@ -229,13 +230,13 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - client-brief loop-intake-chat: see-web
   web_capture+site_look: reachable
 - client-brief loop-intake-chat: walk-app
-  order_pictures: reachable
+  order_pictures: works
 - client-brief loop-intake-chat: store-pictures
   order_pictures: reachable
 - client-brief loop-intake-chat: video-stills
-  order_pictures: reachable
+  order_pictures: works
 - client-brief loop-intake-chat: file-material
-  order_pictures: reachable
+  order_pictures: works
 - client-brief loop-intake-chat: read-docs
   artifact_read: reachable
 - client-brief loop-intake-chat: write-doc
@@ -475,7 +476,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - assessment-conversion start: see-web
   web_capture+site_look: reachable
 - assessment-conversion start: walk-app
-  order_pictures: reachable
+  order_pictures: works
 - cro-audit start: read-docs
   artifact_read: reachable
 - cro-audit start: write-doc
@@ -483,7 +484,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - cro-audit start: see-web
   web_capture+site_look: reachable
 - cro-audit start: walk-app
-  order_pictures: reachable
+  order_pictures: works
 - cro-audit start: platform-figures
   platform_read: reachable
 - experiment-plan start: read-docs
@@ -573,7 +574,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - assessment-design start: see-web
   web_capture+site_look: reachable
 - assessment-design start: walk-app
-  order_pictures: reachable
+  order_pictures: works
 - design-deliverable start: read-docs
   artifact_read: reachable
 - design-deliverable start: write-doc
@@ -581,7 +582,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - design-deliverable start: make-picture
   media_render: reachable
 - design-deliverable start: file-material
-  order_pictures: reachable
+  order_pictures: works
 - website-design start: read-docs
   artifact_read: reachable
 - website-design start: write-doc
