@@ -39,8 +39,8 @@ site). Inter is first in the Arabic stack so Latin letters and digits
 stay in Inter inside Arabic text. Scale (phone, then from 768 px):
 display 32 / 44, h1 26 / 32, h2 20, h3 17, lead 17, body 15, small 13,
 caption 12. Arabic is set 6 to 17 percent larger (more for small text),
-with body leading near 1.8, tracking 0. Classes: `app-t-display`, `-h1`, `-h2`, `-h3`,
-`-lead`, `-body`, `-small`, `-label`, `-caption`.
+with body leading near 1.8, tracking 0. Classes: `app-t-display`,
+`-h1`, `-h2`, `-h3`, `-lead`, `-body`, `-small`, `-label`, `-caption`.
 
 ## Shape, depth, motion
 
