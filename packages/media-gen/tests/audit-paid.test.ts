@@ -1,7 +1,6 @@
 // Money that has been spent stays on the record, and a finished file is
 // not thrown away over one failed read. Providers are scripted.
 import { describe, expect, it } from "vitest";
-import { dubAudio } from "../src/dub-relip";
 import { falSpec } from "../src/adapter-fal";
 import { runQueued } from "../src/queue-film";
 import { elevenTools } from "../src/route-eleven";
@@ -22,8 +21,11 @@ describe("a dub whose later step fails", () => {
         ? json(201, { project_id: "p1", status: "queued" }) : undefined,
       (q) => q.url.endsWith("/p1/language")
         ? json(422, { detail: "no such language" }) : undefined);
-    const r: any = await dubAudio(ctx(s.http), { film: MP4, seconds: 8,
-      language: "ar" });
+    const h = await host({ http: s.http, mayLeave: async () => true });
+    const put: any = await h.files.put(CLIENT, { purpose: "media",
+      extension: "mp4", bytes: MP4 });
+    const r: any = await elevenTools(h.opts).dub(CLIENT, { ref: put.ref,
+      seconds: 8, languages: ["ar"], planId: "plan-call-1" });
     expect(r.ok).toBe(false);
     expect(r.charged?.cost).toBeGreaterThan(0);
   });

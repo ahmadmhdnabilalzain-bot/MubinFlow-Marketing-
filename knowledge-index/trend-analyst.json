@@ -1255,9 +1255,9 @@
  {"dir":"templates","files":[
   {"file":
    "trend-watch.md",
-   "hash":"583d8b5315",
+   "hash":"370a655af0",
    "tags":[
-   "yyyy-mm-dd","read","call","hour","ride","slots","thing","client"
+   "yyyy-mm-dd","read","rising","call","hour","ride","slots","thing"
   ],"sections":[
    [1,1,"Template: trend-watch"]
   ]}

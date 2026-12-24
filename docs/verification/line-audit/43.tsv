@@ -68,7 +68,7 @@ skills/trend-analyst/playbooks/set-a-trend.md	119	531ca706630f	e50fd7c3734c	2	Pr
 skills/trend-analyst/playbooks/vet-a-sound.md	70	ef2900e62ef3	-	0	Marks a sound cleared, not cleared or not known.
 skills/trend-analyst/playbooks/weekly-trend-watch.md	88	df7e1c6e2d7a	4c6739ccef64	1	Produces the weekly trend watch from reads, rules and screens.
 skills/trend-analyst/playbooks/when-not-to-follow.md	69	b0343435cd91	edca81e794f1	1	Lists what to refuse and record under passed.
-skills/trend-analyst/templates/trend-watch.md	77	aba2004a005c	-	0	Fixes the fields of the weekly trend watch.
+skills/trend-analyst/templates/trend-watch.md	77	aba2004a005c	e28af92b5ee7	0	Fixes the fields of the weekly trend watch.
 skills/trend-analyst/tools.md	154	91afb37de64c	3be59b3236e9	1	Gives each tool's use, limits and what stays unread.
 skills/trend-analyst/uae.md	114	eb64f9b83483	-	0	States UAE audience, calendar and permit points; declines other countries.
 skills/trend-analyst/sources.md	819	706aac600f2e	70d87550fb05	1	Lists the source behind each tag in the trend pack.

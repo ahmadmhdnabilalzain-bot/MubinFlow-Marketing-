@@ -142,14 +142,14 @@ export async function beatRecord({ cut, bed, out, d }) {
 }
 
 /** Where the spoken shot starts on the film's clock once the cuts are
- * fitted, and the words' language (the dub's when the shot is dubbed). */
+ * fitted, and the words' language. */
 export function spokenAt({ film, made, cut }) {
   const joined = made.filter((m) => !m.absorbed);
   const at = joined.findIndex((m) => m.spoken);
   const start = joined.slice(0, at).reduce((a, m, i) => a
     + (cut?.rows[i]?.seconds ?? m.seconds), 0);
   return { shot: joined[at], start: r3(start),
-    lang: film.dub ?? film.speaker.voice.language };
+    lang: film.speaker.voice.language };
 }
 
 /** The captions burned onto the joined film `out` (the film as joined

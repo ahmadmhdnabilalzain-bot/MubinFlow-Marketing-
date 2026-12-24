@@ -27,11 +27,11 @@ Ingest journal: 683 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-4799 sources, 26554 KB.
+4799 sources, 26552 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 222 KB |
+| rules | 29 | 220 KB |
 | craft | 1700 | 10953 KB |
 | taste | 77 | 230 KB |
 | studies | 2697 | 13600 KB |
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 404 KB | 103446 |
-| review | 232 KB | 59407 |
-| plan | 194 KB | 49719 |
-| study | 543 KB | 139023 |
-| all | 189 KB | 48268 |
+| make | 402 KB | 102981 |
+| review | 230 KB | 58943 |
+| plan | 192 KB | 49254 |
+| study | 541 KB | 138558 |
+| all | 187 KB | 47803 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,10 +103,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 294234 | 73559 |
+| stable door prefix (cached) | 292339 | 73085 |
 | pack list after it | 462 | 116 |
 
-By size, 91.5 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.4 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

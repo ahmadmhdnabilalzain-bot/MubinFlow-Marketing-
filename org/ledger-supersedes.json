@@ -684,7 +684,14 @@
     "access to the host",
     "upload"
    ],
-   "why": "no host access is taken; no cost multiple"
+   "why": "no host access is taken; no cost multiple",
+   "stands": [
+    "Standalone services and two new agents: the web developer masters",
+    "website design (webgl, gsap, three.js) and takes help with media; the",
+    "logo designer works in every common business file format; an agent",
+    "makes company profiles and media and business kits; reporting and",
+    "approvals differ by service; we take no host access."
+   ]
   },
   "4ev": {
    "by": [
@@ -809,7 +816,12 @@
     "goes live",
     "only then"
    ],
-   "why": "paid before concepts; we never deploy"
+   "why": "paid before concepts; we never deploy",
+   "stands": [
+    "After the pictures the client selects one and chooses static, 3D or",
+    "animated; minor adjustments are asked in the chat and fixed; we",
+    "never host or deploy: the client gets the files and a guide."
+   ]
   },
   "4no": {
    "by": [

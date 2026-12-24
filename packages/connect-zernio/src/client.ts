@@ -193,14 +193,22 @@ export function createZernio(o: { apiKey: string; http?: Http;
      * cancelled aside; `null` when there is none. Unread is an error. A
      * `Idempotency-Key` is kept for 24 hours only (docs.zernio.com/v2). */
     async findPost(externalId: string): Promise<{ id: string } | null> {
+      const p = await this.readPost(externalId);
+      return p && p.status !== "failed" && p.status !== "cancelled"
+        ? p : null;
+    },
+    /** The post under our id as it stands now, whatever its state. */
+    async readPost(externalId: string): Promise<{ id: string;
+      status?: string; platforms?: { platform: string; status?: string;
+        platformOptions?: { contentType?: string } }[] } | null> {
       const r = await http(findPostRequest(o.apiKey, externalId));
       const rows = (r.body as { data?: unknown } | null)?.data;
       if (r.status !== 200 || !Array.isArray(rows)) {
         throw new Error(`posts not read: ${r.status}`);
       }
       return (rows as { id: string; status?: string;
-        externalId?: string }[]).find((p) => p.externalId === externalId
-        && p.status !== "failed" && p.status !== "cancelled") ?? null;
+        externalId?: string }[]).find((p) => p.externalId === externalId)
+        ?? null;
     },
     async post(i: PostIn) {
       const need = postApprovalFault(i) ?? postMediaFault(i);

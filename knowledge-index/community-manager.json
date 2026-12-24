@@ -1859,23 +1859,23 @@
   ]},
   {"file":
    "run-an-advocate-programme.md",
-   "hash":"0d9a16beda",
+   "hash":"f9be950bbd",
    "tags":[
    "gift","advocate","client","post","thank","done","paid","consent"
   ],"sections":[
    [1,1,"Playbook: run an advocate programme"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Decision points"],
-   [59,2,"Quality gate"],
-   [64,2,"Failure modes"],
-   [70,2,"Worked example"],
-   [78,2,"Effort"],
-   [83,2,"Platform rules that touch advocates (read 2026-12-14)"],
-   [95,2,"Advanced method: the register review"],
-   [104,2,"Traps"],
-   [111,2,"Choosing"]
+   [7,2,"Trigger"],
+   [14,2,"Inputs"],
+   [20,2,"Steps"],
+   [48,2,"Decision points"],
+   [61,2,"Quality gate"],
+   [66,2,"Failure modes"],
+   [72,2,"Worked example"],
+   [80,2,"Effort"],
+   [85,2,"Platform rules that touch advocates (read 2026-12-14)"],
+   [97,2,"Advanced method: the register review"],
+   [106,2,"Traps"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "run-dm-funnels-and-shop-questions.md",

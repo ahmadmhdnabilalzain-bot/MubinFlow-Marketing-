@@ -16,7 +16,7 @@ import { PREPARED } from './lib/social-genfilm-prepared.mjs';
 import { filedTake, wholeList } from './lib/genfilm-prepared-kit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'prep-'));
-const PAID = ['portrait', 'speech', 'shot', 'music', 'dubRelip'];
+const PAID = ['portrait', 'speech', 'shot', 'music'];
 /** The real gate: the fake ports without their `prepared` door, and a
  * copy of the model record so a test never writes the repository's. */
 const real = (log, dir) => {
@@ -143,7 +143,7 @@ test('a test take past the order cap is not sent', async () => {
   const { dir, list } = whole();
   const log = [];
   const d = { ...real(log, dir), budget: async () => ({ capUsd: 0.1,
-    spentUsd: 0, dubMicros: () => 0 }) };
+    spentUsd: 0 }) };
   const r = await makeGenFilm({ w: { film: { ...FILM, prepared: list } },
     plate: Buffer.from('p'), id: 'p1', dir, d, approved: true });
   assert.match(r.error, /cap/);

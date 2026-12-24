@@ -16,7 +16,7 @@ import { choiceOf, choiceRefused } from "./schedule-post-tiktok";
 import { fileMatter } from "./schedule-post-matter";
 import { heldWhy } from "./schedule-post-holds";
 import {
-  alreadySent, externalIdOf, sendOnce, type Went,
+  alreadySent, externalIdOf, sendOnce, wentOf, type Went,
 } from "./schedule-post-once";
 import * as say from "./schedule-order-texts";
 
@@ -34,6 +34,54 @@ export async function syncPosts(r: Run): Promise<void> {
       if (got.state === "partial") r.s.held[id] = ["partial"];
     } else await notSent(r, id, got);
   }
+}
+
+/** Accepted is not out: once a post's time has come it is read back
+ * (`GET /posts?externalId=`). Published: the store keeps its `post`.
+ * Failed or cancelled: the client and the team are told. Else it is
+ * read again at the next tick. */
+export async function readBack(r: Run): Promise<void> {
+  for (const [id, sent] of Object.entries(r.s.sent)) {
+    const plan = r.s.planned[id];
+    if (!sent.postId || sent.done || !plan
+      || Date.parse(plan.publishAt) > Date.parse(r.at)) continue;
+    const row = await r.p.zernio.readPost(externalIdOf(r.client, r.order,
+      { piece: id, accountId: plan.accountId } as PostPayload));
+    if (row?.status === "published" || row?.status === "partial") {
+      await keepPost(r, id, sent.postId);
+      if (row.status === "partial") await partlyOut(r.e, r, id,
+        wentOf(row, true).parts!);
+    } else if (row?.status === "failed" || row?.status === "cancelled") {
+      await fileMatter(r.e, r.client, r.order, id, "not published", r.at);
+      await tell(r, `held/${id}/not-published`,
+        say.held(id, heldWhy(["not-published"])));
+    } else continue;
+    sent.done = true;
+  }
+}
+
+/** The store's `post` of one that is out. */
+async function keepPost(r: Run, piece: string, postId: string) {
+  if (!r.p.posted) return;
+  const x = (await r.p.content(r.client, r.order)).find((c) =>
+    c.id === piece);
+  const plan = r.s.planned[piece]!;
+  if (!x) throw new Error(`the sent piece ${piece} cannot be read`);
+  await r.p.posted({ client: r.client, order: r.order, piece,
+    platform: x.platform, accountId: plan.accountId, postId,
+    publishAt: plan.publishAt, caption: x.caption,
+    files: (x.media ?? []).map((f) => f.name), at: r.at });
+}
+
+/** Some of a post did not go out: said part by part. */
+async function partlyOut(e: JobEnv, r: Run, piece: string,
+  parts: NonNullable<Went["parts"]>) {
+  const named = (ok: boolean) => parts.filter((y) => y.went === ok)
+    .map((y) => y.name).join(", ") || "-";
+  await fileMatter(e, r.client, r.order, piece,
+    `partial: not published: ${named(false)}`, r.at);
+  await tell(r, `partly/${piece}`,
+    say.partly(piece, named(true), named(false)));
 }
 
 async function notSent(r: Run, id: string, got: PostResult) {
@@ -58,24 +106,14 @@ export async function recorded(e: JobEnv, p: SchedulePorts, client: string,
     ...(uploads ? { uploads } : {}),
     ...(id ? { postId: id } : {}) } satisfies PostResult);
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
-  const x = (await p.content(client, order)).find((c) => c.id === body.piece);
   const when = s?.planned[body.piece]?.publishAt ?? body.publishAt;
-  if (id) await p.posted?.({ client, order, piece: body.piece,
-    platform: body.platform, accountId: body.accountId, postId: id,
-    publishAt: when, caption: x?.caption ?? body.caption,
-    files: (x?.media ?? []).map((f) => f.name), at });
   const r = { e, p, client, order, at, s } as unknown as Run;
   if (!parts) {
     await tell(r, `posted/${body.piece}`,
       say.posted(body.piece, gulf(when)));
     return "posted";
   }
-  const named = (ok: boolean) => parts.filter((y) => y.went === ok)
-    .map((y) => y.name).join(", ") || "-";
-  await fileMatter(e, client, order, body.piece,
-    `partial: not published: ${named(false)}`, at);
-  await tell(r, `partly/${body.piece}`,
-    say.partly(body.piece, named(true), named(false)));
+  await partlyOut(e, r, body.piece, parts);
   return "posted";
 }
 

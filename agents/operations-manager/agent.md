@@ -222,8 +222,8 @@ tools:
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
       re-run-failed-outward-automation,buy-or-change-tool,change-access,
-      release-automation-that-writes-or-spends,hire-or-exit,
-      restart-stopped-automation,order-safe-stop,move-budget-between-channels,
+      release-automation-that-writes-or-spends,restart-stopped-automation,
+      order-safe-stop,move-budget-between-channels,
       spend-above-envelope-or-add-channel,send-to-real-people-for-performance,
       build-campaign-paused,pause-own-campaign,optimise-bids-and-budgets,
       run-ab-tests-in-test-reserve,launch-or-unpause-campaign,
@@ -951,12 +951,6 @@ the person named for the class makes the release.
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
   - where a person releases: managing director
-- `hire-or-exit`: Hire, engage or exit a person (paid)
-  - level 0: person; level 1: person; level 2: person
-  - standing release: none covers it
-  - needs `amount`, a string with two decimals
-  - where a person releases: managing director
-  - not in the product: do not request it
 - `restart-stopped-automation`: Start a stopped automation again (live-change)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it

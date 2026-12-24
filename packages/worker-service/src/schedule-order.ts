@@ -20,7 +20,7 @@ import {
   type Run, type ScheduleConfig, type ScheduleState, type SchedulePorts,
   type Step,
 } from "./schedule-core";
-import { syncPosts } from "./schedule-send";
+import { readBack, syncPosts } from "./schedule-send";
 import { askTiktok } from "./schedule-post-tiktok";
 import { heldBeforeQueue } from "./schedule-post-holds";
 import * as say from "./schedule-order-texts";
@@ -198,6 +198,8 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
   let waiting: Step | "" = "";
   try {
     await syncPosts(r);
+    s.step = "post";
+    await readBack(r);
     for (const [name, fn] of STEPS) {
       s.step = name;
       const got = await fn(r);

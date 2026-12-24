@@ -112,10 +112,8 @@ export async function expandFilm(film) {
 
 /** The film's cheapest honest cost in USD millionths before anything is
  * made: the shots at the model's rate (a spoken shot at the length its
- * voice will fit it to), the speech, the speaker's picture, and a dub
- * at `dubMicros(seconds)` when one is asked. */
-export function estimate(film, { dubMicros = () => 0,
-  voiceSeconds } = {}) {
+ * voice will fit it to), the speech and the speaker's picture. */
+export function estimate(film, { voiceSeconds } = {}) {
   const plan = planShots(film);
   const words = (l) => l.trim().split(/\s+/).length;
   let chars = 0;
@@ -126,12 +124,11 @@ export function estimate(film, { dubMicros = () => 0,
     return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
-  const spoken = shots.find((s) => s.spoken);
   // worst case: every shot made twice (`retry`), and a paid music bed
   const again = film.retry ? total * RATES[plan.size] : 0;
   const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
-  const micros = priceOf({ ...plan, shots, total }, { chars }) + again + bed
-    + (film.dub && spoken ? dubMicros(spoken.seconds) : 0);
+  const micros = priceOf({ ...plan, shots, total }, { chars }) + again
+    + bed;
   return { micros, seconds: total, class: lengthClass(total) };
 }
 
@@ -139,9 +136,8 @@ export function estimate(film, { dubMicros = () => 0,
  * passes the limit; [] when it may be made. Free. With `voiceSeconds`
  * (the voice as made) the spoken shot is fitted to it and the film is
  * checked again, before any shot is paid for. */
-export function spendRefusal(film, budget, voiceSeconds) {
-  const e = estimate(film, { dubMicros: budget?.dubMicros,
-    voiceSeconds });
+export function spendRefusal(film, voiceSeconds) {
+  const e = estimate(film, { voiceSeconds });
   if (e.seconds > LIMITS.totalSeconds) return [`the film is ${e.seconds} s`
     + ` once the spoken shot is fitted to its voice; ${LIMITS.totalSeconds}`
     + ' s is the limit'];
@@ -181,9 +177,9 @@ export async function filmFaults(film, files) {
 /** The record of a long film on the piece: its length class, the
  * estimate it was checked at, the script's cut and the job waves.
  * `{}` for a film asked as `shots`. */
-export async function longRecord(film, cut, budget) {
+export async function longRecord(film, cut) {
   if (!cut) return {};
-  const e = estimate(film, { dubMicros: budget?.dubMicros });
+  const e = estimate(film);
   const w = await jobWaves(film);
   return { long: { class: e.class, seconds: e.seconds,
     estimateUsd: Math.round(e.micros) / 1e6, cut, ...(w.waves

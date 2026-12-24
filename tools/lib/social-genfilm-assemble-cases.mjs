@@ -30,14 +30,4 @@ if (fin.captions?.verdict === 'burned') {
     diff: frameHash(file, 1) === frameHash(plain, 1) ? 0 : 1 };
 }
 
-const b = await made({ dub: true });
-const dubLog = b.log.find((l) => l.name === 'dubRelip');
-out.dub = { ...(b.r.dub ?? {}), error: b.r.error,
-  seconds: dubLog?.arg.seconds,
-  joined: b.log.find((l) => l.name === 'join')?.files
-    .some((f) => /-ar(-beat)?\.mp4$/.test(f)) ?? false };
-const m = await import(new URL('../../packages/media-gen/src/index.ts',
-  import.meta.url).href);
-out.relipMin = m.relipLimits().min;
-out.shortRefused = m.relipFilmCheck(3)?.message ?? null;
 console.log(JSON.stringify(out));

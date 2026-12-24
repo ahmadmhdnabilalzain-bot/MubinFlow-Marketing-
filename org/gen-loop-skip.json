@@ -187,8 +187,7 @@
   {
    "why": "typed fal operations: the loop's render port (a test guards)",
    "files": [
-    "packages/media-gen/src/dialogue-shot.ts",
-    "packages/media-gen/src/dub-relip.ts"
+    "packages/media-gen/src/dialogue-shot.ts"
    ]
   },
   {

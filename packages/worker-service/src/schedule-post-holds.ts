@@ -8,6 +8,8 @@ import * as say from "./schedule-order-texts";
 
 export const heldWhy = (why: string[]) => why.includes("send-failed")
   ? "we could not send it yet"
+  : why.includes("not-published")
+  ? "the platform did not publish it"
   : why.includes("client-paused")
     ? "your account is paused, and it goes once the pause ends"
     : why.includes("tiktok-choices-missing")

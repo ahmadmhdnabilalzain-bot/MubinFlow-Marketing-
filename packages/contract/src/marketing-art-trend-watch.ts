@@ -9,12 +9,22 @@ import { marketingArtifact } from "./marketing-envelope";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import { marketingNoPromise } from "./marketing-assessment";
 
+/** The rules of "rising" and the kind of source each reads (the posts
+ * and strength rules read the same posts). engine's rules and calls use
+ * this map. */
+export const TREND_KIND_OF = {
+  search: "search", posts: "posts", strength: "posts", list: "list",
+} as const;
+type Rule = keyof typeof TREND_KIND_OF;
+
 const Rising = z.strictObject({
   what: text(1, 160),
   kind: z.enum(["sound", "format", "subject", "phrase", "style", "event"]),
   whereSeen: text(1, 300),
   figures: marketingProse(400),
   firstSeen: IsoDate,
+  /** The rules met: two kinds of source, as trendCall asks. */
+  met: z.array(z.enum(Object.keys(TREND_KIND_OF) as [Rule, ...Rule[]])),
   fit: marketingProse(400),
   risk: marketingProse(400),
 });
@@ -58,6 +68,10 @@ function checkDates(b: MarketingTrendWatchBody, ctx: Ctx) {
     fail(ctx, ["window", "to"], "the window is up to a week");
   }
   b.rising.forEach((r, i) => {
+    if (new Set(r.met.map((m) => TREND_KIND_OF[m])).size < 2) {
+      fail(ctx, ["rising", i, "met"], "rising needs two rules met from "
+        + "two different kinds of source; one kind is a sign to watch");
+    }
     if (days(r.firstSeen, to) < 0) {
       fail(ctx, ["rising", i, "firstSeen"],
         "a trend is first seen by the end of the window");

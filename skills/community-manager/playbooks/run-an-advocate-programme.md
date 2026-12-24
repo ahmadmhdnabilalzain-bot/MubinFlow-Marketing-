@@ -1,5 +1,7 @@
 # Playbook: run an advocate programme
 
+> Part of the ads management service (LEDGER 4uo), not content creation.
+>
 > Advice only: not a service we sell. Do not offer it.
 
 ## Trigger

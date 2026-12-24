@@ -31,10 +31,10 @@ Ingest journal: 723 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 257 KB |
+| rules | 33 | 256 KB |
 | craft | 1614 | 10371 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12677 KB |
+| studies | 2528 | 12678 KB |
 | review-bar | 237 | 1202 KB |
 | order-steps | 50 | 368 KB |
 
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 428 KB | 109545 |
-| review | 265 KB | 67717 |
-| plan | 229 KB | 58677 |
-| study | 552 KB | 141364 |
-| all | 223 KB | 57062 |
+| make | 428 KB | 109480 |
+| review | 264 KB | 67653 |
+| plan | 229 KB | 58612 |
+| study | 552 KB | 141299 |
+| all | 223 KB | 56997 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 439715 | 109929 |
+| stable door prefix (cached) | 439421 | 109855 |
 | pack list after it | 462 | 116 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
