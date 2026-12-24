@@ -19,8 +19,9 @@ when a page's conversion is the reason.
 
 LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
 percentile of real visits, mobile and desktop separately. [S1][S2] That
-is Google's floor. Our bar is LCP within 1 s unthrottled and pages under
-2 MB (judge floor). [judgment] Search
+is Google's floor and our throttled pass line; our target is LCP within
+1 s unthrottled. No whole-page weight ceiling: plain booking and buying
+pages without 3D keep the landing and store budgets. [judgment] Search
 Console's report uses real-user data and lets you start a 28-day
 validation after a fix. [S145]
 

@@ -12,7 +12,8 @@ Verified: 2026-12-14; additions sourced 2026-12-16
 
 ## The widths
 
-320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px. [judgment]
+320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px, and 390, which
+the release check also runs. [judgment]
 The same eight are used by the page checks in `packages/site-judge`,
 so a finding here and a finding there name the same picture.
 
