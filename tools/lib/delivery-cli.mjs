@@ -176,13 +176,11 @@ export async function deliveryCommand(cmd, file, arg, opts) {
   return true;
 }
 
-/** Where the client is pointed (LEDGER 4rz): we never choose, sell or
- * host; the zip's guide shows how, for the provider they chose. */
-const GUIDE_PAGE = { cloudflare: 'cloudflare', 'uae-registrar': 'ae',
-  godaddy: 'godaddy' };
-const guideFor = (host) => `guide/${GUIDE_PAGE[host] ?? 'index'}.html in `
-  + 'the zip shows, step by step, how to connect your own domain name '
-  + 'and hosting; you buy them from the provider you choose';
+/** Where the client is pointed (LEDGER 4rz, 5cr): we never choose,
+ * sell or host; the delivery's one guide is the hosting PDF. */
+const GUIDE = 'the hosting PDF beside website.zip shows, step by step, how '
+  + 'to connect your own domain name and hosting; you buy them from the '
+  + 'provider you choose';
 
 /** Records the hosting answer and says what to do next to connect it
  * (the provider's guide, the route); without --ip and --cname the
@@ -201,7 +199,7 @@ async function hosting(w, h, o) {
     w.job, own, h);
   say(r, `RECORDED hosting ${h.host}`);
   for (const s of r.steps ?? []) console.log(`STEP ${s.en}`);
-  if (r.ok) console.log(`GUIDE ${guideFor(h.host)}`);
+  if (r.ok) console.log(`GUIDE ${GUIDE}`);
   const n = r.next;
   if (n?.kind === 'connect') {
     if (n.guide.ready) {
