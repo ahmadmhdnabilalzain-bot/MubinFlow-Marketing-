@@ -12,55 +12,63 @@ name, for `service: website`.
 
 ## What a call carries today, whatever the step
 
-| Road | Where | What |
-|------|-------|------|
-| rule files | model-door.mjs:163, 261 | owner rules, ban pages, order steps |
-| rule modules | model-door.mjs:269 | mistakes, ui-bans, review bar |
-| pool map | model-door.mjs:134 | list of old segments to open |
-| pack list | model-door.mjs:330 | the role's old packs |
-| action guides | model-door.mjs:351 | `org/actions.json` guide pages |
-| passages | model-door.mjs:321 | retrieved old-pool passages |
-| step guides | claude-ask.mjs:143 | files the caller names in `guides` |
-| sector bar | usage.mjs:859 | sector guides and site studies, whole |
-| gap research | usage.mjs:402 | provisional guides for a missing one |
+- Rule files: owner rules, ban pages, order steps (model-door.mjs:163).
+- Rule modules: mistakes, ui-bans, review bar (model-door.mjs:269).
+- Pool map: old segments to open (model-door.mjs:134).
+- Pack list: the role's old packs (model-door.mjs:330).
+- Action guides: `org/actions.json` pages (model-door.mjs:351).
+- Passages: retrieved from the old pool (model-door.mjs:321).
+- Step guides: files a caller names in `guides` (claude-ask.mjs:143).
+- Sector bar: sector guides and site studies, whole (usage.mjs:859).
+- Gap research: a provisional guide for a missing one (usage.mjs:402).
 
-Roads past the call itself (text the caller pastes in, or tools):
+Roads past the call itself (text a caller pastes in, or tools):
 
-| Road | Where | What |
-|------|-------|------|
-| build task | website-build-maker.mjs:138, 276 | ban lists, guidelines |
-| studies choice | studies-choice.mjs, interaction-index.mjs | old site studies, web-library, web-blocks |
-| concept writers | card-text-rules.mjs, make-text.mjs:64 | old study folder, old pack pages |
-| maker write | maker-write.mjs, card-prompt-record.mjs:11 | maker guides plus old website-guide pages |
-| runner agents | packages/runner/src/prompt.ts:40, runner.ts | `knowledge_search`, `read`, `grep` over old packs |
+- Build task: ban lists, guidelines (website-build-maker.mjs:275).
+- Studies choice: old site studies, web-library, web-blocks
+  (studies-choice.mjs, interaction-index.mjs).
+- Concept writers: old study folder and pack pages
+  (card-text-rules.mjs, make-text.mjs:64).
+- Maker write: maker guides plus old website-guide pages
+  (card-prompt-record.mjs:11, maker-write.mjs).
+- Runner agents: `knowledge_search`, `read`, `grep` over old packs
+  (packages/runner/src/prompt.ts:40).
 
 ## Steps
 
-Tokens: not listed per step. Today's size is whatever the roads above add;
-it is measured on the live proof, before and after.
+Tokens are not listed per step: today's size is whatever the roads above
+add, and it is measured on the live proof, before and after.
 
-| Step (name in code) | Seat | Today | Clean |
-|---------------------|------|-------|-------|
-| creative-direction | creative-director | door, runner tools | yes |
-| concept-cards | three writers | door, card rules, studies | yes |
-| website-concept, with its loop | creative-director | door, bar, studies | yes |
-| council | creative-director | door, bar | yes |
-| concept-distinct | marketing-strategist | door | yes |
-| concept-select, concept-card-pick | creative-director | door | yes |
-| card-preview, cards-preview, concept-preview | generation-specialist | door, guides | yes |
-| website-concept-pictures | generation-specialist | door, maker guides | yes |
-| website-interaction-* | director, reviewer | door, index of old studies | yes |
-| website-studies-* | director, developer | index of old studies | yes: replaced |
-| website-design | creative-director | door, bar, studies | yes |
-| website-visuals, its picture judge | generation-specialist, judge | door | yes |
-| website-motion, website-film-script | film seats | door | yes |
-| website-build-*, shader author, page units | web-developer | door, bar, ban lists | yes |
-| website-build-system, -design-pass | web-developer | door | yes |
-| build-match, bar-compare, bar-judge, screen-choice | reviewers | door | yes |
-| bar-fresh | plain control seat | no pack by design | left as is |
-| concept-fresh, concept-bench | blind readers | no brief, by design | left as is |
-| website-copy, Arabic, legal, gloss, headlines | writers | old pool | no |
-| website-brief, assessment-website, intake | strategy, client chat | old pool | no |
+Clean (name in code: seat: today):
+
+- creative-direction: creative-director: door, runner tools.
+- concept-cards: three writers: door, card rules, studies.
+- website-concept, with its loop: creative-director: door, bar, studies.
+- council: creative-director: door, bar.
+- concept-distinct: marketing-strategist: door.
+- concept-select, concept-card-pick: creative-director: door.
+- card-preview, cards-preview, concept-preview: generation-specialist:
+  door, guides.
+- website-concept-pictures: generation-specialist: door, maker guides.
+- website-interaction-*: director, reviewer: door, index of studies.
+- website-studies-*: director, developer: index of old studies. Replaced
+  by the case choice.
+- website-design: creative-director: door, bar, studies.
+- website-visuals and its picture judge: generation-specialist, judge:
+  door.
+- website-motion, website-film-script: film seats: door.
+- website-build-*, shader author, page units: web-developer: door, bar,
+  ban lists.
+- website-build-system, -design-pass: web-developer: door.
+- build-match, bar-compare, bar-judge, screen-choice: reviewers: door.
+
+Left as they are:
+
+- bar-fresh: the control seat carries no pack by design.
+- concept-fresh, concept-bench: blind readers, no brief by design.
+
+Not clean (other services until their turn): website-copy, Arabic, legal,
+gloss, headlines, website-brief, assessment-website, intake.
 
 ## For the lead
 
