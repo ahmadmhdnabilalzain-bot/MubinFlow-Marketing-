@@ -66,3 +66,12 @@ test('edge: compressed textures pass where raw ones fail', () => {
   assert.ok(ids(big.findings).includes('texture-size'));
   assert.throws(() => textureMB([{ w: 1, h: 1, format: 'png' }]));
 });
+
+test('a written scene budget in the manifest replaces the tier figure', () => {
+  const base = { tier: 'mid', triangles: 300000 };
+  assert.deepEqual(ids(checkSceneBudget(base).findings), ['triangles']);
+  const r = checkSceneBudget({ ...base, budget: { tris: 500000 } });
+  assert.deepEqual(r.findings, []);
+  assert.throws(() => checkSceneBudget({ ...base, budget: { tri: 1 } }),
+    /unknown budget key/);
+});
