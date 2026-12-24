@@ -19,6 +19,7 @@ import {
   createGeneratingMedia, priceOf, RUNPOD_STUDIO_PRICES, type FirstShotGate,
   type ProviderId,
 } from "@payroll/marketing-media-gen";
+import { promptAsk } from "./prompt-ask";
 import { motionNoteCheck, type NoteSourceOptions } from "./note-source";
 import {
   createStudioMedia, runpodShotEngine,
@@ -162,6 +163,7 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
       ? { own: d.ownNotes } : {}), keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
     musicPlanInPlace: m.elevenlabs?.musicPlanInPlace ?? false,
+    ask: promptAsk,
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 
