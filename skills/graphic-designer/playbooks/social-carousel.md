@@ -64,7 +64,7 @@ filter](../frameworks/make-then-filter.md).
    report which edge slide 1 starts on, which way the swipe moves and
    where the dots sit. Done when the note states the
    direction seen, or "direction not checked".
-10. Make the Arabic beside the English, composed and not mirrored
+10. Where both are chosen (5bf), compose the Arabic, never mirrored
    (bilingual playbook). Done when both exist and were looked at
    together.
 11. Reframe the piece to each placement from `platform-specs`: one
@@ -99,9 +99,8 @@ filter](../frameworks/make-then-filter.md).
   wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
   photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
   down [S18707]. A larger file is
-  compressed back down, so it only adds weight. A 4K still only on the
-  client's written request, for a network that keeps it (in practice
-  YouTube); never for LinkedIn or Instagram.
+  compressed back down, so it only adds weight. No 4K still for a screen: a
+  larger still is made only when print needs it (5ay, 4wf).
 - Before building, put the client's last posts and the five nearest
   rivals' posts of the same type beside your three first frames (the
   studies in `skills/taste/library/` are the third reference). Each

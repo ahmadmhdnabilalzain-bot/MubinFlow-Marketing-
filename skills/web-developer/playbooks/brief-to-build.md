@@ -160,7 +160,7 @@ is decided here, while changing direction still costs an hour.
 sheet, sitemap and templates, languages, ambition per page (a brand
 or sales site: depth, one of live 3D, film or 3D made in advance (5bb),
 plus scroll choreography; restraint only for
-content-heavy, form-heavy or very-low-budget pages, reason written), media
+content-heavy or form-heavy pages, reason written), media
 list, budgets, host plan, integrations, tracking basics. The
 creative-director and the client approve it.
 

@@ -46,12 +46,11 @@ your own. Models and failure modes:
 6. **Choose the model.** Use the table in [pricing models](
    ../frameworks/pricing-models.md); default to a package with a
    three-period minimum.
-7. **Offer the two social-media packages** at their fixed prices
-   (LEDGER 4hi, 4hj, 4wn): package 1, 16 pieces in the period, AED
-   5,000; package 2, 30 pieces (the client picks the videos), AED
-   8,000; no VAT charged. You do not work out a price
-   per client for these; a discount or a change to the fixed price is
-   the owner's. Done when the
+7. **Offer the two social-media packages** (LEDGER 4hi, 4wn): package 1,
+   16 pieces in the period; package 2, 30 pieces (the client picks the
+   videos); no VAT charged. No price is set yet (5ca): ask the owner and
+   state no figure. You do not work out a price per client for these; a
+   discount or a change to the price is the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
    tool.
 8. **Set payment terms.** The full price is paid once intake is
@@ -85,7 +84,7 @@ your own. Models and failure modes:
 
 Five services, each on its own order at the owner's price: website;
 logo and brand kit; social content (its scheduling inside it, no price
-of its own, 4ul); search and AI search; paid ads with replies (ads
+of its own, 4ul); SEO and GEO; paid ads with replies (ads
 management is separate and quoted nowhere yet, 4un). No all-in-one
 package, bundle or bundle discount. Ad spend is the client's own money
 on its own ad account, never on the agency's invoice. Only the two
@@ -97,7 +96,7 @@ until real cost is measured (4vf).
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 against package 2 at its fixed AED 8,000; concentration 6%.
+total of AED 3,700 and no price is set yet (5ca); concentration 6%.
 
 ## Sign off a request-routing
 
@@ -119,9 +118,9 @@ the agency cannot stand behind.
 1. **List the wish list** and get each part's sheet. Price the whole
    list: the owner's fixed price. If it is three times the budget, say so and
    show it as "later", not "no".
-2. **Offer three options** from separate sheets, each with cash by
-   period: a core (one steady package), a starter (a heavier
-   first period to set up), and the whole list as a later stage.
+2. **Offer the two packages**, 16 or 30 pieces a month (4wn), each from
+   its own sheet with cash by period, and the rest of the list as a later
+   stage.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
    for extras at cost.
@@ -132,13 +131,13 @@ the agency cannot stand behind.
    the product needs are seen. First period billed in advance. Release
    level 0 for the first 30 days; AI-use statement in the contract.
 
-Worked (fictional juice maker): the core is social package 1, AED
-5,000 a period. The whole list adds search work and paid ads
-management, whose prices are not told yet: show them as "later", with
-no figure. With a budget of AED 12,000 a period: core plus AED 2,500
-of media is AED 7,500 a period, 22,500 over three periods, AED 4,500 a
-period left. No VAT is charged (4io). Method: the owner's fixed price;
-add media; compare with the budget period by period.
+Worked (fictional juice maker): the core is social package 1. The whole
+list adds search work and paid ads management. No price is set yet (5ca),
+so show no figure for any of them; show later work as "later". With a
+budget of AED 12,000 a period and AED 2,500 of media, AED 9,500 is left
+for fees: compare it with the price table once the owner has set it. No
+VAT is charged (4io). Method: the owner's price; add media; compare with
+the budget period by period.
 
 ### Equity for fees
 

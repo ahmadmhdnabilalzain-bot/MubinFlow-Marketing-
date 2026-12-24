@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"80f8f60502",
+   "hash":"57c871d07d",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [40,2,"What to do instead of conceding"],
-   [50,2,"Worked case (fictional)"],
-   [65,2,"How to use the terms in a live exchange"],
-   [76,2,"Advanced method: the written restatement"],
-   [83,2,"Traps"],
-   [91,2,"Choosing"]
+   [41,2,"What to do instead of conceding"],
+   [51,2,"Worked case (fictional)"],
+   [66,2,"How to use the terms in a live exchange"],
+   [77,2,"Advanced method: the written restatement"],
+   [84,2,"Traps"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -455,9 +455,9 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-social-sahaab.md",
-   "hash":"9b5ac35ee7",
+   "hash":"f4caf12b74",
    "tags":[
-   "posts","read","bookings","arabic","profile","counts","evidence",
+   "posts","read","bookings","profile","arabic","counts","evidence",
    "grade"
   ],"sections":[
    [1,1,"Social assessment (assessment-social)"],
@@ -597,7 +597,7 @@
   ]},
   {"file":
    "video-brief-sahaab.md",
-   "hash":"9aa0d0ccec",
+   "hash":"b375e8781b",
    "tags":[
    "reem","seconds","caption","card","frames","hook","story","arabic"
   ],"sections":[
@@ -734,10 +734,10 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"9e71178734",
+   "hash":"9bcc432339",
    "tags":[
-   "language","arabic","posting","client","caption","audience","both",
-   "english"
+   "language","posting","arabic","client","caption","audience","both",
+   "platform"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
@@ -746,8 +746,8 @@
    [51,2,"Community rule"],
    [58,2,"Worked mini-example"],
    [67,2,"Platform controls for two languages (read 2026-12-14)"],
-   [83,2,"Traps"],
-   [94,2,"Choosing"]
+   [80,2,"Traps"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",
@@ -2097,10 +2097,10 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"bae6fcb71a",
+   "hash":"a2c2431654",
    "tags":[
-   "never","arabic","question","package","posting","promise","asks",
-   "service"
+   "never","arabic","question","posting","price","promise","asks",
+   "package"
   ],"sections":[
    [1,1,"Briefing: how you behave in the meeting"],
    [11,2,"The person you are"],
@@ -2111,10 +2111,10 @@
    [118,2,"Use what the study found"],
    [128,2,"What the package is: say it right"],
    [169,2,"The price rule"],
-   [191,2,"Limits: say it plainly, offer the nearest thing"],
-   [226,2,"Words the house rules refuse"],
-   [238,2,"Never"],
-   [255,2,"Ending the meeting"]
+   [192,2,"Limits: say it plainly, offer the nearest thing"],
+   [227,2,"Words the house rules refuse"],
+   [239,2,"Never"],
+   [256,2,"Ending the meeting"]
   ]},
   {"file":
    "briefing-first-meeting.md",
@@ -2154,21 +2154,21 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"338a7dead0",
+   "hash":"f9ffdc707c",
    "tags":[
-   "offer","voice","never","price","asks","client","generated","claim"
+   "offer","voice","never","price","client","asks","generated","music"
   ],"sections":[
    [1,1,"Briefing: the odd asks, and how to be ready for any"],
    [11,2,"The method for an ask nobody listed"],
    [39,2,"His own material"],
-   [60,2,"Voice, music and look"],
-   [93,2,"People and privacy"],
-   [108,2,"What he wants said"],
-   [130,2,"Sectors with limits (no claim of approval, ever)"],
-   [154,2,"Setups that are different"],
-   [176,2,"Money, trust, and what he fears"],
-   [199,2,"Approval and speed: no exceptions to the terms"],
-   [229,2,"When the meeting goes wrong"]
+   [62,2,"Voice, music and look"],
+   [95,2,"People and privacy"],
+   [110,2,"What he wants said"],
+   [132,2,"Sectors with limits (no claim of approval, ever)"],
+   [156,2,"Setups that are different"],
+   [178,2,"Money, trust, and what he fears"],
+   [201,2,"Approval and speed: no exceptions to the terms"],
+   [231,2,"When the meeting goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",
@@ -2331,7 +2331,7 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"082a0b575e",
+   "hash":"e7eb125ad0",
    "tags":[
    "shots","film","second","line","words","name","scene","beat"
   ],"sections":[
@@ -2433,7 +2433,7 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"6667963469",
+   "hash":"3ba7c39149",
    "tags":[
    "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "platform-youtube.md",
-   "hash":"94399a5046",
+   "hash":"4e63dc6911",
    "tags":[
    "shorts","video","chapters","vertical","thumbnail","title","first",
    "seconds"
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"82ca9a4873",
+   "hash":"ad206b4bdf",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[

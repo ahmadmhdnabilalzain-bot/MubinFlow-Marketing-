@@ -74,7 +74,7 @@ function joined(frames, out, each) {
 }
 
 /** The order's models; with none yet, the one road files one (5ad). */
-async function modelsFor(ctx, deps, k, python) {
+export async function modelsFor(ctx, deps, k, python) {
   const have = approvedModels(ctx.order, [], deps.jobsRoot);
   if (have.length) return { models: have, costUsd: 0 };
   const clean = deps.blenderClean ?? blenderClean(python);

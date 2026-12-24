@@ -76,7 +76,8 @@ export default async function Plan() {
                 </h3>
                 {mine ? <Badge tone="accent">{t("yours")}</Badge> : null}
               </div>
-              {paymentsOn() ? <p className="mb-3 flex flex-wrap items-baseline
+              {paymentsOn() && !x.unpriced ? <p className="mb-3 flex
+                flex-wrap items-baseline
                 gap-x-1.5 border-b border-line pb-3">
                 <span dir="ltr" className="whitespace-nowrap text-xl
                   font-semibold tracking-tight">

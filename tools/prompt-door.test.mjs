@@ -14,6 +14,8 @@ import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
 import { buildRecord, fileRecord, makerCall, recordFaults, requiredGuides,
   RECORD_FILE,
   speechRecord, takeRecord } from './lib/prompt-record.mjs';
+import { approvedScript, standInCalls }
+  from './lib/prompt-record-testkit.mjs';
 
 const NANO = 'google/nano-banana-3';
 const PROMPT = 'A tin of dates on a linen cloth in soft window light.';
@@ -23,6 +25,8 @@ const line = () => fs.readFileSync(new URL('../docs/benchmarks/makers/'
 const good = (over = {}) => buildRecord({ prompt: PROMPT, model: NANO,
   writerCallId: 'w1', reviewCallId: 'r1', followed: [line()],
   adjustments: [], ...over });
+// the two calls good() names, as the job's usage lines show them
+const CALLS = ['w1', 'r1'].map((callId) => ({ callId, outcome: 'ok' }));
 const call = (provider, p, json) => ({ provider, method: 'POST', path: p,
   json });
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'door-'));
@@ -65,11 +69,14 @@ test('no writer or no second reading is refused', () => {
 });
 
 test('speech is held to the approved script, tags aside', () => {
-  const r = speechRecord({ script: 'Open till ten.', approval: 'order 7' });
+  const approval = approvedScript(tmp(), 'Open till ten.');
+  const r = speechRecord({ script: 'Open till ten.', approval });
   assert.deepEqual(recordFaults(r, '[warm] Open till ten.'), []);
   assert.match(recordFaults(r, 'Open till nine.').join(), /approved script/);
-  assert.match(recordFaults(speechRecord({ script: 'a', approval: '' }),
-    'a').join(), /approval/);
+  for (const made of ['', 'order 7']) {
+    assert.match(recordFaults(speechRecord({ script: 'a', approval: made }),
+      'a').join(), /no filed approval/);
+  }
 });
 
 test('a maker call is told from a thinking or listening call', () => {
@@ -99,22 +106,28 @@ test('a maker call is told from a thinking or listening call', () => {
 test('a filed record pays once: a retry needs its own', () => {
   const dir = tmp();
   const r = call('fal', `/${NANO}`, { prompt: PROMPT });
-  assert.match(takeRecord(r, dir).why, /no written record/);
+  assert.match(takeRecord(r, dir, CALLS).why, /no written record/);
   fileRecord(good());
-  assert.equal(takeRecord(r, dir).why, undefined);
-  assert.match(takeRecord(r, dir).why, /no written record/);
+  assert.equal(takeRecord(r, dir, CALLS).why, undefined);
+  assert.match(takeRecord(r, dir, CALLS).why, /no written record/);
   const filed = fs.readFileSync(path.join(dir, 'prompt-records.jsonl'),
     'utf8');
   assert.equal(filed.trim().split('\n').length, 1);
+});
+
+test('a made-up writer or second reading id buys nothing', () => {
+  const r = call('fal', `/${NANO}`, { prompt: PROMPT });
+  fileRecord(good({ reviewCallId: 'invented' }));
+  assert.match(takeRecord(r, tmp(), CALLS).why, /invented is not an/);
 });
 
 test('a set of candidates of one reviewed prompt is declared', () => {
   const dir = tmp();
   const r = call('fal', `/${NANO}`, { prompt: PROMPT });
   fileRecord(good(), { draws: 2 });
-  assert.equal(takeRecord(r, dir).why, undefined);
-  assert.equal(takeRecord(r, dir).why, undefined);
-  assert.ok(takeRecord(r, dir).why);
+  assert.equal(takeRecord(r, dir, CALLS).why, undefined);
+  assert.equal(takeRecord(r, dir, CALLS).why, undefined);
+  assert.ok(takeRecord(r, dir, CALLS).why);
 });
 
 // Every maker host is paid through the gateway, where the door stands: a
@@ -154,6 +167,7 @@ test('the gateway refuses, before it pays, what has no record', async () => {
     service: 'logo-and-identity', root, checklist: guidelinesOf().files,
     planId: 'plan-1' };
   writeCap(jobDir(root, 'INT-door-test'), 100);
+  standInCalls(jobDir(root, 'INT-door-test'), ['w1', 'r1']);
   // the plan call a render names, as the loop's writer leaves it (4tz)
   fs.appendFileSync(path.join(jobDir(root, 'INT-door-test'), USAGE_FILE),
     `${JSON.stringify({ callId: 'plan-1', outcome: 'ok', delivered: true,

@@ -107,7 +107,8 @@ product (compliance pack).
   @Video1, do not continue it". A swap that looks pasted on: let an
   image model make the person in the footage's light first. official
 - Motion transfer: keep the whole body in frame; the prompt can be
-  short; about 4 takes give most of the gain. official
+  short; the guide says about 4
+  takes give most of the gain (official); our limit stays two (4k).
 - Previs: keep a piece to about 10 s, hold each shot about 3 s or more,
   and keep words like "render", "mannequin" and "placeholder" out.
   official

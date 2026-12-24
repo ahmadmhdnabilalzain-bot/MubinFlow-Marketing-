@@ -14,7 +14,9 @@ import { MARKETING_URL_CHARS } from "./marketing-bounds";
 /** The roles that may call `web_capture`. `web_read` is open to all. */
 export const MARKETING_WEB_CAPTURE_CALLERS = ["web-developer",
   "creative-director", "graphic-designer", "marketing-strategist",
-  "seo-specialist", "cro-specialist", "quality-reviewer"] as const;
+  "seo-specialist", "cro-specialist", "quality-reviewer",
+  // the interview looks at the client's own site and links
+  "client-onboarding"] as const;
 
 /** What the two tools may do, and how much one task may use. */
 export const MARKETING_WEB_LIMITS = {

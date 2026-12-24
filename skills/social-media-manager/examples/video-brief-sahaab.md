@@ -41,7 +41,7 @@ The case is in the `creative-brief`; this document adds its own part.
 
 - Master ratio: 9x16.
 - Arabic: the client's brief asked for both languages.
-- Length: 24 seconds; cut-down for TikTok, 15 seconds; story set, 3
+- Length: 36 seconds; cut-down for TikTok, 15 seconds; story set, 3
   frames of 5 seconds.
 - Language: ar voice with en subtitles; second master en voice with
   ar subtitles.
@@ -66,20 +66,20 @@ The case is in the `creative-brief`; this document adds its own part.
 | beat | time | picture | voice | on-screen text |
 |---|---|---|---|---|
 | 1 hook | 0-2 | hand applies SPF | none | the hook line |
-| 2 | 2-7 | Dr Reem to camera | reason one | "Reason one" |
-| 3 | 7-13 | UV card by window | none | no figures |
-| 4 | 13-20 | Dr Reem | reasons two, three | one line each |
-| 5 | 20-24 | end card | none | name, licence, CTA |
+| 2 | 2-11 | Dr Reem to camera | reason one | "Reason one" |
+| 3 | 11-20 | UV card by window | none | no figures |
+| 4 | 20-31 | Dr Reem | reasons two, three | one line each |
+| 5 | 31-36 | end card | none | name, licence, CTA |
 
 ## Shot list
 
 | shot | framing | action | location | talent | seconds |
 |---|---|---|---|---|---|
 | S1 | close | hand and bottle | bathroom set | hand | 2 |
-| S2 | medium | Dr Reem speaks | corridor | Dr Reem | 5 |
-| S3 | over shoulder | UV card | window | Dr Reem | 6 |
-| S4 | medium | Dr Reem speaks | corridor | Dr Reem | 7 |
-| S5 | end card | clinic name | graphic | none | 4 |
+| S2 | medium | Dr Reem speaks | corridor | Dr Reem | 9 |
+| S3 | over shoulder | UV card | window | Dr Reem | 9 |
+| S4 | medium | Dr Reem speaks | corridor | Dr Reem | 11 |
+| S5 | end card | clinic name | graphic | none | 5 |
 
 - Caption safe area: captions sit clear of the interface; no brand
   is visible in S1.

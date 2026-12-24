@@ -11,3 +11,4 @@ export * from "./face-hold";
 export * from "./sync-check";
 export * from "./loop-check";
 export * from "./track";
+export * from "./stills";

@@ -1,7 +1,6 @@
 // The free guard of the website documents (W-SITE-DOCS): all the signed
 // brief names must be in the document, or the make is refused before any
 // review is paid. It reads the signed documents, never what was built.
-import { readinessFaults } from './readiness-mark.mjs';
 import fs from 'node:fs';
 import { intakeFile } from './need-sources.mjs';
 import { suiteRecordOf } from './visual-flow-council.mjs';
@@ -195,8 +194,7 @@ export function guardFaults(order, artifact, document, skip = []) {
     ? copyPagesFaults(document.body, e, skip) : OF[artifact](document.body, e);
   const privacy = artifact === 'measurement-plan'
     ? privacyFaults(document.body, legalOf(order)) : [];
-  const marks = e.ownSite ? readinessFaults(document.body) : [];
-  return [...own, ...refs, ...marks,
+  return [...own, ...refs,
     ...signedFaults(order, artifact, document.body, document),
     ...privacy, ...staleFaults(order, document),
     ...cuts(document.body)];

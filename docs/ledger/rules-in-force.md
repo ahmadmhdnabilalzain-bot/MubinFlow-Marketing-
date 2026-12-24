@@ -5,6 +5,13 @@ hand. Each entry: id, title, then the whole rule. What a later entry
 replaced is left out. The full entry is in LEDGER.md
 (`node tools/pool.mjs read LEDGER.md`).
 
+Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
+  entry on the same matter); 2 `org/settled/README.md`, then the rest of
+  `org/settled/`; 3 service rules and `docs/standards/`; 4 the role's pack; 5
+  playbooks, templates; 6 examples, studies, history (they show, never permit).
+  A replaced rule names its successor (`org/ledger-supersedes.json`). Same
+  height, nothing above settles it: stop, send it to the lead; never pick.
+
 - 1a: Workers apply the tasks; the lead leads, plans, reviews and is the
   technical expert; check the Claude library and GitHub for useful plugins and
   skills; the owner gives business direction only; the lead has full permission
@@ -124,12 +131,12 @@ replaced is left out. The full entry is in LEDGER.md
   tell no price. (Replaced in part by 4ro, 4vf.)
 - 4bp: Never ask the client what can be found: read their website and linked
   social pages first. (Replaced in part by 4bq.)
-- 4bq: Brief as an open talk, not a fixed list: who buys, what they use today,
-  what differs; never ask figures they hold. Still ask: prices or offers? Leads
-  to WhatsApp or platform messages? Which emirate or all UAE? Who answers
-  messages and comments, us or the client? (Replaced in part by 4um, 4ze.)
-- 4br: Offer set questions as tick boxes, not chat questions. (Replaced in part
-  by 4um, 4ze.)
+- 4bq: The interview is an open talk the agent leads (5by), with no list of
+  questions; never ask figures the client holds. (Replaced in part by 4um, 4ze,
+  5by.)
+- 4br: Tick boxes are only for the client's own set-up screen (accounts,
+  language, permissions, approvals), never a script inside the talk. (Replaced
+  in part by 4um, 4ze, 5by.)
 - 4bs: Monthly terms, sign-up, the app's place and look (owner, 2026-12-07) | -
   **The owner is shown the interface**: screens are sent to him, not described.
 - 4bt: Providers: sound (voice, music, effects) from ElevenLabs; editing in
@@ -2742,3 +2749,24 @@ replaced is left out. The full entry is in LEDGER.md
   it does and what to do next; it never ends on a bare screen or a short
   summary. This holds for every client's website, with every page or product an
   opening leads to.
+- 5cc: a pick is final and is not opened again by anyone but him; what is built
+  must be the picture that was picked, piece by piece, and a build that falls
+  short goes back to the maker, never to him. For mubinflow.ae the folio is
+  modelled, lit and shown as in the picture of card-b-1 before he sees it again;
+  his later words on the screens (5bp, 5bs) and the product pages (5cb) stand.
+- 5cd: a website concept says what the opening does on arrival, as the pointer
+  moves, on hover and on press, with the phone's answer to each, and the build
+  receives that plan whole. On mubinflow.ae his three movements are built before
+  the walk in of 5bs.
+- 5ce: a product is shown by its strongest real screen, one that would look well
+  made to a stranger; and our own examples come from several trades, never food
+  alone.
+- 5cf: the look of the MubinFlow - Marketing app is to be remade as a whole,
+  later, as its own job; until then its present look is no example for any work,
+  no other page is restyled, and the one new home page made for the website is
+  the first proposal of the new look. Website screens are retaken after it.
+- 5cg: the new look of the app is built and judged by that list, point by point,
+  as `docs/standards/app-look.md` sets it out; a point that is left out is named
+  with its reason. The new client home is the first page held to it.
+- 5ch: the app's new look is held to it as to the first list (5cg), as set out
+  in `docs/standards/app-look-2.md`.

@@ -88,8 +88,8 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
       costUsd: a.seconds * 0.05 }; },
     lastFrame: async (f, out) => { run('ffmpeg', ['-y', '-v', 'error',
       '-sseof', '-0.2', '-i', f, '-frames:v', '1', out]); },
-    join: async (files, out) => { note('join', { n: files.length });
-      joinShots(files.map(withSound), out); },
+    join: async (files, out, shape) => { note('join', { n: files.length });
+      joinShots(files.map(withSound), out, shape); },
     probe: async (f) => probeOf(f),
     sync: async () => ({ verdict: 'pass', reason: 'fake door' }),
     face: async () => face ? face(n) : { verdict: 'pass', shots: [] },

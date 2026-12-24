@@ -44,7 +44,8 @@ export function prepare(name = 'one') {
     const file = openOrder(w.dir, UP, { job: 'agency-only' });
     const o = { 'job-number': w.job, ...NAME };
     await run('make', file, 'business-read', o, { session: inOrder(
-      writesRead(readText()), says('VERDICT: approved\nGrounded.')) });
+      writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')) });
     const order = read(file);
     await run('make', file, 'client-brief', o, { session: inOrder(
       submits(briefInput(order)), signs('demo-bakery', 'client-brief')) });

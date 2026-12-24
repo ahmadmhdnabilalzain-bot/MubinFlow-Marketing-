@@ -1,0 +1,175 @@
+// The live-3D interaction step: a free run on a scratch order with a
+// stubbed model, and planted faults for each of its gates.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { entries } from './lib/interaction-index.mjs';
+import { planFaults } from './lib/interaction-plan.mjs';
+import { deps, planOf, scratch, selectionOf }
+  from './lib/interaction-testkit.mjs';
+import { openingFor, withPlanCost } from './lib/interaction-build.mjs';
+import { interactionStep, needsInteraction, PLAN_DOC }
+  from './lib/website-interaction.mjs';
+
+const list = entries();
+const open = selectionOf(list).open.map((x) => x.id);
+const faults = (p, own = null) => planFaults(p, { open, own }).join('; ');
+
+test('the whole step, free: each agent, its model and its guides',
+  async (t) => {
+  const { ctx, dir } = scratch(t);
+  const d = deps(list);
+  const got = await interactionStep(ctx, d);
+  assert.equal(got.ok, true, got.message);
+  assert.deepEqual(d.calls.map((c) => c.name),
+    ['intent', 'select', 'plan', 'review']);
+  assert.deepEqual(d.calls.map((c) => c.model.split('-')[1]),
+    ['opus', 'sonnet', 'opus', 'opus']);
+  const rows = got.record.calls;
+  assert.ok(rows.find((r) => r.step.endsWith('-plan')).guides
+    .some((f) => f.endsWith('scene-craft-techniques.md')));
+  assert.equal(got.record.opened.length, 5);
+  assert.ok(got.record.opened.every((r) => r.chars > 200 && r.why));
+  for (const r of rows) {
+    t.diagnostic(`${r.step} ${r.model} task ${r.taskChars} guides ${
+      r.guideChars} ${r.guides.map((g) => path.basename(g)).join(' ')}`);
+  }
+  t.diagnostic(`index ${got.record.index.chars}; opened ${got.record.opened
+    .map((r) => `${r.id}:${r.chars}`).join(' ')}`);
+  const doc = JSON.parse(fs.readFileSync(path.join(dir, PLAN_DOC), 'utf8'));
+  assert.equal(doc.status, 'final');
+  const again = deps(list);
+  assert.equal((await interactionStep(ctx, again)).ok, true);
+  assert.equal(again.calls.length, 0, 'a final plan is not bought twice');
+});
+
+test('planted: under 90 is adjusted and scored again', async (t) => {
+  const d = deps(list, { review: (calls) => ({ score: calls.filter((c) =>
+    c.name === 'review').length > 1 ? 92 : 60, adjustments: [{ what: 'x',
+    where: 'press', rule: 'way back' }] }) });
+  assert.equal((await interactionStep(scratch(t).ctx, d)).ok, true);
+  assert.deepEqual(d.calls.map((c) => c.name).slice(3),
+    ['review', 'adjust', 'review']);
+});
+
+test('planted: stays under 90: refused, to our team', async (t) => {
+  const d = deps(list, { review: () => ({ score: 70, adjustments: [{ what: 'x',
+    where: 'y', rule: 'z' }] }) });
+  const got = await interactionStep(scratch(t).ctx, d);
+  assert.equal(got.ok, false);
+  assert.match(got.message, /stays under 90/);
+});
+
+test('planted: the owner\'s hold keeps the plan from being final',
+  async (t) => {
+    const got = await interactionStep(scratch(t).ctx, deps(list, {}, true));
+    assert.equal(got.ok, false);
+    assert.match(got.message, /review held \(4ts\)/);
+  });
+
+test('planted: two ideas, unknown source, no way back, no pointer', () => {
+  const p = planOf();
+  assert.match(faults({ ...p, ideas: p.ideas.slice(0, 2) }),
+    /fewer than three/);
+  assert.match(faults({ ...p, ideas: p.ideas.map((i) => ({ ...i,
+    sources: ['study:nothing'] })) }), /names no source that was opened/);
+  assert.match(faults({ ...p, behaviours: p.behaviours.filter((b) =>
+    !['back', 'pointer'].includes(b.trigger)) }),
+  /no behaviour for pointer; no behaviour for back/);
+  assert.match(faults({ ...p, tool: { name: 'GSAP', why: 'it is smooth and '
+    + 'quick to write' } }), /stay out/);
+  assert.match(faults({ ...p, plan: { ...p.plan, lighter: '' } }),
+    /plan.lighter is missing/);
+  assert.equal(faults(p), '');
+});
+
+test('planted: a picture made by code, or with no source, is refused',
+  () => {
+    assert.match(faults(planOf({ materials: [] })), /no materials/);
+    assert.match(faults(planOf({ materials: [{ what: 'sky', from: 'code' }] })),
+      /from supplied/);
+    const made = planOf();
+    made.plan.rest = 'a liquid ground of light drifts behind the frame';
+    assert.match(faults(made), /code would make the picture \("liquid"\)/);
+  });
+
+test('planted: the client asked for their own idea and lost it', () => {
+  const own = { text: 'walk into the shop', asked: true };
+  assert.match(faults(planOf(), own), /own idea is not on the table/);
+  const p = planOf();
+  p.ideas[1].own = true;
+  assert.match(faults(p, own), /it wins/);
+});
+
+test('planted: a selection with an id not in the index is refused',
+  async (t) => {
+    const bad = { open: [{ id: 'study:made-up', why: 'a long enough reason' }],
+      passed: [] };
+    const got = await interactionStep(scratch(t).ctx,
+      deps(list, { select: () => bad }));
+    assert.equal(got.ok, false);
+    assert.match(got.message, /not in the index/);
+  });
+
+test('only a live-3D site is planned, and a dry build calls nothing',
+  async (t) => {
+    const { ctx } = scratch(t);
+    assert.equal(needsInteraction(ctx.order), true);
+    assert.equal(needsInteraction({ motion: { motion: 'film' } }), false);
+    const none = await openingFor(ctx, { live: false }, ['page-layout']);
+    assert.deepEqual([none.actions, none.note], [['page-layout'], '']);
+  });
+
+test('the build gets the plan, the live-scene guides and the check',
+  async (t) => {
+    const { ctx } = scratch(t);
+    let tried;
+    const got = await openingFor(ctx, { ...deps(list), interact: async (f, p) =>
+      (tried = p.picked, ['interaction: a press that does nothing']) },
+    ['page-layout']);
+    assert.deepEqual(got.actions, ['page-layout', 'live-3d-scene',
+      'opening-interaction']);
+    assert.match(got.note, /directed interaction plan/);
+    assert.deepEqual(await got.check('index.html', '.'),
+      ['interaction: a press that does nothing']);
+    assert.equal(tried, 'i1');
+    const cost = withPlanCost(got, { cost: 1, records: [{ costUsd: 1 }] });
+    assert.ok(cost.cost > 1 && cost.records[0].costUsd > 1);
+  });
+
+test('planted: a refused plan stops the build', async (t) => {
+  const got = await openingFor(scratch(t).ctx,
+    deps(list, {}, true), ['page-layout']);
+  assert.equal(got.refusal.ok, false);
+});
+
+test('planted: the picked card and the intake reach the planner',
+  async (t) => {
+    const { ctx, dir } = scratch(t);
+    const intake = path.join(dir, 'intake.json');
+    fs.writeFileSync(intake, JSON.stringify({ business: 'Ghaf eyewear' }));
+    ctx.order.intake = { file: intake };
+    const d = deps(list);
+    const tasks = [];
+    const ask = d.ask;
+    d.ask = (c) => (tasks.push(c.task), ask(c));
+    await interactionStep(ctx, d);
+    assert.ok(tasks.length >= 3);
+    for (const task of tasks.slice(0, 3)) {
+      assert.match(task, /Frames made for your face/);
+      assert.match(task, /Ghaf eyewear/);
+    }
+  });
+
+test('planted: an answer that is not JSON is asked for again',
+  async (t) => {
+    let n = 0;
+    const d = deps(list);
+    const ask = d.ask;
+    d.ask = async (c) => (c.task.startsWith('Choose by meaning') && !n++
+      ? { text: 'I would open these.', costUsd: 0 } : ask(c));
+    const got = await interactionStep(scratch(t).ctx, d);
+    assert.equal(got.ok, true, got.message);
+    assert.ok(got.record.calls.some((r) => r.step.endsWith('select-repair')));
+  });

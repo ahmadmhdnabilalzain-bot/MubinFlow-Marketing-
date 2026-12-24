@@ -1,12 +1,13 @@
 // The sections the rule reader is sent (LEDGER 5br): the service's whole
-// `rules` and `review-bar`, and the step's own subcategory (the pool's
+// `rules` (the review bar gives the quality review its number and is not
+// sent here) and the step's own subcategory (the pool's
 // order steps, of the writing seat's packs when the job names one).
 // Every file goes whole, numbered line by line, so a finding can name
 // its rule's line; a file that is not sent whole is refused.
 import { open, sha16 } from "./knowledge-pool.mjs";
 import { ownedPacks, packOf } from "./pool-retrieve.mjs";
 
-export const RULE_SEGMENTS = ["rules", "review-bar"];
+export const RULE_SEGMENTS = ["rules"];
 export const STEP_SEGMENT = "order-steps";
 export const BATCH_CHARS = 400_000;
 

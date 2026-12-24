@@ -23,6 +23,12 @@ export type Script = (i: MarketingIntakeAgentInput) =>
 export const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
+/** A needs list with nothing open, which the real agent works out; the
+ * scripts add it to a turn that asks for review (LEDGER 5bw). */
+export const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
+  why: "the page says it", without: "it is guessed", must: true,
+  way: "known" as const, status: "met" as const }];
+
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {
   return scriptedWith(true, ...steps);
@@ -39,8 +45,10 @@ export function scriptedWith(first: boolean, ...steps: Script[]) {
     const t = withPositioning(s(i), i.state.floor,
       i.state.positioning !== undefined);
     const spoke = i.state.turns.some((x) => x.from === "client");
+    const n2 = t.ready && !i.state.needs && t.needs === undefined
+      ? { ...t, needs: NEEDS } : t;
     return first && spoke && i.state.sector === undefined
-      && t.sector === undefined ? { ...t, sector: SECTOR } : t;
+      && n2.sector === undefined ? { ...n2, sector: SECTOR } : n2;
   };
   return { agent, seen };
 }

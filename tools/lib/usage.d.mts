@@ -80,7 +80,9 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
   estimateUsd: number | ((k: DoorKnowledge) => number);
   expectTokensIn?: number | ((k: DoorKnowledge) => number);
   query?: string | undefined; stepKind?: string | undefined;
-  plan?: unknown; actions?: readonly string[] | undefined },
+  plan?: unknown; actions?: readonly string[] | undefined;
+  /** A call of someone outside the agency (outsider-door.mjs). */
+  outsider?: { system: string } | undefined },
 run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put
@@ -95,3 +97,10 @@ export type DoorKnowledge = { agent: string; text: string;
 export function proxyProblem(provider: string, env?: Record<string, string | undefined>, f?: unknown): string | null;
 export function bookEnd(requestId: string, end: { ok: boolean;
   costUsd?: number; reason?: string }): boolean;
+
+/** The door's own kind for the search reader: its own prompts in, a
+ * short list out. */
+export function gatedReader(spec: { model: string; system: string;
+  prompt: string }, send: (system: string, prompt: string) =>
+  Promise<{ text: string; costUsd: number; units?: Record<string, number> }>):
+  Promise<string>;

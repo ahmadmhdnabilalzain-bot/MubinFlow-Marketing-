@@ -66,7 +66,7 @@ date, and the recommendation is returned to the account manager.
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
 - [ ] A social-media client has two packages (16 and 30 pieces) at the
-      fixed prices of AED 5,000 and 8,000, the signed `cost-model`
+      price the table holds (none yet, 5ca: no figure), the signed `cost-model`
       checked for margin, and the recommendation says the plans are
       made and, after the choice, the agency generates.
 

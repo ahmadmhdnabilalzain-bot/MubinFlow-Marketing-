@@ -109,16 +109,17 @@
   package's total: AED 3,000 for the period, paid by the client to the platform.
   Keep that amount available on your card; after you Connect, we
   spend up to it, never above.
-- Package 16: AED 5,000 for the period, 16 pieces (4 static, 4 carousels,
+- Package 16: price not set yet; 16 pieces (4 static, 4 carousels,
   4 motion, 4 cinematic), with scheduling. Holds: the first-30-day actions
   and the gift-box posts. Leaves out: the lighter home page.
-- Package 30: AED 8,000 for the period, 30 pieces (6 static, 8 carousels,
+- Package 30: price not set yet; 30 pieces (6 static, 8 carousels,
   16 videos), with scheduling. Holds: every action in the first 60 days.
   Leaves out: the lighter home page.
 - Other services (SEO and GEO, website, logo, paid ads) are separate orders;
-  their prices are not quoted here. We never host a site: with a host you
-  connect it there; with none yet you get the site as a zip and we connect
-  it when you have one (4qt). Email and WhatsApp campaigns are not offered.
+  their prices are not quoted here. We never host a site or put it on a
+  host (4qt, 4rz): you get the zip and a set-up guide, connect it yourself,
+  and we answer questions in the chat. Email and WhatsApp campaigns are
+  not offered.
 - Targets are aimed at and not guaranteed: unpaid reach, paid reach and
   profile visits, each from the shop's own readings, with the working shown.
   A measure with no reading yet says so and is read first.

@@ -83,8 +83,8 @@ not confirmed with the job record.
 ## Advanced method: the voice test
 
 Take five real comments (one praise, one question, one complaint, one
-doubt, one joke) and write the reply in the voice, in Arabic and
-English. The client picks the two they would sign. Keep those ten
+doubt, one joke) and write the reply in the voice, in each language
+the client chose (5bf). The client picks the two they would sign. Keep those ten
 replies as the "good replies" file; every new drafter and every
 automated class is checked against them monthly. A voice that cannot
 pass five comments is not a voice, it is a tone word.

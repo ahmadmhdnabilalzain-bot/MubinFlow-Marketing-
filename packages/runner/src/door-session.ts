@@ -10,6 +10,8 @@ import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import { guideless } from "../../../tools/lib/guideless.mjs";
 import { barless } from "../../../tools/lib/sector-bar-door.mjs";
 import { leadCache } from "../../../tools/lib/cache-lead.mjs";
+import { OUTSIDER } from "../../../tools/lib/outsider-door.mjs";
+import { sdkSession } from "./sdk-session";
 import type { ModelSession } from "./types";
 
 /** The system text of a call with the door's knowledge: the rules,
@@ -51,6 +53,24 @@ export function doorSession(inner: ModelSession,
         barSaid: said.join("\n"),
         units: { ...runUnits(end.usage),
         images: r.firstImages?.length ?? 0 } };
+    });
+    return end;
+  } };
+}
+
+/** `inner` for someone outside the agency (a practice client, a judge of
+ * the practice talks): metered like any call, handed no knowledge. The
+ * gateway allows it only in a practice job (outsider-door.mjs). */
+export function outsiderSession(inner: ModelSession = sdkSession(),
+  estimateUsd = 0.3): ModelSession {
+  return { run: async (r) => {
+    let end!: Awaited<ReturnType<ModelSession["run"]>>;
+    const system = `${OUTSIDER}\n\n${r.system}`;
+    await gatedCommand({ provider: "anthropic", model: r.model,
+      query: r.first, estimateUsd, outsider: { system } }, async () => {
+      end = await inner.run({ ...r, system });
+      return { costUsd: end.costMicros / 1e6,
+        units: runUnits(end.usage) };
     });
     return end;
   } };

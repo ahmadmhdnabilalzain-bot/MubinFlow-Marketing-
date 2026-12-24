@@ -112,12 +112,15 @@ One set was turned down; the new five differ from it.
 ## Visual and 3D direction
 
 - Direction: close, warm, tactile images of beans, steam and the drum.
-- 3D: Not applicable: no 3D model is made for the page; the Home hero
-  comes from `website-concept-pictures`, and Blender only where the
+- Depth: film. A short muted loop of beans turning in the drum behind the
+  Home hero, generated from the client's own photographs of the drum and
+  beans. Why: the idea is one bean followed through roasting, and a roastery
+  is chosen for the sight of the roast; a still cannot show it turning.
+- 3D: Not applicable: the depth is the film; Blender only where the
   client's own bag must keep its exact shape.
-- Fallback: Not applicable: no 3D on the page.
+- Fallback: the film's first frame as a still, also under reduced motion.
 - Weight: before the first words and picture show, under 1.5 MB, the
-  concept's own budget.
+  concept's own budget; the film loads after them.
 
 ## Concept review
 

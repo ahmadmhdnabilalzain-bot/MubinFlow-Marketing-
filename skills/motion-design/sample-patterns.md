@@ -72,7 +72,7 @@ Seen in the better of 125 animated samples [S81]:
 - **Sound in the same line as the picture** (engine noise fading to a
   crowd). Of 83 clips with a prompt shown, those that named sound scored 5.6 on
   sound and those that did not, 3.4 [S81].
-- **A studio name in a prompt is a style cue only.** Describe the look in
+- **No studio's or artist's name goes in a prompt** (5ap). Describe the look in
   words (flat vectors, rounded shapes, golden hour) and do not imply a
   studio or artist made or approves the work.
 

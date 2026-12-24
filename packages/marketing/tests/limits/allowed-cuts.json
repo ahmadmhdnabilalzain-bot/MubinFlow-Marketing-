@@ -11,9 +11,12 @@
   "x": "a model answer quoted back for repair; whole on the run"
  },
  "files": {
+  "packages/worker-service/src/order-read-back.ts": [1, "s"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],
+    "packages/marketing/src/marketing/services/toolhost-docs-pictures.ts":
+     [1, "t"],
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts":
       [3, "m"],
     "packages/runner/src/positioning-seat.ts": [4, "m"],

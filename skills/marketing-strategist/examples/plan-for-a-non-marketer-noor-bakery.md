@@ -1,6 +1,8 @@
 # Example: a plan for a non-marketer (Noor Bakery, Mina Grill, Zahra)
 
-Invented clients. Strategist's choice, with the one line.
+Invented clients. Strategist's choice, with the one line. The piece
+counts show how a mix is chosen; a social content order is 16 or 30
+pieces a month (4wn).
 
 ## Noor Bakery (12 pieces a month, low budget tick)
 Platforms: Instagram, and WhatsApp-ready pictures for orders by

@@ -78,6 +78,8 @@ export function marketingPaidRequestProblems(rec: MarketingPaidRequest,
  * record, or an order that no longer matches it, holds the delivery. */
 export async function marketingDeliveryReadsPaid(s: Reads, o: Order):
   Promise<MarketingBillingAnswer<object>> {
+  // a practice order at 0 paid nothing, so nothing was sealed (5ca)
+  if (o.practice && Number(o.estimate?.price) === 0) return marketingOk({});
   const got = await s.get(o.client, "paid-request", o.id);
   if (!got.ok) {
     return marketingBillingRefuse("no-paid-record",

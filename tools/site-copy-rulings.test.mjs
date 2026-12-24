@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { register } from 'tsx/esm/api';
-import { copyFaults } from './lib/site-copy-gates.mjs';
+import { copyFaults, copyWordHits } from './lib/site-copy-gates.mjs';
 import { copyRecord } from './lib/site-copy-record.mjs';
 import { signedHeadlines } from './lib/signed-headlines.mjs';
 
@@ -61,14 +61,18 @@ test('2 the outlook names no company; the case is the concept\'s', () => {
 const price = (text, quotes) => copyFaults({ x: text }, { quotes })
   .map((f) => f.fault).join();
 
+// 5br: a price word is a note to the rule read; a figure still refuses
+const noted = (text) => copyWordHits(text).map((h) => h.why).join();
+
 test('3 insurers\' price quotes are a feature, not a price', () => {
   assert.equal(price('اجمعوا عروض الأسعار من شركات التأمين.', true), '');
-  assert.match(price('اجمعوا عروض الأسعار من شركات التأمين.', false),
-    /a price/);
+  assert.match(noted('اجمعوا عروض الأسعار من شركات التأمين.'),
+    /a price word/);
   for (const bad of ['عروض أسعارنا متاحة.', 'أسعارنا مناسبة.',
-    'عروض الأسعار من 500 درهم.', 'سعر خاص.']) {
-    assert.match(price(bad, true), /a price/, bad);
+    'سعر خاص.']) {
+    assert.match(noted(bad), /a price word/, bad);
   }
+  assert.match(price('عروض الأسعار من 500 درهم.', true), /a price/);
 });
 
 test('4 records: the Arabic gate, sources and cultural review', () => {
@@ -80,7 +84,7 @@ test('4 records: the Arabic gate, sources and cultural review', () => {
 });
 
 test('1 the judge reads the headline from the signed order only', () => {
-  const file = 'jobs/mubinflow-ae-site/order.json';
+  const file = 'jobs/fixtures-own-site/order.json';
   if (!fs.existsSync(file)) return;
   // the client took the first word off after signing (LEDGER 4zc): the
   // judge reads the words that stand now, never the ones replaced

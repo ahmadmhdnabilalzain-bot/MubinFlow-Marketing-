@@ -5,6 +5,9 @@ Vite, TypeScript and Motion. It is a starting point: the brand name is
 the placeholder "Studio name" and every line of copy is meant to be
 replaced with the client's own words before anything ships.
 
+This starter is a ground, not the depth of a brand website (`LEDGER.md`
+5bb): such a site also carries live 3D, film or 3D made in advance.
+
 ## What is in it
 
 - Hero with a live canvas of marks that follow the pointer.
