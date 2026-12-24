@@ -109,7 +109,7 @@ needs. Write the answer in the job record before step 1.
 - Rebuild an existing mark (redraw, clean, file set): only when the
   client asks to keep or refresh a mark they own. A logo order
   otherwise makes a new mark (4lu).
-- Wordmark only: fits a short name, a small fee, a small-size need; the
+- Wordmark only: fits a short name, a small-size need; the
   concept step is shorter, the small-size test still runs.
 - Symbol plus wordmark: fits a brand that needs an avatar and a sign;
   both are built and both are tested at 16 px.

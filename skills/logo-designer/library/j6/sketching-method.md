@@ -8,8 +8,7 @@ Use it between the concept one-liners and the vector build, to turn
 8 to 12 ideas into five routes without losing the odd one. It
 follows the double diamond: first diverge, then converge, twice
 [S8218]. The agent cannot hold a pencil; the same method runs as
-described below with the vector kit as the page, or with a person's
-sketch scans read in.
+described below with the vector kit as the page.
 
 ## Rule
 
@@ -61,9 +60,7 @@ which hides what fails small.
 
 ## Choosing
 
-- Paper thumbnails by a person: fits any job with a human at the
-  desk; does not fit an unattended agent. Why not on-screen only:
-  hand drawing finds forms vector tools do not.
+- Paper thumbnails: not offered; no person sketches for us.
 - Vector thumbnails: fits geometric marks, monograms and wordmarks;
   poor for figurative or character work, where the line has life.
 - Scanned sketches into vector: fits when a person drew them; trace

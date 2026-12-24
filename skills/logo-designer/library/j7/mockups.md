@@ -29,7 +29,7 @@ Starting point: build the scene from parts you may use.
 - A flat plate, a box or a cup modelled in Blender, rendered
   with the mark as a texture. Free, and the licence of the model is yours
   to read.
-- A photograph you took or that the client holds, with the mark placed
+- A photograph the client holds, with the mark placed
   by perspective warp in Inkscape or GIMP (both free).
 - A free mock-up set from a site: read its licence before use; many
   forbid use in client work or require a link back, and the licence
