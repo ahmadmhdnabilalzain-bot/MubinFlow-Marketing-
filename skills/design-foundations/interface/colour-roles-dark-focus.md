@@ -8,7 +8,7 @@ roles, numbers and states.
 Map: roles from "Roles"; contrast from "Contrast"; dark mode from
 "Dark mode"; focus from "Focus"; modes from "Modes".
 
-Verified: 2026-12-14. Read today: WCAG contrast 4.5:1 and 3:1 large text, 18
+Verified: 2026-12-14. Read that day: WCAG contrast 4.5:1 and 3:1 large text, 18
 pt or 14 pt bold [S11]; non-text 3:1 [S8]; focus appearance, 2 CSS px and 3:1
 between states [S10]; focus not obscured [S9]; MDN :focus-visible [S17] and
 prefers-color-scheme [S18].
