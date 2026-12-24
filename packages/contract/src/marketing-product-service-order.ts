@@ -35,7 +35,7 @@ export const MarketingServiceEstimate = z.strictObject({
   rateDate: IsoDate,
   /** What the client pays: the work and the rounds line together. */
   price: MarketingPositiveMoney,
-  roundsSold: z.literal(1),
+  roundsSold: z.literal(MARKETING_REVISION_ROUNDS),
   /** The rounds line, shown apart and included in `price`, only when
    * the owner has set one (4ml): it is never worked out from cost. */
   roundsPrice: MarketingPositiveMoney.optional(),

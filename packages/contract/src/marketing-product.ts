@@ -300,7 +300,7 @@ export const MARKETING_ROUTES = [
       },
       signers: { "brand-guidelines": "creative-director" },
     },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "website",
@@ -348,7 +348,7 @@ export const MARKETING_ROUTES = [
       "video-deliverable",
     ],
     roles: { producers: { "creative-brief": "web-developer" }, signers: {} },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "profile",
@@ -397,7 +397,7 @@ export const MARKETING_ROUTES = [
       "generation-plan",
     ],
     roles: { producers: {}, signers: {} },
-    rounds: 1,
+    rounds: 2,
   },
   {
     id: "content",
