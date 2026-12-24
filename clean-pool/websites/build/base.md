@@ -25,3 +25,6 @@ p{max-width:66ch}a{color:var(--accent)}
 
 Self-host the brand's fonts (else Inter and IBM Plex Sans Arabic,
 `font-display:swap`); add the `width=device-width` viewport tag.
+Headline face: the brand's own; else one OFL display face we hold,
+Fraunces (warm serif, `packages/social-templates/fonts/`), and Arabic
+headlines in Plex Arabic 600. Never leave a headline to the system.

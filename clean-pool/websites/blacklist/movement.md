@@ -32,3 +32,11 @@ C81. **Never** a custom pointer that replaces the hand and lags; **instead**
   keep the real pointer [code]
 C82. **Never** a scroll taken over, jumping or made to wait; **instead** read
   the native scroll (a pinned scene driven by it is wanted) [code] (B26)
+C132. **Never** shapes morphed with CSS `d`; **instead** one shape that moves,
+  or a filmed change [eye]
+C133. **Never** a page change whose words or pictures stretch; **instead** clip,
+  fade or move them at true shape [eye]
+C134. **Never** a scroll entrance on what already stands on the first screen;
+  **instead** it is there at once [eye]
+C137. **Never** a stack of cards rising one after another; **instead** move the
+  one that leads, leave the rest [eye]

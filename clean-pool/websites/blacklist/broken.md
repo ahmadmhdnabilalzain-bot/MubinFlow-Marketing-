@@ -29,8 +29,8 @@ C125. **Never** a link that goes nowhere; **instead** a real place or no link
 C126. **Never** no answer on keyboard focus; **instead** a visible focus on
   every control [code]
 C127. **Never** words or parts overlapping, or cut by their box or the frame
-  (free: placed depth or mid-scroll, and every word still reads); **instead**
-  room for each, at every width [code]
+  (free: placed depth or mid-scroll, and every word still reads), a headline cut
+  by a phone frame's camera; **instead** room for each, at every width [code]
 C128. **Never** maker's notes shown to the visitor (pixel sizes, "stand-in",
   layout terms) (free: a voice chosen for the subject, not a maker's note);
   **instead** only the firm's own words [code]
