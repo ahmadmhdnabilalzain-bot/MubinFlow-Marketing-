@@ -13,7 +13,8 @@ import { ruleAnswer } from './rule-read-standin.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
-  idea, firstScreen, headline, lead, look, motion, sectorPattern: pattern });
+  idea, firstScreen, headline, lead, look, motion, suits: 'live-3d',
+  sectorPattern: pattern });
 const INK = (k) => `Ink ground #${k.ink}; headline #${k.paper} on #${k.ink}`
   + `; lead #${k.mist} on #${k.ink}; action #${onGold(k)} on #${k.gold}`;
 

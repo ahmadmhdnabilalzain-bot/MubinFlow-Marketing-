@@ -1580,6 +1580,7 @@
   "evidence": [
    "tools/lib/card-preview.mjs",
    "tools/prompt-door.test.mjs",
+   "packages/media-gen/tests/written-prompt.test.ts",
    "docs/verification/prompt-door.md"
   ],
   "why": "no exact reviewed words, no payment; media_make and art scripts wait"

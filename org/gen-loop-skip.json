@@ -6,6 +6,10 @@
   "reason. Read with org/gen-loop-sites.json by the scan test."
  ],
  "infra": [
+    {
+      "why": "media_make's writer seat: prompt-write.mjs drafts and reviews",
+      "files": ["tools/lib/prompt-write.mjs"]
+    },
   {
    "why": "the film speech render: the loop's render port",
    "files": [
@@ -207,6 +211,10 @@
   }
  ],
  "notGeneration": [
+    {
+      "why": "a no-paid proof: media_make with the writer and fal stood in",
+      "files": ["tools/prompt-door-make-scenario.mjs"]
+    },
   {
    "why": "a stand-in proof of the gateway's refusal; no model, no vendor",
    "files": [
@@ -578,6 +586,18 @@
     "tools/lib/screen-choice-command.mjs"
    ],
    "why": "picks screens on file, then reads them blind; makes nothing"
+  },
+  {
+   "why": "a plan, not a made piece: Opus plans and scores (4ty drafts Sonnet)",
+   "files": ["tools/lib/website-interaction.mjs"]
+  },
+  {
+   "why": "page code, judged by the browser check and an Opus review",
+   "files": ["tools/lib/own-module-step.mjs"]
+  },
+  {
+   "why": "a judge of filmed frames: it scores, it makes nothing",
+   "files": ["tools/lib/interaction-trial.mjs"]
   }
  ]
 }

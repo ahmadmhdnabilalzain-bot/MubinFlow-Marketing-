@@ -738,3 +738,17 @@ outfits; then film. Modest dress stays.
   true becomes a unit, the rest is said plainly.
 - A rule read is exempt at the door from sector bar and role knowledge,
   one named kind only (given to 2gQmW).
+
+## 24 December, 13:50Z: why the lead kept missing things
+
+He asked. The causes, so the next lead does not repeat them:
+
+- "Done" was said on a worker's report or on a narrow check, and heard
+  as the whole. Say what was checked, how, and what was not.
+- A rule was written down and taken as followed. A rule counts only when
+  a check stops work that breaks it, tried once with a planted break.
+- Work was briefed by hand beside the coded flow (the walk-in), so the
+  flow's inputs, the studies among them, never reached it. Every brief
+  names the studies and rules it needs, and the lead asks for the trace.
+- A question from him found the gap, not the lead. At each half-hour
+  check take one thing reported as done and try to prove it false.
