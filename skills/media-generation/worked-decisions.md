@@ -2,7 +2,7 @@
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Ten decisions in the form a senior media director makes them: the
 situation as the agent holds it, the options, the senior choice and

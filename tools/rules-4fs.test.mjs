@@ -33,8 +33,9 @@ test('4fs: sign-in and sign-up take an email and a code, no password',
 
 test('4fs: the prospect talks to one agent in a chat, not a form', () => {
   const page = read(`${WEB}/client/chat/page.tsx`);
-  assert.match(page, /sendChat/);
-  assert.match(page, /uploadChat/);
+  // the live talk and its files took the form actions' place
+  assert.match(page, /<LiveTalk /);
+  assert.match(page, /<TalkFiles /);
   assert.match(page, /<Thread /);
   assert.match(read('apps/web/src/components/client/thread.tsx'),
     /data-testid="thread"/);
