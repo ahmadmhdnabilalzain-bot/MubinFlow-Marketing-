@@ -128,7 +128,7 @@ Aspects each kind of piece carries:
 - [ ] Arabic you wrote yourself has zero flags on the machine Arabic
   check for stretched letters, Latin punctuation and invisible
   controls (see `tools.md`).
-- [ ] No placeholder text, no dummy copy, no real client names.
+- [ ] No placeholder text, no dummy copy, no other client's name.
 - [ ] Money is in AED; dates are written in full.
 - [ ] The client's regulated claims were confirmed by the client's
   expert and logged.
