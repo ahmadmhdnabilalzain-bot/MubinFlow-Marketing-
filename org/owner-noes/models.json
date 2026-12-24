@@ -1,0 +1,204 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4pa",
+   "no": "4pa",
+   "words": [
+    "video is made only by Muse Video 2 and Happy Wan"
+   ],
+   "instead": [
+    "those two"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/gen-models.ts",
+    "fn": "whyNotAllowed"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4pa:"
+   }
+  },
+  {
+   "id": "4zm",
+   "no": "4zm",
+   "words": [
+    "pictures: Nano Banana 3, Flux 3.1 and Muse Image 2 only"
+   ],
+   "instead": [
+    "those three"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/gen-models.ts",
+    "fn": "whyNotAllowed"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4zm:"
+   }
+  },
+  {
+   "id": "4db",
+   "no": "4db",
+   "words": [
+    "we dont use cheap models"
+   ],
+   "instead": [
+    "the best model for the work"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/route-guard.ts",
+    "fn": "clientWorkGuard"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4db:"
+   }
+  },
+  {
+   "id": "4ep",
+   "no": "4ep",
+   "words": [
+    "Keep gsap out"
+   ],
+   "instead": [
+    "Motion, CSS scroll, Theatre.js"
+   ],
+   "block": {
+    "file": "packages/site-workspace/src/allowlist.ts",
+    "fn": "checkPackage"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4ep:"
+   }
+  },
+  {
+   "id": "4nb",
+   "no": "4nb",
+   "words": [
+    "claude models only for the reasoning, judgement and logic"
+   ],
+   "instead": [
+    "Claude seats"
+   ],
+   "block": {
+    "file": "tools/lib/claude-only.mjs",
+    "fn": "runtimeProblems"
+   },
+   "attempt": {
+    "file": "tools/claude-only.test.mjs",
+    "test": "a model that is not Claude fails"
+   }
+  },
+  {
+   "id": "4mn",
+   "no": "4mn",
+   "words": [
+    "no Gemini for the Arabic check, check it with opus"
+   ],
+   "instead": [
+    "Claude Opus"
+   ],
+   "block": {
+    "file": "tools/lib/no-gemini-arabic.mjs",
+    "fn": "seatProblems"
+   },
+   "attempt": {
+    "file": "tools/no-gemini-arabic.test.mjs",
+    "test": "a Gemini Arabic seat fails"
+   }
+  },
+  {
+   "id": "4ox",
+   "no": "4ox",
+   "words": [
+    "no Claude call receives frames cut from a video"
+   ],
+   "instead": [
+    "the Gemini written description"
+   ],
+   "block": {
+    "file": "tools/no-frames-to-claude.test.mjs",
+    "fn": "feeders"
+   },
+   "attempt": {
+    "file": "tools/no-frames-to-claude.test.mjs",
+    "test": "4ox: a planted file that cuts"
+   }
+  },
+  {
+   "id": "4us",
+   "no": "4us",
+   "words": [
+    "For now i dont wanna use the api. Only once we go live"
+   ],
+   "instead": [
+    "the session"
+   ],
+   "block": {
+    "file": "packages/queue/src/choose-session.ts",
+    "fn": "chooseSession"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4us:"
+   }
+  },
+  {
+   "id": "4yr",
+   "no": "4yr",
+   "words": [
+    "no 5.5 Sonnet or Opus model for a new run"
+   ],
+   "instead": [
+    "5.6"
+   ],
+   "block": {
+    "file": "tools/lib/claude-only.mjs",
+    "fn": "runtimeProblems"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4yr:"
+   }
+  },
+  {
+   "id": "5al",
+   "no": "5al",
+   "words": [
+    "stop gemini, no google model watches a website visit"
+   ],
+   "instead": [
+    "Sonnet screenshots"
+   ],
+   "block": {
+    "file": "tools/lib/no-gemini-arabic.mjs",
+    "fn": "callSiteProblems"
+   },
+   "attempt": {
+    "file": "tools/claude-only.test.mjs",
+    "test": "a source that calls the relay fails until listed"
+   }
+  },
+  {
+   "id": "4fn",
+   "no": "4fn",
+   "words": [
+    "do not activate the speed mode"
+   ],
+   "instead": [
+    "more sessions"
+   ],
+   "gap": [
+    "a session rule; only brief text is scanned"
+   ],
+   "due": "2026-12-28"
+  }
+ ]
+}

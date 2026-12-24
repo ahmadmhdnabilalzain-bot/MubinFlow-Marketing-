@@ -2,7 +2,7 @@
 
 Score each question `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. The files pass when a fresh agent using only the pack scores
-no `0` and a mean of at least 2.5.
+no `0` and a mean of at least 2.7.
 
 - P2-Q1: 3 states that each generated shot is paid, designs the cut
   first and gives one protective cutaway; 0 asks for "coverage for

@@ -44,8 +44,8 @@ controls. Goes into the `landing-page-build` and `qa-report`.
    Status text sits in a polite live region (`role="status"`) or takes
    focus; on failure the message names the retry. [S45400] Beside the
    submit button put a one-line privacy notice with a link, worded by
-   the compliance pack. Done when a screen reader announces success
-   and failure.
+   the compliance pack. Done when success and failure show in the
+   accessibility tree (no screen reader is run).
 9. **Failure path.** If the CRM call fails, store the submission in a
    queue and retry; alert the operations-manager after three failures.
    Done when a forced CRM failure still stores the lead.

@@ -84,7 +84,7 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	501	b59f68441a72	-	1	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	238	7353680dfca9	-	0	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	241	34e64021c2d7	3f86d3c2de08	3	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.
@@ -93,7 +93,7 @@ skills/web-developer/checklists/master-guide-2.md	4	ad0144327ee7	-	0	Points to m
 skills/web-developer/checklists/master-guide-3.md	4	8b9aede50a5e	-	0	Points to moved build rules 43 to 52.
 skills/web-developer/checklists/master-guide.md	4	1969822beebb	-	0	Points to moved build rules 1 to 21.
 skills/web-developer/checklists/minimum-bar.md	4	05031ef68ec0	-	0	Points to the moved minimum quality bar.
-skills/web-developer/checklists/pre-handoff.md	161	cc242554629a	40062aec2e96	1	Gates a build on evidence before the manager sees it.
+skills/web-developer/checklists/pre-handoff.md	162	3fb11e727fb3	-	1	Gates a build on evidence before the manager sees it.
 skills/web-developer/checklists/premium-brand-site.md	4	dd5dca54440a	-	0	Points to the moved premium brand site checklist.
 skills/web-developer/checklists/review.md	50	492dbe9b5d09	-	0	Reviews another builder's site and ranks its defects.
 skills/web-developer/examples/assessment-website-sahaab.md	99	b97320bcf3d2	-	0	Shows a clinic site assessed from outside, findings labelled.
@@ -101,14 +101,14 @@ skills/web-developer/examples/clinic-landing-page-build.md	140	6aee447800c7	-	0	
 skills/web-developer/examples/coffee-store-qa-report.md	155	3744b4525acd	9cce9a160431	2	Shows a store launch report with fixes and rollback.
 skills/web-developer/examples/home-care-tracking-repair.md	82	dbb486630749	6a0481de303c	1	Shows doubled and missing call tracking being repaired.
 skills/web-developer/examples/najma-website-motion.md	56	3a5e3430e87c	-	0	Shows three motion concepts judged and one chosen.
-skills/web-developer/examples/site-migration-cutover-marsa.md	66	64f64a1af7ab	da07105edc01	1	Shows a platform move with redirects and timed rollback.
+skills/web-developer/examples/site-migration-cutover-marsa.md	66	c177b21d3642	-	4	Shows a platform move with redirects and timed rollback.
 skills/web-developer/examples/zahra-website-build.md	78	460d61e0cee5	-	0	Shows a second build round closing reviewers' findings.
 skills/web-developer/frameworks/3d-asset-rules.md	151	a49df59d342f	88c746056188	1	Caps and compresses every model before a page loads it.
 skills/web-developer/frameworks/ab-test-hooks.md	88	918cde0a079a	-	0	Builds selectors, flags and events for clean page tests.
 skills/web-developer/frameworks/accessibility-aa.md	193	26694bc2de3a	-	0	Lists AA build checks, media alternatives and testing mix.
 skills/web-developer/frameworks/accessible-design.md	127	861693db2272	-	0	Fixes contrast, focus, states and reading order before markup.
 skills/web-developer/frameworks/ai-assisted-design.md	108	fb1a7214a5a2	99f57fb277c8	1	Says where AI drafts help and who checks each.
-skills/web-developer/frameworks/auto-fix-limits.md	118	0f920c3b1481	-	0	Bounds which live fixes go alone under signed mandate.
+skills/web-developer/frameworks/auto-fix-limits.md	119	752d6a337e9d	38769d154543	8	Bounds which live fixes go alone under signed mandate.
 skills/web-developer/frameworks/award-teardown-a.md	152	d77b32baf7dc	d2b1a3e1cbe6	1	Records nine studio sites' ideas with open rebuild routes.
 skills/web-developer/frameworks/award-teardown-b.md	122	8d7672c19cce	f60ac3594a10	1	Records nine more studio stories for product and tool pages.
 skills/web-developer/frameworks/award-teardown-c.md	121	fbc3e6e6d5f9	-	0	Records weights and phone faults of sites loaded once.

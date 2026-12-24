@@ -38,9 +38,9 @@
 
 | When | What is checked | Owner |
 |------|-----------------|-------|
-| First hour | Pages load, form sends, certificate valid | `web-developer` |
-| 2027-03-22 18:00 | Tracking events reach the reports | `marketing-analyst` |
-| 2027-03-24 08:00 | Old addresses redirect, no new errors | `seo-specialist` |
+| First hour | Pages load, form sends, certificate valid | client |
+| 2027-03-22 18:00 | Tracking events reach the reports | client |
+| 2027-03-24 08:00 | Old addresses redirect, no new errors | client |
 
 ## Open items
 

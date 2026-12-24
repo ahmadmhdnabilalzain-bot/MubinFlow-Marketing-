@@ -118,6 +118,16 @@ export function marketingFloorGuidelineProblems(d: MarketingFloorDraft,
   return out;
 }
 
+const Lines = z.array(z.string().max(80)).min(1);
+/** One coded mend (tools/lib/floor-mend.mjs): the settled answer it
+ * follows and each line it changed. */
+export const MarketingFloorMend = z.strictObject({
+  date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  settled: Lines,
+  changes: z.array(z.strictObject({ at: z.string().max(80),
+    old: Lines, new: z.array(z.string().max(80)) })).min(1),
+});
+
 /** The file the code reads (`guidelines.json`): the guidelines, the
  * hash of the study files they were made from, who wrote and who
  * checked. Refused by the schema when it breaks a gate above. */
@@ -133,6 +143,7 @@ export const MarketingFloorGuidelines = z.strictObject({
   sites: z.array(MarketingFloorStudySite).min(2),
   general: MarketingFloorDraft.shape.general,
   sectors: MarketingFloorDraft.shape.sectors,
+  mends: z.array(MarketingFloorMend).optional(),
 }).superRefine((g, ctx) => {
   for (const m of marketingFloorGuidelineProblems(g, g.sites)) {
     ctx.addIssue({ code: "custom", message: m });

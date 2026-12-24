@@ -54,7 +54,9 @@ export const MARKETING_REFERENCES: readonly MarketingReference[] =
  * evidence file's entries (`raw`); an unknown sector throws. */
 export const marketingReferencesOf = (kind: MarketingFloorPieceKind,
   sector?: string, raw?: unknown) => {
-  const own = MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind));
+  // a retired reference is named to no one (LEDGER 4pg)
+  const own = MARKETING_REFERENCES.filter((r) => r.kinds.includes(kind)
+    && !(floor.retired as string[]).includes(r.id));
   if (sector === undefined && raw === undefined) return own;
   const ids = marketingIdsFor(kind, sector, raw as never);
   return own.filter((r) => ids.includes(r.id));

@@ -22,7 +22,7 @@ skills/project-manager/examples/bahar-recovery.md	22	565c56c531d2	-	0	Shows a re
 skills/project-manager/examples/daleel-project-plan.md	195	88df2269fad8	86dfbfcd0ebd	2	Shows a scheduled five-week plan with critical path.
 skills/project-manager/examples/daleel-task-log.md	55	de92db307c2a	-	0	Shows a week of task state moves with reasons.
 skills/project-manager/examples/maisan-incident.md	39	bccf622c2b1a	e461821ce73d	2	Shows containing a wrong live price within minutes.
-skills/project-manager/examples/maktab-website-launch.md	55	2a13b2c6aee0	36cfb382fe54	1	Shows a go-live sign-off with checks and watch times.
+skills/project-manager/examples/maktab-website-launch.md	55	2ba1773e772c	-	2	Shows a go-live sign-off with checks and watch times.
 skills/project-manager/examples/meeting-notes-rimal.md	60	185deaa1fcf5	-	0	Records a two-round ideas meeting with actions and dissent.
 skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows an amber status report with red item decisions.
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
@@ -63,7 +63,7 @@ skills/project-manager/library/g10/project-closure.md	97	e0bb32fe0d5a	d3e76072a8
 skills/project-manager/library/g10/quality-plan.md	110	a512cccbc3c8	29bfc3a617c6	1	Sets quality targets and reads defect trends.
 skills/project-manager/library/g10/resource-levelling.md	107	04d4d89c34e0	9bc9df23ee98	2	Levels shared capacity and draws schedules.
 skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	-	0	Sizes time and money reserves from simulations.
-skills/project-manager/library/g10/website-delivery.md	117	9c1a9b80079e	a5a5d798b24d	1	Runs site build phases through test and switch.
+skills/project-manager/library/g10/website-delivery.md	117	0aaf88644088	-	2	Runs site build phases through test and switch.
 skills/project-manager/library/m4/index.md	14	ea15987b840b	-	0	Lists the free task and time tool files.
 skills/project-manager/library/m4/m4-example-tool-choice.md	37	a2237b80aa61	-	0	Shows choosing a task tool against listed needs.
 skills/project-manager/library/m4/task-tools-open-source.md	106	6aea7cf5c139	-	0	Compares open task tools and how to set up.
@@ -104,7 +104,7 @@ skills/project-manager/templates/service-plan.md	58	a0f571c9341c	84d0a57d185e	1	
 skills/project-manager/templates/service-update.md	52	9531ac0d7ed3	-	0	Fixed shape of the service-update document.
 skills/project-manager/templates/status-report.md	79	0836ceab0346	-	0	Fixed shape of the status-report document.
 skills/project-manager/templates/task-log.md	46	834915a86d1c	-	0	Fixed shape of the task-log document.
-skills/project-manager/templates/website-launch.md	62	9e02111afe26	-	0	Fixed shape of the website-launch document.
+skills/project-manager/templates/website-launch.md	58	f444ca556b6a	8a0a8060fb4a	2	Fixed shape of the website-launch document.
 skills/project-manager/tools.md	85	8956f2208955	-	0	States what a tracker tool must do.
 skills/project-manager/uae.md	171	f74aa466bc99	23a08f253723	1	Puts the UAE week, holidays and permits on plans.
 skills/quality-reviewer/SKILL.md	249	df0945d418a1	-	0	Judges rendered work fresh and names one move.

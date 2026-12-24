@@ -2,6 +2,7 @@
 // picture, the fact reader, one remake with the faults spelled out,
 // then held. Every part that reaches a model or the network is passed
 // in (`d`): { image, ask, model, rasterise? }.
+import { recordMade } from './picture-record.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cardPrompt, cardRefs } from './card-preview.mjs';
@@ -45,7 +46,10 @@ async function attempt(card, k, d, fix) {
   k.sending = false;
   k.rounds += 1;
   k.cost += img.costUsd ?? 0;
-  fs.writeFileSync(path.join(k.dir, 'preview.png'), img.png);
+  const png = path.join(k.dir, 'preview.png');
+  fs.writeFileSync(png, img.png);
+  recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
+    costUsd: img.costUsd });
   const read = await readPicture(card, k, d, smallOf(img.png));
   k.lines = read?.lines ?? [];
   return read ? readFaults(read, card, k.facts) : null;

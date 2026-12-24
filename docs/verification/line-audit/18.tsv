@@ -1,7 +1,7 @@
 skills/community-manager/frameworks/personal-data-in-a-crisis.md	75	b19cf307deb5	fbc567a8f5e2	1	Hides and hands up posts that expose another person's data.
 skills/community-manager/frameworks/platform-reply-rules.md	115	099a534ac139	-	0	States what a program may reply to, hide or message, per platform.
 skills/community-manager/frameworks/platform-report-steps.md	203	4e8212bd74af	739cf89c0d9d	2	Gives reply, hide, delete and report steps on each platform.
-skills/community-manager/frameworks/religion-and-our-own-error.md	179	6c28598e9f05	-	14	Rates a religious error, tells whose it is and alerts urgently.
+skills/community-manager/frameworks/religion-and-our-own-error.md	179	6c28598e9f05	-	15	Rates a religious error, tells whose it is and alerts urgently.
 skills/community-manager/frameworks/reply-faults.md	99	c816e87819d2	-	0	Names common reply faults, their signs, causes and fixes.
 skills/community-manager/frameworks/response-windows.md	116	c0ad069390c6	26b33c69bd42	8	Sets first-reply windows and sizes the client's cover.
 skills/community-manager/frameworks/review-attacks-and-extortion.md	122	99460309583e	e91d2404d1ab	3	Keeps evidence, never pays, reports review extortion and fake waves.
@@ -64,7 +64,7 @@ skills/community-manager/playbooks/moderate-spam-and-abuse.md	145	b6c8c597ae88	-
 skills/community-manager/playbooks/pass-a-matter-up.md	118	ede0604fbc24	-	10	Rates a matter, sends five lines and alerts until answered.
 skills/community-manager/playbooks/reply-to-reviews.md	155	d03514d5bc4d	8af4599a453b	1	Replies to reviews briefly, releases by client, flags policy breaks.
 skills/community-manager/playbooks/run-a-comment-crisis.md	126	7e3b0704cf56	1ba2fffa23c9	2	Safe-stops replies, holds one line and logs every half hour.
-skills/community-manager/playbooks/run-an-advocate-programme.md	122	06f1388209a1	-	0	Advises on repeat fans with consent and no reward for praise.
+skills/community-manager/playbooks/run-an-advocate-programme.md	122	06f1388209a1	f6a7b2ed6275	0	Advises on repeat fans with consent and no reward for praise.
 skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md	114	0edbf281cdef	ca2e51fdf465	2	Specs a keyword comment-to-DM flow with one private reply.
 skills/community-manager/playbooks/source-and-brief-ugc-creators.md	106	40e8b88e9c40	f532ad3e0446	2	Reference only: sources, briefs and permits for creators.
 skills/community-manager/playbooks/test-a-keyword-filter.md	97	0f1bd2c18443	-	0	Tests a word filter for misses and wrong hits before use.

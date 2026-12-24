@@ -126,13 +126,12 @@ export const ruleWords = (s: ShotSpec): string[] => {
  * the client's locks and signed brief read before each admission. The
  * gate itself stays closed until the owner opens `org/gate.json`. */
 export function hostFirstShot(book: LockBook,
-  written4k?: FirstShotDeps["written4k"],
   more: HostShotExtras = {}): FirstShotGate {
   const briefs = more.store ? briefBook(more.store) : undefined;
   const deps: FirstShotDeps = { rules: rulesOf, best: bestOf,
     locks: (client, s) => locksOf(book, client, s),
     ...(briefs ? { brief: (c: string) => briefs.get(c) } : {}),
-    ...(written4k ? { written4k } : {}), ...(more.deps ?? {}) };
+    ...(more.deps ?? {}) };
   const gate = createFirstShot(deps);
   return { ...gate, admit: async (client, spec) => {
     await book.load(client);

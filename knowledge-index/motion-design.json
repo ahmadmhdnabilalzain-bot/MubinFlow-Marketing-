@@ -32,7 +32,7 @@
   ]},
   {"file":
    "callouts-and-highlights.md",
-   "hash":"6e8d759949",
+   "hash":"5f96c58373",
    "tags":[
    "frames","callouts","label","ring","text","time","frame","arrow"
   ],"sections":[
@@ -84,22 +84,22 @@
   ]},
   {"file":
    "code-or-generation.md",
-   "hash":"a6c3ba8c08",
+   "hash":"cbd25efd77",
    "tags":[
-   "generation","code","client's","footage","product","real","shot",
-   "file"
+   "generation","code","real","client's","footage","product","shot",
+   "never"
   ],"sections":[
    [1,1,"Code or generation: how a shot is made"],
-   [21,2,"What is judged, and what makes a render cheap"],
-   [39,2,"The ladder, cheapest first"],
-   [63,2,"What code draws well"],
-   [74,2,"What code may not draw"],
-   [82,2,"What generation must never be asked for"],
-   [89,2,"Deciding a shot"],
-   [102,2,"After a shot is generated"],
-   [120,2,"Worked mini-example"],
-   [130,2,"Failure modes"],
-   [150,2,"Choosing"]
+   [22,2,"What is judged, and what makes a render cheap"],
+   [40,2,"The ladder, cheapest first"],
+   [64,2,"What code draws well"],
+   [75,2,"What code may not draw"],
+   [83,2,"What generation must never be asked for"],
+   [90,2,"Deciding a shot"],
+   [103,2,"After a shot is generated"],
+   [121,2,"Worked mini-example"],
+   [131,2,"Failure modes"],
+   [151,2,"Choosing"]
   ]},
   {"file":
    "compositing-basics.md",
@@ -122,7 +122,7 @@
   ]},
   {"file":
    "craft-faults-and-fixes.md",
-   "hash":"83b7e9d2f9",
+   "hash":"461c002728",
    "tags":[
    "line","seen","checks","frame","frames","faults","plate","word"
   ],"sections":[
@@ -154,7 +154,7 @@
   ]},
   {"file":
    "craft-lines.md",
-   "hash":"2f15e22535",
+   "hash":"af83e1a4ab",
    "tags":[
    "frame","lines","frames","word","read","type","zone","card"
   ],"sections":[
@@ -274,7 +274,7 @@
   ]},
   {"file":
    "feedback-notes.md",
-   "hash":"bd2b6cd9b4",
+   "hash":"a7d199ef61",
    "tags":[
    "notes","change","render","cent","frames","observed","input","faults"
   ],"sections":[
@@ -291,7 +291,7 @@
   ]},
   {"file":
    "holds-and-ambient-motion.md",
-   "hash":"2864f3dca6",
+   "hash":"487993f526",
    "tags":[
    "holds","frames","frame","read","motion","ambient","cent","ground"
   ],"sections":[
@@ -386,7 +386,7 @@
   ]},
   {"file":
    "kinetic-type.md",
-   "hash":"d00ee7bec0",
+   "hash":"6f1c267b2c",
    "tags":[
    "words","line","frames","read","time","frame","text","reveal"
   ],"sections":[
@@ -455,7 +455,7 @@
   ]},
   {"file":
    "method-routes-and-faults.md",
-   "hash":"154d7c34f5",
+   "hash":"864a811876",
    "tags":[
    "layer","faults","frame","seen","beats","spec","code","cause"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "method-type.md",
-   "hash":"161f88f49c",
+   "hash":"af8bfab2de",
    "tags":[
    "words","frame","read","line","beat","type","frames","time"
   ],"sections":[
@@ -550,7 +550,7 @@
   ]},
   {"file":
    "motion-specification.md",
-   "hash":"746a47486c",
+   "hash":"6370120e7a",
    "tags":[
    "frame","frames","ease","linear","checked","opacity","enter","every"
   ],"sections":[
@@ -1281,7 +1281,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"bf862b56b1",
+   "hash":"7f30181c17",
    "tags":[
    "frames","frame","junior","case","cent","senior","arabic","situation"
   ],"sections":[
@@ -1328,18 +1328,18 @@
   ]},
   {"file":
    "choosing.md",
-   "hash":"1d35980d4f",
+   "hash":"0294baed3a",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
    [1,1,"Choosing and combining catalogue techniques"],
    [21,2,"The job a move does"],
    [54,2,"How much motion one screen can carry"],
-   [83,2,"Invented UAE examples"],
-   [120,2,"What works together and what clashes"],
-   [148,2,"Arabic and right to left"],
-   [161,2,"No technique is a default"],
-   [169,2,"The review before a motion goes out"]
+   [84,2,"Invented UAE examples"],
+   [121,2,"What works together and what clashes"],
+   [149,2,"Arabic and right to left"],
+   [162,2,"No technique is a default"],
+   [170,2,"The review before a motion goes out"]
   ]},
   {"file":
    "index.md",
@@ -1559,21 +1559,21 @@
  {"dir":"library/styles","files":[
   {"file":
    "depth-and-material.md",
-   "hash":"5f5f4a4630",
+   "hash":"c7c80e3742",
    "tags":[
-   "judgment","s50001","blur","arabic","builds","product","small",
-   "faults"
+   "judgment","s50001","blur","arabic","builds","liquid","product",
+   "small"
   ],"sections":[
    [1,1,"Styles: depth, material and light"],
    [10,2,"Isometric miniature"],
    [28,2,"Soft 3D product ident"],
    [45,2,"Liquid motion"],
-   [61,2,"Soft gradient and frosted glass"],
-   [78,2,"Tilt-shift miniature"]
+   [62,2,"Soft gradient and frosted glass"],
+   [79,2,"Tilt-shift miniature"]
   ]},
   {"file":
    "drawn-and-paper.md",
-   "hash":"294ab63392",
+   "hash":"bbabaea324",
    "tags":[
    "judgment","layers","arabic","paper","frame","grain","s50001","build"
   ],"sections":[

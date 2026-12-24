@@ -74,7 +74,8 @@ Budget in bytes and frames on a phone:
   handlers cannot [S913].
 - One WebGL canvas per page for hover warps; 30 fps is enough for a
   background shader; render at half size and scale up.
-- No particles drawn by code; no blur filter on blocks over 2 lines.
+- Particles only over a real picture, never forming one; no blur filter on
+  blocks over 2 lines.
 - Lottie: icons 30 KB or less, hero 100 KB or less; above 250 KB use video
   ([reduced motion and Lottie weight](../reduced-motion-and-lottie-weight.md)).
 - Touch has no hover: the hover-only techniques (1, 3, 15, 55, 63, 66, 68, 72,

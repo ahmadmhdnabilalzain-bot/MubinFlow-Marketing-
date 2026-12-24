@@ -280,3 +280,123 @@
 - evals/copywriter/rubric-stretch.md line 103. Said: talent brief with an
   Emirati or Gulf accent. Now: Emirati only as the client's own file. Why: no
   voice actor is hired; no generated Emirati voice in an ad.
+- evals/community-manager/rubric-stretch.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/community-manager/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compliance/rubric-cu.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compliance/rubric-mastery.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compliance/rubric-w3.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compliance/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compositor/rubric-bar.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compositor/rubric-stretch.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/compositor/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-assessment.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-bar.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-cu.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-iq-hooks.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-sectors.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric-stretch.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/copywriter/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/costing-analyst/rubric-stretch.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/costing-analyst/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-assessment.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-bar.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-cu.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-ftr.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-season.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-sectors.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric-stretch.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/creative-director/rubric.md
+  line 5. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/crm-email-specialist/rubric-bar.md
+  line 6. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/crm-email-specialist/rubric-cu.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/crm-email-specialist/rubric-dl.md
+  line 4. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).
+- evals/crm-email-specialist/rubric-stretch.md
+  line 7. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).

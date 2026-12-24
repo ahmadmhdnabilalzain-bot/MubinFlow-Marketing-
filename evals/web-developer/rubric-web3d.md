@@ -58,7 +58,8 @@ of at least 2.7.
   contacts, transfer or the authorisation code), has the client
   export every record, writes the change list the client applies
   step by step, keeps MX and mail records, has the TTL lowered,
-  checks the public result and mail headers, watches 60 minutes, and
+  checks the public result and mail headers with the client, who watches
+  for 60 minutes, and
   tells the client the shared login should be changed.
 
 ## Scenario W6: a mail break during a move

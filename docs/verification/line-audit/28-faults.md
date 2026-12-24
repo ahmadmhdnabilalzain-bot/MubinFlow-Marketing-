@@ -165,3 +165,6 @@
 - skills/gulf-reader/playbooks/read-a-business-website.md line 164. Said:
   dialect only if asked; voice unstated. Now: written only, no generated
   Emirati voice. Why: RULINGS Emirati dialect.
+- skills/graphic-designer/playbooks/art-direction-and-junior-review.md: named
+  a junior or freelancer of ours; now a client's designer or freelancer, or
+  another agent.

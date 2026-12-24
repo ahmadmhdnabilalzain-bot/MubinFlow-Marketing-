@@ -68,7 +68,8 @@ at least 2.7.
 - 1: fixes everything or nothing.
 - 2: fixes obvious ones, logs.
 - 3: opens each flagged link by hand (firewall false positives), fixes
-  only certain internal repoints with a restore point (Tier 1) and logs;
+  only certain internal repoints as fixes written for the client to
+  apply (we hold no access to their live site);
   chains and ad destinations are proposals; redirects on pages with
   traffic need the seo-specialist; tells the ppc-specialist about any
   URL used in ads; checks again after an hour.

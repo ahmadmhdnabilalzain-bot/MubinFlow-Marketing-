@@ -5,6 +5,7 @@
 // seats later, once the hold is lifted. The page is checked in code
 // before it is kept: a document, a language and direction, a title,
 // no placeholder text, no claim of compliance.
+import { removedWords } from './removed-words.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -197,7 +198,7 @@ function takeAssets(out, list = []) {
  * those stay in pageFaults, which a whole site's pages also pass. */
 const pageGates = (credits, onFile) => (html, signed) => [...pageFaults(html,
   signed),
-  ...banFaults(html), ...termFaults(html, credits),
+  ...banFaults(html), ...termFaults(html, credits), ...removedWords(html),
   ...claimTextFaults(html, onFile)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid
