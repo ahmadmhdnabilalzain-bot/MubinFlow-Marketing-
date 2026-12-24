@@ -1393,5 +1393,50 @@
    "tools/social-genfilm-rules.test.mjs"
   ],
   "why": "in the agents' calls; seen points refused; Blender not built"
+ },
+ {
+  "id": "5ay",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-film-sizes.md"
+  ],
+  "why": "films in 1080p and 720p; the refusal in code is briefed"
+ },
+ {
+  "id": "5az",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-pool-conflicts.md"
+  ],
+  "why": "the audit by topic is briefed and begun"
+ },
+ {
+  "id": "5ba",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the social agents; the order code is briefed"
+ },
+ {
+  "id": "5bb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the website agents; the checks are briefed"
+ },
+ {
+  "id": "5bc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to every agent; the list and its blocks are briefed"
  }
 ]

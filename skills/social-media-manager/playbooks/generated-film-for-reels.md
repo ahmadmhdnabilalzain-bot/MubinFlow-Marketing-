@@ -26,9 +26,11 @@ before the shots. Write the parts that are words:
 - `clothes`: each { who, wear }, set against the room.
 - `shotList`: one line a shot: { shot: "s1", action, camera, lens, framing
   ("close-up", "medium" or "wide"), person (true or false), placement,
-  sound: { music, speech }, refs: [{ name, job }], blender: { none: why },
-  model, reason }. Words or "none" for sound; a shot under 3 s is made
-  longer; a line runs at 2.5 words a second at most; no words on screen.
+  sound: { music: "none", speech }, refs: [{ name, job }],
+  blender: { none: why }, model, reason }. Music is "none" and the film
+  has no `beat` or `score`; no Emirati dress or dialect; speech is words
+  or "none"; a shot under 3 s is made longer; a line runs at 2.5 words a
+  second at most; no words on screen.
   People moving fast or a travelling camera need a Blender version, which
   no seat can make yet: keep the camera still or slow.
   The model is "muse_video_2_0" (the default; 4 s at least, no `endsOn`)
@@ -120,8 +122,8 @@ then given a sheet of every shot against what the film's description shows;
 a shot the film does not show returns the piece with that reason.
 
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
-thirties in a plain abaya and headscarf, at a bakery counter", "voice": {
-"id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":
+thirties in a long-sleeved blouse and headscarf, at a bakery counter",
+"voice": { "id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":
 "She stands at the counter in morning light and greets the camera",
 "seconds": 5, "line": "Fresh from the oven at seven, come by." }, {
 "scene": "The tray of loaves slides onto the counter", "seconds": 3 } ] } }

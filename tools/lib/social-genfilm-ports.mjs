@@ -113,10 +113,10 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
-  // Muse makes 720p only, no sound switch, and calls an extension
-  // continue-video
+  // films are made at 720p or 1080p only (5ay); Muse has no sound switch
+  // and calls an extension continue-video
   return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
-    duration: secs, resolution: muse ? '720p' : '480p',
+    duration: secs, resolution: '720p',
     ...(ext ? {} : { aspect_ratio: '9:16' }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });

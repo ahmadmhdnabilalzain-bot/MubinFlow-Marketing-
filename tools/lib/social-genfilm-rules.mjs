@@ -133,13 +133,31 @@ function onceFaults(film, list) {
       + 'write it once, as the line');
 }
 
+// Ruled 24 December: no client piece carries generated music until the
+// licence is in place, and no generated person wears Emirati national
+// dress, is presented as Emirati or speaks its dialect.
+const EMIRATI = /\b(kandoo?ra|kandura|ghutra|agal|shayla|emirati)\b/i;
+
+function settledFaults(film, list, shots) {
+  const music = film.beat === true || film.score !== undefined
+    || shots.some((e) => str(e?.sound?.music) && e.sound.music !== 'none');
+  const words = JSON.stringify([film.shots, film.speaker, film.guest, shots,
+    list.cast, list.clothes, list.story, list.storyboard]);
+  return [...(music ? ['no generated music in a client piece until the '
+    + 'licence is in place: every shot states music "none", and the film '
+    + 'has no `beat` or `score`'] : []),
+  ...(EMIRATI.test(words) ? ['no generated person wears Emirati national '
+    + 'dress, is presented as Emirati or speaks Emirati dialect; the '
+    + 'client may supply their own people'] : [])];
+}
+
 export function ruleFaults({ film, list, plan, dir }) {
   const shots = Array.isArray(list.shotList) ? list.shotList : [];
   return [...shapeFaults(list, dir), ...beatFaults(list.beatSheet, plan),
     ...plan.flatMap((p) => {
       const e = shots.find((x) => x?.shot === p.id);
       return e ? shotRules({ e, p, film, dir }) : [];
-    }), ...onceFaults(film, shots)];
+    }), ...onceFaults(film, shots), ...settledFaults(film, list, shots)];
 }
 
 /** The sound, lens and camera of a shot, as words for its request. */

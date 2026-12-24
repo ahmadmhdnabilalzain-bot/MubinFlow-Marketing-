@@ -168,20 +168,20 @@
   ]},
   {"file":
    "film-method.md",
-   "hash":"f82ce315af",
+   "hash":"011ee4ce67",
    "tags":[
    "shot","film","reported","light","camera","first","frame","judgment"
   ],"sections":[
    [1,1,"A film is prepared before any request is written"],
    [14,2,"The owner's standards and stages"],
-   [59,2,"Avoid (the owner's 50 points)"],
-   [105,2,"Story, look, storyboard"],
-   [122,2,"Cast, clothes, places, props"],
-   [142,2,"The shot request"],
-   [161,2,"Takes and edit"],
-   [171,2,"Which film model makes a shot"],
-   [197,2,"Where makers disagree"],
-   [205,2,"The prepared list"]
+   [66,2,"Avoid (the owner's 50 points)"],
+   [112,2,"Story, look, storyboard"],
+   [129,2,"Cast, clothes, places, props"],
+   [149,2,"The shot request"],
+   [168,2,"Takes and edit"],
+   [178,2,"Which film model makes a shot"],
+   [204,2,"Where makers disagree"],
+   [212,2,"The prepared list"]
   ]},
   {"file":
    "judging.md",

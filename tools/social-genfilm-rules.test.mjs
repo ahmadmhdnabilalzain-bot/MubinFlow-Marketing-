@@ -119,3 +119,20 @@ test('the join is 24 frames a second', { skip: !ffmpeg }, () => {
   { encoding: 'utf8' }).stdout.trim();
   assert.equal(rate, '24/1');
 });
+
+test('no generated music reaches a client piece', () => {
+  assert.match(faults(first({ sound: { music: 'soft oud', speech:
+    'none' } })), /no generated music/);
+  for (const f of [{ beat: true }, { score: { prompt: 'calm' } }]) {
+    assert.match(faults(undefined, { ...FILM, ...f }), /no generated music/);
+  }
+});
+
+test('no generated person in Emirati dress or dialect', () => {
+  for (const w of ['a man in a white kandura', 'she adjusts her shayla',
+    'an Emirati man', 'speaks in Emirati dialect']) {
+    assert.match(faults(first({ action: w })), /Emirati/, w);
+  }
+  assert.match(faults((l) => { l.clothes = [{ who: 'owner',
+    wear: 'ghutra and agal' }]; }), /Emirati/);
+});

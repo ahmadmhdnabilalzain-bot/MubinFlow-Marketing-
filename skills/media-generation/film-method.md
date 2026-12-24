@@ -20,7 +20,14 @@ which holds. [judgment]
 - Shape follows the platform the piece is for; 21:9 only for a cinema
   film on a wide screen. One film, one frame ratio from blocking on, every
   reference cropped to it first. A reel or story is 9:16.
-- 24 frames a second in every stage; never 30 or 60 in one timeline.
+- A cinematic film is 24 frames a second in every stage; all other
+  movement is 30 to 60.
+- Films are made and delivered at 720p or 1080p only. A 720p shot may be
+  enlarged to 1080p by a plain resize, with no upscaler.
+- No generated person wears Emirati national dress or is presented as
+  Emirati, and no generated voice speaks Emirati dialect.
+- No generated music in a client piece until the licence is in place:
+  the shot list says music "none".
 - One folder per film; each file named by its shot number.
 - No 4K: masters stay at 1920 on the long side. [judgment]
 
@@ -79,7 +86,7 @@ test is 4 s; Happy Wan has 480p). [judgment]
 Muse Video 2: 21 over 10 to 15 s without the clock; 22 silence about
 music or speech when neither is wanted; 23 automatic captions; 24 tiny
 distant faces; 25 a line of speech written twice; 26 fast hand-to-hand
-action without a Blender version; 27 the raw 720p clip as the master; 28
+action without a Blender version; 27 a raw clip passed as the master; 28
 files left only on the maker's server. [judgment]
 
 Happy Wan: 29 speech over about 2.5 words a second (the maker's limit is

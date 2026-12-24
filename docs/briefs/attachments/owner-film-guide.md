@@ -108,8 +108,9 @@ shared colour and grain.
 
 ## Where something else holds
 
-1. **4K.** The owner, 21 December (4vz): no 4K for now. Masters stay at
-   1920 on the long side; the finishing step takes the size as a setting.
+1. **Size.** The owner, 23 December (5ay): "yea no 4k. 1080p and 720p".
+   Films are made and delivered in those two sizes only, whatever the
+   guide says of 4K; nothing is enlarged past 1080p.
 2. **Rule 12.** Meta's own page says the character sheets go on every
    extension, or faces drift. Follow Meta where the call takes them.
 3. **Very short shots.** Meta: a shot under about 3 s inside one clip is

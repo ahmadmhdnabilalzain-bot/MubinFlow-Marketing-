@@ -1369,7 +1369,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4ry: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment. Rule: silence on social posts
-  approves after 48 hours. Revision rounds are two (4qr).
+  approves after 48 hours. One free round of changes on each piece (5ba).
 - 4rz: we never sell, register or resell domains, and never host (4qt); our help
   with going live is guidance only: the zip guides (4rx) and answers in the
   chat.
@@ -2126,3 +2126,21 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ax: both are our film agents' method, the shape follows the platform, and
   where a maker's page or an earlier decision of his differs the guide's last
   part says which holds (`docs/briefs/attachments/owner-film-guide.md`).
+- 5ay: films are made and delivered in 1080p and 720p only; no 4K request,
+  enlargement or export until he says so (4vz stands, without its month).
+- 5az: the whole pool is audited, conflicts first, topic by topic across all
+  packs; every question has one answer with its authority on file; everything he
+  said or shared is traced to where it stands and he is given that list, never
+  asked to recall it.
+- 5ba: each social piece carries one free round of changes; a website or a logo
+  keeps two (4qr). Silence still approves a social piece after 48 hours (4ry).
+- 5bb: pure black is free to use, in any piece, and no check fails for it
+  (replaces the black part of 4jg and 4sh-44); a brand website carries one of
+  three: live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is slow:
+  each is optimised as far as it goes and stays inside the...
+- 5bc: every no of his is a block in code, not only a line of text: the request,
+  the tool or the piece is refused before anything is made, sent or shown. All
+  his noes stand in one list, each with its block and a real attempt that was
+  refused; a no without both fails the checks. A no he takes back leaves the
+  list and its block together (5bb).

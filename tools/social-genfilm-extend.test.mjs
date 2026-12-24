@@ -38,7 +38,7 @@ test('an extending shot is planned as extend-video, not as a shot from '
 test('the model bills the source too: the price counts it', () => {
   const plain = priceOf(planShots(mk()));
   const ext = priceOf(planShots(mk({ extends: true })));
-  assert.equal(ext - plain, 4 * 50_000);
+  assert.equal(ext - plain, 4 * 80_000);
   assert.equal(sourceSeconds(planShots(mk())), 0);
   assert.equal(sourceSeconds(planShots({ shots: [{ scene: 'a', seconds: 3 },
     { scene: 'b', seconds: 2, extends: true }, { scene: 'c', seconds: 2,

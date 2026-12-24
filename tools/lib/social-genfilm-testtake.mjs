@@ -11,7 +11,7 @@ import { madeFile, readMade } from './social-genfilm-prepared.mjs';
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
 /** USD a second by model at the take's resolution (fal table). */
-const RATE = { muse_video_2_0: 0.08, happy_wan: 0.05 };
+const RATE = { muse_video_2_0: 0.08, happy_wan: 0.10 };
 
 const tested = (list, plan) => list.shotList.find((e) => e.person)
   ?? list.shotList.find((e) => e.shot === plan[0].id);

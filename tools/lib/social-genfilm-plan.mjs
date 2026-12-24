@@ -157,9 +157,9 @@ export function planShots(film) {
 }
 
 /** The film's cheapest honest price in USD millionths, from the table
- * `rate` (millionths a second at 480p) and the speech and picture
+ * `rate` (millionths a second at 720p) and the speech and picture
  * prices; shown to the order's cap check, never charged by this. */
-export const RATE = 50_000;
+export const RATE = 80_000;
 /** ElevenLabs music, micros a minute (media-gen prices-eleven). */
 export const MUSIC_MICROS = 150_000;
 export function priceOf(plan, { rate = RATE, speech = 100,
