@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { runScriptTests } from './lib/script-test.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = "skills/seo-specialist";
 const LIB = join(PACK, "library", "s3");

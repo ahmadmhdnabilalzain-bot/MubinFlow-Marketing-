@@ -8,7 +8,7 @@ import { run, similar, skeleton } from
   '../skills/logo-designer/scripts/mark-checks.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/logo-designer';
 const LIB = `${PACK}/library/j7`;

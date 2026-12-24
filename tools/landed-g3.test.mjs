@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { nonEmpty } from './lib/non-empty.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(ROOT, ...p), 'utf8');

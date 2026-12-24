@@ -8,7 +8,7 @@ import path from 'node:path';
 import { checkCube } from '../skills/colourist/scripts/lut-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/colourist';
 const LIB = path.join(PACK, 'library/m8');

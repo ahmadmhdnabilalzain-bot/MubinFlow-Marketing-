@@ -10,7 +10,7 @@ import { check } from
   '../skills/graphic-designer/scripts/asset-spec-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/graphic-designer';
 const LIB = path.join(PACK, 'library/f1');

@@ -10,7 +10,7 @@ import { checkTags, contrast, parseColour } from
   '../skills/colourist/scripts/colour-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/colourist';
 const LIB = path.join(PACK, 'library/h3');

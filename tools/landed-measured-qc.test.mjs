@@ -8,7 +8,7 @@ import { probeReport } from
   "../skills/quality-reviewer/scripts/probe-report.mjs";
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = "skills/quality-reviewer";
 const read = (p) => fs.readFileSync(p, "utf8");

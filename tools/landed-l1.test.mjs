@@ -8,7 +8,7 @@ import { feasibility } from
   '../skills/performance-lead/scripts/learning-feasibility.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const DIR = 'skills/performance-lead';
 const L = 'library/l1/';

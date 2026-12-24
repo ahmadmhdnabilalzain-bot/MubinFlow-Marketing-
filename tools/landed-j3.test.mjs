@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { run } from '../skills/business-kit-designer/scripts/doc-checks.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/business-kit-designer';
 const LIB = `${PACK}/library/j3`;

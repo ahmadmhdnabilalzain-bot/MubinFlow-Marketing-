@@ -11,7 +11,7 @@ import { lint } from "../skills/quality-reviewer/scripts/arabic-lint.mjs";
 import { sniff } from "../skills/quality-reviewer/scripts/c2pa-sniff.mjs";
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = "skills/quality-reviewer";
 const D = "library/review-method";
@@ -80,7 +80,7 @@ test("each file says what was run or read, and what could not be", () => {
   const idx = pack(INDEX);
   assert.match(idx, /What this unit did not close/);
   assert.match(pack(`${D}/provenance-check.md`),
-    /Needs the owner|Needs the|managing-director agent/i);
+    /needs the owner/i);
 });
 
 test("the playbooks have steps, a gate and two worked examples", () => {

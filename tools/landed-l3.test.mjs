@@ -8,7 +8,7 @@ import { runScriptTests } from './lib/script-test.mjs';
 import { nonEmpty } from './lib/non-empty.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = "skills/marketing-strategist";
 const LIB = join(PACK, "library", "l3");

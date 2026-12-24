@@ -8,7 +8,7 @@ import path from 'node:path';
 import { check, blurPx } from '../skills/compositor/scripts/comp-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/compositor';
 const LIB = path.join(PACK, 'library/h5');

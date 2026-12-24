@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import { run } from '../skills/film-editor/scripts/edit-checks.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/film-editor';
 const LIB = `${PACK}/library/h4`;

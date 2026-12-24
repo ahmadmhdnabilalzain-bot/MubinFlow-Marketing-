@@ -9,7 +9,7 @@ import { checkLine } from
   '../skills/creative-director/scripts/copy-lines.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const PACKS = {

@@ -13,7 +13,7 @@ import { mixFloor } from
   '../skills/marketing-strategist/scripts/mix-floor.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const L = 'library/m14/';
 const PACKS = {

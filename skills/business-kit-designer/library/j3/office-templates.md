@@ -93,4 +93,5 @@ Each choice names why the nearest alternative fails here (4gx).
 deck in Word and PowerPoint, plus an Arabic letter the client chose.
 The writer test
 found the quote's table lacked a repeat header; fixed and re-tested.
-Paid fonts and Microsoft 365 are the client's own spend.
+Paid fonts and Microsoft 365 are the client's own spend. A new
+paid tool of ours needs the owner.

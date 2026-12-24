@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import { checkShots } from '../skills/film-editor/scripts/otio-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const FE = 'skills/film-editor';
 const VE = 'skills/video-editing';

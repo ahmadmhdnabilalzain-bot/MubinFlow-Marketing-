@@ -10,7 +10,7 @@ import { checkSpf, checkDmarc } from
 import { evaluate } from '../skills/performance-lead/scripts/alert-check.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACKS = {
   co: {

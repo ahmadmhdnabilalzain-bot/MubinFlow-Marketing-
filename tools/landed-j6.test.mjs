@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import { run } from '../skills/logo-designer/scripts/logo-checks.mjs';
 
 const OWN =
-  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+  /needs?\s+the\s+owner|ask the owner|until the owner/i;
 
 const PACK = 'skills/logo-designer';
 const LIB = `${PACK}/library/j6`;
