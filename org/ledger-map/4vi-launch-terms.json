@@ -1574,9 +1574,9 @@
   "grade": "partial",
   "evidence": [
    "tools/lib/card-preview.mjs",
-   "tools/prompt-door.test.mjs: the gateway refuses, before it pays, what has no record",
-   "tools/prompt-door.test.mjs: no source file calls a maker host past the gateway"
+   "tools/prompt-door.test.mjs",
+   "docs/verification/prompt-door.md"
   ],
-  "why": "the gateway refuses a maker without its record; some roads still lack the write step (docs/verification/prompt-door.md)"
+  "why": "no record, no payment; some roads still lack the write step"
  }
 ]
