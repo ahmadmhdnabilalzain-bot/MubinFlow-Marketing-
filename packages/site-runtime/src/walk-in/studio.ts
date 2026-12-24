@@ -3,7 +3,7 @@
 // is loaded: the light is built here from the brand's ink.
 import {
   BackSide, BoxGeometry, CanvasTexture, Color, DirectionalLight, Group,
-  Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, Scene,
+  Mesh, MeshBasicMaterial, PlaneGeometry, PMREMGenerator, PointLight, Scene,
   SRGBColorSpace, WebGLRenderer, type Object3D, type Texture,
 } from "three";
 
@@ -22,15 +22,15 @@ function panel(w: number, h: number, power: number, tint: string,
 export function studioLight(renderer: WebGLRenderer): Texture {
   const room = new Scene();
   room.add(new Mesh(new BoxGeometry(30, 30, 30),
-    new MeshBasicMaterial({ color: 0x1d2027, side: BackSide })));
+    new MeshBasicMaterial({ color: 0x1f1f21, side: BackSide })));
   // even from side to side, so the three leaves read as one metal
-  room.add(panel(30, 6, 1.3, "#d2d6de", [0, 7, 11]),
-    panel(12, 3, 2.6, "#fff8ee", [0, 9, 6]),
+  room.add(panel(30, 6, 1.3, "#d5d8df", [0, 7, 11]),
+    panel(12, 3, 1.8, "#f1f2f6", [0, 9, 6]),
     panel(20, 0.7, 3, "#ffffff", [0, 8, 1]),
-    panel(30, 4, 1.2, "#b4bac4", [0, 1.5, 11]),
-    panel(30, 4, 0.55, "#979da8", [0, -2.5, 10]),
-    panel(2, 9, 1.4, "#dfe5f0", [11, 3, 3]),
-    panel(2, 9, 1.4, "#dfe5f0", [-11, 3, 3]));
+    panel(30, 4, 1.2, "#bbc0c9", [0, 1.5, 11]),
+    panel(30, 4, 0.75, "#9da2ac", [0, -2.5, 10]),
+    panel(2, 9, 2.4, "#dbe0e8", [11, 3, 3]),
+    panel(2, 9, 2.4, "#dbe0e8", [-11, 3, 3]));
   const pmrem = new PMREMGenerator(renderer);
   const env = pmrem.fromScene(room, 0.035).texture;
   pmrem.dispose();
@@ -43,10 +43,20 @@ export function studioLight(renderer: WebGLRenderer): Texture {
   return env;
 }
 
-export function keyLight(): DirectionalLight {
-  const key = new DirectionalLight(0xfff2df, 1.1);
-  key.position.set(-1, 7, 4);
-  return key;
+/** One soft key high on the left: the near leaf is brightest and the
+ * light falls away across the folio. */
+export function keyLight(): Group {
+  const sun = new DirectionalLight(0xf2f3f7, 0.5);
+  sun.position.set(-1, 7, 4);
+  const near = new PointLight(0xf0f2f8, 11, 0, 2);
+  near.position.set(-3.4, 2.7, 1.6);
+  return new Group().add(sun, near);
+}
+
+/** The ink behind the folio, lifting a little toward the horizon. */
+export function backdrop(ink: string): CanvasTexture {
+  return fade([[0, ink], [0.4, ink], [0.68, "#151a22"], [0.85, ink],
+    [1, ink]], false);
 }
 
 function fade(stops: [number, string][], radial: boolean): CanvasTexture {
@@ -88,15 +98,15 @@ export function floor(model: Object3D, ink: string): Group {
   });
   const rgb = [1, 3, 5].map((i) => parseInt(ink.slice(i, i + 2), 16));
   const a = (v: number) => `rgba(${rgb.join(",")},${v})`;
-  const veil = sheet(fade([[0, a(0.955)], [0.3, a(0.975)], [0.55, a(1)],
+  const veil = sheet(fade([[0, a(0.92)], [0.3, a(0.975)], [0.55, a(1)],
     [0.8, a(1)], [1, a(0)]], true), 30, 14, 0.001, 1);
-  const shadow = sheet(fade([[0, "rgba(0,0,0,0.75)"],
-    [0.55, "rgba(0,0,0,0.45)"], [1, "rgba(0,0,0,0)"]], true),
-    7.6, 1.5, 0.002, 2);
+  const shadow = sheet(fade([[0, "rgba(0,0,0,0.92)"],
+    [0.55, "rgba(0,0,0,0.65)"], [1, "rgba(0,0,0,0)"]], true),
+    7.2, 1.1, 0.002, 2);
   shadow.position.z = -0.15;
   // the soft pool of light on the floor in front of the folio
-  const pool = sheet(fade([[0, "rgba(128,140,160,0.3)"],
-    [0.6, "rgba(128,140,160,0.13)"], [1, "rgba(120,132,152,0)"]], true),
+  const pool = sheet(fade([[0, "rgba(128,140,160,0.2)"],
+    [0.6, "rgba(128,140,160,0.09)"], [1, "rgba(120,132,152,0)"]], true),
     9, 2.6, 0.0015, 2);
   pool.position.z = 0.6;
   g.add(mirror, veil, pool, shadow);

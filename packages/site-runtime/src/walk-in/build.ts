@@ -61,7 +61,8 @@ async function pages(spec: WalkInSpec, from: string, out: string,
     const html = await read(path.resolve(from, l.page));
     const found = html === null ? ["there is no page"] : pageFaults(html);
     faults.push(...found.map((f) => `${l.page}: ${f}`));
-    await writeFile(path.join(out, l.page), html ?? wrapLines(stubPage(spec, l)));
+    await writeFile(path.join(out, l.page),
+      html ?? wrapLines(stubPage(spec, l)));
   }
   if (faults.length && !trial) {
     throw new Error("walk-in: the opening must lead to full product " +
@@ -74,7 +75,8 @@ async function pages(spec: WalkInSpec, from: string, out: string,
     if (html === null && !trial) {
       throw new Error(`walk-in: there is no page ${l.href}`);
     }
-    await writeFile(path.join(out, l.href), html ?? wrapLines(stubLink(spec, l.label)));
+    await writeFile(path.join(out, l.href),
+      html ?? wrapLines(stubLink(spec, l.label)));
   }
 }
 

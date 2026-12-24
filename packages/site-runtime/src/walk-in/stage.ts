@@ -36,7 +36,7 @@ function plates(o: StageOptions, b: Built, s: State): void {
     const f = l.surface;
     // under the screen's left edge, where the folio carries its name
     const at = [0, 1, 2].map((k) => f.centre[k]! - f.right[k]! *
-      (f.width / 2) - f.up[k]! * (l.recess / 2 + 0.145) +
+      (f.width / 2) - f.up[k]! * (l.recess / 2 + 0.135) +
       f.normal[k]! * 0.02) as [number, number, number];
     o.plate(i, ...projectPoint(at, s.shown!, s.view, FOV));
   });

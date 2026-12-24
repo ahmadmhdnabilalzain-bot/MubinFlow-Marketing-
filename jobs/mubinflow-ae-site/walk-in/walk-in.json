@@ -34,9 +34,9 @@
    "screen": {
     "file": "screens/broker-home.webp",
     "focus": [
-     0.176,
-     0.503,
-     0.265
+     0.175,
+     0.499,
+     0.262
     ]
    }
   },
@@ -47,9 +47,9 @@
    "screen": {
     "file": "screens/marketing-concepts.webp",
     "focus": [
-     0.008,
+     0.005,
      0,
-     0.65
+     0.668
     ]
    }
   },
@@ -60,9 +60,9 @@
    "screen": {
     "file": "screens/projects-project-home.webp",
     "focus": [
-     0.662,
-     0.152,
-     0.322
+     0.668,
+     0.161,
+     0.304
     ]
    }
   }

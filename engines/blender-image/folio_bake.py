@@ -14,7 +14,7 @@ def face_uvs(mesh, slot):
         for loop in poly.loop_indices:
             co = mesh.vertices[mesh.loops[loop].vertex_index].co
             uv.data[loop].uv = ((co.x + 1) / 2 * 0.99,
-                                (slot + co.z / 1.94 * 0.97) / 3.05) \
+                                (slot + co.z / 2.0 * 0.97) / 3.05) \
                 if front else (0.999, 0.999)
 
 

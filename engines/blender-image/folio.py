@@ -17,12 +17,12 @@ sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 from folio_cuts import box, cut, plan_cutters  # noqa: E402
 from folio_bake import bake_occlusion  # noqa: E402
 
-LEAF_W, LEAF_H, THICK = 2.0, 1.94, 0.1
-SCREEN_W, SCREEN_H, SCREEN_Z = 1.80, 1.17, 1.22
+LEAF_W, LEAF_H, THICK = 2.0, 2.0, 0.1
+SCREEN_W, SCREEN_H, SCREEN_Z = 1.80, 1.17, 1.29
 # the lit screen, 16:10, inside a thin black margin of glass
 LIT_W, LIT_H = 1.72, 1.075
 DEPTH, BEVEL, GAP = 0.03, 0.022, 0.012
-ANGLE, SEAM = math.radians(24), 0.425
+ANGLE, SEAM = math.radians(28), 0.475
 
 
 def rounded(w, h, r, cx, cz, seg=12):
@@ -107,7 +107,7 @@ def body(name, mats):
 
 def knuckle(name, x, y, z0, height, radius, mats):
     """One hinge knuckle: a turned pin with rounded shoulders."""
-    b = radius * 0.3
+    b = radius * 0.14
     profile = [(radius - b * (1 - s), z0 + b * (1 - c)) for s, c in arc(2)]
     profile += [(radius - b * (1 - c), z0 + height - b * (1 - s))
                 for s, c in arc(2)]
@@ -136,12 +136,12 @@ def brushed(size=512):
     rng = np.random.default_rng(7)
     noise = rng.random((size, size))
     kernel = np.zeros(size)
-    kernel[:size // 3] = 3 / size
+    kernel[:size // 6] = 6 / size
     smear = np.fft.irfft(np.fft.rfft(noise, axis=1) *
                          np.fft.rfft(kernel), n=size, axis=1)
     smear = (smear + np.roll(smear, 1, 0)) / 2
     lines = (smear - smear.mean()) / np.abs(smear - smear.mean()).max()
-    rough = np.clip(0.42 + lines * 0.07, 0, 1)
+    rough = np.clip(0.42 + lines * 0.11, 0, 1)
     slope = (np.roll(lines, -1, 0) - np.roll(lines, 1, 0)) * 0.12
     normal = np.dstack([np.zeros_like(slope), -slope, np.ones_like(slope)])
     normal /= np.linalg.norm(normal, axis=2, keepdims=True)
@@ -194,7 +194,7 @@ def leaf(i, x, y, turn, mats):
     root.rotation_euler = (0, 0, turn)
     part = body(f"body{i}", mats)
     cutters = [box(f"seam{i}", (-LEAF_W / 2, SEAM), (LEAF_W / 2, SEAM),
-                   0.014, 0.01, mats)]
+                   0.017, 0.012, mats)]
     if i == 2:
         cutters += plan_cutters(mats)
     cut(part, cutters)
@@ -207,11 +207,11 @@ def leaf(i, x, y, turn, mats):
 def build():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     maps = brushed()
-    mats = [material("metal", (0.19, 0.196, 0.208), 1.0, 0.42, maps),
+    mats = [material("metal", (0.125, 0.129, 0.137), 1.0, 0.36, maps),
             material("glass", (0.002, 0.002, 0.003), 0.0, 0.08),
-            material("edge", (0.3, 0.31, 0.33), 1.0, 0.3),
-            material("pin", (0.11, 0.115, 0.125), 1.0, 0.38),
-            material("cut", (0.62, 0.64, 0.68), 1.0, 0.36)]
+            material("edge", (0.31, 0.32, 0.345), 1.0, 0.26),
+            material("pin", (0.22, 0.228, 0.243), 1.0, 0.3),
+            material("cut", (0.62, 0.65, 0.7), 1.0, 0.36)]
     half = LEAF_W / 2
     hinge = half + GAP / 2
     # outer leaves swing their free edge toward the visitor
@@ -222,9 +222,9 @@ def build():
               leaf(2, hinge + out, fore, -ANGLE, mats)]
     for side in (-1, 1):
         for j, z in enumerate((0.14, 1.12)):
-            for k in range(3):
-                knuckle(f"hinge{side}{j}{k}", side * hinge, -0.048,
-                        z + k * 0.124, 0.123, 0.028, mats)
+            for k in range(4):
+                knuckle(f"hinge{side}{j}{k}", side * hinge, -0.05,
+                        z + k * 0.098, 0.096, 0.029, mats)
     bake_occlusion(bodies, mats)
 
 

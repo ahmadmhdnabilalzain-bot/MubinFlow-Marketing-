@@ -17,7 +17,7 @@ body{margin:0;background:var(--ink);color:var(--paper);
 font-family:wi,system-ui,sans-serif;line-height:1.5}
 a{color:var(--paper)}
 a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
-h1{font-size:clamp(2rem,3.5vw,4.4rem);font-weight:600;line-height:1.14;
+h1{font-size:clamp(2rem,3.5vw,4.4rem);font-weight:500;line-height:1.14;
 margin:0;letter-spacing:-.022em;text-wrap:balance}
 .wi-head{padding:clamp(1.2rem,10vh,8rem) 7vw 0;position:relative;z-index:2;
 pointer-events:none}
@@ -31,7 +31,7 @@ font-size:clamp(.9rem,1.05vw,1.2rem)}
 .wi-links{display:flex;gap:1.05rem;align-items:center;flex-wrap:wrap;
 font-size:.92rem}
 .wi-links a{font-weight:500}
-.wi-button,.wi-outline{padding:.65rem 1.05rem;border-radius:.5rem;
+.wi-button,.wi-outline{padding:.55rem 1rem;border-radius:.5rem;
 text-decoration:none;border:1px solid var(--accent)}
 .wi-links .wi-button{background:var(--accent);color:var(--ink)}
 .wi-outline{border-color:var(--slate)}
@@ -61,7 +61,7 @@ bottom:7vh;margin:0;grid-template-columns:repeat(3,1fr)}
 .wi-3d[data-ready] .wi-leaf{position:absolute;left:0;top:0;z-index:3;
 white-space:nowrap;will-change:transform}
 .wi-3d[data-ready] .wi-card{display:none}
-.wi-3d .wi-name{font-size:clamp(.75rem,1.08vw,1.3rem);font-weight:400;
+.wi-3d .wi-name{font-size:clamp(.75rem,1.14vw,1.35rem);font-weight:400;
 text-shadow:0 1px 2px var(--ink)}
 .wi-head,.wi-3d .wi-leaf{transition:opacity .25s}
 .wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf,

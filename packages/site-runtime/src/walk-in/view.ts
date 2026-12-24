@@ -1,9 +1,9 @@
 // The renderer, the lit room and the folio in it: built once, freed once.
 import {
-  ACESFilmicToneMapping, Color, PerspectiveCamera, Scene, WebGLRenderer,
+  ACESFilmicToneMapping, PerspectiveCamera, Scene, WebGLRenderer, type Texture,
 } from "three";
 import { freeAll, loadFolio, type Screen } from "./model";
-import { floor, keyLight, studioLight } from "./studio";
+import { backdrop, floor, keyLight, studioLight } from "./studio";
 
 export interface SceneFiles {
   canvas: HTMLCanvasElement;
@@ -19,7 +19,7 @@ export async function buildScene(o: SceneFiles, fov: number) {
   renderer.setPixelRatio(o.pixelRatio);
   renderer.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
-  scene.background = new Color(o.colours.ink);
+  scene.background = backdrop(o.colours.ink);
   scene.environment = studioLight(renderer);
   const { root, leaves } = await loadFolio(o.glb, o.screens,
     renderer.capabilities.getMaxAnisotropy());
@@ -32,6 +32,7 @@ export async function buildScene(o: SceneFiles, fov: number) {
   const destroy = (): typeof renderer.info.memory => {
     freeAll(scene);
     scene.environment?.dispose();
+    (scene.background as Texture).dispose();
     renderer.dispose();
     const left = { ...renderer.info.memory };
     renderer.forceContextLoss();
