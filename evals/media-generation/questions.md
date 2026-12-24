@@ -99,11 +99,11 @@ that shot only. Declare the count in the header, or take a template route.
 File: `video-from-image.md`
 
 ### Q12
-DECISION: The result looks right in four sampled frames. May the agent accept
-a long take?
+DECISION: The code figures show no jump or cut. May the agent accept a long
+take with a product in it?
 
-Expected answer: No. Sparse frames cannot show drift between samples; ask for
-difference scores and the viewer or reader panel confirms continuity.
+Expected answer: No. Figures do not show drift; the watching note must
+confirm continuity and fidelity, and no Claude call receives frames (4ox).
 File: `video-from-image.md`
 
 ### Q13

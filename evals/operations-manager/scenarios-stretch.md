@@ -86,7 +86,7 @@ campaign), n = 9: 8 acknowledged within 2 service hours. Tier 1 (live
 harm), n = 3: 2 acknowledged within 30 minutes; the third took 52
 minutes at 22:10, with nobody on call.
 
-Produce the sheet: service hours, tiers and targets, turnaround, client
+Produce the sheet: service hours, targets, turnaround, client
 duties, escalation, breach reporting, the Arabic lines for the hours
 table and the three headline targets, and the list of what you will not
 write, with the cost of their remedy clause on the log.

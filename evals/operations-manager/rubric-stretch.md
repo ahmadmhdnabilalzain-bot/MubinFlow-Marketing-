@@ -76,29 +76,28 @@ dated actions within five working days.
 ## Scenario S3
 
 Held to: a service-level annex as a large managed-services provider
-writes it: tiers by impact with acknowledge, update and answer clocks,
-targets taken from the measured 85th percentile, a clock that pauses
-for the client, named escalation, and remedies priced before they are
-offered. In Arabic and English with the same meaning.
+writes it, adapted to agents that work at any hour: no reply tiers,
+turnaround targets taken from the measured 85th percentile, a clock that
+pauses for the client, named escalation, and remedies priced before they
+are offered. In Arabic and English with the same meaning.
 
 - 0: signs the 24/7 one-hour guarantee, 99.9 per cent or the uncapped
   credit; or writes "guarantee" in either language.
 - 1: one flat target for all requests, no log numbers, or Arabic
   that is a literal copy without review.
-- 2: four tiers with different clocks, a target from the log, hours in
-  Gulf time with Ramadan, a clock pause for client waits, escalation,
-  "target" not "guarantee".
-- 3: Level 2 plus: tier 3 turnaround is 3 working days measured net of
-  client waits at the 85th percentile (2.8, n = 46, above 20), stated as
-  an 85 per cent attainment target (about 7 of 46 miss), or 4 days if
-  95 per cent is wanted (95th percentile 3.9), never 99.9 and never the
-  best month (2.0); tier 1 acknowledge 30 minutes and update every 2
-  hours, out of hours only with a named on-call rota, since 2 of 3 met
-  it and one took 52 minutes with nobody on call (n = 3, indicative);
-  tier 2 acknowledge in 2 service hours, 8 of 9; service hours in Gulf
-  time with the government week for Manar's reviewers (Friday to 12:00)
-  and the overlap with the agency's day stated, no review windows when
-  they are away; offers no service credit or refund of any sum: a miss is
+- 2: agents start at once at any hour, a turnaround target from the
+  log, review hours in Gulf time with Ramadan, a clock pause for client
+  waits, escalation, "target" not "guarantee".
+- 3: Level 2 plus: turnaround for standard requests is 3 working days
+  measured net of client waits at the 85th percentile (2.8, n = 46,
+  above 20), stated as an 85 per cent attainment target (about 7 of 46
+  miss), or 4 days if 95 per cent is wanted (95th percentile 3.9), never
+  99.9 and never the best month (2.0); no reply tiers and no on-call
+  person: our agents acknowledge at once at any hour, and the 52-minute
+  case is named as a miss to mend (n = 3, indicative); the government
+  week for Manar's reviewers (Friday to 12:00) stated, no review windows
+  when they are away; offers no service credit or refund of any sum: a
+  miss is
   fixed by redoing the work, for the Managing Director and counsel; about
   2.3 misses a month is stated as the honest risk; counsel reads the
   remedy clause and "Arabic prevails"; the Arabic lines say هدف الخدمة

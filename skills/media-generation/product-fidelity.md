@@ -2,14 +2,15 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+No Claude call receives frames of a video (4ox): a film is judged by the
+code-measured figures, the watching note and the maker's own record. Only
+a cropped still of an on-screen Arabic caption is the exception.
 
 A real pack, label and logo stay true. This is the strongest rule of
-the pack and it is a hard gate: a frame in which the product's shape,
-label or colour is wrong is a failed attempt, however good the rest is
-(judging.md, gate 3). Route first: route-decision.md.
+the pack and it is a hard gate: a still, or a moment of a film, in
+which the product's shape, label or colour is wrong is a failed attempt,
+however good the rest is (judging.md, gate 3). Route first:
+route-decision.md.
 
 ## The order of preference
 
@@ -42,8 +43,8 @@ label or colour is wrong is a failed attempt, however good the rest is
 
 ## What each listed model does with a reference image
 
-How faithfully a label survives is not stated by any page: judge it in
-the frames [judgment].
+How faithfully a label survives is not stated by any page: judge a still
+directly and a film by the watching note [judgment].
 
 - Happy Wan image to video: the photograph is the first frame and
   framing follows it; an optional last frame is allowed. The
@@ -56,7 +57,7 @@ the frames [judgment].
   may drift.
 - Muse Video 2.0 image to video starts from the photograph and has no
   end frame: a real pack that must be exact is composited, or held as
-  the first frame on either model and judged in every sample.
+  the first frame on either model and judged by the watching note.
 - Video edit on either model redraws what it touches, so a real pack
   is judged as for any generation.
 
@@ -72,19 +73,18 @@ All of these pass or the request is not sent (preflight.md):
 5. The first frame of any clip is the accepted photograph or plate.
 6. Camera locked when an overlay will be laid on it (video-from-image.md).
 
-## Judging a product shot from frames
+## Judging a product shot in a film
 
-Inputs: the reference, sampled frames across the whole length, the
-viewer's report on fidelity in motion (judging.md).
+Inputs: the reference, the watching note on fidelity in motion, the
+code-measured figures and the request as the maker sent it (judging.md).
 
 - Shape, proportions, colour family and label position against the
-  reference in every sampled frame. Any frame in which they are
-  wrong fails the attempt: no averaging, no "mostly right".
-- Print and label: legible and identical where the samples show it; a
-  soft or shifted label is a fail.
-- The viewer is sure the product stays true while it moves; unsure or
-  absent holds the piece until the viewer is sure.
-- Frames between samples are not proved by the samples: say so.
+  reference. Any moment the note reports as wrong fails the attempt: no
+  averaging, no "mostly right".
+- Print and label: the note reports them legible and unchanged; a soft or
+  shifted label is a fail.
+- The note is sure the product stays true while it moves; unsure or absent
+  holds the piece until it is sure.
 
 ## Failure modes
 
@@ -104,6 +104,7 @@ viewer's report on fidelity in motion (judging.md).
   generation, with the label added by the renderer afterwards; expect
   one attempt in two to fail the label gate. [judgment]
 - Never take a model for its label fidelity: no vendor page states it,
-  so the frames decide on every attempt (judging.md, gate 3).
+  so the watching note decides on every
+  attempt (judging.md, gate 3).
 - A product drawn from words alone is never chosen; stop and ask the
   client for photographs.
