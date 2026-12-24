@@ -16,8 +16,9 @@ C73. **Never** idle bounce, spin or pulse (one slow lead loop, a loading
   shimmer, are free); **instead** movement with a cause [code] (B29)
 C74. **Never** typing for show (letters decoding as a thing opens, ghost text in
   a field, are free); **instead** whole words [eye]
-C75. **Never** a self-running marquee of logos or words (big words the scroll
-  moves are free); **instead** the few that matter [code]
+C75. **Never** a self-running marquee of logos or words (free: real partners,
+  slow, in the footer; or big words the scroll moves); **instead** the few that
+  matter [code]
 C76. **Never** all cards tilting at once; **instead** one leans, 8 degrees at
   most; hovered: straight, 1.04, lit border, others dim [eye] (B29)
 C77. **Never** numbers counting up for show (a digit that rolls when live data

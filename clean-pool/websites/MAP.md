@@ -7,7 +7,7 @@ A row names a folder and its pages: `blacklist/` colour is
 | I need | open |
 |---|---|
 | what a great site does; the top rules (R) | `standard/` cases-share rules |
-| what is banned (B, C), by subject | `blacklist/` 3d arabic broken colour components drawn first-screen index layout money movement phone pictures process speed surface tools type whole-page words |
+| what is banned (B, C), by subject | `blacklist/` 3d arabic broken colour components drawn first-screen hosting index layout money movement phone pictures process speed surface tools type whole-page words |
 | one site studied; which to open | `cases/` finder and `cases/*.md`, one a site |
 | idea, story, first screen, pages | `concept/` brief concepts grid-and-tools idea index live-or-prepared missing no-case pictures story |
 | layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask enquire film index phone reduced-motion scroll-scene states type walk-in |
@@ -23,12 +23,13 @@ A row names a folder and its pages: `blacklist/` colour is
 
 ## Who opens what (the door reads this table)
 
-Before it starts, a seat is given every `.md` file of its folders, whole, and
-`cases/finder.md`. A folder with no file yet gives nothing.
+Before it starts, a seat is given what its row names, in that order, whole,
+and `cases/finder.md`. `x/` is every page in the folder. A folder enters a
+row only once it has a page: an empty one stops the step.
 
 | family | folders |
 |---|---|
-| concept | standard, blacklist, concept, motion |
-| design | standard, blacklist, concept, motion, pictures, words |
-| motion | standard, blacklist, motion |
-| build | standard, blacklist, build, motion, 3d, speed |
+| concept | concept/, standard/, blacklist/, motion/ |
+| design | concept/, standard/, blacklist/, motion/ |
+| motion | motion/, standard/, blacklist/ |
+| build | build/, motion/, standard/, blacklist/, 3d/, speed/ |
