@@ -11,6 +11,7 @@ import { CARD_ART, distinctCardFaults } from './gate-rules-card.mjs';
 import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
+import { writerSystem } from './card-write.mjs';
 import { warnOver } from './size-warn.mjs';
 import { CARD_ASK, cardExactFaults } from './opening-moments.mjs';
 import { studyIndex } from './study-lines.mjs';
@@ -47,11 +48,7 @@ export const seatsOf = (m) => [
   { lens: 'brand-led', tag: 'b', model: m.sonnet, role: 'copywriter',
     angle: 'Start from the client\'s own words and taste: the feeling '
       + 'the brand asks for, carried by the first screen.' }];
-
-export const writerSystem = (seat) => 'You are a senior art director '
-  + 'drafting website concept cards. You read the sheet below and '
-  + `nothing else. Your lens: ${seat.lens}. Be specific and fresh, `
-  + 'never generic. Answer JSON only.';
+export { writerSystem };
 
 /** What is asked beside the seven fields (5af, 5ag, 5bb, 4qg). */
 const beside = (arabic) => 'reaches: how it reaches the reference sites of '
@@ -106,7 +103,7 @@ export const draftTokens = (sheet, seat) => estimateSeatTokens(
 
 async function writeOne(seat, sheet, round, d, extra) {
   const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
-    task: writerTask(sheet, seat, extra) });
+    task: writerTask(sheet, seat, extra), cardWrite: true });
   let costUsd = 0;
   try {
     const r = await withUsage({ job: d.job, step: STEP_CARDS,
