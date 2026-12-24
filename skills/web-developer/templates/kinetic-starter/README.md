@@ -12,7 +12,8 @@ This starter is a ground, not the depth of a brand website (`LEDGER.md`
 ## Use it
 
 Copy the folder into the client's workspace with `site_workspace`, then
-change only the content and brand tokens:
+keep only the plumbing; layout, type and story are the client's own
+(4tj). Edit:
 
 - Copy: `index.html` (every `REPLACE:` marker) and the phrases in
   `src/wall.js`. Keep British spelling, write real words, no filler.

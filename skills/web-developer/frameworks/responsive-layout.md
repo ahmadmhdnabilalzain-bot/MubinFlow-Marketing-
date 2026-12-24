@@ -97,7 +97,7 @@ failure modes.
 ## Layout patterns that work
 
 - Stack, then split: single column on phone, two columns at 768 for
-  content and proof, three only for cards.
+  content and proof, never a row of equal cards.
 - Tables: on phone, turn rows into labelled cards or scroll the table
   inside its own region with a visible hint.
 - Navigation: a visible primary action and a menu button on phone.
