@@ -26,3 +26,38 @@ skills/business-kit-designer/library/j3/sector-government.md	68	fa91cb9bd07e	-	0
 skills/business-kit-designer/library/j3/sector-real-estate.md	70	025501c62cec	-	0	Reserves permit number and QR before property design starts.
 skills/business-kit-designer/library/j3/sector-retail.md	71	7259c9ceefb9	-	0	Shows prices and unit prices on shelf and promotion pieces.
 skills/business-kit-designer/library/j3/tender-pack.md	72	a52fc7e7ea9d	-	0	Follows a tender's structure and keeps price out of technical.
+skills/business-kit-designer/library/m7/arabic-in-office-tools.md	139	963b183b1d4d	-	0	Sets Arabic direction in Office and Google templates, then tests.
+skills/business-kit-designer/library/m7/choosing-process-and-finish-by-item.md	98	b48cdefa651d	-	0	Picks process, stock and one finish for each kit item.
+skills/business-kit-designer/library/m7/digital-business-card.md	55	fe58385d776f	-	0	Writes offline digital card pages with vCard QR and tag.
+skills/business-kit-designer/library/m7/dtp-tools-and-dielines.md	74	0c6a17626b29	-	0	Uses Scribus or vendor dielines where clients lack Adobe.
+skills/business-kit-designer/library/m7/einvoice-layout.md	92	2f423b4d853b	-	0	Lays out invoice slots that the client's adviser confirms.
+skills/business-kit-designer/library/m7/email-client-feature-data-css.md	211	266ecf00374c	-	0	Tells which mail clients keep layout CSS like flex.
+skills/business-kit-designer/library/m7/email-client-feature-data-signature.md	129	19989218ceaf	-	0	Tells which clients keep spacing and links, plus Gmail signatures.
+skills/business-kit-designer/library/m7/email-client-feature-data.md	299	4870df4da4b5	-	0	Gives support for tables, direction and images per client.
+skills/business-kit-designer/library/m7/email-client-support-tables.md	159	968e8dedc447	-	0	Builds bilingual signatures that survive dark mode and Outlook.
+skills/business-kit-designer/library/m7/email-signature-clients.md	129	ca083a983f80	-	0	Handles how Gmail, Outlook and Apple Mail treat signatures.
+skills/business-kit-designer/library/m7/ghostscript-pdfx-switches.md	176	a5c0d647ea6d	-	0	Builds PDF/X files with Ghostscript and never claims conformance.
+skills/business-kit-designer/library/m7/guideline-to-kit.md	83	e95cc4e15b76	-	0	Maps each guideline rule to kit items with a test.
+skills/business-kit-designer/library/m7/guideline-to-proof.md	78	9c1310c75776	-	0	Takes a signed guideline to a preflighted, proofed item.
+skills/business-kit-designer/library/m7/index.md	60	486fe819e6b9	-	0	Routes kit, signature and preflight questions to the right file.
+skills/business-kit-designer/library/m7/office-cloud-fonts.md	177	db73676d6c34	-	0	Picks or embeds fonts so client templates render alike.
+skills/business-kit-designer/library/m7/preflight-profiles.md	94	4a507a9a29d5	-	0	Checks fonts, boxes and ink before a PDF goes out.
+skills/business-kit-designer/library/m7/vcard-property-registry.md	180	9c428df372fb	0ea18d0a5248	1	Writes correct vCard properties for names, addresses and languages.
+skills/business-kit-designer/library/m7/word-direction-elements.md	130	d8a32c21b350	57567fdc198e	1	Repairs right-to-left elements inside a Word file.
+skills/business-kit-designer/owner-terms.md	37	1cc82ceec72c	-	0	Refuses refunds and third rounds, and escalates threats.
+skills/business-kit-designer/playbooks/build-the-data-sheet.md	97	0e667c7990d2	-	0	Builds one signed data sheet that feeds every kit item.
+skills/business-kit-designer/playbooks/deliver-editable-sources.md	95	90f90c798b04	185d4876df8f	1	Hands over editable Office, SVG and font files that open.
+skills/business-kit-designer/playbooks/find-the-direction.md	141	4e632744f39d	89c01c2ce22b	1	Chooses one tested design direction before any layout starts.
+skills/business-kit-designer/playbooks/hand-off-to-print.md	139	087f846fe062	-	0	Prepares print files, preflight and cover note for the printer.
+skills/business-kit-designer/playbooks/handle-a-printed-error.md	105	6a63d1abeb45	-	0	Compares every field of a misprint and costs each remedy.
+skills/business-kit-designer/playbooks/make-brochures-and-folders.md	101	5695733850e1	-	0	Cuts brochures, folders and roll-ups from approved profile copy.
+skills/business-kit-designer/playbooks/make-invoice-and-quotation.md	88	4da7e1a0cb03	-	0	Makes blank invoice and quotation layouts the accountant confirms.
+skills/business-kit-designer/playbooks/make-signage-artwork.md	105	966f39d3ea26	-	0	Produces sign and vehicle artwork on the maker's own template.
+skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md	89	c68a71db7e3d	-	0	Builds social and WhatsApp profile assets the client posts.
+skills/business-kit-designer/playbooks/make-the-business-card.md	216	a2a561580ea1	-	0	Designs cards from confirmed facts and a model reading panel.
+skills/business-kit-designer/playbooks/make-the-deck.md	97	1739e1e88aba	b9900ae16b98	1	Builds editable decks with a master per chosen language.
+skills/business-kit-designer/playbooks/make-the-email-signature.md	131	4fdb95bf0a0a	-	0	Builds text-based HTML signatures the client installs and checks.
+skills/business-kit-designer/playbooks/make-the-stamp-artwork.md	94	786090aba1d7	-	0	Draws licence-worded stamp artwork with no legal effect claimed.
+skills/business-kit-designer/playbooks/make-the-stationery.md	117	171555f82a8f	d89468b3ff2d	1	Makes letterhead, envelopes and slips from one colour recipe.
+skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md	209	a029a05d4e48	a55a8381aeec	1	Writes vCard and QR and decodes them before release.
+skills/business-kit-designer/playbooks/open-the-kit-job.md	147	bda2d4a9c3f2	-	0	Opens kit jobs with items, languages, identity and client steps.
