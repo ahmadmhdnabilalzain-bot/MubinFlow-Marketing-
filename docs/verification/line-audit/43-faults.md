@@ -102,3 +102,6 @@ One entry a fault. Line numbers are those before the mend.
   influencer work.
 - `skills/trend-analyst/tools.md` line 152.
   ScrapeCreators feed line read as usable now; it waits for the hold to lift.
+- `skills/trend-analyst/sources.md` line 3.
+  Header said every source was read on 2026-12-06; most later blocks carry
+  later dates.
