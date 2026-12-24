@@ -12,7 +12,8 @@ export const SIZES = {
   desk: { width: 1920, height: 1080, count: 150 },
   // half as wide as tall: the camera stands further off, so the subject
   // is whole from side to side
-  phone: { width: 450, height: 900, count: 60, fit: 2 },
+  // 5 s of film at 24; the scroll set takes every other frame, 60
+  phone: { width: 450, height: 900, count: 120, fit: 2 },
 };
 
 const sharp = createRequire(new URL(
@@ -21,12 +22,6 @@ const workspace = (file) => import(new URL(
   `../../packages/site-workspace/src/${file}.ts`, import.meta.url).href);
 
 const GROUND = '#101010';
-/** The sharpest change between neighbours that a soft shadow makes,
- * in levels of 255. */
-const STEP = 12;
-/** Read this far inside: the denoiser leaves odd pixels on the border. */
-const IN = 2;
-
 /** The writer's scene seen by one camera: an orbit of `count` views.
  * The floor only catches the shadow, so no floor or light edge can be
  * in a frame; the flat ground is laid under it after the render. */
@@ -57,30 +52,9 @@ export async function framesOf(render, spec, out) {
   return frames;
 }
 
-/** Throws where something hard crosses the top or a side of a frame: a
- * floor edge, or a subject cut by the frame. A soft shadow may. */
-export async function checkEdges(frames) {
-  for (const f of frames) {
-    const { data, info: { width, height, channels } } = await sharp(f)
-      .raw().toBuffer({ resolveWithObject: true });
-    const step = (x, y, x2, y2) => ([0, 1, 2].some((c) => Math.abs(
-      data[(y * width + x) * channels + c]
-      - data[(y2 * width + x2) * channels + c]) > STEP)
-      ? ` at ${x},${y}` : '');
-    let found = '';
-    const last = width - 1 - IN;
-    for (let x = IN + 1; x <= last && !found; x++) {
-      found = step(x, IN, x - 1, IN);
-    }
-    for (let y = IN + 1; y < height - IN && !found; y++) {
-      found = step(IN, y, IN, y - 1) || step(last, y, last, y - 1);
-    }
-    if (found) {
-      throw new Error(`${path.basename(f)}: an edge reaches the side of `
-        + `the frame${found}`);
-    }
-  }
-}
+/** Throws where something hard crosses the top or a side of a frame. */
+export const checkEdges = async (frames) =>
+  (await workspace('frame-pack')).checkEdges(frames);
 
 /** True when some frame holds a picture, not one flat colour. */
 export async function showsSomething(frames) {
@@ -91,30 +65,13 @@ export async function showsSomething(frames) {
   return false;
 }
 
-/** AVIF copies of one set under the set's weight, or an error. */
-async function encoded(frames, name, maxBytes) {
-  for (const quality of [55, 45, 35]) {
-    const out = [];
-    for (const [i, f] of frames.entries()) {
-      out.push({ path: `${name}/f${String(i).padStart(3, '0')}.avif`,
-        data: await sharp(f).avif({ quality, effort: 4 }).toBuffer() });
-    }
-    if (out.reduce((n, x) => n + x.data.length, 0) <= maxBytes) return out;
-  }
-  throw new Error(`the ${name} frames stay over ${maxBytes} bytes`);
-}
+/** At most `n` of the frames, evenly: the scroll set's own count. */
+export const thinned = (frames, n) => frames.filter((_, i) =>
+  i % Math.ceil(frames.length / n) === 0);
 
 /** The one tar of both sets, written to `out`. */
 export async function packFrames({ desk, phone, source, out }) {
-  const { FRAME_SHAPE } = await workspace('frame-set');
-  const { tarOf } = await workspace('tar');
-  const counts = { desk: desk.length, phone: phone.length };
-  const set = { path: 'set.json',
-    data: Buffer.from(JSON.stringify({ source, counts })) };
-  const made = tarOf([set,
-    ...await encoded(desk, 'desk', FRAME_SHAPE.desk.maxBytes),
-    ...await encoded(phone, 'phone', FRAME_SHAPE.phone.maxBytes)]);
-  if (!made.ok) throw new Error(`cannot pack ${made.name}`);
-  fs.writeFileSync(out, made.tar);
+  const { frameTar } = await workspace('frame-pack');
+  fs.writeFileSync(out, await frameTar({ desk, phone, source }));
   return out;
 }

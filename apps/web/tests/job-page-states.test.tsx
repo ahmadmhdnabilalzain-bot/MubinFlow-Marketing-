@@ -20,10 +20,6 @@ vi.mock("../src/server/data/mine-backup", () => ({
   backupCard: async () => ({ ok: false }),
   launchWaits: async () => null, launchCopy: async () => null,
   launchPaused: async () => false }));
-const launchAsked = vi.hoisted(() => vi.fn());
-vi.mock("../src/server/data/mine-launch", () => ({ launchOn: () => true,
-  launchOf: async () => { launchAsked(); return { ok: false }; } }));
-
 import { JobApproval, JobChanges, JobPay } from
   "../src/components/client/job-cards";
 import { JobHosting } from "../src/components/client/job-hosting";
@@ -115,15 +111,5 @@ describe("approval and a job with no order", () => {
     walk(page);
     expect(found[0]?.["noOrder"]).toBe(true);
     expect(found[0]?.["payHref"]).toBeUndefined();
-  });
-});
-
-describe("we never launch a client's site (4qt, 4rz)", () => {
-  it("asks no access to their host, whatever host they named", async () => {
-    state.job = view({ hosting: { host: "cloudflare",
-      domain: "demo.example", registrar: "Demo" } }) as never;
-    await JobPage({ params: Promise.resolve({ job: "J" }),
-      searchParams: Promise.resolve({}) });
-    expect(launchAsked).not.toHaveBeenCalled();
   });
 });

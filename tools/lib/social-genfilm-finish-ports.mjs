@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { LOUD, musicDoor } from './social-genfilm-finish.mjs';
+import { mixEffects } from './social-genfilm-effects.mjs';
 import { assemblePorts } from './social-genfilm-assemble-ports.mjs';
 
 const here = new URL('../../', import.meta.url);
@@ -43,6 +44,7 @@ export async function finishPorts(o = {}) {
     normalise: (file) => ln.normaliseLoudness(file, LOUD,
       { codec: 'AAC', kbps: 192 }),
     ...assemblePorts(o.assemble),
+    effects: mixEffects,
     ...(o.music ? { music: musicDoor(o) } : {}),
     /** The bed under the film's own sound at a fifth of its level,
      * faded out over the last second; the picture is copied. */

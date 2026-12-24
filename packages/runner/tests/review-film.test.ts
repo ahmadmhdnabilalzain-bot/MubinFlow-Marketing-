@@ -10,7 +10,8 @@ import {
 const ROOT = path.resolve(import.meta.dirname, "..", "..", "..");
 const LIMITS = { maxTurns: 6, maxSeconds: 30, maxCostMicros: 100_000 };
 const BRIEF = { business: "Kestrel Bakery", sector: "bakery",
-  goals: "orders", tone: "warm" };
+  goals: "orders", tone: "warm",
+  languages: ["en", "ar"] as ("en" | "ar")[] };
 const REEL = { kind: "reel" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
   caption: { en: "Fresh at dawn.", ar: "طازج عند الفجر." } };

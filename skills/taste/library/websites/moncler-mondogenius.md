@@ -155,7 +155,7 @@ A cheaper version would be one video embed with a countdown.
 ## Second look
 
 23 December 2026, lane r23. From films; no house site was opened. Sheets
-were opened at most eight at a time (tools/sheets-seen.mjs).
+were opened at most eight at a time (the sheet counter).
 
 - Film sheets: 25 of 25.
 - Close-up sheets at thirty a second (wipe, name leaving): 2 of 2.

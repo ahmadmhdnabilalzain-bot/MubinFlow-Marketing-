@@ -47,6 +47,22 @@ async function read(path) {
   return res.json();
 }
 
+const CANNOT = 'our ElevenLabs plan cannot be read (the key needs the '
+  + 'user_read permission), so no paid take is made';
+
+/** What the account's plan allows, read before anything is paid. */
+export async function voicePlan({ read: get = read } = {}) {
+  let sub;
+  try { sub = await get('user/subscription'); } catch (e) {
+    throw new Error(`${CANNOT}: ${e.message}`);
+  }
+  if (!sub?.tier) throw new Error(CANNOT);
+  if (sub.tier === 'free') throw new Error('our ElevenLabs plan is Free: '
+    + 'library voices are not usable through the API and client work is '
+    + 'not allowed, so no paid take is made');
+  return sub.tier;
+}
+
 /** The live library voices for this character (a free read). */
 export const liveList = (want) => read(`shared-voices?${new URLSearchParams(
   { page_size: '100', language: want.language, age: want.age,

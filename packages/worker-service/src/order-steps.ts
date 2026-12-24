@@ -15,6 +15,8 @@ export const CLIENT_STEPS: Readonly<Record<string, Words>> = {
   "logo-job": say("step.logo-job"),
   "pick": say("step.pick"),
   "website-motion-choice": say("step.website-motion-choice"),
+  // 4xa: a film is made only from the script the client approved
+  "website-film-script": say("step.website-film-script"),
   "brief-confirm": say("step.brief-confirm"),
   "payment": say("step.payment"),
   "approve": say("step.approve"),

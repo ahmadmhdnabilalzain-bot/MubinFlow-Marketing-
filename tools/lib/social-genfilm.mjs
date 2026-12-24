@@ -5,8 +5,8 @@
 // silent shot starts from the last frame of the one before), the
 // shots joined, and the film's mouth and face measured. A measure that
 // fails is recorded, never hidden; a measure that cannot run says so.
-// Every call is a port of `d` (tests replace them; ./social-genfilm-
-// ports.mjs holds the real ones). Nothing here judges how a film looks.
+// Every call is a port of `d` (the real ones: ./social-genfilm-ports).
+// Nothing here judges how a film looks.
 import { rated } from './film-cut-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -16,8 +16,8 @@ import { expandFilm, longRecord, spendRefusal }
   from './social-genfilm-long.mjs';
 import { retake } from './social-genfilm-takes.mjs';
 import { isRestyle, restyleFilm } from './social-genfilm-restyle.mjs';
-import { laidScore, loudened, matchLook } from './social-genfilm-finish.mjs';
-import { bedOf, beatCut, beatRecord, captioned, trimmed }
+import { finishOf, matchLook } from './social-genfilm-finish.mjs';
+import { bedOf, beatCut, beatRecord, trimmed }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { emiratiFault } from './national-dress.mjs';
@@ -183,22 +183,6 @@ async function measures({ made, speaker, d }) {
   return { sync, face };
 }
 
-/** The film's score laid and its loudness set (social-genfilm-finish):
- * what each step did, or nothing when no step has a door. */
-async function finishOf({ film, out, made, grade, bed, beat, cut, dir,
-  id, d }) {
-  const secs = made.reduce((a, m) => a + m.seconds, 0);
-  const score = await laidScore({ film, out, seconds: secs, d,
-    bed: bed?.file ? bed : undefined });
-  const loudness = await loudened({ out, d });
-  // the captions are burned last: the film's own sound is copied
-  const captions = await captioned({ film, made, cut, out, id, dir, d });
-  const fin = { ...(grade.length ? { grade } : {}),
-    ...(score ? { score } : {}), ...(beat ? { beat } : {}),
-    ...(loudness ? { loudness } : {}), ...(captions ? { captions } : {}) };
-  return Object.keys(fin).length ? fin : undefined;
-}
-
 /** The music bed made before the join when the cuts are fitted to its
  * beat (`film.beat`), and the shots fitted: files to join and record. */
 async function assembled({ film, made, id, dir, d }) {
@@ -261,6 +245,10 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const sound = soundPlan(film, planShots(film),
     { sector: film.sector });
   const animatic = await previs({ plan, plate, id, dir, d });
+  // cast first: what stops the voice stops the film before anything paid
+  if (film.shots.some((s) => s.line !== undefined)) {
+    await castOf({ film, list, id, dir, d });
+  }
   const speaker = await speakerOf({ film, id, dir, d, list });
   const guest = (film.guest && castPicture(list, dir, 1))
     ?? await guestOf({ film, id, dir, d });

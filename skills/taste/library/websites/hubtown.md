@@ -381,5 +381,5 @@ the contact form and the FAQ email box do on sending (nothing is sent).
 ## Where this stands
 
 Desktop 127 of 127 sheets and phone 51 of 51 sheets seen (counted with
-tools/sheets-seen.mjs). The return walks closed what the first walks left
+the sheet counter). The return walks closed what the first walks left
 open. Not marked studied.

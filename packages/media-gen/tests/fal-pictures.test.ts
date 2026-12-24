@@ -9,7 +9,8 @@ const plan = (model: string, width: number, height: number,
   refs: Ref[] = [], more: object = {}) => planFal(
   request("image", { model, requestSheet: "unused",
     asked: { width, height, format: "png" } }),
-  { sheet: 1 as const, prompt: "a loaf", ...more },
+  { sheet: 1 as const, kind: "image" as const, prompt: "a loaf",
+    ...more },
   refs as never, refs.map((r) => r.role));
 const pic = { mime: "image/png", data: "iVBORw0KGgo=" };
 const body = (p: ReturnType<typeof plan>) => {
@@ -48,16 +49,21 @@ describe("Flux 3.1", () => {
 });
 
 describe("Muse Image 2", () => {
-  it("takes the ratio asked, at USD 0.01 a picture", () => {
+  it("is asked for the piece's own pixels, at USD 0.01 a picture", () => {
     const p = body(plan("muse_image_2", 1080, 1350));
-    expect(p.body).toMatchObject({ aspect_ratio: "4:5",
-      output_format: "png" });
+    expect(p.body).toMatchObject({
+      image_size: { width: 1080, height: 1350 }, output_format: "png" });
+    expect(p.body).not.toHaveProperty("aspect_ratio");
     expect(p.body).not.toHaveProperty("resolution");
     expect(p.cost).toBe(10_000);
+    // past the ratio road's 2.4 MP, inside the size field's reach
+    expect(body(plan("muse_image_2", 2048, 2048)).body.image_size)
+      .toEqual({ width: 2048, height: 2048 });
   });
-  it("refuses more pixels than it renders, a ratio past 4:1 and a mask",
+  it("refuses a size outside its reach, a ratio past 4:1 and a mask",
     () => {
-      expect(why(plan("muse_image_2", 2048, 2048))).toMatch(/2400000/);
+      expect(why(plan("muse_image_2", 2560, 1920))).toMatch(/4608000/);
+      expect(why(plan("muse_image_2", 500, 500))).toMatch(/262144/);
       expect(why(plan("muse_image_2", 2000, 400))).toMatch(/4:1/);
       expect(why(plan("muse_image_2", 1024, 1024,
         [pic, { ...pic, role: "mask" }]))).toMatch(/mask/);

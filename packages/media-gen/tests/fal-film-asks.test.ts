@@ -7,7 +7,7 @@ import { request } from "./kit";
 const ask = (asked: object) => planFal(request("video", {
   requestSheet: "unused",
   asked: { format: "mp4", ...asked } }),
-{ sheet: 1, prompt: "a baker kneads dough" }, [], []);
+{ sheet: 1, kind: "video", prompt: "a baker kneads dough" }, [], []);
 const why = (asked: object) => {
   const p = ask(asked);
   return "body" in p ? "planned" : p.message;

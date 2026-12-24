@@ -13,6 +13,7 @@
   "dependencies": {
     "@payroll/contract": "workspace:*",
     "@payroll/marketing": "workspace:*",
+    "@payroll/marketing-site-workspace": "workspace:*",
     "@payroll/marketing-studio": "workspace:*",
     "@payroll/marketing-studio-three-d": "workspace:*",
     "zod": "4.6.7"

@@ -11,6 +11,7 @@
 // stays with the film's record. Every call is a port of `d`; tests
 // replace them; ./social-genfilm-ports.mjs holds the real ones.
 import { overLong } from './client-bounds.mjs';
+import { keptFrames } from './film-cut-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pickFile } from './social-motion-files.mjs';
@@ -81,8 +82,12 @@ export async function restyleFilm({ film, files, plate, id, dir, d }) {
       seconds, ...(film.mode === 'motion' ? { plate } : {}) });
     const out = path.join(dir, `${id}.mp4`);
     fs.writeFileSync(out, got.bytes);
+    const kept = await keptFrames({ source: clip.path, out, seconds, d })
+      .catch((e) => { throw new Error(`${e.message} (the call cost `
+        + `USD ${got.costUsd ?? 0}; the result is kept at ${out})`); });
     const probe = await d.probe(out);
-    return recordOf({ film, clip, got, probe, seconds, out, d });
+    return { ...recordOf({ film, clip, got, probe, seconds, out, d }),
+      ...kept };
   } catch (e) {
     return { ...(e?.unprepared ? { unprepared: true } : {}),
       error: String(e?.message ?? e) };

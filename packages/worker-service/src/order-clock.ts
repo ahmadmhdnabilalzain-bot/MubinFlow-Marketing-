@@ -35,7 +35,7 @@ function afterClient(step: string): string[] {
   if (step === "pick" || step === "pick-lock") {
     return AUTO.slice(FIRST_BUILD);
   }
-  if (step === "website-motion-choice") {
+  if (["website-motion-choice", "website-film-script"].includes(step)) {
     return AUTO.slice(AUTO.indexOf("website-motion"));
   }
   return [];

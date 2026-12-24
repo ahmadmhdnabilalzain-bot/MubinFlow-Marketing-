@@ -150,6 +150,8 @@ the topic files.
   layout and may be code; particles move over a real picture, never form one.
 - **Platform and vendor reps**: nobody of ours meets or calls one; written
   questions only.
+- **Rivals** (4ax, 4yj): the client's city for social and ads; worldwide for
+  websites and for the visual bar of every service.
 - **Trend watch rivals**: the rivals in the client's own dossier first; the
   stored list of his sector fills the gaps.
 - **Client sends in an exam**: an agent is not scored on planning an email or
