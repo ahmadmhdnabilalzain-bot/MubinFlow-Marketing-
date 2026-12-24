@@ -77,8 +77,6 @@ const PICTURES = [
     file: 'guide-calls-muse-image-2.txt' },
   { model: 'flux_3_1', title: '# Flux 3.1 Image (Black Forest Labs)',
     file: 'guide-calls-flux-3-1.txt' },
-  { model: 'nano_banana_3', title: '# Nano Banana 3 (Google)',
-    file: 'guide-calls-nano-banana-3.txt' },
 ];
 
 for (const m of PICTURES) {

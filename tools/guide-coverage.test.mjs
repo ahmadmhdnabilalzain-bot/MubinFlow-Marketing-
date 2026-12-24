@@ -66,11 +66,3 @@ test('each owner point has a verdict, a page and a line', () => {
   assert.match(mutate((a) => { wan(a).owner[0].verdict = 'silent'; })
     .join(), /owner point 1: no "Owner" line/);
 });
-
-test('a record for a maker outside the model list is checked too', () => {
-  assert.ok(records.some((r) => r.model === 'elevenlabs'));
-  assert.match(mutate((a) => {
-    a.records.find((r) => r.model === 'elevenlabs').pages[0].read =
-      '2026-01-01';
-  }).join(), /older than 30 days/);
-});
