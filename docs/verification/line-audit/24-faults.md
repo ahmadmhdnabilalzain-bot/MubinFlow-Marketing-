@@ -865,3 +865,8 @@ Line numbers are those of the text as read.
   Said: the figures were confirmed today [S14455].
   Now: the figures were confirmed that day [S14455].
   Why: "today" is false on any later day
+
+## gates-reach single-line mends
+
+- skills/cro-specialist/library/j8/sequential-testing.md
+- skills/design-foundations/experience/senior-page-review.md

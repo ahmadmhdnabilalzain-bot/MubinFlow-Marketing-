@@ -373,3 +373,10 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   fps of film. Now says films are 24 fps.
   lines 10 and 18: said frame numbers assume 30 fps while the beat figures
   are at 24; each rate is now named
+## gates-reach single-line mends
+
+- skills/sound-designer/examples/peak-ledger-showroom.md
+- skills/sound-designer/frameworks/spatial-and-delivery-formats.md
+- skills/sound-designer/library/sound-craft/mix-space-and-buses.md
+- skills/sound-designer/playbooks/effects-to-picture.md
+- skills/sound-designer/playbooks/make-the-sound-pass.md

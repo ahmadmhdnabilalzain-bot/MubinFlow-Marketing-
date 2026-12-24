@@ -485,3 +485,13 @@ Line numbers are those of the text as read.
   line 152 said the same in the worked example; now the owner
 - `skills/operations-manager/templates/resource-confirmation.md`:
   line 57 listed hire as a decision; now more agent runs
+
+## gates-reach single-line mends
+
+- skills/operations-manager/examples/capacity-bias-abu-dhabi.md
+- skills/operations-manager/examples/kappa-dubai-agency.md
+- skills/operations-manager/examples/replay-dubai-clinic.md
+- skills/operations-manager/examples/signoff-draw-video.md
+- skills/operations-manager/library/g12/restore-and-recovery-drill.md
+- skills/operations-manager/library/l5/spc.md
+- skills/operations-manager/library/m4/m4-example-backup-status.md
