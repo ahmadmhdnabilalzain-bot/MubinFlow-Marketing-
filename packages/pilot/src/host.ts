@@ -175,6 +175,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
   const base = host.ports;
   const runner: MarketingRunner = { run: (client, input) =>
     createRunner({ root: o.root, limits, clock, ids: host.ids,
+      strictSearch: !o.session,
       session: o.session ? o.session(input.task)
         : doorSession(sdkSession(o.claude), { estimateUsd: 0.12 }),
       services: storedServices(base.store),

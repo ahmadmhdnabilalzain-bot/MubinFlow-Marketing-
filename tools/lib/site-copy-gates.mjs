@@ -15,29 +15,47 @@ await import('./ts-load.mjs');
 const { marketingClientWordIn } = await import(
   '../../packages/contract/src/marketing-hidden-names.ts');
 
+// exact facts code proves: these still refuse
 const RULES = [
-  ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d|\bpric(?:e|es|ing)\b/i],
+  ['a price', /\b(?:AED|dhs?|dirhams?)\s?\d/i],
+  ['a numeric date; name the month', /\b\d{1,2}[/]\d{1,2}[/]\d{2,4}\b/],
+  ['a price', new RegExp('\\d\\s*(?:درهم|دراهم)|(?:درهم|AED)\\s*\\d')],
+];
+// words that may break a rule: notes to the rule read, never a drop (5br)
+const NOTED = [
+  ['a price word', /\bpric(?:e|es|ing)\b|سعر|أسعار/i],
   ['CRM or ERP', /\b(?:CRM|ERP)\b/i],
   ['CRM or ERP', /إدارة علاقات العملاء|تخطيط موارد ال(?:مؤسس|منش)/],
-  ['a numeric date; name the month', /\b\d{1,2}[/]\d{1,2}[/]\d{2,4}\b/],
   ['a later product', /coming[- ]soon|\broadmap\b|launching soon/i],
+  ['a later product', /قريبًا|قريباً|قريبا(?![\u0621-\u064A])/],
   ['a compliance claim',
     /\bcompli(?:ant|ance)\b|\bcertifi\w+|\bregulator\w*|\bISO\s?\d/i],
-  ['a country other than the UAE', new RegExp('\\b(?:Saudi|KSA|Qatar'
-    + '|Oman|Kuwait|Bahrain|Egypt|Jordan|GCC|MENA|Middle East)\\b', 'i')],
-  ['a testimonial', /\btestimonial|\b(?:clients?|customers?) (?:say|said)/i],
-  // the same rules in Arabic (MSA)
-  ['a price', new RegExp('\\d\\s*(?:درهم|دراهم)|(?:درهم|AED)\\s*\\d'
-    + '|سعر|أسعار')],
-  ['a later product', /قريبًا|قريباً|قريبا(?![\u0621-\u064A])/],
   ['a compliance claim', new RegExp('امتثال|ممتثل|معتمد(?:ة|ون|ين)? من'
     + '|شهادة (?:اعتماد|الأيزو|ISO)|حاصل(?:ة|ون)? على (?:شهادة|اعتماد)'
     + '|(?:الجهات|الهيئة) التنظيمية|متوافق(?:ة)? مع (?:اللوائح|القوانين'
     + '|الأنظمة)')],
+  ['a country other than the UAE', new RegExp('\\b(?:Saudi|KSA|Qatar'
+    + '|Oman|Kuwait|Bahrain|Egypt|Jordan|GCC|MENA|Middle East)\\b', 'i')],
   ['a country other than the UAE', new RegExp('(?<![\\u0621-\\u064A])'
     + '[وبل]?(?:السعودية|قطر|الكويت|البحرين|مصر|الأردن|الشرق الأوسط'
     + '|دول الخليج)(?![\\u0621-\\u064A])')],
+  ['a testimonial', /\btestimonial|\b(?:clients?|customers?) (?:say|said)/i],
 ];
+
+/** The word hits of one text, for the rule read: [{ word, why }]. */
+export function copyWordHits(text) {
+  const t = String(text ?? '');
+  const out = [];
+  for (const [why, re] of NOTED) {
+    const m = re.exec(t);
+    if (m) out.push({ word: m[0], why: `is this ${why}?` });
+  }
+  const people = peopleWordsIn(t);
+  if (people) out.push({ word: people, why: 'does this read as human '
+    + 'experts doing the work of the system?' });
+  return out;
+}
+
 /** Our order rules are never page words. */
 const ORDER_RULES = [['an order rule of ours', new RegExp('\\brounds? of '
   + '(changes?|revisions?|edits?)\\b|\\bwithin (\\d+|one|two|three|seven)'
@@ -82,9 +100,6 @@ export function copyFaults(parts, facts) {
     for (const fault of facts.ownBrand ? brandFaults(text) : []) {
       out.push({ field, fault });
     }
-    const people = peopleWordsIn(text);
-    if (people) out.push({ field, fault: `"${people}" reads as human `
-      + 'experts: our smart system does this work' });
     for (const [what, m] of promiseFaults(text, facts)) {
       out.push({ field, fault: `${what} ("${m}")` });
     }

@@ -480,3 +480,6 @@ One entry a fault. Line numbers are those before the mend.
 - skills/media-generation/choosing-models.md line 99: said: sources cited after
   the upscaling rule; earlier rule wording; now: sources cited after their own
   claim, then the one rule; why: Our rule must not look like a source claim.
+
+- `skills/generation-specialist/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

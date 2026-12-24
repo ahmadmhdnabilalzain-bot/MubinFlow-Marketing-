@@ -414,9 +414,10 @@
   ]},
   {"file":
    "qahwa-hadi-website-concept.md",
-   "hash":"5fceb8e9a1",
+   "hash":"b5a8c25c89",
    "tags":[
-   "bean","order","page","concept","client","approved","arabic","hero"
+   "bean","order","page","concept","client","roasting","approved",
+   "arabic"
   ],"sections":[
    [1,1,"Website concept (website-concept)"],
    [15,2,"The idea"],
@@ -430,9 +431,9 @@
    [93,2,"Look and motion"],
    [104,2,"Tone and Arabic"],
    [112,2,"Visual and 3D direction"],
-   [122,2,"Concept review"],
-   [128,2,"Open items"],
-   [137,2,"Hand-off"]
+   [124,2,"Concept review"],
+   [130,2,"Open items"],
+   [139,2,"Hand-off"]
   ]},
   {"file":
    "rimal-brand-guidelines.md",
@@ -2574,7 +2575,7 @@
   ]},
   {"file":
    "the-ambition-bar.md",
-   "hash":"45d97a6c84",
+   "hash":"ac1be98f94",
    "tags":[
    "tests","concept","rules","check","company","fails","first","idea"
   ],"sections":[
@@ -2583,13 +2584,13 @@
    [15,2,"Why this playbook exists"],
    [25,2,"The bar"],
    [37,2,"The three tests"],
-   [64,2,"Telling a concept from a rule-follower"],
-   [71,2,"Sending work back"],
-   [97,2,"Make first, check second"],
-   [114,2,"Fresh-chat comparison"],
-   [124,2,"Failure modes"],
-   [134,2,"Output"],
-   [140,2,"Effort"]
+   [65,2,"Telling a concept from a rule-follower"],
+   [72,2,"Sending work back"],
+   [98,2,"Make first, check second"],
+   [115,2,"Fresh-chat comparison"],
+   [125,2,"Failure modes"],
+   [135,2,"Output"],
+   [141,2,"Effort"]
   ]},
   {"file":
    "website-concept-pictures.md",
@@ -2623,10 +2624,9 @@
   ]},
   {"file":
    "council-record.md",
-   "hash":"096ffc1ee2",
+   "hash":"4cc7bf13f4",
    "tags":[
-   "draft","concept","council","five","vendors","least","members",
-   "record"
+   "draft","concept","council","five","least","members","record","sector"
   ],"sections":[
    [1,1,"Template: council-record"]
   ]},
@@ -2659,7 +2659,7 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"c844fd5020",
+   "hash":"b65c13b1a3",
    "tags":[
    "concept","five","client","page","approves","shown","yyyy-mm-dd",
    "chosen"

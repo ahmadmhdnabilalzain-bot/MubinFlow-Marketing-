@@ -43,7 +43,8 @@ export type MarketingDossierIntake = MarketingDossierChatSaid & {
 };
 
 type Ref = { kind: "chat" | "brief" | "form"; ref: string;
-  product?: string | undefined };
+  product?: string | undefined;
+  seat?: "account-manager" | "client-onboarding" | undefined };
 
 function positioned(p: Positioned, make: (area: MarketingDossierArea,
   say: string, key?: string) => MarketingDossierNewFact) {
@@ -75,7 +76,8 @@ export function marketingDossierOfIntake(i: MarketingDossierIntake,
   from: Ref): MarketingDossierNewFact[] {
   const make = (area: MarketingDossierArea, say: string, key?: string):
   MarketingDossierNewFact => ({ area, say, key, product: from.product,
-    source: { kind: from.kind, ref: from.ref } });
+    source: { kind: from.kind, ref: from.ref,
+      ...(from.seat ? { seat: from.seat } : {}) } });
   const theirs = marketingDossierOwnWords(i);
   const floor = Object.entries(i.floor ?? {}).flatMap(([field, v]) => {
     const area = marketingDossierArea(field);

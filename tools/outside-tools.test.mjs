@@ -34,7 +34,8 @@ test('a website order waits for the Arabic checkers', async () => {
 
 // The programs spawned by name from the code a host runs, read from the
 // source: a new one must be listed here or among the not-on-a-live-order.
-const NOT_LIVE = new Set(['nvidia-smi', 'espeak-ng', 'convert']);
+// tar: packs and unpacks the kept search index at setup, on no order
+const NOT_LIVE = new Set(['nvidia-smi', 'espeak-ng', 'convert', 'tar']);
 // rehearsals of the host and of the social order, no order's step
 const REHEARSALS = [':!*smoke*', ':!*rehearsal*'];
 // the study's visitor: runs on a rented machine, never in an order

@@ -40,8 +40,9 @@ this file gives the rule for choosing the level.
 Hand the matter over at once, marked urgent. The client's named person
 gets an alert in the app and an email in the same minute, repeated every
 15 minutes until answered. Our replies in that thread and the next
-planned posts wait. A person in danger is asked, in the public reply, to
-call the emergency number. The times of each level stay.
+planned posts wait; one holding line may stand, in the client's released
+wording. A person in danger is asked, in the public reply, to call the
+emergency number at once. The times of each level stay.
 
 ## Press watch: hostile post that tags the news
 
@@ -59,13 +60,6 @@ them, is a press watch even when no journalist has written. Rules:
 - Abuse of a group by nationality is law-adjacent (online content):
   hand it up for a person to read; do not judge the law
   ([matters of law](matters-of-law.md)).
-
-At levels 3 and 4 nobody phones. The item is handed over at once,
-marked urgent; the client's named person gets an alert in the app and an
-email in the same minute, repeated every 15 minutes until answered. Our own
-replies in that thread and the next planned posts wait; one holding line
-may stand, in the client's released wording. A person in danger also gets
-the emergency-number line at once.
 
 ## Rule for choosing the level
 
@@ -86,9 +80,10 @@ staff beyond what the thread shows.
 
 - Level 1 and 2: "Thank you for telling us. [Name] will contact you
   privately today." Keep the promise inside its time or update it.
-- Level 3 and 4: one public line at most, from the Account Manager's
-  wording (for a lawyer's threat, the neutral line in [holding
-  lines](holding-lines.md)); then silence on the thread and no new
+- Level 3 and 4: our own replies wait. One holding line at most, in the
+  client's released wording (for a lawyer's threat, the neutral line in
+  [holding lines](holding-lines.md)); a person in danger also gets the
+  emergency-number line at once. Then silence on the thread and no new
   automatic replies.
 - Never offer a refund, a visit or goodwill in public unless the client
   contact has said so in the thread.

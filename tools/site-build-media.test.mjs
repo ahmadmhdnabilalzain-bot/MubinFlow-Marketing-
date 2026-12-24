@@ -52,6 +52,8 @@ test('frames: one scroll-film over the copied folder, the record taken '
   const { d, order, html } = await built(['made-3d']);
   const home = html('en/index.html');
   assert.match(home, /data-mf-block="scroll-film"/);
+  assert.match(home,
+    /<img loading="lazy" src="[^"]+still\.webp"\s+width="\d+"\s+height="\d+"/);
   assert.match(home, /src="\/assets\/product-turning-still\.webp"/);
   assert.ok(fs.existsSync(path.join(d.out, 'assets/seq/set.json')));
   assert.deepEqual(writePlan(order, d.out), []);
@@ -59,6 +61,8 @@ test('frames: one scroll-film over the copied folder, the record taken '
 
 test('live 3D: the order\'s model in the ktx2 block, loaded near', async () => {
   const { html } = await built(['live-3d']);
+  assert.match(html('en/index.html'),
+    /class="mf-media[\s\S]*?<img\s+loading="lazy"[^>]*?width="\d+"\s+height=/);
   assert.match(html('en/index.html'),
     /data-mf-block="ktx2-model" data-mf-near[^>]*product\.glb/);
 });

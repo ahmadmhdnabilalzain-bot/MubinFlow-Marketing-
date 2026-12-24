@@ -1,0 +1,45 @@
+// LEDGER 5az: every question has one answer, and a pack line that says
+// otherwise again fails here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { HELD, packFaults, pageFaults } from './lib/settled-lines.mjs';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+const WRONG = {
+  'film-model-choice': '- Muse for UGC and talking; Happy Wan for dance.',
+  'film-4k': 'Export the master in 4K for YouTube.',
+  'lip-sync': 'Then run the lip-sync tool on the finished clip.',
+  'film-makers': 'Generate the hero shot with Kling.',
+  remotion: 'Render it with Remotion.',
+  'stock-video': 'Buy stock footage for the street.',
+  'pure-black': 'Never use pure black as a ground.',
+  'third-font': 'Add a third typeface for the prices.',
+  'page-ceiling': 'Keep the page under 4 MB.',
+  neon: 'Give the hero a neon rim around the word.',
+  'care-plan': 'Then sell the maintenance plan after launch.',
+  'taken-access': 'Ask for DNS access in the first week.',
+  'ready-made': 'Install a ready-made theme and swap the logo.',
+  'card-rows': 'Lay the services out as a row of three cards.',
+  'page-snap': 'html{scroll-snap-type: y mandatory}',
+};
+
+test('5az: no pack line says otherwise than a settled answer', () => {
+  assert.deepEqual(packFaults(ROOT), []);
+});
+
+test('5az: each held answer catches the line that says otherwise', () => {
+  assert.deepEqual(Object.keys(WRONG), HELD.map((h) => h.id));
+  for (const [id, line] of Object.entries(WRONG)) {
+    assert.match(pageFaults('p.md', line).join(), new RegExp(`: ${id}:`), id);
+  }
+});
+
+test('5az: a line that agrees with the answer passes, wrapped too', () => {
+  assert.deepEqual(pageFaults('p.md', 'Never export a film in 4K. Do not\n'
+    + 'generate it with Kling. Pure black is allowed.'), []);
+  assert.match(pageFaults('p.md', 'Export the\nmaster in 4K.').join(),
+    /p\.md:1: film-4k/);
+});

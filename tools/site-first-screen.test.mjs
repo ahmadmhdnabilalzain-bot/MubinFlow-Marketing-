@@ -10,7 +10,7 @@ import { englishOfScreen, firstScreen } from './lib/site-first-screen.mjs';
 import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
-const ORDER = 'jobs/mubinflow-ae-site/order.json';
+const ORDER = 'jobs/fixtures-own-site/order.json';
 const concept = () => conceptOf(JSON.parse(fs.readFileSync(ORDER, 'utf8')));
 const facts = { live: [], notLive: [] };
 const AR = 'نرحب بكم';

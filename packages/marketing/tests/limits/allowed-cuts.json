@@ -1,6 +1,7 @@
 {
  "reasons": {
   "d": "system or provider error text, not client or agent words",
+    "l": "system error text; and a lease owner id held under the store's 80",
   "s": "picks a set number of items or a short naming quote",
   "i": "an identifier, slug or code",
   "m": "above the maximum of what receives it",
@@ -13,6 +14,8 @@
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
     "packages/signup/src/flow-parts.ts": [1, "i"],
+    "packages/marketing/src/marketing/services/toolhost-docs-pictures.ts":
+     [1, "t"],
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts":
       [3, "m"],
     "packages/runner/src/positioning-seat.ts": [4, "m"],
@@ -134,7 +137,7 @@
   "packages/worker-service/src/disk-clean.ts": [1, "d"],
   "packages/worker-service/src/error-log.ts": [1, "i"],
   "packages/worker-service/src/figures-jobs.ts": [7, "d"],
-  "packages/worker-service/src/jobs.ts": [3, "d"],
+  "packages/worker-service/src/jobs.ts": [4, "l"],
   "packages/worker-service/src/logo-standin.ts": [1, "d"],
   "packages/worker-service/src/result-lessons-job.ts": [1, "d"],
   "packages/worker-service/src/schedule-post-handler.ts": [1, "d"],

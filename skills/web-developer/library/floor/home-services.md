@@ -26,7 +26,7 @@ record.
 5. Cookie choices with equal Reject and Accept buttons; one accent colour for
    every action.
 6. Real staff photographed on real jobs; a bold sans headline of 36 px or more;
-   first page under 10 MB.
+   no page ceiling (5bb).
 
 Points covered by the list: 1 type, 2 colour, 3 layout, 4 navigation, 5 imagery,
 6 motion, 7 interaction, 8 clarity, 9 speed, 10 phone. Where a point is missing,

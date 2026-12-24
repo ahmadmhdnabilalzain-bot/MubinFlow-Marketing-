@@ -4,6 +4,7 @@
 // becomes the order's `council-record`, through the same gates as any
 // step. A refused council records nothing, so `website-concept` cannot
 // start without a real council run.
+import { readCost } from './rule-price.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -248,6 +249,7 @@ function preflight(input, members, opts, council, fail) {
   const worst = council.marketingCouncilWorstCase(input, members);
   console.log('WORST CASE (no call is made):');
   for (const l of worstLines(worst)) console.log(`  ${l}`);
+  console.log(`  ${readCost('website', 1, 12000).line}`);
   const held = liveProblemsOf(input, members, opts, council);
   if (held.length === 0) console.log('GATE: a live run may start');
   else fail(held);

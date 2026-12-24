@@ -30,7 +30,7 @@ import { judgeSet } from './concept-distinct-judge.mjs';
 import { earlierOf, moreSetDocProblems } from './concept-more.mjs';
 import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
-import { verdictOf } from './make-rules.mjs';
+import { passedReview, scoreOf, verdictOf } from './make-rules.mjs';
 import {
   brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
@@ -39,6 +39,7 @@ import { cardPickOf } from './card-pick.mjs';
 import { cardConcept, pickedCard, sealCardLines }
   from './concept-expand.mjs';
 import { reviewBlock, reviewsOf, spendLift } from './expand-hold.mjs';
+import { refiled, sealedVersion } from './seal-version.mjs';
 import {
   currentOf, logRuns, recordProblems, runOne, supersede,
 } from './visual-flow-make.mjs';
@@ -172,8 +173,10 @@ async function review(order, job, doc, deps, file, earlier, c = {}) {
   fs.writeFileSync(file, reviewFile({ text: said, inputTokens:
     r.units?.tokensIn ?? 0, outputTokens: r.units?.tokensOut ?? 0,
   thoughtTokens: 0 }, r.model ?? MODEL, r.costUsd.toFixed(4), sent));
-  return { text: said, verdict: verdictOf(said), costUsd: r.costUsd,
-    abs: file };
+  const unscored = scoreOf(said) === null;
+  const verdict = verdictOf(said) === 'approved' && !passedReview(said)
+    ? 'changes-asked' : verdictOf(said);
+  return { text: said, verdict, unscored, costUsd: r.costUsd, abs: file };
 }
 
 /** The starting step for the maker: who runs, on what, with which
@@ -239,7 +242,9 @@ async function judge(w, order, base, deps, c) {
   if (eyes.length > 0) return { kind: 'gate', fix: eyes, whole: eyes };
   const held = deps.ask ? null : cardHeld(order, base, deps, c);
   if (held) return { kind: 'held', fix: [held], whole: [held] };
-  const n = c.reviews.length + 1;
+  // a review already on file is never written over
+  let n = c.reviews.length + 1;
+  while (fs.existsSync(reviewPath(c.dir, ART, n))) n += 1;
   const r = await review(order, base.job, c.doc, deps,
     reviewPath(c.dir, ART, n), c.reviews.map((x) => x.text), c);
   c.reviews.push(r);
@@ -258,6 +263,8 @@ async function judge(w, order, base, deps, c) {
     if (!s.ok) r.verdict = 'changes-asked';
   }
   if (r.verdict === 'approved') return { approved: true };
+  // a missing number is the reviewer's fault: no maker is paid for it
+  if (r.unscored) return { kind: 'unscored' };
   return { kind: 'review', fix: [pointerOf(n)], whole: [
     `The creative director's review ${n} asks for changes: ${r.text}`] };
 }
@@ -305,6 +312,9 @@ async function loop(w, order, life, base, deps, c) {
     next = revision(start, c, [pointerOf(c.reviews.length)]);
   }
   spent.review = had.reviews.length;
+  if (c.doc && !had.sentBack && !had.approved) {
+    c.doc = await sealedVersion(w, c.doc, c.seal, c.docFile);
+  }
   for (let n = 0; n < 8; n++) {
     if (next) {
       const r = await runOne(w, ART, life, next, c.doc, base, deps);
@@ -317,6 +327,10 @@ async function loop(w, order, life, base, deps, c) {
     const j = await judge(w, order, base, deps, c);
     if (j.approved) return { runs, doc: c.doc };
     const { kind, fix, whole } = j;
+    if (kind === 'unscored') {
+      return { runs, why: 'make-unscored: the review gave no `SCORE: '
+        + 'n/100`, so nothing is filed' };
+    }
     // no maker is paid for a correction whose review is held
     if (kind === 'held' || cardHeld(order, base, deps, c, 1)) {
       return { runs, why: refusalOf(base, 'make-lift-spent: the next '
@@ -403,6 +417,7 @@ async function expandCard(w, fileName, order, life, base, deps, council,
   const own = had?.record.body.cardPick?.id === order.ownerPick.card.id;
   const from = had && !own ? { ...life,
     after: had.record.envelope.version } : life;
+  const seal = (body) => sealCardLines(order, body);
   if (!deps.ask) {
     // the lift must name the version this run's review will judge: the
     // stored one, or the next when that one was already sent back
@@ -411,12 +426,13 @@ async function expandCard(w, fileName, order, life, base, deps, council,
       reviewPath(c.dir, ART, 1));
     const held = paid.approved ? null : reviewBlock(order, base.runsDir,
       deps.loopCfg, at === undefined ? (from.after ?? 0) + 1
-        : at + (paid.sentBack ? 1 : 0));
+        // sent back, or filed with other text: judged as the next one
+        : at + (paid.sentBack || (!paid.approved
+          && refiled(seal, had, c.docFile)) ? 1 : 0));
     if (held) return refuse([held]);
   }
   c.kept = [cardConcept(order, pickedCard(order), brandHeader(order), rule)];
-  Object.assign(c, { extra: 0, directions: '', seat: '',
-    seal: (body) => sealCardLines(order, body) });
+  Object.assign(c, { extra: 0, directions: '', seat: '', seal });
   registerConceptGates(w, order, c.kept);
   return finishMake(w, fileName, order, from, base, deps, council, c, 0);
 }

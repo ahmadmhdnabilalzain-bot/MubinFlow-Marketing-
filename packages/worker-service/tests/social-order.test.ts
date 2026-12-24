@@ -10,7 +10,8 @@ import { memoryRecords } from "../src/records";
 import { sending } from "./sender-kit";
 import { plainProblems, queuedMessages } from "../src/client-messages";
 import { socialLine, socialLineIds } from "../src/social-order-lines";
-import { marketingClientLineHeld } from "@payroll/contract";
+import { marketingClientArabicShown, marketingClientLineHeld }
+  from "@payroll/contract";
 import type { JobPorts } from "../src/types";
 import type {
   ClientAct, SocialFacts, SocialOrderPorts, SocialPiece,
@@ -231,7 +232,10 @@ describe("one free round of changes (5ba)", () => {
       const used = (await r.msgs()).find((x) =>
         x.key.endsWith("p1/revision-used"))!;
       expect(used.en).toMatch(/new post/);
-      expect(used.ar).toMatch(AR);
+      // English stands in while the group's Arabic is unapproved (4me);
+      // the approved case is in social-order-arabic.test.ts
+      if (marketingClientArabicShown("social")) expect(used.ar).toMatch(AR);
+      else expect(used.ar).toBe(used.en);
     });
 });
 
@@ -282,9 +286,10 @@ describe("no message promises a person of ours (4qp)", () => {
         made: 1, total: 3, why: "w", list: "l", pick: 1, idea: "i",
         answer: "a", wish: "w", old: "o", fact: "f" });
       expect(w.en).not.toMatch(person);
-      if (!marketingClientLineHeld(`social.lines.${id}`)) {
-        expect(w.ar).toMatch(AR);
-      }
+      const shown = marketingClientArabicShown("social")
+        && !marketingClientLineHeld(`social.lines.${id}`);
+      if (shown) expect(w.ar).toMatch(AR);
+      else expect(w.ar).toBe(w.en);
     }
   });
 });

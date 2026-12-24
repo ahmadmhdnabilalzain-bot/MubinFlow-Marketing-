@@ -1,6 +1,7 @@
 // 4zd: the opening piece stands on the main contrast and opens on the
 // buyer at work; what the client refused does not come back; a buyer who
 // does not see their business sends it back to the ideas.
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -72,7 +72,7 @@ const { startArabicTools, toolsHold, TOOL_SERVICES } = await import(
   "./outside-tools");
 // nothing is taken before LanguageTool answers
 const arabic = await startArabicTools();
-const built = await buildHost(config, { migrate: false,
+const built = await buildHost(config, { migrate: false, strictSearch: true,
   ...(search ? { search } : {}) });
 if (!built.ok) { console.error(built.message); process.exit(1); }
 const host = built.host;

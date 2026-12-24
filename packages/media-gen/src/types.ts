@@ -88,6 +88,9 @@ export type GeneratingMediaOptions = {
   /** The music maker's plan covers client work (org/settled/films.json,
    * "music-plan"). Unset or false: generated music is refused. */
   musicPlanInPlace?: boolean;
+  /** The agent that writes and second-reads each maker's prompt
+   * (written.ts). Unset: the usage gateway refuses the paid call. */
+  ask?: import("./written").PromptAsk;
   /** The HTTP seam; the platform's `fetch` if unset. */
   http?: Http;
   /** The Gemini relay base (MARKETING_GEMINI_RELAY, see relay.ts): the

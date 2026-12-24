@@ -2,7 +2,6 @@
 // transparency out.
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { capturePage, fillBlank, layTogether, toProres } from './frames';
 import { heroJob, renderSolid } from './hero';
@@ -21,7 +20,7 @@ async function pageFrames(
   p: Plan, layer: Layer, work: string, subTop?: number,
 ): Promise<string> {
   const dir = path.join(work, layer);
-  fs.mkdirSync(dir);
+  fs.mkdirSync(dir, { recursive: true });
   await capturePage(pageFor(p, layer, subTop), dir);
   return dir;
 }
@@ -52,14 +51,17 @@ export async function makeTitle(
   const short = readingProblem(p);
   if (short) throw new Error(short);
   fs.mkdirSync(outDir, { recursive: true });
-  const work = fs.mkdtempSync(path.join(os.tmpdir(), 'titles-'));
-  try {
-    const done = path.join(work, 'done');
-    await layTogether(await layersOf(p, work), done, p.fps,
-      sizeOf(p.shape, p.size));
-    const file = path.join(outDir, titleName(p));
-    await toProres(done, file, p.fps);
-    return { piece: p.piece, file, seconds: p.seconds, frames: p.frames,
-      landsAt: p.hitFrames[0] / p.fps };
-  } finally { fs.rmSync(work, { recursive: true, force: true }); }
+  // kept until the file is whole, so a render that died is taken up where
+  // it stopped
+  const work = path.join(outDir, `${titleName(p)}.work`);
+  const done = path.join(work, 'done');
+  await layTogether(await layersOf(p, work), done, p.fps,
+    sizeOf(p.shape, p.size));
+  const file = path.join(outDir, titleName(p));
+  const part = path.join(work, 'part.mov');
+  await toProres(done, part, p.fps);
+  fs.renameSync(part, file);
+  fs.rmSync(work, { recursive: true, force: true });
+  return { piece: p.piece, file, seconds: p.seconds, frames: p.frames,
+    landsAt: p.hitFrames[0] / p.fps };
 }

@@ -1,5 +1,6 @@
-// What a piece may not hold, whoever the client (LEDGER 4zd): an object
-// that only stands for something, and the same list of features twice.
+// What a piece may not hold, whoever the client (LEDGER 4zd): the same list
+// of features twice. An object that only stands for something is a note
+// to the rule reader (5br).
 
 // objects photographed to mean something else; a trade that deals in one
 // names it in its own brief, and then it is no stand-in
@@ -9,20 +10,13 @@ const PROPS = ['folders?', 'binders?', 'puzzles?( pieces?)?', 'light ?bulbs?',
   '(client|paper|customer) files?'];
 const MEANS = /\b(stands? for|standing for|symboli[sz]\w+|metaphor\w*)\b/i;
 
-const pictures = (w) => [w.picture,
-  ...(w.design?.slides ?? []).map((s) => s.picture)].filter(Boolean)
-  .join(' . ');
 
-export function standInFaults(w, brief) {
-  const own = JSON.stringify([brief?.business, brief?.sector]).toLowerCase();
-  const seen = pictures(w);
-  const found = PROPS.map((p) => seen.match(new RegExp(`\\b(${p})\\b`, 'i')))
-    .filter((m) => m && !own.includes(m[0].toLowerCase())).map((m) => m[0]);
-  const meant = [seen, ...(w.campaign?.things ?? []).map((x) => x?.why)]
-    .map((t) => String(t ?? '').match(MEANS)?.[0]).filter(Boolean);
-  return [...new Set([...found, ...meant])].map((x) => `the picture brief `
-    + `uses a stand-in (${JSON.stringify(x)}): show the real thing that `
-    + 'happens, never an object that only stands for something');
+/** The stand-in objects and meaning words of a text: notes for the rule
+ * reader (word-notes.mjs, 5br), never a fault by itself. */
+export function standInHits(text) {
+  const t = String(text ?? '');
+  const found = PROPS.map((p) => t.match(new RegExp(`\\b(${p})\\b`, 'i'))?.[0]);
+  return [...new Set([...found, t.match(MEANS)?.[0]].filter(Boolean))];
 }
 
 // "orders, stock and drivers": three or more named one after another,

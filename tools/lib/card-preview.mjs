@@ -47,10 +47,12 @@ export function cardFacts(order) {
     domains: t.facts.filter((x) => x.includes('.')) };
 }
 
-/** Every screen the order has on file: the known ids, those registered
- * on the order and the intake's pictures that are no brand mark. */
+/** Every screen the order has on file: ours (for our own order only,
+ * never a client's), those registered on the order and the intake's
+ * pictures that are no brand mark. */
 export function knownScreenIds(order) {
-  return [...new Set([...SCREEN_IDS, ...screenNames(order)])];
+  return [...new Set([...ownMarks(order) ? SCREEN_IDS : [],
+    ...screenNames(order)])];
 }
 
 /** The words that name a screen; the generic ones name none. */
@@ -128,17 +130,23 @@ export function cardRefs(card, order, opts = {}) {
   const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
     opts));
   const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
-  const ids = ownMarks(order) && named.length > 0
-    ? withFamily(named, order, opts) : named;
+  // the screens chosen on record come first (screen-choice)
+  // one view a product in a still picture: the first chosen
+  const chosen = opts.choice?.products.map((r) => r.files[0]);
+  const ids = chosen ? chosen.map((f) => f.id)
+    : ownMarks(order) && named.length > 0
+      ? withFamily(named, order, opts) : named;
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }
   const screens = ids.map((id) => ({ id,
-    file: screenFile(id, order, opts) }));
+    file: chosen?.find((f) => f.id === id)?.file
+      ?? screenFile(id, order, opts) }));
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
   if (lost.length > 0) reasons.push(`no file for the screen ${
     lost.join(', ')} (--screens-dir)`);
-  reasons.push(...unmetScreens(card, order).map((w) => `the card promises `
+  reasons.push(...(chosen ? [] : unmetScreens(card, order))
+    .map((w) => `the card promises `
     + `the real ${w}, and no screen file answers it (4yh)`));
   return { reasons, wmFile, screens };
 }

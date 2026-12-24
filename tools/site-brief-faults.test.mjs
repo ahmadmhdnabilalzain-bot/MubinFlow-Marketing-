@@ -16,7 +16,7 @@ import { revised } from './lib/site-revise.mjs';
 import { readinessFaults } from './lib/readiness-mark.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const order = () => read('jobs/mubinflow-ae-site/order.json');
+const order = () => read('jobs/fixtures-own-site/order.json');
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const MARKETING = 'MubinFlow - Marketing';
 

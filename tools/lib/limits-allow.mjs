@@ -4,6 +4,14 @@
 const stays = (why, at) => at.map(([file, has]) => ({ file, has, why }));
 
 export const ALLOW = [
+  ...stays('the passage budget a call carries, as retrieve() holds it', [
+    ['picked-pages.mjs', 'MAX_CHARS'],
+  ]),
+  ...stays('the search reader path carries no pool: a short list out and '
+    + 'its own prompts in keep it from making or judging', [
+    ['reader-prompts.mjs', 'list.length > 12'],
+    ['usage.mjs', 'PROMPT_MAX'],
+  ]),
   ...stays('provider maximum', [
     ['fal-scribe.mjs', 'MAX_AUDIO_BYTES'],
     ['rerank-client.mjs', 'slice(0, 1500)'],
@@ -62,6 +70,8 @@ export const ALLOW = [
     ['briefing-gate.mjs', 's.slice(0, 60)'],
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],
     ['ui-bans.mjs', 't.slice(0, 87)'],
+    ['card-text-rules.mjs', 'l.slice(0, 80)'],
+    ['word-notes.mjs', 'l.trim().slice(0, 80)'],
     // the comment is kept whole; a lesson's field holds 160
     ['app-lessons.mjs', 'scrub(comment, terms)'],
     // the profile's `why` field holds 400; a longer one is refused there
@@ -114,11 +124,24 @@ export const ALLOW = [
     + 'passage of a researched page is carried into a prompt', [
     ['web-guide.mjs', 'MAX.text'],
   ]),
+  ...stays('the contract schema maximum for a concept\'s screens', [
+    ['concept-expand.mjs', 'SCREENS_MAX'],
+  ]),
+  ...stays('a floor, not a cut: a quoted guide line long enough to count', [
+    ['card-prompt-write.mjs', 'flat(l).length > 15'],
+    ['prompt-record.mjs', 'flat(l).length > 15'],
+  ]),
+  ...stays('a stand-in writer at no cost: which guide lines it quotes', [
+    ['card-prompt-write.mjs', 'l.length > 40'],
+    ['card-prompt-write.mjs', 'lines.slice(0, 3)'],
+    ['prompt-write.mjs', 'l.length > 40'],
+  ]),
   ...stays('not a limit: a date, a hash or a binary file header', [
     ['social-order-wiring.mjs', 'toISOString().slice(0, 10)'],
     ['web-shader-kept.mjs', ".digest('hex').slice(0, 24)"],
     ['note-overlap.mjs', 'sha256'], ['order-consistency.mjs', 'sha256'],
     ['spend-rule.mjs', 'uae(Date.now())'],
+    ['visual-flow-new-concepts.mjs', 'uae(Date.now())'],
     ['rules-assets.mjs', 'b.length > 24'],
     ['rules-assets.mjs', 'b.length > 10'],
     ['rules-assets.mjs', 'b.length > 30'],

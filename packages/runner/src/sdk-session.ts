@@ -13,6 +13,8 @@ import {
   CallToolRequestSchema, ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { CACHE_ENV, sdkSystem } from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, pinned }
+  from "../../../tools/lib/claude-pair.mjs";
 import { cleanEnv } from "./env";
 import type {
   ModelSession, RunUsage, SessionEnd, SessionRequest, ToolReply,
@@ -202,11 +204,13 @@ export class Follow {
 export function sdkSession(exe?: string,
   extraEnv: Record<string, string> = {}): ModelSession {
   return { async run(r: SessionRequest): Promise<SessionEnd> {
+    pinned(r.model);
     const seen: string[] = [];
     const f = new Follow(r, seen);
     const home = mkdtempSync(path.join(tmpdir(), "runner-home-"));
     const env = cleanEnv(process.env, { HOME: home,
-      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv });
+      CLAUDE_CONFIG_DIR: home, ...CACHE_ENV, ...extraEnv,
+      ...PIN_ENV });
     const o = options(r, seen);
     const q = query({ prompt: promptOf(r), options: {
       ...o, env,
@@ -214,7 +218,10 @@ export function sdkSession(exe?: string,
     try {
       for await (const m of q) {
         const t = (m as Msg)["type"];
-        if (t === "assistant") f.assistant(m as Msg);
+        if (t === "assistant") {
+          r.started?.();
+          f.assistant(m as Msg);
+        }
         else if (t === "user") f.user(m as Msg);
         else if (t === "result") f.result(m as Msg);
         else if (t === "system" && (m as Msg)["subtype"] === "init") {

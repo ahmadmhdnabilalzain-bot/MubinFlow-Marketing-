@@ -86,3 +86,15 @@ test('another card locked in the app is refused', async () => {
   assert.match(r.problems.join('; '), /already picked/);
   assert.equal(read(file).picks, undefined);
 });
+
+test('the pick is the motion choice: nobody is asked after it', async () => {
+  const { file, id } = await shown();
+  const order = { ...read(file), judgeBy: 'owner' };
+  const pick = (o) => takeCardPick(o, file, { ids: [id], words: 'this one',
+    fixes: {} }, 'owner', AT).order.motion;
+  assert.deepEqual([pick(order).motion, pick(order).from],
+    ['live-3d', 'pick']);
+  // what the client chose by themselves stands
+  const own = { motion: 'film', by: { role: 'client' } };
+  assert.deepEqual(pick({ ...order, motion: own }), own);
+});

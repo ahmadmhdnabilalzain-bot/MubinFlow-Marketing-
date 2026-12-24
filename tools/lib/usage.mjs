@@ -21,6 +21,8 @@ import { noteLine } from "./usage-watch.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
+  from "./claude-pair.mjs";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { noteWorked } from "./worked-from.mjs";
 import { keepAnswer } from "./answer-keep.mjs";
@@ -33,8 +35,10 @@ import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
+import { ruleCall } from "./rule-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
+import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
@@ -43,6 +47,8 @@ import {
   assemble, checkOutput, DoorRefusal, inject, recordOf, RuleBreach,
 } from "./model-door.mjs";
 import { answerFaults } from './door-lines.mjs';
+import { PROMPT_MAX, READER_SYSTEMS, readerList }
+  from './reader-prompts.mjs';
 import {
   capMicros, estimateCall, isPaid, modelOf as meterModelOf, PRICE_FILE,
   readAnswer, readRequest, usd,
@@ -72,7 +78,9 @@ export class UsageRefusal extends Error {
 export const lastRefusal = () => refusal;
 
 /** What a call inside a job keeps from the call around it. */
-const JOB_KEYS = ["root", "dir", "service", "order", "spend"];
+export const READER_KIND = "search-reader";
+const READER_ESTIMATE_USD = 0.1;
+const JOB_KEYS = ["root", "dir", "service", "order", "spend", "reader"];
 
 /** Runs `fn` with a caller: { job, step, role, root?, dir? }. A call made
  * inside the same job inherits where its records are, its service and
@@ -383,7 +391,7 @@ export function doorOf(c, dir) {
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
       renderModel: c.renderModel ?? a.model, filling: isFilling(),
-      actions });
+      picked: c.picked, actions });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
       + "no pool record");
     // the receipt of a piece reads this off the line (social-receipt)
@@ -602,6 +610,9 @@ export async function gatedFetch(url, init = {}) {
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  if (r.provider === "anthropic" && r.method === "POST" && r.json) {
+    pinnedBody(r.json);
+  }
   // the pre-make gate (4tp, 4tr): before any call, so nothing is spent
   const kind = kindOf({ provider: r.provider,
     model: meterModelOf(r) });
@@ -647,6 +658,9 @@ export async function gatedFetch(url, init = {}) {
   checkCap(c, dir, e, r.provider);
   if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
     + 'door: give the test a stand-in fetch');
+  // 5bq: a maker is paid only for the words on record
+  const mayPay = takeRecord(r, dir, readUsage(dir));
+  if (mayPay.why) fail(`job ${c.job ?? "none"}: ${mayPay.why}`);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();
@@ -668,6 +682,14 @@ export async function gatedFetch(url, init = {}) {
       .map(([k, v]) => [k.toLowerCase(), v]));
     a = readAnswer(r, e, res.status, headers, buf);
     good = res.status >= 200 && res.status < 300;
+    // an answer another model served is paid for, filed and not taken
+    const by = good && r.provider === "anthropic" && r.json?.model
+      ? answeredBy(buf) : null;
+    if (by && !servedExact(r.json.model, [by])) {
+      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+        callId, door, outcome: "error" }));
+      takenFrom(r.json.model, [by]);
+    }
     cut = k && good ? withoutGuides(buf) : { buf };
     if (!cut.empty || asks > 0) break;
     append(dir, toLine(c, r, e, { ...a, status: res.status, order,
@@ -742,6 +764,58 @@ async function asked(run, k) {
   return { ...b, costUsd: both ? a.costUsd + b.costUsd : null };
 }
 
+/** The door, with the task's pages chosen by meaning when the caller
+ * has a reader (`withUsage({ reader })`): picked before, handed in. */
+async function handedDoor(c, dir) {
+  const k = doorOf(c, dir);
+  if (!c.reader || !k.wants) return k;
+  const { pickedPages } = await import("./picked-pages.mjs");
+  const picked = await pickedPages({ ...k.wants, query: c.query,
+    reader: c.reader });
+  return doorOf({ ...c, picked }, dir);
+}
+
+/** The door's knowledge for a call, with the sector bar in front. */
+async function doorWords(c, dir, bar) {
+  const filled = await withGapsFilled(await handedDoor(c, dir), c);
+  refuseShort(c, filled);
+  return bar ? bar.into(filled) : filled;
+}
+
+/** The door's own kind for the search reader: a short list of pages,
+ * never a piece and never a verdict. It takes only the reader's prompts
+ * and returns only a short list, so it carries no role's pool. `send`
+ * makes the call: (system, prompt) -> { text, costUsd, units? }. */
+export async function gatedReader(spec, send) {
+  if (!READER_SYSTEMS.includes(spec.system)
+    || spec.prompt.length > PROMPT_MAX) {
+    fail("the search reader takes its own prompts only; a making or "
+      + "judging call goes through the door (gatedCommand)");
+  }
+  const c = usageContext();
+  const dir = folder(c);
+  const e = { model: spec.model, units: {}, rows: [], basis: "estimate",
+    micros: Math.round(READER_ESTIMATE_USD * 1e6) };
+  const r = { provider: "anthropic" };
+  checkCap(c, dir, e, r.provider);
+  const order = readOrderId(dir);
+  const callId = crypto.randomUUID();
+  const door = { door: READER_KIND, delivered: true };
+  append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
+    callId, basis: "pending", door }));
+  let a;
+  try {
+    a = await send(spec.system, spec.prompt);
+  } catch (err) {
+    append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
+      door }));
+    throw err;
+  }
+  append(dir, toLine(c, r, e, { ...reported(a.costUsd), units: a.units,
+    order, callId, outcome: "ok", status: 200, door }));
+  return JSON.stringify(readerList(a.text));
+}
+
 /** A paid call that is not an HTTP request of ours (the Claude command
  * line, which holds the credential itself): the same gateway as
  * `gatedFetch`. `spec` is { provider, model, estimateUsd }, the
@@ -752,6 +826,7 @@ async function asked(run, k) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
+  if (spec.provider === "anthropic") pinned(spec.model);
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
@@ -760,11 +835,13 @@ export async function gatedCommand(spec, run) {
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
+  // a rule read carries its own rules and nothing else (rule-door.mjs)
+  const rule = spec.ruleRead ? ruleCall(spec) : null;
+  if (spec.ruleRead && !rule) fail(`job ${c.job ?? "none"}: only a rule `
+    + "read may skip the knowledge door");
   // the sector bar (5af): refused before any spend when it is not there
-  const bar = barDoor(c);
-  const filled = await withGapsFilled(doorOf(c, dir), c);
-  refuseShort(c, filled);
-  const k = bar ? bar.into(filled) : filled;
+  const bar = rule ? null : barDoor(c);
+  const k = rule ? rule.k : await doorWords(c, dir, bar);
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -778,7 +855,7 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
-  const door = { ...recordOf(k), delivered: true };
+  const door = rule?.door ?? { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
@@ -800,12 +877,13 @@ export async function gatedCommand(spec, run) {
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
-    sentText(k));
+    rule ? "" : sentText(k));
   if (met) door.bar = met;
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }
-  await judged(dir, c, r, e, k, a, callId, order);
+  // findings are not client work, so no output rules judge them
+  if (!rule) await judged(dir, c, r, e, k, a, callId, order);
   append(dir, toLine(c, r, e, { ...reported(a.costUsd),
     units: a.units, requestId: a.requestId, order,
     callId, outcome: "ok", status: 200, door }));

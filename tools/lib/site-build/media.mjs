@@ -64,7 +64,7 @@ export async function prepareMedia(out, media) {
   const { films, frames, scene } = media;
   if (films) items.push({ kind: 'film', desk: take(films.desk),
     phone: take(films.phone), still: take(films.still),
-    ...await groundOf(films.still) });
+    ...await sizeOf(films.still), ...await groundOf(films.still) });
   if (frames) {
     const folder = take(frames);
     for (const f of fs.readdirSync(frames, { recursive: true })) {

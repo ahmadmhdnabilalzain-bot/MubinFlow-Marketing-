@@ -156,7 +156,7 @@ export async function marketingAdjustmentAsked(env: Env, client: string,
     const round = asked.round;
     const step = await marketingStartStepIn(tx, env.now, { client, job,
       artifact: "website-build", kind: "make", role: "web-developer",
-      round }, { kind: "agent", id: "web-developer" }, "sonnet", 1);
+      round }, { kind: "agent", id: "web-developer" }, "claude-sonnet-5-6", 1);
     return step.ok ? marketingOk({ round }) : step;
   });
 }

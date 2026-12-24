@@ -23,7 +23,7 @@ function world(provider = 'anthropic') {
   const call = (ctx, est, cost) => withUsage({ job: 'INT-run-budget',
     step: `step-${n += 1}`, role: 'managing-director', ...ctx }, () =>
     gatedCommand({ provider,
-      model: provider === 'google' ? 'gemini-test' : 'claude-sonnet-5-5',
+      model: provider === 'google' ? 'gemini-test' : 'claude-sonnet-5-6',
       estimateUsd: est }, async () => {
       calls.push(n);
       return { costUsd: cost, units: {}, text: 'ok' };

@@ -2,6 +2,7 @@
 // concept, an image prompt the code gates accept (and faulty variants),
 // and the fake seams of a run (writer, image, floor judge). Nothing is
 // paid and no model or network is reached.
+import { standInReading } from './prompt-write.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -39,10 +40,12 @@ export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
   const calls = { ask: 0, image: 0, floor: 0, tasks: [], refs: [],
     judged: [] };
   return { calls, d: {
-    ask: async ({ task }) => {
+    ask: async (q) => {
+      if (q.review) return standInReading(q);
+      const { task } = q;
       calls.tasks.push(task);
       return { text: prompts[Math.min(calls.ask++, prompts.length - 1)],
-        costUsd: 0.05 };
+        costUsd: 0.05, callId: `writer-${calls.ask}` };
     },
     image: async (a) => {
       calls.image += 1;

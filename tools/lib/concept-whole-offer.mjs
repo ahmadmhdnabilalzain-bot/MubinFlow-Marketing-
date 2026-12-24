@@ -68,6 +68,10 @@ export function wholeOfferFaults(c, suite, features = {}) {
       top[0][0]}); it must present the whole offer (4xr)`);
   }
   for (const s of sentences(`${head}\n${story}`)) {
+    // a sentence with features of two products speaks of the family
+    if (Object.values(features).filter((p) => hits(s, p) > 0).length > 1
+      || new RegExp(`\\beach work in\\b|\\bsector by sector\\b`, 'i')
+        .test(s)) continue;
     for (const [p, pats] of Object.entries(features)) {
       if (hits(s, pats) === 0) continue;
       if (CLAIM.test(s) && named(s, [p]).length === 0) {
@@ -87,22 +91,5 @@ export function wholeOfferFaults(c, suite, features = {}) {
       }
     }
   }
-  out.push(...comingFaults(c, suite, at));
   return [...new Set(out)];
-}
-
-/** The first screen accounts for every coming product: all named, or
- * the named ones and a "+N coming soon" for the rest. */
-function comingFaults(c, suite, at) {
-  const coming = list(suite?.coming);
-  if (coming.length === 0) return [];
-  const first = [c.heroTreatment, c.shows, c.layout, c.pagePicture?.prompt]
-    .map(asText).join('\n');
-  const left = coming.filter((p) => named(first, [p]).length === 0);
-  if (left.length === 0) return [];
-  const plus = /\+\s*(\d+)\s+coming soon/i.exec(first);
-  if (plus && Number(plus[1]) >= left.length) return [];
-  return [`${at}: the first screen leaves ${left.length} coming-soon `
-    + `product(s) unaccounted for; name all ${coming.length} or show `
-    + `"+${left.length} coming soon" (4xr)`];
 }

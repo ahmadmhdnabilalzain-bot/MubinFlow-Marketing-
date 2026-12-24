@@ -9,6 +9,7 @@
 // is made and recorded on the piece; no spend stops it (4ys). Nothing
 // here calls fal; the media-gen code is loaded on demand under tsx (as
 // the ports).
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
 import { sourceSeconds } from './social-genfilm-extend.mjs';
 import { filmCost } from './social-genfilm-cost.mjs';
@@ -112,6 +113,20 @@ export async function expandFilm(film) {
   return { film: out, cut, faults: filmRefusal(out) };
 }
 
+// each shot is ordered, and paid for, with its second of handle
+const ordered = (shots) => shots.map((s) => ({ ...s,
+  seconds: s.seconds + handleOf(s) }));
+
+/** What the film's approved cost leaves for its shots, in USD: every
+ * planned shot at the table price, made twice. A take past it is not
+ * paid for (5as). */
+export function shotsApproved(film, { plan, list }) {
+  const { lines } = filmCost({ shots: ordered(plan.shots), list,
+    size: plan.size });
+  return lines.shots * 2
+    + sourceSeconds(plan) * RATES[plan.size] * 4 / 1e6;
+}
+
 /** The film's whole cost in USD millionths before anything is made
  * (social-genfilm-cost): parts, test take, shots (a spoken one at the
  * length its voice will fit it to) and voice; on top, a second make of
@@ -125,10 +140,7 @@ export function estimate(film, { voiceSeconds, list } = {}) {
     return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
-  // each shot is ordered, and paid for, with its second of handle
-  const asked = shots.map((s) => ({ ...s,
-    seconds: s.seconds + handleOf(s) }));
-  const whole = filmCost({ shots: asked, list, size: plan.size });
+  const whole = filmCost({ shots: ordered(shots), list, size: plan.size });
   // an extension bills its source's seconds as well
   const source = sourceSeconds(plan) * RATES[plan.size] * 2;
   const again = film.retry ? whole.lines.shots * 1e6 : 0;
@@ -157,6 +169,7 @@ export function spendRefusal(film, voiceSeconds) {
 export async function jobWaves(film, parallel = 4) {
   const { batchPlan, emptyContinuity } = await mg();
   const plan = planShots(film);
+  const ratio = shapeOfFilm(film).made;
   const takes = plan.shots.map((s) => ({ id: s.id, prompt: s.scene,
     seconds: s.seconds, chain: s.start === 'last-frame' }));
   const board = { doc: { title: 'film', outline: '', people: [],
@@ -164,8 +177,8 @@ export async function jobWaves(film, parallel = 4) {
   needs: [], gaps: [] };
   const guard = { registry: [], estimate: () => 1,
     request: (s) => ({ model: 'happy_wan', mode: s.chain ? 'i2v' : 't2v',
-      fields: { duration: s.seconds, ratio: '9:16' } }),
-    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio: '9:16',
+      fields: { duration: s.seconds, ratio } }),
+    need: (s) => ({ shot: s.id, seconds: s.seconds, ratio,
       needs: [s.chain ? 'image-to-video' : 'text-to-video'] }) };
   const r = batchPlan(board, guard, { parallel });
   if (!r.ok) return { faults: [r.message] };

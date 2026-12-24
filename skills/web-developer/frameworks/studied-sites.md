@@ -209,8 +209,8 @@ this file and the studies answer "whether" and "why".
 - **Open the weak-version paragraph first**: when a draft already
   exists. Open "what you see" first only at the start, for materials.
 - **Pattern 2 (a 3D object with a job), or a picture**: 3D only when
-  the object selects, explains or builds; otherwise a picture or a
-  short loop is lighter and loads faster on UAE mobile networks.
+  the object selects, explains or builds; otherwise film or 3D made in
+  advance (5bb) is lighter and loads faster on UAE mobile networks.
 - **Pattern 6 (designed waiting), or none**: none, always; no
   preloader on any site we build. Make the heavy part cheaper.
 - **Studies versus UAE evidence**: until a `gulf-*` study shows the

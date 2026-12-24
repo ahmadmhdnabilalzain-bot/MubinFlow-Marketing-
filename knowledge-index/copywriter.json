@@ -56,9 +56,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"2aee8340d5",
+   "hash":"58b6b7dd64",
    "tags":[
-   "round","client","hours","never","terms","owner","leave","payment"
+   "round","client","hours","never","terms","owner","free","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -294,9 +294,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"9f52d51a3a",
+   "hash":"87c99bd723",
    "tags":[
-   "read","tools","search","text","client's","pages","arabic",
+   "read","tools","text","search","client's","pages","arabic",
    "description"
   ],"sections":[
    [1,1,"Tools the copywriter operates"],

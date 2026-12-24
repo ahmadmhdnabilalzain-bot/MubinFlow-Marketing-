@@ -24,9 +24,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"2aee8340d5",
+   "hash":"58b6b7dd64",
    "tags":[
-   "round","client","hours","never","terms","owner","leave","payment"
+   "round","client","hours","never","terms","owner","free","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -555,24 +555,24 @@
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"4e06665e49",
+   "hash":"e275d65d1b",
    "tags":[
-   "levels","account","alert","line","manager","public","minutes","names"
+   "levels","account","alert","line","manager","names","public","minutes"
   ],"sections":[
    [1,1,"Escalation: who is told, in what time, by what route"],
    [5,2,"When to use"],
    [12,2,"The four levels"],
    [38,2,"The urgent hand-over (levels 3 and 4): nobody phones"],
-   [46,2,"Press watch: hostile post that tags the news"],
-   [70,2,"Rule for choosing the level"],
-   [77,2,"What a hand-up contains"],
-   [85,2,"Holding lines in public"],
-   [96,2,"Closing the loop"],
-   [103,2,"Speed failures"],
-   [111,2,"Worked mini-example"],
-   [121,2,"Advanced method: the alert tree test"],
-   [129,2,"Traps"],
-   [137,2,"Choosing"]
+   [47,2,"Press watch: hostile post that tags the news"],
+   [64,2,"Rule for choosing the level"],
+   [71,2,"What a hand-up contains"],
+   [79,2,"Holding lines in public"],
+   [91,2,"Closing the loop"],
+   [98,2,"Speed failures"],
+   [106,2,"Worked mini-example"],
+   [116,2,"Advanced method: the alert tree test"],
+   [124,2,"Traps"],
+   [132,2,"Choosing"]
   ]},
   {"file":
    "holding-lines.md",

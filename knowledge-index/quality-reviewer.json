@@ -16,14 +16,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"2cd7f9c434",
+   "hash":"e446bdeb09",
    "tags":[
    "round","client","never","work","hours","terms","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
-   [41,2,"For a reviewer"],
-   [49,2,"Worked case (fictional)"]
+   [42,2,"For a reviewer"],
+   [50,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
@@ -1080,7 +1080,7 @@
   ]},
   {"file":
    "website-standard.md",
-   "hash":"c233ebd755",
+   "hash":"9052d79460",
    "tags":[
    "lines","page","score","fails","loaded","check","first","evidence"
   ],"sections":[

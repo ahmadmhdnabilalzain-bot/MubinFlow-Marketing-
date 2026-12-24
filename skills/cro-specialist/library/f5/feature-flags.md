@@ -82,9 +82,8 @@ boundary or exclude the crossover.
 - Flag as a kill switch: fits a payment or WhatsApp route.
 - Tool visual editor: fits copy only ([test engineering](test-engineering.md)).
 - Open-source flags (GrowthBook, PostHog) fit a client who will not pay
-  for a vendor; a hosted free tier goes to the managing-director agent,
-  who settles under the standing rules, where it holds client data
-  outside the UAE (ask compliance).
+  for a vendor; a hosted service, free tier too, goes to the owner, where
+  it holds client data outside the UAE (ask compliance).
 - GrowthBook fires the callback when the flag is evaluated for a
   qualifying user [S18107]; its troubleshooting page calls a front-end
   exposure the most common cause of a ratio warning and says to fire the

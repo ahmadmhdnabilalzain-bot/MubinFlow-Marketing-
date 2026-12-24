@@ -40,10 +40,12 @@ consequences for a social media manager.
   advertising, to be in Arabic, with other languages allowed
   alongside. [S133] Check the compliance pack before relying on it for
   a given ad; organic captions are not ads, but offers and prices are.
+  Every order asks the client which language (5bf), with no default; in
+  an ads order say plainly that Federal Law 15 of 2020, article 26,
+  asks for Arabic, and the client's answer rules.
 - A 2013 report of an earlier media-council rule (the NMA now holds
-  these duties) asked
-  advertisers for Modern Standard Arabic or the local dialect; treat it
-  as historic. [S134]
+  these duties) asked advertisers for Modern Standard Arabic or the
+  local dialect; treat it as historic. [S134]
 - Traders must give accurate product and service information and
   avoid misleading practice. [S110]
 - Decide one caption, two captions or two accounts with
@@ -61,10 +63,9 @@ moving, fixed and 2027 planner files). Moving dates are estimates until
 announced; say "estimate" in client documents and hold a flexible slot
 of three days either side [judgment]. Moon sighting decides. [S125]
 
-- National Day, 2 and 3 December. [S125] Content: respect, no
-  commercial opportunism with symbols; follow the brand's own approved
-  tone. Check the content standards before using flags or leaders'
-  images. [S109]
+- National Day, 2 and 3 December. [S125] Content: respect, no commercial
+  opportunism with symbols; follow the brand's own approved tone. Check
+  the content standards before using flags or leaders' images. [S109]
 - Ramadan begins about Mon 8 Feb 2027 (estimate); Eid al-Fitr is Tue 9
   or Wed 10 Mar 2027 by month length (estimate). [S126][S127]
 - Arafat Day is Sat 15 or Sun 16 May and Eid al-Adha from Sun 16 or Mon
@@ -175,13 +176,12 @@ See [the worked pairs](examples/ramadan-eid-pairs-habbat.md).
   differently; the compliance pack governs (NMA pages, read 11 Dec
   2026). Ask for the permit number before a paid post.
   [S111][S112][S113][S114]
-- Label every paid or gifted post as the compliance pack's media
-  content standards file says: "Ad" or the Arabic word first in the
-  caption or on the creative. The agency's rule [judgment]: "Ad" or the
-  Arabic word first, never a hashtag alone; see the compliance pack's
-  media content standards file.
-  Keep the platform's paid-partnership label as well. The 2018 guide is legacy.
-  [S108]
+- Label every paid or gifted post as the compliance pack's media content
+  standards file says: "Ad" or the Arabic word first in the caption or
+  on the creative. The agency's rule [judgment]: "Ad" or the Arabic word
+  first, never a hashtag alone; see the compliance pack's media content
+  standards file. Keep the platform's paid-partnership label as well.
+  The 2018 guide is legacy. [S108]
 - The Media Law (Federal Decree-Law 55 of 2023) and its content
   standards cover religion, state symbols, privacy and rumours. [S109]
   [S115]
@@ -271,9 +271,9 @@ date read before acting.
 ## 8. Planning habits that fit the UAE week
 
 - For the working week and Friday, read the UAE market pack (its
-  working-week file). Sprout's best-time study was not built on the UAE week,
-  so do not copy its times. [S12] Test slots on the
-  account's data.
+  working-week file). Sprout's best-time study was not built on the UAE
+  week, so do not copy its times. [S12] Test slots on the account's
+  data.
 - Friday: schedule no promotional post from about 12:30 to 14:00
   (Friday prayer at 12:45 since 2 January 2026).
 - Name days and religious greetings: use the greeting the audience

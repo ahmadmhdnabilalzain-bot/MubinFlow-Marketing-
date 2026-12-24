@@ -1002,62 +1002,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5at",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "One method guide in the film agents' calls, and a paid shot refused",
-   "while any prepared part of the film is missing."
-  ],
-  "files": [
-   "tools/lib/social-genfilm-refs.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5au",
-  "grade": "partial",
-  "unit": "w-film-audit",
-  "plan": [
-   "An audit of each shot, refused when a shot or an aspect is missing or",
-   "its times disagree with the cuts measured by code."
-  ],
-  "files": [
-   "tools/lib/motion-notes.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5av",
-  "grade": "partial",
-  "unit": "w-film-method",
-  "plan": [
-   "The model of each shot is chosen from kept side-by-side results or a",
-   "small test of both; a test fails when a shot has neither on file."
-  ],
-  "files": [
-   "tools/lib/social-genfilm.mjs"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
-  "id": "5aw",
-  "grade": "partial",
-  "unit": "w-maker-guides",
-  "plan": [
-   "A record of each maker page and line of advice for every allowed model;",
-   "a check fails when a page, a line or its hand-over is missing."
-  ],
-  "files": [
-   "org/craft-handover.json"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5ax",
   "grade": "partial",
   "unit": "w-film-standard",
@@ -1294,6 +1238,244 @@
   ],
   "files": [
    "tools/lib/card-preview.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5br",
+  "grade": "partial",
+  "unit": "w-meaning-check",
+  "plan": [
+   "An agent reads the whole section and judges by meaning;",
+   "a test fails when a word alone drops a draft."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bs",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "An agent picks each screen by what it tells a stranger; the",
+   "opening's panels are pressed and entered; tests on each."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bt",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "File the choice on the order; the build refuses another depth",
+   "for it; the owner tries the opening on laptop and phone."
+  ],
+  "files": [
+   "docs/briefs/w-site-3d.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bu",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The depth is chosen with the pick; a test fails on a step after",
+   "the pick that asks the client; blind runs prove the plan alone."
+  ],
+  "files": [
+   "tools/lib/card-path.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bv",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "The interview asks by kind of business, files what comes and",
+   "captures public pages; concepts wait for it; tests on each."
+  ],
+  "files": [
+   "org/intake/website.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bw",
+  "grade": "partial",
+  "unit": "w-agent-tools",
+  "plan": [
+   "A needs list worked backwards and a stranger's check; a table of",
+   "steps and tools that fails on a step with no reachable tool."
+  ],
+  "files": [
+   "packages/runner/src/tool-rules.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bx",
+  "grade": "partial",
+  "unit": "w-practice-clients",
+  "plan": [
+   "Practice clients, blind judges, a release gate on the last round,",
+   "and a second reader on each reply; the stranger before payment."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5by",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "Take the stages, fixed order and set wordings out of the interview",
+   "in every service; the agent ends it, a second check agrees."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bz",
+  "grade": "partial",
+  "unit": "w-live-chat",
+  "plan": [
+   "Words kept at once, the turn runs behind, live signs, a word within",
+   "3 minutes, one history; a check that no code resets a chat."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ca",
+  "grade": "partial",
+  "unit": "w-review-today",
+  "plan": [
+   "Every price 0 in the one price file; a live order stops before",
+   "payment, a practice order runs through; no figure is shown."
+  ],
+  "files": [
+   "org/prices.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cb",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "Every panel of an entered opening leads to a full product page;",
+   "a build whose opening ends elsewhere is refused by a test."
+  ],
+  "files": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cc",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The folio is modelled in Blender and put beside the picked picture;",
+   "a test refuses an opening shown without that comparison on file."
+  ],
+  "files": [
+   "tools/lib/build-match.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cd",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The concept and the build input carry the four moments of the",
+   "opening; a test refuses a concept or a build that lacks one."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ce",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The app's home is remade, examples of several trades filed; a test",
+   "refuses a screen set of our own whose examples are one trade."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cf",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The first page and its look sheet are filed; the whole app",
+   "is then its own job, started when the owner says so."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cg",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ch",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look-2.md"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

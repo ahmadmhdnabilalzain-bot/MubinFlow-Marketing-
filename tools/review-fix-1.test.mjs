@@ -93,11 +93,12 @@ test('a breach carries the answer it refused', async () => {
   const call = () => withUsage({ job: 'INT-fix-1', step: 'make', root,
     role: 'creative-director', service: 'seo-geo' }, () => gatedCommand(
     { provider: 'anthropic', model: MODEL, estimateUsd: 0.3 },
-    async () => ({ text: 'VERDICT: approved\nA simple site for a small '
+    async () => ({ text: 'VERDICT: approved\nSCORE: 95/100\n'
+      + 'A simple site for a small '
       + 'bakery.', costUsd: 0.01, model: MODEL, requestId: 'r',
     units: { tokensIn: 1, tokensOut: 1 } })));
   await assert.rejects(call, (e) => e instanceof RuleBreach
-    && /^VERDICT: approved\nA simple/.test(e.text));
+    && /^VERDICT: approved\nSCORE: 95\/100\nA simple/.test(e.text));
 });
 
 const breach = (text) => new RuleBreach('creative-director',
@@ -108,8 +109,9 @@ test('the retry is the same review: it is given the first answer',
     const tasks = [];
     const r = await askAgain(async (task) => {
       tasks.push(task);
-      if (tasks.length === 1) throw breach('VERDICT: approved\nFIRST-1');
-      return { text: 'VERDICT: approved\nReworded.' };
+      if (tasks.length === 1) throw breach('VERDICT: approved\nSCORE: 95/100\n'
+      + 'FIRST-1');
+      return { text: 'VERDICT: approved\nSCORE: 95/100\nReworded.' };
     }, 'THE TASK');
     assert.match(r.text, /Reworded/);
     assert.ok(tasks[1].startsWith('THE TASK'));
@@ -122,7 +124,7 @@ test('a retry with another verdict, or with no first answer, is refused',
     await assert.rejects(() => askAgain(async () => {
       n += 1;
       if (n === 1) throw breach('VERDICT: changes-asked\nFix it.');
-      return { text: 'VERDICT: approved\nFine.' };
+      return { text: 'VERDICT: approved\nSCORE: 95/100\nFine.' };
     }, 't'), /verdict/);
     let calls = 0;
     await assert.rejects(() => askAgain(async () => {

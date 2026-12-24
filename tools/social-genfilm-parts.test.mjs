@@ -10,7 +10,7 @@ import { forCall } from './lib/actions.mjs';
 import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
-import { RECORD } from './lib/social-genfilm-models.mjs';
+import { keptRecord } from './lib/genfilm-prepared-kit.mjs';
 import { paidCalls } from './lib/social-genfilm-calls.mjs';
 import { PREPARED, readMade, madeFile }
   from './lib/social-genfilm-prepared.mjs';
@@ -26,7 +26,7 @@ async function make({ film = FILM, dir = tmp(), doors = {}, budget,
   files, approved = true } = {}) {
   const log = [];
   const modelRecord = path.join(dir, 'record.json');
-  if (!fs.existsSync(modelRecord)) fs.copyFileSync(RECORD, modelRecord);
+  if (!fs.existsSync(modelRecord)) keptRecord(modelRecord);
   const base = fakePorts(log);
   const d = { ...base, prepared: undefined, modelRecord,
     ...(budget ? { budget: async () => budget } : {}),

@@ -120,8 +120,12 @@ describe("ads management: sign-up to the first month's report", () => {
       const p = recordedPlatform();
       const w = await world({ ads: p.seams });
       const c = await paidAdsClient(w, new Trail("ads", "en", "CAM-AR"));
+      // the payment is on record; the client is told of it once, by the
+      // start door (order-received), not again by the ads order
+      expect(await c.records.get("ads-order-config",
+        `${c.client}/${c.order}`)).toMatchObject({ paid: true });
       expect(await c.keys()).toEqual(expect.arrayContaining([
-        `ads/${c.order}/paid`,
+        `order/${c.order}/received`,
         `ads-preview/${c.order}/${c.order}-plan1/shown`]));
       expect(p.log).toEqual([]);
       const ask = (min: number, note: string) => c.act(min, {

@@ -1,6 +1,7 @@
 // What a film has in hand before its first paid shot: its parts made and
 // judged, the gate passed, every shot's made files bound, and the person
 // taken from the cast sheet.
+import { shapeOfFilm } from './social-genfilm-shape.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeParts } from './social-genfilm-parts.mjs';
@@ -38,7 +39,8 @@ export async function speakerOf({ film, id, dir, d, list }) {
   if (!film.speaker) return undefined;
   // where a sheet is on file the person is that picture: no portrait
   const made = castPicture(list, dir, 0);
-  const p = made ?? await d.portrait({ look: film.speaker.look });
+  const p = made ?? await d.portrait({ look: film.speaker.look,
+    shape: shapeOfFilm(film) });
   const file = at(dir, `${id}-speaker.png`);
   fs.writeFileSync(file, p.bytes);
   // before the voice is made or bound: a picture that is not one face
@@ -51,8 +53,8 @@ export async function speakerOf({ film, id, dir, d, list }) {
 }
 
 /** The last test take's verdict filed, or the refusal that says why. */
-async function judged({ id, dir, d }) {
-  try { await judgeTake({ id, dir, d }); return undefined; } catch (e) {
+async function judged({ id, dir, d, plan }) {
+  try { await judgeTake({ id, dir, d, plan }); return undefined; } catch (e) {
     return { refused: { unprepared: true, error: 'the test take was not '
       + `judged: ${e.message}` } };
   }
@@ -72,7 +74,7 @@ export async function readied({ film: asked, id, dir, d, files, approved }) {
     // a take that was paid for and not yet judged is judged now
     const last = readMade(madeFile(dir, id)).testTake?.at(-1);
     if (last && last.pass === undefined) {
-      const failed = await judged({ id, dir, d });
+      const failed = await judged({ id, dir, d, plan });
       if (failed) return failed;
     }
   }
@@ -82,7 +84,7 @@ export async function readied({ film: asked, id, dir, d, files, approved }) {
     if (!gate.test) return gate;
     const taken = await makeTestTake({ film, id, dir, d, ...gate.test });
     if (!taken.testTake || !d.parts) return { ...gate, taken };
-    const failed = await judged({ id, dir, d });
+    const failed = await judged({ id, dir, d, plan });
     if (failed) return failed;
   }
 }

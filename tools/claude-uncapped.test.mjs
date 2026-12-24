@@ -28,7 +28,7 @@ const rig = () => {
   return { r, dir, as: (fn) => withUsage({ job: 'INT-test', step: 's',
     role: 'copywriter', root: r }, fn) };
 };
-const claude = { provider: 'anthropic', model: 'claude-opus-5-5',
+const claude = { provider: 'anthropic', model: 'claude-opus-5-6',
   estimateUsd: 5 };
 const gemini = { provider: 'google', model: 'gemini-4-neon',
   estimateUsd: 0.4 };

@@ -5,10 +5,12 @@
 // for a verdict; nothing else is paid for until it is on file.
 import fs from 'node:fs';
 import path from 'node:path';
-import { DEFAULT_MODEL, MODELS } from './social-genfilm-models.mjs';
+import { DEFAULT_MODEL, MODELS, oneModel }
+  from './social-genfilm-models.mjs';
 import { madeFile, readMade } from './social-genfilm-prepared.mjs';
 import { planShots } from './social-genfilm-plan.mjs';
 import { bindShot } from './social-genfilm-shotrefs.mjs';
+import { shapeOfFilm, wordOf } from './social-genfilm-shape.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
@@ -26,11 +28,13 @@ export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
     // the same files as the real shot, so what is judged is what is made
     const b = bindShot({ list, entry: shot, dir, s: { ...s, extends: false },
       model });
-    const prompt = `${b.words} ${s.scene} No music. Vertical film, no text `
-      + `on screen.${last?.pass === false ? ` The last take was refused: ${
+    const prompt = `${b.words} ${s.scene} No music. ${wordOf(film.shape)} `
+      + 'film, no text on screen.'
+      + `${last?.pass === false ? ` The last take was refused: ${
         last.judged}. Mend that.` : ''}`;
     const got = await d.shot({ fn: b.fn, shot: `test${n}`,
       seconds: TEST_SECONDS, model, prompt, refs: b.refs, names: b.names,
+      ratio: shapeOfFilm(film).made,
       ...(b.video ? { video: b.video } : {}) });
     const file = `${id}-test${n}-${model}.mp4`;
     fs.writeFileSync(path.join(dir, file), got.bytes);
@@ -56,11 +60,12 @@ export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
 
 /** The shots of the judged framing are made with the model the judge
  * found more real: a shot left naming the other could never be backed. */
-function follow(made, { shot, moreReal }) {
+function follow(made, { shot, moreReal }, plan) {
   const shots = Array.isArray(made.shotList) ? made.shotList : [];
+  const fixed = new Set(plan.filter(oneModel).map((p) => p.id));
   for (const e of shots) {
     if (e.framing !== shot.framing || e.model === moreReal) continue;
-    if (!e.person && e.model === DEFAULT_MODEL) continue;
+    if (fixed.has(e.shot)) continue;
     e.model = moreReal;
     e.reason = `the judged test take of this framing found ${moreReal} more `
       + 'real';
@@ -69,7 +74,7 @@ function follow(made, { shot, moreReal }) {
 
 /** The film judge sees the last take beside the cast sheet and place and
  * its verdict is filed with the take, where the gate reads it. */
-export async function judgeTake({ id, dir, d }) {
+export async function judgeTake({ id, dir, d, plan = [] }) {
   const made = readMade(madeFile(dir, id));
   const take = made.testTake.at(-1);
   const read = (f) => fs.readFileSync(path.join(dir, f));
@@ -90,6 +95,6 @@ export async function judgeTake({ id, dir, d }) {
     'the pair\'s verdict names no model of the two');
   Object.assign(take, { pass: v.pass, judged: v.judged,
     ...(take.files.length > 1 ? { moreReal: v.moreReal } : {}) });
-  if (v.pass && take.files.length > 1) follow(made, take);
+  if (v.pass && take.files.length > 1) follow(made, take, plan);
   fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);
 }

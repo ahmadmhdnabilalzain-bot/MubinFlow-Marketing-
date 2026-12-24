@@ -50,6 +50,8 @@ import { inBuild } from './site-build/swap.mjs';
 import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
+import { openingFor, withPlanCost } from './interaction-build.mjs';
+import { studiesFor } from './studies-choice.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -232,6 +234,13 @@ export function buildMaker(deps = {}) {
     if (!c) return { ok: false, code: 'not-connected',
       message: 'website-build: the order holds no filed concept' };
     const site = hasSiteDocs(ctx.order);
+    // a live-3D site is planned before anything is built (24 December)
+    const opening = await openingFor(ctx, deps, ACTIONS);
+    if (opening.refusal) return opening.refusal;
+    // the studied moves reach the builder and, with it, its review
+    const studied = await studiesFor(ctx, deps, 'build');
+    if (studied.refusal) return studied.refusal;
+    const { actions } = opening;
     const has = deps.live ? buildInputs(ctx.order, c, deps) : {};
     if (has.refusal) return { ok: false, code: 'not-connected',
       message: `website-build: ${has.refusal}` };
@@ -242,11 +251,14 @@ export function buildMaker(deps = {}) {
       const unapproved = approvalFaults(ctx.order);
       if (unapproved.length) return { ok: false, code: 'not-connected',
         message: `website-build: ${unapproved.join('; ')}` };
-      return siteStep(ctx, c, deps, { check: pageGates(
+      const costUsd = (opening.costUsd ?? 0) + studied.costUsd;
+      return withPlanCost({ ...opening, costUsd }, await siteStep(ctx, c, {
+        ...deps, actions, interaction: opening.check }, { check: pageGates(
         creditsOfIntake(intakeFile(ctx.order)), onFileOf(ctx.order)),
         textCheck: textGates, doc: buildDoc,
-        differences: differenceNote(ctx.differences),
-        hero: (out, name) => copyHero(ctx.order, out, name) });
+        differences: differenceNote(ctx.differences) + opening.note
+          + studied.note,
+        hero: (out, name) => copyHero(ctx.order, out, name) }));
     }
     const known = orderContext(ctx.order);
     // the client's own video export (intake `exports`): the maker is
@@ -263,13 +275,13 @@ export function buildMaker(deps = {}) {
       + `is checked against them):\n${BANS}`
       + `\n\n${ctx.guidelines?.text ?? ''}`
       + `\n\n${claimsNote(onFileOf(ctx.order))}`
-      + differenceNote(ctx.differences);
+      + differenceNote(ctx.differences) + opening.note + studied.note;
     if (!deps.live) return { ok: false, code: 'not-connected',
       message: 'website-build: dry; live is off', plan: { task } };
     const started = Date.now();
     // every call of the five-step loop (4ty) passes the gateway under
     // the job, the step named by the loop's step
-    const metered = (c) => withUsage({ actions: ACTIONS,
+    const metered = (c) => withUsage({ actions,
       job: ctx.jobNumber,
       step: `website-build-${c.step}`, role: ROLE, service: 'website',
       root: deps.jobsRoot,
@@ -285,7 +297,7 @@ export function buildMaker(deps = {}) {
     });
     // the shader-author-loop bake writes its shader through this port:
     // one metered Sonnet call under the order, apart from the draft's
-    const shaderModel = async (req) => (await withUsage({ actions: ACTIONS,
+    const shaderModel = async (req) => (await withUsage({ actions,
       job:
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
@@ -296,14 +308,14 @@ export function buildMaker(deps = {}) {
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
       { handlers: deps.handlers ?? [FORM_HANDLER], ...QA_STANDINS });
-    const gen = (t) => generateWith({ actions: ACTIONS,
+    const gen = (t) => generateWith({ actions,
       id: `${ctx.jobNumber}:website-build:`
       + `${n += 1}`, kind: 'website', service: 'website', task: t,
     visual: true }, asked, { config: deps.loop, look });
     const final = path.join(dirOf(ctx.file), 'build');
     return inBuild(final, ctx, async (out, keep) => {
     const file = path.join(out, 'index.html');
-    const files = takeAssets(out, has.files);
+    const files = takeAssets(out, [...has.files ?? [], ...opening.files]);
     const full = task + fileNotes(files) + has.note;
     let said = await gen(full);
     if (said.held) return held(said, file);
@@ -342,6 +354,8 @@ export function buildMaker(deps = {}) {
           // on the final site (below), not on the draft
           ...(await qa(file)).filter((f) => deps.harden !== undefined
             || !PICTURE_FAULT.test(f))];
+        // every planned behaviour is tried as a visitor would
+        if (!bad.length) bad = await opening.check(file, out);
       }
       if (bad.length === 0 || round === ROUNDS - 1) break;
       const fix = `${full}\n\nYour page was refused: ${bad
@@ -390,7 +404,7 @@ export function buildMaker(deps = {}) {
       `website-build: the site is not kept: ${cut.join('; ')}` };
     keep();
     const doc = await buildDoc(ctx, final, deps);
-    return { ...(doc ? { doc } : {}),
+    return withPlanCost(opening, { ...(doc ? { doc } : {}),
       records: [{ artifact: 'website-build', role: ROLE,
       kind: 'make', design: c.id, model: said.record.draftModel, round: 1,
       loop: said.record,
@@ -410,7 +424,7 @@ export function buildMaker(deps = {}) {
       started: uae(started), finished: uae(Date.now()),
       costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }],
-    cost };
+    cost });
     });
   };
   // the whole-site build keeps its own seat answers (site-work)

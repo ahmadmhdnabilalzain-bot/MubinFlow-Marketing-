@@ -5,6 +5,7 @@
 // runs the whole path on stand-ins at USD 0 into a temporary folder
 // (the image request is planned for real). --paid is the one way this
 // path reaches the network.
+import { readCost } from './rule-price.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -14,9 +15,14 @@ import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { makeImage } from './preview-image.mjs';
+import { onRecord } from './prompt-write.mjs';
 import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
+import { conceptOf } from './concept-of.mjs';
+import { STILL_WAITS, stillOnly } from './still-only.mjs';
+import { choiceOf, gateProblems } from './screen-choice-command.mjs';
 import { withUsage } from './usage.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['website-guide', 'judge:picture-product',
@@ -46,6 +52,8 @@ export function shownCards(file, lines) {
   });
 }
 
+const COUNTED_TRY_USD = 2.6;
+
 /** The estimate of `n` cards: a picture and a reading each, and the
  * worst case with the remake. */
 export function cardEstimate(n, model) {
@@ -53,8 +61,11 @@ export function cardEstimate(n, model) {
     ROOT)), { writer: model, judge: model, n });
   const w = estimate(readPrices(new URL('tools/lib/usage-prices.json',
     ROOT)), { writer: writerModel(), judge: model, n });
-  // the prompt and its second reading, then the picture and its reading
-  const base = n * (e.image + e.writer + 2 * w.writer);
+  // the prompt and its second reading, then the picture and its reading;
+  // never under what a try was counted at (USD 5.14 for two, card-b-1,
+  // 2026-12-24)
+  const base = n * Math.max(COUNTED_TRY_USD,
+    e.image + e.writer + 2 * w.writer);
   return { base, worst: base * TRIES };
 }
 
@@ -92,6 +103,7 @@ function preflight(cards, i, model) {
     console.log(`  ${c.id}: ${r.reasons.join('; ') || `ready (screens: ${
       ids.join(', ')}; wordmark ${path.basename(r.wmFile)})`}`);
   }
+  console.log(`  ${readCost('website', cards.length).line}`);
   const e = cardEstimate(cards.length, model);
   console.log(`ESTIMATE cards-preview: ${cards.length} cards, USD ${
     e.base.toFixed(2)}; at worst (every card remade) USD ${
@@ -120,14 +132,22 @@ function inputsOf(orderFile, opts, order) {
   return { cards, i: { order, opts, out, facts: cardFacts(order) } };
 }
 
+// the prompt's writer is a picture maker: its action's rules and guides
+// (4zn), never actions found in the words of the guides it is sent
+const MAKER = ['picture-place', 'picture-product'];
+export const askOf = (ask) => (q) => ask(q.prompting
+  ? { ...q, actions: MAKER, actionText: q.system }
+  : { ...q, actions: ACTIONS });
+
 /** The paid run, every call on the job's spend line. */
 async function paidRun(cards, i, model) {
-  const ctx = { actions: ACTIONS,
+  const ctx = {
     job: i.opts['job-number'], step: 'cards-preview',
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
-    { image: (a) => makeImage(a), ask: claudeAsk, model }));
+    { image: onRecord(i.out, (a) => makeImage(a)),
+      ask: askOf(claudeAsk), model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */
@@ -140,6 +160,15 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   }
   const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
   const model = readerModel();
+  const concept = paid ? conceptOf(i.order) : null;
+  if (concept && stillOnly(concept, i.order)
+    && cards.some((c) => c.id === concept.id)) {
+    return refuse(`REFUSED: ${STILL_WAITS}`);
+  }
+  const choice = choiceOf(orderFile);
+  const missing = gateProblems(choice, suiteRecordOf(i.order)?.live ?? []);
+  if (paid && missing.length) return refuse(`REFUSED: ${missing.join('; ')}`);
+  if (choice && !missing.length) i.opts = { ...opts, choice };
   if (opts.preflight) return preflight(cards, i, model);
   const s = paid ? await paidRun(cards, i, model) : await runCardPreviews(
     cards, i, { ...standIns(cards, i), model });

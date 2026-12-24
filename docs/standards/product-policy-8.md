@@ -2,11 +2,11 @@
 
 Part 8 of 8.
 
-#### `paid-report`
+#### `engagement-log`
 Service: paid. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: measurement-plan.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
 
 #### `assessment-search`
 Service: search-optimisation. Cadence: once.
