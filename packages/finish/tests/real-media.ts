@@ -77,6 +77,18 @@ async function sound(out: string, sec: number, hz: number, vol: number) {
     "192k", out]);
 }
 
+/** A shot as the film flow hands it to finishing: a real clip, filed. */
+export async function filmShot(files: MarketingFiles, client: string,
+  seed: number): Promise<string> {
+  const out = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "shot-")),
+    "shot.mp4");
+  await clip(out, { w: 1080, h: 1920, sec: 2, seed });
+  const put = await files.put(client, { purpose: "other",
+    extension: "mp4", bytes: fs.readFileSync(out) });
+  if (!put.ok) throw new Error(put.message);
+  return put.ref;
+}
+
 export type RealMedia = { media: MarketingMedia;
   log: { client: string; request: MarketingMediaRequest }[] };
 
