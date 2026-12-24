@@ -15,7 +15,7 @@ figures. Monthly cap AED 124,000 (daily AED 4,000: Google 2,400, Meta
 | 10-15 | Rule off; pause Meta (AED 880 since 00:00) | safe stop | ppc |
 | 15-25 | Prepare Meta budget back to 1,600 | prepared | lead |
 | 25-40 | Decline both auto-apply tips | alone | ppc |
-| 40-60 | Least-privilege role for developer | ask | AM |
+| 40-60 | Tell the client what broke; ask their developer to fix | ask | AM |
 
 Meta's budget was 3,900 by Monday, raised by the rule from 1,600.
 Google and the rest stay on plan. The restart is a release.

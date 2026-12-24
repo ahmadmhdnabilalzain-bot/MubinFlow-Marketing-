@@ -48,9 +48,9 @@ transfer daily, or do not build it.
 - Backfill: run one for history; how far back is bounded by what the
   source keeps [S18235]. A custom GAQL report without a date segment is
   a match table, snapshotted once a day and not backfilled [S18235].
-- Roles: the client owns the Cloud project and billing; the agency has
-  BigQuery Data Viewer and Job User on the dataset only, never owner
-  [judgment]. The client's Ads administrator authorises the transfer.
+- Roles: the client owns the Cloud project and billing; the
+  transfer is set up by the client's own engineer, where they have one.
+  We ask for no role and no settings change.
 - Tables: one set per customer ID; list them with the dataset's
   information schema before writing a query, since names and fields
   follow the connector's report transformation [S18235]. For many client
@@ -64,7 +64,7 @@ transfer daily, or do not build it.
 - Cost: storage and queries are billed by Google Cloud; a small
   account's tables are megabytes, so the bill is small; set a query
   cost limit on the project anyway [judgment].
-Choosing: the transfer fits any Ads account the client can authorise.
+Choosing: the transfer fits a client whose own engineer sets it up.
 Direct Ads API pulls fit when a client has an engineer and needs hourly
 data. Data Manager pushes data the other way (CRM to Ads); it is not a
 substitute for the transfer [S5603].
@@ -81,8 +81,8 @@ alert and report on complete days.
   a load job, free, manual upkeep; (b) an open-source loader such as
   Airbyte run by the client's engineer: pick on licence, upkeep and
   fit, and read the licence of each connector [unverified]; (c) a paid
-  connector such as Supermetrics or Funnel: needs the managing-director
-  agent's sign-off, since it is a monthly fee.
+  connector such as Supermetrics or Funnel: needs the owner's
+  yes, since it is a new monthly fee.
 - Rule: start with (a) for under three accounts; move to (c) only when
   manual loads miss days or take more time than the client can give
   [judgment].

@@ -93,7 +93,8 @@ Method 3b, offline: enhanced conversions for leads with the GCLID.
 - Choosing: Data Manager fits an agency or a client with a CRM export
   or a BigQuery table; the Data Manager API fits a product with its
   own server; a manual file upload fits fewer than about 20 sales a
-  month with a person to do it weekly [judgment]. A GCLID-only file
+  month with someone on the client's side to send it weekly [judgment]. A
+  GCLID-only file
   fits when the form captures no customer data (rare; fix the form).
 - Trap: the click ID dropped by a redirect, a booking widget on another
   domain or a form that does not carry the hidden field. Test it in the
@@ -187,7 +188,9 @@ load; denied consent changes what Ads can see and model [S5604]
 ## 9. Offline upload practice
 
 - Cadence: daily for volume accounts, weekly for slow sales; the
-  delay is lost learning. A person owns it, named in the plan.
+  delay is lost learning. The plan names who sends the export (the client's) and
+  who uploads
+  (the agent).
 - Lag: measure click-to-sale days from the CRM; if the median is over
   the platform's window the sale never appears. Pick the window to fit
   (see attribution windows and consent) and keep one upload per stage.
