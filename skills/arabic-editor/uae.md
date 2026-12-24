@@ -38,8 +38,9 @@ one line and passed to the account manager:
   people). A client may supply its own Emirati people. See the
   registers framework.
 - Emirati spoken Arabic is far enough from the written standard to be a barrier
-  for young readers. [S20] A voice meant to sound local passes the Arabic gate
-  (4me), and the editor cannot hear it.
+  for young readers. [S20] The words of a voice meant to sound local pass
+  the Arabic gate (4me); its sound goes to the listening tool, as the
+  editor cannot hear it.
 
 ## Digits and the calendar
 

@@ -160,17 +160,17 @@ Three ways to word a finance line, and which brief each fits.
   anything that names the product's contract or return. Why: a plain
   line drops the contract word and so the claim.
 
-Record the choice and the reason in the sheet (the "why not" field),
-for example: "Used verbatim; the gloss form rejected, the field holds
-28 characters."
+Record the choice in the sheet and each rejected form under Words not
+used, with its reason, for example: "Used verbatim; the gloss
+form rejected, the field holds 28 characters."
 
 ## Worked mini-example
 
 Safwa Finance (invented) draft: `تمويل سيارة بفائدة منخفضة ونسبة
 أرباح مضمونة.` The product is a murabaha. Findings: `فائدة` against a
 profit-margin product (level 2); `مضمونة` is an outcome claim on a
-return (level 2). Fix: `تمويل سيارة بالمرابحة بهامش ربح تنافسي.` Gloss:
-"Car financing by murabaha at a competitive profit margin." The rate
+return (level 2). Fix: `تمويل سيارة بالمرابحة بهامش ربح متفق عليه.`
+Gloss: "Car financing by murabaha at an agreed profit margin." The rate
 and date go in the footnote the client supplies; the claim question
 goes to the client's compliance reader through the account manager.
 

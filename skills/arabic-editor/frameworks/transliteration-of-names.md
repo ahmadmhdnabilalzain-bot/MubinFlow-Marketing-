@@ -8,8 +8,8 @@ set on a graphic. The decisions are recorded in the Names and terms
 section of the Arabic brand sheet; this framework says how to check
 them and what to do when an entry is missing.
 
-Map: why names are risky, line 12; Arabic to Latin, 25; Latin to Arabic,
-42; display form and match key, 57; checks, 105.
+Map: why names are risky, line 14; Arabic to Latin, 27; Latin to Arabic,
+44; display form and match key, 60; checks, 108.
 
 ## Why names are the highest-risk words
 
