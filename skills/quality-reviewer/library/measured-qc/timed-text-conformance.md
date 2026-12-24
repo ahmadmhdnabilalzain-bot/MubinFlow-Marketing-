@@ -133,9 +133,9 @@ reader panel decides; the machine check lists the cues that mix scripts
 
 ## 5. Sync of the text to the picture
 
-Rule: a cue starts at the first sound of the line, not before, and ends
-no later than about half a second after it. A cue that starts 200 ms early
-reads as a spoiler; late by more than 200 ms reads as lag [judgment].
+Rule: a cue starts on the first sound of the line or up to 0.2 s before
+it, never after, and ends no later than about half a second after the
+line. More than 200 ms early reads as a spoiler [judgment].
 Method: list speech onsets with `silencedetect` and compare with cue
 starts ([measured QC](measured-qc.md) section 5 has the command). A cue
 that moves a shot change should not straddle the cut when it can be

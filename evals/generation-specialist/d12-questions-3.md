@@ -253,7 +253,8 @@ contact.md`.
 ### GD93 (selection)
 Brief: a stadium crowd. Generate or use a clip? Why?
 
-Expected answer: The client's or a licensed clip first; generated only from far.
+Expected answer: The client's own clip first; else generated, and only from
+  far; no stock clip.
 File: `playbooks/crowd-people-and-contact.md`.
 
 ### GD94 (core)

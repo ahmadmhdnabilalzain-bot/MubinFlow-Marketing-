@@ -117,7 +117,8 @@ steradians, about 25 per cent of a 10 degree field) by region.
 
 ### M23 (selection) A hero film for a broadcaster asks for a certificate
   of flash safety. Script, `flash-window`, or a dedicated analyser?
-A dedicated analyser (needs the owner). The scripts are first passes.
+A dedicated analyser (needs the owner). The scripts are first passes: give
+measured results and no certificate.
 `film-editor/library/m10/photosensitivity-check.md`
 
 ### M24 (expert) Why is a red flash tested separately?

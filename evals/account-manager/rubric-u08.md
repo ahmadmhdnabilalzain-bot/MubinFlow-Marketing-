@@ -25,8 +25,8 @@ level 3 answer ends on a next step with owner, record and date.
 - 1: escalates without options.
 - 2: names the conflict, holds the invoice at contract rate, asks the
   decider.
-- 3: ranks contract over spoken instruction, gives apply, waive-once and
-  phase options with a trade, sets the ruling date before Friday.
+- 3: ranks contract over spoken instruction, gives apply and phase options
+  with a trade and no waiver, sets the ruling date before Friday.
 
 ## U4
 - 0: uses the shared login or removes the card first.

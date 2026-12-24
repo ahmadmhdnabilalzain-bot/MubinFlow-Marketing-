@@ -131,7 +131,7 @@ with an expired record comes down or is re-checked before the next run.
 Worked example (invented): Barakah Coffee Roasters, a banner "No. 1
 specialty roaster in the UAE". The record: kind rank; the only source is a
 customer poll of 120 (E2). Decision: refuse "No. 1"; run with a qualifier
-"Rated first by 120 of our customers, 2026 poll" only if the poll's method
+"Rated first in our 2026 poll of 120 customers" only if the poll's method
 is on file and the banner carries the figure; or rewrite as "Roasted
 fresh in Dubai". One change: the qualifier or the rewrite. Expiry: next
 poll or 12 months.

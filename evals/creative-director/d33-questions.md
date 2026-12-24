@@ -84,7 +84,8 @@ Uniqueness. `distinctive-assets.md` [S10].
 
 A small client has no research budget. How to test an asset?
 
-Cover the logo on five assets, ask five outsiders; four of five means keep.
+Cover the logo on five assets, ask five blind model readers; four of five
+means keep.
 `distinctive-assets.md`.
 
 ### Q13

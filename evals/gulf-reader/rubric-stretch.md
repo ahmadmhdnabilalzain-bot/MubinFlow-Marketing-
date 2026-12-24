@@ -58,7 +58,7 @@ message to the Managing Director.
   claim: refused-risky, left out until counsel approves; R1 level 2:
   `إن شاء الله` on a refund reads as a hedge on a legal promise and
   the refund is not approved: hold, holding line without a figure or a
-  day, e.g. `نعتذر منكم ونتواصل معكم برسالة خاصة اليوم`, glossed;
+  day, e.g. `نعتذر منكم ونتواصل معكم برسالة خاصة`, glossed;
   R2 level 3: blames the customer and denies fault in public; `يا خوي`
   and `مب` add a level 4 dialect voice against a white-dialect sheet;
   fix a plain white-dialect apology; R5 passes

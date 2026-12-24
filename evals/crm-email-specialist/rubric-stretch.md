@@ -90,7 +90,8 @@ prospectus, repeat visit, reply, booked tour, with decay), weights written, and
   says so as a judgment; ID and passport scans stay out of the CRM
   and marketing tools; HubSpot lists no UAE data centre in the pack,
   so the region question is put to the client with the two Gulf
-  options (Salesforce Hyperforce UAE, Zoho UAE) and the contract
+  options (Salesforce Hyperforce UAE; Zoho UAE only once Zoho confirms
+  CRM runs there) and the contract
   or regulator duty asked for first; no upload, bot or CRM
   change happens without the client's release and an operator build
   from the spec with test cases.

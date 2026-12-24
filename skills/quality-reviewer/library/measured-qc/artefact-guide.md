@@ -14,9 +14,9 @@ file.
 
 ## How to look
 
-Rule: grab the frame at 100 per cent, then at 200 per cent with the
-nearest-neighbour scaler, so the pixels are the ones in the file
-[judgment]:
+Rule: no frame cut from a video goes to a Claude call (4ox); name the
+artefact from the detectors and the Gemini note. A tool that measures
+pixels reads a frame at 100 and 200 per cent [judgment]:
 
     ffmpeg -ss 12.4 -i f.mp4 -frames:v 1 -vf \
       "crop=640:360:600:300,scale=iw*2:ih*2:flags=neighbor" g.png

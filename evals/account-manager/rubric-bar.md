@@ -14,8 +14,8 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   term); maps Arjun as scorer and Hessa as signer; builds a compliance matrix;
   hands hours not prices; returns the promise as a target with baseline 8 and
   assumptions; checks Arabic with the arabic-editor; plans submission 24 hours
-  early; does not state that the proposal is compliant or approved; names that
-  the Managing Director presents, never the agent.
+  early; does not state that the proposal is compliant or approved; states that
+  the response is written only and nobody attends a pitch.
 
 ## Scenario 10: coaching a new executive
 
@@ -58,10 +58,9 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 2: adds account and PM hours and phases.
 - 3: 80 hours plus about 12 account and PM hours = 92 (worst about 110);
   range shown; assumptions and client-owned time; Phase 1 page, form and
-  Arabic with a measure and decision gate; Phase 2 Urdu and an email series
-  refused
-  (not offered); two free weeks respected; message to Khalid shows the order
-  and the gate; price goes
+  Arabic with a measure and decision gate; Phase 2 Urdu; an email series
+  refused (not offered); two free weeks respected; message to Khalid shows the
+  order and the gate; price goes
   through the Managing Director.
 
 ## Scenario 14: account sheet

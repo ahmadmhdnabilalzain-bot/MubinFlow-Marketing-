@@ -67,7 +67,8 @@ One video track only, the track with the destination control.
 [S16710].
 
 ### D16 (selection) 10-bit 100 fps UHD film, a person with free Resolve?
-No: free is 8-bit to 60 fps and UHD; the job needs Studio. [S16715].
+No: nothing is made at UHD (5ay) and free is 8-bit to 60 fps; deliver 1080p,
+30 to 60 fps. [S16715].
 
 ### D17 Final Cut proxy codecs and sizes?
 ProRes 422 Proxy or HEVC; 100, 50, 25, 12.5 percent or ceilings of

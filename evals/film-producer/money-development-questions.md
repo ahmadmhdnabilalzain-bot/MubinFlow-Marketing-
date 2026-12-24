@@ -36,8 +36,8 @@ not one flat percentage. File: `contingency-and-insurance.md`.
 The client asks to spend the unspent reserve on a nicer end card. Your answer?
 
 Answer: Only a written change note (cause, line, amount, approver) releases the
-reserve; unspent reserve is returned or credited as the estimate says, so the
-end card is a new order. File: `contingency-and-insurance.md`.
+reserve; no refund or credit follows (4no), so the end card is a new
+order. File: `contingency-and-insurance.md`.
 
 ### M6: basic
 What does the agent do about a client asking if a policy covers a drone flight?

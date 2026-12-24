@@ -61,7 +61,7 @@ Built: 0 rows. Partly built: 16. Not built: 0. Rows: 16.
 - Backed by: skills/app-marketing/aso-keywords.md,
   evals/app-marketing/questions.md
 - Taught in: `aso-keywords.md`.
-- Gap: no store search tool; rank is read by hand after 14 days.
+- Gap: no store search tool, so rank is not yet read.
 
 ### M03. Product page variants
 

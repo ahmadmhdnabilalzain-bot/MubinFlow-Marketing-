@@ -117,8 +117,9 @@ File: playbooks/email-and-whatsapp.md Traps
 A customer asked for a delivery time yesterday; today the shop wants to
 send a new range. Free-form reply or template, and why?
 
-Expected: A marketing template with consent; the service window may be
-  closed and a free-form message does not fit a broadcast.
+Expected: We write no broadcast, as WhatsApp marketing is not our service
+  (4uf). As advice for the client's own send: the service window may be
+  closed, so it needs a marketing template and consent.
 
 File: playbooks/email-and-whatsapp.md Choosing
 

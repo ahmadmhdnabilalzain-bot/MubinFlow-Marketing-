@@ -49,7 +49,8 @@ that level; they never raise it.
    the pass is sought again from the same reviewer or a fresh one.
 
 ## After launch
-Lab figures are one run. Name the field check, its owner and date
+Lab figures are one run. For our own site name the field check, its
+owner and date; on a client's site we keep no watch (4qt, 4rz)
 ([field data](../frameworks/field-data-after-launch.md)).
 
 ## Limits

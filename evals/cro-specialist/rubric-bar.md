@@ -29,8 +29,8 @@ Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   a seasonality check, labelled not proof; four weeks minimum, the
   displayed title may differ and re-read takes days to weeks [S111];
   guardrail is qualified leads per 100 organic sessions; no test
-  across Ramadan or a core update; applies the change as a rollout
-  with monitoring; tool refused.
+  across Ramadan or a core update; hands the client the change to
+  apply, with no watch after delivery; tool refused.
   Files: frameworks/seo-split-tests.md.
 
 ## Scenario 20: accessibility score and an overlay

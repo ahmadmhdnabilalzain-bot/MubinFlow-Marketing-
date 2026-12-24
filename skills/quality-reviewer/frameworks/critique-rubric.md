@@ -152,7 +152,7 @@ record "no library level: no studied group".
 4. Never average. A level 5 idea with a level 1 stop is level 1
    with a note that the idea is worth saving.
 5. Arabic asked and absent, or a caption to the Latin: level 4 at
-   most, however good the rest. [judgment]
+   most and `return`, however good the rest. [judgment]
 
 ## What each level means for the verdict
 

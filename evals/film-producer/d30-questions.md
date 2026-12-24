@@ -12,7 +12,7 @@ at two attempts. Never trim attempts to fit.
 ### D2 (expert) The steps sum above the estimate. In what order do you offer
   ways out?
 Fewer bumpers reading existing hero lines; one shape recomposed with a
-tighter crop; a priced extra estimate from the host. Attempts are never
+tighter crop; a new order, placed and paid by the client. Attempts are never
 cut.
 `film-producer/playbooks/scope-a-brief-to-the-estimate.md`
 

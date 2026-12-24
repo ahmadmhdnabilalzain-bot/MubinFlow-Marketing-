@@ -101,9 +101,8 @@ motion-design tests `vertical-composition.md`, `type-led-pieces.md`,
 `review-titles-and-graphics.md`.
 
 **5. Editing and pacing.** `vs` line 3; `fc` items 1 to 5, 7, item
-4 against `rhythm-by-format.md`; generated: `mg` 5, 9, 11 (viewer or
-person); motion: `md` lines 3, 9, with motion-design
-`holds-and-ambient-motion.md`.
+4 against `rhythm-by-format.md`; generated: `mg` 5, 9, 11 (viewer); motion:
+`md` lines 3, 9, with motion-design `holds-and-ambient-motion.md`.
 
 **6. Audio and sound.** `vs` line 7; `fc` items 8 to 14, loudness
 measured on the export against the destination's target

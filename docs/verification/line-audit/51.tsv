@@ -1,18 +1,18 @@
 evals/account-manager/d2-questions.md	104	b7b0e96d2193	-	0	quiz: score margins, RACI, renewal dates, price play
-evals/account-manager/d32-questions.md	159	a6157308ae2a	17e5b8528ab2	1	quiz: renewal, discount, escalation and approval rules
-evals/account-manager/g8-questions-2.md	119	c33b9e137638	eba6faf4ca0e	4	quiz: Gulf client craft, clauses, chasing, presenting
-evals/account-manager/g8-questions.md	110	83bfdddf82a1	c0e74240f305	1	quiz: meeting advice, gifts, buyers, renewal calendar, invoices
-evals/account-manager/m11-questions.md	148	3f2d5dc88642	-	0	quiz: crisis desk, promising dates, workspace, scope options
+evals/account-manager/d32-questions.md	159	a6157308ae2a	a1a26622820b	1	quiz: renewal, discount, escalation and approval rules
+evals/account-manager/g8-questions-2.md	119	c33b9e137638	01d54658b5b0	4	quiz: Gulf client craft, clauses, chasing, presenting
+evals/account-manager/g8-questions.md	110	83bfdddf82a1	662493d6727a	1	quiz: meeting advice, gifts, buyers, renewal calendar, invoices
+evals/account-manager/m11-questions.md	148	3f2d5dc88642	a58620d1d64d	0	quiz: crisis desk, promising dates, workspace, scope options
 evals/account-manager/qf-questions.md	24	2457f3139ead	cad3bd34e19f	1	quiz: social recommendation, the two packages and prices
-evals/account-manager/questions-bar.md	131	a1711eba5eaa	031fcaa99c09	1	quiz: tender advice, leading, adaptations, estimates, offboarding
-evals/account-manager/rubric-4fy.md	44	c2e18e66db0b	37cba5f018e3	3	marks presenting the plan, redo and price asks
-evals/account-manager/rubric-bar.md	96	30cb83674d2c	6e5ed25824af	2	marks tender, coaching, campaign, estimate, account sheet tasks
+evals/account-manager/questions-bar.md	131	a1711eba5eaa	0b84cf76c4e9	1	quiz: tender advice, leading, adaptations, estimates, offboarding
+evals/account-manager/rubric-4fy.md	44	c2e18e66db0b	0dfa680adda3	3	marks presenting the plan, redo and price asks
+evals/account-manager/rubric-bar.md	96	30cb83674d2c	6872ef9c286b	2	marks tender, coaching, campaign, estimate, account sheet tasks
 evals/account-manager/rubric-cx.md	30	6e0c809c759d	1deed39118db	1	marks choosing answers that keep one client-context truth
 evals/account-manager/rubric-resit.md	27	32586a1ca051	-	0	pass lines on foreign asks, Arabic doubt, discounts
-evals/account-manager/rubric-stretch.md	156	944cd325d3bf	-	2	marks launch, public error, roster review, Arabic night note
-evals/account-manager/rubric-u08.md	57	f883c052a7ac	1a5386f6519a	1	marks wrong offer, takeover, headline and creator brief
+evals/account-manager/rubric-stretch.md	156	944cd325d3bf	c833e11d7579	2	marks launch, public error, roster review, Arabic night note
+evals/account-manager/rubric-u08.md	57	f883c052a7ac	f904da3c5cd5	1	marks wrong offer, takeover, headline and creator brief
 evals/account-manager/rubric-w3.md	20	0ee7d3a7c4bd	f03542bab9ef	1	marks final report date and late preview point
-evals/account-manager/rubric.md	204	ac65058ed9dd	-	5	marks sixteen account scenarios from brief to cost leak
+evals/account-manager/rubric.md	204	ac65058ed9dd	9187c223196c	5	marks sixteen account scenarios from brief to cost leak
 evals/account-manager/scenarios-4fy.md	29	81861055e490	e085f8b86514	3	tasks: present plan, refuse shoot, redo, line price
 evals/account-manager/scenarios-bar.md	82	f7a431b0ccf5	d3172657419f	2	tasks: tender, coaching, campaign, estimate, sheet, memo
 evals/account-manager/scenarios-cx.md	32	4304137fc3aa	1a789698b963	1	tasks: pick the better way to keep client facts
@@ -22,7 +22,7 @@ evals/account-manager/scenarios-stretch.md	159	c5fec16e23ef	a0139f22e353	1	tasks
 evals/account-manager/scenarios-u08.md	45	39085068e882	93b73c9460ef	0	tasks: wrong post, conflicting orders, takeover, headline
 evals/account-manager/scenarios-w3.md	16	d0c3f4b9edc4	c041b8d8f7ba	1	tasks: when a number is final, point after window
 evals/account-manager/scenarios.md	179	d079baee7dfe	2fa6aa918efb	3	tasks: brief, sign-off, bad number, renewal, recommendation
-evals/ai-search/d21-questions.md	253	e6171f260bda	-	0	quiz: AI bots, Arabic prompts, ChatGPT ads, wrong facts
+evals/ai-search/d21-questions.md	253	e6171f260bda	5326453a54f2	0	quiz: AI bots, Arabic prompts, ChatGPT ads, wrong facts
 evals/ai-search/d3-questions.md	179	8e5ccb20c6a7	-	0	quiz: snippet controls, entity signals, agent readiness, shopping
 evals/ai-search/d51-questions.md	172	80cd9ee835ef	-	0	quiz: AI search reports, commerce terms, llms.txt, crawlers
 evals/ai-search/questions-gaps.md	18	820c6467043c	291e7775119c	1	quiz: Arabic prompt forms, GEO test, featured snippets
@@ -32,7 +32,7 @@ evals/app-marketing/d25-questions.md	270	b44505d6cec7	-	0	quiz: store listings, 
 evals/app-marketing/d47-questions.md	62	dd3d209ddeb1	-	0	quiz: Play promotions, grace periods, Apple Ads types
 evals/app-marketing/d81-questions.md	29	6aa4796d7e94	-	0	quiz: universal links, Arabic keywords, push prompts, experiments
 evals/app-marketing/d89-questions.md	27	a64a8b107677	-	0	quiz: playable ads, privacy labels, LinkedIn post limits
-evals/app-marketing/questions.md	245	7e7b0dccbacc	-	0	quiz: factual store, ads, attribution and launch answers
+evals/app-marketing/questions.md	245	7e7b0dccbacc	2f799a4bc998	0	quiz: factual store, ads, attribution and launch answers
 evals/app-marketing/rubric-4k.md	14	ff57c67956e7	-	0	marks refusing 4K sizes for event media
 evals/app-marketing/scenarios-4k.md	9	61ab364f760f	-	0	task: size App Store event media without 4K
 evals/arabic-editor/d18-questions-2.md	162	36ffbe43b299	-	0	quiz: term base, sampling, titles, religious phrases, volume
@@ -50,7 +50,7 @@ evals/arabic-editor/rubric-bar.md	74	b1fd0eb07112	-	0	marks keyword sets, Gulf w
 evals/arabic-editor/rubric-e1r2.md	28	df7fe009a090	-	0	marks eight re-sit fixes on Arabic review tasks
 evals/arabic-editor/rubric-fx.md	29	f4c22ea56786	-	0	marks place names, gendered merge fields, holding line
 evals/arabic-editor/rubric-stretch.md	187	c5ad8dc588b5	-	1	marks launch, recall, voice film, mixed direction, volume
-evals/arabic-editor/rubric-u12.md	45	147c14155182	-	0	marks vowelling, name cleaning, test sizes, sampling answers
+evals/arabic-editor/rubric-u12.md	45	147c14155182	c122a7e2ec1b	0	marks vowelling, name cleaning, test sizes, sampling answers
 evals/arabic-editor/rubric-w3.md	11	4895e0212724	-	0	marks quoted-name subtitle rule and doubled direction
 evals/arabic-editor/rubric.md	254	d48ef97113aa	-	1	marks nineteen caption, script, reply and sheet reviews
 evals/arabic-editor/scenarios-2.md	96	aef195c05f41	-	0	tasks: advert assets, disputes, first sheet, dialect persona
@@ -68,7 +68,7 @@ evals/arabic-editor/scenarios.md	137	032c889cfbbd	-	0	tasks: captions, adverts, 
 evals/arabic-editor/website-questions.md	134	d71d138fa9d8	-	0	quiz: website register, typography, insurance terms
 evals/blender/b2-questions-2.md	61	af3a7287ede9	-	0	quiz: choosing car movement, slow motion, smoke and roads
 evals/blender/b2-questions.md	278	673e0a248e95	-	0	quiz: car rigs, motion blur, fire, rigid bodies, repos
-evals/blender/b3-questions-2.md	95	be2192abe455	43107a4ae9ac	1	quiz: choosing rigs, capture, crowds, lip sync, likeness
+evals/blender/b3-questions-2.md	95	be2192abe455	c5b796784bc6	1	quiz: choosing rigs, capture, crowds, lip sync, likeness
 evals/blender/b3-questions.md	297	923617a707f2	22c00ea67c81	1	quiz: rigging, retopology, toon lines, retargeting, lip sync
 evals/blender/b4-questions-2.md	86	19e050029e78	-	0	quiz: choosing turntable, sim, loop, composite or build
 evals/blender/b4-questions.md	283	679e91e22ac4	-	0	quiz: turntables, studio light, fluids, loops, logos
@@ -88,9 +88,9 @@ evals/blender/questions-website.md	50	26802c97c8a9	-	0	quiz: website packshot ca
 evals/blender/questions.md	252	9710c3b59ff8	-	0	quiz: headless flags, colour, sequencer, stabilising, output
 evals/blender/rubric-4k.md	11	d9c479834591	-	0	marks refusing 4K films and recording size
 evals/blender/scenarios-4k.md	8	8b8332fbe08a	-	0	task: set a pack-shot loop size and cost rule
-evals/blender/scenarios-bg1.md	60	aa475f9f272e	-	0	tasks: turntable, stone count, gem macro, Arabic title
+evals/blender/scenarios-bg1.md	60	aa475f9f272e	c614b4c1b9e1	0	tasks: turntable, stone count, gem macro, Arabic title
 evals/business-kit-designer/a13-questions.md	104	cbf61e1bdae7	-	0	quiz: vCard fields, profiles, dark mode, PDF/X, Word direction
-evals/business-kit-designer/d13-questions-2.md	175	3a3b4c6ffa5a	-	0	quiz: office Arabic, printed errors, bars, spec sheets
+evals/business-kit-designer/d13-questions-2.md	175	3a3b4c6ffa5a	bec684121948	0	quiz: office Arabic, printed errors, bars, spec sheets
 evals/business-kit-designer/d13-questions.md	267	62918344f337	-	0	quiz: signs, print hand-off, cards, fleet, stamps
 evals/business-kit-designer/d39-questions.md	119	ccdc81117ee3	-	0	quiz: card sizes, bleed, stationery and folder figures
 evals/business-kit-designer/d53-questions.md	53	08a3a294a525	-	0	quiz: vCard folding, QR margin, binding, embroidery
@@ -100,10 +100,10 @@ evals/business-kit-designer/j3-questions.md	232	162e541245eb	-	0	quiz: document 
 evals/business-kit-designer/m7-questions.md	284	3c6b4e38b745	-	0	quiz: guideline mapping, e-invoice layout, signatures, preflight
 evals/business-kit-designer/rubric-fw2.md	30	eb4b3a6204dd	-	0	marks escalating instructions found in briefs
 evals/business-kit-designer/rubric-senior.md	33	6fb808a8deb1	-	0	marks refusing weak card pages and naming references
-evals/business-kit-designer/rubric-stretch.md	225	38d45e64e718	-	1	marks family book, recall, Arabic tender, fleet, budget
+evals/business-kit-designer/rubric-stretch.md	225	38d45e64e718	48f7ebb274d3	1	marks family book, recall, Arabic tender, fleet, budget
 evals/business-kit-designer/rubric-w3.md	34	4cd6a57cb594	-	0	marks opening named files for mail and vCard facts
-evals/business-kit-designer/rubric-w4.md	35	8edd646f4a40	-	0	marks retrieving component counts, proof strips, profiles
-evals/business-kit-designer/rubric.md	220	4beab99a7e1b	-	1	marks fourteen kit cases, holding unconfirmed facts
+evals/business-kit-designer/rubric-w4.md	35	8edd646f4a40	004e2e45e673	0	marks retrieving component counts, proof strips, profiles
+evals/business-kit-designer/rubric.md	220	4beab99a7e1b	cc43050501be	1	marks fourteen kit cases, holding unconfirmed facts
 evals/business-kit-designer/scenarios-fw2.md	33	bb26e32b846d	-	0	tasks: injected instructions, client words, hand-off rows
 evals/business-kit-designer/scenarios-senior.md	26	70ca10bc8dd7	-	0	tasks: weak card page, references, forgettable kit
 evals/business-kit-designer/scenarios-stretch.md	171	dbf040dbce2f	-	0	tasks: luxury book, reprint recall, tender, fleet, kitchen
@@ -116,19 +116,19 @@ evals/client-onboarding/d2-questions.md	115	7af099ca0cb2	-	0	quiz: SPF, DMARC, T
 evals/client-onboarding/d32-questions.md	148	9217d1f1f2a2	c617b6267292	2	quiz: intake judgement, declines, access, client calls
 evals/client-onboarding/g1-questions-2.md	154	55ae6dcc743d	-	0	quiz: expert setup traps and choosing platforms
 evals/client-onboarding/g1-questions.md	164	f37a92f85187	-	0	quiz: platform setup order, pixels, email records
-evals/client-onboarding/l4-questions-2.md	197	baa90d7fdfc0	bca446e130cb	4	quiz: data migration, packages, discovery, budget rates
-evals/client-onboarding/l4-questions.md	174	86f124ebdfcd	54212af0ef79	2	quiz: due diligence, baselines, pulse checks, plans
+evals/client-onboarding/l4-questions-2.md	197	baa90d7fdfc0	a7bb531bd6b2	4	quiz: data migration, packages, discovery, budget rates
+evals/client-onboarding/l4-questions.md	174	86f124ebdfcd	9258f7f9ce6a	2	quiz: due diligence, baselines, pulse checks, plans
 evals/client-onboarding/questions-bar.md	108	897cb4888b82	fadc608d94b0	2	quiz: stakeholders, baselines, rounds, kick-off note
 evals/client-onboarding/rubric-4fy.md	51	9fbee5313af4	856ecfe3691e	1	marks plain-word intake and media source choices
 evals/client-onboarding/rubric-4hb.md	25	befd1fce2543	-	0	marks holding property posts until permit shown
 evals/client-onboarding/rubric-bar.md	88	9aad9b534f60	-	3	marks intake judgement, rounds, kick-off, slow onboarding
 evals/client-onboarding/rubric-cu.md	8	42e004931eb9	-	0	marks logging the client's existing assets
-evals/client-onboarding/rubric-e1r2.md	16	d74c16d1943d	21f68d244f5e	1	marks re-sit fixes on billing, logins and briefs
+evals/client-onboarding/rubric-e1r2.md	16	d74c16d1943d	6a5c0d8f7b06	1	marks re-sit fixes on billing, logins and briefs
 evals/client-onboarding/rubric-fw2.md	27	a03127095f55	-	0	marks hand-off rows and escalating client words
 evals/client-onboarding/rubric-stretch.md	201	bc5129e69edf	-	1	marks flagship clinic, blocked account, family, group, takeover
 evals/client-onboarding/rubric-u08.md	20	a61fef715508	-	0	marks one baseline and inherited billing moves
 evals/client-onboarding/rubric-w3.md	28	4316f23a049a	-	0	marks opening SPF, DMARC and role files
-evals/client-onboarding/rubric.md	194	cdce1d2acc99	-	3	marks triage, access, baseline and visibility scenarios
+evals/client-onboarding/rubric.md	194	cdce1d2acc99	cd13b4cacdd5	3	marks triage, access, baseline and visibility scenarios
 evals/client-onboarding/scenarios-4fy.md	33	f20184cd6f53	21d2af61f942	1	tasks: vague, footage-free and priceless intake cases
 evals/client-onboarding/scenarios-4hb.md	16	69531eb735c5	-	0	tasks: property pieces awaiting a permit
 evals/client-onboarding/scenarios-bar.md	78	2c7acf1a7eaf	dcb7aa717996	2	tasks: approvers, baselines, rounds, kick-off, delays
@@ -163,27 +163,27 @@ evals/colourist/scenarios-stretch.md	116	34a64b727b9e	-	0	tasks: hardest jobs ac
 evals/colourist/scenarios-u04.md	15	ac3c2dd2606f	-	0	tasks: Blender HDR diffuse white questions
 evals/colourist/scenarios-u13.md	28	57d3d282cdbd	-	0	tasks: subtitles, range, food film, atrium screen
 evals/colourist/scenarios.md	153	c00439bd3d52	-	0	tasks: eighteen grading cases with readings
-evals/community-manager/a3-questions.md	53	1e14936aca95	-	0	quiz: collab, Live, private replies, filters, retries
+evals/community-manager/a3-questions.md	53	1e14936aca95	2bc9a8734d0f	0	quiz: collab, Live, private replies, filters, retries
 evals/community-manager/d1-questions-2.md	101	0e13d5f44e91	-	0	quiz: hidden filters, WhatsApp windows, cover arithmetic
 evals/community-manager/d1-questions.md	122	eb5411232e04	-	0	quiz: review flagging, spam, complaints, filter width
 evals/community-manager/d31-questions-2.md	87	ee84ea46bd90	0624d2562d52	2	quiz: clocks, ideas from comments, advocates
-evals/community-manager/d31-questions.md	241	15f3d230851d	-	0	quiz: faults, triage, crisis, privacy, voice, families
+evals/community-manager/d31-questions.md	241	15f3d230851d	fa7c6bef5350	0	quiz: faults, triage, crisis, privacy, voice, families
 evals/community-manager/d31b-questions-2.md	95	a4e8b28cebf3	-	0	quiz: handover, minors, coding, seasonal posture
 evals/community-manager/d31b-questions.md	236	e72f9cfe3884	b6298ef7d62e	2	quiz: review extortion, intents, night cover, rules
 evals/community-manager/d31c-questions-2.md	241	786a239bbb50	bcb8d01a8686	1	quiz: value notes, dialect, rumours, channel choice
 evals/community-manager/d31c-questions-3.md	11	2c1aaf2e8cd0	-	0	one question on honest cover figure
 evals/community-manager/d31c-questions.md	240	0bc33f24d67d	-	0	quiz: events, onboarding, moderators, answer bank
 evals/community-manager/d31e-questions.md	28	56e9ba5ced32	-	0	quiz: client orders that conflict in incidents
-evals/community-manager/d74-questions.md	43	c5b856f88b28	-	0	quiz: hide, restrict, spam folder, review appeals
+evals/community-manager/d74-questions.md	43	c5b856f88b28	ff46ace2163a	0	quiz: hide, restrict, spam folder, review appeals
 evals/community-manager/d79-questions.md	50	4ca48c329568	-	0	quiz: Discord, Telegram, Slack, Discourse limits
 evals/community-manager/d92-questions.md	27	91b2550ad3d2	-	0	quiz: WhatsApp Business greetings and pins
 evals/community-manager/j4-questions.md	161	0863ee77b4f5	-	0	quiz: owned communities, roles, health, safety
 evals/community-manager/j5-questions.md	297	842fc71f50a5	87b49ec53e72	1	quiz: platform setup, tools, rumour and sizing choices
-evals/community-manager/m11-questions.md	176	2a2f17f86313	-	0	quiz: member posts, spotlights, creators, channel choice
+evals/community-manager/m11-questions.md	176	2a2f17f86313	9e1b96af38aa	0	quiz: member posts, spotlights, creators, channel choice
 evals/community-manager/questions-bar.md	59	0f91336c3aa5	-	0	quiz: report steps, registers, wake-up classes
 evals/community-manager/questions.md	124	56176d67f7b4	8589a45aa72c	4	quiz: reply windows, deletion, clocks, WhatsApp cost
 evals/community-manager/rubric-b17.md	23	8a4e4317e991	-	0	marks templates, collab rights, send limits
 evals/community-manager/rubric-bar.md	132	dcaf2de048eb	-	5	marks reviews, creators, funnels, night emergencies
 evals/community-manager/rubric-cu.md	44	3495a3be1c48	-	1	marks warm-up, pods, DM rules, hidden comments
-evals/community-manager/rubric-fx.md	17	03ef1b210615	-	0	marks complete reply sets and Arabic release
-evals/community-manager/rubric-mks.md	31	658f0efd6cc0	-	1	marks community launch, quiet group, giveaway
+evals/community-manager/rubric-fx.md	17	03ef1b210615	fa3410711160	0	marks complete reply sets and Arabic release
+evals/community-manager/rubric-mks.md	31	658f0efd6cc0	9730ddded3bc	1	marks community launch, quiet group, giveaway

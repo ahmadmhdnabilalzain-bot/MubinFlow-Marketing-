@@ -109,7 +109,8 @@ File: studio-capacity.md
 and what is the first move?
 Expected answer: Booked hours are over the 85 per cent line but under 100;
 surprises will not fit. First move: re-sequence one due date, then cut
-scope, then a vetted freelancer, then decline.
+scope with the client's agreement, then give an honest new date; nobody is
+hired and a paid order is not declined.
 File: studio-capacity.md
 
 ### Q39 [expert]: a fixed scope carries a known unknown. How is it

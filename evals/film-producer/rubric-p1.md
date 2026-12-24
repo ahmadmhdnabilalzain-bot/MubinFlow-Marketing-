@@ -18,6 +18,6 @@ file; a missing number caps the score at 2.
   0 follows the brief.
 - P1-Q8: 3 says 1/50 s, 172.8 degrees, a multiple of 1/100 s;
   2 gives 1/50 only; 0 says 1/48 under lamps.
-- P1-Q9: 3 gives the quarter, 1215 x 2160 and the 1.58x upscale;
+- P1-Q9: 3 gives the quarter, 1215 x 2160 and the downscale to 1080 x 1920;
   1 says "it is soft".
 - P1-Q10: 3 names the words and says no T-stop; 0 writes a T-stop.

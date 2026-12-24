@@ -92,7 +92,7 @@ with HEX values and the contrast ratio of every text pairing; (5) the
 size ladder from 16 px to 6 m and the receipt version; (6) motion
 rules; (7) five applications with what changes in each; (8) the
 answers to the Chair, the architect and the sponsor; (9) the AED
-split of the 380,000 and the test with Arabic readers.
+split of the 380,000 and the test with the gulf-reader.
 
 ## Scenario S4: AED 12,000 for Eid, and the shop's own numbers
 

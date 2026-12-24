@@ -116,7 +116,7 @@ H 0/2: n 20, accept 0, reject 2, and a count of 1 is the gap. Tables:
    and normal starts with the next lot [S36000].
 
 The class decides: the major class sits on tightened while the minor
-class sits on normal. Critical has no plan: every asset is passed.
+class sits on normal. Critical has no plan: every asset is checked.
 
 ## Traps
 

@@ -56,8 +56,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   first screen against the brief's single goal.
 - Measured by: the website sheet (concept, detail) plus a test that every page
   has one primary action above the fold.
-- Pass line: the sheet scores concept 4 of 5 or more; one primary action in the
-  first viewport at 390 and 1440 px.
+- Pass line: the sheet scores concept 90 of 100 or more (4uc); one primary
+  action in the first viewport at 390 and 1440 px.
 - State: partly built
 - Taught in: playbooks/hero-first.md (first screen, idea said back),
   frameworks/cro-page-design.md, playbooks/landing-page-build.md,
@@ -230,8 +230,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 - Mastery: WebGPU where present for heavy effects, WebGL2 and then a still image
   elsewhere, chosen by feature test, never by browser.
-- Proof task: one compute-driven particle field that falls back through WebGL2
-  to a poster, run in a browser with WebGPU off.
+- Proof task: one compute-driven particle field over a real picture that falls
+  back through WebGL2 to a poster, run in a browser with WebGPU off.
 - Measured by: a browser test forcing each rung; site-judge.
 - Pass line: all 3 rungs (WebGPU, WebGL2, poster) render their form; the ladder
   never ends empty; the choice is logged by feature test.
@@ -337,8 +337,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   layouts, and rank them by the sheet.
 - Measured by: the website sheet (craft, detail) and a squint test on a blurred
   screenshot.
-- Pass line: sheet craft 4 of 5 or more; a blurred screenshot keeps one clear
-  focal point.
+- Pass line: sheet craft 90 of 100 or more (4uc); a blurred screenshot keeps
+  one clear focal point.
 - State: not built
 - Taught in: frameworks/studied-sites.md (ten patterns as decisions),
   frameworks/page-patterns-from-teardown.md, playbooks/hero-first.md
@@ -688,12 +688,12 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 
 ### W34. Handover and upkeep
 
-- Mastery: the client gets logins, notes, a backup and a monthly check; nothing
-  breaks quietly.
-- Proof task: hand over a proof site and run a monthly health pass on it.
+- Mastery: the client gets the zip, notes and a guide; after delivery we keep
+  no watch and no access (4qt, 4rz).
+- Proof task: hand over a proof site and check the pack as the client would.
 - Measured by: site-deploy handover and backup tests; site-audit.
 - Pass line: handover pack lists every login owner; the restore is timed; the
-  monthly audit shows no new high finding.
+  audit at hand-over shows no high finding.
 - State: partly built
 - Taught in: playbooks/handover-notes.md, playbooks/monitor-and-maintain.md,
   frameworks/auto-fix-limits.md

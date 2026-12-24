@@ -8,8 +8,8 @@
   `creative-brief` v1
 
 ## Summary
-Return. Eight assets, five need changes before money moves, and one
-is a stop. The reference photo of a well-known chef has no consent on
+Return. Eight assets, three need changes before money moves, and two
+are stops. The reference photo of a well-known chef has no consent on
 file; the hand-pour shot is the hardest asset and carries no
 fall-back; the line "the purest honey in the Emirates" has no
 claims-log row. Total AED 368 (8 x 46) against AED 800 reserved;

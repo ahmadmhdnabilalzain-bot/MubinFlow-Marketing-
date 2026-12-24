@@ -37,13 +37,11 @@ visitors".
 1. `Lab only.` One throttled run, date and profile.
 2. `Field: not yet available` when the site is new or below the
    eligibility line, or the figures with their date when it is.
-3. The next check, with an owner (web developer) and a date, and
-   what a miss sends back: the same rows, the same owners
+3. For our own site only: the next check, with an owner (web
+   developer) and a date, and what a miss sends back
    ([website standard](website-standard.md)).
-4. Where the page has no field data, a script that reports the three
-   metrics from visitors' browsers to the client's own analytics is
-   asked for, so the first check can be read at the 75th percentile
-   without waiting for the public dataset [judgment].
+4. For a client's site we keep no watch after delivery (4qt, 4rz):
+   say how the client can read the field figures.
 
 ## How to read it when it arrives
 

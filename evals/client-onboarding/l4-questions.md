@@ -15,7 +15,7 @@ File: library/l4/client-due-diligence.md The four checks
 ### Q2
 How long is a UAE tax registration number and how is it checked?
 
-Expected: 15 characters, checked by hand on the Federal Tax Authority
+Expected: 15 characters, checked on the Federal Tax Authority
   verification page; record date and result.
 
 File: library/l4/client-due-diligence.md The four checks
@@ -87,7 +87,9 @@ File: library/l4/sector-budget-norms.md Sector shape
 ### Q11
 How long is the half-day workshop and how many people?
 
-Expected: About 3 hours 30 minutes of work plus breaks; four to eight people.
+Expected: We hold none: written questions in the app. As advice for the
+  client's own: about 3 hours 30 minutes of work plus breaks, four to eight
+  people.
 
 File: library/l4/workshop-method.md Shape
 

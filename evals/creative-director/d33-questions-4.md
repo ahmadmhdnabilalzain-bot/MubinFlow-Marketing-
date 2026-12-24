@@ -35,7 +35,8 @@ Size, spacing and position. `brand-guidelines.md` [S15249].
 
 A logo-only client. Full guidelines or short set?
 
-The short set; the full twelve-heading document is a separate sale. `brand-
+The short set; the full twelve-heading document is not part of a logo
+order. `brand-
 guidelines.md`.
 
 ### Q126

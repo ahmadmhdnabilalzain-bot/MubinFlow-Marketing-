@@ -39,7 +39,8 @@ cinema size, the cinema package made by a mastering house.
   - T07 faults span 12 plus 13 of 48 frames, over a quarter, so asks for a new
     plate before any effect and does not smooth the pulse.
   - effects built scene-linear in ACEScg, 16-bit half-float EXR with straight
-    alpha at 2048 x 858, 8-bit plate decoded once, encode once, the cinema
+    alpha at the plate size,
+    1920 x 804, 8-bit plate decoded once, encode once, the cinema
     package left to a mastering house.
   - T07 ignition on frame 1032 (the hit, 24 frames into the shot), flash 2 to 4
     frames at peak, plate lift 1 to 2 stops decaying over 8 to 12 frames,

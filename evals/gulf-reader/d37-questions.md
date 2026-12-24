@@ -92,8 +92,8 @@ File: frameworks/humour-and-wordplay.md Choosing
 ### Q11 (selection)
 A proverb has one word swapped, another has three swapped. Handling?
 
-Expected: One swapped: `unsure` until read aloud in each accent; three:
-  it must work as a new sentence on its own.
+Expected: One swapped: `unsure` until the listening tool hears it in each
+  accent; three: it must work as a new sentence on its own.
 
 File: frameworks/humour-and-wordplay.md Choosing
 

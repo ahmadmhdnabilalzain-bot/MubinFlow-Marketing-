@@ -94,9 +94,9 @@ the formal letter; the fault is ours. File: invoicing-queries.md.
 
 ### QM39 [selection]: a client with a strong result but a flat budget at
 renewal. Which play?
-Rise with a value story and options (keep scope at a higher rate, reduce scope
-at the same rate, longer term at the middle). Not a flat discount. File:
-price-rise-talk.md.
+Advice only: the owner sets and announces any price change and no agent
+offers a price. Options move scope, timing or format, never the rate; no
+discount. File: price-rise-talk.md.
 
 ### QM40 [selection]: a new marketing head replaces your sponsor two months
 before renewal. Which play?
@@ -111,8 +111,9 @@ counsel. Not accept their template as fixed. File: clause-reading.md.
 
 ### QM42 [selection]: a three-clinic regulated client asks about AI. Which
 position?
-Human-final with AI for drafts only; disclose in the agreement; named reviewer.
-Not AI-assisted volume without checks. File: ai-talk-tracks.md.
+Say where AI assists; disclose in the agreement; a checking agent reviews
+every deliverable against facts, brand, law and language. Promise no human
+reviewer and no human-made finals. File: ai-talk-tracks.md.
 
 ### QM43 [selection]: a client asks to see another route after your single
 recommended one. What do you do?

@@ -49,5 +49,6 @@ Arabic dub in a generated voice. What do you do first?
 
 Answer: stop and ask the Creative Director to rule with compliance; a
 real person is not dubbed or lip-synced without written consent on
-record; cut nothing until the answer. File:
+record; cut nothing until the answer. No lip-sync tool moves a mouth on a
+finished clip. File:
 `frameworks/picture-side-of-a-dub.md` (case C).

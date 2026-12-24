@@ -107,7 +107,7 @@ Shared shape within 5 % of frame width. `montage-and-match.md`
 
 ### H27 (expert) Why does cutting exactly on the beat feel late?
 The eye registers the change after the ear hears it; move picture 1 to
-2 frames early and check on speakers. `montage-and-match.md`.
+2 frames early and check with the listening tool. `montage-and-match.md`.
 
 ### H28 (expert) Two cameras 137 ms out; which check finds it?
 `edit-checks.mjs sync a.raw b.raw` cross-correlates envelopes; it
@@ -141,8 +141,8 @@ Metric, on the bar. Rhythmic needs content that changes length; a plain
 cut ignores the sound. `montage-and-match.md`.
 
 ### H36 (selection) An Adobe freelancer must open the cut, or nobody will?
-If they must open it, brief them with sequence settings and the lock
-list; if nobody will, deliver files. `premiere-and-ae-reference.md`.
+We use no freelancer: deliver the files with sequence settings and the lock
+list. `premiere-and-ae-reference.md`.
 
 ### H37 (selection) Twelve 4K angles, slow disk: optimised, proxy, original?
 Proxy for the cut; originals for the grade. Optimised helps only if the

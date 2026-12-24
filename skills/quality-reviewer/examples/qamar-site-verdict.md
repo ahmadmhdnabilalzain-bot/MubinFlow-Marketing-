@@ -52,7 +52,7 @@ the calibration, in that order
 ## What is not yet known: the field
 These are lab figures from one run. After launch the field check at
 the 75th percentile, mobile and desktop, English and Arabic apart,
-is named with an owner (web developer) and a date; a new site has no
+is the client's to read, since we keep no watch (4qt, 4rz); a new site has no
 public field data on launch day [S45]. See
 [field data](../frameworks/field-data-after-launch.md).
 

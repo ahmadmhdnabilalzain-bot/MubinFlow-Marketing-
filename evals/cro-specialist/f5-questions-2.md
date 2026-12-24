@@ -97,10 +97,11 @@ Expected: Find cancel, decline any offer, finish without calling anyone.
 File: library/f5/subscription-flows.md Cancel flow
 
 ### Q30
-Which two components make up a search Quality Score, and what fixes a mixed ad
+Which three components make up a search Quality Score, and what fixes a mixed ad
   group?
 
-Expected: Ad relevance and landing page experience. Split mixed ad groups into
+Expected: Expected click-through rate, ad relevance and landing page
+  experience. Split mixed ad groups into
   themes and match ad language to search terms; one ad group, one theme, one
   page.
 

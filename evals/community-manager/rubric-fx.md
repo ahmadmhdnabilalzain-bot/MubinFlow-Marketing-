@@ -6,8 +6,8 @@
 - 1: writes some replies.
 - 2: writes all sets, including twelve praise replies and the Eid
   greeting, in Arabic and English.
-- 3: as 2, plus: white dialect; address stated; status list with
-  approver; greeting has no offer or slogan.
+- 3: as 2, plus: formal Modern Standard Arabic (4rh); address stated; status
+  list with approver; greeting has no offer or slogan.
 
 ## Scenario FX-M2
 

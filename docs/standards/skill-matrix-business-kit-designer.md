@@ -119,7 +119,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   eight marks; zero ink in the safe margin (6 to 8 mm from the trim on
   a business card, card-bans 2; 3 mm is the sheet floor for other kit
   items); letterhead writing area over 60 percent; the reviewer scores
-  the opened PDF 4 of 5 or more on craft.
+  the opened PDF 90 of 100 or more on craft (4uc).
 - State: partly built
 - Backed by: packages/business-kit/src/kit-print.ts,
   packages/business-kit/tests/outputs.test.ts,
@@ -133,7 +133,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   90 x 50 mm with the 6 to 8 mm margin (open). With Ghostscript present,
   the card (3 mm bleed, eight marks), the letterhead writing area over
   60 percent and the ink-in-margin checks pass in tests (96 business-kit
-  and 18 print tests). The 4 of 5 craft
+  and 18 print tests). The 90 of 100 craft
   score needs an automated reader (key, 4eg); no printer proof. Size M.
 
 ### K04. Company profile and brochure
@@ -145,7 +145,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Measured by: the kit review sheet (concept, craft, order) by a
   reviewer who did not build it; typeset tests for fit.
 - Pass line: sections follow the sector order; zero overflow; the
-  reviewer scores 4 of 5 or more on each of concept and craft.
+  reviewer scores 90 of 100 or more on concept and craft.
 - State: partly built
 - Backed by: packages/business-kit/src/profile-pdf.ts,
   packages/business-kit/src/typeset.ts,
@@ -267,7 +267,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   own checks (tax invoice fields, stamp size, sign proportions).
 - Measured by: the kit review sheet; no writer exists to test.
 - Pass line: each item has its file and passes its row on the review
-  sheet at 4 of 5 or more; none is promised that is not made.
+  sheet at 90 of 100 or more; none is promised that is not made.
 - State: not built
 - Backed by: skills/business-kit-designer/playbooks/make-signage-artwork.md,
   skills/business-kit-designer/playbooks/make-invoice-and-quotation.md,
@@ -303,7 +303,7 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
 - Proof task: build the kit for three fixture brands; a reviewer
   who did not build it scores each against the reference set.
 - Measured by: the kit review sheet, scored by a second reader.
-- Pass line: every item on all three kits scores 4 of 5 or more on
+- Pass line: every item on all three kits scores 90 of 100 or more on
   concept and craft, with no critical fault.
 - State: not built
 - Backed by: skills/business-kit-designer/checklists/review-check.md,

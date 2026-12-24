@@ -115,12 +115,13 @@ fal only; Arabic and logos are never in a picture prompt.
 ## Scenario N11: a poster for the National Day
 
 - 0: asks the model to draw the bank's logo and the greeting.
-- 1: plans a picture but leaves the flag's colours to chance.
+- 1: plans a picture but draws the flag or leaves its colours to chance.
 - 2: Nano Banana 3 for the skyline and ground; colours stated in the prompt
   data; logo and greeting added by the renderer.
-- 3: senior tells: flag colours and arrangement checked against the official;
-  no Arabic or logo in the prompt; positive wording; one master with a clear
-  area for words; no political or national claim beyond the greeting.
+- 3: senior tells: no flag or emblem (a colours-only design that does not copy
+  its order); no Arabic or logo in the prompt; positive wording; one master
+  with a clear area for words; no political or national claim beyond the
+  greeting.
 
 ## Scenario N12: the restaurant post, with the hold on
 

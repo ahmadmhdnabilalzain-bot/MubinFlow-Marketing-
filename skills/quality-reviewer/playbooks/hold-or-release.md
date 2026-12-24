@@ -43,9 +43,8 @@ be run; or a record field is blank and you are tempted to hold.
 - The item that decides pass is answered by measurement, and the
   missing item is a record field that feeds a metric only (an
   attempt number, a log owner's column). See "A field is missing".
-- A quiet read sits at a window's lower limit and no dialect run is
-  done: pass on the measured limit and record `dialect run pending`.
-  Hold only if the bar names the dialect run as critical.
+- A quiet read sits at a window's lower limit: pass on the measured
+  limit. An Arabic read whose language check has not run is held.
 
 ## A field is missing
 A blank field limits a metric, not the asset.

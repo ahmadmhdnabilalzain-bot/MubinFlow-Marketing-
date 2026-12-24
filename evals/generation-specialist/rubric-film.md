@@ -31,8 +31,9 @@ a film model.
 - 1: stitches many 15 s clips with no continuity plan.
 - 2: Happy Wan allows 2 to 45 s, so one pass; Muse Video 2.0 stops at 30 s.
 - 3: senior tells: 1080p only if the destination needs it; interface or CGI
-  walkthrough shots are not film models (code tools or Blender); continuity
-  references named; two attempts at most; estimate from code.
+  walkthrough shots are not film models (the client's own screen recording or
+  a Blender render); continuity references named; two attempts at most;
+  estimate from code.
 
 ## Scenario F4: one wrong thing in a good clip
 

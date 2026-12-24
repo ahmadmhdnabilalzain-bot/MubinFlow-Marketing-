@@ -218,8 +218,8 @@ floor is synthetic and needs only the silence check.
 ## Choosing
 
 - A social film for a phone: loudness against the platform's own page,
-  black and freeze at the defaults [S18614], sync within the phone-only
-  window below.
+  black at `d=0.5` and freeze at the default [S18614], sync within the
+  phone-only window below.
 - A broadcast or cinema delivery: the sheet from the buyer governs; the
   EBU figures are the fallback [S17110].
 - A film with a gap in sound: `silencedetect` with `d` near 0.3 s; the

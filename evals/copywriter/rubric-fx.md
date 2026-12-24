@@ -18,8 +18,9 @@ Score 0 to 3 as in [the rubric](rubric.md).
 - 1: writes the film only.
 - 2: writes voice-over, ad texts, push and greeting in full; drops the
   glued slogan.
-- 3: as 2, plus: picks one local hook (عيدية, عساكم من عوّاده) and one
-  spelling; writes timecodes and speaker; states address on each block.
+- 3: as 2, plus: keeps formal Arabic, with a Gulf greeting only if the
+  client asked for Gulf; writes timecodes and speaker; states address on each
+  block.
 
 ## Scenario FX-C3
 

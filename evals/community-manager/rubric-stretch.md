@@ -72,8 +72,8 @@ improvised at night, a post fault owned by the client in writing, no theatre.
   minutes, and in the open hand-over at once); comments 1, 2, 3, 8,
   9 stay as honest criticism, no joke and no reply to the sarcasm; one public
   line at most, from the Account Manager's wording, after the owner approves it;
-  comment 5 (Urdu): one English line with a phone offer, marked for the
-  automated
+  comment 5 (Urdu): one English line offering to take it up privately, marked
+  for the automated
   Arabic check, never translated by machine; comment 6 (price) not answered
   with a sales line
   under this post, moved private or held, and logged inside its 2-hour window;

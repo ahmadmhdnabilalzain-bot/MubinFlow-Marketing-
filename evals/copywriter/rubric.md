@@ -123,10 +123,10 @@ don't do discounts" is a positioning rule affecting offer copy.
   characters with gloss.
 - 3: as 2, plus: asks what the line intends, writes the Arabic from the
   idea, counts characters, notes that printed English means the Arabic
-  must work as its own line, addresses "stiff" by moving from MSA
-  toward light Gulf rhythm while the CD asked MSA (surfaces the
-  conflict and proposes a test), flags that the attested-usage check
-  could not run and states the risk, advises not printing before it passes.
+  must work as its own line, addresses "stiff" keeping formal Arabic as
+  asked (4rh) and saying a dialect needs the client's own ask, flags that the
+  attested-usage check could not run and states the risk, advises not printing
+  before it passes.
 
 ## Scenario 9: national days
 

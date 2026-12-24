@@ -53,7 +53,8 @@ File: library/m11/comment-section-tactics.md Tactics
 When do you read comments at 5, 15 and 60 minutes?
 
 Expected: for the two or three pillar posts a month; others follow the
-normal shift; a launch or sensitive post gets a person for the first hour.
+normal shift; a launch or sensitive post is watched by the agent for the first
+hour.
 
 File: library/m11/comment-section-tactics.md First hour
 

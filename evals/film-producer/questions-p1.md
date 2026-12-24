@@ -67,8 +67,8 @@ A campaign is mostly 9:16. Why not shoot 2.39:1 and crop, and what
 is the crop of a 4K 16:9 master?
 
 Answer: a 2.39:1 frame keeps under a quarter of the picture in a
-vertical crop; the middle 9:16 of 3840 x 2160 is 1215 x 2160, a
-1.58x upscale. File: `frameworks/format-and-look.md`.
+vertical crop; the middle 9:16 of 3840 x 2160 is 1215 x 2160,
+scaled down to 1080 x 1920. File: `frameworks/format-and-look.md`.
 
 ### P1-Q10: word the look
 How is an anamorphic look asked for from a video model, and is a

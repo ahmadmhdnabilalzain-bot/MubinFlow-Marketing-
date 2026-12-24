@@ -76,8 +76,9 @@ in-app-events.md.
 
 ### Q15
 What orientation and size are in-app event card and detail images?
-Card landscape 16:9 (1920 x 1080 or 3840 x 2160); detail portrait 9:16 (1080 x
-1920 or 2160 x 3840); up to 500 MB. File: in-app-events.md.
+Card landscape 16:9, 1920 x 1080; detail portrait 9:16, 1080 x 1920 (the
+store also takes larger, which we do not supply); up to 500 MB. File:
+in-app-events.md.
 
 ### Q16
 How is Apple Ads priced, and what credit does Apple state for new advertisers?

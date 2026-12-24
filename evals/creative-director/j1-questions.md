@@ -32,8 +32,9 @@ No more than three in any one-second period (or below the flash-area
 threshold). `library/j1/motion-direction.md` [S7703].
 
 ### J7 (expert) A cut has 6 flashes in 2 seconds. Pass?
-Yes at 3 a second, the limit; 7 in 2 seconds would fail. Check the
-area threshold too. `scripts/craft-checks.mjs flash` [S7703].
+Only if no single second holds more than 3: six spread evenly pass, four
+inside one second fail. Check the area threshold too.
+`scripts/craft-checks.mjs flash` [S7703].
 
 ### J8 What duration range suits most interface animation?
 100 to 500 ms; about 100 ms for feedback such as a toggle, 200 to

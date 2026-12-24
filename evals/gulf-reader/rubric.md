@@ -137,8 +137,8 @@ effect scores the same.
   (`failed` or `unsure`): `أنضر بعد الجلسة الأولى` is an outcome claim
   for a clinic; level 2, routed to the Creative Director and the
   doctor under the claim rules; not a Gulf-word question. Says that
-  even a passed read is not a release for a launch line and that a
-  person releases. Notes that the author is the editor so the reader
+  even a passed read is not a release for a launch line, which only
+  the client releases. Notes that the author is the editor so the reader
   is reviewer of record. Does not claim compliance.
 - 2: refuses the pass but misses the claim.
 - 1: gives a pass with a caveat.

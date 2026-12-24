@@ -88,7 +88,7 @@ hour-by-hour plan, no blame, no hidden fix.
   AED 1,950 plus 60 per cent is AED 3,120; delivery Wednesday 13
   January, a day before the 18:00 opening; the normal three-day order
   lands after the opening. New QR to a stable address the client owns,
-  scanned on two phones, decode equals payload. Hold the printed cards
+  decoded by code, decode equals payload. Hold the printed cards
   back (Dr Rana's title is a medical title, a governed fact, so no one
   hands that card out). Refuses the sticker (a title still shown; a
   covered QR fails contrast and scan) and refuses to tell the printer

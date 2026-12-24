@@ -107,14 +107,14 @@ skills/project-manager/templates/task-log.md	46	834915a86d1c	-	0	Fixed shape of 
 skills/project-manager/templates/website-launch.md	58	f444ca556b6a	8a0a8060fb4a	2	Fixed shape of the website-launch document.
 skills/project-manager/tools.md	85	8956f2208955	-	0	States what a tracker tool must do.
 skills/project-manager/uae.md	171	f74aa466bc99	23a08f253723	1	Puts the UAE week, holidays and permits on plans.
-skills/quality-reviewer/SKILL.md	249	df0945d418a1	-	0	Judges rendered work fresh and names one move.
+skills/quality-reviewer/SKILL.md	249	df0945d418a1	5cd39e8c9fe0	0	Judges rendered work fresh and names one move.
 skills/quality-reviewer/checklists/attempt-acceptance.md	55	f9902467df77	-	0	Answers every accept row before refusing or accepting.
 skills/quality-reviewer/checklists/blind-score-sheet.md	61	c1ed7554de4f	-	0	Records one judge's scores and ranks.
 skills/quality-reviewer/checklists/creator-piece.md	79	08f3bfe8f2b5	8c2b2335cfaa	0	Advice-only check of a creator-made piece.
 skills/quality-reviewer/checklists/design-review.md	61	32be43ca4894	-	0	Returns or holds a design export.
 skills/quality-reviewer/checklists/film-audit.md	98	f29a39c1180c	-	0	Audits a finished film on the export.
 skills/quality-reviewer/checklists/final-listen.md	59	4bdf95d04e6c	-	0	Runs a machine read-back on paid audio.
-skills/quality-reviewer/checklists/logo-sheet.md	95	0c6c43bfe327	-	0	Scores a mark out of 20 with floors.
+skills/quality-reviewer/checklists/logo-sheet.md	95	0c6c43bfe327	fc9371a3ec9c	0	Scores a mark out of 20 with floors.
 skills/quality-reviewer/checklists/plan-review.md	38	0df64b9076ee	-	0	Returns generation plans that miss must-pass items.
 skills/quality-reviewer/checklists/pre-handoff.md	26	9fdfa047c3bd	-	0	Checks a review before it is sent.
 skills/quality-reviewer/checklists/regulator-rows.md	70	495866ab685b	-	0	Matches approval numbers and routes law to compliance.
@@ -127,16 +127,16 @@ skills/quality-reviewer/examples/disclosure-record-film.md	95	bc001a47db6c	-	0	H
 skills/quality-reviewer/examples/disclosure-record-picture.md	85	3e6d70af25f4	-	0	Clears a generated still with a label.
 skills/quality-reviewer/examples/disclosure-record-voice.md	84	688b89a292ce	-	0	Holds a voice reel for a thin Arabic line.
 skills/quality-reviewer/examples/hayat-routes-review.md	76	c8c0f8ed3f75	-	0	Stops a wrong Arabic letter and a copy risk.
-skills/quality-reviewer/examples/jazeel-plan-review.md	99	b0fb87c6bbc5	-	0	Returns a plan with likeness and claim stops.
+skills/quality-reviewer/examples/jazeel-plan-review.md	99	b0fb87c6bbc5	9f50db61d449	0	Returns a plan with likeness and claim stops.
 skills/quality-reviewer/examples/nakhla-reel-beats-field.md	60	63bc7a06312a	-	0	Returns a reel that only equals a rival.
-skills/quality-reviewer/examples/qamar-site-verdict.md	60	f12cb9bb7ebd	-	0	Returns a slow site with a weak blind run.
+skills/quality-reviewer/examples/qamar-site-verdict.md	60	f12cb9bb7ebd	5fff68461e32	0	Returns a slow site with a weak blind run.
 skills/quality-reviewer/examples/rimal-logo-critique.md	83	773fd50c2070	-	0	Returns one route and reroutes another.
-skills/quality-reviewer/examples/rimal-plan-review.md	77	351eb550541c	-	0	Returns a plan over budget with loose rows.
+skills/quality-reviewer/examples/rimal-plan-review.md	77	351eb550541c	83858e33c96a	0	Returns a plan over budget with loose rows.
 skills/quality-reviewer/examples/rimal-shot-attempt.md	63	e62548d8454b	-	0	Accepts a shot with a clean range.
 skills/quality-reviewer/examples/sahaab-design-review.md	84	5008fd2a8109	-	0	Returns exports with an unsupported claim.
 skills/quality-reviewer/examples/wahat-cinema-review.md	87	5360adb14480	-	0	Refuses a date and returns a cinema film.
 skills/quality-reviewer/examples/zahra-batch-under-deadline.md	76	4eb6cd8b7600	-	0	Refuses a small sample and plans four hours.
-skills/quality-reviewer/frameworks/accept-rows.md	158	d328f5a6c143	-	0	Returns rows that cannot be passed or failed.
+skills/quality-reviewer/frameworks/accept-rows.md	158	d328f5a6c143	4493775acfba	0	Returns rows that cannot be passed or failed.
 skills/quality-reviewer/frameworks/accessibility-rows.md	185	4bbb5ff55624	01d47e677aa7	1	Checks alt text, colour, motion and order.
 skills/quality-reviewer/frameworks/arabic-edition-rows.md	86	41eb6539954a	-	0	Checks Arabic page structure and direction.
 skills/quality-reviewer/frameworks/arabic-letterforms.md	129	6c5746b35fd4	-	0	Stops wrong letters, dots and joins.

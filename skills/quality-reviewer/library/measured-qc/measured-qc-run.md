@@ -14,7 +14,7 @@ Rules and numbers: [measured QC](measured-qc.md),
 ## Steps
 
 You have no command line: these commands are run by the
-host or by someone with the tools. Ask for their output; with none,
+host's tools. Ask for their output; with none,
 the row is `held for machine check`, never a pass.
 
 1. **Take the inputs.** The file as delivered, the brief, the platform
@@ -38,9 +38,9 @@ the row is `held for machine check`, never a pass.
    file against the master: VMAF where the host lists `libvmaf`, else
    SSIM and PSNR, with the minimum frame. Done when a control pair and a
    known-bad pair ran first.
-7. **Frames.** Grab frames at the faults the detectors found, after each
-   cut, and at the darkest scene; look at 200 per cent for the named
-   artefacts. Done when each artefact is named by the guide or cleared.
+7. **Artefacts.** No frame goes to a Claude call (4ox): read the
+   detectors' times at the faults, each cut and the darkest scene, and
+   the Gemini note. Done when each artefact is named or cleared.
 8. **Timed text.** Run the conformance reader on each text file in each
    language. Done when each row shows the count of failing cues.
 9. **Write the hand-in.** The measured lines sit in the film template

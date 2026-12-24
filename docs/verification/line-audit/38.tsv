@@ -1,11 +1,11 @@
-skills/quality-reviewer/frameworks/critique-rubric.md	191	7effd95c0f68	-	0	give a finished piece a level against studied references
-skills/quality-reviewer/frameworks/evidence-and-sampling.md	113	b1cd6beeb13e	-	0	read a small share and compare two reviewers
-skills/quality-reviewer/frameworks/expected-spend.md	121	55a984a519e1	-	0	price a plan's ceiling and expected cost before money
-skills/quality-reviewer/frameworks/fault-catalogue.md	144	3ad72582f02d	-	0	name a generated asset's fault and its refusal code
-skills/quality-reviewer/frameworks/field-data-after-launch.md	103	ef72cee80651	6d78687cfd7f	1	never call a live page fast from one lab run
+skills/quality-reviewer/frameworks/critique-rubric.md	191	7effd95c0f68	e0dd8a6cb663	0	give a finished piece a level against studied references
+skills/quality-reviewer/frameworks/evidence-and-sampling.md	113	b1cd6beeb13e	a9bf3f312f13	0	read a small share and compare two reviewers
+skills/quality-reviewer/frameworks/expected-spend.md	121	55a984a519e1	1a67aa39dafe	0	price a plan's ceiling and expected cost before money
+skills/quality-reviewer/frameworks/fault-catalogue.md	144	3ad72582f02d	144bb6c9b79f	0	name a generated asset's fault and its refusal code
+skills/quality-reviewer/frameworks/field-data-after-launch.md	103	ef72cee80651	2d95ac3c89ae	1	never call a live page fast from one lab run
 skills/quality-reviewer/frameworks/independence.md	124	ce206de5c6da	-	0	review without mending and check own independence first
-skills/quality-reviewer/frameworks/inspection-switching.md	127	edd60e4a539e	-	0	move between normal, tightened and reduced sampling
-skills/quality-reviewer/frameworks/inspection-tables.md	152	1489111cbb46	-	0	look up the sample size and accept number
+skills/quality-reviewer/frameworks/inspection-switching.md	127	edd60e4a539e	0d9435e634df	0	move between normal, tightened and reduced sampling
+skills/quality-reviewer/frameworks/inspection-tables.md	152	1489111cbb46	850abbf21808	0	look up the sample size and accept number
 skills/quality-reviewer/frameworks/judge-calibration.md	166	8ba166d3afb7	-	0	calibrate a model judge before its score counts
 skills/quality-reviewer/frameworks/marks-through-the-chain.md	139	d0fa51815266	c645698603ed	1	say which provenance marks survive each tool hop
 skills/quality-reviewer/frameworks/named-moves.md	163	ac4177a4364e	-	0	give one aimed change a maker can act on
@@ -19,13 +19,13 @@ skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-
 skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
 skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
-skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
+skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	00fca300374d	0	name a picture fault and send it to its fixer
 skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
-skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	f1a5a2409c6b	1	run a film's measured checks from brief to hand-in
-skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	18c37c96104f	1	measure a film file's faults with exact commands
+skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	fbd7a6a4eacb	1	run a film's measured checks from brief to hand-in
+skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	6d6ad8a83720	1	measure a film file's faults with exact commands
 skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf8	68cdaedb39a9	4	name a tool, its licence and whether it ran
-skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
+skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	ef56ade36e77	2	check a subtitle file's limits and fix list
 skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric
 skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	c5f7ec940a59	3	run a page's measured rows from brief to hand-in
 skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	8e9165bc48ea	3	score speed, matrix, diff, access, links and data
@@ -35,10 +35,10 @@ skills/quality-reviewer/library/review-method/arabic-proof-rows.md	145	63e302b0b
 skills/quality-reviewer/library/review-method/back-translation-panel.md	118	54ccc431e55f	144d76927dfd	1	test meaning by back-translation and tone by panel
 skills/quality-reviewer/library/review-method/brief-traceability.md	102	30d879c069bd	-	0	match every brief line to the work and back
 skills/quality-reviewer/library/review-method/c2pa-validation.md	238	70a9daf7286e	-	0	record a manifest's state and codes correctly
-skills/quality-reviewer/library/review-method/claim-substantiation.md	153	a645604e6451	4a93f4fd7920	1	grade claim evidence and run, qualify or refuse
-skills/quality-reviewer/library/review-method/claims-and-provenance-run.md	91	f677049c9c50	-	0	clear a paid piece's claims, files and platforms
+skills/quality-reviewer/library/review-method/claim-substantiation.md	153	a645604e6451	3bc05e949caf	1	grade claim evidence and run, qualify or refuse
+skills/quality-reviewer/library/review-method/claims-and-provenance-run.md	91	f677049c9c50	c3755ca6b2a3	0	clear a paid piece's claims, files and platforms
 skills/quality-reviewer/library/review-method/defect-root-cause.md	149	e0cefff618c8	6b847a8fc6bd	1	write defect records and group them by cause
-skills/quality-reviewer/library/review-method/gulf-register-rubric.md	120	873a4a8a17ba	96a8a44f950f	1	score UAE Arabic register on eight criteria
+skills/quality-reviewer/library/review-method/gulf-register-rubric.md	120	873a4a8a17ba	17230a58cfd4	1	score UAE Arabic register on eight criteria
 skills/quality-reviewer/library/review-method/index.md	72	068dc749b8c2	-	0	find the review method that fits the question
 skills/quality-reviewer/library/review-method/platform-policy-rows.md	160	433a4ef5638a	ef79779304e2	1	pre-flight an advert against platform policy areas
 skills/quality-reviewer/library/review-method/provenance-check.md	158	6a570085a4d1	50642934c1c8	2	say what a file's marks can support
@@ -48,17 +48,17 @@ skills/quality-reviewer/library/review-method/test-case-design.md	136	35a62156b8
 skills/quality-reviewer/owner-terms.md	57	c9004dbf2f6a	-	1	answer a client push without conceding money or rounds
 skills/quality-reviewer/playbooks/accept-a-picture.md	88	accfbbccc27e	-	0	accept or refuse one generated picture against its plan
 skills/quality-reviewer/playbooks/accept-a-shot.md	90	feefffd7cd63	-	0	accept or refuse a generated shot and give its range
-skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0	386999413c70	1	accept sound assets and hold sacred audio
+skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0	51888aa7e51d	1	accept sound assets and hold sacred audio
 skills/quality-reviewer/playbooks/audit-finished-film.md	163	ab9d114446cb	c04dd450e743	2	audit a film export line by line per destination
-skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md	117	ad86c91deedc	-	0	fail a social piece that only equals the best
+skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md	117	ad86c91deedc	3e920cbb462c	0	fail a social piece that only equals the best
 skills/quality-reviewer/playbooks/check-contact-points.md	121	d93cb103d6bf	33834a9d31c6	2	hold any number, link or code not tested
 skills/quality-reviewer/playbooks/critique-rendered-work.md	132	8e3aad3e8ce1	-	0	critique a finished piece and prescribe one or two moves
 skills/quality-reviewer/playbooks/first-attempt-share.md	108	a4c39b9199cb	-	0	report the first-attempt share with its interval
-skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	3f2ebf5d3c6a	1	hold only when a needed answer is missing
+skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	bab4198aa4c4	1	hold only when a needed answer is missing
 skills/quality-reviewer/playbooks/hook-and-journey.md	130	b62e88aeed6a	-	0	judge whether a film moves the viewer to act
 skills/quality-reviewer/playbooks/label-the-piece.md	164	65ae7603b24e	5c104236b07e	1	record AI use and label each platform correctly
 skills/quality-reviewer/playbooks/review-a-page-film.md	131	ded512aa2799	74fc948ef874	1	judge films of a page through a model note and meters
-skills/quality-reviewer/playbooks/review-a-website.md	96	a96ffdf6efa6	c35a0bbc9e88	1	load, walk and score a site, then return a verdict
+skills/quality-reviewer/playbooks/review-a-website.md	96	a96ffdf6efa6	d68bc8902a6f	1	load, walk and score a site, then return a verdict
 skills/quality-reviewer/playbooks/review-cinema-frames.md	114	dd1226d0204b	-	0	review a cinema film shot by shot
 skills/quality-reviewer/playbooks/review-design-deliverable.md	153	7866e5f8ea5b	-	0	review design exports, print pixels and colour readings
 skills/quality-reviewer/playbooks/review-generation-plan.md	136	971dea9e395d	ad26d0396f00	1	check a generation plan before money is spent

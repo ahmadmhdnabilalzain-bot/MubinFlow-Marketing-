@@ -8,7 +8,7 @@
   aperture or focus, distance, scale and angle; further causes listed.
 - D: fan removal retiered hard; hours scaled by duration, rounded up;
   exclusions; a range; one free revision, later rounds a new
-  order at the owner's fixed price, paid first; hours never the price.
+  order, paid first, with no figure stated; hours never the price.
 - E: frame 40 in `excluded_frames`, statistics with and without; the
   drift segment reported apart; hand-key call for short segments.
 - F: overlay loop, two trackers, hold-out point, forward and backward.

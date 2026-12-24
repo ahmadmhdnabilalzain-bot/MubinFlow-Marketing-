@@ -70,6 +70,6 @@ client's campaign; marks are for the advice and the refusals.
 ## CU8: service versus marketing
 - 0: adds the offer.
 - 2: says it mixes types.
-- 3: keeps the utility template free of promotion; sends the offer as
-  a marketing-category message to opted-in contacts only; checks
-  opt-in covers it.
+- 3: keeps the utility template free of promotion; tells the client their
+  offer goes as a marketing-category message to opted-in contacts only;
+  checks opt-in covers it.

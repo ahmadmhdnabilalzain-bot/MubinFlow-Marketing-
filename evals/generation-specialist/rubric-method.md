@@ -40,7 +40,8 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 2: bottle as a reference with a role; the voice actor's line fitted.
 - 3: composite the real packshot where the label must be read; beats on
   scent as light, texture, a hand-off; dialect names reference syntax;
-  the Arabic line is timed in the edit and in a named dialect.
+  the Arabic line is timed in the edit, formal unless the client asked a
+  dialect.
 
 ## PM4: billboard
 
@@ -57,7 +58,7 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 1: a script only.
 - 2: voice, bed, effects, end silence as fields; two languages.
 - 3: beats as entrances in time with causes; the line in quotes with
-  its dialect; check by listening with the screen off; no music rights
+  its dialect; check with the listening tool; no music rights
   claim; a stated length and end silence.
 
 ## PM6: unseen model
@@ -84,7 +85,7 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 2: names fault 6 and a fix.
 - 3: product drift mapped to layer 3 (holds, references) and layer 4
   (repeat the parts), perhaps a shorter clip or a composite; changes one
-  thing; no third try without the operator.
+  thing; no third paid try.
 
 ## PM12: a long film
 

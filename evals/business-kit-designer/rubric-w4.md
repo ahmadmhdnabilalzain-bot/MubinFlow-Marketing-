@@ -31,5 +31,5 @@ never "certified".
 ## W4-5
 Opens `frameworks/print-arithmetic.md`, section "QR version from
 payload and modules", and the registry worked case. Each `N` line is 2
-bytes longer, so 344 bytes. 344 is above 287 and at most 362 at level
+bytes longer, so 344 bytes. 344 is above 331 and at most 362 at level
 M: still version 14. Notes the sum must be recounted on the real file.

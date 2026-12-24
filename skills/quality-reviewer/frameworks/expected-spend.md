@@ -82,8 +82,8 @@ Run it before the review is sent; each line has its reason.
 1. **Every plan gets a nine-in-ten budget line next to the expected
    cost.** Method: the 90th percentile of attempts at the cap (two
    attempts allowed), priced from the supplied rate table, never a
-   rate of your own. Reason: expected cost is an average; the budget
-   is what the client must hold to be covered nine times in ten.
+   rate of your own. Reason: expected cost is an average; the order's
+   own budget must cover it nine times in ten.
    A plan with a capped line and an uncapped one gets a line for
    each, and a total.
 2. **A shared line split across plans uses the table given.** Show

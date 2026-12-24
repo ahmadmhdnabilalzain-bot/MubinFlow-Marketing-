@@ -27,7 +27,7 @@ to 0.97; with 36 of 40, about 0.77 to 0.96. So the rule used here:
   (up to 0.83), 15 of 20 (up to 0.89), 30 of 40 (up to 0.86) all
   fall below 0.9 and call for action.
 - **Watch** when the target sits inside the interval: 8 of 10
-  (0.49 to 0.94), 24 of 30 (0.63 to 0.91).
+  (0.49 to 0.94), 24 of 30 (0.63 to 0.90).
 - Do not report a share from fewer than 5 assets as a rate; report
   the count.
 

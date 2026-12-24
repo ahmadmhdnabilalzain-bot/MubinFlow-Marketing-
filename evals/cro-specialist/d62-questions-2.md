@@ -182,9 +182,9 @@ File: `library/m14/choosing-research-method.md`
 A flow does not exist yet and traffic is thin. What does the pack use and
 what did the re-read confirm about Figma?
 
-Expected answer: A prototype test in Figma with an unmoderated tool or
-task-visitor runs; Figma prototypes play on all plans, the design must sit in
-a frame; spend on paid panels goes to the managing-director agent.
+Expected answer: A prototype test in Figma with task-visitor runs; Figma
+prototypes play on all plans, the design must sit in a frame; no person is
+recruited and no paid panel is bought.
 File: `library/m14/prototype-tests.md`
 
 ### D62-Q42 (expert)

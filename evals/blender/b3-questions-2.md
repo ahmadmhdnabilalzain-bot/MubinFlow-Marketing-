@@ -14,9 +14,9 @@ File: `library/characters/character-rigging-skinning.md`
 ### Q-B3-43
 A 20 second explainer needs a human technician who gestures through a script.
 Capture, hand keys or cycles, and why?
-Expected answer: Markerless capture of a consenting performer for the
-gestures, hand-polished. Not hand keys, days of work and stiff; not cycles,
-the gestures are not repeating.
+Expected answer: Markerless capture from the client's own footage of a
+consenting performer (we film nobody), hand-polished. Not hand keys, days of
+work and stiff; not cycles, the gestures are not repeating.
 File: `library/characters/character-mocap-retarget.md`
 
 ### Q-B3-44

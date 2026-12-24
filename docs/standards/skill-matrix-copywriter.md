@@ -166,8 +166,8 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   every change.
 - Measured by: arabic compare for protected terms and a bilingual reader.
 - Pass line: every protected term is kept exactly; the bilingual reader scores
-  the idea equal in both, 4 of 5 or more. Reference: the transcreation method of
-  translation bodies (ITI, ATA), technique.
+  the idea equal in both, 90 of 100 or more. Reference: the transcreation
+  method of translation bodies (ITI, ATA), technique.
 - Taught in: frameworks/localisation-transcreation.md,
   playbooks/arabic-copy-and-transcreation.md, uae.md
 - State: partly built
@@ -206,10 +206,10 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 - Mastery: copy written for the ear and the screen: breath, beat, a hook inside
   two seconds, captions that match.
-- Proof task: write a 30-second reel script and a radio spot and read both aloud
-  against a timer.
-- Measured by: the script's timing read aloud and the arabic compare of script
-  against a transcript.
+- Proof task: write a 30-second reel script and a radio spot and have both
+  voiced and timed by code.
+- Measured by: the script's timing measured on the voiced file and the arabic
+  compare of script against a transcript.
 - Pass line: read time within 5 percent of the slot; the transcript of a spoken
   take differs from the script in zero protected words. Reference: the BBC and
   radio-centre published script practice.

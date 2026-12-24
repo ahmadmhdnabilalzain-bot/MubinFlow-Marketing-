@@ -43,7 +43,7 @@ version. File: `playbooks/hand-over-to-a-person.md`.
 Which routes make timed words, in order of preference?
 
 Expected: generated voice with its own timing; forced alignment with the
-script; transcription with word timestamps; a person's app; silence gaps
+script; transcription with word timestamps; silence gaps
 as a last resort. File: `playbooks/auto-captions.md`.
 
 ### Q7

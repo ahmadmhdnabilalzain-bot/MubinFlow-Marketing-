@@ -29,8 +29,8 @@ File: `accept-rows.md`
 ### Q11
 What does `attempts` allow, and who decides a third?
 
-Expected answer: 1 or 2; a third attempt is the operator's decision and the
-host refuses it.
+Expected answer: 1 or 2; there is no third paid attempt and the host refuses
+it.
 File: `write-the-generation-plan.md`
 
 ### Q12

@@ -177,7 +177,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 - Mastery: sets the size, length and attempts the job needs, prices it
   before spending, and asks before anything paid.
 - Proof task: estimate ten jobs, then try a paid call with no ticket,
-  a 4K size without the written ask, and a cheap row.
+  a 4K size (refused outright, 5ay), and a cheap row.
 - Measured by: the first-shot gate and cost tests.
 - Pass line: each estimate equals the price table to the cent; the
   gate refuses all three attempts and sends nothing. Reference:
@@ -256,8 +256,9 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   packages/viewer-frames/src/viewer.ts
 - Gap: lip-sync code was removed (4pa: only Muse Video 2 and Happy Wan
   make or change film); mouth sync on a real clip is not measured
-  and the viewer needs the key. Happy Wan edit-video with an audio
-  reference is the way, when it is wanted.
+  and the viewer needs the key. Speech is made in the shot with the
+  recorded voice, or is off screen; no tool moves a mouth on a
+  finished clip.
 
 ### G11. Batches, variants and localisation
 

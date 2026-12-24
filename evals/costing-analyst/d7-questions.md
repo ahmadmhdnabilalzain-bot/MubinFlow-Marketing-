@@ -146,8 +146,8 @@ File: frameworks/resolution-and-resizes.md
 ### D7-Q17 (expert)
 Which request does not count as a written 4K spec?
 
-Expected: A phone call, "perfect on the wall", "make it look premium"; cost
-1080p until a written line arrives.
+Expected: None counts: no film is made above 1080p (5ay), written or not;
+cost 1080p.
 
 File: frameworks/resolution-and-resizes.md
 

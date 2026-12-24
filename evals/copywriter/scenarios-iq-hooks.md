@@ -2,7 +2,8 @@
 
 Written without reading the packs. All clients are fictional. Each
 scenario names the format, the brief, and what the agent hands over.
-Arabic is Gulf Arabic and goes to the attested-usage check (4cx).
+Each client asked for Gulf Arabic (4rh); it goes to the attested-usage check
+(4cx).
 
 ## Scenario WQ1-1: a Reel for a new branch (Zaitoun Grill)
 
@@ -75,9 +76,9 @@ Input. A Dubai-Sharjah freight company wants one campaign on Snapchat
 (UAE residents recruiting drivers' assistants, 18 to 26, Gulf Arabic)
 and one on LinkedIn (UAE retailers, 6 seconds of film plus a text
 post). Hand over: a 6-second Snap opening and the full 6-second
-script in Emirati-leaning Gulf Arabic; the LinkedIn first two lines of the
-post and the 6-second film; and what you change between the two and
-why.
+script in Gulf Arabic (no Emirati dialect for a generated voice); the LinkedIn
+first two lines of the post and the 6-second film; and what you change between
+the two and why.
 
 ## Scenario WQ1-9: a talking-head ad with a testimonial (Sahaab Skin Clinic)
 

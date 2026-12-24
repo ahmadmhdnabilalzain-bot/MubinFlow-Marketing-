@@ -40,4 +40,4 @@ Sources: S19300 to S19307 in `skills/community-manager/sources.md`.
     [S19305]
 13. (expert) A step says "ban the commenter in Page settings". Is it
     verified? Answer: no; Facebook Page help did not load on 2026-12-14,
-    so the line stays [unverified] and a person checks the app. [S19307]
+    so the line stays [unverified] and no step is built on it. [S19307]

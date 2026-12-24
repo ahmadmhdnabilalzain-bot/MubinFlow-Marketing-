@@ -80,8 +80,9 @@ The recommendation and the decision needed, with its date. File:
 executive-notes.md.
 
 ### QM17 [core]: what must you do at the start of a recorded call?
-Say you will record, ask for consent, store the recording with the project,
-delete it on the promised schedule. File: remote-meetings.md.
+We hold no calls: write in the app. As advice on the client's own call: say
+you will record, ask consent, store the recording with the project, delete it
+on the promised schedule. File: remote-meetings.md.
 
 ### QM18 [core]: at which point before the renewal date is the sponsor asked,
 in writing, how they judge the year?

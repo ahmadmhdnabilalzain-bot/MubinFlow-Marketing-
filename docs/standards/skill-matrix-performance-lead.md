@@ -305,15 +305,15 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
 - Gap: No alarm for a campaign that stopped spending (zero spend on a live day);
   real spend arrives through connectors tested on fakes only.
 
-### PL13. Media fees, agency margin and tax on paid spend
+### PL13. Media fees and agency margin on paid spend
 
 - Mastery: knows what the agency earns on a paid plan, what the platform and the
-  client are billed, and where UAE tax falls.
+  client are billed; we charge no VAT (4ru).
 - Proof task: work a fixture paid plan from cost entries to price and margin,
-  with the media fee and tax shown.
+  with the media fee shown.
 - Measured by: engine agency-margin tests.
 - Pass line: price less cost equals margin to the fils; every charge counted
-  once; the tax line and the media fee are each named; all named tests pass.
+  once; the media fee is named and no VAT line shows; all named tests pass.
 - Taught in: skills/performance-lead/playbooks/platform-negotiation-brief.md;
   checklists/agency-vendor-contract.md; uae.md
 - State: partly built
@@ -321,8 +321,8 @@ Built: 4 rows. Partly built: 12. Not built: 2. Rows: 18.
   packages/engine/tests/marketing/agency-margin.test.ts,
   packages/engine/src/marketing/billing-rules.ts,
   skills/uae-media-buying/rates-and-budgets.md
-- Gap: Margin on piece cost entries is tested; the engine has no tax rule for
-  media spend, no media-fee line and no platform invoice reconciliation.
+- Gap: Margin on piece cost entries is tested; the engine has
+  no media-fee line and no platform invoice reconciliation.
 
 ### PL14. Reading ad accounts on five platforms
 

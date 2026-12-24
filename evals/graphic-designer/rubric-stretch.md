@@ -106,7 +106,7 @@ prevention.
   release and by when, with no blame and no guess at reach; cause
   (font fallback on the export machine, old template) and prevention
   (font preflight on export, price pulled from the copy deck by a
-  token, second pair of eyes before release); the unknowns listed.
+  token, an automated check before release); the unknowns listed.
 
 ## Scenario S4
 

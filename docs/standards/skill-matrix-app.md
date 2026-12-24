@@ -112,12 +112,12 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 ### A05. Plan, tiers and price lines
 
 - Mastery: the client sees what each tier buys in plain lines and chooses or
-  declines; a price shows only for the two content packages (4ro, 4vf), with
-  VAT as its own line.
+  declines; no figure is stated by a page or agent; the price shows before
+  paying (5ca), with no VAT line (4ru).
 - Proof task: open the plan and tiers as owner and as member.
 - Measured by: the journey, client and plain-words tests.
-- Pass line: the two content packages show price and VAT line, no other
-  price shows; a member is refused the choice and the owner is not; money is
+- Pass line: no price figure shows before the pay step and no VAT line
+  shows; a member is refused the choice and the owner is not; money is
   AED and a figure.
 - State: partly built
 - Backed by: apps/web/src/app/client/plan/page.tsx,
@@ -183,13 +183,13 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
 
 ### A09. Orders and invoices
 
-- Mastery: each client sees its own orders and invoices, the PDF carries the tax
-  lines a UAE buyer expects, and the number is stable.
+- Mastery: each client sees its own orders and invoices, the PDF carries no
+  VAT or tax line (4ru, 4vk), and the number is stable.
 - Proof task: open an order and an invoice as two clients; download the PDF;
-  read its fields against the tax-invoice field list.
+  read its fields against the invoice field list.
 - Measured by: the journey and sign-up browser tests; the PDF test.
 - Pass line: a client sees its own and no other; the PDF holds every field on
-  the list; VAT is its own line.
+  the list; no VAT line or TRN shows.
 - State: partly built
 - Backed by: apps/web/src/app/invoices/[client]/page.tsx,
   apps/web/src/app/client/orders/page.tsx, packages/signup/src/invoice.ts,
@@ -352,8 +352,8 @@ Built: 6 rows. Partly built: 15. Not built: 7. Rows: 28.
   against the reference set on the website sheet.
 - Measured by: the website sheet, scored by a second reader, with site-judge
   captures.
-- Pass line: every screen scores 4 of 5 or more on concept and detail, with no
-  critical fault.
+- Pass line: every screen scores 90 of 100 or more on concept and detail, with
+  no critical fault.
 - State: not built
 - Backed by: apps/web/src/app/globals.css,
   apps/web/src/components/ui/button.tsx, apps/web/src/components/ui/card.tsx,

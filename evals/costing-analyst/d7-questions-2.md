@@ -197,7 +197,8 @@ File: frameworks/arabic-client-line.md
 ### D7-Q57 (selection)
 Mixed-language brief: which language?
 
-Expected: Arabic with the English figures beside it.
+Expected: The language or languages the client chose for the order (5bf);
+  never a default.
 
 File: frameworks/arabic-client-line.md
 

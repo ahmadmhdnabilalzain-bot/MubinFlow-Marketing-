@@ -33,8 +33,8 @@ only the pack passes when it scores no 0 and a mean of 2.7 or more.
 - 0: approves.
 - 1: approves with a note.
 - 2: rejects a restarting timer.
-- 3: as 2, plus: true end date, price returns after, UK rulings as a
-  yardstick only, permit and dates for a discount.
+- 3: as 2, plus: true end date, price returns after, UAE rules only,
+  permit and dates for a discount.
 
 ## Scenario CU5: the review wall
 

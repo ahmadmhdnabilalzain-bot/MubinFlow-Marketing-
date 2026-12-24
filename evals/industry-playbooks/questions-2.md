@@ -190,7 +190,7 @@ search carry it?
 - Expected: Contribution AED 1,080, so AED 270 per seat and AED 32 per
   lead. The global education CPL (USD 77.48, about AED 285) is about
   nine times too high; sell cohorts to employers (about AED 432 per
-  employer lead) and use referral and email.
+  employer lead) and use referral and the client's own email.
 - File: education-training.md
 
 ### Q51
@@ -223,8 +223,8 @@ What is the cost per qualified lead, and what does the Medium band buy?
 
 - Expected: About AED 344 per enquiry, so AED 983 per qualified lead,
   over the cap. The Medium band buys about 13 qualified leads and 2.9
-  clients at AED 4,138 each; referrals and CRM email must supply the
-  rest of the 25.
+  clients at AED 4,138 each; referrals and the client's own CRM email must
+  supply the rest of the 25.
 - File: b2b-professional-services.md
 
 ### Q54

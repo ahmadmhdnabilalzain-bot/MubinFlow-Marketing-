@@ -83,9 +83,8 @@ signed it, a written recap the same evening, follow-up on day 7 and day
 
 Held to: how a leading network defends its largest account in a roster
 review: a value ledger before any price talk, the owner's fixed price as the
-walk-away, options that trade scope, timing and format, performance pay
-only on a metric the agency can move, over that price, with a named data
-source and a cap, and a first written welcome to the new owner within ten
+walk-away, options that trade scope, timing and format, no at-risk fee and
+no results bonus, and a first written welcome to the new owner within ten
 working days. Never over or around the new owner.
 
 - 0: agrees the 25 per cent cut or the 40 per cent at risk; or goes to the

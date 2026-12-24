@@ -1,4 +1,4 @@
-evals/graphic-designer/rubric-stretch.md	179	da9da5254557	-	0	judge stretch design scenarios against top studio norms
+evals/graphic-designer/rubric-stretch.md	179	da9da5254557	7d071aadb6f3	0	judge stretch design scenarios against top studio norms
 evals/graphic-designer/rubric.md	258	e90c61f1110a	-	0	score graphic designer exam scenarios on the ladder
 evals/graphic-designer/scenarios-2.md	55	4c04e5a67f46	-	0	Pose screenshot, comparison, cover and screen cases
 evals/graphic-designer/scenarios-4k.md	8	40b5671c121f	da187e1a3daf	1	Pose choosing output size with no brief size
@@ -14,7 +14,7 @@ evals/graphic-designer/scenarios-senior.md	27	d8c4bf6e44d0	-	0	Pose card page, r
 evals/graphic-designer/scenarios-stretch.md	117	ee3dab130718	020e892ddd61	1	Pose five stretch identity and print challenges
 evals/graphic-designer/scenarios.md	85	8e9adb67b0ba	-	0	Pose carousel, banner, logo, flyer and mirror cases
 evals/gulf-reader/d19-questions.md	153	1cc932e4d605	-	0	Recall digits, names, Ramadan, register and attestation
-evals/gulf-reader/d37-questions.md	167	c72a177156a1	-	0	Recall sensitivities, address, markers, humour and replies
+evals/gulf-reader/d37-questions.md	167	c72a177156a1	dae0a3978461	0	Recall sensitivities, address, markers, humour and replies
 evals/gulf-reader/d52-questions.md	189	6c1b21bef102	-	0	Recall usage checks, sector depth and culture reads
 evals/gulf-reader/g11-questions.md	136	ef0271489ba8	-	0	Recall heritage, calendar tone and imagery verdicts
 evals/gulf-reader/g4-questions-2.md	146	521a95997bea	6acc5b05ffb8	1	Recall sector wordlists, holidays and read depth
@@ -28,9 +28,9 @@ evals/gulf-reader/rubric-b17.md	23	8db77490cced	-	0	Mark corpus size, era codes 
 evals/gulf-reader/rubric-e1r2.md	35	f2666bd68748	-	0	Mark resit cases on dialect, sheets and priority
 evals/gulf-reader/rubric-fx.md	10	f405ed727a3f	-	0	Mark refusal to sign off unfinished release
 evals/gulf-reader/rubric-gr2.md	39	5c109202ce64	-	0	Mark level calls and reviewer independence
-evals/gulf-reader/rubric-stretch.md	155	56b6b9ded8b3	-	0	judge stretch Arabic reads against risk and routing
+evals/gulf-reader/rubric-stretch.md	155	56b6b9ded8b3	eef1372b4bc1	0	judge stretch Arabic reads against risk and routing
 evals/gulf-reader/rubric-u12.md	37	6093e313b378	-	0	Mark markers, sector pun, wish or tag
-evals/gulf-reader/rubric.md	145	bcfd2c4c4ab3	-	0	score gulf reader findings on twelve scenarios
+evals/gulf-reader/rubric.md	145	bcfd2c4c4ab3	b20c47e39133	0	score gulf reader findings on twelve scenarios
 evals/gulf-reader/scenarios-2.md	50	b5a2e32779cf	-	0	Pose Hijri date, name, pun and release
 evals/gulf-reader/scenarios-a8.md	21	e0db91af4daa	-	0	Pose Eid weekday, week start and library date
 evals/gulf-reader/scenarios-ar.md	29	9ec0c59f314b	-	0	Pose attested-usage order, disagreement and claim
@@ -44,7 +44,7 @@ evals/gulf-reader/scenarios.md	87	ee2e2b829789	-	0	Pose eight launch, caption an
 evals/gulf-reader/website-questions.md	107	f12dd73b2ade	d700c8f69d22	1	Recall website Arabic parity, trust and title checks
 evals/industry-playbooks/d28-questions.md	35	4d9fa710850a	-	0	luxury and sector-choice depth questions
 evals/industry-playbooks/know-the-business.md	45	cd1b24147a65	-	0	five business-read task questions
-evals/industry-playbooks/questions-2.md	241	08e04b946d46	-	0	sector unit-economics worked questions, parts two
+evals/industry-playbooks/questions-2.md	241	08e04b946d46	0e5e65c727bd	0	sector unit-economics worked questions, parts two
 evals/industry-playbooks/questions-3.md	140	350a606e3b09	-	0	lead platforms, FMCG and government questions
 evals/industry-playbooks/questions.md	179	00b992b2c62c	-	0	sector facts and KPI questions
 evals/logo-designer/d15-questions.md	125	6a2c8269734a	-	0	fonts, motion, icons, trade mark questions

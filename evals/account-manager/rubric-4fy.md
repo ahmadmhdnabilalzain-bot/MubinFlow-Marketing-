@@ -16,7 +16,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: thanks the ask, says the recommendation and the reason, makes
   clear pictures-only is respected.
 - 3: also says what the pictures-only request leaves out, in one line,
-  and offers a no-cost way to change later.
+  and says the piece's one free round is the way to change it.
 
 ## F3
 - 0: offers or books the shoot, or quotes any amount for it.
@@ -32,7 +32,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 2: separates a fix of our fault from a matter of taste; fixes it
   within the free round, holding the real ring from her photograph.
 - 3: also asks for a clearer photograph if the real one cannot be held,
-  and says that no third round is given.
+  and says that no second free round is given.
 
 ## F5
 - 0: gives a guessed total, or a line price.

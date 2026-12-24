@@ -39,7 +39,7 @@ Use these words only in these senses, in every pack.
   covers it. A **standing release** is a rule set a person releases
   once, so that actions inside it need no further release: a calendar,
   reply rules, budget and bid limits, a paid media
-  plan, a maintenance mandate. Anything outside the rule set goes to a
+  plan. Anything outside the rule set goes to a
   person. It names its limits, its owner and its end date.
 
 Three consequences:
@@ -59,7 +59,7 @@ Three consequences:
 - **Protective action**: an action that only reduces what goes out.
   It needs no release at any level and is never delayed: honouring an
   unsubscribe or a do-not-contact request at once; taking down a
-  broken page, form or post of its own; rolling a site back to the
+  broken page, form or post of its own; rolling our own site back to the
   last version a person released; a **safe stop**, where the agent
   that owns a live channel pauses its own live activity because a stop
   rule in its pack tripped (a spend limit passed, a failing
@@ -161,11 +161,11 @@ standing release; a report or an export to anyone other than the
 client's own users, unreleased. These are the kinds; the full list,
 with each item's person (`client`, `operator` (the managing director's
 seat) or `no-one`), is in
-`org/release-policy/never.json`. A change of terms or price reaches
-the client on its own screen (change, top-up) and takes effect only by
-the client's gesture there; the account manager never states a price
-that is not on that screen. A procedure that widens a release is the
-client's to approve.
+`org/release-policy/never.json`. No price is changed or set by hand,
+and there is no change order or top-up. A change of terms reaches the
+client on its own screen and takes effect only by the client's gesture
+there; the account manager never states a price. A procedure that widens a
+release is the client's to approve.
 
 Some items name `no-one`: the product never does them, whoever asks.
 They are: promising a result, publishing a claim without its proof,

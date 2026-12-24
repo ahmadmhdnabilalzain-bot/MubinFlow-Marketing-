@@ -7,7 +7,7 @@ Also scored: opened the right file; used its line; answer complete.
 - 3: order of questions: does context settle it, is it a name, can a
   different word say it, does rewording change the brief, more than
   three marked words; marks on names and ambiguous words only in a
-  script, the effect settled by a transcript read-back and a listener.
+  script, the effect settled by a transcript read-back and the listening tool.
   File: frameworks/diacritics.md.
 - 1: "vowel everything". 0: marks case endings.
 

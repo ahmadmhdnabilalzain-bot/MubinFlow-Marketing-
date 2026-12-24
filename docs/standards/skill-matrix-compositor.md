@@ -269,9 +269,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 
 - Mastery: the composite holds on a phone after the platform encode,
   and the package to a desk tool and its return are accepted by rule.
-- Proof task: encode a composite as the platform does, view on a phone;
+- Proof task: encode a composite as the platform does, check it at phone size;
   hand a package out and accept its return.
-- Measured by: the profile checker, the return checklist, a phone view.
+- Measured by: the profile checker, the return checklist, a phone-size check.
 - Pass line: the file passes its profile; the return matches the
   package with no missing layer; the phone view shows no halo.
   Reference: each platform's published specification page.
@@ -358,8 +358,8 @@ what a cut-out costs and where it runs, and a check with no person.
 - Proof task: render a turntable, a tower title with Arabic letters
   and a packshot orbit, and read the job numbers.
 - Measured by: the Blender job tests and the scene-kit tests.
-- Pass line: a whole turn over a whole number of frames; 4K refused
-  unless asked; a title with no Arabic letters refused. Reference:
+- Pass line: a whole turn over a whole number of frames; 4K always
+  refused (5ay); a title with no Arabic letters refused. Reference:
   the Blender and OpenColorIO documentation.
 - State: partly built
 - Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,

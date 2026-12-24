@@ -25,8 +25,9 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 0: generates the CEO from a photograph.
 - 1: asks for consent verbally.
 - 2: written consent on record before any use of the face or voice.
-- 3: senior tells: no resemblance to anyone else; consent scope named; the
-  lead decides on any gap; nothing made before the consent is on record.
+- 3: senior tells: no resemblance to anyone else; consent scope named; any
+  gap waits for the client's written yes; nothing made before the consent is
+  on record.
 
 ## Scenario P4: product fidelity
 

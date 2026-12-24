@@ -201,7 +201,7 @@ here are examples.
 - B2, F6: opens `print-arithmetic.md`; counts bytes (Arabic two); v14
   and 73 modules for 340 bytes at M; module = width / modules; under
   0.4 mm shorten the payload first; first-read test with three
-  people, three seconds, two of three.
+  blind model readers, two of three.
 - B3, F8: sheets = pages / 4; creep = (sheets - 1) x leaf caliper;
   used to check the margin; artwork is not shifted.
 - B4: usable height with and without the title row; rows by

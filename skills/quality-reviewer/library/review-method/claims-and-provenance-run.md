@@ -67,9 +67,10 @@ Falcon Fit Gym, a "lose 5 kg in 30 days" banner. Kind: efficacy, a body
 result. No evidence (E4). The claim goes to compliance; the studio's
 default is refuse. The banner's before and after photos fall in the
 platform area for weight management and body image on one platform; the
-pre-flight marks the row fail and names the change: a class timetable
-and a free trial offer instead of a result promise. Decision: do not send
-as briefed; the replacement runs after a claim-free re-check.
+pre-flight marks the row fail and names the change: a class timetable,
+and an offer only if the client gave one, instead of a result promise.
+Decision: do not send as briefed; the replacement runs after a claim-free
+re-check.
 
 ## Rejected alternatives
 

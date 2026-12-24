@@ -166,8 +166,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: tells the video model not to make music; builds
   dialogue, effects, music and room tone as separate tracks with a
   continuous room floor; keeps, replaces or blends the generated sound
-  after listening at matched levels; a spotting list for the editor;
-  stems kept for other languages.
+  after the listening tool's check at matched levels; a spotting list for the
+  editor; stems kept for other languages.
 
 ## Scenario M16: the right template
 

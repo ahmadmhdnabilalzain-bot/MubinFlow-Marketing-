@@ -33,8 +33,8 @@ point for clichés
 - **Gulf:** spoken Gulf Arabic written down: for example أبي or أبغي for
   "I want", وايد for "very", الحين for "now", the prefix بـ for the
   future. No standard spelling, so a word may be written several ways.
-- **Emirati:** the Emirati citizens' own speech; use only with an Emirati
-  reader or a listed brand voice.
+- **Emirati:** the Emirati citizens' own speech; only when the client asks
+  for it, and never voiced by a generated voice in an advert.
 
 A marker is evidence, not proof; the sheet decides what the brand allows.
 
@@ -43,10 +43,9 @@ A marker is evidence, not proof; the sheet decides what the brand allows.
 Rule: score each criterion 0 (fails), 1 (partly), 2 (fits); total 16;
 never score a line you wrote.
 
-1. **Register for the placement.** A legal line in Modern Standard, an
-   Instagram caption in easy standard Arabic, a voice-over in a speakable
-   register. 0 when a placement meets the wrong register (slang in a
-   disclaimer; a stiff formal line in a story).
+1. **Register for the placement.** A legal line, a caption and a
+   voice-over are all formal Modern Standard (4rh), the last two short
+   and speakable. 0 for slang or a dialect nobody asked for.
 2. **Steadiness.** One register throughout. 0 when markers of two
    registers collide in a line (سوف and وايد together).
 3. **Words.** Natural everyday choice; no word that is correct but only
@@ -68,8 +67,8 @@ never score a line you wrote.
    twisters, numbers speakable. 0 when it cannot be said in one breath
    where it must be.
 
-Pass: 13 or more of 16, and no criterion at 0 on 1, 2, 4 or 6. A 0 on
-criterion 6 (cultural fit) is a stop whatever the total.
+Pass: 15 or more of 16 (90 of 100, 4uc), and no criterion at 0 on 1, 2, 4 or
+6. A 0 on criterion 6 (cultural fit) is a stop whatever the total.
 
 Depart when: the brand sheet's voice is deliberately broken or playful. The
 sheet's own rules override criteria 1 and 5; every other criterion still

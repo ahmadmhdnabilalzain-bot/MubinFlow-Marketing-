@@ -33,10 +33,10 @@ date, as the case needs).
 
 ## U12-4
 - 3: rule with a number and a date written first; the client's own
-  records first; real buyers from the customer list, never staff;
-  five to eight per group is a hunch; a share with an interval from
-  intervals.md; records win on who pays, buyers on why; cast-neutral
-  shoot. File: frameworks/pre-testing.md.
+  records first; we recruit and contact nobody, so buyers are read
+  from records and reviews; a blind model panel is only a hunch; a share with
+  an interval from intervals.md; records win on who pays, buyers on why;
+  cast-neutral shoot. File: frameworks/pre-testing.md.
 - 1: "ask a few people". 0: shoots on the data alone.
 
 ## U12-5 and U12-8

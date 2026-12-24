@@ -48,16 +48,16 @@ File: playbooks/handle-a-printed-error.md
 ### Q42
 Level: expert. Why is a sticker refused as a remedy?
 
-Expected: It fails a still-readable wrong title and a covered code, and it is
-  priced to show the client why not.
+Expected: It fails a still-readable wrong title and a covered code, and the
+  client is told why, with no figure.
 
 File: playbooks/handle-a-printed-error.md
 
 ### Q43
 Level: basic. Who pays for a reprint?
 
-Expected: A money decision for the owner or Director; give the record and a
-  recommendation, make no promise.
+Expected: No money is moved by hand. Our fault is redone at no charge and
+  said so in writing; anything else is a new order. Make no promise.
 
 File: playbooks/handle-a-printed-error.md
 

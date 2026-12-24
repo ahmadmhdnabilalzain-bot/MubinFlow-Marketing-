@@ -118,8 +118,8 @@ File: library/m11/choosing-by-client-type.md
 When does the Managing Director step in on an escalation?
 
 Expected: money, a regulator, public harm or a request to remove a
-person; the client's senior calling the agency's senior is taken, then
-recapped in writing.
+person; a senior who asks for a call is answered in writing in the app,
+since we take none.
 
 File: library/m11/choosing-by-client-type.md Escalating
 

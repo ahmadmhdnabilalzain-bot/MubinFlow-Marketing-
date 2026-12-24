@@ -24,7 +24,7 @@ Sources: S32400 to S32410 in `skills/community-manager/sources.md`.
    [S32404]
 7. (selection) A flow sends order updates under POST_PURCHASE_UPDATE.
    What now? Answer: it returns error 100 since 2026-04-27; send inside
-   the window or call; do not rebuild on a refused tag. [S32404]
+   the window or not at all; do not rebuild on a refused tag. [S32404]
 8. (expert) A client wants a restock alert for people who asked. Which
    option and where? Answer: one-time notification, Messenger only; one
    message per token, expires within a year; not on Instagram. [S32405]

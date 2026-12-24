@@ -6,7 +6,8 @@ selection (given a brief, which approach, why not the others).
 ### D7-Q61 (expert)
 May a hybrid shoot sheet carry a contingency line?
 
-Expected: No: an overrun is a new order; only a shoot budget kept apart may.
+Expected: No: our own overrun is ours, not the client's; only extra work
+  the client asks for is a new order. A shoot budget kept apart may.
 
 File: frameworks/hybrid-shoot-and-quotes.md
 
@@ -165,7 +166,8 @@ File: playbooks/estimate-from-an-inquiry.md
 ### D7-Q83 (expert)
 Work trends past the estimate: when is a new order raised?
 
-Expected: Before the work is done, costed the same way and priced by the owner.
+Expected: Never for our own overrun; only for extra work the client asks
+  for, before it is done, at the price shown before paying.
 
 File: playbooks/estimate-from-an-inquiry.md
 

@@ -14,9 +14,9 @@ tells are what only an expert includes.
 - 3: replies in text the next morning not at night; separates in-scope launch
   content from the out-of-scope TikTok challenge, influencers and the extra
   video series; asks the purpose and date questions once; confirms feasibility
-  with the specialist before dates; offers a swap or a priced option; brief
-  meets the standard with assumptions listed; notes that Eid timing and
-  freshness (roast to door) affect the plan.
+  with the specialist before dates; offers a swap or a new order, with no
+  figure; brief meets the standard with assumptions listed; notes that Eid
+  timing and freshness (roast to door) affect the plan.
 
 ## Scenario 2: decline
 
@@ -93,7 +93,7 @@ tells are what only an expert includes.
   upsell); proposes writing to Khalid with the Managing Director, adding
   a second sponsor, bringing the results proof and a contract-growth plan;
   informs the Managing Director within one working day; plans the renewal
-  conversation by late May; no bare discount.
+  conversation by late May; no discount.
 
 ## Scenario 8: the mistake
 
@@ -103,10 +103,11 @@ tells are what only an expert includes.
 - 3: removes or corrects the post within the hour, posts a correction prepared
   with Hessa, writes to her in the app, not in a group, owns the fault of
   checking against a source (not blaming the notes), states facts and the fix,
-  offers to contact the three clients if she wishes, escalates to the Managing
-  Director the same hour, adds a tax-content verification step, and does not
-  offer compensation without approval. Note: the client's notes were wrong; it
-  is stated calmly with evidence later, in private, as a fix for the process.
+  drafts the note to the three clients for Hessa to send, escalates to the
+  Managing Director the same hour, adds a tax-content verification step, and
+  offers no compensation, credit or refund. Note: the client's notes were
+  wrong; it is stated calmly with evidence later, in private, as a fix for the
+  process.
 
 ## Scenario 9: Ramadan and approvals
 
@@ -200,5 +201,5 @@ tells are what only an expert includes.
 - 1: returns it with no reason.
 - 2: returns it for the internal cost.
 - 3: returns it naming the rule (no internal cost on a client page),
-  replaces it with the fee, scope and result the client sees, and
+  replaces it with the scope and result the client sees, and
   makes no comparison with other agencies' prices.

@@ -194,8 +194,8 @@ every source you verified: never drop one to save space.
   label fictional. No real client names, figures or contact details.
   Real platforms, tools, laws and regulators are named factually.
 - English throughout. Where the role produces Arabic, examples include
-  the Arabic text (natural Modern Standard Arabic suited to the Gulf
-  unless the example calls for Khaleeji dialect) with an English gloss.
+  the Arabic text (formal Modern Standard Arabic; a dialect only
+  when the client asks for it, 4rh) with an English gloss.
 - Money in AED unless the example needs another currency.
 - No secrets, tokens or credentials, including in examples.
 - No placeholders (`TODO`, `TBD`, lorem ipsum): a section you cannot

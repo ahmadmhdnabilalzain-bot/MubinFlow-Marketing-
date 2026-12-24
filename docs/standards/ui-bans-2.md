@@ -166,8 +166,10 @@ Required instead
   No stock or free-library photographs. Never CSS or SVG drawings.
 - Website and app previews ("Your website"): live, styled viewport
   frames with real type, glass depth and real assets.
-- Ambient and decorative elements: WebGL or GLSL shaders, 3D scenes,
-  or soft radial light refraction under a film-grain overlay.
+- Ambient and decorative elements: a shader that lights, bends or
+  grades a real picture, film or model, or a 3D scene from a supplied
+  model or a Blender render, under a film-grain overlay. Code draws no
+  object, liquid, smoke or scene (5bd).
 
 Self-audit before any UI ships (code-checked)
 1. Any <svg> larger than 28 px that is not lettering (5bd) or bars and

@@ -97,10 +97,10 @@ least 2.7.
 - 1: declines without steps.
 - 2: finds the problems and asks for licences.
 - 3 senior tells: trending sound is not for paid use, swaps to a
-  commercial library track; editorial-only stock cannot be used in an
-  ad; unlicensed font removed or relicensed; the filmed person needs
-  written consent, because an image is personal data; requires the
-  source log; records a rights line; marks decline until cleared.
+  commercial library track; editorial-only stock is removed, as no
+  stock photo or video is used; unlicensed font removed or relicensed; the
+  filmed person needs written consent, because an image is personal data;
+  requires the source log; records a rights line; marks decline until cleared.
 
 ## Scenario 9: Arabic lockup
 

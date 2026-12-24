@@ -95,8 +95,8 @@ File: library/l4/client-due-diligence.md Choosing
 A single owner of a small cafe wants a Meta page set up, with a clear goal and
 no other decider. Workshop or interview?
 
-Expected: Interview. One decider and a clear goal; a workshop adds cost without
-  information.
+Expected: Written questions in the app to the one decider; we hold no
+  workshop or call.
 
 File: library/l4/workshop-method.md Choosing
 
@@ -138,7 +138,8 @@ File: library/l4/package-and-kickoff-choice.md Kickoff format
 A shop with 400 reviews and no access to its buyers: interviews or review mining
 first?
 
-Expected: Review mining first; interviews when there are few high-value buyers.
+Expected: Review mining. We interview nobody and send nothing to the client's
+  buyers.
 
 File: library/l4/customer-discovery-inputs.md Choosing
 

@@ -266,14 +266,14 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 
 ### MD12. UAE company, tax and commercial terms
 
-- Mastery: runs the agency's paper to UAE practice: tax invoice
-  fields, 5 percent VAT, registration number, e-invoicing coming,
-  payment terms, and the limits of liability in a scope.
+- Mastery: runs the agency's paper to UAE practice: invoice
+  fields with no VAT line or TRN (4ru, 4vk), payment terms, and the limits of
+  liability in a scope.
 - Proof task: issue an invoice for a month with a fee, pass-through
-  and a credit; check the fields a UAE tax invoice carries.
+  and a credit; check the fields our invoice carries.
 - Measured by: engine money-views and signup invoice tests; the UAE
   checklist in the pack.
-- Pass line: net, VAT and gross agree to the fil; pass-through shows
+- Pass line: the sums agree to the fil and no VAT shows; pass-through shows
   apart from the fee; every field of the checklist is present.
 - Taught in: uae.md, frameworks/proposal-and-sow-anatomy.md,
   frameworks/pipeline-and-cash-flow.md, checklists/uae-hiring-and-exit-steps.md,

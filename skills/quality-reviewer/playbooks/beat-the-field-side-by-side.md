@@ -47,12 +47,10 @@ allowed, and each rating cites a mark.
 2. **Put the pieces on one table**: same size, same background, same
    frame rate and level, ours and theirs, labelled by id. Measure the
    file facts of each (length, frame rate, resolution, loudness).
-3. **Take stills at the same marks.** For a film or reel, frames at
-   0 per cent, 10, 25, 50, 75 and 100 per cent of its length, plus the
-   product moment and the first frame of each cut where the rating
-   needs it. For a still, the whole picture and the feed-size crop.
-   Ours and theirs at the same marks. Done when each pair has the
-   same marks.
+3. **Take the same view of each.** For a film or reel, no frame goes
+   to a Claude call (4ox): ours and theirs each go whole to the Gemini
+   note with the same questions. For a still, the whole picture and
+   the feed-size crop. Done when each pair has the same view.
 4. **Rate ours alone first**, then each rival alone, then ours beside
    each, with the order swapped on the second look. A model rating
    favours the first and its own kind of work [S10]; so the rating of

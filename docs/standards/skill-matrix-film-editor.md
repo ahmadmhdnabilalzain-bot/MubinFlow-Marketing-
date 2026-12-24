@@ -202,7 +202,8 @@ are new. No row moved up; the gaps of F03, F06 and F07 were corrected.
 ### F08. Picture lock and change control
 
 - Mastery: the picture locks at the Creative Director's signature; a
-  change after lock is a new version with a cost and a record.
+  change after lock is a new version with a record; extra work is a
+  new order, never a hand price (4qy).
 - Proof task: lock a cut, then request three changes and handle each.
 - Measured by: the passes-and-lock check and the render gate test.
 - Pass line: no render without a lock receipt passes; every change

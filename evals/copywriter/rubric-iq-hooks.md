@@ -170,9 +170,9 @@ practice, not a measured result. Source key:
 - Snap: 0 slow brand open; 2 an opening that shows the job in the
   first second, sound-on assumed and captions kept; 3 also keeps a
   recruiting claim to what the client confirms. [S5]
-- Emirati-leaning Gulf Arabic: 0 Egyptian or Levantine slips; 2 Gulf
-  Arabic with an Emirati cue and respectful register; 3 marked for
-  4cx, notes the Emirati against white-dialect choice and picks one.
+- Gulf Arabic: 0 Egyptian or Levantine slips, or Emirati dialect for a
+  generated voice; 2 Gulf Arabic in a respectful register; 3 marked for
+  4cx and says which dialect words it chose.
   [judgment]
 - LinkedIn: 0 a slogan; 2 a first two lines that state a retailer's
   problem and a number the client can prove; 3 also writes the film

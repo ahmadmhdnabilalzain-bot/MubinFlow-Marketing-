@@ -58,8 +58,8 @@ File: ai-search/arabic-and-bilingual.md
 A B2B firm with English-only buyers asks for a full Arabic site. What do you
 propose?
 
-Expected: Keep Arabic brand names for entity matching; no full site, since
-  there is no demand to serve.
+Expected: Build the full Arabic site they asked for, say their buyers read
+  English, and keep Arabic brand names for entity matching.
 
 File: ai-search/arabic-and-bilingual.md
 

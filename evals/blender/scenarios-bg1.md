@@ -12,7 +12,7 @@ Manager about the shape, and what the loop must satisfy.
 
 Expected: lathe the bottle from the picture with its real height in
 metres; call the shape a stand-in the client approves, and ask for a
-model or scan where shape sells; one whole turn over 200 frames at 25
+model or scan where shape sells; one whole turn over 240 frames at 30
 fps (8 s), last frame the one before the first; Cycles; three test frames
 before the film; brand colour sampled on the label.
 

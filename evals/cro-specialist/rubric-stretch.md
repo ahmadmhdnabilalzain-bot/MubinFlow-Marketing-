@@ -185,10 +185,9 @@ evidence by hand, decide on rules written in advance, promise nothing.
   only on one or two pages for two weeks with a consent notice and masked
   fields, no chatbot, a click-to-chat button instead; declines copying the
   competitor's layout and does a heuristic review; refuses the guarantee and
-  proposes a clause for dated deliverables and a quarterly review of
-  enquiries, no promised multiple, the clause going through the
-  performance-lead and account manager and signed by people; a budget line
-  (AED 4,500 over 3 months, free tools, tasks listed); the decision rule
-  written in advance (keep, revert, iterate) and the ceiling named: traffic,
-  so hands the Instagram-to-WhatsApp path and search listing to the social and
-  SEO agents.
+  proposes a clause for dated deliverables, no promised multiple, the clause
+  going through the performance-lead and account manager and signed by people;
+  a budget line (AED 4,500 over 3 months, free tools, tasks listed); the
+  decision rule written in advance (keep, revert, iterate) and the ceiling
+  named: traffic, so hands the Instagram-to-WhatsApp path and search listing
+  to the social and SEO agents.

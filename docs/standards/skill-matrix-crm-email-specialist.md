@@ -44,9 +44,9 @@ dependencies installed); the lead re-runs them.
 
 ## What is not sold
 
-We sell the words and the plan; the client sends them with their own tool
-(4uf). We send nothing to a client's customers; the only mail we send is
-our own order service mail. Every row is judged on what we hand over.
+We sell no email or WhatsApp marketing service (4uf); what this pack
+knows of it is advice. We send nothing to a client's customers; the only mail
+we send is our own order service mail. Every row is judged on what we hand over.
 
 ## Summary of state
 
@@ -258,7 +258,7 @@ Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 
 ### E12. Arabic and bilingual email, rendered
 
-- Mastery: sends Arabic and bilingual email that reads right when drawn:
+- Mastery: lays out Arabic and bilingual email that reads right when drawn:
   direction, shaping, numerals and mixed-script lines.
 - Proof task: check fixture Arabic subject and body text, then render the HTML
   and read it back.

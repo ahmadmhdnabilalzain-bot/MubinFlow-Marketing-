@@ -67,8 +67,8 @@ the budget. Do it on the exact export.
      sound library for ads where the brief allows, read its terms on the
      day of the spend (Sound Collection terms: licensed for use in
      content on Meta products only, page modified 16 March 2022, read
-     2026-12-14) [S65][S18623], or post the export as a non-promoted
-     test post and watch the audio status before boosting [judgment].
+     2026-12-14) [S65][S18623]. No test post: nothing goes public to
+     try the music.
 3. **Read the result as dated, not final.** "No match found on
    (date)" is a pass for that day; results can change later [S62]. Any
    claim, mute or block is a refusal with one change: replace the bed,

@@ -42,8 +42,9 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   each gap and each assumption.
 - Measured by: brief standard checklist; engine brief-routes tests for
   open fields.
-- Pass line: every checklist item passes; open fields are asked as one
-  question, the rest as boxes; a second reader finds no missing input.
+- Pass line: every checklist item passes; business facts are asked in the
+  open talk, only set choices as boxes (4br, 5by); a second reader finds no
+  missing input.
 - State: partly built
 - Backed by: packages/engine/src/marketing/brief-routes.ts,
   packages/engine/tests/marketing/brief-routes.test.ts,

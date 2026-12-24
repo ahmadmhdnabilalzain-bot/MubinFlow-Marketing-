@@ -60,7 +60,8 @@ Built: 3 rows. Partly built: 9. Not built: 0. Rows: 12.
 ### CO02. Questions and discovery
 
 - Mastery: asks the fewest questions that fix the brief: one question,
-  not seven, with choices as boxes, and facts it can read are not asked.
+  not seven, business facts in open talk, only set choices as boxes (5by), and
+  facts it can read are not asked.
 - Proof task: build the question set for a new client from their
   website and uploaded files.
 - Measured by: engine brief-routes tests; engine assumed-path tests.

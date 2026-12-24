@@ -220,7 +220,7 @@ Checklists:
   spot to the automated read-back.
 - [Website sheet](checklists/website-sheet.md): score a site; below the
   pass line is returned, never cleared.
-  [Logo sheet](checklists/logo-sheet.md): 20 points, pass 16, floors.
+  [Logo sheet](checklists/logo-sheet.md): 20 points, pass 18, floors.
   [Social post sheet](checklists/social-post-sheet.md): one post on a
   phone, floors and stops.
   [Blind score sheet](checklists/blind-score-sheet.md): one judge's

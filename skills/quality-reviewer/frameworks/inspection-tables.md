@@ -27,7 +27,8 @@ with a few edits, so say "the published scheme" or "MIL-STD-105E", never
 5. Level II unless there is a reason: level I when less discrimination
    will do, level III when more is needed; S-1 to S-4 are for small
    samples where large risks are accepted [S37700].
-6. Class by class: critical, major and minor each have their own AQL
+6. Class by class: major and minor each have their own AQL; critical
+   is checked on every asset
    ([severity](severity-and-the-budget.md)).
 
 ## Table I: code letter by lot size [S37700]

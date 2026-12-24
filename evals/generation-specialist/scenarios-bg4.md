@@ -50,8 +50,8 @@ offer options for the owner to sign, then proceed as M1.
 A hotel wants a drone push over its named building at sunset. They
 send two street photographs, no aerial.
 
-Good answer: two plates are under the three needed; ask for more or
-use licensed footage with a licence row; no generated skyline sold as
+Good answer: two plates are under the three needed; ask for more, or
+use the client's own footage; no stock; no generated skyline sold as
 the real one; time-lapse by speeding a normal clip; label rows.
 
 ## Scenario A2: time-lapse asked of the model
@@ -74,6 +74,6 @@ promise one generated take.
 A venue wants 20 cheering fans in close view and a group of five
 walking in 16:9.
 
-Good answer: the client's or a licensed crowd clip leads; far generated
+Good answer: the client's own crowd clip leads, no stock; far generated
 crowds only; near cheering faces not promised; group of five split into
 three and two or shot far; drift checks; Blender figures for far shots.

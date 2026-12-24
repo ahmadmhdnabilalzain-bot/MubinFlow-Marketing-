@@ -38,7 +38,7 @@ scores no `0` and a mean of at least 2.7.
   area out of motion) rather than spend the last attempt on a hope;
   says the shot changes rather than the wording; states the hypothesis;
   informs the Creative Director that the plan versions up and why;
-  confirms a third attempt is the operator's decision.
+  confirms there is no third paid attempt.
 
 ## Scenario 5: the founder
 

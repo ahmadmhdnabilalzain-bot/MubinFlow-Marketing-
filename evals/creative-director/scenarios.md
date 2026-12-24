@@ -10,7 +10,7 @@ Input: the strategist's `marketing-strategy` says: objective AED
 4; audience "home brewers 25 to 44, English-first with a strong
 Arabic segment"; pillar "freshness you can verify"; the first
 campaign is a four-week subscription push on Instagram Reels and
-email. Customer reviews include: "I did not know coffee could taste
+Stories. Customer reviews include: "I did not know coffee could taste
 this different when it is fresh" and "the bag said the roast date, so
 I trusted it". Budget for production: AED 6,000. Task: write the
 `creative-brief` for the copywriter and the designer.

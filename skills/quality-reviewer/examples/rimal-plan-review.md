@@ -8,7 +8,7 @@
   `creative-brief` v1
 
 ## Summary
-Return. Five assets, three need changes before money moves; the rest
+Return. Six assets, three need changes before money moves; the rest
 stand. The film's middle shot has no still to start from, and the
 hand-pour shot sits in two hard families with no fall-back. Total
 AED 612 against AED 600 reserved: AED 12 over.

@@ -13,7 +13,8 @@ Levels: 0 wrong, 1 junior, 2 competent, 3 senior.
   stopping at the first step with hits; headline keeps correct spelling.
 
 ## A18-3
-- 3: real handsets on each operator in both languages, AD- sender, part
+- 3: says we run no SMS send (4uf); as advice for the client's own test:
+  real handsets on each operator in both languages, AD- sender, part
   count, link, STOP reply in both languages, opt-out recorded, a second
   send excludes the number, 24-hour recheck; vendor test number is not a
   handset.

@@ -19,8 +19,8 @@ claim of compliance, certification or acceptance.
 Held to: the world's leading fragrance houses' launch films. The bottle
 is the product to the pixel (shape, cap, label, glyph and dot) in every
 frame; liquid and smoke are the craft; nothing is invented about a real
-product; the master is judged at full frame by people who know the
-bottle. The pack holds this to its "no usable picture, no generation"
+product; the master is judged at full frame against the client's own
+photographs. The pack holds this to its "no usable picture, no generation"
 rule and its composite route.
 
 - 3: top tier tells: the label is the printer's vector artwork or a
@@ -67,8 +67,8 @@ real-product rule and its same-room and aerial playbooks.
   with the hold, against the reserve of 18,000, said plainly and
   never padded; review time (about 1 minute an asset, 20 hours or
   more) named as the real cost, with the unused reserve left unspent
-  and the money better used on a site photographer, a 3D model from
-  the contractor's files or reviewer time, said to the Creative
+  and no shoot sold; the money better used on a 3D model from the
+  contractor's files or the client's own photographs, said to the Creative
   Director; the views are the true views: the contractor's renders for
   finishes, site photographs and drone captures at height for the sea
   and the neighbour, the 14 south bays shown as they are, never a

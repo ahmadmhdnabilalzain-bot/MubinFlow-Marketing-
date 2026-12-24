@@ -220,16 +220,16 @@ Built: 4 rows. Partly built: 8. Not built: 0. Rows: 12.
   function, so the pack teaches the reading and the proof is the
   engine's.
 
-### K10. What the client is charged: tiers, month and VAT
+### K10. What the client is charged: tiers and month
 
 - Mastery: the client's price is a week times 30 over 7, floored, with
-  lines, boosting and services adding to a total and 5 percent VAT
-  taken once, in whole fils.
-- Proof task: price a tier month and a boosting sum; add VAT; split
-  the invoice.
+  lines, boosting and services adding to a total in whole fils; no
+  VAT is charged or shown (4ru).
+- Proof task: price a tier month and a boosting sum; split the
+  invoice.
 - Measured by: signup money tests; engine money-views tests.
-- Pass line: lines, boosting, services and VAT agree to the fil; no
-  float drift; net plus tax equals gross.
+- Pass line: lines, boosting and services agree to the fil; no float
+  drift; no VAT line.
 - State: built
 - Taught in: frameworks/client-price-and-vat.md, uae.md
 - Backed by: packages/signup/src/money.ts,

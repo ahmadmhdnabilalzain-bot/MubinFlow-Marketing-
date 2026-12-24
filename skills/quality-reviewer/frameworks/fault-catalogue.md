@@ -39,8 +39,8 @@ is the model, the cure is the plan's fall-back, not a prompt.
   second light direction in shadows or catchlights, a reflection
   that does not match the room, fabric folds that repeat. Shows in
   the picture at full size. Major; below the bar even when nothing
-  else is wrong. Cure: name the light and the surface once; or take
-  a photographed or composited route [judgment].
+  else is wrong. Cure: name the light and the surface once; or use
+  the client's own photograph, or a composite from it [judgment].
 - `PROD-COUNT` the number or arrangement of parts differs from the
   reference (six capsules in a pack of eight, a lens too many).
   Shows in the picture beside the reference. Critical. Cure: as

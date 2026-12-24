@@ -42,7 +42,8 @@ script with a free pace. A noisy recording is re-recorded first.
 
 ### D7 What does a client voice need before the voice changer, if the
   history must not be kept?
-`enable_logging` set to false (zero retention).
+`enable_logging` false (zero retention) is for Enterprise plans only;
+otherwise say the history is kept and get the client's consent first.
 `film-editor/frameworks/voice-handover-elevenlabs.md` [S14904]
 
 ### D8 (selection) Fifty clips need the same lower third with new names.
