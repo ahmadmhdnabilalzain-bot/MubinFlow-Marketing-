@@ -18,6 +18,13 @@ description: >-
 
 # Blender finishing
 
+**Objects are never drawn in code.** For client work, do not build a
+thing a visitor would name (an object, building, plant, person or
+place) from primitives, scripts or geometry nodes. Ask the picture seat
+for a generated picture or film, or use the client's own picture or a
+generated, scanned or supplied model. The modelling and city pages here
+do not change that: they serve finishing such material.
+
 ## What this pack is for
 
 Every film the agency delivers is finished in Blender, driven by code,
@@ -67,6 +74,15 @@ Pointed to, never restated: loudness targets and mixing
 11. One piece for every platform (ledger 4df): build and render the
    scene once; other ratios are reframed or extended from it, not new
    scenes.
+12. Blender blocks, lights, moves and renders generated, scanned or
+    supplied models and lettering. It does not build an object from basic
+    shapes for a client's piece, nor draw a logo symbol (`LEDGER.md` 5bd,
+    5be). Grey blocking that only plans a camera, never shown, stays.
+    Where a file here builds a shape by script (bottle, tower, gem, car,
+    mascot), use it for a test or a camera plan only.
+13. Frame rate: 24 fps is for cinematic film only; all other movement
+    is 30 to 60 new frames a second (`LEDGER.md` 5ai). Where a file's
+    loop, sting or turntable example says 24 or 25, build it at 30.
 
 ## Definition of done
 

@@ -44,8 +44,9 @@ exclusion.
   bid is probably too low; raise it or switch to Maximum Results
   (no bid) [S9136].
 - Edits: leave bid, audience and creative alone for the first 7 days;
-  then change bids by up to 15% every 2 days; raise budget by up to
-  30% when you spend 90% or more of it [S9138]. If view-through
+  then our ceiling is a bid move of at most 15% once per learning
+  period and a budget rise of at most 20% once in 7 days (TikTok's page
+  allows 15% every 2 days and 30% [S9138]). If view-through
   attribution limits delivery, try turning it off [S9138].
 
 ## Learning

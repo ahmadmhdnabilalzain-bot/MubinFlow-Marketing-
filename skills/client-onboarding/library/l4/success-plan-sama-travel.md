@@ -15,7 +15,7 @@ can serve 40 desert tours a week.
 
 - Paid search: first booking with tracked source; target day 18.
 - Listings: business profile verified and live; target day 7.
-- Reporting: first report read in a call; target day 30.
+- Reporting: first written report read; target day 30.
 
 ## The plan
 

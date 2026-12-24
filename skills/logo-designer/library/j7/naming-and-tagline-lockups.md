@@ -7,7 +7,7 @@ Verified: 2026-12-14
 Use it when a name is still open, when a descriptor or tagline is to sit
 with the mark, or when the name's shape decides the mark's shape. A
 name is part of the mark: its length, letters and sound set the
-lockup. The naming itself is the client's or the copywriter's; the
+lockup. Naming is the client's; we do not sell it. The
 logo designer tests whether a name can carry a mark and builds the
 lockup.
 

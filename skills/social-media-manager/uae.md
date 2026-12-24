@@ -274,8 +274,8 @@ date read before acting.
   working-week file). Sprout's best-time study was not built on the UAE week,
   so do not copy its times. [S12] Test slots on the
   account's data.
-- Friday midday prayer time: avoid scheduling promotional posts in the
-  hour around it [judgment]; the audience is moving.
+- Friday: schedule no promotional post from about 12:30 to 14:00
+  (Friday prayer at 12:45 since 2 January 2026).
 - Name days and religious greetings: use the greeting the audience
   uses, in Arabic, set by the Copywriter and attested by the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).

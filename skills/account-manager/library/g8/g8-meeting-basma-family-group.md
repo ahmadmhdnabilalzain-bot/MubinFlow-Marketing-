@@ -1,5 +1,8 @@
 # Example: a first meeting with a family group (Basma Home)
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Invented client, invented figures. Basma Home is a family-owned home
 furnishing group in Sharjah with three brands. Uses
 [meeting protocol](gulf-meeting-protocol.md),

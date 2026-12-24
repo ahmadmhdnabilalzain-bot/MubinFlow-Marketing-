@@ -41,9 +41,9 @@ episode takes 128 kbps or more.
    captions, at the social ratio.
 
 ```sh
-ffmpeg -loop 1 -framerate 25 -t 6 -i logo.png -i in.mp4 -filter_complex \
-  "color=c=0x103040:s=1080x1080:r=25:d=6[bg];\
-[1:a]showwaves=s=1000x240:mode=cline:colors=white:rate=25[w];\
+ffmpeg -loop 1 -framerate 30 -t 6 -i logo.png -i in.mp4 -filter_complex \
+  "color=c=0x103040:s=1080x1080:r=30:d=6[bg];\
+[1:a]showwaves=s=1000x240:mode=cline:colors=white:rate=30[w];\
 [bg][w]overlay=40:700:shortest=1[v1];\
 [v1][0:v]overlay=(W-w)/2:120:shortest=1,format=yuv420p[v]" \
   -map "[v]" -map 1:a -t 6 -c:v libx264 -crf 22 -c:a aac -b:a 160k \
@@ -58,7 +58,7 @@ waveform from the final clip audio so it matches what is heard.
 
 5. Burn the captions (subtitles-soft-and-burned.md,
    arabic-captions-libass.md): spoken word is read, so captions are
-   the point of the clip.
+   the point of the clip. Arabic captions pass the Arabic gate.
 6. Encode and check each clip (platform-handoff.md, judging-an-
    ffmpeg-output.md); loudness measured on each clip, not inherited
    from the episode.
@@ -95,7 +95,7 @@ The audio file with metadata; one `video-deliverable` per clip.
 ## Failure modes
 
 - A clip cut mid-word: check the edges by `astats` on the first
-  100 ms and by a listener.
+  100 ms and by the listening tool.
 - A waveform drawn from pre-mix audio.
 - Captions that lag the speech.
 

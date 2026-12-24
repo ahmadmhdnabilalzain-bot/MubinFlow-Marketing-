@@ -1,15 +1,16 @@
-# Voice and music prompts, before the quote
+# Voice and music prompts, written after payment
 
-Read first for a new social-media client's reels, before the quote.
+Read first for a new social-media client's reels, once the order is paid
+and its intake complete. We send no quote; the file keeps its old name so
+links hold.
 
-**Trigger:** the 24-piece `content-calendar` and the `production-plan`
-of each film piece are signed. You write the final prompt of every
+**Trigger:** the `content-calendar` (16 or 30 pieces, by package) and the
+`production-plan` of each film piece are signed. You write the final prompt of
+every
 voice line and music bed of a kind of piece (all the generated-footage
 reels, all the motion-graphics reels) in one run. Nothing is
-generated or bought now: the client's approval of
-`agency-recommendation` is the only gate, and after it the agency
-presses generate. The 16-piece package is a list of the same piece
-ids; it gets no prompts of its own.
+generated or bought yet: audio is made once the plan is approved, and the
+client's approval of `agency-recommendation` is that gate.
 **Inputs:** the calendar rows and `production-plan` of the kind,
 `video-brief`, the final `copy-deliverable` (the order's languages),
 `creative-brief`, `brand-guidelines`, `arabic-brand-sheet` where a
@@ -42,7 +43,7 @@ each piece: model, final prompt, length, settings, accept rows.
 6. Mark each piece with the packages that hold it and hand the rows
    to the generation specialist for the plan and the cost lines. Done
    when every voice and music asset has a plan row.
-7. After acceptance the prompts run as written; the measured checks
+7. Once the plan is approved the prompts run as written; the measured checks
    of the `sound-pass` happen then, on the real audio, never before.
 
 ## Decision points
@@ -56,8 +57,8 @@ each piece: model, final prompt, length, settings, accept rows.
 - A voice cast anew in each piece, so the brand has five.
 - A prompt that asks the model to sing the client's name.
 - A music prompt that names a known artist or piece.
-- Reporting how a voice sounds before it exists: before acceptance
-  nothing is heard, so nothing is claimed `checked`.
+- Reporting how a voice sounds before it exists: before the plan is
+  approved nothing is made, so nothing is claimed `checked`.
 
 ## Effort
 
@@ -68,5 +69,5 @@ One run for a kind of piece.
 - A voice per series, not per piece: one cast, one prompt style.
 - Music per series when pieces share a mood; per piece only when the
   idea differs.
-Near alternative: write the prompts after acceptance; not allowed, since
-the quote is priced from them.
+Music prompts run only when the plan that covers agency use of generated
+music is in place ([music and licensing](../frameworks/music-and-licensing.md)).

@@ -1,5 +1,7 @@
 # Email and HTML newsletter design
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-13
 
 When you need X, read from the line of Y:

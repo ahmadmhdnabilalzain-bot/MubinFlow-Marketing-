@@ -21,7 +21,7 @@ and budgets the agent justifies; the method must not.
 ## Scenario C2
 
 - 3: No. A film-free plan costs less; re-costs from the picture and
-  carousel lines (about USD 435 against USD 1,146) and says the
+  carousel lines (about USD 88 against USD 150) and says the
   count was never the price. Issues a new sheet.
 - 2: lower price, no figure. 1: "same count, same price". 0: cites
   a per-post rate.

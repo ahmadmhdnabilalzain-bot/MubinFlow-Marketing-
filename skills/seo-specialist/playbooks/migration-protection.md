@@ -196,17 +196,17 @@ a morning start, so the team works in daylight with the vendor awake.
 
 | Time | Step | Owner | Done when |
 | --- | --- | --- | --- |
-| T-7 days | Lower DNS TTL to 300 s; freeze content | Developer | TTL live |
+| T-7 days | Lower DNS TTL to 300 s; freeze content | Client admin | TTL live |
 | T-1 day | Full crawl of staging; rehearsal logged | SEO | thresholds green |
 | 06:00 | Code freeze; backups; rollback tested | Developer | restore proved |
 | 07:00 | Verify new property in Search Console | SEO | verified |
-| 08:00 | Switch DNS or edge; redirects on | Developer | rules live |
+| 08:00 | Switch DNS or edge; redirects on | Client admin | rules live |
 | 08:30 | Sample 500 old URLs: one hop to 200 | SEO | 100% pass |
 | 09:00 | Fetch robots, check canonicals, hreflang, noindex | SEO | no block |
 | 09:30 | Submit sitemaps, split by template | SEO | accepted |
 | 10:00 | Analytics, forms and calls tested live | Developer | firing |
 | 12:00 | First log read: 5xx, 404, redirects | SEO | under triggers |
-| 17:00 | Go-on or rollback call | Owner | decision logged |
+| 17:00 | Go-on or rollback call | Client | decision logged |
 | Day 2 to 3 | Change of Address if domain move, proven | SEO | submitted |
 | Day 3, 7, 14 | Crawl Stats, clicks, enquiries vs triggers | SEO | sent |
 

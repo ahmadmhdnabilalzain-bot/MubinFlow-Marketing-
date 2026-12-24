@@ -85,7 +85,8 @@ a plain request to real customers
 **Copy in a language no one has checked.** Urdu, Hindi or any language
 outside the checked set, written "because you are clever". Replace with
 English and Arabic only; the language is not offered; tell the account
-manager.
+manager. The one exception is a website order that asks for another
+language: write it and say it is not Arabic-checked.
 
 ## Choosing
 

@@ -100,8 +100,8 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
 - Every shot uses the best model for its kind: see
   [choose the model](choose-the-model.md). There is no cheap or draft
   model pass and no ladder of cheaper models.
-- Size: the film is made at the platform's delivery size. No 4K unless
-  the client's brief asks for it in writing; no upscale step by default.
+- Size: the film is made at the platform's delivery size, 1080p or
+  720p only; no 4K and no upscale past 1080p.
 
 ## Before the shot, and for each shot
 

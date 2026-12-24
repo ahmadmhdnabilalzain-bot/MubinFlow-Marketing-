@@ -20,8 +20,9 @@ Facts are in
    client may use: voice changer, with a target voice the client holds
    consent for. It keeps the performance of the source speaker
    [S43]. It has no Arabic or Gulf accent target; the accent list
-   names none [S43]. For a Gulf read, record a Gulf speaker and
-   change only the voice, or use a human voice artist.
+   names none [S43]. For a Gulf read, the client may supply its own
+   speaker's recording; we make no generated Emirati-dialect voice in an
+   ad.
 3. The piece exists and must exist in other languages with the same
    voices: dubbing. Scope with the client first: languages, duration,
    whether Arabic dialect is needed (no dialect tag on v1 [S44]),
@@ -40,10 +41,10 @@ Facts are in
   emphasis are what the client approved.
 - A finished 40-second ad needed in Hindi and Urdu with the same
   voices: dubbing, scoped first (minutes times languages), with a
-  native reader per language; not three re-records.
-- A script with no recording: speech generation, and a human Gulf
-  voice artist if the brief is a Gulf-accented read, since neither
-  isolation nor the changer gives an Emirati accent.
+  transcript check per language; not three re-records.
+- A script with no recording: speech generation in MSA; an Emirati
+  accent only from the client's own speaker, since neither isolation nor
+  the changer gives one.
 - A recording with music under it: isolation keeps speech only, so
   the music is lost; if the music matters, ask for the clean stems.
 - Order when two apply: isolate first, then change or dub; never

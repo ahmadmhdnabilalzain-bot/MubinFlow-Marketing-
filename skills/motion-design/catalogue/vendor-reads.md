@@ -45,8 +45,8 @@ state for older devices, behind `@supports (animation-timeline:view())`.
 - 8 Modal scale-in: dialog: widely; @starting-style: newly (Aug 2024) [S17809]
 - 9 Bottom sheet slide: touch-action: widely; overscroll-behavior: limited
   (Chrome 144, Firefox 150, Safari 16) [S17811][S17815]
-- 10 Toast: transform and @starting-style as above; live-region wording not
-  re-read [S17809]
+- 10 Toast: transform and @starting-style as above; live-region wording is our
+  judgement [S17809]
 - 11 Tab indicator slide: transform and transition: widely available [S17817]
 - 12 Skeleton shimmer: gradient, background-position, reduced-motion query:
   widely available [S903]
@@ -61,7 +61,7 @@ state for older devices, behind `@supports (animation-timeline:view())`.
 - 19 Slide push: @view-transition cross-document: newly (Dec 2026) [S17808]
 - 20 FLIP list reorder: element.animate (Web Animations): widely available
   [S902]
-- 21 Grid filter (GSAP Flip): Flip plugin settings as read earlier
+- 21 Grid filter (GSAP Flip, not used): plugin settings as read earlier
   [S906][S907]
 - 22 Card expand to panel: view-transition-name: newly (Oct 2025) [S17808]
 - 23 Stagger list entry: animation-delay and timing function: widely available
@@ -91,8 +91,8 @@ state for older devices, behind `@supports (animation-timeline:view())`.
   listener [S17811]
 - 39 Zoom-through hero: will-change and transform: widely available [S17810]
 - 40 Marquee loop: CSS animation and transform: widely available [S17817]
-- 41 GSAP pin and scrub: ScrollTrigger; no-charge licence [S905][S907]
-- 42 GSAP batch reveal: ScrollTrigger.batch [S905]
+- 41 GSAP pin and scrub (not used): ScrollTrigger; [S905][S907]
+- 42 GSAP batch reveal (not used): ScrollTrigger.batch [S905]
 - 43 Native scroll, read: scroll position read per frame [S909]
 - 44 Scroll-linked counter: @property: newly (Jul 2024); timeline as 28
   [S17816][S17806]
@@ -112,8 +112,8 @@ state for older devices, behind `@supports (animation-timeline:view())`.
 - 56 Kinetic type rows: transform and animation: widely available [S17817]
 - 57 Typewriter by clip: clip-path: widely available [S17812]
 - 58 Gradient sweep text: background-clip: widely available [S17812]
-- 59 Odometer digits: transform: widely available; digit font rules not re-
-  read [S17817]
+- 59 Odometer digits: transform: widely available; digit font rules: our
+  judgement [S17817]
 - 60 Blur focus-in: filter: widely available; backdrop-filter newly (Sep 2024)
   [S17812]
 - 61 Outline draw: stroke-dasharray, -webkit-text-stroke: widely available

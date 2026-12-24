@@ -6,6 +6,8 @@ Use it when a client has more than one offer, entity or audience, when
 a business is launching a product or when naming anything. Skip it for
 a single-offer company with one audience.
 
+**Naming is advice only: not a service we sell.**
+
 ## Architecture options
 
 1. **Branded house.** One master brand, descriptive sub-names

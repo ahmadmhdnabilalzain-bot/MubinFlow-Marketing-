@@ -31,7 +31,8 @@ the client's own words in earlier feedback.
    [S1][S91]; (d) a benchmark from comparable work; (e) judgment,
    labelled as judgment.
 4. Options: show 2 or 3 routes only when the brief leaves a real
-   choice, with a recommendation and its reason; never 8 versions.
+   choice, with a recommendation and its reason; never 8 versions. A
+   logo order always shows five routes (4hm).
 5. Risks and unknowns: what is not tested, what needs `compliance`.
 Done when each claim has a number, a source or the word judgment.
 

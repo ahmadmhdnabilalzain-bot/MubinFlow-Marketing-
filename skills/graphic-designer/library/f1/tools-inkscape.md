@@ -19,7 +19,8 @@ live path effects, and exports SVG, PDF, PNG, EPS and PS [S5100].
   or hand a PDF to the printer to convert [judgment].
 - Does not do: multi-page documents the way a layout tool does (a
   page tool arrived in later versions; check the version).
-- Paid replacement (Adobe Illustrator, Affinity Designer): needs the owner.
+- Paid replacement (Adobe Illustrator): needs the owner. Affinity is free
+  (needs a free Canva account).
 
 ## Command line
 

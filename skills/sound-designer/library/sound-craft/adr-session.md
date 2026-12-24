@@ -76,7 +76,7 @@ Rule: move the line, do not stretch it, unless a mouth demands it.
    waveform.
 2. Run here (invented 6 s line; the "ADR" was the guide delayed
    118 ms, then band-limited, 6 dB quieter, with a noise floor): the
-   envelope lag read 118.0 ms, which is 2.95 frames at 25 fps.
+   envelope lag read 118.0 ms, which is 2.83 frames at 24 fps.
 3. Shift by whole samples, then check the plosives (p, b, t, d, k)
    land on the lip closure within 3 frames; grade A within 3 frames,
    B within 6 ([dub an Arabic film](../../playbooks/dub-an-arabic-film.md)).
@@ -100,7 +100,8 @@ add noise over a stretched or clicking join; fix the join first.
 ## UAE conditions
 
 - Arabic: the Arabic editor signs text, numbers and names before the
-  booth; a Gulf voice must be checked by a native listener
+  booth; a dialect voice (only where the client asked) is checked by the
+  listening tool and the Arabic gate
   ([native-listener test](../../playbooks/native-listener-test.md)).
 - Ramadan hours move studio availability; book earlier and ask for
   evening slots. [judgment]
@@ -131,7 +132,7 @@ to your table" at 0:21 has a generator hum. Repair cannot clear it (the
 transcript still misses "mountain"). Session sheet: line 3, reason
 noise, emotion 3, lavalier at 20 cm, booth recorded with the same type.
 
-Result: pass 4 chosen, offset 118 ms (2.95 frames at 25 fps), shifted
+Result: pass 4 chosen, offset 118 ms (2.83 frames at 24 fps), shifted
 by 118 ms, plosive "t" in "table" on closure within 1 frame, grade A.
 Room tone of the scene was -52 dBFS RMS in the pause; the ADR floor was
 -64 dBFS, so the scene's room tone was laid under the line, putting
@@ -141,8 +142,9 @@ both floors at -52 dBFS, inside the 3 dB limit.
 
 Hand in: session sheet, chosen takes, offsets in frames, stretch
 percent, floor figures, grade per line. Gate: every line grade A or
-B with the reason for B; floors within 3 dB; no join audible on
-headphones and on a phone speaker; consent on file for any voice used.
+B with the reason for B; floors within 3 dB; no join found by the
+listening tool, full range or phone-band fold; consent on file for any
+voice used.
 
 Sources: [S6916]. Guidance for sound craft only.
 

@@ -11,7 +11,7 @@ and legal-adjacent firms. Keep the core order in
 ## Lead with people and method [judgment]
 
 - The profile sells judgement, so biographies are real content, not an
-  appendix. One half page per partner, with consent and a licensed photo.
+  appendix. One half page per partner, with consent and the client's own photo.
 - Method: how an engagement runs, in four to six steps with the output of
   each. Name the team roles, not slogans.
 
@@ -43,7 +43,7 @@ document. Free-zone or mainland identity shows as the client states it.
 
 ## Layout notes
 
-- Biographies repeat a structure: photo, name and title in both
+- Biographies repeat a structure: photo, name and title in the chosen
   languages, three lines, one fact. Build the template once.
 - Case studies are a template with a result line; keep the Arabic line
   length flexible.

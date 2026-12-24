@@ -10,10 +10,17 @@ describe("the cursor-piece block", () => {
     expect(WEB_BLOCKS).toHaveLength(1);
     expect(checkDescriptor(d)).toEqual([]);
   });
-  it("offers exactly the 41 cursors by id", () => {
-    expect(d.props.properties!["cursor"]!.enum)
-      .toEqual(MARKETING_CURSORS.map((c) => c.id));
+  it("offers every cursor but those that draw an object", () => {
+    const drawn = ["y2k-bunny", "y2k-cherry", "kitty", "peepers",
+      "butterfly", "eyes", "bit-pencil", "spring-chain", "y2k-arrow",
+      "bit-heart", "y2k-heart-arrow", "y2k-star"];
+    const offered = d.props.properties!["cursor"]!.enum;
+    expect(offered).toEqual(MARKETING_CURSORS.map((c) => c.id)
+      .filter((id) => !drawn.includes(id)));
     expect(MARKETING_CURSORS).toHaveLength(41);
+    for (const cursor of drawn) {
+      expect(validateValue(d.props, { cursor })).not.toEqual([]);
+    }
   });
   it("refuses an unknown id and a stray prop", () => {
     expect(validateValue(d.props, { cursor: "teapot" })).not.toEqual([]);

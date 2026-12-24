@@ -305,7 +305,8 @@
     "May a page use pure black (#000000)?"
    ],
    "answer": [
-    "Today no: dark grounds use #070709 to #0D0D11."
+    "Yes, as ground, fill or text colour (5bb). Contrast and surfaces that",
+    "can be told apart stay as craft."
    ],
    "condition": [
     "Video and photographs are not touched by this rule."
@@ -483,12 +484,11 @@
     "Must a brand page carry a live WebGL scene?"
    ],
    "answer": [
-    "Today yes (gate). Many references reach the look with film, stills or",
-    "sequences instead of live 3D."
+    "No. A brand site carries one of three, picked for the idea and",
+    "recorded: live 3D, film, or 3D made in advance (5bb)."
    ],
    "condition": [
-    "The website standard already counts 3D as not applicable when the idea",
-    "needs none."
+    "None of the three, or a flat page, is refused."
    ],
    "authority": [
     "Owner: LEDGER 4in, 5ad, 5af. Studies show both routes."
@@ -794,7 +794,8 @@
     "What lab score must a page reach?"
    ],
    "answer": [
-    "Today 0.9 on performance, search and accessibility."
+    "90 on performance is an aim, reported, never a fail by itself; no page",
+    "is slow (5bb). Search and accessibility stay at 90."
    ],
    "condition": [
     "The score is for the booking and listing pages in any case."
@@ -902,7 +903,7 @@
     "How many links sit in the header?"
    ],
    "answer": [
-    "Today 3 or 4 links and 1 main action."
+    "3 or 4 links and 1 main action."
    ],
    "condition": [
     "Phone: a menu button."
@@ -933,9 +934,8 @@
     "How long is a headline?"
    ],
    "answer": [
-    "Not one answer today: 2 to 4 words (G43, C7) and at most 7 words (L2).",
-    "The newer owner ruling 4qj (7 words) is the one to follow for the",
-    "first screen until the owner says."
+    "2 to 4 words is the aim; approved words stand as they are and no word",
+    "count alone refuses a headline (4qm, 4za, 4zc)."
    ],
    "condition": [
     "Body copy is not a headline."

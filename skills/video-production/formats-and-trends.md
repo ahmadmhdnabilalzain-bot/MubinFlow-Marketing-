@@ -158,7 +158,7 @@ Run all seven; one fail means leave it or adapt it. [judgment]
 1. **Audience.** Do the client's buyers, in the client's emirate and
    language, use this format? Check the region filter [S32] and the
    Arabic and English split of the audience.
-2. **Brand voice.** Would the founder say this in a meeting? A
+2. **Brand voice.** Would the founder say this aloud? A
    playful trend on a clinic, law, tax or financial account fails.
 3. **Sector rules.** Regulated sectors (health, tax, finance, real
    estate, education) have claims and ad rules; any trend that

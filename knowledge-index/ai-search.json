@@ -50,7 +50,7 @@
   ]},
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"9465905407",
+   "hash":"dbf384e3ea",
    "tags":[
    "arabic","page","language","english","facts","names","answers","brief"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "arabic-prompt-sets.md",
-   "hash":"002ad6c047",
+   "hash":"fb1200c9d8",
    "tags":[
    "arabic","forms","prompt","answer","pages","colloquial","english",
    "intent"
@@ -78,11 +78,11 @@
    [19,2,"Build the set: 5 forms of one question"],
    [39,2,"Running it"],
    [53,2,"Reading the result"],
-   [68,2,"Product settings read 2026-12-14"],
-   [87,2,"Advanced methods"],
-   [105,2,"More Choosing"],
-   [114,2,"More traps"],
-   [125,2,"Choosing the set size"]
+   [69,2,"Product settings read 2026-12-14"],
+   [88,2,"Advanced methods"],
+   [106,2,"More Choosing"],
+   [115,2,"More traps"],
+   [126,2,"Choosing the set size"]
   ]},
   {"file":
    "content-that-gets-cited.md",
@@ -372,7 +372,7 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"27a6884f1b",
+   "hash":"d8127acfdb",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
@@ -380,20 +380,20 @@
    [1,1,"Earning third-party citations"],
    [6,2,"Evidence base"],
    [18,2,"Method"],
-   [41,2,"Choosing"],
-   [57,2,"Roundups and comparison posts"],
-   [77,2,"Link and mention rules read from Google, 2026-12-14"],
-   [95,2,"Advanced methods"],
-   [114,2,"More Choosing"],
-   [126,2,"More traps"],
-   [133,2,"Rules"],
-   [142,2,"Failure modes"]
+   [42,2,"Choosing"],
+   [58,2,"Roundups and comparison posts"],
+   [78,2,"Link and mention rules read from Google, 2026-12-14"],
+   [96,2,"Advanced methods"],
+   [115,2,"More Choosing"],
+   [127,2,"More traps"],
+   [134,2,"Rules"],
+   [143,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"f605c9b764",
+   "hash":"b421483fbc",
    "tags":[
    "access","facts","page","search","check","steps","test","arabic"
   ],"sections":[
@@ -401,18 +401,18 @@
    [6,2,"Inputs"],
    [12,2,"Steps"],
    [48,2,"Settings and commands, read or run 2026-12-14"],
-   [71,2,"Advanced methods"],
-   [85,2,"More Choosing"],
-   [96,2,"More traps"],
-   [103,2,"Decision points"],
-   [111,2,"Quality gate"],
-   [116,2,"Output"],
-   [123,2,"Failure modes"],
-   [130,2,"Choosing the depth"]
+   [73,2,"Advanced methods"],
+   [87,2,"More Choosing"],
+   [98,2,"More traps"],
+   [105,2,"Decision points"],
+   [113,2,"Quality gate"],
+   [118,2,"Output"],
+   [125,2,"Failure modes"],
+   [132,2,"Choosing the depth"]
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"0ea9c41b3d",
+   "hash":"5c11a82603",
    "tags":[
    "days","pages","brief","reports","access","bing","citations","change"
   ],"sections":[
@@ -420,14 +420,14 @@
    [7,2,"Days 1 to 14: remove blockers"],
    [19,2,"Days 15 to 45: foundations"],
    [30,2,"Days 46 to 75: off-site"],
-   [38,2,"Days 76 to 90: measure and decide"],
-   [47,2,"Report settings read 2026-12-14"],
-   [65,2,"Advanced methods"],
-   [81,2,"More Choosing"],
-   [92,2,"More traps"],
-   [98,2,"Rules"],
-   [107,2,"Failure modes"],
-   [117,2,"Choosing what to do first"]
+   [40,2,"Days 76 to 90: measure and decide"],
+   [49,2,"Report settings read 2026-12-14"],
+   [67,2,"Advanced methods"],
+   [83,2,"More Choosing"],
+   [94,2,"More traps"],
+   [100,2,"Rules"],
+   [109,2,"Failure modes"],
+   [119,2,"Choosing what to do first"]
   ]},
   {"file":
    "snippet-format-test.md",

@@ -1,5 +1,8 @@
 # Playbook: cost a hybrid shoot
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 ## Trigger
 A package holds film the client's production house shoots and film
 the agency generates, cut and graded together.

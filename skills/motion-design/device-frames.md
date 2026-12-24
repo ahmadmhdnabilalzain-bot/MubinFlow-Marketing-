@@ -7,21 +7,22 @@ screen turns in perspective. The screens themselves: rules in
 corner pinning: [tracking-and-repair.md](tracking-and-repair.md);
 matte and blend: [compositing-basics.md](compositing-basics.md).
 
-## Frames: drawn, not borrowed
+## Frames: a picture of a device, or none
 
-- Draw the frame in code or vector: a rounded rectangle for the body,
-  an inner rectangle for the screen, a bezel, a notch or camera dot
-  if the client's audience expects one. A generic frame carries no
-  maker's brand.
-- A frame that imitates a particular maker's device, or uses its marketing
+- A device frame is a picture: a photograph or a generated picture or
+  film of a device, with the client's screen set into its glass. Ask
+  the picture seat for it, or use the client's own photograph.
+- With no such picture, show the plain screen: no frame, no bezel, no
+  notch and no window bar.
+- A picture that shows a particular maker's device, or their marketing
   art, follows that maker's own marketing rules; the agent does not
   assume permission. Name the rule as an open item and mark `automated
   check`.
 - Native size: the screen's pixel size and aspect are those of the
-  device it stands for. A generic phone: 1080 x 2340 (19.5 to 9). Content
-  is built at that size and scaled as one object.
-- Corner radius of the screen about 7 per cent of its width on a phone
-  [judgment]; content is clipped to it with a mask, not by cropping the image.
+  device in the picture. A generic phone: 1080 x 2340 (19.5 to 9).
+  Content is built at that size and scaled as one object.
+- Content is clipped to the screen in the picture with a mask, not by
+  cropping the image; the corners follow the pictured glass.
 
 ## Size and legibility on the canvas
 

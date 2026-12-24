@@ -82,26 +82,24 @@ export const SETS = {
       + 'below, each once: the block blur-lens-effects (effect bokeh-'
       + 'blur) in the hero; the block distort-effects (effect distort-'
       + 'liquify) in the lamps section; the block distort-feedback in '
-      + 'the classes band; the block sdf-solid (shape gem, material '
-      + 'glass) beside the story; the block layer-stack with the '
+      + 'the classes band; the block layer-stack with the '
       + 'picture as its one layer in the footer band. Each mount holds '
       + 'the <img> of the lamp picture as its fallback.',
       ['16201F', 'F1EEE6', '3E9C8F']),
     blocks: ['blur-lens-effects', 'distort-effects', 'distort-feedback',
-      'sdf-solid', 'layer-stack'], pictures: 1 },
+      'layer-stack'], pictures: 1 },
   hero: { standIn: ME('sidr-salon', 'Sidr Salon'),
     intake: intake('Sidr Salon', 'Abu Dhabi, Al Maryah',
       'A hair salon on Al Maryah Island that colours, cuts and treats '
       + 'hair and sells its own care range.',
       'Book colour appointments and sell the care range.'),
     concept: concept('Hair, in light', 'Colour is light on strands.',
-      'Place these blocks, each once. The hero is the block strands-'
-      + 'hair behind the headline. The colour section is the block '
+      'Place these blocks, each once. The colour section is the block '
       + 'post-grade (bloom on). The treatment section is the block '
       + 'atmos-hero (fog on, rays on). The booking band is the block '
       + 'portal-scene (mode pass) with a short line of words.',
       ['231C1E', 'F6EFEA', 'B3567A']),
-    blocks: ['strands-hair', 'post-grade', 'atmos-hero', 'portal-scene'],
+    blocks: ['post-grade', 'atmos-hero', 'portal-scene'],
     pictures: 1, models: ['box'] },
   media: { standIn: ME('zaffran-market', 'Zaffran Market'),
     intake: intake('Zaffran Market', 'Dubai, Deira',
@@ -132,14 +130,12 @@ export const SETS = {
       + 'private dinners across the emirates.',
       'Book event days and introduce the team.'),
     concept: concept('The team, hanging', 'Every host wears a badge.',
-      'Place these blocks, each once. The team lead\'s badge is the '
-      + 'block lanyard: its first three lines are the name, the role '
-      + 'and the company, and the mount has a min-height of 480px. The '
+      'Place this block once. The '
       + 'event timeline is the block path-scrub: the mount\'s children '
       + 'are the milestones, top to bottom, and the page draws no SVG '
       + 'of its own.',
       ['1F2A2E', 'F1ECE2', 'B8892E']),
-    blocks: ['lanyard', 'path-scrub'], pictures: 1 },
+    blocks: ['path-scrub'], pictures: 1 },
   depth: { standIn: ME('majlis-lamps', 'Majlis Lamps'),
     intake: intake('Majlis Lamps', 'Dubai, Al Serkal Avenue',
       'A lighting studio on Al Serkal Avenue that makes brass and glass '

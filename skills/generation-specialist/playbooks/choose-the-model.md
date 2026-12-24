@@ -51,8 +51,8 @@ film is Muse Video 2.0 or Happy Wan. No other model is named in any plan.
 - Photographic still, edit, series, transparent piece, layered piece:
   Nano Banana 3 through fal, at delivery size. Edits use a reference or
   the hard mask; a real product comes in as a reference or a composite.
-- Size: never generate or upscale to 4K unless the client's brief asks for
-  it in writing (`LEDGER.md` 4dc). Default output is the platform's
+- Size: a film is 1080p or 720p only, never generated or upscaled to
+  4K (`LEDGER.md` 5ay). Default output is the platform's
   delivery size, e.g. 1080x1920 for Reels. Take the smallest tier that
   reaches the delivery size [judgment].
 - Film where live action, UGC or a cinematic feel at 720p serves, with

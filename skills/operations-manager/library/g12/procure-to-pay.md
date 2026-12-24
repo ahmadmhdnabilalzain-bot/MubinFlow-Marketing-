@@ -37,12 +37,12 @@ Depart: lower the limits where fraud risk is high or budgets are tight
 
 ## Accounts receivable
 
-Invoice on the contract date; send with the purchase order number the
-client requires; day-before reminder; day 1 after due, a polite
-reminder; day 15, call and agree a date; day 30, stop new work and
-escalate to the managing director agent; later steps follow
-collections practice in the contract.
-Credit notes need an approver.
+We take no credit: the client pays the full price once intake is complete,
+before any concept, with no deposit and no credit terms, so no work starts
+on an unpaid order. Issue the invoice on payment with the purchase order
+number the client requires. An unpaid order is reminded by email every 24
+hours, never by a call; after about a month the case closes. Credit notes
+need an approver.
 
 ## Controls
 

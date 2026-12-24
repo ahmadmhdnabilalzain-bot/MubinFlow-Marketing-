@@ -6,7 +6,8 @@ An example for the fixture client Rimal Roastery. Fictional.
 - Author: `copywriter`
 - Reviewer: `gulf-reader`
 - Sheet: `arabic-brand-sheet` v2, signed off (register on social:
-  white-dialect; digits: Arabic-Indic in captions)
+  white-dialect, asked for by the client; digits: Arabic-Indic in
+  captions)
 - Reader: Emirati woman, 30, Dubai, phone, evening scroll
 - Market: the UAE
 - Verdict: failed (a level 3 figure that the brief does not hold)

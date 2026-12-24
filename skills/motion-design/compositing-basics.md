@@ -113,7 +113,7 @@ From sampled frames:
 3. No pixel of the old layer visible past the mask edge.
 4. Reveal mask is full on the last frame.
 5. Believable result: `viewer-or-check`; a hard composite needs a
-   person at a desk.
+   second check by a blind model viewer.
 
 ## Failure modes
 

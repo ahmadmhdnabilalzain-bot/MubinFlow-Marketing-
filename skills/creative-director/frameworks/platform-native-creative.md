@@ -15,7 +15,7 @@ creative consequences.
 
 ## Principles
 
-1. **Compose to survive every ratio.** Before the shoot or the layout,
+1. **Compose to survive every ratio.** Before making or laying out,
    list the ratios the piece will publish in (for example 9:16, 4:5,
    1:1, 16:9). Keep the subject centred and type inside the area that
    all of them share: the 4:5 and 9:16 safe areas, clear of the
@@ -33,7 +33,7 @@ creative consequences.
    layer that works without it. The per-surface sound line is in the
    table.
 5. **Vertical master by default for video.** 9:16 at 720p or better
-   [S15]; plan the other ratios at the shoot (spare image around the
+   [S15]; plan the other ratios when it is made (spare image around the
    frame). A crop from a wider master is not free: run the crop check
    of [production quotes](production-quotes.md) first.
 6. **Brand early and often, never as a logo card first.** The rule
@@ -119,8 +119,8 @@ Only what the size or the platform forces:
   breaks the piece, fix the composition at the source.
 - "Native" never means low effort or off-brand. Fixed assets (colour,
   logo, voice, signature device) stay in every size.
-- A UGC style suits trust and product proof; for regulated claims use
-  an expert reading copy the client's expert approved.
+- A UGC style (advice only: we sell no UGC) suits trust and proof; for regulated
+  claims use an expert reading copy the client's expert approved.
 - Trend formats age in weeks. If sign-off takes longer, skip it.
 
 ## Worked mini-example (Daleel Home Care)
@@ -130,7 +130,7 @@ technician to camera in the first 2 seconds, name and arrival window
 as text inside the shared safe area. The 4:5 and 1:1 versions are
 crops of the same frame; the 16:9 is an extension. The search ad
 carries the same name-and-window promise in its fields. One message,
-one van asset, one shoot.
+one van asset, one production.
 
 ## Failure modes
 
@@ -173,7 +173,8 @@ one van asset, one shoot.
 ## Pictures for a spoken script, read 2026-12-21
 
 - Every spoken line has a picture, and the Creative Director knows where
-  each one comes from: **own**, **licensed** or **built** [G].
+  each one comes from: **own** (the client's), **licensed** or **built**,
+  never stock or free-library [G].
 - No celebrity photo and no film still in a paid ad [G].
 - The first frame makes sense with the sound off, and the on-screen line
   (4 to 6 words) says a third thing, not the spoken words [G][R].

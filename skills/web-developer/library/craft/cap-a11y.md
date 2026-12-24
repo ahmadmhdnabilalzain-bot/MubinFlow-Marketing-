@@ -52,7 +52,7 @@ Measured with Playwright and axe-core, 1440x900, decoded bytes:
   `button aria-pressed` for the motion toggle, labelled inputs. ARIA
   appears only for `aria-expanded/controls` (menu), `aria-pressed`,
   `aria-invalid/describedby` (form), `role=alert/status`.
-- Focus ring: `outline: 3px solid var(--focus); outline-offset: 3px`
+- Focus ring: `outline: 3px solid var(--focus); outline-offset: 2px`
   on `:focus-visible`. Never `outline: none` without a replacement.
 - Sticky header: `html { scroll-padding-top: 88px }` so a focused
   field is never hidden under it (2.4.11) [S39580].

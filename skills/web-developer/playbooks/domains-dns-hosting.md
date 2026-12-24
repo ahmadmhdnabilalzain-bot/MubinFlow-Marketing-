@@ -71,9 +71,8 @@ change (4rz).
      days, which is the mailbox provider's limit [S112]; the UAE
      working rule is stricter: act at once, at most 24 hours (see the
      electronic-marketing file of the
-     [compliance](../../compliance/SKILL.md) pack). Hand marketing-email
-     set-up detail to the
-     crm-email-specialist.
+     [compliance](../../compliance/SKILL.md) pack). We sell no email
+     campaigns; the client's mail provider handles that set-up.
    Done when a test message to a Gmail inbox shows SPF, DKIM and DMARC
    as pass.
 9. **Hosting location.** Choose near visitors: UAE regions exist at AWS

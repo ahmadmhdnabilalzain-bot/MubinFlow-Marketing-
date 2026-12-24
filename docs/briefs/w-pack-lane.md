@@ -14,9 +14,17 @@ must be able to use it.
 
 ## Do
 
-1. Read `org/settled/README.md`, then every file of `org/settled/`. The
-   README's rulings stand above the topic files. What it lists as open, and
-   any entry marked for the owner, is left alone.
+1. Read `org/settled/README.md`, then `org/settled/RULINGS.md` whole. The
+   README's rulings stand above everything there, also where a line says
+   OWNER or open. Nothing is left open.
+   For the places in your packs, search the topic files for the
+   pack's name; you need not read those files whole.
+   We sell: website, logo and brand kit, social content (with its
+   scheduling), search and AI search, paid ads with replies. Not sold: email
+   or WhatsApp campaigns, hosting or domains, shoots, UGC and influencers
+   until talent signs up, naming, change orders. A playbook wholly about
+   something not sold is kept, marked at its top "Advice only: not a service
+   we sell", and nothing sends an agent to offer it.
 2. Read EVERY file of your packs from first line to last: not a search. Keep
    a list as you go (`docs/verification/pack-lane-<lane>.txt`: file, whole
    or not, what was mended).
@@ -40,6 +48,9 @@ must be able to use it.
    its source in your report. Examples and exams that show the old answer
    are mended too. Do not touch `tools`, `packages`, `apps` or
    `org/ledger*`: list what the code must change.
+
+Run validate-pack early: a new line with a figure needs its source tag or
+"[judgment]" in the same paragraph, and a file may not pass 300 lines.
 
 ## Checks and finish
 

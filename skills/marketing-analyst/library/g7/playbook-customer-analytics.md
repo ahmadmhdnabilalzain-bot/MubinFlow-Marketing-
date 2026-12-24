@@ -7,6 +7,9 @@ Inputs: order or booking history with customer key (24 months if
 possible), channel and consent flags, the action available and its cost
 per contact, the lawful basis noted by the client.
 
+We send no campaign or bulk email and no WhatsApp marketing: the client
+sends any contact itself; we deliver the list and read the result.
+
 ## Steps
 1. Data check: duplicate customers
    ([Arabic name matching](arabic-name-matching.md)), test orders,

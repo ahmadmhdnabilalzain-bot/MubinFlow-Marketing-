@@ -37,4 +37,5 @@ median of views over followers for 20-second pours (8 posts read) is the
 yardstick, or "not enough to say" until episode 5. Stop: three episodes
 and no adopter by the rule, retire. Strategist's answer by Thu
 2027-04-15 15:00 Gulf. The analyst contacts no one: the Account
-Manager approaches the creator.
+Manager approaches the creator (advice only: we sell no influencer
+work until talent signs up).

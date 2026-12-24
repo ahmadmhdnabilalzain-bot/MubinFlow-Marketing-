@@ -4,9 +4,9 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it when a cut, a design or a layout goes to a client or a team for
-notes and you must choose how notes are collected so none is lost. The
-chairing of a meeting is in the
+Use it when a cut, a design or a layout goes to a team for notes (our
+clients answer in their own app page) and you must choose how notes are
+collected so none is lost. The chairing of a meeting is in the
 [creative review](../../playbooks/meeting-creative-review.md) playbook;
 the record is the review decision. This file is the tool side.
 

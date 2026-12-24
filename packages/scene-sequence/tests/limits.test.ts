@@ -25,19 +25,17 @@ describe("a valid sequence", () => {
     expect(r.plan.shots.map((s) => s.startFrame)).toEqual([0, 72, 144]);
   });
 
-  it("accepts the widest frame, 3840 wide, at 24 fps", () => {
-    const r = checkSpec(base({ width: 3840 }));
-    expect(r.ok).toBe(true);
-    if (r.ok) expect([r.plan.width, r.plan.height]).toEqual([3840, 2160]);
+  it("refuses a film 3840 wide: 1080p or 720p only (5ay)", () => {
+    expect(refusal(base({ width: 3840 }))).toMatch(/1080p or 720p/);
   });
 
-  it("accepts 3840x2160 at 120 fps for the longest sequence, 10 s", () => {
-    const r = checkSpec(base({ fps: 120, width: 3840, shots: [
+  it("accepts 1920x1080 at 120 fps for the longest sequence, 10 s", () => {
+    const r = checkSpec(base({ fps: 120, width: 1920, shots: [
       { look: "look-0", seconds: 5 },
       { look: "look-1", seconds: 5 }] }));
     expect(r.ok).toBe(true);
     if (!r.ok) return;
-    expect([r.plan.width, r.plan.height]).toEqual([3840, 2160]);
+    expect([r.plan.width, r.plan.height]).toEqual([1920, 1080]);
     expect(r.plan.seconds).toBe(10);
     expect(r.plan.totalFrames).toBe(1200);
   });

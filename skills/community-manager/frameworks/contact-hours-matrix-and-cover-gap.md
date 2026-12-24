@@ -5,8 +5,11 @@
 Read when a client gives its contact hours and wants night and weekend
 answers, or asks for 24/7 cover it has not funded. It extends
 [out-of-hours cover](out-of-hours-and-night-cover.md); the figures here
-are working rules [judgment] and every price is the costing analyst's
-the owner's fixed price, in AED, never a client rate card or a discount.
+are working rules [judgment]. No price is quoted from this file.
+
+Settled: our agents answer comments and DMs within 15 minutes, any
+hour, from the client's reply sheet. The hours and gap below are for
+the client's own people who decide, and for their WhatsApp and phone.
 
 ## Step 0: Which hours count
 
@@ -120,10 +123,9 @@ which tells the client, and the gap goes to "Cost the gap".
 1. Count uncovered hours: 168 less the funded hours. Here 123.
 2. Count what is actually promised in them: the wake-up phone route
    (the client's named on-call person, two numbers) and any replies.
-3. Send each kind of hour to the costing analyst; the price is the
-   the owner's fixed price in AED, with a night or weekend line only if the
-   sheet has one. No sheet yet means the line reads "price not known:
-   asked of the costing analyst", never a guess.
+3. Give no price and no estimate: these hours are the client's own
+   staff. Work of ours outside the order is a new order, placed and
+   paid first.
 4. For true 24/7 replies: the agent drafts at any hour, but a reply
    outside the rules waits for the client's release. Releasing at all
    hours needs 168 / 40 = 4.2 of the client's staff before leave and
@@ -131,16 +133,16 @@ which tells the client, and the gap goes to "Cost the gap".
 5. Write the choice the client has: (a) holding line plus on-call for
    wake-up classes only; (b) funded blocks at the busiest evening
    hours, measured by the share answered inside the window; (c) full
-   cover with the cost line. Recommend one, with its reason.
-6. Raise a change request through the Account Manager: scope, hours,
-   cost line, start date, review date. Until it is signed, the matrix
-   stands as written and the agency does not promise cover it has not
-   priced. Never write "we reply 24/7" on the client's page unless it
-   is true ([cover budget](cover-budget-and-honest-figure.md)).
+   cover by the client's staff. Recommend one, with its reason.
+6. Send the choice to the client through the Account Manager, in the
+   app. There are no change requests. Until the client names its
+   people, the matrix stands as written. Never write "we reply 24/7"
+   on the client's page unless it is true ([cover
+   budget](cover-budget-and-honest-figure.md)).
 
 Worked case, Hibr Stationery: contact hours Sun to Thu 09:00 to 18:00;
-asks for 24/7 WhatsApp. Gap 123 hours. Recommendation (a) plus (b):
+asks for 24/7 WhatsApp, which we do not
+answer. Its own staff gap is 123 hours. Recommendation (a) plus (b):
 on-call phone for the six wake-up classes, one funded block Thu
-18:00 to 22:00. Change request sent to the Account Manager Mon by
-12:00 Gulf with the rate line read that day; the client's page says
-"we reply by 09:00 on Sunday".
+18:00 to 22:00, staffed by Hibr. Sent to the Account Manager; Hibr's
+WhatsApp auto-reply says "we reply by 09:00 on Sunday".

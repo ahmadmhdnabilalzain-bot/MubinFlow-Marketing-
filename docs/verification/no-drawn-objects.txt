@@ -1,0 +1,63 @@
+No drawn objects: live run of the assembler, 2026-12-23.
+
+One page asking for 12 withdrawn things:
+  sdf-solid {}
+  globe {}
+  lanyard {}
+  strands-hair {}
+  mockup-still {}
+  mockup-screen-clip {}
+  env-scene {"family":"abstract"}
+  fx-piece {"name":"blob"}
+  cursor-piece {"cursor":"y2k-bunny"}
+  fx-piece {"name":"tunnel"}
+  layer-stack {"layers":[{"id":"bg","kind":"scene"}]}
+  particle-form {"path":"M0 0L9 9"}
+
+Result: ok=false, 12 faults; runtime written: false.
+
+- sdf-solid: refused, it draws a 3D solid from maths; objects are never drawn
+in code: ask the picture seat for a generated picture or film, or use the
+client's own picture or a supplied 3D model
+- globe: refused, it draws a globe and a map of a place in code; objects are
+never drawn in code: ask the picture seat for a generated picture or film, or
+use the client's own picture or a supplied 3D model
+- lanyard: refused, it draws a badge on a rope in code; objects are never
+drawn in code: ask the picture seat for a generated picture or film, or use
+the client's own picture or a supplied 3D model
+- strands-hair: refused, it draws a furry dome in code; objects are never
+drawn in code: ask the picture seat for a generated picture or film, or use
+the client's own picture or a supplied 3D model
+- mockup-still: refused, its boxes, bags, phones and shirts are built from
+shapes, not photographed; objects are never drawn in code: ask the picture
+seat for a generated picture or film, or use the client's own picture or a
+supplied 3D model
+- mockup-screen-clip: refused, its device is built from shapes, not
+photographed; objects are never drawn in code: ask the picture seat for a
+generated picture or film, or use the client's own picture or a supplied 3D
+model
+- env-scene: family "abstract" refused, its world is faceted shapes built from
+shapes; objects are never drawn in code: ask the picture seat for a generated
+picture or film, or use the client's own picture or a supplied 3D model
+- fx-piece: name "blob" refused, it draws a solid object in a shader; objects
+are never drawn in code: ask the picture seat for a generated picture or film,
+or use the client's own picture or a supplied 3D model
+- cursor-piece: cursor "y2k-bunny" refused, it draws an object or a creature
+in code; objects are never drawn in code: ask the picture seat for a generated
+picture or film, or use the client's own picture or a supplied 3D model
+- fx-piece: "tunnel" needs the order's own pictures in the mount; without them
+it draws its own scenes; objects are never drawn in code: ask the picture seat
+for a generated picture or film, or use the client's own picture or a supplied
+3D model
+- layer-stack: scene layer "bg" refused, it draws objects in code; objects are
+never drawn in code: ask the picture seat for a generated picture or film, or
+use the client's own picture or a supplied 3D model
+- particle-form: "path" refused, it is not a path of an SVG file of this
+order; objects are never drawn in code: ask the picture seat for a generated
+picture or film, or use the client's own picture or a supplied 3D model
+
+Control, a page with a light shader only:
+  ok=true, blocks shader-light
+
+Control, a page with the landscapes only:
+  ok=true, blocks env-scene

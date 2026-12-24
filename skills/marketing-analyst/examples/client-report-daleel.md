@@ -105,7 +105,8 @@ decides.
 
 ## Next month
 - Priorities: tighten keywords by 2026-04-10; start Al Ain reviews on
-  2026-04-14; capacity plan with Khalid (owner) by 2026-04-30; weekly
+  2026-04-14; capacity plan in writing with Khalid (owner) by
+  2026-04-30; weekly
   cost-per-job watch.
 - Calendar events: start of the air-conditioning peak (April to
   September); no Eid in April.

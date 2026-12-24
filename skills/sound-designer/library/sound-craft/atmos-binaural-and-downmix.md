@@ -61,8 +61,8 @@ The 6 dB comes from two ears and three uncorrelated sources per ear: a
 fold of a loud surround mix can clip or exceed the stereo target, so
 always measure it.
 
-Rule: after every fold, measure integrated loudness and true peak, listen
-for dialogue and for phase (see
+Rule: after every fold, measure integrated loudness and true peak, run the
+listening tool for dialogue and phase (see
 [hearing, masking and phase](hearing-masking-and-phase.md)), and keep the
 dialogue in the centre.
 

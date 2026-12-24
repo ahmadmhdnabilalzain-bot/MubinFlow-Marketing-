@@ -16,7 +16,9 @@ read example 1 fully, then skim.
 11. Property brokerage
 12. Nursery and school
 
-All clients are fictional. Each pair gives the flat route, why it is
+All clients are fictional. Where a picture needs a real person or
+place, it comes from the client's own photographs or footage (we sell
+no shoot). Each pair gives the flat route, why it is
 flat, the ambitious route, what the picture is and what the second
 pass checks. Square brackets mark a fact the client must supply.
 

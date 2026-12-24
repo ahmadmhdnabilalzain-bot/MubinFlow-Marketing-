@@ -18,7 +18,8 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
 2. **Gather customer language** ([voice of
    customer](../frameworks/voice-of-customer.md)).
    Done when ten phrases are logged.
-3. **Interview the owner for beliefs, not adjectives.** Ask: what do
+3. **Ask the owner for beliefs, not adjectives**, in the intake
+   conversation or by written message (we hold no meetings or calls): what do
    you never say; what would you say to a customer who is wrong; what
    do competitors say that you refuse to. Done when you hold at least
    five "we believe, so we say" statements.
@@ -38,12 +39,13 @@ Inputs: `brand-guidelines` or `creative-direction` (if they exist),
    objection answers; the words we use and the words we avoid.
    Done when each pillar has a proof or is marked "needs proof".
 7. **Add the Arabic voice.** Set the register (formal MSA; a dialect only when
-   the client asked, 4rh), address form (formal plural or singular), and which
+   the client asked, 4rh), address form, and which
    English terms stay Latin. Write the three traits in Arabic, in Arabic, not
    from the English. See [Arabic craft](../frameworks/arabic-craft.md). Choose
-   the Arabic form of address once for the client, with the reason: masculine
-   singular as the mixed-audience default, plural for a community voice, or
-   neutral nouns where both genders are addressed; every example and template
+   the Arabic form of address once for the client, with the reason: nouns or
+   the brand's "we" for a mixed audience, the plural where a verb is needed,
+   masculine singular only when the client chooses it; every example and
+   template
    for that client then obeys it. Done when the Arabic gate (4me) shows each
    trait line in real Gulf use and the two reads agree they sound like one
    brand.
@@ -93,7 +95,7 @@ traits are too hedged; sharpen the "not" side.
 
 ## Effort
 
-Two working days with owner time of about one hour.
+Two working days; the owner answers in writing.
 
 ## Methods from the tone research (read 2026-12-14)
 1. **Place the voice on four dimensions.** NN/G's tone model: formal

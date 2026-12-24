@@ -64,7 +64,9 @@ stops the run; it does not only alert.
 
 ## Sends: duplicates and the repeat check
 
-A send step is the riskiest step an automation has.
+A send step is the riskiest step an automation has. We send no email or
+WhatsApp campaigns: this covers order service mail, and advice to a client
+on a send it runs itself.
 
 - Key every recipient (campaign + recipient + version) and check the
   provider's delivery status for that key before any repeat; a timeout
@@ -82,7 +84,7 @@ A send step is the riskiest step an automation has.
   reduce.
 - Webhooks can lose events: add scheduled reconciliation [judgment].
 - An automation that edits client systems moves to rung 3: the
-  the client's authorised user releases it in writing.
+  client's authorised user releases it in writing.
 
 ## Failure modes
 

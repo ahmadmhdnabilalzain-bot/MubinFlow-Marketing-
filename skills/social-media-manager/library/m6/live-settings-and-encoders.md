@@ -5,6 +5,9 @@ Verified: 2026-12-14
 The [live and event playbook](../../playbooks/live-and-event-coverage.md)
 plans who does what. This file holds the technical settings.
 
+**Advice only: not a service we sell.** Live streaming and event
+coverage are the client's.
+
 ## When to use, and when not
 
 Use before any live that is more than one phone in one hand: a launch,

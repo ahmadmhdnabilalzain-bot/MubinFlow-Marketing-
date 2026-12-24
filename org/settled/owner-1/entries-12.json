@@ -1,0 +1,354 @@
+[
+ ["4ql","2026-12-20","Ya do them all","-",0,"","test"],
+ [
+  "4qm",
+  "2026-12-20",
+  "all these concepts in terms of the text that..",
+  "W",
+  2,
+  "tools/lib/concept-copy.mjs",
+  "test"
+ ],
+ [
+  "4qn",
+  "2026-12-20",
+  "Not only redo only the [words] ... if I am a..",
+  "W",
+  10,
+  "skills/copywriter/library/ambition/ambition-first-method.md",
+  "test"
+ ],
+ [
+  "4qo",
+  "2026-12-20",
+  "I need a huge step up in the mentality and h..",
+  "all",
+  8,
+  "skills/copywriter/ambition-index.md",
+  "test"
+ ],
+ [
+  "4qp",
+  "2026-12-20",
+  "audit the whole workflow ... This is a fully..",
+  "all",
+  39,
+  "skills/account-manager/playbooks/scope-change.md",
+  "part"
+ ],
+ [
+  "4qq",
+  "2026-12-20",
+  "Yeah, the prices, I didn't set them up becau..",
+  "-",
+  97,
+  "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "n/a"
+ ],
+ [
+  "4qr",
+  "2026-12-20",
+  "Yeah, 2 rounds of revisions. That's the maxi..",
+  "all",
+  93,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4qs",
+  "2026-12-20",
+  "No, there isn't a deposit. They pay the full..",
+  "-",
+  24,
+  "skills/account-manager/playbooks/scope-change.md",
+  "n/a"
+ ],
+ [
+  "4qt",
+  "2026-12-20",
+  "No, we don't host. In case someone doesn't h..",
+  "all",
+  29,
+  "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "test"
+ ],
+ [
+  "4qu",
+  "2026-12-20",
+  "In parallel. Start building the app. It will..",
+  "-",
+  10,
+  "apps/web/scripts/notify-live-run.ts",
+  "test"
+ ],
+ [
+  "4qv",
+  "2026-12-20",
+  "You can use the knowledge we have and tools ..",
+  "-",
+  1,
+  "packages/contract/src/marketing-concept-pick.ts",
+  "part"
+ ],
+ [
+  "4qw",
+  "2026-12-20",
+  "Emails for otp. Phones for database only",
+  "-",
+  2,
+  "packages/client-api/src/schemas.ts",
+  "test"
+ ],
+ [
+  "4qx",
+  "2026-12-20",
+  "There is no mark paid. If stripe payment is ..",
+  "-",
+  14,
+  "skills/account-manager/playbooks/scope-change.md",
+  "test"
+ ],
+ [
+  "4qy",
+  "2026-12-20",
+  "Change orders as well is not applicable, pri..",
+  "all",
+  29,
+  "skills/account-manager/examples/agency-recommendation-rimal.md",
+  "test"
+ ],
+ [
+  "4qz",
+  "2026-12-20",
+  "Live checks are automated as well. It should..",
+  "-",
+  6,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4ra",
+  "2026-12-20",
+  "For the read only, thats a dashboard that i ..",
+  "-",
+  4,
+  "apps/web/src/server/directory.ts",
+  "test"
+ ],
+ [
+  "4rb",
+  "2026-12-20",
+  "the vision should be always really big and a..",
+  "all",
+  14,
+  "skills/copywriter/library/ambition/ambition-first-method.md",
+  "test"
+ ],
+ [
+  "4rc",
+  "2026-12-20",
+  "i think you should open sub sessions instead..",
+  "-",
+  0,
+  "",
+  "text"
+ ],
+ [
+  "4rd",
+  "2026-12-20",
+  "yea it should not require. operation of the ..",
+  "-",
+  40,
+  "skills/business-kit-designer/owner-terms.md",
+  "test"
+ ],
+ [
+  "4re",
+  "2026-12-20",
+  "once they start the service and share their ..",
+  "all",
+  25,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4rf",
+  "2026-12-20",
+  "yea we can do another 5 concepts. and btw co..",
+  "W",
+  25,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4rg",
+  "2026-12-20",
+  "client goes silent after paying then we make..",
+  "all",
+  18,
+  "skills/creative-director/frameworks/handling-client-notes.md",
+  "test"
+ ],
+ [
+  "4rh",
+  "2026-12-20",
+  "formal arabic always unless a client asked f..",
+  "all",
+  52,
+  "skills/arabic-editor/checklists/review-voice-script.md",
+  "test"
+ ],
+ [
+  "4ri",
+  "2026-12-20",
+  "all will be available, we wont launch partia..",
+  "-",
+  1,
+  "packages/engine/src/marketing/scope.ts",
+  "n/a"
+ ],
+ [
+  "4rj",
+  "2026-12-20",
+  "telr? who said telr? we use stripe only",
+  "-",
+  5,
+  "skills/web-developer/playbooks/integrations-more.md",
+  "test"
+ ],
+ [
+  "4rk",
+  "2026-12-20",
+  "a logo is a different service so a different..",
+  "all",
+  27,
+  "skills/account-manager/examples/request-routing-tharwa.md",
+  "test"
+ ],
+ [
+  "4rl",
+  "2026-12-20",
+  "we can accommodate all those edits you menti..",
+  "all",
+  41,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4rm",
+  "2026-12-20",
+  "if a client refuses to approve after the 7 d..",
+  "all",
+  29,
+  "skills/client-onboarding/frameworks/scope-and-rounds.md",
+  "test"
+ ],
+ [
+  "4rn",
+  "2026-12-20",
+  "they cant change the concept after 5 mins of..",
+  "W",
+  31,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4ro",
+  "2026-12-20",
+  "will do it once all services pass and i get ..",
+  "all",
+  23,
+  "apps/web/src/app/client/study/page.tsx",
+  "test"
+ ],
+ [
+  "4rp",
+  "2026-12-20",
+  "we will share concepts directly after paymen..",
+  "W",
+  16,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4rq",
+  "2026-12-20",
+  "no third set. we ask for feedback to adjust ..",
+  "W",
+  37,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4rr",
+  "2026-12-20",
+  "we have to fill in many text and even upgrad..",
+  "W",
+  10,
+  "skills/account-manager/frameworks/inside-an-order.md",
+  "test"
+ ],
+ [
+  "4rs",
+  "2026-12-20",
+  "all websites come in english and arabic by d..",
+  "W",
+  12,
+  "skills/account-manager/examples/request-routing-tharwa.md",
+  "test"
+ ],
+ [
+  "4rt",
+  "2026-12-20",
+  "they fill the form and i will check the email",
+  "-",
+  4,
+  "apps/web/src/owner/build-support.ts",
+  "test"
+ ],
+ [
+  "4ru",
+  "2026-12-20",
+  "we are not vat registered so ignore vat tota..",
+  "all",
+  31,
+  "skills/account-manager/library/g8/invoicing-queries.md",
+  "test"
+ ],
+ [
+  "4rv",
+  "2026-12-20",
+  "make sure not a single sub session is left o..",
+  "-",
+  1,
+  "apps/web/scripts/notify-live-run.ts",
+  "test"
+ ],
+ [
+  "4rw",
+  "2026-12-20",
+  "website / logo including (business cards, em..",
+  "-",
+  32,
+  "apps/web/scripts/u5-services-run.ts",
+  "test"
+ ],
+ [
+  "4rx",
+  "2026-12-20",
+  "for the zip file it includes the full delive..",
+  "W",
+  8,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4ry",
+  "2026-12-20",
+  "for the silence on social posts, yes after 4..",
+  "SCU",
+  47,
+  "skills/account-manager/frameworks/approvals-trail.md",
+  "test"
+ ]
+]

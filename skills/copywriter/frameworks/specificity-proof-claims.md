@@ -166,8 +166,8 @@ speed claim.
    position is in [comparative and endorsements](
    ../../compliance/comparative-and-endorsements.md).
 6. Count claims ("10,000 customers") need a dated figure on file.
-7. Photos of the reviewer must be of that reviewer; a stock photo is
-   acceptable only where the testimony is genuine [judgment].
+7. Photos of the reviewer must be of that reviewer, supplied by the
+   client with consent; we use no stock photos.
 8. No health professional or celebrity endorsing a medicine; check the
    sector file in `compliance` for the UAE position.
 9. Before and after: proof the images are genuine and typical, or the
@@ -222,7 +222,7 @@ to run belongs to the client's approver, not to you.
 1. No claim without a log row: type, source, date, approver.
 2. The weaker proof sets the wording: "customers report" when only
    reviews exist, never "proven".
-3. A comparison names the category, not a rival, unless cleared.
+3. A comparison names the category, never a rival.
 4. A testimonial is printed only with consent for this use and period.
 5. A claim the client cannot show on demand is removed, whatever the
    client says.

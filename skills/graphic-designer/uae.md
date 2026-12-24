@@ -90,8 +90,9 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
 ## Typography notes for the UAE
 
 - Government sector faces: Noto Kufi Arabic and Alexandria (Arabic),
-  Roboto and Inter (English) in one UAE design system [S29]; useful as
-  a neutral default.
+  Roboto and Inter (English) in one UAE design system [S29]; use them
+  only for a government client bound to it. Our default is Inter
+  (Inter Display from 20 px) and IBM Plex Sans Arabic.
 - Bilingual stacks: Arabic first for Arabic-first audiences; official
   materials usually place Arabic on the right and English on the
   left [judgment].

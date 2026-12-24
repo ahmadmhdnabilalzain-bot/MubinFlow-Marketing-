@@ -97,7 +97,7 @@ export async function renderPiece(o: StudioMediaOptions, client: string,
   const work = fs.mkdtempSync(path.join(o.workRoot ?? os.tmpdir(),
     "media-studio-"));
   try {
-    const input: RouteInput = { work, source: src.source.source,
+    const input: RouteInput = { work, client, source: src.source.source,
       files: src.source.files, mode: r.mode, times: r.times ?? [], opts: o,
       limits: limitsOf(o) };
     const made: RouteMade | RouteRefused = await ROUTES[r.route](input);

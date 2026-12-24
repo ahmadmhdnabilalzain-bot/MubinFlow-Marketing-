@@ -1,5 +1,7 @@
 # 90-day plan: Fanar Tailoring, Ajman (fictional)
 
+**Advice only: not a service we sell.**
+
 - Client: Fanar Tailoring, owner Mariam (fictional)
 - Version: v1, 2027-07-12
 - Author: `crm-email-specialist`

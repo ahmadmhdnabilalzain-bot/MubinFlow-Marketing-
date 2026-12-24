@@ -1,7 +1,7 @@
 # Customer segmentation: RFM and clusters
 
 Use when "all customers" hides who buys, who is lapsing and who is worth
-a call. Cohorts and lifetime value are in
+contacting. Cohorts and lifetime value are in
 [cohort, LTV and funnel](../../frameworks/cohort-ltv-funnel.md). Personal
 data rules are in
 [personal-data reports](../../frameworks/personal-data-reports.md).

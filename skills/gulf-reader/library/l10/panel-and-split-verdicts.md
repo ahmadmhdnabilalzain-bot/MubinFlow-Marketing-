@@ -26,9 +26,9 @@ none is claimed.
    ear) are extra ears, not extra votes [judgment]. Do not add
    readers to break a tie; a fourth model of the same family tends to
    repeat the first.
-2. **Run the tie rule.** Use the script: `node
-   skills/gulf-reader/scripts/panel-verdict.mjs '<json>'`. It
-   returns the verdict and the rung of the ladder. Rules it holds:
+2. **Apply the tie rule.** The check of `scripts/panel-verdict.mjs`
+   runs on your text; you run nothing, so apply the same rules
+   yourself:
    all pass is `passed`; all fail is `failed`; a pass beside a fail
    is `unsure` and goes to the usage check; any `unsure` is not a
    pass; a risky line is `refused-risky` whatever the votes.
@@ -86,7 +86,7 @@ rarely add evidence; the usage check does.
 ## Quality gate
 
 - the panel has three distinct jobs and no reader saw another's read;
-- the script's rung and the rung acted on are equal, or the reason
+- the tie rule's rung and the rung acted on are equal, or the reason
   differs in writing;
 - every fix passed the over-correction check;
 - no risky line is `passed`;

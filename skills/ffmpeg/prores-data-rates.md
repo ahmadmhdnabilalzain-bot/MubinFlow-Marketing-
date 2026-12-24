@@ -95,15 +95,18 @@ check the frame rate with `r_frame_rate`.
 
 ## Worked storage budget
 
-Job: 12 films of 60 s, 3840x2160 at 25p, ProRes 422 HQ master each,
-plus a 1920x1080 25p Proxy offline copy of each.
+The 3840x2160 rows are for sizing a client's own camera files; what we
+make and deliver is 1080p or 720p [judgment].
 
-1. HQ UHD master: 737 Mb/s x 60 s / 8 = 5 527 MB, about 5.5 GB.
+Job: 12 films of 60 s, 1920x1080 at 30p, ProRes 422 HQ master each,
+plus a 1920x1080 30p Proxy offline copy of each.
+
+1. HQ master: 220 Mb/s x 60 s / 8 = 1 650 MB, about 1.65 GB.
 2. Audio: 2.3 Mb/s x 60 s / 8 = 17 MB; round up with the headroom.
-3. Headroom for the 10 per cent frame cap: 5.5 x 1.10 = 6.1 GB.
-4. Proxy copy: 38 Mb/s x 60 s / 8 = 285 MB, about 0.3 GB.
-5. Per film: 6.1 + 0.3 = 6.4 GB. Twelve films: 77 GB.
-6. Working copies and one regrade pass double it: allow 155 GB, and
+3. Headroom for the 10 per cent frame cap: 1.65 x 1.10 = 1.8 GB.
+4. Proxy copy: 45 Mb/s x 60 s / 8 = 338 MB, about 0.3 GB.
+5. Per film: 1.8 + 0.3 = 2.1 GB. Twelve films: 25 GB.
+6. Working copies and one regrade pass double it: allow 51 GB, and
    keep 20 per cent of the disk free for the render scratch space.
 
 Per hour at 1080p25: HQ 184 Mb/s is 83 GB; LT 85 Mb/s is 38 GB;

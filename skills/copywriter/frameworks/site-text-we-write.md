@@ -17,7 +17,8 @@ existing text from the client's previous site, as part of the order.
    request and never use a round (4rl).
 3. **English and Arabic are always included** (4rs): written for each
    language, not translated line by line. A third language is an extra
-   language, and is accepted inside the order (4rk). Brand names stay as
+   language, and is accepted inside the order (4rk), marked "not
+   Arabic-checked". Brand names stay as
    the client writes them.
 4. **New pages are inside the order** (4rk): write them in both
    languages without a new price conversation.

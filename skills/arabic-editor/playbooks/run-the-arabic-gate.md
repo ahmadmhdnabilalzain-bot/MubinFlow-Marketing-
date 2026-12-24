@@ -22,7 +22,9 @@ made and the piece is re-run from step 1.
 
 ### 1. Text hygiene (script)
 
-Who: the Arabic editor runs `scripts/text-hygiene.mjs <file>`.
+Who: the check runs on your text (`scripts/text-hygiene.mjs`); the
+editor reads its result and runs nothing. With no result in front of
+you, write "hygiene check not seen" and do not call the step passed.
 
 It reports findings with line, column and index: mixed digit sets
 (Arabic-Indic against Western in one piece, Persian digits), Latin
@@ -33,13 +35,14 @@ ya and alef maqsura swaps at word end (the listed words in the
 [spelling framework](../frameworks/spelling-agreement-grammar.md); the
 ambiguous علي and إلي warn), and doubled spaces. [S1][S2][S6]
 
-Done when: the script exits 0 (no error finding), and every warning
+Done when: the check shows no error finding, and every warning
 is either fixed or named in the review with the sheet entry that
 allows it (a bidi mark a mixed line needs, a decorative tatweel).
 
 ### 2. Dialect word list (script)
 
-Who: the Arabic editor runs `scripts/dialect-markers.mjs <file>`.
+Who: the check runs on your text (`scripts/dialect-markers.mjs`);
+the editor also reads for the words itself.
 
 The table is short on purpose: every row cites a dictionary label, and
 a word with no citable label is not in it. A dialect marker found in
@@ -57,6 +60,9 @@ block always.
 adds a row only with a source in `sources.md`. شو is not a marker here: it is
 also heard in the UAE (gulf-reader pack, `emirati-markers`). A word on no table
 stays `unsure` with the Arabic gate (4me).
+
+The script not flagging شو does not clear it: in Modern Standard copy
+it is still a finding, which the editor reads for.
 
 Dialect models are not used: Lahja (MARBERT) is non-commercial,
 the CAMeL-Lab NADI model is unstable on short Gulf lines, and neither

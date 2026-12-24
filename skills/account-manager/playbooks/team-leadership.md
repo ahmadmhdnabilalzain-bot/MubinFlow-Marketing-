@@ -1,5 +1,8 @@
 # Playbook: lead and mentor the account team
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 Verified: 2026-12-10.
 
 ## When to use, and when not

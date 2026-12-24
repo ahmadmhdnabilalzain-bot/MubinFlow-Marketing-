@@ -79,7 +79,7 @@ The client's switch sets the level (1 by default, 2 when off). The release
   signed limits; run A/B tests inside a signed test reserve (from level 1).
   At level 2, launch or unpause a campaign the released paid media plan
   names (`released-paid-plan`).
-- Prepared for a person's release: launching or unpausing any campaign at level
+- For the client's approval: launching or unpausing any campaign at level
   1, and at level 2 any campaign the released plan does not name; switching on
   or widening automation that writes ads or sets targeting (AI Max, text
   customisation, Advantage+ enhancements); any change above the limits.
@@ -147,7 +147,7 @@ Playbooks:
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
 - [LinkedIn](playbooks/linkedin.md): read for B2B targeting and lead forms
 - [TikTok and Snapchat](playbooks/tiktok-snapchat.md): read to buy short video
-- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): creator ads
+- [Creator, Spark](playbooks/creator-spark-partnership-ads.md): not sold
 - [Spam leads](playbooks/spam-leads-fake-forms.md): leads look fake;
   [marketplace, outdoor](playbooks/marketplace-ooh-linkups.md): to pair
 - [Programmatic](playbooks/programmatic.md): read to decide on display;

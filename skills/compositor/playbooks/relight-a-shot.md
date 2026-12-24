@@ -30,9 +30,9 @@ person. See [who does the work](../frameworks/who-does-the-work.md).
    - a local correction under a soft mask (a window of light on a
      wall, a darker corner, a lifted face): bench;
    - a painted highlight or an edge light on a cut-out, matched to
-     the plate's key side: bench or a person;
-   - a change of direction on a person or object in motion: a service
-     or a person; or a new shot.
+     the plate's key side: bench;
+   - a change of direction on a person or object in motion: a
+     connected service, or a new shot.
 3. Keep the correction inside the plate's logic: one key direction,
    shadows fall away from it, colour of light consistent with a source
    that exists (a window, a lamp, a street).
@@ -53,7 +53,7 @@ person. See [who does the work](../frameworks/who-does-the-work.md).
   moving subject or a change of key direction.
 - Painted highlight or edge light on a cut-out: fits a still or slow
   subject whose key side is clear; does not fit a hair edge in motion.
-- Service or person: fits a moving subject that needs a new light
+- Service: fits a moving subject that needs a new light
   direction; costs a paid task, so it needs an estimate first.
 - New shot: fits a hard shadow across a face in a generated shot; it
   is cheaper than any repair.
@@ -89,5 +89,5 @@ before and after.
 
 ## Effort
 
-Local correction: 30 to 60 minutes a shot. Service or person for a
+Local correction: 30 to 60 minutes a shot. Service for a
 moving subject: ask the Creative Director for time. [judgment]

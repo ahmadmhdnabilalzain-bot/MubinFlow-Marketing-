@@ -36,7 +36,7 @@ export interface Settings {
   rate: number;
   /** Delivery profile id the piece goes to, e.g. `instagram.reel`. */
   network: string;
-  /** The client asked for 4K in writing; honoured on YouTube only. */
+  /** The client asked for 4K: refused, films are 1080p or 720p (5ay). */
   clientAsked4k?: boolean;
 }
 
@@ -48,9 +48,6 @@ const media = (key: string, label: string, qty: number, unit: string,
  * the film kept (LEDGER 4de, 4fx). */
 function filmLines(spec: PieceSpec, rate: number, out: Output):
 Line[] {
-  if (out.fourK && spec.kind === "reel") throw new Error("a 4K film is "
-    + "not made: Happy Wan makes 1080p at most and Muse Video 2.0 720p "
-    + "(LEDGER 4pa); cost the reel at its delivered size");
   return planShots(spec, Math.min(out.width, out.height)).map((s) => {
     const c = coverShot(s, rate);
     const gen = Math.min(c.generatedS,

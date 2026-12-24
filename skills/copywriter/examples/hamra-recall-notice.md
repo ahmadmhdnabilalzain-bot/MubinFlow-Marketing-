@@ -1,6 +1,7 @@
 # Copy deliverable (`copy-deliverable`)
 
 - Client: Hamra Dairy (fictional)
+- Note: recall and crisis work is not a service we sell; method only.
 - Version: v1, 2026-12-11
 - Author: `copywriter`
 - Status: in review

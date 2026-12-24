@@ -10,34 +10,34 @@
 > STUDY: ALL 53 ACCEPTED (23 Dec 23:46Z; Umami Land last, from films).
 > Final version of each: `docs/briefs/attachments/study-sources.txt`,
 > and `claude/w-study-close-r17` for landonorris and umami-land.
-> RUNNING (23:47Z, branch = `claude/` + name): w-bar-join and
-> w-bar-guides-1, -2, -3 (studies reach the agents, brief
-> w-bar-guides); w-maker-guides (5aw, Happy Wan first: read it against
-> the maker's page before the other models start); w-film-method (5at,
-> 5av, 5ax); w-title-kit (5ax); w-ads-ci (two faults the online check
-> found); w-launch-mends (last round after its review);
-> w-review-video-sources; w-review-no-drawn; frame rate. Ids:
-> list_sessions with children.
-> POOL AUDIT (5az), conflicts first, brief w-pool-conflicts: all topics
-> run since 23:51Z, 12 sessions, branches `claude/w-conflicts-<topic>`
-> (owner in two parts). They list, they mend nothing: the lead reads
-> each list, tells the owner, then the second round mends with a check.
-> FIRST OF ALL: his rules 4wj to 5az were filed `lead` in
-> org/ledger-scope.json, so no agent was handed them. Unit w-rule-cards
-> (session of conflicts owner-1) gives them cards and proves the reach.
+> RUNNING (24 Dec 01:25Z, branch = `claude/` + name; ids by
+> list_sessions with children). About 25 sessions can run at once: a
+> start beyond that is refused, the session stays PENDING and needs one
+> message when a place is free. Archive finished ones first.
+> POOL AUDIT (5az). Settled answers: `org/settled/` (README = rulings,
+> stands above all; RULINGS.md = 306 answers short). Nothing is open.
+> JOINED here: rule cards (every ledger entry reaches its agents or has a
+> written reason; `node tools/rule-reach.mjs` proves it), 21 pack lanes
+> (all of pack-lanes.txt but those below), ads mends, no-drawn review,
+> film sizes, video sources, missed items.
+> PACK LANES RUNNING: logo, edit, community, director, sound, account,
+> ops, colour, project, kit (with external); generation comes last.
+> w-join-mends: a batch road that records changed pack files (one by one
+> takes a day: do NOT run `npm run gen:text` before it lands; use
+> tools/lead/regen.sh), then tests that assert old answers.
+> w-language-asked (5bf): the client is always asked the language, his
+> answer rules the order, ads too.
+> CODE RUNNING: w-settled-code, w-site-rules (5bb), w-every-no (5bc, 5bd),
+> w-pack-scripts, w-logo-symbol (5be; no spend before the lead has seen
+> its test plan), w-launch-mends, w-film-method, w-bar-join.
+> FINISHED, NOT JOINED: w-frame-rate, w-title-kit, w-maker-guides (read
+> Happy Wan against the maker's page first).
 > NEVER file a new entry `lead` when it binds client work.
-> First lists in: words, service, people, websites, design, owner-1
-> (all sent back to read packs whole).
-> Answered "1": one free round on each social piece, two on a website or
-> logo (5ba). `org/settled/` holds the answers and rulings; pack lanes
-> (w-pack-lane) read every file whole and mend; copywriter goes first.
-> Settled by his newest words:
-> dialect only when asked (4rh, 4um), Arabic posts and ads only when the
-> brief asks (4yz), no price quoted but the two packages (4ro, 4vf).
-> NEXT: read each report, re-run its checks, independent review, join,
-> pull request 69 to green, merge. Then the conflicts list to the owner,
-> weaker lines replaced, mubinflow.ae through the flow. After the film
-> method: Blender blocking of shots.
+> Told him: Emirati dress is for citizens only in adverts (Dubai manual),
+> so no generated person wears it; generated music needs ElevenLabs Scale
+> (299 dollars a month) before any client piece carries it, not now.
+> NEXT: those joins, pull request 69 to green, merge; then mubinflow.ae
+> through the flow.
 > WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
 > nothing paid before a yes. Sizes are settled: 1080p and 720p, no 4K
 > (5ay; the block in code is unit w-film-sizes).
@@ -59,7 +59,7 @@
 
 ## START HERE
 
-Updated: 2026-12-23T23:47Z (lead)
+Updated: 2026-12-24T01:25Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:

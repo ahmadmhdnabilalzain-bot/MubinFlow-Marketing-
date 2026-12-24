@@ -8,10 +8,10 @@ the client's board, owner or marketing head, the agency's Managing
 Director asking for a position, or a decision to defend (more budget,
 a cut, a new channel). The weekly brief is in
 [performance story](performance-story.md); this is the heavier pack.
-**Who presents.** A person: the Managing Director or the Account
-Manager, in the room or on a call. You write the pack, the notes and
-the rehearsal; you do not present or speak to the client. The Account
-Manager owns the client conversation.
+**How it goes out.** In writing, in the client's app and email: there is
+no meeting or call. You write the pack and the written answers; the
+Account Manager sends them. Rehearsal and speaker notes below are read
+as the written one-line summary and answers.
 **Output.** A pack of six pages, speaker notes, a one-page answer
 sheet for questions, and a follow-up note.
 
@@ -52,9 +52,9 @@ every caveat that changes a decision on a main page, not here.
 5. Build the answer sheet: the 12 questions below with a
    number-backed reply each. Done when each reply has a figure from
    the client's own data.
-6. Rehearse with the presenter, the hardest questions first; mark the
-   ones to answer with "we will confirm by [date]".
-7. After the meeting: a note with decisions, owners and dates; log
+6. Put the hardest questions first in the answer sheet; mark the ones
+   to answer with "we will confirm by [date]".
+7. After the reply: a note with decisions, owners and dates; log
    the changes.
 
 ## Question rehearsal (Rimal Roastery as the fixture)

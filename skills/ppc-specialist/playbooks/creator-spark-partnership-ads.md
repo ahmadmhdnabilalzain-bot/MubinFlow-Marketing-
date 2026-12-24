@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10
 
+Advice only: not a service we sell. We sell no creator or influencer
+work until talent has signed up; nothing here is offered to a client.
+Boosting the client's own post stays part of paid ads.
+
 ## Trigger
 
 A plan uses creator or founder video that looks like an organic post
@@ -61,8 +65,9 @@ permits file).
      language; face in frame; no logo opening.
    - Must say and must not say: the claims file, price form, any
      disclosure line; no outcome claim the client cannot prove.
-   - Format: vertical 9:16, sound on, burned-in Arabic and English
-     subtitles; length 15 to 30 seconds for the first cut.
+   - Format: vertical 9:16, sound on, burned-in subtitles in the ad's
+     language (English unless the brief asks for Arabic); length 15 to 30
+     seconds for the first cut.
    - Three hook variants per concept, same body, so the paid team
      can test openings without a reshoot.
    - The creator's own words and setting stay; the brief fixes the

@@ -1,5 +1,7 @@
 # Example: presenting field work and a reshoot (Mina Grill, Zahra)
 
+Advice only: not a service we sell (we sell no shoots).
+
 Invented clients, invented figures.
 
 ## The message to Mina Grill (plain words)

@@ -42,7 +42,7 @@ test('a bad captions option is refused in words before any render', () => {
 test('an English reel gets caption files, level sound and a burn', () => {
   const e = run().en;
   assert.equal(e.err, undefined);
-  assert.deepEqual(e.uses, { component: 'geo-route', captions: 'en' });
+  assert.deepEqual(e.uses, { component: 'headline', captions: 'en' });
   assert.deepEqual(e.steps, ['captions']);
   assert.deepEqual(e.more, ['en-captions.srt', 'en-captions.ass',
     'en-voice-normalised.m4a', 'en-captioned.mp4',

@@ -22,7 +22,7 @@ and a log of every line used and where it came from.
 
 1. Transcribe every interview, in the language spoken. Arabic and
    English in one sentence are written as spoken. Time-code each
-   paragraph. Check Arabic names and numbers with a person.
+   paragraph. Check Arabic names and numbers through the Arabic gate.
 2. Paper edit: read the transcript and pick lines onto a page, in the
    order of the story, before touching the timeline. One page is one
    beat; a beat answers one question.
@@ -38,8 +38,8 @@ and a log of every line used and where it came from.
    of face, 1 s of cover. [judgment]
 6. Set the shape: open on the strongest line or picture; give the
    turn at about 60 %; end on a person or a place, not a summary.
-7. Sound: voices first, then room tone under every cut, then music at
-   least 10 dB below speech under speech. [judgment]
+7. Sound: voices first, then room tone under every cut, then music 12 to
+   18 dB below speech under speech, never less than 12.
 8. Fine cut, lock, captions, deliver with the final audit.
 
 Starting point: average shot length for a talking film 6 to 9 s;
@@ -60,8 +60,8 @@ that person's; label or choose with care.
 - Every line used is traced to its time in the interview and has
   a release on file. Written permission is the client's to hold; ask
   [compliance](../../../compliance/SKILL.md) for the rest.
-- No answer's meaning is changed by order or trim; a second person
-  has read the log.
+- No answer's meaning is changed by order or trim; a second reviewer
+  agent has read the log.
 - No jump cut inside an answer without a cover or a deliberate style.
 - ASL and shot lengths measured, not guessed.
 - Names and titles on screen match the spoken form and the release.

@@ -47,7 +47,8 @@ certificate, not from a website
 ## Arabic matters
 
 Tender offices and public clients often read the Arabic first
-[judgment]. The Arabic edition must be complete, not a summary, and
+[judgment]. Where Arabic was chosen, its edition must be complete, not a
+summary, and
 numbers, measures and unit names must pass the attested-usage check.
 
 ## Layout notes
@@ -81,4 +82,5 @@ date read before acting.
   figures. Misfit: confirmed exact values, which may be shown.
 - Project sheets in an appendix: more than six projects. Misfit: a
   short list, which stays in the body as a table.
-- Arabic edition complete, not a summary: tender offices. Misfit: none.
+- Arabic edition, where chosen, complete and not a summary: tender
+  offices. Misfit: none.

@@ -102,7 +102,8 @@ File: `library/m14/consent-and-test-branches.md`
 Consent is 35 per cent. What do you do?
 
 Expected answer: Treat the test population as too small and selective; use
-interviews, replays of consented sessions and server-side before-after reads.
+the client's notes, replays of consented sessions and server-side
+before-after reads.
 File: `library/m14/consent-and-test-branches.md`
 
 ### M14-Q15 (expert)
@@ -160,14 +161,15 @@ File: `library/m14/uae-benchmarks-refresh.md`
 Why is a survey not the first method for 'why do they leave'?
 
 Expected answer: A survey reports stated preference; replays show what people
-did and interviews show why; ask about past behaviour, not future intent.
+did and the client's records show why; ask about past behaviour, not
+future intent.
 File: `library/m14/choosing-research-method.md`
 
 ### M14-Q23 (selection)
 A clinic has 900 visits a month and bookings by WhatsApp. Which research and
 why not an A/B test?
 
-Expected answer: Interviews with recent buyers, chat log mining and a first-
+Expected answer: The client's buyer notes, chat log mining and a first-
 click test; an A/B test cannot reach a sample.
 File: `library/m14/choosing-research-method.md`
 

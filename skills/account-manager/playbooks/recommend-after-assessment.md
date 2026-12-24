@@ -18,11 +18,11 @@ signed before you write.
 `assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
 other services, the other five assessments the client bought).
 **Output**: `agency-recommendation`
-([template](../templates/agency-recommendation.md)): the quote. One
-reviewer (marketing-strategist), signed by the managing-director; the
-client then reads it, chooses a package and accepts. That one click
-is the only acceptance; it also approves the strategy, the guidelines
-and the calendar.
+([template](../templates/agency-recommendation.md)): the recommendation. One
+reviewer (marketing-strategist), signed by the managing-director; the client
+then reads it, chooses a package and pays on the order page. That payment is
+the only acceptance; it also approves the strategy, the guidelines and the
+calendar.
 
 This is the first thing the client sees of the whole agency, and it
 is a quote, not a promise of more planning to come. Everything is
@@ -140,21 +140,13 @@ receives.
     your own sum: it is the owner's price, never worked from cost, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
-    apart from content (SEO and GEO, website, conversion,
-    email, messaging) are lines of their own with their own monthly
-    price, never inside the content sum. Fixed prices (LEDGER 4ho to
-    4hv), plain AED, no VAT: SEO (search engine optimisation) and GEO
-    (generative engine optimisation, being named and cited in AI
-    answers) 1,500 a month; scheduling 800; paid ads management 3,000
-    a month with daily replies to comments and direct messages on the
-    client's yes (4hr; ad spend apart, 4hn); logo package 1,500
-    once: the logo, three business card drafts (the client picks one)
-    and the company stamp in blue and black as vector files; printing
-    and making the stamp are not included; website 2,000 once. We
-    never host a site: say that a client with a host has it connected
-    there, and one with none yet gets the site as a zip and we connect
-    it when they have one (4qt). WhatsApp and email marketing are not
-    offered now.
+    apart from content are named without a price: only the two social
+    packages' prices may be told (AED 5,000 for 16 pieces, AED 8,000 for
+    30); every other price is held. Scheduling is inside the content
+    package. We charge no VAT. Website orders: we never host; a client with
+    a host has it connected there, one with none yet gets the site as a zip
+    and we connect it later (4qt). Email and WhatsApp campaigns are not
+    offered.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

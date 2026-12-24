@@ -3,11 +3,12 @@
 Verified: 2026-12-14
 
 Both clients are invented. Times are Gulf Standard Time (UTC plus 4).
-Prices use the owner's fixed price (4ml); the ladder is [S5].
+The client pays the owner's package price (4uk); the figures below
+are the agency's cost on the ladder [S5].
 
 ## Example 3: Mizan Logistics Consulting, Abu Dhabi (B2B firm)
 
-Brief: scheduling for March 2027, three posts a week on LinkedIn and
+Brief: scheduling for March 2027, 16 pieces a month on LinkedIn and
 YouTube, nothing on X. The firm's page is a company page; the
 partner's own profile is not connected.
 
@@ -15,9 +16,9 @@ partner's own profile is not connected.
 `scopes=posting,analytics` because the client said yes to the monthly
 report; the member administers the company page, so a
 `select_organization` step follows and the right page is picked
-[S2]. A personal profile would limit video to 10 minutes and
-analytics [S27]. YouTube: the channel is a Brand Account owned by the
-Google identity the partner uses; the link must be pressed with that
+[S2]. A personal profile would give limited analytics [S27].
+YouTube: the channel is a Brand Account owned by the Google identity
+the partner uses; the link must be pressed with that
 identity [S28].
 
 **Captions.** A 2,400-character article-style post fits LinkedIn
@@ -50,12 +51,13 @@ A document is one media type; images and a document in one post would
 be refused [S27].
 
 **Analytics.** After four weeks `GET /v1/analytics/best-time` shows
-Tuesday mornings ahead, but only 12 posts exist, under the 20-post
-floor; the grid keeps its starting hours and says "low confidence"
+Tuesday mornings ahead, but only 16 posts exist, under the 40-post
+floor; the grid keeps the UAE overlay hours and says "low
+confidence"
 [S34][judgment].
 
 **Cost.** Two accounts, workspace of 20 before: positions 21 and 22
-at $3, so $6, AED 22, price AED 110 [S5].
+at $3, so $6, AED 22 [S5].
 
 **Trap caught.** The grid reused a week-one post in week three; the
 LinkedIn `422` would have failed it. The plan checker does not see
@@ -77,7 +79,7 @@ it with `reconnectAccountId` so it moves to the Business app and stops
 sharing the app-wide cap [S25].
 
 **Reels and holds.** The studio's month has 16 reels. On Instagram
-none is near the 100-a-day cap. After a one-day outage the
+none is near the 50-a-day cap. After a one-day outage the
 agency has 6 late reels: released in grid order, no more than 3 an
 hour per account, each logged as late (an hourly cap would hold the
 rest anyway) [S12][judgment].
@@ -93,7 +95,7 @@ re-exported at 6 MB. The post is created with a new key (the content
 changed), not the old one [S10].
 
 **Cost.** Three accounts, workspace of 30 before: positions 31 to 33
-at $3, so $9, AED 33, price AED 165 [S5]. Snapchat, if the client
+at $3, so $9, AED 33 [S5]. Snapchat, if the client
 insists later, adds a fourth account at $3 and a different consent
 screen [S5][S30].
 
@@ -114,7 +116,7 @@ are rescheduled by the agency and logged as late [S17][S9].
   posts; a queue for a gym's weekly classes, with its zone set to
   `Asia/Dubai` and Friday as day 5 ([time zones](time-zones-gulf.md)).
 - Posting only or analytics: analytics is read-only and feeds the
-  monthly check; best hours need 20 posts anyway.
+  monthly check; best hours need 40 posts anyway.
 - Comments: replies belong to the ads management service (4uo), so the
   content service's comments scope stays off; see
   [comments](comments-api.md) for that service.

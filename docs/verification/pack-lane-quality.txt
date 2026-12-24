@@ -1,0 +1,200 @@
+Pack lane: quality. Every file read from first line to last.
+Format: file | read | mended
+
+skills/judge-standards/SKILL.md | whole | none (generated)
+skills/judge-standards/guidelines.md | whole | none (generated)
+skills/judge-standards/reference-notes.md | whole | none (generated)
+skills/judge-standards/standards-ad.md | whole | none (generated)
+skills/judge-standards/standards-card-page.md | whole | none (generated)
+skills/judge-standards/standards-concept.md | whole | none (generated)
+skills/judge-standards/standards-deck.md | whole | none (generated)
+skills/judge-standards/standards-email.md | whole | none (generated)
+skills/judge-standards/standards-guide.md | whole | none (generated)
+skills/judge-standards/standards-kit.md | whole | none (generated)
+skills/judge-standards/standards-logo.md | whole | none (generated)
+skills/judge-standards/standards-page.md | whole | none (generated)
+skills/judge-standards/standards-post.md | whole | none (generated)
+skills/judge-standards/standards-report.md | whole | none (generated)
+skills/judge-standards/standards-story.md | whole | none (generated)
+skills/judge-standards/standards-ui-component.md | whole | none (generated)
+skills/quality-reviewer/SKILL.md | whole | example line: two of five logo routes
+skills/quality-reviewer/checklists/attempt-acceptance.md | whole | none
+skills/quality-reviewer/checklists/blind-score-sheet.md | whole | none
+skills/quality-reviewer/checklists/creator-piece.md
+  | whole | marked advice only; no shoots yet
+skills/quality-reviewer/checklists/design-review.md
+  | whole | consent only for real people
+skills/quality-reviewer/checklists/film-audit.md | whole | none
+skills/quality-reviewer/checklists/final-listen.md | whole | none
+skills/quality-reviewer/checklists/logo-sheet.md | whole | none
+skills/quality-reviewer/checklists/plan-review.md | whole | none
+skills/quality-reviewer/checklists/pre-handoff.md | whole | none
+skills/quality-reviewer/checklists/regulator-rows.md | whole | none
+skills/quality-reviewer/checklists/set-consistency.md
+  | whole | sold services only
+skills/quality-reviewer/checklists/social-post-sheet.md
+  | whole | Arabic row: automated panel, no reader
+skills/quality-reviewer/checklists/website-sheet.md | whole | none
+skills/quality-reviewer/examples/daleel-film-audit.md | whole | none
+skills/quality-reviewer/examples/daleel-picture-attempt.md | whole | none
+skills/quality-reviewer/examples/disclosure-record-film.md
+  | whole | AI label wording; automated check
+skills/quality-reviewer/examples/disclosure-record-picture.md
+  | whole | AI label wording
+skills/quality-reviewer/examples/disclosure-record-voice.md
+  | whole | AI label wording
+skills/quality-reviewer/examples/hayat-routes-review.md | whole | none
+skills/quality-reviewer/examples/jazeel-plan-review.md
+  | whole | no human reader for Arabic
+skills/quality-reviewer/examples/nakhla-reel-beats-field.md
+  | whole | 16 pieces a month
+skills/quality-reviewer/examples/qamar-site-verdict.md | whole | none
+skills/quality-reviewer/examples/rimal-logo-critique.md
+  | whole | five logo routes
+skills/quality-reviewer/examples/rimal-plan-review.md
+  | whole | no person confirms Arabic
+skills/quality-reviewer/examples/rimal-shot-attempt.md
+  | whole | no frames read (4ox)
+skills/quality-reviewer/examples/sahaab-design-review.md | whole | none
+skills/quality-reviewer/examples/wahat-cinema-review.md
+  | whole | no 4K; no frames read (4ox)
+skills/quality-reviewer/examples/zahra-batch-under-deadline.md
+  | whole | UAE areas, not markets
+skills/quality-reviewer/frameworks/accept-rows.md
+  | whole | one free social round (5ba); no person
+skills/quality-reviewer/frameworks/accessibility-rows.md | whole | none
+skills/quality-reviewer/frameworks/arabic-edition-rows.md
+  | whole | first-view budget only
+skills/quality-reviewer/frameworks/arabic-letterforms.md | whole | none
+skills/quality-reviewer/frameworks/award-entry-hold.md | whole | none
+skills/quality-reviewer/frameworks/blind-comparison.md
+  | whole | second model judge, no human
+skills/quality-reviewer/frameworks/brand-conformance.md | whole | none
+skills/quality-reviewer/frameworks/critique-rubric.md | whole | none
+skills/quality-reviewer/frameworks/evidence-and-sampling.md
+  | whole | no frames cut (4ox)
+skills/quality-reviewer/frameworks/expected-spend.md | whole | none
+skills/quality-reviewer/frameworks/fault-catalogue.md
+  | whole | hide hands only after failed takes
+skills/quality-reviewer/frameworks/field-data-after-launch.md | whole | none
+skills/quality-reviewer/frameworks/independence.md | whole | none
+skills/quality-reviewer/frameworks/inspection-switching.md | whole | none
+skills/quality-reviewer/frameworks/inspection-tables.md | whole | none
+skills/quality-reviewer/frameworks/judge-calibration.md | whole | none
+skills/quality-reviewer/frameworks/marks-through-the-chain.md | whole | none
+skills/quality-reviewer/frameworks/named-moves.md | whole | none
+skills/quality-reviewer/frameworks/reading-the-viewer.md
+  | whole | automated re-run, no person
+skills/quality-reviewer/frameworks/reference-sets.md | whole | none
+skills/quality-reviewer/frameworks/sampling-power.md | whole | UAE areas
+skills/quality-reviewer/frameworks/severity-and-the-budget.md | whole | none
+skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md
+  | whole | none
+skills/quality-reviewer/frameworks/the-critique.md | whole | none
+skills/quality-reviewer/frameworks/voice-and-likeness-stop.md | whole | none
+skills/quality-reviewer/frameworks/website-standard.md
+  | whole | depth required; main targets 44 px
+skills/quality-reviewer/frameworks/words-on-screen-and-captions.md
+  | whole | title and end card holds; line length; no person
+skills/quality-reviewer/library/film-review/side-by-side-films.md | whole | none
+skills/quality-reviewer/library/measured-qc/artefact-guide.md | whole | none
+skills/quality-reviewer/library/measured-qc/design-print-qa.md
+  | whole | hairline and ink figures; panel
+skills/quality-reviewer/library/measured-qc/index.md | whole | none
+skills/quality-reviewer/library/measured-qc/measured-qc-run.md
+  | whole | 17 cps captions
+skills/quality-reviewer/library/measured-qc/measured-qc.md
+  | whole | 24 to 60 fps
+skills/quality-reviewer/library/measured-qc/qc-tools-register.md | whole | none
+skills/quality-reviewer/library/measured-qc/timed-text-conformance.md
+  | whole | none
+skills/quality-reviewer/library/measured-qc/video-metrics.md | whole | none
+skills/quality-reviewer/library/measured-qc/web-qa-run.md
+  | whole | no person signs a baseline
+skills/quality-reviewer/library/measured-qc/web-qa.md
+  | whole | main targets 44 px
+skills/quality-reviewer/library/review-method/acceptance-sampling.md
+  | whole | none
+skills/quality-reviewer/library/review-method/approach-fit.md
+  | whole | no shoots
+skills/quality-reviewer/library/review-method/arabic-proof-rows.md
+  | whole | none
+skills/quality-reviewer/library/review-method/back-translation-panel.md
+  | whole | automated panel replaces human readers
+skills/quality-reviewer/library/review-method/brief-traceability.md
+  | whole | none
+skills/quality-reviewer/library/review-method/c2pa-validation.md | whole | none
+skills/quality-reviewer/library/review-method/claim-substantiation.md
+  | whole | second check, not a person
+skills/quality-reviewer/library/review-method/claims-and-provenance-run.md
+  | whole | watermark via its owner
+skills/quality-reviewer/library/review-method/defect-root-cause.md
+  | whole | none
+skills/quality-reviewer/library/review-method/gulf-register-rubric.md
+  | whole | formal Arabic example; speech check
+skills/quality-reviewer/library/review-method/index.md | whole | none
+skills/quality-reviewer/library/review-method/platform-policy-rows.md
+  | whole | creator brief advice only
+skills/quality-reviewer/library/review-method/provenance-check.md
+  | whole | no person step
+skills/quality-reviewer/library/review-method/regression-review.md
+  | whole | no email; no frames by person
+skills/quality-reviewer/library/review-method/review-method-run.md
+  | whole | none
+skills/quality-reviewer/library/review-method/test-case-design.md
+  | whole | caption line widths
+skills/quality-reviewer/owner-terms.md | whole | none (generated; see report)
+skills/quality-reviewer/playbooks/accept-a-picture.md | whole | none
+skills/quality-reviewer/playbooks/accept-a-shot.md | whole | none
+skills/quality-reviewer/playbooks/accept-voice-effects-music.md
+  | whole | no person item; ask client, then check
+skills/quality-reviewer/playbooks/audit-finished-film.md
+  | whole | rounds per order
+skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md | whole | none
+skills/quality-reviewer/playbooks/check-contact-points.md
+  | whole | no email pieces
+skills/quality-reviewer/playbooks/critique-rendered-work.md | whole | none
+skills/quality-reviewer/playbooks/first-attempt-share.md | whole | none
+skills/quality-reviewer/playbooks/hold-or-release.md | whole | none
+skills/quality-reviewer/playbooks/hook-and-journey.md | whole | none
+skills/quality-reviewer/playbooks/label-the-piece.md | whole | none
+skills/quality-reviewer/playbooks/review-a-page-film.md
+  | whole | no frames to Claude (4ox)
+skills/quality-reviewer/playbooks/review-a-website.md | whole | none
+skills/quality-reviewer/playbooks/review-cinema-frames.md
+  | whole | no frames (4ox); no 4K
+skills/quality-reviewer/playbooks/review-design-deliverable.md | whole | none
+skills/quality-reviewer/playbooks/review-generation-plan.md | whole | none
+skills/quality-reviewer/playbooks/review-under-deadline.md | whole | none
+skills/quality-reviewer/playbooks/run-a-blind-comparison.md
+  | whole | judge of another model, no human
+skills/quality-reviewer/playbooks/sample-in-bulk.md | whole | none
+skills/quality-reviewer/playbooks/search-for-look-alikes.md | whole | none
+skills/quality-reviewer/playbooks/write-a-refusal.md | whole | round wording
+skills/quality-reviewer/scripts/arabic-lint.mjs | whole | none
+skills/quality-reviewer/scripts/arabic-lint.test.mjs | whole | none
+skills/quality-reviewer/scripts/c2pa-sniff.mjs | whole | none
+skills/quality-reviewer/scripts/c2pa-sniff.test.mjs | whole | none
+skills/quality-reviewer/scripts/caption-timing.mjs | whole | none
+skills/quality-reviewer/scripts/caption-timing.test.mjs | whole | none
+skills/quality-reviewer/scripts/creator-price.mjs | whole | none
+skills/quality-reviewer/scripts/creator-price.test.mjs | whole | none
+skills/quality-reviewer/scripts/flash-window.mjs | whole | none
+skills/quality-reviewer/scripts/flash-window.test.mjs | whole | none
+skills/quality-reviewer/scripts/nine-in-ten.mjs | whole | none
+skills/quality-reviewer/scripts/nine-in-ten.test.mjs | whole | none
+skills/quality-reviewer/scripts/oc-plan.mjs | whole | none
+skills/quality-reviewer/scripts/oc-plan.test.mjs | whole | none
+skills/quality-reviewer/scripts/probe-report.mjs | whole | none
+skills/quality-reviewer/scripts/probe-report.test.mjs | whole | none
+skills/quality-reviewer/scripts/size-to-bitrate.mjs | whole | none
+skills/quality-reviewer/scripts/size-to-bitrate.test.mjs | whole | none
+skills/quality-reviewer/sources.md | whole | none
+skills/quality-reviewer/templates/disclosure-record.md | whole | none
+skills/quality-reviewer/templates/review-attempt.md
+  | whole | Gemini note, not frames
+skills/quality-reviewer/templates/review-design-deliverable.md | whole | none
+skills/quality-reviewer/templates/review-finished-film.md | whole | none
+skills/quality-reviewer/templates/review-generation-plan.md | whole | none
+skills/quality-reviewer/tools.md | whole | still viewer refuses films (4ox)
+skills/quality-reviewer/uae.md | whole | none

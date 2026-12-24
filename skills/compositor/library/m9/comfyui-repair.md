@@ -1,5 +1,9 @@
 # ComfyUI for repair: inpaint, upscale and fill on a frame or a still
 
+> Advice only: not a service we sell.
+> ComfyUI and open image models are not our tools: pictures come only
+> from Nano Banana 3, Flux 3.1 or Muse Image 2 (5ay, 4pa).
+
 Verified: 2026-12-14
 
 When you need X, read from the line of Y:
@@ -68,8 +72,7 @@ Trap: an enlarged face with new teeth; a logo with new letters.
 - Does not fit: a moving face, a product label, a legal notice, a
   document, a landmark; a person's likeness without consent.
 - Does not fit: a job with no GPU time or no one to read the licence.
-- Near alternative: the hosted edit in Higgsfield or Gemini
-  (`media-generation`): easier, billed, and the vendor's terms apply;
-  prefer it when the licence of an open model is unclear.
+- Instead: an edit by one of the three allowed picture models
+  (`media-generation`), billed; the maker's terms apply.
 - Near alternative: OpenCV `inpaint` (ran, `film-defects-repair.md`):
   tiny holes only, no invention, no licence worry.

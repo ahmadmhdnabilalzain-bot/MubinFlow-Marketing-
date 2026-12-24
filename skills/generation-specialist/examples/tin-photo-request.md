@@ -61,5 +61,5 @@ client's and the compositor's lines.
 ## To the agency
 
 The model will not fill in the back panel to "look complete": the text is
-type and numbers from the printer's file, never drawn pixels. No upscale
-to 4K without a written brief.
+type and numbers from the printer's file, never drawn pixels. No
+upscale of a film past 1080p.

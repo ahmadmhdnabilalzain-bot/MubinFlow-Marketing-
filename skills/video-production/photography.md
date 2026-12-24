@@ -1,5 +1,7 @@
 # Photography direction by subject
 
+Advice only: shoots are not a service we sell.
+
 Read when directing photos of products, food, interiors, people or
 services in action. The agent writes the shot brief, the styling list
 and the selection and edit notes; a person photographs.

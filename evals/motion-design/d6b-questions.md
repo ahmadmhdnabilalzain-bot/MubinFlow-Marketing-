@@ -85,7 +85,7 @@ File: `keying-and-roto.md`
 
 ### Q15 (selection)
 A subject wears green against a green screen. Route?
-Expected answer: Rotoscope or push back for a reshoot; do not key.
+Expected answer: Rotoscope or ask the client for a new take; do not key.
 File: `keying-and-roto.md`
 
 ### Q16 (selection)

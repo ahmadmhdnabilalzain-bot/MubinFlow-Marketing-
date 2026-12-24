@@ -26,13 +26,13 @@ claim can be checked from the client's own file.
 - Level 1: one complaint, small reach, a fact to check. Reply
   privately within the item's window.
 - Level 2: a health or safety claim, or reach above ten times the
-  usual post, or a press account asking. Managing director on watch,
-  client contact on the phone, all scheduled posts held. Treat any
+  usual post, or a press account asking. Managing director on watch, a
+  written alert to the client (app and email), scheduled posts held. Treat any
   health claim as level 2 at once, whatever the reach. [judgment]
 - Level 3: a second report of the same claim, reposts by accounts the
   client does not control, a regulator or lawyer named.
 - Level 4: threat, child safety, data leak, an insult to religion or
-  the state, impersonation with money lost. Phone, any hour.
+  the state, impersonation with money lost. Written alert, any hour.
 
 Done when the level, the reason and the next re-rate time (every 30
 minutes in the first six hours) are logged.
@@ -62,7 +62,7 @@ Write a table with owner and clock before anyone drafts a word.
 | Reply and its line | Client's authorised user | after the file |
 | Wording check on claims | Compliance owner | before release |
 | Legal step | Client's counsel | after the file |
-| Private call to her | A named senior person | 4 hours after file |
+| Private call to her | Client's senior person | 4 hours after file |
 
 If the person who knows the facts is asleep or unreachable, say so in
 the plan and set the earliest hour; never fill the gap with a guess.
@@ -125,7 +125,7 @@ not as a reply under each comment.
 
 - Hour 0 to 1: severity, holds, owners table, evidence saved (the post,
   the top 50 comments, reposts, with times).
-- Hour 1 to 4: file read by the lead; private call; statement approved.
+- Hour 1 to 4: file read by the lead; the client's call; statement approved.
 - Hour 4 to 24: post the line once; listening read of 50 posts, then
   every 3 hours; answer the press with the same line, in writing.
 - Day 2: second fact check if new facts; decide on the independent

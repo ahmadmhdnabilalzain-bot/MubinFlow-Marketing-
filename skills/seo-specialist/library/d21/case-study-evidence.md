@@ -23,7 +23,7 @@ are checked by `tools/case-study.mjs` before a page is published.
    the page is built outside it from the signed file [judgment].
 2. **Every figure has a source.** Name the system (Search Console,
    analytics, a rank tracker, an answer-engine sample), the date
-   range and the person who read it. A figure with none is deleted.
+   range and who read it (agent or client). A figure with none is deleted.
 3. **Before and after on the same basis.** Same property, same
    dates length, same filters, same country (UAE) and language. A
    change of tracking in the window voids the comparison.

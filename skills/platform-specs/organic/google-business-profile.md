@@ -34,8 +34,8 @@ media never shows to customers.
   content about the products [S4].
 - Posts can be scheduled and repeated weekly, monthly or on a custom
   schedule [S4].
-- Character limit and image size for posts: not on the page read
-  [unverified]. Test in the dashboard.
+- Post text: keep to 1,500 characters through the publishing tool
+  [judgment]. Image size for posts: not on the page read [unverified].
 
 ## Statuses [S14407][S14408]
 - Pending: uploading or processing, or the profile is unverified.

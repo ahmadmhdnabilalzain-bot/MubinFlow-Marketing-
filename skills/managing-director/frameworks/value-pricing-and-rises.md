@@ -26,8 +26,8 @@ client's numbers and compare it with the price.
    price (the owner's fixed price), media excluded.
 5. Decision: ratio at or above 3 at the low end of the range `[judgment]`
    goes forward as proposed. Between 1 and 3, offer a smaller scope or a
-   longer measurement window. Below 1, say so and propose a paid
-   diagnostic; selling a package that cannot pay for itself ends in
+   longer measurement window. Below 1, say so and propose a smaller
+   order; selling a package that cannot pay for itself ends in
    churn.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
@@ -106,7 +106,7 @@ the answer is the smaller scope, never a smaller price.
 ## Choosing
 
 - **Package at the owner's fixed price with a value test**: fits most briefs.
-  Misfit: a client with no baseline; run a diagnostic first.
+  Misfit: a client with no baseline; get the baseline first.
 - **Base plus tiered bonus**: fits a client with a trusted data source
   and a sales process that converts. Misfit: seasonal or regulated
   business.

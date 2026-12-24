@@ -21,7 +21,7 @@ editor does with user text. Slang ages fast; every entry is
 | --- | --- | --- |
 | `وايد` | very, a lot | Gulf |
 | `زين` | good, fine | Gulf |
-| `شو` | what | UAE |
+| `شو` | what | UAE; a finding in MSA copy |
 | `شخبارك` | how are you | Gulf |
 | `مب` | not | Emirati |
 | `عيل` | then, so | Emirati |
@@ -89,10 +89,12 @@ When the brand quotes or repeats a user's words, the editor:
 
 ## Choosing: slang, plain Gulf or standard
 
-- A youth brand's reply on social: slang the sheet lists, the sender's
-  own form echoed lightly. Why not Modern Standard: it reads like a
-  press release.
-- A promotion with a price or a condition: plain Gulf or standard.
+- A youth brand's reply on social, where the client asked for Gulf:
+  slang the sheet lists, the sender's own form echoed lightly. Without
+  that ask: plain, warm Modern Standard Arabic. Why not stiff Modern
+  Standard: it reads like a press release.
+- A promotion with a price or a condition: Modern Standard, unless
+  the client asked for Gulf.
   Why not slang: a loose word near a condition is a legal risk.
 - A bilingual youth ad: code-switching with Latin product words.
   Why not Arabizi: it fails in search and in direction.

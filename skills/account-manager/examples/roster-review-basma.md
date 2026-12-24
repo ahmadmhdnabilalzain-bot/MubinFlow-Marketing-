@@ -5,8 +5,8 @@ Mr Omar Haddad, began Monday 2027-09-13 and wrote at 17:30: two
 agencies will pitch in eight weeks; by Thursday 2027-09-23 he wants
 20 per cent off the fee from November; 30 per cent of the fee at risk
 against 900 showroom appointments a month; a notice period for the
-client; all intellectual property assigned; a live dashboard plus a
-weekly meeting. We bill AED 48,000 per period, the owner's fixed price, for 170
+client; all intellectual property assigned; a live dashboard plus written
+weekly updates. We bill AED 48,000 per period, the owner's fixed price, for 170
 hours; sheet cost AED 9,600. The account is 24 per
 cent of agency revenue. Method: [roster review](../playbooks/roster-review.md).
 
@@ -41,7 +41,7 @@ term are declined in one line: the price is the owner's fixed price.
 
 Options, each a trade in scope, never a discount or a fee review:
 (1) fewer pieces and a monthly dashboard with a self-serve view,
-priced at the owner's fixed price, weekly meeting kept at the same hours;
+priced at the owner's fixed price, written updates kept;
 (2) a performance bonus above the owner's fixed price base, from the current
 appointment baseline in tiers, read from the group's booking system,
 the follow-up standard named as a client dependency, with a cap and
@@ -52,7 +52,7 @@ a dispute route. Never a bare discount.
 No notice period or cancellation right is offered or traded; payment in
 advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
-Reporting: live view plus a monthly call, or weekly as a new order.
+Reporting: live view plus a written monthly report.
 
 ## Evidence page
 

@@ -1,5 +1,8 @@
 # Playbook: oversee an integrated campaign
 
+Advice only: not a service we sell (PR, creators, outdoor, events and
+sponsorship).
+
 Verified: 2026-12-10.
 
 ## When to use, and when not

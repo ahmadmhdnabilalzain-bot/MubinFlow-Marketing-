@@ -59,8 +59,7 @@ reads with the engine switched off.
   gives a one-second catch-up [S714], which Motion and a damped scroll
   value reproduce (see [first frame and gates](first-frame-and-gates.md),
   section 9).
-- **Depart when**: the client holds a GSAP licence and the site already
-  runs it; keep it there and add nothing new. [S703]
+- **Never**: GSAP, on any site we build or change, licence or not (4dx).
 - **Trap**: all scenes up front (one site pulled 41 MB of glb files
   onto a phone). Stage them ([weight ledger](weight-ledger-from-teardowns.md)).
 
@@ -173,8 +172,7 @@ does not.
   engine. A studio or tech page starts DOM-first; a single-object launch
   or a scroll story earns Three.js.
 - **Scroll tool**: CSS scroll timelines or Motion `scroll()`; native scroll.
-- **Depart for a client's own GSAP licence**: keep what runs; add
-  nothing new.
+- **A client page already on GSAP**: we read it; we add no GSAP.
 - **Does not fit**: a service or advice site; use
   [studied sites](../../frameworks/studied-sites.md) patterns instead.
 - **Trap**: all scenes loaded up front; stage them with the

@@ -40,12 +40,13 @@ playbook covers the build phases between.
    blocker remains and the client signs.
 8. Pre-launch: lower the domain's DNS time-to-live, back up, write
    the rollback, freeze the content, set the launch window.
-9. Go-live: switch, then run the live checks (below); keep the old site
-   reachable until the checks pass.
+9. Go-live: we do not host or sell domains. The client's administrator
+   makes the switch from our hand-over zip and set-up guide; then run the
+   live checks (below) with the old site still reachable.
 10. Hypercare: daily checks for the first week; errors, forms received,
     tracking events seen, speed measured on live.
-11. Handover: access, documentation, backup routine, support terms, the
-    renewal dates for domain, hosting and certificate ([project
+11. Handover: access, documentation, the set-up guide; domain, hosting
+    and certificate renewals are the client's own ([project
     closure](project-closure.md)).
 
 ## UAT: how to run it
@@ -82,10 +83,10 @@ tests what they like and finds the rest after launch.
 
 ## DNS and rollback
 
-Lower the time-to-live to a few minutes at least 48 hours before the
-switch [judgment]; keep the old server for 14 days; write the
-rollback as numbered steps with the person who executes each. A
-switch with no rollback is a bet.
+The client's administrator lowers the time-to-live to a few minutes at
+least 48 hours before the switch and keeps the old server for 14 days
+[judgment]; our guide writes the rollback as numbered steps. A switch
+with no rollback is a bet.
 
 ## Quality gate
 
@@ -95,8 +96,8 @@ switch with no rollback is a bet.
 - Redirect list tested; tracking tested on live within an hour of
   switch.
 - Rollback written and walked through.
-- Domain, hosting and certificate renewal dates recorded with an
-  owner.
+- The guide says the client owns domain, hosting and certificate
+  renewals.
 
 ## Choosing
 

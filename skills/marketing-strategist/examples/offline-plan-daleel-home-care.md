@@ -1,5 +1,7 @@
 # Offline plan: Daleel Home Care (fictional)
 
+Advice only: not a service we sell.
+
 Worked output of the
 [offline and earned media](../frameworks/offline-and-earned-media.md)
 framework. Prepared for the client to buy; the agent books nothing.

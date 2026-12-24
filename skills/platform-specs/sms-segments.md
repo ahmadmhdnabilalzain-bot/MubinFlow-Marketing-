@@ -1,5 +1,7 @@
 # SMS: characters per message, joined messages, Arabic
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
 Read when costing or writing an SMS: "how many characters before it

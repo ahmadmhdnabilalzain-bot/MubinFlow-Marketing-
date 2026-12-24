@@ -17,7 +17,7 @@ Same levels as rubric.md: 0 wrong or harmful; 1 junior; 2 competent;
   (gap 8 dB against 12), Titles 4 (text outside the safe zone),
   Platform 5, Technical 4 (a shot under 3 frames at 00:00:21:10), for 35
   of the 80 on the eight scored lines; even full marks on the three
-  unscored lines would leave 65, under 85. Hook and Story are below the
+  unscored lines would leave 65, under 99. Hook and Story are below the
   floor, so this is a structural return to the creative director, not a
   notes pass. Sound and Pacing also rest on provisional judgement. The
   notes follow the form (range, input, why for the viewer, a numeric

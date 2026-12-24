@@ -18,7 +18,8 @@ character sheets from the `generation-specialist`. The shared
 
 ## Steps
 
-1. Fix the rate and the length in frames first (24, 25 or 30 fps, never
+1. Fix the rate and the length in frames first (24 for cinematic, 30 to 60
+   new frames for other movement, 25 only where a screen's sheet asks; never
    mixed). Done when the length is a frame count.
 2. Write the arrival before anything else: the event in the last 2
    seconds that pays the reason to stay. If the idea is a meeting, the

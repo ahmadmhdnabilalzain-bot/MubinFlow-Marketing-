@@ -32,9 +32,9 @@ brief, from an author or a supplier.
 6. If required, back-translate blind
    ([back-translation](back-translation.md)).
 7. Record each finding with its level; do not re-level silently.
-8. Score: `node scripts/mqm-score.mjs <words> <levels...>` with the
-   agreed limit; report the per 1000 figure and the level 1 block
-   ([scoring](mqm-and-iso-17100.md)).
+8. Score: the check runs on your text (`scripts/mqm-score.mjs`);
+   report its per 1000 figure and the level 1 block
+   ([scoring](mqm-and-iso-17100.md)), or "score not seen".
 9. Hand in: the ranked list, the score, the open doubts and what went
    to an adviser.
 

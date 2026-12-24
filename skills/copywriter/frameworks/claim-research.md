@@ -87,7 +87,8 @@ the Creative Director, when it:
 
 - promises a result, a guarantee, a financial outcome, a health or safety
   effect, or legal compliance, or sits in a regulated sector;
-- compares with a named competitor, quotes a person, or uses a testimonial;
+- compares with a rival (we never name one), quotes a person, or uses a
+  testimonial;
 - rests on one person's say-so, or on two primary records that disagree;
 - is a prediction in the client's voice;
 - the client insists on without proof (log it as "client instructs").

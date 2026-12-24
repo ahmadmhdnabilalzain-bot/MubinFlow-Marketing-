@@ -19,7 +19,17 @@
   "ches-advertiser-permit"],
   "film": ["https://www.film.gov.ae/"],
   "res106": ["https://uaelegislation.gov.ae/en/legislations/4506/download"],
-  "childlaw": ["https://uaelegislation.gov.ae/en/legislations/3912/download"]},
+  "childlaw": ["https://uaelegislation.gov.ae/en/legislations/3912/download"],
+  "dubaimanual": [
+  "https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content",
+  "-Technical-Manual.pdf"],
+  "nmaguide": [
+  "https://nma.gov.ae/assets/a35114c5/national-identity-guide-a",
+  "rabic.aspx"],
+  "fines42": ["https://uaelegislation.gov.ae/en/legislations/2868/download"],
+  "khaleej": [
+  "https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-",
+  "social-media-content-reasoning-explained"]},
  "settled": [
   {
   "question": [
@@ -502,4 +512,114 @@
   [
   "skills/compliance/minors-capacity-and-age-rules.md:111-112",
   "names only under-15s for paid social; add no profile targeting",
-  "under 18"]]}]}
+  "under 18"]]},
+  {
+  "question": ["Who may wear Emirati national dress in an advertisement?"],
+  "answer": [
+  "Emirati citizens only. Men: kandura, ghutra and agal. Women: abaya",
+  "and shayla, so an abaya counts."],
+  "condition": [
+  "Written rule found for Dubai (Dubai Municipality manual 1.08,",
+  "section 2.2.6, outdoor and public advertising). Nationally it is a",
+  "statement by the NMA Secretary-General, reported by the press on",
+  "18 May 2026; no federal decision number or legal text naming it",
+  "was found. We apply it in every emirate and channel."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["Dubai Municipality content manual 1.08, 2.2.6.1 to 2.2.6.9"],
+  "source": "dubaimanual"},
+  {
+  "read": "2026-12-23",
+  "what": ["Press report, not an official page: Khaleej Times, 18 May 2026"],
+  "source": "khaleej"},
+  {
+  "read": "2026-12-23",
+  "what": [
+  "NMA national identity in media content guide: guidance; asks",
+  "respectful use of dress; states no citizens-only rule"],
+  "source": "nmaguide"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/gulf-reader/frameworks/sensitivities.md:59-69",
+  "press report only; add the Dubai manual and the abaya"],
+  [
+  "skills/creative-director/uae.md:95-96",
+  "names the kandura only; add abaya and the other garments"],
+  ["skills/compliance/map-of-regulators.md:215-217", "press report only"],
+  [
+  "skills/arabic-editor/frameworks/registers.md:66-74",
+  "dress part reported in force; add the Dubai manual"],
+  [
+  "skills/generation-specialist/frameworks/emirates-dress-settings.md:23-31",
+  "writes kandura and abaya on generated people; bar them in adverts",
+  "for a persona who is not Emirati"]]},
+  {
+  "question": ["Does the dress rule cover AI-generated people and voices?"],
+  "answer": [
+  "No official text found says so or says otherwise. Agency rule",
+  "until it is confirmed: no generated person in Emirati national",
+  "dress and no generated Emirati-dialect voice in an advertisement."],
+  "condition": [
+  "The NMA guide asks that AI content show the Emirati persona and",
+  "dress authentically and accurately, and that AI use on national",
+  "matters is disclosed."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["NMA guide, section on AI-generated content; guidance"],
+  "source": "nmaguide"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/generation-specialist/frameworks/emirates-dress-settings.md:23-31",
+  "no rule on generated people in Emirati dress"]]},
+  {
+  "question": [
+  "May a person who is not Emirati speak the Emirati dialect in an",
+  "advert?"],
+  "answer": [
+  "Do not write or voice it. No official page stating a citizens-only",
+  "dialect rule was found."],
+  "condition": [
+  "The NMA guide discourages distorted or mocking use of the dialect.",
+  "The ban is reported by the press and not confirmed as legal text."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": ["NMA guide, Arabic language and Emirati dialect section"],
+  "source": "nmaguide"},
+  {
+  "read": "2026-12-23",
+  "what": ["Press report: Khaleej Times, 18 May 2026"],
+  "source": "khaleej"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/arabic-editor/frameworks/registers.md:66-74",
+  "never for a non-Emirati persona; consistent"],
+  ["skills/copywriter/frameworks/arabic-craft.md:34-38", "same; consistent"]]},
+  {
+  "question": ["What is the penalty for breaking the dress rule?"],
+  "answer": [
+  "No fine naming national dress was found. Federal schedule items",
+  "that may apply: disrespect of heritage and national identity AED",
+  "25,000 to 150,000; advertising not respecting culture, identity or",
+  "values AED 20,000 to 100,000; ignoring a competent authority",
+  "advert rule AED 10,000, doubled on repeat."],
+  "condition": [
+  "Which item applies is for the regulator. A press or social-media",
+  "figure of AED 30,000 was not found in any official page."],
+  "authority": [
+  {
+  "read": "2026-12-23",
+  "what": [
+  "Cabinet Resolution 42 of 2025: table 1 item 14; table 2 items 9",
+  "and 18"],
+  "source": "fines42"}],
+  "date": "2026-12-23",
+  "places": [
+  [
+  "skills/gulf-reader/frameworks/sensitivities.md:193-194",
+  "do not quote a penalty from the press; consistent"]]}]}

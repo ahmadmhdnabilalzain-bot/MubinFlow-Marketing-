@@ -1,8 +1,9 @@
 # Example: the social study for Mahd Nursery Furniture
 
 Invented client. Beds, cots and changing units sold online in the UAE.
-Plan: the 24-piece package, planned once (the
-16-piece package is its subset). Read on 2026-12-11.
+Plan: the 30-piece package, planned once (the
+16-piece package is its subset). The client asked for Arabic. Read on
+2026-12-11.
 
 ## The five rivals (from the stored list of the category)
 
@@ -49,7 +50,7 @@ host's reader.
 | Hook | name first | cot built in 3 s | a hand in motion at 0 s |
 | Cover | small caption | clean, no text | one large Arabic word |
 | Pace | cut per 6 s | cut per 2.5 s | a cut per 2 s, none dead |
-| Voice | none | clear female voice | Gulf Arabic, subtitled |
+| Voice | none | clear female voice | formal Arabic, subtitled |
 
 The bar is above both on hook, cover, pace and voice. Level with the
 best on every attribute would fail.

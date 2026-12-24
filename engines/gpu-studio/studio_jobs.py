@@ -32,6 +32,7 @@ BLENDER_KEYS = {"kind", "script", "args", "files", "put_urls", "collect"}
 FILM_KEYS = {"kind", "site_b64", "url", "width", "height", "seconds",
              "frames"}
 FILM_W, FILM_H = (320, 2560), (480, 1600)
+FILM_SHORT, FILM_LONG = 1080, 1920  # 5ay: 1080p and 720p only
 FILM_SECONDS, FILM_FRAMES = (4, 20), (4, 12)
 MAX_SITE = 8_000_000  # decoded bytes of the site's tar
 
@@ -203,6 +204,10 @@ def validate_site_film(raw, resolve=socket.getaddrinfo):
            "height": _int(raw, "height", *FILM_H),
            "seconds": _int(raw, "seconds", *FILM_SECONDS),
            "frames": _int(raw, "frames", *FILM_FRAMES)}
+    w, h = job["width"], job["height"]
+    if min(w, h) > FILM_SHORT or max(w, h) > FILM_LONG:
+        raise JobError(f"a {w}x{h} film is not made: films are made in "
+                       "1080p or 720p only; nothing was spent")
     if "site_b64" in raw:
         job["site"] = _site(raw)
         return job

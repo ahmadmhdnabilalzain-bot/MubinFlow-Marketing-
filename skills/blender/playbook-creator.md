@@ -48,14 +48,15 @@ at 4K or 1080p, and the destination.
    safe zone. [judgment]
 7. **Grade**: bright, clean, slightly warmer than neutral for food;
    skin natural; consistent across clips.
-8. **Sound**: speech first, music 12 to 16 dB under speech, one
+8. **Sound**: speech first, music 12 to 18 dB under speech, never under 12, one
    sound effect at each major visual beat; check on a phone speaker.
 9. **Deliver** to the destination's ceiling (delivery-and-export.md).
 
 ## Decision points
 
 - **Original at 1080p vertical**: do not zoom beyond 110% in the
-  reframe; above that the image softens. Shoot 4K for punch-ins.
+  reframe; above that the image softens. Capture larger (4K) for punch-ins;
+  deliver 1080p.
   [judgment]
 - **Loop**: the end can match the start frame for replays; plan it.
 - **Trend sound**: needs a licence; hold: the client holds the licence
@@ -91,8 +92,8 @@ Deepened 2026-12-14.
 - A creator clip with a hook and B-roll at 4K: reframe and cut in
   the Blender sequencer or FFmpeg; not a full 3D scene for a talking
   head.
-- A punch-in beyond 110% on a 1080p vertical: shoot again at 4K;
-  not a bigger zoom, which softens.
+- A punch-in beyond 110% on a 1080p vertical: ask the client for a larger
+  re-take; not a bigger zoom, which softens.
 - A loop for replay: plan the end to match the first frame; not a
   fade, which breaks the loop.
 - Trend sound: client's licence first (compliance); not a track

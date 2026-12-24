@@ -27,9 +27,10 @@ someone blames the audience. Creative is the main lever
 
 ## Cadence and budget
 
-Starting point: put 10 to 20 per cent of a channel's budget into
-tests and the rest into proven creative [judgment]. Depart upward
-for a launch, downward for a small account where one test would eat
+Starting point: put 10 to 15 per cent of a channel's budget into
+tests (up to 20 for a new budget with no history) and the rest into proven
+creative [judgment]. Depart upward for a launch, downward for a small account
+where one test would eat
 the learning budget (check with `../../scripts/learning-feasibility.mjs`).
 
 Platform limits on volume, read 2026-12-14: Meta advises against high ad

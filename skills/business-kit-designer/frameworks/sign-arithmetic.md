@@ -21,7 +21,7 @@ measurement, then look at the mock-up from the reading distance.
    are measured on the outlined artwork in millimetres.
 2. Start the Arabic body at 1.1 to 1.2 times the Latin x-height
    [judgment] and correct on the mock-up. Done when the two read as
-   one size at the reading distance, judged by two people.
+   one size at the reading distance, judged by two different model readers.
 3. Match weight, not width: measure the Latin vertical stem and the
    Arabic pen thickness, and keep them within 10 per cent
    [judgment]. Do not thicken Arabic by outlining it; pick the

@@ -33,16 +33,16 @@
 
 | type | handler | window | reply pattern |
 |---|---|---|---|
-| praise | machine | 24 h any hour | one specific line |
-| delivery policy | machine | 2 h duty | dated FAQ line |
-| order status | me, then Omar | 60 min duty | ask by DM, Omar checks |
-| missing or damaged | me drafts | 60 min duty | harm, Omar, time |
-| allergy report | client contact | 60 min any | stop, name, call today |
-| health question | client contact | 60 min duty | a doctor can advise |
-| subscription | me drafts | 2 h duty | steps, DM for account |
+| praise | machine | 15 min any | one specific line |
+| delivery policy | machine | 15 min any | dated FAQ line |
+| order status | me, then Omar | 15 min any | ask by DM, Omar checks |
+| missing or damaged | me drafts | 15 min any | harm, Omar, time |
+| allergy report | client contact | 15 min any | stop, name, call today |
+| health question | client contact | 15 min any | a doctor can advise |
+| subscription | me drafts | 15 min any | steps, DM for account |
 | giveaway entry | none | none | leave as it is |
 | spam, scam | me | 4 h duty | hide, report |
-| troll | me | 2 h duty | hide, no argument |
+| troll | me | 15 min any | hide, no argument |
 | press, regulator | account manager | 15 min any | no public reply |
 | other language | me | 4 h duty | English line, check |
 
@@ -84,11 +84,10 @@ Social Media Manager holds posts that name the product.
 - Class praise. Sends one specific thank-you. Limits: Instagram, TikTok;
   one reply per thread. Owner `community-manager`; ends 2027-06-30.
 - Class delivery policy. Sends the dated FAQ line on delivery areas and
-  roast dates. Limits: Instagram, WhatsApp; the line is under 90 days
+  roast dates. Limits: Instagram; the line is under 90 days
   old. Owner `community-manager`; ends 2027-06-30.
-- Class out-of-hours holding line. Sends "We reply by 10:00 tomorrow".
-  Limits: WhatsApp, inside its 24-hour window. Owner `community-manager`;
-  ends 2027-06-30.
+- WhatsApp holding lines belong to the client's own staff; on our
+  channels we reply within 15 minutes, any hour.
 - Never: advice on health, pregnancy, caffeine or allergies; a reply to
   a complaint; a refund or a promise; a reply after a safe stop.
 - Disclosure: an automated reply says a person follows up; each platform's

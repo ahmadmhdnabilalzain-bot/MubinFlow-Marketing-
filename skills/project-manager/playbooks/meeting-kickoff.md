@@ -4,8 +4,9 @@ Verified: 2026-12-11
 
 Tools: `meeting_call`, `meeting_contribute`, `meeting_close`. You chair
 kind `kickoff`. Only the chair may call and close it. This meeting is
-the team's own start. The client's kickoff is the Account Manager's;
-you never contact the client.
+the team's own start. No kickoff meeting is held with the client:
+questions go in writing through the Account Manager. You never contact
+the client.
 
 ## Trigger
 
@@ -140,8 +141,8 @@ a house method [judgment].
 - Restart after a two-week pause: a short one, the risks and dates
   only.
 - Capacity in doubt: seat the Operations Manager; never to pre-sign.
-- A client kickoff is needed: that is the Account Manager's meeting;
-  yours stays internal.
+- The client asks for a kickoff: none is held; the Account Manager
+  answers in writing and yours stays internal.
 
 ## Traps
 

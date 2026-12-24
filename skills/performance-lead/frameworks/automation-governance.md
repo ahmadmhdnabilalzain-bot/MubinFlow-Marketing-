@@ -33,8 +33,9 @@ Accept an automated bidding strategy when all hold:
      after the last significant edit [S4004]. TikTok: volatility
      falls after about 25 results or 7 days; it gives no 50
      [S4005].
-3. The budget can feed it: a daily budget below roughly 10 times the
-   target CPA starves the learner [judgment].
+3. The budget can feed it: on Meta about 7.1 times the target cost a
+   day (about 50 results a week); on TikTok and Google, 10 times where
+   the platform page gives it [judgment].
 4. The conversion value is meaningful (lead value tied to sales
    outcomes) or the goal is plain volume at a CPA cap.
 
@@ -44,7 +45,7 @@ If any fail, stay on a simpler strategy and fix the cause first.
 
 - **Targets:** set the target CPA or ROAS from allowable CPA and
   break-even ([unit economics](unit-economics.md)), not from last
-  month's result. Move a target at most 15 to 20 per cent per change
+  month's result. Move a target or bid at most 15 per cent per change
   and not more than once a learning period [judgment].
 - **Budget:** per-campaign caps; no shared budgets across campaigns
   with different roles.

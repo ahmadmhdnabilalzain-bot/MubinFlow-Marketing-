@@ -57,10 +57,11 @@ Each row: word, the meaning the author means, the second reading,
 whose ear takes it, level if it lands in an ad. All [unverified]:
 usage differs by city, class and age, and the attested-usage check
 settles each before a line is struck or kept.
-- `مرّة`: one gloss, in this order: "once" (the plain sense); "very"
-  (a spoken intensifier); "a woman or wife" (some speech). Level 4
-  for an Emirati reader. [unverified] No dictionary entry read yet:
-  cite an Arabic-Arabic dictionary before saying it as fact.
+- `مرّة`: one gloss, in this order: "once" (the plain sense, the one
+  the Arabic-Arabic dictionary entry gives [S41100]); "very" (a spoken
+  intensifier); "a woman or wife" (some speech). The last two are not
+  in that entry and are our judgement. Level 4 for an Emirati
+  reader.
 - `الكيف` / `كيف`: "how"; "mood, pleasure"; and in some ears slang for
   the high of an intoxicant. Level 2 when the line sells pleasure
   and the buy has a market that hears the slang. Never the hero
@@ -173,4 +174,5 @@ Guidance for marketers, not a linguistic authority.
 - Word on no list and sound is the risk: `unsure` with the
   attested-usage sheet named.
 - Voice-over line: write it as it sounds before the check.
-- Two reader groups disagree: white dialect, with the trade-off said.
+- Two reader groups disagree: the plain Modern Standard line, with
+  the trade-off said.

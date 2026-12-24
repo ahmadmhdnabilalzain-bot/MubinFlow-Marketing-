@@ -7,6 +7,10 @@ district or a large landscape, built and rendered by script on the
 rented GPU machine. Hand-offs to the compositor and the checks on the
 finished file are in playbook-3d-routes.md and judging-a-finish.md.
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 The order follows a practitioner's own: layout and terrain first,
 buildings grown from the ground up, props, then procedural shading
 [S431].

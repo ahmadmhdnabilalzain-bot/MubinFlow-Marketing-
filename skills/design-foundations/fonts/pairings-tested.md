@@ -24,6 +24,10 @@ real strings.
 
 ## Pairs
 
+Default for our own work and a client with no brand font: Inter (Inter
+Display from 20 px) with IBM Plex Sans Arabic. A client brand font is
+kept (4lu). The other pairs serve a client brand or a brief that asks.
+
 - **IBM Plex Sans + IBM Plex Sans Arabic** · tech, government-style
   Arabic `size-adjust: 94.3%`; x match 102%. Line box
   1.3 em Latin, 1.5 em Arabic.
@@ -126,7 +130,7 @@ real strings.
   Arabic `size-adjust: 95.7%`; x match 117.6%. Line box
   1.371 em Latin, 2.04 em Arabic.
   Reading pair; Scheherazade New is airy and tall.
-  Set: Body 18 px, leading 1.7 (Latin) and 2.0 (Arabic).
+  Set: Body 18 px, leading 1.7 (Latin) and 1.8 (Arabic).
   Watch: Scheherazade line box 2.04 em; budget the height.
 
 - **Newsreader + Noto Naskh Arabic** · editorial news
@@ -184,8 +188,7 @@ real strings.
 2. Take the pair, apply the `size-adjust`, then judge on a real
    bilingual line, not a pangram.
 3. Where a pair says "display only", use it for headings and give the
-   body a quieter pair (Inter with Noto Sans Arabic, or Manrope with
-   Cairo).
+   body a quieter pair (Inter with IBM Plex Sans Arabic).
 4. A single family for both scripts (Cairo, Rubik, Noto, Readex Pro,
    Alexandria, IBM Plex Sans Arabic) is the low-risk default for UI.
 5. Never pair two display faces, or a decorative Arabic face with a

@@ -113,7 +113,7 @@ questions.
 
 Word budgets at 130 to 160 English words a minute, after cutting ten
 per cent ([preproduction.md](preproduction.md)); Arabic is slower,
-so use 110 to 150. [judgment]
+so use 110 to 130. [judgment]
 
 - **6 seconds (bumper, a loop):** about 10 to 14 words. One image,
   one idea, no story arc: a hook and its pay-off in one shot. Good:

@@ -1,5 +1,8 @@
 # Quarterly business review
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Verified: 2026-12-13
 
 Read when you plan a review for a package or a long project. A QBR

@@ -50,7 +50,7 @@ export function cpl(columnMm, pt, factor = 0.5) {
   if (columnMm <= 0 || pt <= 0 || factor <= 0) throw new Error('positive');
   const glyphMm = (pt * factor * 25.4) / 72;
   const chars = Math.round(columnMm / glyphMm);
-  return { chars, inRange: chars >= 45 && chars <= 90 };
+  return { chars, inRange: chars >= 45 && chars <= 75 };
 }
 
 // Effective resolution of a placed image.

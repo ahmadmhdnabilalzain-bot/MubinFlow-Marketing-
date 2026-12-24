@@ -24,8 +24,9 @@ how-to and catalogue; read it for tools.
 4. **Choreography.** Order of arrival, stagger of 30 to 80 ms between
    siblings, and one hero moving at a time [judgment].
 5. **Film pacing.** Cut length follows the idea: 1 to 2 seconds for a
-   social hook, 3 to 6 for a hero, longer for story. Hold the final
-   frame (logo) at least 1 second
+   social hook, 3 to 6 for a hero, longer for story. Title or end
+   card words: 1.5 s plus 0.3 s a word at least; end card: that
+   reading time plus 1 s, never under 2 s
      ([imagery and motion](../../frameworks/imagery-motion.md)).
 6. **Direction of travel.** Mirror reveals and wipes for Arabic
    (right to left); numerals and clocks do not mirror.
@@ -43,9 +44,10 @@ how-to and catalogue; read it for tools.
 
 ## Starting points
 
-- Frame rates: 24 for cinema, 25 or 30 for most film and web, 50 or
-  60 for fast action and screen UI [judgment]. Never convert between
-  them without telling the editor. Get the channel's spec on the day.
+- Frame rates: 24 for a cinematic film; 30 to 60 new frames a second
+  for all other movement, drawn characters and GIFs included (prefer
+  MP4 to GIF). A television station's sheet wins for its file only.
+  Change rate by true in-between frames, never repeats.
 - Review animation in three passes: blocking (timing), polish (ease
   and overlap), finish (blur, texture, sound). Do not comment on
   texture at blocking.

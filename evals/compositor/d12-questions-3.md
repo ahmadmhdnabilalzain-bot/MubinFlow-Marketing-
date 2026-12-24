@@ -72,8 +72,8 @@ Expected answer: 120 fps. File: `playbooks/enlarge-and-add-frames.md`.
 Brief: a generated shot at 720 x 1280 for 1080 x 1920. Enlarge or re-render?
 Why?
 
-Expected answer: Ask for a re-render at size first; the service is for when a
-second run is not worth its estimate. File: `playbooks/enlarge-and-add-
+Expected answer: Ask for a re-render at size first; else a plain resize, and
+no upscaler model. File: `playbooks/enlarge-and-add-
 frames.md`.
 
 ### CD61 (core)

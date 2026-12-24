@@ -47,10 +47,10 @@ script with a free pace. A noisy recording is re-recorded first.
 
 ### D8 (selection) Fifty clips need the same lower third with new names.
   Timeline or code?
-Code (Remotion or HyperFrames) when the layout is fixed and versions
+Code (HyperFrames) when the layout is fixed and versions
 exceed about ten; a timeline when footage is chosen by eye or versions are
 few. Judgment, not measured.
-`film-editor/frameworks/code-rendered-video.md` [S14906][S14907]
+`film-editor/frameworks/code-rendered-video.md` [S14906]
 
 ### D9 (expert) A code-rendered animation drifts between two renders. Cause?
 It is driven by wall-clock time, not the frame number; drive every

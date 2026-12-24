@@ -79,7 +79,7 @@ rotation) and a short verdict for the creative director.
 - Routine post or logo: 3 model judges, five pieces, swapped order.
 - Release of a hero film, site or print piece: 5 judges, two
   families, ringer in one lineup in ten.
-- Close result or one flipped order: add a human reviewer by role;
+- Close result or one flipped order: add a judge of another model;
   not another run of the same judges.
 - Against rivals' own pieces: [beat the field](
   beat-the-field-side-by-side.md), not this playbook.

@@ -58,7 +58,7 @@ the report limits; never say a voice "sounds right".
    a finding when the brief names a lead language), and any name that
    changes spelling between lines. Letter joining and OCR belong to
    the machine Arabic check; ask for it and say it is not yours.
-8. **Run the audio read-back request.** The transcript of the
+8. **Ask for the audio read-back.** The transcript of the
    generated audio must match the script; every name and number the
    voice changes is a finding. No audio: write "script only".
 9. **Return the verdict** by [mark findings](

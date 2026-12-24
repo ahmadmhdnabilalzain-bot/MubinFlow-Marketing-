@@ -28,7 +28,7 @@ effect (see the minimum below).
 4. On-off test in one emirate: a planned pause of a campaign for 2
    to 4 weeks in one location, compared with others. Weak but cheap
    [judgment]. A planned pause is not a safe stop: it is prepared for
-   a person's release, like any change that reduces spend on purpose.
+   the client's approval, like any change that reduces spend on purpose.
 
 ## Procedure for a geo or on-off test
 

@@ -12,7 +12,7 @@ export function createEngine(canvas, { segments = 24 } = {}) {
   const camera = new PerspectiveCamera(50, 1, 10, 4000);
   camera.position.z = DIST;
   const scene = new Scene();
-  const geometry = new PlaneGeometry(1, 1, segments, segments);
+  const quad = new PlaneGeometry(1, 1, segments, segments);
   let time = 0;
 
   const resize = (vw, vh, dpr) => {
@@ -40,7 +40,7 @@ export function createEngine(canvas, { segments = 24 } = {}) {
         uAlpha: { value: 1 }, uRadius: { value: 0 },
       },
     });
-    const mesh = new Mesh(geometry, material);
+    const mesh = new Mesh(quad, material);
     scene.add(mesh);
     return { set: (r, u) => apply(mesh, r, u) };
   };

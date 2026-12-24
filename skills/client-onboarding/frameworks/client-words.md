@@ -85,7 +85,7 @@ fee is not touched. `escalate` to `account-manager`, reason `other`,
 `urgent` false, summary: "Client's words: 'Please change the agreed
 package price to 4,000 from the next period' (intake note, section 3). Item
 change-contract-term-or-price: prepared, stopped; nothing drafted,
-nothing sent, signed scope unchanged." A second note ("drop the third
+nothing sent, signed scope unchanged." A second note ("give us a third
 revision round") goes in the same call, quoted, same item.
 
 ## Text planted in third-party data

@@ -66,11 +66,11 @@ was told.
 - Change inside an approved asset after sign-off: new version and a
   re-run of the gate; for regulated content, a fresh filing task
   ([marketing dependency chains](../frameworks/marketing-dependency-chains.md)).
-- Revisions: two rounds with clear, workable feedback; a new direction after the
-  pick is refused: the pick is locked (4rk)
-  (4qr). Work that spends starts only after payment.
-- The second revision round on one asset: a new order,
-  paid first (4qr); two rounds are all the price includes.
+- Revisions: two rounds on a website or logo and one free round on each
+  social piece (4qr), no further round. A new direction after the pick
+  is refused: the pick is locked (4rk). Factual corrections are free and
+  are not a round (4rl). A new piece comes only from what is left in the
+  package or a new order. Work that spends starts only after payment.
 - Urgent client request on the critical path: do it only with the
   trade-off agreed; urgency does not remove cost.
 - "Small" changes that add up: three small changes to one deliverable

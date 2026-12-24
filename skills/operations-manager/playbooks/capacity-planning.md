@@ -138,7 +138,7 @@ per cent of capacity. The estimate alone (96 per cent) hid it.
   cost of AED 150 an hour, AED 3,750 a week, start in three working
   days after the Managing Director signs; review adds about 4 hours a
   week for the lead (15 per cent). Cutting scope costs nothing in AED
-  but needs a signed new order.
+  but needs the client's written agreement.
 
 
 ## Smoothing, worked weekly (never a period average)

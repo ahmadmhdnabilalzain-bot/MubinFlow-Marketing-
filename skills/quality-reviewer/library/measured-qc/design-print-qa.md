@@ -135,11 +135,12 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   [S6827] [unverified: the page did not load]; ask the printer which
   profile their press uses. A total ink limit near 300 per cent
   for coated stock is a common rule [judgment, recalled; confirm with the
-  printer].
+  printer]; 280 for uncoated, 240 when the stock is unknown [judgment].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
   lower for a large-format board, as the viewing distance allows
   ([glance reading](../../../out-of-home/glance-reading.md)).
-- Line weight: no hairlines under 0.25 pt in print; text knocked out of
+- Line weight: no printed rule under 0.25 pt, and a logo mark keeps
+  1.5 pt at card size; text knocked out of
   a dark ground at 8 pt or more with no thin serifs [judgment].
 - Rich black and small text: text in four-colour black mis-registers; use
   pure K for small type [judgment].
@@ -183,7 +184,7 @@ Method: grab the final at actual aspect ratio, shrink to the size it
 appears from the nearest viewing distance, hold five seconds, and write
 what a person new to it would recall. The reviewer does not claim that a
 person did this; the row says "checked by the squint and brevity
-method" and holds `held for reader panel` where a person is required
+method" and holds `held for reader panel` where a panel is required
 ([viewer](../../frameworks/reading-the-viewer.md)).
 
 Choosing between the tests: squint for hierarchy of a card or a post;

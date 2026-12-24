@@ -18,8 +18,9 @@ Done when every image, font, icon, music or template has a line.
 
 - No stock or free-library photograph is used anywhere (4sg). A
   picture is the client's own photograph, with its release
-  ([photo release](photo-release.md)), or a Nano Banana 3 picture made
-  through fal (4ud, 4pc, 4qi), with the generation log.
+  ([photo release](photo-release.md)), or a picture made
+  through fal with Nano Banana 3, Flux 3.1 or Muse Image 2 (4ud, 4pc, 4qi),
+  with the generation log.
 - The vendor's terms say who may use the output and for what; they
   change, so keep the page and its date with the log.
 - Editorial-only images never appear in ads.
@@ -54,8 +55,9 @@ placement cannot show it, choose another. Music and footage go through
 
 ## AI output
 
-- Pictures are Nano Banana 3 through fal only (4ud, 4pc, 4qi); read
-  its terms on the day for who owns the output and any indemnity.
+- Pictures are made through fal only, with Nano Banana 3, Flux 3.1
+  or Muse Image 2 (4ud, 4pc, 4qi); read the terms on the day for who owns the
+  output and any indemnity.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
   found [unverified]. Treat AI output as possibly unprotectable: do not

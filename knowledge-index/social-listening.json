@@ -61,9 +61,9 @@
   ]},
   {"file":
    "crisis-thresholds.md",
-   "hash":"92cd8055da",
+   "hash":"9b6dd554c3",
    "tags":[
-   "hour","posts","level","read","alerts","client","signals","account"
+   "alerts","hour","posts","level","read","client","signals","account"
   ],"sections":[
    [1,1,"Crisis thresholds"],
    [8,2,"1. Baseline first"],
@@ -194,9 +194,9 @@
   ]},
   {"file":
    "sentiment-test-design.md",
-   "hash":"907cd16fb7",
+   "hash":"ec3e24e7bc",
    "tags":[
-   "posts","test","tool","model","arabic","gulf","percent","sentiment"
+   "posts","test","tool","gulf","model","arabic","percent","sentiment"
   ],"sections":[
    [1,1,"Sentiment test design"],
    [10,2,"Why test"],
@@ -292,7 +292,7 @@
   ]},
   {"file":
    "worked-example.md",
-   "hash":"397f997c4a",
+   "hash":"a4f524e95e",
    "tags":[
    "read","posts","clinic","share","سحاب","first","english","query"
   ],"sections":[

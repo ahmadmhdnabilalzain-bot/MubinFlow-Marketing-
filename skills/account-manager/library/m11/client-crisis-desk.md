@@ -39,14 +39,14 @@ Starting points [judgment]; the client's own rules win.
   the time the next decision is due.
 - Every 60 minutes after: a short update to the approver, even if
   nothing changed.
-- Out of hours: the named deputy is called first, then the client's
+- Out of hours: the named deputy is messaged first, then the client's
   second contact; if neither answers in 30 minutes, the line stays
   the holding line and nothing new is posted [judgment].
 
 ## Rules
 
 1. The approver's yes is a message with the exact words and a time. A
-   nod on a call is followed by the words in writing before posting.
+   yes given any other way is followed by the words in writing before posting.
 2. A statement under adviser gate waits for the adviser; say so to the
    approver with the time it is waiting since.
 3. One channel of record: the project tool or one thread; nothing

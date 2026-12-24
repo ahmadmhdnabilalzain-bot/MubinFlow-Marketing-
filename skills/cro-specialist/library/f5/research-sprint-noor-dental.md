@@ -20,10 +20,11 @@ percent; top zero-result terms: "insurance accepted", "تقويم" (the
 site has "braces" only), "invisalign". Fix first: add Arabic and
 synonym entries; this alone names two issues.
 
-## Interviews and language
+## Records and language
 
-Seven recent patients (two Arabic, five English) in 30-minute switch
-interviews. Force table, counted by people:
+Seven recent patients' call notes and chats from the clinic's own
+records (two Arabic, five English), names removed. Force table, counted by
+people:
 - Push (6 of 7): a broken or painful tooth made waiting hard.
 - Pull (5 of 7): "same-week appointment".
 - Anxiety (6 of 7): "will the price change once I'm in the chair?"
@@ -33,7 +34,7 @@ Phrase bank (3 or more people): "price before I come", "same week",
 "is my insurance accepted". The words "smile makeover" came from nobody.
 Top two forces: anxiety about price and insurance, and the same-week pull.
 
-## Tree test (30 people, 4 tasks)
+## Tree test (30 task-visitor runs, 4 tasks)
 
 Scored with `scripts/score-tree-test.mjs`, run on 2026-12-13 on a sample
 file built for this example:
@@ -45,7 +46,7 @@ Mean success 68%. Reading: "insurance" has no clear home (people went
 to FAQ and About), and price sits under two labels. The tree fails the
 two tasks that match the top forces.
 
-## Five-second test (50 people, first screen)
+## Five-second test (50 task-visitor runs, first screen)
 
 38 of 50 (76 percent) named the purpose "a dentist"; 9 (18 percent)
 remembered "same-week appointments" (it sits in small print); 3 recalled

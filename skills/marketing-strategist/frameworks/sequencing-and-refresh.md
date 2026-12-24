@@ -56,6 +56,9 @@ Organic fatigue looks different: falling watch time and saves on a
 series, not a frequency number. Refresh the format or the host before
 the message.
 
+Act on fatigue when cost per result is worse and frequency is rising
+over the same 7 days; one of the two alone is not enough.
+
 ## The refresh cadence rule
 
 Refresh is set by exposure, not by the calendar. Work out the weekly

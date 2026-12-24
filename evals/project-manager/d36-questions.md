@@ -24,7 +24,7 @@ File: playbooks/assign-and-brief.
 
 ### QD36-pm4 [selection]
 Q: Access is two days late and an approval is one day late. Which first?
-Key: Access: it blocks the most tasks; its response time is one working day.
+Key: Access: it blocks the most tasks.
 File: playbooks/client-input-chasing.
 
 ### QD36-pm5 [expert]
@@ -34,8 +34,8 @@ File: playbooks/client-input-chasing.
 
 ### QD36-pm6 [expert]
 Q: When does the plan date move?
-Key: When the delay has used the feeding buffer or after five working days of
-silence, in writing.
+Key: When the delay has used the feeding buffer, in writing; silent for about a
+month, the case closes.
 File: playbooks/client-input-chasing.
 
 ### QD36-pm7 [selection]

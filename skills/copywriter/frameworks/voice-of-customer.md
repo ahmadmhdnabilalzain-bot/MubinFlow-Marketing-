@@ -29,8 +29,9 @@ as advertising. Judgment from agency practice [judgment].
    comment sections under competitor posts. In the UAE add expat
    forums and Arabic comment threads; Arabic wording differs by
    nationality, so tag each phrase with the group when visible.
-7. **Short interviews**: five conversations of 15 minutes with recent
-   customers beat fifty survey ticks [judgment]. Use the switch
+7. **Short interviews** (held by the client; we hold no calls): five
+   conversations of 15 minutes with recent customers beat fifty survey
+   ticks [judgment]. Use the switch
    interview: someone who bought within the last 30 to 90 days
    (include a near-miss), walked through first thought, looking,
    trigger, decision; patterns often show within five to eight

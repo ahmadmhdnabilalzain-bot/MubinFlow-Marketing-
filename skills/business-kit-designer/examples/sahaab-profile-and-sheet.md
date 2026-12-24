@@ -2,7 +2,8 @@
 
 Fictional client from `docs/standards/fixture-clients.md`. All numbers
 and licence patterns are invented and visibly fake. The profile is a
-standard band (14 pages) in two editions.
+standard band (14 pages in the file; a stitched print takes 16) in two
+editions, because the client chose Arabic and English (5bf).
 
 ## The job note
 
@@ -107,7 +108,7 @@ gate (4me).
 ## Checks run
 
 Contact lines matched the sheet by the automated second pass; QR decoded
-and scanned on two phones; Arabic pages rendered and read back by
+from the rendered proof; Arabic pages rendered and read back by
 `packages/arabic-check`, passed at every size; wording checked by
 automated readers; thumbnail sheet matches the pace plan; the web PDF
 under 10 MB; DOCX source opened in Word and Google Docs; preflight

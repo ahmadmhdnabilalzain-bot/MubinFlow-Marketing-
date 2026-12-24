@@ -26,8 +26,9 @@ not a bad client.
 3. Ask four questions of every deliverable: what is it for (the
    outcome), who accepts it, what would make them refuse it, what
    is explicitly not included. Done when all four are written.
-4. Prefer a short working session over a long form: the Account Manager
-   runs it, you prepare the question list. You never contact the client.
+4. Put the questions in writing, in the app, in one batch: we hold no
+   meetings or calls with a client. You prepare the list and never
+   contact the client.
 
 Do not start production on an unclear scope even under deadline
 pressure; starting early without preparation is the commonest cause
@@ -67,8 +68,8 @@ accepted [S24]. Write criteria so two people reach the same verdict.
   where one applies); report (metrics named, source named, date range).
 - Include who accepts and the response time: "Hessa accepts within 48
   hours; after hour 48 with no answer the preview is approved and
-  goes out as it stands (final preview: 24 hours)"; never for a regulated
-  client.
+  goes out as it stands (the final preview too: 48 hours)"; never for a
+  regulated client, a website, a logo, a brief or a payment.
 - A criterion that cannot be tested ("modern", "engaging") is turned
   into a reference (a named example) or a review step (the Creative
   Director signs).
@@ -80,8 +81,10 @@ accepted [S24]. Write criteria so two people reach the same verdict.
 1. A request arrives (usually through the Account Manager). Ask one
    question: is it in the baseline? Look it up; do not recall it.
 2. Inside the baseline: do it, no ceremony.
-3. Outside: [change control](change-control.md). Size it in days and
-   AED, give options, no work moves before the re-baseline.
+3. Outside: [change control](change-control.md). New pages and
+   languages are accepted in the order; other extra work is a new order
+   the client places and pays first. No change order, no price set or
+   adjusted by hand.
 4. Grey area (a verb with no number): the Account Manager decides with
    the client, using the scope line as written; a "concession" (accepting
    something outside the specified requirement) is recorded as one [S24].

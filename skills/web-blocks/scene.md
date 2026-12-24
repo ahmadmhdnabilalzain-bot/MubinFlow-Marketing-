@@ -60,17 +60,15 @@ finish.
 Props (JSON):
 
 - `family` (string, default `sky`): Which world. values: sky, coast,
-  terrain, interior, abstract, dunes, skyline, studio, arcade, oasis, creek,
-  fort, gallery
+  dunes, terrain
 - `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
   night
 - `accent` (string, default `#2b3fff`): Brand colour the scene picks up
 - `rig` (string, default `daylight`): How the world is lit; a rig other
   than daylight replaces the time's light. values: daylight, golden,
   overcast, softbox, moonlit, lamplit
-- `finish` (string, default `satin`): Surface of the hero pieces (shapes,
-  towers, vessel, arches). values: matte, satin, gloss, chrome, frosted,
-  brushed
+- `finish` (string, default `satin`): Surface of the pieces in the world.
+  values: matte, satin, gloss, chrome, frosted, brushed
 - `seed` (number, default `1`): Same seed, same world. values: 0 to 99999
 
 ## explode-product
@@ -123,7 +121,7 @@ Props (JSON):
 
 ## fx-piece
 
-A 3D piece.
+The order's pictures on moving cards, or falling light beams.
 
 **Package:** `@payroll/marketing-site-shaders`, `mount` (mount)
 **Needs:** none
@@ -136,34 +134,17 @@ ground.
 
 Props (JSON):
 
-- `name` (string, default `blob`): The piece. values: tunnel, helix, tilt,
-  blob, glass, sculpt, star, beams, orb
+- `name` (string, default `beams`): The piece. values: tunnel, helix,
+  tilt, beams
 - `colours` (array, default `[]`): 2 to 6 brand colours, the ground first;
   no beige or purple
 
 ## globe
 
-A slow globe of the UAE with the seven emirates pinned and arcs drawn
-out of Dubai, behind a caption.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountGlobe` (mount)
-**Needs:** none
-**Budget:** 21000 bytes gzip, 16 ms a frame
-**Reduced motion:** A flat map of the UAE, drawn once.
-**Right to left:** yes; Built-in words are English until gated.
-**No-script fallback:** The mount's caption; no canvas keeps a flat
-map.
-
-Props (JSON):
-
-- `lang` (string, default `en`): Language of the built-in words. values:
-  en
-- `labels` (boolean, default `true`): Name the pinned emirates
-- `zoom` (number, default `1`): How close the globe sits. values: 0.5 to 3
-- `tilt` (number, default `14`): Tilt in degrees. values: 0 to 40
-- `sway` (number, default `4`): Sway in degrees. values: 0 to 20
-- `period` (integer, default `24000`): One turn in ms. values: 8000 to
-  60000
+**Not on client pages:** it draws a globe and a map of a place in
+code; objects are never drawn in code: ask the picture seat for a
+generated picture or film, or use the client's own picture or a
+supplied 3D model. Withdrawn.
 
 ## ktx2-model
 
@@ -263,42 +244,10 @@ Props (JSON):
 
 ## sdf-solid
 
-A raymarched 3D solid drawn in one WebGL2 shader over the page
-picture.
-
-**Package:** `@payroll/marketing-sdf-solids`, `solidRenderer` (mount)
-**Needs:** picture
-**Budget:** 6000 bytes gzip, 12 ms a frame
-**Reduced motion:** One still frame at the resting spin.
-**Right to left:** yes; No text; the shape is symmetric.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette.
-
-Props (JSON):
-
-- `shape` (string, default `sphere`): The shape setting. values: sphere,
-  torus, gem, blob, star, link, ribbon
-- `material` (string, default `clay`): The material setting. values: clay,
-  lacquer, metal, glass, matcap
-- `colour0` (string, default `#111111`): The colour0 setting
-- `colour1` (string, default `#2b3fff`): The colour1 setting
-- `colour2` (string, default `#7d8cff`): The colour2 setting
-- `colour3` (string, default `#f7c948`): The colour3 setting
-- `colour4` (string, default `#f4f6f8`): The colour4 setting
-- `size` (number, default `1`): The size setting. values: 0.5 to 1.5
-- `spin` (number, default `0.4`): The spin setting. values: 0 to 2
-- `tilt` (number, default `0.3`): The tilt setting. values: -1.6 to 1.6
-- `twist` (number, default `0`): The twist setting. values: -3 to 3
-- `bend` (number, default `0`): The bend setting. values: -1.5 to 1.5
-- `taper` (number, default `0`): The taper setting. values: -0.8 to 0.8
-- `light` (number, default `0.6`): The light setting. values: -3.14 to
-  3.14
-- `ior` (number, default `1.45`): The ior setting. values: 1.1 to 2
-- `dispersion` (number, default `0.03`): The dispersion setting. values: 0
-  to 0.1
-- `steps` (number, default `48`): The steps setting. values: 16 to 96
-- `maxDpr` (number, default `1.5`): The maxDpr setting. values: 1 to 2
-- `transparent` (boolean, default `false`): The transparent setting
+**Not on client pages:** it draws a 3D solid from maths; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## shatter-shards
 
@@ -323,24 +272,7 @@ Props (JSON):
 
 ## strands-hair
 
-Hair or fur strands on a dome or plane that sway with wind and bend
-away from the pointer.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountStrands` (mount)
-**Needs:** none
-**Budget:** 9000 bytes gzip, 16 ms a frame
-**Reduced motion:** One settled frame; the wind stops.
-**Right to left:** yes; No text; the picture is symmetric.
-**No-script fallback:** The poster <img> stays in the page. Needs
-WebGL; no WebGL, data saver or low memory keeps the still.
-
-Props (JSON):
-
-- `count` (integer, default `2000`): Strands. values: 50 to 20000
-- `points` (integer, default `8`): Points along a strand. values: 3 to 16
-- `length` (number, default `1`): Strand length in scene units. values:
-  0.1 to 10
-- `width` (number, default `0.01`): Strand width. values: 0.001 to 0.1
-- `root` (string, default `#3a2a20`): Colour at the root
-- `tip` (string, default `#c9a27a`): Colour at the tip
-- `seed` (integer, default `1`): Random seed. values: 0 to 99999
+**Not on client pages:** it draws a furry dome in code; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model.
+Withdrawn.

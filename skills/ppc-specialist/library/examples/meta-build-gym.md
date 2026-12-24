@@ -12,6 +12,8 @@ link)
 Figures are invented for teaching (a fictional client), not
 benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
+The brief for this case asks for Arabic as well as English (4yz).
+
 ## Every setting chosen
 
 - Objective: Traffic, goal: Instagram profile visits (83 x 7 / 1.6 = 363 a

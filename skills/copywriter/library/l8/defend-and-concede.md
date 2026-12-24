@@ -31,7 +31,8 @@ and the sign-off route.
 
 ## Receiving feedback: steps
 
-1. Do not defend in the room. Ask: "What did you feel when you read
+1. Do not defend in the first reply (we hold no meetings). Ask: "What did you
+   feel when you read
    it?" and "What would you want a reader to do after?"
 2. Sort each comment: (a) fact or claim error, (b) brief or strategy
    mismatch, (c) legal or policy, (d) taste. Done when each comment has
@@ -66,11 +67,11 @@ and the sign-off route.
 
 ## Choosing
 
-- A client with an approver who is not on the call: written rationale
-  and the claims log with the copy.
+- A client with a second approver: written rationale and the claims log
+  with the copy.
 - A sensitive or high-risk piece: two rounds, with the adviser before
   the client.
-- A quick social task: one line of reason; no meeting.
+- A quick social task: one line of reason.
 - A disagreement on taste only: test it, or the decider decides.
 
 Why not "send options and let the client pick": it passes the writer's

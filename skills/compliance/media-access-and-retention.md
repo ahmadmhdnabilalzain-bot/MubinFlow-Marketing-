@@ -36,8 +36,6 @@ what may be uploaded to a tool is in
   house rule; longer if the release grants a longer term.
 - A claim, complaint or regulator letter arrives: stop deletion for
   every related item and keep until the client's lawyer releases it.
- advice. On a matter of law the system
-leaves the claim out until the client's lawyer answers in writing.
 
 Read 2026-12-14: the one retention period the UAE does fix for
 business records. The Federal Tax Authority says taxable and exempt

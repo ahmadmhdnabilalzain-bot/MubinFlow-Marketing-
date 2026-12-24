@@ -82,8 +82,8 @@ dB, a breath noise before "Tuesday", hum at 100 Hz, 2.8 words/s, one pause. Take
 3: stumble on "ship", clipping. Provisional grades: take 3 `R` (unfixable:
 clipping, stumble); takes 1 and 2 both `A`, flags `viewer-or-check` for
 performance, because nothing measured says which is better delivered; take 2's
-breath and hum are fixable (dialogue-cleanup.md). The viewer's report or a
-person judges both and the log records the choice and the reason.
+breath and hum are fixable (dialogue-cleanup.md). The viewer's report or
+`audio-check` judges both and the log records the choice and the reason.
 
 ## Failure modes
 

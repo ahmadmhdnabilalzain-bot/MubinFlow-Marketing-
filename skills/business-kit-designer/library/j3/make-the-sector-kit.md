@@ -65,4 +65,4 @@ retail. Pieces: 6 shelf talkers, a window graphic, a 4-page leaflet.
 Governed facts: old prices (owner: the manager, confirmed by sheet),
 sale dates (owner: the manager), unit prices where the client says
 they apply. Gate: dates in full, take-down date in the note, barcodes
-test-scanned.
+decoded from the proof.

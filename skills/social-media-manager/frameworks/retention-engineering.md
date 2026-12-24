@@ -34,9 +34,9 @@ agent specifies and judges.
    [S174]. So caption everything, and use sound as the reward on the
    sound-on surfaces. No platform source gives a Gulf sound-off share:
    not found.
-6. Sound: voice clear first, music 15 to 25 per cent below voice
-   [judgment], sound effects only where they carry meaning; cleared
-   sources only (see [sonic branding](sonic-branding.md)).
+6. Sound: voice clear first, music 12 to 18 dB under speech, a social
+   film at -14 LUFS and -1 dBTP, sound effects only where they carry
+   meaning; cleared sources only (see [sonic branding](sonic-branding.md)).
 7. B-roll: cover every jump cut and every line of explanation with a
    proof shot; one B-roll of 1 to 3 seconds per claim.
 8. The end: finish on the payoff and one action; the rule for loop

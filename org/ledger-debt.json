@@ -1072,20 +1072,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5ay",
-  "grade": "partial",
-  "unit": "w-film-sizes",
-  "plan": [
-   "One list of allowed film sizes, read by request, enlargement and export;",
-   "a 4K film is refused before anything is spent, with tests."
-  ],
-  "files": [
-   "org/gen-models.json"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5az",
   "grade": "partial",
   "unit": "w-pool-conflicts",
@@ -1109,6 +1095,90 @@
   ],
   "files": [
    "org/services.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bb",
+  "grade": "partial",
+  "unit": "w-site-rules",
+  "plan": [
+   "No check fails for black; one of three depths on a brand site;",
+   "score reported, loading limits kept; tests on each."
+  ],
+  "files": [
+   "tools/lib/site-vitals.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bc",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "One list of his noes, each with its block and a refused attempt;",
+   "a check fails when either is missing."
+  ],
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bd",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "Code-drawn pictures and logo symbols refused on every road;",
+   "lettering passes only through the craft gate."
+  ],
+  "files": [
+   "tools/lib"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5be",
+  "grade": "partial",
+  "unit": "w-logo-symbol",
+  "plan": [
+   "The logo order generates its symbol, makes the clean master and",
+   "checks it; guides and refusals follow."
+  ],
+  "files": [
+   "packages/vectorise"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bf",
+  "grade": "partial",
+  "unit": "w-language-asked",
+  "plan": [
+   "No order starts without the client's language answer;",
+   "every gate reads that answer instead of a default."
+  ],
+  "files": [
+   "org/intake"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bg",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Every pool file and exam read whole by a second reader, a row each;",
+   "tools/line-audit.mjs fails while a file has no row."
+  ],
+  "files": [
+   "org/knowledge-pool.json"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

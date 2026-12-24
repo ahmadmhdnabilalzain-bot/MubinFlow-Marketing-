@@ -1,5 +1,7 @@
 # Playbook: marketplace titles, bullets and descriptions
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-13
 
 ## Trigger
@@ -23,9 +25,9 @@ from the product and its nearest rivals, and the claims log.
    spaces in all categories except media; item highlights add 125
    characters; the characters ! $ ? _ { } ^ are not allowed in titles;
    avoid repeating words [S5708][S5713]. noon and other marketplaces:
-   read the seller help for the category and the date; I could not read
-   noon's title rules without an account, so treat limits as
-   [unverified] until checked. Done when limits and banned characters
+   read the seller help for the category and the date; noon's title rules
+   need a seller account we do not have, so our judgement is to use the
+   client's seller account for them. Done when limits and banned characters
    are listed with the date read.
 2. Build the title in this order: brand, product type, key attribute,
    size or count, variant (colour, model number where the category
@@ -62,7 +64,7 @@ from the product and its nearest rivals, and the claims log.
 
 - "Whole beans, medium roast: roasted in Dubai within 5 days of
   delivery." (fact, then reason)
-- "250 g bag; makes about 14 cups at 18 g a cup." (size, then use)
+- "250 g bag; makes about 13 cups at 18 g a cup." (size, then use)
 - "Contents: one bag, one brewing card." (box)
 
 ## Quality gate

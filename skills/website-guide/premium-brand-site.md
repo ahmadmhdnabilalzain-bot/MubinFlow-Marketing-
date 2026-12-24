@@ -62,8 +62,11 @@ read first and bind every item below; this file holds no never items.
 - [ ] The quality reviewer judges the capture in a fresh context.
 
 ## Performance gates
-- [ ] Text-first LCP within 1 s unthrottled, pages under 2 MB; CLS
-  0.1 or less.
+- [ ] LCP 2.5 s or less on a throttled phone (1 s unthrottled is the
+  target for text and poster), INP 200 ms and CLS 0.1 or less.
+- [ ] No whole-page weight ceiling: what arrives before the first words
+  and picture is budgeted; the scene or film loads after, under its own
+  written budget; both are measured.
 - [ ] Canvas lazy; shell script within the page budget.
 - [ ] Reduced motion, Save-Data and weak GPU get the poster.
 - [ ] A failed gate has a measured fix; the scene is not dropped.

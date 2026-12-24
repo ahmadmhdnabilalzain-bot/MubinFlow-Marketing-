@@ -19,6 +19,8 @@ export function startLang(raw: string | null | undefined): Locale | null {
  * is signed in goes to their side; anyone else to sign-up, with the
  * place they wanted kept in `next` and the language kept. */
 export function startTarget(o: { signedIn: boolean; operator?: boolean;
+  /** A member of the agency who is not the owner. */
+  team?: boolean;
   lang?: string | null; next?: string | null;
   service?: string | null }): string {
   const lang = startLang(o.lang);
@@ -27,7 +29,8 @@ export function startTarget(o: { signedIn: boolean; operator?: boolean;
   // the button also named a place
   const next = o.next ?? service?.route ?? null;
   if (o.signedIn) {
-    const home = o.operator ? "/owner" : safePath(next, CLIENT_HOME);
+    const home = o.operator ? "/owner" : o.team ? "/team/queue"
+      : safePath(next, CLIENT_HOME);
     return lang ? `${home}${home.includes("?") ? "&" : "?"}lang=${lang}`
       : home;
   }

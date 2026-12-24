@@ -1,0 +1,282 @@
+[
+ ["1a","2026-12-06","(no quote) Session and repository rules","-",0,"","test"],
+ ["1b","2026-12-06","handle and master","-",0,"","test"],
+ [
+  "3a",
+  "2026-12-06",
+  "(no quote) The repository was empty: `main` created",
+  "-",
+  1,
+  "skills/copywriter/playbooks/landing-page-copy.md",
+  "n/a"
+ ],
+ ["3b","2026-12-06","(no quote) Roster of 17 agents","-",0,"","n/a"],
+ [
+  "3c",
+  "2026-12-06",
+  "(no quote) Public repository rules applied here",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3e",
+  "2026-12-06",
+  "(no quote) Knowledge packs are Agent Skills",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3f",
+  "2026-12-06",
+  "(no quote) Eight shared packs beside the 17 role packs",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3g",
+  "2026-12-06",
+  "(no quote) Every changeable fact carries its source",
+  "all",
+  1,
+  "tools/lib/citations.mjs",
+  "test"
+ ],
+ [
+  "3h",
+  "2026-12-06",
+  "(no quote) Agents act within limits a person sets",
+  "all",
+  0,
+  "",
+  "test"
+ ],
+ ["3i","2026-12-06","(no quote) Reference material","-",0,"","n/a"],
+ [
+  "3j",
+  "2026-12-06",
+  "(no quote) Corrections after an independent check",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["3k","2026-12-06","(no quote) Rate limit: no helper agents","-",0,"","text"],
+ [
+  "3l",
+  "2026-12-06",
+  "(no quote) No line limit on a pack's source list",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["3m","2026-12-06","signs off major strategies","-",0,"","test"],
+ [
+  "3n",
+  "2026-12-06",
+  "(no quote) Fixture clients carry their cost assumptions",
+  "-",
+  1,
+  "packages/ui-library/src/elements/bank-motion/css-loaders.ts",
+  "test"
+ ],
+ [
+  "3o",
+  "2026-12-06",
+  "(no quote) A pack judged too shallow is rewritten, not ..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ ["3p","2026-12-06","(no quote) Stage 2 design calls","-",0,"","test"],
+ [
+  "3q",
+  "2026-12-06",
+  "(no quote) Rulings while the packs met the standard",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3r",
+  "2026-12-06",
+  "(no quote) A schema is the test of an example",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3s",
+  "2026-12-06",
+  "(no quote) What the reviews of stage 2 changed",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "3t",
+  "",
+  "(no quote) Which documents are released is read from th..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "3u",
+  "",
+  "(no quote) Agents are given the shape of what they submit",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["3v","2026-12-06","(no quote) Stage 2 closed","-",0,"","test"],
+ [
+  "4a",
+  "2026-12-06",
+  "(no quote) The lead's reading, and what it changes",
+  "-",
+  146,
+  "skills/account-manager/SKILL.md",
+  "test"
+ ],
+ [
+  "4b",
+  "2026-12-06",
+  "(no quote) Payment, platforms and route",
+  "-",
+  1,
+  "skills/marketing-strategist/examples/forecast-gates-tamr-meal-box.md",
+  "test"
+ ],
+ [
+  "4c",
+  "2026-12-06",
+  "(no quote) The content selection box",
+  "-",
+  2,
+  "packages/contract/src/marketing-product-ids.ts",
+  "test"
+ ],
+ [
+  "4d",
+  "2026-12-06",
+  "(no quote) Two budgets, and who invoices",
+  "-",
+  1,
+  "skills/project-manager/frameworks/marketing-dependency-chains.md",
+  "test"
+ ],
+ [
+  "4e",
+  "2026-12-06",
+  "(no quote) Editing skills for the content agents",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4f",
+  "2026-12-06",
+  "(no quote) Content pricing and providers",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4h",
+  "2026-12-06",
+  "(no quote) What the client is shown to expect",
+  "-",
+  1,
+  "packages/engine/src/marketing/expectation.ts",
+  "test"
+ ],
+ [
+  "4i",
+  "2026-12-06",
+  "(no quote) The right output for each platform",
+  "SCU",
+  11,
+  "packages/contract/src/marketing-output-ceilings.ts",
+  "test"
+ ],
+ [
+  "4j",
+  "2026-12-06",
+  "(no quote) Charging, VAT and the pilot",
+  "-",
+  1,
+  "packages/pay-stripe/src/index.ts",
+  "test"
+ ],
+ [
+  "4k",
+  "2026-12-06",
+  "(no quote) Buy at cost, and two attempts at most",
+  "-",
+  15,
+  "skills/creative-director/frameworks/ai-asset-direction.md",
+  "test"
+ ],
+ [
+  "4l",
+  "2026-12-06",
+  "(no quote) A scheduling platform where needed",
+  "-",
+  1,
+  "packages/contract/src/marketing-product-connection.ts",
+  "test"
+ ],
+ ["4m","2026-12-06","(no quote) The client's own keys","-",0,"","test"],
+ [
+  "4n",
+  "2026-12-06",
+  "(no quote) Full access on each platform",
+  "SC",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4o",
+  "2026-12-06",
+  "(no quote) Everything an agency needs from a client",
+  "all",
+  1,
+  "packages/contract/src/marketing-product-client.ts",
+  "test"
+ ],
+ [
+  "4p",
+  "2026-12-06",
+  "(no quote) Who handles comments and replies",
+  "C",
+  0,
+  "",
+  "test"
+ ],
+ ["4q","2026-12-06","(no quote) Competitor study","-",0,"","test"],
+ [
+  "4r",
+  "2026-12-06",
+  "(no quote) No one will review the Arabic",
+  "-",
+  7,
+  "skills/creative-director/library/m15/asset-libraries-and-ai.md",
+  "test"
+ ]
+]
