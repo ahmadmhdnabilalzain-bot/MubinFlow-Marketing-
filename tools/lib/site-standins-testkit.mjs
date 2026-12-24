@@ -45,7 +45,7 @@ export function standInSeat(log, dieAt = null) {
       const home = page === 'Home';
       const heading = home ? facts.concept.headline.en : page;
       const foot = home ? facts.footer?.lines ?? [] : [];
-      const [one, two] = buttonsOf(task);
+      const [one, two, three] = buttonsOf(task);
       const said = richCopy() ? richBlocks(page, 'en') : SAMPLE;
       return json({ heading, english: pageText(heading, '', said,
         'Section').replace('## Section one', `## ${task.match(
@@ -53,15 +53,20 @@ export function standInSeat(log, dieAt = null) {
         /(## Vision\n\n)/, '$1We aim higher. ')
         .replace('## ', `${filedIn(task)}## `)
         + (foot.length ? `\n\n---\n${foot.join('\n')}` : ''),
-        ctaLabel: one ?? 'Send the form', ctaLabel2: two, titleEn: page,
+        ctaLabel: one ?? 'Send the form', ctaLabel2: two,
+        ctaLabel3: three, titleEn: page,
         descriptionEn: `The ${page} page.` });
     }
     const ar = AR;
     const h1 = task.match(/picked Arabic headline "([^"]+)"/)?.[1]
       ?.replace('تؤديه', 'تؤدونه').replace('شاهد ', 'شاهدوا ')
       ?? (page === 'Home' ? ar : AR.split('،')[0]);
-    const [, under] = JSON.parse(task.split('[ENGLISH]\n')[1]
-      .split('\n[END ENGLISH]')[0]).english.split('\n---\n');
+    // a page written in Arabic first is sent no English
+    const under = task.includes('[ENGLISH]\n') ? JSON.parse(task
+      .split('[ENGLISH]\n')[1].split('\n[END ENGLISH]')[0])
+      .english.split('\n---\n')[1]
+      : facts === null && /End with "---"/.test(task)
+        ? (sheet.footer?.lines ?? []).join('\n') : '';
     const foot = under ? `\n\n---\n${under}` : '';
     const rich = richCopy() ? richBlocks(page, 'ar') : null;
     let arabic = pageText(h1, '', rich ?? AR_BLOCK, 'القسم') + foot;
@@ -69,7 +74,7 @@ export function standInSeat(log, dieAt = null) {
       '## الرؤية');
     return json({ arabic,
       gloss: 'A fixture line standing in.',
-      ctaLabelAr: ar, ctaLabel2Ar: ar,
+      ctaLabelAr: ar, ctaLabel2Ar: ar, ctaLabel3Ar: ar,
       titleAr: (rich?.[1] ?? ar).slice(0, 60),
       descriptionAr: (rich?.[2] ?? ar).slice(0, 150) });
   };
