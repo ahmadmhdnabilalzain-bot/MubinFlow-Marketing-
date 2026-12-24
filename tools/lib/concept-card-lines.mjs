@@ -83,6 +83,21 @@ export function orderCardLines(order) {
 
 const ours = (l) => l.startsWith(MENU) || l.startsWith(CLOSING);
 
+/** A layout whose closing lines also carry the actions of `names`, taken
+ * from the order's own lines; every line already there stays as it is. */
+export function withAddedActions(layout, lines, names) {
+  const own = lines.filter((l) => l.startsWith(CLOSING))
+    .map((l) => l.slice(CLOSING.length).trim()).join('; ')
+    .replaceAll('; + ', ' ').replaceAll('; = ', '').split(/;\s*/);
+  const added = names.map((n) => own.find((a) => a.includes(n)))
+    .filter(Boolean);
+  const at = list(layout).findLastIndex((l) => String(l)
+    .startsWith(CLOSING));
+  return at < 0 || !added.length ? layout
+    : [...layout.slice(0, at + 1), ...linesOf(CLOSING, added),
+      ...layout.slice(at + 1)];
+}
+
 /** A layout with our lines in place of any others, before the footer. */
 export function withCardLines(layout, lines) {
   const kept = list(layout).filter((l) => !ours(String(l)));

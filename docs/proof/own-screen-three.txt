@@ -1,7 +1,7 @@
 Live run on the real order, 24 December 2026, free (no seat called).
 
 first screen actions: [
-  'Book a demo: MubinFlow - Insurance Brokers',
+  'Book a MubinFlow - Insurance Brokers demo',
   'Start MubinFlow - Marketing',
   'Book a walkthrough: MubinFlow - Projects'
 ]

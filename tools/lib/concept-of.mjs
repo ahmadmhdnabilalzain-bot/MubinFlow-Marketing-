@@ -1,7 +1,8 @@
 // Which concept of the filed document an order builds. A leaf of its own,
 // so the site's facts do not load the makers, which load the build.
 import fs from 'node:fs';
-import { orderCardLines, withCardLines } from './concept-card-lines.mjs';
+import { orderCardLines, withAddedActions }
+  from './concept-card-lines.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -12,13 +13,13 @@ const addedLive = (order) => list(order.amendments).flatMap((a) =>
   && c.status === 'live').map((c) => c.name);
 
 /** A product added after the concept was filed (5bi) joins its live list,
- * and code writes the closing lines again; the filed file stays as is. */
+ * and code adds its closing line; the filed lines and file stay as is. */
 function withAdded(order, c) {
   const live = list(c?.suite?.live);
   const added = addedLive(order).filter((n) => !live.includes(n));
   if (!live.length || !added.length) return c;
   return { ...c, suite: { ...c.suite, live: [...live, ...added] },
-    layout: withCardLines(c.layout, orderCardLines(order)) };
+    layout: withAddedActions(c.layout, orderCardLines(order), added) };
 }
 
 /** The picked concept (or the first) of the filed concept document. */
