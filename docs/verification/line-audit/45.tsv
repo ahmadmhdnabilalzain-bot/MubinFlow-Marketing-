@@ -64,5 +64,14 @@ skills/web-developer/library/craft/gpu-studio.md	161	32ba062165c4	11660b58ee66	1
 skills/web-developer/library/craft/licence-traps.md	52	2b7437001776	-	0	Checks tool and code licences before paid client work
 skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	-	0	Positions menus and tooltips with CSS anchors, sheet fallback
 skills/web-developer/library/craft/css-sizing-text.md	97	7dcaa9e11b71	-	0	Animates auto height, grows textareas and balances headline wrapping
-skills/web-developer/library/craft/svg-for-sites.md	187	0d28c74922d8	-	0	Draws, animates, optimises and sanitises SVG safely on sites
+skills/web-developer/library/craft/svg-for-sites.md	187	0d28c74922d8	34de199dd16d	1	Draws, animates, optimises and sanitises SVG safely on sites
 skills/web-developer/library/craft/spatial-starter.md	106	250849f6b2c3	009ebb3b93f2	3	Seeds a scroll-camera 3D hero and swaps its subject
+skills/web-developer/library/craft/layout-beats.md	88	1f2068942e64	fa50a18f9b98	1	Sequences nine section beats so no neighbours match
+skills/web-developer/library/craft/layout-bidi.md	71	f5cb6abf41e2	-	0	Isolates Latin names, prices and phones inside Arabic text
+skills/web-developer/library/craft/layout-motion.md	80	6c8a41562a82	-	0	Builds entrance, pin and scrub with CSS and fallbacks
+skills/web-developer/library/craft/layout-phone.md	64	2a1b6e7d7c79	-	0	Recomposes each beat at 375 and audits gaps
+skills/web-developer/library/craft/layout-screens.md	102	5353b4b810d6	-	0	Keeps product screenshots readable through crops and scrubs
+skills/web-developer/library/craft/layout-states.md	65	2331c0fa30ea	-	0	Gives every control hover, focus, pressed and disabled states
+skills/web-developer/library/craft/layout-techniques.md	72	95d0723cfbc4	0ae151fccef1	1	Adds wipes, chapter grounds, grain and draggable cards
+skills/web-developer/library/craft/layout-tokens.md	119	a86a478167c3	-	0	Caps a page at seven fluid sizes on twelve columns
+skills/web-developer/library/craft/layout-type-signature.md	93	870a3ec81140	b7ae3a221c68	1	Gives headlines one signature device such as serif accent

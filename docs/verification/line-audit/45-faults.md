@@ -75,3 +75,12 @@ Line numbers are those of the text as read.
   starter for every hero page (a brand page may take film or 3D made in
   advance, 5bb); did not say the build refuses the seeded starter; offered a
   font-extruded glyph as the subject, which the build refuses.
+- skills/web-developer/library/craft/layout-beats.md: said each beat carries
+  its markup, styles and lab files; only the descriptions are there.
+- skills/web-developer/library/craft/layout-type-signature.md: taught a
+  drawn underline as inline SVG, which the build refuses; now a CSS line.
+- skills/web-developer/library/craft/layout-techniques.md: made grain from a
+  data:svg address, which the build refuses; now an ordered picture tile.
+- skills/web-developer/library/craft/svg-for-sites.md: taught drawing SVG in
+  page code without saying the build refuses it (only files with a record,
+  our icons and the logo pass).
