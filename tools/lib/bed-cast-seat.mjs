@@ -21,7 +21,8 @@ export async function pickBed({ o, film, rows }) {
       + 'Pick from this library only. No person has listened to these '
       + 'tracks: choose on the facts given (energy is dB in each tenth '
       + 'of the track; bpm null means no beat to cut on). A Ramadan '
-      + 'film takes no music bed. If none suits the script\'s mood, '
+      + 'film takes only a calm, soft bed (only those are listed). '
+      + 'If none suits the script\'s mood, '
       + 'answer id null. '
       + 'Answer with JSON only: {"id": "", "reason": ""}.\n\n'
       + lines.join('\n') }, ask, { config: o.config });

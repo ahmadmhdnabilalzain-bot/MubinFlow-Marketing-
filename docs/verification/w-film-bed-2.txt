@@ -15,26 +15,17 @@ Real: ffmpeg, beat grid, grade, loudness, ducking, captions, prepared
 gate. Stood in: every paid door, the seat that picks the bed.
 
 == komiku-fetch-dance
-error: null
-file: 
-{"duration":"18.416667","streams":[{"codec_name":"h264","width":1080,"height
-":1920,"r_frame_rate":"24/1","nb_read_frames":"442"},{"codec_name":"aac","r_
-frame_rate":"0/0","nb_read_frames":"859"}],"loud":["I: -17.8 LUFS","Peak: 
--1.9 dBFS"]}
-"gainDb":-7.6,"riseDb":9,"spans":[[0,1.82],[2.26,4.01]],"aimLufs":-14,"film"
-:{"integratedLufs":-17.8,"truePeakDb":-1.9},"underSpeechDb":15,"betweenDb":6
-}
+file: I: -14.9 LUFS,Peak: -1.1 dBFS
+the mix measures -14.9 LUFS (aim -14), true peak -1.1 dBTP.
 
 == lfm-sugar-and-coffee
-error: null
-file: 
-{"duration":"18.041667","streams":[{"codec_name":"h264","width":1080,"height
-":1920,"r_frame_rate":"24/1","nb_read_frames":"433"},{"codec_name":"aac","r_
-frame_rate":"0/0","nb_read_frames":"842"}],"loud":["I: -17.7 LUFS","Peak: 
--2.0 dBFS"]}
-"gainDb":-10,"riseDb":9,"spans":[[0,1.82],[2.26,4.01]],"aimLufs":-14,"film":
-{"integratedLufs":-17.7,"truePeakDb":-2},"underSpeechDb":15,"betweenDb":6}
+file: I: -14.9 LUFS,Peak: -1.0 dBFS
+the mix measures -14.9 LUFS (aim -14), true peak -1 dBTP.
 
-The mix aim is -14 LUFS. These films speak for about 4 of 18 seconds;
-with the speech not lifted and the bed at most 6 dB under it, they
-read about -17.7. True peak -1.9 and -2.0 dBTP (limit -1.5).
+The whole mix is normalised to -14 LUFS last, peak held at -1 dBTP.
+These films speak for about 4 of 18 seconds and stop at -14.9: the peak
+is kept and the reading filed.
+That last pass lifts the speech about 1.8 dB and the bed about 3.7 dB
+(RMS, lfm-sugar-and-coffee: speech -16.4 to -14.7, bed alone -22.1 to
+-18.4), so the bed sits about 13 dB under speech in the finished film and
+about 4 dB under it between.
