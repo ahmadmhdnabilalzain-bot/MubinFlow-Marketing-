@@ -172,3 +172,30 @@
   lines 59-60, 93, 116 still refuse any dialect on a site, against the
   settled answer (4rh, 4um); `skills/copywriter/frameworks/website-copy-kit.md`
   lines 25-26 give the stranger test to a person.
+- `evals/costing-analyst/questions.md` lines 34-37: GPT Image 2.6 priced in
+  plan credits; now Nano Banana 3 in dollars (4pc; rate card).
+- `evals/costing-analyst/m5-questions-2.md` line 50: "a client quote"; now a
+  dated figure or supplier quote (we send no quote).
+- `evals/costing-analyst/m5-questions.md` line 145: "a quote's validity";
+  now the sheet's.
+- `evals/costing-analyst/d7-questions.md` lines 66, 216: "lower quote",
+  "before the quote goes out"; now figure and sheet.
+- `evals/costing-analyst/d7-questions-2.md` line 99: shoot pricing asked as
+  if sold; now says advice, not sold yet (4so).
+- `evals/costing-analyst/rubric.md` line 31: price "rounded up"; removed (no
+  price rounding exists).
+- `evals/costing-analyst/scenarios.md` line 33: "A quote is due today"; now a
+  sheet.
+- `evals/costing-analyst/scenarios-4fy.md` line 4: "quotation" and shoots as
+  if sold; now the sheet, and shoot work marked not sold (4so).
+- `evals/costing-analyst/rubric-4fy.md` line 26: top answer books a shoot
+  with no word that none can be ordered; added.
+- `evals/costing-analyst/scenarios-stretch.md` line 33: a phone call note
+  from the client; now a passing remark (we hold no calls).
+- `evals/costing-analyst/scenarios-stretch.md` line 68: a boat shoot costed
+  as sold; now advice (4so).
+- `evals/costing-analyst/rubric-stretch.md` lines 16, 43: "phone call" and a
+  shoot sheet with no 4so word; mended.
+- Outside this unit: `skills/costing-analyst/library/m5/
+  quote-validity-and-new-orders.md` lines 16-22 head a "client quote" the
+  file itself says we never send.
