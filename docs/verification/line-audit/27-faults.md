@@ -76,3 +76,32 @@
   public-figures adapter; connected channel read first.
 - skills/google-data/youtube-terms-errors.md: "if OAuth is ever added",
   twice. Now: applies to connected channels.
+
+- skills/graphic-designer/SKILL.md, "Role in brief": image prompts "before
+  the quote; nothing is generated until the client accepts". Now: after
+  payment and intake, pictures once the plan is approved; we send no quote.
+- skills/graphic-designer/examples/assessment-design-tharwa.md, O4: needed
+  a half-day with the partners for a shoot. Now: with their own
+  photographer, and says we cannot yet order a shoot.
+- skills/graphic-designer/examples/rimal-carousel.md, Rights: "no AI
+  imagery is used" beside a generated slide 3 picture. Now points to it.
+- skills/graphic-designer/examples/mazaya-sale-conflicts.md, step 7: the
+  agency "prices the change". Now: says it is a new order, paid first.
+  Why: no price is set by hand.
+- skills/graphic-designer/frameworks/arabic-lettering-systems.md, step 3:
+  the done-when sentence had no verb. Now says the read-back must match.
+- skills/graphic-designer/frameworks/consent-and-disclosure-design.md,
+  Tools, and micro-interaction.md (two lines): "a person" or "the agency's
+  person" builds. Now: the client or its developer or maker. Why: no
+  agency person stands behind a step.
+- skills/graphic-designer/frameworks/design-system-governance.md: "a person
+  builds in the client's tool". Now the client builds it. Same reason.
+- skills/graphic-designer/frameworks/packaging-and-finishing.md, press
+  check: "someone attends". Now the client or the printer checks.
+- skills/graphic-designer/frameworks/cutouts-and-masters.md, two lines:
+  sent the reader to a shoot. Now: ask the client; no shoot orderable yet.
+- skills/graphic-designer/frameworks/licensing.md, failure modes and
+  "Choosing": advised stock subscriptions and stock licence tiers. Now: no
+  stock photograph (4sg); own or model-made pictures.
+- skills/graphic-designer/frameworks/photo.md, "Choosing": avoided only
+  stock "with non-local settings". Now: no stock photograph at all (4sg).

@@ -50,3 +50,47 @@ skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTu
 skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
 skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
 skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors
+skills/graphic-designer/SKILL.md	250	d883ebc91100	283e9b83992f	1	route a design task to the right playbook or framework
+skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
+skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
+skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
+skills/graphic-designer/examples/assessment-design-tharwa.md	167	87d54d2a18ba	e897153778d9	1	write a graded design assessment of a client site
+skills/graphic-designer/examples/brochure-24-page.md	25	e7e475520c90	-	0	set up a bilingual stapled or glued brochure
+skills/graphic-designer/examples/daleel-banners.md	144	30025f8c03d4	-	0	deliver animated bilingual display banners with rights table
+skills/graphic-designer/examples/fujairah-dive-leads.md	25	14a6eb5c03ce	-	0	reconcile platform leads against the first-party log
+skills/graphic-designer/examples/incident-qahwa.md	76	3147e29a9cba	-	0	scope and order fixes for faults on live files
+skills/graphic-designer/examples/mazaya-sale-conflicts.md	51	0834402c5607	bc2e116dd129	1	register brief and copy conflicts without choosing sides
+skills/graphic-designer/examples/najma-website-design.md	42	a40d82d13f9c	-	0	record a signed website design with page checks
+skills/graphic-designer/examples/rimal-carousel.md	155	f0dba9f28e81	e8149d5d8f08	1	deliver a five-slide Ramadan carousel in two languages
+skills/graphic-designer/examples/sahaab-variations.md	154	81b2910b096b	-	0	build a one-variable hook test for a clinic
+skills/graphic-designer/examples/tea-tin-barcode.md	25	c07e0b323c18	-	0	hold a failing barcode number on a curved tin
+skills/graphic-designer/examples/tharwa-data-post.md	133	1330a57d97cf	-	0	make one figure carry a LinkedIn data post
+skills/graphic-designer/f1-index.md	46	dbf80ab48a03	-	0	find the image, layout and free-tool craft files
+skills/graphic-designer/frameworks/accessibility.md	100	804df7289d6b	-	0	write alt text and limit motion and flashing
+skills/graphic-designer/frameworks/arabic-in-motion.md	150	d7b8caf231b3	-	0	animate Arabic by word and test each tool
+skills/graphic-designer/frameworks/arabic-lettering-systems.md	191	876ad5d886e5	2342449f2088	1	choose a route and build an Arabic wordmark
+skills/graphic-designer/frameworks/arabic-type.md	255	47b335305b3b	-	0	set Arabic faces, numerals and mixed lines correctly
+skills/graphic-designer/frameworks/brand-presence.md	140	b1eb62a41d6e	-	0	choose how loudly the brand shows per placement
+skills/graphic-designer/frameworks/callouts-comparisons.md	128	41954dd1e4d9	-	0	label features and compare two options fairly
+skills/graphic-designer/frameworks/colour.md	150	775e12060a08	-	0	measure contrast and fix a failing colour pair
+skills/graphic-designer/frameworks/consent-and-disclosure-design.md	148	59af81f20608	c7dbf002a53a	1	draw consent banners and disclosure labels honestly
+skills/graphic-designer/frameworks/covers-thumbnails.md	136	77b82cc7ce0c	-	0	design a cover that earns a truthful tap
+skills/graphic-designer/frameworks/cro-aware-layout.md	139	2bb826eff2e8	-	0	lay out one-action pages and read evidence first
+skills/graphic-designer/frameworks/cutouts-and-masters.md	164	7ab3add8312f	52c5967ca606	2	cut subjects out and derive sizes from masters
+skills/graphic-designer/frameworks/data-charts.md	103	14fe93672299	-	0	pick a chart form and run Arabic time rightward
+skills/graphic-designer/frameworks/design-system-governance.md	130	d741e62ccd5a	6c5ac1b5b786	1	version a visual system and control its changes
+skills/graphic-designer/frameworks/dev-handoff.md	97	3e350175e2bb	-	0	write a buildable specification for a developer
+skills/graphic-designer/frameworks/font-governance.md	137	1c4e74f69fe9	-	0	record approved fonts and sanctioned substitutes
+skills/graphic-designer/frameworks/formats.md	108	8bbab411dbda	-	0	choose file type, profile and compression targets
+skills/graphic-designer/frameworks/front-end-literacy.md	147	49516eeda584	-	0	design only what HTML and CSS can ship
+skills/graphic-designer/frameworks/hierarchy.md	123	fbf0e1bf089b	-	0	order three reading levels on a fixed grid
+skills/graphic-designer/frameworks/large-format-and-objects.md	144	bf52fd7d6b80	-	0	size lettering by sight distance on signs and objects
+skills/graphic-designer/frameworks/licensing.md	111	1d2687866677	f111c71817b7	2	record a licence line before any asset enters
+skills/graphic-designer/frameworks/make-then-filter.md	181	330f0e7f300a	-	0	explore routes in words then filter built candidates
+skills/graphic-designer/frameworks/micro-interaction.md	143	ff476010a258	dfc18df26ac5	2	specify purposeful interface motion with timings
+skills/graphic-designer/frameworks/naming.md	104	fb0c79faa7bc	-	0	name exports so they join to ad reports
+skills/graphic-designer/frameworks/packaging-and-finishing.md	228	74143df968b7	014e604365d2	1	prepare dielines, finishes and barcodes for packs
+skills/graphic-designer/frameworks/photo-release.md	69	7beb9370a68b	-	0	hold any picture of a person without release
+skills/graphic-designer/frameworks/photo.md	76	87a5ed929351	98dfe525ab5a	1	accept, crop and retouch photographs honestly
+skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	-	0	check uncoated ink limit and print review list
+skills/graphic-designer/frameworks/print.md	300	5b16c79b1cf0	-	0	set bleed, profiles and resolution for print jobs

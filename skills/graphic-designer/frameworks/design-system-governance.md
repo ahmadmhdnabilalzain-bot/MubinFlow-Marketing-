@@ -86,7 +86,7 @@ re-invents.
   and the `brand_kit` build read the same file.
 - The app gives the agent `brand_kit` (a built kit from signed
   guidelines) and not Figma or Canva; the agent writes the system
-  specification and the change log; a person builds in the client's
+  specification and the change log; the client builds in its own
   tool when needed.
 
 ## Worked example (Tharwa Advisory)
