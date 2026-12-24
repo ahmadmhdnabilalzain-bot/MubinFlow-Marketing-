@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T11:58Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T12:17Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -23,7 +23,7 @@ only, no film, no other model. All its reviews are open (5bl). Nothing
 goes live before his yes; he sees the opening first (5ad). Claude is
 Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5by)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5bz)
 
 - Brief version 11 confirmed; no "live" or "coming soon" mark; Projects
   leads to the contact form; its screens come from project.management
@@ -43,15 +43,17 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   reply. 5by: the interview is an open conversation, as a talk with
   Claude is: no stages, no script; behind a sign-in we ask for
   screenshots. That answered the demo-account question: no demo account.
+- 5bz: a client's chat is never silent (a true sign at once, a word within
+  3 minutes), never reset, never lost; all chats live in the profile.
 
 Nothing waits on him. NEXT FOR HIM: he tries the opening on a laptop and
 a phone, once the lead has found it equal to the picture he picked.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT. 15 files changed since the last reading; the second reader
-   (in-session agent) reads them on `claude/w-line-sweep-15`. Done only
-   when `node tools/line-audit.mjs status` exits 0.
+1. AUDIT. Sweep 15 joined; 3 files changed since. The second reader
+   (in-session agent a6c4c776aa515ec30) shortens the rule cards (digests
+   over 33000 bytes) and reads them, `claude/w-line-sweep-16`. Done when `node tools/line-audit.mjs status` exits 0.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
    RULINGS.md generated; new clashes in `org/settled/more-*.json`.
 3. STUDIES. Joined. Left: scenes drawn by code out of the site builder,
@@ -61,7 +63,8 @@ a phone, once the lead has found it equal to the picture he picked.
    waits for the site order's agents (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE. 2cdbKbznsfPMquDmZo on `claude/w-own-site-go`: the full
    concept of card-b-1 with the chosen screens, one picture, two tries at
-   most. 2fSHW2wf5vguEizvWB on `claude/w-walk-in`: the opening in live
+   most. His pick on the order stands; nothing is filed in his name
+   again: 5bs and 5bt reach the makers as the lead's note. 2fSHW2wf5vguEizvWB on `claude/w-walk-in`: the opening in live
    3D works on a laptop; the lead looked and sent back its look (thick
    separate handhelds, a screen with black bars; the picture shows one
    slim folio), then the phone.
@@ -74,18 +77,19 @@ a phone, once the lead has found it equal to the picture he picked.
   judges, comparison with plain Claude, release gate, second reader);
   2fGFzwUgMhMs6MS6eu `claude/w-agent-tools` (each agent's steps against
   its tools; the missing ones built).
+- THE CHAT: 2fugHNxiJibBiim1Rf `claude/w-live-chat` (5bz: kept at once,
+  turns run behind, live signs, one history).
 - AFTER THE PICK: 2dA6Ng8JydKWHCLXun `claude/w-live-3d-step`;
   2en9pm8Py52AdNsojz `claude/w-site-rehearsal-2` (free run, pick to site,
   lists every place that needed a person).
 - RULES AND MONEY: 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`;
   2grhxeC5FEeqwbHE8U `claude/w-prompt-door` (no agent's prompt, no
-  payment); 2fgbyCxnHJjDYV1T3n `claude/w-concept-gates` (joined, goes
-  on); 2cidvc2yT79PdCtRuQ `claude/w-review-today`.
+  payment); 2cidvc2yT79PdCtRuQ `claude/w-review-today`
+  (first half joined; five open points on the read-back page).
 - RED LIST: 2fESNBNYMWT69qiY9d `claude/w-red-tools-1`;
   2fcmHqKT2ComYMwMTz `claude/w-red-tools-2`.
 - OTHERS: 2h9zmnfdz25z4Zvc5n `claude/w-models-5-6`; 2dRPNkMGN2ZGjRrjYe
-  `claude/w-pool-reach` (joined, full check still to report);
-  2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
+  `claude/w-pool-reach` (joined, full check still to report); 2gq6yhVEz2HPSE4Dmp `claude/w-meaning-search`; 2eJZt1YUgm3EHYGJ8D
   `claude/w-film-debts` (rules due 25 December; the lead enters grades).
 
 ## Code
@@ -93,7 +97,12 @@ a phone, once the lead has found it equal to the picture he picked.
 - Pull request 69 was red on d715b2abb8 (journeys, types, package and
   tools tests); the red list sessions mend it. Merge to `main` when green
   (4bb); `main` is still of 23 December.
-- Joined 11:50Z: profile-kept, call-cost, pool-reach, concept-gates.
+- Joined since 11:50Z: profile-kept, call-cost, pool-reach, concept-gates,
+  review-today (first half), line-sweep-15, red-tools-1 (e317f2c5e4).
+- Tests must read frozen fixtures, never our own live orders: many reds
+  of 12:00Z came from that; 2fcmH mends them.
+- A concept round is priced 39 dollars cold, 4 with the cache: check the
+  cache is read on the first paid call.
   Known red here: test "4qf: the address bar ..." (red before the join).
 - When real-material is joined: its `materials` must be filed in
   `tools/lib/order-profile.mjs` (materialFacts), with a test.
@@ -178,7 +187,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bz. A push of notes alone carries [skip ci].
+- Next ledger number: 5ca. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
