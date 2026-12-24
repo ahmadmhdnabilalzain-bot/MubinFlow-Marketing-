@@ -100,3 +100,21 @@ Line numbers are those of the text as read.
   now the client approves the cuts.
 - skills/video-production/repurposing.md 23-24: vary the hook per version,
   against its own ledger 4df line (first line stays the same).
+- skills/video-production/software-demos.md 6: "a person captures the
+  screen"; now the client does, and every Person tag is the client's.
+- skills/video-production/software-demos.md 118-128, 211: allowed a rebuilt
+  or animated screen; now never rebuilt in code (5bd).
+- skills/video-production/storyboards-and-shot-lists.md 6: "a person
+  shoots"; now the client.
+- skills/video-production/storyboards-and-shot-lists.md 109-110: hold of 1 s
+  plus 0.3 a word; now 1.5 s plus 0.3, the settled figure.
+- skills/video-production/storyboards-and-shot-lists.md 145-147: 130 to 160
+  words a minute; now 2.5 a second, Arabic about 2.
+- skills/video-production/storyboards-and-shot-lists.md 240-242: example
+  hook of 8 words on screen; now 4, as hooks are 4 to 6.
+- skills/video-production/structure.md 14: hook window of 3 s without the
+  settled "landed by 2 s"; added.
+- skills/video-production/talking-head.md 5: "a person films"; now the
+  client.
+- skills/video-production/ugc-and-rights.md 110-111: offered a paid shoot
+  with actors; now a generated scene or the client's own shoot.
