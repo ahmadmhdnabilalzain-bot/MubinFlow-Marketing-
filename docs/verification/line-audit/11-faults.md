@@ -180,3 +180,15 @@ not edited. Faults to mend at source:
   tool of ours does it. Why: 4er, no person in the loop. Packs:
   `playbooks/brief-the-desk.md`, `frameworks/who-does-the-work.md` in
   `skills/compositor/` still hand work to a person: to check.
+- docs/standards/skill-matrix-copywriter.md C03: reference named the ASA CAP
+  Code (UK). Now UAE rules only. Why: 4fq.
+- Same file C05: WhatsApp campaign text as proof; no default register said.
+  Now: a caption; MSA unless asked. Why: 4uf, 4rh.
+- Same file C09: proof was Ramadan marketing emails. Now service mails only.
+  Why: 4uf. Pack: `skills/copywriter/playbooks/email-and-whatsapp.md` and
+  `examples/rimal-ramadan-emails.md` still write campaigns.
+- Same file C12: reference "Umm al-Qura and Gulf moon-sighting". Now the
+  UAE's announced dates. Why: 4fq. Code:
+  `packages/engine/src/marketing/gulf-calendar-table.ts` forecasts from the
+  Saudi Umm al-Qura table.
+- Same file C14: meanings checked in "any Gulf country". Now the UAE (4fq).
