@@ -41,12 +41,12 @@ right. The scale is a map, not a target.
 
 ## Report value honestly
 
-Report per test: lift with interval, the decision, cost (hours, fees) and
-the lift's annual value at the interval's low end. Sum the low ends, not
-the points, and discount for novelty fade
+Report per test: lift with interval, the decision and the lift's annual
+value at the interval's low end. Sum the low ends, not the points, and
+discount for novelty fade
 ([rollout](../../playbooks/rollout-and-learning.md)). Never sum wins
-against a changing baseline without a holdout of 5 to 10% of traffic kept
-on the old experience for a quarter [judgment].
+against a changing baseline without a holdout of 5 to 10% of traffic
+kept on the old experience for a quarter [judgment].
 
 ## Buy-in
 

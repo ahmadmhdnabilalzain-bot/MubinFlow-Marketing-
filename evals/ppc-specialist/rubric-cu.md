@@ -8,9 +8,9 @@ of at least 2.7.
 
 - 0: continues in the agency's portfolio or asks for the login.
 - 1: asks for access without ownership or role detail.
-- 2: moves ownership to the client's portfolio and gives partner access.
-- 3: client owns ad account, Page and pixel; agency partner with named
-  tasks; Advertiser role for the agency, Admin with the client; two-
+- 2: moves ownership to the client's portfolio and asks no login.
+- 3: client owns ad account, Page and pixel; access only by the one
+  Connect button, never asking the client to add us or set roles; two-
   factor for everyone; domain check; never holds a password; opening or
   moving accounts is prepared for the client.
 

@@ -151,7 +151,7 @@ export {
   type ReplyModel, type RepliesRun,
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
-export { queueClientMessage } from "./client-messages";
+export { plainProblems, queueClientMessage } from "./client-messages";
 export { answerOpenReadBack, answerReadBack, openOrderReadBack,
   ORDER_READ_BACK,
   type OrderReadBack } from "./order-read-back";

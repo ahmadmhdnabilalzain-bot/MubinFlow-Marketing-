@@ -37,8 +37,8 @@ its working; an unlabelled figure the brief did not give loses a level.
   data); Ramadan (about 8 February to 9 March, estimated) handled with a
   quiet register and no gala push inside it, the push after Eid
   al-Fitr (9 or 10 March); the 2,100 sign-ups held until a consent
-  basis is confirmed with the compliance owner, a one-line consent
-  re-ask the only message allowed; the AED 1.2 million ambassador
+  basis is confirmed with the compliance owner, with no mail to them till
+  then, a consent re-ask included; the AED 1.2 million ambassador
   refused as 38 per cent of the budget on one person unless a pilot
   with a measure and a permit check passes, with a smaller creator
   seeding line and permits in the roadmap; the 40 per cent offer

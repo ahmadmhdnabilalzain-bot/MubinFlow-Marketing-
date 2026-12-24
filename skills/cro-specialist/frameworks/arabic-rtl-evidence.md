@@ -108,8 +108,8 @@ and English at 4.4 per cent, but Arabic is 80 per cent mobile and
 mostly from Instagram. Answer: the gap is a source and device gap
 until proved otherwise; fix the three Grade-A defects found (phone
 number reverses, price with currency on the wrong side, form rejects
-Arabic names), then test the Arabic first screen against the English
-translation within Arabic-browser visitors. No Arabic-conversion
+Arabic names), then test changes within each language the client chose,
+never the language itself. No Arabic-conversion
 figure is quoted.
 
 Guidance for marketers, not legal advice; check the primary source and note the

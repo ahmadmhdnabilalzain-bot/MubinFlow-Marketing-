@@ -32,7 +32,7 @@ Read on the vendor pages 2026-12-14 [S37400] [S37401] [S37402].
 - Daily cadence: SDK max-age 4 to 5 hours. Hourly cadence: about 10
   minutes. A cache slower than that gives slow learning and an SRM
   warning on the bandit [S37401].
-- Minimum runtime: raise it to 7 days for a UAE shop (weekday and
+- Minimum runtime: raise it to 14 days for a UAE shop (weekday and
   weekend sales differ) [judgment]; it only hides days remaining and
   decisions, it never stops the data.
 - An SRM warning at 0.001 is the vendor's line. This pack reads a
@@ -50,8 +50,8 @@ Read on the vendor pages 2026-12-14 [S37400] [S37401] [S37402].
   is. Too small an MDE for your traffic gives "many days left"
   [S33005].
 - Minimum experiment runtime default 3 days: no decision shows before
-  it. Use 7 or 14 for a UAE shop, whose sales run in weekly cycles
-  [S33005] [judgment on the 7 and 14].
+  it. Use 14 for a UAE shop, whose sales run in weekly cycles
+  [S33005] [judgment on the 14].
 - A ship or roll-back call shows when the criteria are met and one of
   three holds: sequential testing is on (frequentist), the target MDE
   is reached, or the result passes a strict threshold (p below 0.001,

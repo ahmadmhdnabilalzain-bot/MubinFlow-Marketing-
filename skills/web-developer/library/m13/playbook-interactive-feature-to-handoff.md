@@ -3,7 +3,7 @@
 Verified: 2026-12-14
 
 **Trigger**: a client asks for AR, sound, a fluid type system or a
-client-side data feature on a site you build or maintain. For other
+client-side data feature on a site you build. For other
 work use the engineering playbook, `../f4/engineering-build-to-handoff.md`.
 
 **Inputs**: the brief, the audience's devices (analytics or the

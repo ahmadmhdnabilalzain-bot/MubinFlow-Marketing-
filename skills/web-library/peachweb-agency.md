@@ -45,8 +45,8 @@ uses Lenis it is studied only: our builds keep native scroll.
   the visitor scrolls around
 - Techniques: 3d-hero, glb-model, webgl-image, preloader, sound
 - Built with: Three.js, textured planes, a counted preloader (likely)
-- Speed: a single screen model; a percentage preloader hides texture
-  loads
+- Speed: a single screen model; the source hides texture loads behind
+  a percentage preloader, ours shows the list at once
 - Phone: the curve flattens to a vertical list
 - Arabic: mirror the list order and the curve direction
 - Use for: visual and render studios with a campaign portfolio

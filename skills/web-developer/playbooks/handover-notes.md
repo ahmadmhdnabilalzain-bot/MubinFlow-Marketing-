@@ -61,9 +61,8 @@ you, attached to the `landing-page-build`.
   client with staff who edit; add a short screen recording for each
   common change when the staff are not technical. A recording alone
   fails the first time a step changes.
-- **English only, or both languages**: both whenever the staff read
-  Arabic; otherwise English with an Arabic headline of the three things
-  not to touch.
+- **Which language**: the ones the client chose for the order (5bf),
+  none added.
 - **Appendix, or in the notes**: technical detail goes to the appendix;
   the page holds only what the staff do.
 - **Renewal dates**: always on the page: domain, certificate, plugin

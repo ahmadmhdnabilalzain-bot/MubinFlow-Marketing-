@@ -30617,6 +30617,28 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5ci",
+   "source": {
+    "ledger": "5ci",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"keep all screens in english in terms of app screenshot\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The site's panels and product pages take their screens ",
+    "from one list of files; a test refuses an Arabic screen of ",
+    "our apps in it."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

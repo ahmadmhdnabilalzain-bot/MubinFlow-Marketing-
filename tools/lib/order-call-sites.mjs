@@ -64,6 +64,10 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/copy-review-command.mjs',
+    why: 'one paid review of pages already filed, judged from each '
+      + 'product\'s filed facts; it scores and writes nothing for the '
+      + 'order' },
   { file: 'tools/lib/screen-choice-command.mjs',
     why: 'screens are read against the signed brief\'s stock line; the '
       + 'blind reader goes by the picture alone, so no order context' },
