@@ -6,6 +6,7 @@
 // through the knowledge door, each by the seat the machine names. Nothing
 // here is scripted: a seat's answer that is not what was asked for is
 // refused and the step is tried again by the next tick.
+import { searchRevise } from "@payroll/marketing-worker-service";
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { languagesOf } from "../../../tools/lib/social-languages.mjs";
@@ -203,7 +204,9 @@ export function searchDoors(o: DoorOpts): SearchPorts {
 /** The whole wiring of the search order for this host. */
 export function searchWiring(o: DoorOpts & { rules: SearchRules }):
 SearchWiring {
-  return { ports: searchDoors(o), rules: o.rules };
+  // a returned change set is rewritten by the same model door (4er)
+  return { ports: { ...searchDoors(o),
+    revise: searchRevise(o.ask) }, rules: o.rules };
 }
 
 /** The fix door (LEDGER 4rw): the client's own connected WordPress

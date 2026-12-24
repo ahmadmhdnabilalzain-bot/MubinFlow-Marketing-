@@ -44659,6 +44659,19 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/search-revise.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// managing director writes it once. Ids, evidence and ",
+    "counts never move."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/search-revise.test.ts"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/search-set.ts",
    "rules": 4,
    "kinds": "all",

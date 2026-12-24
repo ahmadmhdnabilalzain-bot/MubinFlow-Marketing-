@@ -1,0 +1,7 @@
+# A returned search change set rewritten from the note, 2026-12-24
+# cd packages/worker-service && npx vitest run tests/search-revise
+# Stand-in writer and reader: no real model, no paid call.
+ ✓ tests/search-revise.test.ts > a returned change set is rewritten from the note > changes the words and keeps the id and the evidence
+ ✓ tests/search-revise.test.ts > a returned change set is rewritten from the note > tries again when the fresh read refuses
+ ✓ tests/search-revise.test.ts > a returned change set is rewritten from the note > goes to the managing director after three, then stops
+      Tests  3 passed (3)
