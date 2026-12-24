@@ -5,21 +5,21 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-55 commits touched the pool's map, scope, cards or door in the last day:
-- Record the joined pool files
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
-- Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
-- Record 5bh and 5bi: order of work, Projects as third product
-- Refuse a generated abaya or shayla too; the pack says so
-- Ledger 5bg: the pool is audited line by line; units and brief
-- Brief: batch record; four rulings
-- Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
+86 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the merge
+- Refresh generated files
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
+- Handover rewritten whole; join the night's reviews
+- Mend the red list: cards, product screens, limits, types, stand-ins
+- Ledger entries: rows for the rules a later entry replaced
+- Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 3698 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3700 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes

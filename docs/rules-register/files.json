@@ -22673,7 +22673,7 @@
   },
   {
    "id": "packages/contract/src/marketing-floor-guidelines.ts",
-   "rules": 9,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "// site and writes what a page must consider, as checkable ",
@@ -55254,9 +55254,9 @@
    "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
-    "> we sell on its own. Do not offer it. ⏎ 4. Offer a ",
-    "private line, never a reward for praise: \"Would you like ",
-    "to"
+    "> Advice only: not a service we sell. Do not offer it. ⏎ ",
+    "4. Offer a private line, never a reward for praise: \"Would ",
+    "you like to"
    ],
    "check": "review",
    "reasonKey": "guidance",
