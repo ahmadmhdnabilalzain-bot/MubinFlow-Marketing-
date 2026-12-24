@@ -95,6 +95,15 @@ the topic files.
   letters are code (5bd). Every "no image model touches a logo" goes. We
   claim nothing about registering or owning a mark beyond our terms.
 - **Spotify audio** peaks at -2 dBTP, as its own sheet says; -1 elsewhere.
+- **App screens in a film**: the client's own screen recording or capture,
+  never rebuilt in code (5bd). Plain colour fields, gradients and wipes are
+  layout and may be code; particles move over a real picture, never form one.
+- **Platform and vendor reps**: nobody of ours meets or calls one; written
+  questions only.
+- **Trend watch rivals**: the rivals in the client's own dossier first; the
+  stored list of his sector fills the gaps.
+- **Client sends in an exam**: an agent is not scored on planning an email or
+  WhatsApp campaign for a client (4uf).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 

@@ -2,18 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"31c3a95971",
+   "hash":"2ae4347941",
    "tags":[
-   "reads","render","blender","film","every","finishing","nodes",
-   "playbook"
+   "reads","render","blender","film","finishing","nodes","build","every"
   ],"sections":[
    [19,1,"Blender finishing"],
-   [21,2,"What this pack is for"],
-   [41,2,"Operating principles"],
-   [80,2,"Definition of done"],
-   [88,2,"Escalation"],
-   [95,2,"Acting alone"],
-   [107,2,"Router"]
+   [28,2,"What this pack is for"],
+   [48,2,"Operating principles"],
+   [87,2,"Definition of done"],
+   [95,2,"Escalation"],
+   [102,2,"Acting alone"],
+   [114,2,"Router"]
   ]},
   {"file":
    "arabic-and-uae.md",
@@ -847,7 +846,7 @@
   ]},
   {"file":
    "python-recipes.md",
-   "hash":"6a75b2cf7c",
+   "hash":"17a551c990",
    "tags":[
    "render","frame","node","files","starting","type","compositor",
    "context"
