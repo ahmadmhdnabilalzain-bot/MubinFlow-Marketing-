@@ -19,12 +19,17 @@ export const ROWS = `${POOL}/entries.json`;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const shaOf = (root, rel) => sha(fs.readFileSync(path.join(root, rel)));
 
+/* third parties' picture sheets, fetched here to be read, never in git */
+const FETCHED = `${POOL}/websites/pictures`;
+
 /** Every file of the pool but the register itself, found by walking. */
 export function poolFiles(root, dir = POOL) {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true })
     .flatMap((e) => {
       const rel = `${dir}/${e.name}`;
-      if (e.isDirectory()) return poolFiles(root, rel);
+      if (e.isDirectory()) {
+        return rel === FETCHED ? [] : poolFiles(root, rel);
+      }
       return rel === ROWS ? [] : [rel];
     }).sort();
 }

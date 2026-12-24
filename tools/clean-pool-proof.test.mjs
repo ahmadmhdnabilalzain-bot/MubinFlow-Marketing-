@@ -54,6 +54,12 @@ test('a proof rewritten since its commit is refused', () => {
   put(root, 'docs/run.md', 'the run of light, improved\n');
   assert.match(check(root), /does not stand in the commit/);
 });
+test('fetched picture sheets are not files of the pool', () => {
+  const root = pool();
+  enter(root);
+  put(root, 'clean-pool/websites/pictures/zentry/1.webp', 'a picture');
+  assert.equal(check(root), '');
+});
 test('outside a repository the check stops loudly', () => {
   const root = pool();
   enter(root);
