@@ -1,115 +1,223 @@
 # Line audit unit 4: faults
 
-## Higgsfield sample records (ten files)
+One entry a fault. Line numbers are those before the mend.
 
-Files: `docs/benchmarks/higgsfield/samples-pictures.md`, `-5`, `-6`, `-7`,
-`samples-seedance.md`, `-2`, `samples-video-tools.md`, `-2`, `-3`, `-4`.
-
-- Each, line 7. Was: the mark is "strict and clustered (4 to 7)". Now: rough
-  and clustered, mostly 6 to 9.5. The files' own headings give 6 to 9.2 (one
-  clip 1).
-- Each, "Copy" lines. Was: advice to name artists, brands and studios, copy
-  sequences frame for frame and swap faces, with no warning. Now: a header
-  note says these are records, not orders (`preflight.md`, and the settled
-  model list).
-
-## Higgsfield fact files (six files)
-
-- `video-seedance.md`, `video-cinema-and-kling.md`,
-  `video-other-models.md`, `video-wan-and-happy.md`,
-  `video-tools-and-editing.md`, `tools-and-apps.md`. Was: "pick when" lines
-  route to models, 4K and upscalers we do not use. Now: a "superseded as
-  routing" note, as `image-main-models.md` carries.
-- `video-seedance.md` lines 6-9. Was: samples in `samples-video-1.md` and
-  recipes in `higgsfield-cookbook-2.md`; neither file exists. Now: points at
-  `samples-seedance.md` and `-2.md`.
-- `video-cinema-and-kling.md` line 4. Was: the same missing cookbook. Now:
-  removed.
-- `video-wan-and-happy.md`. Was: "treat Prime as the higher tier and prove on
-  one shot". Now: Prime is not used (`best-tools.md`).
-- `video-tools-and-editing.md`. Was: "Upscale after the film is accepted".
-  Now: no film upscale; only a 720p to 1080p resize.
-- `tools-and-apps.md`. Was: "Pick for client work" host apps; face swap with
-  recorded consent. Now: record only; no face swap or recast at all.
-
-## `docs/benchmarks/launch-gate.md`
-
-- Intro. Was: models, lip-sync step and upscale stood as the plan. Now:
-  "superseded in part" note; re-price before asking for money.
-- PT20 and PT21. Was: a Wan 3.0 proof and a two-upscaler test, with 4K on
-  written ask. Now: dropped.
-- "Rules of the run" and "Total". Was: cites
-  `skills/gemini/prices-and-quotas.md`, which does not exist. Now: removed.
-- "Total". Was: "upscaled in the edit". Now: resized.
-
-## `docs/benchmarks/logo-identity/`
-
-- `01-process.md`. Was: two routes, never more. Now: five, recommended first.
-- `01-process.md`. Was: three rounds with a price for each extra one. Now:
-  two, no third; a changed brief is a new order.
-- `01-process.md`. Was: no generated picture is ever the logo. Now: our
-  picture models draw the symbol, made a clean vector master.
-- `01-process.md`. Was: "why three" rounds section. Now: what a round is.
-- `02-arabic-english.md`. Was: a blind test of five people. Now: a
-  render-and-read check.
-- `02-arabic-english.md`, Fonts. Was: silent on the kit's Arabic face. Now:
-  IBM Plex Sans Arabic unless the brand has one.
-- `03-scale.md`. Was: one mark shape; SVG favicon, manifest and Android
-  layers missing. Now: names the files that write them.
-- `04-deliverables.md`. Was: status column shows files still to add. Now:
-  marked as studied; `file-matrix.ts` is current.
-- `05-format-capability.md`. Was: a native AI file on request, quoted. Now:
-  not written or offered.
-- `05-format-capability.md`. Was: build list and Illustrator purchase read as
-  open. Now: marked as studied; Illustrator dropped from owner decisions.
-- `README.md`. Was: two routes, AI note, missing formats read as current. Now:
-  "superseded in part" note, five routes, no AI file.
-
-## `docs/benchmarks/makers/` (first part)
-
-- `fal-gaps.md`, top. Was: route verdicts read as our routes. Now: a
-  "record only" note with the allowed models.
-- `fal-gaps.md`, "What to know". Was: add hidden names, then add the Happy
-  Wan rows. Now: both are done; the two unadded rows are named.
-- `finish-sync.md`. Was: lip-sync job design with no word that we do not run
-  it. Now: "record only" note. Also a repeated sentence removed.
-- `finish-upscale.md`. Was: upscaler choice "which route, for what". Now:
-  "record only" note.
-- `finish-eleven.md`, "For our system". Was: lip-sync after a dub as a Sync
-  job. Now: no lip-sync on the finished film.
-- `google-current-gaps.md`. Was: names adapters that are not in the package;
-  Veo and upscale read as open. Now: "record only" note.
-- `picture-index.md`. Was: render Arabic in layout "until our tests pass";
-  cheapest pack shot is Seedream; take the cheaper maker route. Now: no words
-  generated in a picture; Nano Banana 3 for the pack shot; route line gone.
-- `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`,
-  `picture-seedream-5-5.md`, `picture-soul.md`. Was: nothing said which
-  models and steps are ours. Now: "record only" note.
-
-## `docs/benchmarks/makers/` (film pages)
-
-- `routing-refresh.md`, top, sections 6 and 8. Was: "no 4K unless the client
-  asks in writing"; upscale "only when the brief asks". Now: no 4K at all;
-  upscale is a record only.
-- `samples-flux3-image.md`, `samples-flux3-video.md`,
-  `samples-gemini-omni.md`, `samples-kling-4.md`, `samples-minimax-h3.md`,
-  `samples-veo.md`, `samples-wan-grok-notes.md`. Was: "Copy" and "Lessons"
-  lines read as orders, some asking for generated words or 4K. Now: a
-  "record only" note.
-- `video-alibaba.md`, `video-flux.md`, `video-google.md`, `video-grok.md`,
-  `video-kling.md`, `video-minimax.md`, `video-index.md`. Was: nothing said
-  which film models are ours. Now: a "record only" note.
-- `video-google.md`, `video-index.md`. Was: "our `google-film.ts` targets
-  Omni". Now: removed; no such file.
-- `finish-sync.md`. Was: figures held by "our `lipsync-models.ts`". Now:
-  removed; no such file.
-- `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`, last section. Was:
-  "what our adapter covers/lacks" for adapter files that do not exist. Now:
-  section removed (it described code, not the maker).
-
-## `docs/benchmarks/melissaortarealtor.md`
-
-- "What the app must make". Was: Remotion, Seedance 2.5, lip-sync as a
-  separate step and ElevenLabs music as routes, and a character holding her
-  face. Now: Muse Video 2 or Happy Wan; no lip-sync; no generated music; an
-  invented character, never a real face.
+- `docs/benchmarks/higgsfield/samples-pictures.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-pictures.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-pictures-5.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-pictures-5.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-pictures-6.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-pictures-6.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-pictures-7.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-pictures-7.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-seedance.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-seedance.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-seedance-2.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-seedance-2.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-video-tools.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-video-tools.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-video-tools-2.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-video-tools-2.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-video-tools-3.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-video-tools-3.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/samples-video-tools-4.md` line 6.
+  Said the mark is "strict, 4 to 7"; now "rough, mostly 6 to 9.5"; the file's
+  own headings contradicted it.
+- `docs/benchmarks/higgsfield/samples-video-tools-4.md` line 6.
+  "Copy" lines told agents to copy named artists and brands and swap faces;
+  now a header note says records, not orders.
+- `docs/benchmarks/higgsfield/tools-and-apps.md` line 8.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/tools-and-apps.md` line 40.
+  Said "pick for client work" including face swap; now record only, no face
+  swap or recast; owner rule.
+- `docs/benchmarks/higgsfield/video-cinema-and-kling.md` line 4.
+  Cited a cookbook file that does not exist; removed.
+- `docs/benchmarks/higgsfield/video-cinema-and-kling.md` line 4.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/video-other-models.md` line 4.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/video-seedance.md` line 7.
+  Cited two files that do not exist; now the real samples files.
+- `docs/benchmarks/higgsfield/video-seedance.md` line 7.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/video-tools-and-editing.md` line 5.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/video-tools-and-editing.md` line 53.
+  Said upscale after acceptance; now no film upscale, only a 720p to 1080p
+  resize; no generation upscaler.
+- `docs/benchmarks/higgsfield/video-wan-and-happy.md` line 6.
+  "Pick when" lines routed to models, 4K and upscalers we do not use; now a
+  "superseded as routing" note; agents would pick a barred tool.
+- `docs/benchmarks/higgsfield/video-wan-and-happy.md` line 27.
+  Said prove Prime as the higher tier; now Prime is not used.
+- `docs/benchmarks/launch-gate.md` line 8.
+  Models, lip-sync and upscale stood as the plan; now "superseded in part",
+  re-price before asking for money.
+- `docs/benchmarks/launch-gate.md` line 21.
+  Cited a prices file that does not exist; removed.
+- `docs/benchmarks/launch-gate.md` line 207.
+  PT20 and PT21 planned a Wan 3.0 proof, two upscalers and 4K; dropped, none
+  is a route.
+- `docs/benchmarks/launch-gate.md` line 244.
+  Said tests are upscaled; now resized to 1080p.
+- `docs/benchmarks/logo-identity/01-process.md` line 22.
+  Said two routes, never more; now five, recommended first.
+- `docs/benchmarks/logo-identity/01-process.md` line 35.
+  Sold three rounds and priced extras; now two, no third, a changed brief is a
+  new order.
+- `docs/benchmarks/logo-identity/01-process.md` line 42.
+  "Why three" rounds section; now what a round is.
+- `docs/benchmarks/logo-identity/01-process.md` line 55.
+  Said no generated picture is the logo; our models draw the symbol, made a
+  clean vector master.
+- `docs/benchmarks/logo-identity/02-arabic-english.md` line 59.
+  Asked for a blind test of five people; now render-and-read check.
+- `docs/benchmarks/logo-identity/02-arabic-english.md` line 83.
+  Silent on the Arabic face; now IBM Plex Sans Arabic by default.
+- `docs/benchmarks/logo-identity/03-scale.md` line 23.
+  Said the package has one mark shape; it takes small masters.
+- `docs/benchmarks/logo-identity/03-scale.md` line 37.
+  Said SVG favicon and manifest missing; favicon.ts writes them.
+- `docs/benchmarks/logo-identity/03-scale.md` line 49.
+  Said Android layers not written; app-icons.ts writes them.
+- `docs/benchmarks/logo-identity/04-deliverables.md` line 13.
+  Status column read as current; now marked as studied.
+- `docs/benchmarks/logo-identity/05-format-capability.md` line 87.
+  Offered a native AI file on request; not written or offered.
+- `docs/benchmarks/logo-identity/05-format-capability.md` line 99.
+  Build list and Illustrator purchase read as open; marked as studied,
+  Illustrator removed.
+- `docs/benchmarks/logo-identity/README.md` line 7.
+  Old plan read as current; now "superseded in part" note.
+- `docs/benchmarks/logo-identity/README.md` line 61.
+  Said two routes; now five and two rounds.
+- `docs/benchmarks/logo-identity/README.md` line 85.
+  Kept a paid-tool native AI note; now no native AI file.
+- `docs/benchmarks/makers/fal-gaps.md` line 8.
+  Route verdicts read as our routes; now record only, allowed models.
+- `docs/benchmarks/makers/fal-gaps.md` line 14.
+  Said to add Happy Wan rows and names; both are already done.
+- `docs/benchmarks/makers/finish-eleven.md` line 119.
+  Said lip-sync after a dub is a job; no lip-sync on a finished film.
+- `docs/benchmarks/makers/finish-sync.md` line 9.
+  Lip-sync job design with no word we do not run it; record note.
+- `docs/benchmarks/makers/finish-sync.md` line 34.
+  Cited `lipsync-models.ts`, which does not exist (also line 118).
+- `docs/benchmarks/makers/finish-sync.md` line 43.
+  Repeated sentence removed.
+- `docs/benchmarks/makers/finish-upscale.md` line 11.
+  Upscaler route table read as ours; now record only.
+- `docs/benchmarks/makers/google-current-gaps.md` line 7.
+  Named absent adapters, Veo and upscale as open; now record only.
+- `docs/benchmarks/makers/picture-gpt-image-2-6.md` line 8.
+  Nothing said which models are ours; now record only.
+- `docs/benchmarks/makers/picture-gpt-image-2-6.md` line 107.
+  Described an adapter file that does not exist; section removed.
+- `docs/benchmarks/makers/picture-index.md` line 24.
+  Told agents to take a cheaper maker route; removed (and record note added at
+  line 5).
+- `docs/benchmarks/makers/picture-index.md` line 32.
+  Allowed Arabic in the model once tests pass; no words generated.
+- `docs/benchmarks/makers/picture-index.md` line 37.
+  Cheapest pack shot was Seedream; now Nano Banana 3.
+- `docs/benchmarks/makers/picture-nano-banana-3.md` line 7.
+  Nothing said which models are ours; now record only.
+- `docs/benchmarks/makers/picture-nano-banana-3.md` line 92.
+  Described an adapter file that does not exist; section removed.
+- `docs/benchmarks/makers/picture-seedream-5-5.md` line 7.
+  Nothing said which models are ours; now record only.
+- `docs/benchmarks/makers/picture-soul.md` line 7.
+  Nothing said which models are ours; now record only.
+- `docs/benchmarks/makers/routing-refresh.md` line 8.
+  Allowed 4K on written ask; now no 4K at all.
+- `docs/benchmarks/makers/routing-refresh.md` line 160.
+  Upscale "only when asked"; now record only, none used.
+- `docs/benchmarks/makers/routing-refresh.md` line 260.
+  Allowed a 4K size on written ask; removed.
+- `docs/benchmarks/makers/samples-flux3-image.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-flux3-video.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-gemini-omni.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-kling-4.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-minimax-h3.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-veo.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/samples-wan-grok-notes.md` line 10.
+  Showcase "Copy" lines read as orders; now a record only note.
+- `docs/benchmarks/makers/video-alibaba.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-flux.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-google.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-grok.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-index.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-kling.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-minimax.md` line 6.
+  Nothing said which film models are ours; now record only.
+- `docs/benchmarks/makers/video-google.md` line 113.
+  Cited absent `google-film.ts`; removed.
+- `docs/benchmarks/makers/video-index.md` line 19.
+  Cited absent `google-film.ts`; removed.
+- `docs/benchmarks/melissaortarealtor.md` line 90.
+  Offered Remotion, which is not used; removed.
+- `docs/benchmarks/melissaortarealtor.md` line 94.
+  Offered Seedance 2.5; now Muse Video 2 or Happy Wan.
+- `docs/benchmarks/melissaortarealtor.md` line 98.
+  Offered lip-sync as a separate step; removed, client films it.
+- `docs/benchmarks/melissaortarealtor.md` line 107.
+  Offered generated music; none until the agency plan.
+- `docs/benchmarks/melissaortarealtor.md` line 120.
+  A character holding the presenter's face; now an invented adult character,
+  never a real face.
+- `docs/benchmarks/makers/fal-catalogue.md` line 11.
+  Full list read as usable; now record only with what we use and bar.
