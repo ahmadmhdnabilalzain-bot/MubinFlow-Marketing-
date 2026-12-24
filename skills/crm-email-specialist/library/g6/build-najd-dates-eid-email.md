@@ -1,5 +1,7 @@
 # Example: Najd Dates, a bilingual Eid gift-box email
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Fictional client: Najd Dates, an online date and gift-box shop in the

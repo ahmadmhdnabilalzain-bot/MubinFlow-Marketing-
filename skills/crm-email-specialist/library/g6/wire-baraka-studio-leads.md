@@ -1,5 +1,7 @@
 # Example: Baraka Studio, a lead from form to first reply
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Fictional client: Baraka Studio, a boutique fitness studio in the

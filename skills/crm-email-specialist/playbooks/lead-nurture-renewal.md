@@ -1,5 +1,7 @@
 # Playbook: lead nurture and renewal reminders
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: a lead-generation or B2B client, a service with annual

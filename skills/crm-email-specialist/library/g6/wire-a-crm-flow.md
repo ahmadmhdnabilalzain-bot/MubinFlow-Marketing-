@@ -1,5 +1,7 @@
 # Playbook: wire a lead from form to CRM to first message
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 For a client who needs a form, a CRM, an owner and a first reply to
