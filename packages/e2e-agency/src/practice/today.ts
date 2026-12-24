@@ -50,20 +50,29 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
   const service = client.service as MarketingIntakeService;
   const ref = service === "website" ? client.id
     : marketingChatKey(client.id, service);
-  const said = (r: { ok: boolean; say?: string; code?: string;
-    message?: string }): Said => r.ok ? { ok: true, say: r.say ?? "" }
-    : { ok: false, code: r.code ?? "refused", message: r.message ?? "" };
+  type Reply = { ok: boolean; say?: string; code?: string;
+    message?: string };
+  // the live app names the job around the whole turn, the file reader
+  // included, and shows the record: a refused turn's honest line too
+  const turn = async (run: () => Promise<Reply>): Promise<Said> => {
+    const r = await asSeat("client-onboarding", client.service, run);
+    if (r.ok) return { ok: true, say: r.say ?? "" };
+    const held = await chat.state(ref);
+    const last = held.ok ? held.record.turns.at(-1) : undefined;
+    return last?.from === "agent" ? { ok: true, say: last.text }
+      : { ok: false, code: r.code ?? "refused", message: r.message ?? "" };
+  };
   const sent: { name: string; content: string }[] = [];
   const interview: Interview = {
-    start: async () => said(await chat.start({ client: client.id,
+    start: () => turn(() => chat.start({ client: client.id,
       order: `o-${client.id}`, service })),
     say: async (words, files) => {
       for (const f of files) sent.push({ name: f.name,
         content: new TextDecoder().decode(f.bytes) });
-      return said(files.length ? await chat.upload(ref, files, words)
-        : await chat.reply(ref, words));
+      return turn(() => files.length ? chat.upload(ref, files, words)
+        : chat.reply(ref, words));
     },
-    approve: async () => said(await chat.approve(ref)),
+    approve: () => turn(() => chat.approve(ref)),
     safeRoad: async () => {
       const r = await chat.state(ref);
       return r.ok && r.record.safeRoad !== undefined;

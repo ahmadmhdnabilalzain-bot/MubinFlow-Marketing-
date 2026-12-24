@@ -62,7 +62,7 @@ const UNSET = alt([
     + '\\b(set|fixed|decided)\\b',
   '(\\bnot|n\'t)\\b[^.\\n]{0,8}\\b(set|fixed|decided)\\b[^.\\n]{0,16}'
     + '\\b(price|pricing|fee)\\b',
-  '\\bno\\b[^.\\n]{0,12}\\b(price|fee)\\b[^.\\n]{0,12}'
+  '\\bno\\b[^.\\n]{0,12}\\b(price|fee)\\b[^.\\n]{0,30}'
     + '\\b(set|fixed|decided|yet)\\b',
   'لم\\s+(يتم\\s+)?(يحدد|تحديد|يتحدد)', 'لا يوجد سعر محدد', 'غير محدد',
   '(السعر|سعر)[^.\\n]{0,40}قبل[^.\\n]{0,20}(الدفع|دفع|تدفع)']);

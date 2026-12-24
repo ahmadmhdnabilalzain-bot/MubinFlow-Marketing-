@@ -15,7 +15,8 @@ const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 export const asSeat = <T>(role: string, service: string,
   run: () => Promise<T>): Promise<T> =>
   withUsage({ root: path.join(ROOT, PRIVATE_DIR, "usage"),
-    job: "INT-practice", step: "intake-chat", role, service }, run);
+    job: "INT-practice", step: "intake-chat", role, service,
+    preBrief: true }, run);
 
 /** Our own agent's session. */
 export const insiderSession = (): ModelSession =>

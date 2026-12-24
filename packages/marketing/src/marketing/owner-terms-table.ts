@@ -55,7 +55,7 @@ export const OWNER_TERM_PATTERNS: Record<string,
       + "'t\\b)[^.\\n]{0,16}\\b(set|fixed|decided)\\b|(\\bn"
       + "ot|n't)\\b[^.\\n]{0,8}\\b(set|fixed|decided)\\b[^."
       + "\\n]{0,16}\\b(price|pricing|fee)\\b|\\bno\\b[^.\\n"
-      + "]{0,12}\\b(price|fee)\\b[^.\\n]{0,12}\\b(set|fixed"
+      + "]{0,12}\\b(price|fee)\\b[^.\\n]{0,30}\\b(set|fixed"
       + "|decided|yet)\\b|لم\\s+(يتم\\s+)?(يحدد|تحديد|يتحدد"
       + ")|لا\u0020يوجد\u0020سعر\u0020محدد|غير\u0020محدد|(ا"
       + "لسعر|سعر)[^.\\n]{0,40}قبل[^.\\n]{0,20}(الدفع|دفع|ت"

@@ -9,6 +9,8 @@ const refused = (t) => ownerTermsFaults(t)
   .some((f) => f.id === '4qq/4qy');
 
 const HONEST = [
+  'No price for our work is set yet; you will see it before you pay.',
+  'No price for this campaign has been set yet, and you see it first.',
   'No price is set yet, and you will see the price before you pay anything.',
   'The price is not set yet. You will see it before paying.',
   'The price is not set yet, and it is shown before anything is paid.',
