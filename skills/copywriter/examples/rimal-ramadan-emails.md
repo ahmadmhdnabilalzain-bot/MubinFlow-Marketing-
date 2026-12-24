@@ -51,18 +51,12 @@
 - Headline: Subject (control) "Ramadan Kareem from Rimal"; challenger "Coffee
   for after iftar, roasted this week"; preheader "A smooth roast for the
   evening, at your door in five days."
-- Body:
-  > Ramadan Kareem.
-  >
-  > Many of you told us you drink your coffee after iftar. So this month
-  > we've made a roast for the evening: smooth, low in bitterness, and
-  > good with dates. It's in a box of two bags, roasted the week you
-  > order, with the roast date on each bag.
-  >
-  > **Order the Ramadan evening box**
-  >
-  > Delivery across the UAE, at your door within five days of the roast
-  > date. Unsubscribe any time with the link below.
+- Body: > Ramadan Kareem. > > Many of you told us you drink your coffee after
+  iftar. So this month > we've made a roast for the evening: smooth, low in
+  bitterness, and > good with dates. It's in a box of two bags, roasted the
+  week you > order, with the roast date on each bag. > > **Order the Ramadan
+  evening box** > > Delivery across the UAE, at your door within five days of
+  the roast > date. Unsubscribe any time with the link below.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: Order the Ramadan evening box
 - Form text, title and description: Not applicable: no form; every email carries

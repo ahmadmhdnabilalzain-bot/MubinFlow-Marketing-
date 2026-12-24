@@ -66,7 +66,7 @@
   AED 750. Ask for a free call." ar "خدمات مسك
   الدفاتر وأسعارها | بيان"; "ما تشمله خدمة مسك الدفاتر الشهرية وكلفتها
   في دبي، ابتداءً من 750 درهماً في الشهر. اطلب مكالمة مجانية."
-- Evidence: c1, c3, c4.
+- Evidence: c1, c3, c4. Prices are the fictional client's. [judgment]
 
 ### Contact
 - Path: `/contact`

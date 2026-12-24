@@ -1,0 +1,195 @@
+Pack lane: copywriter. 2026-12-24. All 166 files read whole.
+Key: path | lines added/removed | what was mended (from the diff).
+
+SKILL.md | +1 -1 | not orderable/not sold
+ambition-index.md | no change
+checklists/arabic-calques-and-surfaces.md | +2 -1 | settled wording
+checklists/arabic-review.md | +2 -2 | meetings, calls, interviews
+checklists/arabic-text-hygiene.md | no change
+checklists/claims-and-policy.md | +13 -8 |
+  meetings, calls, interviews; lengths and timings; rivals, claims, proof
+checklists/close-and-escalate.md | no change
+checklists/pre-handoff.md | no change
+checklists/sms-send-test.md | +7 -3 |
+  meetings, calls, interviews; not orderable/not sold
+examples/assessment-copy-daleel.md | +1 -1 | meetings, calls, interviews
+examples/bayan-website-copy.md | +14 -10 | settled wording
+examples/car-hire-price-condition.md | no change
+examples/car-wash-radio.md | +2 -1 | not orderable/not sold
+examples/daleel-search-ads.md | +4 -3 | settled wording
+examples/daleel-video-script.md | +6 -6 | settled wording
+examples/fragrance-test-rule.md | no change
+examples/furniture-offer-vat.md | no change
+examples/gym-promise-check.md | no change
+examples/hamra-recall-notice.md | +1 -0 | not orderable/not sold
+examples/laundry-typical-figure.md | no change
+examples/noura-micro-business.md | +2 -2 | Arabic when asked/register
+examples/optician-implied-defects.md | no change
+examples/raha-reopening-platform.md | +5 -3 |
+  meetings, calls, interviews; Arabic when asked/register
+examples/rasid-instalment-strings.md | no change
+examples/rimal-instagram-captions.md | +2 -1 | settled wording
+examples/rimal-ramadan-emails.md | +3 -0 | settled wording
+examples/rimal-ramadan-whatsapp.md | +3 -0 | settled wording
+examples/sahaab-landing-page.md | +1 -1 | settled wording
+examples/tharwa-article.md | +7 -7 | meetings, calls, interviews
+frameworks/ad-script-craft.md | +12 -7 |
+  Arabic when asked/register; lengths and timings
+frameworks/ad-script-fields.md | no change
+frameworks/arabic-address-gender.md | +6 -10 | settled wording
+frameworks/arabic-craft.md | +10 -7 | lengths and timings
+frameworks/awareness-stages.md | no change
+frameworks/british-house-style.md | +5 -4 | lengths and timings
+frameworks/claim-research.md | +2 -1 | rivals, claims, proof
+frameworks/copy-patterns-at-scale.md | +6 -5 | Arabic when asked/register
+frameworks/copy-rejections.md | +2 -1 | settled wording
+frameworks/copy-structures.md | no change
+frameworks/editing-passes.md | +2 -2 | settled wording
+frameworks/headlines-hooks-ctas.md | +10 -8 | lengths and timings
+frameworks/hook-starter-bank.md | no change
+frameworks/localisation-transcreation.md | no change
+frameworks/machine-text-marks.md | +6 -4 |
+  Arabic when asked/register; lengths and timings
+frameworks/opening-situation.md | no change
+frameworks/persuasion-and-manipulation.md | +2 -1 | settled wording
+frameworks/policy-safe-wording.md | +4 -5 |
+  unchecked claims reworded; rivals, claims, proof
+frameworks/proofreader-marks-and-error-count.md | no change
+frameworks/readability-scanning-microcopy.md | no change
+frameworks/regulated-wording-by-regulator.md | +3 -3 |
+  unchecked claims reworded; rivals, claims, proof
+frameworks/sector-fmcg.md | +4 -3 | unchecked claims reworded
+frameworks/sector-government.md | +6 -5 | Arabic when asked/register
+frameworks/sector-hospitality.md | +4 -2 | Arabic when asked/register
+frameworks/sector-luxury.md | +5 -4 |
+  meetings, calls, interviews; Arabic when asked/register
+frameworks/sector-real-estate.md | +6 -4 | Arabic when asked/register
+frameworks/site-text-we-write.md | +2 -1 | settled wording
+frameworks/social-search-words.md | +7 -5 |
+  Arabic when asked/register; lengths and timings
+frameworks/specificity-proof-claims.md | +3 -3 | rivals, claims, proof
+frameworks/static-ad-copy-formats.md | +3 -4 | rivals, claims, proof
+frameworks/testing-copy.md | +2 -1 | not orderable/not sold
+frameworks/ux-writing-and-content-design.md | +3 -3 | settled wording
+frameworks/verbal-hooks-retention.md | +8 -5 |
+  not orderable/not sold; Arabic when asked/register; lengths and timings
+frameworks/voice-of-customer.md | +3 -2 | meetings, calls, interviews
+frameworks/website-copy-kit.md | +2 -1 | lengths and timings
+frameworks/website-system-copy.md | +9 -6 | lengths and timings
+frameworks/writing-for-screen.md | no change
+frameworks/writing-for-search-and-ai.md | +2 -2 | lengths and timings
+g2-index.md | no change
+l8-index.md | no change
+library/ambition/ambition-first-method.md | no change
+library/ambition/before-after-first-screens.md | +8 -9 | settled wording
+library/ambition/how-the-best-write.md | +5 -7 |
+  unchecked claims reworded; lengths and timings
+library/ambition/index.md | no change
+library/ambition/top-company-self-check.md | no change
+library/d22/creator-scripts-choosing.md | +6 -6 |
+  not orderable/not sold; unchecked claims reworded; lengths and timings
+library/d22/index.md | no change
+library/g2/behavioural-levers.md | +2 -2 | lengths and timings
+library/g2/challenge-a-brief.md | no change
+library/g2/competitor-message-map.md | +2 -3 | rivals, claims, proof
+library/g2/copy-learning-log.md | no change
+library/g2/g2-marketplace-rimal.md | +1 -1 | settled wording
+library/g2/g2-message-house.md | no change
+library/g2/g2-offer-frames.md | no change
+library/g2/g2-paid-social-rimal.md | +1 -1 | Arabic when asked/register
+library/g2/guarantees-and-risk-reversal.md | no change
+library/g2/idea-methods.md | no change
+library/g2/index.md | no change
+library/g2/insight-and-tension.md | no change
+library/g2/jobs-and-segments.md | +2 -2 | settled wording
+library/g2/long-vs-short-copy.md | no change
+library/g2/marketplace-copy.md | +4 -4 |
+  unchecked claims reworded; lengths and timings
+library/g2/message-house.md | no change
+library/g2/objection-mining.md | +2 -1 | meetings, calls, interviews
+library/g2/offer-and-price-framing.md | no change
+library/g2/paid-social-copy.md | +2 -2 | Arabic when asked/register
+library/l8/ad-script-shapes.md | +5 -3 | picture models
+library/l8/app-store-copy.md | no change
+library/l8/arabic-saj-and-wordplay.md | +6 -6 | Arabic when asked/register
+library/l8/award-jury-copy.md | no change
+library/l8/billboard-and-speech.md | no change
+library/l8/brochure-deck-packaging.md | +2 -1 |
+  not orderable/not sold; lengths and timings
+library/l8/case-study-and-white-paper.md | +3 -2 |
+  meetings, calls, interviews; Arabic when asked/register
+library/l8/copy-operations-and-mentoring.md | no change
+library/l8/defend-and-concede.md | +5 -4 |
+  meetings, calls, interviews; rivals, claims, proof
+library/l8/email-craft.md | +2 -1 | not orderable/not sold; lengths and timings
+library/l8/ghostwriting.md | +5 -5 |
+  meetings, calls, interviews; Arabic when asked/register
+library/l8/humour.md | no change
+library/l8/index.md | no change
+library/l8/job-ads.md | +1 -1 | meetings, calls, interviews
+library/l8/l8-board-and-lockup-sahaab.md | no change
+library/l8/l8-case-study-najm.md | no change
+library/l8/l8-store-listing-rasid.md | no change
+library/l8/plain-language-access.md | +1 -1 | settled wording
+library/l8/push-and-chatbot-copy.md | no change
+library/l8/rhetoric-and-rhythm.md | +1 -1 | settled wording
+library/l8/site-copy.md | +3 -2 | lengths and timings
+library/l8/story-craft.md | no change
+library/l8/writer-designer-pair.md | no change
+owner-terms.md | generated, not edited (OWNER_TERMS)
+playbooks/arabic-copy-and-transcreation.md | no change
+playbooks/assess-new-client.md | +4 -3 | settled wording
+playbooks/brand-platform-and-launch-film.md | +5 -2 | Arabic when asked/register
+playbooks/brand-voice-and-messaging.md | +8 -6 |
+  meetings, calls, interviews; Arabic when asked/register
+playbooks/creator-scripts.md | +16 -11 |
+  Arabic when asked/register; rivals, claims, proof
+playbooks/crisis-and-recall-copy.md | +3 -0 | settled wording
+playbooks/edit-proof-self-check.md | no change
+playbooks/email-and-whatsapp.md | +12 -5 |
+  meetings, calls, interviews; not orderable/not sold; Arabic when asked/registe
+playbooks/fintech-instalment-copy.md | no change
+playbooks/first-screen-company-site.md | +15 -16 | lengths and timings
+playbooks/founder-led-scripts.md | +2 -2 | meetings, calls, interviews
+playbooks/landing-page-copy.md | no change
+playbooks/long-form-and-podcast-scripts.md | +4 -2 | lengths and timings
+playbooks/mentoring-and-editing-writers.md | +2 -2 | settled wording
+playbooks/micro-budget-business.md | +10 -5 | meetings, calls, interviews
+playbooks/names-and-taglines.md | +6 -4 | settled wording
+playbooks/paid-ad-copy.md | +6 -4 | lengths and timings; rivals, claims, proof
+playbooks/press-and-announcements.md | +4 -1 | meetings, calls, interviews
+playbooks/product-descriptions.md | +4 -3 | rivals, claims, proof
+playbooks/radio-copy.md | +13 -9 |
+  Arabic when asked/register; lengths and timings
+playbooks/seasonal-copy.md | +13 -10 |
+  meetings, calls, interviews; Arabic when asked/register; unchecked claims rewo
+playbooks/seo-article.md | +5 -3 |
+  meetings, calls, interviews; lengths and timings
+playbooks/social-captions.md | +7 -5 |
+  Arabic when asked/register; rivals, claims, proof
+playbooks/video-and-reel-scripts.md | +22 -15 |
+  not orderable/not sold; Arabic when asked/register; lengths and timings
+playbooks/website-order-copy-run.md | +2 -1 | settled wording
+scripts/price-base.mjs | no change
+scripts/price-base.test.mjs | no change
+scripts/promise-check.mjs | no change
+scripts/promise-check.test.mjs | no change
+scripts/radio-check.mjs | no change
+scripts/radio-check.test.mjs | no change
+scripts/store-copy-check.mjs | no change
+scripts/store-copy-check.test.mjs | no change
+scripts/tension-markers.mjs | no change
+scripts/tension-markers.test.mjs | no change
+scripts/test-decision.mjs | no change
+scripts/test-decision.test.mjs | no change
+scripts/title-check.mjs | no change
+scripts/title-check.test.mjs | no change
+scripts/typical-figure.mjs | no change
+scripts/typical-figure.test.mjs | no change
+sources.md | no change
+templates/assessment-copy.md | no change
+templates/copy-deliverable.md | no change
+templates/website-copy.md | +7 -5 |
+  Arabic when asked/register; lengths and timings
+tools.md | +12 -7 | not orderable/not sold; rivals, claims, proof
+uae.md | +21 -14 | meetings, calls, interviews; Arabic when asked/register

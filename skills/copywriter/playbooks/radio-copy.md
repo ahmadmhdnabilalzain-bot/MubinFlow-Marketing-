@@ -16,27 +16,24 @@ ask the strategist and name no listening figure that you were not given.
 
 ## Facts that shape the copy
 
-- A thirty-second spot holds about 75 spoken words in English, a
-  fifteen-second spot about half [S84]. Treat 75 as the ceiling and write
-  to about 65 for :30 and 33 for :15, so there are pauses, sound and the
-  legal line [judgment].
+- A thirty-second spot holds about 75 spoken words in English, a fifteen-second
+  spot about half [S84]. Treat 75 as the ceiling and write to about 65 for :30
+  and 33 for :15, so there are pauses, sound and the legal line [judgment].
 - The first words of a spot are heard least clearly, and a message
   needs repeating to register [S84]. Put the brand in after the first
   two or three seconds, and say it at least twice in :30 and once plus
   the end tag in :15 [judgment].
-- UAE stations are bought by language. The station lists name English
-  music and talk stations (for example Virgin Radio Dubai, Dubai 92, Dubai
-  Eye), Arabic stations (for example Al Khaleejiya, Emarat FM, Abu Dhabi
-  FM) and stations for other communities (for example Radio Mirchi and
-  Suno 102.4) [S85][S86]. Which language each station serves, and its
-  audience, comes from the plan [judgment]; stations and formats
-  change, so confirm every one before writing.
-- Languages differ in how many syllables a word carries and how fast
-  they are spoken, so a word count that fits one language fails in
-  another. A study of seven languages found that information density
-  and speech rate trade off against each other. [S89] The abstract does
-  not name Arabic, so the Arabic word budget below is a working figure
-  to measure on the first job. [judgment]
+- UAE stations are bought by language. The station lists name English music and
+  talk stations (for example Virgin Radio Dubai, Dubai 92, Dubai Eye), Arabic
+  stations (for example Al Khaleejiya, Emarat FM, Abu Dhabi FM) and stations
+  for other communities (for example Radio Mirchi and Suno 102.4) [S85][S86].
+  Which language each station serves, and its audience, comes from the plan
+  [judgment]; stations and formats change, so confirm every one before writing.
+- Languages differ in how many syllables a word carries and how fast they are
+  spoken, so a word count that fits one language fails in another. A study of
+  seven languages found that information density and speech rate trade off
+  against each other. [S89] The abstract does not name Arabic, so the Arabic
+  word budget below is a working figure to measure on the first job. [judgment]
 - Broadcasters need a written specification and clear the spot before
   airing; ask each station for its lead time [judgment]. The sound
   designer holds the audio specifications (`sound-designer` pack, its
@@ -45,9 +42,8 @@ ask the strategist and name no listening figure that you were not given.
 
 ## Steps
 
-1. **Pin the spot.** Station language, length, flight, the one action.
-   Done when the line "after hearing this, the listener will ..." has
-   one verb.
+1. **Pin the spot.** Station language, length, flight, the one action. Done
+   when the line "after hearing this, the listener will ..." has one verb.
 2. **Run the radio test on the idea.** If the idea needs a picture, it
    is not a radio idea; take a different angle from the master idea
    (the creative director's `single-minded-proposition` test asks for a

@@ -154,7 +154,8 @@ Three 30-second scripts in two languages: half a day.
 Our limits: two lines; 42 characters a line wide, 32 upright, English
 and Arabic alike; on screen at least 5/6 s, at most 7 s wide or 5 s
 upright; a phone-first social film reads at 17 characters a second at
-most, aim at 14. The two published standards below are the background;
+most, aim at 14 [judgment]. The two published standards below are the
+background;
 they are broadcast and streaming rules, not platform rules.
 
 - **Duration.** Each subtitle event lasts at least 5/6 of a second
