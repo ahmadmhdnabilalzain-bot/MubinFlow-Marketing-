@@ -20,19 +20,19 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 628 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4539 sources, 25173 KB.
+4542 sources, 25194 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
-| craft | 1614 | 10369 KB |
+| craft | 1614 | 10370 KB |
 | taste | 77 | 230 KB |
-| studies | 2528 | 12667 KB |
+| studies | 2531 | 12688 KB |
 | review-bar | 237 | 1283 KB |
 | order-steps | 50 | 367 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1795 sources (10721 KB) are common to every service and copied into this one;
-2426 (12785 KB) are shared with some services; 318 (1677 KB) are this
+2429 (12807 KB) are shared with some services; 318 (1677 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 428 KB | 109639 |
 | review | 265 KB | 67794 |
 | plan | 230 KB | 58753 |
-| study | 553 KB | 141441 |
+| study | 553 KB | 141545 |
 | all | 223 KB | 57139 |
 
 - make opens: rules, craft, taste

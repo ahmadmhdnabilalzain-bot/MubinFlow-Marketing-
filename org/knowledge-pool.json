@@ -616,24 +616,24 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14741906
+   "files": 2769,
+   "bytes": 14762940
   },
   "logo-and-identity/studies": {
-   "files": 2261,
-   "bytes": 11307767
+   "files": 2264,
+   "bytes": 11328801
   },
   "social-content/studies": {
-   "files": 2528,
-   "bytes": 12971236
+   "files": 2531,
+   "bytes": 12992270
   },
   "social-campaigns/studies": {
-   "files": 2697,
-   "bytes": 13916323
+   "files": 2700,
+   "bytes": 13937357
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377473
+   "bytes": 11378013
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10617974
+   "bytes": 10618514
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,11 +649,11 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11214979
+   "bytes": 11215519
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10257215
+   "bytes": 10257877
   },
   "website/order-steps": {
    "files": 61,
@@ -681,7 +681,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288958
+   "bytes": 289074
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -689,11 +689,11 @@
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624500
+   "bytes": 4624622
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263054
+   "bytes": 263170
   },
   "seo-geo/rules": {
    "files": 26,
@@ -701,7 +701,7 @@
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227878
+   "bytes": 227994
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240870
+   "bytes": 240986
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204747
+   "bytes": 204863
   },
   "website/taste": {
    "files": 95,
@@ -2425,6 +2425,27 @@
       "aca946d21e47089c",
       "studies",
       3118
+     ],
+     "video-happy-wan-owner.md": [
+      "Happy Wan: the owner's points beside the maker'...",
+      "From the owner's film guide (5ax, 23 December),...",
+      "0ce21ca2eaa3feb2",
+      "studies",
+      2445
+     ],
+     "video-happy-wan-road.md": [
+      "Happy Wan: fields, defaults and limits on the r...",
+      "Read 2026-12-23 from fal's five endpoint pages...",
+      "fc7155aff301964e",
+      "studies",
+      3094
+     ],
+     "video-happy-wan.md": [
+      "Happy Wan: how to write for it",
+      "Read 2026-12-23 from the maker's own pages (Ali...",
+      "1dee097d93bb8e82",
+      "studies",
+      15373
      ],
      "video-index.md": [
       "Maker facts for the thin video models (KT1)",
@@ -11913,9 +11934,9 @@
    "gen-models.json": [
     "gen-models.json",
     "\"note\": \"The only picture and video models (...",
-    "50c8fba9fff4703b",
+    "2bcc648cb35ead2d",
     "rules",
-    6747
+    6863
    ],
    "mistakes-of-agents.json": [
     "mistakes-of-agents.json",
@@ -26352,10 +26373,10 @@
      ],
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
-      "Verified: 2026-12-10",
-      "c2a896b76c32c3e6",
+      "Verified: 2026-12-23",
+      "b5fff5fff77810f2",
       "craft",
-      6503
+      6623
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
@@ -32637,10 +32658,10 @@
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
-     "Verified: 2026-12-14",
-     "9d3953a7c6424978",
+     "Verified: 2026-12-23",
+     "e8702565352ded78",
      "craft",
-     6320
+     6686
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32792,9 +32813,9 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "0897692ebe92f62a",
+     "75737c6c76698295",
      "studies",
-     8032
+     8154
     ],
     "video-from-text.md": [
      "Requests for video from text",
@@ -33013,9 +33034,9 @@
     "craft-plates-by-model.md": [
      "Plates and elements by model",
      "Read when writing the picture request or film c...",
-     "e89a2e932ccb9804",
+     "5ddebfecc4ed7fe5",
      "craft",
-     7626
+     7680
     ],
     "depth-and-richness.md": [
      "Depth and richness in a drawn piece",

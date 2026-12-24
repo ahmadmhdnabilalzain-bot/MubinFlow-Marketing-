@@ -20,11 +20,12 @@ measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 259 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-2830 sources, 17284 KB.
+2830 sources, 17285 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -45,7 +46,7 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1795 sources (10721 KB) are common to every service and copied into this one;
-834 (5252 KB) are shared with some services; 201 (1327 KB) are this service's
+834 (5253 KB) are shared with some services; 201 (1327 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)

@@ -18,7 +18,8 @@ const joined = (v) => Array.isArray(v) ? v.join(' ') : v;
 export const allowedModels = (root = ROOT) => {
   const m = json(path.join(root, 'org', 'gen-models.json'));
   return [...m.picture, ...m.video].map((x) => ({ id: x.id,
-    kind: m.video.includes(x) ? 'film' : 'picture' }));
+    kind: m.video.includes(x) ? 'film' : 'picture',
+    endpoints: x.functions.map((f) => f.endpoint) }));
 };
 
 export const loadPending = (root = ROOT) =>
@@ -27,6 +28,14 @@ export const loadPending = (root = ROOT) =>
 /** A short address ("ms:page.md") in full. */
 export const full = (u, bases) => u.replace(/^(\w+):(?!\/\/)/,
   (all, k) => bases[k] ?? all);
+
+/** A page split over two files is as old as its oldest reading, and
+ * unread when the two readings saw different text. */
+function merge(had, p) {
+  had.advice.push(...p.advice);
+  if (p.read < had.read) had.read = p.read;
+  if (p.sha256 !== had.sha256) had.sha256 = '';
+}
 
 function recordOf(dir) {
   const index = json(path.join(dir, 'index.json'));
@@ -38,7 +47,7 @@ function recordOf(dir) {
     if (file.owner) owned = { points: file.points, owner: file.owner };
     for (const p of file.pages ?? []) {
       const had = pages.get(p.url);
-      if (had) had.advice.push(...p.advice);
+      if (had) merge(had, p);
       else pages.set(p.url, structuredClone(p));
     }
   }
@@ -82,6 +91,8 @@ function pageFaults(rec, today, root) {
     const age = Math.floor((today - new Date(p.read)) / DAY);
     if (!/^[0-9a-f]{64}$/.test(p.sha256 ?? '') || Number.isNaN(age)) {
       out.push(`${p.url}: unread (no day or hash)`);
+    } else if (age < -1) {
+      out.push(`${p.url}: read ${p.read}, a day not yet come`);
     } else if (age > MAX_DAYS) {
       out.push(`${p.url}: read ${p.read}, older than ${MAX_DAYS} days`);
     }
@@ -135,18 +146,31 @@ function reachFaults(rec, kind, root) {
   });
 }
 
+/** A record with no page or no guide file proves nothing, and each
+ * endpoint of the road we call has its page listed. */
+function wholeFaults(rec, endpoints) {
+  const listed = rec.listed.map((u) => full(u, rec.bases));
+  const out = endpoints.filter((e) => !listed.some((u) => u
+    .endsWith(`/models/${e}/llms.txt`)))
+    .map((e) => `${rec.model}: ${e}: endpoint page not listed`);
+  if (!rec.listed.length) out.push(`${rec.model}: no page listed`);
+  if (!rec.guide.length) out.push(`${rec.model}: no guide file`);
+  return out;
+}
+
 /** Every fault of the records against the allowed models. */
 export function faults({ root = ROOT, today = new Date(), models,
   pending, records }) {
   const out = [];
-  for (const { id, kind } of models) {
+  for (const { id, kind, endpoints } of models) {
     const rec = records.find((r) => r.model === id);
     if (!rec && !pending[id]) out.push(`${id}: no coverage record`);
     if (!rec) continue;
     if (pending[id]) {
       out.push(`${id}: listed as pending but has a record`);
     }
-    out.push(...pageFaults(rec, today, root), ...markFaults(rec, root),
+    out.push(...wholeFaults(rec, endpoints),
+      ...pageFaults(rec, today, root), ...markFaults(rec, root),
       ...ownerFaults(rec, root), ...reachFaults(rec, kind, root));
   }
   return out;

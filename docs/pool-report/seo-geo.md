@@ -19,12 +19,12 @@ token is counted as four characters unless a line says it was measured.
 - Card 4ry whole again
 - Refuse the badge shapes that draw a thing
 
-Ingest journal: 51 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 150 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12757 KB.
+2103 sources, 12758 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Ingest journal: 51 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1795 sources (10721 KB) are common to every service and copied into this one;
-213 (1343 KB) are shared with some services; 95 (707 KB) are this service's
+213 (1344 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)

@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"c8b896c2cf",
+   "hash":"0adea6a7bd",
    "tags":[
-   "model","video","shot","still","take","happy","muse","real"
+   "model","video","shot","take","happy","still","muse","fields"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
    [28,2,"Step 2: choose by shot type"],
-   [52,2,"Step 3: what each family does badly"],
-   [83,2,"Step 4: mode inside a model"],
-   [102,2,"Decision rule when two models fit"],
-   [108,2,"Failure modes"],
-   [115,2,"Choosing"]
+   [56,2,"Step 3: what each family does badly"],
+   [87,2,"Step 4: mode inside a model"],
+   [108,2,"Decision rule when two models fit"],
+   [114,2,"Failure modes"],
+   [121,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -542,7 +542,7 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"f9a609308b",
+   "hash":"87e665bbb3",
    "tags":[
    "still","clip","moves","shot","camera","frame","frames","step"
   ],"sections":[
@@ -553,10 +553,10 @@
    [63,2,"Loops"],
    [78,2,"Edit and extend"],
    [88,2,"Sequences longer than one shot (the 15-second case)"],
-   [108,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [140,2,"People and movement"],
-   [150,2,"Failure modes"],
-   [157,2,"Choosing"]
+   [109,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [141,2,"People and movement"],
+   [151,2,"Failure modes"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",
