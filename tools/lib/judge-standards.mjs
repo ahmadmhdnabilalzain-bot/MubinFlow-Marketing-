@@ -115,7 +115,7 @@ function cdSection(kind) {
     + (['page', 'card-page'].includes(kind)
       ? 'A website headline aims at 2 to 4 words; no word count alone '
         + 'refuses it. '
-      : `A headline of more than ${c.MARKETING_CD_HEADLINE_FAIL} words `
+      : `A headline of ${c.MARKETING_CD_HEADLINE_FAIL} words or more `
         + 'fails. ')
     + 'Every verdict gives a critique per aspect, the score math and '
     + 'three notes (concept, copy, art direction).', ''];

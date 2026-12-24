@@ -23277,11 +23277,11 @@
   },
   {
    "id": "packages/contract/src/marketing-standards.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* aspect cannot be added without its definition: the type ",
-    "refuses. */"
+    "refuses. */ ⏎ * or an email is never marked on them. */"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -71,9 +71,10 @@ sector.
   measured on an unthrottled test link; 1 s is the aim and missing it alone
   fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
-  the phone size, measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
