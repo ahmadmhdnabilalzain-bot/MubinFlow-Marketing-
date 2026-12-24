@@ -8,7 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
-import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
+import { PRICE, PAIR_TAKE_USD, SECOND } from './social-genfilm-price.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
@@ -149,7 +150,8 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
  * final counted, and no shot of the film itself (filmCost is the figure
  * to show). `usd`: every picture passes first time and one paired test
  * take with its blocking. `worstUsd`: every picture needs all its tries
- * and the take is made twice. */
+ * and every
+ * framing takes its two test takes. */
 export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const views = Object.keys(VIEWS).length;
   const pictures = (cast ? LEAD_TAKES + (cast - 1) + cast * views : 0)
@@ -157,5 +159,5 @@ export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * 2 * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),
-    worstUsd: usd(pictures * (AGAIN + 1), TAKES) };
+    worstUsd: usd(pictures * (AGAIN + 1), TAKES * FRAMINGS.length) };
 }

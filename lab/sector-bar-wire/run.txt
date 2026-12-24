@@ -1,0 +1,11 @@
+BRIEF signed: true
+RECORDED website-concept make by creative-director (USD 0.0001)
+AWAITING the creative director's sign-off: signoff <order> website-concept (LEDGER 4ld, 4qp)
+CALL website-concept bar tech-ai-saas points 0 unsaid 4
+CALL concept-fresh bar tech-ai-saas points 4 unsaid 0
+CALL website-concept bar tech-ai-saas points 4 unsaid 0
+OUR WALK main:4 menu:2 change:1 hovers:1 phone:4
+RANK sheets 28 sites A B C D ours is C
+COMPARE {"ok":true}
+ENTRY place 4 of 4 weaker false
+APPROVE problems: []

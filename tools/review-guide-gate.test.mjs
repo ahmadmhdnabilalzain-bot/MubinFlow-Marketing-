@@ -40,8 +40,11 @@ test('pending no longer passes the check for an allowed model', () => {
 });
 
 test('only a test, in code, can stand in for the records', () => {
+  // An invented model with no record: every real one may be read.
+  const invented = { models: [{ id: 'invented_1', kind: 'picture' }],
+    records: [], pending: {} };
   standInRecords(true);
-  assert.equal(paidRefusal('flux_3_1'), null);
+  assert.equal(paidRefusal('invented_1', invented), null);
   standInRecords(false);
-  assert.match(paidRefusal('flux_3_1') ?? '', /flux_3_1/);
+  assert.match(paidRefusal('invented_1', invented) ?? '', /invented_1/);
 });

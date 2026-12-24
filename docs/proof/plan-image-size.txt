@@ -1,0 +1,13 @@
+{"endpoint":"meta/muse-image-2/edit","model":"muse_image_2","fn":"edit","body"
+:{"prompt":"A plain tin on a counter","image_urls":["https://example.com/a.png
+"],"image_size":{"width":2560,"height":1792}},"cost":10000,"uploads":[]}
+{"endpoint":"google/nano-banana-3/edit","model":"nano_banana_3","fn":"edit","b
+ody":{"prompt":"A plain tin on a counter","image_urls":["https://example.com/a
+.png"],"image_size":{"width":1024,"height":1024}},"cost":59157,"uploads":[]}
+{"endpoint":"blackforestlabs/flux-3.1/text-to-image","model":"flux_3_1","fn":"
+generate","body":{"prompt":"A plain tin on a counter","bounding_boxes":[{"desc
+ription":"a tin","box":{"x_min":0.3,"y_min":0.5,"x_max":0.7,"y_max":0.9}}]},"c
+ost":30000,"uploads":[]}
+{"ok":false,"code":"invalid-input","message":"meta/muse-image-2/edit: image_si
+ze is {width, height} or one of square_hd, square, portrait_4_3, portrait_16_9
+, landscape_4_3, landscape_16_9"}

@@ -1435,7 +1435,8 @@
    "tools/site-bar-check.test.mjs",
    "tools/rich-media-record.test.mjs",
    "tools/site-optimise.test.mjs",
-   "tools/order-wiring.test.mjs"
+   "tools/order-wiring.test.mjs",
+   "tools/sector-bar.test.mjs"
   ],
   "why": "black, one of three in the order, speed reported: in code"
  },

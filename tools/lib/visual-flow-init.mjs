@@ -13,6 +13,7 @@ import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
 } from './reference-index.mjs';
+import { rowFor } from './sector-bar.mjs';
 import { CARD_MARK } from './card-path.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
@@ -104,7 +105,11 @@ export function openedOrder(opts) {
   if (route !== undefined && route !== CARD_MARK) {
     return { problems: [`order: unknown concept path ${route}`] };
   }
+  const sectorRow = rowFor({ sector, sectorWords: signed?.sectorWords
+    ?? opts['sector-words'] }) ?? undefined;
   return { order: { ...brandOf(opts, signed), sector,
+    // the row of the sector bar the order reads (5af), recorded
+    sectorRow,
     conceptPath: route,
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
