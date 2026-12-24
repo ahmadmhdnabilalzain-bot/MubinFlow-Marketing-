@@ -46659,12 +46659,12 @@
   },
   {
    "id": "skills/arabic-editor/frameworks/writing-for-the-ear.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "script is only when the client asked for Gulf, and only ",
-    "for a voice ⏎ genitive after عام, read as words, never ",
-    "digits."
+    "for a voice ⏎ noun, none). The tens do not change with ",
+    "gender. In 13 to 19 the unit"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46993,11 +46993,11 @@
   },
   {
    "id": "skills/arabic-editor/library/m1/speech-phoneme-hints.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "not the editor's. Never apply a dialect reading to a ",
-    "formal script."
+    "sound, never a person. ⏎ not the editor's. Never apply a ",
+    "dialect reading to a formal script."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47070,7 +47070,7 @@
   },
   {
    "id": "skills/arabic-editor/playbooks/assess-new-client.md",
-   "rules": 13,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "given at intake only) and the web tools (read, never ",
@@ -47280,12 +47280,11 @@
   },
   {
    "id": "skills/arabic-editor/playbooks/review-voice-script.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "6. **Mark what the automated check still must confirm**: ",
-    "how a name is said, the ⏎ confirmed; do not guess a ",
-    "reading."
+    "confirmed; do not guess a reading. ⏎ - Script too long for ",
+    "the slot: cut, do not speed up; length numbers"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47311,7 +47310,7 @@
   },
   {
    "id": "skills/arabic-editor/playbooks/review-written-copy.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "it is never kept with a note. Ask the client for the ",
@@ -47471,8 +47470,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Register: msa by default; gulf or emirati only if the ",
-    "client asked (4rh). ⏎ numbers, prices, years), so that one ",
+    "- Register: msa by default; white-dialect, gulf or emirati ",
+    "only if the client ⏎ numbers, prices, years), so that one ",
     "piece never mixes them. Written"
    ],
    "check": "review",
@@ -47504,8 +47503,8 @@
    "kinds": "all",
    "words": [
     "U+2069), never embeddings; see the mixed-direction ",
-    "framework. [S1][S3] ⏎ - Hearing: no tool lets it hear ",
-    "speech, so it never says how a voice"
+    "framework. [S1][S3] ⏎ never say from text how a voice ",
+    "sounds."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -47722,8 +47721,8 @@
    "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "model it by hand from reference and do not call it ",
-    "procedural. ⏎ - Use a **Repeat Zone** only when floor n ",
+    "use a supplied, scanned or generated model of it (5bd) and ",
+    "do not call ⏎ - Use a **Repeat Zone** only when floor n ",
     "depends on floor n-1 (a"
    ],
    "check": "review",
