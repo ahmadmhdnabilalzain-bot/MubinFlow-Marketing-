@@ -1,0 +1,48 @@
+{
+ "job": "INT-marketing-showcase",
+ "maker": "google/nano-banana-3",
+ "out": "docs/verification/prompt-set/opus",
+ "brand": [
+  "Sidra Oak Interiors, a made-up furniture and interiors maker in",
+  "Dubai. Solid oak and walnut, linen, brass. Warm, soft daylight in",
+  "real Dubai homes. No text, no logo, no price in any picture. The",
+  "pictures sit in the app as this month's posts."
+ ],
+ "jobs": [
+  {
+   "id": "sofa",
+   "brief": [
+    "Portrait 4:5. A low linen sofa with an oak frame in a Dubai",
+    "apartment living room, late afternoon light from a wide window."
+   ]
+  },
+  {
+   "id": "table",
+   "brief": [
+    "Square 1:1. A solid walnut dining table set for a family meal that",
+    "is about to start, hands laying a plate."
+   ]
+  },
+  {
+   "id": "workshop",
+   "brief": [
+    "Landscape 16:9. An Emirati-owned workshop: a carpenter sanding an",
+    "oak chair leg at the bench, wood dust in the light."
+   ]
+  },
+  {
+   "id": "chair",
+   "brief": [
+    "Portrait 9:16. One oak dining chair alone against a plaster wall,",
+    "its joint and grain the subject."
+   ]
+  },
+  {
+   "id": "study",
+   "brief": [
+    "Landscape 3:2. A walnut writing desk in a quiet home study with a",
+    "brass lamp, morning light."
+   ]
+  }
+ ]
+}

@@ -10,9 +10,10 @@ import { orderContext } from './order-context.mjs';
 import { orderInHand } from './sector-bar-door.mjs';
 import { buildRecord, fileRecord, recordFaults, requiredGuides }
   from './prompt-record.mjs';
+import { quoted, SYSTEM, writerSystem } from './maker-write.mjs';
+import { askRecords, onlyQuotes } from './prompt-set.mjs';
 
-export const SYSTEM = 'You are the generation specialist of a UAE agency. '
-  + 'You write the prompt one maker receives, following its guide pages.';
+export { SYSTEM };
 
 export const guidesText = (maker) => requiredGuides(maker).map((f) =>
   `## Guide ${f}\n${fs.readFileSync(path.join(ROOT, f), 'utf8')}`)
@@ -21,19 +22,30 @@ export const guidesText = (maker) => requiredGuides(maker).map((f) =>
 /** The writer's seat as one metered call, inside the caller's `withUsage`:
  * its usage line is the call a record names. A call that carries an order
  * file is told that order first (4px). */
-export async function seatAsk({ system, task }, model) {
-  const ask = model ?? (await import('./claude-ask.mjs')).claudeAsk;
+export async function seatAsk({ system, task, maker, model }, stand) {
+  const ask = stand ?? (await import('./claude-ask.mjs')).claudeAsk;
   const order = orderInHand();
   const { models } = JSON.parse(fs.readFileSync(path.join(ROOT,
     'org/runtime.json'), 'utf8'));
-  const r = await ask({ model: models['generation-specialist'], system,
-    task: order ? `${orderContext(order)}\n\n${task}` : task });
+  // a maker's write carries its guides in the cached text, and only those
+  const pages = maker ? `${guidesText(maker)}\n\n` : '';
+  const said = maker && task.startsWith(pages)
+    ? task.slice(pages.length) : task;
+  const carried = maker ? [writerSystem(maker),
+    ...(system === SYSTEM || system.startsWith(writerSystem(maker))
+      ? [] : [system])].join('\n\n') : system;
+  const r = await ask({ maker,
+    model: model ?? models['generation-specialist'],
+    system: maker && system.startsWith(writerSystem(maker))
+      ? system : carried,
+    task: order ? `${orderContext(order)}\n\n${said}` : said });
   if (!r.callId) throw new Error("the writer's call left no usage line");
   return { text: r.text, costUsd: r.costUsd, callId: r.callId };
 }
 
 const SHAPE = 'Answer JSON only: {"prompt":"the prompt with every '
-  + 'adjustment applied","followed":["a guide line quoted word for word"],'
+  + 'adjustment applied","followed":["a whole guide line copied character '
+  + 'for character, or its number"],'
   + '"adjustments":["each change and why"]}. "adjustments" is empty when '
   + 'the draft stands.';
 
@@ -60,14 +72,25 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
     return { faults: ['the second reading gave no readable answer'],
       costUsd };
   }
-  const record = buildRecord({ prompt: got.prompt, model: maker,
-    writerCallId, reviewCallId: r.callId, followed: got.followed,
+  const build = (followed) => buildRecord({ prompt: got.prompt,
+    model: maker, writerCallId, reviewCallId: r.callId, followed,
     adjustments: got.adjustments ?? [] });
-  const faults = [...hold(got.prompt),
+  let record = build(quoted(maker, got.followed));
+  let spent = costUsd;
+  let faults = [...hold(got.prompt),
     ...recordFaults(record, got.prompt, maker)];
-  if (faults.length) return { faults, costUsd };
+  if (onlyQuotes(faults)) {
+    // the record alone is asked for again; the prompt stands
+    const again = await askRecords({ ask, maker,
+      system: writerSystem(maker),
+      items: [{ id: 'prompt', prompt: got.prompt }] });
+    spent += again.costUsd;
+    record = build(again.followed.get('prompt'));
+    faults = recordFaults(record, got.prompt, maker);
+  }
+  if (faults.length) return { faults, costUsd: spent };
   fileRecord(record);
-  return { prompt: got.prompt, record, costUsd };
+  return { prompt: got.prompt, record, costUsd: spent };
 }
 
 /** The whole step: the writer drafts from the pages and the brief, the
