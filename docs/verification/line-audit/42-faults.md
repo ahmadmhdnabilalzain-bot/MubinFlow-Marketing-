@@ -193,3 +193,7 @@ row shows 0 faults although it has these (mended).
 - skills/trend-analyst/SKILL.md line 197: said: "made Emirati"; now: "for the
   UAE"; why: Arabic is formal unless the client asks; no generated Emirati
   voice.
+- skills/taste/library/websites/monet-100.md
+  line 391; why: a guide must not name a tool an agent cannot run.
+  Said: tools/sheets-seen.mjs
+  Now: the sheet counter
