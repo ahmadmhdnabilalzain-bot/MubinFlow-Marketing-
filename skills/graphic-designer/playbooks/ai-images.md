@@ -36,7 +36,8 @@ licence rules from the client, platform labelling rules.
 4. Keep consistency: reuse the same prompt skeleton, reference images
    and, where supported, seeds. The model accepts up to 14
    reference images [S59]. Save every prompt, settings and output ID.
-5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
+5. Make at most two, the request written to pass (4k); reject on a
+   checklist: hands, text in
    the image, brand marks, distorted objects, culturally wrong details
    (dress, architecture, script), plastic skin.
 6. Retouch generated output as you would a photo (photo framework):
@@ -78,7 +79,7 @@ that works, and log it.
 4. Regenerate the whole picture from the saved prompt and seed with
    the fault named in the negative terms; keep the pose and light you
    chose.
-5. Replace it: a different picture, if three tries fail.
+5. Replace it: a different picture, if both tries fail.
 Text in the picture is never repaired by the tool: remove it, or paint
 it out, and set the real words as live text in the brand faces. Arabic
 is never asked of the image tool.

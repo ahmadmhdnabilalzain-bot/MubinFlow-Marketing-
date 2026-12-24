@@ -78,8 +78,8 @@
 - Weight 1193 KB against a budget of 1500 KB.
 - Main cause and fix: a 310 KB JPEG hero, converted to AVIF at 70 KB
   and retested.
-- Field status: Not known: read the three vitals after a week of
-  traffic.
+- Field status: Not known: the client reads the three vitals in Search
+  Console after a week of traffic; we keep no watch.
 
 ## Accessibility
 - Automated tool and result: axe DevTools; missing alt on 6 gift-box

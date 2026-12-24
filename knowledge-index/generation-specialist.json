@@ -17,9 +17,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"58b6b7dd64",
+   "hash":"e0002344d5",
    "tags":[
-   "round","client","hours","never","terms","owner","free","leave"
+   "round","client","hours","never","terms","free","owner","leave"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -199,9 +199,9 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"fdf2dcb94d",
+   "hash":"bb5a990434",
    "tags":[
-   "home-hero","edit","picture","asset","page","model","tooth","words"
+   "home-hero","edit","picture","asset","home","page","model","tooth"
   ],"sections":[
    [1,1,"Website visuals (website-visuals)"],
    [13,2,"Base"],
@@ -213,11 +213,11 @@
    [86,3,"Asset home-hero-phone"],
    [105,3,"Asset home-hero-ar"],
    [124,3,"Asset kit-packshot"],
-   [143,3,"Asset services-icons"],
-   [161,2,"Prompt review"],
-   [173,2,"Alternatives rejected"],
-   [188,2,"Open items"],
-   [193,2,"Hand-off"]
+   [145,3,"Asset services-icons"],
+   [163,2,"Prompt review"],
+   [175,2,"Alternatives rejected"],
+   [190,2,"Open items"],
+   [195,2,"Hand-off"]
   ]},
   {"file":
    "qahwa-pictures.md",
@@ -246,7 +246,7 @@
   ]},
   {"file":
    "rimal-film-three-shots.md",
-   "hash":"4bc2697772",
+   "hash":"ddb08e484d",
    "tags":[
    "frame","attempts","text","light","photograph","accept","hands",
    "setting"
@@ -1179,9 +1179,9 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"8d0100c9fb",
+   "hash":"063dc2a50d",
    "tags":[
-   "variants","arabic","anchor","accepted","ratio","assets","crop",
+   "variants","anchor","arabic","accepted","ratio","assets","crop",
    "first"
   ],"sections":[
    [1,1,"Playbook: variants, resizes and Arabic and English vers…"],
@@ -1197,9 +1197,10 @@
   ]},
   {"file":
    "blender-scene-then-render.md",
-   "hash":"795269b179",
+   "hash":"2b8224b552",
    "tags":[
-   "model","layers","picture","mask","camera","object","reference","view"
+   "model","layers","picture","mask","camera","object","reference",
+   "still"
   ],"sections":[
    [1,1,"Playbook: Blender builds the scene, the picture model r…"],
    [5,2,"Trigger"],

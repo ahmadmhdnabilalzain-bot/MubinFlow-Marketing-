@@ -36,7 +36,7 @@ Deliverables:
 | LinkedIn posts, managing partner | 8 | monthly | text and image |
 | Company page posts | 4 | monthly | text and image |
 | LinkedIn lead-generation campaign | 1 | monthly | managed campaign |
-| Landing page update | 1 | monthly | live page |
+| Landing page update | 1 | monthly | zip and set-up guide |
 | Report | 1 | monthly | PDF, 5 pages |
 Set-up in weeks 1 to 3: tracking plan, lead definition, landing page.
 Languages: asked on the order; English chosen. Arabic is checked by the

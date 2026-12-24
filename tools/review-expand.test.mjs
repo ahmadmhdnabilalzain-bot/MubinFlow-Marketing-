@@ -11,7 +11,7 @@ import { MODEL } from './lib/concept-bench.mjs';
 import { cardPickRecord } from './lib/card-pick.mjs';
 import { cardExpandFaults, expandShared }
   from './lib/concept-expand.mjs';
-import { reviewBlock } from './lib/expand-hold.mjs';
+import { reviewBlock, spendLift } from './lib/expand-hold.mjs';
 import { brandHeader, reviewContext, reviewTask }
   from './lib/make-concept.mjs';
 import { docOf } from './lib/make-host.mjs';
@@ -21,7 +21,9 @@ import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
 import { beforeProjects } from './lib/before-projects.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
-import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
+import { pickedCard, cardConcept, sealCardLines }
+  from './lib/concept-expand.mjs';
+import { refiled, sealedVersion } from './lib/seal-version.mjs';
 import { standInReview, standInSession, submission }
   from './lib/cards-expand-standin.mjs';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
@@ -293,3 +295,51 @@ test('a phrase of the review never kills the run: asked once more',
     assert.match(JSON.stringify(seen.reviews[1]), /a word of the notes/);
     assert.match(seen.reviews[1].task, /Stand-in point\./);
   });
+
+test('a filed text that would change is a new version first', async () => {
+  const p = picked();
+  const v = await sentBack(p);
+  const w = await openMakeHost(p.file, p.order);
+  try {
+    const doc = await docOf(w, 'website-concept');
+    const seal = (body) => sealCardLines(p.order, body);
+    const file = path.join(p.dir, 'filed.json');
+    // filed with a cut line: the full text must not keep its number
+    const cut = structuredClone(doc.record);
+    seal(cut.body);
+    cut.body.landingConcepts[0].heroTreatment = 'Cut';
+    fs.writeFileSync(file, JSON.stringify(cut));
+    const next = await sealedVersion(w, doc, seal, file);
+    assert.equal(next.record.envelope.version, v + 1);
+    // the file holds another version now: nothing more to store
+    assert.equal(refiled(seal, next, file), null);
+    assert.equal(await sealedVersion(w, next, seal, file), next);
+  } finally { await w.close(); }
+});
+
+/** The owner's "Allow all site reviews" (5bl), as the lead filed it. */
+const blanket = (over = {}) => ({ reviewHold: { held: true, lifts: [{
+  order: 'mubinflow-ae-site', artifacts: ['website-concept'],
+  lifted_by: 'owner', date: '2026-12-24', ledger: '5bl',
+  words: 'Allow all site reviews', ...over }] } });
+
+test('the owner\'s all-reviews word opens this order\'s reviews', () => {
+  const { dir, order } = picked();
+  const runs = path.join(dir, 'no-review-yet');
+  for (const v of [35, 36]) {
+    assert.equal(reviewBlock(order, runs, blanket(), v), null);
+  }
+  for (const shut of [{ order: 'another-order' },
+    { artifacts: ['website-copy'] }, { ledger: '4ua' },
+    { words: 'open everything' }]) {
+    assert.match(reviewBlock(order, runs, blanket(shut), 36), /4ua/);
+  }
+});
+
+test('each review under the all-reviews word is filed as used', () => {
+  const { dir, order } = picked();
+  const runs = path.join(dir, 'used');
+  spendLift(order, runs, 36, blanket(), ['r.md']);
+  assert.match(reviewBlock(order, runs, blanket(), 36), /4ua/);
+  assert.equal(reviewBlock(order, runs, blanket(), 37), null);
+});

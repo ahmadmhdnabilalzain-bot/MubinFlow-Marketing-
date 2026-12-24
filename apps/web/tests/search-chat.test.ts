@@ -119,6 +119,9 @@ describe("from the chat to a started search order", () => {
             like: "calm" }],
           assets: { copy: true, photos: false, logo: false },
           deliverables: list,
+          needs: [{ id: "offer", what: "What is sold", step: "audit",
+            why: "the audit needs it", without: "it is guessed",
+            must: true, way: "known", status: "met" }],
           sector: { words: "A home bakery.", id: "food-drink" } });
       const who = { agent: turn as never, records,
         reviewer: async () => ({ enough: true, gaps: [] }) };

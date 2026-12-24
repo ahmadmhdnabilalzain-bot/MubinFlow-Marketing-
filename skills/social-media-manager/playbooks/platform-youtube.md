@@ -37,8 +37,8 @@ quoting a limit to a client.
 - Shorts: up to 3 minutes, up to 1080p, title up to 100 characters;
   the default privacy for creators aged 13 to 17 is private. [S12000]
 - Thumbnails: YouTube recommends 3840 x 2160 (video) or 2160 x 3840
-  (Shorts); make 1920 x 1080 unless the client asks in writing for more
-  (4dc). Minimum width 640 px (video) or minimum height 640 px (Shorts), JPG
+  (Shorts); make 1920 x 1080. Minimum width 640 px (video) or minimum height
+  640 px (Shorts), JPG
   or PNG, under 50 MB. A vertical video with a 16:9 thumbnail is
   replaced by an auto 4:5 image on home, explore and subscriptions;
   the 16:9 still shows on the watch feed and non-mobile. There is a

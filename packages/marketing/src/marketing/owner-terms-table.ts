@@ -38,21 +38,45 @@ export const OWNER_TERM_PATTERNS: Record<string,
     flags: "i" },
   FIGURE: {
     source: "\\b\\d[\\d,.]*\\s*(%|percent|aed|dirhams?)|\\b(aed"
-      + "|usd)\\s*\\d|[٠-٩]+\\s*%",
+      + "|usd)\\s*\\d|[٠-٩]+\\s*%|\\b\\d[\\d,.]*\\s*(thousa"
+      + "nd|k\\b)|[\\d٠-٩][\\d٠-٩,.]*\\s*(درهم|ألف)",
     flags: "i" },
   DISCOUNT: {
     source: "\\b(offer|give|apply|grant)\\w*\\s+(you\\s+)?(a\\s"
       + "+|an\\s+)?(\\w+\\s+)?(discount|reduction)\\b",
     flags: "i" },
-  PACKAGE_PRICE: {
-    source: "\\baed\\s*(?:5|8),?000\\b|\\b(?:5|8),?000\\s*(?:ae"
-      + "d|dirhams?)\\b",
-    flags: "gi" },
   PACKAGE_WORD: {
     source: "\\b(pieces?|content|package)\\b.{0,60}\\bmonth(ly)"
       + "?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|pa"
       + "ckage)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b",
     flags: "i" },
+  UNSET: {
+    source: "\\b(price|pricing|fee)\\b[^.\\n]{0,30}(\\bnot\\b|n"
+      + "'t\\b)[^.\\n]{0,16}\\b(set|fixed|decided)\\b|(\\bn"
+      + "ot|n't)\\b[^.\\n]{0,8}\\b(set|fixed|decided)\\b[^."
+      + "\\n]{0,16}\\b(price|pricing|fee)\\b|\\bno\\b[^.\\n"
+      + "]{0,12}\\b(price|fee)\\b[^.\\n]{0,12}\\b(set|fixed"
+      + "|decided|yet)\\b|لم\\s+(يتم\\s+)?(يحدد|تحديد|يتحدد"
+      + ")|لا\u0020يوجد\u0020سعر\u0020محدد|غير\u0020محدد|(ا"
+      + "لسعر|سعر)[^.\\n]{0,40}قبل[^.\\n]{0,20}(الدفع|دفع|ت"
+      + "دفع)",
+    flags: "i" },
+  FREE: {
+    source: "\\b(it|this(\u0020one)?|that|the\u0020(price|servi"
+      + "ce|work|website|logo|design|package|campaign))\\s*"
+      + "('s|is|will\u0020be|would\u0020be|comes)\\s+(compl"
+      + "etely\u0020|totally\u0020)?free\\b|(هو|هي|الباقة|ا"
+      + "لخدمة|الموقع|الشعار|السعر|العمل)\\s+مجان",
+    flags: "i" },
+  PROMISE: {
+    source: "(send|give|tell|share)\\s+(you\\s+)?(the\\s+|a\\s+"
+      + ")?(price|figure|quote)\\b[^.\\n]{0,20}\\b(later|so"
+      + "on|tomorrow|next)|سن(رسل|عطي|خبر)[^.\\n]{0,30}(لاح"
+      + "ق|قريب)",
+    flags: "i" },
+  HARAKAT: {
+    source: "[\\u064B-\\u0652]",
+    flags: "g" },
   HEDGE: {
     source: "\\b(today|yet|at\u0020the\u0020moment|for\u0020now"
       + "|currently|right\u0020now|for\u0020the\u0020time"
@@ -123,9 +147,9 @@ export const OWNER_TERM_TEXTS: [string, string][] = [
       + "\u0020never\u0020offer\u0020to\u0020post\u0020or"
       + "\u0020publish"],
   ["4qq/4qy",
-    "no\u0020price\u0020but\u0020the\u0020two\u0020pack"
-      + "ages:\u0020no\u0020figure,\u0020no\u0020\"come"
-      + "\u0020back\""],
+    "no\u0020figure\u0020but\u0020a\u0020set\u0020packa"
+      + "ge\u0020price:\u0020none\u0020other,\u0020no\u0020"
+      + "\"come\u0020back\""],
   ["4ru",
     "no\u0020VAT:\u0020no\u0020rate\u0020and\u0020no"
       + "\u0020tax\u0020invoice"],

@@ -87,8 +87,8 @@ the package ordered, once (16 or 30 pieces).
 
 | Package | Static | Carousels | Motion | Cinematic | A month |
 |---|---|---|---|---|---|
-| 1 (AED 5,000) | 4 | 4 | 4 | 4 | 16 |
-| 2 (AED 8,000) | 6 | 8 | 8 | 8 | 30 |
+| 1 | 4 | 4 | 4 | 4 | 16 |
+| 2 | 6 | 8 | 8 | 8 | 30 |
 
 Package 2 has 16 videos: 8 and 8 unless the client picks another split.
 A motion reel is motion graphics; a cinematic reel is realistic footage.

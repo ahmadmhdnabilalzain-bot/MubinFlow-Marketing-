@@ -27,6 +27,9 @@ import {
 } from "./intake-chat-scope";
 
 import { marketingWords } from "./chat-words";
+import {
+  marketingNeedsTaken, type MarketingMaterialClaim,
+} from "./intake-needs";
 /** What the chat record holds of one field (the contract's ceilings):
  * a longer one is sent back to the agent, never cut. */
 const VALUE_HELD = 600;
@@ -71,6 +74,12 @@ export type MarketingIntakeAgentTurn = {
   /** Who buys and why the client is stronger (LEDGER 4zd): each line
    * sourced `client:<field>` or a research finding's source. */
   positioning?: unknown;
+  /** The whole needs list as worked out now (replaces the last). */
+  needs?: unknown;
+  /** Files that passed the look, each against the need it meets. */
+  materials?: MarketingMaterialClaim[] | undefined;
+  /** The agent saw a password or other secret in the client's words. */
+  secretSeen?: boolean | undefined;
   /** The agent holds that the brief is enough to be reviewed. */
   ready?: boolean | undefined;
 };
@@ -220,12 +229,13 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const pos = marketingPositioningTaken({ ...st, floor: f.floor },
     t.positioning);
   const written = pos.value ?? st.positioning;
+  const needs = marketingNeedsTaken(st, t, at);
   const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
   ...marketingSectorListShown(t.say),
   ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
-  ...s.problems, ...pos.problems,
+  ...s.problems, ...pos.problems, ...needs.problems,
   ...(t.ready === true ? unshown(t.say, written) : []),
   ...(t.ready === true && !marketingScopeReadBack(t.say, s.deliverables)
     ? [`ready: set \`deliverables\` and read the exact list back to the `
@@ -254,8 +264,10 @@ export function marketingChatApply(st: MarketingIntakeChatState,
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
         : {}),
     ...(written ? { positioning: written } : {}),
+    ...(needs.needs ? { needs: needs.needs } : {}),
+    ...(needs.materials.length > 0 ? { materials: needs.materials } : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed
-      || changedPositioning(st, pos.value) ? 1 : 0),
+      || needs.changed || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);
   return { ok: true, state: kept, site: f.site,

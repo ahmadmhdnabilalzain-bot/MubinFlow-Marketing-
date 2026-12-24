@@ -33,6 +33,18 @@ export const KINDS: Record<string, L> = {
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "
     + "الصفحة"),
+  "price-not-set": l("A client is ready to pay and no price is set. "
+    + "Nothing was charged. Set the price, then tell the client",
+    "عميل جاهز للدفع ولم يُحدَّد السعر. لم يُخصم أي مبلغ. حدّدوا السعر "
+    + "ثم أبلغوا العميل"),
+  "port-missing": l("A paid order cannot run: something it needs is not "
+    + "joined. Join it, then the order runs on",
+    "طلب مدفوع لا يمكن تنفيذه لأن أداة يحتاج إليها غير مربوطة. اربطوها "
+    + "فيستمر الطلب"),
+  "logo-brief-maker": l("A paid logo order waits: its brief cannot be "
+    + "made. Put right what is recorded, then it runs on",
+    "طلب شعار مدفوع ينتظر لأن موجزه لم يُنجز. أصلحوا السبب المسجل "
+    + "فيستمر الطلب"),
   "form-flood": l("A website form is far busier than usual. Look whether "
     + "it is an attack", "نموذج في أحد المواقع يستقبل أكثر من المعتاد "
     + "بكثير. تحققوا إن كان هجومًا"),

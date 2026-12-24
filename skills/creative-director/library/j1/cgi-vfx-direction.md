@@ -70,8 +70,8 @@ ours needs the owner.
 ## Trap
 
 Reviewing the final render for a look the client never signed. Fix the
-look at stage 2, and refuse later "can it feel richer" notes once the two rounds
-are used.
+look at stage 2, and refuse later "can it feel richer" notes once the counted
+rounds are used (one on a social piece, two on a website or logo).
 
 ## When to depart
 

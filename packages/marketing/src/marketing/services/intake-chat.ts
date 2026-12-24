@@ -34,12 +34,15 @@ import {
 } from "./intake-chat-sets";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
+import { MARKETING_NOT_RELEASED } from "./intake-release";
+import { MARKETING_SAFE_ROAD } from "./intake-chat-watch";
 import { stamp } from "./intake-chat-turn";
+import { marketingScrubbed } from "./intake-scrub";
 import type { MarketingIntakeChatDeps } from "./intake-chat-types";
 
 export type {
   MarketingIntakeAgent, MarketingIntakeAgentInput,
-  MarketingIntakeChatDeps, MarketingIntakeReviewer,
+  MarketingIntakeChatDeps, MarketingIntakeLooker, MarketingIntakeReviewer,
   MarketingIntakeReviewerInput, MarketingIntakeVerdict,
 } from "./intake-chat-types";
 
@@ -51,6 +54,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
     /** Opens the chat of an order; the agent speaks first. */
     async start(i: { client: string; order: string;
       service: MarketingIntakeService; product?: string | undefined }) {
+      if ((await d.release?.({ client: i.client }))?.length) {
+        return marketingRefuse("not-released", MARKETING_NOT_RELEASED);
+      }
       const at = await stamp(d.ports);
       if (!at) return marketingRefuse("no-clock", "no clock");
       if ((await load(marketingChatRef(i.client, i.service))).ok) {
@@ -80,13 +86,15 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const held = await open(client);
       const at = await stamp(d.ports);
       if (!held.ok) return held;
-      const said = at ? marketingWordTurns("client" as const, words, at) : [];
+      const safe = marketingScrubbed(words);
+      const said = at
+        ? marketingWordTurns("client" as const, safe.words, at) : [];
       if (said.length === 0) {
         return marketingRefuse("empty", "say something");
       }
-      await marketingProfileLinks(d.profile, held.record, words);
+      await marketingProfileLinks(d.profile, held.record, safe.words);
       return advance({ ...held.record,
-        turns: [...held.record.turns, ...said] }, held.record);
+        turns: [...held.record.turns, ...said] }, held.record, safe.seen);
     },
     /** The client hands over files, with words if it likes: kept,
      * read, and the agent answers once. */
@@ -115,13 +123,14 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       }
       const notes = ups.map((u) => `[the client uploaded ${u.name}: ${
         u.read ? u.summary : unreadNote(u.name)}]`);
-      const texts = [...marketingWordParts(words),
+      const safe = marketingScrubbed(words);
+      const texts = [...marketingWordParts(safe.words),
         ...marketingPackNotes(notes)];
       const st = held.record;
-      await marketingProfileLinks(d.profile, st, words);
+      await marketingProfileLinks(d.profile, st, safe.words);
       return advance({ ...st, uploads: [...st.uploads, ...ups],
         turns: [...st.turns, ...texts.map((text) =>
-          ({ from: "client" as const, text, at }))] }, st);
+          ({ from: "client" as const, text, at }))] }, st, safe.seen);
     },
     /** The agent tries again after it was refused. */
     async resume(client: string) {
@@ -140,6 +149,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
       const at = await stamp(d.ports);
       if (!held.ok || !at) return marketingRefuse("no-chat", "no chat");
       const st = held.record;
+      if (st.safeRoad) {
+        return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
+      }
       const set = marketingIntakeSet(st.service);
       const problems = marketingChatProblems(st, true);
       const sa = await socialOf(st);
@@ -155,7 +167,10 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-a-yes", MARKETING_CONFIRM_HINT);
       }
       if (!st.ready || problems.length > 0) {
-        return marketingRefuse("not-ready", MARKETING_NOT_YET);
+        // the client is told by name what is still missing
+        const owed = problems.filter((p) => p.startsWith("still needed"));
+        return marketingRefuse("not-ready",
+          [MARKETING_NOT_YET, ...owed].join(" "));
       }
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
@@ -230,12 +245,19 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
   st: MarketingIntakeChatState, field?: MarketingIntakeUpload["field"]) {
   const name = marketingChatClean(f.name) || "file";
   const ext = (/\.([a-z0-9]{1,8})$/i.exec(name)?.[1] ?? "").toLowerCase();
+  const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
+    purpose: "other" }).catch(() => null) : null;
+  if (r?.ok && marketingScrubbed(r.text).seen) {
+    return marketingRefuse("upload-refused", `${name} holds a password or `
+      + "secret, so it was not kept. Take it out and send it again.");
+  }
   const put = await d.ports.files.put(client, {
     purpose: FILM.test(ext) ? "media" : "other", bytes: f.bytes,
     ...(ext ? { extension: ext } : {}) });
   if (!put.ok) return marketingRefuse("upload-refused", put.message);
-  const r = d.reader ? await d.reader({ bytes: f.bytes, extension: ext,
-    purpose: "other" }).catch(() => null) : null;
+  const look = d.looker && PICTURE.test(ext)
+    ? await d.looker({ bytes: f.bytes, extension: ext, name,
+      needs: st.needs ?? [] }).catch(() => null) : null;
   // the whole document becomes a fact sheet in the profile (4zq); a
   // rival's logo is not a fact about the client
   if (!field) {
@@ -243,12 +265,17 @@ async function keepFile(d: MarketingIntakeChatDeps, client: string,
       text: r?.ok ? r.text : "", order: st.order, service: st.service,
       product: st.product });
   }
+  const saw = look ? `${look.shows}${look.own ? "" : "; NOT the client's"}${
+    look.sharp ? "" : "; NOT sharp or large enough"}${look.privateData
+    ? "; SHOWS PRIVATE DATA" : ""}` : "";
   const upload: MarketingIntakeUpload = { name, ref: put.ref,
-    read: r?.ok === true, at,
-    summary: r?.ok ? summaryOf(r.text) : "",
-    ...(field ? { field } : {}) };
+    read: r?.ok === true || look !== null, at,
+    summary: r?.ok ? summaryOf(r.text) : summaryOf(saw),
+    ...(field ? { field } : {}), ...(look ? { look } : {}) };
   return marketingOk({ upload });
 }
+
+const PICTURE = /^(png|jpe?g|webp)$/;
 
 /** The contract's ceilings of a reason and of an upload's summary. */
 const REASON_HELD = 500;

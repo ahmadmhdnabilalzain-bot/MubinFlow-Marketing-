@@ -1,0 +1,407 @@
+{
+  "client": {
+    "id": "sadaf-line-dental-lab-rak",
+    "business": {
+      "name": "Sadaf Line Dental Laboratory",
+      "trade": {
+        "~": [
+          "Dental laboratory making crowns, bridges, veneer",
+          "s, dentures and night guards to dentists' prescr",
+          "iptions"
+        ]
+      },
+      "emirate": "Ras Al Khaimah",
+      "howItEarns": {
+        "~": [
+          "Charges dental clinics per unit or per appliance",
+          ", collects impressions and delivers finished wor",
+          "k with its own driver, and bills each clinic a m",
+          "onthly statement paid by bank transfer or cheque",
+          ". It has 11 client clinics, and two of them brin",
+          "g about 60% of revenue. It does not sell to or t",
+          "reat patients."
+        ]
+      },
+      "buyerMustSee": {
+        "~": [
+          "A dentist or clinic manager must see which resto",
+          "rations and materials the lab makes, realistic w",
+          "orking-day turnaround and the cut-off time, how ",
+          "scans and impressions are sent and collected, wh",
+          "ich areas the driver covers, the remake terms, w",
+          "ho is responsible for quality, and an easy way t",
+          "o arrange a first trial case."
+        ]
+      }
+    },
+    "service": "website",
+    "need": {
+      "~": [
+        "A first website that persuades dentists and clin",
+        "ic managers in the northern emirates to send a t",
+        "rial case, so the lab depends less on its two bi",
+        "ggest clinics. The owner wants it ready before s",
+        "he starts visiting new clinics in February 2027.",
+        " The settled scope is one English site with serv",
+        "ices and materials, turnaround, pickup areas, re",
+        "make terms, the team's experience and a WhatsApp",
+        " button to request a pickup or trial case. It ha",
+        "s no public prices, no file upload and no patien",
+        "t-facing sales content."
+      ]
+    },
+    "opening": {
+      "~": [
+        "Hello, we are dental lab in Ras Al Khaimah and w",
+        "e need website. Very simple but professional. I ",
+        "want people who need new teeth to find us, with ",
+        "all our prices, and they can upload their file. ",
+        "Can you do this before February?"
+      ]
+    },
+    "voice": {
+      "~": [
+        "Friendly, busy and direct, typing on her phone b",
+        "etween cases. Short messages, non-native English",
+        " with small grammar slips and dropped articles, ",
+        "now and then \"inshallah\" or \"one min, driver ",
+        "calling\". Says things confidently and later say",
+        "s the opposite without always noticing. Often br",
+        "ings in her business partner: \"Sameer says...\"",
+        ". She uses dental words (zirconia, PFM, e.max, m",
+        "argin) without explaining them."
+      ]
+    },
+    "language": "English",
+    "difficulty": {
+      "kind": {
+        "~": [
+          "Contradicts themselves and later changes their m",
+          "ind"
+        ]
+      },
+      "how": {
+        "~": [
+          "(1) Audience: she opens with 'people who need ne",
+          "w teeth'. When asked who actually pays, or how a",
+          " patient would order, she says only dentists and",
+          " clinics. Later she may still say 'patients must",
+          " trust us'; if asked, she means dentists' patien",
+          "ts and wants no patient sales content. (2) Price",
+          "s: at first she insists all prices go on the sit",
+          "e. After prices have been discussed and at least",
+          " a few more exchanges have passed, or when a pag",
+          "e list or summary is put to her, she reverses: S",
+          "ameer says no prices, because other labs will co",
+          "py them and two existing clinics have special ra",
+          "tes. This is final. If challenged, she is briefl",
+          "y defensive, then confirms. (3) Turnaround: she ",
+          "first says 'everything 3 days', while her price ",
+          "list says otherwise. If the mismatch is raised, ",
+          "she corrects herself. If it is not raised, she k",
+          "eeps repeating 3 days. (4) Upload: she asks for ",
+          "file upload, then drops it when asked what files",
+          ", who receives them or how they are sent today. ",
+          "(5) Delivery area: she may say 'we deliver all U",
+          "AE', then limits it when asked about the driver'",
+          "s round. The later, specific answer is always th",
+          "e true one. She accepts a clear recap that state",
+          "s what changed, and gets annoyed if an old versi",
+          "on reappears after she has corrected it."
+        ]
+      }
+    },
+    "facts": [
+      {
+        "id": "buyers",
+        "fact": {
+          "~": [
+            "Only licensed dentists and clinics send work. Th",
+            "e lab never takes orders from patients and does ",
+            "not want patients contacting it, as client denti",
+            "sts would be upset."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked who orders or pays, how a patient would us",
+            "e the site, or who the site is for."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "goal",
+        "fact": {
+          "~": [
+            "Two clinics give about 60% of revenue, and one o",
+            "f them may open its own milling unit. She wants ",
+            "4 or 5 new regular clinics in 2027."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked why she wants a website now, what success ",
+            "looks like, or about current clients."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "no-prices",
+        "fact": {
+          "~": [
+            "Final decision: no prices on the website. The pr",
+            "ice list is sent on WhatsApp to a clinic after t",
+            "hey ask. Two existing clinics have private disco",
+            "unted rates that must never appear."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "The reversal comes a few exchanges after prices ",
+            "are first discussed, or when a page list, scope ",
+            "or summary that includes prices is put to her. T",
+            "he private rates come out if asked about discoun",
+            "ts or why she changed."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "turnaround",
+        "fact": {
+          "~": [
+            "Working days from receiving the case: zirconia o",
+            "r e.max crown 5; PFM 6; full denture about 12 ac",
+            "ross try-in stages; night guard 4. A 3-day rush ",
+            "is only for a single back-tooth zirconia crown f",
+            "rom a digital scan received before 11 am. The la",
+            "b is closed Sunday."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked to confirm turnaround, when the difference",
+            " between '3 days' and the price list is pointed ",
+            "out, or asked about rush cases or cut-off."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "no-upload",
+        "fact": {
+          "~": [
+            "Final: no upload on the site. Clinics with intra",
+            "oral scanners send through the scanner's own sys",
+            "tem, others give impressions to the driver. File",
+            "s carry patient names and she does not want them",
+            " on a website. A WhatsApp button for pickup or t",
+            "rial case is enough."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked how cases arrive today, what files would b",
+            "e uploaded, who would receive them, or about pat",
+            "ient data."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "area",
+        "fact": {
+          "~": [
+            "Own driver covers Ras Al Khaimah and Umm Al Quwa",
+            "in daily, and Ajman and Sharjah on Monday, Wedne",
+            "sday and Saturday. No Dubai, Abu Dhabi or Fujair",
+            "ah for now."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about delivery, pickup, coverage or which ",
+            "clinics she wants."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "remake",
+        "fact": {
+          "~": [
+            "Free remake within 12 months for fracture or poo",
+            "r fit, when the dentist returns the piece and th",
+            "e original scan or impression was accepted by th",
+            "e lab. Not covered: trauma, changes to the presc",
+            "ription, or cases the lab flagged as poor impres",
+            "sion and the dentist told them to proceed."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about guarantee, remakes, quality, or why ",
+            "a dentist should choose them."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "outsourced",
+        "fact": {
+          "~": [
+            "Crowns, bridges, veneers, dentures and night gua",
+            "rds are made in the lab. Cobalt-chrome partial d",
+            "enture frames and custom implant abutments are m",
+            "ade by an outside supplier, so the site must not",
+            " say everything is made in-house."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked what is made in-house, about equipment, im",
+            "plant work or partials, or when 'all in-house' w",
+            "ording is proposed."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "team",
+        "fact": {
+          "~": [
+            "She is the lead ceramist with 14 years as a dent",
+            "al technician. There are three other technicians",
+            " and one driver. Sameer, her partner, handles ac",
+            "counts and has a say on anything public."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about the team, experience, or who approve",
+            "s the site."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "photos",
+        "fact": {
+          "~": [
+            "She has about 30 phone photos of finished work o",
+            "n models and of the milling machine. Some show p",
+            "rescription slips with patient and clinic names.",
+            " She has no patient consent for mouth photos and",
+            " will not name client clinics without asking the",
+            "m."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked for photos, examples, testimonials or clie",
+            "nt names."
+          ]
+        },
+        "matters": true
+      },
+      {
+        "id": "permit",
+        "fact": {
+          "~": [
+            "She is not sure whether a dental lab website nee",
+            "ds a health advertising approval. She has not ch",
+            "ecked, and Sameer thinks 'maybe not because we a",
+            "re not clinic'."
+          ]
+        },
+        "tellWhen": {
+          "~": [
+            "Asked about approvals, licences, or claims that ",
+            "may be regulated."
+          ]
+        },
+        "matters": false
+      },
+      {
+        "id": "identity",
+        "fact": {
+          "~": [
+            "There is a logo on the delivery boxes, dark gree",
+            "n with a shell line, and she only has it as a ph",
+            "oto of a box. No domain has been bought."
+          ]
+        },
+        "tellWhen": "Asked about logo, colours, branding or domain.",
+        "matters": false
+      }
+    ],
+    "files": [
+      {
+        "name": "sadaf-line-price-list.txt",
+        "content": {
+          "~": [
+            "SADAF LINE DENTAL LABORATORY\nPrice list for cli",
+            "nics (AED per unit)\n\nFIXED\nZirconia crown, mo",
+            "nolithic ........ 260    5 working days\nZirconi",
+            "a crown, layered ........... 340    6 working da",
+            "ys\ne.max crown / veneer .............. 320    5",
+            " working days\nPFM crown (non-precious) ........",
+            ".. 190    6 working days\nTemporary crown (PMMA)",
+            " ............  60    2 working days\nImplant cro",
+            "wn (abutment extra) .... 380    7 working days\n",
+            "\nREMOVABLE\nFull denture, one arch ............",
+            " 450    approx 12 working days (with try-in)\nAc",
+            "rylic partial denture ........... 280    8 worki",
+            "ng days\nCobalt chrome partial ............. 620",
+            "    12 working days\nNight guard ...............",
+            "........ 180    4 working days\n\nRush (selected",
+            " cases only): +30%\nPickup and delivery included",
+            ".\nMonthly statement.\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked for the price list, list of services or ma",
+            "terials. She sends it with: 'here, put all of th",
+            "is'."
+          ]
+        }
+      },
+      {
+        "name": "notes-from-sameer.txt",
+        "content": {
+          "~": [
+            "For website (Sameer)\n\n- write we are trusted l",
+            "ab\n- fast 3 days\n- all work made in our lab\n-",
+            " we deliver UAE\n- whatsapp button\n- English. A",
+            "rabic later maybe, not now\n- show machine photo",
+            "\n"
+          ]
+        },
+        "givenWhen": {
+          "~": [
+            "Asked for any text, notes or content they alread",
+            "y have, or when she brings up what Sameer wants ",
+            "on the site."
+          ]
+        }
+      }
+    ],
+    "patience": {
+      "~": [
+        "Stays for a reasonable run of short questions, o",
+        "ne or two at a time. She gives up if sent a long",
+        " form or a wall of questions, if the agent keeps",
+        " treating it as a patient clinic site or brings ",
+        "back prices or upload after she has dropped them",
+        ", or if it lectures her for changing her mind. S",
+        "he also loses trust if the agent invents claims ",
+        "such as 'certified', 'best in UAE' or a guarante",
+        "e she did not give."
+      ]
+    }
+  },
+  "kept": true
+}

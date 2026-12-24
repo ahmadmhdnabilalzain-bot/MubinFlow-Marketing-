@@ -139,8 +139,10 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Pack router') < at('## House habits'));
   assert.ok(at('## House habits') < at('## Owner rules'));
   assert.ok(at('## Owner rules') < at('## Your role'));
-  // 4ro, 4vf: the two package prices are the only ones told
-  assert.match(body, /Only the two content packages may be told/);
+  // 5ca: no figure of the agent's own, and none while not set
+  assert.match(body.replace(/\s+/g, ' '),
+    /Tell only your price tool's price; while not set/);
+  assert.doesNotMatch(body, /AED [58],000/);
   assert.match(body.replace(/\s+/g, ' '), /never quote or hint at any other/);
   assert.doesNotMatch(body, /cost sheet x 5/);
   assert.match(body, /Websites and logos: two rounds/);

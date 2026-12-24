@@ -154,7 +154,7 @@ Instagram Thursday 19:30 at 5.1% reach per follower against a median
 of 3.9% (31% above, on 4 posts, so not yet a move) and keeps the
 grid. Month note: 36 planned, 35 on time, 1 late by 20 minutes (a
 tool delay), 0 failed. Each of the 16 pieces also went out as a story.
-The month is the 16-piece package: AED 5,000, paid in full in advance,
-no VAT charged.
+The month is the 16-piece package, paid in full in advance, no VAT
+charged.
 
 Effort: about two hours to set up a month, then 10 minutes a post.

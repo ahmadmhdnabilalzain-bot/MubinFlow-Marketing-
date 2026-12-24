@@ -19,19 +19,20 @@ generation](code-or-generation.md).
   blueprint to building (property); hybrid 2D and 3D (education); flat
   vector explainer (apps, services); editorial collage (ideas, shorts);
   footage plus graphics (talking head, demos).
-- The method is the useful part, not the prompts: start from the closest
-  look's full original prompt, keep its motion and material techniques,
-  and replace subject, story, copy, assets and claims [S72].
+- The method is the useful part, not the prompts: study the closest look's
+  motion and material techniques, then write our own prompt. No reference's
+  timeline, captions or wording is copied (4pk, 5ar) [S72].
 - Bind named fields before writing: brand, opening lines, labels, six
   thumbnails, chips, bridge line, benefit, final line, palette. Resolve
   every placeholder; none goes to the model [S72].
-- One complete film in one request, all timed shots inside it; many
-  shots are not many jobs. Split only after a verified limit, and say so
-  [S72].
+- Each shot is its own call. One call holds several shots only when the
+  shot list plans quick cuts and a kept result shows the model keeps the
+  order.
 - Default for a new launch film: 15 seconds, 16:9, 30 fps, licensed
   instrumental music (no generated music in a client piece before the
   Scale plan) with matching effects, no narration unless asked [S72].
-- References are optional. Prompt-only for type and abstract motion;
+- Reference pictures are optional for type and abstract motion, but the
+  film is still prepared first and never made from a prompt alone (5ax);
   real assets when a product's look must match; a style frame only to
   settle one named doubt. A style image must not silently become the first
   frame [S72].
@@ -52,11 +53,9 @@ generation](code-or-generation.md).
   product or claim? If only colour or logo, strengthen the action [S72].
 - Benchmarks and numbers: name, version, systems compared, units and
   conditions; few claims in 15 seconds with time to read each [S72].
-- Close recreation of a supplied clip: write a source-to-replacement map
-  by beat (time, dominant object and coverage, framing, move direction and
-  scale, transition, replacement). Keep duration, ratio, order, holds,
-  type hierarchy, camera path; generate the new subject and lettering
-  conditioned on the clip as a reference, not pixel-copy [S72].
+- A supplied clip that sets the direction: take its pace and kind of move
+  as ideas and write our own timeline; its timeline, captions and wording
+  are not copied (4pk, 5ar).
 
 ## 3. Review against the brief
 
@@ -68,12 +67,12 @@ generation](code-or-generation.md).
   connect. A handsome aimless film fails the first [S72].
 - Check real duration, ratio and fps; native settings differ from export
   conversions [S72].
-- Corrections by failure: wrong motion or missing shot, revise inside the
-  full-film prompt or use a targeted edit; identity drift, fix the
+- Corrections by failure: wrong motion or missing shot, revise that shot's
+  prompt or use a targeted edit; identity drift, fix the
   reference mapping; wrong text or chart, composite verified graphics;
   wrong music or sync, the audio route; wrong length, conform without
   breaking holds [S72].
-- Retry bound: one corrective full-film generation or targeted edit, keep
+- Retry bound: one corrective generation of the shot or targeted edit, keep
   the first result, then report what remains [S72]. Our scoring sheet and
   [measuring a render](measuring-a-render.md) stay the final word.
 
@@ -132,7 +131,8 @@ generation](code-or-generation.md).
   composition](vertical-composition.md).
 - Weight: a budget for all clips (the vendor suggests about 32 MiB desktop
   and 16 MiB mobile; shorten or re-encode before raising) [S77]. A frame
-  command used by one prompt set: 18 fps, 1280 px wide, WebP at quality 78,
+  command used by one prompt set: 30 fps (5ai), 1280 px wide, WebP at quality
+  78,
   numbered from zero; adapt to measured transfer [S74]. See [reduced
   motion and weight](reduced-motion-and-lottie-weight.md).
 - Present a Visual Story table before production: scene, what happens,
@@ -141,7 +141,8 @@ generation](code-or-generation.md).
 - Gotchas: a headless screenshot of a sticky canvas can be blank (sample
   pixels, view in a real browser); a quick local server dies when idle;
   a false moderation flag on abstract subjects (reword to product context,
-  or move that clip to a more lenient model) [S73].
+  and keep to
+  Muse Video 2 or Happy Wan; no third model) [S73].
 - Variants without new generation: a hue shift of the still or frames, only
   for colourways the client really sells [S73][judgment].
 

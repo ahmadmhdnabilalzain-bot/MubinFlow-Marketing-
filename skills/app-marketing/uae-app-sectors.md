@@ -63,8 +63,8 @@ and repeat use. [judgment]
 2. Plan for Ramadan, Eid, summer travel and sales events in the
    calendar and in-app events
    ([in-app-events](in-app-events.md)). [judgment]
-3. Build Arabic and English from day one; a bilingual app with one
-   language in the listing loses search. [judgment]
+3. Build each language the client chose (5bf) from day one; a
+   bilingual app with one language in the listing loses search. [judgment]
 4. Confirm UAE and DIFC or ADGM data rules with the client's counsel
    where the app collects ID, location or payment data. [judgment]
 

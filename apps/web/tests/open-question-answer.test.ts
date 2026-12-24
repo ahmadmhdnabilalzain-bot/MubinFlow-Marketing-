@@ -6,7 +6,8 @@ const h = vi.hoisted(() => ({ said: [] as string[], saved: 0 }));
 vi.mock("../src/server/data/common", () => ({
   seatFor: async () => ({ ok: true }) }));
 vi.mock("../src/server/logo-view", () => ({ logoDo: vi.fn(),
-  orderAskingFact: async () => null }));
+  orderAskingFact: async () => null,
+  orderAwaitingBrief: async () => null }));
 vi.mock("../src/server/data/mine-questions", () => ({
   questionsOf: async () => ({ ok: true, value: { groups: [{ questions: [
     { field: "f1", ask: "What do you sell?", answer: "" }] }] } }) }));

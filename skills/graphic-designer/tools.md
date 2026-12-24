@@ -85,8 +85,8 @@ limits change; read the live page before relying on a limit.
   Image 2, chosen by kind of picture (4ud, 4pc, 4qi); take Nano
   Banana 3 where parts are lifted out. Nano Banana 3: up to 14
   reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
-  4K or 8K output (4K or 8K only when the client's brief asks for it
-  in writing, upscaled from an approved 1K or 2K master [S17630] (official)).
+  4K or 8K output (above 2K only when print needs it, upscaled from an
+  approved 1K or 2K master [S17630] (official)).
   It also gives transparent cutouts and a layer split
   [S17630] (official). No other picture maker is used or taught here.
 - Pitfalls: model names and limits change monthly; record the model

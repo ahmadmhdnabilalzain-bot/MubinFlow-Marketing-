@@ -67,7 +67,8 @@ Section 3: Who does it.
 - Content required: three doctors, up to 30 words each, with photo,
   qualifications and licence number.
 - Owner: Dr Reem (medical director), as signer.
-- Component notes: card per doctor; photos under 30 KB each.
+- Component notes: one stacked block per doctor, not a row of equal
+  cards; photos under 30 KB each.
 
 Section 4: Price clarity.
 - Visitor question: "What will the consultation cost?"

@@ -149,16 +149,33 @@ const UNPAID = ['agent/cdp', 'agent/copier', 'agent/end', 'agent/push',
 // wraps fetch only to refuse paid hosts in a proof; it sends nothing
 const WRAPS = ['tools/lib/sector-bar-ab-testkit.mjs'];
 
+// reads our own public release file (the kept search index), no vendor
+const PUBLIC = ['tools/lib/search-index-keep.mjs'];
+
+// a scenario that puts a stand-in behind fetch before anything runs
+const STOOD_IN = ['tools/prompt-door-make-scenario.mjs'];
+
 test('4md: no tool sends a paid call except through the gateway', () => {
   // claude-spawn.mjs only starts the process; its callers are checked
   const bad = files(['tools'], ['.mjs'])
     .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
-      && !UNPAID.includes(f) && !WRAPS.includes(f))
+      && !UNPAID.includes(f) && !WRAPS.includes(f)
+      && !PUBLIC.includes(f) && !STOOD_IN.includes(f))
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
   // only our machine's or a site's own address, never a paid host
   for (const f of UNPAID.filter((x) => !x.endsWith('/end.mjs'))) {
     assert.doesNotMatch(rd(f), /runpod\.io|fal\.run|anthropic|google/i, f);
+  }
+  for (const f of PUBLIC) {
+    assert.match(rd(f), /github\.com\/[^']*'[^]*releases\/download/, f);
+    assert.doesNotMatch(rd(f), /runpod|fal\.|anthropic|googleapis/i, f);
+    assert.doesNotMatch(rd(f), /method\s*:/, f);
+  }
+  for (const f of STOOD_IN) {
+    // the real fetch is never kept, so no call can reach a vendor
+    assert.match(rd(f), /^globalThis\.fetch = async/m, f);
+    assert.doesNotMatch(rd(f), /=\s*globalThis\.fetch\b|=\s*fetch\b/, f);
   }
   assert.deepEqual(ungated('tools/x.mjs', 'await fetch(url)'),
     ['tools/x.mjs']);
@@ -309,8 +326,11 @@ test('4ma: the system prompt is byte-stable and holds the shared '
 // by 4ul, 4un and 4uo (scheduling is inside the content packages, the ads
 // service is quoted); no remaining price changed.
 // 2026-12-24: hosting left the table (we never sell or host, org/settled);
-// no remaining price changed. New print below.
-const PRICE_PRINT = '77237bd03f74b88c';
+// no remaining price changed.
+// 2026-12-24: the owner put every price at 0, not set yet, until the
+// builds give real costs (5ca). The print holds that 0 until he names
+// prices. New print below.
+const PRICE_PRINT = '10b9236f8733b91f';
 
 /** The fingerprint of the prices (id, price, period) and the talent
  * multiplier. */

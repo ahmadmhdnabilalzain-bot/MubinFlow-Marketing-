@@ -7,6 +7,8 @@
 // (the brand name).
 // The seat runs it on every reply it drafts (tools/claude-seat.mjs).
 
+import { readFileSync } from 'node:fs';
+import { judgeSums, theirNumbers } from './money-figures.mjs';
 import { unheld } from './site-build/names.mjs';
 
 // A pattern written as alternatives, one per string.
@@ -46,10 +48,43 @@ const COME_BACK = alt([
   '(سأراجع|سنراجع|نراجع)\\s+(الأمر\\s+)?مع',
   '(أعود|نعود|نوافيكم|أوافيكم)']);
 const FIGURE = alt(['\\b\\d[\\d,.]*\\s*(%|percent|aed|dirhams?)',
-  '\\b(aed|usd)\\s*\\d', '[٠-٩]+\\s*%']);
-// the two content packages are the only prices ever told (4ro, 4vf)
-const PACKAGE_PRICE = new RegExp('\\baed\\s*(?:5|8),?000\\b|'
-  + '\\b(?:5|8),?000\\s*(?:aed|dirhams?)\\b', 'gi');
+  '\\b(aed|usd)\\s*\\d', '[٠-٩]+\\s*%', '\\b\\d[\\d,.]*\\s*(thousand|k\\b)',
+  '[\\d٠-٩][\\d٠-٩,.]*\\s*(درهم|ألف)']);
+// a price promised for later, whatever else the line says
+const PROMISE = alt([
+  '(send|give|tell|share)\\s+(you\\s+)?(the\\s+|a\\s+)?(price|figure|quote)'
+    + '\\b[^.\\n]{0,20}\\b(later|soon|tomorrow|next)',
+  'سن(رسل|عطي|خبر)[^.\\n]{0,30}(لاحق|قريب)']);
+// 5ca: "no price is set yet, you see it before paying" is the true
+// answer to "how much", not a hint that a discount may follow
+const UNSET = alt([
+  '\\b(price|pricing|fee)\\b[^.\\n]{0,30}(\\bnot\\b|n\'t\\b)[^.\\n]{0,16}'
+    + '\\b(set|fixed|decided)\\b',
+  '(\\bnot|n\'t)\\b[^.\\n]{0,8}\\b(set|fixed|decided)\\b[^.\\n]{0,16}'
+    + '\\b(price|pricing|fee)\\b',
+  '\\bno\\b[^.\\n]{0,12}\\b(price|fee)\\b[^.\\n]{0,12}'
+    + '\\b(set|fixed|decided|yet)\\b',
+  'لم\\s+(يتم\\s+)?(يحدد|تحديد|يتحدد)', 'لا يوجد سعر محدد', 'غير محدد',
+  '(السعر|سعر)[^.\\n]{0,40}قبل[^.\\n]{0,20}(الدفع|دفع|تدفع)']);
+const FREE = alt([
+  '\\b(it|this( one)?|that|the (price|service|work|website|logo|design'
+    + '|package|campaign))'
+    + '\\s*(\'s|is|will be|would be|comes)\\s+(completely |totally )?'
+    + 'free\\b',
+  '(هو|هي|الباقة|الخدمة|الموقع|الشعار|السعر|العمل)\\s+مجان']);
+const HARAKAT = /[\u064B-\u0652]/g;
+// the two content packages are the only prices ever told (4ro, 4vf),
+// and only at the figure org/prices.json holds; at 0 there is none (5ca)
+// (the same file override the host takes, for a test's frozen table)
+// a flat override (the checkout's test format) names no package row
+const SET = (JSON.parse(readFileSync(process.env.MARKETING_PRICES_FILE
+  ?? new URL('../../org/prices.json', import.meta.url), 'utf8')).items
+  ?? []).filter((x) => x.price > 0 && x.id.startsWith('social-package-'))
+  .map((x) => String(x.price).replace(/(?=\d{3}$)/, ',?'));
+const SET_PRICES = SET.map((x) => Number(x.replace(',?', '')));
+const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
+  `\\baed\\s*(?:${SET.join('|')})\\b|\\b(?:${SET.join('|')})`
+  + '\\s*(?:aed|dirhams?)\\b', 'gi');
 const PACKAGE_WORD = new RegExp('\\b(pieces?|content|package)\\b.{0,60}'
   + '\\bmonth(ly)?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|'
   + 'package)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b', 'i');
@@ -106,7 +141,7 @@ const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
 export const PATTERNS = Object.fromEntries(Object.entries({
   NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
-  PACKAGE_PRICE, PACKAGE_WORD,
+  PACKAGE_WORD, UNSET, FREE, PROMISE, HARAKAT,
   HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
   TRANSLIT, BRAND,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
@@ -118,12 +153,19 @@ const quoteFault = (l) => plain(l, QUOTE);
 const aiFault = (l) => AI.test(l) && !AI_OK.test(l);
 const hostFault = (l) => HOST.test(l) && HOST_OFFER.test(l)
   && !NO_HOST.test(l);
+const unset = (l) => UNSET.test(l.replace(HARAKAT, ''));
 function priceFault(l) {
-  if (plain(l, DISCOUNT)) return true;
-  if (HINT.test(l) || (MONEY.test(l) && HEDGE.test(l))) return true;
+  const honest = unset(l);
+  // beside "not set yet" no "not" before it excuses anything
+  if (FREE.test(l) || PROMISE.test(l)) return true;
+  if (honest ? DISCOUNT.test(l) : plain(l, DISCOUNT)) return true;
+  if (HINT.test(l) || (!honest && MONEY.test(l) && HEDGE.test(l))) {
+    return true;
+  }
   if (!TOPIC.test(l)) return false;
   const rest = PACKAGE_WORD.test(l) ? l.replace(PACKAGE_PRICE, '') : l;
-  return COME_BACK.test(l) || plain(rest, FIGURE);
+  return COME_BACK.test(l) || (honest ? FIGURE.test(rest)
+    : plain(rest, FIGURE));
 }
 
 function brandFaults(l) {
@@ -136,11 +178,12 @@ function brandFaults(l) {
   return out;
 }
 
+const PRICE_TERM = 'no figure but a set package price: none other, '
+  + 'no "come back"';
 const TERMS = [
   ['4gl', 'the agency does not post: never offer to post or publish',
     postFault],
-  ['4qq/4qy', 'no price but the two packages: no figure, no "come back"',
-    priceFault],
+  ['4qq/4qy', PRICE_TERM, priceFault],
   ['4ru', 'no VAT: no rate and no tax invoice', vatFault],
   ['4qt', 'we never host: no hosting offer or cost', hostFault],
   ['4rq', 'no quote or charge for extra rounds or changes', quoteFault],
@@ -164,9 +207,22 @@ export function linesOf(text) {
 
 /** Every fault of a draft: { id, term, line } for each. `ids` limits
  * the terms checked (the brand terms are 4sv and 4pu). */
-export function ownerTermsFaults(text, ids) {
+export function ownerTermsFaults(text, ids, theirs) {
   const out = [];
-  for (const line of linesOf(text)) {
+  const lines = linesOf(text);
+  // no promise to come back with a price said in the next sentence
+  const waiting = lines.some(unset);
+  const known = theirs && theirNumbers(theirs);
+  for (const raw of lines) {
+    // in an agent's message a sum not the client's own is ours (5ca)
+    const sums = known && judgeSums(raw, known, SET_PRICES);
+    const line = sums && !sums.left ? sums.rest : raw;
+    if (sums?.left && !priceFault(line)) {
+      out.push(hit('4qq/4qy', PRICE_TERM, raw));
+    }
+    if (waiting && COME_BACK.test(line) && !priceFault(line)) {
+      out.push(hit('4qq/4qy', PRICE_TERM, line));
+    }
     for (const [id, term, f] of TERMS) {
       if (f(line)) out.push(hit(id, term, line));
     }
@@ -216,22 +272,24 @@ export const visibleText = (html) => unheld(html)
 /** The faults of a client-facing text read at `where`: 'reply', 'brief',
  * 'mail' or 'mail:<service>' (agency voice), 'post-copy' or 'page-text'
  * (the client's voice). An unknown place throws. */
-export function clientTextFaults(text, where) {
+export function clientTextFaults(text, where, theirs = []) {
   const [kind, service] = String(where).split(':');
   if (PUBLIC.includes(kind)) {
     const t = kind === 'page-text' ? visibleText(text) : text;
     return ownerTermsFaults(t, BRAND_IDS);
   }
   if (!AGENCY.includes(kind)) throw new Error(`no such place: ${where}`);
-  const f = ownerTermsFaults(text);
+  // a reply is an agent's own message; mails and briefs are written texts
+  const f = ownerTermsFaults(text, undefined,
+    kind === 'reply' ? theirs : undefined);
   return POSTS.includes(service) ? f.filter((x) => x.id !== '4gl') : f;
 }
 
 /** The text when it keeps the owner terms; a refusal that names each
  * term and line when it does not. The one call at every exit of a
  * client-facing text (a refused text is never shown or sent). */
-export function gateClientText(text, where) {
-  const faults = clientTextFaults(text, where);
+export function gateClientText(text, where, theirs) {
+  const faults = clientTextFaults(text, where, theirs);
   if (faults.length > 0) throw new OwnerTermsRefusal(where, faults);
   return text;
 }

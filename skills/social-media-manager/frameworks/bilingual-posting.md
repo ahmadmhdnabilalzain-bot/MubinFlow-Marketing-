@@ -71,12 +71,9 @@ they stay on owner topics only.
   only). Titles and descriptions are added per language and are used
   in search; long-form videos take a thumbnail per language [S15000]
   [S15002]. A separate-channel split is not needed for audio.
-- Instagram and Facebook: Meta's voice translation with lip sync is
-  switched on per reel before publishing, with an approve step and a
-  views-by-language breakdown. The page read lists English, Spanish,
-  Portuguese, Hindi and several Indian languages, not Arabic, so do
-  not plan an Arabic dub of an English reel on it; recheck before each
-  plan [S15001].
+- Instagram and Facebook: Meta's voice translation also moves the mouth, so
+  it is not used: no lip-sync tool moves a mouth on a finished clip. Lay the
+  other language with the mouth off screen, or make the shot again [S15001].
 - Elsewhere there is no per-viewer language switch: the one-caption or
   two-post rules above are the only tools.
 

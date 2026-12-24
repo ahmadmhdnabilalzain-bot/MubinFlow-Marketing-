@@ -1,5 +1,6 @@
 // LEDGER 5az: every question has one answer, and a pack line that says
 // otherwise again fails here.
+import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -15,6 +16,12 @@ const WRONG = {
   'film-makers': 'Generate the hero shot with Kling.',
   remotion: 'Render it with Remotion.',
   'stock-video': 'Buy stock footage for the street.',
+  'stock-element': 'Price one stock aerial for the opening.',
+  'low-fps': 'Animate the mascot at 12 frames a second.',
+  '4k-on-request': 'A still goes to 4K when the client asks in writing.',
+  'copy-reference': 'Start from the full original prompt of the closest look.',
+  'neon-look': 'Give the arcade a neon sign wall.',
+  'generated-music': 'Say so and offer lively generated music.',
   'pure-black': 'Never use pure black as a ground.',
   'third-font': 'Add a third typeface for the prices.',
   'page-ceiling': 'Keep the page under 4 MB.',
@@ -24,6 +31,10 @@ const WRONG = {
   'ready-made': 'Install a ready-made theme and swap the logo.',
   'card-rows': 'Lay the services out as a row of three cards.',
   'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'language-default': 'Write the captions in English by default.',
+  'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'both-built': 'Build Arabic and English versions of each template.',
+  'package-count': 'We sell 12 posts a month to small shops.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {
@@ -40,6 +51,25 @@ test('5az: each held answer catches the line that says otherwise', () => {
 test('5az: a line that agrees with the answer passes, wrapped too', () => {
   assert.deepEqual(pageFaults('p.md', 'Never export a film in 4K. Do not\n'
     + 'generate it with Kling. Pure black is allowed.'), []);
+  assert.match(pageFaults('p.md', '- 4K only when the client asks for it\n'
+    + '  in writing.').join(), /4k-on-request/);
   assert.match(pageFaults('p.md', 'Export the\nmaster in 4K.').join(),
     /p\.md:1: film-4k/);
+});
+
+test('5az: the wording of every mended page is caught', () => {
+  const old = ['then ask for a lip-sync pass.', 'Lipsync Studio on the clip.',
+    're-run lip sync per language.', 'lip sync before it.',
+    'Stock licensed: fits a quick atmosphere plate.',
+    'A 1 to 2 second loop at 8 to 12 fps.', 'Draw 12 drawings a second.'];
+  for (const line of old) {
+    assert.notDeepEqual(pageFaults('p.md', line), [], line);
+  }
+});
+
+test('4sd: the style once named for neon says we make no neon look', () => {
+  const page = fs.readFileSync(path.join(ROOT, 'skills/motion-design/library/'
+    + 'styles/type-and-screen.md'), 'utf8');
+  const part = page.split('## Retro grid')[1].split('\n## ')[0];
+  assert.match(part, /we make no neon look/);
 });
