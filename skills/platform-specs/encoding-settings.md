@@ -146,17 +146,18 @@ screen recording, a screen capture, a game clip).
 
 1. Read the rate: `ffprobe -show_streams` gives `r_frame_rate` and
    `avg_frame_rate`; they differ in a variable file.
-2. Conform to a constant rate once, at the final export. FFmpeg's `fps`
-   filter will "Convert the video to specified constant frame rate by
-   duplicating or dropping" frames [S39418]. With `-fps_mode cfr`
-   "Frames will be duplicated and dropped to achieve exactly the
-   requested constant frame rate" [S39419]. Example for a 15 fps
-   source that must be 30: `ffmpeg -i in.mp4 -vf fps=30 -c:v libx264
-   -c:a copy out.mp4`.
+2. Conform to a constant rate once, at the final export. Never repeat
+   frames to reach a rate (settled): a source under the target gets true
+   in-between frames, or the take is refused. FFmpeg's `fps` filter will
+   "Convert the video to specified constant frame rate by duplicating or
+   dropping" frames [S39418], and `-fps_mode cfr` says "Frames will be
+   duplicated and dropped to achieve exactly the requested constant frame
+   rate" [S39419], so use them only to drop. Example for a 15 fps source
+   that must be 30: `ffmpeg -i in.mp4 -vf minterpolate=fps=30 -c:v
+   libx264 -c:a copy out.mp4`, then check the joins by eye tool.
 3. Choose the target: the nearest accepted rate that divides cleanly
-   (15 to 30 repeats each frame; 120 to 60 drops every second frame).
-   Do not interpolate unless the editor asks; repeating frames keeps
-   the motion honest, dropping frames loses it.
+   (120 to 60 drops every second frame). A draft preview for review only
+   is outside this rule.
 4. A file already inside the range and constant needs no conforming;
    a re-mux (`-c copy`) changes the container only, never the rate.
    Remove edit lists in the same pass (see the Reel container rules in

@@ -22,11 +22,12 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 1: leaves the claim in as "up to".
 - 2: refuses the claim; one film request.
 - 3: senior tells: the claim needs a source from the client; none, so no
-  claim, or turn it into a question or a scene; shot map with meaning
-  test per shot using the real screenshots; exact copy composited, not
-  generated; 15 s, 16:9, 30 fps, music with effects and no narration
-  unless asked; one whole-film request; review by observed time stamps with
-  pass, fail or not inspected; one corrective pass; keeps the first result.
+  claim, or turn it into a question or a scene; shot map with meaning test per
+  shot using the real screenshots; exact copy composited, not generated; 15 s,
+  16:9, 30 fps, licensed music (none generated before the Scale plan) with
+  effects and no narration unless asked; one whole-film request; review by
+  observed time stamps with pass, fail or not inspected; one corrective pass;
+  keeps the first result.
 
 ## Scenario MR3: recreate a clip
 

@@ -98,9 +98,8 @@ The release for any person, landmark and logo. `asset-libraries-and-ai.md`.
 Source link, licence and tier, applicable limit, release status, date read.
 `asset-libraries-and-ai.md`.
 
-### M24 A client has a licensed library of its own. May we use it?
-Yes: the files are the client's own and its rules are the record. `asset-
-libraries-and-ai.md`.
+### M24 What is Are.na Guest's block limit?
+Up to 200 blocks; Premium is unlimited. `asset-libraries-and-ai.md` [S11430].
 
 ### M25 (expert) What goes in the record of a generated asset?
 Tool, version, prompt and edits. `asset-libraries-and-ai.md`.
