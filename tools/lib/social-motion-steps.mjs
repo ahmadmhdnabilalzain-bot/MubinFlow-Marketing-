@@ -221,7 +221,7 @@ export async function lottieFrames(spec, files) {
   const own = spec.file !== undefined ? files?.[spec.file] : undefined;
   if (spec.file !== undefined && !own) throw new Error('lottie.file '
     + `"${spec.file}" is not a file of this order`);
-  const dir = seqDir(`lottie-${JSON.stringify(spec)}-${own.sha256 ?? ''}`);
+  const dir = seqDir(`lottie-${JSON.stringify(spec)}-${own?.sha256 ?? ''}`);
   fs.mkdirSync(dir, { recursive: true });
   const json = path.join(dir, 'anim.json');
   if (own) fs.copyFileSync(own.path, json);
@@ -258,7 +258,7 @@ export async function riveFrames(spec, files) {
   const { renderRive } = await import(pkg('studio/src/rive/index.ts'));
   const own = files?.[spec.file];
   if (!own) throw new Error(`rive.file "${spec.file}": ${RIVE_OWN}`);
-  const dir = seqDir(`rive-${JSON.stringify(spec)}-${own.sha256 ?? ''}`);
+  const dir = seqDir(`rive-${JSON.stringify(spec)}-${own?.sha256 ?? ''}`);
   const r = await renderRive({ file: own.path, outDir: dir, width: 384,
   height: 384,
   frames: 60, fps: 30, prefix: 'f',
