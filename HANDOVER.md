@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T16:30Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T16:48Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -57,7 +57,9 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
   `app-look.md` and `app-look-2.md` (5cg, 5ch).
 
 - Screenshots of our apps are always English, on Arabic pages too (5ci).
-  All three apps work in English and Arabic; English leads (5cj).
+  All three apps work in English and Arabic; English leads (5cj). But
+  the Brokers code still parks Arabic: told to him twice; settle before
+  that page is public.
 
 NEXT FOR HIM: he tries the opening on a laptop and a
 phone. To ask with the prices: what a social piece costs after its free
@@ -66,20 +68,18 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE. Every page is read by a fresh reader with planted
-   faults (`docs/briefs/w-page-reading.md`). READ WHOLE, all planted
-   faults found: readings 1 (367 pages), 2 (384), 3 (495), 5 (469),
-   6 (about 380), 7 (512), 9 (565), films and pictures (1,113, 5 of 5),
-   client roles (165, 4 of 5; `w-hunt-service` goes on). STILL READING:
-   4 2h7WxHfPn12mqUa2tE community and platforms, 8 2gGrFAmGhzRRxm4o16
-   reviewer, standards, exams A to L (824 pages). NOW: every reader has
-   the lead's rulings on its clashes, a second fresh reader reads the
-   changed pages, then the stamps (`node tools/line-audit.mjs status`,
-   589 files open at 16:08Z). Joined: 1, 2, 6, 7, 9, first half of 5,
-   `w-hunt-visuals` f4112232a (it must still rewrite about 180 pages that
-   got only an override line). WAITING: 3 at 3dcfe908a, 5 at 88199551d.
-   The weekly usage limit stopped readers at 15:52Z for minutes only:
-   four readers at a time.
+1. AUDIT, NOT DONE, but ALL NINE READING LISTS ARE READ: about 4,400
+   pages, a line each, every planted fault found (5 of 5; 8 of 8 in
+   reading 1). Now each reader's changed pages get a second fresh reader,
+   then the stamps (`node tools/line-audit.mjs status` must exit 0; 589
+   files open at 16:08Z). Heads: 1 2cYTFCscbr2E4ucPRM (second read),
+   2 d87559b2b, 3 377edb8fd FINISHED, 4 2h7WxHfPn12mqUa2tE (423 pages,
+   tests left), 5 2fQLRa32M8JVuQtsTd (rulings), 6 df80f98c6 FINISHED,
+   7 3c0b3f33a (rulings), 8 2gGrFAmGhzRRxm4o16 (824 pages, clashes to
+   come), 9 2gjGjSDmQxdtjThhAn (exam clashes). Beside them:
+   2gM1nS9LG5xqCTht5z `w-hunt-visuals` rewrites about 180 pages that got
+   only an override line; 2dakwh5asjG3Mb2v2x `w-hunt-service` 3a4870b28
+   has about 650 pages to go. None of these is joined since the freeze.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
@@ -104,19 +104,21 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 ## Other sessions
 
 - INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients`: a reply went from
-  336,000 to 53,000 tokens (1.38 to 0.10 dollars); four of five chats
-  could not run at all, mended. Next: rules without stages, then four
-  practice clients (25 dollars). A paying client cannot start before one
-  round passes.
-- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` joined at e6689cd4b; one live
-  proof in the browser with a made-up client left (3 dollars).
+  336,000 to 53,000 tokens (1.38 to 0.10 dollars); four worst
+  practice clients scored 71, 52, 48, 46 (90 needed), 23 to 46 turns, 29
+  dollars over a limit of 25: paid runs stopped. Four mends for all
+  clients and under 15 turns are being built free (504585d21). A paying
+  client cannot start before one round passes.
+- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` 097f4b1e1: proved in a
+  browser with real agents from hello to the approved list; resend for
+  files and the server kill left. NOT joined.
 - WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website` joined, every road
   closed; now 48 hours' silence for social only (4ry), ads, paid by order.
 - NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`: list
   from the page readers (starters, web blocks, falling icons).
-- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` joined at
-  a843a33c03, five points to 17:15Z. Regulated ad words:
-  2gQmW6yyiYjLi8YcB7 on `claude/w-meaning-check`.
+- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` 88068f7c9,
+  search revise writer left. Regulated ad words read by meaning:
+  2gQmW6yyiYjLi8YcB7 `w-meaning-check` 5744bd365, six points left.
 - RUBRICS: 2h15W48oRRzPv1Gu9j `w-rule-order` joined; the review step must
   now score by them.
 - PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`; the web app must run the
@@ -127,8 +129,8 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Code
 
-- Pull request 69 is red (types, tools shards, both journeys). Run to
-  read: 40472db232. Merge to `main` when green (4bb).
+- Pull request 69 is red: 12 of 32 parts on 40472db232. red-tools-2 has
+  the whole list and sends one head about 17:30Z. Merge when green (4bb).
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - OPEN: the social-briefing check still expects a price; adsListen and
