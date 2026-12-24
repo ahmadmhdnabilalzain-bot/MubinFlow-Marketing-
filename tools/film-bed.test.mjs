@@ -10,6 +10,7 @@ import { laidBed, libraryBed, library } from
   './lib/social-genfilm-bed.mjs';
 import { measureTrack } from './lib/bed-measure.mjs';
 import { tmpdir } from './lib/genfilm-proof-doors.mjs';
+import { assemblyFaults } from './lib/social-genfilm-assemble.mjs';
 import { finishOf, finishText } from './lib/social-genfilm-finish.mjs';
 
 const FILM = { sector: 'cafe', shots: [{ scene: 'A cup', seconds: 5,
@@ -79,14 +80,46 @@ test('the bed is 15 dB under the speech as the film leaves it, 6 dB '
   assert.equal(got.betweenDb, 6);
 });
 
-test('a Ramadan film gets no bed and the seat is not asked', async () => {
-  for (const scene of ['An iftar table', 'مائدة رمضان']) {
-    const bed = await libraryBed({ film: { shots: [{ scene }] }, seconds: 9,
-      id: 'p1', dir: tmpdir('bed-'), d: { castBed: async () => {
-        throw new Error('asked'); } } });
-    assert.equal(bed.verdict, 'none');
-    assert.match(bed.reason, /Ramadan/);
+// ruled 24 December: a Ramadan film may carry a calm, soft bed
+const RAMADAN = { shots: [{ scene: 'مائدة رمضان', line: 'Come in.' }] };
+const ask = async (film, id, seen = []) => libraryBed({ film, seconds: 9,
+  id: 'p1', dir: tmpdir('bed-'), d: { castBed: async ({ rows }) => {
+    seen.push(...rows.map((r) => r.id));
+    return { id, reason: 'fits' };
+  } } });
+
+test('a Ramadan film is offered only calm, soft tracks', async () => {
+  const seen = [];
+  const bed = await ask(RAMADAN, 'komiku-serenity', seen);
+  assert.equal(bed.track.id, 'komiku-serenity');
+  for (const r of library().filter((x) => seen.includes(x.id))) {
+    assert.ok(['health', 'property', 'cafe'].includes(r.mood), r.id);
+    assert.ok(Math.max(...r.energy.filter((e) => e !== null)) <= -16, r.id);
   }
+});
+
+test('in Ramadan a dance or a loud track is refused by code', async () => {
+  for (const id of ['komiku-fetch-dance', 'lfm-sweet-sun',
+    'lfm-dancing-in-the-street']) {
+    const bed = await ask(RAMADAN, id);
+    assert.equal(bed.verdict, 'none', id);
+    assert.match(bed.reason, /not calm enough for Ramadan/, id);
+  }
+});
+
+test('no calm track fits: voice and natural sound, and why', async () => {
+  const bed = await ask(RAMADAN, null);
+  assert.deepEqual(bed, { verdict: 'none', reason: 'fits' });
+});
+
+test('a client who asks for no music gets none', async () => {
+  const seen = [];
+  const bed = await ask({ ...FILM, music: 'none' }, 'komiku-serenity', seen);
+  assert.deepEqual(seen, []);
+  assert.deepEqual(bed, { verdict: 'none',
+    reason: 'the client asks for no music' });
+  assert.deepEqual(assemblyFaults({ music: 'none' }), []);
+  assert.match(assemblyFaults({ music: 'oud' })[0], /music is "none"/);
 });
 
 test('a track whose record quotes no robots file or terms is refused',
