@@ -16,8 +16,10 @@ type Send = (f: FormData) => Promise<void>;
 const w = (l: L, k: string, v: Record<string, string | number> = {}) =>
   appLine("social", `month.${k}`, l, v);
 
-function Script({ p, order, l, approve, edit }: { p: PieceState;
-  order: string; l: L; approve: Send; edit: Send }) {
+/** One script to read, approve or change; the website film uses it too. */
+export function Script({ p, order, l, approve, edit }: {
+  p: Pick<PieceState, "id" | "scripting">; order: string; l: L;
+  approve: Send; edit: Send }) {
   const s = p.scripting!;
   const hidden = <><input type="hidden" name="order" value={order} />
     <input type="hidden" name="piece" value={p.id} /></>;

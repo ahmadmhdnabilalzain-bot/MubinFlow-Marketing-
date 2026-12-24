@@ -13,8 +13,10 @@ import { pathToFileURL } from "node:url";
 import type { Seat } from "../seat";
 import { loadServer } from "../load";
 import { no, seatFor, yes, type Result } from "./common";
+import { orderOf, repo, type Order } from "./order-file";
 
 type Env = Record<string, string | undefined>;
+export { orderOf, repo };
 export const MOTIONS = ["live-3d", "film", "made-3d"] as const;
 export type Motion = typeof MOTIONS[number];
 
@@ -51,27 +53,6 @@ export type MotionCard = { open: boolean; chosen: Motion | null;
   offered: Motion[]; motionOffered: boolean;
   /** Only the owner chooses; a member is told so, not shown a form. */
   canChoose: boolean };
-
-/** The repository root: named by the environment, else the working
- * folder or the one above it that holds the flow's tools. */
-const repo = (env: Env) => [env["MARKETING_REPO_ROOT"], process.cwd(),
-  path.resolve(process.cwd(), ".."), path.resolve(process.cwd(), "../..")]
-  .find((d) => d && fs.existsSync(path.join(d,
-    "tools/lib/visual-flow-moves.mjs"))) ?? process.cwd();
-type Order = { client?: string; job?: string; jobNumber?: string;
-  picks?: unknown[]; motion?: { motion?: Motion }; signed?: string[] };
-const fileOf = (env: Env, client: string) => env["MARKETING_ORDERS_DIR"]
-  ? path.resolve(env["MARKETING_ORDERS_DIR"], client, "order.json") : null;
-
-/** The client's order file, when it is the job's own. */
-function orderOf(env: Env, client: string, job: string) {
-  const f = fileOf(env, client);
-  if (!f || !fs.existsSync(f)) return null;
-  let o: Order;
-  try { o = JSON.parse(fs.readFileSync(f, "utf8")) as Order; }
-  catch { return null; } // an unreadable file is no order: a refusal
-  return o.jobNumber === job ? { f, o } : null;
-}
 
 /** The choice on the order when it is still offered: a stored "static"
  * reads as not chosen, so the client is asked again (5bb). */

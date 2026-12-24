@@ -911,6 +911,7 @@
    ]
   },
   "order": {
+<<<<<<< HEAD
    "fact.about-the-business": [
     "a short description of your business"
    ],
@@ -945,6 +946,10 @@
    "fact-noted": [
     "Thank you. We noted {fact}: ",
     "{value}. Reply if that is wrong."
+=======
+   "step.website-film-script": [
+    "read your film's script and approve it"
+>>>>>>> origin/claude/w-site-film-script
    ],
    "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [

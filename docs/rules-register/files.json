@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -16843,7 +16843,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -23815,7 +23815,7 @@
   },
   {
    "id": "packages/contract/src/marketing-website-copy-languages.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// value: the stored record, and so its approvals, never ",
@@ -40478,9 +40478,9 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "// allowlist file. GSAP is never on it (LEDGER 4dx), and a ",
-    "check here ⏎ // refuses it even if the file were edited to ",
-    "name it."
+    "// allowlist file. GSAP (LEDGER 4dx), Remotion (5ap) and ",
+    "Lenis are never ⏎ // on it; a check here refuses them even ",
+    "if the file were edited."
    ],
    "check": "code",
    "evidence": [

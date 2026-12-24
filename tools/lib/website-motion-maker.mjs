@@ -187,9 +187,16 @@ async function rendered(ctx, deps, k) {
 
 async function filmed(ctx, deps, k) {
   const make = deps.motionFilm ?? siteFilm(deps);
+<<<<<<< HEAD
   const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber });
   return got.refusal ? { message: got.refusal }
     : { source: got.file, costUsd: got.costUsd ?? 0, holds: got.holds };
+=======
+  const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber,
+    file: ctx.file });
+  return got.refusal ? { message: got.refusal, waits: got.waits }
+    : { source: got.file, costUsd: got.costUsd ?? 0 };
+>>>>>>> origin/claude/w-site-film-script
 }
 
 /** The maker of `website-motion`, as runBound calls it. */
@@ -222,7 +229,10 @@ export function motionMaker(deps = {}) {
     try {
       const made = kind === 'film' ? await filmed(ctx, deps, k)
         : await rendered(ctx, deps, k);
-      if (made.message) return stop(`website-motion: ${made.message}`);
+      const said = `website-motion: ${made.message}`;
+      // the client's answer is waited for: nothing failed, nothing filed
+      if (made.waits) return { waits: true, message: said };
+      if (made.message) return stop(said);
       made.design = concept?.id;
       return { records: [record(ctx, made, started,
         [...compressed(made.source, dir, `${k.id}-site`, made.upright),
