@@ -35,3 +35,12 @@ test("planted: a refused call is missing, with its reason", () => {
 test("the live door carries what a real step must", () => {
   assert.deepEqual(reachOf(PAIR, REPO).missing, []);
 });
+
+test("the community manager's steps reach its own pack", () => {
+  const got = retrieve({ services: ["social-content"],
+    role: "community-manager", kind: "make",
+    query: "reply to complaints and set escalation rules",
+    opened: { actions: [], packs: new Set() } });
+  assert.ok(got.some((p) => p.path.startsWith("skills/community-manager/")),
+    got.map((p) => p.path).join(" "));
+});

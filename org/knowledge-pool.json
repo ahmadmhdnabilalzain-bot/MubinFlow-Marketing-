@@ -831,8 +831,8 @@
    "bytes": 11332387
   },
   "social-content/studies": {
-   "files": 2538,
-   "bytes": 13011244
+   "files": 2601,
+   "bytes": 13263292
   },
   "social-campaigns/studies": {
    "files": 2706,
@@ -871,8 +871,8 @@
    "bytes": 232886
   },
   "social-content/order-steps": {
-   "files": 50,
-   "bytes": 378747
+   "files": 52,
+   "bytes": 394313
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -900,7 +900,7 @@
   },
   "social-content/rules": {
    "files": 32,
-   "bytes": 261818
+   "bytes": 262981
   },
   "seo-geo/rules": {
    "files": 26,
@@ -919,8 +919,8 @@
    "bytes": 1128720
   },
   "social-content/review-bar": {
-   "files": 237,
-   "bytes": 1232083
+   "files": 241,
+   "bytes": 1239997
   },
   "seo-geo/review-bar": {
    "files": 215,

@@ -3147,6 +3147,7 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `pause-own-replies`",
    "services": [
+    "social-content",
     "social-campaigns"
    ],
    "why": "community-manager's action: its pack serves these only (4on)"
@@ -3155,6 +3156,7 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-in-listed-classes`",
    "services": [
+    "social-content",
     "social-campaigns"
    ],
    "why": "community-manager's action: its pack serves these only (4on)"
@@ -3163,6 +3165,7 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-outside-listed-classes`",
    "services": [
+    "social-content",
     "social-campaigns"
    ],
    "why": "community-manager's action: its pack serves these only (4on)"
@@ -3171,6 +3174,7 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `moderate-comment-in-listed-classes`",
    "services": [
+    "social-content",
     "social-campaigns"
    ],
    "why": "community-manager's action: its pack serves these only (4on)"
@@ -3187,6 +3191,7 @@
    "file": "docs/standards/product-policy-3.md",
    "item": "#### `reply-rules`",
    "services": [
+    "social-content",
     "social-campaigns"
    ],
    "why": "community-manager's action: its pack serves these only (4on)"
@@ -3780,6 +3785,7 @@
   {
    "match": "skills/community-manager",
    "services": [
+    "social-content",
     "social-campaigns"
    ]
   },
