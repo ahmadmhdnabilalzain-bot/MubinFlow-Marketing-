@@ -43,7 +43,7 @@ Layout
 
 Type and colour
 - One serif or high-contrast display face and one quiet sans, as the
-  maison's tokens set. Tight, generous tracking on capitals, never
+  maison's tokens set. Generous tracking on capitals, never
   condensed or stretched.
 - Black, white, cream and one metal; gold is a finish or a single
   accent, not a fill. Check every pair at 4.5:1 [S1]; pale grey on

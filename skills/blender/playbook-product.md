@@ -9,7 +9,8 @@ a 20-second film for a new capsule pack, 16:9 and 9:16.
 Fits: a product shown as a hero, in macro detail and in use, with 3D
 packshots, filmed product or both.
 
-Not for: a newer product film brief; b4-playbook-product.md holds the method.
+Not for: the full method of a product film brief; b4-playbook-product.md holds
+the method.
 
 ## Trigger
 

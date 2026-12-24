@@ -107,7 +107,7 @@ reach for commercial ads [S76]. So:
    not a pile of screenshots.
 2. Treat a long-running ad, or many near-copies of one ad, as a
    possible winner to test, never as proof [judgment].
-3. Take the principle, not the execution: apply the swap test above.
+3. Take the principle, not the execution: apply the change-three test above.
 4. Log the date and the Page; ads vanish when they stop running.
 
 ## Failure modes
@@ -115,7 +115,7 @@ reach for commercial ads [S76]. So:
 - A reference list with no reasons. Detect: no pass sentence per item.
 - "Like this" accepted as the brief. Detect: the principle is not
   written; the brief names a work only.
-- A mood board of finished ads from one competitor. Detect: the swap
+- A mood board of finished ads from one competitor. Detect: the change-three
   test fails on the first route.
 - Borrowed look, wrong audience. Detect: the pass sentences do not say
   why it works for this audience.

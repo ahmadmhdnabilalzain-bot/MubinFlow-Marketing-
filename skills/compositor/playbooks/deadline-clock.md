@@ -66,7 +66,7 @@ Creative Director for a plate.
 
 ## Step 3: the hours table and the reserve
 
-List every shot's hours as a number inside the hours, add the
+List every shot's hours as a number in the table, add the
 measures and the pass (0.5 h), and keep at least 1.5 hours in
 reserve. If the table adds to the total with no reserve, drop a
 shot's rung (a lower one) or ask for more hours; never plan to the

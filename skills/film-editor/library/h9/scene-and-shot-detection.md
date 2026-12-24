@@ -28,7 +28,7 @@ whip moves.
 When to depart: fades and dissolves; a slow dissolve is not a cut and
 the content score stays under the threshold the whole way.
 Trap: the list is a claim. A shot list from a program is a draft whose
-boundaries are looked at before use.
+boundaries are checked against the watching note before use.
 
 ## Measured on a built clip
 

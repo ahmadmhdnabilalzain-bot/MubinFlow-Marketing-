@@ -23,7 +23,8 @@ in a scene, and the first key or cut-out is not good enough. Read
    a still region; loose hair on the final background.
 6. Place it: light wrap, spill and grain (`relight-with-depth.md`,
    `frameworks/grain-sharpness-and-colour-match.md`).
-7. Apply by reading `scripts/comp-check.mjs spill r g b` on three edge pixels of
+7. Check spill by running `scripts/comp-check.mjs spill r g b` on three edge
+   pixels of
    the worst frame; a result above 0.02 is a fail.
 8. Hand in the matte, the comp, the pass row and the log.
 

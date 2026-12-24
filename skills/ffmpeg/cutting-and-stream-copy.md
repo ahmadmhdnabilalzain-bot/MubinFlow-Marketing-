@@ -210,6 +210,5 @@ frames and ask the watching note about the first and last second.
   first pts.
 - A cut that must start on a named frame: re-encode (or encode with
   keyframes at the cut points); not a copy.
-- Many cuts from one long file: one decode and the `segment` or
-  `select` route, or a loop of input-seeked copies for drafts; not
-  re-encoding the whole file per cut.
+- Many cuts from one long file: one input-seeked command per cut, then a join
+  (copies for drafts); not decoding the whole file per cut.

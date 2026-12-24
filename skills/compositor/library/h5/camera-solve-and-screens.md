@@ -62,8 +62,8 @@ file); this file adds the quality tests and the failure cases.
   content, 10 to 30% [judgment]; a cut-out of a hand in front of the
   screen is a separate matte.
 - Depart when: a screen with a visible moire, a fast scroll, or
-  more than 50% of it covered by a hand. Do a screen from a filmed
-  capture in the right frame rate.
+  more than 50% of it covered by a hand. Use a screen recording, or a capture
+  the client sends, at the right frame rate.
 - Trap: the frame rate. A phone screen at 60 Hz filmed at 25 fps
   shows rolling bars; record the new content with the same bars or
   none at all, and say which in the pass.

@@ -1,8 +1,7 @@
 # Resizing and frame interpolation
 
-Verified: 2026-12-14. Topic T51. Generated footage and supplied clips
-
-often arrive below the delivery size or at the wrong rate. This file
+Verified: 2026-12-14. Topic T51. Generated footage and supplied clips often
+arrive below the delivery size or at the wrong rate. This file
 gives the classic filters, a measured comparison and the rule for when
 to refuse the shot. In a film the only enlargement is a plain resize of
 720p to 1080p: no generation upscaler and nothing past 1080p or 1920

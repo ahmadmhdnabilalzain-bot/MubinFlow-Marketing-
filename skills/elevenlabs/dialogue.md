@@ -83,8 +83,7 @@ From the vendor's reference [S14608]:
 - A six-minute staged conversation: separate scenes of whole
   exchanges with request-id stitching; one call past 2,000
   characters ends early.
-- Two speakers: one designed or library voice each, never a clone; speech calls
-  per voice, assembled
+- Two speakers: one designed or library voice each, never a clone
   ([terms and rights](terms-and-rights.md)).
 - A narrator with one quoted line: plain speech with a second voice
   for the quote, not dialogue.

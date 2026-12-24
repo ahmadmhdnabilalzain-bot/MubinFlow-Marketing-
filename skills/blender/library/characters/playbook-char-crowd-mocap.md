@@ -4,7 +4,7 @@ Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read in full 2026-12-14: arithmetic re-done (600 frames at 45 s is 27,000 s,
-7.5 h, USD 8.18, USD 9.81 with 20 per cent, AED 36) and the three-layer
+7.5 h, USD 8.18, USD 9.81 with 20 per cent, AED 37) and the three-layer
 overlay line re-run on FFmpeg 6.1.1; no capture was run (MediaPipe and the
 retarget tools are third-party code, read not executed).
 

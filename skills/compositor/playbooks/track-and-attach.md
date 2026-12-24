@@ -11,7 +11,7 @@ moves, a screen replacement, a mask for a local correction.
 ## Inputs
 
 The shot, the feature to follow, the element to attach, the camera
-move (from the shot's description or by looking).
+move (from the shot's description, the watching note or code motion figures).
 
 ## Steps
 
@@ -28,8 +28,9 @@ move (from the shot's description or by looking).
 2. Pick the feature: strong contrast, a stable shape, in view for the
    whole span; avoid reflections, steam and soft edges. Search area at
    least 1.5 times the largest per-frame move. [judgment]
-3. Track forward and, for a long shot, from the middle outward. Review
-   every frame under the tool's confidence threshold. On a generated
+3. Track forward and, for a long shot, from the middle outward. List every
+   frame under the tool's confidence threshold and check it by its figures and
+   the watching note. On a generated
    plate, track two separate features of the same surface: if their
    paths part by more than 2 px at a frame 1080 px wide (a 1080 x 1920
    vertical; scale for other sizes, below), the surface is not
@@ -110,7 +111,7 @@ Write one report per track, for the shot's row.
 (c) **Segments.** Split at any change in behaviour. An error that
     rises after some frame is drift. Report RMS and peak per segment.
 (d) **No ground truth** (no reference path): overlay the attached
-    element on a loop of the shot and look for slide; compare two
+    element on the shot and ask the watching note about slide; compare two
     independent trackers on the same feature (their disagreement is
     the error bar); hold out one point and predict it from the
     others; track forward and backward and compare the two paths.

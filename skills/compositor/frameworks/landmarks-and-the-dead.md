@@ -65,8 +65,7 @@ generic structure; no effect is built until one is chosen.
 ### Rule
 
 No face, voice or figure of a dead person is made, recreated,
-extended or "brought back" without the written consent of the estate
-and the family, and a ruling from Compliance. Old interviews and
+extended or "brought back" with consent or without it. Old interviews and
 archive film are not a licence: the right in the footage belongs to
 its maker or broadcaster; the right in the person is separate and in
 many places survives death or passes to heirs [S54]. The owner decides
@@ -83,13 +82,11 @@ what the public sees under the brand; the Compositor does not.
    - A tribute title in drawn letterforms, with his words if the
      estate approves them.
    - A voiceless graphic: the logo, the route, the date.
-3. If consent arrives in writing, a face is a desk or service task,
-   never the bench: it is checked twice (watching note for a video,
-   blind viewers for a still), labelled
-   as altered or generated, carried with Content Credentials, and
-   listed in the pass with the consent's reference.
-4. A request that mixes the living and the dead (for example "make
-   him speak our slogan") needs the estate to approve the words too.
+3. Consent in writing does not change this: it allows only the supplied
+   photograph, unaltered, and words as text, listed in the pass with the
+   consent's reference.
+4. A request such as "make him speak our slogan" is declined, whoever approves
+   the words.
 
 ### What the pass records
 

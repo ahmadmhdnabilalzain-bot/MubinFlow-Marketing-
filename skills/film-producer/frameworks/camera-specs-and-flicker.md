@@ -13,10 +13,11 @@ quality moved to [flicker and TLCI](flicker-and-tlci.md). Sources
 2. Advice to a client's own crew only (we hire and film nothing): only the
    licences installed on their body count. A rate that needs a licence the hire
    house has not
-   installed is not in the plan. Ask the house, name each licence as
-   a hire line, and put its answer on the call sheet.
+   installed is not in the plan. Tell the client's crew to ask their hire
+   house; we name no hire line and book nothing.
 3. A drive caps ARRIRAW before the body does (tables below).
-4. Above 120 fps the ALEXA 35 Xtreme loses 5 C of operating ceiling
+4. Above 120 fps, or 90 fps in 4.6K and 3.3K modes, the ALEXA 35 Xtreme loses 5
+   C of operating ceiling
    (table below): state the venue's ambient temperature in the plan.
 5. Expose in whole light-pulse periods; test on the venue's light
    ([flicker and TLCI](flicker-and-tlci.md)).
@@ -70,8 +71,8 @@ Each installs for 7 days, 30 days, a year or for good on the ALEXA 35
 Formats it enables: 4.6K 3:2 Open Gate, 4.6K 16:9, 3.3K 6:5, 3K 1:1,
 2.7K 8:9, with anamorphic de-squeeze [S38800].
 
-A plan that names a format or rate above the base body states the
-licence as a hire line and its term (7 or 30 days for a short shoot).
+A plan that names a format or rate above the base body is written as a note to
+the client's crew, naming the licence their body needs.
 
 ## ALEXA 35: maximum fps by format and codec [S38800]
 
@@ -163,17 +164,19 @@ in a 38 C car park. Ask for 120 fps (5x slower).
 2. Licence: a Base ALEXA 35 stops at 60 fps; the plan lists the High
    Speed licence, 7 days [S38800]. Only if the house has it installed.
 3. Temperature: 38 C is under +45 C. On an Xtreme at 120 fps or less
-   the +45 C ceiling holds; above 120 fps it is +40 C [S38801].
+   the +45 C ceiling holds; above that, or above 90 fps in 4.6K and 3.3K modes,
+   it is +40 C [S38801].
 4. Flicker: lamp type and E come from the next file.
 Done when the line reads: "ALEXA 35, ProRes 4444 XQ, 4K 16:9 UHD, 2 TB
-drive, 120 fps, High Speed licence installed (hire line)."
+drive, 120 fps, High Speed licence needed (the client's crew confirms it)."
 
 ## Checks
 
 1. Every camera line names format, codec, drive and fps. Done when no
    row says a bare number of fps.
 2. Every row above the base body's fps names the licence and the
-   house's confirmation it is installed. Done when a hire line exists
-   for each.
-3. Every Xtreme row above 120 fps names the venue's ambient
+   house's confirmation it is installed. Done when the client's crew has
+   confirmed each.
+3. Every Xtreme row above 120 fps, or 90 fps in 4.6K and 3.3K modes, names the
+   venue's ambient
    temperature against +40 C. Done when none is blank.

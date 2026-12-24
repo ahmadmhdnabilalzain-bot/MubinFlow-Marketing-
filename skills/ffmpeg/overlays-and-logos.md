@@ -25,11 +25,10 @@ ffmpeg -ss 1 -i logo-tr.mp4 -frames:v 1 logo-tr.png
 ```
 
 The logo sits 60 px from the top and right edges. `format=auto` picks
-the right pixel format for an overlay with alpha [S2]. Trap: an
-overlay input that is a single PNG ends after one frame unless it is
-looped: `-loop 1 -i logo.png` or `-stream_loop`; with a still image
-the overlay filter repeats the last frame, and `eof_action=repeat`
-(the default) keeps it. If the logo vanishes after the first frame,
+the right pixel format for an overlay with alpha [S2]. A single PNG needs no
+loop for a static logo: the filter repeats its last frame (`eof_action=repeat`,
+the default). Loop it (`-loop 1 -i logo.png`) when it must fade. If the logo
+vanishes after the first frame,
 the input ended and the filter shut down: check `-shortest` and
 `eof_action`.
 

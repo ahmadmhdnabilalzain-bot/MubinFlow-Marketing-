@@ -1,7 +1,6 @@
 # ProRes data rates and storage budgets
 
 Verified: 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (`prores_ks`). Every
-
 `sh` block ran on the [test bench](test-bench.md).
 
 Read for: how big a ProRes master will be, how much disk a job needs,
@@ -19,8 +18,8 @@ and whether a file's reported bitrate fits the flavour it claims.
 | 5 | 4444 XQ | `XQ`, `ap4x` |
 
 The bench printed every pair above. Rule: identify a flavour by the
-`profile` field, never by its bitrate; neighbouring flavours differ by
-only 1.2 to 1.5 times and content moves a bitrate more than that.
+`profile` field, never by its bitrate; neighbouring flavours from LT upwards
+differ by only about 1.5 times and content moves a bitrate more than that.
 
 ## Apple's target data rates, Mb/s (no alpha)
 
@@ -63,7 +62,7 @@ one near it. Bench, 1920x1080 at 25p, 2 s, format bitrate (Mb/s):
 | Apple target, 25p | 38 | 85 | 122 | 184 | 275 |
 
 Noisy footage came out 5 per cent over every target; clean material
-came out at 34 to 47 per cent of it. Rule: budget disk from the
+came out at 34 to 46 per cent of it. Rule: budget disk from the
 table (the safe upper bound) and from a 10 s sample of the real film
 for the expected figure; take the larger of the two for a batch.
 

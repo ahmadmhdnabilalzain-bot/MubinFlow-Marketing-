@@ -57,8 +57,8 @@ at 4K or 1080p, and the destination.
 - **Original at 1080p vertical**: do not zoom beyond 110% in the
   reframe; above that the image softens. Deliver 1080p. [judgment]
 - **Loop**: the end can match the start frame for replays; plan it.
-- **Trend sound**: needs a licence; hold: the client holds the licence
-  (compliance).
+- **Trend sound**: needs a licence; hold it until the client's licence is on
+  file (compliance).
 - **Retime for energy**: ramp silent B-roll only.
 
 ## Quality gate

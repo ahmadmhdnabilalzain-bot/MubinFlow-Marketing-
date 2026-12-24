@@ -82,8 +82,8 @@ judged for fit and logged before it enters a cut or a file.
 Arabic text a tool made on screen is garbled more often than English;
 treat every generated Arabic word as a fault until a blind model reader of that
 language clears it. Dress, gesture and setting are judged in the cultural check
-(uae.md, A13). A real person's face or voice synthesised needs written
-release first (people consent in media).
+(uae.md, A13). A real person's face or voice is never synthesised, with release
+or without.
 
 ## Fixture example
 

@@ -57,8 +57,8 @@ Do the steps in this order on any shot; the order changes the result:
 - Shot passes as it is: write "no work"; do not invent a task.
 - One task: route it with [who does the work](
   ../frameworks/who-does-the-work.md) and go to its playbook.
-- Three or more tasks on a shot over 4 seconds: ask for time before
-  starting, as the decision points say.
+- Three or more tasks on a shot over 4 seconds: ask the Film Editor if it can
+  be cut shorter or split, as the decision points say.
 - Trouble from the source (wrong product or pose): send it back to
   the generation specialist; a composite cannot cure it.
 Near alternative: start with the easiest shots; not before the lock,

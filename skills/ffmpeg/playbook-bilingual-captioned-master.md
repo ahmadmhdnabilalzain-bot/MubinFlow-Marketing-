@@ -98,7 +98,8 @@ MarginV=90'" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a copy \
 
 Soft tracks tagged `ara` and `eng`; burned captions inside the safe
 area; no caption over a logo; the Arabic gate, with its Opus second
-check, passed on the burned frames; probe and loudness pass.
+check, passed on cropped stills of the on-screen Arabic; probe and loudness
+pass.
 
 ## Output
 

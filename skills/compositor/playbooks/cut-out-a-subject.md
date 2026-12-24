@@ -89,5 +89,4 @@ row in the `composite-pass`.
 ## Effort
 
 A supplied cut-out placed: 30 minutes. A still shot, model matte
-checked: 1 to 2 hours. Hand roto of a 5-second shot of one person:
-2 to 4 hours or more with hands and hair. [judgment]
+checked: 1 to 2 hours.

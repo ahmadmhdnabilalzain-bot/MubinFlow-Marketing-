@@ -151,12 +151,12 @@ every line [judgment]. Decision rule:
 
 - Join: `ffmpeg -framerate 30 -i %05d.png -i voice.wav -c:v libx264
   -pix_fmt yuv420p -c:a aac -shortest out.mp4`.
-- Frame rate: sync is in seconds; frames are `round(t x fps)`. If
-  Give the script's `--fps` the scene's own rate: 30 by default, 24
+- Frame rate: sync is in seconds; frames are `round(t x fps)`. Give the
+  script's `--fps` the scene's own rate: 30 by default, 24
   only for cinematic film (5ai).
-- Check: step the clip at P, B, M sounds (closed lips) and wide
-  vowels; the mouth must be closed on the first and open on the
-  second within one frame.
+- Check: compare the cue times of P, B, M (closed lips) and wide vowels with
+  the audio timings in code, and ask the watching note whether the mouth is
+  closed and open at those times.
 
 ## FFmpeg finish
 

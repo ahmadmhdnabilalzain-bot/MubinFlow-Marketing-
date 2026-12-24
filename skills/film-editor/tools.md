@@ -34,8 +34,8 @@ not do as `not checked: <tool>`.
   `freeze`, `join`, `clean`, `key`, or `refuse` for a need the suite
   cannot meet [S19]. The last four:
   [edit bench steps](../video-editing/edit-bench-steps.md).
-- Gives: the timeline with the op applied; a before-above, after-below
-  sheet; both sets of measures.
+- Gives: the timeline with the op applied and both sets of measures; no frame
+  sheet goes to a Claude seat (4ox).
 - Pitfall: its grade, steady and denoise are for judging the edit; they
   are not finished work [S19]. Ask the `colourist` for the grade.
 

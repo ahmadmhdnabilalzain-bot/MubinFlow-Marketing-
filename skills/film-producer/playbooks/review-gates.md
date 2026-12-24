@@ -46,7 +46,9 @@ the animatic rule in [previs and storyboard](previs-and-storyboard.md).
 5. Classify the risky shots at Gate 1 and take them out of the "surprise"
    pile: speech and close faces, crowds, readable text, contact (see the
    classes in takes and attempt budget). Each is redesigned, composited from
-   the client's files or drawn in code before the client sees the plan.
+   the client's files, drawn in code (all readable text) or generated from
+   prepared stills before the client sees
+   the plan.
 6. Write the client's side as obligations: reply within the round length;
    one named approver; a late reply moves the date day for day because
    slack is one day. Done when the plan carries the dates for each gate.

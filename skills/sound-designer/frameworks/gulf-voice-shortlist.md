@@ -60,7 +60,8 @@ Open-weight candidate, not offered (no sample or measure exists):
   Apache-2.0. Not cleared: no one has heard it, its shipped reference
   voices are not Emirati by their words, and the run is blocked (see
   `lab/voice-ab/MEASURES.md`). Vendor benchmark figures are theirs, not
-  ours. The Emirati reference clip needs the speaker's consent. [S40305]
+  ours. No reference clip of a real person is used, with consent or without.
+  [S40305]
 
 A woman-facing service (a clinic for women, a salon) takes a woman's
 voice from the list; Arabic address to a woman is feminine and stated
@@ -120,7 +121,7 @@ Fares, Sahl and Hamad (no voice is scored, 4mn). Each reads the price line ("م�
 مئتين وتسعين درهماً"), the
 brand name and the phone line. The `arabic-editor` reads the script;
 the Scribe transcript fills the sheet (accent not verified); Sahl wins on the
-number line and calm tone. Notice period is not stated for Sahl, so the
+number line in the transcript. Notice period is not stated for Sahl, so the
 approved audio is archived and a second voice is named as a spare.
 No voice here is cleared until the read-back and the Arabic gate pass it.
 

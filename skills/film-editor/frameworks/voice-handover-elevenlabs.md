@@ -62,8 +62,8 @@ and how to take it in without moving the locked picture.
 
 The voice changer (speech to speech) keeps the timing and emotion of a
 recording and puts it in another voice [S14904]. Use it when a real
-performance already has the right pace, for example a scratch track read
-by the director or a dub actor. Never put a recitation of scripture
+performance already has the right pace, for example a recording the client
+sends. Never put a recitation of scripture
 through it. It has a `remove_background_noise` option that applies the audio
 isolation model to the input [S14904]; leave it off for a clean studio
 take, because isolation can touch the breath and the consonants.

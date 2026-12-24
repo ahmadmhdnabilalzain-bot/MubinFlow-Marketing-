@@ -83,9 +83,10 @@ claim or result is shown. Held for machine check: the thumb at phone size.
 
 Resize example: "Shot S4 frames 20 to 60, resize 720p to 1080p, v02:
 RETURN. Failed: frame 41, the face reads soft against the source.
-Fix wanted: a new take at 1080p from the Generation Specialist. A real
-person's face needs the consent on file and a named automated check
-identity on a side-by-side. Hours: briefed 2, used 3."
+Fix wanted: for a generated face, a new take at 1080p from the Generation
+Specialist;
+for a real person's face, the client's own footage. Hours: briefed 2,
+used 3."
 
 ## Failure modes
 

@@ -62,9 +62,8 @@ brief; read the result.
   music vocals. [S22]
 - Dubbing v2: keeps the background audio; it clones the speaker, so never on a
   real person's voice; free dubs are watermarked and stay so;
-  editing transcripts by API is Enterprise only. [S24] Dubbing needs
-  the speaker's consent (see
-  [sound rights](frameworks/sound-rights-and-consent.md)).
+  editing transcripts by API is Enterprise only. [S24] A real person's voice is
+  not dubbed or cloned, with consent or without.
 - The adapter calls none of these yet (shared-pack gap); the app
   is run by the client's own user, or a signed plan line adds them. Judge the
   output, never ship it raw: transcript check, fault table, the attested-usage

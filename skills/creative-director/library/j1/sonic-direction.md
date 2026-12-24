@@ -68,7 +68,7 @@ overrides every level here.
 
 `ffmpeg` with the `ebur128` filter measured a 10-second 440 Hz test
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
--12` then gave the gain to −23 (−1.2 dB). See the
+-18.1` then gave the gain to −23 (−1.2 dB). See the
 [ffmpeg](../../../ffmpeg/SKILL.md) pack. A real mix is measured by code
 and heard by the listening tool.
 

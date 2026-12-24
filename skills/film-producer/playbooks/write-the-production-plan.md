@@ -112,9 +112,10 @@ reader will look for it.
 - The piece needs a route no step covers: add the step before sign-off,
   never after the first call.
 - A part a model cannot hold (a face of a real person, a product's
-  label): change the route to filmed or composite before sign-off.
-- A real person on camera or a likeness: add the consent and likeness
-  rows; no plan for a person without them.
+  label): change the route to the client's own file or a composite before
+  sign-off.
+- A real person in a client's file: add the consent row; no look-alike of a
+  real person is planned.
 - A regulated client (healthcare, finance): the plan is prepared for the
   client's release (LEDGER 4a) and claims nothing is cleared.
 
@@ -151,7 +152,7 @@ a day for a campaign's pieces planned together.
   its own attempt count (see takes and attempt
   budget (`../frameworks/takes-and-attempt-budget.md`)).
 - Scoring your own plan: the recorded score is the `creative-director`'s.
-- A route that no step covers, found on the shoot day.
+- A route that no step covers, found after the first paid call.
 
 ## Choosing
 
@@ -160,7 +161,8 @@ a day for a campaign's pieces planned together.
 - **Cut a class's shots or change the estimate** fits steps above the
   estimate; trimming attempts below a class's need is rejected because it
   moves the cost into rework.
-- **Change the route to filmed or composite** fits a part a model cannot
+- **Change the route to the client's file or a composite** fits a part a model
+  cannot
   hold (a real face, a label); **keep it generated** fits scenery and
   mood.
 - **Add consent and likeness rows** fits any real person; **no plan** is

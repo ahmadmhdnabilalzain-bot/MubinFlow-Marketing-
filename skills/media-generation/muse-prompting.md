@@ -100,8 +100,8 @@ let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
 to read. Always give a made and checked first frame; redo a weak one before the
-clip, since its faults spread. Look at two
-frames a second for hands, faces and product before keeping a take.
+clip, since its faults spread. Read the Gemini watching note and the code
+figures for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).
 

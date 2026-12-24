@@ -131,8 +131,8 @@ A 2.5D move places flat layers at depths and moves the camera a
 little; parallax comes from the gaps in depth. For a photographed
 bottle as a card, it holds up to a push of about 5 per cent or an
 orbit of about 5 degrees [judgment]; beyond that the flat bottle shows
-its flatness, and you need more photographs at the new angles or a 3D
-job ([turntable and 3D jobs](turntable-and-3d-jobs.md)).
+its flatness, so ask for more photographs at the new angles, or shorten the
+move ([turntable and 3D jobs](turntable-and-3d-jobs.md)).
 
 ## Hours and holds
 

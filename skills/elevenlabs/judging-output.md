@@ -35,8 +35,8 @@ Read the file back by speech-to-text on a phone-speaker fold-down
 and on the full mix, once at natural level with the picture; the
 word error rates must be within 2 points. Then check:
 
-1. Stress: the key words (offer, price, name) carry the loudest
-   and longest words in the timed transcript.
+1. Stress: the key words (offer, price, name) are among the loudest and longest
+   words in the timed transcript.
 2. Pace: words per minute within the brief's band; no pause over the
    brief's limit.
 3. Breaths and mouth noise: breath and click counts and levels from

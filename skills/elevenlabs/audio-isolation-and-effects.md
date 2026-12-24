@@ -61,8 +61,8 @@ laughs, accents and emotion [S43].
   person.
 - For singing, upload clean vocals without accompaniment; falsetto and
   some dynamics are not captured, so take several takes [S43].
-- Never use it to make a performance sound like a real person. It may fix words
-  in the speaker's own recording with their consent (see
+- Never use it to make a performance sound like a real person. Never use it to
+  add or change words for a real person, with consent or without (see
   [terms-and-rights.md](terms-and-rights.md)) [S14]. A flat input stays
   flat [judgment]. It is for finished audio, not live conversation [S43].
 

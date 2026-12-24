@@ -78,8 +78,8 @@ Rule: move the line, do not stretch it, unless a mouth demands it.
 2. Run here (invented 6 s line; the "ADR" was the guide delayed
    118 ms, then band-limited, 6 dB quieter, with a noise floor): the
    envelope lag read 118.0 ms, which is 2.83 frames at 24 fps.
-3. Shift by whole samples, then check the plosives (p, b, t, d, k)
-   land on the lip closure within 3 frames; grade A within 3 frames,
+3. Shift by whole samples, then check the lip sounds (p, b, m) land on the lip
+   closure within 3 frames; grade A within 3 frames,
    B within 6 ([dub an Arabic film](../../playbooks/dub-an-arabic-film.md)).
 4. If the lag is under 0.5 frame, leave it. Over 6 frames after a
    whole-line shift means a different pace: ask for a new pass.
@@ -104,8 +104,8 @@ add noise over a stretched or clicking join; fix the join first.
   booth; a dialect voice (only where the client asked) is checked by the
   listening tool and the Arabic gate
   ([native-listener test](../../playbooks/native-listener-test.md)).
-- Ramadan hours move studio availability; book earlier and ask for
-  evening slots. [judgment]
+- Ramadan hours move the client's studio availability; tell the client to allow
+  for this. [judgment]
 - Outdoor noise near a booth: the call to prayer carries at set times;
   stop the take, do not clean it later.
 - Remote ADR (the performer in another city, recording locally) is a
@@ -134,7 +134,7 @@ transcript still misses "mountain"). Session sheet: line 3, reason
 noise, emotion 3, lavalier at 20 cm, booth recorded with the same type.
 
 Result: pass 4 chosen, offset 118 ms (2.83 frames at 24 fps), shifted
-by 118 ms, plosive "t" in "table" on closure within 1 frame, grade A.
+by 118 ms, "b" in "table" on closure within 1 frame, grade A.
 Room tone of the scene was -52 dBFS RMS in the pause; the ADR floor was
 -64 dBFS, so the scene's room tone was laid under the line, putting
 both floors at -52 dBFS, inside the 3 dB limit.

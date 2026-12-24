@@ -25,8 +25,8 @@ not build (engine-support.md).
 - **A new plate** (generated, or another file from the client) when
   green reaches the subject's edge
   (reflective jewellery, a glass bottle, wet hair, fine hair
-  against a bright screen) or the screen is under 2 stops
-  difference in light across its width. [judgment]
+  against a bright screen) or the screen's light differs by more than 2 stops
+  across its width. [judgment]
 
 ## The Keying node
 

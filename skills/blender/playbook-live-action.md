@@ -39,7 +39,7 @@ licence record.
    denoise pass; those go to a separate job first
    (tracking-and-stabilisation.md). Done when each clip is
    `ready`, `pass needed` or `another file needed`.
-3. **Sync** sound to picture by transcient, check at start and end
+3. **Sync** sound to picture by transient, check at start and end
    (sound-in-blender.md).
 4. **Assemble** the selects on the timeline from the cut list by
    frame, one timeline, one rate. Done when the timeline duration

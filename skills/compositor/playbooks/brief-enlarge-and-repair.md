@@ -44,8 +44,9 @@ repair-generated-faults.md)). Then:
   under 2 per cent, dither 0.5 to 1 per cent).
 - Warped limb or object: not a filter job; cut, mask a good frame, or a
   new take (the Film Editor and Generation Specialist decide).
-- **Hero face or any real person's face that is wrong: a new take, or
-  the client's own footage; never a face-repair pass.** Keep the same
+- **A generated face that is wrong: a new take. A real person's face: only the
+  client's own file; never a new generated take or a face-repair pass.** Keep
+  the same
   person, age and skin texture, no beautifying, consent on file (people
   consent in media, in the
   [compliance](../../compliance/SKILL.md) pack), Arabic and UAE

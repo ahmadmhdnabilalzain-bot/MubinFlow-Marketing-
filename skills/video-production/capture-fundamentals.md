@@ -2,7 +2,8 @@
 
 Read when briefing a person who films, choosing a camera or phone
 mode, or judging why footage looks wrong at capture. The agent writes
-the settings into the shot list and checks a still frame; a person
+the settings into the shot list and checks the watching note and code figures;
+a person
 sets the camera. What happens after capture (grade, edit, export,
 delivery files) belongs to the `video-editing` pack and
 [platform-specs](../platform-specs/SKILL.md). Shutter, frame rate and
@@ -87,8 +88,8 @@ or freezes motion, ISO adds noise when raised [S44][S45].
 - A phone's Cinematic mode can change the focus point after capture
   but fails on hair, glass and fine edges
   ([camera-movement-and-lenses.md](camera-movement-and-lenses.md)).
-- Whether the focus lands on the eyes or the pour: check on a still at
-  full size; whether a pull feels smooth is `viewer-or-check`.
+- Whether the focus lands on the eyes or the pour: ask the watching note and
+  measure sharpness in code; whether a pull feels smooth is `viewer-or-check`.
 - Failure modes: focus on the background wall (the phone chose the
   contrast), breathing (the picture grows during a pull), hunting in
   low light. Fix: lock focus, add light, switch to manual or a
@@ -104,7 +105,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   restored; shadows can be lifted but bring noise. Rule: protect the
   highlights, then lift the shadows with light. Expose so that the
   brightest part you care about (a white cloth, the sky in the window)
-  keeps a trace of detail on a still. [judgment]
+  keeps a trace of detail, measured in code as not clipped. [judgment]
 - Fix the scene, not the camera: close the curtain a little, move the
   subject, add a reflector on the dark side, or choose a time when
   the window is not the brightest thing in the frame
@@ -115,7 +116,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   [judgment]
 - Noise shows first in dark areas of a high-ISO or digitally-zoomed
   image and is worse after compression; the fix at capture is light.
-  Judge it on a still at full size.
+  Judge it by code noise figures and the watching note.
 
 ## Codec, bit depth and chroma subsampling at capture
 
@@ -151,9 +152,9 @@ delivery files are in the `video-editing` pack.
 
 ## What to check first when footage looks wrong at capture
 
-1. Is the main subject exposed (a still, the face as a mid-tone)?
+1. Is the main subject exposed (code luma figures, the face as a mid-tone)?
 2. Is anything important clipped (white cloth, window)?
-3. Is focus on the subject (a still at full size)?
+3. Is focus on the subject (code sharpness and the watching note)?
 4. Is ISO or digital zoom adding noise (look at the shadows)?
 5. Is the format the one the brief asked for (frame rate, codec)?
 6. Motion, flicker and sound faults: `viewer-or-check`, with the
@@ -169,8 +170,8 @@ board. Lock focus on the roast date; a 2-second pull from the bag to
 the cup at the end: `Focus: bag, then cup, 2 s`. Format: 1080p at 30 fps on the
 client's phone, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage
-plan. Done when a still shows the date readable, the label not
-clipped and the cup in focus.
+plan. Done when the watching note reads the date and code figures show the
+label unclipped and the cup sharp.
 
 ## Choosing
 

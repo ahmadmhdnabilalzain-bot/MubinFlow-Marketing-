@@ -35,7 +35,7 @@ mood, warm analog glue" [S20].
 - Longer prompts do not always give better music; short evocative words
   invite surprise [S20].
 
-## Briefs for marketing pieces [judgment]
+## Test briefs, agency use only [judgment]
 
 1. Reel bed, 15 s, instrumental: "Warm lo-fi hip-hop, 88 BPM, dusty
    drums, soft electric piano, no vocals, light and unhurried, starts
@@ -46,12 +46,11 @@ mood, warm analog glue" [S20].
    very sparse, instrumental only, steady level for speech".
 4. Ramadan evening piece: "Gentle oud and soft percussion, 76 BPM,
    instrumental only, warm and reflective, no heavy drums" [judgment].
-5. Branded sonic motif: use a finetune on the client's own tracks (see
-   below), not a prompt copied from a famous song.
+5. Branded sonic motif for a client: a licensed track; no generated motif.
 
 Never name an artist, song, label or publisher in a prompt; the terms forbid it
-[S12]. "Arabic Groove" is a curated finetune in the app [S4]; whether it fits a
-client is for the reader panel and `packages/audio-check` to judge.
+[S12]. "Arabic Groove" is a curated finetune in the app [S4]; it is for agency
+tests only, never a client piece.
 
 ## Making room for a voice
 
@@ -91,15 +90,14 @@ use the API flag.
 
 No client piece carries generated music (closed for clients) ([terms and
 rights](terms-and-rights.md)) [S12].
-Check the plan against Exhibit A before commercial use, especially radio
-and film, and clear the output yourself [S12]. C2PA can be asked for on
+C2PA can be asked for on
 mp3 files [S5].
 
 ## Audio reference and finetunes
 
 Audio Reference needs a track you own, and guides sound but is not a
-remix tool [S4]. A finetune on client-owned tracks can build a brand
-sound; the page says uploads are screened, and enterprise customers may
+remix tool [S4]. A finetune output is generated music and never goes into a
+client piece; the page says uploads are screened, and enterprise customers may
 train on catalogues they exclusively own [S4]. A finetune costs USD 1.50
 [S11].
 
@@ -109,7 +107,7 @@ Read 2026-12-14 [S17402]: a prompt answers genre, mood,
 instrumentation, tempo and era; what is left open the model fills
 with the most average choice.
 
-- A brand bed: answer all five, add a BPM and a key, say
+- A test bed: answer all five, add a BPM and a key, say
   "instrumental only", since most prompts get lyrics by default.
 - A loop: state bars, BPM, key, and what is banned ("no melody, just
   drums"); for loops the exclusion is the prompt.

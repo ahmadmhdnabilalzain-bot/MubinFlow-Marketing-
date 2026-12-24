@@ -85,7 +85,8 @@ a clip); the shot's camera move; `brand-guidelines`.
 No floating (contact shadow present); shadow direction and softness
 agree with the plate; edge halo under the matte-quality limit;
 reflection or its absence is right for the surface; label unchanged;
-the shot at phone size at 100 per cent crop of the product.
+the product still reads at phone size and at a 100 per cent crop (measured in
+code).
 
 ## Output
 

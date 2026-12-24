@@ -49,7 +49,8 @@ files). Standards: `frameworks/studio-standards.md`.
    lens and the move for each. Cheaper than a failed generation
    (`tools.md`). Done when each scene that has a move or a crowd has a
    previs frame.
-7. Assign a route to each shot: generate, film, composite. Plan composited
+7. Assign a route to each shot: generate, client's own file, composite. Plan
+   composited
    inserts, from the client's own files, for any face held over 2 s, lettering,
    the
    logo and the product's exact shape [judgment]. Done when no shot
@@ -147,8 +148,8 @@ already set by an earlier film.
 - **45 seconds** fits an estimate of about 15 shots at two attempts;
   **60 seconds** fits about 20; the chapter structure above scales to
   either.
-- **Film the face** fits a real person on camera; **a stand-in with
-  consent rows** fits a role that need not be that person; a generated
+- **The client's own footage** fits a real person on camera; **an invented
+  person** fits a role that need not be that person; a generated
   likeness of a real person is never chosen.
 - **1080p** is the most any film is delivered at (5ay).
 - **No outcome claim** fits a regulated client; the plan goes to the

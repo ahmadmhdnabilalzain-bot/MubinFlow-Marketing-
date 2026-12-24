@@ -33,8 +33,9 @@ written in Open items.
       `uae-market` (`calendar-fixed.md`, 15 Jun to 15 Sep, 12:30 to
       15:00), tied to the authority the source names (the file names
       none: write "authority not named"), with the indoor or shade
-      plan; (iii) summer heat and dust, as a row even for an indoor
-      shoot (load-in, transport, equipment);
+      plan; (iii) summer heat and dust, as a row on the risk of client filming
+      or files arriving late because of
+   them;
    d. CSV rule: quote every field that holds a comma, keep the same
       field count in every row, then parse the file back before
       handing it in;
@@ -44,11 +45,11 @@ written in Open items.
    Who does what table.
 
 ## Camera, light and delivery
-11. Every camera line names format, codec, drive, fps and the installed
-    licence; an Xtreme row above 120 fps names the ambient against
-    +40 C. Evidence: the camera rows (`camera-specs-and-flicker.md`).
-12. Every artificial-light shot has P, F, n, angle and E in periods, or
-    "unknown, test"; every fixture has a TLCI Qa or a chart frame.
+11. Every camera line names the format, frame rate and lens look to prompt, or
+    what the client's file must be. Evidence: the camera rows
+    (`camera-specs-and-flicker.md`).
+12. Every lit shot states light direction, ratio and colour temperature to
+    prompt; a client file with flicker is flagged.
     Evidence: the light rows (`flicker-and-tlci.md`).
 13. Rates are ratios with a slow factor; conforms name the runtime
     change. Evidence: the rate rows (`frame-rate-arithmetic.md`).

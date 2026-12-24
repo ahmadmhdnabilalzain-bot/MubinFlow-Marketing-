@@ -72,7 +72,7 @@ longer than the attempt, which the Generation Specialist judges.
 
 ## Quality gate
 
-Fault gone at normal speed and in a frame step; the area's grain and
+Fault gone by the watching note and the code measures; the area's grain and
 detail match the rest; no halo from the repair; repaired frames listed.
 
 ## Output

@@ -130,5 +130,5 @@ rest.
   stricter and say so on the sheet.
 - Never set a field because it exists: `style_strength` does nothing
   today, so setting it only suggests control the model does not give.
-- Never read a vendor page at run time: this file is read by the lead
-  on the date above and carries the date to the sheet.
+- Never read a vendor page at run time: the lead read the vendor pages on the
+  date above, and the sheet carries that date.

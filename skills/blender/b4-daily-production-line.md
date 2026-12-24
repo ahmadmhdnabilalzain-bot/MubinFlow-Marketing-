@@ -89,8 +89,8 @@ variant, a check and a post.
 All ordered by effect per cost [judgment unless cited]:
 - **Composition and one good light** beat samples. A large key, a soft
   rim, a dark or graded backdrop [S817].
-- **HDRI for fill and reflections**: a good CC0 HDRI gives rich
-  reflections with no extra lights [S814].
+- **HDRI for fill and reflections**: a sky or studio map we made ourselves
+  gives rich reflections with no extra lights [judgment].
 - **Adaptive sampling and the denoiser**: noise threshold 0.05 for
   motion work, lower for macro stills; OpenImageDenoise is the
   quality choice [S810]; DLSS is a viewport tool only
