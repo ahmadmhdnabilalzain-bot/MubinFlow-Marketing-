@@ -1,6 +1,7 @@
 // What a client may send to which talk, checked before a word is kept:
 // the seat, the chat's own door, a card number (nothing kept) and a
 // password (kept blanked). Then it is stored and the turn started.
+import { randomUUID } from "node:crypto";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import {
   marketingCardRefusal, marketingScrubbed,
@@ -53,7 +54,7 @@ function kick(client: string, talk: string) {
     console.error(`chat turn ${client}/${talk}: ${String(e)}`));
 }
 
-export async function postTalk(seat: Client, talk: string,
+async function keep(seat: Client, talk: string,
   msg: { id: string; text: string }): Promise<Posted> {
   const text = msg.text.trim();
   if (!text) return no("empty");
@@ -70,8 +71,31 @@ export async function postTalk(seat: Client, talk: string,
   const safe = marketingScrubbed(text);
   await (await desk()).post(seat.client, talk, { id: msg.id,
     text: safe.words, secret: safe.seen, by: seat.signer.userId });
-  kick(seat.client, talk);
   return { ok: true };
+}
+
+export async function postTalk(seat: Client, talk: string,
+  msg: { id: string; text: string }): Promise<Posted> {
+  const kept = await keep(seat, talk, msg);
+  if (kept.ok) kick(seat.client, talk);
+  return kept;
+}
+
+/** For a caller that waits for the answer (the app's API): the words
+ * are kept first and the turn runs on the desk, so a restart or a
+ * failure is taken up like any other. Only a refusal for good is told. */
+export async function sayNow(seat: Client, talk: string,
+  text: string): Promise<Posted & { message?: string | undefined }> {
+  const d = await desk();
+  const refusals = async () => (await d.view(seat.client, talk)).extras
+    .filter((e) => e.code === "refused");
+  const before = (await refusals()).length;
+  const kept = await keep(seat, talk, { id: randomUUID(), text });
+  if (!kept.ok) return kept;
+  await d.run(seat.client, talk);
+  const no = (await refusals())[before];
+  return no ? { ok: false, code: "refused", message: no.said }
+    : { ok: true };
 }
 
 /** The first turn of an order's intake chat. */

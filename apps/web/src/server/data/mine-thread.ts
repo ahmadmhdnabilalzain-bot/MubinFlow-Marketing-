@@ -8,7 +8,7 @@ import {
   marketingAdjustmentRefusal, marketingIntakeSet, marketingIsConfirmWord,
   marketingKeyedId,
 } from "@payroll/marketing/marketing";
-import { runChat } from "../chat";
+import { sayNow } from "../chat-desk-post";
 import { answerQuestion } from "../open-question";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
@@ -22,7 +22,6 @@ import {
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
-import { jobAct } from "./mine-job";
 
 const OWN = ["client-owner", "client-member"] as const;
 type To = { kind: "user"; userId: string;
@@ -205,14 +204,8 @@ export async function threadSay(seat: Seat, client: string,
   if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
   if (r.chat === "readback") return confirmPage(seat, client, text);
-  if (r.chat === "intake") {
-    const d = await runChat({ kind: "reply", client, text, service });
-    return d.ok ? yes(true) : no(d.code ?? "refused",
-      d.message ?? "that was not accepted");
-  }
-  const f = new FormData();
-  f.set("words", text);
-  const d = await jobAct(seat, client, r.job, "adjustSay", f);
+  const d = await sayNow({ ...seat, client }, r.chat === "intake"
+    ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",
     d.message ?? "that was not accepted");
 }
