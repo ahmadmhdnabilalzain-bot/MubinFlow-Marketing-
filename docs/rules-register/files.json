@@ -27856,10 +27856,11 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. */ ⏎ // ",
+    "the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
