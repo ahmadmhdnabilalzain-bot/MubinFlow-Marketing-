@@ -34,16 +34,15 @@ the client's approved stills, the film's frame rate and ratio.
    falls and rolls go first and take the free generations; an easy
    wide that fails costs little. Done when the free generations are
    named against the plates.
-4. Frame and rate. Set `aspect_ratio` to the nearest ratio the model
-   lists (21:9 for a scope trailer) in the field, never as words in the
-   prompt. The model's own frame rate is read from the render; the
-   conform to 24 fps is declared to the editor, not asked of the model.
-   Scope is 2.39:1; a cinema container for it is 2048 by 858 (SMPTE
-   ST 428-1, DCI), so a 21:9 frame (2.33:1) is cropped by about 2 per
-   cent top and bottom: keep faces and the action inside the middle 90
-   per cent of the height. The upscale to the container is the
-   finishing house's step; you make no 4K and no
-   "studio grade" claim [S94][S95].
+4. Frame and rate. Set `aspect_ratio` to the nearest ratio the model lists
+   (21:9 for a scope trailer) in the field, never as words in the prompt. The
+   model's own frame rate is read from the render; the conform to 24 fps is
+   declared to the editor, not asked of the model. Scope is 2.39:1; a cinema
+   container for it is 2048 by 858 (SMPTE ST 428-1, DCI), so a 21:9 frame
+   (2.33:1) is cropped by about 2 per cent top and bottom: keep faces and the
+   action inside the middle 90 per cent of the height. The upscale to the
+   container is the finishing house's step; you make no 4K and no "studio
+   grade" claim [S94][S95] [unverified].
 5. Handles are real action, not padding: the first and last second
    carry the same light and a slow, continuing move, so the editor can
    slide the in and out. A plate whose handles hold a different face or

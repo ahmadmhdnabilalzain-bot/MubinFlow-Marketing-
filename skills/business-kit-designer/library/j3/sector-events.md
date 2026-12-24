@@ -10,13 +10,12 @@ and one run sheet.
 
 ## Rule: the run sheet decides the set
 
-1. Ask for the run sheet and the permit status. Public and ticketed
-   events in Dubai use the Department of Economy and Tourism permit
-   service and ticketing registration [S7916]; other emirates have
-   their own authorities. The designer asks the client for the
-   permit number and reserves space for it and for any authority logo
-   the permit requires. This pack states no rule on that
-   [judgment].
+1. Ask for the run sheet and the permit status. Public and ticketed events in
+   Dubai use the Department of Economy and Tourism permit service [S7916] and
+   ticketing registration [unverified]; other emirates have their own
+   authorities. The designer asks the client for the permit number and
+   reserves space for it and for any authority logo the permit requires. This
+   pack states no rule on that [judgment].
 2. The set, by guest journey: save the date, invitation, RSVP, signage
    at arrival, programme, name badge, table plan and place cards,
    menu, thanks card. Done when each piece has an owner and a

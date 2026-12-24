@@ -47692,7 +47692,7 @@
    "kinds": "all",
    "words": [
     "`تراخيصي` (the permits system) [S5906]. Do not translate ",
-    "or ⏎ not a `فندق`; do not upgrade the class in a caption."
+    "or ⏎ do not upgrade the class in a caption."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48403,7 +48403,7 @@
   },
   {
    "id": "skills/arabic-editor/sources.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "- supports: ads must not assert or imply a person's ",
@@ -50277,8 +50277,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "\"licensed by\", a grade) is never written by us. The client ",
-    "may state ⏎ `to confirm` with the landlord and the ",
-    "authority [S79]; never shown"
+    "may state ⏎ with the landlord and the authority [S79] ",
+    "[unverified]; never shown until"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50904,9 +50904,8 @@
    "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "The designer applies the guide, never invents a variant. ⏎ ",
-    "guide of the entity; do not apply this one to another ",
-    "entity."
+    "applies the guide, never invents a variant. ⏎ guide of the ",
+    "entity; do not apply this one to another entity."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51566,7 +51565,7 @@
     "skills/business-kit-designer/playbooks/plan-large-format",
     "-and-fleet.md"
    ],
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "budget. Output is artwork and a brief for the maker, never ",
@@ -51722,7 +51721,7 @@
   },
   {
    "id": "skills/business-kit-designer/sources.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "logo-and-identity",
    "words": [
     "0.375 in at the fore edge above 32 pages; do not build ",
@@ -55199,9 +55198,9 @@
    "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
-    "own connector; buy a suite only when three channels or two ",
-    "people make ⏎ Failure modes: replies sent from a personal ",
-    "account; Requests never"
+    "connector; buy a suite only when three channels or two ",
+    "people make the native ⏎ Failure modes: replies sent from ",
+    "a personal account; Requests never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70441,7 +70440,7 @@
   },
   {
    "id": "skills/film-editor/frameworks/nle-seats-and-routes.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "editing applications, or when you must decide where a film ",
@@ -90263,12 +90262,12 @@
   },
   {
    "id": "skills/performance-lead/sources.md",
-   "rules": 32,
+   "rules": 34,
    "kinds": "social-campaigns",
    "words": [
-    "time periods that have at least 30 conversions, such as a ",
-    "month or ⏎ when to judge, never as the minimum to run a ",
-    "strategy"
+    "- supports: nothing confirmed: on 2026-12-24 the site ",
+    "refuses robots and was ⏎ budget at least 10 times the CPA ",
+    "or CPA bid; raise budget or bid by at least"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92320,7 +92319,8 @@
    "kinds": "social-campaigns",
    "words": [
     "Decision rule: add one of these only when the audience is ",
-    "proven ⏎ at least two creatives per ad group [S9154]."
+    "proven ⏎ collection, lead gen and dynamic product ads; at ",
+    "least two creatives per ad"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103740,7 +103740,7 @@
   },
   {
    "id": "skills/trend-analyst/sources.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "promotional content must follow the media content ",
@@ -104102,7 +104102,7 @@
   },
   {
    "id": "skills/uae-market/sources.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Each block gives its own retrieval date. Quotes are at ",

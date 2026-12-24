@@ -33021,9 +33021,25 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:163",
+   "id": "docs/standards/knowledge-pack.md:151",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 163,
+   "line": 151,
+   "words": [
+    "not an opened page, and a site that refuses robots is left ",
+    "alone."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/knowledge-pack.md:167",
+   "file": "docs/standards/knowledge-pack.md",
+   "line": 167,
    "words": [
     "8. Write in your own words. Quote at most 25 words from ",
     "any source, in"
@@ -33037,9 +33053,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:184",
+   "id": "docs/standards/knowledge-pack.md:188",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 184,
+   "line": 188,
    "words": [
     "source backs. Every source is cited at least once in the ",
     "pack. List"
@@ -33053,9 +33069,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:185",
+   "id": "docs/standards/knowledge-pack.md:189",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 185,
+   "line": 189,
    "words": [
     "every source you verified: never drop one to save space."
    ],
@@ -33068,9 +33084,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:204",
+   "id": "docs/standards/knowledge-pack.md:208",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 204,
+   "line": 208,
    "words": [
     "- `scenarios.md`: at least eight scenarios, each under a ",
     "`## Scenario`"
@@ -33084,9 +33100,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:213",
+   "id": "docs/standards/knowledge-pack.md:217",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 213,
+   "line": 217,
    "words": [
     "of at least 2.5."
    ],
@@ -33099,9 +33115,9 @@
    ]
   },
   {
-   "id": "docs/standards/knowledge-pack.md:222",
+   "id": "docs/standards/knowledge-pack.md:226",
    "file": "docs/standards/knowledge-pack.md",
-   "line": 222,
+   "line": 226,
    "words": [
     "never links into another role pack: name the artifact id ",
     "instead."
@@ -51685,13 +51701,35 @@
   {
    "id": [
     "skills/performance-lead/checklists/challenge-platform-st",
-    "ructure.md:53"
+    "ructure.md:42"
    ],
    "file": [
     "skills/performance-lead/checklists/challenge-platform-st",
     "ructure.md"
    ],
-   "line": 53,
+   "line": 42,
+   "words": [
+    "cost per result matters; its daily budget is at least 10 ",
+    "times the CPA bid"
+   ],
+   "kinds": "social-campaigns",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/performance-lead/checklists/challenge-platform-st",
+    "ructure.md:51"
+   ],
+   "file": [
+    "skills/performance-lead/checklists/challenge-platform-st",
+    "ructure.md"
+   ],
+   "line": 51,
    "words": [
     "- [ ] Compare a platform goal with platform terms, never ",
     "with the real"
@@ -51707,13 +51745,13 @@
   {
    "id": [
     "skills/performance-lead/checklists/challenge-platform-st",
-    "ructure.md:59"
+    "ructure.md:57"
    ],
    "file": [
     "skills/performance-lead/checklists/challenge-platform-st",
     "ructure.md"
    ],
-   "line": 59,
+   "line": 57,
    "words": [
     "- [ ] Daily budget is at least about 7.1 times the target ",
     "cost on"
@@ -51789,25 +51827,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:43",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:64",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 43,
-   "words": [
-    "enough. Do not rank eight website events: Meta's help ",
-    "page, read 11"
-   ],
-   "kinds": "social-campaigns",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:62",
-   "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 62,
+   "line": 64,
    "words": [
     "## Policy and claims (must pass)"
    ],
@@ -51820,9 +51842,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:71",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:73",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 71,
+   "line": 73,
    "words": [
     "- [ ] At least three angles per channel are live."
    ],
@@ -51835,9 +51857,9 @@
    ]
   },
   {
-   "id": "skills/performance-lead/checklists/launch-readiness.md:77",
+   "id": "skills/performance-lead/checklists/launch-readiness.md:79",
    "file": "skills/performance-lead/checklists/launch-readiness.md",
-   "line": 77,
+   "line": 79,
    "words": [
     "## Landing page and follow-up (must pass)"
    ],

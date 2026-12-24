@@ -440,9 +440,9 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: free entry points across all categories; this page says 3
-  days (72 hours) and no charge for service messages, which differs from
-  S18; the rate table did not load as text
+- supports: free entry points across all categories; this page says 3 days (72
+  hours) and no charge for service messages, which differs from S18; the rate
+  table did not load as text; page opened 2026-12-24 and its terms found
 
 ## S47
 - title: Percentiles (e-Handbook of Statistical Methods)
@@ -461,9 +461,10 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: that religious rulings in the UAE are the matter of a state
-  authority; the fatwa pages did not load as text and nothing more is
-  claimed
+- supports: nothing confirmed: on 2026-12-24 only a page shell was returned.
+  Lines cite it as [unverified] for: that religious rulings in the UAE are the
+  matter of a state authority; the fatwa pages did not load as text and
+  nothing more is claimed
 
 ## S4001
 - title: Send a Private Reply to a Commenter
@@ -517,11 +518,9 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: the model is a framework for high gravity communities, first
-  used in 2014, published 2019, no longer in active development; its
-  questions (who to spend time with, what to ask each member). Love, reach
-  and the four levels come from a search excerpt of orbit.love, not read
-  in full
+- supports: the Orbit model for high gravity communities, first used 2014,
+  published 2019, no longer maintained; love, reach and gravity; level names
+  were not in the text read; opened again 2026-12-24
 
 ## S8003
 - title: How to Set Up Your Server's Roles for Members, Mods & Admins
@@ -693,9 +692,10 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: nothing. Their help centres were not read as text this
-  session (script-rendered or login-bound). Everything the library says
-  about them is judgment, marked, and every paid one needs the owner
+- supports: nothing confirmed: on 2026-12-24 no help page text was read. Lines
+  cite it as [unverified] for: nothing. Their help centres were not read as
+  text this session (script-rendered or login-bound). Everything the library
+  says about them is judgment, marked, and every paid one needs the owner
 ## S11003
 - title: Pin features of Instagram, Facebook, YouTube, Telegram
 - publisher: platform help centres
@@ -703,9 +703,11 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: nothing. The pin pages were not read as text this session
-  (script-rendered or the ids I tried returned no page). Pin advice in the
-  library is judgment, marked, and the admin screen is checked on the day
+- supports: nothing confirmed: on 2026-12-24 no pin page text was read. Lines
+  cite it as [unverified] for: nothing. The pin pages were not read as text
+  this session (script-rendered or the ids I tried returned no page). Pin
+  advice in the library is judgment, marked, and the admin screen is checked
+  on the day
 
 ## S12006
 - title: Learn about comment settings
@@ -1156,11 +1158,8 @@ bot wall), so the law's articles were not read there.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: business accounts can pin positive comments (swipe left, tap
-  the pin icon); comment filter, comment controls, restrict. The page
-  states no pin count. The profile-pin page (help.instagram.com/
-  318456537074409) returned no body; its search snippet says up to 3
-  posts [unverified]
+- supports: business accounts can pin positive comments; comment filter,
+  comment controls, restrict; no pin count is stated; opened again 2026-12-24
 
 ## S21102
 - title: TikTok pin comment help pages

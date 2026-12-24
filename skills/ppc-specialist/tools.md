@@ -31,7 +31,8 @@ limits, API, pitfalls.
   no result. It lives in the Google connector (`packages/connect-google`),
   beside the read-only Google Ads calls: `planWhy` checks a plan,
   `buildPlan` returns the dry run, `printDryRun` prints it and
-  `wasteReport` reads search-term rows.
+  `wasteReport` reads search-term rows. No agent tool calls these four
+  today: do the same checks by hand on an export.
 - Read the result: a dry run is either "not ready" with a list of
   faults, or a numbered list of changes, campaign and ads paused,
   none sent. The waste report gives spend read, spend proposed away,

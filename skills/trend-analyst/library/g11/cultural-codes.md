@@ -26,9 +26,9 @@ seat, a greeting. Codes carry rules for who may use them and how
 - Arabic coffee: elders and guests served first, poured with the
   right hand, a shaken cup says enough [S6602]. Read: ad scenes that break the
   order read as careless.
-- UNESCO lists for the UAE: majlis, falconry, Arabic coffee, Al
-  Sadu weaving, Al-Ayyala and Arabic kohl [S6600]. Use the names as
-  they are listed; do not invent a "tradition".
+- UNESCO lists for the UAE: majlis, falconry, Arabic coffee, Al Sadu weaving,
+  Al-Ayyala and Arabic kohl [S6600] [unverified]. Use the names as they are
+  listed; do not invent a "tradition".
 - Ramadan: children in traditional clothes visit houses reciting
   songs; meals at mosques and tents; giving through the Red Crescent
   [S6615].

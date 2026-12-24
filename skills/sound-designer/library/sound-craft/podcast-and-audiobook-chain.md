@@ -84,8 +84,8 @@ sheet.
   ([Atmos and binaural][atmos-binaural-and-downmix]).
 - Per-speaker leveling fits an interview with a loud host and a quiet
   guest; a whole-file leveller fits a monologue.
-- A show with a Dolby Atmos master needs an ADM BWF or an IMF with a
-  binaural setting per object [S6944]; no feed asks for it by default.
+- A show with a Dolby Atmos master needs an ADM BWF or an IMF with a binaural
+  setting per object [S6944] [unverified]; no feed asks for it by default.
 - Never choose a loudness target because a competitor sounds louder;
   the player normalises where it can.
 
@@ -111,7 +111,7 @@ re-measure, the metadata list. Gate: loudness within 1 LU of the
 show's target on every episode; decoded true peak under the ceiling;
 each speaker within 2 LU; a phone-band fold heard by the listening tool.
 
-Sources: [S6905][S6907][S6944].
+Sources: [S6905][S6907][S6944] [unverified].
 
 [atmos-binaural-and-downmix]: atmos-binaural-and-downmix.md
 

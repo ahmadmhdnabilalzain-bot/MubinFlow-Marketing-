@@ -318,9 +318,10 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page not opened) audience
-  controls (minimum age, locations, languages,
-  custom audience exclusions) kept apart from suggestions
+- supports: nothing confirmed: on 2026-12-24 the site refuses robots and was
+  left alone. Lines cite it as [unverified] for: ; page not opened) audience
+  controls (minimum age, locations, languages, custom audience exclusions)
+  kept apart from suggestions
 
 ## S36
 - title: Best practices for bidding strategies
@@ -329,10 +330,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page did not render) lowest
-  cost (maximum delivery) against cost cap and bid
-  cap; cost cap bid is the target CPA; budget-to-bid multiples differ
-  by article (10, 20, 50 times); one change at a time, two days apart
+- supports: two strategies, Maximum Results and Target Cost per Result; daily
+  budget at least 10 times the CPA or CPA bid; raise budget or bid by at least
+  20%; opened again 2026-12-24
 
 ## S37
 - title: Campaign bidding strategies
@@ -352,10 +352,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (search summary only; page not opened) an older eight-event
-  ranking per domain, now superseded: the Meta help page read on 11 Dec
-  2026 says website events are no longer ranked; only the top-ranked
-  event a person triggered is reported when they opt out of tracking
+- supports: Aggregated Event Measurement: the developer page still names a
+  limit of 8 prioritised conversion events per domain or app; opened again
+  2026-12-24
 
 ## S39
 - title: Best practices: Conversions API
@@ -364,9 +363,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page not opened) sending
-  more customer information parameters and an event ID can raise
-  match quality; recommended score 6 or higher
+- supports: customer information parameters and event_id; better matching
+  helps; event match quality is scored out of 10, no target score is stated;
+  opened again 2026-12-24
 
 ## S40
 - title: Dataset Quality API
@@ -375,8 +374,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page not opened) event
-  match quality is available in the dataset overview and by API
+- supports: event match quality, a score out of 10, can be read by API; opened
+  again 2026-12-24
 
 ## S41
 - title: Lift Study
@@ -385,9 +384,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: (read as a search summary; page not opened) conversion
-  lift randomises test and control groups; access via the Meta
-  representative; objectives fixed once running
+- supports: lift studies split a randomised test and control group; access
+  through the Meta representative; objectives cannot change once running;
+  opened again 2026-12-24
 
 ## S45
 - title: UAE Media Council launches Advertiser Permit
@@ -396,9 +395,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: (read as a search summary; page not opened) permit for
-  individuals publishing promotional content, paid or unpaid;
-  launched 30 July 2025
+- supports: Advertiser Permit for individuals who publish promotional content,
+  paid or unpaid, announced 30 July 2025; free for three years; own-business
+  promotion is exempt; opened again 2026-12-24
 
 ## S46
 - title: UAE introduces mandatory Advertiser Permit for content creators
@@ -407,31 +406,28 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: S
-- supports: (read as a search summary; page not opened) grace
-  period reported; other reports give a later enforcement date
+- supports: the permit is a legal requirement for paid, gifted or unpaid
+  promotion; no enforcement date is stated; opened again 2026-12-24
 
 ## S47
-- title: Ministry of Economy reviews the new Consumer Protection Law
-  and its implementing regulation
-- publisher: UAE Ministry of Economy
-- url: https://www.moet.gov.ae/en/-/ministry-of-economy-reviews-the-new-consumer-protection-law-and-its-implementing-regulation
+- title: Federal Law No. 15 of 2020 on consumer protection (translation)
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/documents/20121/0/Law_15_2020_pdf.pdf/b676fd26-275c-3652-e949-8b3663e7bd79
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-24
 - tier: P
-- supports: (read as a search summary; page not opened) Federal
-  Law 15 of 2020 and Cabinet Resolution 66 of 2023; false prizes
-  or discounts are misleading advertising
+- supports: announcing fake prizes or discounts is misleading advertising; a
+  licence is needed before general price discounts
 
 ## S48
-- title: Federal Decree-Law 45 of 2021 on personal data protection
-- publisher: UAE Legislation portal
-- url: https://uaelegislation.gov.ae/en/legislations/1972/download
+- title: Data protection laws
+- publisher: The UAE government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-24
 - tier: P
-- supports: (read as a search summary; text not opened; commentary
-  read) direct marketing rests on consent, with a right to object;
-  DIFC and ADGM have separate regimes
+- supports: processing personal data needs the consent of its owner except in
+  stated cases
 
 ## S49
 - title: MRC viewable ad impression measurement guideline
@@ -818,8 +814,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: fee rate by inventory type (search-result summary; the page itself
-  read as a stub)
+- supports: DV360 fees by inventory type: upper (exchange) and lower
+  (non-exchange) rates; opened again 2026-12-24
 
 ## S9017
 - title: Advantage+ Shopping Campaigns
@@ -1688,8 +1684,9 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: [unverified] page returned not found on read; a search listing
-  says Chris Goward designed PIE to rank test target areas
+- supports: nothing confirmed: on 2026-12-24 the page did not parse. Lines
+  cite it as [unverified] for: [unverified] page returned not found on read; a
+  search listing says Chris Goward designed PIE to rank test target areas
 
 ## S32800
 - title: About consent mode

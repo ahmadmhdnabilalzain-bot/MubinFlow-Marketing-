@@ -20,9 +20,9 @@ a generation label only when a source measured that group.
 - A survey of young Emiratis reports 46% saying parents and family
   are the strongest career influence and 53% putting work-life
   balance first [S6609].
-- Generative AI use in the working-age population is high (73.3% in
-  June 2026, first of 147 economies measured) [S6607]; assume
-  working-age residents of every age already use AI tools.
+- Generative AI use in the working-age population is high (73.3% in June 2026,
+  first of 147 economies measured) [S6607] [unverified]; assume working-age
+  residents of every age already use AI tools.
 - Online shoppers use many networks at once: Facebook 68%,
   Instagram 67%, TikTok 57%, YouTube 41% among UAE online shoppers
   surveyed [S6606]; a youth plan that is TikTok-only misses most.
