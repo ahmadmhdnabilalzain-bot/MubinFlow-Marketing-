@@ -97431,7 +97431,7 @@
   },
   {
    "id": "skills/social-listening/voice-of-customer-synthesis.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content social-campaigns",
    "words": [
     "- Do not use it to prove a rate (\"40 per cent are ",
@@ -97582,12 +97582,12 @@
     "skills/social-media-manager/frameworks/ai-prompt-cards-s",
     "ocial.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
     "- Arabic output goes to the Arabic editor; never publish ",
-    "raw. ⏎ (formal Arabic too only if the brief asks), with ",
-    "the keyword in the"
+    "raw. ⏎ - A client who forbids AI: do the work by hand and ",
+    "do not use cards on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97931,7 +97931,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/repurposing.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "never make separate content per platform. Each post is ",
@@ -98228,7 +98228,7 @@
   },
   {
    "id": "skills/social-media-manager/library/f3/humour-and-memes.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content",
    "words": [
     "itself. Do not use for a bank, a clinic, a government ",
@@ -98844,7 +98844,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/briefing-hard-cases.md",
-   "rules": 29,
+   "rules": 28,
    "kinds": "social-content",
    "words": [
     "5. What must be written in the brief? Anything he said ",
@@ -99002,12 +99002,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/direct-the-video.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
-    "dialect (4rh, 4um). Plan English at 2.5 words a second, ",
-    "never above 3 ⏎ one free round of changes on each social ",
-    "piece (5ba); feedback must be"
+    "agents do not run; the film-editor agent cuts with the ",
+    "app's own ⏎ dialect (4rh, 4um). Plan English at 2.5 words ",
+    "a second, never above 3"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99123,12 +99123,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/monthly-calendar.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "the calendar and ask through the Account Manager, never ",
-    "guess a count. Set ⏎ fills it exactly. Never plan more ",
-    "than the account's sizing gives. Plan"
+    "guess a count. Set ⏎ publication [judgment]. The first ",
+    "publishing day is at least 5 UAE"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99155,7 +99155,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/paid-social-creative.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "edited in Ads Manager; a sparked video must be ",
@@ -99465,8 +99465,7 @@
    "kinds": "social-content",
    "words": [
     "[S56] Never message strangers or people who did not ask. ",
-    "[S55] ⏎ and route what arrives. The agent never messages ",
-    "strangers."
+    "[S55] ⏎ service (4uo). The agent never messages strangers."
    ],
    "check": "review",
    "reasonKey": "guidance",
