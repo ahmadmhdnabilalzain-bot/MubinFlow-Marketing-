@@ -1,9 +1,5 @@
 # Composite pass (`composite-pass`)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-03-09
 - Author: `compositor`
@@ -34,8 +30,8 @@ figures instead; only a cropped on-screen Arabic caption is an exception.
     divided out (limit 3); label text read character for character
     against the supplied artwork at 100 per cent: the same.
   - Held for machine check: top fold of the bag, frames 61 to 150:
-    the paper fibres at the crimp, read at 200 per cent by the blind
-    viewers (`viewer-frames`).
+    the paper fibres at the crimp, asked about by time in the watching
+    note.
   - Before: `ref/S2-before-sheet.png` (frames 61, 105, 150).
   - After: `ref/S2-after-sheet.png` (frames 61, 105, 150).
 - S5 (frames 211 to 270, 2.0 s):
@@ -102,7 +98,7 @@ Labels and records:
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Blind viewers read bag crimp in S2 | `creative-director` | 2027-03-11 |
+| Watching note: bag crimp in S2 | `creative-director` | 2027-03-11 |
 | Phone-size banding test on S7 | `film-editor` | 2027-03-11 |
 | Credentials state of S2, S5, S7 | `film-editor` | 2027-03-11 |
 

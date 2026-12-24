@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: putting a logo, a watermark, a lower third or an end card
 on a film, with alpha, timing and the safe areas of each ratio.
 
@@ -107,8 +103,8 @@ ffmpeg -f lavfi -i color=c=0x303030:s=1080x1920:d=1 -vf \
 ffprobe -v error -show_entries stream=width,height -of csv=p=0 guide.png
 ```
 
-The probe prints `1080,1920`. Overlay the guide on a frame grab and
-check that no logo or text crosses it.
+The probe prints `1080,1920`. Compare the logo and text boxes with the
+guide's figures in code: none crosses it.
 
 ## Watermarks and review copies
 
@@ -135,7 +131,7 @@ fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" \
   PNG sequence first.
 - Trap: logo with a premultiplied or white-matted edge: a light halo
   around the logo on dark footage. Export the logo straight alpha and
-  check the edge on a dark frame.
+  check the edge composited over a dark still.
 
 ## Choosing
 
@@ -153,5 +149,5 @@ wrote a clean file [S13901].
   burned; not the corner logo a client can crop.
 - Vector logo at final size: render it at that size; not scaled at
   encode time from a small PNG.
-- Check the first and last frame where the logo appears; `enable`
+- Check the first and last logo time in the watching note; `enable`
   times are in seconds of the input, not frames.

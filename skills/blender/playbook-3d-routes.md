@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10 (Blender 5.3.1, bpy; stand-in models, no client
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 work).
 
 Read for: a product turned on a plinth, a jewellery close-up where the
@@ -117,7 +113,7 @@ are not committed.
 - A ring that is half missing: camera clip start. Set it below the
   nearest object.
 - Black stand-in text on a bright floor: the fade multiplies alpha, not
-  strength; check frame 1.
+  strength; check frame 1's brightness in code.
 - EEVEE refuses on a box with no graphics library (`libEGL` in the
   log): switch to Cycles, install Mesa, or move to a GPU machine.
 

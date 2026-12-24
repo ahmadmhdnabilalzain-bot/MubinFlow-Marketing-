@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to judge an opening, a turn or an end against local evidence, not
 taste. The scout read twenty pieces from the Emirates, 2024 to 2026
 [S20]; the figures are the brands' own and none is audited. This file
@@ -57,7 +53,8 @@ copied.
 ## Using the five leaders
 
 The brief and the competitor watch name the five leaders of the field.
-Before you cut, look at their last ten films: the first two seconds, the
+Before you cut, read the watching notes on their last ten films: the
+first two seconds, the
 ASL, how they end. Write one line in `structure`: what they do, and what
 this film does that they do not. The bar is whether the five would put
 this on their own page.

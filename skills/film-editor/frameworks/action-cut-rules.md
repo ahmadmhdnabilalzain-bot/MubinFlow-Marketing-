@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to cut a fight, a crash, a chase or any sequence where something
 big moves and the cut must carry it: a trailer's action stretch, a
 hero film's one big scene. The steps are in
@@ -70,7 +66,7 @@ driver.
   sound or a light change.
 - Trap: the element changes between shots (dust, then smoke, then
   rain); a carry that the generated shot loses at its first frame, so
-  check the first 12 frames of the next shot for it.
+  ask the watching note whether it is there as the next shot opens.
 
 ## 4. Alternate far and near to sell scale
 

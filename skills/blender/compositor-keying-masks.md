@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read for: removing a background, isolating a subject, garbage
 mattes, edge repair. The engine does not build a local grade or a
 `fix` step (engine-support.md), so a key is a separate compositor job
@@ -16,15 +13,17 @@ repair, as a separate compositor job.
 Not for: a local grade or a `fix` step in the finishing engine, which it does
 not build (engine-support.md).
 
-## Decide first: key, roto or reshoot
+## Decide first: key, roto or another plate
 
 - **Key** when the backdrop is a lit, even green or blue: one
   colour, no hair against a similar colour, a subject at least one
   metre from the screen to avoid spill. [judgment]
 - **Roto** (a drawn mask, animated) when the backdrop is not a key
   colour: cost scales with frames and edge length. Over about 5
-  seconds of complex edge it is cheaper to reshoot. [judgment]
-- **Reshoot or regenerate** when green reaches the subject's edge
+  seconds of complex edge it is cheaper to regenerate the plate, or to
+  ask the client for another file. [judgment]
+- **A new plate** (generated, or another file from the client) when
+  green reaches the subject's edge
   (reflective jewellery, a glass bottle, wet hair, fine hair
   against a bright screen) or the screen is under 2 stops
   difference in light across its width. [judgment]
@@ -49,7 +48,8 @@ works:
 
 Done when: the matte alone, shown in white on black, has no grey in
 the subject, no white specks in the screen, and a hair edge that
-reads as hair at 100% zoom on three sampled frames across the shot.
+reads as hair: the code edge figures pass across the shot and the
+watching note reports no fault at the edge.
 
 ## Masks and rotoscoping
 
@@ -105,6 +105,7 @@ reads as hair at 100% zoom on three sampled frames across the shot.
   hair and motion blur. [judgment]
 - Difference between adjacent-frame mattes on a static subject
   should be near zero; spikes mark flicker.
-- Sample frames at the first, middle and last frame of every move.
+- Measure the mask in code at the first, middle and last frame of every
+  move.
 Edge quality at pixel level is `viewer-or-check`; the agent never
 asserts a key is clean from numbers alone.

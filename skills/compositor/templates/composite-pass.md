@@ -1,9 +1,5 @@
 # Template: composite-pass
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 One per generated or filmed piece whose `production-plan` declares
 `piece-needs-compositing`, written after the `rough-cut` is signed.
 It stays inside the agency and has no signer: the Film Editor reads it
@@ -34,8 +30,8 @@ list item named with the shot id of the rough cut, then four lines:
   or service) and, for a service, its generation-plan asset id
   and estimate; the measures with their numbers against their targets,
   at the first, middle, last and worst frames.
-- Held for machine check: frame ranges and what the blind viewers
-  (`viewer-frames`) must read, or "None".
+- Held for machine check: times and what the watching note (video) or
+  blind viewers (still) must answer, or "None".
 - Before: the reference of the file or frame sheet of the same frames.
 - After: the reference of the file or frame sheet of the same frames.
 

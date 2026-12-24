@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14 (read in full; Blender 5.3 manual pages S809, S810
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 and the Poly Haven pages S814, S815 re-read; the overwrite and placeholder
 behaviour and the sampling
 defaults run on bpy 5.3.1 the same day; the line is a design, to be
@@ -146,7 +142,7 @@ All ordered by effect per cost [judgment unless cited]:
   and `use_placeholder = True` so a re-run skips finished frames and
   two machines never fight over one (`render-output-settings.md`).
 - A job ends with a check: frame count, no empty frames (file size
-  above a floor), first and last frame viewed.
+  above a floor); the written watching note read for the whole film.
 - Machine hygiene: record the device used (a silent CPU fallback costs
   ten times) and stop the machine when done
   (`render-engines-and-cost.md`).

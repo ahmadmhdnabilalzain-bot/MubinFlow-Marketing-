@@ -1,8 +1,5 @@
 # What the finishing engine builds today
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Source: `packages/edit/docs/finishing-blender.md` (the product's own
 engine note, tested with Blender 5.3.0). Re-read it when this file is
 more than a month old; the engine changes faster than Blender.

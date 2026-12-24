@@ -2,10 +2,6 @@
 
 Verified: 2026-12-11
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 Two requests the bench never grants on its own: damage, fire or
@@ -24,8 +20,9 @@ A plate may carry a skyline "that only resembles" a real tower and
 still be the tower to the eye. Treat a building as a landmark when
 any two of these match a real one: the silhouette, the crown or top,
 the position in the skyline, a lit pattern. Then run the blind
-viewers (`viewer-frames`): show the frame once, with no title, and
-ask "name the building". If any one of the three names a real
+viewers (`viewer-frames`): show a still we made once, with no title,
+and ask "name the building"; for a video ask the watching note the
+same. If any one of the three names a real
 building, it is a landmark for this job. A match from a generated
 plate counts: the plate is not a defence.
 
@@ -87,7 +84,8 @@ what the public sees under the brand; the Compositor does not.
      estate approves them.
    - A voiceless graphic: the logo, the route, the date.
 3. If consent arrives in writing, a face is a desk or service task,
-   never the bench: it is read twice by the blind viewers, labelled
+   never the bench: it is checked twice (watching note for a video,
+   blind viewers for a still), labelled
    as altered or generated, carried with Content Credentials, and
    listed in the pass with the consent's reference.
 4. A request that mixes the living and the dead (for example "make

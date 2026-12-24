@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - Green or blue on the edge of a subject: "Despill".
 - A key with holes inside or a soft rim: "Core and edge mattes".
@@ -33,7 +30,7 @@ screen channel; it must not change tones that were never spilled [S7213]
   subject itself: sample hair or skin, not a mid grey [S7213].
 - Depart when: the subject is green or yellow-green (a lime shirt, a
   plant, a mint pack). No limit works; mask that region out of the
-  despill, or reshoot the colour.
+  despill, or generate the colour anew.
 - Trap: a despill is a colour change. Judge it on the clean tones
   (shirt, product) as well as on the edge.
 - Ran here: numbers below, a pixel row of skin tone (0.55, 0.38, 0.30)
@@ -120,7 +117,7 @@ One key rarely fits the inside and the rim of a subject. Split them.
 - Fits a locked camera and a simple shape (a product, a door): roto
   with few shapes. Not a model; it adds edge noise.
 - Does not fit: hair against a busy background. No method gives a
-  clean matte; ask for a reshoot or choose another plate
+  clean matte; generate a new plate or choose another one
   (`playbooks/when-not-to-composite.md`).
 - Does not fit: a screen that is crumpled or lit unevenly beyond 1
   stop. Fix the lighting, or accept a model route.

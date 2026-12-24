@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to choose how one shot meets the next and to know when the join is
 wrong. Definitions of the usual cuts are in the cutting craft file of the
 [video-editing](../../video-editing/SKILL.md) pack and in film-editing
@@ -86,8 +82,7 @@ smashes are cuts plus speed, graphics or sound; say so in the
 
 ## The check at every join
 
-At each join look at the last frame out and the first frame in, side
-by side (the suite's `lookAt` at the two times):
+At each join read the watching note and measure both sides in code:
 
 - Light and colour direction the same? If not, ask the `colourist`.
 - Subject position within 10 per cent of the frame width, or a match.

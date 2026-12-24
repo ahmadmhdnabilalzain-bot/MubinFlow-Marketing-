@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The assets are in and logged ([take in the
@@ -29,7 +25,8 @@ leaders' notes from the brief; the template
    is the planned length plus 10 to 20 per cent.
 3. Write the first two seconds (see
    [structure](../frameworks/short-film-structure.md)): the first shot,
-   its in, the first word if any. Look at frame 0 and 24 as covers.
+   its in, the first word if any. Ask the watching note whether the
+   opening works as a cover.
    Done when the frame table of the hook is written.
 4. Lay the voice, if any, on its own track; place picture to the phrase
    table ([cut to voice and music](cut-to-voice-and-music.md)). Done when
@@ -42,8 +39,8 @@ leaders' notes from the brief; the template
    rules; the join at every pair is named in the row's `why`.
 7. Time the words ([words and captions](words-and-captions.md)).
 8. Run the sound-off test ([sound off](../frameworks/sound-off.md)).
-9. Draft: `edit_render` mode `draft` and `stills` at every join, the hook
-   and the end [S19]. Look at each join frame by frame. Done when the log
+9. Draft: `edit_render` mode `draft` [S19], sent to the watching step;
+   read its note on every join, the hook and the end. Done when the log
    has one line per join.
 10. Fill the template: the `shots` rows, `structure`, `lengthSeconds`,
     `rhythm`, `timelineRef`, `draftRef`, `openIssues`. Done when each

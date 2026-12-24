@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A `video-deliverable` is signed, the film is delivered or released by its
@@ -58,8 +54,9 @@ repeat does not repeat a failed idea.
    gives you a storage tool; write the instruction, name who runs it and
    mark each copy `not checked` until an automated check confirms its hashes.
 5. Test a restore on a clean location: open the timeline, relink every
-   source, count the frames (equal to the lock), render one still of the
-   first and last frame, compare to the delivered file. Done when the
+   source, count the frames (equal to the lock), and compare a code hash
+   or SSIM of the first and last frame with the delivered file. Done when
+   the
    check is written `pass` or `fail` with the frames. A restore never run
    is `not checked`.
 6. Write the hand-over note (below) and put it at the archive's root.

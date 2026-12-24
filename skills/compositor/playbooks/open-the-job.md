@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The `rough-cut` is signed and the `production-plan` declares
@@ -30,8 +26,9 @@ The `rough-cut` is signed and the `production-plan` declares
    product placement, relight, removal, track and attach, graphic,
    repair, enlarge, frames. One shot may need several; write them in
    the order of the order-of-work rule below.
-4. For each shot, look at its first, middle and last frame and the
-   hardest frame (hands, edge, fast move). Record frame numbers.
+4. For each shot, read the watching note and the code figures at its
+   start, middle, end and hardest point (hands, edge, fast move). Record
+   the times.
 5. Route each task with the who-does-the-work framework: bench,
    service or change of shot. Done when every task has a route and a reason.
 6. Price the paid tasks. A task that needs a model is an `effects`

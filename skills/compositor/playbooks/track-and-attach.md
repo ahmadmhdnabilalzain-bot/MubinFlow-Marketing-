@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 Something must stay fixed to a moving feature of a shot: a label on a
@@ -149,7 +145,7 @@ Call: accept frames 1 to 112, hand-key frame 31 and frames 113 to
 
 ## Quality gate
 
-Slip within 2 px (at 1080 x 1920) at all four sampled frames; no
+Slip within 2 px (at 1080 x 1920) at all four code measure points; no
 jitter; blur and skew match the plate; the graphic or insert does not
 slide on a pan.
 

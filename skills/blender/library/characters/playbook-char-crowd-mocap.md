@@ -1,8 +1,5 @@
 # Playbook: captured motion and crowds
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 

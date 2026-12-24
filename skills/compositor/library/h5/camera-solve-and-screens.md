@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - An element that must sit in 3D space: "Camera solve".
 - A phone, TV or monitor with new content: "Screen replacement".
@@ -45,7 +42,7 @@ file); this file adds the quality tests and the failure cases.
   play it; it must not slide or swim at any frame, including the ends.
 - Depart when: a rolling-shutter phone plate (`camera-match.md`),
   heavy motion blur, or a plate with a fade or a dissolve. Plane-track
-  or reshoot.
+  or take another plate.
 - Trap: a good RMS and a drifting scale. Scale comes from a measured
   distance on set (a door, a tape), and a solve without one gives
   arbitrary units.
@@ -99,5 +96,5 @@ file); this file adds the quality tests and the failure cases.
   COLMAP, structure-from-motion under the new BSD licence [S7219]; not
   run here (no capture set). Not a film solve.
 - Does not fit: a shot with no stable points (water, sky, a blank
-  wall). Reshoot with markers.
+  wall). Change the shot, or ask the client for another file.
 - These are the profession's practices, not standards.

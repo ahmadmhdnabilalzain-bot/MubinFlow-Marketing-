@@ -1,9 +1,5 @@
 # Worked example: a live film with script on a cushion
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Client: Rahaal Spices (invented). Film `rah_c0309` v2 is signed, 20 s (480
 frames, 24 fps) and has run for four days on a paid Reel, a paid Short and
 an organic post. At 20:10 on Wednesday the client's authorised user
@@ -46,8 +42,9 @@ untouched. The still posted to the grid from A is remade.
 
 a2 is clean to frame 39: 30 frames, short of 36, and the banner is the
 same fault again. a3 gives 52 - 8 + 1 = 45 clean frames. For 36: in 8, out
-43. For 24: in 10, out 33. The join at 95/96 and 131/132 is looked at frame
-by frame, and the attempt's start (it settles) is inside the 8 frames used
+43. For 24: in 10, out 33. The join at 95/96 and 131/132 is asked about in
+the watching note, and the attempt's start (it settles) is inside the 8 frames
+used
 as handle. a3 is ungraded: the `colourist` is asked for that shot. The
 pour hit at frame 112 followed the old action: the `sound-designer` re-times
 it to a3's action; picture does not move for sound.

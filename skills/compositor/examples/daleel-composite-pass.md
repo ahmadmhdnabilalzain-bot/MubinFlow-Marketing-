@@ -1,9 +1,5 @@
 # Composite pass (`composite-pass`)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-04-21
 - Author: `compositor`
@@ -28,8 +24,8 @@ figures instead; only a cropped on-screen Arabic caption is an exception.
     135, 180 and 2.0 px at the worst frame 152 (limit 2); patch edge
     halo 3 levels (limit 6); no text left on the panel.
   - Held for machine check: frames 152 to 160, a hand crosses the
-    panel; the thumb over the panel edge is read at 200 per cent by
-    the blind viewers (`viewer-frames`).
+    panel; the thumb over the panel edge is asked about by time in the
+    watching note.
   - Before: `ref/S3-before-sheet.png` (frames 91, 135, 152, 180).
   - After: `ref/S3-after-sheet.png` (frames 91, 135, 152, 180).
 - S4 (frames 181 to 240, 2.0 s):
@@ -49,7 +45,7 @@ figures instead; only a cropped on-screen Arabic caption is an exception.
     the source 0.97 (floor 0.95); luminance jump between frames under
     1.4 per cent (limit 2); text on the van door reads as the source.
   - Held for machine check: face of the technician, frames 301 to
-    390, read at full size by the blind viewers (`viewer-frames`).
+    390, asked about by time in the watching note.
   - Before: `ref/S6-before-sheet.png` (frames 301, 345, 390).
   - After: `ref/S6-after-sheet.png` (frames 301, 345, 390).
 
@@ -94,7 +90,7 @@ Labels and records:
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-| Blind viewers read S6 face, S3 thumb | `creative-director` | 2027-04-23 |
+| Watching note: S6 face, S3 thumb | `creative-director` | 2027-04-23 |
 
 ## Hand-off
 | To | What they do next | By |

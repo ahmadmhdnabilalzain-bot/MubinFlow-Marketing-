@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14. Topic T51. Generated footage and supplied clips
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 often arrive below the delivery size or at the wrong rate. This file
 gives the classic filters, a measured comparison and the rule for when
 to refuse the shot. In a film the only enlargement is a plain resize of
@@ -37,7 +34,8 @@ original, higher is closer [S10900]:
 On this synthetic pattern (hard-edged flat colour) the blocky nearest
 neighbour scores highest because the pattern has no fine texture; the
 score does not mean it looks best. Read PSNR as a regression check, not
-as taste. Pick `lanczos` for photographic content and look at the frame.
+as taste. Pick `lanczos` for photographic content and read the watching
+note.
 [judgment]
 
 ## Interpolation comparison (same date)
@@ -57,7 +55,8 @@ footage it can tear around fast edges, so look at the result [S10900].
 
 ## When to depart
 
-- Slow motion is the aim: shoot or generate at the high rate; use
+- Slow motion is the aim: generate at the high rate (or take a client
+  file already at it); use
   interpolation only to rescue.
 - 24 fps is for cinematic film; other movement is 30 to 60 new frames
   (5ai). A clip is conformed by true in-between frames, never repeated

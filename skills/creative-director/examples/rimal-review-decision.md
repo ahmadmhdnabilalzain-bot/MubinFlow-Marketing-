@@ -1,9 +1,5 @@
 # Review decision (`review-decision`)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-15
 - Author: `creative-director`
@@ -86,8 +82,8 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
   cup compared with the live product page at each shot.
 - Consent or rights missing: checked yes; found no. Evidence: check item
   23, four ids in the manifest.
-- Private information on screen: checked yes; found no. Evidence: sampled
-  frames and transcript read against the client's list.
+- Private information on screen: checked yes; found no. Evidence: the
+  watching note and transcript read against the client's list.
 - A brand, legal or platform restriction broken: checked yes; found no.
   Evidence: brand guidelines "Must pass" read; titles inside the safe
   zone.

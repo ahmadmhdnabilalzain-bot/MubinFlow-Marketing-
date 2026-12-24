@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 For every task on a shot, to route it. The agent works with the
@@ -42,9 +38,9 @@ Each answer is `not-connected`, with what would do the work:
 No desk compositor, freelancer or outside vendor works for the
 agency, and no step waits for a person (settled 24 December). Where a
 file of this pack names a person, desk or vendor at work, read it as
-knowledge of the craft, never as a route. We book no shoot: where a
-file says reshoot or shoot, it means ask the client for their own new
-footage or photograph, or generate a new take.
+knowledge of the craft, never as a route. We film nothing: when a plate
+is not good enough, ask the client for their own other footage or
+photograph, or generate a new take.
 
 1. **Bench**: the task is in the list of what it does, including
    Blender through its engine. The agent runs it, measures it, records
@@ -60,15 +56,17 @@ footage or photograph, or generate a new take.
    or the client's own new footage. Where none of the three can do a
    task, write the row as not done and tell the Creative Director.
 
-`held for machine check` means a result exists and the blind viewers
-(`viewer-frames`) and the measures must read it before it is used.
+`held for machine check` means a result exists and must be read before
+it is used: a video by the Gemini watching note and the code measures,
+a still by the blind viewers (`viewer-frames`) and the measures. No
+Claude seat is given frames cut from a video (4ox).
 
 ## Routing table
 
 - Plain-background cut-out, still: a supplied cut-out (bench places
-  it) or a service matte read by the blind viewers.
-- Cut-out in motion with hair or glass: a service matte, read by the
-  blind viewers; if it fails, change the shot.
+  it) or a service matte read by the blind viewers (a still).
+- Cut-out in motion with hair or glass: a service matte, checked by the
+  watching note; if it fails, change the shot.
 - Product placement, locked camera: Blender or a bench layer; shadows
   and edges are the work. If it cannot be matched, change the shot.
 - Removal: reframe, crop or another take; else a new generation.
@@ -80,8 +78,9 @@ footage or photograph, or generate a new take.
 - Added frames: never repeated frames; a clip short of true in-between
   frames is refused and re-made at the rate (5ai).
 - Graphics in screen space: bench (studio layers).
-- Final viewing of any composite: the blind viewers (`viewer-frames`)
-  and the measures; a score alone cannot say it looks right.
+- Final viewing of any composite: the watching note (video) or the blind
+  viewers (still) and the measures; a score alone cannot say it looks
+  right.
 
 ## What the agent never claims
 

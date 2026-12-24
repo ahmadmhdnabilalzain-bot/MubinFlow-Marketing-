@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 An asset has more than one attempt or more than one candidate shot
@@ -63,8 +59,8 @@ The `why` of each row of `shots` in the `rough-cut`, and the
 
 ## Failure modes
 
-- Choosing by prettiest still: a take is a movement; judge frames 6 to
-  window end at speed.
+- Choosing by prettiest still: a take is a movement; ask the watching
+  note about the whole window at speed.
 - Throwing away rejects: a claim may change and a reject may be needed.
 - Joining two attempts of one shot to fix a fault: the join shows.
 - Using the attempt the reviewer refused without a note.

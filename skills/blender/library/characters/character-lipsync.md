@@ -1,9 +1,5 @@
 # Characters: lip sync to an ElevenLabs voice
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3 manual
 and the ElevenLabs pack; read again in full 2026-12-14, with the README
 (S728, S19012) re-read and matching (WAV or Ogg input, `pocketSphinx` the
@@ -39,7 +35,8 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   Arabic line. Trap: the English recogniser on Arabic [S728].
 - **Alignment cues.** Decision rule: pick them for hero Arabic lines. Starting
   point: `alignment-cues.mjs`, then edit. Depart when: English, where Rhubarb
-  is better. Trap: trusting the table without checking frames [judgment].
+  is better. Trap: trusting the table without reading the watching note
+  [judgment].
 - **Shape-key keys.** Decision rule: pick them for any 3D mouth. Starting
   point: `viseme-keys.mjs` with an 80 ms lead. Depart when: a 2D mouth. Trap:
   a scene rate that differs from the key rate.
@@ -100,7 +97,7 @@ recogniser is the generic route [S728]. Arabic has few mouth shapes
 that differ on screen, so a decent result is possible, but check
 every line [judgment]. Decision rule:
 - Short lines (under 10 seconds, mascots): run Rhubarb phonetic,
-  then edit by eye.
+  then edit from the watching note.
 - Hero lines: derive cues from the character timings of the
   alignment with `scripts/alignment-cues.mjs` and its letter-to-shape
   table, then edit [judgment]. It reads either the forced-alignment
@@ -201,4 +198,5 @@ separately.
 
 Audio approved first; cues file saved; shapes checked on closing
 sounds; lead set and recorded; frame rate matches the scene; Arabic
-line checked by the Arabic gate and frame checks; rights of the voice noted.
+line checked by the Arabic gate, code timing figures and the watching
+note; rights of the voice noted.

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: preparing a file for Instagram, TikTok, YouTube, LinkedIn,
 X, Snapchat or Meta ads, and knowing what each platform
 does to the upload.
@@ -134,5 +130,5 @@ in playbook-social-cutdown.md ran with the settings used here
   (encoding-prores-and-masters.md).
 - A platform spec that changes: read the platform's page on the day
   (platform-specs pack); not this pack's figures from memory.
-- Hand-off check: probe, loudness on the delivered file, frame
-  grabs; not the encode log alone.
+- Hand-off check: probe, loudness on the delivered file, the watching
+  note; not the encode log alone.

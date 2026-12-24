@@ -1,9 +1,5 @@
 # Checklist: final film audit
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Before a `video-deliverable` goes to review, and for a reviewer who
 audits one. Items A1 to A14 are for a generated film; they sit beside the
 final check of the [video-editing](../../video-editing/SKILL.md) pack. Each
@@ -14,7 +10,7 @@ machine check, automated check, not applicable. A pass needs evidence.
    sound. Evidence: three stills and the muted draft.
 2. A2 Faults. No fault of the catalogue shows at phone size or at speed in
    any file, and no second holds more than three flashes [S6]. Evidence:
-   stills of every join and the draft.
+   code measures of every join and the draft's watching note.
 3. A3 Hidden faults. Each fault noted in the `rough-cut` is unseen in the
    export. Evidence: the frames named in the notes.
 4. A4 Product. The product is shown as it is: shape, colour, label read

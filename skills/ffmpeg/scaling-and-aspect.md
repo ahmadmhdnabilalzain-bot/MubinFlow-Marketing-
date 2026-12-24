@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: resizing a film, padding or cropping to a frame, a picture
 that looks stretched or soft, and the sample aspect ratio (SAR) and
 display aspect ratio (DAR) of a file.
@@ -92,8 +88,8 @@ done
 `increase` fills it and overflows, which `crop` then trims [S2]. Both
 files are 1080x1080. Rule: `decrease` plus `pad` when nothing may be
 cut (product shots, logos, text); `increase` plus `crop` when the frame
-must be full and the subject is centred. Check where the crop lands
-with a frame grab (stills-and-contact-sheets.md).
+must be full and the subject is centred. Check where the crop lands from
+the crop figures and the watching note.
 
 Pad colour: black, or the brand colour as `color=0x0b3d2e`; a blurred
 copy of the picture behind it is the social look and is in reframing-
@@ -150,7 +146,7 @@ scaler flags in the scaler manual [S13907]):
 - Lanczos gave the highest similarity for 6% more bytes than the
   default bicubic; on a logo or type reduction it is the sharper.
 - The comparison reference was itself lanczos-scaled, which favours
-  lanczos a little; look at the frames before choosing a house flag.
+  lanczos a little; compare on real clips before choosing a house flag.
 
 Trap: scaling twice (a platform's 1080p to a 720p cut-down, then the
 social 720 to 540). Scale once from the master.

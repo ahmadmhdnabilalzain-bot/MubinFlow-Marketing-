@@ -2,12 +2,9 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
-Read for: a poster frame, thumbnails, frames for review, a contact
-sheet of a whole film, and frame grabs for checking a render.
+Read for: a poster frame, thumbnails, a contact sheet of a whole film
+for the client, and frame grabs that code measures. No Claude seat is
+given frames cut from a video (4ox).
 
 ## One frame
 
@@ -69,10 +66,10 @@ ffprobe -v error -show_entries stream=width,height -of csv=p=0 sheet.png
 ```
 
 The probe prints `1224,284`: five tiles of 240 plus 4 px gaps and
-margins across, two of 136 down [S19][S2]. Rule: a contact sheet of one frame a
-second (or per scene) lets a viewer or a reviewer scan a whole film
-once; label it with times by `drawtext=text=%{pts\:hms}` before the
-`tile`.
+margins across, two of 136 down [S19][S2]. Rule: a contact sheet of one
+frame a second (or per scene) is for the client or the Gemini watching
+step, never for a Claude seat; label it with times by
+`drawtext=text=%{pts\:hms}` before the `tile`.
 
 ```sh
 ffmpeg -i in.mp4 -vf \
@@ -96,13 +93,13 @@ newer scripts; `-vsync` still works in 6.1 but is the older name [S1].
 
 ## Checking a render
 
-A grab is the agent's eyes on a render: grab at the start, the
-middle, the end and at each caption and logo time, then compare with
-what is expected (pixel sample or a viewer's look). Rule: a render
-with captions is checked with a grab at the first and last caption;
-one with a logo at a time the logo is on; the file is not passed
-until the grabs exist and are not blank (analysis-filters-detectors.md:
-`signalstats` YAVG near zero means black).
+A grab is input for code, not for the agent's eyes: grab at the start,
+the middle, the end and at each caption and logo time, then compare
+with what is expected by pixel sample. Rule: a render with captions is
+grabbed at the first and last caption; one with a logo at a time the
+logo is on; the file is not passed until the grabs exist, are not blank
+(analysis-filters-detectors.md: `signalstats` YAVG near zero means
+black) and the watching note has been read.
 
 ## Decision rules
 
@@ -121,14 +118,14 @@ Deepened on `ffmpeg 6.1.1-3ubuntu5`.
   10 s bench file: a frame every 2 s, five across (ran).
 - Sample where changes are, not on a clock: `select='gt(scene,0.3)'`
   (analysis-filters-detectors.md) gives one frame per cut; a sheet
-  of cuts shows the film's rhythm and a wrong shot at a glance.
-- Add the time to each frame with `drawtext` (`pts\:hms`) so a
-  reviewer can cite a time, not a position.
+  of cuts shows the client the film's rhythm at a glance.
+- Add the time to each frame with `drawtext` (`pts\:hms`) so the
+  client can cite a time, not a position.
 - A still for a thumbnail: take a frame from the sharpest moment;
   `thumbnail=n=100` picks the most typical of each 100 frames,
-  which is often a poor choice for a face: choose by eye from a
-  sheet [S13901].
-- A frame for review: PNG, not JPEG; JPEG artefacts can pass for
+  which is often a poor choice for a face: pick the time from the
+  watching note [S13901].
+- A frame for measuring: PNG, not JPEG; JPEG artefacts can pass for
   encode faults.
 
 Trap: a sheet from a stream copy cut. The first frame can be a

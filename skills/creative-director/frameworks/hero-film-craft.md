@@ -2,10 +2,6 @@
 
 Verified: 2026-12-11
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use it
 
 Use it when you direct, write or review a hero film of 30 seconds or
@@ -80,9 +76,10 @@ Do it in this order; the sum is forced to land, never fudged.
   good the light.
 - **10:10.** The hands read about 10:10 in every product frame: the
   two hands form a symmetrical V that frames the name on the dial
-  and keeps the date window clear. The client sets the real watch
-  before each shot and checks the first and last frame of the take. A film that
-  shows 4:37 in one shot and 10:10 in the next looks careless.
+  and keeps the date window clear. Every start picture and prompt sets
+  this time, and the watching note is asked for it at the start and end
+  of each take. A film that shows 4:37 in one shot and 10:10 in the next
+  looks careless.
   Keep the seconds hand clear of the other hands [judgment].
 - **Dial and Arabic engraving.** They come from the real watch,
   photographed in macro by the client, or are set by the Arabic editor

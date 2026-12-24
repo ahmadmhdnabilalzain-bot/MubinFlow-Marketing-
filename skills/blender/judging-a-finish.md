@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10.
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: reviewing or scoring a finished render against the quality
 bar (`docs/standards/quality-bar.md`). The bar is a gate, not a
 release; the recorded score is the Quality Reviewer agent's, never the maker's.
@@ -115,8 +111,8 @@ note, with the frame number or time.
 A 30-second Rimal Roastery capsule film. Measures: loudness -14 LUFS
 integrated against the social target; brand colour delta on the pack
 within tolerance in 2 of 3 shots; render report says CPU device, which
-was meant to be GPU, cost over estimate; sample frame 640 shows a
-blue fringe on the keyed pour.
+was meant to be GPU, cost over estimate; the watching note reports a
+blue fringe on the keyed pour at 21 s.
 - Returned: the keyed pour (compositor); the third shot's colour
   (colourist, through the grade); the device fault (lead, cost).
 - Held: the five-leaders comparison until a viewer answers.

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Use before a caption layer or a sidecar file is signed. Each item: pass,
 fail or not checked, with its input. A caption you did not look at in a
 render is `not checked`.
@@ -69,7 +65,7 @@ render is `not checked`.
     its direction; where it flips, the run is one isolate [S18].
 13. Punctuation sits on the correct side: the Arabic comma and question
     mark at the line's left end as read; a full stop does not jump to the
-    wrong edge [judgment]. Look at each in the render.
+    wrong edge [judgment]. Ask the watching note about each.
 14. The font has every glyph used (shadda and other marks included) and
     is licensed for the use; no fallback font in the render.
 15. No letter animated alone; a word or line moves as a unit.

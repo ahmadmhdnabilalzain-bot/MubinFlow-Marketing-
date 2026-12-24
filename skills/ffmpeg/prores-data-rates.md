@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (`prores_ks`). Every
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 `sh` block ran on the [test bench](test-bench.md).
 
 Read for: how big a ProRes master will be, how much disk a job needs,
@@ -90,11 +86,11 @@ Use the stream `bit_rate` for the picture alone, or the format
    means the wrong row (a 50p file read as 25p), a different flavour,
    or a file that is not ProRes from this encoder. Below 0.3 times
    means a near-black or still picture, or a flavour lower than the
-   tag says; open a frame to decide.
+   tag says; decide from `signalstats` figures.
 4. Never accept or reject a flavour on this ratio alone; step 1 wins.
 
 Example: a 1080p25 file tagged `HQ` reads 62 Mb/s. Table 184; ratio
-0.34: plausible for clean graphics, so accept and look at a frame.
+0.34: plausible for clean graphics, so accept after the code figures.
 The same file reading 230 Mb/s is 1.25 times the table: wrong row,
 check the frame rate with `r_frame_rate`.
 

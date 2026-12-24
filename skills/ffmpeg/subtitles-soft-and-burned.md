@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: putting captions on a film as a selectable track or in the
 picture, SRT against ASS, timing, styling, and the settings that a
 social platform cares about.
@@ -71,8 +67,7 @@ ffprobe -v error -select_streams v:0 -show_entries stream=width,height \
 `&HAABBGGRR` (alpha, blue, green, red; note the reversed order)
 [S2]. `FontSize` is in the script's own height units, not pixels, and
 a plain SRT is scaled from a 288-line script height; so size by
-looking at a frame grab at the final resolution
-(stills-and-contact-sheets.md) [judgment].
+the code cap height at the final resolution [judgment].
 
 ## Timing and offsets
 
@@ -160,8 +155,8 @@ the filters manual [S13901].
   after publishing is a re-render.
 
 Trap: choosing `Fontsize` by looking at a small preview. Check the
-cap height on the real frame; phone captions are read at arm's
-length.
+cap height in pixels of the final size; phone captions are read at
+arm's length.
 
 ## Choosing
 
