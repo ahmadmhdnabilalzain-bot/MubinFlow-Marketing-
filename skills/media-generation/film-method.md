@@ -5,8 +5,9 @@ Verified: 2026-12-23
 For every film and every picture of a person. A film is never made from
 a prompt alone: the parts below are settled and on file first, and no
 paid film request is sent until they are. The bar is a viewer who does
-not know it was generated. Models: films Muse Video 2 by default, or
-Happy Wan; pictures Nano Banana 3, Flux 3.1 or Muse Image 2. No 4K.
+not know it was generated. Models: films Muse Video 2 or Happy
+Wan, chosen for each shot with its reason; pictures Nano Banana 3,
+Flux 3.1 or Muse Image 2. No 4K.
 
 Lines are marked `official` (the model's maker) or `reported` (a film
 maker's practice, a claim until a run of ours shows it). Our own words.
@@ -167,7 +168,8 @@ film.
 
 ## Takes and edit
 
-16. Three takes for each scene; use the best seconds of each. One fault:
+16. A cheap movement test, then two paid makes of a shot at most; use
+    the best seconds of the kept takes. One fault:
     a five-second test of that fault only, then put the mend back. A good
     frame of a place becomes its next reference. reported [S21116]
 17. Cut hard, seconds not whole takes; order by story; cut scenes

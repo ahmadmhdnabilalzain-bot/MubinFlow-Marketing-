@@ -1,6 +1,6 @@
 // The one place that decides the languages of a social piece (LEDGER
-// 4yz): English alone unless the order's brief asks otherwise. Every
-// other file asks here.
+// 5bf): the client's answer, never a default. Every other file asks
+// here.
 import { arabicLines } from './social-arabic.mjs';
 
 const NAMES = { en: 'English', ar: 'Arabic' };
@@ -9,7 +9,10 @@ const ALLOWED = ['en', 'ar', 'en,ar'];
 /** ['en'], ['ar'] or ['en', 'ar']; the first is the main one. */
 export function languagesOf(brief) {
   const v = brief?.languages;
-  if (v === undefined) return ['en'];
+  if (v === undefined) {
+    throw new Error('the brief has no language answer: ask the client '
+      + 'which languages before any work (LEDGER 5bf)');
+  }
   if (!Array.isArray(v) || !ALLOWED.includes(v.join(','))) {
     throw new Error(`the brief's languages are ${JSON.stringify(v)}: `
       + 'they must be ["en"], ["ar"] or ["en", "ar"]');
@@ -47,7 +50,9 @@ export const lostCaptions = (caption, langs) => langs.filter((l) =>
 export function filmLanguageFaults(w, langs) {
   const out = [];
   const walk = (v, key) => {
-    if (['lang', 'language', 'dub'].includes(key) && NAMES[v]) {
+    // a two-letter code under these keys is a language (5bf)
+    if (['lang', 'language', 'dub'].includes(key)
+      && (NAMES[v] || /^[a-z]{2}$/.test(v))) {
       if (!langs.includes(v)) out.push(`${key} "${v}" is not a language `
         + `of this order: use ${langs.map((l) => `"${l}"`).join(' or ')}`);
     } else if (v && typeof v === 'object') {

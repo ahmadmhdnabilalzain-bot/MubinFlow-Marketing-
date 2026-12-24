@@ -159,7 +159,8 @@ function signedFacts(order) {
     // our own brand: its words are checked, its products told (4zf, 4zg)
     ...(order.ownSite ? { ownBrand: true, productPositioning: {
       'Insurance Brokers': OWN_POSITIONING['Insurance Brokers'],
-      Marketing: OWN_POSITIONING.Marketing } } : {}),
+      Marketing: OWN_POSITIONING.Marketing,
+      Projects: OWN_POSITIONING.Projects } } : {}),
     tools: val(intake, 'tools'), language: val(intake, 'language'),
     licence: val(intake, 'licence'), domain: val(intake, 'domain'),
     enquiries: val(intake, 'enquiries'),

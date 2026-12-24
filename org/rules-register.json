@@ -1422,12 +1422,14 @@
     "next level, harness the power, navigate the landscape, ",
     "delve, tapestry, testament, journey (for a purchase), \"in ",
     "today's fast-paced world\", \"look no further\", \"whether ",
-    "you're X or Y\", \"it's not just X, it's Y\"."
+    "you're X or Y\", \"it's not just X, it's Y\". The one shared ",
+    "list, both languages: `org/stock-words.json`."
    ],
    "applies": [
     "page",
     "picture",
-    "arabic"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "gate": [

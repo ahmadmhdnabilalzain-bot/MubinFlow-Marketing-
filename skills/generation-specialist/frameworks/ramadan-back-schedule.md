@@ -18,7 +18,7 @@ the client releases is ready by N minus 8. With N at 21 days away:
 | 3 | forms signed; no form, that film waits | client |
 | 5 | still proofs; plan B shots start | generation |
 | 8 | clips made (two attempts at most) | generation |
-| 10 | voice, then lip-sync proof | sound, generation |
+| 10 | voice, then speaking-shot proof | sound, generation |
 | 12 | type and Arabic lettering set; sync check | designer, Arabic editor |
 | 13 | review, then client release | `quality-reviewer`, client |
 | 14 | live (N minus 7) | social media manager |
@@ -28,8 +28,9 @@ Director sees day 10 as the last day to change a script.
 
 ## Rules for the days
 
-- Script final before voice; voice final before lip-sync; lip-sync only
-  where a person speaks, and pictures shared across both languages.
+- Script final before voice; voice final before any shot speaks it (in
+  the shot, or off screen; no lip-sync tool); pictures shared across both
+  languages.
 - A film that depends on a consent form runs on plan B until the form
   is signed (a farm shot, a table with no one eating).
 - Dusk light for iftar scenes; nobody eats or drinks by day in frame;

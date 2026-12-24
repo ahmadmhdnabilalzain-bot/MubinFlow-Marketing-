@@ -104,8 +104,8 @@ ceiling. [judgment]
    file at 1080 x 1920 cut from a 3840 x 2160 master uses a crop of
    1215 x 2160 (scaled down). The same cut from a 1920 x 1080 master is
    608 x 1080 and would be enlarged to 1080 x 1920, an upscale. Either
-   the client films and frames the vertical as such, or films at 4K (a
-   capture setting only). Every export stays at its delivery size:
+   ask the client for footage framed vertical, or for their largest
+   original. Every export stays at its delivery size:
    films are 1080p or 720p only, never 4K.
 3. Reframe by keyframing a crop per shot: record `x y w h` in source
    pixels in the EDL (artifacts-picture.md). Done when the face or

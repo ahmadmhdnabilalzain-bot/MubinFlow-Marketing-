@@ -7,6 +7,7 @@ import {
   resolutionFor, type DoohProfile as P,
 } from "../src/index";
 import { H264, make, tone, video } from "./kit";
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 
 const prof = (id: string): P => getDoohProfile(id)!;
 
@@ -26,10 +27,14 @@ describe("the profiles as data", () => {
     const ids = DOOH_PROFILES.map((p) => p.id);
     expect(new Set(ids).size).toBe(ids.length);
     for (const id of ["dooh.video.1920x1080", "dooh.video.1080x1920",
-      "dooh.still.1400x400", "dooh.still.840x400",
-      "dooh.video.3840x2160", "dooh.spectacular"]) {
+      "dooh.still.1400x400", "dooh.still.840x400", "dooh.spectacular"]) {
       expect(ids).toContain(id);
     }
+  });
+  it("holds no video larger than 1080p: no 4K film is made (5ay)", () => {
+    const big = DOOH_PROFILES.filter((p) => p.kind === "video" && p.pixels
+      && filmSizeProblem(p.pixels.w, p.pixels.h));
+    expect(big.map((p) => p.id)).toEqual([]);
   });
   it("marks safe area and reading distance as to confirm", () => {
     for (const p of DOOH_PROFILES) {

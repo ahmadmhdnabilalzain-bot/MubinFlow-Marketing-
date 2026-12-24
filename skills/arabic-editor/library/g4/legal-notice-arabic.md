@@ -80,8 +80,8 @@ legal action.
 
 The media law requires every advertiser to mark all advertising
 material with something that explicitly and clearly shows it is
-advertising [S5920] (art. 20). The English text was read; the Arabic
-words the law uses were not. The practice (our judgement): `إعلان` or
+advertising [S5920] (art. 20). The Arabic calls it `مادة إعلانية`
+(excerpt read 2026-12-24). The practice (our judgement): `إعلان` or
 `مادة إعلانية` at the start of the caption or on the first frame, in
 the same size as the body text, never hidden after a hashtag block
 [judgment]. A paid partnership tool's own label is added to it, not

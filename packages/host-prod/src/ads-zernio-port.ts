@@ -63,15 +63,16 @@ function goalOf(form: MarketingAdsForm, platform: AdsPlatform) {
   const goal = GOAL[form.goal];
   return goal ? { goal } : undefined;
 }
-const CAP = { meta: 2000, tiktok: 100, x: 255, pinterest: 500 } as
+export const CAP = { meta: 2000, tiktok: 100, x: 255, pinterest: 500 } as
   Record<string, number>;
 
-/** The words sent: the form's languages, both when both fit. */
+/** The words sent: every language the client chose, never fewer (5bf);
+ * words too long for the platform hold the order instead. */
 export function bodyOf(c: AdsCreative, form: MarketingAdsForm): string {
   const en = form.languages.includes("english");
   const ar = form.languages.some((l) => l !== "english");
   const both = `${c.text.en}\n${c.text.ar}`;
-  if (en && ar && [...both].length <= CAP[c.platform]!) return both;
+  if (en && ar) return both;
   return en ? c.text.en : c.text.ar;
 }
 
@@ -108,8 +109,11 @@ async function partsOf(d: ZernioPortDeps, client: string,
   if (c.platform !== "x" && b.name.length > cap) return {
     mend: "long" as const,
     why: "your business name is too long to be the ad's headline" };
-  if (c.platform === "x" && [...body].length > 255) return {
-    mend: "long" as const, why: "the words are too long for X" };
+  const two = !!(c.text.en && c.text.ar);
+  if ((c.platform === "x" || two) && [...body].length > CAP[c.platform]!) {
+    return { mend: "long" as const,
+      why: `the words are too long for ${c.platform}` };
+  }
   return { parts: { ...made, body, ...(c.platform === "x" ? {}
     : { headline: b.name }),
   ...(b.site ? { linkUrl: b.site } : {}),

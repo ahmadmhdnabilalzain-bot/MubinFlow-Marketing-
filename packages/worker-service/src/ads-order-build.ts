@@ -127,7 +127,8 @@ async function released(r: AdsRun): Promise<boolean> {
   }
   const shown = Object.values(r.s.creatives).map((c) => [c.creative.platform,
     c.creative.text.en, c.creative.text.ar,
-    ...Object.values(c.creative.search ?? {}).flat()].join(" | "));
+    ...Object.values(c.creative.search ?? {}).flat()].filter(Boolean)
+    .join(" | "));
   await fileMatter(r.e, key, { client: r.client, order: r.order,
     kind: "ads-release", at: r.at, reasons: ["A regulated business: read "
       + "these ad words. Marking this done releases them.", ...shown] });

@@ -26,7 +26,7 @@ test('the writer is told the colours, the offer and the rules', async () => {
     '../packages/worker-service/src/records.ts');
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'brief-'));
   const records = fileRecords(dir);
-  await openOwnOrder(records);
+  await openOwnOrder(records, ['en']);
   const { brief } = await records.get('social-facts',
     'mubinflow-social-1/mubinflow-social-1');
   assert.match(brief.offer, /MubinFlow - Insurance Brokers covers everything/);
@@ -63,7 +63,8 @@ test('planted: a second real run at the same time spends nothing', () => {
 test('planted: the real run spends nothing unless told to', () => {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'run-'));
   const run = (...a) => spawnSync(process.execPath, ['--import', 'tsx',
-    'tools/social-order-run.mjs', ...a], { cwd: root, encoding: 'utf8',
+    'tools/social-order-run.mjs', ...a, '--languages', 'en'], { cwd: root,
+        encoding: 'utf8',
     env: { ...process.env, MARKETING_SOCIAL_DIR: home }, timeout: 200_000 });
   assert.equal(run('next').status, 2);
   assert.equal(run('comment', 'p1').status, 2);

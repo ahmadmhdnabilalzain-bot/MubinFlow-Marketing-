@@ -11,6 +11,7 @@ import { filmRefusal, planShots, shotPrompt }
 import { preparedRefusal } from './lib/social-genfilm-prepared.mjs';
 import { saidOf, sizeOf } from './lib/social-genfilm-rules.mjs';
 import { joinShots } from './lib/social-genfilm-ports.mjs';
+import { assemblePorts } from './lib/social-genfilm-assemble-ports.mjs';
 import { SPOKEN } from './lib/genfilm-fakes.mjs';
 import { header, wholeList } from './lib/genfilm-prepared-kit.mjs';
 
@@ -153,4 +154,28 @@ test('the picture path offers no Emirati national dress', async () => {
   }
   assert.doesNotMatch(guidesFor(['a post (kind post)'], { facts: 1 }),
     /abaya|kandura/);
+});
+
+const clipAt = (dir, rate, secs) => {
+  const file = path.join(dir, `c${rate}.mp4`);
+  spawnSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
+    `testsrc=size=180x320:rate=${rate}:duration=${secs}`, '-f', 'lavfi',
+    '-i', 'anullsrc', '-shortest', '-pix_fmt', 'yuv420p', file]);
+  return file;
+};
+
+test('the join refuses a shot under 24 fps: no frame is repeated', {
+  skip: !ffmpeg }, () => {
+  const dir = tmp();
+  assert.throws(() => joinShots([clipAt(dir, 15, 1)],
+    path.join(dir, 'o.mp4')), /15 frames a second.*never repeated/);
+});
+
+test('a shot shorter than asked is refused, its last frame never held', {
+  skip: !ffmpeg }, async () => {
+  const dir = tmp();
+  const out = path.join(dir, 'fit.mp4');
+  await assert.rejects(assemblePorts().fitShot(clipAt(dir, 24, 1), out, 2),
+    /shorter than the 2 s asked.*never held/);
+  assert.ok(!fs.existsSync(out));
 });

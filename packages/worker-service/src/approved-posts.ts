@@ -79,6 +79,7 @@ const planned = (calendar: Doc, piece: string) => marketingPlanSlots([{
     && t.key === piece);
 
 type Made = { slot: Slot; media: string[]; words: string;
+  language: { language?: string };
   builtFrom: { artifact: string; version: number }[] };
 
 /** What the post of a released piece holds now, or why it cannot. */
@@ -98,7 +99,11 @@ function madeOf(c: Ctx, d: Doc): Made | { why: string } {
   if ("why" in said) return said;
   const long = tooLong(slot.slot.platform, said.words, c.rows);
   if (long) return { why: long };
+  // only a language the words' script cannot tell is kept (5bf)
+  const lang = String(slot.message.language);
   return { slot, media: files.media, words: said.words,
+    language: ["ar", "en", "both"].includes(lang)
+      ? {} : { language: lang },
     builtFrom: [d, ...(copy ? [copy] : [])].map((x) => ({ artifact:
       x.envelope.artifact, version: x.envelope.version })) };
 }
@@ -138,7 +143,8 @@ const fresh = async (c: Ctx, d: Doc, m: Made, id: string) => {
   }
   const post = { id, client: c.client, platform: m.slot.slot.platform,
     kind: KINDS[m.slot.content.contentType]!, builtFrom: m.builtFrom,
-    media: m.media, words: m.words, dueAt: dueOf(m.slot.slot.slot, c.at),
+    media: m.media, words: m.words, ...m.language,
+    dueAt: dueOf(m.slot.slot.slot, c.at),
     state: "ready", platformFields: {} };
   const w = await c.s.create(c.client, "post", post as never);
   if (!w.ok) throw new Error(`post ${d.key}: ${w.message}`);
@@ -155,7 +161,7 @@ async function follow(c: Ctx, d: Doc, m: Made, had: Body):
 Promise<ApprovedPost | null> {
   const mine = c.actions.filter((a) => a.payload?.ref === had.id);
   const live = mine.find((a) => a.state !== "cancelled");
-  const next = { ...had, media: m.media, words: m.words,
+  const next = { ...had, media: m.media, words: m.words, ...m.language,
     builtFrom: m.builtFrom };
   const same = hashOf(next) === hashOf(had);
   if (!live) {

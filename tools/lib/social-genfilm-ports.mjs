@@ -58,9 +58,23 @@ const probe = (file) => {
     width: s.width, height: s.height, frames: Number(s.nb_read_frames) };
 };
 
+const rateOf = (file) => {
+  const [num, den] = spawnSync('ffprobe', ['-v', 'error', '-select_streams',
+    'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0',
+    file], { encoding: 'utf8' }).stdout.trim().split('/').map(Number);
+  return Math.round((num / den) * 1000) / 1000;
+};
+
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
- * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. */
+ * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
+ * shot under 24 is refused: no frame is repeated to reach the rate. */
 export function joinShots(files, out) {
+  for (const f of files) {
+    const rate = rateOf(f);
+    if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
+      + `${rate} frames a second, under ${FPS}: a frame is never repeated `
+      + 'to reach the rate; make the shot again');
+  }
   const inputs = files.flatMap((f) => ['-i', f]);
   const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
     + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`

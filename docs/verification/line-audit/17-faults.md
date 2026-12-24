@@ -188,3 +188,7 @@
 - skills/community-manager/frameworks/affected-families-script.md line 98.
   Said: one unnamed person calls the line. Now: the client's named person
   calls. Why: no person of ours; agents cannot call.
+
+## 4K ruling (none anywhere)
+
+- skills/colourist/frameworks/cinema-and-hdr-finishing.md

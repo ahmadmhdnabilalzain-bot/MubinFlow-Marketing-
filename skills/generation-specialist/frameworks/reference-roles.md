@@ -20,8 +20,8 @@ prompt: labels inside the images are not enough [judgment].
 - Nano Banana 3: reference images + relationship instruction + new
   scenario: "image 1 is the product; image 2 is the palette; place the
   product in a room in the style of image 2". Identify each input by
-  number and purpose. Up to 14 images, holding up to 4 characters and 10
-  objects [S3].
+  number and purpose. Up to 14 images; a split of 4 characters and 10
+  objects is from an older page and unconfirmed [S3].
   Several product angles beat one perfect packshot; keep a style board as a
   constant input across a campaign [judgment].
 

@@ -20,7 +20,7 @@ const piece = (kind, day, motion) => ({ kind, platform: 'instagram', day,
   picture: 'Loaves on marble in morning light',
   caption: { en: 'Bread, ready by 3 pm.', ar: AR },
   ...(motion ? { motion } : {}) });
-const brief = async () => ({ business: 'K',
+const brief = async () => ({ languages: ['en'], business: 'K',
   offer: 'from 7 am to 3 pm', sector: 'bakery',
   goals: 'orders', tone: 'warm' });
 

@@ -37,7 +37,8 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
   const base = tmp(), calls = { ideas: [], buyer: 0, revise: 0, mend: 0 };
   const seams = socialSeams({ base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-    briefOf: async () => ({ business: 'Nona Cakes', sector: 'cakes',
+    briefOf: async () => ({ languages: ['en'],
+        business: 'Nona Cakes', sector: 'cakes',
       goals: 'orders', tone: 'warm', offer: 'cakes made to order',
       positioning: P }),
     agents: { write: write ?? (async () => [structuredClone(POST)]),
@@ -90,7 +91,7 @@ test('a clear no to the idea asks for new ones and records it', async () => {
 });
 
 test('the client\'s own goods are never refused', () => {
-  const brief = { business: 'Nona Cakes', sector: 'cakes',
+  const brief = { languages: ['en'], business: 'Nona Cakes', sector: 'cakes',
     offer: 'cakes made to order' };
   assert.deepEqual(notOwn(['cake', 'birthday cakes', 'balloons'], brief),
     ['balloon']);

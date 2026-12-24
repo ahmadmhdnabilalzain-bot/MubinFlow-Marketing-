@@ -72,7 +72,7 @@ function rig(name, { make, fix, describe }) {
   agents, base, platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm',
       // every figure the pieces say is a filed fact (4zd)
       facts: { hours: ['Bread is ready by 3 pm, baked from 7'] } }),
@@ -162,7 +162,7 @@ const out = {};
       o.planCheck(t)); return { bytes: standInPng(), standIn: true }; },
     describePicture: async () => ({ text: asked.length ? 'Loaves on '
       + 'warm marble in morning light' : 'A bare marble counter, empty' }),
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm',
       facts: { hours: ['Bread is ready by 3 pm'] } }), catalogue: 'CAT' });
   const set = await seams.makeSet('c', 'o-post', 1, AT);

@@ -104,6 +104,9 @@ export const MarketingAdsForm = z.strictObject({
   goal: z.enum(ADS_GOALS),
   emirates: z.array(z.enum(ADS_EMIRATES)).min(1),
   languages: z.array(z.enum(ADS_LANGUAGES)).min(1),
+  /** When the client was shown what UAE consumer law says about Arabic
+   * in adverts, beside this choice (LEDGER 5bf). */
+  toldArabicLawAt: z.string().optional(),
   /** The client's own money, paid to the platforms. */
   adBudget: z.strictObject({
     monthlyAed: z.number().int().positive(),
