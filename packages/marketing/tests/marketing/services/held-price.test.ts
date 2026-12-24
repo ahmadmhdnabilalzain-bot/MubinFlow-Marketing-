@@ -68,7 +68,9 @@ describe("a proposal tier and a held price", () => {
   const tier = { tier: "growth", plan: [], contentForPeriod: "0.00",
     services: [{ service: "search", workId: "w",
       priceForPeriod: "1500.00" }] } as unknown as PricedTier;
-  const check = (sample: boolean) => {
+  const check = (sample: boolean, price = "1500.00") => {
+    const t = { ...tier, services: [{ service: "search", workId: "w",
+      priceForPeriod: price }] };
     const env = { run: { client: "c" }, opts: { pricing: async () => (
       { rate: { date: today }, ownerPriceFils: {} }) } };
     const tx = {
@@ -77,13 +79,16 @@ describe("a proposal tier and a held price", () => {
       get: async () => ({ ok: true, record: { sample } }),
     };
     return marketingPriceCheck(env as unknown as MarketingToolEnv,
-      tx as unknown as MarketingStoreOps, [tier]);
+      tx as unknown as MarketingStoreOps, [t]);
   };
 
   it("shows a real client no held service figure", async () => {
     const why = await check(false);
     expect(why).toMatch(/price not set yet/);
     expect(why).not.toMatch(/1500/);
+  });
+  it("takes the words for it in a real client's proposal", async () => {
+    expect(await check(false, "price not set yet")).toBeNull();
   });
   it("lets a sample client's dry proposal use it", async () => {
     expect(await check(true)).toBeNull();

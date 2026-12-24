@@ -856,7 +856,12 @@
                   "maxLength": 100000,
                   "aim": 80
                 },
-                "priceForPeriod": {"$ref": "#/$defs/__schema32"}
+                "priceForPeriod": {
+                  "anyOf": [
+                    {"$ref": "#/$defs/__schema32"},
+                    {"type": "string", "const": "price not set yet"}
+                  ]
+                }
               },
               "required": ["service", "workId", "name", "priceForPeriod"],
               "additionalProperties": false
