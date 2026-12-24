@@ -3115,8 +3115,8 @@ The owner's words are in
   Rule: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment.
-  Rule: silence on social posts approves after 48 hours. Revision rounds are
-  two (4qr).
+  Rule: silence on social posts approves after 48 hours. One free round of
+  changes on each piece (5ba).
 - **4rz** (2026-12-20) Owner: "we dont sell domains. we just guide how to host".
   Rule: we never sell, register or resell domains, and never host (4qt); our
   help with going live is guidance only: the zip guides (4rx) and answers in the
@@ -4987,3 +4987,7 @@ The owner's words are in
   by topic across all packs; every question has one answer with its
   authority on file; everything he said or shared is traced to where it
   stands and he is given that list, never asked to recall it.
+- **5ba** (2026-12-24) Owner, asked how many free rounds of changes a
+  client gets on each social post, one or two: "1". Rule: each social
+  piece carries one free round of changes; a website or a logo keeps two
+  (4qr). Silence still approves a social piece after 48 hours (4ry).
