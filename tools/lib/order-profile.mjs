@@ -56,7 +56,7 @@ function productsOf(order) {
 function amendmentFacts(order) {
   const src = (a, i) => ({ kind: a.by?.includes('owner') ? 'owner' : 'chat',
     ref: `amendment ${i + 1} of order ${jobOf(order)}`, seat: AM,
-    ...(a.said ? { words: a.said.slice(0, 4000) } : {}) });
+    ...(a.said ? { words: a.said } : {}) });
   const { held, gone } = productsOf(order);
   const out = [...held].map(([name, { a, i }]) => fact('product',
     `Their product: ${name}.`, a.date, src(a, i), { product: name }));
