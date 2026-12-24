@@ -35,7 +35,8 @@ async function faceFault(ref, file, spoken, d) {
 function held(s, why, d) {
   // the refused shot is not kept: the next run makes it again
   d.refusals?.judged({ ok: [], no: [{ id: s.id, scene: s.scene, why }] });
-  throw new Error(`film held: shot ${s.id}: ${why} (LEDGER 5as)`);
+  throw Object.assign(new Error(`film held: shot ${s.id}: ${why} `
+    + '(LEDGER 5as)'), { unprepared: true });
 }
 
 /** The shot at `file` when its face holds, else taken again once. `took`

@@ -3,11 +3,10 @@
 // before any film is paid for), the speaker's reference picture, the
 // speaker's voice made once and fitted to its shot, each shot made (a
 // silent shot starts from the last frame of the one before), the
-// shots joined, and the film's mouth and face measured. A measure that
-// fails is recorded, never hidden; a measure that cannot run says so.
+// shots joined, its mouth and face measured; a measure says if it cannot run.
 // Every call is a port of `d` (the real ones: ./social-genfilm-ports).
-// Nothing here judges how a film looks.
-import { rated } from './film-cut-rate.mjs';
+import { comparedWithBar } from './film-bar.mjs';
+import { rated } from './film-cut-rate.mjs'; // nothing here judges a look
 import fs from 'node:fs';
 import path from 'node:path';
 import { DUB_REFUSED, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
@@ -245,7 +244,7 @@ async function recordOf({ r, film, cut, id, dir, out, d }) {
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
     ...(extension ? { extension } : {}), ...r.rate,
-    ...(r.title ? { title: r.title } : {}),
+    ...(r.title ? { title: r.title } : {}), bar: r.bar,
     ...await longRecord(film, cut),
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }
@@ -284,15 +283,17 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const { bed, cut: fit, files } = await assembled({ film, made, id, dir,
     d });
   await d.join(files, out, film.shape);
-  const title = await laidTitle({ film, out, dir, d });
+  const title = await laidTitle({ film, out, dir, d }); // 5ax
   const beat = fit ? await beatRecord({ cut: fit, bed, out, d })
     : bed && film.score
       ? { verdict: 'not run', reason: bed.reason ?? bed.note } : undefined;
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d });
   const rate = await rated({ film, made, files, out, d });
+  const bar = await comparedWithBar({ out, id, dir, d });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,
-    animatic, checks, sound, rate, title }, film, cut, id, dir, out, d });
+    animatic, checks, sound, rate, title,
+    bar }, film, cut, id, dir, out, d });
 }
