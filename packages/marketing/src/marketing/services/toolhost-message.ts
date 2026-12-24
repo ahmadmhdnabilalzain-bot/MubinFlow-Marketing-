@@ -1,10 +1,10 @@
 // `message_send` is refused to the specialist: we sell no campaigns
 // (LEDGER 4uf), and the order flow sends the order service mail. The
-// path below is for a send a person had already released: the release
-// rules for sends are asked first (a person releases a one-off send); consent is read
-// for every customer named and only those who gave it are written
-// to; a key makes the send act once. A send a person must release, or
-// one the flagger holds, waits in the release queue.
+// path below carries a send a person had already released: the release
+// rules for sends are asked first, consent is read for every customer
+// named and only those who gave it are written to, and a key makes the
+// send act once. A send a person must release, or one the flagger
+// holds, waits in the release queue.
 import { marketingPolicyDoor, marketingWordsOf } from "./policy-door";
 import { marketingUnread } from "./common";
 import {
