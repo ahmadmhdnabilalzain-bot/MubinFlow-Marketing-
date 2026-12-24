@@ -6,11 +6,9 @@ was run here, a reduced-motion fallback and a phone cost. Link into
 
 Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).
 
-Two rules stand above every entry. GSAP is never used on any site: skip
-entries 21, 41 and 42 and use their near alternative. Code draws lettering,
-small one-colour menu icons and bars of real figures only: an entry that
-shows an object or other picture takes a supplied or generated file, and
-code only moves it.
+Two rules stand above every entry: GSAP is never used (skip 21, 41, 42 for
+their near alternatives), and code draws only lettering, small menu icons
+and figure bars; other pictures are supplied or generated, code moves them.
 
 ## How to use it
 
