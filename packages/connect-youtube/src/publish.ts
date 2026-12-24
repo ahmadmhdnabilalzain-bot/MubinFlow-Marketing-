@@ -77,7 +77,7 @@ async function cover(ctx: YtCtx, client: string, token: string,
 /** Publishes one film; resumes from the steps noted. */
 export async function ytPublish(ctx: YtCtx, client: string,
   post: MarketingPost, nowMs: number, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, post.rateClass);
+  ctx = classed(ctx, post.rateClass, post.holds);
   const kind = post.kind;
   if (kind !== "short-video" && kind !== "long-video") return no(
     `YouTube: the pages read offer no way to publish "${kind}" through `

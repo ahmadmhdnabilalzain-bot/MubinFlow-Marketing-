@@ -33,8 +33,8 @@ client's named reviewer ([compliance](../../../compliance/SKILL.md)).
    ([language preference](language-preference.md)). No ID or passport
    copies; no health or finance detail.
 6. **Time-boxed state**: a conversation left open for 24 hours closes with
-   a summary to a person; the WhatsApp window rules in
-   [WhatsApp marketing](../../playbooks/whatsapp-marketing.md) govern when
+   a summary to a person; the WhatsApp 24-hour
+   window rules govern when
    a template is needed to re-open.
 7. **Fallback twice, then a person**: two misunderstood messages
    trigger the hand-over, not a third try.

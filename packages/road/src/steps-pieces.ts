@@ -141,7 +141,11 @@ export async function publishAtTheHours(r: Road) {
     p.record.id === r.pieces[n]!.post.id).record;
   expect(state(0)).toMatchObject({ state: "public", platformPostId:
     "18001" });
-  expect(state(1).state).toBe("public");
+  const film: any = await w.ports.store.get(client, "action",
+    r.pieces[1]!.action.id);
+  // says why on a machine where the film is not published
+  expect(state(1).state, JSON.stringify({ post: state(1),
+    action: film.record, tiktok: r.tiktok.seen })).toBe("public");
   expect(state(2).state).toBe("changes-requested");
   expect(state(3).state).toBe("ready");
   expect(r.meta.posted).toHaveLength(1);

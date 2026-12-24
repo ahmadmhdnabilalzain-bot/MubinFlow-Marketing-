@@ -862,10 +862,10 @@
   ]},
   {"file":
    "engagement-tactics.md",
-   "hash":"38e47afab5",
+   "hash":"758f4b5c03",
    "tags":[
-   "posts","engagement","limits","comments","question","replies","saves",
-   "answer"
+   "posts","engagement","limits","replies","comments","answer","question",
+   "saves"
   ],"sections":[
    [1,1,"Engagement tactics and their honest limits"],
    [3,2,"When to use"],
@@ -875,8 +875,8 @@
    [56,2,"Worked mini-example"],
    [63,2,"Failure modes"],
    [68,2,"Advanced method: the reply-in-the-first-hour test"],
-   [76,2,"Traps"],
-   [85,2,"Choosing"]
+   [78,2,"Traps"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "format-by-kpi.md",
@@ -2291,7 +2291,7 @@
   ]},
   {"file":
    "crisis.md",
-   "hash":"2e896d2061",
+   "hash":"fbf53ad413",
    "tags":[
    "replies","client","account","level","post","stop","time","person"
   ],"sections":[

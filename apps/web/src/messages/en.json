@@ -909,15 +909,6 @@
         "done": "I have done this: check my site",
         "picture": "Picture of this screen"
       },
-      "token": {
-        "label": "Cloudflare token",
-        "hint": "Only here, never in the chat. We destroy it when done.",
-        "hours": "How long may we use it?",
-        "h24": "24 hours",
-        "open": "Until I take it away",
-        "send": "Connect my site",
-        "deleted": "Your site is connected. You can delete the token now."
-      },
       "adjust": {
         "title": "Ask for a change",
         "say": "Tell us what you would like changed",
@@ -1294,13 +1285,10 @@
       "invoices": "Invoices",
       "total": "Total (AED)",
       "held": "Work that spends is on hold until this package is paid.",
-      "start": "The day your plan starts",
-      "days": "How many days it runs",
       "tier": {
         "lean": "Lean",
         "standard": "Standard",
-        "ambitious": "Ambitious",
-        "change": "New order"
+        "ambitious": "Ambitious"
       },
       "line": {
         "content": "Content",
@@ -1313,8 +1301,7 @@
           "search-optimisation": "Search visibility: coming soon",
           "conversion": "Conversion: coming soon",
           "logo-identity": "Logo and identity: coming soon"
-        },
-        "pick": "Which service is this order for?"
+        }
       },
       "noTiers": "Your tiers are being prepared. They appear here when ready.",
       "study": {
@@ -1436,6 +1423,12 @@
       "money_1": "Payments are not refunded.",
       "money_2": "We give no credits.",
       "law_1": "Where a law gives you a right, the law applies."
+    },
+    "checkoutHeld": {
+      "start": "The day your plan starts",
+      "days": "How many days it runs",
+      "tierChange": "New order",
+      "servicePick": "Which service is this order for?"
     }
   },
   "standing": {

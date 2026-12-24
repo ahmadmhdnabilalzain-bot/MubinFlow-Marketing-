@@ -21690,7 +21690,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/site-rule.test.ts"
+    "packages/domain-connect/tests/route.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -30026,6 +30026,93 @@
     "stays refused."
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5bk",
+   "source": {
+    "ledger": "5bk",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"the brief is fine. just i think there is no point of ",
+    "mentioning \""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Amend the order with his words; a test fails when a ",
+    "product of this site is marked live or coming soon in its ",
+    "brief, copy or page."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bl",
+   "source": {
+    "ledger": "5bl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you allow our agents' reviews to run at every step of ",
+    "the mubinflow.ae order?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/generation-lift.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bm",
+   "source": {
+    "ledger": "5bm",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"make sure its sonnet 5.6 and opus 5.6. no one should be ",
+    "used any old versions\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Move the app default and the guide check to the pair; a ",
+    "call to any other name is refused before it is paid, with ",
+    "a test."
+   ],
+   "also": [
+    "tools/model-ids.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bn",
+   "source": {
+    "ledger": "5bn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"account manager should be sonnet 5.6\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/runtime-models.test.mjs"
+   ],
+   "kinds": "all"
   },
   {
    "id": "am-1",

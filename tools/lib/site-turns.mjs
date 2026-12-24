@@ -24,13 +24,19 @@ const bare = (file) => file.replace(/\.\w+$/, '');
 export function turnScreens(concept, products) {
   const motion = String(concept?.motion ?? '');
   const at = (id) => motion.search(new RegExp(`(?<![\\w-])${id}(?![\\w-])`));
-  return list(concept?.screenIds).filter((id) => at(id) >= 0)
+  const named = list(concept?.screenIds).filter((id) => at(id) >= 0)
     .sort((a, b) => at(a) - at(b)).map((screen) => {
       const own = list(products).find((p) => list(p.screens)
         .some((file) => bare(file) === screen));
       if (!own) throw new Error(`site-turns: no product has ${screen}`);
       return { screen, product: own.name };
     });
+  if (named.length === 0) return named;
+  // a product the concept names no screen of (added after it) turns too
+  const known = new Set(list(concept.screenIds));
+  return [...named, ...list(products).filter((p) => !list(p.screens)
+    .some((file) => known.has(bare(file)))).flatMap((p) => list(p.screens)
+    .map((file) => ({ screen: bare(file), product: p.name })))];
 }
 
 /** What each screen's folder says it shows, where it says it. */

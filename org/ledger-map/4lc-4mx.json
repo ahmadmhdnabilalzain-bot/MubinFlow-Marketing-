@@ -238,10 +238,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/domain-connect/tests/site-rule.test.ts",
+   "packages/domain-connect/tests/route.test.ts",
    "test: the connection route for each registrar"
   ],
-  "fix": "None needed"
+  "fix": "None needed; the access grant gave way to 4rz"
  },
  {
   "id": "4mc",
@@ -1975,7 +1975,7 @@
   "evidence": [
    "tools/logo-bans.test.mjs",
    "tools/logo-bans-b.test.mjs",
-   "tools/logo-bans-order.test.mjs"
+   "tools/logo-live-run.test.mjs"
   ],
   "why": "standard carried by every seat; order gate step runs the bans"
  },

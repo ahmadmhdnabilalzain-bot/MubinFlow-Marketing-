@@ -45,6 +45,8 @@ export default async function Checkout({ params, searchParams }: {
   const q = await searchParams;
   const w = await signupWorld();
   const t = await getTranslations("signup.checkout");
+  // held in English until their Arabic passes the gate (4wa)
+  const held = await getTranslations("signup.checkoutHeld");
   const change = await getTranslations("signup.change");
   const a = await w.book.account(client);
   const every = await w.book.orders(client);
@@ -88,18 +90,18 @@ export default async function Checkout({ params, searchParams }: {
     <Card>{names.length === 0 ? <p>{t("noTiers")}</p>
       : <form action={chooseTier} className="flex flex-col gap-2">
       <input type="hidden" name="client" value={client} />
-      <label className="grid gap-1 text-sm">{t("start")}
+      <label className="grid gap-1 text-sm">{held("start")}
         <input type="date" name="start" required dir="ltr"
           defaultValue={uaeDayAt()} min={uaeDayAt()}
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
-      <label className="grid gap-1 text-sm">{t("days")}
+      <label className="grid gap-1 text-sm">{held("days")}
         <input type="number" name="days" required min={1} max={366}
           step={1} inputMode="numeric" dir="ltr"
           className="min-h-11 rounded-xl border border-line px-3" />
       </label>
       <fieldset className="grid gap-1 text-sm" data-testid="services">
-        <legend>{t("service.pick")}</legend>
+        <legend>{held("servicePick")}</legend>
         {SERVICE_CHATS.filter((x) => x.launch && x.intake).map((x) =>
           <label key={x.id} className="flex min-h-11 items-center gap-2">
             <input type="radio" name="service" value={x.intake!}
@@ -124,7 +126,8 @@ export default async function Checkout({ params, searchParams }: {
     </form>}</Card>
     {order ? <Card data-testid="order">
       <h2 className="text-lg font-semibold">
-        {t(`tier.${order.tier}` as never)}{DOT}
+        {order.tier === "change" ? held("tierChange")
+          : t(`tier.${order.tier}` as never)}{DOT}
         <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
       <table className="mt-3 w-full text-sm"><tbody>

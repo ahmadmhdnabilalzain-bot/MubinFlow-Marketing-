@@ -124,7 +124,7 @@
      "id": "references",
      "records": "benchmarks",
      "required": true,
-     "source": "crm-email-specialist/playbooks/email-campaign.md",
+     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
      "en": [
       "Share two or three emails or messages you love, even",
       "from outside your industry, and tell me in a few words",
@@ -178,7 +178,7 @@
      "id": "channels",
      "field": "channels",
      "required": true,
-     "source": "crm-email-specialist/playbooks/whatsapp-marketing.md",
+     "source": "crm-email-specialist/frameworks/whatsapp-cost-model.md",
      "en": [
       "Which channels do you want: email, WhatsApp, SMS?"
      ]
@@ -211,7 +211,7 @@
      "id": "language",
      "field": "language",
      "required": true,
-     "source": "crm-email-specialist/playbooks/email-campaign.md",
+     "source": "crm-email-specialist/playbooks/lifecycle-map.md",
      "en": [
       "Which language should the work be in: English, Arabic or",
       "both? Arabic is written in Modern Standard Arabic."
@@ -260,7 +260,7 @@
      "id": "launch",
      "field": "launch",
      "required": true,
-     "source": "crm-email-specialist/playbooks/launch-send.md",
+     "source": "crm-email-specialist/frameworks/volume-ramp.md",
      "en": [
       "By what date should the first message go out?"
      ]

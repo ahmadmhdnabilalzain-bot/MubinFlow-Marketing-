@@ -127,7 +127,7 @@ async function parts(c: Cx, p: MarketingPost, x: Plan):
 /** Publishes one post. */
 export async function threadsPublish(ctx: ThreadsCtx, client: string,
   s: Session, p: MarketingPost, x: Plan, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, p.rateClass);
+  ctx = classed(ctx, p.rateClass, p.holds);
   const have = steps.get("post");
   if (have) return marketingOk({ platformPostId: have,
     status: "published" as const });

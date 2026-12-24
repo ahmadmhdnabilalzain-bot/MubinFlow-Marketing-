@@ -1,7 +1,7 @@
 // Connecting the client's domain with one link (LEDGER 4mb): discover
 // who holds the DNS and whether Domain Connect works there, build the
-// link the client presses, fall back per provider, gate every change
-// on the recorded grant, and check the live site before closing it.
+// link the client presses, fall back per provider, and check the live
+// site. We hold no access to their DNS or host (4rz).
 // The template in templates/ is not submitted to any provider.
 export { dohLookup } from "./doh";
 export type { Lookup } from "./doh";
@@ -19,15 +19,8 @@ export type {
 } from "./link";
 export { marketingRoute, MARKETING_DONE_BUTTON } from "./route";
 export type { Route, RouteInput } from "./route";
-export {
-  marketingAuthorise, marketingGrantState, marketingOpenGrant,
-  marketingRecordChange, marketingRevoke,
-} from "./grant";
-export type {
-  ChangeRequest, Decision, GrantInput, GrantState,
-} from "./grant";
-export { marketingCloseGrant, marketingSiteCheck } from "./check";
-export type { Closing, SiteCheck, SiteExpect } from "./check";
+export { marketingSiteCheck } from "./check";
+export type { SiteCheck, SiteExpect } from "./check";
 export { marketingLiveHttp } from "./http";
 export {
   marketingConnectNext, marketingGuideFor, marketingHostingNext,
@@ -55,10 +48,6 @@ export { MARKETING_ARABIC_RECORDS } from "./guide-records";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
-export { marketingCfDeleteAdvice } from "./delete-advice";
-export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
-export type { SiteRecords } from "./site-rule";
-export type { ExtraRule } from "./grant";
 export {
   marketingKeptGuides, marketingGuideSentence, marketingNeedGuide,
   MARKETING_GUIDE_ROUNDS, MARKETING_GUIDE_SENTENCES,

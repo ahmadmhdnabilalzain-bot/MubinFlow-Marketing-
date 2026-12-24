@@ -59,7 +59,7 @@ const own = { kind: 'client', id: 'owner' };
 async function fileDelivery(order, file) {
   if (!order.clientRecord?.dir) return;
   const h = await import('./client-memory-hooks.mjs');
-  const w = h.websitePiece(order, file);
+  const w = h.websitePiece(order);
   if (!w.piece) return console.log(`NOT FILED in client record: ${w.why}`);
   const ids = h.fileDelivered(order.clientRecord.dir, [w.piece]);
   console.log(ids.length ? `FILED ${ids[0]} in the client record`

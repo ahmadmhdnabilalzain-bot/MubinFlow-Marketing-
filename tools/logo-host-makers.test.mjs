@@ -28,9 +28,15 @@ function world(sheet) {
   return { m, records, events, root };
 }
 
-test('the routes reach the client with their pictures', async () => {
+// The routes are drawn once and the two cases below share that order.
+let drawn;
+const routed = () => drawn ??= (async () => {
   const w = world();
-  const r = await w.m.routes('cafe', 'l1', 1);
+  return { w, r: await w.m.routes('cafe', 'l1', 1) };
+})();
+
+test('the routes reach the client with their pictures', async () => {
+  const { w, r } = await routed();
   assert.deepEqual(r, { ok: true });
   const work = await w.records.get('logo-work', 'cafe/l1');
   assert.equal(work.sets[0].concepts.length, 5);
@@ -64,8 +70,7 @@ test('spending waits for payment', async () => {
 
 test('the picked route becomes the kit and the zip the client gets',
   { timeout: 600_000 }, async () => {
-    const w = world();
-    await w.m.routes('cafe', 'l1', 1);
+    const { w } = await routed();
     w.events.push({ kind: 'picked', concept: 's1-r3' });
     const made = await w.m.kit('cafe', 'l1');
     assert.equal(made.ok, true, made.message);

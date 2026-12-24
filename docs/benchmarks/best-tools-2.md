@@ -150,16 +150,6 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
   live footage. Fall-back: a LUT applied in the edit code.
 - No generative model grades to a brand reference; none is used.
 
-## Access we lack (for the owner to decide; nothing signed or paid)
-
-1. Suno API (or Mureka): best music on the board. Terms for adverts and
-   many clients to read first.
-2. Alibaba Cloud Model Studio: Qwen-Audio-3.1-TTS-Plus, top of voice.
-3. Other film models: not sought; video is Muse Video 2 or Happy Wan.
-4. Other picture models: not sought; pictures are the three allowed.
-5. OpenAI direct key: not held and not needed. A fal.ai key is held
-   (4do).
-
 ## Open (not done in this unit)
 
 - Viewing done for seven kinds (see "Viewed samples"); not done for the

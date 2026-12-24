@@ -37,7 +37,7 @@ import { escalation, heldWhy } from './make-escalate.mjs';
 import { makeSiteDoc, SITE_DOCS } from './make-site-docs.mjs';
 import { signedWithSources, unmetLines } from './need-sources.mjs';
 import { documentMark, trailOf } from './approval-gate.mjs';
-import { withActions } from './actions.mjs';
+import { inRuleStep } from './rule-binding.mjs';
 
 /** The row, needs, producer and signer of an artifact (the roster and
  * the lifecycle); null when the lifecycle has no such artifact. */
@@ -340,9 +340,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
   if (artifact === 'website-concept-pictures' && onCardPath(order)) {
     return makeCardPictures(fileName);
   }
-  // every seat of a concept is sent the concept step's rules (4vc)
-  const asStep = artifact === 'website-concept'
-    ? (fn) => withActions({ ruleStep: 'web-concept' }, fn) : (fn) => fn();
+  // every seat of the step is sent the step's rules (4vc)
+  const asStep = (fn) => inRuleStep(artifact, fn);
   const council = artifact === 'website-concept'
     ? await asStep(() => councilOf(order, opts)) : undefined;
   const bad = makeProblems(order, artifact, { row: life?.row,
@@ -376,8 +375,8 @@ export async function makeCommand(fileName, artifact, opts, deps) {
       return await makePreview(w, fileName, order, life, { ...d, opts });
     }
     if (SITE_DOCS.includes(artifact)) {
-      return await makeSiteDoc(w, fileName, order, { ...life, artifact },
-        base, d, { makeDoc, file, supersede });
+      return await asStep(() => makeSiteDoc(w, fileName, order, { ...life,
+        artifact }, base, d, { makeDoc, file, supersede }));
     }
     const made = await makeDoc(w, artifact, life, base, d);
     if (!made.doc) return refuse([made.why]);
