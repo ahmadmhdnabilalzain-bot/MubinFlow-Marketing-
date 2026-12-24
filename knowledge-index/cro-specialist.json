@@ -564,20 +564,20 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility-for-conversion.md",
-   "hash":"2f1b9cad65",
+   "hash":"c626ce098b",
    "tags":[
-   "page","checked","text","accessibility","error","read","target",
-   "arabic"
+   "page","checked","accessibility","error","read","text","arabic",
+   "auditing"
   ],"sections":[
    [1,1,"Accessibility for conversion"],
    [12,2,"Wording in client material (one rule)"],
    [22,2,"What a senior does, in order"],
    [39,2,"The five blockers on the money path"],
-   [56,2,"The check list, by area"],
-   [93,2,"Method: three passes"],
-   [115,2,"Arabic and right-to-left"],
-   [126,2,"UAE note"],
-   [134,2,"Two criteria that hit the money path, re-read 2026-12-14"],
+   [57,2,"The check list, by area"],
+   [94,2,"Method: three passes"],
+   [116,2,"Arabic and right-to-left"],
+   [127,2,"UAE note"],
+   [135,2,"Two criteria that hit the money path, re-read 2026-12-14"],
    [149,2,"Choosing"],
    [160,2,"More traps"],
    [168,2,"Common failures and how to catch them"],
@@ -680,7 +680,7 @@
   ]},
   {"file":
    "calls-to-action.md",
-   "hash":"a200f4670a",
+   "hash":"9d0cf34d0f",
    "tags":[
    "buttons","pages","action","whatsapp","calls","text","booking",
    "primary"
@@ -881,7 +881,7 @@
   ]},
   {"file":
    "page-speed-and-mobile.md",
-   "hash":"0767e0fb7e",
+   "hash":"428254b68f",
    "tags":[
    "page","mobile","test","slow","data","field","less","band"
   ],"sections":[
@@ -899,7 +899,7 @@
   ]},
   {"file":
    "prompts-and-overlays.md",
-   "hash":"f471592ce7",
+   "hash":"226ef05139",
    "tags":[
    "page","overlays","judgment","banner","visitor","whatsapp","prompts",
    "content"
@@ -1435,7 +1435,7 @@
   ]},
   {"file":
    "video-on-page.md",
-   "hash":"d627342a52",
+   "hash":"e445c1df42",
    "tags":[
    "video","page","loading","first","autoplay","poster","fits","loop"
   ],"sections":[
@@ -2143,10 +2143,10 @@
   ]},
   {"file":
    "wireframe-and-component-rules.md",
-   "hash":"f798a81947",
+   "hash":"5daf8a0b89",
    "tags":[
-   "component","designer","events","rules","phone","states","arabic",
-   "button"
+   "component","designer","events","phone","rules","states","action",
+   "arabic"
   ],"sections":[
    [1,1,"Playbook: wireframes and component rules"],
    [15,2,"What a senior does and refuses"],
@@ -2155,9 +2155,9 @@
    [81,2,"Rules a senior holds"],
    [99,2,"Tools, and how this agent gets the same result"],
    [112,2,"Sizes and contrast: what each body says (read 2026-12-1…"],
-   [126,2,"Choosing"],
-   [137,2,"Failure modes"],
-   [150,2,"Worked example (fictional)"]
+   [127,2,"Choosing"],
+   [138,2,"Failure modes"],
+   [151,2,"Worked example (fictional)"]
   ]}
  ]},
  {"dir":"templates","files":[

@@ -113,9 +113,10 @@ Verified: 2026-12-14 (sizes and contrast; see below).
 
 - Text contrast: at least 4.5:1 for ordinary text; the ratio is not
   rounded, so 4.499:1 fails [S18124].
-- Target size, W3C: 24 by 24 CSS pixels is the minimum level (an
-  undersized target passes if a 24 px circle on it touches no other
-  target) [S18125]; 44 by 44 CSS pixels is the enhanced level [S18126].
+- Target size: ours on a phone is 44 by 44 CSS px for anything tapped, 48
+  for the main action, except a link inside a running sentence. W3C's AA
+  figure is lower [S18125] and not our line; 44 is its enhanced level
+  [S18126].
 - Apple: a button needs a hit region of at least 44 by 44 pt [S18127].
 - Material: make touch targets at least 48 by 48 dp, about 9 mm; the
   icon may look smaller if the padding fills the target [S18128].

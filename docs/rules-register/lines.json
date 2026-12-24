@@ -61714,23 +61714,7 @@
    "line": 47,
    "words": [
     "- [ ] On a phone everything tapped is at least 44 by 44 ",
-    "CSS px; a"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/web-developer/checklists/pre-handoff.md:48",
-   "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 48,
-   "words": [
-    "desktop-only control at least 24 by 24; 8 px apart; labels ",
-    "shown."
+    "CSS px, main"
    ],
    "kinds": "website",
    "check": "review",
@@ -61773,9 +61757,25 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:117",
+   "id": "skills/web-developer/checklists/pre-handoff.md:104",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 117,
+   "line": 104,
+   "words": [
+    "first load 3 MB, never a fail on size alone); the rich ",
+    "scene"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/web-developer/checklists/pre-handoff.md:119",
+   "file": "skills/web-developer/checklists/pre-handoff.md",
+   "line": 119,
    "words": [
     "values we gave, and we checked the result (we never edit ",
     "DNS)."
@@ -61789,9 +61789,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:127",
+   "id": "skills/web-developer/checklists/pre-handoff.md:129",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 127,
+   "line": 129,
    "words": [
     "5at, never delivered, is the exception); a second paid ",
     "attempt"
@@ -61805,9 +61805,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:138",
+   "id": "skills/web-developer/checklists/pre-handoff.md:140",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 138,
+   "line": 140,
    "words": [
     "quality reviewer names at most five highest-impact ",
     "defects; fix them,"
@@ -61821,9 +61821,9 @@
    ]
   },
   {
-   "id": "skills/web-developer/checklists/pre-handoff.md:158",
+   "id": "skills/web-developer/checklists/pre-handoff.md:160",
    "file": "skills/web-developer/checklists/pre-handoff.md",
-   "line": 158,
+   "line": 160,
    "words": [
     "- **Evidence, never recall**: an item with no evidence in ",
     "the"

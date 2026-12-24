@@ -31,8 +31,8 @@ ledger, the QA report with the gate below.
    dish, its option, its asset owner and its due date.
 3. **Make the assets.** Photographs first. Turntables and models come
    from the generation specialist's Blender route, checked by the chef
-   against the real dish. Done when each model is 600 KB or less after
-   compression and KTX2 textures are 1024 on a side.
+   against the real dish. Done when each model is compressed (aim 600 KB) and
+   KTX2 textures are 1024 on a side.
 4. **Build the HTML first.** Menu text, prices, the reserve button, the
    telephone link and the language links in the server HTML; one
    consent bar at the bottom. Done when it works with script off and
@@ -49,8 +49,8 @@ ledger, the QA report with the gate below.
 ## Quality gate
 
 - Booking in three taps from the first screen, JavaScript off.
-- Stage 0 weight 500 KB or less; scene stage 3 MB or less on the
-  phone; each dish model 600 KB or less. [judgment]
+- Aims: stage 0 500 KB; scene stage 3 MB on the phone; each dish model 600 KB.
+  [judgment]
 - LCP 2.5 s or less and layout shift 0.1 or less on the phone profile
   [S1]; first scene frame marked and reported.
 - Reduced motion: no auto-turn; the dish is still and selectable.

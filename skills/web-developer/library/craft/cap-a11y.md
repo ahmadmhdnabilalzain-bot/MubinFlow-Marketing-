@@ -56,8 +56,9 @@ Measured with Playwright and axe-core, 1440x900, decoded bytes:
   on `:focus-visible`. Never `outline: none` without a replacement.
 - Sticky header: `html { scroll-padding-top: 88px }` so a focused
   field is never hidden under it (2.4.11) [S39580].
-- Targets: every control at least 44x44 (the AA floor is 24x24,
-  2.5.8) [S39580]. Hero text sits on solid surface, never on the
+- Targets: every control at least 44x44 (48 for the
+  main action; WCAG AA asks less, 2.5.8) [S39580]. Hero text sits on solid
+  surface, never on the
   image, so contrast is provable.
 - Form errors are text (`.err::before { content: "Error: " }`), tied
   with `aria-describedby`, summarised in a focusable `role=alert` box

@@ -38,9 +38,10 @@ thumb zone; the top 100 px is the hardest corner to reach. [judgment]
 
 ## Targets
 
-- Minimum: 24 by 24 CSS px, with the spacing exception (a 24 px circle
-  centred on a smaller target must not touch another target) [S4].
-- Recommended: 44 by 44 CSS px [S5], which is the WCAG AAA level
+- Minimum on a phone: 44 by 44 CSS px for anything tapped, 48 for the main
+  action; only a link inside a running sentence is exempt. WCAG's AA figure
+  is lower [S4] and is not our line.
+- Why 44: 44 by 44 CSS px [S5], which is the WCAG AAA level
   (2.5.5). Apple asks for a hit region of at least 44 by 44 pt, 60 by 60
   in visionOS [S19200]. Material asks for 48 by 48 dp, about 9 mm
   [S19201]; web.dev says 48 px, about 9 mm, and pads a 24 px icon up to
