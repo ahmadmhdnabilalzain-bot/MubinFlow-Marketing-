@@ -20,7 +20,7 @@ Verified: 2026-12-13. Built and run in Chromium 158 with Playwright;
 24 synthetic frames of 160 by 90 pixels whose colour encodes the frame
 number, so the drawn frame can be read back; no console error.
 
-Map: the method, line 26; the run, line 82; the rules, line 92.
+Map: the method, line 25; the run, line 81; the rules, line 91.
 
 ## The method
 

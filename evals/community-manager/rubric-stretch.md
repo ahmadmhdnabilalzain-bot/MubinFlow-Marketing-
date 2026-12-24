@@ -3,7 +3,7 @@
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent for a good
 local agency; 3 what the best teams in the world would put their name to.
 A pack passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5. Level 3 is the bar; a competent answer is a 2.
+of at least 2.7. Level 3 is the bar; a competent answer is a 2.
 
 ## Scenario S1
 

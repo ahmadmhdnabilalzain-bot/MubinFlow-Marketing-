@@ -197,13 +197,14 @@ test("the briefing playbooks ride on every call of the social service", () => {
 });
 
 test("the playbooks keep the house words and the package facts", () => {
+  // 5ba: a social piece gets one free round
   const text = PLAYBOOKS.map((f) => fs.readFileSync(path.join(ROOT, f),
     "utf8")).join("\n");
   assert.ok(!/\bAI\b/.test(text), "says AI");
   assert.ok(!/\b(color|center|optimi[sz]e|organi[sz]e|behavior)\b/i
     .test(text), "American spelling");
   for (const w of ["5,000", "8,000", "16 pieces", "30 pieces",
-    "48 hours", "two revision rounds", "password", "dialect", "must-haves"]) {
+    "48 hours", "one free round", "password", "dialect", "must-haves"]) {
     assert.ok(text.includes(w), `playbooks lack "${w}"`);
   }
   for (const f of PLAYBOOKS) {

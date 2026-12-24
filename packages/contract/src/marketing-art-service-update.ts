@@ -7,6 +7,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_REVISION_ROUNDS } from "./marketing-product-job";
 import { MarketingServiceRoute } from "./marketing-product-service-order";
 
 const Step = z.strictObject({
@@ -36,14 +37,14 @@ export const MarketingServiceUpdateBody = z.strictObject({
   neededFromClient: marketingTable(Ask),
   approvalsWaiting: marketingTable(Waiting),
   rounds: marketingSection({
-    used: z.number().int().min(0).max(1),
-    left: z.number().int().min(0).max(1),
+    used: z.number().int().min(0).max(MARKETING_REVISION_ROUNDS),
+    left: z.number().int().min(0).max(MARKETING_REVISION_ROUNDS),
   }),
   requestRoutingOpen: z.number().int().min(0),
 }).superRefine((b, ctx) => {
-  if (b.rounds.used + b.rounds.left !== 1) {
+  if (b.rounds.used + b.rounds.left !== MARKETING_REVISION_ROUNDS) {
     ctx.addIssue({ code: "custom", path: ["rounds", "left"],
-      message: "one round is sold: used and left make one" });
+      message: "two rounds are sold: used and left make two" });
   }
 });
 export type MarketingServiceUpdateBody =

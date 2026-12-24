@@ -87,8 +87,9 @@ export function placeAtInlineEnd(obj, offset = 1.2) {
 - Scroll direction on horizontal sections follows the reading direction
   ([scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md)).
 - Labels on parts are HTML positioned from projected points, so
-  they shape and mirror as text. Never draw Arabic into a texture or on
-  the canvas: shaping and bidirectional order break.
+  they shape and mirror as text. Arabic words that must be in the scene
+  follow [fonts](../rich/fonts-arabic-english.md), section 5, and are
+  repeated in HTML.
 
 ## 4. Language switch without a reload of the scene
 
@@ -103,7 +104,8 @@ export function placeAtInlineEnd(obj, offset = 1.2) {
 
 - The canvas is `aria-hidden` and has an HTML twin: the same options as
   buttons, the same facts as text, the same price. Done when a keyboard
-  and a screen reader complete the task with the canvas removed.
+  completes the task with the canvas removed and the accessibility tree
+  names every option; no screen reader is run.
 - Reduced motion: the scene shows its end state and no auto-move
   ([first frame and gates](first-frame-and-gates.md)). Four teardown
   sites left more than 10 web animations running with the setting on.

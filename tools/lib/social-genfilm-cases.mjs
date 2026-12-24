@@ -227,8 +227,8 @@ const AT = '2026-12-21T08:00:00Z';
   const bible = await src('storyboard-bible.ts');
   const lim = await src('prompt-limits.ts');
   const film = { ...SPOKEN, place: 'the counter and its marble top',
-    guest: { look: 'A man in his forties in a plain kandura',
-      bible: { wardrobe: 'white kandura' } },
+    guest: { look: 'A man in his forties in a plain shirt',
+      bible: { wardrobe: 'white shirt' } },
     shots: [{ ...SPOKEN.shots[0] }, { scene: 'The guest at the counter, '
       + 'locked-off, window light', seconds: 3, with: ['place', 'guest'] },
     { scene: 'A tray in window light, locked-off', seconds: 3,

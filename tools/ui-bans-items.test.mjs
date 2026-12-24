@@ -21,7 +21,9 @@ test('the rules module carries all 200 items, in order', () => {
   b3.forEach((i, k) => {
     assert.equal(i.n, k + 1);
     assert.ok(i.text.length > 15, `item ${i.n} has no text`);
-    assert.ok(['code', 'judge'].includes(i.enforced));
+    // withdrawn by the owner (5bb): pure black
+    assert.ok(['code', 'judge', 'withdrawn'].includes(i.enforced));
+    assert.equal(i.enforced === 'withdrawn', [23, 44].includes(i.n));
   });
   assert.match(b3[0].text, /Card Soup/);
   assert.match(b3[199].text, /good enough for an MVP/);

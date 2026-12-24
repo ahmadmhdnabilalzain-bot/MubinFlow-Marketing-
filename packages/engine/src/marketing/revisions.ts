@@ -1,6 +1,6 @@
-// Revisions (LEDGER 4qr, 4ez). Each piece has two revision rounds, of
-// either kind; a third request is not a round. A full rework is one of
-// the two, once per piece, for at most a quarter of the package's
+// Revisions (LEDGER 4qr, 5ba, 4ez). A social piece has one free round,
+// a website or a logo two, of either kind; more is not a round. A full
+// rework is one of them, once per piece, for at most a quarter of the
 // pieces (rounded down, at least one). More is a change order. A request
 // is sorted by rules first; a doubtful one goes back to the client with
 // the two choices, never guessed.
@@ -9,6 +9,8 @@ export type RevisionKind = "minor" | "full";
 
 /** The revision rounds every piece includes (LEDGER 4qr). */
 export const REVISION_ROUNDS = 2;
+/** The one free round of a social piece (LEDGER 5ba). */
+export const SOCIAL_REVISION_ROUNDS = 1;
 
 /** Rounds a stored order or piece has used. Older records held a flag
  * (true was the one round then); a number is the count. */
@@ -30,10 +32,11 @@ export function reworkAllowance(pieces: number): number {
 }
 
 /** What is left, for the client's buttons. */
-export function revisionsLeft(s: RevisionState, piece: string):
+export function revisionsLeft(s: RevisionState, piece: string,
+  rounds = REVISION_ROUNDS):
   { minor: number; full: number; fullForPeriod: number } {
   const mine = s.used.filter((u) => u.piece === piece);
-  const minor = Math.max(0, REVISION_ROUNDS - mine.length);
+  const minor = Math.max(0, rounds - mine.length);
   const fullUsed = s.used.filter((u) => u.kind === "full");
   const fullForPeriod = Math.max(0,
     reworkAllowance(s.pieces) - fullUsed.length);
@@ -93,16 +96,16 @@ export type RevisionDecision =
 
 /** May this request be granted free, or is it a new order? */
 export function decideRevision(s: RevisionState, piece: string,
-  kind: RevisionKind): RevisionDecision {
-  // LEDGER 4qr: two revision rounds per piece, of either kind; a third
-  // request is declined politely and a new piece is offered
-  if (s.used.filter((u) => u.piece === piece).length >= REVISION_ROUNDS) {
+  kind: RevisionKind, rounds = REVISION_ROUNDS): RevisionDecision {
+  // past the rounds a request is declined politely and a new piece is
+  // offered (4qr, 5ba)
+  if (s.used.filter((u) => u.piece === piece).length >= rounds) {
     return { ok: false, reason: "revision-used", requestRouting: true,
-      offer: "new-piece", message: "This piece has had its two "
-        + "revision rounds. We would be glad to make you a new piece "
-        + "instead." };
+      offer: "new-piece", message: `This piece has had its ${
+        rounds === 1 ? "free round of changes" : "two revision rounds"
+      }. We would be glad to make you a new piece instead.` };
   }
-  const left = revisionsLeft(s, piece);
+  const left = revisionsLeft(s, piece, rounds);
   if (kind === "minor") return { ok: true, kind };
   if (s.used.some((u) => u.piece === piece && u.kind === "full")) {
     return { ok: false, reason: "rework-used", requestRouting: true,

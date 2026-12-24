@@ -142,8 +142,8 @@ describe("the order's form sets the size of the package", () => {
 });
 
 describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
-  it("approve and comment come from the app's act source; two revision "
-    + "rounds run on real comments, a third is refused", async () => {
+  it("approve and comment come from the app's act source; one free "
+    + "round runs on real comments, a second is refused (5ba)", async () => {
     const w = await world({ pay: true });
     const k = seams(), tick = clock(w.h, k.s);
     await tick(iso(0));
@@ -155,11 +155,7 @@ describe("SOC-11 and SOC-12: the client's acts reach the machine", () => {
     await act(w, { piece: "p2", kind: "comment",
       text: "And again please" }, iso(3));
     await tick(iso(4));
-    expect(k.calls.revise).toHaveLength(2);
-    await act(w, { piece: "p2", kind: "comment",
-      text: "And once more please" }, iso(5));
-    await tick(iso(6));
-    expect(k.calls.revise).toHaveLength(2);
+    expect(k.calls.revise).toHaveLength(1);
     const rec = await pgRecords(w.h.db, w.h.time.iso)
       .list<{ pieces: { id: string; status: string; approvedBy?: string }[]
       }>("social-order");

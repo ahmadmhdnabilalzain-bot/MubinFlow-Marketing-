@@ -21,7 +21,7 @@ import {
 export const MARKETING_FIXED_PRICES = {
   "social-package-1": 5000, "social-package-2": 8000,
   "seo-geo": 1500,
-  "logo-identity": 1500, "website": 2000, "hosting": 500,
+  "logo-identity": 1500, "website": 2000,
   "extra-card-name": 10,
 } as const;
 export type MarketingFixedItem = keyof typeof MARKETING_FIXED_PRICES;

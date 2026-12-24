@@ -37,9 +37,9 @@ is a row under Open items with owner and date; the work is returned.
       permits, travel, extra hours, a second location, items beyond the
       set, licences, printing) are each their own line at the higher
       end of three named, dated UAE sources: no cost times a number, no margin.
-- [ ] Influencer fees are at cost; ad spend is the client's own, on
-      no line or total; outside talent is their
-      price x 1.2, flat (LEDGER 4hp).
+- [ ] Ad spend is the client's own, on no line or total; outside
+      talent, creators and influencers included, is their price x 1.2,
+      flat (LEDGER 4hp).
 - [ ] A price that could not be read leaves the quotation waiting and
       names what is missing; nothing is guessed.
 - [ ] A reshoot is a new order, paid first.

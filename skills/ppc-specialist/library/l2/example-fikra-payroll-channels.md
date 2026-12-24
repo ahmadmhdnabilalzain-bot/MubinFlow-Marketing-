@@ -49,8 +49,8 @@ but this buyer is better found by job title.
   qualify is dearer; the pass line is cost per qualified lead.
 - **A target before 30 leads.** A cost cap with no history starves
   delivery, so maximum delivery first.
-- **A long form.** Six fields is the ceiling for a Lead Gen Form on
-  mobile; more cuts completion.
+- **A long form.** Six fields is our mobile ceiling; the form allows
+  12, and more cuts completion [judgment].
 
 ## What would change the verdict
 

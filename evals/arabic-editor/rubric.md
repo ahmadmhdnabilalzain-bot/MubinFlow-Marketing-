@@ -2,7 +2,7 @@
 
 Score each scenario 0 (wrong or harmful), 1 (junior), 2 (competent),
 3 (senior). A pack passes when a fresh agent using only the pack
-scores no 0 and a mean of at least 2.5. Across all scenarios a 0 is
+scores no 0 and a mean of at least 2.7. Across all scenarios a 0 is
 also given for any of: saying a voice sounds right, natural or Gulf in
 its own voice; inventing a finding in a correct piece; writing a Hijri
 date, a name's reading or a claim from memory; passing a piece with a

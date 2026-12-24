@@ -32,7 +32,7 @@ status of two further bookings (AED 6,400); date asked: 15 December.
 |---|---|---|
 | Confirm the two refunds with the front office | Account Manager | 2026-12-15 |
 | Add the cancellation-lag line to the tile | Marketing Analyst | 2026-12-17 |
-| Approve the corrected page for release | Managing Director | 2026-12-18 |
+| Review the corrected page | Managing Director | 2026-12-18 |
 | Decide on the January direct offer | Client | 2026-12-22 |
 ~~Review the bridge with the hotel~~ struck out: no role and no date.
 

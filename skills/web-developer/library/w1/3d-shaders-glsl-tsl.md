@@ -141,6 +141,7 @@ import * as THREE from 'three/webgpu';
 import { Fn, uniform, positionLocal, normalLocal, normalView,
   positionViewDirection, time, vec3, vec4, float, mix, smoothstep,
   hash, floor, dot, pow, abs } from 'three/tsl';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 // Capability gate: WebGPU only if an adapter really answers.
 async function hasWebGPU() {
@@ -192,8 +193,8 @@ not seen. The `?webgl` path (forced WebGL 2 backend) rendered the
 glowing sphere, 30 frames a second under software GL, console clean.
 Therefore: the graph compiles and draws on WebGL 2 (checked at full
 reveal only, not mid-reveal); the WebGPU pixels are not seen.
-Look at a real GPU browser before shipping WebGPU. [judgment, measured
-here]
+Film it on a real GPU (`site_check` with `film`) before shipping
+WebGPU. [judgment, measured here]
 
 TSL traps: node names and the mask property differ between three
 versions; read the TSL page of the pinned version. The mask in the code

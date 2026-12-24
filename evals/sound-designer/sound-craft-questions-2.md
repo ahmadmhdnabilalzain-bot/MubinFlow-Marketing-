@@ -188,9 +188,9 @@ File: library/sound-craft/chant-and-singing.md
 
 ### Q47 (selection)
 Which fits a hero film with a Fairlight-cut picture: the agent's FFmpeg
-pass or a person's DAW?
+pass or the client's engineer?
 
-Expected: a person's workstation (here Fairlight in Resolve) with the
+Expected: the client's engineer (Fairlight in Resolve here) with the
 session sheet; FFmpeg and Python fit a spot, a social cut or a batch.
 
 File: library/sound-craft/daw-handover-reference.md

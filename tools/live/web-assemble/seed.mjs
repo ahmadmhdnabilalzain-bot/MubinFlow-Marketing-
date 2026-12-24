@@ -87,7 +87,7 @@ export function seedOrder(out, given = {}) {
     spend: { cap: 3 }, intake: { file: intake },
     businessRead: { file: read, version: 1, writtenBy: 'strategist',
       signedBy: 'creative-director' },
-    motion: { motion: 'static' }, picks: [{ pick: 'c1' }], signed,
+    motion: { motion: 'live-3d' }, picks: [{ pick: 'c1' }], signed,
     records: [rec('council-record'),
       { ...rec('website-concept'), files: [doc] }, rec('concept-preview'),
       ...signed.slice(2).map((s) => rec(s))] };

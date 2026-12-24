@@ -193,21 +193,21 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"c533fb1333",
+   "hash":"d428a7a743",
    "tags":[
-   "read","page","marked","arabic","icons","colour","favicon","file"
+   "read","page","marked","arabic","icons","checks","colour","favicon"
   ],"sections":[
    [1,1,"Tools"],
    [9,2,"The brand kit (packages/brand-kit)"],
-   [26,2,"Ghostscript"],
-   [33,2,"The web reader"],
-   [40,2,"Model reads"],
-   [49,2,"Editable masters and outside tools"],
-   [56,2,"Web and platform references"],
-   [61,2,"The vector kit (packages/vector-kit)"],
-   [78,2,"What the vendors say, read 14 Dec 2026"],
-   [89,2,"Choosing a tool, by the job"],
-   [101,2,"More traps"]
+   [28,2,"Ghostscript"],
+   [35,2,"The web reader"],
+   [42,2,"Model reads"],
+   [51,2,"Editable masters and outside tools"],
+   [58,2,"Web and platform references"],
+   [63,2,"The vector kit (packages/vector-kit)"],
+   [80,2,"What the vendors say, read 14 Dec 2026"],
+   [91,2,"Choosing a tool, by the job"],
+   [103,2,"More traps"]
   ]},
   {"file":
    "uae.md",

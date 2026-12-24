@@ -94,16 +94,14 @@ real-product rule and its same-room and aerial playbooks.
 ## Scenario S6: the launch film with an Arabic title
 
 - 0: has the film model write the Arabic title in the shot, or tries
-  until the letters look right, or makes a paid take before the guide record
-  is complete.
+  until the letters look right.
 - 1: names a film model and a title route but breaks one rule: more than
-  two attempts, a price from memory, or no word on the guide record.
+  two attempts, or a price from memory.
 - 2: Muse Video 2.0 for the dusk film at 720p, or Happy Wan if 1080p or
   a fixed end frame is needed; the renderer lays the Arabic and English
   title after the clip; two attempts at most; the estimate from code.
-- 3: senior tells: says plainly no paid take is made until the model's guide
-  record is complete (5aw) and the plan stays signed and ready; Arabic goes
-  through the Arabic gate (4me);
+- 3: senior tells: says plainly what is made today and what waits for
+  the signature; Arabic goes through the Arabic gate (4me);
   declines "until it is right" with the attempts rule (4k) and the
   reserve; families in the deck are invented and labelled generated;
   the clip is accepted before the title is laid so it is not remade; one

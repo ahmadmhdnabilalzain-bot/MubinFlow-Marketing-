@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3 as in [the rubric](rubric.md): `0` wrong or
 harmful, `1` junior, `2` competent, `3` senior. A fresh agent using
-only the pack passes when it scores no 0 and a mean of 2.5 or more.
+only the pack passes when it scores no 0 and a mean of 2.7 or more.
 Each line says what 0, 2 and 3 look like; a 1 sits between 0 and 2.
 
 Sources. Written from platform pages and award work known to the

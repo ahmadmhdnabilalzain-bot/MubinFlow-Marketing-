@@ -31,7 +31,7 @@ form and every event, in both languages.
 9. [ ] Each form delivers within a minute in both languages and
        confirms; each event fires once, seen in the destination.
 10. [ ] Backup made; rollback rehearsed; the client owns domain, hosting,
-        certificate and tags (we host nothing), each with a second admin.
+        certificate and tags, all the client's own, each with a second admin.
 11. [ ] Watch plan with names for week one; `held: no field data`
         written; 28-day review dated.
 12. [ ] Note says "ready for the client's approval", not "released".

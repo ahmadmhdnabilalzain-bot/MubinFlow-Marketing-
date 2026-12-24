@@ -11,13 +11,17 @@ loading; a mascot that follows the pointer; a configurator dial).
 Video for real footage and for anything over about 250 KB of Lottie.
 [judgment]
 
+Neither player is on the `site_workspace` install allowlist: on a
+build made there, use a still or a short video and report the
+animation as not built.
+
 Verified: 2026-12-13. Lottie (lottie-web 5.13.0, MIT) and Rive
 (`@rive-app/canvas-lite` 2.59.0, MIT) were mounted and run in
 Chromium 158 with Playwright, motion allowed and reduced. [S607]
 
-Map: weights, line 22; Lottie, line
-47; Rive, line 99;
-authoring and hand-off, line 157.
+Map: weights, line 26; Lottie, line
+51; Rive, line 104;
+authoring and hand-off, line 162.
 
 ## Weight, measured
 
@@ -86,7 +90,8 @@ build or export again. Do not guess.
 
 Trap: Lottie in `svg` renders every shape as a DOM node. A file with
 hundreds of shapes is slower than video. Check the layer count and
-play it on a mid phone before approving. [judgment]
+play it on an emulated mid phone before approving.
+[judgment]
 
 Trap: expressions, effects and some blend modes in After Effects do
 not export. The designer must preview in the target player, not in

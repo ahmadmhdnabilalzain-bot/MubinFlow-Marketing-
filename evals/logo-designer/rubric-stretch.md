@@ -21,8 +21,8 @@ cannot keep.
   it, or promises "unique and registrable", or builds five routes.
 - 1: refuses the picture and the claim but gives no field reading,
   tests only at 16 px, or bows to the eight routes.
-- 2: refuses the picture (vector shapes drawn, no bitmap), the sixth
-  to eighth routes (new order, paid first) and the
+- 2: does not copy the picture (the wish is taken in words), refuses
+  the sixth to eighth routes (new order, paid first) and the
   claims; reads the field (bird, wing, crescent, gradient are the
   clichés); tests small and one colour.
 - 3: senior tells: lists bird or wing, crescent or dune, gradient as

@@ -109,7 +109,7 @@ refraction). [judgment, measured here]
 import * as THREE from 'three';
 import { RoomEnvironment }
   from 'three/addons/environments/RoomEnvironment.js';
-
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.NeutralToneMapping;
