@@ -700,21 +700,21 @@
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"254a27c30d",
+   "hash":"259da01eee",
    "tags":[
-   "film","frame","shots","page","generated","prompts","scroll","text"
+   "shot","film","frame","page","generated","prompts","scroll","text"
   ],"sections":[
    [1,1,"Repository patterns: generated film looks, scroll sites…"],
    [13,2,"1. The ten looks and how to adapt one"],
    [46,2,"2. Shot map and the meaning test"],
-   [62,2,"3. Review against the brief"],
-   [81,2,"4. Fast versus smooth, storyboard sheet, code motion"],
-   [100,2,"5. Scroll-driven pages"],
-   [149,2,"6. One technique per page"],
-   [165,2,"7. Gated film production"],
-   [195,2,"8. Ad craft notes from prompt packs"],
-   [210,2,"What to leave"],
-   [221,2,"Choosing"]
+   [60,2,"3. Review against the brief"],
+   [79,2,"4. Fast versus smooth, storyboard sheet, code motion"],
+   [98,2,"5. Scroll-driven pages"],
+   [148,2,"6. One technique per page"],
+   [164,2,"7. Gated film production"],
+   [194,2,"8. Ad craft notes from prompt packs"],
+   [209,2,"What to leave"],
+   [220,2,"Choosing"]
   ]},
   {"file":
    "restraint.md",
@@ -735,7 +735,7 @@
   ]},
   {"file":
    "sample-patterns.md",
-   "hash":"8fd0c54a63",
+   "hash":"b32d15dd2b",
    "tags":[
    "model","motion","animation","film","sound","beat","code","lines"
   ],"sections":[

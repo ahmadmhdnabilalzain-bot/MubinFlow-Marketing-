@@ -734,10 +734,10 @@
   ]},
   {"file":
    "bilingual-posting.md",
-   "hash":"9e71178734",
+   "hash":"9bcc432339",
    "tags":[
-   "language","arabic","posting","client","caption","audience","both",
-   "english"
+   "language","posting","arabic","client","caption","audience","both",
+   "platform"
   ],"sections":[
    [1,1,"Bilingual posting: one caption, two captions or two acc…"],
    [3,2,"When to use"],
@@ -746,8 +746,8 @@
    [51,2,"Community rule"],
    [58,2,"Worked mini-example"],
    [67,2,"Platform controls for two languages (read 2026-12-14)"],
-   [83,2,"Traps"],
-   [94,2,"Choosing"]
+   [80,2,"Traps"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "brand-safety.md",
@@ -2726,7 +2726,7 @@
   ]},
   {"file":
    "platform-youtube.md",
-   "hash":"94399a5046",
+   "hash":"4e63dc6911",
    "tags":[
    "shorts","video","chapters","vertical","thumbnail","title","first",
    "seconds"

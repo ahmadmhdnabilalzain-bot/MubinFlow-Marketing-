@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248270
+   "bytes": 11248111
   },
   "logo-and-identity/craft": {
    "files": 899,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502344
+   "bytes": 10502051
   },
   "seo-geo/craft": {
    "files": 944,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148166
+   "bytes": 11147922
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145984
+   "bytes": 10145769
   },
   "website/order-steps": {
    "files": 61,
@@ -900,7 +900,7 @@
   },
   "social-content/rules": {
    "files": 32,
-   "bytes": 261798
+   "bytes": 261666
   },
   "seo-geo/rules": {
    "files": 26,
@@ -15612,7 +15612,7 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor, Jabal, Mina...",
       "Invented clients. Intake agent's work on four n...",
-      "1830adf79c113dcb",
+      "7778cf7cd4b0456a",
       "studies",
       2075
      ],
@@ -26715,9 +26715,9 @@
      "blender-scene-then-render.md": [
       "Playbook: Blender builds the scene, the picture...",
       "Verified: 2026-12-16",
-      "4b768de2e2332d3d",
+      "d51f20249e04c692",
       "craft",
-      13097
+      13098
      ],
      "bulk-programme.md": [
       "Playbook: a bulk programme (hundreds of assets)",
@@ -32873,9 +32873,9 @@
     "film-method.md": [
      "A film is prepared before any request is written",
      "Verified: 2026-12-23",
-     "f624aacc3db026c3",
+     "11e46085c22c758d",
      "craft",
-     12165
+     12113
     ],
     "judging.md": [
      "Judging a result",
@@ -33497,9 +33497,9 @@
     "repo-patterns.md": [
      "Repository patterns: generated film looks, scro...",
      "Verified: 2026-12-10, from repository files, in...",
-     "53db9731a02c8bd4",
+     "f2bdfff6bc6f3f61",
      "craft",
-     13501
+     13335
     ],
     "restraint.md": [
      "Restraint: what not to animate, and motion levels",
@@ -33511,9 +33511,9 @@
     "sample-patterns.md": [
      "Sample patterns: animation and motion graphics",
      "Verified: 2026-12-10",
-     "498312b183d91a40",
+     "e6ca962367f7e957",
      "craft",
-     6959
+     6965
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a motion specification or a r...",
@@ -35541,17 +35541,17 @@
      "youtube.md": [
       "YouTube: video, Shorts, thumbnails, channel art",
       "Verified: 2026-12-14",
-      "78297d2d11062989",
+      "a7977d2684d05b79",
       "craft",
-      7920
+      7840
      ]
     },
     "quick-reference.md": [
      "Quick reference: the sizes that cover most work",
      "Verified: 2026-12-14",
-     "1a614b3645d48e49",
+     "dd759ef89eaca026",
      "craft",
-     4091
+     4086
     ],
     "refresh-procedure.md": [
      "Refresh procedure",
@@ -39564,9 +39564,9 @@
      "bilingual-posting.md": [
       "Bilingual posting: one caption, two captions or...",
       "Use when a client's audience reads Arabic, Engl...",
-      "cd5651da174566e6",
+      "53d83c25e4c7b491",
       "rules",
-      4817
+      4685
      ],
      "brand-safety.md": [
       "Brand safety, disclosure and AI labels",
@@ -40386,9 +40386,9 @@
      "platform-youtube.md": [
       "Playbook: YouTube and Shorts",
       "Verified: 2026-12-06",
-      "511b26c55a617491",
+      "feaa2ea06391ddee",
       "craft",
-      8850
+      8801
      ],
      "produce-video-and-graphic.md": [
       "Playbook: produce a short video and a simple gr...",
@@ -44802,9 +44802,9 @@
     "ai-video.md": [
      "AI-generated video, voice and avatars",
      "Read when generating or cloning video, voice or...",
-     "506b009fda998518",
+     "44bacf09f80c1563",
      "craft",
-     7480
+     7561
     ],
     "budgets-and-roles.md": [
      "Budgets and roles",

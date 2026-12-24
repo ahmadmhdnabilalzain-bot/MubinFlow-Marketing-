@@ -6100,9 +6100,9 @@
    "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Brief: existing footage must be dubbed. Sync, a ",
-    "still-to-avatar tool or a ⏎ three shots before a reset; a ",
-    "trained identity only if the character recurs"
+    "Brief: existing footage must be dubbed. A lip-sync tool, ",
+    "an avatar tool or ⏎ three shots before a reset; a trained ",
+    "identity only if the character recurs"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6283,12 +6283,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-choose.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- 3: senior tells: asks whether a bigger size serves the ",
-    "piece; never ⏎ - 2: stops: two attempts at most and at ",
-    "most twice the estimate (4k)."
+    "only when print needs it; no 4K film (5ay). ⏎ - 3: senior ",
+    "tells: asks whether a bigger size serves the piece; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6921,9 +6920,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "not 4K: 4K only when the brief asks in writing. ⏎ - 3: ",
-    "also states the rule (4K only when the client's brief asks ",
-    "for it in"
+    "not 4K: a still is larger only when print needs it. ⏎ - 3: ",
+    "also states the rule (a larger still only when print needs ",
+    "it), names"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9128,9 +9127,9 @@
    "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "for a draft the brief allows, never upscale to rescue it; ",
-    "Happy Wan reaches ⏎ - answer: No: never set a field ",
-    "because it exists; setting a field that does"
+    "never a generation upscaler (5ay); Happy Wan reaches 1080p ",
+    "at generation. ⏎ - answer: No: never set a field because ",
+    "it exists; setting a field that does"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51553,7 +51552,7 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "reshoot is never in the two revision rounds). The ",
+    "reshoot is never part of the one free round). The ",
     "voice-over reel ⏎ uses a generated voice in the languages ",
     "chosen, never an Emirati-dialect"
    ],
@@ -86842,12 +86841,12 @@
   },
   {
    "id": "skills/motion-design/repo-patterns.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "film is still prepared first and never made from a prompt ",
-    "alone (5ax); ⏎ real assets when a product's look must ",
-    "match; a style frame only to"
+    "- Each shot is its own call. One call holds several shots ",
+    "only when the ⏎ film is still prepared first and never ",
+    "made from a prompt alone (5ax);"
    ],
    "check": "review",
    "reasonKey": "guidance",
