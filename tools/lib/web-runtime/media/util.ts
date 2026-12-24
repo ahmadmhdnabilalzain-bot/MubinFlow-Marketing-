@@ -60,6 +60,18 @@ export function section(host: HTMLElement, mode: string): HTMLElement {
   return s;
 }
 
+/** A block may give up after it settled (a slow device, a lost
+ * context): the still it tucked away comes back. */
+function untuckOnFallback(block: Block, host: Element | null | undefined,
+  back: () => void): () => void {
+  if (!host) return () => undefined;
+  const watch = new MutationObserver(() => {
+    if (block.form() === "static") { back(); watch.disconnect(); }
+  });
+  watch.observe(host, { attributes: true, attributeFilter: ["data-form"] });
+  return () => watch.disconnect();
+}
+
 /** Waits for a scene block to settle. A block that fell to its still
  * fallback is reported in words, so the host says "fallback". */
 export async function settle(block: Block, kept: Element[],
@@ -70,7 +82,8 @@ export async function settle(block: Block, kept: Element[],
     throw new Error(block.reason());
   }
   const back = tuck(kept);
-  return { dispose: () => { extra(); block.dispose(); back(); } };
+  const later = untuckOnFallback(block, kept[0]?.parentElement, back);
+  return { dispose: () => { later(); extra(); block.dispose(); back(); } };
 }
 
 /** Waits until the element is within a screen of the view. */

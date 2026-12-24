@@ -30448,6 +30448,30 @@
    "kinds": "all"
   },
   {
+   "id": "L-5cb",
+   "source": {
+    "ledger": "5cb",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"yea but the walk in leads where now? i am afraid it ",
+    "doesnt take to the product page where it explains about ",
+    "what is the app about.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every panel of an entered opening leads to a full product ",
+    "page; a build whose opening ends elsewhere is refused by a ",
+    "test."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

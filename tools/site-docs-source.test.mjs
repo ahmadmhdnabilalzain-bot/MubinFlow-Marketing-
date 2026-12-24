@@ -57,7 +57,7 @@ test('nothing is cut: every sentence is kept, however long (4za)', () => {
   assert.equal(whole([long]), long);
 });
 
-const ORDER = 'jobs/mubinflow-ae-site';
+const ORDER = 'jobs/fixtures-own-site';
 const docsIn = (v) => (!v || typeof v !== 'object' ? []
   : v.envelope?.artifact ? [v] : Object.values(v).flatMap(docsIn));
 const stored = () => fs.readFileSync(`${ORDER}/order.json.store/store/`
