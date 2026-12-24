@@ -2,7 +2,7 @@
 
 Use at triage, before a contract is sent. Not a legal review and not a
 claim of compliance: it is the agency's own record that it looked.
-The client's or agency's adviser confirms the legal position; the agent
+The client's adviser confirms the legal position; the agent
 checks each fact against the official UAE source of the day.
 
 Decision rule: screen four things before any paid work: who the

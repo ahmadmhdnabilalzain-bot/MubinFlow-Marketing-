@@ -155,7 +155,7 @@ quoting it as current [unverified].
   advertisements in a 2007 Cabinet resolution, which it numbers as
   No. 4 of 2007 [S18]; other packs cite No. 7 of 2007. I could not
   open the resolution to settle the number: not covered here, ask the
-  health authority [unverified].
+  client in writing [unverified].
 
 ## Enforcement and consequences (read the limits)
 

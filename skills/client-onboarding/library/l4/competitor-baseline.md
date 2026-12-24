@@ -53,7 +53,7 @@ tool on every row.
   with named rivals.
 - Libraries only: a new brand with no search volume.
 - Third-party estimate tools: traffic and spend estimates from paid
-  vendors are not used; a paid tool needs the managing-director agent;
+  vendors are not used; a paid tool needs the owner's yes;
   indicative only.
 - Not a survey: a survey measures awareness, not what people do.
 Trap: reading a spike from a news story as brand growth.

@@ -59,7 +59,7 @@ connect for LinkedIn access.
 - Confidentiality of the client's name: the agency's case studies are
   anonymised unless the client approves in writing (Tharwa Advisory
   keeps client names confidential).
-- The account manager and counsel own wording; the agent records the
+- The client's adviser owns the wording; the agent records the
   answer and its date.
 
 ## Forms and enquiries the agency runs
@@ -84,7 +84,7 @@ connect for LinkedIn access.
 - Client offers a customer list: ask for consent proof first; hold it
   unopened until that is clear.
 - Form design: collect only what the next step needs.
-- NDA offered: the account manager sends it to the client's adviser; we
+- NDA offered: the client takes it to their own adviser; we
   do not give a legal reading.
 - Health or ID data offered: decline it with the alternative (the
   client's own system; a link, not a copy).

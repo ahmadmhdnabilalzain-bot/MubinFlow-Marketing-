@@ -39,8 +39,8 @@ not drift apart.
 
 ## Read today (2026-12-14), from the government portal
 
-What follows is a dated check of the points an agency meets when it
-hires a creator, editor or freelancer. It is not a payroll guide;
+What follows is a dated check of the points a client meets when it
+hires a creator, editor or freelancer (we hire nobody). Not payroll;
 the operations pack holds the calendar.
 
 - Contracts under Federal Decree-Law 33 of 2021 (in force 2
@@ -72,9 +72,8 @@ the operations pack holds the calendar.
   shoot with a delivery date and own tools; employee fits a
   recurring role with set hours and client direction. The client's
   adviser decides; the agency records the facts.
-- Non-compete: fits senior strategists with client access; not a fit
-  for a junior editor, where a narrow clause the court can enforce
-  protects more than a wide one.
+- Non-compete (a client's own hire): fits a senior role with customer
+  access, not a junior one; a narrow clause holds better.
 - Gratuity or Savings Scheme: an accountant's call, not marketing's;
   quote neither figure to a client in a proposal.
 

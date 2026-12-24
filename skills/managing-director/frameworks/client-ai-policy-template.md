@@ -10,10 +10,10 @@ certification. See [client honesty](client-honesty.md) and
 
 ## 1. What we use AI for
 
-One line per task: what the AI drafts, what a second AI reviews, what
-the managing director signs off. State the model families and tools by
-name from the register: [list]. Say which parts of this client's work
-are AI-made: [list per deliverable].
+One line per task: what the AI drafts, what a second AI reviews, what the
+managing director signs off. Name no model or tool; sub-processors stand in
+the data schedule only. Say which parts of this client's work are AI-made:
+[list per deliverable].
 
 ## 2. What AI never does alone
 
@@ -73,7 +73,7 @@ lets the client hold you to it, so promise only what the register
 and the tools can prove. Contents are house rules [judgment].
 
 - Client is a regulated body or a large buyer: send in full, with the
-  tool register and the data schedule attached.
+  data schedule attached.
 - Client is a small business that asked "do you use AI?": send
   sections 1, 3 and 6 on one page; the rest on request.
 - A security questionnaire arrives: answer from the register; write

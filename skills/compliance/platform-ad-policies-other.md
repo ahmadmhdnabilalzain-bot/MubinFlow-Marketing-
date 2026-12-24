@@ -48,7 +48,7 @@ Financial services
 - Prohibited in the general list: get-rich-quick offers, pyramid
   schemes, payday loans, credit repair, multi-level marketing [S103].
 - The page does not mention ADGM, DIFC or SCA. Whether a
-  free-zone licence satisfies TikTok is unclear. Ask the account
+  free-zone licence satisfies TikTok is unclear. The client asks its account
   representative before building a campaign [judgment].
 
 Healthcare, pharmaceuticals, cosmetics
@@ -71,7 +71,7 @@ Healthcare, pharmaceuticals, cosmetics
 - The page contradicts itself for the UAE group: a "medical-related
   products" row bars supplements and family-planning goods, while the
   supplements row says "may be allowed" with approval and 18+. Take
-  the stricter and ask the representative in writing [judgment].
+  the stricter; the client asks the representative in writing [judgment].
 
 Alcohol and gambling
 - Alcohol page (September 2025): based on local law; requires
@@ -178,7 +178,7 @@ Source: the advertising policies page, last revised 18 November 2025
   approvals; Snap needs 18+ for plastic surgery; LinkedIn limits
   treatments. Doctor sign-off first, then platform fit [judgment].
 - When two sources disagree (policy page vs account manager), take the
-  stricter and get the representative's answer in writing.
+  stricter; the client gets the representative's answer in writing.
 - An approved ad is not a legal clearance. Approval means the platform
   accepted it; the regulator may still object.
 - When the policy page shows a market table you could not open, say
@@ -218,8 +218,8 @@ Pick the platform path by category, then by who files [judgment].
   outcome; investment content becomes financial services [S106].
 - Creator post: TikTok Commercial Content Disclosure on; answer a
   notice within 24 hours or lose For You eligibility [S102].
-- Two sources disagree: take the stricter, get the rep's answer in
-  writing, record the page date.
+- Two sources disagree: take the stricter, the client gets the rep's
+  answer in writing, record the page date.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

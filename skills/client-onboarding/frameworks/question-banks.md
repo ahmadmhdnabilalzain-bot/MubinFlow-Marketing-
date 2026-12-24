@@ -6,7 +6,7 @@ in the discovery playbook are already asked.
 
 ## Core (all clients)
 
-For clients who are not marketers, use the nine plain questions in
+For clients who are not marketers, follow the open talk in
 [plain-word intake](plain-word-intake.md) first.
 
 - Tell me how the last three customers found you.

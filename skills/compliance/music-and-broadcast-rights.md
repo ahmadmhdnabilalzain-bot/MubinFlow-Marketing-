@@ -97,8 +97,8 @@ holds the music bodies and what each licence covers.
    fee has started. Done when the answer is on file.
 2. Music audible in a shot is a use. Mute it or replace it in the edit,
    or hold a sync clearance.
-3. DJ and live acts: ask the act for set-list and clearance; a venue
-   licence does not clear recording them for an ad.
+3. DJ and live acts: ask the client for the act's set-list and clearance; a
+   venue licence does not clear recording them for an ad.
 4. Record each track in the licence record: source, licence type,
    channels, territory, term. See [licence record](licence-record.md).
 
@@ -109,7 +109,7 @@ holds the music bodies and what each licence covers.
 - "Fees were postponed, so music is free": the postponement is of fee
   collection; copyright is unchanged [S156].
 - "It is AI music, so no one owns it": a CMO will not license it
-  [S157], and the generator's own terms still apply.
+  [S157]; no generated music goes into a client piece.
 
 ## Worked example: Rimal Roastery (fictional)
 
@@ -133,11 +133,8 @@ Pick the music route by where the track will be heard [judgment].
 - Filmed shoot with music in the room: mute or replace in the edit.
 - DJ or live act in an ad: clearance from the act; a venue licence does
   not clear recording.
-- Generator-only music: no CMO can license it; use the generator's
-  terms and ask the client's lawyer before paid use [S157].
-- ElevenLabs music: our team (under 10 staff) needs the Scale plan; no
-  client piece carries it before. Film, TV and radio need enterprise
-  terms (agency rule) [judgment].
+- Generated music: none in any client piece; use the client's licensed
+  track or a licensed library.
 
 Traps
 - Telling a client an EMRA or Music Nation licence covers reels.

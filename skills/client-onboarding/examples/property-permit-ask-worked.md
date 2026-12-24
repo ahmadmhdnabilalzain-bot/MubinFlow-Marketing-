@@ -2,7 +2,7 @@
 
 Date: Monday 14 December 2026. Client: Wadi Heights Realty LLC, an
 invented Dubai broker that also markets one off-plan tower for a
-developer. Source: the first intake call and a folder of three draft
+developer. Source: the intake screen and a folder of three draft
 adverts. Names are invented.
 
 The trap in this file: the folder holds four pieces, and only three of

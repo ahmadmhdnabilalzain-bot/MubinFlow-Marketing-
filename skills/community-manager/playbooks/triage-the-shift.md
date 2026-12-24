@@ -146,7 +146,7 @@ report is the share in window, not the average time.
 
 ## Choosing
 
-- One person on shift: read, classify, hand up, then reply. Not reply
+- One run on shift: read, classify, hand up, then reply. Not reply
   as you read.
 - A surge: [intent classes](../frameworks/intent-classes.md) first.
   Not reply by arrival order.

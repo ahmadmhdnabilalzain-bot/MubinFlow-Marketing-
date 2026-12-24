@@ -30,9 +30,8 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    and not multiplied. The client's ad spend is their own, on no line
    or total of ours. Done when each is a separate line or marked
    "none".
-6. **Decide on a variable fee.** Only if measurability is 3, the
-   sector allows it and the agency controls most of the result. Done
-   when metric, source, window, baseline and cap are written.
+6. **Refuse a variable fee.** No results bonus: the catalogue price
+   only. Done when the reply says so.
 7. **Answer a discount request** using section 4 of the framework.
    Done when the reply trades output, not the price.
 8. **Check media and honesty.** No results bonus; fees and

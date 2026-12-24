@@ -47,7 +47,7 @@ scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6 --handling 9
 
 ## The headline figure
 
-Written once: "2 agents' funded hours, with the check steps inside
+Written once: "2 of your people's funded hours, with the check steps inside
 them." No separate lever or price is offered. Not "2, or 2 plus
 one".
 
@@ -57,4 +57,4 @@ one".
 - 4 to 5 health questions a week arrive off the list.
 - Urgent route: app alert and email to the manager inside 15 minutes.
 - Gap: about 54 hours, holding line only.
-- Headline: 2 agents, checks inside.
+- Headline: 2 of your people, checks inside.

@@ -148,11 +148,13 @@ What this means in practice:
   without a permit and AED 15,000 for filming in an unapproved
   place [S86] Sch 2, Art 11. This resolution is from 2014 and
   later changes or exemptions were not checked [unverified].
-  Ask the DFTC for current rules.
+  The client asks DFTC for current rules.
 - Abu Dhabi: the Abu Dhabi Film Commission; confirm the applicant
-  licence condition with it. Sharjah and other emirates: no page was
-  opened [unverified]; ask the location owner and the emirate's media
-  or tourism authority.
+  licence condition
+  (the client asks). Sharjah and other emirates: no page was
+  opened
+  [unverified]; the client asks the location owner and the emirate's
+  media or tourism authority.
 - A phone-only shoot on a public street for a commercial is still
   "photography" in the Dubai definition [S86] Art 1. Treat any
   paid-ad shoot as needing a permit check [judgment].
@@ -263,7 +265,7 @@ over Jumeirah.
    no post.
 2. Flag: remove it. A promotion with the flag is outside the
    guideline [S85]. Use brand colours.
-3. Drone: ask the pilot for the operator authorisation, the flight
+3. Drone: ask the client for the pilot's operator authorisation, the flight
    permission and the security clearance [S87]. None shown, so the
    clip stays off.
 4. Faisal receives a list of three open items and a draft that is
@@ -282,7 +284,8 @@ Pick the check by what the frame shows [judgment].
 - A child: parent's or guardian's written release and the client's
   sign-off; never name, school or exact age; never repost a customer's.
 - Filming in Dubai for a paid ad, phone-only included: DFTC permit
-  check first [S86]; other emirates: ask the location owner.
+  check first [S86]; other
+  emirates: the client gets the location owner's yes.
 - Drone clip: operator authorisation, flight permission and security
   clearance shown before it goes live [S87].
 - Flag, emblem, anthem or ruler's image in a paid ad: no. Use brand

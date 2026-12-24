@@ -188,8 +188,8 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
 
 1. Rule 1 fires. "Bubbly" and "bottomless" describe alcohol [S73].
 2. Rule 2: the hotel sells alcohol. Produce a neutral concept.
-3. Draft: "Friday Family Brunch, 12 to 4 pm, live stations, kids' club,
-   AED 195 for adults." Image: food and the pool. No glasses.
+3. Draft from the client's facts only: whom it is for, why this brunch,
+   its hours and price as given. No drink wording, no glasses.
 4. Send to the account lead with the rule and the removed offer. Note
    the AED 395 price is tied to drinks and not published [judgment].
 5. The client decides whether any licensed-venue exception is available.

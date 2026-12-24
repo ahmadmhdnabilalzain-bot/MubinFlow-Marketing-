@@ -88,7 +88,7 @@ Frames at 30 fps: 1 s is 30, 2 s is 60, 3 s is 90.
 
 - **6 s bumper (180)**: hook: 0 to 60; body: 60 to 120; close: 120 to 180;
   rule: one idea; mark held 30.
-- **15 s reel (450)**: hook: 0 to 90; body: 90 to 360; close: 360 to 450;
+- **15 s ad (450)**: hook: 0 to 90; body: 90 to 360; close: 360 to 450;
   rule: end card at rest 24 frames in.
 - **30 s reel (900)**: hook: 0 to 90; body: 90 to 780; close: 780 to 900;
   rule: a new beat every 3 to 5 s.
@@ -109,7 +109,10 @@ Frames at 30 fps: 1 s is 30, 2 s is 60, 3 s is 90.
 
 ## Worked layouts
 
-**Clinic, 15 s reel, Arabic and English.** Upper band: the English hook
+Layout only: words, picture and reason come from each job's own script.
+
+
+**Clinic, 15 s advert, Arabic and English.** Upper band: the English hook
 at 96 px, the Arabic line at 64 beside its 1.17 scale, 6 frames behind
 it. Middle band: a still plate, locked-off. Lower band, frame 150 to
 270: `lower-third` for the consultant, in 14 and out 10. Close: a 9-frame

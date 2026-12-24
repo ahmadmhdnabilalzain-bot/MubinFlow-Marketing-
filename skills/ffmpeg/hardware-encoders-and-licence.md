@@ -68,15 +68,14 @@ Facts the agency applies [S6]:
   redistributed.
 - Using a GPL build on a server as a tool to make files, without
   distributing the build, is a separate matter from shipping it in a
-  product; ask counsel before shipping FFmpeg to a client or in an
-  app. [judgment]
+  product; do not ship FFmpeg to a client or in an app. [judgment]
 
 The licence of FFmpeg is not the licence of a codec's patents. H.264
 and HEVC carry patent-pool terms that the agency does not interpret
 here. Rule: no statement to a client that a build is "free for
-commercial use" or "licence-clean"; send the question to counsel.
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+commercial use" or "licence-clean".
+Guidance for marketers, not legal advice; the client
+confirms with the regulator or its counsel before acting.
 
 Check the build's licence from the build itself:
 

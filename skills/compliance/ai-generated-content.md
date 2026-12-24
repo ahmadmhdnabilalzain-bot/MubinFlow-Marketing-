@@ -116,7 +116,7 @@ TikTok (ads)
   after submit unless the media is replaced, and duplicating a
   campaign resets it, so re-tick it on every copy [S19916] (read
   2026-12-14, page updated September 2025). The feature may be
-  missing from an account: ask the TikTok representative [S19916].
+  missing from an account: the client asks its TikTok representative [S19916].
 - Spark Ads: the page says they live organically and follow the
   Community Guidelines AI disclosure, so use the post's own label
   there, not the Ads Manager toggle [S19916]. Label post and ad copy
@@ -248,7 +248,7 @@ The agency labels first. Platform labels are the second layer.
 3. Keep the file's credential and IPTC field. Never strip them.
 4. Record each piece in the disclosure record, one line per piece:
    piece id; tool and version; what the AI did (generated, edited,
-   upscaled, voice); human edit made; label applied and where; the
+   upscaled, voice); later edit made; label applied and where; the
    client's approval (LEDGER 4a). This is the `disclosure-record` artifact.
 5. Done when the record line exists before the piece is released and the
    automated readers have checked the label on the final export.

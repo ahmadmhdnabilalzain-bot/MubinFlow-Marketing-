@@ -18,6 +18,9 @@ roles. A room or an online board; cards or a shared sheet.
 
 ## Steps
 
+The client takes each step below; the agent only advises.
+
+
 1. Choose the format from "Choosing" in the method file. Done when
    the format and the reason are in the log.
 2. Fix date and time in the client's working window (see Ramadan in

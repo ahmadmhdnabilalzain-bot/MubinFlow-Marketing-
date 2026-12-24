@@ -104,7 +104,7 @@ below is recorded in the frame-check record in section 7.
    and at every cut, every UI change and every pop-up. Pause on each
    screen change; a leak often lasts four frames. [judgment]
 2. **Zoom into every region** with text, at 200 per cent. Small type
-   unreadable at phone size is readable in a 4K master or a screenshot
+   unreadable at phone size is readable in a full-size master or a screenshot
    of the video.
 3. **Check every version, not only the master.** A crop that hides a
    name in 9:16 leaves it in the 16:9 cut; a punch-in used on one

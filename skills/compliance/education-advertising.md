@@ -184,7 +184,7 @@ Write to these tests [S57]:
   the page and the Decree-Law could not be opened.
 - KHDA announced four compliance handbooks on 17 September 2026
   [unverified]. The advertising guideline read above is a 2020
-  document [S57]. Ask KHDA whether the handbooks replace it.
+  document [S57]. The client asks KHDA if they do.
 - Sharjah and DIAC or other free zones' training and academic rules.
 - Penalty amounts other than the Dubai figure in section 2.
 

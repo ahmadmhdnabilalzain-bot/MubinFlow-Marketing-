@@ -101,22 +101,13 @@ Fictional businesses. Techniques are named by catalogue number.
   to detail, count-up (25) never for the price (the price changes with
   options and is shown at rest). Skip burst on success (code draws no
   pieces) and kinetic rows; the vehicle is the point.
-- An Abu Dhabi property developer's launch page: image sequence (34) of one
-  building turning (48 frames), sticky pin with steps (30) for three claims,
-  horizontal scroll (33) for floor plans on desktop only, scroll path draw
-  (47) for the commute line. Phone gets native swipe (37) in place of the
-  horizontal scroll.
-- A Sharjah ladies' salon: clip-path image reveal (35), marquee (40) of
-  services, highlight draw (62) on the offer, ripple press (14) on booking,
-  blur focus-in (60) for Arabic headlines. Keep every move soft; 400 to
-  800 ms.
-- A Ras Al Khaimah delivery service: scroll path draw (47) for the route,
-  scroll-linked counter (44) for real totals, odometer digits (59) for
-  live order counts, toast (10) for "added to cart", route slide push (19)
-  between checkout steps.
-- A Fujairah dive school's reel ad (video): logo wipe reveal (76), kinetic
-  headline on beats (80), caption word highlight (81), end card pulse (79).
-  Same four every episode; only the hook line changes.
+- A Sharjah ladies' salon whose new-client offer ends on Friday: highlight
+  draw (62) marks the end date, ripple press (14) answers the booking tap.
+  Why: she must see the date, then book; nothing else moves.
+- A Ras Al Khaimah delivery service asked "do you reach us?": path draw
+  (47) traces the client's named areas. Why: she finds hers before ordering.
+- A Fujairah dive school's reel for people afraid of depth: headline (80)
+  and captions (81) carry the script's depth line, read with sound off.
 
 ## What works together and what clashes
 

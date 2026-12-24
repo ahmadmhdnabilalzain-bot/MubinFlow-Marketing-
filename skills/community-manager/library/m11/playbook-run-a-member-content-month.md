@@ -1,5 +1,7 @@
 # Playbook: plan a month of member-made content
 
+> Advice only: not a service we sell. Do not offer it.
+
 Verified: 2026-12-14
 
 Brief to hand-in. The input is a client's wish for "more content from

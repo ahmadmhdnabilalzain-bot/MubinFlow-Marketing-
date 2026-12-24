@@ -142,7 +142,7 @@ in the plan, not as a note beside it.
 
 ## Examples
 
-**Passes.** A 15 s clinic reel in two languages: one reveal style,
+**Passes.** A 15 s clinic advert in two languages: one reveal style,
 the consultant's card in 14 frames and out in 10, the mark cut on, all
 words inside the zone, the plate locked-off and graded down.
 

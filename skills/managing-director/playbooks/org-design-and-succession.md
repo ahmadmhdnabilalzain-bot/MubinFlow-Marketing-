@@ -1,5 +1,7 @@
 # Playbook: design the organisation, bands and succession
 
+Advice for a client only: the agency hires no staff.
+
 Verified: 2026-12-10
 
 Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck; a

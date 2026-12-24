@@ -26,7 +26,7 @@ no file claims compliance, and the adviser confirms.
 
 - [Workshop method](workshop-method.md): read to design a half-day
   workshop or decide against one.
-- [Discovery workshop](discovery-workshop.md): read to run it.
+- [Discovery workshop](discovery-workshop.md): read to advise on one.
 - [Customer discovery inputs](customer-discovery-inputs.md): read to
   interview a client's customers and mine reviews.
 - [Brand audit](brand-audit.md): read to score existing brand material

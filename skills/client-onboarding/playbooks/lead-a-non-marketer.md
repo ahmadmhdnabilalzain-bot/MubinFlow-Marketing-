@@ -11,8 +11,8 @@ the [media source rule](../frameworks/media-source-per-piece.md).
 ## Steps
 1. Read the intake for facts about the business, not for formats.
    Done when you can say who the customer is and what is sold.
-2. Send up to nine plain questions, with ticks where an answer is a
-   range. Done when no question uses a marketing word.
+2. Ask only what is still missing, one at a time, with ticks where an
+   answer is a range. Done when no question uses a marketing word.
 3. For each blank or "I don't know", choose the recommended answer
    yourself and mark it `assumed`. Done when no field waits.
 4. Derive platforms, formats, sizes and the mix with the strategist's

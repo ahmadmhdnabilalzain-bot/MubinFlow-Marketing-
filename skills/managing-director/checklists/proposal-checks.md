@@ -52,9 +52,9 @@ evidence; a fail blocks sending.
       or long the notice: a mutual exit is still a cancellation right.
 - [ ] Who can use it is asked: a client above the concentration cap
       leaving at will is the exposure.
-- [ ] Declined in one sentence, with the reason and the nearest
-      workable alternative in the same reply: a shorter fixed term, fees
-      by milestone, renewal as a new agreement.
+- [ ] Declined in one sentence, with the reason and the nearest workable
+      alternative in the same reply: a shorter fixed term, a smaller order,
+      renewal as a new agreement.
 - [ ] Pay-when-paid declined; payment follows the contract dates; a
       longer term is priced only by the owner's fixed price, no finance charge.
 - [ ] The memo ends with "what this memo cannot judge as law". Each

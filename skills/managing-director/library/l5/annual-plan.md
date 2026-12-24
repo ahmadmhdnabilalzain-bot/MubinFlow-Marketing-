@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Read in the last quarter of the year, or when a mid-year change
 (a lost client, a new niche) breaks the plan. The plan turns the
 [strategy](strategy-test.md) and the [scenario](scenarios.md) results
-into numbers, hiring gates and a quarterly rhythm.
+into numbers, spend gates and a quarterly rhythm.
 
 ## Trigger
 
@@ -28,12 +28,8 @@ calendar ([portfolio management](../../playbooks/portfolio-management.md)).
    conversion in the scorecard), and new (the gap, with the sales
    actions that fill it). Never plan above the pipeline's history.
 5. Cost plan: fixed cost, model and tool cost, tax and
-   VAT cash, hiring.
-6. Gates: each hire or investment gets a trigger that must be true
-   first: "hire the second paid-media lead when two clients are
-   signed on the hospitality package and utilisation is over 75
-   percent for 8 weeks" [judgment numbers]. No hire on the hope of a
-   win.
+   VAT cash.
+6. Gates: each investment gets a trigger that must be true first.
 7. Run the plan through the scenarios; fix what breaks the floor.
 8. Calendar: licence, tax and VAT dates, insurance renewal, client
    renewals, price-rise letters

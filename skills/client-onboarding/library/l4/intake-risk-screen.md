@@ -3,7 +3,7 @@
 Trigger: a qualified enquiry is about to receive a proposal or a
 contract; or a client reaches a renewal. Runs the due diligence,
 conflict, budget and data checks in one pass and ends in a go, hold or
-decline. Not a legal opinion: the client's or agency's adviser confirms
+decline. Not a legal opinion: the client's adviser confirms
 and the official UAE source of the day governs.
 
 ## Inputs

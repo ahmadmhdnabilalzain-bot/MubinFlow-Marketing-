@@ -1,5 +1,7 @@
 # Checklist: UAE hiring and exit steps for the person who runs them
 
+Advice for a client only: the agency hires no staff.
+
 Verified: 2026-12-10
 
 For the Operations Manager or the person who does the paperwork. The
@@ -48,7 +50,7 @@ summary: [S65].
    [S67]; it cites an older law, so confirm.
 5. Day-one pack: contract signed, ID copies in the vault, access
    requested, confidentiality and client-data undertaking signed.
-6. Add the person to the staff list the Operations Manager uses for
+6. Add the person to the client's staff list for
    the corporate-admin calendar (renewals, licence and card dates).
 
 ## Exit

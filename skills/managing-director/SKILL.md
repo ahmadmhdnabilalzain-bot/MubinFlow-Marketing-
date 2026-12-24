@@ -131,7 +131,7 @@ readers check; the owner's standing releases cover the rest.
   price move is checked by automated readers.
 - Settled by you under the standing rules, with a four-line decision
   record (decision, reason, who is told, reversal trigger): every
-  `proposal`, price, discount or contract term; anything sent to a client
+  `proposal` or contract term; anything sent to a client
   (an approved strategy, escalation replies); exit; order-budget spend.
   Nothing goes to the owner (4gi) but new paid tools or plans. The client's
   own authorised user still gives the client's approvals and releases.

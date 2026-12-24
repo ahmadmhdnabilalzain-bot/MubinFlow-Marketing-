@@ -151,7 +151,7 @@ governs.
      whitelisting period; done when the end date is in the contract;
   4. for a visitor, the approved agency's name and its NMA
      approval; done when both are written in the brief;
-  5. where doubt remains, ask the NMA by its official channel and keep
+  5. where doubt remains, the client asks the NMA by its official channel; keep
      the reply. [judgment]
 - Re-check at renewal: the term is one year for residents [S171];
   a permit lapses 30 days after expiry [S172]. Diarise the expiry.

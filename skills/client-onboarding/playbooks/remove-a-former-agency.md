@@ -22,7 +22,7 @@ mailing tools, shared passwords, partner and manager-account links.
    exports section of [blocked account recovery](
    blocked-account-recovery.md) says what is at risk. Done when each
    export is dated in the folder, before the first removal.
-3. **Written hand-over letter.** Ask the former agency for a letter:
+3. **Written hand-over letter.** Have the client ask for a letter:
    access it holds, logins it knows, budgets, open invoices, and the
    credentials it must delete. Done when the letter is on file, or the
    refusal is logged with the date and the client told.

@@ -183,9 +183,8 @@ Rules for an agent:
   amplification is allowed, the duration, and whether the creator
   may withdraw [S81] Art 9(1) [judgment].
 - Ask the same of every person visible in the clip [S81] Art 45.
-- A comment saying "sure" under the post is thin evidence. Save a
-  screenshot and ask for a repeat by direct message or email
-  [judgment].
+- A comment saying "sure" under the post is thin evidence. Save a screenshot;
+  the client gets written permission [judgment].
 - Whitelisting or dark posting an influencer's video needs the
   licence to cover paid use. Make it explicit in the contract.
 - Do not repost a customer review photo that shows a third party,
@@ -236,7 +235,7 @@ Hold the item and ask the client in writing when:
 - A takedown notice or a complaint arrives. Do not delete evidence
   and do not reply; escalate.
 
-When the standard move (ask permission by direct message) is wrong:
+When the standard move (the client asks by direct message) is wrong:
 the creator is a minor, or the owner is a government body, a ruler's
 office or a competitor. Go through the client in writing.
 

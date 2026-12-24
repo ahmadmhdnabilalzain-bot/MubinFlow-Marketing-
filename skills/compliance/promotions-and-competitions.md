@@ -125,7 +125,7 @@ does not decide whether something is a prize draw. [S15]
 - The guidance lists what the Registrar may require: dates, location,
   prize details, drafts of all marketing, terms and conditions,
   prize descriptions, risk assessments and landlord approvals. [S15]
-- Other free zones: no primary text read. Ask the free-zone authority.
+- Other free zones: no primary text read. The client asks the authority.
   The 2016 note said economic departments generally lack authority over
   free zones. [S19][unverified]
 
@@ -205,12 +205,12 @@ sign-off are both in hand.
 - The promotion runs across emirates or in a free zone.
 - The client asks for ticket sales or a "charity raffle".
 
-A prize draw tied to charity: no source read (the 2020 federal
-consumer law, Dubai Economy's raffle notes, the Abu Dhabi listing)
-names a charity exemption, so assume the permit is needed.
-Fundraising may need a separate permit from the charity regulator
-as well [unverified: no page on it was read]. Confirm both with
-the authority before any copy is written. [S11][S16][S19]
+A prize draw tied to charity: no source read (the 2020 federal consumer law,
+Dubai Economy's raffle notes, the Abu Dhabi listing) names a charity
+exemption, so assume the permit is needed. Fundraising may need a separate
+permit from the charity regulator as well [unverified: no page on it was
+read]. The client confirms both with the authority before any copy.
+[S11][S16][S19]
 
 ## Choosing
 
@@ -221,8 +221,8 @@ Pick the route by the shape of the activity, not its name [judgment].
   decides [S15]. Pay-to-enter with a chance prize is the high-risk
   shape: hold the item.
 - Dubai raffle or scratch-and-win: the Dubai Raffles platform since
-  2021 or the 2020 inspector route; the live one is unread, so ask
-  the authority [S16][S17].
+  2021 or the 2020 inspector route; the live one is unread, so the client
+  asks the authority [S16][S17].
 - ADGM premises: ADGM's own Sales and Promotions Rules; an online-only
   promotion needs none there [S15].
 - Audience across emirates: confirm each, or geo-restrict entry.

@@ -79,7 +79,7 @@ Control
 
 1. Read the clause, not the summary. Quote the clause number into the
    record.
-2. A field not stated is a no. Ask the licensor, or choose another asset.
+2. A field not stated is a no. Choose another asset.
 3. Compare the planned use to each row: scope, territory, duration,
    media, paid, edit, attribution. One miss fails the asset for that
    use.
@@ -214,8 +214,8 @@ Checked by / date / second check:
 Rimal Roastery wants a 15-second paid Meta ad using a licensed track and
 a font from a design tool.
 1. Track: the licence is organic social only, worldwide, one year. The
-   ad is paid. The row fails on paid use. Ask the licensor for a paid
-   upgrade, or choose another track. No paid ad runs on the current
+   ad is paid. The row fails on paid use. Choose another
+   track, or the client buys the paid licence. No paid ad runs on the current
    licence.
 2. Font: the tool's terms allow it in designs shown on social posts
    but bar use in a logo. The ad has no logo use; log the clause; ok.
@@ -229,8 +229,8 @@ a font from a design tool.
 - One-off social post with a client-supplied stock image: log the licence
   name, terms version, date retrieved, order number and media allowed; one row.
 - Paid media, outdoor or broadcast: log scope, territory, duration,
-  paid use and editing rights in full; ask the licensor for a written
-  confirmation when the licence text is silent on paid use.
+  paid use and editing rights in full; ask the client for a written
+  confirmation from the licensor when the licence text is silent on paid use.
 - Open-licence font (OFL) or open music: log the licence name, the
   repository or page, the date read and the attribution text; keep the
   licence file with the project.

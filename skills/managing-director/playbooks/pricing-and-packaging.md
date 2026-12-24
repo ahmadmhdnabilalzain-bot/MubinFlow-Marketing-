@@ -75,7 +75,8 @@ your own. Models and failure modes:
   ../frameworks/ai-agency-pricing.md) section 2b, then [pricing under
   pressure](../frameworks/pricing-under-pressure.md).
 - A client wants to pay by results only: see the performance rules in
-  the pricing file; require a base fee from the sheet.
+  the pricing file; refuse: the catalogue
+  price only.
 - Competitor undercut: do not match; restate scope difference. Walk away
   if the client will not discuss scope.
 - Work that is mainly a person's time (strategy, advice): ask the

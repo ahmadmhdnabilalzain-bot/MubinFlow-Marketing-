@@ -78,7 +78,7 @@ quoting either [S5816]. [unverified]
 - Counted rounds: 1 social, 2 website or logo; more by new order.
 - IP assignment on creation: assignment on payment in full.
 - Audit rights: written questionnaire yearly; report on controls.
-- Retention of 5 to 10%: decline; offer milestone invoicing.
+- Retention of 5 to 10%: decline; payment is in advance.
 - Most-favoured pricing: decline; the price is the owner's fixed price for each
   package.
 

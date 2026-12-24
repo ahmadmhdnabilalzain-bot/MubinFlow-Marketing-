@@ -57,10 +57,10 @@ approved it and the date. "To follow" is not a status.
 
 ## Advanced method: coverage by comment sample
 
-Test each set against 30 real past comments: how many have a reply in
-the set that fits without edits? Under 70 per cent means a missing
-set; the failures name which. The sets are finished when a person who
-did not write them can answer a sample inside the voice.
+Test each set against 30 real past comments: how many have a reply in the
+set that fits without edits? Under 70 per cent means a missing set; the
+failures name which. The sets are finished when an agent that did not write
+them can answer a sample inside the voice.
 
 ## Traps
 

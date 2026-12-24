@@ -1,5 +1,7 @@
 # Example: Majlis Games opens a Discord server
 
+> Advice only: not a service we sell. Do not offer it.
+
 This is an invented example. Majlis Games is an invented board-game
 shop in Dubai with 4,000 followers who asked for a place to arrange
 game nights. It is a worked [open-a-channel](open-a-channel.md) run.

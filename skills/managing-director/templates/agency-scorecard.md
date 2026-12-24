@@ -51,9 +51,8 @@ Cause of approval misses: the main cause, in one line.
 Result against target per account: client | measure | result | target.
 
 ## People and capacity
-Utilisation % by role, humans and AI agents apart; hours over plan by
-account; unplanned work %; freelancer spend in AED; vacancies and
-key-person dependencies.
+Utilisation % by agent role; hours over plan by account; unplanned
+work %; queue length and each honest new date.
 
 ## Pipeline
 By stage: stage | count | value in AED a month | probability %.

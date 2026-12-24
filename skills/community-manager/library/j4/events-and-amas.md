@@ -1,5 +1,7 @@
 # Framework: events, AMAs and live sessions
 
+> Advice only: not a service we sell. Do not offer it.
+
 Verified: 2026-12-14
 
 ## When to use

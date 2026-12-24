@@ -58,7 +58,7 @@ them, is a press watch even when no journalist has written. Rules:
   15 minutes, any hour, once
   press asks, reposts spread or a regulator is named.
 - Abuse of a group by nationality is law-adjacent (online content):
-  hand it up for a person to read; do not judge the law
+  hand it to the client to read; do not judge the law
   ([matters of law](matters-of-law.md)).
 
 ## Rule for choosing the level

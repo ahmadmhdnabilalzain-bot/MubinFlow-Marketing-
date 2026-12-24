@@ -52,7 +52,7 @@ Read on to the end.
       switch (re-add the old method, restore the budget caps), who does
       it and in how many hours. Keep the old method until one full
       billing cycle shows the client's method charged [judgment].
-   g. Ask the former agency for a written hand-over note: accounts,
+   g. Have the client ask for a written hand-over note: accounts,
       budgets, end dates, payment methods, open invoices.
    h. Check for unpaid former-agency invoices on the account: an unpaid
       balance can suspend delivery [unverified]. The client settles it

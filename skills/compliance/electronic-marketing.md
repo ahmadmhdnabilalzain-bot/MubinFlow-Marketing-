@@ -290,9 +290,9 @@ received a welcome email. The founder asks for a Friday 8 pm SMS to
 "everyone" with "20% off beans". Rimal holds no SMS opt-in list, and
 the email consents were never recorded for SMS.
 Decision: do not send. Email consent does not carry over to SMS under
-the TDRA test or the Decree-Law [judgment]. Send a consented email
-asking subscribers to opt in to SMS, record each reply, and text only
-the confirmed numbers, at 11 am under an AD- sender with a free stop
+the TDRA test or the Decree-Law [judgment]. Send no mail to ask: the client
+asks at its form, till or page (advice only), and texts only the
+confirmed numbers, at 11 am under an AD- sender with a free stop
 reply. Message to the client: the slot costs little, an unproven list
 risks the sender ID.
 

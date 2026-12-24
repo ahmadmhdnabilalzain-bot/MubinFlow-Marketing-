@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Use when reading margin, the scorecard, concentration, a late payer or
-a model of the agency, or when deciding hires. Do not copy a benchmark
+a model of the agency, or when planning capacity. Do not copy a benchmark
 without its definition: the sources below measure different things on
 different agency sizes.
 
@@ -12,8 +12,8 @@ different agency sizes.
 - **Revenue**: fees invoiced (no VAT is charged) and excluding media paid by
   clients to platforms. Report pass-through separately.
 - **Delivery margin**: (fees minus direct delivery cost) divided by
-  fees, where direct cost is salaries and freelancers of people who work
-  on client accounts, at loaded cost.
+  fees, where direct cost is model, tool and order costs on client
+  accounts.
 - **Net margin**: profit after all costs and before tax, divided by
   revenue.
 - **Utilisation**: billable hours divided by available hours, by role.

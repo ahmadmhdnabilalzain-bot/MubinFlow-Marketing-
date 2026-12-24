@@ -36,7 +36,7 @@ a cell with no source says "Not known:" and who is asked.
 | Service and channel | proposal | Instagram posts, Meta ads |
 | Deliverable count per month | proposal | 8 posts, 4 stories sets |
 | Languages | proposal, brief | English and Arabic |
-| Rounds per deliverable | proposal | social 1 round, free |
+| Rounds per deliverable | proposal | social 1 round |
 | Round clock | preview email | approved after 48 h silence |
 | Approver and turnaround | set-up screen | Dr Reem, 24 h |
 | Term and start date | terms record | 6 months from plan approval |

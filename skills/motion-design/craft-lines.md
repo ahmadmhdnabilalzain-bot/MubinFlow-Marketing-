@@ -105,8 +105,7 @@ music it lands on the beat. Made by `word-cascade` with the transcript times.
   value. Made by `gfx-chart`, `data-bar-race`.
 - **MG-D3 Counter from a real start.** Count from 0 only for a total;
   for a rate show the old value, then the new one. 24 to 36 frames, the
-  last 6 slow. Made by `counter` (`from`, `to`), `gfx-counter`,
-  `recipe-price-count`.
+  last 6 slow. Made by `counter` (`from`, `to`), `gfx-counter`.
 - **MG-D4 One figure, one beat.** A proof figure ("1,240 viewings in
   March") owns the frame for its reading time; a second figure waits.
 - **MG-D5 Price and offer are still.** A price, a discount and a legal

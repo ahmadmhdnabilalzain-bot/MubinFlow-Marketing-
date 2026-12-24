@@ -127,9 +127,9 @@ XMP field is Iptc4xmpExt:DigitalSourceType. Live terms (2026-12-14):
 C2PA adds two values: empty (a blank new file) and trainedAlgorithmicData
 (model output that is data, not media) [S30814] 16.4.1.4.5.
 
-## 6. Text set by a person over a generated image
+## 6. Text typeset over a generated image
 
-The case: a designer takes a generated image and types a headline, a
+The case: a layout tool takes a generated image and sets a headline, a
 price or a logo on it in a layout tool. Reading the two standards
 together [judgment]:
 1. The picture content is still generated. A human edit with

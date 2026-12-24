@@ -173,7 +173,8 @@ Pages carry no "last updated" date unless stated.
 - Practical rule for clinics: no remarketing lists built from
   page visits to condition pages. Use contextual targeting and
   keyword intent. Sahaab: build lists from "book now" visitors only
-  if legal review agrees [judgment].
+  if the client's lawyer
+  agrees in writing [judgment].
 - Housing, employment and consumer finance restrictions do not
   apply to UAE-only targeting [S99].
 
@@ -214,7 +215,7 @@ Pages carry no "last updated" date unless stated.
 - Appeal after fixing or if the review was wrong; by ad group or
   campaign, not all at once [S99].
 - Wait 24 hours between appeals on the same ads; each ad gets three
-  appeals, then contact Google Ads support [S99].
+  appeals, then the client contacts Google Ads support [S99].
 - From 2026-07-21, in-account appeals do not cover decisions over
   six months old [S99].
 - Account suspension appeals are on separate pages not opened

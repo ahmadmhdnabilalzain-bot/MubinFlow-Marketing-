@@ -127,9 +127,9 @@ The legal map:
 - [Electronic marketing: choosing](electronic-marketing-choosing.md):
   which channel, message type and send window.
 - [SMS sender IDs and opt-out](sms-sender-ids-and-opt-out.md): read to
-  register an AD- sender ID, set the send window (our default
-  09:00 to 18:00; TDRA outer limit 07:00 to 21:00), or answer
-  a blocked or undelivered promotional text.
+  register an AD- sender ID, set the send window (advise 09:00 to 18:00;
+  TDRA outer limit 07:00 to 21:00), or answer a blocked or undelivered
+  promotional text.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
 - [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):

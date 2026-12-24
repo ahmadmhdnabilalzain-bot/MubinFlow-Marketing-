@@ -139,8 +139,8 @@ specification, RFC 9989 (May 2026) [S31200].
   domain to publish a TXT at `client.ae._report._dmarc.thirdparty.com`
   with the value `v=DMARC1;`, or conforming receivers do not send them
   [S37808]. The report service publishes that record in its own zone;
-  the client's administrator adds nothing for it. Ask the service to
-  confirm the record exists before relying on its mailbox.
+  the client's administrator adds nothing for it. Check by DNS
+  lookup that the record exists before relying on its mailbox.
   - The check, RFC 9990 section 4 [S40305]: the receiver takes the
     host of the `rua` address, prepends `_report._dmarc`, prepends
     the client's domain, and asks for a TXT record. A record that

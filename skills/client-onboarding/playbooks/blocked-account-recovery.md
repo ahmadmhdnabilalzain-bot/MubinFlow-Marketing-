@@ -47,8 +47,8 @@ Each line: hour, owner, action, done when.
   Done when each row has an owner and a route.
 - H1 to H3, client: screenshots of the notice, page and account ids.
   Done when the folder holds them, dated.
-- H2 to H4, onboarding: a read-only or partner request for exports to
-  the owner of record. Done when it is sent.
+- H2 to H4, client: sends the owner of record a request for read-only
+  or partner exports. Done when it is sent.
 - H3 to H6, client: confirm the Page admin role, add a second admin.
   Done when two admins show.
 - H4 to H8, client: request the platform's review as admin. Done when

@@ -56,7 +56,7 @@ matching rules: [Instagram controls][ig] and [settings by platform][ms].
    on the live rule, not only on paper.
 6. Run the sheet on one low-traffic post or a test channel, never on
    the main post first. Done when caught and kept both match the sheet.
-7. Review the first day's held or hidden items by hand; restore the
+7. Review the first day's held or hidden items one by one; restore the
    wrong ones; change the list; rerun steps 3 to 5 for each change.
    Done when no honest comment was lost in 24 hours.
 8. Log the list version, test date and result. A list is retested

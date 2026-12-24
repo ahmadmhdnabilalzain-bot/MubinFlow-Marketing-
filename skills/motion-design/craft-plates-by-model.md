@@ -48,6 +48,9 @@ studio (`push`, `parallax`) is cheaper and steadier than a film plate
 for most type moments. Ask a film model only when the ground itself
 must move: steam, light, cloth, water, a city at dusk.
 
+Each spec names its script line, viewer and the change wanted in them; the
+patterns below show the form only, never a subject to reuse.
+
 ## Nano Banana 3: still plates and elements
 
 The model reads full sentences about what the picture is for, one clear
@@ -170,19 +173,6 @@ particles or liquid: they come from the model or from footage.
 - A picture reference can carry the brand's look (`style` role); it
   never carries a logo to be reproduced, because the model will warp
   it ([MG-P1](craft-lines.md)).
-
-## UAE examples
-
-- **Clinic**: Pattern A, cream clean zone, `lower-third` for the
-  consultant, a 9-frame dissolve at the chapter break; no sparkle.
-- **Real estate**: a film plate of the skyline at blue hour (Pattern
-  E with `push-in`), figures by `counter`, the price held still.
-- **Café**: Pattern D steam loop under a `headline`; Arabic and English
-  lines as one `bilingual-pair`.
-- **Retail**: Pattern C teal ground, `recipe-offer-badge` for a
-  Ramadan offer, the dates held for their reading time.
-- **App**: no model draws the screen; a captured screen in a device
-  frame ([MG-U2](craft-lines.md)), a `pinned-label` on the one control.
 
 ## Checks on a plate before it goes in
 

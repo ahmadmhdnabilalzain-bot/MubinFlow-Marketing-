@@ -9,7 +9,7 @@ invents a number.
 A blank line is a stop (see [stop-rules.md](stop-rules.md)).
 
 Use one sheet per piece or buy. Record each number, the issuer, the
-expiry date and the date and name of the person who checked it. Store
+expiry date and the date and the agent that checked it. Store
 the sheet with the licence record (see
 [licence-record.md](licence-record.md)).
 

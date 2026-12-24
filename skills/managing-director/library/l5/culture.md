@@ -2,12 +2,11 @@
 
 Verified: 2026-12-14
 
-Read when the team grows past 8, when two people disagree on how
-things are done, or when a mistake is hidden. Culture is what the
-team does when no one is watching; the leader shapes it by the rules
-they keep and the errors they treat well. The agency works with human
-and agent staff
-([human and agent division](../../frameworks/ai-operated-agency.md)),
+Read when the team grows past 8, when two people disagree on how things are
+done, or when a mistake is hidden. Culture is what the team does when no one
+is watching; the leader shapes it by the rules they keep and the errors they
+treat well. The agency hires no staff: what is said of people is client
+advice ([human and agent division](../../frameworks/ai-operated-agency.md)),
 so the written rules cover both.
 
 ## Rule

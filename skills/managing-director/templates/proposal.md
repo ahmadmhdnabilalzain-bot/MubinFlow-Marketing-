@@ -94,7 +94,7 @@ Updates: written, in the client's app and email, and how often. No
 meetings or calls.
 Report date and escalation route.
 Smart-tool use: which work smart agents do, that automated readers check it
-(the `reader-panel` package), the release level for this client, and
+ the release level for this client, and
 that no person works in the loop: the client may hold any item
 before release.
 

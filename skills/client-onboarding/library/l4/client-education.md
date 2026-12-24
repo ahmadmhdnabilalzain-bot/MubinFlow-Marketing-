@@ -15,7 +15,7 @@ rule from "Review rounds"; choice from "Choosing".
 ## The guide
 
 One page, plain words, Arabic and English if the client reads both:
-1. The path: brief, draft, the free round, approval, live. One free
+1. The path: brief, draft, the change round, approval, live. One
    round on each social piece, two on a website or logo.
 2. Who approves what: one named approver per type (see
    [stakeholder map](../../frameworks/stakeholder-map.md)).

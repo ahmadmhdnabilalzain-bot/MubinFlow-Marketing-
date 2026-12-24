@@ -67,7 +67,7 @@ data [S9303].
 - Full clean and load: list over 500 rows, any CRM move, any list the
   client calls "old".
 - Manual review: under 200 rows from a form the client can show; the
-  script still runs, then a person scans the report.
+  script still runs, then the agent reads the report.
 - Do not migrate: no consent record and no way to ask people again.
   Near alternative "send one opt-in email first": only when the
   original basis allowed contact for that purpose; else it is itself

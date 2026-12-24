@@ -46,8 +46,7 @@ What the page does not say [unverified]
 - It does not list the countries where ads are sold or shown. The
   separate availability page lists the UAE for advertisers (see
   [paid placements](../ai-search/paid-in-answers.md)); whether a UAE
-  user sees ads is not stated. Ask OpenAI's ads team in writing and
-  keep the reply.
+  user sees ads is not stated. Ask the client to get OpenAI's written answer.
 - It does not state the label shown to users beside an ad. Ask.
 
 Destination and advertiser rules that bite UAE work [S127]
@@ -68,14 +67,13 @@ Destination and advertiser rules that bite UAE work [S127]
 
 - At Google Marketing Live 2025 Google said it was expanding ads in AI
   Overviews to desktop and bringing ads to AI Mode [S130].
-- Google's help page, read 2026-12-14 [S18406], lists the countries
-  for ads within AI Overviews and AI Mode: United States, Australia,
-  Canada, India, Indonesia (AI Overviews only), Kenya, Malaysia, New
-  Zealand, Nigeria, Pakistan (text ads only), Philippines and
-  Singapore, in English only. The UAE is not on the list, and the
-  page says the list may not be exhaustive. So an ad inside the AI
-  answer for a UAE audience is not planned; ask the Google rep in
-  writing before promising it.
+- Google's help page, read 2026-12-14 [S18406], lists the countries for ads
+  within AI Overviews and AI Mode: United States, Australia, Canada, India,
+  Indonesia (AI Overviews only), Kenya, Malaysia, New Zealand, Nigeria,
+  Pakistan (text ads only), Philippines and Singapore, in English only. The
+  UAE is not on the list, and the page says the list may not be exhaustive.
+  So an ad inside the AI answer for a UAE audience is not planned; do not
+  promise it without the rep's written answer to the client.
 - Ads above or below an AI Overview run in every country where AI
   Overviews are shown, so standard Search ads still reach UAE users
   next to the answer [S18406].
@@ -120,7 +118,7 @@ Destination and advertiser rules that bite UAE work [S127]
    the client in writing. OpenAI bars these for UAE advertisers
    today [S8900], and the UAE sector approvals still apply (see the
    sector files).
-3. Ask the platform rep in writing: is the UAE an eligible market,
+3. The client asks the platform rep in writing: is the UAE an eligible market,
    which categories, what label users see. Done when the reply is on
    file with its date.
 4. Check the destination: no messaging-chat link, no Instagram URL for
@@ -143,7 +141,7 @@ Destination and advertiser rules that bite UAE work [S127]
 Rimal Roastery wants a ChatGPT ad for gift hampers linking to its
 WhatsApp chat. Hampers are a consumer good, so the category is open
 [S127]. The chat link is not: use the hamper page and keep WhatsApp as
-a contact option on it [S127]. Ask OpenAI for UAE eligibility first.
+a contact option on it [S127]. The client asks OpenAI first.
 
 ## Choosing
 

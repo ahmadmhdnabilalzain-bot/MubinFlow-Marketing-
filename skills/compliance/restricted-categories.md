@@ -163,8 +163,8 @@ with no number [S80]. The text that fits is Art. 33(9): promotion of
 
 Operating rule: no vape, pod, e-liquid or accessory content, owned or
 paid or influencer, including "we do not sell to minors" teasers. Retail
-price lists on the client's own site are a person's decision, not the
-agent's [judgment].
+price lists on the client's own site are the client's
+decision, not ours [judgment].
 
 Failure mode: a client says "vapes are legally sold, so we can post
 them". Sale and advertising are separate questions; the ban applies to

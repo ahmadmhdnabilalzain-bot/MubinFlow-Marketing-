@@ -1,7 +1,7 @@
 # Playbook: decide resources and capacity with operations
 
 Trigger: a proposal that needs capacity, utilisation outside the band for
-two months, a vacancy, or a request for a freelancer or a new tool.
+two months, or a request for a new tool.
 
 Inputs: `ops-review`, `resource-confirmation` (people, hours and tools
 confirmed for a client) and resource plan from the Operations Manager,
@@ -18,15 +18,13 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
    check, is the limit. Done when one constraint is named; AI
    agents scale output, so measure the checks' turnaround too.
 3. **Choose the move**, in this order: reduce waste (rework, meetings),
-   re-sequence, add AI agent capacity with its review time, use a
-   freelancer, hire. Done when the cheapest move that holds quality is
+   re-sequence, add AI agent capacity with its review time, or give an
+   honest new date. Done when the cheapest move that holds quality is
    chosen and costed.
 4. **Test economics.** The move pays back within six months at current
    margin, or the work is declined. Done when cost per month and
    expected extra fees are shown.
-5. **Decide and set limits.** You decide freelancer engagements over 90
-   days and the Operations Manager short ones, inside order budgets; a
-   hire or other new paid spend needs the owner ([decision rights](
+5. **Decide and set limits.** New paid spend needs the owner ([decision rights](
    ../frameworks/decision-rights.md)).
 6. **Gate new work.** A proposal is accepted only if the load after
    signing stays under 85% for each role. Done when the Operations
@@ -34,12 +32,9 @@ hours plan from the proposal, time-tracking data, pipeline forecast.
 
 ## Decision points
 
-- Hire versus freelancer: hire when a role is needed above 60% of a full
-  week for six months or more; otherwise freelancer. [judgment]
 - Utilisation above 85% for two months: stop selling, then add
-  capacity; a team at that level makes errors and leaves.
-- Utilisation below 60% for three months: fill with the pipeline, cut
-  freelancers first, then review headcount.
+  capacity; checks slip at that load.
+- Utilisation below 60% for three months: fill with the pipeline.
 - AI agents: add capacity only where automated readers can
   check the output within the turnaround promised to the client.
 
@@ -66,8 +61,6 @@ the start date.
 
 - Selling capacity you do not have: new signings delay everyone. Gate
   at signature.
-- Hiring on a peak: Daleel-style summer peaks (fictional) end in
-  September; use contractors for seasonal peaks.
 - Ignoring the checking bottleneck: output doubles, checks do not.
 
 ## Effort

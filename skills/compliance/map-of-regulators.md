@@ -92,8 +92,9 @@ supervises media activity; where none exists, the federal body acts
   from the Dubai Media Council there [S6].
 - Abu Dhabi: the Creative Media Authority licenses media entities and
   freelancers in the twofour54 creative zone [unverified]. For other
-  Abu Dhabi activity, ask the licensing authority which body applies.
-- Other emirates: not researched. Ask the licensing authority.
+  Abu Dhabi activity, the client asks which
+  body applies.
+- Other emirates: not researched. The client asks.
 - A media-free-zone licence is valid for activity inside the zone's
   geographic border; outside it, national law applies [S1].
 
@@ -156,8 +157,8 @@ competent authority specifies [S2].
 ## Decision rules
 
 - Business in a free zone, audience on the mainland: apply the content
-  rules in full; confirm with the free zone authority that its licence
-  allows the advertising activity. [judgment]
+  rules in full; the client confirms with the free zone authority that its
+  licence allows the advertising activity. [judgment]
 - Business in DIFC or ADGM selling a financial product: stop; this is
   a financial-promotion question for the client's own licensed
   compliance officer, in writing.

@@ -2,8 +2,8 @@
 
 Use when the contract pack is prepared, after
 [contract, scope and hand-off](../../playbooks/contract-scope-handoff.md)
-and before any client data moves. Describes practice: the client's and
-the agency's advisers confirm the wording; no clause here is legal
+and before any client data moves. Describes practice: the client's
+adviser confirms the wording; no clause here is legal
 advice or a claim of compliance.
 
 Decision rule: sign the smallest set of clauses that covers what the
@@ -34,7 +34,7 @@ Map: set from "The set"; what each guards in the table; choice from
    [brand audit](brand-audit.md)).
 5. Authority: the signatory warrants authority; platform terms such
    as Meta's customer-list warranty rest on this [S9300].
-6. Scope and rounds: counts, the free rounds, and that other extra
+6. Scope and rounds: counts, the rounds, and that other extra
    work is a new order; no change order.
 7. Termination and hand-back: notice, final invoice, data return.
 8. Claims and approvals: who approves regulated claims; the agency

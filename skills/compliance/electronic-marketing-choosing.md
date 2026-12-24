@@ -12,9 +12,9 @@ picks themselves are agency judgment [judgment].
 ## Choosing
 
 Pick the channel by what proof of consent the list carries.
-- No consent record for the channel: send nothing on it. Email consent
-  does not carry over to SMS or WhatsApp; ask on the channel that has
-  consent, then record the reply (section 10 of the main file).
+- No consent record for the channel: send nothing on it. Email consent does
+  not carry over to SMS or WhatsApp; the client asks at its form, till or
+  page, then records it (section 10 of the main file).
 - Consented email list, wants a promotion: email, with a working
   sender, an unsubscribe link and a 24-hour stop (section 5).
 - Consented SMS list: promotional route, AD- sender, free stop reply,

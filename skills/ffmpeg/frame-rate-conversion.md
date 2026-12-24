@@ -80,8 +80,8 @@ ffprobe -v error -select_streams v:0 -count_frames -show_entries \
 The count is 100 (2 s at 50 fps). `mi_mode=mci` is motion-compensated
 interpolation: smooth, with artefacts on overlapping motion, text and
 repeating patterns; `mi_mode=blend` is a cheap cross-blend that
-smears [S2]. It is slow. Rule: interpolate only for slow motion of
-simple scenes, and always give a viewer the result to judge; text
+smears [S2]. It is slow. Rule: interpolate only
+simple scenes, and always give a reader agent the result to judge; text
 over a moving background warps.
 Depart when: the source is already high frame rate: slow it natively.
 Never promise smooth slow motion from 25 fps.

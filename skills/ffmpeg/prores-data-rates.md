@@ -1,12 +1,11 @@
 # ProRes data rates and storage budgets
 
 Verified: 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (`prores_ks`). Every
+`sh` block ran on the [test bench](test-bench.md).
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
-
-`sh` block ran on the [test bench](test-bench.md).
 
 Read for: how big a ProRes master will be, how much disk a job needs,
 and whether a file's reported bitrate fits the flavour it claims.

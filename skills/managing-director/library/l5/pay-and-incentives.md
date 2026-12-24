@@ -1,5 +1,7 @@
 # Pay bands, bonus design and the review cycle
 
+Advice for a client only: the agency hires no staff and pays no bonus.
+
 Verified: 2026-12-14
 
 Read when a hire needs an offer, a person asks for a rise, or the

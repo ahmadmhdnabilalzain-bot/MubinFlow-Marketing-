@@ -99,8 +99,8 @@ compliance owner before it is processed.
   copies, make drafts and proofs, write command logs and judging
   notes, run the bundled scripts.
 - Prepared for the client to release (release level, LEDGER 4a): any
-  final file sent to a client, anything published, any spend on a
-  rented machine above the approved budget.
+  final file sent to a client, anything published.
+- The owner's: any spend on a rented machine above the approved budget.
 - Never: overwrite a source file; run `-y` on a path that holds a
   source; encode client footage on a machine the owner has not
   approved; claim a platform will accept a file; assert smoothness,

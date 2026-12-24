@@ -86,7 +86,7 @@ ffmpeg -i in.mp4 -vf \
 ```
 
 This pans left to right over the 10 s. Real tracking needs
-coordinates from a person or a detector; the agent does not guess a
+coordinates from the job sheet or a detector; the agent does not guess a
 subject position, it asks the creative director for the box or uses
 the face or product box the job sheet supplies. Trap: a crop box
 that is not an even number; and one that moves by a fraction of a

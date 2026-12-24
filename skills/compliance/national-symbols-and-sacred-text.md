@@ -63,7 +63,7 @@ United Arab Emirates Flag Guidelines on the government portal
    [judgment][S197].
 3. Quran verses, "Bismillah" and divine names: not on single-use
    items (cups, sleeves, bags, wrappers, flyers). No UAE rule on this
-   was found: ask counsel and use plain greetings [judgment].
+   was found: use plain greetings [judgment].
 4. Where no rule was found, say "no published rule found" in the
    memo and ask the client's UAE counsel, in writing.
 

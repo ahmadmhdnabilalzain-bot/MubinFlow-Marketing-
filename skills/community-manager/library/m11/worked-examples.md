@@ -1,5 +1,7 @@
 # Worked examples (invented businesses)
 
+> Advice only: not a service we sell. Do not offer it.
+
 Invented UAE businesses; no real client, figure or person. Dates and
 season confirmed on the day.
 

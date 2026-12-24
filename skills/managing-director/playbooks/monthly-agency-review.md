@@ -24,9 +24,9 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 5. **Read delivery quality.** First-time approval rate, client-reported
    errors, on-time delivery, escalations. Done when each miss has a
    cause named at the process level, not a person.
-6. **Read capacity.** Utilisation by role, hours over plan, freelancer
-   spend, vacancies. Done when hiring or load decisions are made (see
-   [resources and capacity](resources-and-capacity.md)).
+6. **Read capacity.** Agent runs, hours over plan and the queue. Done when
+   load is decided and each honest new date is given (see [resources and
+   capacity](resources-and-capacity.md)).
 7. **Read pipeline and risk.** Coverage, wins, losses and reasons;
    the top five risks. Done when any risk at priority 6 or more has a
    dated action.
@@ -40,7 +40,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
   (a new sheet), record it and act, or end it ([portfolio
   management](portfolio-management.md)).
 - Utilisation above 85% for two months: stop new work or add capacity.
-- Cash under two months of fixed costs: freeze hiring, chase
+- Cash under two months of fixed costs: freeze new spend, chase
   receivables, review annual prepayments.
 - A metric turned red with no cause found: put the investigation as the
   first action with a 5-day deadline.
