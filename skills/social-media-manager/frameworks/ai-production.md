@@ -33,14 +33,15 @@ and brief a person.
    written consent; a synthetic voice is labelled where the platform
    asks.
 6. Product shots: generated only if the product is shown accurately;
-   otherwise film it.
+   otherwise
+   use the client's own photo or footage.
 7. People: never as a patient, customer, doctor or technician; never
    with a real person's face or voice without consent.
 
 ## Method
 
 1. Decide by the brief: is the shot true to life and a claim? If yes,
-   film it.
+   use the client's own photo or footage; we do no shoots.
 2. Run the pre-flight of the media-generation pack before each attempt.
 3. Look at every output: Arabic lettering, hands, product shape,
    cultural slips, brand colours, wrong text.

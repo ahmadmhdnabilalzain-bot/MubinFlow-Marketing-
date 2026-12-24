@@ -40,13 +40,13 @@ length and posting time, not from a new idea or a new cut.
 
 ## Worked mini-example
 
-Daleel Home Care films one technician video: "Why your AC drips". The
+Daleel Home Care sends one technician video it filmed: "Why your AC drips". The
 master is 9:16. The same cut goes to Instagram Reels, TikTok and
 Facebook Reels at 9:16, to YouTube Shorts, and as a cropped 4:5 feed
 version where the picture allows. The caption keeps one message in
-Arabic with English captions; the Instagram tag set is five tags, the
+English (Arabic too only if the brief asks); the Instagram tag set is five tags, the
 other platforms take fewer. Cover frames are set so the Instagram grid
-square reads. One shoot, one idea, one calendar id, one log line per
+square reads. One video, one idea, one calendar id, one log line per
 platform.
 
 ## Failure modes
