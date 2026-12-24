@@ -20,7 +20,7 @@ measured.
 - Keep the tested social rule; refresh generated files
 - Join the Muse Video 2 guide and the title kit
 
-Ingest journal: 847 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 849 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
