@@ -254,3 +254,8 @@ Their faults are in the sections above, under the short names.
 - docs/ledger/rules-in-force.md line 1702: said: 4sx: Marketing shows as Live;
   now: not mended (generated file); why: 5bk: no readiness mark; 4sx is not
   marked as replaced in part.
+
+## Sweep 10
+
+- docs/ledger/rules-in-force.md line 1702: Sweep 9 clash now mended: a
+  supersede row keeps only the Start link of 4sx.
