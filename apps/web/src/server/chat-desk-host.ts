@@ -8,6 +8,7 @@ import { chatStandIn } from "./chat-standin";
 import { chatDesk, type ChatDesk } from "./chat-desk";
 import { deskEngine } from "./chat-desk-engine";
 import { kit } from "./host";
+import { talkStoreRefusal } from "./talk-store-start";
 import { loadServer } from "./load";
 import { records } from "./chat";
 
@@ -43,9 +44,15 @@ async function team(client: string, talk: string, cause: string) {
  * folder (the run folder when none is named), as every service does;
  * memory only when no folder exists at all. */
 export async function deskRecords() {
+  // the database is named only once the host is open
+  if (process.env["MARKETING_HOST"] === "prod") await kit();
   const m = await loadServer<typeof import("./social-view-node")>(
     "social-view-node.ts");
-  return m.serviceRecords() ?? records();
+  const kept = m.serviceRecords();
+  if (kept) return kept;
+  const refusal = talkStoreRefusal(process.env, "file");
+  if (refusal) throw new Error(refusal);
+  return records();
 }
 
 async function make(): Promise<ChatDesk> {

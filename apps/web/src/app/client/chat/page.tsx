@@ -194,7 +194,8 @@ export default async function Messages({ searchParams }: {
         : th && th.entries.length > 0 && !teamQ ? <p className="app-t-small"
           data-testid="no-reply">{t("noReply")}</p> : null}
       {scene?.ok && sceneJob ? <JobScene job={sceneJob}
-        card={{ ...scene.value, turns: sceneTurns }} lang={lang} live={sceneLive} /> : null}
+        card={{ ...scene.value, turns: sceneTurns }} lang={lang}
+        live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
         <form action={approveChat}>{svcField}<Button type="submit"
           data-testid="approve">{c("approve")}</Button></form>
