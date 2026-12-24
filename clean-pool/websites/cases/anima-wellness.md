@@ -85,7 +85,8 @@ Their code was not read; this is read from the pictures.
 - Colour: walls #565c78, floor #424f7d, words #f3f6fa; rust chair, cream
   niche, dark wood door. Darkened corners and faint grain.
 - Type: a geometric sans with one word in italic serif ("journey", "Safe
-  place"); headline about 47 px on a 1280 px page (estimate).
+  place"); headline about 71 px
+  on an 80 px line, body about 21 px, at 1920 wide (measured on a still).
 - Layout: words on one side or centred, object on the other, wide margins,
   fixed header, sound at bottom left and scroll hint at bottom right.
 ## 8. Pointer, sound, phone, load

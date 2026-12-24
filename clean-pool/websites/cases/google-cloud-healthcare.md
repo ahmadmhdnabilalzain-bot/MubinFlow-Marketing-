@@ -74,6 +74,8 @@ Whether the models are live 3D or baked is not known.
   per demo (read by eye).
 - Type: a rounded geometric sans; headline 2 to 3 lines, first line in the
   accent colour; small grey body in cards; step label "01 - Challenge".
+  Headline lines sit about 5.6% of the film width apart; px size unmeasured
+  (the film is shown inside another page).
 - Layout: words on the left half, cards docked bottom right, home button
   top right, much white.
 ## 8. Pointer, sound, phone, load

@@ -66,7 +66,8 @@ Drawn 2D art with flat shading and black lines; no 3D model is seen.
 - Material: flat colour, black outline, no texture or gradient.
 - Colour (by eye): near black #141414, cream #fbf8ef, orange #ff6d38,
   violet #7b78ff, green #00a651, lime #c2ff5c for the action alone.
-- Type: very heavy rounded grotesque, tight, very large; small copy regular.
+- Type: very heavy rounded grotesque, tight, very large; small copy regular;
+  px sizes unmeasured (the page is seen inside another page).
 - Layout: black menu pill centred at the top with a lime button beside it;
   claims centred, or text on the left with the guide filling the right.
 ## 8. Pointer, sound, phone, load

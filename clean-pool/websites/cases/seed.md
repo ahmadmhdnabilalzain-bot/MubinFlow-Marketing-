@@ -79,7 +79,8 @@ The home page loads no 3D model file, so these read as films and pictures.
 - Colour: hero ground #0f160e, page sage #eff1e3, cards #f2f4e6, deep green
   buttons, one lime offer pill.
 - Type: a plain grotesque in regular weight with a small monospaced face for
-  labels; hero headline about 31 px on a 35 px line at 1280 x 720.
+  labels; at 1920 wide the
+  hero headline is about 47 px on 53, the line under it about 16 px.
 - Layout: wide margins, four across on desktop and two on the phone, corners
   of about 24 px, one block to a screen.
 ## 8. Pointer, sound, phone, load

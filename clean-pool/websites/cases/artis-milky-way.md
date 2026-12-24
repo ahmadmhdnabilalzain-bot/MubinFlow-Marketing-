@@ -67,8 +67,8 @@ Real-time 3D: two canvases, no model files seen.
 - Material: ice, fire, water and soft cell, each with its own shine.
 - Colour: space #060612, pale cloud, teal pond (about #2a7060), cell
   #122a2a, white text, pale yellow for menu and badge.
-- Type: Figtree and Geist; story text about 34 px on 47 px at 1920 wide,
-  loader digits about 230 px tall, small spaced capitals for chapter names.
+- Type: Figtree and Geist; story text about 31 px on 42 at 1920 wide,
+  loader digits about 215 px tall, small spaced capitals for chapter names.
 - Layout: subject dead centre, caption lower left, controls in one row top
   right, chapter dots down the right edge with the current name.
 ## 8. Pointer, sound, phone, load
