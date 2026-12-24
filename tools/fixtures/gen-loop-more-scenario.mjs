@@ -6,6 +6,7 @@
 // the renders are fakes (USD 0). Part A: the shipped hold. Part B: the
 // hold open in a test config only.
 //   node --import tsx tools/fixtures/gen-loop-more-scenario.mjs
+import { ruleAnswer } from "../lib/rule-read-standin.mjs";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -50,8 +51,15 @@ async function talk(title, config) {
 
 async function plan(title, config) {
   const sent = [];
-  const post = async (q) => { sent.push(q.body.includes("Review against")
-    ? "review" : "draft");
+  const post = async (q) => {
+    if (q.body.includes("Rule read.")) {
+      const said = JSON.parse(q.body).messages.map((m) => [m.content].flat()
+        .map((c) => c.text ?? c).join("")).join("");
+      return { status: 200, body: JSON.stringify({ content: [{ text:
+        ruleAnswer(said) }] }) };
+    }
+    sent.push(q.body.includes("Review against")
+      ? "review" : "draft");
   const rev = q.body.includes("Review against");
   const text = rev ? JSON.stringify({ adjustments: [], checked: [...q.body
     .matchAll(/## segment ([^\s\\]+)/g)].map((m) => ({ segment: m[1],
