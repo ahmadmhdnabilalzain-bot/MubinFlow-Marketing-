@@ -206,6 +206,7 @@ Frameworks (domain knowledge):
   changed Trends page comes up.
 - [Sources and limits](frameworks/sources-and-limits.md): a gap.
 - [Public figures](frameworks/reading-public-figures.md): `public_read`.
+- [Outlier study](frameworks/outlier-study.md): posts worth learning from.
 - [Language and search](frameworks/language-and-search.md): terms.
 - [Social search](frameworks/social-search.md): found inside TikTok,
   Instagram, YouTube.

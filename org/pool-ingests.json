@@ -35467,6 +35467,359 @@
     "social-campaigns",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file":
+    "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+   "sha": "7a7ee0d65ba70a16",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 24,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/generation-specialist/sources.md",
+   "sha": "b088259d9080fe02",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "social-content",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/trend-analyst/frameworks/outlier-study.md",
+   "sha": "3d8319a14c14f416",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
+  },
+  {
+   "file": "skills/trend-analyst/SKILL.md",
+   "sha": "9590b2f9f097c0f0",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/trend-analyst/sources.md",
+   "sha": "5a0bee31762ba420",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content"
+   ]
+  },
+  {
+   "file": "skills/creative-director/library/ambition/three-lenses.md",
+   "sha": "d3dfa0d70d2157fc",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 6,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/creative-director/library/ambition/index.md",
+   "sha": "8f056b43e9a575d6",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content",
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/creative-director/ambition-index.md",
+   "sha": "5e7cb152bc238ac1",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/creative-director/library/ambition/three-lenses.md",
+   "sha": "45a48d6e60bd26d5",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 7,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 1,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 1,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-content",
+    "social-campaigns"
+   ]
   }
  ]
 }

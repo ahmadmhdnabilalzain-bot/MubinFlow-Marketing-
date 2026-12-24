@@ -17,7 +17,7 @@
   ]},
   {"file":
    "ambition-index.md",
-   "hash":"bd55e5c0be",
+   "hash":"603ae763b8",
    "tags":[
    "ambition","library","direction","first","read","idea","index","best"
   ],"sections":[
@@ -1538,7 +1538,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"ac3742534a",
+   "hash":"2635f2df5c",
    "tags":[
    "direction","ambition-index","files","ambition","before-after-ideas",
    "best","check","direction-self-check"
@@ -1557,6 +1557,16 @@
    [33,2,"The brief line"],
    [40,2,"Reviewing for ambition"],
    [48,2,"Failure modes"]
+  ]},
+  {"file":
+   "three-lenses.md",
+   "hash":"848b041b04",
+   "tags":[
+   "work","lenses","name","task","borrow","check","costs","deeper"
+  ],"sections":[
+   [1,1,"Three lenses before you start: higher, deeper, wider"],
+   [11,2,"The lenses"],
+   [23,2,"Keep it honest"]
   ]}
  ]},
  {"dir":"library/j1","files":[

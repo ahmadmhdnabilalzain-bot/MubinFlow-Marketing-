@@ -12,6 +12,8 @@ library/ambition/index.md).
 
 - [How the best direct](library/ambition/how-the-best-direct.md): read
   first; what leaders' creative has in common.
+- [Three lenses](library/ambition/three-lenses.md): read first on any
+  task beyond a small fix; higher, deeper, wider.
 - [Make big, then check](library/ambition/make-big-then-check.md): read
   before a brief is sent to a maker; the order of work.
 - [Before and after: ideas](library/ambition/before-after-ideas.md):

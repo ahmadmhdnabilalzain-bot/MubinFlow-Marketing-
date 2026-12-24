@@ -13132,6 +13132,66 @@
    "match": "docs/standards/knowledge-pack.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "skills/generation-specialist/sources.md",
+   "services": [
+    "website",
+    "social-content",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/trend-analyst/sources.md",
+   "services": [
+    "social-content"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": [
+    "skills/creative-director/library/ambition/three-le",
+    "nses.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
+  },
+  {
+   "match": "skills/creative-director/library/ambition/index.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "social-content": {
+     "segment": "craft"
+    }
+   }
   }
  ]
 }
