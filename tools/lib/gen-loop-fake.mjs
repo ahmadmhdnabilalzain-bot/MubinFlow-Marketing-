@@ -10,6 +10,17 @@ import { PassThrough } from "node:stream";
 const FULL = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
   haiku: "claude-haiku-5-5" };
 
+/** The words a task says the prompt must hold, as a writer that does as
+ * told appends them to what it wrote. */
+export function withFixed(task, text) {
+  // the command line may carry the task as JSON text: its breaks too
+  const plain = String(task).replace(/\\n/g, "\n");
+  const got = /The prompt holds these words exactly:\n([\s\S]*?)(\n\n|"|$)/
+    .exec(plain);
+  const lack = (got?.[1].split("\n") ?? []).filter((l) => !text.includes(l));
+  return lack.length ? `${text} ${lack.join(" ")}` : text;
+}
+
 export function stepOf(system) {
   if (/Review (against the same segments|this reply)/.test(system)) {
     return "review";
@@ -36,6 +47,13 @@ const ANSWER = {
   text: "ADJUSTED v2 (opening shortened)" }),
 };
 
+function obeyed(step, task, text) {
+  if (step === "draft") return withFixed(task, text);
+  if (step !== "adjust") return text;
+  const j = JSON.parse(text);
+  return JSON.stringify({ ...j, text: withFixed(task, j.text) });
+}
+
 /** A fake `claude`: pass to `useSpawn`; `log` collects the calls. */
 export function fakeClaude(log) {
   return (_cmd, args) => {
@@ -53,7 +71,8 @@ export function fakeClaude(log) {
         : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
-      const result = ANSWER[step](task) + standInBar(task);
+      const result = obeyed(step, task, ANSWER[step](task))
+        + standInBar(task);
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

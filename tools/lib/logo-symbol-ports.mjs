@@ -16,7 +16,7 @@ import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
 import { READER } from './people-read.mjs';
 import { sha } from './logo-symbol.mjs';
-import { roundMeter } from './logo-rounds.mjs';
+import { roundMeter, ROUNDS } from './logo-rounds.mjs';
 import { letterName } from './lettering-pick.mjs';
 
 const ACTIONS = ['logo-mark'];
@@ -229,6 +229,8 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
     }
     const r = await made({ job, d, dir }, { kind: 'picture',
       madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
+      // each candidate is one seed of the one reviewed prompt
+      draws: ROUNDS.candidates,
       premakeConfig: d.premake, model, task: request.body.prompt },
     'logo-symbol-prompt', 'media-generation', { render });
     passed.set(request.id, [...drawn.keys()].at(-1));

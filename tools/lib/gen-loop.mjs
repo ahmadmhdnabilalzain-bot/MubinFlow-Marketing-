@@ -21,7 +21,7 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
 import { openPool } from "./gen-loop-pool.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
-import { FOLLOWED, fixedWords, followedOf, missingWords, recordPlan }
+import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
   from "./loop-record.mjs";
 import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
   STEPS } from "./gen-loop-record.mjs";
@@ -77,6 +77,9 @@ const handed = (ctx, verb, task) => {
   return craft ? `${craft.text}\n\n${task}` : task;
 };
 
+/** The job as every step reads it: its task and its fixed words. */
+const jobWords = (ctx) => `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
+
 const mark = (r, name, status) => r.steps.push({ name, status });
 
 /** A prompt held to the pre-make rules before it is rendered. */
@@ -91,7 +94,7 @@ async function draftStep(ctx, media) {
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
   const bans = isWeb(ctx.job) ? g.text : "";
-  const job = `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
+  const job = jobWords(ctx);
   const task = bans ? `${bans}\n\n--- job ---\n${job}` : job;
   const first = await readAnswer((t) => ask(ctx, "draft",
     ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
@@ -106,7 +109,7 @@ const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
   parseReview(text, ctx.pool.segments));
 
 async function reviewStep(ctx, draft, media) {
-  const task = handed(ctx, "judge", `${ctx.job.task}\n\n--- draft ---\n${
+  const task = handed(ctx, "judge", `${jobWords(ctx)}\n\n--- draft ---\n${
     draft.text}`);
   // the reviewer sees what the job brings, or, for text that is a page,
   // the page shot by the port (fix-seat-sees); a made thing is judged
@@ -126,14 +129,21 @@ async function reviewStep(ctx, draft, media) {
 async function applied(ctx, draft, adjustments) {
   const list = JSON.stringify(adjustments);
   const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
-    t), handed(ctx, "write", `${ctx.job.task}\n\n--- draft ---\n${
-    draft}\n\n--- adjustments ---\n${list}`), (text) =>
-    parseAdjust(text, adjustments.length));
+    t), handed(ctx, "write", `${jobWords(ctx)}\n\n--- draft ---\n${
+    draft}\n\n--- adjustments ---\n${list}`), (text) => {
+    const got = parseAdjust(text, adjustments.length);
+    if (ctx.media) sendable(ctx.job, got.text);
+    return got;
+  });
   return { text: a.text, rows: adjustments.map((x, i) => ({ ...x,
     ...a.rows[i] })) };
 }
 
 async function adjustStep(ctx, draft, review) {
+  // a draft that may not be sent is mended like any finding (5bq)
+  const why = ctx.media ? unsendable(ctx.job, draft.text) : [];
+  review.adjustments.push(...why.map((what) => ({ what,
+    where: "the prompt", rule: "5bq" })));
   if (review.adjustments.length === 0) {
     mark(ctx.record, "adjust", "none-needed");
     return draft.text;
@@ -154,9 +164,7 @@ const makeSteps = (ctx) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
   render: async (plan) => {
-    const lacks = missingWords(plan, ctx.job.fixed);
-    if (lacks.length) throw new LoopRefusal("the reviewed prompt lacks "
-      + `the fixed words: ${lacks.join(" ")}`);
+    sendable(ctx.job, plan);
     recordPlan(ctx, plan);
     const r = await ctx.ports.render({ plan, stage: "final",
       job: ctx.job, planId: ctx.planId });
