@@ -10,9 +10,10 @@
    "question": [
     "Who approves buying a paid tool or plan for client work?"
    ],
-   "status": "owner",
+   "status": "settled",
    "answer": [
-    "Open. The CRO files were left as they are."
+    "The owner. The managing-director settles only spend inside an",
+    "order's own budget (org/settled/README.md)."
    ],
    "sides": [
     {
