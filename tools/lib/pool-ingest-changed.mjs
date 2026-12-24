@@ -16,7 +16,8 @@ import { settle, measure, judge } from "./pool-ingest.mjs";
 function check(root, items) {
   const map = loadMap(root);
   for (const r of items) {
-    const known = r.service === "common" || map.services[r.service];
+    const known = r.unserved || r.service === "common"
+      || map.services[r.service];
     if (!known || !SEGMENTS.includes(r.segment)) throw new Error(`${r.file}:`
       + ` no seat "${r.service}/${r.segment}" in the map`);
     if (generatedOf(root, r.file)) throw new Error(`${r.file} is generated`);
@@ -42,11 +43,12 @@ async function atPrior(root, j, ctx, batch, opts) {
 async function apply(root, j, ctx, batch, opts) {
   let raw = loadMap(root, true);
   for (const r of batch) {
+    j.write(r.place.target, r.incoming);
+    if (r.unserved) continue;
     const map = withRow(raw, r.place.target, r.service, r.segment, root,
       loadMap(root));
     if (map !== raw) j.write(MAP_FILE, render(map));
     raw = map;
-    j.write(r.place.target, r.incoming);
   }
   settle(root, j, ctx);
   return measure(root, ctx, opts);
@@ -108,7 +110,8 @@ export async function ingestChanged(opts) {
     const moved = prefixChanges(before.prefix, after.prefix)
       .map((c) => c.service);
     const records = batch.map((r) => ({ file: r.place.target,
-      sha: sha16(r.incoming), service: r.service, segment: r.segment, date,
+      sha: sha16(r.incoming), ...(r.unserved ? { services: [] }
+        : { service: r.service }), segment: r.segment, date,
       before: totals(before.items), after: totals(after.items),
       prefixChanged: moved }));
     if (refused || opts.dry) j.restore();

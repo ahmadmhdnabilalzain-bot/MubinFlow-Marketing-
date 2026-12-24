@@ -45,8 +45,9 @@ night, both).
    wall. Choose the lockup from the ratio, then the size.
 2. Letter height. Starting point by surface: billboards about 3 mm of letter
    per metre of reading distance; shop, site and vehicle signs 25 mm per 3
-   m; Arabic 20 per cent more [judgment]. Pass the factor: `mark-checks.mjs
-   letter 25 --mm-per-m 8.33` (a sign: 208 mm). Depart upward for a script
+   m; Arabic 20 per cent more [judgment]. Run `mark-checks.mjs
+   letter 25 --use shop` (a sign: 208 mm; add `--arabic` for Arabic).
+   Depart upward for a script
    with fine strokes, for night reading, or for a busy street; downward only
    if the
    maker's own chart says so. The factor differs by maker and by source;
