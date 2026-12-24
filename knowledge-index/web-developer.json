@@ -1482,19 +1482,19 @@
   ]},
   {"file":
    "najma-website-motion.md",
-   "hash":"1fea75d2fb",
+   "hash":"626eadbad2",
    "tags":[
-   "both-depth","motion","agree","still","cards","cro-specialist",
-   "previews","quality-reviewer"
+   "both-depth","motion","agree","cro-specialist","previews",
+   "quality-reviewer","ring-drift","round"
   ],"sections":[
    [1,1,"Website motion (website-motion)"],
    [12,2,"Motion concepts"],
    [19,2,"Previews"],
    [26,2,"Checks"],
    [34,2,"Choice"],
-   [43,2,"Apply"],
-   [48,2,"Open items"],
-   [53,2,"Hand-off"]
+   [44,2,"Apply"],
+   [49,2,"Open items"],
+   [54,2,"Hand-off"]
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
@@ -1509,7 +1509,7 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"17f1eb0368",
+   "hash":"39e7408c31",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[

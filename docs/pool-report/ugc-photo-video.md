@@ -21,7 +21,7 @@ measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 
-Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -33,7 +33,7 @@ Ingest journal: 438 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 26 | 199 KB |
 | craft | 1494 | 9908 KB |
 | taste | 41 | 131 KB |
-| studies | 966 | 5297 KB |
+| studies | 966 | 5298 KB |
 | review-bar | 267 | 1446 KB |
 | order-steps | 36 | 256 KB |
 

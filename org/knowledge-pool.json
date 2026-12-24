@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15638986
+   "bytes": 15639128
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,11 +832,11 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873421
+   "bytes": 12873526
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837143
+   "bytes": 13837248
   },
   "website/craft": {
    "files": 1723,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424557
+   "bytes": 5424662
   },
   "seo-geo/studies": {
    "files": 814,
@@ -26264,9 +26264,9 @@
      "najma-website-visuals.md": [
       "Website visuals (`website-visuals`)",
       "taken as it is: a glass tooth sculpture floatin...",
-      "1565204ececda579",
+      "8faab8106f768683",
       "studies",
-      7322
+      7427
      ],
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
@@ -45333,10 +45333,10 @@
      ],
      "najma-website-motion.md": [
       "Website motion (`website-motion`)",
-      "from real models. Why: a clinic's visitor is ne...",
-      "e3de933d2fc1efbc",
+      "on the Home page, from the model the clinic sup...",
+      "2b0072395f5d2a64",
       "studies",
-      2237
+      2267
      ],
      "site-migration-cutover-marsa.md": [
       "Example: cut-over for Marsa Furnishings (invent...",
@@ -45348,9 +45348,9 @@
      "zahra-website-build.md": [
       "Built website, one record for each build round...",
       "agree, 2026-12-13; `seo-specialist`: agree, 202...",
-      "9b40c7b5636d16e4",
+      "ec0a962b800c0693",
       "studies",
-      3410
+      3417
      ]
     },
     "frameworks": {

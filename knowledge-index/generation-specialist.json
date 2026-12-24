@@ -199,9 +199,9 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"fdf2dcb94d",
+   "hash":"bb5a990434",
    "tags":[
-   "home-hero","edit","picture","asset","page","model","tooth","words"
+   "home-hero","edit","picture","asset","home","page","model","tooth"
   ],"sections":[
    [1,1,"Website visuals (website-visuals)"],
    [13,2,"Base"],
@@ -213,11 +213,11 @@
    [86,3,"Asset home-hero-phone"],
    [105,3,"Asset home-hero-ar"],
    [124,3,"Asset kit-packshot"],
-   [143,3,"Asset services-icons"],
-   [161,2,"Prompt review"],
-   [173,2,"Alternatives rejected"],
-   [188,2,"Open items"],
-   [193,2,"Hand-off"]
+   [145,3,"Asset services-icons"],
+   [163,2,"Prompt review"],
+   [175,2,"Alternatives rejected"],
+   [190,2,"Open items"],
+   [195,2,"Hand-off"]
   ]},
   {"file":
    "qahwa-pictures.md",
