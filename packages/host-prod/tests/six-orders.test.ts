@@ -22,6 +22,10 @@ import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 
 const HOUR = 3_600_000;
+const RECEIVED = "We have your payment";
+/** A claim that made work is there to be seen. */
+const MADE_READY = new RegExp("ready (to look|to see|for you)|"
+  + "(month|concept|video|post)s? (is|are) ready", "i");
 let asked = 0;
 const reached: string[] = [];
 const LINES: string[] = [];
@@ -108,6 +112,13 @@ describe("one stand-in order of each service", () => {
     expect(errors).toEqual([]);
     // no order stops with neither the client nor the team told
     expect(first.told.length + first.team.length).toBeGreaterThan(0);
+    // one plain message at payment, and nothing is called ready while
+    // only stand-ins could have made it
+    expect(last.told.filter((t) => t.startsWith(RECEIVED))).toHaveLength(1);
+    expect(last.told.filter((t) => MADE_READY.test(t))).toEqual([]);
+    if (service === "logo-identity") {
+      expect(last.team).toContain("maker-paused (open)");
+    }
     if (service === "website") {
       expect(first.team).toContain("read-back-waiting (open)");
       expect(last.team).toContain("read-back-waiting (cleared)");

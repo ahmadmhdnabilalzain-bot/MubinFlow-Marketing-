@@ -911,6 +911,12 @@
    ]
   },
   "order": {
+   "received": [
+    "We have your payment and work on your order ",
+    "has started. Nothing is due from you now. We",
+    " will write to you here when there is someth",
+    "ing to see, or if we need anything."
+   ],
    "fact.about-the-business": [
     "a short description of your business"
    ],

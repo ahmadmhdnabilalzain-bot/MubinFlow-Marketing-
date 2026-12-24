@@ -17,6 +17,7 @@ import { paymentRecord } from "@payroll/marketing-signup";
 import { marketingRecordPlanPayment } from "@payroll/marketing/marketing";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
+import { tellReceived } from "./order-received";
 import { applyPayments, recordVerifiedPayment } from "./runner-orders";
 import type { RunnerWiring } from "./runner-steps";
 import { openLater } from "./order-retry";
@@ -198,6 +199,7 @@ export function orderStarter(h: ProdHost, machines: OrderMachine[]) {
         if (r.message) said.push(r.message);
         again ||= r.retry === true;
       }
+      await tellReceived(h, client, order);
       if (again) said.push(await openLater(h, client, order, said[0]!));
       return { ok: true, ...(first ? { first } : {}),
         ...(said.length ? { message: said.join("; ") } : {}) };

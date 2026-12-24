@@ -7,7 +7,8 @@
 // nothing is, the real makers (logo-host.ts) serve it. The order's
 // records are the host's own.
 import {
-  logoEvents, logoOrderPorts, markLogoPaid, openLogoOrder,
+  clearMatter, fileMatter, logoEvents, logoOrderPorts, markLogoPaid,
+  openLogoOrder,
   runJobs, type JobPorts, type LogoIntake, type LogoMakers,
   type WebsiteOrderPorts,
 } from "@payroll/marketing-worker-service";
@@ -61,11 +62,19 @@ export type LogoWiring = { machine: OrderMachine;
 function gated(h: ProdHost, port: WebsiteOrderPorts,
   missing: () => Promise<string[]>): WebsiteOrderPorts {
   const open = holdOrders(h, "logo", port);
+  const env = { records: pgRecords(h.db, h.time.iso) } as never;
   return { ...port, orders: async (c) => {
-    const why = await missing();
-    if (!why.length) return open.orders(c);
+    const why = await missing(), key = `${c}/maker/logo`;
+    if (!why.length) {
+      await clearMatter(env, key);
+      return open.orders(c);
+    }
     const list = await port.orders(c);
     await noteHeld(h, c, "logo", list.length > 0);
+    if (list.length) {
+      await fileMatter(env, key, { client: c, kind: "maker-paused",
+        at: h.time.iso(), reasons: [`logo: ${why.join("; ")}`] });
+    }
     const id = `logo-held:${h.time.iso().slice(0, 10)}`;
     if (list.length && !await h.alerts.book.get(id)) {
       await h.alerts.book.put({ id, rule: "tool-missing", client: null,
