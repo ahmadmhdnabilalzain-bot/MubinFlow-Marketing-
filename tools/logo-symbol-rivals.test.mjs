@@ -1,4 +1,4 @@
-// A symbol is kept unlike the rivals' logos in the client's profile.
+// A symbol is kept unlike the rivals' logos the client gave at intake.
 // Stand-in pictures and ports; nothing is paid.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -12,39 +12,35 @@ import {
 } from './lib/logo-symbol-sample.mjs';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rivals-'));
-const file = path.join(tmp, 'p.png');
-fs.writeFileSync(file, shapePicture(3));
-const doc = (name, more = {}) => ({ id: name, name, kind: 'file',
-  ref: file, sha256: 'a'.repeat(64), at: '2026-12-20T00:00:00Z',
-  order: '', service: 'logo-and-identity', ...more });
-const dossier = (documents) => ({ client: 'cafe', version: 1,
-  products: [], facts: [], approved: [], documents });
-const records = (documents) => ({ put: async () => {},
-  get: async (c) => (c === 'client-dossier' ? dossier(documents)
-    : undefined) });
+const order = (files) => {
+  const dir = fs.mkdtempSync(path.join(tmp, 'order-'));
+  fs.mkdirSync(path.join(dir, 'rivals'));
+  for (const [name, bytes] of Object.entries(files)) {
+    fs.writeFileSync(path.join(dir, 'rivals', name), bytes);
+  }
+  return dir;
+};
 const symbols = () => standInSymbols(standInGuide(tmp));
 
-test('only picture files named as a rival are read', async () => {
-  const found = await rivalPictures(dossier([doc('rival-palm.png'),
-    doc('menu.png'), doc('competitor list.pdf'),
-    doc('competitor-old.png', { removedAt: '2026-12-21T00:00:00Z' })]));
-  assert.deepEqual(found.map((f) => f.id), ['rival rival-palm.png']);
+test('every picture in the order\'s rivals folder is read', async () => {
+  const found = await rivalPictures(order({ 'b.png': shapePicture(1),
+    'a.png': shapePicture(3) }));
+  assert.deepEqual(found.map((f) => f.id), ['rival a.png', 'rival b.png']);
+  assert.deepEqual(await rivalPictures(tmp), []);
 });
 
 test('a symbol like a rival picture is refused', async () => {
-  const profile = { client: 'cafe',
-    records: records([doc('rival-palm.png')]) };
-  const ports = await withRivals(symbols(), profile);
+  const ports = await withRivals(symbols(),
+    order({ 'palm.png': shapePicture(3) }));
   const same = await makeSymbol(standInIdea(3), { sector: 'hospitality',
     ports });
   assert.equal(same.ok, false);
-  assert.match(same.faults.join(), /looks like rival rival-palm\.png/);
+  assert.match(same.faults.join(), /looks like rival palm\.png/);
   const other = await makeSymbol(standInIdea(1), { sector: 'hospitality',
     ports });
   assert.equal(other.ok, true, other.faults?.join());
 });
 
-test('a rival picture that cannot be read stops it', async () => {
-  const gone = dossier([doc('rival.png', { ref: path.join(tmp, 'no.png') })]);
-  await assert.rejects(rivalPictures(gone), /ENOENT/);
+test('a rival file that is no picture stops it', async () => {
+  await assert.rejects(rivalPictures(order({ 'list.pdf': 'not a picture' })));
 });

@@ -212,6 +212,16 @@
      ]
     },
     {
+     "id": "rivalLogos",
+     "field": "rivalLogos",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Are there logos of rivals we must not look like? If so,",
+      "upload them here."
+     ]
+    },
+    {
      "id": "language",
      "field": "language",
      "required": true,

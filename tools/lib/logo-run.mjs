@@ -119,7 +119,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       }
       const r = await makeRoutes({ brief: await briefed(),
         name: st.get('sheet.json').tradeName.en, set, earlier, ask, sector,
-        symbols: { ...await withRivals(symbols, profile), taken: sets
+        symbols: { ...await withRivals(symbols, st.dir), taken: sets
           .flatMap((s) => s.routes)
           .map((r) => ({ id: r.id, d: r.symbol.master.d })) } });
       if (!r.ok) {
@@ -131,9 +131,9 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
       return ok;
     },
     adjust: async (_c, _o, said) => adjustRoute(st, ask, 'feedback.txt', said,
-      await withRivals(symbols, profile)),
+      await withRivals(symbols, st.dir)),
     revise: async (_c, _o, said) => adjustRoute(st, ask, 'revision.txt', said,
-      await withRivals(symbols, profile)),
+      await withRivals(symbols, st.dir)),
     async fix(_c, _o, said) {
       if (said?.length) {
         const r = await correctSheet(st, ask, said);

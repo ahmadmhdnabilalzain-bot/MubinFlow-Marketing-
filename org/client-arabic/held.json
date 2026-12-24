@@ -393,6 +393,10 @@
    ]
   },
   "intake-logo-identity": {
+   "q.rivalLogos": [
+    "Are there logos of rivals we must not look like? If so, ",
+    "upload them here."
+   ],
    "q.oldmark": [
     "Are you changing from an old name or mark? If so, tell ",
     "me what it is and what you want to keep."
