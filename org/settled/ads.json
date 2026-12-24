@@ -1,0 +1,610 @@
+{
+ "topic": "ads",
+ "read": "2026-12-23",
+ "answers": [
+  {
+   "id": "meta-budget-floor",
+   "question": "What daily budget does a Meta ad set need for its goal?",
+   "answer": [
+    "Enough for about 50 results in the week after the last",
+    "significant edit: about 7.1 times the target cost per result a",
+    "day."],
+   "condition": [
+    "10 times stays the floor where the platform page gives it",
+    "(TikTok, Google). 5 times applies only to the cost-goal",
+    "minimum its source names."],
+   "authority": ["https://www.facebook.com/business/help/112167992830700"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/meta-campaign-build.md:58",
+     "says": "daily x 7 / cost >= 50",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/playbooks/meta-campaign-build.md:61",
+     "says": "cost goal: daily >= 5 x goal",
+     "becomes": "add: cost-goal minimum only"},
+    {
+     "at": "skills/performance-lead/frameworks/automation-governance.md:36",
+     "says": "under 10 x CPA starves",
+     "becomes": "Meta: about 7.1 x"},
+    {
+     "at":
+ "skills/performance-lead/checklists/challenge-platform-structure.md:59",
+     "says": "at least about 10 x CPA",
+     "becomes": "Meta: about 7.1 x"},
+    {
+     "at": "skills/performance-lead/checklists/review-paid.md:40",
+     "says": "at least 10 x CPA",
+     "becomes": "Meta: about 7.1 x"}]},
+  {
+   "id": "test-share",
+   "question": "What share of media goes to tests?",
+   "answer": [
+    "10 to 15 per cent of monthly media; creative testing is inside",
+    "this share. A new budget with no history may go to 20."],
+   "condition": "A further 5 per cent reserve is separate.",
+   "authority": [
+    [
+     "house default:",
+     "skills/performance-lead/frameworks/allocation-and-pacing.md"]],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/performance-lead/frameworks/allocation-and-pacing.md:16",
+     "says": "5 to 15",
+     "becomes": "10 to 15"},
+    {
+     "at": "skills/performance-lead/frameworks/allocation-and-pacing.md:26",
+     "says": "10 to 15",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/playbooks/budget-allocation.md:117",
+     "says": "new: 10 to 20",
+     "becomes": "keeps (new budget)"},
+    {
+     "at": "skills/performance-lead/templates/budget-allocation.md:61",
+     "says": "10 to 15",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/playbooks/strategy-review.md:70",
+     "says": "10 to 15",
+     "becomes": "keeps"},
+    {
+     "at":
+ "skills/performance-lead/library/m14/creative-testing-at-volume.md:30",
+     "says": "10 to 20 of a channel",
+     "becomes": "10 to 15, up to 20 if new"},
+    {
+     "at": "skills/video-production/performance-creative.md:79",
+     "says": "about a quarter of media",
+     "becomes": "10 to 15, up to 20 if new"},
+    {
+     "at": "skills/ppc-specialist/playbooks/testing.md:107",
+     "says": "10 to 15",
+     "becomes": "keeps"}]},
+  {
+   "id": "snapchat-minimum",
+   "question": "What is the Snapchat daily minimum?",
+   "answer": [
+    "5 units of the ad account currency (5,000,000 micro) in the",
+    "API; in an AED account, AED 5."],
+   "condition": [
+    "The help page states USD 5 a day; the account and API govern a",
+    "build."],
+   "authority": [
+    "https://developers.snap.com/marketing-api/Ads-API/ad-squads",
+    "https://businesshelp.snapchat.com/s/article/cost"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/snapchat-campaign-build.md:50",
+     "says": "5,000,000 micro, account currency",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/scripts/snapchat-rules.mjs:9",
+     "says": "daily under 5 flagged",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/playbooks/tiktok-snapchat.md:70",
+     "says": "USD 5 or local equivalent",
+     "becomes": "5 units of account currency"}]},
+  {
+   "id": "tiktok-budget-step",
+   "question": "How fast may a TikTok budget rise?",
+   "answer": [
+    "At most 20 per cent, not more often than once in 7 days (house",
+    "rule, inside TikTok limits of 40 per cent in learning, 30",
+    "after, 2 days apart)."],
+   "condition": "TikTok page updated July 2026.",
+   "authority": [
+    "https://ads.tiktok.com/resources/help/article/budget",
+    "house: skills/ppc-specialist/frameworks/guardrails.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/frameworks/guardrails.md:24",
+     "says": "up to 20, once in 7 days",
+     "becomes": "keeps"},
+    {
+     "at": "skills/platform-specs/ads/linkedin-tiktok-forms-audiences.md:106",
+     "says": "max 40 / 30, 2 days apart",
+     "becomes": "add: house 20 in 7 days"},
+    {
+     "at": "skills/ppc-specialist/library/l2/tiktok-ads-reference.md:48",
+     "says": "up to 30",
+     "becomes": "house 20 in 7 days"},
+    {
+     "at": "skills/ppc-specialist/playbooks/tiktok-campaign-build.md:160",
+     "says": "at least 20 at a time",
+     "becomes": "at most 20 per 7 days"},
+    {
+     "at":
+ "skills/performance-lead/library/l1/short-video-and-b2b-platforms.md:20",
+     "says": "at least 20 at a time",
+     "becomes": "at most 20 per 7 days"}]},
+  {
+   "id": "bid-target-step",
+   "question": "How far may a bid or target move at once?",
+   "answer": "Up to 15 per cent, once per learning period.",
+   "condition": [
+    "Budgets are a separate limit: up to 20 per cent once in 7",
+    "days."],
+   "authority": ["house: skills/ppc-specialist/frameworks/guardrails.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/frameworks/guardrails.md:29",
+     "says": "15, once",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/frameworks/automation-governance.md:47",
+     "says": "target 15 to 20",
+     "becomes": "up to 15"},
+    {
+     "at": "skills/performance-lead/library/l1/bidding.md:36",
+     "says": "10 to 15",
+     "becomes": "keeps"},
+    {
+     "at":
+ "skills/performance-lead/library/l1/short-video-and-b2b-platforms.md:23",
+     "says": "raise bid at least 20",
+     "becomes": "at most 15 per learning period"},
+    {
+     "at": "skills/performance-lead/playbooks/budget-allocation.md:119",
+     "says": "steady: 15 to 25 steps",
+     "becomes": "up to 20 per campaign per 7 days"}]},
+  {
+   "id": "outside-benchmarks",
+   "question": "May an outside benchmark be used?",
+   "answer": [
+    "Only with source, period and sample or place named, as a",
+    "sanity or planning check; never a target or quote. Client data",
+    "replaces it."],
+   "condition": "Modelled UAE media rates carry the [unverified] tag.",
+   "authority": ["house: skills/measurement/benchmarks.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/measurement/benchmarks.md:3",
+     "says": "pack gives no outside range",
+     "becomes": "add: see sector list, labelled"},
+    {
+     "at": "skills/industry-playbooks/sector-benchmarks.md:21",
+     "says": "global and agency lists",
+     "becomes": "add: sanity check only"},
+    {
+     "at": "skills/costing-analyst/frameworks/media-rates.md:15",
+     "says": "UAE CPM USD 10.5 modelled",
+     "becomes": "keeps (labelled)"}]},
+  {
+   "id": "own-data-timing",
+   "question": "When does own data replace outside figures?",
+   "answer": [
+    "Provisional baseline after the 4 to 6 week learning period;",
+    "full baseline at 13 weeks."],
+   "condition": "A sector list is dropped by day 45 to 60.",
+   "authority": ["house: skills/measurement/benchmarks.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/measurement/benchmarks.md:125",
+     "says": "4 to 6 weeks",
+     "becomes": "keeps"},
+    {
+     "at": "skills/measurement/benchmarks.md:105",
+     "says": "13 weeks",
+     "becomes": "keeps"},
+    {
+     "at": "skills/industry-playbooks/sector-benchmarks.md:21",
+     "says": "by day 45 to 60",
+     "becomes": "keeps"},
+    {
+     "at": "skills/marketing-analyst/playbooks/measurement-plan.md:111",
+     "says": "four-week learning period",
+     "becomes": "4 to 6 weeks"}]},
+  {
+   "id": "creative-fatigue",
+   "question": "When is an ad fatigued?",
+   "answer": [
+    "Cost per result worse and frequency rising over 7 days. A",
+    "frequency level or click rate alone is a warning to look, not",
+    "proof."],
+   "condition": [
+    "Frequency 2 (new people) and 3 (prospecting) are warning",
+    "flags."],
+   "authority": [
+    [
+     "house:",
+     "skills/performance-lead/library/m14/creative-testing-at-volume.md"]],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at":
+ "skills/performance-lead/library/m14/creative-testing-at-volume.md:44",
+     "says": "cost up with frequency up",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/frameworks/creative-lever.md:92",
+     "says": "CTR down a quarter, frequency 3",
+     "becomes": "warning signs, not the test"},
+    {
+     "at": "skills/video-production/performance-creative.md:184",
+     "says": "cost over 1.3 x, 3 days, frequency up",
+     "becomes": "keeps"},
+    {
+     "at": "skills/marketing-analyst/frameworks/creative-test-reading.md:152",
+     "says": "above 2 on new people: more ads",
+     "becomes": "warning flag"},
+    {
+     "at": "packages/ad-report/src/winners.ts:19",
+     "says": "frequency 3 marks tired",
+     "becomes": "also require cost per result up"}]},
+  {
+   "id": "zero-result-stop",
+   "question": "When is spend with no result stopped?",
+   "answer": [
+    "At 2 times target cost: alert and check tracking and funnel.",
+    "At 3 times (and 7 days for an ad): pause."],
+   "condition": "Only with tracking confirmed working.",
+   "authority": [
+    "house: skills/ppc-specialist/frameworks/meta-automated-rules.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/performance-lead/frameworks/risk-controls.md:35",
+     "says": "2 x CPA alerts",
+     "becomes": "keeps as alert"},
+    {
+     "at": "skills/measurement/small-sample-decisions.md:136",
+     "says": "pause at 2 to 3 x",
+     "becomes": "pause at 3 x"},
+    {
+     "at": "skills/ppc-specialist/playbooks/launch-72h.md:47",
+     "says": "3 x CPA",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/frameworks/meta-automated-rules.md:24",
+     "says": "no rule under 3 x",
+     "becomes": "keeps"},
+    {
+     "at": "skills/marketing-analyst/frameworks/creative-test-reading.md:143",
+     "says": "3 x cost and 7 days",
+     "becomes": "keeps"}]},
+  {
+   "id": "spend-alert",
+   "question": "What spend level raises an alarm?",
+   "answer": [
+    "By platform design: a Meta day may reach 175 per cent (week 7",
+    "times), a Google day 2 times (month 30.4 times). Above that is",
+    "an incident."],
+   "condition": "A lower mid-day pace line is a look, not a pause.",
+   "authority": [
+    "https://support.google.com/google-ads/answer/6268637",
+    "house: skills/performance-lead/scripts/alert-check.mjs"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/performance-lead/scripts/alert-check.mjs:12",
+     "says": "Google 2x, Meta 1.75x",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/frameworks/risk-controls.md:33",
+     "says": "alert above 150",
+     "becomes": "look at 150; act above platform cap"},
+    {
+     "at": "skills/ppc-specialist/playbooks/launch-72h.md:40",
+     "says": "above 130: pause",
+     "becomes": "pause above platform cap; else check"},
+    {
+     "at": "skills/ppc-specialist/frameworks/seasonal-shape.md:112",
+     "says": "130 of day plan mid-day",
+     "becomes": "keeps (look)"}]},
+  {
+   "id": "daily-budget-setting",
+   "question": "How is a daily budget set from a cap?",
+   "answer": [
+    "Monthly cap divided by days in flight (30.4 on Google). One",
+    "day may overshoot by design; the monthly cap is the hard",
+    "limit, backed by an account spend limit."],
+   "condition": [
+    "A client daily cap, if set, must hold at the platform day",
+    "maximum."],
+   "authority": ["https://support.google.com/google-ads/answer/6268637"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/frameworks/guardrails.md:22",
+     "says": "twice the sum under monthly cap",
+     "becomes": "only where a day cap is hard"},
+    {
+     "at": "skills/ppc-specialist/frameworks/guardrails.md:83",
+     "says": "cap / 30.4 named a trap",
+     "becomes": "trap only with a hard day cap"},
+    {
+     "at": "skills/ppc-specialist/checklists/brief-edge-checks.md:25",
+     "says": "cap / 30.4 = 98",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/examples/daleel-build.md:48",
+     "says": "daily x 30.4 check",
+     "becomes": "keeps"}]},
+  {
+   "id": "meta-attribution",
+   "question": "Which Meta attribution window is used?",
+   "answer": [
+    "Choose and record it per ad set: 7-day click to judge",
+    "decisions. It is a house choice; Meta names no default."],
+   "condition": "A test may use 1-day click if written in the plan.",
+   "authority": [
+    "https://www.facebook.com/business/help/460276478298895",
+    [
+     "house:",
+     "skills/performance-lead/library/g1/attribution-windows-consent.md"]],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/meta-campaign-build.md:180",
+     "says": "7-day click is the default",
+     "becomes": "house choice, not Meta default"},
+    {
+     "at":
+ "skills/performance-lead/library/g1/attribution-windows-consent.md:22",
+     "says": "no default named",
+     "becomes": "keeps"},
+    {
+     "at": "skills/performance-lead/tools.md:29",
+     "says": "defaults include 1-day view",
+     "becomes": "read the ad set; do not assume"},
+    {
+     "at": "skills/ppc-specialist/examples/rimal-report.md:125",
+     "says": "7-day click, 1-day view",
+     "becomes": "keeps if recorded as set"}]},
+  {
+   "id": "linkedin-minimum",
+   "question": "What is the LinkedIn daily minimum?",
+   "answer": [
+    "USD 10 a day for any ad format; USD 30 with dynamic group",
+    "budget; a campaign needs USD 100 unspent to launch a new ad",
+    "set."],
+   "condition": "Read the account for the AED figure.",
+   "authority": [
+    "https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget",
+    "https://www.linkedin.com/help/lms/answer/a1502134"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/performance-lead/library/l1/linkedin-tiktok-in-depth.md:75",
+     "says": "USD 10 figure not found",
+     "becomes": "USD 10, confirmed"},
+    {
+     "at": "skills/ppc-specialist/library/l2/linkedin-reference.md:62",
+     "says": "USD 10 (30 dynamic)",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/tools.md:75",
+     "says": "USD 10 daily, 100 lifetime",
+     "becomes": "keeps"}]},
+  {
+   "id": "tiktok-learning",
+   "question": "How many TikTok results before judging?",
+   "answer": [
+    "25 results or 7 days settles delivery; judge a winner at about",
+    "50."],
+   "condition": "Budget planning uses 10 times target cost a day.",
+   "authority": [
+    "skills/platform-specs/ads/linkedin-tiktok-forms-audiences.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/platform-specs/ads/linkedin-tiktok-forms-audiences.md:110",
+     "says": "25 results or 7 days",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/scripts/tiktok-rules.mjs:27",
+     "says": "warn under 25 a week",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/library/l2/tiktok-ads-reference.md:55",
+     "says": "about 50 to judge",
+     "becomes": "keeps (judging)"}]},
+  {
+   "id": "snapchat-learning",
+   "question": "How many Snapchat results a week?",
+   "answer": [
+    "Plan for 25 a week; 50 is an unverified higher mark and is not",
+    "a gate."],
+   "condition": "Below 25, optimise one step higher in the funnel.",
+   "authority": [
+    "house: skills/ppc-specialist/playbooks/snapchat-campaign-build.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/snapchat-campaign-build.md:41",
+     "says": "25 a week",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/scripts/snapchat-rules.mjs:21",
+     "says": "warn under 25",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/library/l2/snapchat-ads-reference.md:43",
+     "says": "about 50 in 7 days",
+     "becomes": "mark as context; gate is 25"}]},
+  {
+   "id": "pmax-entry",
+   "question": "When may Performance Max start?",
+   "answer": [
+    "With conversions tracked and feed or varied assets. A brand",
+    "with no search demand waits for about 30 conversions a month."],
+   "condition": "The 30 gate is for early brands only.",
+   "authority": [
+    [
+     "house:",
+     "skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md"]],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/performance-lead/frameworks/demand-creation-capture.md:113",
+     "says": "only after 30 a month",
+     "becomes": "add: early brand only"},
+    {
+     "at":
+ "skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md:27",
+     "says": "tracked conversions and assets",
+     "becomes": "keeps"}]},
+  {
+   "id": "ads-per-ad-set",
+   "question": "How many concepts and ads per ad set?",
+   "answer": [
+    "Several different concepts together, sized to budget; one",
+    "concept per ad set only in a controlled A/B test."],
+   "condition": "LinkedIn: four or more ads.",
+   "authority": ["house: skills/ppc-specialist/playbooks/meta-andromeda.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/meta-andromeda.md:31",
+     "says": "count concepts",
+     "becomes": "keeps"},
+    {
+     "at": "skills/creative-director/playbooks/creative-testing.md:192",
+     "says": "one concept, 3+ ads",
+     "becomes": "A/B tests only"},
+    {
+     "at":
+ "skills/performance-lead/library/m14/creative-testing-at-volume.md:18",
+     "says": "3 to 5 concepts together",
+     "becomes": "keeps"}]},
+  {
+   "id": "test-duration",
+   "question": "How long does an ad test run?",
+   "answer": [
+    "A/B verdict: at least 14 days (longer if the conversion cycle",
+    "is). Pausing one weak ad: 7 days and 3 times target cost."],
+   "condition": "LinkedIn and other 7-day reads follow their own page.",
+   "authority": ["house: skills/ppc-specialist/playbooks/testing.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/playbooks/testing.md:36",
+     "says": "14 days",
+     "becomes": "keeps"},
+    {
+     "at": "skills/marketing-analyst/frameworks/creative-test-reading.md:143",
+     "says": "7 days fair shot",
+     "becomes": "keeps (single ad)"}]},
+  {
+   "id": "retargeting-windows",
+   "question": "Which retargeting windows are used?",
+   "answer": [
+    "Cart 7 days, product viewers 14 or 30 by sales cycle, visitors",
+    "60 to 90; beyond 90 is prospecting."],
+   "condition": "Longer B2B cycles may use 90.",
+   "authority": ["house: skills/ppc-specialist/frameworks/audiences.md"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/ppc-specialist/frameworks/audiences.md:38",
+     "says": "7 days cart",
+     "becomes": "keeps"},
+    {
+     "at": "skills/ppc-specialist/frameworks/audiences.md:73",
+     "says": "14 days viewers",
+     "becomes": "keeps"}]},
+  {
+   "id": "spend-owner",
+   "question": "Is ad spend part of our price?",
+   "answer": [
+    "No. Ad spend is the client budget, separate from any price;",
+    "the client keeps it on their card and the agency spends it for",
+    "them."],
+   "condition": "Applies to boosting and search ads on every platform.",
+   "authority": [
+    "owner decision, LEDGER.md 4gr (13 Dec)",
+    "owner decision, LEDGER.md 4hn (14 Dec)"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "org/packages.json:56",
+     "says": "budget: client",
+     "becomes": "keeps"},
+    {
+     "at": "skills/client-onboarding/playbooks/welcome-and-setup.md:56",
+     "says": "two separate budgets",
+     "becomes": "keeps"}]}],
+ "ownerToDecide": [
+  {
+   "id": "ads-price",
+   "question": "May the ads management price be shown?",
+   "answer": [
+    "For the owner. 4hq (14 Dec): \"paid ads management is one",
+    "service at AED 3,000 a month\". 4vf (20 Dec): \"every other",
+    "price stays held until each service's real cost per order is",
+    "measured and reported.\" Recommendation: keep 3,000 as the",
+    "agreed figure and show it only once cost is measured, unless",
+    "the owner lifts it now."],
+   "condition": "Until decided, the price is quoted.",
+   "authority": [
+    "owner decision, LEDGER.md 4hq",
+    "owner decision, LEDGER.md 4vf (newer)"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/account-manager/playbooks/recommend-after-assessment.md:148",
+     "says": "client-facing 3,000",
+     "becomes": "hold until decided"},
+    {
+     "at": "skills/managing-director/playbooks/pricing-and-packaging.md:67",
+     "says": "3,000",
+     "becomes": "owner decides"},
+    {
+     "at": "skills/managing-director/frameworks/ai-agency-pricing.md:53",
+     "says": "3,000 (4hq)",
+     "becomes": "owner decides"},
+    {
+     "at": "skills/costing-analyst/playbooks/estimate-a-package.md:56",
+     "says": "quoted",
+     "becomes": "owner decides"},
+    {
+     "at": "org/prices.json:5",
+     "says": "quoted",
+     "becomes": "owner decides"}]},
+  {
+   "id": "one-or-two-budgets",
+   "question": "One total budget, or two?",
+   "answer": [
+    "Two: 4hn (14 Dec) \"a separate budget, never part of our",
+    "prices\" is newer than the 6 Dec note \"a total budget which",
+    "includes boosting / content creation\". Recommendation: hold",
+    "4hn; owner to confirm."],
+   "condition": "No pack uses one total budget.",
+   "authority": [
+    "docs/direction/2026-12-06-owner-direction-2.md",
+    "LEDGER.md 4hn"],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "docs/direction/2026-12-06-owner-direction-2.md:12",
+     "says": "one total budget",
+     "becomes": "owner words kept; superseded"}]}]}
