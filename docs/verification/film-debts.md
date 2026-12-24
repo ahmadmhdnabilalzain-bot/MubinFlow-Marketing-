@@ -194,3 +194,49 @@ finished film is compared with: data the film flow reads").
   the frame. The render took 938 s on 4 processor cores: a film with a
   title needs a render machine, or about 16 minutes more.
 - 5au and 5ar: no live watch was made (held, and paid).
+
+## Round three: 5ax finished and two faces (24 December 2026)
+
+Proposed: 5ax **enforced**, for the lead to enter. Each line is held by a
+test that fails when it is broken.
+
+- A trailer or launch film with no title is refused at the writer's loop
+  and before payment; a brief that says "no title" gets none
+  (`tools/social-genfilm-title.test.mjs`). The brief's words are read from
+  `mustNotSay`: no intake question asks about titles.
+- The writer is told the field and which kind calls for it (same file).
+- Mark, cards, hero and closing card are placed without overlap; the hero
+  lands with a deep hit, and a hit that cannot be laid holds the film.
+- A render is a queued job, never waited on; a title not ready holds the
+  film, and running it again takes it up.
+- Two or more people in a silent shot: each face found is paired with a
+  cast sheet, closest first (`tools/social-genfilm-takes.test.mjs`,
+  `packages/video-tools/tests/face-cast.test.ts`).
+
+### Live runs (nothing paid, no film watched)
+
+- Render cost, one frame of the hero at 1920x1080, same samples: whole
+  frame 9.9 to 11.2 s; the letters' box only 1.7 to 2.2 s. Alpha equal,
+  PSNR 57 to 58 dB. Top whole, bottom box:
+  `title-border-side-by-side.png`. Fewer samples were rejected (42 dB).
+- Queued job: the hero was killed at 46 s with 5 frames on disk, taken up
+  again by itself and finished at 353 s, with three other pieces and the
+  test suite running beside it (before: 938 s). Frames:
+  `title-set-frames.png`.
+- All four pieces laid on an 18 s 1920x1080 clip at 0, 6, 11.4 and 14.9 s;
+  the hit at 11.8 s reads -17 dB against silence before it.
+- Real face measure: two different people side by side pass; one person
+  twice in place of the two fails.
+
+### Limits and what was not checked
+
+- The measure needs a face the detector finds: near frontal, not tiny, not
+  covered. Seven stills a shot. Only the largest faces, as many as sheets,
+  are compared. A person never seen is not judged. It tells identity only:
+  not expression, hands or movement, and close lookalikes can pass. A
+  spoken shot still compares the speaker alone. No generated footage was
+  measured.
+- No whole film with a title was run through the flow with real doors. The
+  writer's use of the field was not tried with a real model.
+- A card or closing card is not held for Blender; they need Chromium.
+- A render left by an older `hero.py` would reuse its frames.
