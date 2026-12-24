@@ -78,10 +78,10 @@ and say how it will be found.
 
 Write in the language or languages the client asked for on the order.
 Arabic is Modern Standard unless the client asks for a dialect. An
-Arabic sentence carries the same hedges as the English one: a softer Arabic version of a weak result is a
-change of meaning. Figures are written the way the client reads them
-(Western or Arabic-Indic digits as the client's file says), and the
-period's dates are written out in full.
+Arabic sentence carries the same hedges as the English one: a softer
+Arabic version of a weak result is a change of meaning. Figures are
+written the way the client reads them (Western or Arabic-Indic digits as
+the client's file says), and the period's dates are written out in full.
 
 ## 7. Examples (invented, UAE)
 

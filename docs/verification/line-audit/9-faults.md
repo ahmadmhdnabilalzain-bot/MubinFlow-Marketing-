@@ -170,3 +170,15 @@ entry. Right side: what replaced it, or what must be done.
 - Whole file: many lines are a title only (3a-3v, 4a, 4y-4aa, 4be-4bg)
   or end before the rule (4b, 4c, 4r, 4s, and lines ending "..."). The
   header promises the rule. Code: `tools/build-pool.mjs`.
+
+## docs/references/website
+
+- cm-b-know.md l.13: languages fixed as English and Arabic (5bf).
+- rv-k-site-commerce.md l.15, l.72: "both languages" and a two-language
+  confirmation forced on every client (5bf); now the chosen languages.
+- rv-k-site-story.md l.14: the same (5bf).
+- rv-s2-film-chain-pages.md l.33: an order step waited on the owner's
+  yes to spend (4qp); now written on the order within its cap. No video
+  model named; now Muse Video 2 or Happy Wan only (4pa).
+- rv-s2-first-screen-craft.md l.23 and l.84: pure black banned (5bb
+  allows it).
