@@ -38,8 +38,8 @@ rules are in [compliance](../compliance/SKILL.md).
   shot, add contact (a step, a door), cut on the action.
 - Tell: faces or detail drifting between frames. Fix: shorter takes
   and a held reference; reject drift. [S9]
-- Tell: very short cuts hiding errors. Fix: vary length; one long
-  held shot that you have checked frame by frame. [S9]
+- Tell: very short cuts hiding errors. Fix: vary length; one long held
+  shot, checked from its watching note and code-measured figures. [S9]
 - Tell: lettering that changes across frames. Fix: add type in post.
 - Tell: sound added as a whoosh on every cut. Fix: design sound
   for the three or four moments that matter.

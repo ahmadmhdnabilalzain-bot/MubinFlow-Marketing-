@@ -56,8 +56,9 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
 About 7 s to the gate; about 4 s more (desktop) or 13 s (phone) from YES to
 a finished first screen.
 
-Their choice, not ours: a gate that must be passed before the page. Ours has no
-entry gate.
+Their choice, not ours: a gate that must be passed before the page. Ours
+has no entry gate except an age gate where the trade needs one, as for
+alcohol.
 
 Their choice, not ours: an opening or loader that makes the visitor wait. Ours
 is short, skippable and holds nothing back (4jg).
