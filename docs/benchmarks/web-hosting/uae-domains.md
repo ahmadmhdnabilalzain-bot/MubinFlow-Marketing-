@@ -9,11 +9,11 @@ from this environment; the policy and FAQ were read on `tdra.gov.ae`.
 - **Policy.** Domain Name Eligibility Policy AEDA-POL-007, version
   1.1, issued 22/09/2010, listed as current in its own table. [S27]
   A 1.0 copy dated 21/04/2008 is also online; do not use it.
-- **Correction to `skills/web-developer/uae.md`.** Version 1.0 said
+- **Free zones.** Version 1.0 said
   free-zone entities are not eligible for `co.ae`; version 1.1
   lists "commercial entities licensed in the free zones" as eligible,
   alongside a valid UAE trade licence or a UAE trade mark applicant or
-  holder. That matches the pack. [S27] The newest policy may still be
+  holder; `skills/web-developer/uae.md` says the same. [S27] The newest policy may still be
   later than 1.1: confirm with the registrar. [unverified]
 - **`.ae` itself** is unrestricted: no documents needed. [S27]
 - **Restricted names** (`co.ae` and others) must match, abbreviate or

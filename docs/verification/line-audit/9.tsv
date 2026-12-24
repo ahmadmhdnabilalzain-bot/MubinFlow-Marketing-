@@ -40,3 +40,9 @@ docs/benchmarks/web-creative/00-coverage.md	61	d492009dae06	c6647dfeba41	2	Gaps 
 docs/benchmarks/web-creative/01-stack-and-licences.md	129	52c3c61263b2	1d2779e0c37a	4	Which web libraries may be used and why
 docs/benchmarks/web-creative/02-engineering.md	147	38bdee106cf7	2b977cb3b57e	2	3D budgets, fallbacks, access, SEO, Arabic rules
 docs/benchmarks/web-creative/03-awards-and-handoffs.md	143	080dfbf521b4	b6e3127d9996	1	Award criteria, media request specs, build list
+docs/benchmarks/web-hosting/README.md	80	ddcbdede2424	4b4b709ddff8	1	What the hosting study covers and its sources
+docs/benchmarks/web-hosting/build-needs.md	36	3744ed4e7491	-	0	Ten hosting features the build must include
+docs/benchmarks/web-hosting/common-steps.md	77	00819c8e8125	-	0	Access, DNS, rollback and hand-over steps for any host
+docs/benchmarks/web-hosting/hosts-shared.md	98	59cce863780b	-	0	Least-access steps for cPanel, Plesk, WordPress, UAE hosts
+docs/benchmarks/web-hosting/platforms.md	118	9aa231f99085	-	0	Least-access steps for Vercel, Netlify, Cloudflare, builders
+docs/benchmarks/web-hosting/uae-domains.md	52	c0171b916876	fd352b4b2e7e	1	Which .ae names a client may hold and handling

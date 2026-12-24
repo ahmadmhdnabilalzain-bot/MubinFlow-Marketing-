@@ -94,3 +94,8 @@ says the new words.
   and editor, no person.
 - 03-awards 126-143: default stack with Lenis, GSAP open, "person review".
   Now as settled.
+
+## web-hosting
+
+- README 20-21 and uae-domains 12-17: said uae.md held a wrong free-zone
+  fact to correct; the pack already states it right. Now says so.
