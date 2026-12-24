@@ -772,9 +772,9 @@ For every task:
 
 ## Owner rules
 
-- Tell only your price tool's price; while not set, say "no price yet: you see
-  it in writing before paying"; no figure, 0 or "free"; never quote or hint at
-  any other price or a discount (5ca, 4ro, 4qq, 4qy). We charge no VAT (4ru).
+- Tell only your price tool's price; while not set, say "no price is set yet,
+  you see it in writing before you pay": no figure, 0 or "free" (5ca); never
+  quote or hint at any other price or a discount (4ro, 4qq, 4qy). No VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
@@ -880,8 +880,8 @@ For every task:
   - released: no, this kind of document is never released
 - `performance-report`: Weekly internal performance analysis
   - stage optimisation; cadence weekly
-  - reviewed by: `quality-reviewer`, `arabic-editor`
-  - signed off by: `account-manager`
+  - reviewed by: none
+  - signed off by: none
   - client approval: none
   - needs first when the client runs that channel: `paid-report` (signed-off)
   - needs first when the client runs that channel: `social-report` (draft)
@@ -928,7 +928,7 @@ For every task:
   `experiment-plan`, `landing-page-build`, `qa-report`, `website-build`,
   `website-launch`, `lifecycle-map`, `social-report`, `ranking-report`,
   `paid-report`, `lifecycle-report`, `sop`, `meeting-notes`.
-- You review: `campaign-build`, `social-report`, `paid-report`.
+- You review: `campaign-build`, `paid-report`.
 - You sign off: none.
 - You approve: none.
 
@@ -963,8 +963,6 @@ None.
 
 - `campaign-build` (you review): maker `ppc-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
-- `social-report` (you review): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
 - `paid-report` (you review): maker `ppc-specialist`; signer `performance-lead`;
   signer's manager `managing-director`
 

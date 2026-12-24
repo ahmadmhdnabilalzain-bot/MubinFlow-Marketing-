@@ -767,9 +767,9 @@ For every task:
 
 ## Owner rules
 
-- Tell only your price tool's price; while not set, say "no price yet: you see
-  it in writing before paying"; no figure, 0 or "free"; never quote or hint at
-  any other price or a discount (5ca, 4ro, 4qq, 4qy). We charge no VAT (4ru).
+- Tell only your price tool's price; while not set, say "no price is set yet,
+  you see it in writing before you pay": no figure, 0 or "free" (5ca); never
+  quote or hint at any other price or a discount (4ro, 4qq, 4qy). No VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
@@ -863,7 +863,7 @@ For every task:
     route, not a Hand-off row)
   - feeds: none
   - released: no, this kind of document is never released
-- `website-launch`: Website hand-over: release zip, guide and client approval
+- `website-launch`: Website launch: go-live sign-off and client approval
   - stage execution; cadence once
   - reviewed by: none
   - signed off by: `operations-manager`
@@ -889,8 +889,8 @@ For every task:
   - released: yes, by the client's own release
 - `service-update`: Update on one standalone service
   - stage reporting; cadence weekly
-  - reviewed by: `quality-reviewer`, `arabic-editor`
-  - signed off by: `account-manager`
+  - reviewed by: none
+  - signed off by: none
   - client approval: none
   - needs first: `service-plan` (signed-off); `usage-report` (signed-off)
   - hands off to: `account-manager` (one Hand-off row for each, and no other;
