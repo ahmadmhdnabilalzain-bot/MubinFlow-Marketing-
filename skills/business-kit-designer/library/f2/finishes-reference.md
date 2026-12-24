@@ -57,7 +57,8 @@ a gap on one side; design with an overlap, not a tight match.
 
 A custom steel rule die cuts the shape. A cut line is a spot swatch
 named CUT, 100 per cent magenta preview, 0.25 pt stroke, overprint, on
-its own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212].
+its own layer [S5211]. The die maker's floor is text 1 mm from cut and
+fold lines [S5212]; our card and fold margins still apply.
 Minimum line 0.5 pt positive and 1 pt reverse in a packaging finish
 guide [S5212]. Cost: the die. A standard die the printer already owns
 costs nothing extra: ask for it first (rounded corners, a flap, a

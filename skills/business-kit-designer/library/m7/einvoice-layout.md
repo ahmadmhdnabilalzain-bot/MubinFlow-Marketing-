@@ -75,7 +75,7 @@ are method [judgment].
 
 - Layout for the human view only: the client's finance system issues
   the structured file. Misfit: a client expecting us to produce the
-  file; refuse and name the provider route.
+  file; offer the layout and name the provider route.
 - A template inside the provider's tool: the provider supplies the
   layout. Misfit: a brand-heavy invoice; ask whether the tool allows a
   custom view.

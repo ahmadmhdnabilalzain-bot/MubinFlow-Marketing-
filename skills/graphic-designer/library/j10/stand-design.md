@@ -17,7 +17,8 @@ Map: the brief from "The brief"; planning from "Plan"; graphics from
 - Rule: a stand has one job, in order of weight: meetings, leads,
   brand presence, product demonstration. Pick the first and design for
   it. [judgment]
-- Ask: stand size and open sides (island, corner, linear), the
+- Find in the venue manual and brief, and ask only what is missing:
+  stand size and open sides (island, corner, linear), the
   hall's height and fascia limits, what the venue supplies, who builds,
   delivery and set-up days, the audience (buyers, public, officials).
 - Rule: the venue's exhibitor manual rules. Height limits, structure

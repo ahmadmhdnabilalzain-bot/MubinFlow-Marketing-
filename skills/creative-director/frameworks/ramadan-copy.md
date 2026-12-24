@@ -8,8 +8,8 @@ you own the direction and the sign-off.
 
 ## Rules for the brief
 
-1. **Greeting forms.** "Ramadan Kareem" and "Ramadan Mubarak" before
-   and during the month; "Eid Mubarak" for Eid
+1. **Greeting forms.** "Ramadan Kareem" and "Ramadan Mubarak" from
+   the announcement evening and during the month; "Eid Mubarak" for Eid
    ([uae-market](../../uae-market/SKILL.md)). Arabic is
    written natively; never a translation of the English line. The
    language or languages are the client's answer on the order (5bf);

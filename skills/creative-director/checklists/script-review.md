@@ -5,8 +5,8 @@ before it is shown to a client. The writer and the reviewer read the same
 list (4vc); it is the list the checker runs, in the
 copywriter's `ad-script-fields.md`.
 
-Run `node tools/ad-script-check.mjs <script.json>` first. A script that
-fails goes back; do not argue the rule. Then read it aloud once.
+The check `tools/ad-script-check.mjs` runs on the script first. A script
+that fails goes back; do not argue the rule. Then read it aloud once.
 
 ## The check list
 

@@ -62,8 +62,8 @@ placement cannot show it, choose another. Music and footage go through
   output and any indemnity.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
-  found [unverified]. Treat AI output as possibly unprotectable: do not
-  use it for a logo or the core brand asset [judgment].
+  found [unverified]. Treat AI output as possibly unprotectable: tell the
+  client, and claim no exclusive ownership of a symbol [judgment].
 - Do not remove embedded Content Credentials [S32].
 - Do not generate real people, trademarks or other brands' styles in
   a way that could confuse.
@@ -73,7 +73,7 @@ placement cannot show it, choose another. Music and footage go through
 Rimal Ramadan carousel: a picture of dates and coffee made with Nano
 Banana 3 through fal, generation log saved; Latin face Inter and
 Arabic face IBM Plex Sans Arabic, both from Google Fonts under OFL;
-Content Credentials kept; the logo is hand-built, not AI.
+Content Credentials kept; the logo's lettering is made by code.
 
 ## Failure modes
 

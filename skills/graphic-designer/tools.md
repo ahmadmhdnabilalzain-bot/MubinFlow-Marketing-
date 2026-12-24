@@ -85,8 +85,8 @@ limits change; read the live page before relying on a limit.
   Image 2, chosen by kind of picture (4ud, 4pc, 4qi); take Nano
   Banana 3 where parts are lifted out. Nano Banana 3: up to 14
   reference images and a SynthID watermark on outputs [S59]; 1K, 2K,
-  4K or 8K output (above 2K only for print or a crop
-  that truly needs it, the reason on the job, upscaled from an
+  4K or 8K output (above 2K only for a still for
+  print, the reason on the job, upscaled from an
   approved 1K or 2K master [S17630] (official)).
   It also gives transparent cutouts and a layer split
   [S17630] (official). No other picture maker is used or taught here.
@@ -252,7 +252,7 @@ decision: each gives a measurement or a draft that you look at.
   ran in the right direction; it does not mean the page is well
   composed. That judgement is yours and the Arabic Editor's.
 - Pitfall: automatic kashida is for running text. Lettering for a
-  title is drawn or set by hand and judged as artwork.
+  title is set by code and judged as artwork.
 
 ### Motion templates (`packages/motion-html`)
 
@@ -271,8 +271,8 @@ decision: each gives a measurement or a draft that you look at.
   Not a layered Adobe file they cannot open.
 - A press job: a layout app with PDF/X export and preflight. Not a
   web design tool.
-- Animated banner or lower third: After Effects with a template
-  for editors (see [After Effects](library/d39/after-effects-depth.md)).
+- Animated banner or lower third: hand it to `motion-design` (see
+  Motion templates above).
 - Concept or texture image: one of the three fal models by kind (see
   [AI images](playbooks/ai-images.md)). Not for logos.
 - A program must drive the tool: pick one with a documented API and

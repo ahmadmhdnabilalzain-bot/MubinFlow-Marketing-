@@ -26,9 +26,9 @@ client's licences (see the pack's design deliverable template).
    when the blurred thumbnail shows groups and one figure.
 4. Set type; if variable, name the instances ([variable fonts](
    variable-fonts.md)). Done when the Arabic range is tested.
-5. If it goes to a store: export per [store screenshots](
-   store-screenshots.md) and run `../../scripts/store-shot-check.mjs`.
-   Done when it passes.
+5. If it goes to a store (advice only: app-store listings are not a
+   service): follow [store screenshots](store-screenshots.md); the
+   check `../../scripts/store-shot-check.mjs` runs on the files.
 6. If it goes to a sign or a press: the spec, three quotes the client
    collects and the permit pack ([UAE print and
    sign](uae-print-and-sign-market.md)). Done when lead time is counted back

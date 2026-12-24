@@ -83,7 +83,8 @@ Rimal Roastery (fictional): Latin geometric sans stem 12 units;
 Arabic modern Kufic stem 12 units. Latin x-height 60; Arabic body
 height 72 (a ratio of 1.2). Gap 24 units. The Arabic joining line
 sits on the Latin baseline. At 24 px the Arabic looked a little darker,
-so its stem went to 11 units.
+so its stem went to 11.5 units
+(within 5 per cent of the Latin).
 
 ## Failure modes
 
