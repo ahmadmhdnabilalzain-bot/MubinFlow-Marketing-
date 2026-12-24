@@ -44,7 +44,7 @@ const fileName = (name) => path.basename(name).replace(/[^\w.-]+/g, '-')
 /** `ports(dir, { brief, sheet, client, order })` answers
  * { ask, seatAsk, readBack, symbols }. */
 export function hostMakers({ records, root, events, sheetOf, ports,
-  keepZipFile }) {
+  keepZipFile, words }) {
   const dirOf = (c, o) => {
     if (!NAME.test(c) || !NAME.test(o)) throw new Error(`not an order: ${
       c}/${o}`);
@@ -105,7 +105,8 @@ export function hostMakers({ records, root, events, sheetOf, ports,
     const { dir, st } = await open(c, o);
     const ready = await sheeted(st, c, o);
     if (!ready.ok) return ready;
-    const m = makers({ st, ...ports(dir, { brief: st.get('brief.json'),
+    const m = makers({ st, words: words && (() => words(c)),
+      ...ports(dir, { brief: st.get('brief.json'),
       sheet: st.get('sheet.json'), client: c, order: o,
       signed: signedOf(await events(c, o),
         st.get('sheet.json').tradeName.en) }) });

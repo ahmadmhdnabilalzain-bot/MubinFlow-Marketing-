@@ -1,5 +1,6 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { clientWords } from "./client-words";
 import { hostTeamSeat } from "./team-decide-step";
 import { jobPorts, reportJobs } from "./job-ports";
 import { commentsOf } from "./comment-wiring";
@@ -94,10 +95,12 @@ Promise<RunnerWiring["social"]> {
   if (!fs.existsSync(file)) return undefined;
   const w = await import(pathToFileURL(file).href) as {
     socialOrderWiring(o: { records: unknown; profile: unknown;
-      model: string; base: string; jobsRoot: string; briefOf?: unknown }):
+      model: string; base: string; jobsRoot: string; briefOf?: unknown;
+      words?: unknown }):
     Promise<{ ports: RunnerWiring["social"] }> };
   const jobsRoot = env.MF_JOBS_ROOT ?? path.join(base, "jobs");
   return (await w.socialOrderWiring({ profile: profileRecords(h),
+    words: clientWords(h),
     records: pgRecords(h.db,
     h.time.iso), model, base, jobsRoot,
     briefOf: briefOfBook(h) })).ports;

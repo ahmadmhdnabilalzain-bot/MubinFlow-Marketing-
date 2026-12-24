@@ -2,6 +2,7 @@
 // folder under the jobs root, is given the fact sheet from the client's
 // intake and the rivals they uploaded, and publishes into the host's
 // records, where the client's screen reads it.
+import { clientWords } from "./client-words";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { marketingChatKey, marketingClientLine }
@@ -87,6 +88,7 @@ export async function hostLogoMakers(h: ProdHost, records: ServiceRecords,
   const { orderPorts } = await lib("logo-ports-order.mjs");
   const events = logoEvents(records);
   return hostMakers({ records, root: path.join(jobsRoot, "logo"),
+    words: clientWords(h),
     events: (c: string, o: string) => events.list(c, o),
     sheetOf: async (c: string, o: string) => {
       const given = (await events.list(c, o))

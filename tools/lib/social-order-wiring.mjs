@@ -69,6 +69,8 @@ export async function socialOrderWiring({ records, profile = records, model,
     : screenSeer(claudeAsk, loopModels(loopConfig()).draft),
   directAsk,
   // who looks at a chosen take to lock it, and its person, on the piece
+  // what the signed-in client wrote to support (the answer to a question)
+  words,
   lockSeat = given ? undefined
     : { ask: claudeAsk, model: loopModels(loopConfig()).review } }) {
   const runner = path.join(root, 'packages/runner/src/index.ts');
@@ -128,6 +130,8 @@ export async function socialOrderWiring({ records, profile = records, model,
   const seams = socialSeams({ agents, briefOf, base, platform, jobsRoot,
     hashtags: true,
     secondRead: askSenior, root: path.resolve(import.meta.dirname, '../..'),
+    words, asked: { get: (k) => records.get('social-second-read', k),
+      put: (k, v) => records.put('social-second-read', k, v) },
     // client memory is on for every real order (rule 4vy)
     memory: memory !== false,
     catalogue: catalogue ?? await catalogueSummary(),

@@ -1,5 +1,6 @@
 // The senior seat's reading of a finished piece, and the writer's answer
 // to what it returns, by the approval matrix.
+import { answerNow } from './second-read.mjs';
 import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { receiptFaults } from './social-receipt.mjs';
@@ -105,9 +106,17 @@ export function seniorSeam(k) {
           film = m.film;
         }
       };
+      // what was asked about this piece, and the client's answer to it
+      const key = `${c}/${o}/${p.id}`;
+      const held = await k.asked?.get(key) ?? { approvals: [] };
+      const said = await answerNow(held,
+        k.words && (() => k.words(c)), 'copy-deliverable');
+      if (said) await rework('copy-deliverable', [said]);
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework, secondRead: k.secondRead, body: cur,
-        brief: JSON.stringify(b), job: jobOf(o), root: k.root });
+        brief: JSON.stringify(b), job: jobOf(o), root: k.root,
+        order: held });
+      await k.asked?.put(key, held);
       if (r.why) return { ok: false, reasons: [r.why] };
       if (r.secondStop) reasons = [`make-second-stop: ${r.by}`, ...reasons];
       // a piece whose calls opened no guide is not shown (4zt): it goes

@@ -1,6 +1,7 @@
-# A returned logo kit reaches the logo job, 2026-12-24
+# The client's answer reaches a logo kit once, 2026-12-24
 # node tools/tmp.mjs --tsx node --test tools/logo-approve.test.mjs
-# Stand-in seats and reworker: no real model, no paid call.
+# Stand-in seats: no real model, no paid call.
 ok 1 - a return is mended by the logo job and then signed
-# pass 1
+ok 2 - the client's answer mends the kit once, then it is read
+# pass 2
 # fail 0

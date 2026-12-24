@@ -8,26 +8,29 @@ import { approve } from './approval-run.mjs';
 import { loadApprovals } from './approvals.mjs';
 import { cardRubric } from './card-ban-rubric.mjs';
 import { logoLook } from './seat-eyes.mjs';
-import { askSenior } from './second-read.mjs';
+import { answerNow, askSenior } from './second-read.mjs';
 
 const KEEP = 'Keep the mark the client picked. Mend only this: ';
 
 export async function approveKit(st, seatAsk, d) {
-  const order = { approvals: st.get('second-reads.json', []) };
+  const order = st.get('second-reads.json', { approvals: [] });
   const look = d.look ?? logoLook;
+  const mend = async (why) => {
+    const done = await d.rework([`${KEEP}${why}`]);
+    if (!done.ok) throw new Error(`the kit's rework: ${done.message}`);
+  };
+  const said = await answerNow(order, d.words, 'business-kit');
+  if (said) await mend(said);
   const r = await approve({ artifact: 'business-kit',
     matrix: loadApprovals(d.root), agents: d.agents,
     // the seat sees the sheet and the applications, as pictures
     ask: async (q) => seatAsk({ ...q, rubric: cardRubric(),
       files: await look(path.join(st.dir, 'kit')) }, st),
-    rework: async (_artifact, reasons) => {
-      const done = await d.rework([`${KEEP}${reasons.join('; ')}`]);
-      if (!done.ok) throw new Error(`the kit's rework: ${done.message}`);
-    },
+    rework: async (_artifact, reasons) => mend(reasons.join('; ')),
     secondRead: d.secondRead ?? askSenior, order, root: d.root,
     job: d.job, brief: JSON.stringify(st.get('brief.json', {})),
     body: JSON.stringify(st.get('gates.json', {})) });
-  st.put('second-reads.json', order.approvals);
+  st.put('second-reads.json', order);
   st.put('approval.json', r);
   if (r.status === 'signed-off') return { ok: true };
   const asked = r.status === 'ask-client' ? r.why : null;

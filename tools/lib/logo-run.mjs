@@ -92,7 +92,7 @@ function currentRoute(st) {
 /** `profile` is the client's one profile (4zq): { records, client }. The
  * routes are made from the form's brief with it in. */
 export function makers({ st, ask, seatAsk, readBack, profile, symbols,
-  job, secondRead }) {
+  job, secondRead, words }) {
   const briefed = async () => {
     const brief = st.get('brief.json');
     return profile ? briefWithProfile(profile.records, profile.client,
@@ -162,7 +162,7 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols,
     // a returned kit is mended, built and checked again before the seat
     // looks a second time
     approve: async () => approveKit(st, seatAsk, { root: ROOT,
-      agents: AGENTS, job, secondRead, async rework(said) {
+      agents: AGENTS, job, secondRead, words, async rework(said) {
         for (const step of [() => made.revise(null, null, said),
           () => made.kit(), () => made.gates()]) {
           const r = await step();

@@ -158,3 +158,14 @@ export async function secondRead(c) {
     ? { why: asksClient(got.choice) }
     : submit(roadLine(seat, got.choice));
 }
+
+/** The client's answer not yet given to its maker, as that maker's
+ * instruction, taken once; null when there is none. `words` reads what
+ * the signed-in client has written to support. */
+export async function answerNow(order, words, artifact) {
+  if (words) answerFrom(order, await words());
+  const due = answerDue(order, artifact);
+  if (!due) return null;
+  due.used = true;
+  return `The client answered "${due.words}": ${due.answer}`;
+}
