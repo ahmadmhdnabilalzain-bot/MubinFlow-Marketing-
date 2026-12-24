@@ -2340,7 +2340,7 @@
   ]},
   {"file":
    "finance-commodities-web3.md",
-   "hash":"9d5ea164c1",
+   "hash":"39b6536080",
    "tags":[
    "chapters","words","light","painted","craft","camera","library",
    "model"
@@ -3116,7 +3116,7 @@
   ]},
   {"file":
    "artis-milky-way.md",
-   "hash":"bdaec5a68e",
+   "hash":"50dcc0e56b",
    "tags":[
    "park","phone","menu","desktop","journey","screen","visit","fades"
   ],"sections":[
@@ -3143,9 +3143,9 @@
    [250,2,"19. The owner's words"],
    [256,2,"20. Why it feels expensive"],
    [269,2,"21. For our agents"],
-   [281,2,"Return visit"],
-   [302,2,"Second look"],
-   [357,2,"Where this stands"]
+   [282,2,"Return visit"],
+   [303,2,"Second look"],
+   [358,2,"Where this stands"]
   ]},
   {"file":
    "atlas-motion.md",
@@ -3334,7 +3334,7 @@
   ]},
   {"file":
    "casa-momo.md",
-   "hash":"4684afef43",
+   "hash":"7ac8b744f6",
    "tags":[
    "page","book","dark","apartments","name","words","line","phone"
   ],"sections":[
@@ -3380,7 +3380,7 @@
   ]},
   {"file":
    "chartogne-taillet.md",
-   "hash":"20691e973f",
+   "hash":"3f2e73faa7",
    "tags":[
    "plots","pages","sheets","desktop","phone","engraved","menu","village"
   ],"sections":[
@@ -3407,8 +3407,8 @@
    [277,2,"19. The owner's words"],
    [286,2,"20. Why it feels expensive"],
    [299,2,"21. For our agents"],
-   [309,2,"Second look"],
-   [342,2,"Where this stands"]
+   [310,2,"Second look"],
+   [343,2,"Where this stands"]
   ]},
   {"file":
    "chef-masa.md",
@@ -3474,7 +3474,7 @@
   ]},
   {"file":
    "dior-dioriviera.md",
-   "hash":"7d7f84cc29",
+   "hash":"e9cf108bca",
    "tags":[
    "films","product","print","white","reason","unseen","link","sites"
   ],"sections":[
@@ -3500,8 +3500,8 @@
    [161,2,"19. The owner's words"],
    [169,2,"20. Why it feels expensive"],
    [180,2,"21. For our agents"],
-   [194,2,"Second look"],
-   [207,2,"Where this stands"]
+   [195,2,"Second look"],
+   [208,2,"Where this stands"]
   ]},
   {"file":
    "dior-rouge-dior.md",
@@ -3536,9 +3536,9 @@
   ]},
   {"file":
    "esa-eclipse-trio.md",
-   "hash":"11ad53ac1f",
+   "hash":"6e319a2811",
    "tags":[
-   "eclipse","disc","white","ring","sheets","page","events","open"
+   "eclipse","disc","white","ring","sheets","page","events","film"
   ],"sections":[
    [1,1,"Eclipse Trio 2026-2028 (the ESA-backed outreach site)"],
    [18,2,"1. Page list"],
@@ -3563,8 +3563,8 @@
    [173,2,"19. The owner's words"],
    [178,2,"20. Why it feels expensive"],
    [190,2,"21. For our agents"],
-   [198,2,"Second look"],
-   [210,2,"Where this stands"]
+   [199,2,"Second look"],
+   [211,2,"Where this stands"]
   ]},
   {"file":
    "estheet.md",
@@ -3583,7 +3583,7 @@
   ]},
   {"file":
    "everswap.md",
-   "hash":"07ad5531d3",
+   "hash":"c589d08409",
    "tags":[
    "diamond","page","phone","scroll","launch","camera","chapters",
    "desktop"
@@ -3661,9 +3661,10 @@
   ]},
   {"file":
    "floema.md",
-   "hash":"576fa100b3",
+   "hash":"651c32d577",
    "tags":[
-   "product","page","line","phone","card","photographs","turns","colour"
+   "product","page","line","phone","card","materials","photographs",
+   "turns"
   ],"sections":[
    [1,1,"Floema"],
    [19,2,"1. Page list"],
@@ -3691,7 +3692,7 @@
   ]},
   {"file":
    "forge-automotive.md",
-   "hash":"c56f5b0973",
+   "hash":"67fc8787da",
    "tags":[
    "page","builds","word","scroll","menu","photos","stock","button"
   ],"sections":[
@@ -3717,12 +3718,12 @@
    [338,2,"19. The owner's words"],
    [348,2,"20. Why it feels expensive"],
    [360,2,"21. For our agents"],
-   [382,2,"Second look"],
-   [410,2,"Where this stands"]
+   [383,2,"Second look"],
+   [411,2,"Where this stands"]
   ]},
   {"file":
    "general-fusion.md",
-   "hash":"8d6f4e531d",
+   "hash":"2a0090dc20",
    "tags":[
    "card","page","machine","white","filmed","fusion","line","photograph"
   ],"sections":[
@@ -3748,11 +3749,11 @@
    [232,2,"19. The owner's words"],
    [238,2,"20. Why it feels expensive"],
    [246,2,"21. For our agents"],
-   [260,2,"Second look"]
+   [261,2,"Second look"]
   ]},
   {"file":
    "good-meat.md",
-   "hash":"7b1ac9805b",
+   "hash":"8e3cbbdea6",
    "tags":[
    "page","phone","line","arrow","black","desktop","meat","menu"
   ],"sections":[
@@ -3784,7 +3785,7 @@
   ]},
   {"file":
    "google-cloud-healthcare.md",
-   "hash":"a81222a0a7",
+   "hash":"31eaf6074e",
    "tags":[
    "demos","films","white","card","accent","coloured","button","steps"
   ],"sections":[
@@ -3810,8 +3811,8 @@
    [155,2,"19. The owner's words"],
    [163,2,"20. Why it feels expensive"],
    [171,2,"21. For our agents"],
-   [186,2,"Second look"],
-   [192,2,"Where this stands"]
+   [187,2,"Second look"],
+   [193,2,"Where this stands"]
   ]},
   {"file":
    "gucci-dive.md",
@@ -4058,7 +4059,7 @@
   ]},
   {"file":
    "hubtown.md",
-   "hash":"53af42ef73",
+   "hash":"5a65740221",
    "tags":[
    "projects","page","button","panel","light","chapters","cube","opens"
   ],"sections":[
@@ -4089,7 +4090,7 @@
   ]},
   {"file":
    "igloo-inc.md",
-   "hash":"42b3267cea",
+   "hash":"a9263ac0a9",
    "tags":[
    "change","crystals","page","sheet","ring","first","light","blocks"
   ],"sections":[
@@ -4115,12 +4116,12 @@
    [265,2,"19. The owner's words"],
    [274,2,"20. Why it feels expensive"],
    [284,2,"21. For our agents"],
-   [304,2,"Second look"],
-   [356,2,"Where this stands"]
+   [305,2,"Second look"],
+   [357,2,"Where this stands"]
   ]},
   {"file":
    "index.md",
-   "hash":"6116ecc77c",
+   "hash":"3d2b797933",
    "tags":[
    "seen","pages","sites","study","arabic","kind","rounds","tool"
   ],"sections":[
@@ -4131,18 +4132,18 @@
    [183,2,"Gulf government services"],
    [214,2,"Not studied"],
    [263,2,"Choosing"],
-   [278,2,"The sector references (23 December 2026)"],
-   [283,3,"gaming-sports-entertainment"],
-   [293,3,"automotive-mobility"],
-   [303,3,"real-estate-architecture-hospitality"],
-   [313,3,"luxury-fashion-watchmaking"],
-   [324,3,"finance-commodities-web3"],
-   [334,3,"tech-ai-saas"],
-   [344,3,"healthcare-biotech-wellness"],
-   [354,3,"energy-industrial-engineering"],
-   [364,3,"food-beverage-culinary"],
-   [374,3,"museums-culture-education"],
-   [384,3,"climate-sustainability-non-profit"]
+   [279,2,"The sector references (23 December 2026)"],
+   [284,3,"gaming-sports-entertainment"],
+   [294,3,"automotive-mobility"],
+   [304,3,"real-estate-architecture-hospitality"],
+   [314,3,"luxury-fashion-watchmaking"],
+   [325,3,"finance-commodities-web3"],
+   [335,3,"tech-ai-saas"],
+   [345,3,"healthcare-biotech-wellness"],
+   [355,3,"energy-industrial-engineering"],
+   [365,3,"food-beverage-culinary"],
+   [375,3,"museums-culture-education"],
+   [385,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",
@@ -4176,7 +4177,7 @@
   ]},
   {"file":
    "kombu.md",
-   "hash":"2f14f0edf7",
+   "hash":"be1c9e5813",
    "tags":[
    "pages","cart","flavour","colour","phone","band","cans","left"
   ],"sections":[
@@ -4203,8 +4204,8 @@
    [256,2,"19. The owner's words"],
    [263,2,"20. Why it feels expensive"],
    [274,2,"21. For our agents"],
-   [292,2,"Second look"],
-   [302,2,"Where this stands"]
+   [293,2,"Second look"],
+   [303,2,"Where this stands"]
   ]},
   {"file":
    "kpr.md",
@@ -4239,7 +4240,7 @@
   ]},
   {"file":
    "kriss-ai.md",
-   "hash":"f4b6602766",
+   "hash":"158d4fa35b",
    "tags":[
    "rooms","phone","cards","page","button","book","types","house"
   ],"sections":[
@@ -4285,7 +4286,7 @@
   ]},
   {"file":
    "landonorris.md",
-   "hash":"86e66899ba",
+   "hash":"e2dca9b786",
    "tags":[
    "helmet","lime","pages","track","screen","phone","lines","photo"
   ],"sections":[
@@ -4331,9 +4332,9 @@
   ]},
   {"file":
    "lightship.md",
-   "hash":"128ec5ed2e",
+   "hash":"3626af6178",
    "tags":[
-   "card","pages","view","photographs","white","film","line","product"
+   "card","pages","view","photographs","film","white","line","product"
   ],"sections":[
    [1,1,"Lightship"],
    [28,2,"1. Page list"],
@@ -4476,7 +4477,7 @@
   ]},
   {"file":
    "moncler-mondogenius.md",
-   "hash":"3deea6af27",
+   "hash":"dcd4a98add",
    "tags":[
    "names","films","city","pass","world","show","phone","grenoble"
   ],"sections":[
@@ -4502,12 +4503,12 @@
    [127,2,"19. The owner's words"],
    [133,2,"20. Why it feels expensive"],
    [143,2,"21. For our agents"],
-   [154,2,"Second look"],
-   [171,2,"Where this stands"]
+   [155,2,"Second look"],
+   [172,2,"Where this stands"]
   ]},
   {"file":
    "monet-100.md",
-   "hash":"7f1da6bc96",
+   "hash":"db84c85f62",
    "tags":[
    "painting","years","return","gallery","framed","phone","works",
    "corridor"
@@ -4541,7 +4542,7 @@
   ]},
   {"file":
    "montfort.md",
-   "hash":"d97fd0a142",
+   "hash":"9419b47eea",
    "tags":[
    "white","page","left","menu","footer","right","division","name"
   ],"sections":[
@@ -4567,7 +4568,7 @@
    [388,2,"19. The owner's words"],
    [397,2,"20. Why it feels expensive"],
    [409,2,"21. For our agents"],
-   [428,2,"Second look"]
+   [429,2,"Second look"]
   ]},
   {"file":
    "motive-one.md",
@@ -4586,7 +4587,7 @@
   ]},
   {"file":
    "navigate.md",
-   "hash":"a5a6bb0f35",
+   "hash":"f09cb23c38",
    "tags":[
    "unseen","data","pages","clips","black","chapter","colour","site"
   ],"sections":[
@@ -4612,7 +4613,7 @@
    [146,2,"19. The owner's words"],
    [153,2,"20. Why it feels expensive"],
    [161,2,"21. For our agents"],
-   [178,2,"Second look"]
+   [179,2,"Second look"]
   ]},
   {"file":
    "nether.md",
@@ -4646,7 +4647,7 @@
   ]},
   {"file":
    "on-energy.md",
-   "hash":"b67a7fbf1d",
+   "hash":"0a929731d2",
    "tags":[
    "page","yellow","black","card","grey","panels","button","film"
   ],"sections":[
@@ -4672,11 +4673,11 @@
    [420,2,"19. The owner's words"],
    [433,2,"20. Why it feels expensive"],
    [444,2,"21. For our agents"],
-   [467,2,"Second look"]
+   [468,2,"Second look"]
   ]},
   {"file":
    "one-grain.md",
-   "hash":"681d49441f",
+   "hash":"11472bbea5",
    "tags":[
    "follows","grain","motion","sand","story","suits","time","title"
   ],"sections":[
@@ -4687,7 +4688,7 @@
    [42,2,"Why it sells"],
    [48,2,"What a weak version does instead"],
    [53,2,"Lessons for our agent"],
-   [61,2,"Suits and does not suit"]
+   [62,2,"Suits and does not suit"]
   ]},
   {"file":
    "oryzo.md",
@@ -4722,7 +4723,7 @@
   ]},
   {"file":
    "pebble.md",
-   "hash":"75bde589fc",
+   "hash":"9b6cbc7ed6",
    "tags":[
    "pages","cards","order","film","button","tour","white","phone"
   ],"sections":[
@@ -4748,12 +4749,12 @@
    [314,2,"19. The owner's words"],
    [323,2,"20. Why it feels expensive"],
    [334,2,"21. For our agents"],
-   [351,2,"Second look"],
-   [384,2,"Where this stands"]
+   [352,2,"Second look"],
+   [385,2,"Where this stands"]
   ]},
   {"file":
    "pendereckis-garden.md",
-   "hash":"5d42c49b24",
+   "hash":"32ac9e315a",
    "tags":[
    "rooms","markers","lines","phone","garden","menu","name","points"
   ],"sections":[
@@ -4779,13 +4780,13 @@
    [250,2,"19. The owner's words"],
    [258,2,"20. Why it feels expensive"],
    [272,2,"21. For our agents"],
-   [284,2,"Return visit"],
-   [307,2,"Second look"],
-   [321,2,"Where this stands"]
+   [285,2,"Return visit"],
+   [308,2,"Second look"],
+   [322,2,"Where this stands"]
   ]},
   {"file":
    "polestar.md",
-   "hash":"ab20e9a0a2",
+   "hash":"de08cf61c3",
    "tags":[
    "film","pages","grey","polestar","black","white","renders","three"
   ],"sections":[
@@ -4811,8 +4812,8 @@
    [401,2,"19. The owner's words"],
    [410,2,"20. Why it feels expensive"],
    [420,2,"21. For our agents"],
-   [433,2,"Second look"],
-   [464,2,"Where this stands"]
+   [434,2,"Second look"],
+   [465,2,"Where this stands"]
   ]},
   {"file":
    "rasa-mantle.md",
@@ -4831,7 +4832,7 @@
   ]},
   {"file":
    "rivian.md",
-   "hash":"b5697321d6",
+   "hash":"81235ce505",
    "tags":[
    "film","pages","card","model","buttons","home","white","grey"
   ],"sections":[
@@ -4938,9 +4939,9 @@
   ]},
   {"file":
    "sea-shepherd-no-fishing-net.md",
-   "hash":"b17bcfd81b",
+   "hash":"83a002082a",
    "tags":[
-   "globe","button","donation","white","ships","fleet","left","film"
+   "globe","button","donation","white","ships","fleet","left","blue"
   ],"sections":[
    [1,1,"Sea Shepherd, no-fishing.net"],
    [19,2,"1. Page list"],
@@ -4964,11 +4965,11 @@
    [306,2,"19. The owner's words"],
    [317,2,"20. Why it feels expensive"],
    [328,2,"21. For our agents"],
-   [350,2,"Second look"]
+   [351,2,"Second look"]
   ]},
   {"file":
    "seed.md",
-   "hash":"769b62d652",
+   "hash":"5f05794e8d",
    "tags":[
    "page","product","card","capsule","film","desktop","line","cart"
   ],"sections":[
@@ -4994,8 +4995,8 @@
    [273,2,"19. The owner's words"],
    [282,2,"20. Why it feels expensive"],
    [292,2,"21. For our agents"],
-   [308,2,"Second look"],
-   [336,2,"Where this stands"]
+   [309,2,"Second look"],
+   [337,2,"Where this stands"]
   ]},
   {"file":
    "shaky.md",
@@ -5014,7 +5015,7 @@
   ]},
   {"file":
    "siena-film.md",
-   "hash":"2aa19a53e9",
+   "hash":"d13f93df7e",
    "tags":[
    "film","black","pages","cards","press","lines","phone","cream"
   ],"sections":[
@@ -5040,12 +5041,12 @@
    [251,2,"19. The owner's words"],
    [258,2,"20. Why it feels expensive"],
    [270,2,"21. For our agents"],
-   [284,2,"Second look"],
-   [298,2,"Where this stands"]
+   [285,2,"Second look"],
+   [299,2,"Where this stands"]
   ]},
   {"file":
    "simetra-bio.md",
-   "hash":"b43333951a",
+   "hash":"3ab66daaad",
    "tags":[
    "intro","number","shows","animal","skip","suits","colour","cream"
   ],"sections":[
@@ -5056,7 +5057,7 @@
    [48,2,"Why it sells"],
    [54,2,"What a weak version does instead"],
    [59,2,"Lessons for our agent"],
-   [67,2,"Suits and does not suit"]
+   [68,2,"Suits and does not suit"]
   ]},
   {"file":
    "slx-management.md",
@@ -5075,9 +5076,9 @@
   ]},
   {"file":
    "springs.md",
-   "hash":"c7a16b7514",
+   "hash":"c75dab6daf",
    "tags":[
-   "films","flat","still","page","unseen","change","pictures","reason"
+   "films","flat","still","page","unseen","reason","render","screens"
   ],"sections":[
    [1,1,"Springs"],
    [20,2,"1. Page list"],
@@ -5101,8 +5102,8 @@
    [218,2,"19. The owner's words"],
    [228,2,"20. Why it feels expensive"],
    [239,2,"21. For our agents"],
-   [260,2,"Second look"],
-   [273,2,"Where this stands"]
+   [259,2,"Second look"],
+   [272,2,"Where this stands"]
   ]},
   {"file":
    "stanza27.md",
@@ -5122,7 +5123,7 @@
   ]},
   {"file":
    "star-atlas.md",
-   "hash":"9444f19e44",
+   "hash":"2b5c8dfc6a",
    "tags":[
    "page","main","sites","mark","left","rings","experience","three"
   ],"sections":[
@@ -5148,14 +5149,14 @@
    [312,2,"19. The owner's words"],
    [319,2,"20. Why it feels expensive"],
    [331,2,"21. For our agents"],
-   [353,2,"Second look"],
-   [374,2,"Where this stands"]
+   [354,2,"Second look"],
+   [375,2,"Where this stands"]
   ]},
   {"file":
    "terminal-industries.md",
-   "hash":"89b5445183",
+   "hash":"980a736b2b",
    "tags":[
-   "page","calculator","cards","dark","lines","yards","film","opens"
+   "page","calculator","cards","dark","lines","film","yards","opens"
   ],"sections":[
    [1,1,"Terminal Industries"],
    [18,2,"1. Page list"],
@@ -5199,7 +5200,7 @@
   ]},
   {"file":
    "tracing-art.md",
-   "hash":"1c5822095f",
+   "hash":"496581b395",
    "tags":[
    "painting","line","opening","link","page","scroll","phone","pictures"
   ],"sections":[
@@ -5441,7 +5442,7 @@
   ]},
   {"file":
    "zentry.md",
-   "hash":"b860b30232",
+   "hash":"b733017e67",
    "tags":[
    "page","violet","black","word","products","card","pale","pill"
   ],"sections":[
@@ -5471,7 +5472,7 @@
   ]},
   {"file":
    "zettajoule.md",
-   "hash":"3c56fdad5a",
+   "hash":"9697270e02",
    "tags":[
    "filmed","sheet","blue","page","card","opened","scroll","vessel"
   ],"sections":[
