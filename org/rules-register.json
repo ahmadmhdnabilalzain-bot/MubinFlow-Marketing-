@@ -29799,6 +29799,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ba",
+   "source": {
+    "ledger": "5ba",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, asked how many free rounds of changes a client gets ",
+    "on each social post, one or two: \"1\". Rule: each social ",
+    "piece carries one free round of changes; a website or a ",
+    "logo keeps two (4qr). Silence still approves a social ",
+    "piece after 48"
+   ],
+   "applies": [
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order flow counts one round on a social piece, two on ",
+    "a website or a logo; tests on each."
+   ],
+   "kinds": "logo-and-identity"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

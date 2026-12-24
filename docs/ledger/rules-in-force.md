@@ -1369,7 +1369,7 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 4ry: every content piece made for a client (social and the other content
   services) is emailed to the sign-up address with a preview link at once; the
   client signs in to approve it or comment. Rule: silence on social posts
-  approves after 48 hours. Revision rounds are two (4qr).
+  approves after 48 hours. One free round of changes on each piece (5ba).
 - 4rz: we never sell, register or resell domains, and never host (4qt); our help
   with going live is guidance only: the zip guides (4rx) and answers in the
   chat.
@@ -2132,3 +2132,5 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   packs; every question has one answer with its authority on file; everything he
   said or shared is traced to where it stands and he is given that list, never
   asked to recall it.
+- 5ba: each social piece carries one free round of changes; a website or a logo
+  keeps two (4qr). Silence still approves a social piece after 48 hours (4ry).

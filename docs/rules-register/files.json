@@ -17001,8 +17001,7 @@
    "rules": 11,
    "kinds": "all",
    "words": [
-    "\"roundsSold must equal 1\", \"2\"], ⏎ \"roundsSold must equal ",
-    "1\", \"2\"],"
+    "\"roundsSold must equal 1\", ⏎ \"roundsSold must equal 1\","
    ],
    "check": "review",
    "reasonKey": "guidance",
