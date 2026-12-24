@@ -50,7 +50,7 @@ line height, colour tokens, states. Example:
 button.primary
   height 48px  padding 0 24px  radius 12px
   bg colour.brand.amber-500  text colour.text.on-accent
-  font Inter 600 16/24  focus ring 2px colour.focus offset 2px
+  font Inter 600 16/24  focus ring 3px colour.focus offset 2px
   hover bg colour.brand.amber-600  disabled opacity 0.4
 ```
 

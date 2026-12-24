@@ -30,7 +30,8 @@ asked, say which you assumed.
 
 ## Size by distance
 
-A working rule: about 25 mm of letter height for each 3 metres of
+For shop, site and vehicle signs (not roadside billboards), a
+working rule: about 25 mm of letter height for each 3 metres of
 reading distance is the floor for signs [judgment]; design well above
 it, since glare, angle and motion cut legibility. For screens, treat
 the following as floors, and take pixel size from the venue's

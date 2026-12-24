@@ -175,14 +175,14 @@ date read before acting.
 - Fast and cheap, brand recognition not at stake: typeset an existing
   face, adjusted. Near alternative: a licensed commercial face; check
   the logo-use clause.
-- A wordmark the brand will own: custom lettering by a native
-  lettering artist, built on a grid. Not a font with a filter.
+- A wordmark the brand will own: custom lettering built on a
+  grid, checked by the Arabic gate and editor. Not a font with a filter.
 - A bilingual lockup: design Arabic and Latin in the same pass,
   matching weight and height. Not a Latin mark with Arabic beside it.
 - Several weights: a system with a stated construction rule. Not
   separate one-off drawings.
-- Calligraphic styles: pick by the brand's register, with a native
-  reader's check.
+- Calligraphic styles: pick by the brand's register, with the
+  Arabic gate and editor check.
 
 ## Traps
 

@@ -63,7 +63,7 @@ choice from "Choosing".
   pays for it; the brand rules stay the same.
 - A leaflet for press: Illustrator or InDesign. Not Express, because
   it cannot be preflighted as PDF/X.
-- A bilingual menu with Arabic lettering: a layout app and a native
-  check. Not Express, because the Arabic is untested here.
+- A bilingual menu with Arabic lettering: a layout app and the Arabic
+  gate. Not Express, because the Arabic is untested here.
 - A one-off ad resize across twelve sizes: the full app's artboards
   first; Express only if the client edits afterwards.
