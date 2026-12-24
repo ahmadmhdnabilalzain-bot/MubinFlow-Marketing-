@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: logistics
 
@@ -40,8 +40,9 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   menu.
   Gate: page-capture. Sites: project44.com, dpworld.com.
 
-- **logi-service-cards** (layout): Services appear as six photo cards or fewer
-  in one grid, each with a one-line description and a link.
+- **logi-service-cards** (layout): Services appear as six or fewer, each a photo
+  with a one-line description and a link, sized by weight, never a row of equal
+  cards.
   Gate: picture. Sites: dpworld.com.
 
 - **logi-lcp-both-sizes** (speed): Largest paint is 2.5 s or less on desktop and

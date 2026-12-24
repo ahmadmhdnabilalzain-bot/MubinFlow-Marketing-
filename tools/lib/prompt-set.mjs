@@ -1,0 +1,160 @@
+// The prompts of one job's pictures or shots, written as a set (5bq, 4tz):
+// one call writes up to twenty, then the shared rule reader (5br) reads
+// the whole set against the service's rules, the refusals and the maker's
+// guides, by meaning, and only the faulty ones go back. Each prompt gets
+// its own record, which says how much the reading held. A record whose
+// quoted lines are refused is asked for again alone.
+import { quoted, writerSystem } from './maker-write.mjs';
+import { buildRecord, fileRecord, recordFaults }
+  from './prompt-record.mjs';
+import { mendRound } from './rule-reader.mjs';
+import { readingSections, rulesHeld } from './set-rules.mjs';
+import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
+
+export const SET_LIMIT = 20;
+/** Tokens one prompt and its line numbers come to, held high. */
+const OUT_PER_PROMPT = 350;
+
+const json = (text) => {
+  const found = /\{[\s\S]*\}/.exec(String(text));
+  if (!found) return null;
+  try { return JSON.parse(found[0]); } catch (e) {
+    if (e instanceof SyntaxError) return null;
+    throw e;
+  }
+};
+const rows = (answer, key) => new Map((Array.isArray(answer?.[key])
+  ? answer[key] : []).map((r) => [r.id, r]));
+
+const sheet = (jobs) => jobs.map((j) => `[${j.id}] ${j.brief}`).join('\n');
+const writeTask = (jobs, brand) => `## Brand\n${brand}\n\n## The pictures`
+  + `\n${sheet(jobs)}\n\nWrite one prompt for each. Answer JSON only: `
+  + '{"prompts":[{"id":"","prompt":"","followed":[1]}]}';
+/** What a set is expected to cost: the write on `alias`, then the one
+ * reading (on Opus, cold: the worst). */
+export function estimateSet(alias, maker, jobs, brand = '',
+  services = ['social']) {
+  const system = writerSystem(maker);
+  const out = (PRICE[alias] ?? PRICE.opus).out;
+  const read = readingSections(services, maker).flatMap((x) => x.files)
+    .map((f) => f.text).join('');
+  return estimateSeatUsd(alias, system, writeTask(jobs, brand), 0,
+    { prefix: system }) + estimateSeatUsd('opus', read,
+    sheet(jobs), 0, { prefix: read })
+    + (jobs.length * OUT_PER_PROMPT * 1.5 * out) / 1e6;
+}
+
+/** The record alone, for prompts whose quoted lines were unusable:
+ * { followed: Map(id → lines), costUsd }. */
+export async function askRecords({ ask, maker, items, system }) {
+  const task = `Give, for each prompt below, the numbers of one to three `
+    + 'guide lines it follows. Change no prompt. Answer JSON only: '
+    + '{"records":[{"id":"","followed":[1]}]}\n'
+    + items.map((i) => `[${i.id}] ${i.prompt}`).join('\n');
+  const r = await ask({ system, task, maker,
+    record: items.map((i) => i.id) });
+  const got = rows(json(r.text), 'records');
+  return { followed: new Map(items.map((i) => [i.id,
+    quoted(maker, got.get(i.id)?.followed)])), costUsd: r.costUsd ?? 0 };
+}
+
+const MARK = '\nPrompt: ';
+const draftOf = (job, brand, prompt) => `Brief: ${job.brief}\nBrand: ${
+  brand}${MARK}${prompt}`;
+const promptOf = (text) => text.slice(text.indexOf(MARK) + MARK.length)
+  .trim();
+
+/** The writer mends one prompt the reading sent back. */
+const mender = (o, system) => async (text, found, id) => {
+  const r = await o.ask({ system, maker: o.maker, mend: id,
+    task: `${text}\n\nThe reader sent this prompt back:\n${found.map((f) =>
+      `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
+      + 'Answer JSON only: {"prompt":""}' });
+  o.costs.push(r.costUsd ?? 0);
+  const got = json(r.text)?.prompt;
+  if (typeof got !== 'string' || !got.trim()) return text;
+  return `${text.slice(0, text.indexOf(MARK))}${MARK}${got.trim()}`;
+};
+
+/** The one reading of the set; `o.ids.reviewCallId` is its last call. */
+async function readSet(o, system, drafts) {
+  const sections = readingSections(o.services, o.maker);
+  const ask = async (q) => {
+    const r = await o.ask(q);
+    o.costs.push(r.costUsd ?? 0);
+    o.ids.reviewCallId = r.callId;
+    return r;
+  };
+  const round = await mendRound({ sections, ask,
+    write: mender(o, system), drafts: o.jobs.filter((j) => drafts
+      .has(j.id)).map((j) => ({ id: j.id,
+      text: draftOf(j, o.brand, drafts.get(j.id).prompt) })) });
+  return { round, held: rulesHeld(sections) };
+}
+
+/** Writes and reads a set: { prompts: { id: { prompt, record } },
+ * faults: { id: [why] }, costUsd, rulesHeld }. `jobs`: [{ id, brief }];
+ * `ask` answers { text, costUsd, callId, model }. */
+export async function writeSet({ ask, maker, jobs, brand = '',
+  services = ['social'], hold = () => [] }) {
+  if (!jobs.length || jobs.length > SET_LIMIT
+    || new Set(jobs.map((j) => j.id)).size !== jobs.length) {
+    throw new Error(`a set holds 1 to at most ${SET_LIMIT} pictures, `
+      + 'each with its own id');
+  }
+  const system = writerSystem(maker);
+  const first = await ask({ system, maker, task: writeTask(jobs, brand),
+    set: jobs.map((j) => j.id) });
+  const drafts = rows(json(first.text), 'prompts');
+  const o = { ask, maker, jobs, brand, services, hold,
+    costs: [first.costUsd ?? 0], ids: { writerCallId: first.callId } };
+  const { round, held } = await readSet(o, system, drafts);
+  const made = jobs.map((j) => {
+    const got = round.get(j.id);
+    const found = got?.record.history.flatMap((h) => h.findings) ?? [];
+    return { id: j.id, prompt: got ? promptOf(got.draft) : '',
+      followed: quoted(maker, drafts.get(j.id)?.followed),
+      adjustments: found.map((f) => f.why),
+      open: got && got.record.status !== 'clear'
+        ? [`the reading does not pass it: ${got.record.reason
+          ?? found.map((f) => f.why).join('; ')}`] : [] };
+  });
+  return filed({ ...o, system, made, held });
+}
+
+const recordFor = (maker, m, ids, held) => ({ ...buildRecord({
+  prompt: m.prompt, model: maker, followed: m.followed,
+  adjustments: m.adjustments, ...ids }), rulesHeld: held });
+
+/** True when the lines quoted are all that is wrong with a record. */
+export const onlyQuotes = (faults) => faults.length === 1
+  && /quotes no guide line/.test(faults[0]);
+
+async function filed({ ask, maker, system, made, hold, costs, ids, held }) {
+  const faultsOf = (m) => (m.prompt ? [...m.open, ...hold(m.prompt),
+    ...recordFaults(recordFor(maker, m, ids, held), m.prompt, maker)]
+    : ['the writer gave no prompt for it']);
+  const again = made.filter((m) => onlyQuotes(faultsOf(m)));
+  if (again.length) {
+    const got = await askRecords({ ask, maker, system, items: again });
+    costs.push(got.costUsd);
+    for (const m of again) m.followed = got.followed.get(m.id);
+  }
+  const prompts = {};
+  const faults = {};
+  for (const m of made) {
+    const why = faultsOf(m);
+    if (why.length) { faults[m.id] = why; continue; }
+    const record = recordFor(maker, m, ids, held);
+    fileRecord(record);
+    prompts[m.id] = { prompt: m.prompt, record };
+  }
+  return { prompts, faults, rulesHeld: held,
+    costUsd: costs.reduce((a, b) => a + b, 0) };
+}
+
+/** Files a written set's records for payment, in the process that pays
+ * (the gateway still holds each to the job's answered calls). */
+export function fileSet(prompts) {
+  for (const { record } of Object.values(prompts)) fileRecord(record);
+}

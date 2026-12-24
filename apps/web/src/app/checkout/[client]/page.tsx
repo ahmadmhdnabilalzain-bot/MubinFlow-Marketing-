@@ -130,7 +130,9 @@ export default async function Checkout({ params, searchParams }: {
           : t(`tier.${order.tier}` as never)}{DOT}
         <span>{range(locale, order.period.start, order.period.end)}</span>
         </h2>
-      <table className="mt-3 w-full text-sm"><tbody>
+      {!w.shows(order) ? <p className="mt-3 text-sm"
+        data-testid="price-later">{held("priceLater")}</p>
+      : <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">
           <td className="py-1.5">{name(l.description)}
@@ -142,7 +144,7 @@ export default async function Checkout({ params, searchParams }: {
         <tr className="border-t border-line font-semibold">
           <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">
-            {aed(order.grossFils)}</td></tr></tbody></table>
+            {aed(order.grossFils)}</td></tr></tbody></table>}
       {order.state === "paid" ? <p className="mt-3" role="status">
         {t("paid")} <Link className="underline"
           href={`/invoices/${client}`}>{t("invoices")}</Link></p>

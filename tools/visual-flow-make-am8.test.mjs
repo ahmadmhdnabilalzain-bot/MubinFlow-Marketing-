@@ -17,7 +17,7 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname),
 const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
 const NO = 'VERDICT: changes-asked\nThe read says the cakes are live.';
-const OK = 'VERDICT: approved\nGrounded.';
+const OK = 'VERDICT: approved\nSCORE: 95/100\nGrounded.';
 
 async function run(file, o, ses) {
   const out = [];

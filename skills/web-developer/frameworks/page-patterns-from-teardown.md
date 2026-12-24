@@ -49,8 +49,9 @@ Verified: 2026-12-11
      is skipped under reduce, and each figure has a source or is
      left out (no invented numbers).
    - Done when: a reader without script sees the real figures.
-6. **Card grid with rounded frames.** One radius token for every
-   frame.
+6. **Picture grid with one radius.** One radius token for every
+   picture frame. Pictures only: rows of equal or rounded cards as a
+   page's content are refused (4jb; never list D4).
    - Tool: CSS grid with `gap` from a token, `aspect-ratio` for
      images, `border-radius` from `--radius`.
    - Done when: all frames share the token and no card shifts layout

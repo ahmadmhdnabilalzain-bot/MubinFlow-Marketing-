@@ -1,0 +1,18 @@
+{"n":1,"move":"open","what":"https://mubinflow.ae","why":"Start the walk of the client's site to get product pictures for the website order","status":"ok","note":null,"url":"https://mubinflow.ae/","picture":"step-1.jpg"}
+{"n":2,"move":"press","what":"People and records One record for every employee","why":"See what the People and records module shows","status":"ok","note":null,"url":"https://mubinflow.ae/#module-people","picture":"step-2.jpg"}
+{"n":3,"move":"scroll","what":"down","why":"See the module detail and the next screens","status":"ok","note":null,"url":"https://mubinflow.ae/#module-people","picture":"step-3.jpg"}
+{"n":4,"move":"press","what":"Books and ledger Accounts, journals, statements and month-en","why":"Open a finance module to find a different product screen","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-4.jpg"}
+{"n":5,"move":"scroll","what":"down","why":"Bring the Books and ledger screen into view","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-5.jpg"}
+{"n":6,"move":"scroll","what":"down","why":"Visit the Made to fit, UAE and Questions sections further down","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-6.jpg"}
+{"n":7,"move":"scroll","what":"down","why":"Continue to the UAE section","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-7.jpg"}
+{"n":8,"move":"scroll","what":"down","why":"Continue to the Questions section and footer","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-8.jpg"}
+{"n":9,"move":"scroll","what":"down","why":"Continue toward the UAE and Questions sections","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-9.jpg"}
+{"n":10,"move":"scroll","what":"down","why":"Continue toward the Questions section","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-10.jpg"}
+{"n":11,"move":"scroll","what":"down","why":"Reach the Questions section and the footer","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-11.jpg"}
+{"n":12,"move":"scroll","what":"down","why":"Look for the end of the page and its footer links","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-12.jpg"}
+{"n":13,"move":"scroll","what":"down","why":"Reach the footer and any linked pages","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-13.jpg"}
+{"n":14,"move":"press","what":"Privacy","why":"Visit the Privacy page linked in the footer","status":"ok","note":null,"url":"https://mubinflow.ae/privacy/","picture":"step-14.jpg"}
+{"n":15,"move":"back","what":"","why":"Return to the footer to follow the Terms of use link","status":"ok","note":null,"url":"https://mubinflow.ae/#module-books","picture":"step-15.jpg"}
+{"n":16,"move":"open","what":"https://mubinflow.ae/terms/","why":"Visit the Terms of use page listed in the footer","status":"ok","note":null,"url":"https://mubinflow.ae/terms/","picture":"step-16.jpg"}
+{"n":17,"move":"press","what":"MubinFlow","why":"Return to the home page before looking at the Arabic version","status":"ok","note":null,"url":"https://mubinflow.ae/","picture":"step-17.jpg"}
+{"n":18,"move":"press","what":"العربية","why":"Take one look at the Arabic version","status":"ok","note":null,"url":"https://mubinflow.ae/ar/","picture":"step-18.jpg"}

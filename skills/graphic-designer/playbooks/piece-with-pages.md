@@ -38,7 +38,7 @@ languages), supplied photographs with their rights, `review-decision`.
    three jobs it does.
 6. For three routes build a test set of three things only: the
    cover, one text-heavy spread and one data spread, with real
-   copy and real figures, in English and Arabic for the cover.
+   copy and real figures, in each chosen language for the cover.
    Done when nine pieces exist. A route that only works on its
    cover fails here, cheaply.
 7. Choose. Ask in order: does one device do the cover, the spread

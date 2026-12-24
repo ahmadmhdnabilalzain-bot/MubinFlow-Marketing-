@@ -82,7 +82,8 @@ function shotFaults(s, i, lang) {
  * Free: nothing is sent, nothing is read. */
 export function filmRefusal(film) {
   if (!film || typeof film !== 'object' || !Array.isArray(film.shots)) {
-    return ['`film` is { speaker?, shots: [{ scene, seconds, line? }] }'];
+    return ['`film` is { speaker?, shots: [{ scene, seconds, line? }], '
+      + 'title? }'];
   }
   const long = overLong(film, 'film');
   if (long.length) return long;

@@ -40,6 +40,10 @@ export type CaptureOptions = {
   gpu?: boolean;
   /** For tests only: pages served from this machine. */
   allowLocal?: boolean;
+  /** Pixels per page pixel of the window (1 unless said). */
+  scale?: number;
+  /** The language the browser asks for (en-GB unless said). */
+  locale?: string;
 };
 
 export type Box = { x: number; y: number; w: number; h: number };

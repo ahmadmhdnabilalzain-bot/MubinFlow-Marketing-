@@ -4,6 +4,7 @@
 // three writers, of which one breaks a fact gate, one a stock-look gate
 // and one repeats another card; a reader that misreads one card; and a
 // ranker that scores by letter. Facts are slots, so they fit any order.
+import { knownScreenIds } from './card-preview.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
 import { MEND } from './card-meaning.mjs';
@@ -13,7 +14,8 @@ import { ruleAnswer } from './rule-read-standin.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
-  idea, firstScreen, headline, lead, look, motion, sectorPattern: pattern });
+  idea, firstScreen, headline, lead, look, motion, suits: 'live-3d',
+  sectorPattern: pattern });
 const INK = (k) => `Ink ground #${k.ink}; headline #${k.paper} on #${k.ink}`
   + `; lead #${k.mist} on #${k.ink}; action #${onGold(k)} on #${k.gold}`;
 
@@ -162,6 +164,11 @@ const STATUS_SAID = new RegExp(String.raw`,? (?:each with its status )?`
 const unmarked = (order, cards) => (order.ownSite ? JSON.parse(
   JSON.stringify(cards).replace(STATUS_SAID, '')) : cards);
 
+/** A client with no screen on file is promised none (4yh). */
+const promised = (order, cards) => (knownScreenIds(order).length ? cards
+  : JSON.parse(JSON.stringify(cards).replace(/\b([Rr])eal /g,
+    (_, r) => (r === 'R' ? 'Drawn ' : 'drawn '))));
+
 const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
@@ -207,8 +214,9 @@ export const standInAsk = (order) => async (q) => {
   if (/^Rule read\./.test(q.system ?? '')) return { costUsd: 0, model,
     text: standInRead(q.task) };
   if (lens && SETS[lens]) {
-    return { text: JSON.stringify({ cards: unmarked(order, withThird(order,
-      beside(order, SETS[lens](order)))) }), costUsd: 0, model };
+    return { text: JSON.stringify({ cards: promised(order, unmarked(order,
+      withThird(order, beside(order, SETS[lens](order))))) }),
+    costUsd: 0, model };
   }
   if (/never heard of the/.test(q.system ?? '')) {
     const ids = [...q.task.matchAll(/^\[([^\]]+)\]$/gm)].map((m) => m[1]);

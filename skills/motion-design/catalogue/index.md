@@ -145,7 +145,7 @@ interface moves stay at 100 to 300 ms [judgment][S917][S915].
      content.
 - 49. Scroll velocity skew: Cards lean 3 degrees while scrolling fast and
      settle when it stops.
-- 50. Snap sections with dot index: Full-screen sections snap; a dot rail
+- 50. Snap sections with dot index: Full-screen sections settle; a dot rail
      marks the active one.
 
 ### [Type motion (1)](type-1.md)

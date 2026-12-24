@@ -1,6 +1,7 @@
 // Fakes for the generation loop's tests and live scenario: a model
 // port that answers by step, and a render port. No model is called.
 import { loopConfig } from "./gen-loop-config.mjs";
+import { standInReading } from './prompt-write.mjs';
 import { stepOf, withFixed } from "./gen-loop-fake.mjs";
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
@@ -58,10 +59,13 @@ export function stepAsk(draftAsk, service = "website") {
   const ids = loopConfig().testStubPool[service].map((s) =>
     `${service}/${s.id}`);
   return async (r) => {
+    // a maker prompt's second reading: the draft stands
+    if (r.draft !== undefined && r.maker) return standInReading(r);
     const step = stepOf(r.system);
     if (step === "draft") {
       const d = await draftAsk(r);
-      return { ...d, text: withFixed(r.task, d.text) };
+      return { callId: 'stand-in-draft', ...d,
+        text: withFixed(r.task, d.text) };
     }
     return { text: JSON.stringify({ adjustments: [], checked: ids.map(
       (segment) => ({ segment, reason: "read" })) }), costUsd: 0,

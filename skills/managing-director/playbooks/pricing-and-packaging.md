@@ -85,7 +85,7 @@ your own. Models and failure modes:
 
 Five services, each on its own order at the owner's price: website;
 logo and brand kit; social content (its scheduling inside it, no price
-of its own, 4ul); search and AI search; paid ads with replies (ads
+of its own, 4ul); SEO and GEO; paid ads with replies (ads
 management is separate and quoted nowhere yet, 4un). No all-in-one
 package, bundle or bundle discount. Ad spend is the client's own money
 on its own ad account, never on the agency's invoice. Only the two
@@ -97,7 +97,7 @@ until real cost is measured (4vf).
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 against package 2 at its fixed AED 8,000; concentration 6%.
+total of AED 3,700 against a fictional price of AED 8,000; concentration 6%.
 
 ## Sign off a request-routing
 

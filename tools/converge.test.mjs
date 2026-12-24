@@ -113,6 +113,8 @@ test('4xx: attempt 12 is repaired by a two-field patch', async () => {
   const shut = { lighting: 'cards', finish: 'buttons', world: 'timelines' };
   const amend = (body, order) => body.landingConcepts.forEach((c) => {
     Object.assign(c, barLines(withSector(order)));
+    // and no product is marked live (5bk)
+    c.suite = { ...c.suite, how: 'Both products, each with its action.' };
     c.elementFamily = shut[c.elementFamily] ?? c.elementFamily;
   });
   const r = await replayPatch(FIXTURE, { amend });

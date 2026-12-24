@@ -93,7 +93,9 @@ media [S39218][S39219][S39220]. Decide live or baked first.
 
 Each recipe below comes with a code starter in
 `skills/web-developer/templates/`. Seed it with `site_workspace`,
-then replace every copy string and image slot before building.
+then replace every copy string and image slot before building. A
+starter is engineering only, never a ready-made site (4tj): design its
+layout, type, colour and story anew for this client (4rf).
 
 - [Camera choreography](cap-camera.md): read when a 3D object should
   be shown by a moving camera on scroll; starter `cap-camera-starter`.

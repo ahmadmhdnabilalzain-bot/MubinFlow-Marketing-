@@ -38,7 +38,9 @@ export const keyOf = (o: { period: MarketingPlanPeriod }) =>
 export function world(opts: { fee?: string; strict?: boolean;
   /** LEDGER 4re: what a job order's payment waits on. */
   brief?: { confirmed: boolean }; prices?: PriceTable;
-  paymentsOn?: boolean } = {}) {
+  paymentsOn?: boolean;
+  /** LEDGER 5ca: a practice client, and who hears of an unset price. */
+  practice?: boolean; unpriced?: (client: string) => void } = {}) {
   const host = marketingMemoryHost({ start: "2026-12-07T09:00:00.000Z" });
   const t = Date.parse("2026-12-07T09:00:00Z");
   const now = () => new Date(t);
@@ -55,6 +57,9 @@ export function world(opts: { fee?: string; strict?: boolean;
     // a job order is paid for only on a confirmed brief and a price
     briefConfirmed: async () => brief.confirmed,
     ...(opts.prices ? { prices: opts.prices } : {}),
+    ...(opts.practice ? { practice: async () => true } : {}),
+    ...(opts.unpriced
+      ? { unpriced: async (c: string) => opts.unpriced!(c) } : {}),
     ...(opts.paymentsOn === undefined ? {}
       : { paymentsOn: () => opts.paymentsOn! }) });
   /** Sets the study fee the operator's record holds (none: unset). */

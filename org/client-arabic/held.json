@@ -396,6 +396,9 @@
    ]
   },
   "app-start-social": {
+   "price-later": [
+    "The price is shown before you pay."
+   ],
    "arabic-dialect": [
     "Arabic dialect, if you want one"
    ],

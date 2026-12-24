@@ -30175,7 +30175,8 @@
    ],
    "also": [
     "tools/prompt-door.test.mjs",
-    "packages/media-gen/tests/written-prompt.test.ts"
+    "packages/media-gen/tests/written-prompt.test.ts",
+    "tools/prompt-set.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -30476,6 +30477,144 @@
     "test."
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-5cc",
+   "source": {
+    "ledger": "5cc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"but it looks extremely outaed. i saw it in the sub ",
+    "session and didnt like it all\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The folio is modelled in Blender and put beside the picked ",
+    "picture; a test refuses an opening shown without that ",
+    "comparison on file."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cd",
+   "source": {
+    "ledger": "5cd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why didnt the agent think of any of these?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The concept and the build input carry the four moments of ",
+    "the opening; a test refuses a concept or a build that ",
+    "lacks one."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ce",
+   "source": {
+    "ledger": "5ce",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"why the screenshot from app looks very cheap. just a ",
+    "normal card with a picture inside and its all about f&b.\""
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The app's home is remade, examples of several trades ",
+    "filed; a test refuses a screen set of our own whose ",
+    "examples are one trade."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
+   "id": "L-5cf",
+   "source": {
+    "ledger": "5cf",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"anyway the whole app visuals will be changed later cause ",
+    "the existing ones are way too far from my standard.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page and its look sheet are filed; the whole app ",
+    "is then its own job, started when the owner says so."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5cg",
+   "source": {
+    "ledger": "5cg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"these stuff need to be considered in the app\""
+   ],
+   "applies": [
+    "arabic"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5ch",
+   "source": {
+    "ledger": "5ch",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "Owner, with a second list, on how pictures and films load, ",
+    "open, play, compare and are approved, kept whole in ",
+    "`docs/standards/app-look-owner-2.md`: \"these too\". Rule: ",
+    "the app's new look is held to it as to the first list ",
+    "(5cg), as set out"
+   ],
+   "applies": [
+    "picture"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The first page is checked against each point marked first; ",
+    "a check fails when a point is missing without its reason."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

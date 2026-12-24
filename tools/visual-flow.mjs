@@ -40,6 +40,7 @@ import { benchProblems } from './lib/concept-bench.mjs';
 import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
 import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
+import { holdJob } from './lib/hold-job.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
 import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import {
@@ -251,8 +252,7 @@ export async function main(argv) {
     // met it waits, it is not killed (WL-8)
     try {
       // the hold reads the order from the job's folder: name the job
-      const at = argv.indexOf('--job-number');
-      const job = at >= 0 ? argv[at + 1] : undefined;
+      const job = await holdJob(cmd, argv, () => read(file), file);
       const check = () => ensureReferences({ pack: ['creative-director'],
         guidelines: true, evidence: true });
       await (job ? withUsage({ job, step: cmd, service: 'website',
