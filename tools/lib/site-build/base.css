@@ -190,7 +190,7 @@ font-size:1.125rem}
 /* one left and one right edge for the header, the content and the footer */
 :root{--edge:max(1.25rem,4.5vw)}
 .top .wrap,.foot .wrap{width:auto;margin-inline:var(--edge)}
-.social{display:flex;flex-wrap:wrap;gap:0 1.5rem;list-style:none;margin:0;
+.social{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;list-style:none;margin:0;
 padding:0}
 .social a{display:inline-flex;align-items:center;justify-content:center;
 min-height:44px;min-width:44px;color:var(--muted)}
