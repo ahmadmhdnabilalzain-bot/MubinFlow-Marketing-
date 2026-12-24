@@ -26,8 +26,8 @@ Map: set from "The set"; what each guards in the table; choice from
    a breach [S9301]. UAE law sets rules for cross-border transfer
    [S9301]: state each tool that holds data outside the UAE.
 3. Access terms: the client owns every account and asset; the agency
-   gets partner or user roles, not ownership; on exit access is
-   removed within a stated number of days. See
+   gets partner or user roles, not ownership; access is
+   removed when the order ends. See
    [platform access models](../../frameworks/platform-access-models.md).
 4. Intellectual property and licences: who owns finished work; third
    party fonts, stock and music stay under their own licence (see

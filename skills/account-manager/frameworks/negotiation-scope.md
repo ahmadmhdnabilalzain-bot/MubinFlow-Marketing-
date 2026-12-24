@@ -36,7 +36,7 @@ first price was padded.
 - Speed: no rush fee is sold; trade scope to keep a date.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
 - Payment: paid in full before work; no extension, deposit or instalments.
-- Goodwill for a testimonial or a review, only if offered freely.
+- No goodwill money or free work for a testimonial or a review.
 
 Say it as a pair: "We can do X if you can do Y."
 
@@ -118,7 +118,7 @@ on its own terms and the foreign request leaves no figure on the table.
 
 1. Yes to the goal: "I understand why this matters."
 2. No to the method or timing with a reason in their terms.
-3. A path: what we can do, by when, at what cost.
+3. A path: what we can do and by when.
 4. Ask which they prefer.
 
 Never say "that is not in the contract" first. Lead with the path.

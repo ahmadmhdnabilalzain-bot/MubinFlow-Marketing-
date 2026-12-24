@@ -62,7 +62,7 @@ Recovery ladder:
 
 1. Acknowledge within the hour.
 2. Contain and fix; show the fix.
-3. Make the client whole in kind (redo, re-run, correct, extend).
+3. Make the client whole in kind (redo, re-run, correct).
 4. No compensation, credit or money: our fault means we redo the work free
    and say so in writing.
 5. Follow up 7 days later and 30 days later with proof.

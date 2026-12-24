@@ -33,7 +33,7 @@ remains. Then find the one number the sector watches.
   commission; marketing is lead cost against sales cycle length.
 - Home services and logistics: jobs per day, repeat and referral share.
 
-## Six questions for any client
+## Six things to learn about any client
 
 1. What does one sale or booking earn after direct costs?
 2. What share of revenue is repeat?

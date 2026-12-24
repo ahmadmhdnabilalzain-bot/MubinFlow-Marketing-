@@ -51,7 +51,7 @@ record exists.
 4. **Store the record with the post.** Trap: an approval nobody can
    find at a complaint.
 5. **Unknown means stop.** If the regime is unclear, hold the item and
-   ask the client in writing. [judgment]
+   say so in the next message; ask only the permit fact. [judgment]
 
 ## Choosing
 

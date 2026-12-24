@@ -75,7 +75,7 @@ Say so kindly and keep decisions there
 ## Decision cycles
 
 - Family-owned and government-linked clients often need 3 to 6 weeks for
-  sign-off [judgment]. Ask at kickoff: who signs, who must be consulted, how
+  sign-off [judgment]. Take from the interview: who signs, who is consulted, how
   many steps, how long each takes.
 - Procurement for larger clients may demand supplier registration, a purchase
   order and tender documents before the first payment. Ask early and put the

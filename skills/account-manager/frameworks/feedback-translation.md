@@ -56,7 +56,7 @@ These are readings to test with the client, not facts [judgment].
    (see [Feedback and revisions](../playbooks/feedback-rounds.md)).
 5. Play the interpretation back to the client in their own terms: "What I hear
    is that the headline feels too clinical for first-time visitors. I will test
-   a warmer line. Is that right?"
+   a warmer line."
 6. Brief the specialist with direction and the reason, not the quote.
 
 ## Rules

@@ -18,8 +18,8 @@ pass the [pre-flight check](../../../compliance/preflight-check.md).
 LinkedIn Pages give super admin, content admin and analyst roles, and
 a paid media admin role for ads. [S5304]
 
-1. **Rule.** Give the least role that does the job. The agency holds
-   content admin; the client holds super admin.
+1. **Rule.** Give the least role that does the job. The client presses
+   Connect and keeps super admin; we are added by hand nowhere.
 2. **Start.** Two super admins on the client side, one analyst for a
    senior who only reads results.
 3. **Depart when** a person leaves: remove the role the same day.

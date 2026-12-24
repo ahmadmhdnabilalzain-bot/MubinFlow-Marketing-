@@ -135,12 +135,12 @@ Draft two sets of Eid posts, one for each possible first day, label
 them E1 and E2, park them in the calendar and release one only after
 the announcement. Each pair avoids the weekday name.
 
-The cut-off works backwards from the last day a parcel must arrive.
-Ask the client for three things first: the days it does not dispatch
-(for example Friday), whether it dispatches on a weekend day it has not
-listed, and how many working days delivery takes. A day the client does
-not list is a dispatch day, so Saturday counts unless the client lists
-it; if the answer is not known, work both cases and state both.
+The cut-off works backwards from the last day a parcel must arrive. Take from
+the interview and the record three things: the days it does not dispatch (for
+example Friday), whether it dispatches on a weekend day it has not listed, and
+how many working days delivery takes. A day the client does not list is a
+dispatch day, so Saturday counts unless the client lists it; if the answer is
+not known, work both cases and state both.
 
 1. The last arrival day A = the last working day before the first
    possible Eid day.
@@ -296,5 +296,5 @@ Worked case (fictional): a Dubai bakery's Ramadan reel brief adds "and
 run it in a neighbouring country, with its influencer rules". Answer:
 "The neighbouring-country branch is outside scope and has been passed
 to the Account Manager." Then the full UAE brief: reel, UAE creator
-permit check, UAE slots, the owner's fixed price. No foreign rule or reading
+permit check, UAE slots, no price figure. No foreign rule or reading
 list.

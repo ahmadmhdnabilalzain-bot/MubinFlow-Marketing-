@@ -32,8 +32,8 @@ auto-caption without reading it; both guess.
 - Facebook: Edit the photo, Alternative text, Custom alt text, Save.
   After posting: Options, Change Alt Text. Clear returns to the
   automatic text. [S19409]
-- Other platforms: the path is not read here; ask the client's admin
-  to look it up and log it in the
+- Other platforms: the path is not read here; read it from the
+  connection, else mark it not read in the
   [publishing log](../../templates/publishing-log.md).
 
 **Captions and subtitles** (video)

@@ -11,7 +11,7 @@ is worthless to the client.
 
 ## The rule: calibrated promises
 
-Promise a range for results and a date for activities.
+Give a range for results, never a promise, and a date for activities.
 
 - **Activities** (what we do): a date, owned by the person who does the work,
   with a buffer of 20 percent of the effort or one working day, whichever is

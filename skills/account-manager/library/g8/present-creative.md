@@ -18,8 +18,8 @@ and is ready for a client decision.
 
 1. Send the brief and criteria first: restate the objective, the
    audience, the one thing the work must do, and the three criteria the
-   work will be judged on. Ask the client to confirm or amend them
-   before they decide [S6312].
+   work will be judged on. State them before
+   they decide [S6312].
 2. Set the reading: we hold no meetings; send the work in the client's
    app, one clear page per route, with the decision asked in writing
    ([remote meetings](remote-meetings.md) is advice only).
@@ -38,8 +38,8 @@ and is ready for a client decision.
    - "Can you show another?": ask what the others should do that this
      does not. An order gives two sets of concepts and no third
      ([inside an order](../../frameworks/inside-an-order.md)).
-   - "I don't like blue": ask what blue says to them; return to the
-     criteria ([feedback
+   - "I don't like blue": read it against the criteria and return to
+     them ([feedback
      translation](../../frameworks/feedback-translation.md)).
    - Silence: the senior may be waiting for others; name the next step
      and the date you will confirm.

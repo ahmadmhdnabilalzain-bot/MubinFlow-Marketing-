@@ -143,11 +143,7 @@
 - Not applicable: the brief is complete, so nothing was assumed.
 
 ## Questions for you
-- What does a refused parcel cost you in goods you can resell? It
-  decides how hard we steer toward paying in advance.
-- Which Arabic product names does Layla use? The Arabic pages pass the
-  automated Arabic checks before they go live.
-- Is the gift box ready for December? The gift-box posts wait for it.
+None.
 
 ## The choice
 - Choose package 16 or 30 and pay on the order page by 2026-12-13. Nothing

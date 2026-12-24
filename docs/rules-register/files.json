@@ -45419,12 +45419,12 @@
   },
   {
    "id": "skills/account-manager/frameworks/expectation-management.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "Thursday\". Do not use it to hedge everything; a promise ",
-    "with no commitment in it ⏎ first with the Performance Lead ",
-    "or Marketing Analyst. Never a single number."
+    "with no commitment in it ⏎ Give a range for results, never ",
+    "a promise, and a date for activities."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45467,7 +45467,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/negotiation-scope.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "guarantee, or an extension of payment terms. Do not ",
@@ -45967,9 +45967,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "1. Do not agree and do not guess. Say: \"Let me make sure I ",
-    "solve the ⏎ 2. Separate the layers: the feeling (premium), ",
-    "the audience who must"
+    "1. Do not agree and do not guess: read the ask against the ",
+    "brief and the ⏎ 2. Separate the layers: the feeling ",
+    "(premium), the audience who must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46576,7 +46576,7 @@
   },
   {
    "id": "skills/account-manager/uae.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "message. Ask who needs to see it and allow time; do not ",
@@ -52618,20 +52618,6 @@
    "words": [
     "agent notes the budget \"reaches the goal only if the click ",
     "cost is"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/client-onboarding/library/l4/pulse-check.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- Do not use at day 3: nothing has happened yet."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99125,6 +99111,21 @@
     "Use it whenever a campaign idea must become calendar rows. ",
     "A series ⏎ Do not force these into a series; a series ",
     "built on a single moment"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/social-media-manager/frameworks/setting-labels.md",
+   "rules": 1,
+   "kinds": "social-content",
+   "words": [
+    "- Not read today, so write the name as [unverified] and ",
+    "never ask the"
    ],
    "check": "review",
    "reasonKey": "guidance",

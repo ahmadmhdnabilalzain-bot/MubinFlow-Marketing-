@@ -59,7 +59,7 @@ Subject: Decision needed by <weekday>, <date>: <topic>
 English: "Decision needed by Thursday, 2027-01-28: choose the pictures for
 the gift-box posts. Option A: we make pictures from your product photos,
 live 2027-02-05. Option B: we use your finished photos as they are, live
-2027-02-03. Neither costs extra. We recommend A. If we hear nothing by
+2027-02-03. Both sit inside the order. We recommend A. If we hear nothing by
 17:00 Thursday, the posts stay held."
 
 Arabic (formal, MSA):
@@ -72,7 +72,7 @@ Arabic (formal, MSA):
 
 الخيار (أ): نصنع الصور من صور منتجكم، والنشر في 2027-02-05.
 الخيار (ب): نستخدم صوركم الجاهزة كما هي، والنشر في 2027-02-03.
-لا توجد تكلفة إضافية في أي من الخيارين.
+الخياران ضمن الطلب.
 
 توصيتنا هي الخيار (أ). وفي حال عدم وصول ردكم قبل الساعة 17:00 من يوم
 الخميس، تبقى المنشورات معلقة.

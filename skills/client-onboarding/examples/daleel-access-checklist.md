@@ -19,7 +19,7 @@
 Google Ads, inherited account
 - Platform and asset: Google Ads, one campaign account.
 - Owner of record: Daleel Home Care.
-- Method: manager link.
+- Method: Connect button.
 - Level: standard; edits campaigns, billing stays with the client
   [S2][S3].
 - Agency identifier: client customer ID, Not known: Mariam reads it
@@ -30,7 +30,7 @@ Google Ads, inherited account
 Google Analytics 4
 - Platform and asset: GA4 property for `daleelhome.example`.
 - Owner of record: Daleel Home Care.
-- Method: user invite.
+- Method: Connect button.
 - Level: Editor for set-up, then Marketer; to create key events and
   audiences [S5].
 - Agency identifier: the agency analytics mailbox, invited by Khalid.
@@ -40,7 +40,7 @@ Google Analytics 4
 Search Console
 - Platform and asset: Search Console property for the site.
 - Owner of record: Daleel Home Care.
-- Method: user invite.
+- Method: Connect button.
 - Level: full user; enough to read data and submit sitemaps.
 - Agency identifier: the agency search mailbox.
 - Status: not asked.
@@ -49,7 +49,7 @@ Search Console
 Google Business Profile, Abu Dhabi and Al Ain
 - Platform and asset: two profiles, one per city.
 - Owner of record: Daleel Home Care.
-- Method: user invite.
+- Method: Connect button.
 - Level: manager; edit info, reviews, photos; no user changes.
 - Agency identifier: the agency profile mailbox.
 - Status: asked on 2026-12-06.
@@ -69,7 +69,7 @@ Meta, Facebook page, Instagram and ad account
 WordPress, `daleelhome.example`
 - Platform and asset: the site's admin area.
 - Owner of record: Daleel Home Care.
-- Method: user invite.
+- Method: Connect button.
 - Level: Editor [S15]; Administrator only for the quote-form fix on
   2026-12-17, then demoted.
 - Agency identifier: the agency web mailbox.
@@ -127,5 +127,4 @@ removed by the client admin or by us on request [S4].
 | `ppc-specialist` | Audit the inherited account once linked | 2026-12-15 |
 | `seo-specialist` | Search Console audit once granted | 2026-12-16 |
 | `social-media-manager` | Page and Instagram: first posts | 2026-12-16 |
-| `crm-email-specialist` | Wait: no customer list shared | 2026-12-20 |
 | `operations-manager` | Tool seats for the three platforms | 2026-12-10 |

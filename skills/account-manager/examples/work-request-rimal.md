@@ -60,7 +60,7 @@ claim.
 
 | Item | Owner | Due |
 |---|---|---|
-| Ask Layla: date, target, footage | `account-manager` | 2026-10-22 |
+| Settle date, target, footage from record | `account-manager` | 2026-10-22 |
 | Confirm date for two reels | `social-media-manager` | 2026-10-22 |
 | Decline challenge, influencers | `account-manager` | 2026-10-23 |
 | Roast dates and tasting notes | Omar, operations and fulfilment | 2026-10-22 |

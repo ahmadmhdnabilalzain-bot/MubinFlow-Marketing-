@@ -10,8 +10,8 @@ question trees.
 
 ## Method
 
-1. Do not agree and do not guess. Say: "Let me make sure I solve the
-   right thing" and ask.
+1. Do not agree and do not guess: read the ask against the brief and the
+   talk; say how it was read.
 2. Separate the layers: the feeling (premium), the audience who must
    feel it, the comparison (premium next to what?), the evidence (what
    did you see that made you say it?), and the action (what should
@@ -25,8 +25,8 @@ question trees.
 5. Frame it as a question for the team: "How might we show the quality
    of care before the visitor reads a word?" [S6311].
 6. Agree the test: a before and after with a date, or two versions to
-   two groups, and the figure that decides. Get the client to sign the
-   statement before work starts.
+   two groups, and the figure that decides. Record the statement
+   before work starts.
 
 ## Question trees (starting points)
 

@@ -24,7 +24,7 @@ Method: day 0 is Mon 2027-09-13 (the message). Count working days
 Monday to Friday; the written response before his date.
 - Day 1, Tue 2027-09-14: reply (above).
 - Day 2, Wed 2027-09-15: internal brief; options, evidence.
-- Day 3 to 5: questions to him in writing, by Fri 2027-09-17.
+- Day 3 to 5: read his goals from the record, by Fri 2027-09-17.
 - Tue 2027-09-21: response pack ready, two working days before his
   Thu 2027-09-23.
 - Day 8 to 10: write to the day-to-day contact; re-score health: amber.

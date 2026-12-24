@@ -35,7 +35,7 @@ It extends [bilingual memo](../../frameworks/bilingual-memo.md).
 
 Subject: Choose the Eid pieces by 8 Dec. We recommend one short film
 (option B). Options: A static only; B swap two static pieces for the film,
-no extra cost; C a new content order for a second film, paid first. Need:
+within the order; C a new content order for a second film, paid first. Need:
 your choice by 8 Dec.
 
 ## Choosing

@@ -57,7 +57,7 @@ a "Choosing" part. Scripts: `scripts/nps-score.mjs`,
 - [Chasing payment](library/g8/chase-payment.md):
   day-by-day clock, legal routes.
 - [Invoicing queries](library/g8/invoicing-queries.md):
-  classify, evidence, credit note.
+  classify, evidence, correct.
 - [Reading client clauses](library/g8/clause-reading.md):
   twelve clauses, first moves.
 - [AI talk-tracks](library/g8/ai-talk-tracks.md):

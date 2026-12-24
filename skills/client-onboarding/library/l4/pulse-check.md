@@ -3,39 +3,25 @@
 Use to catch dissatisfaction early. Extends
 [onboarding metrics](../../checklists/onboarding-metrics.md).
 
-Decision rule: ask three questions twice, at day 14 and day 45, record
-the answers in the action log, and act on any score under 7 within two
-working days.
+Decision rule: at day 14 and day 45 read the signals, record them in the
+action log, and act on any bad sign within two working days. Ask the
+client nothing.
 
-Map: questions from "Questions"; reading from "Reading"; choice from
-"Choosing".
+Map: signals from "Signals"; reading from "Reading".
 
-## Questions
+## Signals
 
-Ask in the inbox, in the client's language; no calls:
-1. How clear is what we are doing and why, 0 to 10?
-2. How easy has it been to work with us, 0 to 10?
-3. What is the one thing we should change?
-Day 45 adds: what result have you seen so far, in your own words?
+- What the client wrote on their own: praise, a complaint, confusion.
+- Approvals: how fast, and how many pieces were rejected.
+- Access or payment items still waiting.
+- Silence on reports and reminders.
 
 ## Reading
 
-- 9 to 10: record; ask for a plain-word reason.
-- 7 to 8: fine; act on the "one thing" if cheap.
-- Under 7: write to the client within two working days, name the cause
-  (access delay, unclear report, expectation gap), write a fix with
-  date, and tell the account manager.
-- Silence: ask once more; no reply after a second ask is itself a
-  flag under [risk flags](../../frameworks/risk-flags.md).
-Starting point: three questions. Depart: executive clients; one
-question. Trap: asking only the contact who likes us;
-include the approver too.
+- No bad sign: record it.
+- A bad sign: write to the client within two working days, name the cause
+  (access delay, unclear report, expectation gap), write a fix with date,
+  and tell the account manager. See [risk flags](
+  ../../frameworks/risk-flags.md).
 
-## Choosing
-
-- Pulse (3 questions): standard.
-- Full survey with 10 or more questions: only at quarter end; response
-  falls with length [judgment].
-- Small clients: the same three questions; write the scores down.
-- Do not use at day 3: nothing has happened yet.
 Sources: none read for this topic; scores and days are [judgment].

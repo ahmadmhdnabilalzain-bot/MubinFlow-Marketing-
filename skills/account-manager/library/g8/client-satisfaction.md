@@ -11,8 +11,8 @@ score swings on one answer: use it with the open comment.
 
 ## Survey design
 
-1. Ask the standard question, then one open question: "What is the main
-   reason for your score?". Keep it to two or three questions.
+1. Ask nothing: read what the client wrote on their own, how fast they
+   approve and what they reject.
 2. Use neutral, clear language; avoid double-barrelled questions and
    unbalanced scales; do not ask the client to predict behaviour [S6313].
 3. Send to the sponsor and the day-to-day lead, not only one; name who

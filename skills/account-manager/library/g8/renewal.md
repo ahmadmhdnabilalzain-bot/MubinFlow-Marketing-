@@ -18,7 +18,7 @@ client agrees it is getting results makes renewal a non-event [S6328].
 - T-60: send the proposal and a draft of the new scope and term.
 - T-30: signatures or a documented extension; check the notice period
   and any auto-renewal clause ([clause reading](clause-reading.md)).
-- T-0: new term begins; invoice on the new rate; update the CRM
+- T-0: the new term begins only once paid in full in advance; update the CRM
   ([CRM log](crm-log.md)).
 - T+30: a thank-you and a first-month check.
 
@@ -49,8 +49,7 @@ A renewal review shows five things, one page each at most [judgment]:
 1. What was agreed at signature (goals in the client's words).
 2. What was delivered against it, with numbers and dates.
 3. What did not work and what changed because of it.
-4. What the next term does, and what it costs in the same terms as
-   today's invoice.
+4. What the next term does; no price figure (5ca).
 5. What is needed from the client (approvals, access, a decision).
 Gainsight's guide quotes research that B2B customers with strong
 executive engagement are 2.5 times more likely to renew [S12172]. It

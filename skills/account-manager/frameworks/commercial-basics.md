@@ -70,7 +70,7 @@ position for the Managing Director and counsel.
   is not on offer from the account manager.
 - **Reporting**: ask what decision the report serves. Ads get a live
   dashboard and a monthly written report; content one report per period;
-  name an exception report when a measure moves past a
+  note on the dashboard when a measure moves past a
   limit. No report frequency is added or priced by hand.
 - **Say it as a pair** (see [negotiation](negotiation-scope.md)): a
   reporting change for a named return, never a notice or price change.
@@ -88,8 +88,8 @@ Post-dated cheques are a normal UAE way to secure payment.
 - A cheque must be presented within six months of its written date [S29].
 - Whether interest can be claimed on late payment, and at what rate, depends on
   the agreement and the current law; no statutory cap is confirmed here
-  [unverified]. Put a late-payment clause in the contract and let the Managing
-  Director and counsel decide whether to use it.
+  [unverified]. Payment is in full in advance, so no late-payment
+  clause is used.
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
 

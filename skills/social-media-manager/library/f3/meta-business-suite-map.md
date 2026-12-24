@@ -39,8 +39,8 @@ All from Meta's business help. [S5307][S5308][S5309]
 
 ## Set-up: rule, start, depart, trap
 
-1. **Rule.** The client creates the portfolio and keeps two full-
-   control people. The agency joins as a partner, not as individuals
+1. **Rule.** The client creates the portfolio and keeps two full- control
+   people. The client presses Connect; we add no people, not as individuals
    with full control.
 2. **Start.** Share the Page with partial access (business tools and
    Facebook) for the social manager; ad account with the task

@@ -28,8 +28,8 @@ stakeholder map.
    Done when every outcome has an owner (client or agency) and a date.
 4. Mark client dependencies (access, assets, approvals) with the date
    each is needed; a late dependency moves the date, in writing.
-5. Add the [pulse checks](pulse-check.md) at days 14 and 45 and the
-   [education](client-education.md) notes.
+5. Add the [pulse checks](pulse-check.md) at days 14 and 45, which ask nothing,
+   and the [education](client-education.md) notes.
 6. Agree it with the client approver; log the version.
 7. At each gate: compare outcomes to plan, record what moved and why.
    Done when each gate has a dated note.

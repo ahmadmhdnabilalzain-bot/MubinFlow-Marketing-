@@ -22,7 +22,7 @@ the smaller and add on evidence.
 ## Kickoff format
 
 No meeting or call. The kick-off is a written note in the inbox and by
-email; questions are asked once, and the client answers in writing.
+email; it asks nothing: gaps are settled from the record.
 
 ## Choosing: why not the others
 

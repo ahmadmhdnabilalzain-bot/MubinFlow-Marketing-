@@ -41,7 +41,7 @@ roles. Trap: one location owning a listing that the brand needs.
 
 ## Ramadan-aware kickoff
 
-1. Ask the client's own Ramadan hours and decision rhythm at kickoff;
+1. Take the Ramadan hours and decision rhythm from the interview;
    the dates move each year, so read them from the official UAE
    calendar on the day.
 2. Send written notes in the client's working window; social posts go

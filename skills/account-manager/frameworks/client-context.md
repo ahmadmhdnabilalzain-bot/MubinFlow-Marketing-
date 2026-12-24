@@ -72,8 +72,8 @@ as such.
   write on-voice copy from it alone? If not, add the approved samples.
 - Proof drifts: a claim used in ads that the file does not list.
   Detect it at sign-off by checking each claim against section Proof.
-- Off limits kept in someone's head. Detect: ask the client for the
-  list at onboarding and again at each quarter review.
+- Off limits kept in someone's head. Detect: take the
+  list from the interview into `client-context`.
 
 ## Worked mini-example
 

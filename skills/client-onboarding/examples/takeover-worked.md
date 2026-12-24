@@ -76,7 +76,7 @@ take a baseline from your shop records, test the tracking on a real
 order, and suggest a target with you by Friday 22 January. This week
 we are exporting every report that expires. We will begin changing
 the campaign structure once the baseline is dated, on Friday
-15 January, so that nothing is lost. We make no promise before then.
+15 January, so that nothing is lost. We promise no result.
 
 ## To the analyst
 

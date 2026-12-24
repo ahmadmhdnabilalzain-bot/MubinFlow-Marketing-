@@ -18,7 +18,7 @@
   ]},
   {"file":
    "g8-index.md",
-   "hash":"35fc47c699",
+   "hash":"47800193b1",
    "tags":[
    "library","client","renewals","meeting","example","first","gulf",
    "names"
@@ -150,7 +150,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"5375bd0939",
+   "hash":"1d83784804",
    "tags":[
    "client","approvals","skill","compliance","dates","plan","time","work"
   ],"sections":[
@@ -325,9 +325,9 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"8ae66871f3",
+   "hash":"86c7acab1e",
    "tags":[
-   "pages","arabic","client","product","store","order","version","owner"
+   "pages","client","store","order","product","arabic","version","owner"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
    [20,2,"Summary"],
@@ -340,9 +340,9 @@
    [133,2,"What we advise against"],
    [142,2,"What we assumed"],
    [145,2,"Questions for you"],
-   [152,2,"The choice"],
-   [156,2,"Open items"],
-   [160,2,"Hand-off"]
+   [148,2,"The choice"],
+   [152,2,"Open items"],
+   [156,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
@@ -448,7 +448,7 @@
   ]},
   {"file":
    "roster-review-basma.md",
-   "hash":"d662a9a88d",
+   "hash":"69b866e293",
    "tags":[
    "price","method","owner's","written","cent","hours","never","response"
   ],"sections":[
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"2bc90703ff",
+   "hash":"d8f3abd369",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -538,7 +538,7 @@
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"6a776f25ca",
+   "hash":"6bf99f6768",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -556,7 +556,7 @@
   ]},
   {"file":
    "bilingual-memo.md",
-   "hash":"825191fb51",
+   "hash":"c71b62a044",
    "tags":[
    "line","date","arabic","check","decision","memo","read","clients"
   ],"sections":[
@@ -579,7 +579,7 @@
   ]},
   {"file":
    "client-context.md",
-   "hash":"80e3d64c7e",
+   "hash":"21169f76a7",
    "tags":[
    "client","file","claims","every","dates","agent","fill","account"
   ],"sections":[
@@ -606,7 +606,7 @@
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"f32b19a7e1",
+   "hash":"d8c044c401",
    "tags":[
    "payment","client","report","agency","terms","invoice","paid","notice"
   ],"sections":[
@@ -659,7 +659,7 @@
   ]},
   {"file":
    "expectation-management.md",
-   "hash":"9c9db5e98a",
+   "hash":"cc288b9ca8",
    "tags":[
    "date","learning","month","client","page","result","days","judgment"
   ],"sections":[
@@ -673,7 +673,7 @@
   ]},
   {"file":
    "feedback-translation.md",
-   "hash":"91703a8080",
+   "hash":"cd13e07e36",
    "tags":[
    "direction","feedback","feeling","brand","client","make","need","test"
   ],"sections":[
@@ -703,9 +703,9 @@
   ]},
   {"file":
    "negotiation-scope.md",
-   "hash":"024ef2a5c5",
+   "hash":"a6815d5033",
    "tags":[
-   "price","scope","client","hours","never","offered","terms","work"
+   "price","scope","client","work","hours","never","terms","client's"
   ],"sections":[
    [1,1,"Framework: negotiation and scope economics"],
    [3,2,"When to use, and when not"],
@@ -842,10 +842,10 @@
   ]},
   {"file":
    "client-satisfaction.md",
-   "hash":"be92d65e4a",
+   "hash":"e9e402bd74",
    "tags":[
-   "score","answer","client","margin","minus","question","detractors",
-   "promoter"
+   "score","answer","client","margin","minus","detractors","promoter",
+   "plus"
   ],"sections":[
    [1,1,"Client satisfaction: NPS, pulse and closing the loop"],
    [12,2,"Survey design"],
@@ -905,7 +905,7 @@
   ]},
   {"file":
    "executive-notes.md",
-   "hash":"42d7f48e0c",
+   "hash":"eb7cb1cc30",
    "tags":[
    "need","decision","memos","three","first","line","page","choice"
   ],"sections":[
@@ -1026,7 +1026,7 @@
   ]},
   {"file":
    "industry-fluency.md",
-   "hash":"d6b9574893",
+   "hash":"e1ccc6b7a5",
    "tags":[
    "cost","client","figures","marketing","sales","lever","price",
    "reading"
@@ -1034,7 +1034,7 @@
    [1,1,"Industry fluency: reading a client's economics"],
    [9,2,"Method: the five-line P&L"],
    [15,2,"Sector notes (UAE examples, hypotheses to confirm)"],
-   [36,2,"Six questions for any client"],
+   [36,2,"Six things to learn about any client"],
    [45,2,"Choosing"]
   ]},
   {"file":
@@ -1110,7 +1110,7 @@
   ]},
   {"file":
    "present-creative.md",
-   "hash":"ec0356b023",
+   "hash":"dbf49e0caa",
    "tags":[
    "work","criteria","decision","route","show","creative","feedback",
    "order"
@@ -1171,7 +1171,7 @@
   ]},
   {"file":
    "renewal.md",
-   "hash":"7fb18e9e10",
+   "hash":"e88b707254",
    "tags":[
    "renewal","notice","price","term","client","date","scope","read"
   ],"sections":[
@@ -1179,10 +1179,10 @@
    [10,2,"Renewal calendar (packages)"],
    [28,3,"The notice date comes first"],
    [46,3,"What the review proves"],
-   [60,3,"Forecasting a renewal"],
-   [70,2,"Signals and saves"],
-   [84,2,"Save plays"],
-   [98,2,"Choosing"]
+   [59,3,"Forecasting a renewal"],
+   [69,2,"Signals and saves"],
+   [83,2,"Save plays"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "upsell-method.md",
@@ -1199,10 +1199,10 @@
   ]},
   {"file":
    "vague-ask-hypothesis.md",
-   "hash":"682cafc02a",
+   "hash":"1fc601d9e4",
    "tags":[
-   "feels","premium","read","book","hypothesis","make","question",
-   "action"
+   "feels","read","premium","book","hypothesis","question","action",
+   "against"
   ],"sections":[
    [1,1,"From a vague ask to a testable hypothesis"],
    [11,2,"Method"],

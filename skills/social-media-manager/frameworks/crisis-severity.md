@@ -87,14 +87,14 @@ privacy rule and the minute table are in the
 
 ## Worked mini-example
 
-Daleel Home Care: a customer posts a video of a water leak after a
-plumbing job and tags the page; it is reposted by a neighbourhood
-account. Rate: Level 3 (reposted, spreading). Safe-stop the schedule;
-Mariam checks the job record; reply in the comments within 30
-minutes: acknowledgement, a named person, a phone number, a promise
-of a visit today. Pin nothing; do not argue the fault. Resolve by
-phone; once the customer agrees, ask if they would update the post.
-Detail on tone is in the [crisis playbook](../playbooks/crisis.md).
+Daleel Home Care: a customer posts a video of a water leak after a plumbing job
+and tags the page; it is reposted by a neighbourhood account. Rate: Level 3
+(reposted, spreading). Safe-stop the schedule; Mariam checks the job record;
+reply in the comments within 30 minutes of the client's yes to the line:
+acknowledgement, a named person, a phone number, a promise of a visit today.
+Pin nothing; do not argue the fault. Resolve by phone; once the customer
+agrees, ask if they would update the post. Detail on tone is in the [crisis
+playbook](../playbooks/crisis.md).
 
 ## Platform routes at each level (read 2026-12-14)
 

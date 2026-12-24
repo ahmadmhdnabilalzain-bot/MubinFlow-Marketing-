@@ -82,8 +82,8 @@ third party who promises recovery.
 ## Advanced method: the access audit
 
 Each quarter list every person, app and scheduler with a role on each
-asset, who invited them and when they last acted. Remove anyone with no
-action in 90 days after asking the client. Compare with the roster.
+asset, who invited them and when they last acted. Tell the client of
+anyone with no action in 90 days; they remove them. Compare with the roster.
 An access audit that finds an unknown app is an incident, not a tidy-up.
 
 ## Traps

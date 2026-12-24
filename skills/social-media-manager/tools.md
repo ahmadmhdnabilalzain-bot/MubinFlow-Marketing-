@@ -14,7 +14,7 @@ change often and none is quoted. Platform limits are in
   `perMonth`, with reasons, and `askedPieces`), or `available: false`
   with the reason. A calendar with more slots than `askedPieces`, or
   spanning more days than asked, is refused at submit. Read it first;
-  when it is not available, say so and ask through the Account Manager.
+  when it is not available, plan the package's count and say so.
 
 ## Native tools (always available)
 

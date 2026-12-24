@@ -10,8 +10,8 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
 
 1. Name one editor on the client side who owns voice; the agency's
    copywriter checks. Done when the editor is in `community-rules`.
-2. Spread the writing: each expert owns one topic area and gives one
-   voice note, answer or talk a month; the agency drafts from it.
+2. Spread the writing: each expert owns one topic area and the agency
+   drafts from what the client already gave, such as a talk or voice note.
 3. Keep a shared idea bank (a sheet of questions customers ask, from
    [listening to ideas](../playbooks/listening-to-ideas.md)).
 4. Record every internal talk or webinar with permission and log
@@ -28,8 +28,8 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
 ## Failure modes
 
 - Five voices: the editor is not enforcing; cut to one.
-- An expert approves nothing in time: send one short written question a
-  week and draft from the answer (no calls, 4wd).
+- An expert approves nothing in time: draft from what is on record and send
+  the draft; ask no questions (no calls, 4wd).
 
 ## Platform and legal facts (read 2026-12-14)
 
@@ -45,8 +45,8 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
 
 ## Advanced method: the voice-note pipeline
 
-Ask each expert for a two-minute voice note on one customer question
-in their own language. Transcribe, draft, return the draft to the
+Take a voice note or talk an expert has already given, in their own
+language. Transcribe, draft, return the draft to the
 expert in their language for a yes or a change. Experts who will not
 write will usually talk; the draft keeps their words and the editor
 shapes the order. Keep the note as the source of record for any claim.

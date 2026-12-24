@@ -37,7 +37,7 @@ programme, a Snap Lens.
 ## Step 3: spend decisions
 
 None spent. A boost for the Group's launch post is ad spend and goes to
-the client; recommended AED 0 for the first month and review.
+the client; no boost recommended for the first month; review.
 
 ## Step 4: dated facts (checked 2027-03-01)
 

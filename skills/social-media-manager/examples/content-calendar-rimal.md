@@ -230,7 +230,7 @@ in each language of the post; no post promises reach.
 | rim_202702_006: final asset after 2 Feb cut | Omar, operations | 2027-02-05 |
 | Release for rows 006 and 007 once final | Layla, founder | 2027-02-08 |
 | Valentine's slot: story reuse | `social-media-manager` | 2027-02-10 |
-| Confirm Ramadan delivery hours | Layla, founder | 2027-01-25 |
+| Use delivery hours on record for Ramadan | `account-manager` | 2027-01-25 |
 | Eid giveaway: permit route with counsel | Layla, founder | 2027-02-15 |
 
 ## Hand-off

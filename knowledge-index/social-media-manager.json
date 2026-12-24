@@ -338,9 +338,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"d053ef7c84",
+   "hash":"ffc3584dbe",
    "tags":[
-   "posts","read","tools","reports","page","limits","account","instagram"
+   "posts","read","tools","reports","page","limits","instagram","plan"
   ],"sections":[
    [1,1,"Tools the role operates"],
    [10,2,"Intake sizing"],
@@ -358,7 +358,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"01c64dd5ff",
+   "hash":"804d668b96",
    "tags":[
    "compliance","pack","read","check","content","dates","posting",
    "working"
@@ -473,7 +473,7 @@
   ]},
   {"file":
    "content-calendar-rimal.md",
-   "hash":"71065c594c",
+   "hash":"c7a0e7547e",
    "tags":[
    "date","posts","roast","instagram","idea","full","gifting","action"
   ],"sections":[
@@ -566,9 +566,9 @@
   ]},
   {"file":
    "social-report-daleel.md",
-   "hash":"9b5aa63078",
+   "hash":"e7b1a00b97",
    "tags":[
-   "reach","reel","facebook","week","instagram","owner","posts","tiktok"
+   "reach","reel","facebook","week","instagram","posts","tiktok","views"
   ],"sections":[
    [1,1,"Social report (social-report)"],
    [10,2,"Verdict"],
@@ -842,7 +842,7 @@
   ]},
   {"file":
    "crisis-severity.md",
-   "hash":"a2a9b0f6ee",
+   "hash":"3cd51f75e6",
    "tags":[
    "level","post","replies","account","rating","client","comments",
    "times"
@@ -1148,7 +1148,7 @@
   ]},
   {"file":
    "setting-labels.md",
-   "hash":"3650222489",
+   "hash":"dcdb299e94",
    "tags":[
    "brand","content","scripts","toggle","label","menu","quality","s39603"
   ],"sections":[
@@ -1219,9 +1219,9 @@
   ]},
   {"file":
    "staff-authored-content.md",
-   "hash":"39dbd329dd",
+   "hash":"874305df62",
    "tags":[
-   "drafts","editor","expert","posts","client","staff","accounts","label"
+   "drafts","editor","expert","client","posts","staff","talks","accounts"
   ],"sections":[
    [1,1,"Client staff as authors: one editor, one voice"],
    [3,2,"When to use"],
@@ -1288,9 +1288,9 @@
  {"dir":"library/f3","files":[
   {"file":
    "accessibility-settings.md",
-   "hash":"c896b3b11d",
+   "hash":"3929d0edca",
    "tags":[
-   "text","caption","file","read","rule","video","image","flash"
+   "text","caption","read","file","rule","video","image","flash"
   ],"sections":[
    [1,1,"Accessibility on social: what to set, per post"],
    [9,2,"When to use, and when not"],
@@ -1425,10 +1425,10 @@
   ]},
   {"file":
    "meta-business-suite-map.md",
-   "hash":"d168c40baf",
+   "hash":"618c66f673",
    "tags":[
-   "access","business","agency","account","full","partner","portfolio",
-   "tools"
+   "access","business","account","agency","full","partner","portfolio",
+   "client"
   ],"sections":[
    [1,1,"Meta Business Suite: assets, roles and partner access"],
    [9,2,"When to use, and when not"],
@@ -1456,9 +1456,9 @@
   ]},
   {"file":
    "platform-linkedin-depth.md",
-   "hash":"95c8eeb302",
+   "hash":"aa45d97dca",
    "tags":[
-   "pages","posts","read","clients","admin","newsletters","because",
+   "pages","posts","read","clients","newsletters","admin","because",
    "edition"
   ],"sections":[
    [1,1,"LinkedIn depth: Pages, newsletters, documents, advocacy"],
@@ -1486,7 +1486,7 @@
   ]},
   {"file":
    "presence-zahra-kitchen.md",
-   "hash":"923beec22f",
+   "hash":"505e1e672e",
    "tags":[
    "weekly","group","step","zahra","orders","rules","account","client"
   ],"sections":[
@@ -1806,7 +1806,7 @@
  {"dir":"library/m6","files":[
   {"file":
    "account-recovery.md",
-   "hash":"e91c07de02",
+   "hash":"c5f6aa3dc3",
    "tags":[
    "account","admin","emails","roles","access","client","recovery","code"
   ],"sections":[
@@ -1984,10 +1984,10 @@
   ]},
   {"file":
    "sector-approvals.md",
-   "hash":"a5a220d7c8",
+   "hash":"1681a519af",
    "tags":[
-   "approvals","regulator","claim","chain","compliance","post","record",
-   "rules"
+   "approvals","regulator","claim","chain","compliance","permit","post",
+   "record"
   ],"sections":[
    [1,1,"Content approvals in regulated sectors"],
    [9,2,"When to use, and when not"],

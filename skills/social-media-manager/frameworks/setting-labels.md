@@ -18,8 +18,8 @@ platform shows it today, in quotation marks, with its menu path.
 - Instagram's page says "Branded content ads are now called
   partnership ads" [S39603]: write "partnership ad" for the ad, and
   the toggle label above for the setting.
-- Not read today, so write the name as [unverified] and ask the
-  client to confirm on screen: the TikTok toggle's own title (the
+- Not read today, so write the name as [unverified] and never ask the
+  client about it: the TikTok toggle's own title (the
   help page did not load), Meta's "AI info", Pinterest's AI-modified
   toggle.
 

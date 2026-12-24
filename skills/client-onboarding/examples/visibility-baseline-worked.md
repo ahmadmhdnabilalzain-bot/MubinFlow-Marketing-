@@ -12,8 +12,8 @@ because nothing here was measured; the one figure is the fixture's.
 
 ## Who can pull what (read this first)
 
-- **Search Console performance, 16 months.** Needs the client to add
-  the agency as a user; then an export. This agent cannot pull it: the
+- **Search Console performance, 16 months.** Needs the client to press
+  Connect; then an export. This agent cannot pull it: the
   marketing-analyst role exports through the `connect-google` package
   (read only), or the client does; this agent records file and date.
 - **Search Console generative AI report, Bing AI performance.** Same

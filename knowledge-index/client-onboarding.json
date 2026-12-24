@@ -252,7 +252,7 @@
   ]},
   {"file":
    "daleel-access-checklist.md",
-   "hash":"74c6908351",
+   "hash":"795dbf9174",
    "tags":[
    "owner","khalid","agency","status","platform","record","account",
    "asset"
@@ -381,7 +381,7 @@
   ]},
   {"file":
    "takeover-worked.md",
-   "hash":"6c8c045ca6",
+   "hash":"6787e82ed1",
    "tags":[
    "orders","return","revenue","claim","hind","month","shop","stated"
   ],"sections":[
@@ -410,7 +410,7 @@
   ]},
   {"file":
    "visibility-baseline-worked.md",
-   "hash":"5f0de17c8f",
+   "hash":"670cdd3ecd",
    "tags":[
    "search","tool","prompt","terms","client","date","read","arabic"
   ],"sections":[
@@ -959,16 +959,16 @@
   ]},
   {"file":
    "client-education.md",
-   "hash":"5913d27c43",
+   "hash":"21d93271dd",
    "tags":[
-   "rounds","client","feedback","guide","agency","check","comments",
+   "rounds","client","guide","feedback","agency","check","comments",
    "frameworks"
   ],"sections":[
    [1,1,"Client education: how the agency works and how to give …"],
    [15,2,"The guide"],
    [32,2,"The check"],
-   [39,2,"Review rounds: teaching good feedback"],
-   [50,2,"Choosing"]
+   [38,2,"Review rounds: teaching good feedback"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "competitor-baseline.md",
@@ -1097,7 +1097,7 @@
   ]},
   {"file":
    "nda-dpa-clause-set.md",
-   "hash":"776d01683e",
+   "hash":"5e85a77592",
    "tags":[
    "data","terms","client","customer","lists","access","agency","claim"
   ],"sections":[
@@ -1108,7 +1108,7 @@
   ]},
   {"file":
    "package-and-kickoff-choice.md",
-   "hash":"f6205cbb2a",
+   "hash":"b062ab2947",
    "tags":[
    "kickoff","package","choosing","client's","format","goal","budget",
    "call"
@@ -1120,15 +1120,13 @@
   ]},
   {"file":
    "pulse-check.md",
-   "hash":"917e5c5a67",
+   "hash":"2dedf586c0",
    "tags":[
-   "questions","reading","client","days","three","working","write",
-   "choosing"
+   "read","signals","client","days","sign","access","record","reports"
   ],"sections":[
    [1,1,"Pulse check at day 14 and day 45"],
-   [13,2,"Questions"],
-   [21,2,"Reading"],
-   [34,2,"Choosing"]
+   [12,2,"Signals"],
+   [19,2,"Reading"]
   ]},
   {"file":
    "sector-budget-norms.md",
@@ -1144,9 +1142,9 @@
   ]},
   {"file":
    "sector-onboarding-variants.md",
-   "hash":"2f16719742",
+   "hash":"9a2982a86b",
    "tags":[
-   "collect","hours","inputs","kickoff","rule","trap","variants","brand"
+   "collect","hours","inputs","rule","trap","variants","brand","calendar"
   ],"sections":[
    [1,1,"Onboarding variants: e-commerce, app, multi-location, R…"],
    [14,2,"E-commerce"],
@@ -1157,7 +1155,7 @@
   ]},
   {"file":
    "success-plan-90.md",
-   "hash":"f015976303",
+   "hash":"e8a60ff712",
    "tags":[
    "gate","plan","client","days","date","first","access","brief"
   ],"sections":[

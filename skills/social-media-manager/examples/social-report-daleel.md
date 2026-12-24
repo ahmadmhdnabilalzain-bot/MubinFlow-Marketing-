@@ -80,7 +80,7 @@ Fewer than 10 posts a week on every platform, so medians are rough.
 | Offer end card, 2 reels | `graphic-designer` | 2027-04-21 | DMs/1,000 views |
 | Story sets to 12:30 | `social-media-manager` | 2027-04-20 | DMs by hour |
 | Facebook reel a week | `social-media-manager` | 2027-04-22 | reach, 3 weeks |
-| Hold boosts for headcount | Khalid, owner | 2027-04-21 | his answer |
+| Hold boosts for headcount | `account-manager` | 2027-04-21 | said in note |
 | Boost brief, AC drip reel | `ppc-specialist` | 2027-04-23 | cost per DM |
 
 ## Open items
@@ -88,8 +88,8 @@ Fewer than 10 posts a week on every platform, so medians are rough.
 | Item | Owner | Due |
 |---|---|---|
 | Arabic copy approved by Tuesday | Mariam, dispatcher | 2027-04-20 |
-| Decide capacity for an AED 3,000 boost | Khalid, owner | 2027-04-21 |
-| Confirm technician limit for May | Khalid, owner | 2027-04-21 |
+| Yes or no to an AED 3,000 boost | Khalid, owner | 2027-04-21 |
+| Plan May to the known technician limit | `account-manager` | 2027-04-21 |
 
 ## Hand-off
 

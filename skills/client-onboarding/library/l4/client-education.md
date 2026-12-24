@@ -31,10 +31,9 @@ impression, conversion, learning phase).
 
 ## The check
 
-No meeting or call. Send the guide in the inbox with one finished example
-with comments, and ask the client to write one piece of feedback on it.
-Fix the habit there: "change the blue" is not feedback; "the blue is too
-quiet beside the offer" is.
+No meeting or call. Send the guide in the inbox with one finished example with
+comments. In the guide show the habit: "change the blue" is not feedback; "the
+blue is too quiet beside the offer" is.
 
 ## Review rounds: teaching good feedback
 
