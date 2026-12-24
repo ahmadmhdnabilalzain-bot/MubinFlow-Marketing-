@@ -3,7 +3,8 @@
 First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
 A tool page alone makes a template.
 
-For whoever builds. Direction: `concept/index.md`. Movement: `motion/index.md`. No is in `blacklist/index.md`
+For whoever builds. Direction: `concept/index.md`. Movement:
+`motion/index.md`. No is in `blacklist/index.md`
 and `blacklist/index.md`. Our tools only: plain HTML, CSS, JavaScript and
 three 0.187.0 for 3D. No GSAP, Remotion, Lenis, OGL, no other 3D library,
 no smooth-scroll library. The code below ran in a browser at 1440 x 900

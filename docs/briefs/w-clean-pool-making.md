@@ -159,7 +159,8 @@ never be done goes to your report as a line for `blacklist/`, not into your
 own files.
 
 Rules: UAE only; British spelling; plain words; lines of 80 characters,
-150 lines a file, never a point dropped to fit. Every figure comes from a source you opened or a
+150 lines a file, never a point dropped to fit. Every figure comes from a
+source you opened or a
 run you made: name it in docs/verification/clean-pool/<page>-sources.md.
 Every code recipe is run here and seen by you (1440 and 390 wide; Blender
 renders small). Look at what you made: if it looks cheap, the recipe is

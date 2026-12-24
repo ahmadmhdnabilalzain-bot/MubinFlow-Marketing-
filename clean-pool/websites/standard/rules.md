@@ -1,6 +1,7 @@
 # Websites: the top rules
 
-Read with `blacklist/index.md`; a no there stands. [id]: decision number, no file.
+Read with `blacklist/index.md`; a no there stands. [id]: decision number,
+no file.
 
 ## Before the work
 R1. Understand the business first: read the client's site and social pages, then
@@ -44,7 +45,8 @@ R15. After the pick ask no new ideas; an agent settles open choices, why [5bu]
 R16. Make it premium: real 3D or film, rich movement, modern tools, a big vision
   whatever the client's size [4in, 4rb, 4qv, 4vy]
 R17. The cases in `cases/` are the least standard: open three to five by
-  `cases/finder.md`, beat them in look and movement side by side, copy none; be able
+  `cases/finder.md`, beat them in look and movement side by side, copy none; be
+   able
   to do all a rival maker can [4mw, 4sn, 5af, 5ag]
 R18. Where a visitor presses into a product or page in the opening, it ends on
   that subject's own full page, at its own address: what it is, who it is for,
