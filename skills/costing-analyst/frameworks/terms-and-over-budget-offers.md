@@ -44,8 +44,8 @@ use.
 - **"Today"**: the sheet can be ready today; the work starts after the
   payment, and the delivery date is the Account Manager's to give.
 - **A firm figure from the client**: a data point for the owner, who
-  sets the amount; change the package (fewer uses or one
-  language) and re-cost if it must fit.
+  sets the amount; change only what we sell ([reverse costing](
+  reverse-costing-and-vat.md)) and re-cost if it must fit.
 
 ## A tiny job
 

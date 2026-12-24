@@ -36,8 +36,8 @@ seconds, then fit the seconds.
 ## Four models: rule, start, depart, trap
 
 **A. Hook-proof-close (30 to 35 seconds)**
-- Rule: hook 0 to 2 s; one proof, shown in stages, 2 to 24 s; close in
-  the last 6 s with one action.
+- Rule: hook 0 to 2 s; one proof, shown in stages, from 2 s to the
+  last 6 s; close there with one action.
 - Start: 10 to 14 beats. Fits a product shot, an offer, a before and
   after.
 - Depart when the proof needs a result shown: go to model B.

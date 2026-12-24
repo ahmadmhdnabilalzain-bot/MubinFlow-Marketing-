@@ -68,7 +68,7 @@ scheduling is inside the content package (4ul).
   Record "chosen by the agent, client agreed or not yet asked", and
   list what a clear request removed. A correction is a new sheet.
 - Mix not given: use the assumed mix in the examples, say so at the
-  top, and show the all-pictures and all-films prices.
+  top, and show the all-pictures and all-films costs.
 - An unverified rate above 10% of the total: tell the Operations
   Manager, who tells the Managing Director before the sheet goes anywhere.
 - The client asks for a lower price: offer the other content package

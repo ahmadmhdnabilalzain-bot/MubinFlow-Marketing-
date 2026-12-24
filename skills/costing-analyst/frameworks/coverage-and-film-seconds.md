@@ -67,7 +67,7 @@ voice+music+read.
 Method: a table is a check, not a price. A real film uses its own
 storyboard, and a month's month lines (5.43) are added once. Take
 only the first-pass part (delivered x 0.20 / 0.9) when a sheet states
-one take a shot; the 20 s film is then 12.52, not 17.25.
+one take a shot; the 20 s film is then 12.80, not 17.25.
 
 Where the Colourist run sits: one run, USD 0.345 (8 steps), on the
 film's Claude line, added once to a film over 30 seconds. The 40, 45

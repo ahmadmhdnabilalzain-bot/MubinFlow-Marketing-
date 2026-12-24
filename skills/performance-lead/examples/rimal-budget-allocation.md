@@ -158,7 +158,7 @@ ROAS 9.0) is as given in scenario briefs.
   2027-02-07. Eid al-Fitr falls between 2027-03-09 (earliest) and
   2027-03-10 (latest); forecast until announced; dates from the UAE
   market pack.
-- Seasonal lift: 20 per cent for the days of this month that fall in
+- Seasonal lift: under 20 per cent, for the days of this month that fall in
   the 10 before Eid (the rest sits in March's plan), funded with up to AED
   2,600 (AED 1,750 of reserve and AED 850 of the test budget)
   ([peak-season plan](../playbooks/peak-season-plan.md)).

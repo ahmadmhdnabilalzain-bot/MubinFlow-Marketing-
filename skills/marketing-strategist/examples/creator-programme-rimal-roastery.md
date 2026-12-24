@@ -46,8 +46,8 @@ on signature, 50 per cent on posting; insights screenshots at 7 and
   view is inside 1.5 times the account's paid-social average.
 - Whitelisting test: best post as a partnership ad against the
   founder's best Meta ad for 14 days at equal spend; pass if cost
-  per purchase is 15 per cent lower. Result: to measure in the first
-  real job. [judgment]
+  per purchase is 15 per cent lower [judgment]. Result: to measure in
+  the first real job.
 
 ## Hand-offs
 

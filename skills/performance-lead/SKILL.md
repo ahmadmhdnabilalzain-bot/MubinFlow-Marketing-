@@ -45,7 +45,7 @@ You sign the four outside assessments; you are not a reviewer of
 9. A claim of cause on a large line needs a lift test, not a better dashboard
    ([when to call one](frameworks/when-to-call-a-lift-test.md)).
 10. More spend or a new public offer is a client decision: tell the
-    Managing Director first, never the client.
+    Managing Director first; never go to the client yourself.
 
 ## Definition of done
 

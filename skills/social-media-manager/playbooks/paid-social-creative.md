@@ -36,7 +36,7 @@ single boost are in [boost hand-off](boost-handoff.md).
    median on hook rate and value (saves, shares), at least 7 days old
    and signed off with claims proof. Done when each has the numbers.
 2. Build the creative set per winner: the original, two new hooks
-   (first 3 seconds), one cut at 15 seconds and one text-over version,
+   (first 3 seconds), one cut at 30 seconds and one text-over version,
    each in the order's languages (5bf).
 3. Native look: shot on a phone, captions on, no studio gloss unless
    the brand is luxury; people talk to camera; no logo opening.

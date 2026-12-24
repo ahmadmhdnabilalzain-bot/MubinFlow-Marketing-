@@ -80,7 +80,7 @@ and anything a person must release is marked as waiting.
 - [Watching and hearing film](watch-and-hear.md): read when a Gemini
   model reads a film: inputs, sampling, tokens, limits, timestamps.
 - [Viewer method](viewer-method.md): read when asking questions of a
-  film, scoring answers or combining two viewers.
+  film, scoring answers or finding faults.
 - [Long video and audio](long-media.md): read when a rush, event or
   recording over 5 minutes is read: tokens a second, limits, modes.
 - [SynthID](synthid.md): read when asked what the watermark proves, who

@@ -35,7 +35,7 @@ the post as an ad from the creator's handle.
    base + usage (term) + whitelisting (window) + exclusivity.
    Start: write the four lines. Trap: comparing a micro creator's
    content-only quote with a macro creator's bundle.
-2. **Rights rule.** The client asks which uses are in it; organic
+2. **Rights rule.** The client asks which uses are in the fee; organic
    posting on the creator's page is the default. Paid use on
    the client's handle is extra.
 3. **Tier rule.** Tiers are bands; engagement and niche move

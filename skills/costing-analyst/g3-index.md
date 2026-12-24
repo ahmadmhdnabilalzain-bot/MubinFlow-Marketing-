@@ -16,7 +16,7 @@ against the source of the day; the client's or agency's adviser confirms.
 - [Run a price study](playbooks/run-a-price-study.md): question to
   hand-in, with a quality gate.
 - [Worked case](examples/price-study-gulf-clinic.md): a clinic package,
-  a range, two variants and a term ladder.
+  a range and two variants.
 
 ## Methods
 

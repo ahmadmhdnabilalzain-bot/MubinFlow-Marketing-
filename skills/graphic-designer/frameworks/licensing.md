@@ -41,7 +41,8 @@ Done when every image, font, icon, music or template has a line.
   products [S26].
 - Foundry fonts: desktop, web, app, e-book and broadcast licences are
   separate; the seat count and page-view count matter. A paid font
-  needs the owner: name it and ask; nothing is bought (4gi).
+  needs the owner: name it and ask (4gi). On a yes,
+  license it for the final use, in the client's name.
 - Convert to outlines for logo files only.
 - Approved fonts, substitutes and who may add one: see the fonts
   framework; this file holds the licence terms.

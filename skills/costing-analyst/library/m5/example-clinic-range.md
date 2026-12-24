@@ -17,20 +17,22 @@ Class 4's wider band ([analogy](analogy-and-parametric.md)).
 ## Counted films
 
 Two 30-second films. Text runs 2 x 7.46 = USD 14.92 (token budgets).
-Generation: 30 s x 0.20 / 0.9 = USD 6.67 each; two: 13.33. Sum of
-likely values: 242 + 14.92 + 13.33 = USD 270.25.
+Generation: 30 s x 2 takes x 0.20 / 0.9 = 13.33, plus the movement
+test 0.28: USD 13.61 each; two: 27.22. Sum of likely values: 242 +
+14.92 + 27.22 = USD 284.14.
 
 ## Range
 
 Three lines (low / likely / high): posts 200 / 242 / 320; film text
-12 / 14.92 / 22; film generation 11.25 / 13.33 / 30 (rejects up to a
-second retry). Simulation, 20,000 runs, seed 11 (ran here):
-P50 USD 285.98; P80 311.40; spread above the likely sum 41.15, 15.2%.
+12 / 14.92 / 22; film generation 13.33 (every first make kept) /
+27.22 / 30 (a lower pass rate; never a third make). Simulation,
+20,000 runs, seed 11 (ran here): P50 USD 291.23; P80 316.61; spread
+above the likely sum 32.47, 11.4%.
 
 ## Cost at risk
 
-`rebuildSheet` on 270.25: USD 270.25 of cost, no VAT line. P80 cost
-311.40 is 15.2% above the sheet, under the
+`rebuildSheet` on 284.14: USD 284.14 of cost, no VAT line. P80 cost
+316.61 is 11.4% above the sheet, under the
 flag line of 20%: the estimate may go.
 
 ## Reply (what the client sees)

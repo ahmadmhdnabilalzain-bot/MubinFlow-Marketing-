@@ -41,7 +41,7 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Subscription pause, skip, 10% bundle | Layla, founder | 2027-01-22 |
 | Arabic pages for the top 10 products | `web-developer` | 2027-01-29 |
 | Gift-box landing page | `cro-specialist` | 2027-02-05 |
-| Meta prospecting with own or AI content | `ppc-specialist` | 2027-01-15 |
+| Meta prospecting with new content | `ppc-specialist` | 2027-01-15 |
 | WhatsApp confirmation of cash orders | Omar, operations | 2027-01-15 |
 
 - Total monthly budget: AED 35,000 media. First 30 days: flows,

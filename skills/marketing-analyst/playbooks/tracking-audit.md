@@ -86,7 +86,8 @@ the data layer and network calls instead and the gap is logged.
 1. **Name the test order**: an order or booking the script places in
    the payment gateway's test mode and marks in the order system, so it
    can be excluded afterwards. With no test mode, the script stops before
-   payment; any real payment is the client's to make.
+   payment and records purchase as not proven; any real payment is the
+   client's to make.
 2. **Run the journey** by script with consent granted: view, add to cart, begin
    checkout, pay, land on the thank-you page, then refresh it.
 3. **In the tag manager preview and the property's debug view**, expect

@@ -34,7 +34,7 @@ The line is set above the 60 to 75 percent a vendor states as typical
   below 0.60).
   Sentiment may be used only for finding negative posts for the
   reader panel (`packages/reader-panel`) to read. No sentiment share
-  goes into a client report; name the failing stratum as not measured,
+  goes into a client report; name any failing stratum as not measured,
   in plain words.
 - Fail: accuracy below 0.65 or negative recall below 0.50. Do not
   publish a sentiment split; follow

@@ -30,7 +30,7 @@ row('20 s product film, HW', first(50), first(20 * TAKES));
 row('20 s first-pass line', first(20), first(20));
 row('20 s coverage line', first(30), first(20 * (TAKES - 1)));
 row('20 s film, one take stated', sum(4.44, 7.46, 0.44, 0.15),
-  sum(4.44, 7.46, still(4), 0.15));
+  sum(4.44, TEST, 7.46, still(4), 0.15));
 
 console.log('\n# Per post');
 const PIC = [4.55, r(4.44 + still(1))];

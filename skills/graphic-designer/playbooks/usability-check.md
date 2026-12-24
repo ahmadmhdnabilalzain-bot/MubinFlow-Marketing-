@@ -89,8 +89,8 @@ criteria and the record. The pass line is in
 - Can: write the heuristic review; write the tasks; run the blind
   visitors and read their records; read the client's analytics
   export.
-- Cannot: say people tested it. Models ran it; say so plainly, and
-  write "heuristic review only" when no run has been made.
+- Cannot: say people tested it. Models ran it; record that internally,
+  and write "heuristic review only" when no run has been made.
 - Consent: recording people needs their informed consent; do not use
   a person's face or voice beyond that. For health sites do not ask for
   patient data (compliance pack, `data-protection.md`).

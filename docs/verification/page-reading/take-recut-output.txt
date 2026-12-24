@@ -17,7 +17,7 @@ film 60 s                               42.84    36.57
 20 s product film, HW                   11.11     8.89
 20 s first-pass line                     4.44     4.44
 20 s coverage line                       6.67     4.44
-20 s film, one take stated              12.49    12.52
+20 s film, one take stated              12.49    12.80
 
 # Per post
 picture                                  4.55     4.56

@@ -105,7 +105,8 @@ rules in `community-rules`.
 2. Use real photos; add new photos monthly (team, premises, work).
 3. Add the most specific call-to-action button the platform offers
    (book, call, order).
-4. The client replies to reviews, we do not: advise a reply within 48
+4. The client replies to reviews unless the order has ads management
+   (then we draft and the client releases): advise a reply within 48
    hours [judgment], personalised and short, no promotion, no personal
    details; flag policy-violating reviews to the client. [S52]
 5. Log posts and replies.
@@ -139,7 +140,8 @@ verified in post text [S46]; repeat posts avoided.
 
 ## Effort
 
-One hour a week per profile plus review replies.
+One hour a week per profile; review replies only on an ads
+management order.
 
 ## Arabic and dialect: what the platform says (checked 2026-12-11)
 
