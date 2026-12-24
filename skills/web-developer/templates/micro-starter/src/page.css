@@ -142,3 +142,8 @@
   .process { margin-left: 0; padding-block: 44px 64px; }
   .band { padding-block: 56px 68px; }
 }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .chip { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

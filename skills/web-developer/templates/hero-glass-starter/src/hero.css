@@ -121,3 +121,8 @@ body {
   .appear { animation: none; opacity: 1; }
   .veil { display: none; }
 }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .mark { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

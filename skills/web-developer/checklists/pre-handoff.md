@@ -43,8 +43,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] Automated scan clean for the six common failure types.
 - [ ] Whole page usable by keyboard; focus visible and not hidden.
 - [ ] Contrast 4.5:1 text, 3:1 large text and controls.
-- [ ] Main actions and primary controls at least 44 by 44 CSS px; no
-      target under 24 by 24; 8 px apart; labels visible.
+- [ ] On a phone everything tapped is at least 44 by 44 CSS px; a
+      desktop-only control at least 24 by 24; 8 px apart; labels shown.
 - [ ] Every item that moves by itself over five seconds beside other
       content has a keyboard-reachable pause, stop or hide control
       (WCAG 2.2.2; [pre-launch QA](../playbooks/pre-launch-qa.md) step 7).

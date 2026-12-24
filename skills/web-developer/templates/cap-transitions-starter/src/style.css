@@ -133,3 +133,8 @@ main { view-transition-name: page; }
   animation: none;
 }
 ::view-transition-group(page) { animation-duration: .2s; }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .brand, nav.menu a, .snd { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

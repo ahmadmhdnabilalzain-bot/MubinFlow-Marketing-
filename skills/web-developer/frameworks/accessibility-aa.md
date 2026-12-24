@@ -56,10 +56,11 @@ up 96% of detected errors. [S11] Fix them first.
 6. **Keyboard**: tab through the whole page. Focus visible, logical
    order, no trap, and focused items not hidden under a sticky header
    or cookie banner (2.4.11). [S10]
-7. **Target size**: main actions and primary controls are 44 by 44
-   CSS px at least, with 8 px between neighbours [judgment]; no target
-   is under 24 by 24, the WCAG 2.2 AA floor (2.5.8), or spaced so a
-   24 px circle on each does not meet another [S10].
+7. **Target size**: on a phone anything tapped is 44 by 44 CSS px or
+   more (48 preferred for icon-only buttons), with 8 px between
+   neighbours [judgment]. The WCAG 2.2 AA floor (2.5.8), 24 by 24, or
+   spacing that keeps 24 px circles apart, is for desktop-only
+   controls, never the phone target [S10].
 8. **Forms**: errors named in text next to the field and linked with
    `aria-describedby`; do not make people retype data already given
    (3.3.7). [S10]

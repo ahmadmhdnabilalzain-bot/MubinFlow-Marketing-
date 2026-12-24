@@ -88,3 +88,8 @@ h2 { font: 400 clamp(30px, 3.4vw, 52px)/1.05 var(--serif);
   pointer-events: none; }
 .css-look.accent { background: var(--accent); }
 [hidden] { display: none !important; }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .top a { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

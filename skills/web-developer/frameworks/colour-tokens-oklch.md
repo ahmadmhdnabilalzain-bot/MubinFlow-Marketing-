@@ -104,7 +104,7 @@ the client's colours and the contrast check.
 
 - Changing hue to fix contrast, so the brand drifts. Catch: only L
   moves.
-- A pure black dark theme with white text, which glares. Catch: dark
-  surface L about 0.15 to 0.2, text L about 0.93 to 0.96.
+- A dark theme whose surfaces cannot be told apart. Catch: give each
+  surface its own L step and run the contrast check on every pair.
 - Colour as the only signal (red error with no icon or text). Catch:
   the accessibility checks.

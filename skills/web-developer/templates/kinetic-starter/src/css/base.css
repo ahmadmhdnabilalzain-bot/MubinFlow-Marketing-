@@ -59,3 +59,8 @@ body::after {
   mix-blend-mode: multiply;
   background-image: url("/grain.svg");
 }
+/* Phone: anything tapped is 44 by 44 or more. */
+@media (pointer: coarse) {
+  .bar a { display: inline-flex; align-items: center;
+    justify-content: center; min-height: 44px; min-width: 44px; }
+}

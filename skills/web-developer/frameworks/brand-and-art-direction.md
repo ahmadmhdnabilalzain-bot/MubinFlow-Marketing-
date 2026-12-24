@@ -145,7 +145,8 @@ sample is the client's own step. [judgment]
 - Web fonts that lack Arabic glyphs, falling back to a system font
   with a different weight. Catch: render an Arabic paragraph.
 - Icons with mixed stroke weights from two sets.
-- Stock imagery that contradicts the brand or the claim rules.
+- Any stock or free-library photograph: use the client's own, a
+  generated picture within the fidelity rules, illustration or type.
 
 ## Worked example: Tharwa Advisory
 
