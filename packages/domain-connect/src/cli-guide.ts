@@ -8,6 +8,8 @@ import {
 } from "./guide-draft";
 import { marketingScreensManifest, marketingSetupGuide } from "./guide";
 import { maskedPictures } from "./guide-pictures";
+import { marketingHostingPack } from "./hosting";
+import type { FilesHost } from "./hosting-types";
 import type { GuideRecord, Lang } from "./guide-types";
 
 const ROOT = new URL("../../../", import.meta.url).pathname;
@@ -87,6 +89,43 @@ export async function mediaCommand(cmd: string, f: Map<string, string>) {
       await m.printPdf(r.html, file);
       made.push(file);
     }
+  }
+  return made.join("\n");
+}
+
+const FONT = `${ROOT}skills/web-developer/templates/spatial-starter/`
+  + "public/fonts/arabic-variable.woff2";
+
+/** `hosting-pdf <domain> --client n --company c --files f --zip z
+ * [--ip a] [--ns a,b] [--out dir] [--draft]`: the client's PDFs. */
+export async function hostingCommand(domain: string,
+  f: Map<string, string>, draft: boolean) {
+  const m = await media();
+  const files = need(f, "files");
+  if (!["cpanel", "hostinger", "cloudflare-pages", "other"]
+    .includes(files)) throw new Error(`unknown --files ${files}`);
+  const ip = f.get("ip");
+  const ns = f.get("ns")?.split(",");
+  const input = { client: need(f, "client"), domain,
+    company: need(f, "company"), files: files as FilesHost,
+    zip: need(f, "zip"), ...(ip ? { ip } : {}),
+    ...(ns ? { nameServers: ns } : {}) };
+  const out = need(f, "out");
+  mkdirSync(out, { recursive: true });
+  const font = `data:font/woff2;base64,${
+    readFileSync(FONT).toString("base64")}`;
+  const made: string[] = [];
+  for (const lang of ["en", "ar"] as const) {
+    const r = marketingHostingPack(input, lang,
+      { pictures: maskedPictures(), draft, font });
+    if (!r.ok) throw new Error(r.refusal);
+    if (lang === "ar" && r.lang !== "ar") {
+      made.push(`Arabic held: ${r.arabicHeld} lines wait for the gate`);
+      continue;
+    }
+    const file = `${out}/hosting-${r.lang}${r.draft ? "-draft" : ""}.pdf`;
+    await m.printPdf(r.html, file);
+    made.push(file);
   }
   return made.join("\n");
 }

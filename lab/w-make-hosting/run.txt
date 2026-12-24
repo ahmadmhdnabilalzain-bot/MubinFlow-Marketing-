@@ -1,0 +1,23 @@
+$ hosting-pdf cloudflare --company Cloudflare --files cloudflare-pages
+lab/w-make-hosting/pdf/cloudflare/hosting-en.pdf
+lab/w-make-hosting/pdf/cloudflare/hosting-ar-draft.pdf
+$ hosting-pdf eand --company e& (Etisalat) --files cpanel --ip 192.0.2.10
+lab/w-make-hosting/pdf/eand/hosting-en.pdf
+lab/w-make-hosting/pdf/eand/hosting-ar-draft.pdf
+$ hosting-pdf du --company du --files other --ip 192.0.2.10
+lab/w-make-hosting/pdf/du/hosting-en.pdf
+lab/w-make-hosting/pdf/du/hosting-ar-draft.pdf
+$ hosting-pdf aeserver --company AEserver --files cpanel --ip 192.0.2.10 --ns dns1.aeserver.com
+lab/w-make-hosting/pdf/aeserver/hosting-en.pdf
+lab/w-make-hosting/pdf/aeserver/hosting-ar-draft.pdf
+
+Without --draft the command writes English only and prints how many
+Arabic lines wait for the gate.
+
+Fresh reader (Sonnet sub-agent, only clean-pool/websites/hosting/, an
+invented tailor: GoDaddy domain, Hostinger space): made a 6-page English
+PDF from the page's command without asking. It found: CNAME steps showed
+the A-record pictures; guide, reports and README.txt would go live with
+the site; no step for an existing record; no Hostinger login step; unclear
+points in make.md and look.md. These were mended after its run; it was not
+run a second time.

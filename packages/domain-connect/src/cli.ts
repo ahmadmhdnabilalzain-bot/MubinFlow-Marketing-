@@ -7,7 +7,7 @@ import { marketingSiteCheck } from "./check";
 import { dohLookup } from "./doh";
 import { marketingDiscover } from "./discover";
 import { marketingRoute } from "./route";
-import { guideCommand, mediaCommand } from "./cli-guide";
+import { guideCommand, hostingCommand, mediaCommand } from "./cli-guide";
 
 const USAGE = "usage: domain-connect.mjs discover <domain> | link "
   + "<domain> --ip x --cname y [--redirect url] [--host sub] "
@@ -69,6 +69,12 @@ export async function main(argv: string[]): Promise<number> {
         || (rest[i - 1] ?? "").startsWith("--")));
       console.log(guideCommand(cmd, cmd === "guide-build"
         ? [domain ?? "", ...rest] : [domain ?? "", ...pos], fl));
+      return 0;
+    }
+    if (cmd === "hosting-pdf") {
+      const draft = rest.includes("--draft");
+      console.log(await hostingCommand(domain ?? "",
+        flags(rest.filter((x) => x !== "--draft")), draft));
       return 0;
     }
     if (cmd === "mask" || cmd === "guide-pdf") {

@@ -30906,6 +30906,34 @@
    "kinds": "all"
   },
   {
+   "id": "L-5ct",
+   "source": {
+    "ledger": "5ct",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"even the website part of the pool itself is splitted into ",
+    "smaller files that are organized. So that when the agent, ",
+    "let's say he want to check the blacklist, he will go into ",
+    "a specific area ... He wants stuff related to 3D, he will ",
+    "directly go there. This makes things much faster and ",
+    "easier to audit and easier to apply ... So you make sure ",
+    "that nothing is mixed. It's very organized.\""
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One folder a subject, small files, one map, nothing twice, ",
+    "and a check that refuses anything else."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
