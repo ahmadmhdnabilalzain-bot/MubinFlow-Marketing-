@@ -56,7 +56,7 @@ How is a ride classed against the median? Beat at least 1.5 times, met
 
 ### QB11
 How are live trending lists and ad libraries read? Through the tool
-reads that exist (ScrapeCreators feeds, search and ad-library routes),
+reads that exist (public pages and search; ScrapeCreators is held, 4ic),
 dated; where none exists, "not read", never a zero. File:
 `playbooks/daily-scan.md`.
 

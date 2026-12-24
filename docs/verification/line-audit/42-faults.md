@@ -162,3 +162,6 @@ row shows 0 faults although it has these (mended).
 - skills/taste/library/websites/gulf-emirates-nbd.md (Lessons): said film or
   cast real people; now the client's own pictures, no shoots or talent. Why:
   4so.
+- skills/trend-analyst/SKILL.md line 197: said: "made Emirati"; now: "for the
+  UAE"; why: Arabic is formal unless the client asks; no generated Emirati
+  voice.

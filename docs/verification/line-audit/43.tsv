@@ -15,7 +15,7 @@ skills/trend-analyst/frameworks/ramadan-hours.md	107	58106ec17a24	6ee9fb4ced6d	1
 skills/trend-analyst/frameworks/ramadan-time.md	140	bb8f133c4577	417ea0850d46	1	Uses D-numbers and date windows for Ramadan and Eid plans.
 skills/trend-analyst/frameworks/reading-public-figures.md	107	c243a0f5b60f	-	0	Reads named public accounts and quotes engine measures with their counts.
 skills/trend-analyst/frameworks/rights-in-trends.md	147	08dca93831eb	84a594c2f79f	1	Clears sounds, clips, people and creators before recommending a ride.
-skills/trend-analyst/frameworks/sensitivity-screen.md	180	1f36b4a9ffba	bc9a29954a23	1	Seven stop questions, mourning holds and licensed-field checks before riding.
+skills/trend-analyst/frameworks/sensitivity-screen.md	184	0c7ccb00303b	-	0	screen a trend for faith, state, tragedy and rights before riding
 skills/trend-analyst/frameworks/series-join-and-post-mortem.md	184	fe233e624650	4c8400815245	0	Rebuilds changed series, times the join and funds rides after review.
 skills/trend-analyst/frameworks/social-search.md	130	0611ff70c5aa	d319f6a38472	1	Finds and tests search terms inside TikTok, Instagram and YouTube.
 skills/trend-analyst/frameworks/sources-and-limits.md	87	e4a0f90ab739	d37e767a4f3c	1	Says which sources may be read, their limits and what stays unread.
@@ -46,12 +46,12 @@ skills/trend-analyst/library/l9/trend-forecasting.md	119	f688b3dabceb	-	0	Foreca
 skills/trend-analyst/library/l9/trend-formats-and-paid.md	103	c7308741779d	1486d256265a	0	Picks native formats, paid boost rules and search capture.
 skills/trend-analyst/library/l9/trend-statistics.md	117	ed92157460b7	-	0	call a trend rising only by ratio, z and source
 skills/trend-analyst/library/l9/trend-to-insight.md	83	72ef49ec6905	-	0	Turns a passed trend into one falsifiable insight sentence.
-skills/trend-analyst/playbooks/brand-pile-on.md	109	01e518b73ea0	4e64350886b4	0	Raises a HOLD with figures when a brand is mocked.
+skills/trend-analyst/playbooks/brand-pile-on.md	110	b0f9ab682c40	-	0	hold the client's posts when a format mocks the brand
 skills/trend-analyst/playbooks/brief-sites-72-hours.md	121	ba91d5bc6b30	-	0	Briefs several client sites with one pack inside 72 hours.
 skills/trend-analyst/playbooks/budget-and-measure-a-trend.md	107	3b787aabf31a	f793860370a2	1	Budgets a set trend and counts only unseeded adopters.
 skills/trend-analyst/playbooks/calendar-slots.md	77	0bbf50fe1576	-	0	Fills open calendar slots only with things that fit.
 skills/trend-analyst/playbooks/call-at-the-edge.md	78	11f522473ecd	-	0	Orders gates, rules, fit and clock for edge-case calls.
-skills/trend-analyst/playbooks/daily-scan.md	95	d4be694da026	71c7e4901de5	1	Runs a morning scan and alerts only on short windows or stops.
+skills/trend-analyst/playbooks/daily-scan.md	95	d9cbd486f14a	-	0	run the morning trend scan and send only real alerts
 skills/trend-analyst/playbooks/listen-to-replies.md	91	67bdc98762bb	fe02dffb67de	1	Samples replies into counted themes and ideas without names.
 skills/trend-analyst/playbooks/moments-next-30-days.md	90	a53a25bff88a	-	0	Lists next-30-day moments with estimates and care notes.
 skills/trend-analyst/playbooks/new-client-baseline.md	65	0b8f76c16ca4	ef998bd70623	1	Sets up terms, accounts and first baseline for a new client.
