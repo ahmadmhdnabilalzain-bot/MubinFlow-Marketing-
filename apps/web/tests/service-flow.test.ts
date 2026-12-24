@@ -1,3 +1,4 @@
+import { standinBasics } from "../src/server/chat-standin";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import {
   MARKETING_INTAKE_FIELDS, MARKETING_SIGNUP_SERVICES,
@@ -45,8 +46,8 @@ const peopleFor = (service: MarketingIntakeService): ChatPeople => {
   let n = 0;
   return { reviewer: (async () => ({ enough: true, gaps: [] })) as
     MarketingIntakeReviewer,
-  agent: (async () => n++ < 1 ? { say: "Tell me about it." }
-    : { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
+  agent: (async (i) => n++ < 1 ? { say: "Tell me about it." }
+    : { basics: standinBasics(i.state.turns), say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", positioning: POSITIONING,
       ready: true, floor: floorOf(service), needs: NEEDS,
       brief: [{ heading: "Business", text: "A home bakery in Dubai." }],

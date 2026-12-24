@@ -46,6 +46,14 @@ export const MarketingClaim = z.strictObject({
 });
 export type MarketingClaim = z.infer<typeof MarketingClaim>;
 
+/** One thing a plan needs: the client's own words for it, or their
+ * words saying they do not know (`unknown`). */
+export const MarketingBasic = z.strictObject({
+  said: marketingData(400),
+  unknown: z.boolean().optional(),
+});
+export type MarketingBasic = z.infer<typeof MarketingBasic>;
+
 /** What an agent that looked at a file saw in it. */
 export const MarketingUploadLook = z.strictObject({
   /** What the picture shows, in a line. */

@@ -20,7 +20,7 @@ import {
   MarketingPositioning, MarketingPositioningResearch,
 } from "./marketing-positioning";
 import {
-  MarketingClaim, MarketingMaterial, MarketingNeed, MarketingUploadLook,
+  MarketingBasic, MarketingClaim, MarketingMaterial, MarketingNeed, MarketingUploadLook,
 } from "./marketing-intake-needs";
 
 /** The services a client may pick at sign-up. */
@@ -167,6 +167,7 @@ export const MarketingIntakeChatState = z.strictObject({
   needs: z.array(MarketingNeed).max(MARKETING_RUNAWAY_ITEMS).optional(),
   /** What the client's files say, each put to the client. */
   claims: z.array(MarketingClaim).max(MARKETING_RUNAWAY_ITEMS).optional(),
+  basics: z.record(z.string().max(20), MarketingBasic).optional(),
   /** The files that meet them, with source and permission. */
   materials: z.array(MarketingMaterial).max(MARKETING_RUNAWAY_ITEMS)
     .optional(),

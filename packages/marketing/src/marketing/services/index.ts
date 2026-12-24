@@ -40,6 +40,7 @@ export * from "./intake-chat-sets";
 export * from "./intake-chat-scope";
 export * from "./intake-chat-study";
 export * from "./intake-needs";
+export * from "./intake-basics";
 export * from "./intake-shown";
 export * from "./intake-terms";
 export * from "./intake-scrub";

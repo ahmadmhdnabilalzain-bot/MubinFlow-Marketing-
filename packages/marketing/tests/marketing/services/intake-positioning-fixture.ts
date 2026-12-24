@@ -53,6 +53,16 @@ export const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
 export const withNeeds = (t: MarketingIntakeAgentTurn) => ({ ...t,
   needs: NEEDS, say: `${t.say} You told us: ${NEEDS[0]!.answer}.` });
 
+/** The five things a plan needs, each in the client's first typed words,
+ * as a real agent holds them by the time it asks for review. */
+export const basicsOf = (turns: { from: string; text: string }[]) => {
+  const said = turns.find((t) => t.from === "client"
+    && !t.text.startsWith("[the client uploaded"))?.text.slice(0, 400);
+  return said === undefined ? {} : { basics: Object.fromEntries(
+    ["goal", "season", "buyer", "sells", "shows"]
+      .map((k) => [k, { said }])) };
+};
+
 /** A journey's scripted turn as the real agent gives it: a ready one
  * carries the positioning and what the order needs. */
 export function wholeTurn(t: MarketingIntakeAgentTurn):
