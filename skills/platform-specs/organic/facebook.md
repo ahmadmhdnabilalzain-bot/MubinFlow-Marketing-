@@ -59,7 +59,7 @@ These are the Reels Publishing API limits for Pages.
   when the Reel itself may run 90.
 
 ## Choosing
-- Local shop opening, Page followers: Reel 9:16, 15 to 30 seconds
+- Local shop opening, Page followers: Reel 9:16, 30 to 45 seconds
   [judgment], posted as a Reel and shared to Story. Not a 16:9
   video; Reels reject nothing between 16:9 and 9:16, but the frame
   is mostly black bars on a phone.

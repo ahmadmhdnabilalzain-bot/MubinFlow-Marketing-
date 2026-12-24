@@ -20,13 +20,11 @@ Both are 9:16. Which one a page names depends on the placement.
   for Instagram Stories ads names 1080 x 1920 as recommended and 600 x
   1067 as the minimum [S30202]; the Ads Guide names 1440 x 2560 for the
   same placement. Both are published; neither is an error.
-- Rule: export one 1440 x 2560 master for any ad set that includes
-  Stories or Reels, and a 1080 x 1920 downscale for Feed, Explore and
-  Messenger Stories. Same ratio, so the safe zone percentages carry
-  over unchanged [judgment, from the two pages above].
-- A single 1080 x 1920 file is accepted on Stories and Reels (the
-  minimum width is 250 to 500 px); it is not the size Meta names for
-  them, so it can look softer on a large screen [judgment].
+- Rule: films are exported at 1080 x 1920 (720 x 1280 where asked),
+  never 1440 or 4K. A still image may be 1440 x 2560. Same ratio, so
+  the safe zone percentages carry over unchanged [judgment].
+- A 1080 x 1920 file is accepted on Stories and Reels (the minimum
+  width is 250 to 500 px) although Meta names 1440 x 2560.
 
 ## Per placement (Ads Guide, read 2026-12-14)
 
@@ -108,7 +106,8 @@ wrap earlier when mixed with Latin product names [judgment].
 
 ## Traps
 
-- Exporting 1080 x 1920 for a Reels-only buy because Feed uses it.
+- Making a 1440 film because the Reels page names 1440 x 2560.
+
 - Reading the Messenger 250 px margin as the Reels rule.
 - A 125-character primary text whose offer sits after character 44.
 - A headline of 40 characters with the Facebook Reels overlay image

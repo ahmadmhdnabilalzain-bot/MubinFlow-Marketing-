@@ -1,6 +1,7 @@
 Verified: 2026-12-06
 
 # Electronic marketing: SMS, calls, email, WhatsApp
+Advice only: not a service we sell.
 
 Load before drafting, scheduling or approving any unsolicited or
 promotional message sent to a UAE phone number or inbox. Scope: the
@@ -124,8 +125,8 @@ Advertiser duties in TDRA policy v1.1 [S112]:
 - Consent records hold date, time, the words or content used and
   identity, plus the number if consent came by phone and a signature
   if written; keep them while marketing texts continue (Arts 5.6,
-  5.7). The telco must produce evidence to TDRA within three working
-  days (Art 10.3).
+  5.7) and two years after (agency rule). The telco must give evidence
+  to TDRA within three working days (Art 10.3).
 - The sender name carries the code AD- (Art 8.8). Messages are
   classed by type, such as banking, real estate, health, education,
   retail, tourism or charity, with TDRA pre-approval (Art 8.9).
@@ -261,10 +262,9 @@ App push
 Keep per contact [S34][S40]: date and time; the exact words or form
 shown; how consent was given; identity; the number or email; the IP
 address for web sign-ups; the phone number for consent given by phone;
-a signature for paper forms. Keep it for as long as you send marketing
-to that person [S34]. The telco annex keeps opt-out records two years
-[S34]; no period is set for a client, so copy it [judgment]. Store the
-withdrawal log with timestamps.
+a signature for paper forms. Keep it while you send marketing to that
+person [S34] and two years after the last message (agency rule, from
+the telco annex period [S34]) [judgment]. Log withdrawals with times.
 
 ## 8. When a complaint or regulator query arrives
 

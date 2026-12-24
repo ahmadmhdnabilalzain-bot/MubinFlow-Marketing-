@@ -135,6 +135,9 @@ Pick the music route by where the track will be heard [judgment].
   not clear recording.
 - Generator-only music: no CMO can license it; use the generator's
   terms and ask the client's lawyer before paid use [S157].
+- ElevenLabs music: our team (under 10 staff) needs the Scale plan; no
+  client piece carries it before. Film, TV and radio need enterprise
+  terms (agency rule) [judgment].
 
 Traps
 - Telling a client an EMRA or Music Nation licence covers reels.

@@ -42,7 +42,8 @@ Help Center is the limit a person meets [S16602][S16604].
 - Google RSA headline 30, description 90, path 15 [S1].
 - PMax headline 30, long headline 90, business name 25 [S16].
 - LinkedIn ad: intro 150, headline 70 [S5].
-- Pinterest title 100, first 40 show; 30 for Arabic [S34].
+- Pinterest title 100; only the first 20 to 25 may show (30 for
+  Arabic), so put the point first [S34][judgment].
 - X: 280 characters [S32]. Threads: 500 [S36].
 - Instagram caption 2,200 [S38]; hashtags up to 5 a post [S126],
   working rule 3 to 5 [judgment].
@@ -52,8 +53,9 @@ Help Center is the limit a person meets [S16602][S16604].
 ## Weights and lengths
 - Meta ad image 30 MB, video 4 GB [S11][S13].
 - Instagram Reel via API: 300 MB, 15 minutes [S38].
-- X photo 5 MB; Post video 20 min and 512 MB for a free account, 6 h and
-  16 GB Premium; 140 s is the DM cap [S16600][S16601].
+- X photo 5 MB; video in the app 140 s and 512 MB free (Premium under
+  4 h, 16 GB); by API 20 min and 512 MB default, 6 h and 16 GB Premium
+  [S16600][S16601]. Keep our films under 140 s [judgment].
 - LinkedIn video ad 500 MB, 3 s to 30 min [S26]. Photo 5 MB [S22].
 - TikTok ad video 500 MB, up to 10 minutes [S35].
 - Google display image 150 KB; HTML5 600 KB [S20].

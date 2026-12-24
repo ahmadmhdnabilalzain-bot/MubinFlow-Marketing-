@@ -29,11 +29,11 @@ The help pages return a bot check to every automated read, so the
 figures in the old Video block could not be re-read. The developer
 documentation (media introduction and best practices, read
 2026-12-14) is the only readable vendor source and states it plainly:
-a Post video is 0.5 seconds to 20 minutes and up to 512 MB by default;
-X Premium or verified accounts 6 hours and 16 GB. The 140 second
-figure is now the DM video cap (10 minutes and 1 GB on Premium). Use
-the documentation figure for a Post. The help page figure of 140
-seconds read on 2026-12-06 is withdrawn [S29 unverified since].
+an API Post video is 0.5 seconds to 20 minutes and up to 512 MB by
+default; X Premium or verified accounts 6 hours and 16 GB. By hand in
+the free app the cap stays 140 seconds and 512 MB (also the DM cap);
+Premium in the app is under 4 hours and 16 GB, 1080p up to 2 hours
+[S29][unverified]. Keep our films under 140 seconds [judgment].
 
 ## Video [S16601]
 - Post video (`tweet_video`, `amplify_video`): 0.5 s to 20 min, 512 MB;
@@ -43,9 +43,9 @@ seconds read on 2026-12-06 is withdrawn [S29 unverified since].
 - Recommended: H.264 High, 30 or 60 FPS, 1280 x 720 (or 720 x 1280,
   720 x 720), at least 5,000 kbps video and 128 kbps AAC LC audio.
   1080p plays at 1080p only for subscribed users.
-- Hard rules: frame rate 60 or less; 32 x 32 to 1280 x 1024; aspect
-  ratio 1:3 to 3:1; square pixels; YUV 4:2:0; AAC LC mono or stereo;
-  no open GOP; progressive scan.
+- Hard rules: our ceiling is 1920 x 1200, 40 fps and 25 Mbps [S29];
+  aspect ratio 1:3 to 3:1; square pixels; YUV 4:2:0; AAC LC mono or
+  stereo; no open GOP; progressive scan.
 - Over-length posts fail at create with 403 "not allowed to post a
   video longer than N minutes"; handle it even after a good upload.
 - A Post may hold up to 20 photos, 1 animated GIF or 1 video through
@@ -53,8 +53,6 @@ seconds read on 2026-12-06 is withdrawn [S29 unverified since].
   ceiling to test, not a promise [S16601][S32].
 - GIF: 1280 x 1080 at most, 350 frames, 300 million pixels (width x
   height x frames), 15 MB chunked, 5 MB simple upload [S16601].
-- Resolution 32 x 32 to 1920 x 1200 and 40 fps, 25 Mbps from the
-  older help page [S29] are superseded by the limits above.
 - Videos of 60 seconds or less loop automatically; clickable
   timestamps; Android Premium 10 minutes: help pages, unreadable
   today, kept as read 2026-12-06 [S29][S30] [unverified].
@@ -161,8 +159,8 @@ quoting. The older plan names (Free, Basic, Pro) are not on the page.
 
 ## Choosing
 - Event live updates in Arabic: short posts, one image of 16:9 to
-  2:1 so it shows in full [S28]. A video is fine up to 20
-  minutes on any account; check the account if it runs longer.
+  2:1 so it shows in full [S28]. Keep video under 140 seconds; longer
+  needs the API route or Premium.
 - Long announcement: a post with an image of the text, or an
   Article, rather than 4,000 characters, unless the account is
   Premium and the audience reads long posts [judgment].
