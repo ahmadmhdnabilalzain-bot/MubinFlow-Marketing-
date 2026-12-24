@@ -39,3 +39,21 @@ Line numbers are those of the text as read.
 - skills/website-guide/premium-brand-site.md:40 asked a display face
   and a text face with Arabic chosen too, which can pass two families;
   now two families at most, Arabic counted (G21).
+- skills/zernio/SKILL.md:36 gave 48 hours of silence as approval with
+  no exception; now a regulated client gives their own yes.
+- skills/zernio/captions-and-first-comment.md:41 said social captions
+  are English unless the brief asks for Arabic (4yz, replaced); now the
+  languages chosen for the order, asked every order, no default (5bf).
+- skills/zernio/comments-api.md:162 said no comment-only limit is
+  published; the vendor's page now caps comment reads by key at 1,800
+  an hour (read 2026-12-24). Now says so.
+- skills/zernio/rate-limits-and-caps.md:98 said the same; same mend.
+- skills/zernio/connect-per-platform.md:86 said an X link post costs
+  more than a month of a low-band account; $0.20 is less than every
+  band. Now states the $0.20 on top of the fee.
+- skills/zernio/examples-cafe-clinic.md:73 cited the connect guide for
+  our own rule on Google reviews; now [judgment].
+- skills/zernio/limits-against-native.md:102 said a Story link can go
+  in the first comment; a Story takes none. Now the bio only.
+- skills/zernio/sources.md:9 pointed at an address that is not found;
+  now the working llms.txt address.

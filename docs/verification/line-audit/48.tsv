@@ -34,3 +34,29 @@ skills/website-guide/master-guide.md	207	b77a62d7e9b4	7a8758d2a892	2	Set colour,
 skills/website-guide/minimum-bar.md	122	4d72eb5b46d0	2997896c78cd	1	Compare each site against showcases on twenty-one pass-fail items
 skills/website-guide/premium-brand-site.md	74	542b82e1a7b4	943768f8f873	1	Run the premium brand checklist from concept to review
 skills/website-guide/sources.md	68	cbcbe2427b85	-	0	Trace the website guide rules to their sources
+skills/zernio/SKILL.md	128	a1adaab86ce9	cbabed770b66	1	Load Zernio rules before connecting, scheduling or reporting accounts
+skills/zernio/account-model.md	89	7b7298a4a76e	-	0	Set up one Zernio profile per client with a restricted key
+skills/zernio/advanced-methods.md	95	22a0630853d4	-	0	Design the posting integration so it never double-posts
+skills/zernio/analytics.md	131	5cbc24499a70	-	0	Read account analytics and best hours within the caps
+skills/zernio/captions-and-first-comment.md	85	848a65f20f55	a92e7752dc14	1	Fit captions, links and first comments to each platform
+skills/zernio/comments-api.md	207	a476cd729ab0	e25fe3284849	1	Read and reply to comments and messages for ads clients
+skills/zernio/connect-flow.md	119	fd119ff75624	-	0	Send a client a Connect link and fix failed connections
+skills/zernio/connect-per-platform.md	114	2c02316688d2	458deba1895f	1	Check account prerequisites before a client connects each platform
+skills/zernio/errors-and-retries.md	123	5dfef419571f	-	0	Retry failed posts safely with idempotency keys
+skills/zernio/examples-b2b-gym.md	124	32c65fa6c08a	-	0	Follow worked scheduling examples for a B2B firm and gym
+skills/zernio/examples-cafe-clinic.md	146	cce5397da15b	c7a42e7be69f	1	Follow worked scheduling examples for a cafe and clinic
+skills/zernio/facebook-posting.md	77	606b3df31318	-	0	Post to Facebook Pages within format and cap rules
+skills/zernio/instagram-posting.md	104	8086462633db	-	0	Post feed, carousel, reel and story to Instagram
+skills/zernio/limits-against-native.md	110	d238f864ea91	63a2ca9588e0	1	Say what the route cannot do before promising a format
+skills/zernio/media-and-uploads.md	76	4413fc6e9d7f	-	0	Upload media once and attach it within size limits
+skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, YouTube, Threads, X and other platforms
+skills/zernio/playbook-schedule-a-month.md	135	4a5f84bd1a5e	-	0	Take a scheduling client from brief to monthly hand-in
+skills/zernio/posting-request.md	100	62f659df126d	-	0	Build a post request and read its resulting status
+skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
+skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps
+skills/zernio/scheduling-and-queues.md	105	486f80d70034	-	0	Enter the month grid as fixed times or queues
+skills/zernio/scopes-and-access.md	107	94e2038b93c2	-	0	Ask a client only for posting rights and read numbers
+skills/zernio/sources.md	436	3dc1b3e66bcd	9f18dfa77f68	1	Trace each Zernio figure to the page it came from
+skills/zernio/tiktok-posting.md	108	abe3f9b838de	-	0	Post TikTok video and photo carousels with required fields
+skills/zernio/time-zones-gulf.md	119	b73a8bb1d2f1	-	0	Schedule in Asia/Dubai and verify stored times
+skills/zernio/webhooks.md	160	1e51b45f3601	-	0	Receive post and account events and verify signatures
