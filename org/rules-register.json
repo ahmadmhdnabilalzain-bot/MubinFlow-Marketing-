@@ -30189,6 +30189,36 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5br",
+   "source": {
+    "ledger": "5br",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It doesn't have to be that sharp. It has to be by ",
+    "meaning. So just because the word live is there, that is ",
+    "not an enough excuse to exclude a full section. So I said ",
+    "I don't want this to go by code straight away. We already ",
+    "splitted the pool as per what you confirmed to me earlier ",
+    "by services ... even if the agent will actually go through ",
+    "whatever is in there as a whole section and read it line ",
+    "by line, it would be better than just excluding stuff from ",
+    "a single word\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "An agent reads the whole section and judges by meaning; a ",
+    "test fails when a word alone drops a draft."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

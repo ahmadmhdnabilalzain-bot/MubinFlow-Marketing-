@@ -1297,5 +1297,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5br",
+  "grade": "partial",
+  "unit": "w-meaning-check",
+  "plan": [
+   "An agent reads the whole section and judges by meaning;",
+   "a test fails when a word alone drops a draft."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
