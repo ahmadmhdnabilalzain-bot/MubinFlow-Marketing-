@@ -19,6 +19,7 @@ import { checkNotes } from './lib/build-notes.mjs';
 import {
   bodySchema, shapeFile, SHAPES_DIR, SHAPES_SKILL,
 } from './lib/build-shapes.mjs';
+import { orderLines } from './lib/rule-order.mjs';
 import { extractLinks } from './lib/links.mjs';
 import { loadExternal, externalFor } from './lib/external-skills.mjs';
 import { fileLineCaps } from './lib/line-caps.mjs';
@@ -243,7 +244,7 @@ function fileText(id, data, ctx, root) {
   const lines = [...front, '',
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
-    ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
+    ...orderLines(), '', ...coreLines(), '', ...hardRuleLines(), '', ...digestLines(), ''];
   return withStartLine(lines).join('\n');
 }
 

@@ -8,7 +8,6 @@ import {
 import {
   code, list, bullet, artifactsSection,
 } from './build-artifact-lines.mjs';
-import { RULE_ORDER } from './rule-order.mjs';
 export { wrap };
 const codes = (ids) => ids.map(code).join(', ');
 // The host's `operator` release queue is seated by the managing director.
@@ -353,7 +352,6 @@ export function ownerTermsBlock() {
 // The owner's standing rules, which every agent applies.
 export function ownerLines() {
   return ['## Owner rules', '',
-    ...RULE_ORDER.flatMap((t) => wrap(t, '')), '',
     ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
 }
 

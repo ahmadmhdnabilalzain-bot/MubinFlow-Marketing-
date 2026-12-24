@@ -5,18 +5,12 @@ hand. Each entry: id, title, then the whole rule. What a later entry
 replaced is left out. The full entry is in LEDGER.md
 (`node tools/pool.mjs read LEDGER.md`).
 
-Where two rules differ, the higher of these wins; a lower one never overrides
-  it:
-1. The owner's latest word (LEDGER.md; the newer entry, where it speaks of the
-  same thing).
-2. `org/settled/README.md`, then the other files of `org/settled/`.
-3. The service's own rules and `docs/standards/`.
-4. The role's pack (SKILL.md, frameworks).
-5. Playbooks and templates.
-6. Worked examples, studies, history: they show, they never permit.
-A replaced rule names what replaced it (`org/ledger-supersedes.json`). Two pages
-  of the same height clash and nothing above settles it: stop and give the clash
-  to the lead; never pick one.
+Rules differ: the higher wins. 1 the owner's latest word (LEDGER.md, newer entry
+  on the same matter); 2 `org/settled/README.md`, then the rest of
+  `org/settled/`; 3 service rules and `docs/standards/`; 4 the role's pack; 5
+  playbooks, templates; 6 examples, studies, history (they show, never permit).
+  A replaced rule names its successor (`org/ledger-supersedes.json`). Same
+  height, nothing above settles it: stop, send it to the lead; never pick.
 
 - 1a: Workers apply the tasks; the lead leads, plans, reviews and is the
   technical expert; check the Claude library and GitHub for useful plugins and
