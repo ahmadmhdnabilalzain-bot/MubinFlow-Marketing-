@@ -364,8 +364,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   our agents should develop with time. So mistakes are not repeated and
   knowledge is growing. A loop is needed for sure"
 - 4du: Product name and home (owner, 2026-12-11) | - **Owner's words**: "Btw the
-  app will be "mubinflow - marketing" And it will on the same website of
-  "www.mubinflow.ae" as an app extension" - **Owner, same day**: "MubinFlow -
+  app will be \"mubinflow - marketing\" And it will on the same website of
+  \"www.mubinflow.ae\" as an app extension" - **Owner, same day**: "MubinFlow -
   Marketing This...
 - 4dv: Standalone services and two new agents (owner, 2026-12-11) | - **Owner's
   words**: "And in terms of the web developer we have, he need also to master
@@ -1178,8 +1178,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   is filled.
 - 4ot: the 4or and 4os rule "applies to anything we have in videos no matter
   what service it is".
-- 4ou: every note carries the full section list (unit w-motion-notes); "none"
-  only where code confirms it; Arabic words are read by Claude, not Gemini.
+- 4ou: every note carries the full section list (unit w-motion-notes); the word
+  none only where code confirms it; Arabic words are read by Claude, not Gemini.
 - 4ov: it joins the reference floor for every video kind (story, ad,
   video-deliverable), with its motion note (4or) as its evidence, so every video
   we make is judged beside it.

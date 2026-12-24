@@ -17597,7 +17597,7 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Btw the app will be \""
+    "\"Btw the app will be \\\""
    ],
    "applies": [
     "copy"
@@ -27550,7 +27550,7 @@
    },
    "words": [
     "\"once you finish the current running tasks. we should ",
-    "finish website upgrade first. \""
+    "finish website upgrade first. \\\""
    ],
    "applies": [
     "flow"
@@ -29995,7 +29995,7 @@
     "start injecting the study of websites we did, double check ",
     "conflicts again for websites after adding them. Confirm ",
     "agents are having full access and utilizing the pool ",
-    "perfectly, then start upgrading my website \""
+    "perfectly, then start upgrading my website \\\""
    ],
    "applies": [
     "flow",
