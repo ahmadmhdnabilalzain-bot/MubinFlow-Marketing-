@@ -8,6 +8,7 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { motionPlaced } from './motion-placed.mjs';
 import { needsNone }
   from '../../packages/site-check/src/bar/rich-media.mjs';
 
@@ -106,6 +107,17 @@ function filesOf(kind, dir, built, made) {
   });
 }
 
+/** The latest motion step's three files, as placed in the build. */
+function placedProblems(order, all, built) {
+  const rec = list(order?.records).findLast((r) => r.kind === 'make'
+    && r.artifact === 'website-motion');
+  // the maker files three: desktop film, phone film, still
+  if (list(rec?.files).length !== 3) return [];
+  const files = list(rec.files).map((f) => ({ name: path.basename(f),
+    sha: fs.existsSync(f) ? sha(f) : null }));
+  return motionPlaced(all, files, new Set(built.map((x) => x.sha)));
+}
+
 /** What the built folder's plan must say, and why the build differs from
  * the design. { plan, problems } */
 export function planFromRecords(order, dir) {
@@ -151,6 +163,7 @@ export function planFromRecords(order, dir) {
         + 'none');
     }
   }
+  problems.push(...placedProblems(order, all, built));
   const pages = list(choice.pages);
   for (const key of pages) {
     if (!all.some((f) => path.basename(f) === `${key}.html`)) {
