@@ -36,8 +36,8 @@ agent's model. The token counts stand.
 ## Tool-use and server-tool overhead [S35490] [S35491] [S35492]
 Read 2026-12-14. A run that sends tools adds tokens the counted runs
 below do not hold. Add them per turn that sends tools.
-- Tool-use system prompt: 287 tokens a turn on Opus 5.6, Sonnet 5.6
-  (read 2026-12-21; 286 on Haiku 5.5) with tool choice auto or none;
+- Tool-use system prompt: 285 tokens a turn on Opus 5.6, Sonnet 5.6
+  (read 2026-12-24; 286 on Haiku 5.5) with tool choice auto or none;
   406 on Haiku 5.5 with any or tool (Opus 5: 286 and 406; Sonnet 5:
   354 and 474). The page has no row for Fable 5.2: carry 286 as
   `[unverified]` and say so.
@@ -134,4 +134,4 @@ read method file; output = the film-review template. One read a film:
   ([run counts](service-run-counts.md)).
 - Measured logs: the monthly variance check, never a quote.
 - Near alternative, a flat cost a post: simpler; not chosen because a
-  film and a picture differ about fivefold.
+  film costs several times a picture.

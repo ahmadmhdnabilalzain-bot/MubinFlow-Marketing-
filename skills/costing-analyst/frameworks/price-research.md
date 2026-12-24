@@ -1,5 +1,8 @@
 # Price research: Van Westendorp, Gabor-Granger, conjoint
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Read when a package is to be sold to many buyers
 and someone asks "what will the market pay", when tiers or variants are
 being built, or when a client's own survey or a rival's price page has to
