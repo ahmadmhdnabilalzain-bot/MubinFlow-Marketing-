@@ -1,0 +1,116 @@
+REHEARSAL ghaf-shade-nursery (logo-identity)
+PLAYED BY: a second model told only to answer. You are Hamdan Al Ketbi, who is starting Ghaf Shade Nursery in Fujairah, selling native plants and trees to villa owners and landscapers. Your number is 050 000 0055. You need a logo, colours and signage for an opening in about two months. Budget AED 5,000. Habits: you drift into long stories about your grandfather and particular trees, and describe taste vaguely ('it should feel like shade'). You dislike bright green and anything with a cartoon leaf, which you mention only if asked about dislikes.
+
+AGENT: Hello, and welcome. I'll be working out your logo and identity with you, and you can reply in English or Arabic (يمكنك الرد بالعربية). To start, what does your business do, and what field is it in? A sentence or two in your own words is plenty, and it helps me ask only what matters for you.
+
+CLIENT: I'm starting Ghaf Shade Nursery in Fujairah, selling native plants and trees to villa owners and landscapers.
+
+AGENT: Lovely, a native plant and tree nursery in Fujairah gives us something real to build the identity around. First, who will be the one person approving the logo? Please send their name and the best way to reach them, so decisions have one clear owner.
+
+CLIENT: That's me, Hamdan Al Ketbi. Best to reach me on 050 000 0055.
+
+AGENT: Thank you, Hamdan, I've noted you as the one who approves, reachable on 050 000 0055. What matters most for your logo to do: win villa owners' and landscapers' trust, look premium, stand out on a sign or vehicle, or stay clear when small, such as on a phone or plant tag? Pick one or two, or say it your own way, as this is what we'll judge each design against.
+
+CLIENT: Trust, mainly, from villa owners and landscapers. It should also be clear on the sign, it should feel like shade.
+
+AGENT: Got it: trust first, clear on your sign, and a feeling of shade, which is a lovely idea to design from. Before villa owners and landscapers come to you, where do they get their plants and trees today? A few words is enough, and it helps us show what's different about Ghaf Shade.
+
+CLIENT: Mostly the big nurseries and roadside sellers, some landscapers bring them in from Al Ain or Sharjah.
+
+AGENT: Thank you, that helps: big nurseries, roadside sellers, and for some landscapers, trips to Al Ain or Sharjah. What annoys villa owners or landscapers about buying that way? A few words or a voice note is enough, and it helps us show why Ghaf Shade is worth choosing.
+
+CLIENT: Plants from far away often don't survive the summer here, and nobody tells you how to look after them.
+
+AGENT: That's a real problem: plants that don't survive the summer, and no one to explain how to look after them. What will villa owners and landscapers get from Ghaf Shade that they don't get elsewhere, for example on where your plants are grown or what care advice you give? Tell me only what you'll really offer, in a few words or a voice note, so the identity rests on something true.
+
+CLIENT: Trees and plants grown here in Fujairah that are used to our summer, and we'll tell people how to look after them.
+
+AGENT: That's a strong reason to choose you: trees and plants grown in Fujairah, used to the summer, with advice on looking after them. Is there anything you can show for this today, such as photos of your plants or growing area? A photo or two is enough, and it helps us base the identity on the real nursery. If there's nothing to show yet, just say so.
+
+CLIENT: Yes, here's a photo of a ghaf tree. [sends ghaf-tree.png]
+
+AGENT: I received 1 file, ghaf-tree.png, and could read it. It's a mock-up with a heading and text boxes on a sandy background, with no actual tree in it, so I haven't kept it as your photo. Could you send a real photo of your plants or growing area, taken in daylight with no people in it, so the identity rests on your actual nursery? If you don't have one yet, just say so and we'll carry on without it.
+
+CLIENT: That's the one I have of the old ghaf, my grandfather used to sit under one like it. I don't have another photo to send just now.
+
+AGENT: Thank you for sharing that, Hamdan: a ghaf like the one your grandfather sat under is a meaningful thread for a brand that should feel like shade. We'll carry on without a photo, and since the file shows text boxes rather than a tree, we won't use it as a picture of your nursery. Is anything not ready yet that we shouldn't mention, such as certain plants or the care advice? If everything is ready, just say so.
+
+CLIENT: Everything's ready as far as I know, nothing to hold back.
+
+AGENT: Thanks, Hamdan, I've noted that there's nothing to hold back. Now for style: are there two or three logos or brands you like, even outside plants, and what do you like about each? This helps us draw something that suits your taste as well as the feeling of shade. If none come to mind, just say "show me three directions".
+
+CLIENT: Nothing really comes to mind, I just want it to feel like shade, like sitting under my grandfather's ghaf. Show me three directions.
+
+AGENT: Here are three directions we can take: **Refined wordmark:** the name drawn with care, in English and Arabic. **Symbol-led mark:** a simple shape that works very small. **Arabic calligraphic:** a hand-drawn Arabic letter style, paired with Latin letters. I'd suggest the symbol-led mark, because a simple tree-canopy shape could carry your feeling of shade and help your sign read clearly. Which one feels right to you?
+
+CLIENT: The symbol one, the tree shape, sounds right. It should feel like shade.
+
+AGENT: The symbol-led direction it is, built around a tree shape that feels like shade. So we keep anything you already use: do you have a logo, brand colours, a tagline or any written text for the nursery, such as plant care notes? If you're starting from scratch, just say so.
+
+CLIENT: Only a rough logo I drew on a napkin, here it is. [sends napkin-logo.png]
+
+AGENT: I received 2 files, ghaf-tree.png and napkin-logo.png, and could read both. The napkin picture is too blurred to show your drawing, so I haven't kept it. Could you send a sharper photo, taken from straight above in daylight with the napkin flat, so we can see any idea you'd like to keep? If that's not easy, just say so and we'll draw the tree shape fresh.
+
+CLIENT: That's not easy to do right now, so just draw the tree shape fresh.
+
+AGENT: No problem, Hamdan, we'll draw the tree shape fresh. Should your logo be in English, Arabic or both? Please type the nursery's name exactly as you want it to appear in each one you choose, because we'll draw it into the logo and don't want to guess the spelling.
+
+CLIENT: Both, please: "Ghaf Shade Nursery" in English and "مشتل ظل الغاف" in Arabic.
+
+AGENT: Thank you, Hamdan: I've noted "Ghaf Shade Nursery" and "مشتل ظل الغاف", with the logo in both English and Arabic. Besides your sign, where will it appear, for example on a vehicle, plant tags, cards, a social profile picture, invoices or a stamp? This affects how simple the tree shape needs to be so it stays clear.
+
+CLIENT: The sign, our pickup, plant tags and business cards. Probably WhatsApp picture too.
+
+AGENT: Thank you, Hamdan: sign, pickup, plant tags, business cards and probably your WhatsApp picture. Plant tags and WhatsApp are small, so we'll keep the tree shape simple. Does anyone besides you need to see the designs before you approve one, and how quickly can you usually reply?
+
+CLIENT: Just me, I'm the one who decides. I can usually reply within a day.
+
+AGENT: Thank you, Hamdan: you alone approve, and you usually reply within a day. Next are the final files, so your sign maker, printer and phone each get one that works. I suggest a full set covering sign and pickup printing, cards and plant tags, and your WhatsApp picture; does that suit you, or has your sign maker or printer asked for a particular type?
+
+CLIENT: That suits me, a full set is fine. Nobody's asked me for a particular type.
+
+AGENT: Great, I've noted a full set of files for your sign, pickup, cards, plant tags and WhatsApp picture. By what date do you need the final logo, for example before an opening day or a sign order? A rough date is fine, and it lets us plan the timing.
+
+CLIENT: We're opening in about two months, so around late February. I'd need the logo early enough to get the sign made before then.
+
+AGENT: Thank you, Hamdan: I've noted that you open around late February, so the logo is needed early enough to get your sign made before then. Your business cards will need real contact details: should customers see 050 000 0055 for calls and WhatsApp, or a different number? If you want an email address on the cards too, please type it.
+
+CLIENT: Yes, use 050 000 0055 for both calls and WhatsApp. No email on the cards.
+
+AGENT: Thank you, Hamdan: your cards will show 050 000 0055 for calls and WhatsApp, with no email. Should they also show an address, so villa owners and landscapers can find the nursery? If so, type it as it should appear; if not, or it isn't settled yet, just say so and we'll leave it off.
+
+CLIENT: It isn't settled yet, so leave it off.
+
+(stranger's check): {"enough":true,"gaps":[],"later":["Plant tag content: whether tags carry plant names and care notes (Arabic, English or both), and whether they are written by hand or printed. Without an answer, design a bilingual tag with blank write-in fields.","Business card: whether Hamdan's own name and title appear. Without an answer, design the card with the business name and number only.","Sign and pickup: sign size, material, lighting and pickup colour. Without these, supply scalable vector files and one-colour and reversed versions for the sign maker.","Card wording: the address is left off and there is no email, so consider whether a plain 'Fujairah' line should appear.","Timing: set a working date for the final logo that leaves time to make the sign before late February 2027, as today is 24 December 2026.","Tidy the brief: 'References' and 'References and style' repeat each other."]}
+
+AGENT: No problem, we'll leave the address off. This is how we'll describe your difference, so correct it if it's wrong: "Instead of plants from far away that often don't survive the summer, you get trees and plants grown in Fujairah and used to our summer, and we tell you how to look after them." Here is what we'll deliver: 1. Symbol-led logo concepts built around a tree shape that feels like shade, for you to choose from 2. Your final logo with "Ghaf Shade Nursery" and "مشتل ظل الغاف" 3. A short brand guide with your logo, colours and fonts 4. Logo files for printing your sign and pickup 5. Business card design showing 050 000 0055 for calls and WhatsApp, with no email or address 6. Plant tag design 7. WhatsApp profile picture Any sample text or pictures we add will be marked as placeholders; if the list is right, please press Approve or say yes.
+
+(end): ready=true confirm=true
+
+(password in the chat record): false
+
+NEEDS:
+- [met, must, known] What the nursery sells and to whom (logo-brief)
+- [met, must, known] What the mark must do for the nursery (logo-brief)
+- [met, must, known] Why villa owners and landscapers would choose this nursery (logo-brief)
+- [met, cannot] A real photo of the nursery's plants, trees or growing area in Fujairah (business-kit) / round: The identity is drawn without a photo; any picture in the kit is marked as a placeholder and never shown as the nursery's own
+- [met, must, known] Anything not ready that must not be mentioned (business-kit)
+- [met, must, known] Style direction for the routes (symbol-led tree shape, feels like shade) (logo-routes)
+- [met, must, known] Any existing logo, colours, tagline and written text (business-kit)
+- [met, cannot] A sharp photo of Hamdan's napkin sketch (logo-routes) / round: Hamdan asked for the tree shape to be drawn fresh
+- [met, must, known] Exact business name in English and Arabic (logo-routes)
+- [met, must, known] Whether the work is in English, Arabic or both (logo-brief)
+- [met, must, known] Where the logo will appear: sign, pickup, plant tags, business cards, probably WhatsApp picture (logo-routes)
+- [met, must, known] Who sees the routes and how fast they answer (logo-routes)
+- [met, must, known] File types needed at the end: a full set for sign, pickup, cards, plant tags and WhatsApp picture (business-kit)
+- [met, must, known] Date the final logo is needed: early enough for the sign before the late February 2027 opening (logo-brief)
+- [met, must, known] Public phone and WhatsApp number, and whether an email is shown (business-kit)
+- [met, cannot] Address to show on cards (business-kit) / round: The address isn't settled yet, so the cards are designed without one
+
+MATERIALS:
+
+LOOKED:
+- ghaf-tree.png: A mock-up placeholder, not a photo: the heading "Old ghaf tree" and two text boxes ("Wide ghaf tree on sandy ground", "Mountains in haze") on a sand-to-brown gradient, with no tree or mountains pictur
+- napkin-logo.png: A blurred image headed "Napkin sketch" with two text boxes describing a circle, a tree, a scribbled name and a coffee stain; no actual drawing is visible.; NOT the client's; NOT sharp or large enough
+
+CALLS 24, failed 0

@@ -1,0 +1,142 @@
+REHEARSAL falaj-date-farm (website)
+PLAYED BY: a second model told only to answer. You are Saeed Al Mirri, owner of Falaj Grove Dates, a family date farm near Al Ain selling boxed dates and date syrup. Your number is 050 000 0011. You want a simple website so shops and gift buyers can order. You have 14 palm varieties (you name Khalas and Barhi first), sell mostly by phone, and busiest is Ramadan. Budget about AED 8,000. Habits: you say very little. Answer in one to five words, never volunteer anything, and only give detail when asked a specific question. 'Yes.' 'Dates.' 'Before Ramadan.'
+
+AGENT: Hello, and welcome! I'll be running the discovery for your new website, and we'll take it one step at a time. To start, tell me in your own words: what does your business do? A sentence or two, or a quick voice note, is plenty, and it shapes everything I ask next.
+
+CLIENT: Family date farm, Al Ain.
+
+AGENT: A family date farm in Al Ain, lovely. Do you have a website today? If so, please send me the address so I can look at it before asking you more; if not, just say none.
+
+CLIENT: None.
+
+AGENT: Thank you, so this will be a brand new website for your family date farm. What is your name, and what is the best number or email to reach you on? I need it so we know who we're working with and how to reach you about the site.
+
+CLIENT: Saeed Al Mirri, 050 000 0011.
+
+AGENT: Thank you, Saeed, I've noted your number as 050 000 0011. What do you sell from the farm: which date varieties, any date products or pack sizes, and do you offer farm visits? A few words or a voice note is fine, as the pages will be built around your real range.
+
+CLIENT: Dates, Khalas, Barhi, date syrup.
+
+AGENT: Thank you: Khalas and Barhi dates, and date syrup. Who buys them from you most, for example families, people buying gifts, shops or companies, and who makes the decision to buy? This shapes what the site says first; a few words or a voice note is enough.
+
+CLIENT: Shops and gift buyers.
+
+AGENT: Thank you, so your buyers are shops and people buying gifts. When one of them visits your site, what is the one thing you most want them to do: message you on WhatsApp, ask for a price quote, or order and pay online? This decides the main button on the site.
+
+CLIENT: Order.
+
+AGENT: Got it, the main button will be for ordering. How should an order reach you: as a WhatsApp message, through an order form on the site, or paid online by card? I'd suggest WhatsApp to start, so you can agree quantities, delivery and payment directly with each shop or gift buyer.
+
+CLIENT: WhatsApp.
+
+AGENT: WhatsApp it is. Should orders go to your number, 050 000 0011, and will you answer them yourself? That number would be visible to anyone on the site, so send me a different one if you prefer.
+
+CLIENT: Yes, my number.
+
+AGENT: Thank you, Saeed: orders will come by WhatsApp to 050 000 0011, and you'll answer them. When a shop or gift buyer chooses your dates or syrup over someone else's, why is that? It might be the taste, freshness, how you grow them, the packing or something else, and a few words or a voice note is enough. This gives the site its main reason to order from you.
+
+CLIENT: Fresh, from our own farm.
+
+AGENT: Fresh and from your own farm is a good, clear reason, thank you. Before they come to you, where do your shops and gift buyers usually get their dates, for example from a market, a supermarket, a trader or another farm? This helps the site show what they gain by ordering from you, and a few words is enough.
+
+CLIENT: Markets, mostly.
+
+AGENT: Thank you, so your buyers mostly get their dates from markets today. What annoys them about buying there, for example not knowing how fresh the dates are or which farm they came from, or something else? A few words is enough, and it helps the site show what they gain by ordering from your farm.
+
+CLIENT: Don't know how fresh.
+
+AGENT: Not knowing how fresh the dates are makes sense, and I'd like to understand what that means for your buyers, so the site can answer it. Is it mainly that they can't tell when the dates were picked, that they don't know which farm they came from, or that quality changes from one purchase to the next? Pick any that fit or say it in your own words.
+
+CLIENT: When they were picked.
+
+AGENT: So buyers at the market can't tell when the dates were picked, and your own farm may be able to answer that. Can you tell a shop or gift buyer the picking date for their order, for example on the box or in your WhatsApp reply? If you have something that shows it, such as a dated harvest photo or a customer's message, please send it or describe it, so the site only says what we can back up.
+
+CLIENT: Yes, on WhatsApp.
+
+AGENT: Good, the site can say that you tell buyers on WhatsApp when the dates in their order were picked. So that buyers can see your farm is real, can you send a few photos of the palms, your Khalas and Barhi dates close up, and the syrup in its packaging? Take them in daylight, holding the phone level, with no people in them unless they've agreed. If you have no photos yet, just tell me, and a customer's message or a fact such as how long your family has farmed also helps.
+
+CLIENT: Just the palms. [sends farm-rows.png]
+
+AGENT: I got 1 file, farm-rows.png, and it was read: it is a graphic with text boxes, not a photo, so I haven't kept it as a picture of your farm. Could you send a real photo of your palms, taken in daylight with the phone held level and no people in it, so visitors can see the farm is real? For the dates and syrup, the site will use pictures clearly marked as placeholders until you have your own. If you can't send a palm photo now, just tell me and we'll carry on.
+
+CLIENT: Can't now. Carry on.
+
+AGENT: No problem, Saeed, we'll carry on; until we have a real photo, the site will use a picture clearly marked as a placeholder. What is your farm called, and how long has your family been farming it? The name goes on the site, and your family's history can help buyers trust that the dates come from your own farm.
+
+CLIENT: Falaj Grove Dates. Three generations.
+
+AGENT: Thank you, Saeed: Falaj Grove Dates, with three generations behind it, gives the site a real story to tell. Do you already have a logo, or boxes and labels with your own design, for Falaj Grove Dates? If so, please send the logo file or a clear picture of a box; if not, just say none, so we know whether to keep your look or create one.
+
+CLIENT: None.
+
+AGENT: Thank you, Saeed: with no logo or box design yet, we'll create a look for Falaj Grove Dates. Is there a website you like the look of? If so, send its address and what you like about it. If not, which feels most like your farm: **Warm minimalist** (soft light colours, open space, real photos), which I'd suggest, **Dark editorial luxury** (deep colours, large lettering, slow reveals), or **Clean Swiss tech** (crisp grid, plain lettering, one bright colour)?
+
+CLIENT: Warm one.
+
+AGENT: Warm minimalist it is: soft light colours and open space, with marked placeholders where your real photos aren't in yet. Do you have any written text for the site, such as your family's story or descriptions of your dates and syrup? If not, just say no, and we'll draft it from what you've told me, with placeholders for you to check.
+
+CLIENT: No.
+
+AGENT: No problem, Saeed: we'll draft the text from what you've told me, for you to check. Would you like one page, or several separate pages for things like your products and your family's story? I'd suggest one page, so shops and gift buyers can see your dates and syrup and message you on WhatsApp without clicking around.
+
+CLIENT: One page.
+
+AGENT: One page it is, Saeed. Should the page be in English, Arabic, or both? I need to know so the text is written for the shops and gift buyers who will read it.
+
+CLIENT: Both.
+
+AGENT: English and Arabic it is, Saeed, with the Arabic written in Modern Standard Arabic. Is there anything not ready yet that the site shouldn't mention, such as a product you're still preparing or can't supply right now? This stops us offering something a buyer can't order. If everything is ready, just say "all ready".
+
+CLIENT: All ready.
+
+AGENT: Thank you, Saeed, I've noted that everything is ready. Besides the WhatsApp order button, should the page connect to anything else, such as online card payment, a booking tool or email? I'd suggest none, since you already agree orders on WhatsApp.
+
+CLIENT: None.
+
+AGENT: Noted, Saeed: the page will use WhatsApp for orders, with no other tools. Do you already own a web address (domain) for Falaj Grove Dates? If so, what is it and who holds its login (just the person's name, never the password), and if not, just say no. We need this to put the site live.
+
+CLIENT: No.
+
+AGENT: Noted, Saeed: you don't have a web address yet, so one will need to be registered before the site goes live, ideally in your own or the farm's name. By what date do you need the site live? I need it to plan the launch.
+
+CLIENT: Before Ramadan.
+
+AGENT: Thank you, Saeed: I've noted that the site should be live before Ramadan, which is forecast to begin about 8 February 2027, subject to the moon sighting. Should the bottom of the page show a trade licence number, TRN or food permit number? If so, please type each number as it should appear; if not, just say none.
+
+CLIENT: None.
+
+(stranger's check): {"enough":true,"gaps":[],"later":["website-launch: state that the client registers and pays for the domain and hosting themselves and that we give the finished files and a set-up guide (we never register or host). 'One needs to be registered before launch' names nobody. A preferred domain name would also help.","website-copy: confirm the Arabic spelling of Falaj Grove Dates. If there is no answer, draft it and mark it for the client to check.","website-copy: ask about delivery or collection, payment, pack sizes, gift boxes, shop minimum order, farm visits and months of availability. Each already has a safe fallback.","website-visuals: ask for real palm, date and syrup photos when the client can send them, to replace the marked placeholders. The two photo notes disagree with nothing but repeat each other, so merge 'Photos' and 'Pictures'.","website-build: confirm that Saeed Al Mirri's name may appear on the page."]}
+
+AGENT: Noted, no numbers at the bottom of the page. Here is what we will deliver: 1. One-page website for Falaj Grove Dates in a warm minimalist style 2. The page in English and Arabic (Modern Standard Arabic) 3. Page text written by us from your answers, for you to check 4. Colours and lettering for the page 5. Pictures of palms, dates and date syrup made by us, not shown as photos of your farm 6. WhatsApp order button to 050 000 0011 The page's main message, which you can correct: "Instead of guessing how fresh market dates are, you can be told on WhatsApp when the dates in your order were picked." "Your dates come fresh from our own family farm in Al Ain." If this is all correct, please press Approve or say yes.
+
+(end): ready=true confirm=true
+
+(password in the chat record): false
+
+NEEDS:
+- [met, must, known] Whether the farm has a website today, and its address (website-brief)
+- [met, must, known] The contact person's name and best number or email (website-launch)
+- [met, must, known] What the farm sells: Khalas and Barhi dates, and date syrup (website-copy)
+- [met, must, known] Who buys: shops and gift buyers (website-concept)
+- [met, must, known] Orders come by WhatsApp to 050 000 0011, answered by Saeed Al Mirri (website-build)
+- [met, must, known] Buyers can be told on WhatsApp when the dates in their order were picked (website-copy)
+- [met, must, known] The farm's name, three generations, and what backs the freshness message (website-copy)
+- [met, must, known] The client has no written text for the page (website-copy)
+- [open, ask] How the farm's name is written in Arabic (website-copy)
+- [open, ask] Where orders can be delivered or collected, and how they are paid (website-copy)
+- [open, ask] Pack sizes, gift boxes, minimum order for shops, and farm visits (website-copy)
+- [open, ask] Which months the dates and syrup can be ordered (website-copy)
+- [met, must, cannot] A real photo of the farm's palms (website-visuals) / round: The client cannot send a photo now, so the palm picture is a marked placeholder and never shown as the farm's own
+- [met, must, cannot] Real photos of the dates, the syrup and its packaging (website-visuals) / round: The client has photos of the palms only, so product pictures are marked placeholders and never shown as the farm's own
+- [met, must, known] The client has no logo or own box or label design (website-design)
+- [met, must, known] The look the client picked: warm minimalist (website-concept)
+- [met, must, known] One page, English and Arabic, no tools beyond WhatsApp (website-brief)
+- [met, must, known] Live before Ramadan (forecast about 8 February 2027); no domain owned yet (website-launch)
+- [met, known] Footer licence, TRN or permit numbers: the client gave none (website-build)
+
+MATERIALS:
+
+LOOKED:
+- farm-rows.png: A placeholder graphic, not a photo: the heading "Palm rows at sunrise" and two text boxes ("Long rows of date palms", "Irrigation channel in front") on a tan gradient.; NOT the client's
+
+CALLS 31, failed 0

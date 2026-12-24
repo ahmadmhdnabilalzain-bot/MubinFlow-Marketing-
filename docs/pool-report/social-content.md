@@ -25,12 +25,12 @@ Ingest journal: 874 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-4549 sources, 25159 KB.
+4549 sources, 25160 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 256 KB |
-| craft | 1615 | 10394 KB |
+| craft | 1615 | 10395 KB |
 | taste | 77 | 230 KB |
 | studies | 2538 | 12706 KB |
 | review-bar | 237 | 1203 KB |
@@ -45,7 +45,7 @@ Ingest journal: 874 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10642 KB) are common to every service and copied into this one;
+1793 sources (10643 KB) are common to every service and copied into this one;
 2436 (12831 KB) are shared with some services; 320 (1697 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)

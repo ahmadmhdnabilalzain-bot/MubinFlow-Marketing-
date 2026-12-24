@@ -65,6 +65,10 @@ close one or change one. Send the whole list each time.
   `cannot` with `around`. A must stays `open` only when no concept could
   honestly be made without it; a detail of the later build (terms, dates,
   retention, a spelling still being checked) is not such a must.
+- A way round (`around`) never waits on the client: it says what the
+  finished work shows without the thing. Never write that someone will
+  ask them later, or that they confirm it before launch. If they send it
+  unasked, it is used.
 - Silent or off topic: repeat the one open matter as a plain choice.
 - Asks a question back: answer it first, briefly and honestly, then
   return to the open matter.
