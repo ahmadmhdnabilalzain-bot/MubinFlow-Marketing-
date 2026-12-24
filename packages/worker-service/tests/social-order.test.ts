@@ -197,7 +197,7 @@ describe("reminder and silence (4ry)", () => {
     });
 });
 
-describe("two revision rounds (4qr)", () => {
+describe("one free round of changes (5ba)", () => {
   it("a change that fails our own review is never shown", async () => {
     let strict = false;
     const s = stub({ senior: (p) => (strict && p.id === "p1"
@@ -214,7 +214,7 @@ describe("two revision rounds (4qr)", () => {
     expect((await r.state())!.pieces[0]!.status).toBe("revising");
   });
 
-  it("is made twice, previewed again; a third is declined politely",
+  it("is made once, previewed again; a second is declined politely",
     async () => {
       const s = stub();
       const r = rig(s);
@@ -227,11 +227,7 @@ describe("two revision rounds (4qr)", () => {
       expect(ks.some((k) => k.startsWith("p1/revised"))).toBe(true);
       act(s, { kind: "comment", piece: "p1", text: "and the font" });
       await r.tick();
-      expect(s.calls.revise).toBe(2);
-      expect(await keys(r)).toContain("p1/revising-2");
-      act(s, { kind: "comment", piece: "p1", text: "and the size" });
-      await r.tick();
-      expect(s.calls.revise).toBe(2);
+      expect(s.calls.revise).toBe(1);
       const used = (await r.msgs()).find((x) =>
         x.key.endsWith("p1/revision-used"))!;
       expect(used.en).toMatch(/new post/);
