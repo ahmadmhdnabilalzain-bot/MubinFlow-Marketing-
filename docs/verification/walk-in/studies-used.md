@@ -11,18 +11,18 @@ State: "built" is in the code now; "still" is in the Blender still only;
 
 | Move, with figures | From | Our place | State |
 |---|---|---|---|
-| Leaf turns to face on hover or focus, grows 1.04 | Zentry card | `motion.ts` | planned |
-| Camera leans with pointer, 8 deg most | Cartier, one camera | `rig.ts` | planned |
+| Focused leaf faces you, grows 1.04 | Zentry card | `motion.ts` | planned |
+| Lean with pointer, 8 deg most | Cartier, one camera | `rig.ts` | planned |
 | Lean settles about 0.3 s behind | Montfort cursor ring | `rig.ts` | planned |
 | Others dim: in 0.17 s, out 0.15 s | Oryzo nav hover | `motion.ts` | planned |
 | Edge brightens within 0.2 s | Igloo crystal mesh | `motion.ts` | planned |
 | Warm right, cool left light | Autopilot, Terminal | `hero_light.py` | still |
 | Screen is the brightest thing | Igloo inner light | `hero_light.py` | still |
-| Pressed screen becomes page's first picture | Oryzo, one object | `mount.ts` | built |
-| Walk plays at its own pace, eased, 0.9 s | Autopilot, Kriss | `trip.ts` | built |
+| Pressed screen is the page opening | Oryzo, one object | `mount.ts` | built |
+| Walk has its own pace, 0.9 s | Autopilot, Kriss | `trip.ts` | built |
 | Surroundings fall away, screen stays | Cartier, 1.3 s | `motion.ts` | built |
 | Back returns by the same way | Cartier mask back | `mount.ts` | built |
-| Phone: slow drift, 7 s loop, no sensor | Igloo idle 6.7 s | `rest.ts` | planned |
+| Phone drift, 7 s loop, no sensor | Igloo idle 6.7 s | `rest.ts` | planned |
 | Phone: same object, one leaf large | Kriss, Cartier | `rest.ts` | built |
 
 ## Figures where built differs from planned
