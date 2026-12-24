@@ -1,12 +1,13 @@
-// Which of the two video models makes a clip (LEDGER 4pa, rule 5 of
-// unit w-gen-models). Happy Wan takes a job that needs a start or end
-// frame, 1080p, or more than 30 seconds: Muse Video 2.0 cannot do
-// those (fal's schemas, read 2026-12-18: Muse is 4 to 30 s, 720p, one
-// first picture and no end frame; Happy Wan from 2 up to 45 s, 1080p).
-// Muse takes every other job because it is the cheaper per second
-// (fal's pages, read 2026-12-18: Muse USD 0.08 a second; Happy Wan USD
-// 0.10 at 720p and 0.20 at 1080p). Pictures are Nano Banana 3 only, so
-// no choice is made.
+// Which of the two video models makes a clip (LEDGER 4pa, 5at, 5ax).
+// Price never chooses: the model comes per shot from kept results
+// (org/film-model-results.json), and where they do not settle it, from
+// one small costed test take. Capability decides only what a model
+// cannot do (fal's schemas, read 2026-12-18): Muse Video 2.0 is 4 to
+// 30 s, 720p, one first picture and no end frame; Happy Wan goes up to
+// 45 s and 1080p. Where nothing forces one, Muse is the default, and
+// the film maker refuses a person shot, or a switch off the default,
+// that no result backs (social-genfilm-models.mjs). Pictures are Nano
+// Banana 3 only, so no choice is made.
 import { chooseForShot, type ShotNeedIn, type SwapRecord }
   from "./catalogue-switch";
 
@@ -18,8 +19,8 @@ const SRC: Source = { kind: "page", readOn: "2026-12-18",
 export const VIDEO_RULE = [
   { model: "happy_wan", when: "a start or end frame, 1080p, or more "
     + "than 30 seconds", source: SRC },
-  { model: "muse_video_2_0", when: "everything else: the cheaper per "
-    + "second", source: SRC },
+  { model: "muse_video_2_0", when: "the default where nothing forces "
+    + "one; a kept result or test take may name the other", source: SRC },
 ] as const;
 
 /** What a clip needs, read from the sheet and the ask. */
@@ -47,8 +48,8 @@ export function chooseVideo(n: VideoNeed): VideoChoice {
   if (why) return { ok: true, model: "happy_wan", source: SRC,
     why: `happy_wan: ${why}, which Muse Video 2.0 cannot do` };
   return { ok: true, model: "muse_video_2_0", source: SRC,
-    why: "muse_video_2_0: the cheaper per second, and nothing here "
-      + "needs Happy Wan" };
+    why: "muse_video_2_0: the default, nothing here needs Happy Wan; "
+      + "a kept result or test take may name the other" };
 }
 
 export type ShotModels = { ok: true; models: Record<string, string>;
