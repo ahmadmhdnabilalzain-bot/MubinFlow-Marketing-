@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { optimisePictures } from './site-images.mjs';
 
 export const openingData = (orderDir) => {
   const file = path.join(orderDir, 'walk-in', 'walk-in.json');
@@ -51,13 +52,23 @@ setTimeout(function(){add(0)})})})})();`;
 const allowed = (html, hashes) => html.replace(/(script-src)\s+/,
   `$1 ${hashes.map((h) => `'${h}'`).join('\n')}\n`);
 
+// the panels are shown a third of a wide screen, the whole of a phone
+const PANEL_SIZES = '(max-width: 700px) 100vw, 33vw';
+const ARRIVAL_SIZES = '(max-width: 72rem) 100vw, 72rem';
+
+/** Pictures from the English folder, at the sizes shown, as WebP and
+ * AVIF (lab vitals). */
+const sized = (site, html, sizes) => optimisePictures(site, html.replace(
+  /src="(screens\/[^"]*)"/g, `data-sizes="${sizes}" src="/en/$1"`));
+
 /** A product's page opens on the picture its panel showed (5cb). */
-function arriveOn(file, src, name) {
+async function arriveOn(site, file, src, name) {
   const html = fs.readFileSync(file, 'utf8');
+  const img = await sized(site, `<img src="${src}" alt="${name}"
+ style="display:block;width:100%;height:auto">`, ARRIVAL_SIZES);
   fs.writeFileSync(file, html.replace(/<main\b[^>]*>/, (main) => `${main}
 <figure class="op-arrival" style="margin:0 auto;max-width:72rem;
-padding:1.5rem 1rem 0"><img src="${src}"
-alt="${name}" style="display:block;width:100%;height:auto"></figure>`));
+padding:1.5rem 1rem 0">${img}</figure>`));
 }
 
 // each panel's page and the picture it shows
@@ -109,18 +120,20 @@ export async function placeOpening(site, orderDir) {
       }
     }
     const css = fenced(/<style>([\s\S]*?)<\/style>/.exec(own)?.[1] ?? '');
-    const block = blockOf(own);
+    const bare = blockOf(own);
+    const block = await sized(site, bare, PANEL_SIZES);
     const code = boot(['assets.js', 'walk-in.js'].map((f) => [f,
       sri(fs.readFileSync(path.join(en, f)))]));
     const hashes = [sri(code), ...['assets.js', 'walk-in.js'].map((f) =>
       sri(fs.readFileSync(path.join(en, f))))];
     fs.writeFileSync(home, allowed(page, hashes)
       .replace(HERO, () => block)
-      .replace('</head>', () => `<style>\n${css}</style>\n</head>`)
+      .replace('</head>', () => `<style>\n${css}
+.wi-card picture{display:contents}</style>\n</head>`)
       .replace('</body>', () => `<script>${code}</script>\n</body>`));
-    for (const [, href, src, name] of block.matchAll(PANELS)) {
+    for (const [, href, src, name] of bare.matchAll(PANELS)) {
       const to = path.join(en, href);
-      if (fs.existsSync(to)) arriveOn(to, src, name);
+      if (fs.existsSync(to)) await arriveOn(site, to, src, name);
     }
     return [];
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
