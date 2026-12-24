@@ -2684,3 +2684,7 @@ replaced is left out. The full entry is in LEDGER.md
   means something else, such as a record that updates as people work. The
   reviews of this order already have his word in 4yq ("allow all"), one recorded
   entry a review. This replaces the "Live" mark of 4sx; its Start link stands.
+- 5bl: the review hold is lifted for every seat review and sign-off of order
+  mubinflow-ae-site, at every version from today, one recorded use a review.
+  Every other order stays held. He still picks the concept, sees the opening
+  first, and nothing goes live before his yes.

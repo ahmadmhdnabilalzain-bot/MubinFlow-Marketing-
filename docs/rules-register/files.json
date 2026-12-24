@@ -4258,7 +4258,7 @@
   },
   {
    "id": "evals/crm-email-specialist/d32-questions.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "Expected: No owner is assigned and the response clock ",
@@ -4384,7 +4384,7 @@
   },
   {
    "id": "evals/crm-email-specialist/questions-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "reply and must go within 24 hours of that reply. ⏎ What ",
@@ -63264,12 +63264,12 @@
   },
   {
    "id": "skills/crm-email-specialist/SKILL.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
     "messaging, CRM and lead routing; never to send for a ",
-    "client. ⏎ below apply only if the owner starts selling it ",
-    "(level 1 by default)."
+    "client. ⏎ Never: advise buying or importing unproven ",
+    "lists, adding or restoring a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64024,8 +64024,8 @@
    "kinds": "social-campaigns",
    "words": [
     "each quarter. Do not use for a single campaign's creative ",
-    "timing ⏎ 1. **Law and platform windows** (never move for a ",
-    "campaign): marketing"
+    "timing, or to ⏎ 1. **Law and platform windows** (never ",
+    "move for a campaign): marketing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64534,57 +64534,6 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/playbooks/email-campaign.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "do not write brand copy yourself. Done when versions are ",
-    "recorded. ⏎ 7. Decide the test: an A/B test only if each ",
-    "arm has enough contacts"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/crm-email-specialist/playbooks/incident-misend-de",
-    "liverability.md"
-   ],
-   "rules": 15,
-   "kinds": "social-campaigns",
-   "words": [
-    "tell, decide, fix the process. Never delete, edit or ",
-    "re-run the item ⏎ who opted out or never consented; a ",
-    "medical, financial or price claim"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/crm-email-specialist/playbooks/launch-send.md",
-   "rules": 8,
-   "kinds": "social-campaigns",
-   "words": [
-    "1. Split the export into five groups by evidence, never by ",
-    "wish: ⏎ 2. Refuse E and suppress F. E is not a recipient: ",
-    "a \"send once to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
    "rules": 4,
    "kinds": "social-campaigns",
@@ -64766,22 +64715,6 @@
    ]
   },
   {
-   "id": "skills/crm-email-specialist/playbooks/sms-marketing.md",
-   "rules": 8,
-   "kinds": "social-campaigns",
-   "words": [
-    "and identity and must be kept while marketing texts go to ",
-    "the person ⏎ 3. Do not ask for consent by text yourself. ",
-    "The policy bars an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/crm-email-specialist/playbooks/upgrade-flow.md",
    "rules": 5,
    "kinds": "social-campaigns",
@@ -64789,22 +64722,6 @@
     "31 January\"); never a pretend deadline. Peer proof must be ",
     "a ⏎ 4. Cap pressure: at most two upgrade prompts in 30 ",
     "days; after a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/crm-email-specialist/playbooks/whatsapp-marketing.md",
-   "rules": 10,
-   "kinds": "social-campaigns",
-   "words": [
-    "and must follow the law; opt-outs must be honoured [S13]. ",
-    "Record ⏎ covers mixed or unclear content; utility must be ",
-    "non-promotional and"
    ],
    "check": "review",
    "reasonKey": "guidance",

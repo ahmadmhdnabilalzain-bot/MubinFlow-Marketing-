@@ -20,7 +20,7 @@ measured.
 - Handover, chat record, two types and refreshed files
 - Mend pool audit checks 3, 4 and 5
 
-Ingest journal: 822 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 841 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes

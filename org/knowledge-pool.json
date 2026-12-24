@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11384049
+   "bytes": 11384094
   },
   "logo-and-identity/craft": {
    "files": 918,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10638786
+   "bytes": 10638831
   },
   "seo-geo/craft": {
    "files": 963,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11179156
+   "bytes": 11179201
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10282610
+   "bytes": 10282655
   },
   "website/order-steps": {
    "files": 61,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "c461eda75173e599",
+   "ab54b18f0faedf9e",
    "rules",
-   288371
+   288798
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "256194ba656aa6f2",
+     "39dbacefc6073ab5",
      "order-steps",
      30416
     ]
@@ -41198,9 +41198,9 @@
     "uae.md": [
      "The UAE angle",
      "Read for what the UAE changes in a sound design...",
-     "0d7d1f159cf2b55b",
+     "cf48aebcd63449fe",
      "craft",
-     5978
+     6023
     ]
    },
    "studio-catalogue": {
