@@ -51,8 +51,8 @@ A "handwritten" font with a watercolour stain from a stock pack.
 
 ## Lessons for our agent
 
-- When the idea is a physical trace, make the mark physically and
-  scan it; say how it was made.
+- When the idea is a physical trace, ask the client to make the
+  mark and send a scan; never pass off an imitation as a real one.
 - Balance an expressive mark with strict, small typography.
 - Vary one illustrated element per product, keep all else fixed.
 

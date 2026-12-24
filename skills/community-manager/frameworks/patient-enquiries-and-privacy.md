@@ -41,8 +41,8 @@ Account Manager.
 4. Pass it to the clinic contact the same day: an enquiry about a
    person's care may be a safeguarding or a privacy matter.
 5. If the asker threatens harm, or the person named may be in danger:
-   level 4, the Account Manager and the clinic contact by urgent message, the
-   emergency numbers from the rules
+   level 4, hand up to the Account Manager and alert the clinic contact in
+   the app and by email, the emergency numbers from the rules
    ([pass a matter up](../playbooks/pass-a-matter-up.md)).
 6. If the asker is the patient and writes from the account the clinic
    knows, the clinic's own staff verify them; you do not.

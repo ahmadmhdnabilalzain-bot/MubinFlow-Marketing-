@@ -52,7 +52,7 @@ wording) and pass to the incident route.
 
 ## Choosing (additional)
 
-- Health claim: level 3 and the client by urgent message. Not a post first.
+- Health claim: level 3 and alert the client. Not a post first.
 - A false offer with the client's logo: impersonation route. Not a
   rumour correction.
 - A true complaint: a complaint reply. Not this playbook.

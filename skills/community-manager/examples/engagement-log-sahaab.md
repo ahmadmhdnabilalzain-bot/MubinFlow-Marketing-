@@ -35,33 +35,33 @@
 
 | log id | action | first response (minutes) | window (minutes) |
 |---|---|---|---|
-| sah-2705-001 | replied | 95 | 1440 |
-| sah-2705-002 | replied | 3 | 120 |
-| sah-2705-003 | replied | 2 | 120 |
-| sah-2705-004 | replied | 22 | 60 |
-| sah-2705-005 | replied | 9 | 60 |
-| sah-2705-006 | replied | 41 | 120 |
-| sah-2705-007 | replied, escalated | 18 | 60 |
-| sah-2705-008 | replied | 55 | 120 |
-| sah-2705-009 | replied, escalated | 34 | 60 |
-| sah-2705-010 | escalated | 27 | 60 |
+| sah-2705-001 | replied | 8 | 15 |
+| sah-2705-002 | replied | 3 | 15 |
+| sah-2705-003 | replied | 2 | 15 |
+| sah-2705-004 | replied | 12 | 15 |
+| sah-2705-005 | replied | 9 | 15 |
+| sah-2705-006 | replied | 11 | 15 |
+| sah-2705-007 | replied, escalated | 13 | 15 |
+| sah-2705-008 | replied | 14 | 15 |
+| sah-2705-009 | replied, escalated | 10 | 15 |
+| sah-2705-010 | escalated | 13 | 15 |
 | sah-2705-011 | escalated | 6 | 15 |
-| sah-2705-012 | hidden (rule 2) | 70 | 120 |
+| sah-2705-012 | hidden (rule 2) | 70 | 240 |
 | sah-2705-013 | hidden (rule 4) | 150 | 240 |
-| sah-2705-014 | replied | 1100 | 1440 |
-| sah-2705-015 | replied | 75 | 60 |
-| sah-2705-016 | replied | 5 | 120 |
-| sah-2705-017 | replied | 400 | 1440 |
-| sah-2705-018 | replied | 33 | 120 |
+| sah-2705-014 | replied | 12 | 15 |
+| sah-2705-015 | replied | 22 | 15 |
+| sah-2705-016 | replied | 5 | 15 |
+| sah-2705-017 | replied | 9 | 15 |
+| sah-2705-018 | replied | 10 | 15 |
 
 ## Escalations
 
 | log id | to | route | time | outcome |
 |---|---|---|---|---|
-| sah-2705-007 | Dr Reem | phone | 16:52 | she wrote to them 19:10 |
-| sah-2705-009 | Faisal | phone | 19:41 | call 09:30, visit rebooked |
+| sah-2705-007 | Dr Reem | app message | 16:52 | she wrote to them 19:10 |
+| sah-2705-009 | Faisal | app alert | 19:41 | call 09:30, visit rebooked |
 | sah-2705-010 | Faisal | message | 10:40 | policy line sent |
-| sah-2705-011 | Dr Reem | phone | 20:11 | she called 20:20 |
+| sah-2705-011 | Dr Reem | app alert | 20:11 | she called 20:20 |
 
 ## Weekly summary
 
@@ -71,8 +71,8 @@
   advert 1.
 - Counts per handler: me 10; machine 5; client 3.
 - Share inside window: 17 of 18 (94%).
-- First response, items with a window of 4 hours or less: median 27 minutes,
-  90th percentile 75. Complaints: median 34 minutes.
+- First response, items with a window of 4 hours or less: median 10.5 minutes,
+  90th percentile 70. Complaints: median 10 minutes.
 - Escalations: 4; levels 2 and 3: one at 3; average time to resolution 5.7
   hours.
 - Moderation: 2 actions (2 hidden).

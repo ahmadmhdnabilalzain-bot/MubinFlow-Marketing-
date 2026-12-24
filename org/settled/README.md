@@ -37,6 +37,13 @@ the topic files.
   language, none added, none dropped. In an ads order the question says
   plainly that Federal Law 15 of 2020, article 26, asks for Arabic in adverts
   to consumers, with other languages beside it.
+- **Replies at an urgent matter**: our own replies in the thread wait. One
+  holding line may stand, in the client's released wording; a person in
+  danger also gets the emergency-number line at once.
+- **Our agents work at any hour**, the Arabic Editor too: nothing waits for
+  a duty start, only for the client's release. Reply windows longer than 15
+  minutes and cover budgets are for the client's own people alone, and the
+  text says so.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website

@@ -30,7 +30,7 @@ and sends it to the client's inbox and sign-up email.
    checked by automated readers (the `reader-panel` package and the pack's
    contradiction check).
 
-## The preparation pack (one page plus the script)
+## The preparation pack (one page)
 
 1. **Purpose in one sentence**: "Agree who approves what, confirm what
    is delivered and when, and set what happens in the first 14 days."

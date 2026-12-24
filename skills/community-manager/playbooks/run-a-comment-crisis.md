@@ -24,7 +24,7 @@ Manager's statement when there is one.
    is claimed. Done when the level and reason are in the log. Re-rate
    every 30 minutes.
 3. Tell the Account Manager and the client contact (levels 3 and 4 by
-   urgent message). Done when one has said "mine".
+   urgent hand-over, app alert and email). Done when one has said "mine".
 4. Save evidence: the post, the top 20 comments, the reposts, with times.
    Done when stored in the client's system.
 5. Use one voice and one line from the Account Manager. Reply once

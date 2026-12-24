@@ -131,17 +131,19 @@ hero-story.md`.
 
 ### Q19
 
-Preview timing under the first-time-right rule?
+What happens to a social piece's preview under the first-time-right rule?
 
-First preview at least five days before due; 48 hours for the client; revision
-in 24; 24 for the final. `first-time-right.md`.
+The preview link is emailed at once; the client has one revision round, and 48
+hours of silence approves it (not for a regulated client).
+`first-time-right.md`.
 
 ### Q20 (expert)
 
 What does silence on a preview mean?
 
-Approval; so nothing may reach a preview the agency would not publish. `first-
-time-right.md`.
+On a social piece, approval after 48 hours (never for a regulated client or a
+website); so nothing may reach a preview the agency would not publish.
+`first-time-right.md`.
 
 ### Q21 (selection)
 

@@ -65,9 +65,9 @@ issue a verdict.
   private route; hand up the same day (level 2; level 4 if a
   consumer authority or a lawyer is named). Never decide a refund.
 - **Injury in store or on the premises**: a person says they were hurt
-  in a shop, a clinic, a car park or at an event. Care first: tell the
-  client's named person by urgent message at once, any hour (level 4, 15
-  minutes). One public line only, with no cause, no fault and no
+  in a shop, a clinic, a car park or at an event. Care first: alert the
+  client's named person in the app and by email at once, any hour (level 4,
+  15 minutes). One public line only, with no cause, no fault and no
   amount: "We are sorry to hear this and a member of our team will
   contact you privately today." Do not ask for details, photos of the
   injury or medical facts in public: they are personal data. Save the
@@ -97,8 +97,8 @@ issue a verdict.
 
 Under a post by Farwa Furniture: "My son's hand was cut on a display
 shelf in your Mirdif store yesterday." Signals: injury, a minor,
-premises, a threat of claim implied. Level 4, phone to the Account
-Manager and the store director inside 15 minutes; one public line as
+premises, a threat of claim implied. Level 4: hand up to the Account
+Manager and alert the store director inside 15 minutes; one public line as
 above; screenshot; no request for photos in public; the client's
 insurer decides the next words.
 

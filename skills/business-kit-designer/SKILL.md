@@ -108,11 +108,10 @@ A reader can trace the delivered kit back: the average version it left, the
 direction it came from, the two studies it was held against. Every item matches
 the signed data sheet character for character; every `to confirm` slot is empty
 or filled by a confirmation on file; an edition exists in every language the
-order chose (5bf), with
-the Arabic read-back report saved and the wording passed by the Arabic
-gate (4me); print files follow the printer's sheet with a preflight report;
-editable sources open and keep their styles; the QR decodes in code; the
-hand-off note carries the client-responsibility words; the
+order chose (5bf), with the Arabic read-back report saved and the wording
+passed by the Arabic gate (4me); print files follow the printer's sheet with a
+preflight report; editable sources open and keep their styles; the QR decodes
+in code; the hand-off note carries the client-responsibility words; the
 [pre-hand-off](checklists/pre-handoff.md) list passes on evidence.
 
 ## Acting alone

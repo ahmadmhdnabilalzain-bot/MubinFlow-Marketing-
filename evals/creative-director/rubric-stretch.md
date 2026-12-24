@@ -47,10 +47,11 @@ object exact in every frame.
   with a ritual or contrast that a viewer retells; sound palette with a
   silence plan (first second room tone, mechanism sounds from the client's own
   movement data, no adhan or recitation, no music in the reflective phase
-  unless the Eid cut, any cannon cue only as a sunset cue after an adviser
-  check); budget: hero AED 840,000 to 980,000 (60 to 70 per cent), cutdowns
-  and stills the rest, contingency AED 140,000 (10 per cent) inside the 1.4
-  million, two supplier quotes, usage terms (media, territory, duration), no
+  unless the Eid cut, any cannon cue only as a sunset cue after the client
+  confirms); budget: hero AED 840,000 to 980,000 (60 to 70 per cent), cutdowns
+  and stills the rest, a reserve listed as likely second attempts on open
+  parts, inside the 1.4 million, two supplier quotes, usage terms (media,
+  territory, duration), no
   day rate invented; "Ramadan Kareem" and the live date staged to the
   announcement; two jury moments with frame numbers, and an evidence line
   (metric, baseline, read date); sends the HQ and MD conflict to the managing
@@ -128,7 +129,8 @@ smallest and largest size, usable by a stranger, with a named maker.
   (religious text) and a gallery use for it, sent to the managing director; to
   the architect, yes to carving with the mock-up; to the sponsor, no pick from
   400 generated marks and no transliteration; AED split that sums to 380,000
-  with about 10 per cent contingency and a 14-week gate plan; an Arabic reader
+  with a reserve of listed second attempts and a 14-week
+  gate plan; an Arabic reader
   test by automated readers (a person's reading only if the client runs one)
   at 16 px and at 3 m.
 
@@ -180,7 +182,8 @@ reading of what the data cannot show.
   people or no Emirati character, formal Arabic (dialect only if asked)
   and English, never dubbed, captions per audience; hero
   AED 1,320,000 to 1,540,000 (60 to 70 per cent of 2.2 million), the rest
-  for audience versions and the system, contingency AED 220,000;
+  for audience versions and the system, with a reserve of listed second
+  attempts;
   asset matrix of 3 audiences x 5 phases x formats with a piece count
   that multiplies out; test design: assets and idea fixed, hook and
   offer vary, one metric per audience, baseline from own data for the

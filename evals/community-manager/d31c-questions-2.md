@@ -135,7 +135,7 @@ File: library/j5/ramadan-rumour-tamar-bakery.md
 ### D31c-Q51 (selection)
 Health claim in Ramadan: wait for morning?
 
-Expected: No; level 3 and alert the client in writing.
+Expected: No; level 3 and alert the client.
 
 File: library/j5/ramadan-rumour-tamar-bakery.md
 

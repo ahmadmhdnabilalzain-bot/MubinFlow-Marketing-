@@ -55,7 +55,7 @@ message; sale-day answers still missing; dates guessed.
 
 One page per period: dates confirmed on the day, hours, tone, strictness
 (what is hidden, what is held), the holding lines for the period, the
-named cover and the call tree. Written a week before and signed by the
+named cover and the alert tree. Written a week before and signed by the
 client. After the period, a two-line review: what the posture got
 right, what it missed. The sheet is the record that the posture was
 chosen, not drifted into.
