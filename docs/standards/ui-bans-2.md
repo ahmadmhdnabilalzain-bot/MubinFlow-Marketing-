@@ -115,12 +115,12 @@ Motion
   typewriter headlines.
 
 Words, English (with the anti-ai-writing skill)
-- The one shared list, English and Arabic: `org/stock-words.json`.
 - Unlock, elevate, empower, seamless, effortless, revolutionise,
   supercharge, cutting-edge, game-changer, next level, harness the
   power, navigate the landscape, delve, tapestry, testament, journey
   (for a purchase), "in today's fast-paced world", "look no further",
   "whether you're X or Y", "it's not just X, it's Y".
+  The one shared list, both languages: `org/stock-words.json`.
 - Rule-of-three lists everywhere, a dash in every sentence,
   exclamation marks, Title Case On Every Heading.
 

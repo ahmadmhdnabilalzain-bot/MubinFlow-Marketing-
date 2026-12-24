@@ -3532,6 +3532,10 @@
    "why": "addresses the research step may read"
   },
   {
+   "match": "org/stock-words.json",
+   "why": "the one list of worn-out words the copy gates read"
+  },
+  {
    "match": "org/web-blocks.json",
    "why": "source data of the generated skills/web-blocks pages"
   },

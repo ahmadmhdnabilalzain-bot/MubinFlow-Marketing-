@@ -37600,21 +37600,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3628",
-   "file": "org/knowledge-map.json",
-   "line": 3628,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3632",
    "file": "org/knowledge-map.json",
    "line": 3632,
@@ -37648,6 +37633,21 @@
    "id": "org/knowledge-map.json:3640",
    "file": "org/knowledge-map.json",
    "line": 3640,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3644",
+   "file": "org/knowledge-map.json",
+   "line": 3644,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -41173,9 +41173,9 @@
    ]
   },
   {
-   "id": "org/mubinflow-family.json:28",
+   "id": "org/mubinflow-family.json:29",
    "file": "org/mubinflow-family.json",
-   "line": 28,
+   "line": 29,
    "words": [
     "\"never\": [\"description\", \"button\", \"link\", \"action\", ",
     "\"hover\"]"

@@ -2845,7 +2845,7 @@
   },
   {
    "id": "evals/compositor/rubric-stretch.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "- says the bench refuses cut-out, relight, removal and new ",
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 24,
+   "rules": 26,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",

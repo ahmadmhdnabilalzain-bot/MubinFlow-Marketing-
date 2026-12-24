@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14752383
+   "bytes": 14752501
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315454
+   "bytes": 11315572
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12981885
+   "bytes": 12982003
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13925994
+   "bytes": 13926112
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11380005
+   "bytes": 11379994
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257842
+   "bytes": 6257784
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10622828
+   "bytes": 10622770
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6698127
+   "bytes": 6698069
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11218417
+   "bytes": 11218359
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10272868
+   "bytes": 10272810
   },
   "website/order-steps": {
    "files": 61,
@@ -681,27 +681,27 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288958
+   "bytes": 288977
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559879
+   "bytes": 5559997
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624428
+   "bytes": 4624546
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263054
+   "bytes": 263073
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205054
+   "bytes": 205010
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227878
+   "bytes": 227897
   },
   "website/review-bar": {
    "files": 242,
@@ -729,11 +729,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240870
+   "bytes": 240889
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204747
+   "bytes": 204766
   },
   "website/taste": {
    "files": 95,
@@ -11637,9 +11637,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "0e818ee159841933",
+     "280098cc987f1fac",
      "craft",
-     14819
+     14760
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
@@ -11812,9 +11812,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "1ca7ca1e9906f255",
+     "eb98061621a6e3db",
      "craft",
-     13558
+     13559
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -11861,9 +11861,9 @@
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
-     "173794fb53f454c3",
+     "ed61beaf7db7add6",
      "rules",
-     8565
+     8628
     ],
     "ui-bans-3.md": [
      "The 200 banned patterns (owner, LEDGER 4sh)",
@@ -11934,9 +11934,9 @@
    "product-names.json": [
     "product-names.json",
     "\"ledger\": [\"4sv\", \"4sw\"],",
-    "9c55ad27c9448b87",
+    "4e75cbea6bf65470",
     "rules",
-    1418
+    1374
    ],
    "service-scope.json": [
     "service-scope.json",
@@ -13362,9 +13362,9 @@
       "legal-notice-arabic.md": [
        "Formal, legal and notice Arabic",
        "Verified: 2026-12-13",
-       "386b0ac3e6693f13",
+       "19316154611bad63",
        "studies",
-       7296
+       7302
       ],
       "review-sector-copy.md": [
        "Review sector copy",
@@ -13390,16 +13390,16 @@
       "terms-health.md": [
        "Health, clinic and pharmacy terms",
        "Verified: 2026-12-13",
-       "48012d8322712d90",
+       "2a39f05573f006ec",
        "studies",
-       7340
+       7338
       ],
       "terms-property-retail.md": [
        "Property, retail, hospitality, food, education...",
        "Verified: 2026-12-13",
-       "397eae63a20977fc",
+       "7bb45f6ee122a700",
        "studies",
-       8319
+       8320
       ],
       "terms-technology.md": [
        "Technology, product, data and telecom terms",
@@ -36909,9 +36909,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "e41931e7ca8ff748",
+       "7aeb399b8dfd87ea",
        "studies",
-       1757
+       1870
       ]
      }
     },
@@ -47242,9 +47242,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "6e06e57ad1dcdf5d",
+     "e590a0d81bd24c98",
      "craft",
-     13313
+     13360
     ],
     "uae.md": [
      "UAE specifics for the web developer",
