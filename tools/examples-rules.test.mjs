@@ -85,3 +85,18 @@ test('a starter for a brand site says it is not the whole depth', () => {
   assert.ok(starters.length >= 2, starters.join(' '));
   assert.deepEqual(starters.filter((f) => !read(f).includes('5bb')), []);
 });
+
+// A shorter film says it is an ad or a teaser, which keep their own length.
+test('a film under 30 s says why it is not a reel length', () => {
+  const short = {
+    'quality-reviewer/examples/daleel-film-audit': /24 s: a paid\s+ad/,
+    'quality-reviewer/examples/disclosure-record-film': /24-second[^.]*\bad\b/,
+    'quality-reviewer/examples/disclosure-record-voice': /20-second Reels ad/,
+    'generation-specialist/examples/dar-al-hilwa-sweets-film': /ad, 20 s/,
+    'sound-designer/examples/sound-pass-rimal-film': /22-second roast ad/,
+    'film-editor/examples/sahaab-video-deliverable': /22-second teaser/,
+  };
+  for (const [file, why] of Object.entries(short)) {
+    assert.match(read(`skills/${file}.md`), why, file);
+  }
+});
