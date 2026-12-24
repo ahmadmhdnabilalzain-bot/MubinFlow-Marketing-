@@ -11,9 +11,10 @@
    "question": [
     "Does a spoken word appear before its voice frame or after it?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "Proposed: follow video-editing, the home of speech-title timing."
+    "0.1 to 0.2 s before the spoken word or on it, never after",
+    "(org/settled/README.md)."
    ],
    "sides": [
     {
@@ -60,9 +61,10 @@
    "question": [
     "May the studio draw liquid or 3D objects with code?"
    ],
-   "status": "lead",
+   "status": "settled",
    "answer": [
-    "Left as written until ruled."
+    "No. Supplied model, Blender render or generated plate only",
+    "(org/settled/README.md)."
    ],
    "sides": [
     {

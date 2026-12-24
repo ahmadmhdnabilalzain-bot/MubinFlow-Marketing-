@@ -485,7 +485,7 @@
   ]},
   {"file":
    "rimal-roastery-flows.md",
-   "hash":"0dcefdafd0",
+   "hash":"a93c91df85",
    "tags":[
    "orders","email","crm-email-specialist","cent","contacts","flows",
    "hours","shopify"
@@ -522,21 +522,21 @@
   ]},
   {"file":
    "tharwa-nurture-scoring.md",
-   "hash":"5a9f66f7bb",
+   "hash":"b5b08f5145",
    "tags":[
-   "email","leads","call","booked","business","days","arjun","hessa"
+   "email","leads","booked","call","consent","business","arjun","days"
   ],"sections":[
    [1,1,"Lifecycle map (lifecycle-map)"],
    [15,2,"Scope"],
    [28,2,"Stages"],
    [40,2,"Flows"],
-   [60,2,"Timing and frequency"],
-   [74,2,"Segments"],
-   [86,2,"Lead scoring"],
-   [104,2,"Channels and consent"],
-   [115,2,"Data and tracking"],
-   [127,2,"Open items"],
-   [134,2,"Hand-off"]
+   [61,2,"Timing and frequency"],
+   [75,2,"Segments"],
+   [87,2,"Lead scoring"],
+   [105,2,"Channels and consent"],
+   [116,2,"Data and tracking"],
+   [128,2,"Open items"],
+   [135,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -926,7 +926,7 @@
   ]},
   {"file":
    "platform-klaviyo-mailchimp.md",
-   "hash":"2fa496073c",
+   "hash":"81231f2a4f",
    "tags":[
    "flow","consent","import","sending","email","triggered","step","days"
   ],"sections":[
@@ -1502,7 +1502,7 @@
   ]},
   {"file":
    "spam-filter-model.md",
-   "hash":"cc2ebc597e",
+   "hash":"07eddda52e",
    "tags":[
    "content","domain","message","provider","rule","authentication",
    "complaints","layers"
@@ -1514,7 +1514,7 @@
    [46,2,"Not run here"],
    [51,2,"Rules: rule, start, depart, trap"],
    [66,2,"Choosing"],
-   [80,2,"Quality gate"]
+   [81,2,"Quality gate"]
   ]},
   {"file":
    "transactional-and-newsletter.md",
@@ -1607,18 +1607,18 @@
   ]},
   {"file":
    "consent-and-preferences.md",
-   "hash":"785933c040",
+   "hash":"9105ade4ec",
    "tags":[
-   "consent","contacts","list","wording","done","form","compliance",
-   "suppression"
+   "consent","contacts","list","wording","done","form","sends",
+   "compliance"
   ],"sections":[
    [1,1,"Playbook: consent, preferences and unsubscribes"],
    [15,2,"Steps"],
    [55,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Output"],
-   [77,2,"Failure modes"],
-   [84,2,"Effort"]
+   [68,2,"Quality gate"],
+   [73,2,"Output"],
+   [78,2,"Failure modes"],
+   [85,2,"Effort"]
   ]},
   {"file":
    "core-flows.md",
@@ -1697,7 +1697,7 @@
   ]},
   {"file":
    "incident-misend-deliverability.md",
-   "hash":"ddc0bd112f",
+   "hash":"ed52f442a3",
    "tags":[
    "send","client","counts","time","data","people","cent","stops"
   ],"sections":[
@@ -1741,19 +1741,20 @@
   ]},
   {"file":
    "lead-nurture-renewal.md",
-   "hash":"86ee610067",
+   "hash":"3892a4f31b",
    "tags":[
-   "days","renewal","email","lead","nurture","price","contracts","call"
+   "renewal","days","email","lead","nurture","price","consent",
+   "contracts"
   ],"sections":[
    [1,1,"Playbook: lead nurture and renewal reminders"],
    [14,2,"Steps"],
-   [42,2,"Offer timing by journey stage"],
-   [68,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [81,2,"Output"],
-   [85,2,"Failure modes"],
-   [91,2,"Effort"],
-   [98,2,"Choosing"]
+   [43,2,"Offer timing by journey stage"],
+   [69,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [82,2,"Output"],
+   [86,2,"Failure modes"],
+   [92,2,"Effort"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "lead-scoring-routing.md",
@@ -1842,7 +1843,7 @@
   ]},
   {"file":
    "platform-migration.md",
-   "hash":"f3f0c9fa38",
+   "hash":"b4b1c698d8",
    "tags":[
    "sending","tool","flow","suppression","consent","done","domain","both"
   ],"sections":[
