@@ -7,8 +7,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { seatAsk, writeForMaker }
-  from '../../../tools/lib/prompt-write.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '../../..');
@@ -66,27 +64,17 @@ export const NO_CAP = { cap: 'none', until: 'order-finished', by: 'owner',
 const API = 'https://api.higgsfield.ai';
 const MODEL = 'higgsfield-ai/soul/v2/standard';
 
-const JOB = { job: 'INT-image-fx', service: 'website', spend: NO_CAP };
-
-/** The prompt an agent writes for Soul from this brief (LEDGER 5bq). */
-async function written(brief, ask, withUsage) {
-  const got = await withUsage({ ...JOB, step: 'source-prompt',
-    role: 'generation-specialist' }, () => writeForMaker({ ask,
-    maker: MODEL, brief }));
-  if (got.faults) throw new Error(`prompt: ${got.faults.join('; ')}`);
-  return got.prompt;
-}
-
-async function make(prompt, ratio, gatedFetch, withUsage) {
+async function make(subject, ratio, gatedFetch, withUsage) {
   // The proxy swaps the dummy key for the real one.
   const key = { authorization: 'Key dummy:dummy' };
-  const call = (url, init) => withUsage({ ...JOB, step: 'source',
-    role: 'media-generation' },
+  const call = (url, init) => withUsage({ job: 'INT-image-fx',
+    step: 'source', service: 'website', role: 'media-generation',
+    spend: NO_CAP },
   () => gatedFetch(url,
     { ...init, headers: { ...key, ...init.headers } }));
   const r = await call(`${API}/${MODEL}`, { method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ prompt, aspect_ratio: ratio,
+    body: JSON.stringify({ prompt: subject + TAIL, aspect_ratio: ratio,
       resolution: '1080p' }) });
   if (!r.ok) throw new Error(`submit ${r.status} `
     + `${(await r.text()).slice(0, 200)}`);
@@ -102,14 +90,6 @@ async function make(prompt, ratio, gatedFetch, withUsage) {
   throw new Error('job timed out');
 }
 
-/** One source picture's URL: the prompt written and second-read, then the
- * make. `gate` is the usage gateway's { gatedFetch, withUsage }. */
-export async function source([, ratio, subject], gate, ask = seatAsk) {
-  const prompt = await written(`${subject}${TAIL} Aspect ratio ${ratio}.`,
-    ask, gate.withUsage);
-  return make(prompt, ratio, gate.gatedFetch, gate.withUsage);
-}
-
 export async function main(argv, out = OUT) {
   const { ensureReferences } = await import(
     '../../../tools/lib/ensure-references.mjs');
@@ -123,12 +103,11 @@ export async function main(argv, out = OUT) {
   setCap(dir, null); // a cap file left behind would still refuse
   const only = argv.filter((a) => !a.startsWith('--'));
   try {
-    for (const shot of SOURCES) {
-      const [name] = shot;
+    for (const [name, ratio, subject] of SOURCES) {
       if (only.length && !only.includes(name)) continue;
       const file = path.join(out, `${name}.jpg`);
       if (fs.existsSync(file) && !argv.includes('--redo')) continue;
-      const url = await source(shot, { gatedFetch, withUsage });
+      const url = await make(subject, ratio, gatedFetch, withUsage);
       if (!url) throw new Error(`${name}: no picture came back`);
       const raw = path.join(out, `${name}.raw`);
       fs.writeFileSync(raw, Buffer.from(await (await gatedFetch(url, {}))
