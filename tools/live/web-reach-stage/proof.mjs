@@ -44,7 +44,8 @@ const PAGES = { 'stage-a': [pic('cloth-layer'), pic('depth-relight'),
   pic('distort-effects', '{"effect":"distort-swirl"}'),
   pic('distort-feedback')],
 // no env-scene: a world drawn in code is refused
-'stage-b': [text('scene-events', EV, '<div class="vis"><h2>Appears on scroll</h2>'
+'stage-b': [text('scene-events', EV,
+  '<div class="vis"><h2>Appears on scroll</h2>'
   + '<p>This block fades in as it enters the screen.</p></div>'),
 text('scene-variables', VARS, '<div class="knob"></div><input '
   + 'type="range" data-mf-set="glow" min="0" max="1" step="0.1" '
