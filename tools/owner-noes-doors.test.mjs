@@ -1,6 +1,7 @@
 // The owner's noes, tried at the real door (LEDGER 5bc). No paid call.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { ts } from './lib/owner-noes-kit.mjs';
 import { brandFaults } from './lib/brand-rules.mjs';
 import { intakeSectorProblems } from './lib/reference-index.mjs';
@@ -49,4 +50,15 @@ test('no 4pi: an intake reply that lists our sectors', async () => {
     + ' or software?' }, '2026-12-24T00:00:00.000Z');
   assert.equal(r.ok, false);
   assert.match(r.problems.join(), /never a list of sectors/);
+});
+
+test('no 4zs: a refused social picture put in a download', async () => {
+  const { contentZip } = await ts('apps/web/src/server/content-zip.ts');
+  const bytes = fs.readFileSync('jobs/mubinflow-social-1/work/pieces/'
+    + 'mubinflow-social-1/mubinflow-social-1/p1.png');
+  const r = contentZip({ paid: true, pieces: [{ date: '2026-12-24',
+    platform: 'instagram', caption: 'A caption', arabic: false,
+    files: [{ name: 'p1.png', bytes }] }] });
+  assert.equal(r.ok, false);
+  assert.match(r.reason, /refused/);
 });

@@ -201,10 +201,14 @@
    "instead": [
     "new ideas"
    ],
-   "gap": [
-    "no record of the rejected files to refuse"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "apps/web/src/server/content-zip.ts",
+    "fn": "contentZip"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4zs:"
+   }
   },
   {
    "id": "4mt",

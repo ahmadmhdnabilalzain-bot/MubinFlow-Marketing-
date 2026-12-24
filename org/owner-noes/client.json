@@ -195,10 +195,14 @@
    "instead": [
     "say so"
    ],
-   "gap": [
-    "source scan in tools/logo-scope.test.mjs; no planted attempt"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/worker-service/src/logo-ports.ts",
+    "fn": "logoJobs"
+   },
+   "attempt": {
+    "file": "packages/worker-service/tests/logo-scope.test.ts",
+    "test": "no 4wy:"
+   }
   },
   {
    "id": "4so",
