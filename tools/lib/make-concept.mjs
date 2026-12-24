@@ -259,7 +259,8 @@ const REVIEW_TASK = 'You are the creative director. Review the website '
   + 'minor, and never write that something "does" or "doesn\'t" '
   + '"need" a thing: say "the council stands" or "no re-sit is asked". '
   + 'Your reply starts with `VERDICT: approved` or '
-  + '`VERDICT: changes-asked`, then your '
+  + '`VERDICT: changes-asked`; the second line is `SCORE: n/100`, your '
+  + 'mark for the concept (approval needs 90 or more); then your '
   + 'reasons.\n\n';
 
 /** The card path's review: one concept, the owner's pick (4yg). */
@@ -284,7 +285,9 @@ const CARD_REVIEW_TASK = 'You are the creative director. Review the '
   + 'breakpoints, section copy and per-screen states belong to the site '
   + 'copy and the page design, made and reviewed after this concept: '
   + 'never ask for them here. Your reply starts with `VERDICT: approved` '
-  + 'or `VERDICT: changes-asked`, then your reasons.\n\n';
+  + 'or `VERDICT: changes-asked`; the second line is `SCORE: n/100`, your '
+  + 'mark for the concept (approval needs 90 or more); then your '
+  + 'reasons.\n\n';
 
 /** The review's whole task: its instruction, the signed facts (the
  * order's suite record and kept brand), the order context and the

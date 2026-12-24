@@ -11,6 +11,7 @@ import {
   noDemoLabel, orderCardLines, orderWords, withCardLines, withCardWords,
 } from './concept-card-lines.mjs';
 import { screenIdsOf } from './card-preview.mjs';
+import { HERO_MAX } from './concept-card-lines.mjs';
 import { notedScreens, noteRules } from './lead-note.mjs';
 import { screenAssetsOf } from './preview-screens.mjs';
 import { WRITTEN_MIN } from './step-loop.mjs';
@@ -57,7 +58,11 @@ function screensFor(order, card) {
   // reading the registered screens refuses one with no file
   const extra = figureScreens(order);
   const noted = notedScreens(order);
-  if (noted) return noted.slice(0, SCREENS_MAX);
+  if (noted?.length > SCREENS_MAX) {
+    throw new Error(`the lead's note names ${noted.length} screens; a `
+      + `concept holds ${SCREENS_MAX}`);
+  }
+  if (noted) return noted;
   const first = extra.filter((a, i) => extra.findIndex((b) => b.product
     === a.product) === i);
   const own = screenIdsOf(card, order).slice(0, SCREENS_MAX - first.length);
@@ -157,6 +162,11 @@ export function cardExpandFaults(order, body) {
     out.push(`card path: exactly one approved concept, ${pick.id}`);
   }
   if (!c) return out;
+  const hero = withCardWords(c.heroTreatment, orderWords(order));
+  if (hero.length > HERO_MAX) {
+    out.push(`concept ${c.id}: \`heroTreatment\` with our label is ${
+      hero.length} characters, at most ${HERO_MAX}; write it shorter`);
+  }
   const text = JSON.stringify(SHOWN.map((k) => c[k] ?? ''));
   for (const term of list(pick.fixes.banned)) {
     if (new RegExp(`\\b${esc(term)}\\b`, 'i').test(text)) {
