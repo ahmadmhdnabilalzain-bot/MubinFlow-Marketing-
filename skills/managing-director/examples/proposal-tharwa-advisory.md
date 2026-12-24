@@ -5,12 +5,12 @@
 
 - Client: Tharwa Advisory (fictional fixture client), Dubai free zone
 - Version: v1, 2026-11-18
-- Author: our managing director
+- Author: `managing-director`
 - Status: released
 - Built from: intake notes from Hessa and Arjun
 - Client approval: Hessa, managing partner, 2026-11-27, signed copy in
   the client folder
-- Sign-off: our account lead, 2026-11-18
+- Sign-off: `account-manager`, 2026-11-18
 - Release: our managing director, 2026-11-18, level 1
 
 ## Situation

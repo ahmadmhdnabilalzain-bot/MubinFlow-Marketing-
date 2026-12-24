@@ -38,7 +38,9 @@ Left open:
 - The film scope playbook still prices rows at a client's own rates,
   as its test requires.
 - The proposal template keeps agent ids as our own record, because the
-  pack validator requires them; the worked proposal carries none.
+  pack validator requires them; the worked proposal keeps them only on the header lines
+  Author and Sign-off, which the validator also requires. Whether the
+  copy the client sees drops that header is not verified.
 
 The lead's note: a pending owner decision on the size of the pool may
 make the open items moot.
