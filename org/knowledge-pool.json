@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14751736
+   "bytes": 14752383
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315165
+   "bytes": 11315454
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12981238
+   "bytes": 12981885
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13925347
+   "bytes": 13925994
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378551
+   "bytes": 11380005
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257615
+   "bytes": 6257842
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621374
+   "bytes": 10622828
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697900
+   "bytes": 6698127
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216940
+   "bytes": 11218417
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10271029
+   "bytes": 10272868
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559521
+   "bytes": 5559879
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624139
+   "bytes": 4624428
   },
   "social-content/rules": {
    "files": 33,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243583
+   "bytes": 1243810
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -713,7 +713,7 @@
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231113
+   "bytes": 1231340
   },
   "seo-geo/review-bar": {
    "files": 215,
@@ -721,11 +721,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278130
+   "bytes": 1278357
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203948
+   "bytes": 1204175
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -25984,17 +25984,17 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "aaaa5efed22e6efb",
+     "2532196061f77a42",
      "craft",
-     13754
+     13973
     ],
     "checklists": {
      "before-submit.md": [
       "Checklist: before every request",
       "Run before each paid request. Every item passes...",
-      "1d9adf82776f1cd5",
+      "da8d7a9a2ecc6b46",
       "review-bar",
-      2572
+      2708
      ],
      "camera-colour-review.md": [
       "Review: camera, light and colour of generated film",
@@ -26014,10 +26014,10 @@
     "examples": {
      "daleel-technician-plate.md": [
       "Generation plan (`generation-plan`)",
-      "empty so the composite needs no tracking [judgm...",
-      "fe079478d2c45ae5",
+      "The film's prepared list, story to test take, i...",
+      "89274a992bf0a515",
       "studies",
-      4419
+      4540
      ],
      "dar-al-hilwa-sweets-film.md": [
       "Example: a 20 s film on a small reserve (invent...",
@@ -26050,23 +26050,23 @@
      "qahwa-pictures.md": [
       "Website concept pictures (`website-concept-pict...",
       "The five approved concepts of `website-concept`...",
-      "d5767d5dc3c51113",
+      "fba9339c0c94d85e",
       "studies",
-      5648
+      5672
      ],
      "rimal-film-three-shots.md": [
       "Generation plan (`generation-plan`)",
       "Fictional client and invented figures; the esti...",
-      "c52c8550baf89b74",
+      "c22562862398ceca",
       "studies",
-      12266
+      12545
      ],
      "sahaab-picture-set.md": [
       "Generation plan (`generation-plan`)",
       "Fictional client and invented figures; the esti...",
-      "f736f5e6d2ab4833",
+      "1fd7612a11a980e3",
       "studies",
-      7592
+      7526
      ],
      "shot-plan-from-reports.md": [
       "Example: a shot plan from reports (invented)",
@@ -26129,9 +26129,9 @@
      "ai-production-chain.md": [
       "The smart production chain: who owns each step",
       "Verified: 2026-12-10",
-      "6abc59a354d85de4",
+      "de436ea6d88dd26a",
       "craft",
-      5326
+      5498
      ],
      "arabic-in-images.md": [
       "Arabic in images: the one rule",
@@ -26185,9 +26185,9 @@
      "craft-cutting-rhythm.md": [
       "Craft: cutting rhythm for generated shots",
       "Verified: 2026-12-21",
-      "55901a053ba2d2f3",
+      "9c1dde90148bd6a7",
       "craft",
-      6387
+      6426
      ],
      "craft-light-setups.md": [
       "Craft: lighting set-ups to ask for, and how to...",
@@ -26227,9 +26227,9 @@
      "fault-causes-film.md": [
       "Fault causes: film faults, code by code",
       "Dated 2026-12-11. Part of [fault causes](fault-...",
-      "9ce6d0df964a86a0",
+      "f51c727c16ef9833",
       "craft",
-      12704
+      12631
      ],
      "fault-causes-pictures.md": [
       "Fault causes: picture faults, code by code",
@@ -26248,30 +26248,30 @@
      "gulf-method-pictures.md": [
       "Arabic in pictures and right-to-left layout",
       "Verified: 2026-12-11",
-      "327c572856753798",
+      "5b783ae0c4ab42f1",
       "craft",
-      6394
+      5808
      ],
      "gulf-method-voice-calendar.md": [
       "Arabic voice, the calendar and the Gulf frame",
       "Verified: 2026-12-11",
-      "6cb7f8e6291303ac",
+      "5d5e56818d0eb9b5",
       "craft",
-      8543
+      8554
      ],
      "gulf-method.md": [
       "The Gulf method: how the shared method changes...",
       "Verified: 2026-12-11",
-      "fc5d1a0960672768",
+      "73f7a44d538b7d16",
       "craft",
-      7008
+      6999
      ],
      "makers-finish-voice-sync.md": [
       "Dubbing, voice changer and isolator from the ma...",
       "ElevenLabs read from its docs on 2026-12-11. \"...",
-      "1994228cf8f94b28",
+      "f5187dcefa0d8d2d",
       "craft",
-      2742
+      2878
      ],
      "makers-finish.md": [
       "Finishing tools from the makers: choosing",
@@ -26283,37 +26283,37 @@
      "makers-picture-nano-banana.md": [
       "Nano Banana 3: facts for the plan",
       "Verified: 2026-12-20",
-      "579e295f70fd05cc",
+      "c06fbe83cdc3917d",
       "craft",
-      6620
+      6715
      ],
      "makers-picture.md": [
       "Picture maker: Nano Banana 3",
       "Verified: 2026-12-20",
-      "30c44380524e8047",
+      "d98300094b80533a",
       "craft",
-      1715
+      1758
      ],
      "makers-video.md": [
       "Video makers: Muse Video 2.0 and Happy Wan",
       "Verified: 2026-12-20",
-      "afd10300bfc1013f",
+      "4b7c6d2e3014c048",
       "craft",
-      1357
+      1452
      ],
      "model-facts.md": [
       "Model facts: the dated table",
       "Verified: 2026-12-20",
-      "528a2ca6c3c330b6",
+      "ebb8211887ed0fe2",
       "craft",
-      2905
+      2880
      ],
      "picture-lessons.md": [
       "Picture lessons from the repository studies",
       "Verified: 2026-12-11",
-      "8b02c454ba8c572f",
+      "cc075f48e2e75f76",
       "craft",
-      9262
+      8913
      ],
      "picture-prompt-anatomy.md": [
       "Picture prompt anatomy: what Nano Banana 3 resp...",
@@ -26325,16 +26325,16 @@
      "prompt-method-2.md": [
       "Prompt method (2 of 2): grammar, dialect, check",
       "Verified: 2026-12-10",
-      "f28fee6c484da41e",
+      "73fbe0482c294778",
       "craft",
-      9550
+      9533
      ],
      "prompt-method.md": [
       "Prompt method (1 of 2): intent, beats, shot spec",
       "Verified: 2026-12-10",
-      "a2e7ee4c8b861e93",
+      "360f0abd75e00172",
       "craft",
-      11007
+      11038
      ],
      "provenance-text-in-post.md": [
       "Provenance when text is placed over a generated...",
@@ -26346,16 +26346,16 @@
      "ramadan-back-schedule.md": [
       "Ramadan: counting back from the day",
       "Verified: 2026-12-11",
-      "af7987f2861a7901",
+      "2c0dca1ceff3ea93",
       "craft",
-      2656
+      2679
      ],
      "recipe-happy-wan.md": [
       "Recipe: Happy Wan",
       "Verified: 2026-12-10",
-      "c2a896b76c32c3e6",
+      "a8045a20dc937949",
       "craft",
-      6503
+      6559
      ],
      "recipes-cars-fashion.md": [
       "Recipes: cars and fashion",
@@ -26381,23 +26381,23 @@
      "reference-roles.md": [
       "Reference roles",
       "Verified: 2026-12-06",
-      "bbbaaf610e4e7fde",
+      "258868d28b6f0bc1",
       "craft",
-      4373
+      4408
      ],
      "sound-method-arabic-voice.md": [
       "Sound method: Arabic voice and music",
       "Verified: 2026-12-11",
-      "b8e4cbb513c3d7b2",
+      "0f7d799c01235896",
       "craft",
-      9882
+      9924
      ],
      "sound-method-beats-and-timing.md": [
       "Sound method: beats and timing to picture",
       "Verified: 2026-12-11",
-      "8f29bd23af4c6368",
+      "3be02e07e5196735",
       "craft",
-      9006
+      9078
      ],
      "sound-method-loudness.md": [
       "Sound method: loudness of generated sound",
@@ -32610,37 +32610,37 @@
     "cgi-simulation-looks.md": [
      "Liquids, fabric, smoke and particles: how they...",
      "Verified: 2026-12-21",
-     "8b7a5385a315fffb",
+     "f86adc516fa9a0e5",
      "craft",
-     9397
+     9398
     ],
     "cgi-vfx-method.md": [
      "CGI and visual effects: the method",
      "Verified: 2026-12-21",
-     "06d931e323c47730",
+     "c652658eba5114af",
      "craft",
-     7272
+     7399
     ],
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "7d88156f8e182f0b",
+     "ebc3c9e3979277e3",
      "review-bar",
-     6490
+     6581
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
      "Verified: 2026-12-21",
-     "2a1a0e023247f8b3",
+     "83f84368822dcea6",
      "craft",
-     7019
+     7060
     ],
     "choosing-models.md": [
      "Choosing a model and a mode",
      "Verified: 2026-12-14",
-     "9d3953a7c6424978",
+     "f41f83c6144e4db6",
      "craft",
-     6320
+     6793
     ],
     "fallbacks.md": [
      "Fallbacks and what the client is told",
@@ -32652,37 +32652,37 @@
     "film-method.md": [
      "A film is prepared before any request is written",
      "Verified: 2026-12-23",
-     "3495d9c4c9ae1113",
+     "f624aacc3db026c3",
      "craft",
-     12091
+     12165
     ],
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
-     "0093082570db557f",
+     "4664967938cc74a2",
      "craft",
-     12991
+     12993
     ],
     "model-parameters.md": [
      "Model parameters, dated",
      "Verified: 2026-12-20 (film rows from `generatio...",
-     "d5d7d43f356396b9",
+     "69468956f2e3955f",
      "craft",
-     6331
+     6473
     ],
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-21",
-     "abc372aff197f3a1",
+     "75ec243da91b6bf9",
      "craft",
-     5930
+     5967
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
      "Read before writing any request. Each rule has...",
-     "be6ec22315e30975",
+     "f48cff6df7277d89",
      "craft",
-     4362
+     4397
     ],
     "photographed-people.md": [
      "People who read as photographed",
@@ -32694,16 +32694,16 @@
     "preflight.md": [
      "Pre-flight checklist",
      "Verified: 2026-12-14",
-     "6badf7e2c6a8f90b",
+     "55553d2a80c8a4e3",
      "craft",
-     4993
+     5157
     ],
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
      "Verified: 2026-12-14",
-     "30467f27dc026127",
+     "61800563023b88c0",
      "craft",
-     4879
+     4904
     ],
     "reference-method.md": [
      "Studying the top five: the reference sheet and...",
@@ -32715,23 +32715,23 @@
     "references-consistency.md": [
      "References and consistency",
      "Verified: 2026-12-14",
-     "587f1bd5b70e04ea",
+     "d48128cbdc6a94e1",
      "craft",
-     8929
+     8937
     ],
     "request-sheet.md": [
      "The request sheet",
      "Verified: 2026-12-14",
-     "e856ed7b93e7b960",
+     "39aa55463e296ef3",
      "craft",
-     6803
+     6836
     ],
     "route-decision.md": [
      "The route decision, before anything is generated",
      "Read before the first request of any piece. The...",
-     "abd10ba49326617e",
+     "129c3c3dba1a146f",
      "craft",
-     8645
+     8653
     ],
     "scoring-sheet.md": [
      "Scoring sheet for a generated result",
@@ -32750,16 +32750,16 @@
     "shot-library-places.md": [
      "The shots a top-five film is built from: proper...",
      "All wording and thresholds here are craft pract...",
-     "7e6815309143ea5d",
+     "2eb62231d382d535",
      "craft",
-     4848
+     4903
     ],
     "shot-library-products.md": [
      "The shots a top-five film is built from: food,...",
      "All wording and thresholds here are craft pract...",
-     "1a7966ed0f9b1f84",
+     "e0b562e7eca8381b",
      "craft",
-     5682
+     5721
     ],
     "sound-and-music.md": [
      "Sound effects and music by request",
@@ -32785,9 +32785,9 @@
     "still-requests.md": [
      "Requests for still pictures",
      "Verified: 2026-12-06",
-     "f59ecddfb9b00ee6",
+     "72eb4bf20b94d951",
      "craft",
-     13997
+     14133
     ],
     "transformations.md": [
      "Other paid steps: transformation, repair, upsca...",
@@ -32799,37 +32799,37 @@
     "video-from-image.md": [
      "Video from a still, or between frames",
      "Verified: 2026-12-20",
-     "0897692ebe92f62a",
+     "adb29a149be9438b",
      "studies",
-     8032
+     8169
     ],
     "video-from-text.md": [
      "Requests for video from text",
      "Verified: 2026-12-20",
-     "c4f957c4efa0d056",
+     "8edb6fb35f74848e",
      "studies",
-     5431
+     5583
     ],
     "voice-arabic.md": [
      "Arabic and Gulf voice, names, numbers and dates",
      "Verified: 2026-12-06",
-     "65ffcb2efb897dcf",
+     "617123040951edec",
      "craft",
-     7374
+     7508
     ],
     "voice.md": [
      "Voice",
      "Verified: 2026-12-06",
-     "1a420fb7d950b51a",
+     "96d7f68843d7b24a",
      "craft",
-     8796
+     8806
     ],
     "worked-decisions.md": [
      "Worked decisions",
      "Ten decisions in the form a senior media direct...",
-     "4fb724650e2289be",
+     "25e7e421c7873a1a",
      "craft",
-     5685
+     5704
     ]
    },
    "motion-design": {

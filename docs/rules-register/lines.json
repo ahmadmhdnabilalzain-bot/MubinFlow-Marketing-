@@ -41402,6 +41402,19 @@
    ]
   },
   {
+   "id": "org/pool-ingests.json:174859",
+   "file": "org/pool-ingests.json",
+   "line": 174859,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
    "id": "org/pool-rule-scope.json:4",
    "file": "org/pool-rule-scope.json",
    "line": 4,
@@ -44784,9 +44797,9 @@
    ]
   },
   {
-   "id": "skills/generation-specialist/checklists/before-submit.md:30",
+   "id": "skills/generation-specialist/checklists/before-submit.md:32",
    "file": "skills/generation-specialist/checklists/before-submit.md",
-   "line": 30,
+   "line": 32,
    "words": [
     "the beats times about 2.5 seconds, at least 4."
    ],

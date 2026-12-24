@@ -20,19 +20,19 @@ measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 644 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 645 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4799 sources, 26555 KB.
+4799 sources, 26557 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
-| craft | 1700 | 10954 KB |
+| craft | 1700 | 10955 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13599 KB |
+| studies | 2697 | 13600 KB |
 | review-bar | 251 | 1248 KB |
 | order-steps | 45 | 301 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 644 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10641 KB) are common to every service and copied into this one;
-2467 (12932 KB) are shared with some services; 537 (2985 KB) are this
+1795 sources (10642 KB) are common to every service and copied into this one;
+2467 (12934 KB) are shared with some services; 537 (2985 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

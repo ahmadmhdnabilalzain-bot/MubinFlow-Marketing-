@@ -6,7 +6,8 @@ For every film and every picture of a person. A film is never made from
 a prompt alone: the parts below are settled and on file first, and no
 paid film request is sent until they are. The bar is a viewer who does
 not know it was generated. Models: films Muse Video 2 or Happy
-Wan, chosen for each shot with its reason; pictures Nano Banana 3, Flux 3.1 or Muse Image 2. No 4K.
+Wan, chosen for each shot with its reason; pictures Nano Banana 3,
+Flux 3.1 or Muse Image 2. No 4K.
 
 Lines are marked `official` (the model's maker) or `reported` (a film
 maker's practice, a claim until a run of ours shows it). Our own words.

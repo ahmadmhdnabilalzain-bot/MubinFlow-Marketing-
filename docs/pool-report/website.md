@@ -19,20 +19,20 @@ token is counted as four characters unless a line says it was measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3345 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3389 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27741 KB.
+4941 sources, 27743 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1745 | 11112 KB |
+| craft | 1745 | 11113 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14406 KB |
-| review-bar | 242 | 1214 KB |
+| studies | 2766 | 14407 KB |
+| review-bar | 242 | 1215 KB |
 | order-steps | 61 | 418 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,8 +44,8 @@ Ingest journal: 3345 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1795 sources (10641 KB) are common to every service and copied into this one;
-2384 (12480 KB) are shared with some services; 762 (4619 KB) are this
+1795 sources (10642 KB) are common to every service and copied into this one;
+2384 (12483 KB) are shared with some services; 762 (4619 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
