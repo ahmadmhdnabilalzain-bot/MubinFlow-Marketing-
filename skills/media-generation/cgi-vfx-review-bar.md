@@ -122,9 +122,9 @@ them as held for a human or a later tool.
    planar tracker (C27 to C29).
 5. **Depth for video**: depth-relight works on stills and web layers,
    not on a clip with a moving camera.
-6. **Particle system for video**: a code layer exists for web and
-   motion pieces (particle-form); for a film it is an overlay plate,
-   with limits.
+6. **Particle system for video**: a code layer exists for web and motion
+   pieces (particle-form, words only, 5bd); for a film it is an overlay
+   plate, with limits.
 7. **A measured flicker score on a masked region** is built from
    frame differences by hand: no ready check (S27).
 8. **Cloth and body simulation** for a person in motion: no route;
