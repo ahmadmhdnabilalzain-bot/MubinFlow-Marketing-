@@ -114,7 +114,10 @@
          "script: if we hear nothing, nothing goes out",
          "48-hour rule; regulated needs the client's yes"],
         ["skills/project-manager/playbooks/consolidate-feedback.md", [96,97],
-         "a final preview approves after 24 hours (4ft)", "48 hours (4ry)"]
+         "a final preview approves after 24 hours (4ft)", "48 hours (4ry)"],
+        ["packages/engine/src/marketing/silence.ts", [26,33],
+         "a client may lengthen the window up to 30 days, or never",
+         "lead to confirm against 4ry's 48 hours"]
       ]
     },
     {
@@ -269,7 +272,10 @@
          "out of baseline: size in days and AED, give options", "apply S09"],
         ["skills/account-manager/playbooks/feedback-rounds.md", [150],
          "beyond the rounds: new order at the cost sheet price",
-         "no third round, no price"]
+         "no third round, no price"],
+        ["packages/contract/src/marketing-product.ts", [603,626],
+         ["screens: approve a change to price or dates; top-up charges a",
+         "card"], "no change order, no top-up"]
       ]
     },
     {
@@ -434,7 +440,14 @@
          "deposit or instalment plan for late terms", "neither"],
         ["skills/project-manager/frameworks/budget-and-commercials.md",
          [69,72], "billing milestones; a person raises the invoice",
-         "orders: paid in full up front, by the provider"]
+         "orders: paid in full up front, by the provider"],
+        ["packages/contract/src/marketing-product.ts", [512,642],
+         ["screens: choose a package to approve the plan; approve plan and",
+         "price, pay before work"],
+         "pay once intake is complete, before any concept"],
+        ["packages/contract/src/marketing-policy.ts", [897,909],
+         ["a person sends proposals, discounts; invoice chase ladder to day",
+         "15"], "no discounts, no chase: paid in advance; no person"]
       ]
     },
     {
