@@ -3,8 +3,8 @@
 Verified: 2026-12-14
 
 Read when adding a tool, supplier or sub-processor that touches client
-or agency data, and at each yearly review. Not legal advice; counsel
-confirms contract terms and the duties under the data protection law
+or agency data, and at each yearly review. Not legal advice; the owner
+settles contract terms and the duties under the data protection law
 [S6714].
 
 ## Rule

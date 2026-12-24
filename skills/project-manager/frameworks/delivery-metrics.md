@@ -69,8 +69,9 @@ A contract that says "turnaround within n days" is a commitment
 made on this log. Commit at the 85th percentile of agency time, with
 the clock stopped while the client holds the item. Check the load
 (items a week times days each against 90 per cent of capacity). The
-remedy for a late item is a service remedy: a redo inside a counted round, or a
-priority slot. No money credit, no fee refund; the
+remedy for a late item is a service remedy: a
+priority slot. A redo for our own fault is free and never counts as the
+client's round. No money credit, no fee refund; the
 managing director settles any term outside this. Worked case:
 [two-day clause](../library/worked-examples/retainer-turnaround-clause.md).
 

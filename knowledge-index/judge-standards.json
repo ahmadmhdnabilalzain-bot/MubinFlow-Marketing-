@@ -137,13 +137,12 @@
   ]},
   {"file":
    "standards-logo.md",
-   "hash":"2a8434b51c",
+   "hash":"218f967382",
    "tags":[
-   "picture","text","business","reference","scores","against","ground",
-   "logo"
+   "reference","logo","scores","text","beside","icons","judge","judged"
   ],"sections":[
    [1,1,"Standards for a logo"],
-   [37,2,"Reference sites"]
+   [19,2,"Reference sites"]
   ]},
   {"file":
    "standards-page.md",

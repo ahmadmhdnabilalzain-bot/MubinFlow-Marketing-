@@ -88,7 +88,7 @@ Typical calls and the evidence that carries them:
 Rules: concede what the data concedes; say "I do not know, I will bring
 it by Thursday" when it is true; never defend a number the log does not
 support; never bluff a regulator or law point (hand to the account
-manager or counsel).
+manager or the owner).
 
 ## Hard-questions sheet
 

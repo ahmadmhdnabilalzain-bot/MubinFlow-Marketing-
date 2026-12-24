@@ -24,7 +24,7 @@ then review the gates.
 - 17:58 Cause found by reading the import: the old list was merged
   after the suppression step, so the opt-outs were not applied.
 - 18:05 Re-rate S1: contact with opted-out people is a consent and data
-  matter. Managing Director and counsel decide notice and any message
+  matter. Managing Director and the owner decide notice and any message
   to the 240. Operations does not contact them.
 - 18:10 Ask the platform's channel owner (the client's authorised
   user) whether the account shows a quality warning; operations only
@@ -39,7 +39,7 @@ would have added the same 240 again; it went out of the queue at 17:46,
 Declined, with reasons: delete the send log and the opt-out file
 (evidence, and the file is the client's record); send a correction to
 the same list now (it would reach the same people, with no release);
-message the 240 with an apology (counsel decides; a message is a
+message the 240 with an apology (put to the owner; a message is a
 second contact).
 
 Review within five working days: failed gates (suppression applied

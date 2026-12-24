@@ -60,7 +60,7 @@ test('five packs no longer send a matter to the operator (16)', () => {
     assert.ok(lines <= 249, `${f} is ${lines} lines`);
   }
   assert.match(flat('skills/media-generation/SKILL.md'),
-    /your manager's decision, then the managing director's/);
+    /There is no third attempt \(4k\)/);
 });
 
 test('gulf reader and alarm notes are in the role texts (9, 12, 13)', () => {

@@ -11,7 +11,7 @@
 ## Cover note
 
 Answers cover items 1 to 9 of 10. Item 10 (audit on site) and the
-liability clause go to counsel. The agency holds no security
+liability clause go to the owner. The agency holds no security
 certificate and claims none; controls below are described as they run.
 
 ## Answers
@@ -45,7 +45,7 @@ certificate and claims none; controls below are described as they run.
 
 Stored with each sub-processor above; processing by model provider A
 may be outside the UAE; client contact data does leave the UAE through
-platform B, ground to be confirmed by counsel.
+platform B, ground to be decided by the owner.
 
 ## Retention and deletion
 

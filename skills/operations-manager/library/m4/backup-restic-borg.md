@@ -94,8 +94,8 @@ restic writes many small files, so this is not a ranking.
 ## Data location
 
 The repository sits where you put it. For client data the country and
-the provider are a contract and data-law question: the agency's counsel
-confirms, the managing director decides, and a paid storage plan needs
+the provider are a contract and data-law question: the managing director
+passes it to the owner, and a paid storage plan needs
 the owner.
 
 ## Trap

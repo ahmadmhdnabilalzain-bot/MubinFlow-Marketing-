@@ -115,8 +115,8 @@ Options: one more try; reframe without hands within the header;
 template with a still; drop.
 Senior: refuse the third; a reframing step is made only if the
 header already holds it; otherwise a template render from the client's
-pictures, with the client told in plain words. Pass the sheet to the
-managing director if an exception is wanted (fallbacks.md).
+pictures, with the client told in plain words. There is no exception
+to ask anyone for (fallbacks.md).
 Junior: tries again and breaks the ceiling.
 
 ## Choosing

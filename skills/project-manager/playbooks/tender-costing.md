@@ -96,11 +96,11 @@ Words such as "turnaround within", "service credit" or "late penalty":
    the term states the percentile figure from the log.
 2. Check the load against the commitment: the items a week times
    their days, against capacity at 90 per cent or less.
-3. Offer a service remedy in the same reply: a redo inside a counted round, or a
-   priority slot. Never a money credit or a fee
-   refund. The managing director settles any term outside this
-   (ledger 4gi). Say the reason in one sentence and give the nearest
-   workable term.
+3. Offer a service remedy in the same reply: a priority slot. A redo
+   for our own fault is free and never the client's round. Never a
+   money credit or a fee refund. The managing director settles any
+   term outside this (ledger 4gi). Say the reason in one sentence and
+   give the nearest workable term.
 
 Worked case: [two-day clause](
 ../library/worked-examples/retainer-turnaround-clause.md).

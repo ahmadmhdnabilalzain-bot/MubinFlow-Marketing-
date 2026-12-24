@@ -402,7 +402,7 @@
   ]},
   {"file":
    "delivery-metrics.md",
-   "hash":"451750bdff",
+   "hash":"ceb1a745f8",
    "tags":[
    "item","cent","weekly","count","finished","on-time","rework","time"
   ],"sections":[
@@ -413,8 +413,8 @@
    [44,2,"How to calculate"],
    [54,2,"Reading the numbers"],
    [66,2,"Committing a turnaround term"],
-   [77,2,"Failure modes"],
-   [87,2,"Worked mini-example"]
+   [78,2,"Failure modes"],
+   [88,2,"Worked mini-example"]
   ]},
   {"file":
    "documentation-standards.md",
@@ -989,7 +989,7 @@
   ]},
   {"file":
    "retainer-turnaround-clause.md",
-   "hash":"aeb15622a1",
+   "hash":"6ef6205493",
    "tags":[
    "item","days","working","client","clock","commit","stopped","while"
   ],"sections":[
@@ -1401,7 +1401,7 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"95f178c48e",
+   "hash":"dc4232422d",
    "tags":[
    "costing","days","work","client","contingency","managing","price",
    "rounds"

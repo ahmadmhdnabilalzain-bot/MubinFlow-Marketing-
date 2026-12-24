@@ -6,16 +6,18 @@ import { MM } from "../src/page";
 import { readZip } from "../src/zip";
 import { identity } from "./fixtures";
 
+// made-up client families
+const OWN = { en: "Kuthban Sans", ar: "Kuthban Naskh" };
 const PAGES = { "card-band": 2, "card-type": 2, "tri-fold": 2,
   "profile-a4": 8, letterhead: 1 };
 const txt = (z: Map<string, Buffer>, n: string) => z.get(n)!.toString();
 
 describe("IDML package", () => {
   it("makes ten templates: five, in English and Arabic", () => {
-    expect(allTemplates()).toHaveLength(10);
+    expect(allTemplates(OWN)).toHaveLength(10);
   });
 
-  it.each(allTemplates().map((t) => [t.id, t] as const))(
+  it.each(allTemplates(OWN).map((t) => [t.id, t] as const))(
     "%s opens as a zip with the required parts", (_id, t) => {
       const buf = writeIdml(t), z = readZip(buf);
       expect([...z.keys()][0]).toBe("mimetype");
@@ -41,7 +43,7 @@ describe("IDML package", () => {
     });
 
   it("every XML part is well formed (tags balance)", () => {
-    for (const t of allTemplates()) {
+    for (const t of allTemplates(OWN)) {
       for (const [n, b] of readZip(writeIdml(t))) {
         if (!n.endsWith(".xml")) continue;
         const stack: string[] = [];
@@ -57,7 +59,7 @@ describe("IDML package", () => {
   });
 
   it("names CMYK swatches and paragraph styles", () => {
-    const z = readZip(writeIdml(template("card-band", "en")));
+    const z = readZip(writeIdml(template("card-band", "en", OWN.en)));
     const g = txt(z, "Resources/Graphic.xml");
     expect(g).toMatch(/Space="CMYK"[^>]*ColorValue="100 60 0 40"/);
     expect(g).not.toMatch(/Space="RGB"/);
@@ -68,17 +70,18 @@ describe("IDML package", () => {
   });
 
   it("carries fonts by name only, never a font file", () => {
-    for (const t of allTemplates()) {
+    for (const t of allTemplates(OWN)) {
       const z = readZip(writeIdml(t));
       expect([...z.keys()].some((k) => /\.(ttf|otf|woff2?)$/i.test(k)))
         .toBe(false);
       expect(txt(z, "Resources/Fonts.xml")).toMatch(
-        t.lang === "ar" ? /Noto Sans Arabic/ : /Inter/);
+        t.lang === "ar" ? /Kuthban Naskh/ : /Kuthban Sans/);
+      expect(txt(z, "Resources/Fonts.xml")).not.toMatch(/Noto|Inter\b/);
     }
   });
 
   it("sets bleed and safe area in the document preferences", () => {
-    const z = readZip(writeIdml(template("letterhead", "en")));
+    const z = readZip(writeIdml(template("letterhead", "en", OWN.en)));
     const p = txt(z, "Resources/Preferences.xml");
     const b = (3 * MM).toFixed(3).replace(/\.?0+$/, "");
     expect(p).toContain(`DocumentBleedTopOffset="${b}"`);
@@ -86,7 +89,8 @@ describe("IDML package", () => {
   });
 
   it("Arabic editions bind right to left and mirror frames", () => {
-    const en = template("card-band", "en"), ar = template("card-band", "ar");
+    const en = template("card-band", "en", OWN.en);
+    const ar = template("card-band", "ar", OWN.ar);
     expect(txt(readZip(writeIdml(ar)), "Resources/Preferences.xml"))
       .toContain('PageBinding="RightToLeftBinding"');
     expect(txt(readZip(writeIdml(en)), "Resources/Preferences.xml"))
@@ -102,7 +106,8 @@ describe("IDML package", () => {
     for (const k of ["outside", "inside"] as const) {
       expect(PANELS[k].reduce((a: number, b) => a + b, 0)).toBe(297);
     }
-    const en = template("tri-fold", "en"), ar = template("tri-fold", "ar");
+    const en = template("tri-fold", "en", OWN.en);
+    const ar = template("tri-fold", "ar", OWN.ar);
     const f = (t: typeof en) => t.pages[0]!.folds!;
     expect(f(en)).toEqual([97, 197]);
     expect(f(ar)).toEqual([100, 200]);
@@ -110,7 +115,7 @@ describe("IDML package", () => {
   });
 
   it("the 8-page profile is facing and spreads pair after the cover", () => {
-    const z = readZip(writeIdml(template("profile-a4", "en")));
+    const z = readZip(writeIdml(template("profile-a4", "en", OWN.en)));
     expect([...z.keys()].filter((k) => k.startsWith("Spreads/")))
       .toHaveLength(5);
     expect(txt(z, "Resources/Preferences.xml")).toContain(
@@ -118,11 +123,12 @@ describe("IDML package", () => {
   });
 
   it("marks the Arabic it carries for the attested-usage check", () => {
-    const lines = templateArabic(template("profile-a4", "ar"));
+    const lines = templateArabic(template("profile-a4", "ar", OWN.ar));
     expect(lines.length).toBeGreaterThan(3);
     expect(lines.every((l) => l.check === "attested-usage-pending"))
       .toBe(true);
-    expect(templateArabic(template("profile-a4", "en"))).toHaveLength(0);
+    expect(templateArabic(template("profile-a4", "en", OWN.en)))
+      .toHaveLength(0);
   });
 });
 
@@ -130,7 +136,7 @@ describe("proof PDF from the existing writer", () => {
   it.each(TEMPLATE_IDS.flatMap((i) => (["en", "ar"] as const)
     .map((l) => [i, l] as const)))("%s %s: pages and sizes match",
     async (i, l) => {
-      const t = template(i, l);
+      const t = template(i, l, OWN[l]);
       const doc = await PDFDocument.load(await templatePdf(t, identity));
       expect(doc.getPageCount()).toBe(t.pages.length);
       doc.getPages().forEach((p, k) => {
@@ -138,4 +144,8 @@ describe("proof PDF from the existing writer", () => {
         expect(p.getHeight()).toBeCloseTo(t.pages[k]!.h * MM, 1);
       });
     });
+
+  it("planted, no client font: no file is laid out", () => {
+    expect(() => template("letterhead", "en", " ")).toThrow(/font/);
+  });
 });

@@ -2,21 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7b2085a217",
+   "hash":"5544a5823b",
    "tags":[
-   "read","request","shot","generation","piece","model","never","judging"
+   "read","request","shot","generation","piece","model","judging","never"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
-   [39,2,"What the agent can and cannot do"],
-   [55,2,"Operating principles"],
-   [84,2,"Definition of done"],
-   [89,2,"Acting alone"],
-   [103,2,"Router"]
+   [38,2,"What the agent can and cannot do"],
+   [54,2,"Operating principles"],
+   [83,2,"Definition of done"],
+   [88,2,"Acting alone"],
+   [101,2,"Router"]
   ]},
   {"file":
    "attempt-budget.md",
-   "hash":"525030abbf",
+   "hash":"69710e5dee",
    "tags":[
    "attempt","step","call","request","failed","first","piece","same"
   ],"sections":[
@@ -152,18 +152,18 @@
   ]},
   {"file":
    "fallbacks.md",
-   "hash":"c66406c3dc",
+   "hash":"962240f242",
    "tags":[
-   "piece","template","fallbacks","client's","real","shot","words",
+   "piece","fallbacks","template","client's","real","shot","words",
    "attempt"
   ],"sections":[
    [1,1,"Fallbacks and what the client is told"],
    [10,2,"The order"],
    [25,2,"When to go straight to a template (no generation)"],
    [42,2,"When a second attempt fails"],
-   [56,2,"What the client is told"],
-   [77,2,"Failure modes"],
-   [83,2,"Choosing"]
+   [55,2,"What the client is told"],
+   [76,2,"Failure modes"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "film-method.md",
@@ -633,7 +633,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"8b1aa013cd",
+   "hash":"130b4e0166",
    "tags":[
    "senior","junior","options","situation","words","attempt","clip",
    "generate"

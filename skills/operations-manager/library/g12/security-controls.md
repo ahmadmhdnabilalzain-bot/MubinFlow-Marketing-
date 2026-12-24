@@ -7,7 +7,7 @@ data, answer a security questionnaire, or decide what to fix first. The
 list below follows the shape of an information security standard
 (organise, people, places, technology) without claiming any
 certification: the agency is not certified and says so. Not legal
-advice; counsel confirms data protection duties [S6714].
+advice; the owner settles data protection duties [S6714].
 
 ## Standards the questions point to
 

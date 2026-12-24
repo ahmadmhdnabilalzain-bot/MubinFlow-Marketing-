@@ -124,18 +124,21 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 ## What the role does not use
 
 - InDesign, Canva and Figma: the agents hold no connection. No
-  IDML of a client job is promised (our own IDML templates only). LibreOffice
+  IDML of a client job is promised (IDML layouts only). LibreOffice
   and sharp are not used; Scribus only as
   [DTP tools](library/m7/dtp-tools-and-dielines.md) says.
 
 ## IDML templates (`packages/business-kit/src/idml`)
 
-- Use: writes our own InDesign templates as IDML, from the published
-  specification: two business cards (band, type-led), a tri-fold, an
-  8-page A4 company profile and a letterhead, each in English and
+- Use: writes InDesign layouts as IDML, from the published
+  specification, built for one client: two business cards (band,
+  type-led), a tri-fold, an 8-page A4 company profile and a letterhead,
+  each in English and
   Arabic (right-to-left binding, mirrored frames and folds). Bleed 3 mm,
   safe area 5 mm margins, CMYK swatches and paragraph styles named,
-  fonts by name only (Inter, Noto Sans Arabic); no font is bundled.
+  the client's own fonts by name only (a family is required for each
+  language); no font is bundled. No stock template is ever sent: every
+  file is designed for the client (4tj).
   `templatePdf` gives a proof PDF with the same pages and sizes.
 - Limits: starting swatches, not the client's; text is placeholders in
   square brackets; the Arabic is the attested labels only (4me).

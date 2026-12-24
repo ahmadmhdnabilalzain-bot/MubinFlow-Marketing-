@@ -16,9 +16,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"d45015057b",
+   "hash":"d9a8966ef6",
    "tags":[
-   "round","client","never","work","hours","price","terms","free"
+   "round","client","never","work","price","terms","free","hours"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],

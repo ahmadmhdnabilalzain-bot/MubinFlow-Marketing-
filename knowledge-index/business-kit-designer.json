@@ -19,9 +19,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"394e892dec",
+   "hash":"385444b3e1",
    "tags":[
-   "round","client","never","hours","terms","free","owner","price"
+   "round","client","never","terms","free","hours","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
@@ -189,9 +189,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"96bb2fff95",
+   "hash":"cb9dd9efcd",
    "tags":[
-   "arabic","fonts","client","limits","marks","profile","file","open"
+   "arabic","client","fonts","file","limits","marks","profile","open"
   ],"sections":[
    [1,1,"Tools"],
    [8,2,"packages/brand-kit"],
@@ -205,8 +205,8 @@
    [117,2,"Client apps"],
    [124,2,"What the role does not use"],
    [131,2,"IDML templates (packages/business-kit/src/idml)"],
-   [145,2,"Choosing"],
-   [154,2,"Traps"]
+   [148,2,"Choosing"],
+   [157,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -667,9 +667,9 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"89afb9c0a0",
+   "hash":"3b5a43bda3",
    "tags":[
-   "client","docx","file","indesign","written","formats","idml","marks"
+   "client","docx","file","indesign","formats","idml","marks","pptx"
   ],"sections":[
    [1,1,"Framework: file formats and what code may use"],
    [5,2,"When to use it"],
@@ -677,8 +677,8 @@
    [35,2,"Libraries"],
    [51,2,"Decision rules"],
    [57,2,"Worked mini-example"],
-   [65,2,"When the standard move is wrong"],
-   [70,2,"Choosing"]
+   [66,2,"When the standard move is wrong"],
+   [71,2,"Choosing"]
   ]},
   {"file":
    "halal-and-municipality-claims.md",
@@ -1729,7 +1729,7 @@
   ]},
   {"file":
    "deliver-editable-sources.md",
-   "hash":"aa95b209a1",
+   "hash":"2d4fd3044f",
    "tags":[
    "arabic","fonts","client","file","docx","done","pptx","opens"
   ],"sections":[
@@ -1987,7 +1987,7 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"d219f0c191",
+   "hash":"73af910f06",
    "tags":[
    "client","items","logo","note","order","done","list","stamp"
   ],"sections":[

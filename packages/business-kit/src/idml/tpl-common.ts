@@ -14,11 +14,11 @@ export const SWATCHES: Swatch[] = [
   { name: "Light", cmyk: [4, 4, 8, 0] },
 ];
 
-const LATIN = { family: "Inter", reg: "Regular", bold: "Bold" };
-const ARABIC = { family: "Noto Sans Arabic", reg: "Regular", bold: "Bold" };
-
-export function stylesFor(lang: Lang): ParaStyle[] {
-  const f = lang === "ar" ? ARABIC : LATIN;
+/** Styles in the client's own font family for the language (4tj): there
+ * is no house font to fall back on. */
+export function stylesFor(lang: Lang, family: string): ParaStyle[] {
+  if (!family.trim()) throw new Error("the client's font family is needed");
+  const f = { family, reg: "Regular", bold: "Bold" };
   const font = (s: string) => ({ family: f.family, style: s,
     ps: `${f.family.replace(/ /g, "")}-${s}` });
   const al = lang === "ar" ? "right" : "left";
@@ -60,7 +60,7 @@ export function base(id: string, title: string, lang: Lang,
   trim: [number, number], facing: boolean, note: string): Base {
   return { id: `${id}-${lang}`, title: `${title} (${lang})`, lang,
     rtl: lang === "ar", trim, bleed: BLEED, safe: SAFE, facing,
-    swatches: SWATCHES, styles: stylesFor(lang), note };
+    swatches: SWATCHES, styles: [], note };
 }
 
 /** A placeholder in square brackets: never a real fact. */

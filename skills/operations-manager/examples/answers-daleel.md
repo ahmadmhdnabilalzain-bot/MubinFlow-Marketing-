@@ -85,7 +85,7 @@ Each tool stores data in its own region. Ad platform C holds the
 contacts outside the UAE: that is a transfer, and the basis is a
 processing contract binding the tool to protect the data
 (data-protection s5). Not known: whether that contract meets the
-federal test; counsel confirms by 2026-12-21. Model provider
+federal test; put to the owner, due 2026-12-21. Model provider
 processing may be outside the UAE; no contact data is sent to either
 provider.
 
@@ -93,7 +93,7 @@ provider.
 No certification, audit, accreditation or compliance is claimed. Not in
 place: staff data training (owner `managing-director`, 2027-01-31);
 second factor on two tools (owner `operations-manager`, 2027-02-28).
-Passed to counsel: the liability cap, the on-site audit right and the
+Passed to the owner: the liability cap, the on-site audit right and the
 indemnity clause.
 
 ## Open items

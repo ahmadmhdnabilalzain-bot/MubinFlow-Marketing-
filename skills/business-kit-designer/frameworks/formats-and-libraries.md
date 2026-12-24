@@ -26,7 +26,7 @@ phone number or a page.
   PptxGenJS [S8].
 - Google Docs and Slides: cloud copies the client makes by uploading to
   its own Drive; export types include Word, OpenDocument and PowerPoint [S6].
-- IDML: our own templates written by the kit, marked "not yet opened
+- IDML: layouts made for this client, in their fonts, marked "not yet opened
   in InDesign"; no IDML of a client job. INDD is not promised.
 - AI, EPS: a native `.ai` is not written. SVG, EPS (flat RGB) and PDF
   masters are delivered; CMYK values travel in the PDF.
@@ -58,8 +58,9 @@ the package's own licence file. Read on the registry 2026-12-11:
 
 Client asks for "the InDesign files". Answer: we deliver PDF, SVG, EPS, DOCX,
 PPTX, fonts and licences, which Illustrator and InDesign can place, and
-our own IDML templates; we do not supply an IDML of this job, and the
-PDF, SVG and EPS place straight into InDesign. The reply is in the hand-off
+IDML layouts made for you in your fonts; we do not supply an IDML of this
+job, and the PDF, SVG and EPS place straight into InDesign. The reply is in the
+hand-off
 note, in plain words.
 
 ## When the standard move is wrong

@@ -18841,6 +18841,20 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/idml/index.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** One client's layout: in their own font family, never a ",
+    "house or a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/audit-names.test.ts",
+    "packages/business-kit/tests/kit-fallback.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/idml/tpl-common.ts",
    "rules": 1,
    "kinds": "all",
@@ -23724,17 +23738,15 @@
   },
   {
    "id": "packages/contract/src/marketing-standards.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* aspect cannot be added without its definition: the type ",
     "refuses. */ ⏎ * or an email is never marked on them. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/marketing-standards-logo.test.ts"
    ]
   },
   {
@@ -51311,7 +51323,7 @@
   },
   {
    "id": "skills/business-kit-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -55548,7 +55560,7 @@
   },
   {
    "id": "skills/community-manager/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content social-campaigns",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -59832,7 +59844,7 @@
   },
   {
    "id": "skills/copywriter/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website social-content seo-geo",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -71269,7 +71281,7 @@
   },
   {
    "id": "skills/film-editor/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -74087,7 +74099,7 @@
   },
   {
    "id": "skills/generation-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -79525,7 +79537,7 @@
   },
   {
    "id": "skills/logo-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -85861,7 +85873,7 @@
   },
   {
    "id": "skills/media-generation/SKILL.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "request anatomy per medium, references and consistency, ",
@@ -85881,8 +85893,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Each step may be attempted twice at most, and a piece's ",
-    "total actual ⏎ engine refuses a third attempt. Only the ",
-    "managing director may allow"
+    "total actual ⏎ engine refuses a third attempt. Two paid ",
+    "makes of a take are the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86004,7 +86016,7 @@
   },
   {
    "id": "skills/media-generation/fallbacks.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of a step fails. Never go back up to \"one more try\". Every ",
@@ -90094,7 +90106,7 @@
   },
   {
    "id": "skills/performance-lead/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -92709,7 +92721,7 @@
   },
   {
    "id": "skills/ppc-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-campaigns",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -93564,7 +93576,7 @@
   },
   {
    "id": "skills/project-manager/frameworks/delivery-metrics.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Use at every weekly report and every retrospective. Do not ",
@@ -94080,8 +94092,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "the next working day. We do not offer a money credit or a ",
-    "fee refund."
+    "own fault is free and never counts as your round. We do ",
+    "not offer a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95737,7 +95749,7 @@
   },
   {
    "id": "skills/quality-reviewer/owner-terms.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -97729,7 +97741,7 @@
   },
   {
    "id": "skills/seo-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "seo-geo",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -99981,7 +99993,7 @@
   },
   {
    "id": "skills/social-media-manager/owner-terms.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content",
    "words": [
     "will see it in writing before paying anything: never a ",
@@ -101729,7 +101741,7 @@
   },
   {
    "id": "skills/sound-designer/owner-terms.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "invention and is never made. ⏎ will see it in writing ",
@@ -110576,7 +110588,7 @@
   },
   {
    "id": "skills/web-developer/owner-terms.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "will see it in writing before paying anything: never a ",

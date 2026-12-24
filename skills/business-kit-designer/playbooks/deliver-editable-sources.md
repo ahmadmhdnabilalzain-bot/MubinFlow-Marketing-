@@ -40,7 +40,7 @@ client's tools (Word, PowerPoint, Google, none).
    Word and OpenDocument and Slides to PowerPoint [S6]. Ownership stays
    with the client. Open the copy and check the Arabic slide or page.
    Done when the check is recorded.
-6. IDML: only our own templates, written by the kit and marked "not yet
+6. IDML: only layouts made for this client, in their fonts, marked "not yet
    opened in InDesign". No IDML of a client job and no INDD is promised.
    An outside designer's paid InDesign job is an owner decision.
 7. Marks are delivered as SVG, EPS and PDF masters (EPS is flat RGB;

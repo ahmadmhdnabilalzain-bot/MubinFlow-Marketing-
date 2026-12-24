@@ -90,7 +90,7 @@ client's licence documents and logo files, if any.
   [menu layout](../library/j3/menu-layout.md). Any other item with no
   page here: ask the Creative Director who takes it.
 - Client wants IDML of their job or INDD: not promised; offer PDF, SVG,
-  EPS, DOCX, PPTX, our own IDML templates, fonts and licences ([editable
+  EPS, DOCX, PPTX, IDML layouts made for them, fonts and licences ([editable
   sources](deliver-editable-sources.md)).
 
 ## Escalating

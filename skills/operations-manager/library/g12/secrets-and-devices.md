@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Read when setting up a password manager, storing keys for agents and
 tools, issuing laptops or phones, or after a leaver or a lost device.
-Not legal advice; the agency's counsel confirms duties under the data
+Not legal advice; the owner settles duties under the data
 protection law [S6714].
 
 ## Rule

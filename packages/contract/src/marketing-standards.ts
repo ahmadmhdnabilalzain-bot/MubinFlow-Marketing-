@@ -76,6 +76,9 @@ const WEB_ONLY = new RegExp("^((nav|interact|speed|phone|layout|motion)-|"
   + "(type-body-size|type-size-jump|colour-one-action|colour-pictures-carry|"
   + "content-proof-near-offer|content-price-terms)$)");
 const WEB_KINDS: readonly string[] = ["page", "card-page", "concept"];
+/** A bare logo has no page, photograph or headline: it is judged by its
+ * own aspects, never by those floor checks or the picture-fit rule. */
+const NOT_A_LOGO = /^(img|type|colour|content)-/;
 
 /** The one block of standards for a kind of piece. Maker, reviewer and
  * judge prompts all carry exactly this text. */
@@ -83,7 +86,8 @@ export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   const aspects = marketingAspectsOf(i.kind).map((a) =>
     `- ${a}: ${MARKETING_ASPECT_DEFINITIONS[a]}`);
   const guides = (i.guidelines ?? []).filter((g) =>
-    WEB_KINDS.includes(i.kind) || !WEB_ONLY.test(g.id)).map((g) =>
+    (WEB_KINDS.includes(i.kind) || !WEB_ONLY.test(g.id))
+    && !(i.kind === "logo" && NOT_A_LOGO.test(g.id))).map((g) =>
     `- ${g.id}: ${g.sentence}`);
   const refs = marketingReferencesOf(i.kind).map((r) => r.id);
   return [`STANDARDS for a piece of kind ${i.kind}: the judge scores it `
@@ -91,7 +95,8 @@ export function marketingStandardsBlock(i: MarketingStandardsIn): string {
   "Aspects, each scored against the best reference:", ...aspects,
   ...(guides.length === 0 ? [] : ["Floor guidelines, each met or not "
     + "met:", ...guides]),
-  `Picture fit: ${MARKETING_PICTURE_FIT_RULE}`,
+  ...(i.kind === "logo" ? []
+    : [`Picture fit: ${MARKETING_PICTURE_FIT_RULE}`]),
   ...(i.blind === true ? []
     : [`References it is judged beside: ${refs.join(", ")}.`])]
     .flatMap(wrapLine).join("\n");

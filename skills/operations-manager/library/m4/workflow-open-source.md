@@ -24,7 +24,7 @@ plan needs the owner.
   purposes; files with `.ee.` in the name need an enterprise licence
   [S10372]. So: the agency's own internal automations are inside what was
   read; a hosted automation service sold to clients is outside it.
-  The agency's counsel reads the full text before any client use.
+  The owner is given the full text before any client use.
 
 ## Activepieces: self-host needs and settings
 
@@ -68,7 +68,7 @@ Trigger: a client asks for an automation the platform does not cover.
 
 1. Write the flow in one sentence and list the apps it touches.
 2. Is the service for the agency or for the client's business? If for
-   a client, rule out n8n unless counsel reads its licence differently.
+   a client, rule out n8n unless the owner reads its licence differently.
 3. Check each app has a piece or an HTTP step; check the credential
    scope it needs.
 4. Build in a scratch workspace; replay one failure; export the flow.

@@ -44,7 +44,9 @@ test('4ok: it holds every kind, the rubric, the guidelines, the refs', () => {
       read('org/visual-evidence.json'))).length;
     assert.match(f, new RegExp(`${n} references are judged beside`));
     assert.doesNotMatch(f, /^- granola\.ai$/m, 'no bulk list of ids');
-    assert.ok(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)));
+    // a bare logo is judged by its own bar: no picture rule
+    assert.equal(f.includes(c.MARKETING_PICTURE_FIT_RULE.slice(0, 40)),
+      kind !== 'logo', kind);
   }
   assert.match(files['standards-post.md'], /creative director's rubric/);
   assert.match(files['standards-post.md'], /hook \(/);

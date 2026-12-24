@@ -9,6 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RULES as HOSTING } from './no-hosting-scan.mjs';
 import { socialOneRound } from './lib/social-round.mjs';
+import { ownerTermsBlock } from './lib/build-role.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -247,4 +248,70 @@ test('4rk: no change-order artifact or id is left in org or shapes', () => {
   }
   assert.ok(!fs.existsSync(path.join(root,
     'skills/document-shapes/change-order.json')));
+});
+
+// 4k: two paid makes of a take at most; no seat allows a third.
+const THIRD = new RegExp([
+  'director may (?:allow|grant|approve)',
+  'may allow (?:a third|one, with the reason)',
+  'third attempt is (?:your|the) [^.]{0,30}(?:manager|director)',
+  'third attempt \\(the manager', 'exception is wanted',
+].join('|'), 'i');
+const thirdAllowed = (f, text) => paragraphs(text)
+  .filter((p) => THIRD.test(p.text)).map((p) => `${f}:${p.line}`);
+
+test('4k: no pack or agent lets any seat allow a third make', () => {
+  const found = DIRS.flatMap((d) => walk(d, [])).flatMap((f) =>
+    thirdAllowed(rel(f), fs.readFileSync(path.join(root, f), 'utf8')));
+  assert.deepEqual(found, []);
+});
+
+test('4k: the planted third-make wordings are caught', () => {
+  for (const t of ['Only the managing director may allow\none.',
+    'A third attempt is the managing director\'s decision only.',
+    'any third attempt (the manager decides)',
+    'Pass the sheet on if an exception is wanted.']) {
+    assert.equal(thirdAllowed('x', t).length, 1, t);
+  }
+  assert.equal(thirdAllowed('x', 'There is no third attempt.').length, 0);
+});
+
+// 4bn: the client never sees how the work was made.
+const SHOWN = /show (?:the )?(?:our )?(?:hours|cost)/i;
+const oneLine = (t) => t.replace(/\s+/g, ' ');
+
+test('4bn: the owner terms show the client no hours or cost', () => {
+  assert.doesNotMatch(oneLine(ownerTermsBlock()), SHOWN);
+  const found = DIRS.flatMap((d) => walk(d, [])).filter((f) =>
+    f.endsWith('owner-terms.md') && SHOWN.test(oneLine(
+      fs.readFileSync(path.join(root, f), 'utf8'))));
+  assert.deepEqual(found, []);
+});
+
+test('4bn: the planted wording is caught', () => {
+  assert.match(oneLine('show the hours or cost\n the work needs'), SHOWN);
+});
+
+// A redo for our own fault is free and never one of the client's rounds.
+const COUNTED = /redo inside a counted round/i;
+
+test('4rl: no pack counts our own redo as the client\'s round', () => {
+  const found = DIRS.flatMap((d) => walk(d, [])).filter((f) => COUNTED.test(
+    fs.readFileSync(path.join(root, f), 'utf8').replace(/\s+/g, ' ')));
+  assert.deepEqual(found, []);
+  assert.match('a redo inside a counted round', COUNTED);
+});
+
+// We have no lawyer: what concerns the agency goes to the owner. A
+// client's own counsel is theirs.
+const OUR_COUNSEL = /\bcounsel\b/i;
+const ourCounsel = (t) => OUR_COUNSEL.test(t.replace(/\s+/g, ' ')
+  .replace(/client's own counsel|We have no counsel/gi, ''));
+
+test('operations pages send our own legal questions to the owner', () => {
+  const found = walk('skills/operations-manager', []).filter((f) =>
+    ourCounsel(fs.readFileSync(path.join(root, f), 'utf8')));
+  assert.deepEqual(found, []);
+  assert.equal(ourCounsel("the agency's counsel confirms"), true);
+  assert.equal(ourCounsel("the client's own\ncounsel reads it"), false);
 });

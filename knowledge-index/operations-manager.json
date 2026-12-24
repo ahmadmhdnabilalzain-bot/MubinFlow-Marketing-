@@ -287,9 +287,9 @@
  {"dir":"examples","files":[
   {"file":
    "answers-daleel.md",
-   "hash":"2cf89f78de",
+   "hash":"13778b9355",
    "tags":[
-   "data","contact","owner","operations-manager","read","known","tools",
+   "data","owner","contact","operations-manager","read","known","tools",
    "contract"
   ],"sections":[
    [1,1,"Security questionnaire answers: Daleel (security-questi…"],
@@ -346,7 +346,7 @@
   ]},
   {"file":
    "incident-wrong-post-sahaab.md",
-   "hash":"a0d36ff13c",
+   "hash":"ccd45343ed",
    "tags":[
    "list","send","broadcast","client's","same","message","opt-out",
    "account"
@@ -400,10 +400,10 @@
   ]},
   {"file":
    "questionnaire-tharwa.md",
-   "hash":"c9660f148e",
+   "hash":"4a7c2371b9",
    "tags":[
-   "client","owner","operations-manager","evidence","tool","access",
-   "confirm","contact"
+   "owner","client","operations-manager","evidence","tool","access",
+   "contact","data"
   ],"sections":[
    [1,1,"Security questionnaire answers"],
    [11,2,"Cover note"],
@@ -632,7 +632,7 @@
   ]},
   {"file":
    "client-assurance.md",
-   "hash":"62ce29b667",
+   "hash":"005ebfd833",
    "tags":[
    "data","answering","client","compliance","read","judgment","providers",
    "access"
@@ -697,10 +697,10 @@
   ]},
   {"file":
    "questionnaire-answers-structure.md",
-   "hash":"efa7ba3c70",
+   "hash":"1cf28afb63",
    "tags":[
-   "answers","date","register","question","data","client","evidence",
-   "owner"
+   "answers","date","register","question","data","owner","client",
+   "evidence"
   ],"sections":[
    [1,1,"Structure: security questionnaire answers"],
    [59,2,"Verified and sources"],
@@ -847,7 +847,7 @@
   ]},
   {"file":
    "restore-and-recovery-drill.md",
-   "hash":"7211247dc6",
+   "hash":"c58653d384",
    "tags":[
    "restic","backups","restore","copy","drill","password","repository",
    "check"
@@ -862,9 +862,9 @@
   ]},
   {"file":
    "secrets-and-devices.md",
-   "hash":"56bac30a05",
+   "hash":"f3fd386ea2",
    "tags":[
-   "vault","access","file","fits","devices","encrypted","every","keys"
+   "vault","access","file","fits","owner","devices","encrypted","every"
   ],"sections":[
    [1,1,"Secrets, devices and network basics"],
    [10,2,"Rule"],
@@ -877,9 +877,9 @@
   ]},
   {"file":
    "security-controls.md",
-   "hash":"32b2c0afd1",
+   "hash":"c663c310be",
    "tags":[
-   "client","control","list","data","evidence","rules","test","check"
+   "client","control","list","data","evidence","owner","rules","test"
   ],"sections":[
    [1,1,"Security control list"],
    [12,2,"Standards the questions point to"],
@@ -892,7 +892,7 @@
   ]},
   {"file":
    "vendor-risk-register.md",
-   "hash":"a9a2fb6f67",
+   "hash":"c13ae33af3",
    "tags":[
    "data","client","vendor","licence","tool","grade","register","review"
   ],"sections":[
@@ -1019,7 +1019,7 @@
  {"dir":"library/m4","files":[
   {"file":
    "backup-restic-borg.md",
-   "hash":"3ae290a22a",
+   "hash":"778a5217d7",
    "tags":[
    "borg","restic","file","data","read","folder","copy","repository"
   ],"sections":[
@@ -1066,9 +1066,9 @@
   ]},
   {"file":
    "workflow-open-source.md",
-   "hash":"5825d87e1b",
+   "hash":"adad37dc1b",
    "tags":[
-   "clients","licence","needs","read","automation","file","service",
+   "clients","licence","needs","automation","read","file","service",
    "flow"
   ],"sections":[
    [1,1,"Workflow automation: Activepieces and n8n, read for lic…"],
@@ -1126,7 +1126,7 @@
   ]},
   {"file":
    "client-offboarding.md",
-   "hash":"56efe1fd0a",
+   "hash":"7279cd26e8",
    "tags":[
    "client","agency","account","data","assets","client's","list","record"
   ],"sections":[
@@ -1193,7 +1193,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"02aa24a751",
+   "hash":"b484a95cc9",
    "tags":[
    "item","post","record","account","cause","time","review","client"
   ],"sections":[
@@ -1282,9 +1282,9 @@
   ]},
   {"file":
    "reviews-in-the-room.md",
-   "hash":"c2374f1537",
+   "hash":"663cce8781",
    "tags":[
-   "decision","numbers","client","meeting","owner","reviews","cost",
+   "decision","numbers","client","owner","meeting","reviews","cost",
    "first"
   ],"sections":[
    [1,1,"Leadership and client reviews in the room"],
@@ -1363,7 +1363,7 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"50e0d44d1c",
+   "hash":"702b2bc23b",
    "tags":[
    "plan","covers","cent","report","date","manager","managing",
    "objectives"
@@ -1469,10 +1469,10 @@
   ]},
   {"file":
    "security-questionnaire-answers.md",
-   "hash":"502f18a2df",
+   "hash":"59e8916d48",
    "tags":[
-   "buyer's","client","answered","data-protection","data","reads","signs",
-   "yyyy-mm-dd"
+   "buyer's","client","answered","data-protection","owner","data","reads",
+   "signs"
   ],"sections":[
    [1,1,"Template: security-questionnaire-answers"]
   ]},

@@ -11,7 +11,7 @@ Example: [Daleel](../examples/answers-daleel.md).
 
 Every legal point cites `skills/compliance/data-protection.md` by
 section, for example "(data-protection s5)". A point it does not cover
-reads "Not known:" and goes to counsel. The document claims no
+reads "Not known:" and is put to the owner. The document claims no
 certification, audit, accreditation or compliance, anywhere.
 
 ```
@@ -67,7 +67,7 @@ who confirms by when.
 ## 8. What is not claimed
 No certification, audit, accreditation or compliance is claimed. List
 each control asked for that is not in place: plan, owner, date.
-Clauses passed to counsel: liability, audit right, penalty,
+Clauses passed to the owner: liability, audit right, penalty,
 indemnity.
 
 ## Open items
@@ -87,5 +87,5 @@ Rules for the author:
   ../checklists/client-assurance-review.md)).
 - Nothing is sent until the Managing Director has signed and the
   buyer's approval and release lines are filled.
-- Guidance for marketers, not legal advice; confirm with counsel
+- Guidance for marketers, not legal advice; confirm with the owner
   before the Managing Director signs.

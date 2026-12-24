@@ -65,7 +65,7 @@ other numbers [judgment]:
 Government-linked buyers add: local contact in the UAE, no
 subcontracting without consent, audit right, return of data on
 exit [judgment]. Pass any clause that limits liability, grants an
-audit or sets a penalty to the account manager and counsel; do not
+audit or sets a penalty to the account manager and the owner; do not
 answer it.
 
 ## The shape of a data processing agreement
@@ -94,7 +94,7 @@ for its own staff and prospects [judgment].
   [compliance](../../compliance/SKILL.md) data-protection file holds
   the current status.
 - **Transfer basis:** where data leaves the UAE, the ground relied on
-  (the ground is the client's and counsel's to name). The federal law
+  (the ground is the client's and the owner's to name). The federal law
   sets requirements for cross-border transfer and sharing [S71]; the
   compliance file holds the articles.
 - **Assistance:** help with access, correction and erasure requests

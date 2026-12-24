@@ -21,20 +21,20 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5749 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5798 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5017 sources, 28764 KB.
+5017 sources, 28762 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 279 KB |
-| craft | 1722 | 10986 KB |
+| craft | 1722 | 10987 KB |
 | taste | 91 | 276 KB |
 | studies | 2826 | 15309 KB |
-| review-bar | 284 | 1492 KB |
+| review-bar | 284 | 1490 KB |
 | order-steps | 61 | 421 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -46,11 +46,11 @@ Ingest journal: 5749 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10657 KB) are common to every service and copied into this one;
+1796 sources (10655 KB) are common to every service and copied into this one;
 2412 (12658 KB) are shared with some services; 809 (5449 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
-- docs/standards/judge-standards.md (121 KB)
+- docs/standards/judge-standards.md (120 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
 - skills/marketing-analyst/sources.md (67 KB)

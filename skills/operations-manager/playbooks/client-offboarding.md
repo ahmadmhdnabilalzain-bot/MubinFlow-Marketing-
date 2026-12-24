@@ -16,7 +16,7 @@ deletion of client data on its date, and the Managing Director settles deletion
 of the agency's own records (release level, LEDGER 4a).
 
 **Inputs:** signed contract and its term, exit and data clauses
-(counsel reads them, not operations); `access-checklist`;
+(the owner reads them, not operations); `access-checklist`;
 `access-management` inventory; tool inventory; `task-log`; automations
 list; billing status.
 
@@ -36,7 +36,7 @@ release, and an exit review.
 5. Keeps the evidence: who held what, when it moved, who accepted.
 6. Refuses to hold a client-owned asset to settle a payment dispute. The
    dispute goes to the account manager, the Managing Director and
-   counsel [judgment].
+   the owner [judgment].
 
 ## Method, step by step
 
@@ -57,7 +57,7 @@ release, and an exit review.
    - Agency-owned: reporting dashboards the agency built on its own
      templates, SOPs, prompts and agent configuration, rate cards,
      tool seats and licences, working notes.
-   - Mixed (decide with counsel): templates the client paid for;
+   - Mixed (put to the owner): templates the client paid for;
      custom code on the client's site; dashboards connected to the
      client's data.
 3. **Handback in the right order**, one asset at a time:
@@ -150,7 +150,7 @@ The account manager records on 1 December that the term will not renew.
 - Credentials rotated late: a former staff laptop still logs in. Rotate
   the same day.
 - Deleting "to tidy up": forbidden without release.
-- Mixed assets decided in a hurry: read the contract and ask counsel
+- Mixed assets decided in a hurry: read the contract and ask the owner
   before a template or code is claimed or given away.
 - No second admin on the client side: a leaver at the client can lock
   the account again. Ask for two.

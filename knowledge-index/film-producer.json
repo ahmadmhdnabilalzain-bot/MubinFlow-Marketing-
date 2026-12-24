@@ -385,9 +385,9 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"340cbf7bef",
+   "hash":"6722772074",
    "tags":[
-   "step","plan","attempt","shot","ceiling","class","second","takes"
+   "step","attempt","plan","shot","ceiling","class","second","takes"
   ],"sections":[
    [1,1,"Takes and attempt budget"],
    [11,2,"The two routes count differently"],

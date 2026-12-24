@@ -113,7 +113,7 @@ Keep three or fewer objectives a quarter; more is a list, not a focus.
 ### The UAE rules that bound the formal steps
 
 Operations does not apply these; it knows them so it never promises or
-threatens what only the Managing Director and counsel can do.
+threatens what only the Managing Director and the owner can do.
 
 - Private-sector employers may impose a graded ladder: written notice,
   written warning, wage deduction, suspension without pay up to 14

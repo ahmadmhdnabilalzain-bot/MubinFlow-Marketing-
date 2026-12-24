@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Trigger: set up backups; every quarter; after any change of storage,
 tool or person. A backup nobody has restored is a hope, not a backup.
 Not legal advice; client contracts and the data protection law set
-retention, the agency's counsel confirms.
+retention, a doubt is put to the owner.
 
 ## Rule
 

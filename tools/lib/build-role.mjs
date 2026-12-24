@@ -333,8 +333,9 @@ const OWNER_TERMS = [
      + ' never a round (4rl). A website client picks when ready, within the'
      + ' day; the build starts at the pick, which is then final (4yc).'],
   ['A cut budget or cut hours',
-   'Restate the real work: show the hours or cost the work needs next to the'
-     + ' hours offered. Never absorb a round into a reserve.'],
+   'Restate the real work: say what the offered budget covers and what it'
+     + ' leaves out. Never show the client our hours, costs or how the work'
+     + ' is made (4bn). Never absorb a round into a reserve.'],
   ['A threat to leave, dispute a payment or publish a complaint',
    'It is a risk: name it, write it down, raise it in writing with your'
      + ' manager, who passes it to the managing director (4rd). Never answer it'

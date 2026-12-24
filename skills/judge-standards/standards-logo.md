@@ -12,24 +12,6 @@ Aspects, each scored against the best reference:
 - layout: grid, hierarchy, section order and spacing
 - icons: the icon set: weight, style and consistency
 - texture: surface, grain and depth
-Floor guidelines, each met or not met:
-- type-pair-job: Use one display face for headlines and one plain face for
-  facts, with three to five sizes in use across the page.
-- colour-text-contrast: Body text reaches a contrast of 4.5:1 against its
-  ground, and button text reaches 4.5:1 against the button.
-- img-own-art: A real product, place or person is shown from the client's own
-  photograph, with approval for people; other scenes may be generated and
-  checked, never stock.
-- img-one-style: Product pictures share one tinted or flat ground and one
-  studio style, so the range reads as one set.
-- img-product-visible: The first picture shows the thing sold or its real use,
-  so a stranger can tell what the business offers.
-- content-five-seconds: A stranger can say what is sold, and to whom, from the
-  headline, subline or picture within five seconds.
-Picture fit: Every picture shows the business and the subject its own copy
-  names, as a customer of that business would expect to see it. A picture of
-  another business, or of something the copy does not speak of, fails the
-  piece whatever its other scores.
 References it is judged beside: looka.com, brandmark.io, brandcrowd.com,
   skyne.com, marrow.red, vowels.ae, aimstyle.com.
 ```

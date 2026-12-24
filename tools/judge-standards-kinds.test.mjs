@@ -20,7 +20,13 @@ const block = (kind) => c.marketingStandardsBlock({ kind,
 test('web floor checks go to web pages only', () => {
   for (const kind of ['post', 'story', 'ad', 'logo', 'email']) {
     assert.doesNotMatch(block(kind), /^- (speed|phone|nav|layout)-/m, kind);
-    assert.match(block(kind), /^- colour-text-contrast:/m, kind);
+    // a bare logo carries no page or picture floor check at all
+    if (kind === 'logo') {
+      assert.doesNotMatch(block(kind),
+        /^- (img|type|colour|content)-/m, kind);
+    } else {
+      assert.match(block(kind), /^- colour-text-contrast:/m, kind);
+    }
   }
   for (const kind of ['page', 'card-page', 'concept']) {
     assert.match(block(kind), /^- speed-lcp:/m, kind);

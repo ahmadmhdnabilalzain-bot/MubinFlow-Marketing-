@@ -161,7 +161,7 @@ spending on it, and more items from the same folder are queued.
 5. **Hide, never delete.** The channel's owner (the social media
    manager) hides the post, or sets it to visible only to the
    administrators, and hides the single comment that names a person,
-   after capture. A hidden item can be restored and shown to counsel;
+   after capture. A hidden item can be restored and shown to the owner;
    a deleted one cannot.
 6. **Stop the spend, through its owner.** The boost rule belongs to the
    performance lead: ask them to pause it. If there is no answer in 15
@@ -171,7 +171,7 @@ spending on it, and more items from the same folder are queued.
    in 65 minutes the rate is about AED 1,700 an hour, and a cap of AED
    5,000 is reached about 1 hour 50 after 08:05, near 09:55.
 7. **Classify.** A named patient or customer in a post is a data
-   incident: the Managing Director and counsel decide on notice to the
+   incident: the Managing Director and the owner decide on notice to the
    person and to any authority. A claim that needs a clinician or a
    regulator's rules ("guaranteed") is not judged by operations; say it
    needed that review first.
@@ -269,7 +269,7 @@ Pick the route by the severity and who can see it [judgment].
 
 - Full severity roles fit a public or paid-media incident. They do not
   fit a one-agent slip caught at the gate: log it and move on.
-- Counsel reads any claim of binding or compliance; do not state a
+- The owner reads any claim of binding or compliance; do not state a
   legal position yourself.
 - Trap: a blame review. The review record names the cause and the
   control, not a person.

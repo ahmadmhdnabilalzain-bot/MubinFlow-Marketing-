@@ -47,7 +47,7 @@ Detection, escalation, notice to client in hours, contact.
 One entry per control: plan, owner, date.
 
 ## Questions passed on
-Clauses for counsel or the Managing Director: liability, audit,
+Clauses put to the owner or the Managing Director: liability, audit,
 penalty, indemnity.
 
 ## Sign-off
