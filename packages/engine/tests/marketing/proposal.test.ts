@@ -4,8 +4,7 @@ import {
   MARKETING_FIXED_PRICES, MARKETING_NOT_OFFERED, MARKETING_NO_PRICE_TEXT,
   marketingCheckFixedLine, marketingFixedPriceFils,
   marketingMarginFlag, marketingTalentPriceFils,
-  marketingApplyDiscount,
-  marketingMaxDiscountFils, marketingPieceApiMicros,
+  marketingPieceApiMicros,
   marketingProposalPrice,
 } from "../../src/marketing";
 
@@ -74,28 +73,6 @@ describe("proposal price (4ml: never cost times a number)", () => {
       .toMatchObject({ code: "bad-piece" });
     expect(marketingProposalPrice({ rate, items: [{ item: "website",
       count: 0 }] })).toMatchObject({ code: "bad-line" });
-  });
-});
-
-describe("discount", () => {
-  const base = { priceFils: 10_000, costFils: 2_000 };
-  it("refuses every discount", () => {
-    for (const discountFils of [1, 2_000, 10_000]) {
-      expect(marketingApplyDiscount({ ...base, discountFils,
-        floorBps: 6_000 })).toMatchObject({ ok: false,
-        code: "no-discount" });
-    }
-  });
-  it("returns the price unchanged for no discount", () => {
-    expect(marketingApplyDiscount({ ...base, discountFils: 0 }))
-      .toMatchObject({ ok: true, newPriceFils: 10_000, marginBps: 8_000 });
-  });
-  it("allows no discount at any margin", () => {
-    expect(marketingMaxDiscountFils(10_000, 2_000, 6_000)).toBe(0);
-  });
-  it("still refuses bad amounts", () => {
-    expect(marketingApplyDiscount({ ...base, discountFils: 10_001 }))
-      .toMatchObject({ code: "bad-amount" });
   });
 });
 

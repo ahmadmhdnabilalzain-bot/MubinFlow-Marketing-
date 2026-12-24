@@ -3,7 +3,7 @@
 // no invoice chasing; hosting is never sold.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const read = (f) => readFileSync(new URL(`../${f}`, import.meta.url),
   'utf8');
@@ -29,9 +29,18 @@ test('no action chases an invoice or sends a discount', () => {
 
 test('a request outside the order waits for no price', () => {
   const src = read('packages/contract/src/marketing-product-adjust.ts');
-  assert.doesNotMatch(src, /awaiting-quote|"quoted"|ownerPriceFils/);
+  // the old state names stay only under `was`, a stored record's past
+  assert.match(src, /REQUEST_ROUTING_STATES = \["recorded"\]/);
+  assert.doesNotMatch(src, /ownerPriceFils/);
   for (const l of ['en', 'ar']) {
     const m = read(`apps/web/src/messages/${l}.json`);
     assert.doesNotMatch(m, /"requestRoutings"|"askPrice"|"quoted":/, l);
   }
+});
+
+// 4qs: there is no discount anywhere, so there is nothing to work one out.
+test('no discount module is left', () => {
+  assert.equal(existsSync(new URL(
+    '../packages/engine/src/marketing/proposal-discount.ts',
+    import.meta.url)), false);
 });
