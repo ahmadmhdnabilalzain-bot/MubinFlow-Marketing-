@@ -1,6 +1,11 @@
 # The request sheet
 
 Verified: 2026-12-14
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
 its own attempt blocks. The sheet lets the operator see what was

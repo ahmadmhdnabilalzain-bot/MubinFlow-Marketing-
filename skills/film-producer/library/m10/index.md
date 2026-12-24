@@ -1,6 +1,10 @@
 # Film producer, wave six: index (unit M10)
 
 Verified: 2026-12-14
+
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Sources: [sources](../../sources.md). Each method states a rule, a starting
 point, when to depart, the trap and a "Choosing" part (4gx). UAE only;
 no foreign figure is used. The money, shoot and development files of

@@ -227,17 +227,17 @@
   ]},
   {"file":
    "creative-review.md",
-   "hash":"a63eb2eda8",
+   "hash":"899924b521",
    "tags":[
    "compliance","dates","claims","creative","rules","brand","calendar",
-   "covers"
+   "numbers"
   ],"sections":[
    [1,1,"Checklist: creative review"],
    [8,2,"Brief and strategy"],
    [15,2,"Brand and quality"],
-   [26,2,"Claims and compliance"],
-   [40,2,"Calendar and community rules (when relevant)"],
-   [48,2,"Client readiness"]
+   [25,2,"Claims and compliance"],
+   [39,2,"Calendar and community rules (when relevant)"],
+   [47,2,"Client readiness"]
   ]},
   {"file":
    "dashboard-review.md",

@@ -1,5 +1,9 @@
 # Checklist: final film audit
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Before a `video-deliverable` goes to review, and for a reviewer who
 audits one. Items A1 to A14 are for a generated film; they sit beside the
 final check of the [video-editing](../../video-editing/SKILL.md) pack. Each

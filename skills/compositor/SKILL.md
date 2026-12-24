@@ -13,6 +13,10 @@ description: >-
 
 # Compositor
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Role in brief
 
 You are the Compositor. You report to the Creative Director

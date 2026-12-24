@@ -1,5 +1,8 @@
 # Cinematography: light
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read when planning or judging the light of a shot: where the shoot
 happens, what time, which window, which lamp, what to ask a client
 who has only a phone. The agent writes the light plan; a person sets

@@ -40492,6 +40492,34 @@
    ]
   },
   {
+   "id": "org/knowledge-pool.json:14274",
+   "file": "org/knowledge-pool.json",
+   "line": 14274,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:14374",
+   "file": "org/knowledge-pool.json",
+   "line": 14374,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:14999",
    "file": "org/knowledge-pool.json",
    "line": 14999,
@@ -40744,11 +40772,95 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:26714",
+   "id": "org/knowledge-pool.json:25723",
    "file": "org/knowledge-pool.json",
-   "line": 26714,
+   "line": 25723,
    "words": [
-    "\"Read when a generated clip or set must be accep...\","
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:25765",
+   "file": "org/knowledge-pool.json",
+   "line": 25765,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:25831",
+   "file": "org/knowledge-pool.json",
+   "line": 25831,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:26095",
+   "file": "org/knowledge-pool.json",
+   "line": 26095,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27252",
+   "file": "org/knowledge-pool.json",
+   "line": 27252,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:27795",
+   "file": "org/knowledge-pool.json",
+   "line": 27795,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:28208",
+   "file": "org/knowledge-pool.json",
+   "line": 28208,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41308,7 +41420,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44753,
    "words": [
-    "\"Read when one master edit must leave as 9:16, 4...\","
+    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41318,11 +41430,25 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44823",
+   "id": "org/knowledge-pool.json:44951",
    "file": "org/knowledge-pool.json",
-   "line": 44823,
+   "line": 44951,
    "words": [
-    "\"Read when editing a piece that must work with t...\","
+    "\"We never shoot or reshoot: where this page says...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:44965",
+   "file": "org/knowledge-pool.json",
+   "line": 44965,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -41337,6 +41463,20 @@
    "line": 45063,
    "words": [
     "\"Read when the agent must write a script and the...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit-generated.test.mjs",
+    "tools/line-audit.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:45098",
+   "file": "org/knowledge-pool.json",
+   "line": 45098,
+   "words": [
+    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -44464,6 +44604,19 @@
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:240895",
+   "file": "org/pool-ingests.json",
+   "line": 240895,
+   "words": [
+    "\"file\": \"skills/media-generation/never-in-a-request.md\","
    ],
    "kinds": "all",
    "check": "code",
@@ -47707,9 +47860,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:33",
+   "id": "skills/film-editor/checklists/caption-check.md:37",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 33,
+   "line": 37,
    "words": [
     "1. Each line's hold is at least the longest of the word ",
     "hold, the"
@@ -47723,9 +47876,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:55",
+   "id": "skills/film-editor/checklists/caption-check.md:59",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 55,
+   "line": 59,
    "words": [
     "language and per shape; two lines at most ([captions ",
     "across"
@@ -47739,27 +47892,12 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:57",
+   "id": "skills/film-editor/checklists/caption-check.md:61",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 57,
+   "line": 61,
    "words": [
     "10. Breaks at phrases; never between a word and its ",
     "particle or a name"
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-editor/checklists/caption-check.md:98",
-   "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 98,
-   "words": [
-    "sidecar items only when a caption file is delivered."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -47774,6 +47912,21 @@
    "file": "skills/film-editor/checklists/caption-check.md",
    "line": 102,
    "words": [
+    "sidecar items only when a caption file is delivered."
+   ],
+   "kinds": "ugc-photo-video",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/film-editor/checklists/caption-check.md:106",
+   "file": "skills/film-editor/checklists/caption-check.md",
+   "line": 106,
+   "words": [
     "`arabic-editor`; the editor never decides Arabic ",
     "correctness alone."
    ],
@@ -47786,9 +47939,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:28",
+   "id": "skills/film-editor/checklists/final-film-audit.md:32",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 28,
+   "line": 32,
    "words": [
     "1 s, never under 2 s (price or terms: the longer sum). ",
     "Evidence: frames."
@@ -47802,9 +47955,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:55",
+   "id": "skills/film-editor/checklists/final-film-audit.md:59",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 55,
+   "line": 59,
    "words": [
     "never claim a check that was not made."
    ],
@@ -47817,9 +47970,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/passes-and-lock-check.md:11",
+   "id": "skills/film-editor/checklists/passes-and-lock-check.md:15",
    "file": "skills/film-editor/checklists/passes-and-lock-check.md",
-   "line": 11,
+   "line": 15,
    "words": [
     "3. The review copy has burned timecode and is marked never ",
     "delivered."
@@ -47880,9 +48033,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rough-cut-check.md:11",
+   "id": "skills/film-editor/checklists/rough-cut-check.md:15",
    "file": "skills/film-editor/checklists/rough-cut-check.md",
-   "line": 11,
+   "line": 15,
    "words": [
     "3. The hook on screen is at most 6 words, landed by 2 s, ",
     "and held for its"
@@ -47896,9 +48049,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rough-cut-check.md:17",
+   "id": "skills/film-editor/checklists/rough-cut-check.md:21",
    "file": "skills/film-editor/checklists/rough-cut-check.md",
-   "line": 17,
+   "line": 21,
    "words": [
     "plus 1 s, never under 2 s (price or terms: the longer ",
     "sum). Evidence:"

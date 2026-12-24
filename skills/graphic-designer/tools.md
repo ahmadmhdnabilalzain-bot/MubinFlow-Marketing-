@@ -51,7 +51,7 @@ limits change; read the live page before relying on a limit.
   Server [S52]. The Middle Eastern edition gives Arabic shaping and
   justification [unverified].
 - After Effects: animated banners and video covers; H.264 for video, a
-  PNG sequence then gifski for GIF; command-line render with aerender
+  PNG sequence (we export no GIF); command-line render with aerender
   [judgment].
 - Express: quick resizes and templates for non-designers [judgment].
 - Pitfall: Photoshop smart-object and live-font files need the client

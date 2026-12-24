@@ -1,5 +1,9 @@
 # Revideo and Motion Canvas: generator-style canvas scenes
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when a piece is written as a sequence of awaited animations on a
 2D scene graph (Revideo 0.11.0, Motion Canvas 3.17.2, both MIT), or
 when a quick draft is wanted. For Arabic lettering or alpha-heavy

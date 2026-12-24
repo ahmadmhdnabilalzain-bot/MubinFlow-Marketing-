@@ -1,5 +1,9 @@
 # Plates and elements by model
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when writing the picture request or film clip prompt for a
 background plate, backdrop, looping steam or texture clip, transparent
 element or logo reveal clip, made by Muse Video 2.0, Happy Wan or Nano

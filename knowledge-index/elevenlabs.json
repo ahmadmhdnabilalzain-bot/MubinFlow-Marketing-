@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"910b5c7ef8",
+   "hash":"4f2315660f",
    "tags":[
    "read","voice","calls","models","audio","every","music","speech"
   ],"sections":[
@@ -75,9 +75,9 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"4f74f1213b",
+   "hash":"c9c869da50",
    "tags":[
-   "dubbing","language","project","languages","target","transcript",
+   "dubbing","language","project","target","languages","transcript",
    "audio","video"
   ],"sections":[
    [1,1,"Dubbing"],
@@ -87,8 +87,8 @@
    [56,2,"Limits and behaviour"],
    [74,2,"Price"],
    [81,2,"When to use it"],
-   [93,2,"Traps"],
-   [111,2,"Choosing"]
+   [94,2,"Traps"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "errors-and-recovery.md",
@@ -154,7 +154,7 @@
   ]},
   {"file":
    "music-craft.md",
-   "hash":"710ada9674",
+   "hash":"3d1e9c6180",
    "tags":[
    "prompt","instrumental","track","answers","judgment","voice","words",
    "drums"
@@ -244,7 +244,7 @@
   ]},
   {"file":
    "sound-effects.md",
-   "hash":"c58bf3703e",
+   "hash":"673102be00",
    "tags":[
    "loop","prompt","judgment","sound","music","effects","clip","count"
   ],"sections":[
@@ -366,7 +366,7 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"ea801f3b89",
+   "hash":"7dd393d81f",
    "tags":[
    "music","voice","terms","plan","rights","client","consent","output"
   ],"sections":[
@@ -374,12 +374,12 @@
    [11,2,"Ownership of what you make"],
    [21,2,"Training and data"],
    [46,2,"Commercial use"],
-   [70,2,"What may not go in a prompt (music)"],
-   [78,2,"Voices, consent and impersonation"],
-   [97,2,"Disclosure and marking"],
-   [110,2,"Traps"],
-   [125,2,"Choosing"],
-   [138,2,"Operating rules"]
+   [69,2,"What may not go in a prompt (music)"],
+   [77,2,"Voices, consent and impersonation"],
+   [96,2,"Disclosure and marking"],
+   [109,2,"Traps"],
+   [124,2,"Choosing"],
+   [137,2,"Operating rules"]
   ]},
   {"file":
    "transcription-and-alignment.md",
@@ -414,9 +414,9 @@
   ]},
   {"file":
    "voice-job-router.md",
-   "hash":"16c2a3c945",
+   "hash":"166a7cb484",
    "tags":[
-   "voice","dubbing","changer","isolation","consent","recording","right",
+   "voice","dubbing","changer","isolation","recording","right","consent",
    "file"
   ],"sections":[
    [1,1,"Which tool for a voice job: isolation, changer or dubbi…"],
@@ -462,17 +462,17 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"29857a5da2",
+   "hash":"54bc0f7b5c",
    "tags":[
    "voice","clients","line","arabic","characters","example","music",
    "brand"
   ],"sections":[
    [1,1,"Worked examples"],
    [10,2,"Example 1: Rimal Roastery, 15-second reel voice-over an…"],
-   [52,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
-   [90,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
-   [116,2,"Choosing, as the examples show"],
-   [133,2,"Traps"]
+   [53,2,"Example 2: Daleel Home Care, 20-second Arabic ad read (…"],
+   [91,2,"Example 3: Tharwa Advisory, 12-second LinkedIn audio cl…"],
+   [117,2,"Choosing, as the examples show"],
+   [134,2,"Traps"]
   ]}
  ]}
 ]}
