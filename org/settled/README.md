@@ -10,6 +10,8 @@ the topic files.
 - **A clash nobody settled** (5bh): the higher standard holds, in visuals
   above all. The owner's own decisions stand first, and none of his noes is
   loosened by it.
+- **Hiring**: the agency hires no staff; capacity is agent runs, the
+  queue and an honest new date. Hiring steps are advice for a client.
 - **Sends to a list**: none on any channel, SMS too (4uf); the only mail is
   the order's own service mail. What the packs know of it is advice.
 - **Money moved by hand** (DIR01 to DIR03): never. No results bonus on top

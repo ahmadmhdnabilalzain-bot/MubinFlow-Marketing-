@@ -3145,23 +3145,7 @@
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `read-and-back-up-client-host`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
    "item": "#### `change-dns-and-mail-records`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `delete-stored-host-access`",
    "services": [
     "website"
    ],
@@ -3266,7 +3250,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `test-programme`",
    "services": [
     "website"

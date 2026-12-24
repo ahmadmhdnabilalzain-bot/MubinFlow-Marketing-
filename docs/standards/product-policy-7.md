@@ -2,20 +2,6 @@
 
 Part 7 of 9.
 
-#### `win-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, assessment-social, assessment-copy, assessment-design,
-assessment-arabic, assessment-search, assessment-paid, assessment-conversion,
-assessment-lifecycle, assessment-website.
-
-#### `research-dossier`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
 #### `competitor-watch`
 Service: always. Cadence: monthly.
 Client approval: none. Release: no.
@@ -283,3 +269,16 @@ Service: organic-social. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: content-calendar, copy-deliverable, design-deliverable.
+
+#### `engagement-log`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: community-rules.
+
+#### `social-report`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: publishing-log, measurement-plan, engagement-log
+(agency-handles-replies).

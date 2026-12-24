@@ -2,19 +2,6 @@
 
 Part 8 of 9.
 
-#### `engagement-log`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: community-rules.
-
-#### `social-report`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: publishing-log, measurement-plan, engagement-log
-(agency-handles-replies).
-
 #### `assessment-paid`
 Service: paid. Cadence: once.
 Client approval: none. Release: no.
@@ -284,3 +271,15 @@ Screen: not in the product.
 Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
 copy-deliverable (email-carries-copy), design-deliverable
 (email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
+
+#### `logo-brief`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: queue, with the action it feeds.
+Needs: client-brief.
+
+#### `logo-routes`
+Service: logo-identity. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: concepts.
+Needs: logo-brief, arabic-brand-sheet (mark-carries-arabic).

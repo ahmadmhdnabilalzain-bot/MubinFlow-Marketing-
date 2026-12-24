@@ -6,21 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-89 commits touched the pool's map, scope, cards or door in the last day:
-- Join languages, dates and the film's own approval; refresh
-- Regenerate after the merge
+95 commits touched the pool's map, scope, cards or door in the last day:
 - Refresh generated files
+- Join languages, dates and the film's own approval; refresh
+- Pool proof: claims are listed only; unreachable files given a road
+- Mend ten found faults, each with a test that fails if it returns
 - Keep the tested social rule; refresh generated files
+- Regenerate after the merge
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
 - Mend two links of the packs; a worker refreshes the row of what it edits
 - Record the edited files as ingested; refresh generated files
-- Handover rewritten whole; join the night's reviews
-- Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 841 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 854 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 434 KB | 111204 |
-| review | 271 KB | 69395 |
-| plan | 236 KB | 60354 |
-| study | 560 KB | 143385 |
-| all | 229 KB | 58740 |
+| make | 434 KB | 111211 |
+| review | 271 KB | 69402 |
+| plan | 236 KB | 60361 |
+| study | 560 KB | 143392 |
+| all | 229 KB | 58747 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 448014 | 112004 |
+| stable door prefix (cached) | 448039 | 112010 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

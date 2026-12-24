@@ -2,18 +2,6 @@
 
 Part 5 of 9.
 
-#### `grant`
-Performed by: the person who makes the grant.
-Make a standing release no plan document creates.
-Grants: test-programme (client), research-pull-rules (client),
-template-reexport-rules (client), ops-queue-rules (operator).
-
-#### `change`
-Performed by: the client.
-Gesture: confirm.
-See work outside the order; add it as a new order.
-Documents: request-routing.
-
 #### `library`
 Performed by: the client.
 Look through approved media not yet posted.
@@ -286,3 +274,13 @@ Holds when in scope: paid-social, paid-search.
 Row: learning-log needs lifecycle-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: email-and-messaging.
+
+#### `service-sold-alone`
+Row: request-routing needs service-plan (signed-off).
+When: the client bought one service alone.
+Holds when in scope: standalone.
+
+#### `site-is-upgrade`
+Row: council-record needs assessment-website (signed-off).
+When: the job upgrades an existing website.
+Holds when in scope: the client's profile says so.
