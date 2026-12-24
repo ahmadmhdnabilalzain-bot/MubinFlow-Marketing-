@@ -11,7 +11,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { barFor } from './sector-bar.mjs';
 import { barFirst } from './sector-bar-wins.mjs';
-import { MAKING_ROLES, studiesProblem } from './sector-bar-studies.mjs';
+import { MAKING_ROLES, studiesProblem, withoutHousekeeping }
+  from './sector-bar-studies.mjs';
 import { currentScope } from './judging-hold.mjs';
 
 export class BarRefusal extends Error {
@@ -83,7 +84,7 @@ const JUDGE_HOW = ['After your answer, even where you are told to answer '
 
 const studyText = (bar) => ['### The studies of the sector\'s sites, whole '
   + '(recipes included)', '', ...bar.studies.flatMap((s) =>
-  [`#### From ${s.rel}`, s.text.trim(), ''])];
+  [`#### From ${s.rel}`, withoutHousekeeping(s.text).trim(), ''])];
 
 /** The text a website seat receives: the guides, whole, the studies for
  * a making seat, and how to say what was met. */

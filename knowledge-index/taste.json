@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fe97f29eb2",
+   "hash":"e4a785ceec",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -12,7 +12,7 @@
    [57,2,"Definition of done"],
    [66,2,"Router"],
    [97,2,"Studied library"],
-   [115,2,"Routing from agents"]
+   [117,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -2274,6 +2274,201 @@
    [59,2,"Suits and does not suit"]
   ]}
  ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "any-site.md",
+   "hash":"eaf4197f7e",
+   "tags":[
+   "websites","craft","library","web-developer","every","chapters","film",
+   "page"
+  ],"sections":[
+   [1,1,"Any website: the minimum we make"],
+   [13,2,"Yes or no, from looking"],
+   [52,2,"Principles for a scene"],
+   [63,2,"How it still sells"],
+   [71,2,"Weak versions"],
+   [79,2,"How to build it"],
+   [99,2,"What a small UAE client can have"],
+   [114,2,"Also"]
+  ]},
+  {"file":
+   "automotive-mobility.md",
+   "hash":"9e4801f35f",
+   "tags":[
+   "film","picture","scrolling","pages","vehicle","moves","paint","price"
+  ],"sections":[
+   [1,1,"Sector bar: automotive and mobility"],
+   [13,2,"Points a site must meet"],
+   [71,2,"Principles for a scene (never a scene to copy)"],
+   [79,2,"How it still sells"],
+   [85,2,"Typical weak versions"],
+   [93,2,"How to build it"],
+   [109,2,"What a small UAE client can have"],
+   [119,2,"Also"]
+  ]},
+  {"file":
+   "climate-sustainability-non-profit.md",
+   "hash":"c51fb916f6",
+   "tags":[
+   "floema","animal","fishing","futures","film","globe","every","scene"
+  ],"sections":[
+   [1,1,"Climate, sustainability and non-profit: the minimum web…"],
+   [12,2,"Yes or no, from looking"],
+   [86,2,"Also"],
+   [100,2,"Principles for a scene"],
+   [112,2,"How it still sells"],
+   [121,2,"Weak versions"],
+   [131,2,"What a small UAE client can have"],
+   [150,2,"How to build it"]
+  ]},
+  {"file":
+   "energy-industrial-engineering.md",
+   "hash":"ffec54afa1",
+   "tags":[
+   "line","filmed","camera","machine","craft","library","model","part"
+  ],"sections":[
+   [1,1,"Energy, industrial and engineering: the minimum website"],
+   [14,2,"Yes or no, from looking"],
+   [79,2,"Principles for a scene"],
+   [88,2,"How it still sells"],
+   [97,2,"Weak versions"],
+   [105,2,"How to build it"],
+   [161,2,"What a small UAE client can have"],
+   [176,2,"Also"]
+  ]},
+  {"file":
+   "finance-commodities-web3.md",
+   "hash":"c36da37a79",
+   "tags":[
+   "chapters","words","painted","light","camera","craft","library",
+   "screen"
+  ],"sections":[
+   [1,1,"Finance, commodities and Web3: the minimum website"],
+   [13,2,"Yes or no, from looking"],
+   [89,2,"Principles for a scene"],
+   [99,2,"How it still sells"],
+   [110,2,"Weak versions"],
+   [119,2,"How to build it"],
+   [182,2,"What a small UAE client can have"],
+   [198,2,"Also"]
+  ]},
+  {"file":
+   "food-beverage-culinary.md",
+   "hash":"5b9167b219",
+   "tags":[
+   "land","good","meat","santioni","chartogne","kombu","screen","umami"
+  ],"sections":[
+   [1,1,"Food, beverage and culinary: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [104,2,"Also"],
+   [121,2,"Principles for a scene"],
+   [134,2,"How it still sells"],
+   [143,2,"Weak versions"],
+   [157,2,"What a small UAE client can have"],
+   [181,2,"How to build it"]
+  ]},
+  {"file":
+   "gaming-sports-entertainment.md",
+   "hash":"20585a81eb",
+   "tags":[
+   "lando","norris","star","atlas","messenger","tracing","siena","screen"
+  ],"sections":[
+   [1,1,"Gaming, sports and entertainment: the minimum website"],
+   [14,2,"Yes or no, from looking"],
+   [99,2,"Also"],
+   [117,2,"Principles for a scene"],
+   [133,2,"How it still sells"],
+   [141,2,"Weak versions"],
+   [153,2,"What a small UAE client can have"],
+   [177,2,"How to build it"]
+  ]},
+  {"file":
+   "healthcare-biotech-wellness.md",
+   "hash":"488b9a71db",
+   "tags":[
+   "object","every","camera","model","words","never","organ","room"
+  ],"sections":[
+   [1,1,"Sector bar: healthcare, biotech and wellness"],
+   [12,2,"Points a site must meet"],
+   [71,2,"Principles for a scene (never a scene to copy)"],
+   [80,2,"How it still sells"],
+   [88,2,"Typical weak versions"],
+   [97,2,"How to build it"],
+   [113,2,"What a small UAE client can have"],
+   [122,2,"Also"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"6124fac79e",
+   "tags":[
+   "website","floor","sector","any-site","automotive",
+   "automotive-mobility","bars","beverage"
+  ],"sections":[
+   [1,1,"Sector bars: what a website must reach"]
+  ]},
+  {"file":
+   "luxury-fashion-watchmaking.md",
+   "hash":"9be8d7d6ae",
+   "tags":[
+   "product","scene","colour","light","camera","least","opening","pages"
+  ],"sections":[
+   [1,1,"Sector bar: luxury, fashion and watchmaking"],
+   [16,2,"Points a site must meet"],
+   [76,2,"Principles for a scene (never a scene to copy)"],
+   [86,2,"How it still sells"],
+   [92,2,"Typical weak versions"],
+   [100,2,"How to build it"],
+   [118,2,"What a small UAE client can have"],
+   [128,2,"Also"]
+  ]},
+  {"file":
+   "museums-culture-education.md",
+   "hash":"9fbd96bd5d",
+   "tags":[
+   "monet","artis","benno","eclipse","penderecki","chapters","trio",
+   "film"
+  ],"sections":[
+   [1,1,"Museums, culture and education: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [100,2,"Also"],
+   [114,2,"Principles for a scene"],
+   [125,2,"How it still sells"],
+   [133,2,"Weak versions"],
+   [143,2,"What a small UAE client can have"],
+   [166,2,"How to build it"]
+  ]},
+  {"file":
+   "real-estate-architecture-hospitality.md",
+   "hash":"78106560e1",
+   "tags":[
+   "place","phone","screen","home","never","price","renders","colours"
+  ],"sections":[
+   [1,1,"Sector bar: real estate, architecture and hospitality"],
+   [11,2,"Points a site must meet"],
+   [68,2,"Principles for a scene (never a scene to copy)"],
+   [78,2,"How it still sells"],
+   [85,2,"Typical weak versions"],
+   [93,2,"How to build it"],
+   [111,2,"What a small UAE client can have"],
+   [122,2,"Also"]
+  ]},
+  {"file":
+   "tech-ai-saas.md",
+   "hash":"be76284cac",
+   "tags":[
+   "cards","page","change","craft","library","product","web-developer",
+   "seen"
+  ],"sections":[
+   [1,1,"Tech, AI and SaaS: the minimum website"],
+   [15,2,"Yes or no, from looking"],
+   [81,2,"Principles for a scene"],
+   [91,2,"How it still sells"],
+   [101,2,"Weak versions"],
+   [109,2,"How to build it"],
+   [167,2,"What a small UAE client can have"],
+   [184,2,"Also"]
+  ]}
+ ]},
  {"dir":"library/social","files":[
   {"file":
    "apple-airpods-pro.md",
@@ -3307,6 +3502,37 @@
    [207,2,"Where this stands"]
   ]},
   {"file":
+   "dior-rouge-dior.md",
+   "hash":"06a4e35378",
+   "tags":[
+   "films","product","cards","opened","scrolling","page","case","unseen"
+  ],"sections":[
+   [1,1,"Rouge Dior (Christian Dior Parfums)"],
+   [25,2,"1. Page list"],
+   [34,2,"2. Arrival"],
+   [43,2,"3. Shot list"],
+   [68,2,"4. Models and scenes"],
+   [74,2,"5. Materials, light, effects"],
+   [83,2,"6. Colour and theme"],
+   [89,2,"7. Type"],
+   [96,2,"8. Layout"],
+   [103,2,"9. Menu and moving about"],
+   [110,2,"10. Page changes"],
+   [114,2,"11. Buttons, links, cursor"],
+   [127,2,"12. Play"],
+   [135,2,"13. Pictures and film"],
+   [144,2,"14. Sound"],
+   [153,2,"15. Words"],
+   [158,2,"16. How it sells"],
+   [165,2,"17. Phone"],
+   [178,2,"18. Speed"],
+   [183,2,"19. The owner's words"],
+   [192,2,"20. Why it feels expensive"],
+   [203,2,"21. For our agents"],
+   [220,2,"Second look"],
+   [232,2,"Where this stands"]
+  ]},
+  {"file":
    "esa-eclipse-trio.md",
    "hash":"11ad53ac1f",
    "tags":[
@@ -3892,7 +4118,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"ae18aa07f1",
+   "hash":"be0c6288ca",
    "tags":[
    "seen","pages","sites","arabic","study","kind","rounds","tool"
   ],"sections":[
@@ -3908,13 +4134,13 @@
    [289,3,"automotive-mobility"],
    [299,3,"real-estate-architecture-hospitality"],
    [309,3,"luxury-fashion-watchmaking"],
-   [319,3,"finance-commodities-web3"],
-   [329,3,"tech-ai-saas"],
-   [339,3,"healthcare-biotech-wellness"],
-   [349,3,"energy-industrial-engineering"],
-   [359,3,"food-beverage-culinary"],
-   [369,3,"museums-culture-education"],
-   [379,3,"climate-sustainability-non-profit"]
+   [320,3,"finance-commodities-web3"],
+   [330,3,"tech-ai-saas"],
+   [340,3,"healthcare-biotech-wellness"],
+   [350,3,"energy-industrial-engineering"],
+   [360,3,"food-beverage-culinary"],
+   [370,3,"museums-culture-education"],
+   [380,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",

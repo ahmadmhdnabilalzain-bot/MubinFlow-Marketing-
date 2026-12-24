@@ -111,6 +111,8 @@ of work; learn the technique, never copy the design.
   read when planning or judging a post, carousel or campaign.
 - [Websites](library/websites/index.md): read when designing or
   judging a website; 41 live sites studied by eye, with ten patterns.
+- [Sector bars](library/sector-bars/index.md): read when making or
+  judging a website; what any site, and each sector, must reach.
 
 ## Routing from agents
 

@@ -315,6 +315,7 @@ on screen; the study wins where it differs from the pool.
 | [Gucci Dive](gucci-dive.md) | browser game |
 | [Moncler Grenoble](moncler-mondogenius.md) | online fashion show |
 | [Dior Sauvage and Parfums](dior-dioriviera.md) | collection world |
+| [Rouge Dior](dior-rouge-dior.md) | product launch page |
 
 ### finance-commodities-web3
 
