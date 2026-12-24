@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676569
+   "bytes": 15676677
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199311
+   "bytes": 11199370
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885215
+   "bytes": 12885323
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847745
+   "bytes": 13847853
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249480
+   "bytes": 11249878
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128821
+   "bytes": 6128992
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523816
+   "bytes": 10524214
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565670
+   "bytes": 6565841
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168287
+   "bytes": 11168685
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173544
+   "bytes": 10173942
   },
   "website/order-steps": {
    "files": 61,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433216
+   "bytes": 5433324
   },
   "seo-geo/studies": {
    "files": 814,
@@ -14344,9 +14344,9 @@
       "character-modelling-retopo.md": [
        "Characters: getting a body that can deform",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "347d23fbe0320edb",
+       "d55b3d9d21e2b0d2",
        "studies",
-       10276
+       10384
       ],
       "character-rigging-skinning.md": [
        "Characters: rigs, skinning, faces and shape keys",
@@ -29458,9 +29458,9 @@
       "editable-masters-and-tools.md": [
        "Framework: editable masters and the outside tools",
        "Verified: 2026-12-14",
-       "14716b09030b09cb",
+       "c92d666d5607b597",
        "studies",
-       4356
+       4415
       ],
       "gulf-identity-cases.md": [
        "Framework: Gulf government and heritage identit...",
@@ -32852,9 +32852,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "f8f4fef69c5a3ab3",
+     "25bb4e254978a47f",
      "craft",
-     9132
+     9224
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32915,9 +32915,9 @@
     "fallbacks.md": [
      "Fallbacks and what the client is told",
      "Fallbacks run in order of cost, cheapest first....",
-     "d6e861b964cc88fd",
+     "fd936abec7dbe114",
      "craft",
-     4228
+     4349
     ],
     "film-method.md": [
      "A film is prepared before any request is written",
@@ -33090,16 +33090,16 @@
     "voice.md": [
      "Voice",
      "Verified: 2026-12-06",
-     "1d63e0cef70ccbf9",
+     "e7f4bb2c69367100",
      "craft",
-     8436
+     8502
     ],
     "worked-decisions.md": [
      "Worked decisions",
      "Frames of a video: no Claude agent reads them (...",
-     "55a31fe2a73954dd",
+     "37bb1bfeacf7ad79",
      "craft",
-     5834
+     5874
     ]
    },
    "motion-design": {
@@ -34221,9 +34221,9 @@
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
       "Verified: 2026-12-10",
-      "720335fafc3db3b0",
+      "471caeac1025e809",
       "craft",
-      9494
+      9498
      ],
      "confirm-resources.md": [
       "Confirm resources for a new client",
@@ -37322,9 +37322,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "This page is advice for the client's own buying...",
-      "71736efc837064c6",
+      "fe966cc1e0654559",
       "craft",
-      6383
+      6458
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",

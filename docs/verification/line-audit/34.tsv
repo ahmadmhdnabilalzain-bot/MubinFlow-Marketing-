@@ -84,7 +84,7 @@ skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0
 skills/operations-manager/playbooks/bottleneck.md	71	6957252deda9	-	0	Finding the constrained stage and acting on it first
 skills/operations-manager/playbooks/capacity-planning.md	236	88c20ba6d748	-	1	Weekly load arithmetic, the eighty per cent line and fixes
 skills/operations-manager/playbooks/client-offboarding.md	159	e785559a4173	-	0	Handing back client assets, access removal and the deletion list
-skills/operations-manager/playbooks/client-service-levels.md	199	98b38e515ebb	720335fafc3d	1	Triage tiers, response targets, escalation and monthly breach report
+skills/operations-manager/playbooks/client-service-levels.md	199	98b38e515ebb	471caeac1025	1	Triage tiers, response targets, escalation and monthly breach report
 skills/operations-manager/playbooks/confirm-resources.md	158	c93888c4f9e1	-	1	Confirming hours, seats, access and start date for new clients
 skills/operations-manager/playbooks/cost-control.md	77	2ffb1c16654d	-	0	Monthly cost per client, model spend and saving levers
 skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	9ab61f994d66	-	1	Cost per approved piece and WhatsApp send pricing advice

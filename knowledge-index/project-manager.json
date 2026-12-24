@@ -1387,17 +1387,17 @@
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"e370b90d2c",
+   "hash":"fbb0e85d70",
    "tags":[
    "supplier","date","brief","client","manager","booking","number",
    "quote"
   ],"sections":[
    [1,1,"Supplier and vendor booking"],
-   [28,2,"Steps"],
-   [86,2,"Quote against a cap with VAT"],
-   [94,2,"Events and installations: route"],
-   [100,2,"Failures"],
-   [109,2,"Worked example (Rimal Roastery)"]
+   [29,2,"Steps"],
+   [87,2,"Quote against a cap with VAT"],
+   [95,2,"Events and installations: route"],
+   [101,2,"Failures"],
+   [110,2,"Worked example (Rimal Roastery)"]
   ]},
   {"file":
    "tender-costing.md",

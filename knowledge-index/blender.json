@@ -1584,23 +1584,24 @@
   ]},
   {"file":
    "character-modelling-retopo.md",
-   "hash":"9745238c0f",
+   "hash":"f1b63742f7",
    "tags":[
-   "sculpt","characters","body","blender","edge","scale","never","remesh"
+   "sculpt","characters","body","blender","edge","scale","starting",
+   "never"
   ],"sections":[
    [1,1,"Characters: getting a body that can deform"],
    [23,2,"Choosing"],
    [39,2,"Methods at a glance"],
-   [55,2,"Pick the route"],
-   [79,2,"Concept in 3D, then fix the line-up"],
-   [90,2,"Sculpt to production mesh"],
-   [110,2,"Topology that deforms"],
-   [133,2,"Scale, units and cleanup"],
-   [166,2,"Characters for a UAE audience"],
-   [187,2,"Cost on the rented GPU"],
-   [202,2,"FFmpeg finish"],
-   [209,2,"Failure modes"],
-   [217,2,"Quality gate"]
+   [57,2,"Pick the route"],
+   [81,2,"Concept in 3D, then fix the line-up"],
+   [92,2,"Sculpt to production mesh"],
+   [112,2,"Topology that deforms"],
+   [135,2,"Scale, units and cleanup"],
+   [168,2,"Characters for a UAE audience"],
+   [189,2,"Cost on the rented GPU"],
+   [204,2,"FFmpeg finish"],
+   [211,2,"Failure modes"],
+   [219,2,"Quality gate"]
   ]},
   {"file":
    "character-rigging-skinning.md",

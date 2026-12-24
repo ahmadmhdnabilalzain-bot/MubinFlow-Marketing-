@@ -1269,17 +1269,17 @@
  {"dir":"library/m15","files":[
   {"file":
    "editable-masters-and-tools.md",
-   "hash":"4ffc138775",
+   "hash":"fd2e83e1f9",
    "tags":[
    "masters","tools","file","here","checks","colours","text","arabic"
   ],"sections":[
    [1,1,"Framework: editable masters and the outside tools"],
    [5,2,"When to use"],
    [14,2,"The method"],
-   [56,2,"Starting points"],
-   [62,2,"Depart"],
-   [68,2,"Traps"],
-   [75,2,"Choosing"]
+   [57,2,"Starting points"],
+   [63,2,"Depart"],
+   [69,2,"Traps"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "gulf-identity-cases.md",
