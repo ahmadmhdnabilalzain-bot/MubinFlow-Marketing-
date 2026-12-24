@@ -985,6 +985,22 @@
           "line": 78,
           "says": "example flyer in Gulf",
           "becomes": "state the client asked, or MSA"
+        },
+        {
+          "file": [
+            "skills/copywriter/examples/raha-reopening-platform.md"
+          ],
+          "line": 23,
+          "says": "example writes Gulf warm unasked",
+          "becomes": "state client asked, or MSA"
+        },
+        {
+          "file": [
+            "skills/copywriter/examples/raha-reopening-platform.md"
+          ],
+          "line": 84,
+          "says": "film voice in Gulf",
+          "becomes": "state client asked, or MSA"
         }
       ]
     },
@@ -1309,6 +1325,18 @@
           "line": 56,
           "says": "no length limit",
           "becomes": "say the house limit is 55-60"
+        },
+        {
+          "file": "skills/copywriter/templates/website-copy.md",
+          "line": 47,
+          "says": "title to 60, description to 160",
+          "becomes": "55-60 and 150-155"
+        },
+        {
+          "file": "skills/copywriter/tools.md",
+          "line": 37,
+          "says": "no limit on a title",
+          "becomes": "house limit 55-60"
         }
       ]
     },
