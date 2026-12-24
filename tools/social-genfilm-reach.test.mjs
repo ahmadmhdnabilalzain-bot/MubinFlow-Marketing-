@@ -63,14 +63,14 @@ test('the catalogue row the film is made with can do what the flow '
   assert.equal(c.lip, false);
 });
 test('a reel that asks for retry: a shot that fails its measure is '
-  + 'made again once by the ladder, both takes ride in the zip files and '
-  + 'the seat is told', () => {
+  + 'made again once by the ladder, the takes stay with us and the seat '
+  + 'is told', () => {
   const x = got.retry;
   assert.equal(x.ok, true);
   assert.equal(x.shots, 3);
   assert.deepEqual(x.takes, [[1, false], [2, true]]);
-  assert.deepEqual(x.files, ['p1.mp4', 'p1-s1-take1.mp4',
-    'p1-s1-take2.mp4', 'p1.png']);
+  // ruled 24 December: no retake is handed to the client
+  assert.deepEqual(x.files, ['p1.mp4', 'p1.png']);
   assert.match(x.seat, /Retakes: s1 made twice \(face\), take 2 kept/);
 });
 test('a reel that asks for a score: the order lays it, brings the shots '
