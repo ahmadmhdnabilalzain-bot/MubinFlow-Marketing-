@@ -79,7 +79,8 @@ Built: 1 row. Partly built: 17. Not built: 2. Rows: 20.
 - Proof task: set a post, a banner and a one-page flyer from one scale.
 - Measured by: layout check minimum size and a scale test.
 - Pass line: every size is a step of the scale; no text under 24 px on
-  a 1080 px canvas (running text in a Story 40 px); zero off-scale values. Reference: Bringhurst
+  a 1080 px canvas (running text in a Story 40 px); zero off-scale
+  values. Reference: Bringhurst
   and Tim Brown's modular scale, technique only.
 - State: partly built
 - Backed by: skills/graphic-designer/frameworks/type.md,

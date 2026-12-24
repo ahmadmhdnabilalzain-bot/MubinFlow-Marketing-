@@ -243,3 +243,9 @@ not edited. Faults to mend at source:
   format and packaging in `skills/graphic-designer/` to check.
 - docs/standards/skill-matrix-copywriter.md C14: naming, not sold. Added:
   advice only. Same settled answer.
+- docs/standards/skill-matrix-gulf-reader.md: no word that formal Arabic is
+  the default and dialect only on request. Added at the head. Why: 4rh, 4um.
+- Same file GR12: cleared names "in each Gulf country", "per market". Now
+  checks a client's name for a UAE reader. Why: 4fq; naming not sold. Packs:
+  `frameworks/words-that-shift-meaning.md` ("one word, six markets") in
+  `skills/gulf-reader/` to check against 4fq.
