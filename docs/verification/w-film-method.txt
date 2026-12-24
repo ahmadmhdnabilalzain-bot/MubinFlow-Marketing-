@@ -41,3 +41,11 @@ picture-person judge ids [ 'judge:picture-person' ] film-method true chars
   24635 gaps []
 film-write film-method true 45964
 film-judge film-method true 25044
+
+SECOND RUN, after the hold fix (f244652b1), same command:
+  the run ended by itself; final: p1:reel:held.
+  p1-prepared.json names the same ten missing parts.
+  paid doors reached: none; fal calls: 0.
+  model calls finished: social-write 3, social-repair 2, total 5
+  (first run: 37, ended only by the time limit). No senior seat call.
+  The 2 repairs are of the writer's `applied` ids, before the film.
