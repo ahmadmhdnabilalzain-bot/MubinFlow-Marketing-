@@ -34,7 +34,8 @@ const serverLog = openSync(path.join(out, "server.log"), "a");
 let server: ChildProcess | undefined;
 async function start(extra: Record<string, string> = {}) {
   server = spawn("npx", ["next", "dev", "-p", String(port)], { cwd: WEB,
-    detached: true, stdio: ["ignore", serverLog, serverLog], env: { ...process.env,
+    detached: true,
+    stdio: ["ignore", serverLog, serverLog], env: { ...process.env,
       NODE_OPTIONS: `--import tsx ${extra["PRELOAD"] ?? ""}`,
       MARKETING_RUN_FOLDER: folder, MARKETING_DEV_SIGNIN: "1",
       MARKETING_BASE_PATH: "", MARKETING_CHAT_STANDIN: "1",
