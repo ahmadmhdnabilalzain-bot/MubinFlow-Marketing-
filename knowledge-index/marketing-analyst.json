@@ -901,23 +901,23 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"f8197698b8",
+   "hash":"38af88d111",
    "tags":[
-   "send","rates","read","clicks","cent","list","report","email"
+   "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
    [1,1,"Framework: email and CRM list health, read as an analyst"],
    [6,2,"When to use"],
    [14,2,"What a senior does, in order"],
    [34,2,"The lines a senior holds"],
-   [57,2,"Trend reading"],
-   [63,2,"UAE and Gulf specifics"],
-   [78,2,"Tools"],
-   [87,2,"Common failures and how to catch them"],
-   [96,2,"Worked example: Rimal Roastery newsletter, week 48"],
+   [58,2,"Trend reading"],
+   [64,2,"UAE and Gulf specifics"],
+   [79,2,"Tools"],
+   [88,2,"Common failures and how to catch them"],
+   [97,2,"Worked example: Rimal Roastery newsletter, week 48"],
    [109,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
    [132,2,"Decision rules"],
-   [145,2,"Traps"],
-   [155,2,"Choosing"]
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "llm-assisted-analysis.md",

@@ -44,7 +44,7 @@ Rejected 1: keying. Why: the backdrop is a cream wall, not a screen;
 spill on the amber glass cannot be taken out. Tried: yes (3 frames).
 Rejected 2: regenerate the shot. Why: the label text and the cap
 thread must be exact and the model changed both. Tried: yes (4 runs).
-Reopen when: a green screen day is booked.
+Reopen when: the client sends footage shot on a green screen.
 
 ## Review
 

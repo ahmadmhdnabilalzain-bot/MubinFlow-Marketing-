@@ -9,7 +9,7 @@ gone quiet. It decides whether to build, what the community is for,
 and which model to measure it by. The older
 [building a community](../../frameworks/building-a-brand-community.md)
 holds the launch steps; this file holds the decision before them.
-Starting a community is public: it is prepared for a person's release,
+Starting a community is public: it is prepared for the client's release,
 never started alone.
 
 ## The purpose canvas

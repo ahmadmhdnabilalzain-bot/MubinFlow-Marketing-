@@ -42,8 +42,8 @@ contract end dates, pipeline.
    gross-profit share (for example 35%). [judgment]
 3. Name the niche that stays inside the agency's spine: the services and
    proof the team already holds.
-4. Shorten payment terms for the dominant sector (net 30, or a month in
-   advance) so its late payment cannot hold the cash.
+4. Keep payment in full in advance for every sector (4qs), so late
+   payment cannot hold the cash.
 5. Build the next two sectors in a stated order, each with a trigger
    (for example two written enquiries and a proof case) before the next
    step starts.
@@ -53,7 +53,7 @@ contract end dates, pipeline.
 Worked (fictional): fees AED 6.0m; hospitality 3.3m (55%), gross profit
 62% of the agency's total; trade shows 1.2m; retail 1.5m. Ceiling 40%,
 gross-profit limit 35%: both breached. Spine: hospitality-adjacent
-food and events services. Terms for hospitality: net 30. Build order:
+food and events services. Terms: full price in advance. Build order:
 retail first (trigger: two enquiries and a proof case), then logistics
 (trigger: a retail result). New-logo rate reported apart. [judgment]
 

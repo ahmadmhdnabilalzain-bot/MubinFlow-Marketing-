@@ -4,10 +4,9 @@ Verified: 2026-12-13
 
 Read to write a prompt of several shots that must cut well, in one call
 or in a chain of calls. One example, not a template (4gx), is the
-owner's public reference film [judgment]; its prompt cues and what the film
-did are in [sample patterns](prompt-method.md), and the measured cut
-times are in
-the reference film's edit notes. The editor's
+owner's public reference film [judgment]; its prompt cues are below, and
+what the film did, with the measured cut times, is in `film-editor`
+(`examples/reference-the-fall-cut.md`). The editor's
 rules are in `film-editor` (`frameworks/action-cut-rules.md`); the plan
 comes from `film-producer` (`playbooks/plan-a-multi-shot-action-film.md`).
 

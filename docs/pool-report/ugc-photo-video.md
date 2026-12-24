@@ -20,18 +20,19 @@ measured.
 - Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 - Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 131 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-2830 sources, 17278 KB.
+2830 sources, 17286 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 1512 | 10013 KB |
+| craft | 1512 | 10018 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5425 KB |
+| studies | 988 | 5428 KB |
 | review-bar | 226 | 1256 KB |
 | order-steps | 36 | 253 KB |
 
@@ -44,8 +45,8 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1795 sources (10720 KB) are common to every service and copied into this one;
-834 (5249 KB) are shared with some services; 201 (1325 KB) are this service's
+1794 sources (10717 KB) are common to every service and copied into this one;
+835 (5258 KB) are shared with some services; 201 (1327 KB) are this service's
 own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -100,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 348193 | 87048 |
+| stable door prefix (cached) | 348142 | 87036 |
 | pack list after it | 462 | 116 |
 
 By size, 92.7 per cent of a call is the stable prefix, which a warm call reads

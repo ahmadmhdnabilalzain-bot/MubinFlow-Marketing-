@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"525b7b781b",
+   "hash":"af82117d19",
    "tags":[
    "read","frameworks","playbook","send","email","flows","reporting",
    "stop"
@@ -377,7 +377,7 @@
   ]},
   {"file":
    "pre-send.md",
-   "hash":"81c03bd7fe",
+   "hash":"9a6074cd55",
    "tags":[
    "reads","send","test","release","approved","count","date","every"
   ],"sections":[
@@ -385,7 +385,7 @@
    [9,2,"Audience and consent"],
    [25,2,"Content"],
    [48,2,"Technical"],
-   [57,2,"Release control"]
+   [58,2,"Release control"]
   ]},
   {"file":
    "signoff-review.md",
@@ -419,7 +419,7 @@
   ]},
   {"file":
    "fanar-micro-budget.md",
-   "hash":"3209e52cbb",
+   "hash":"467f5c333c",
    "tags":[
    "month","order","whatsapp","three","budget","build","instead","mariam"
   ],"sections":[
@@ -485,7 +485,7 @@
   ]},
   {"file":
    "rimal-roastery-flows.md",
-   "hash":"0dcefdafd0",
+   "hash":"a93c91df85",
    "tags":[
    "orders","email","crm-email-specialist","cent","contacts","flows",
    "hours","shopify"
@@ -522,21 +522,21 @@
   ]},
   {"file":
    "tharwa-nurture-scoring.md",
-   "hash":"5a9f66f7bb",
+   "hash":"b5b08f5145",
    "tags":[
-   "email","leads","call","booked","business","days","arjun","hessa"
+   "email","leads","booked","call","consent","business","arjun","days"
   ],"sections":[
    [1,1,"Lifecycle map (lifecycle-map)"],
    [15,2,"Scope"],
    [28,2,"Stages"],
    [40,2,"Flows"],
-   [60,2,"Timing and frequency"],
-   [74,2,"Segments"],
-   [86,2,"Lead scoring"],
-   [104,2,"Channels and consent"],
-   [115,2,"Data and tracking"],
-   [127,2,"Open items"],
-   [134,2,"Hand-off"]
+   [61,2,"Timing and frequency"],
+   [75,2,"Segments"],
+   [87,2,"Lead scoring"],
+   [105,2,"Channels and consent"],
+   [116,2,"Data and tracking"],
+   [128,2,"Open items"],
+   [135,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -559,7 +559,7 @@
   ]},
   {"file":
    "bimi-records.md",
-   "hash":"a5fdbe8189",
+   "hash":"42ee679f77",
    "tags":[
    "bimi","logo","record","check","dmarc","publishing","file","freeze"
   ],"sections":[
@@ -651,7 +651,7 @@
   ]},
   {"file":
    "dm-platform-limits.md",
-   "hash":"c34b226f08",
+   "hash":"7497f63ac5",
    "tags":[
    "reply","comment","person","messages","instagram","hours","reading",
    "automated"
@@ -698,19 +698,19 @@
   ]},
   {"file":
    "dynamic-content.md",
-   "hash":"cec8296e49",
+   "hash":"14bfab4a3e",
    "tags":[
-   "blocks","variants","test","default","rules","template","arabic",
+   "blocks","variants","test","default","rules","template","language",
    "show"
   ],"sections":[
    [1,1,"Framework: dynamic content"],
    [9,2,"Rules"],
-   [28,2,"The three mechanisms, per platform"],
-   [75,2,"Arabic and bidirectional traps"],
-   [86,2,"Worked example"],
-   [103,2,"Choosing"],
-   [118,2,"Quality gate"],
-   [127,2,"Failure modes"]
+   [29,2,"The three mechanisms, per platform"],
+   [76,2,"Arabic and bidirectional traps"],
+   [87,2,"Worked example"],
+   [104,2,"Choosing"],
+   [119,2,"Quality gate"],
+   [128,2,"Failure modes"]
   ]},
   {"file":
    "email-authentication.md",
@@ -730,7 +730,7 @@
   ]},
   {"file":
    "email-design.md",
-   "hash":"58c589aac4",
+   "hash":"851e53bb8f",
    "tags":[
    "arabic","text","outlook","client","gmail","right","email","image"
   ],"sections":[
@@ -742,9 +742,9 @@
    [49,3,"Arabic build spec for the operator"],
    [70,2,"Accessibility"],
    [77,2,"Seed-test pass criteria"],
-   [94,2,"Arabic build, worked example (Rimal Eid email)"],
-   [107,2,"Failure modes"],
-   [113,2,"Arabic test matrix (no native reader)"]
+   [95,2,"Arabic build, worked example (Rimal Eid email)"],
+   [108,2,"Failure modes"],
+   [114,2,"Arabic test matrix (no native reader)"]
   ]},
   {"file":
    "engagement-merges-and-rule-checks.md",
@@ -822,7 +822,7 @@
   ]},
   {"file":
    "inline-images-cid.md",
-   "hash":"4876874f75",
+   "hash":"c76225c9a0",
    "tags":[
    "s40300","part","content-id","brackets","image","header","logo",
    "reference"
@@ -926,7 +926,7 @@
   ]},
   {"file":
    "platform-klaviyo-mailchimp.md",
-   "hash":"2fa496073c",
+   "hash":"81231f2a4f",
    "tags":[
    "flow","consent","import","sending","email","triggered","step","days"
   ],"sections":[
@@ -1053,9 +1053,9 @@
   ]},
   {"file":
    "volume-ramp.md",
-   "hash":"e1c5385ac1",
+   "hash":"1c7bd15ef7",
    "tags":[
-   "ramp","tier","read","step","cent","domain","sending","batch"
+   "ramp","tier","read","cent","step","days","domain","sending"
   ],"sections":[
    [1,1,"Framework: the volume ramp for a new domain"],
    [12,2,"The idea"],
@@ -1067,13 +1067,13 @@
    [94,2,"Raising a WhatsApp tier: the 100,000 steps"],
    [124,2,"Ramp table for 500,000 and more a day"],
    [141,2,"Worked mini-example"],
-   [148,2,"What the three providers publish, read 2026-12-14"],
-   [175,2,"Choosing"],
-   [190,2,"Traps"]
+   [149,2,"What the three providers publish, read 2026-12-14"],
+   [176,2,"Choosing"],
+   [191,2,"Traps"]
   ]},
   {"file":
    "whatsapp-cost-model.md",
-   "hash":"7b819d06fa",
+   "hash":"6be5590f9d",
    "tags":[
    "market","rates","messages","utility","free","cost","card","window"
   ],"sections":[
@@ -1502,7 +1502,7 @@
   ]},
   {"file":
    "spam-filter-model.md",
-   "hash":"cc2ebc597e",
+   "hash":"07eddda52e",
    "tags":[
    "content","domain","message","provider","rule","authentication",
    "complaints","layers"
@@ -1514,7 +1514,7 @@
    [46,2,"Not run here"],
    [51,2,"Rules: rule, start, depart, trap"],
    [66,2,"Choosing"],
-   [80,2,"Quality gate"]
+   [81,2,"Quality gate"]
   ]},
   {"file":
    "transactional-and-newsletter.md",
@@ -1607,18 +1607,18 @@
   ]},
   {"file":
    "consent-and-preferences.md",
-   "hash":"785933c040",
+   "hash":"9105ade4ec",
    "tags":[
-   "consent","contacts","list","wording","done","form","compliance",
-   "suppression"
+   "consent","contacts","list","wording","done","form","sends",
+   "compliance"
   ],"sections":[
    [1,1,"Playbook: consent, preferences and unsubscribes"],
    [15,2,"Steps"],
    [55,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Output"],
-   [77,2,"Failure modes"],
-   [84,2,"Effort"]
+   [68,2,"Quality gate"],
+   [73,2,"Output"],
+   [78,2,"Failure modes"],
+   [85,2,"Effort"]
   ]},
   {"file":
    "core-flows.md",
@@ -1697,7 +1697,7 @@
   ]},
   {"file":
    "incident-misend-deliverability.md",
-   "hash":"ddc0bd112f",
+   "hash":"ed52f442a3",
    "tags":[
    "send","client","counts","time","data","people","cent","stops"
   ],"sections":[
@@ -1741,19 +1741,20 @@
   ]},
   {"file":
    "lead-nurture-renewal.md",
-   "hash":"86ee610067",
+   "hash":"3892a4f31b",
    "tags":[
-   "days","renewal","email","lead","nurture","price","contracts","call"
+   "renewal","days","email","lead","nurture","price","consent",
+   "contracts"
   ],"sections":[
    [1,1,"Playbook: lead nurture and renewal reminders"],
    [14,2,"Steps"],
-   [42,2,"Offer timing by journey stage"],
-   [68,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [81,2,"Output"],
-   [85,2,"Failure modes"],
-   [91,2,"Effort"],
-   [98,2,"Choosing"]
+   [43,2,"Offer timing by journey stage"],
+   [69,2,"Decision points"],
+   [77,2,"Quality gate"],
+   [82,2,"Output"],
+   [86,2,"Failure modes"],
+   [92,2,"Effort"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "lead-scoring-routing.md",
@@ -1842,7 +1843,7 @@
   ]},
   {"file":
    "platform-migration.md",
-   "hash":"f3f0c9fa38",
+   "hash":"b4b1c698d8",
    "tags":[
    "sending","tool","flow","suppression","consent","done","domain","both"
   ],"sections":[

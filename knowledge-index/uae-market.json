@@ -189,17 +189,17 @@
   ]},
   {"file":
    "languages.md",
-   "hash":"e7899f9f53",
+   "hash":"4ab64019f3",
    "tags":[
-   "arabic","english","language","first","rule","both","signs","asks"
+   "arabic","language","english","rule","first","asked","client","signs"
   ],"sections":[
    [1,1,"Languages"],
    [7,2,"Facts"],
    [19,2,"A draft Arabic language law (read 2026-12-14)"],
    [36,2,"When Arabic is made (owner rules)"],
-   [45,2,"Rules [judgment]"],
-   [66,2,"Bilingual layout and order [judgment]"],
-   [87,2,"Choosing"]
+   [47,2,"Rules [judgment]"],
+   [68,2,"Bilingual layout and order [judgment]"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "media-platforms.md",
@@ -290,7 +290,7 @@
   ]},
   {"file":
    "scope.md",
-   "hash":"d1479aa15b",
+   "hash":"1d59c59d15",
    "tags":[
    "foreign","country","scope","strike","line","request","element",
    "price"
@@ -301,7 +301,7 @@
    [24,2,"Rules of thumb [judgment]"],
    [30,2,"Decline test"],
    [48,2,"Worked cases (fictional)"],
-   [72,2,"Choosing"]
+   [73,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "tone-imagery.md",
-   "hash":"1f52258c3f",
+   "hash":"0b206c7f17",
    "tags":[
    "arabic","compliance","right","wrong","flag","national","portrait",
    "ramadan"

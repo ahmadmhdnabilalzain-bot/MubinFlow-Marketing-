@@ -7,18 +7,16 @@ Verified: 2026-12-14
 A mark is chosen or in routes and the client needs to see or order it
 in use: a sign, a van, a set of scenes, a name-and-tagline
 lockup. The output is the "mark in use" sheet, handed to the sign
-maker, the wrap printer, the sound designer agent and the Graphic
-Designer.
+maker, the wrap printer and the Graphic Designer.
 
 ## Inputs
 
 The mark files, the brief, the zones and the distances, the
-approver for the site, the touchpoints that make sound, the tagline if
-there is one.
+approver for the site, the tagline if there is one.
 
 ## Steps
 
-1. List the touchpoints: sign, vehicle, screen, print, sound. Done
+1. List the touchpoints: sign, vehicle, screen, print. Done
    when each has a size, a distance and a lit state.
 2. Draw the lockups the zones need ([signage](signage-and-livery.md),
    [lockups](naming-and-tagline-lockups.md)): horizontal, stacked, small

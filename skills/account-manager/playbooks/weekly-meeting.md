@@ -7,6 +7,10 @@ catch-up. There is no meeting: the update goes to the client's inbox. Output is
 a `client-update`; the format is in
 [client-update](../templates/client-update.md).
 
+It is not a performance report: figures go to the client only in the content
+package's one report a period (48 hours after it ends) or the ads monthly
+report and dashboard (4wz).
+
 ## Inputs
 
 Artifact ids consumed: `status-report` (Overall; Red and amber items),

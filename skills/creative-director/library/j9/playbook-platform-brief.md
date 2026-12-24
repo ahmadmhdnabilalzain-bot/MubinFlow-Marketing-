@@ -39,7 +39,8 @@ gate record.
 - Every language the piece carries reads at full size.
 - Flash and motion limits met [S8501] [S8502].
 - Hours fit under the utilisation line.
-- No step asked the owner; the managing director agent decides.
+- Any new paid tool or service went to the owner (4gi); the rest was
+  settled by the managing-director agent.
 
 ## Worked example 1: Nakhla Orchard
 

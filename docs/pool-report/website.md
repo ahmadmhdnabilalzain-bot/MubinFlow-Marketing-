@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 - Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 831 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27799 KB.
+5006 sources, 28749 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
-| craft | 1745 | 11107 KB |
-| taste | 95 | 309 KB |
-| studies | 2766 | 14388 KB |
+| craft | 1745 | 11111 KB |
+| taste | 91 | 276 KB |
+| studies | 2835 | 15366 KB |
 | review-bar | 242 | 1295 KB |
 | order-steps | 61 | 418 KB |
 
@@ -44,8 +44,8 @@ Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10720 KB) are common to every service and copied into this one;
-2384 (12468 KB) are shared with some services; 762 (4612 KB) are this
+1794 sources (10717 KB) are common to every service and copied into this one;
+2384 (12471 KB) are shared with some services; 828 (5561 KB) are this
 service's own.
 - docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
@@ -65,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121199 |
-| review | 292 KB | 74805 |
+| make | 473 KB | 121095 |
+| review | 292 KB | 74701 |
 | plan | 257 KB | 65695 |
-| study | 611 KB | 156334 |
+| study | 618 KB | 158308 |
 | all | 249 KB | 63778 |
 
 - make opens: rules, craft, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 408190 | 102048 |
+| stable door prefix (cached) | 408334 | 102084 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

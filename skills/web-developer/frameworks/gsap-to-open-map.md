@@ -101,8 +101,8 @@ position, so a letter moved on its own is drawn wrong. Rules:
   text. If nothing in the map matches, the effect is probably not worth its
   frame budget. [judgment]
 - **Pin with `position: sticky`, or a library pin**: sticky for any
-  single-section pin; a library pin only when a timeline must hold
-  several sections, with a reduced-motion fallback.
+  single-section pin; for several sections, one tall wrapper and a
+  Motion or Theatre.js timeline, with a reduced-motion fallback.
 - **Does not fit**: copying a named site's code or assets. Technique
   only.
 - **Trap**: swapping the library and keeping the same motion budget.

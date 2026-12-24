@@ -73,7 +73,8 @@ background. Core clip raised to fill the cap holes. Re-measure: fringe
 under 8 levels, holes under 0.2 per cent. The hair at the left of the
 cap is flagged: the shot is re-lit or cut for frames 40 to 95
 (`held for machine check`), and the agent says the screen was unevenly lit
-for the next shoot ([keying-and-roto.md](keying-and-roto.md)).
+for the client's next take
+([keying-and-roto.md](keying-and-roto.md)).
 
 **Why the junior is worse.** A 3 px choke eats the cap and hair into a
 helmet and leaves a stairstep; the spill stays in the shirt. The fix
@@ -95,8 +96,8 @@ corner pin); check the corner error at the first, middle and last
 frames and the worst frame, within 2 px. Match luminance to within 15
 per cent of the old screen and add the plate's glare. The keying route mattes
 the finger that crosses the screen at frames 112 to 134
-([device-frames.md](device-frames.md)). Content is rebuilt screens
-with demo data; no booking or patient detail is visible.
+([device-frames.md](device-frames.md)). Content is the client's own
+capture from a demo account; no booking or patient detail is visible.
 
 **Why the junior is worse.** Hand nudges every 10 frames make the
 screen swim between keys; at hand-held motion of 30 px a frame the
