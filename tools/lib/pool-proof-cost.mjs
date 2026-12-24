@@ -5,7 +5,7 @@ import path from "node:path";
 import { walk, jobOf } from "./pool-proof-records.mjs";
 
 /** The stored jobs that ran each route. */
-const RAN = { marketing: [], website: ["mubinflow-ae-site", "internal"],
+const RAN = { marketing: [], website: ["mubinflow-ae-site"],
   content: ["mubinflow-social-1"] };
 
 export function costOnRecord(root) {

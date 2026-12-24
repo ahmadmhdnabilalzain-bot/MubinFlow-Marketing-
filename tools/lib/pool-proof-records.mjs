@@ -21,8 +21,12 @@ const jsonLines = (f) => fs.readFileSync(f, "utf8").split("\n")
     try { return l ? [JSON.parse(l)] : []; } catch { return []; }
   });
 
-export const jobOf = (file, root) => path.relative(
-  path.join(root, "jobs"), file).split(path.sep)[0];
+/** An order's internal calls (jobs/internal/INT-<job>) are its own. */
+export const jobOf = (file, root) => {
+  const [top, next] = path.relative(path.join(root, "jobs"), file)
+    .split(path.sep);
+  return top === "internal" ? next.replace(/^INT-/, "") : top;
+};
 
 /** The answered calls that carried the pool, one row a call. */
 export function usageCalls(files, root) {
