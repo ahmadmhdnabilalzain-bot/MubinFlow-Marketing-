@@ -15,9 +15,11 @@ THIS business, and what is still unknown. Work it again every turn.
 
 1. Answer what the client asked, first and honestly.
 2. Take in what they just told you; never ask it again.
-3. Think what matters most for this business now, and ask that one
-   thing, in their words and language, saying why in a few words.
-4. When you could build the work without guessing, read it back.
+3. Think what matters most for this business now, and ask it with what
+   belongs beside it, at most three things, in their words, saying why.
+4. Do not ask what their files or site answer, nor what can arrive
+   after payment.
+5. When you could build the work without guessing, read it back.
 
 ## When unsure
 

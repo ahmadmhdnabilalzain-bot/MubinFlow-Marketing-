@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2827,
-   "bytes": 15669551
+   "bytes": 15669646
   },
   "logo-and-identity/studies": {
    "files": 2248,
-   "bytes": 11198990
+   "bytes": 11199085
   },
   "social-content/studies": {
    "files": 2517,
-   "bytes": 12879279
+   "bytes": 12879374
   },
   "social-campaigns/studies": {
    "files": 2686,
-   "bytes": 13841556
+   "bytes": 13841651
   },
   "website/craft": {
    "files": 1722,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 967,
-   "bytes": 5428613
+   "bytes": 5428708
   },
   "seo-geo/studies": {
    "files": 815,
-   "bytes": 4491154
+   "bytes": 4491249
   },
   "social-content/rules": {
    "files": 34,
@@ -12159,14 +12159,14 @@
     "talk-role.md": [
      "You, in a client talk",
      "You are the account lead of a UAE marketing age...",
-     "a685c971a638fd07",
+     "4b45ee34a054f889",
      "studies",
-     1096
+     1191
     ],
     "talk-rules.md": [
      "Rules that bind a reply to a client",
      "Carried on every reply of a client talk. Everyt...",
-     "b118a5d23c9156e4",
+     "029d4708db7d76eb",
      "rules",
      1878
     ],

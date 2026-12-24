@@ -114,6 +114,14 @@ describe("the rules", () => {
       deliverables: ["a logo"] });
     expect(seen[0]!.system).toMatch(/Logo and identity/);
   });
+  it("keeps the talk short", () => {
+    const rules = stagedChatRules("website");
+    expect(rules).toMatch(/related things together, at most three/);
+    expect(rules).toMatch(/read.*files.*site.*before you ask/i);
+    expect(rules).toMatch(/after payment.*not asked now/i);
+    expect(rules).not.toContain("one thing asked");
+  });
+
   it("tells the agent the service's terms and asks for claims", () => {
     expect(stagedSetData(st("organic-social")).terms.join(" "))
       .toContain("not answered by then counts as approved");
