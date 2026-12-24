@@ -70,6 +70,11 @@ export async function judgeTake({ id, dir, d }) {
     shot: take.shot });
   if (typeof v?.pass !== 'boolean' || !v.judged) throw new Error(
     'the test take\'s verdict says no pass or no reason');
+  // a pair's winner is kept in the record: any other word would leave the
+  // shot unbacked with no take left to ask
+  if (take.files.length > 1 && !take.files.some((f) =>
+    f.model === v.moreReal)) throw new Error(
+    'the pair\'s verdict names no model of the two');
   Object.assign(take, { pass: v.pass, judged: v.judged,
     ...(take.files.length > 1 ? { moreReal: v.moreReal } : {}) });
   fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);

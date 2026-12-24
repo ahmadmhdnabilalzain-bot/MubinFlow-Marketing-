@@ -58,7 +58,16 @@ async function sheetFor(k, c, lead) {
     + `${wear || 'plain work clothes'}. ${PLAIN}`;
   const tries = [];
   for (let n = 0; n < (lead ? LEAD_TAKES : 1); n += 1) {
-    tries.push(await judgedPicture(k, { kind: 'cast', prompt, entry: c }));
+    // a candidate that passed is filed, so a hold does not buy it again
+    const name = `${k.id}-cast-${k.made.cast.indexOf(c) + 1}-try-${n + 1}`
+      + '.png';
+    if (onFile(k.dir, name)) {
+      tries.push({ bytes: fs.readFileSync(path.join(k.dir, name)) });
+      continue;
+    }
+    const got = await judgedPicture(k, { kind: 'cast', prompt, entry: c });
+    if (got.bytes) put(k, name, got.bytes);
+    tries.push(got);
   }
   const good = tries.filter((t) => t.bytes);
   if (!good.length) throw new Held(`cast "${c.role}" was refused: ${tries
@@ -83,8 +92,10 @@ export async function drawCast(k) {
 export async function drawPlaces(k) {
   for (const [i, p] of (k.made.places ?? []).entries()) {
     if (onFile(k.dir, p.picture)) continue;
+    const look = k.made.look ?? {};
     const got = await judgedPicture(k, { kind: 'place', entry: p,
-      prompt: `${PLACE} ${p.name}. ${p.look ?? ''} ${PLAIN}` });
+      prompt: `${PLACE} ${p.name}. ${p.look ?? ''} Light: ${look.light}. `
+        + `Colour: ${look.colour}. ${PLAIN}` });
     if (!got.bytes) throw new Held(`place "${p.name}" was refused: ${got
       .why}`);
     p.picture = put(k, `${k.id}-place-${i + 1}.png`, got.bytes);
@@ -100,6 +111,11 @@ export async function drawProps(k) {
     }
     const names = [];
     for (const [a, angle] of (p.client ? [''] : ANGLES).entries()) {
+      const name = `${k.id}-prop-${i + 1}-${a + 1}.png`;
+      if (!p.client && onFile(k.dir, name)) {
+        names.push(name);
+        continue;
+      }
       let bytes;
       if (p.client) bytes = photograph(k, p, p.name);
       else {
@@ -109,7 +125,7 @@ export async function drawProps(k) {
           .why}`);
         bytes = got.bytes;
       }
-      names.push(put(k, `${k.id}-prop-${i + 1}-${a + 1}.png`, bytes));
+      names.push(put(k, name, bytes));
     }
     p.pictures = names;
     k.keep();

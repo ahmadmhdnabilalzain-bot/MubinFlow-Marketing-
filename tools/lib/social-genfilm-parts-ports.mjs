@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { forCall } from './actions.mjs';
+import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
 import { judgeOf } from './people-verdict.mjs';
@@ -49,13 +50,24 @@ async function scene(seat, a) {
   return { file };
 }
 
-/** The `parts` port of one order's film. `o`: { job, dir, ask? }. */
+/** Every door files its calls under the order's job and jobs root, as
+ * the film's other doors do: the usage record is where they are counted. */
+export function inOrderJob(o, ports) {
+  const at = { job: o.job, root: o.jobsRoot, step: 'social-film-parts',
+    role: 'media-generation', service: 'social-content' };
+  return Object.fromEntries(Object.entries(ports).map(([name, door]) =>
+    [name, typeof door === 'function'
+      ? (a) => withUsage(at, () => door(a)) : door]));
+}
+
+/** The `parts` port of one order's film. `o`:
+ * { job, jobsRoot, dir, ask? }. */
 export function partsPorts(o) {
   const own = { job: o.job, dir: o.dir, ratio: '9:16', d: { ask: o.ask },
     model: pictureModel('cast', SIZE) };
   const seat = seatOf(o.job, own.d);
   const judges = filmJudges(o);
-  return {
+  return inOrderJob(o, {
     price: PRICE.picture,
     async write(task) {
       const block = forCall({ declared: ['film-prepare'] }).block;
@@ -91,11 +103,7 @@ export function partsPorts(o) {
           + 'test take against the cast sheet and place in the pictures: '
           + 'face, light and acting. A viewer wrote what each model\'s take '
           + `shows: ${JSON.stringify(seen)}. The shot: ${JSON.stringify(shot)}.`
-          + ' Answer {"pass": true|false, "judged": why, "moreReal": model} '
-          + 'only.', files: refs.map((bytes, i) => ({ name: `ref-${i}.png`,
-          bytes })) });
-      return json(r.text);
-    },
-    scene: (a) => scene(seat, a),
-  };
-}
+          + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
+          + `${JSON.stringify(takes.map((t) => t.model))}} only.`, files:
+          refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) }); return
+          json(r.text); }, scene: (a) => scene(seat, a), }); }

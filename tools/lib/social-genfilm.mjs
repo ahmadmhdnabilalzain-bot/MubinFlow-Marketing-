@@ -21,7 +21,8 @@ import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
-import { preparedGate } from './social-genfilm-prepared.mjs';
+import { madeFile, preparedGate, readMade }
+  from './social-genfilm-prepared.mjs';
 import { makeParts } from './social-genfilm-parts.mjs';
 import { judgeTake, makeTestTake } from './social-genfilm-testtake.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
@@ -33,14 +34,31 @@ import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
 
+/** The last test take's verdict filed, or the refusal that says why. */
+async function judged({ id, dir, d }) {
+  try { await judgeTake({ id, dir, d }); return undefined; } catch (e) {
+    return { refused: { unprepared: true, error: 'the test take was not '
+      + `judged: ${e.message}` } };
+  }
+}
+
 /** What the film still lacks is made, then the gate: a test take that
  * was judged opens the gate again; an unjudged one waits. */
-async function readied({ film, id, dir, d, files, approved }) {
+async function readied({ film: asked, id, dir, d, files, approved }) {
+  // where the flow makes the parts, a list the writer sends is not one:
+  // its pictures were never judged
+  const film = d.parts ? { ...asked, prepared: undefined } : asked;
   const plan = planShots(film).shots;
   if (d.parts && approved) {
     const parts = await makeParts({ film, plan, id, dir, d, files });
     if (parts.held) return { refused: { unprepared: true, error:
       `the film is not prepared: ${parts.held}` } };
+    // a take that was paid for and not yet judged is judged now
+    const last = readMade(madeFile(dir, id)).testTake?.at(-1);
+    if (last && last.pass === undefined) {
+      const failed = await judged({ id, dir, d });
+      if (failed) return failed;
+    }
   }
   for (;;) {
     const gate = preparedGate({ film, id, dir, check: d.prepared, plan,
@@ -48,10 +66,8 @@ async function readied({ film, id, dir, d, files, approved }) {
     if (!gate.test) return gate;
     const taken = await makeTestTake({ film, id, dir, d, ...gate.test });
     if (!taken.testTake || !d.parts) return { ...gate, taken };
-    try { await judgeTake({ id, dir, d }); } catch (e) {
-      return { refused: { unprepared: true, error: 'the test take was not '
-        + `judged: ${e.message}` } };
-    }
+    const failed = await judged({ id, dir, d });
+    if (failed) return failed;
   }
 }
 

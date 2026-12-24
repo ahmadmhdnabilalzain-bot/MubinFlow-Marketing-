@@ -43,7 +43,17 @@ function textFaults(list, { film, plan, dir }) {
     && !(asked.some((a) => f.startsWith(a)) && /Blender|blender/.test(f)));
 }
 
-const task = ({ film, plan }) => 'Write the prepared list of this film, '
+/** The client's photographs, by the name a part may give as `photo`. */
+function photos(files) {
+  const names = Object.keys(files ?? {}).filter((n) =>
+    files[n]?.kind === 'photo');
+  if (!names.length) return 'No client photograph is on file.\n';
+  return 'A client product or real person on one of them has "photo": its '
+    + `name. Client photographs on file: ${names.map((n) => `"${n}"`)
+      .join(', ')}.\n`;
+}
+
+const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + 'as film-method.md sets it. The client has approved the script: change '
   + 'no scene and no line. Answer with one JSON object only, with these '
   + 'keys: aspect ("9:16"), beatSheet {kind, pace}, story [{line, place}], '
@@ -57,6 +67,7 @@ const task = ({ film, plan }) => 'Write the prepared list of this film, '
   + 'why}. A part with nobody or no product is {"none": why}. The client\'s '
   + 'own product has "client": true and a real or named person "real": '
   + 'true. Music is "none". No national dress and no flag.\n\n'
+  + photos(files)
   + `Shots: ${plan.map((p) => `${p.id} (${p.seconds} s)`).join(', ')}.\n`
   + `The approved film:\n${JSON.stringify(film)}`;
 
@@ -68,14 +79,14 @@ function parsed(text) {
 const save = (file, made) => fs.writeFileSync(file,
   `${JSON.stringify(made, null, 1)}\n`);
 
-async function writeList({ film, plan, dir, d }) {
-  let ask = task({ film, plan });
+async function writeList({ film, plan, dir, d, files }) {
+  let ask = task({ film, plan, files });
   let why = [];
   for (let n = 0; n <= REPAIRS; n += 1) {
     const list = textOnly(parsed(await d.parts.write(ask)));
     why = textFaults(list, { film, plan, dir });
     if (!why.length) return list;
-    ask = `${task({ film, plan })}\n\nYour last list was refused. Mend `
+    ask = `${task({ film, plan, files })}\n\nYour last list was refused. Mend `
       + `these and answer with the whole object again:\n- ${why.join('\n- ')}`
       + `\nYour last list:\n${JSON.stringify(list)}`;
   }
@@ -116,7 +127,8 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
   const keep = () => save(file, made);
   try {
     if (!made.shotList && !obj(film.prepared)) {
-      Object.assign(made, await writeList({ film, plan, dir, d }));
+      Object.assign(made, await writeList({ film, plan, dir, d,
+        files }));
       keep();
     }
     if (!made.shotList) return {};
