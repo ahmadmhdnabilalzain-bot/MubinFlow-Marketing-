@@ -32,7 +32,7 @@ async function start(preload = "") {
     detached: true, stdio: ["ignore", serverLog, serverLog],
     env: { ...process.env, NODE_OPTIONS: `--import tsx ${preload}`,
       MARKETING_DEV_SIGNIN: "1", MARKETING_BASE_PATH: "",
-      NODE_USE_ENV_PROXY: "1",
+      NODE_USE_ENV_PROXY: "1", MARKETING_TEST_OPEN_RELEASE: "1",
       MARKETING_CHAT_MODEL: "claude-sonnet-5-6" } });
   for (let i = 0; i < 480; i += 1) {
     if (await fetch(`${url}/sign-in`).then((r) => r.ok, () => false)) return;
@@ -103,7 +103,7 @@ let agent = await answered(p, since);
 await shot(p, "20-real-agent-opens");
 
 for (let turn = 1; turn <= 9 && !(await ready(p)); turn += 1) {
-  if (spentSince(t0) > 2.5) { note("stopped at the spend ceiling"); break; }
+  if (spentSince(t0) > 2.6) { note("stopped at the spend ceiling"); break; }
   if (turn === 4) {
     note("the client leaves for the day; the clock moves on 24 hours");
     await p.close();

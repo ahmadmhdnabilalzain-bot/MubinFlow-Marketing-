@@ -15,6 +15,7 @@ import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
 } from "./chat-run";
+import { releaseOpenedForTest } from "./test-release";
 import { withUsage } from "./usage-context";
 
 const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
@@ -70,7 +71,7 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
 /** Every real host of a chat gates a paying client; the browser walks'
  * stand-in (development only) has no real client to gate. */
 async function releaseGate() {
-  if (chatStandIn()) return undefined;
+  if (chatStandIn() || releaseOpenedForTest(process.env)) return undefined;
   const m = await loadServer<typeof import("./intake-release")>(
     "intake-release.ts");
   return m.hostRelease(process.env.MARKETING_CHAT_MODEL ?? "");

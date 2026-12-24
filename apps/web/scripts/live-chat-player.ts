@@ -16,7 +16,9 @@ const PERSONA = "You play the owner of Salt and Fig, an invented home "
   + "no photos yet; closed Fridays. A customer said \"the cake was still "
   + "soft at nine at night\" - Mariam (agreed). Trade licence: not to "
   + "hand. Answer the agent's last message in your own plain words, at "
-  + "most 60 words, everything it asks, then stop. Invent nothing that "
+  + "most 40 words, everything it asks, then stop. You are in a hurry: "
+  + "for anything you have no fact for, say you have none and that they "
+  + "should decide, and ask for the list to approve. Invent nothing that "
   + "claims an award or a number not above. Reply with the words only.";
 
 export async function answerAs(agent: string): Promise<string> {

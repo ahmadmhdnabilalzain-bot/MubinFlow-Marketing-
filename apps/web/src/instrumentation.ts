@@ -8,6 +8,8 @@ export async function register(): Promise<void> {
   stopIfPayRefused(process.env);
   const { stopIfNoTalkStore } = await import("./server/talk-store-start");
   stopIfNoTalkStore(process.env);
+  const { stopIfTestRelease } = await import("./server/test-release");
+  stopIfTestRelease(process.env);
   const { startChatDesk } = await import("./server/chat-desk-host");
   startChatDesk();
   const { launchSettingsMissing } =
