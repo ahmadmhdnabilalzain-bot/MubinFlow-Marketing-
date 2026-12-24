@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { ideaPicture } from "../../../../../../server/logo-view";
 import { seatOfRequest } from "../../../../../../server/api-v1";
-import { release }
-  from "../../../../../../../../../tools/lib/release.mjs";
+import { releaseTool }
+  from "../../../../../../server/release-load";
 
 const ID = /^[A-Za-z0-9][A-Za-z0-9-]{0,59}$/;
 const TYPES = ["image/png", "image/jpeg", "image/webp"];
@@ -23,6 +23,7 @@ export async function GET(req: Request, ctx: { params: Promise<
     return new NextResponse("not found", { status: 404 });
   }
   // a logo idea is shown before the work is approved: marked (4kv)
+  const { release } = await releaseTool();
   const shown = await release({ bytes: Buffer.from(p.base64, "base64"),
     type: p.type, id: order }, { approved: false });
   if (!shown) return new NextResponse("not found", { status: 404 });

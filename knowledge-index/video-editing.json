@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"83d1e1f4db",
+   "hash":"2625f0a6dd",
    "tags":[
    "reads","check","editing","input","sheet","sound","arabic","cutting"
   ],"sections":[
@@ -15,9 +15,9 @@
   ]},
   {"file":
    "arabic-titles.md",
-   "hash":"e1e1c3fb1f",
+   "hash":"4fc7aae772",
    "tags":[
-   "arabic","line","wording","latin","reads","text","check","files"
+   "arabic","line","wording","reads","latin","text","check","files"
   ],"sections":[
    [1,1,"Arabic and bilingual titles"],
    [17,2,"What the text standards say"],
@@ -70,9 +70,9 @@
   ]},
   {"file":
    "broll-and-archive.md",
-   "hash":"a5bd212610",
+   "hash":"fc24ddf3c9",
    "tags":[
-   "shot","cutaway","footage","archive","reads","words","place","shows"
+   "shot","cutaway","footage","reads","archive","words","place","shows"
   ],"sections":[
    [1,1,"B-roll and archive footage"],
    [15,2,"Choosing B-roll that illustrates the words accurately"],
@@ -84,10 +84,9 @@
   ]},
   {"file":
    "choosing-takes.md",
-   "hash":"99aea21e3c",
+   "hash":"3cf8bbd9dc",
    "tags":[
-   "takes","judgment","line","clipping","words","flaws","inputs",
-   "performance"
+   "takes","judgment","line","clipping","reads","words","flaws","inputs"
   ],"sections":[
    [1,1,"Choosing takes"],
    [12,2,"Rule order"],
@@ -133,9 +132,9 @@
   ]},
   {"file":
    "colour-scopes-and-transforms.md",
-   "hash":"b324a0ffd1",
+   "hash":"f65de05af4",
    "tags":[
-   "cent","read","clip","colour","keep","range","brightness","skin"
+   "read","cent","clip","colour","keep","range","brightness","skin"
   ],"sections":[
    [1,1,"Scopes and transforms"],
    [12,2,"Matching a pair from readings: procedure"],
@@ -198,9 +197,9 @@
   ]},
   {"file":
    "cutting-craft.md",
-   "hash":"ebc8379d87",
+   "hash":"15ab9bc1a7",
    "tags":[
-   "frames","shot","sound","inputs","joining","reads","answers","change"
+   "frames","shot","reads","sound","inputs","joining","never","answers"
   ],"sections":[
    [1,1,"Cutting craft"],
    [13,2,"Choose the cut"],
@@ -313,7 +312,7 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"e94ef514bf",
+   "hash":"d42abe8cbc",
    "tags":[
    "frame","file","reads","check","tool","done","colour","film"
   ],"sections":[
@@ -343,10 +342,10 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"e906bd6952",
+   "hash":"028904ca06",
    "tags":[
-   "input","item","check","frames","frame","viewer-or-check","every",
-   "evidence"
+   "input","item","check","frames","frame","reads","viewer-or-check",
+   "every"
   ],"sections":[
    [1,1,"The final check"],
    [23,2,"Order by cost"],
@@ -365,10 +364,10 @@
   ]},
   {"file":
    "inputs.md",
-   "hash":"23143a4e10",
+   "hash":"fca43fbd36",
    "tags":[
    "checked","inputs","rate","loudness","report","frame","measured",
-   "viewer-or-check"
+   "reads"
   ],"sections":[
    [1,1,"Inputs the agent needs"],
    [12,2,"What a frame gives and does not give"],
@@ -537,7 +536,7 @@
   ]},
   {"file":
    "pace-review.md",
-   "hash":"06a6e1ddc8",
+   "hash":"bcc4aaf27f",
    "tags":[
    "reads","quiet","seconds","frames","frame","note","change","check"
   ],"sections":[
@@ -591,7 +590,7 @@
   ]},
   {"file":
    "performance-failures.md",
-   "hash":"469e4c9025",
+   "hash":"d046cb01c0",
    "tags":[
    "checks","frame","frames","shot","faces","names","person","signs"
   ],"sections":[
@@ -643,7 +642,7 @@
   ]},
   {"file":
    "reframe-and-beat-cuts.md",
-   "hash":"bf05da8a89",
+   "hash":"4d7673b9ed",
    "tags":[
    "cropped","beat","subject","reads","frame","order","cutting","file"
   ],"sections":[
@@ -815,7 +814,7 @@
   ]},
   {"file":
    "storytelling.md",
-   "hash":"07301345f0",
+   "hash":"b3b325d4fe",
    "tags":[
    "line","emotion","keep","sentence","change","pause","story","claim"
   ],"sections":[
@@ -830,7 +829,7 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"63ded1cb8d",
+   "hash":"f09a2df84d",
    "tags":[
    "order","line","claim","judgment","script","selects","sentence",
    "words"
@@ -891,9 +890,9 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"0232adac13",
+   "hash":"d85cec00b8",
    "tags":[
-   "variants","reads","hook","caption","test","text","times","never"
+   "variants","reads","hook","caption","never","test","text","times"
   ],"sections":[
    [1,1,"Sound-off editing and test variants"],
    [14,2,"Editing for a phone with the sound off"],

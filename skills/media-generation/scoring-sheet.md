@@ -2,7 +2,7 @@
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Score one result, one to ten, per line, with written anchors at 2, 5
 and 8. Score only a line whose input exists: a line with no input is

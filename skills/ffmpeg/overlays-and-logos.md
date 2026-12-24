@@ -4,7 +4,7 @@ Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read for: putting a logo, a watermark, a lower third or an end card
 on a film, with alpha, timing and the safe areas of each ratio.

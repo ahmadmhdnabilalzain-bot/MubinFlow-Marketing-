@@ -1,4 +1,4 @@
-# Website launch: go-live sign-off and client approval (`website-launch`)
+# Website hand-over: release zip, guide and client approval (`website-launch`)
 
 - Client: Maktab Interiors (fictional)
 - Version: v1, 2027-03-17
