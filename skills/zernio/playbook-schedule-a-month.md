@@ -24,8 +24,9 @@ analytics; the workspace's account count (for cost).
    client code as `externalId`. Done when the profile id is in the
    access record and no other client's account is in it
    ([account model](account-model.md)).
-2. **Connect, posting only.** Send one link per platform with
-   `scopes=posting`, `welcome=true`, the agency brand and, on a
+2. **Connect, posting and read-only numbers.** Send one link per
+   platform with `scopes=posting,analytics` (`scopes=posting` if the
+   client refuses the numbers), `welcome=true`, the agency brand and, on a
    computer, `handoff=true`. Done when each account shows active
    with `canPost` true and `account.connected` arrived
    ([connect flow](connect-flow.md),
@@ -94,9 +95,9 @@ analytics; the workspace's account count (for cost).
   platform as a draft; the rest created once the client has seen it.
 - Webhook or poll for the log: webhooks per target, with the daily
   reconciliation ([webhooks](webhooks.md)).
-- Add analytics scope now or later: only on the client's yes, and by
-  a new connect; best hours need 40 posts anyway
-  ([analytics](analytics.md)).
+- Read-only numbers: asked at the first connect, for the period
+  report; added later only by a new connect. Best hours need 40
+  posts anyway ([analytics](analytics.md)).
 - Not suited: a client who wants replies, boosts or stickers handled;
   those are other services or the app.
 
@@ -109,7 +110,8 @@ managing director's go. Never delete a published post's record.
 ## Quality gate
 
 - The checker prints no error; warnings are explained in the note.
-- Access is posting only; the first draft was seen.
+- Access is posting and read-only numbers, nothing more; the first
+  draft was seen.
 - Every slot has day, time in Gulf Standard Time, platform, reason and
   source date.
 - Every post has a key, a signed-off record and its media address.

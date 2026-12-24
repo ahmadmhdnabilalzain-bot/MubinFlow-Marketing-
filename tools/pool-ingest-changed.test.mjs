@@ -12,7 +12,10 @@ import { loadMap, plan, SERVICES, SEGMENTS } from "./lib/pool-map.mjs";
 import { REPO } from "./lib/knowledge-pool.mjs";
 import { ingest } from "./lib/pool-ingest.mjs";
 import { ingestChanged, atFault } from "./lib/pool-ingest-changed.mjs";
-import { loadIngests } from "./lib/pool-ingest-check.mjs";
+import { loadIngests, ingestFaults, writeBaseline, INGESTS }
+  from "./lib/pool-ingest-check.mjs";
+import { toRecord } from "./lib/regen-record.mjs";
+import { findLongLines } from "./check-lines.mjs";
 
 const put = (root, rel, text) => {
   fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
@@ -106,3 +109,23 @@ test("one file's new fault is not paid for by another's mend", () => {
   assert.deepEqual([...atFault(before, after,
     ["skills/a/x.md", "skills/a/y.md"]).keys()], ["skills/a/y.md"]);
 });
+
+test("a file no service serves is recorded, so the check agrees",
+  async () => {
+    const r = root();
+    const map = JSON.parse(read(r, "org/knowledge-map.json"));
+    const long = `skills/a/${"a-very-long-name-".repeat(5)}end.md`;
+    map.sources.push({ match: long, services: [], segment: "craft" });
+    put(r, "org/knowledge-map.json", render(map));
+    writeBaseline(r, { date: "2026-01-01" });
+    put(r, long, "# C\n\nOne line a page.\n");
+    const items2 = toRecord(r);
+    assert.deepEqual(items2.map((i) => [i.file, i.unserved]),
+      [[long, true]]);
+    const out = await ingestChanged({ root: r, items: items2, prefixOf,
+      date: "2026-01-02" });
+    assert.equal(out.ok, true);
+    assert.deepEqual(ingestFaults(r), []);
+    assert.equal(loadIngests(r)[0].file, long, "read back whole");
+    assert.deepEqual(findLongLines(read(r, INGESTS), 80, INGESTS), []);
+  });

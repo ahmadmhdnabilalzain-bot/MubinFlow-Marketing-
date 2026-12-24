@@ -3,7 +3,8 @@
 All clients are fictional and in the UAE. Only UGC, influencer and shoot
 orders are held (4so). Each
 scenario asks for the plan, the model, the settings, the attempts (one or two)
-and the estimate from code; nothing is made. Numbered F1 to F14.
+and the estimate from code; nothing is made. A paid take waits for the model's
+complete guide record (5aw). Numbered F1 to F14.
 
 ## Scenario F1: iftar film, Gulf voice
 

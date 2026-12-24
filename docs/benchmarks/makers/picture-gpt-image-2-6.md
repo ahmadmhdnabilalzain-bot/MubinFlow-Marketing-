@@ -6,6 +6,10 @@ guide (/guides/image-prompting.md), the two model pages
 (/models/gpt-image-2.6-sunburst and -flare) and the pricing page. A fact
 the pages do not state is marked "not found". Nothing was generated.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+GPT Image is not one of ours.
+
 ## Models and endpoints
 
 - Two models: `gpt-image-2.6-sunburst` (detailed work, edit accuracy)
@@ -104,10 +108,3 @@ the pages do not state is marked "not found". Nothing was generated.
   which needs a script. One data point seen: 824 tokens, about USD
   0.0247, at one setting; the setting was not captured. Do not rely
   on it. Prices in `prices-openai.ts` match the rates above.
-
-## What our adapter covers (see `openai-image.ts`)
-
-It already names the four 2.5 and 2.6 models and checks sizes. From a
-grep for the fields above, it shows no sign of `complexity`, `markup`,
-svg or gif output, `moderation` or `safety_identifier`. UT4 confirms in
-code; treat this list as a lead, not a finding.

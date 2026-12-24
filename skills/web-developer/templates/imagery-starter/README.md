@@ -12,5 +12,5 @@ ghosting, grain) in a WebGL shader. No offline tooling.
 5. Check with `site_check` at eight widths.
 
 Looks are rows in `src/looks.js`. Recipe:
-`library/craft/cap-imagery.md`. No asset is shipped, so no licence
-file is needed.
+`library/craft/cap-imagery.md`. No asset is shipped; `LICENCE.md`
+says so.

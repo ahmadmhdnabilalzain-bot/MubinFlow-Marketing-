@@ -341,3 +341,13 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/crisis-and-recall-copy.md line 22: said a UK
   food guide's recall content as fact for the UAE; now marked as our own
   checklist, not a UAE rule. Why: UAE only.
+- `skills/copywriter/frameworks/website-copy-kit.md` line 25 gave the stranger
+  test to a person; now a fresh reader agent.
+- `skills/copywriter/playbooks/website-order-copy-run.md` line 93 said the
+  reader never reads dialect; now reads one asked for.
+
+## Final sweep
+
+- skills/copywriter/playbooks/website-order-copy-run.md line 15. Said: map line
+  numbers 29, 66, 83, 98, 107. Now: 31, 69, 86, 102, 111. Why: headings had
+  moved.

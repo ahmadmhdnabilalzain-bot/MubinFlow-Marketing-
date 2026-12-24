@@ -121,8 +121,8 @@ Part 1 is `capability-gaps.md`. How to read an entry is on that page.
 - Closes with: Short two-character cut-aways, the client's own crowd clips (no
   stock, no shoot). Generated contact and physics fail.
 - Proof PT17: Make 3 clips of 8 s, 720p, 16:9 and 9:16: a handshake between 2
-  characters, a group of 5 walking, a crowd of 20 cheering. Pass: expected to
-  fail at first. Pass: no merged limbs, hands exact on contact, faces distinct
+  characters, a group of 5 walking, a crowd of 20 cheering. Expected to fail at
+  first. Pass: no merged limbs, hands exact on contact, faces distinct
   in 2 of 3 clips. Estimate USD 24.70.
 
 ## G18. Mascot that stays the same across clips

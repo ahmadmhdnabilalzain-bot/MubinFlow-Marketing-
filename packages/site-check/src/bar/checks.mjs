@@ -230,7 +230,7 @@ export function scanColours() {
   return [...new Set(hits)];
 }
 
-// A preloader-like cover still over the page; run at the 1 s budget.
+// A preloader-like cover still over the page; run at the 2.5 s line.
 export function scanCover() {
   const name = /pre-?load|loader|loading|splash|curtain|intro-screen/i;
   const area = innerWidth * innerHeight;
@@ -283,8 +283,8 @@ export function pureColourResult(hits) {
       : 'no opaque pure white');
 }
 
-/** 4sh item 117: no preloader curtain over the page at the 1 s bar. */
-export function preloaderResult(covers, at = 1000) {
+/** 4sh item 117, 5bb: no curtain over the page at the 2.5 s line. */
+export function preloaderResult(covers, at = 2500) {
   return r('preloader', ok(covers.length === 0),
     covers.length ? `a curtain still covers at ${at} ms: ${list(covers)}`
       : `no curtain over the page at ${at} ms`);

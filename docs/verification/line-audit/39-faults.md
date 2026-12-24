@@ -333,3 +333,9 @@ Line numbers are those of the text as read.
 - skills/seo-specialist/tools.md, line 243: said "no files: use
   `site_survey` and `site_look`"; now a supplied `audit.json` or `not run`,
   and those reads are never reported as the audit.
+- skills/seo-specialist/sources.md: S42 pointed at the Digital 2026 report;
+  now Digital 2027, as the uae-market pack uses.
+- skills/seo-specialist/uae.md: 11.3 million users, October 2025, was out of
+  date; now 11.5 million, October 2026 [S42].
+- skills/seo-specialist/uae.md: re-read list said 23.0 million connections for
+  end 2025; now 24.9 million, October 2026 [S42].

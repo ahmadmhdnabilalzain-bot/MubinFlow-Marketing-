@@ -140,3 +140,8 @@
   Happy Wan | allowed film models
 - docs/benchmarks/digitaldunes.ae.md:110 | Qatar or Morocco versions with a
   gcc-markets agent | UAE only, uae-market | UAE only; no such agent
+- docs/benchmarks/capability-gaps.md: line 210-212: said the tower proof
+  renders at 25 fps (375 frames); now 24 fps (360 frames), the settled
+  cinematic rate.
+- docs/benchmarks/capability-gaps-2.md: the PT17 pass line read "Pass:
+  expected to fail at first. Pass:"; now "Expected to fail at first. Pass:".

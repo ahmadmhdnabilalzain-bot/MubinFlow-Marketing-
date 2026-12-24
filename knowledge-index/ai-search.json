@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d0e4863245",
+   "hash":"25739a725c",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -446,21 +446,21 @@
   ]},
   {"file":
    "wrong-facts.md",
-   "hash":"9f8dec98c6",
+   "hash":"0ae508ecc7",
    "tags":[
    "pages","source","facts","tool","correct","product","removals",
    "search"
   ],"sections":[
    [1,1,"Playbook: wrong facts about a brand in AI answers"],
    [6,2,"Steps"],
-   [42,2,"Settings read 2026-12-14"],
-   [61,2,"Advanced methods"],
-   [79,2,"More Choosing"],
-   [91,2,"More traps"],
-   [97,2,"Decision points"],
-   [105,2,"Choosing the route"],
-   [120,2,"Quality gate"],
-   [125,2,"Failure modes"]
+   [41,2,"Settings read 2026-12-14"],
+   [60,2,"Advanced methods"],
+   [78,2,"More Choosing"],
+   [90,2,"More traps"],
+   [96,2,"Decision points"],
+   [104,2,"Choosing the route"],
+   [119,2,"Quality gate"],
+   [124,2,"Failure modes"]
   ]}
  ]}
 ]}

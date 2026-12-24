@@ -2,7 +2,7 @@
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 the best studios.
 The pack passes when no challenge scores 0 and the mean is at least
-2.5. A reader with the answer and this file can score each challenge.
+2.7. A reader with the answer and this file can score each challenge.
 Arithmetic is at 24 fps and counts frames inclusive.
 
 ## Scenario S1: the rally trailer, cinema style

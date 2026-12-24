@@ -29,8 +29,9 @@ the wrong file does not score 3.
 - File: delivery-pipeline-policy, staging-and-rollback.
 - Line: secrets only in host settings or the password manager; separate
   test keys per environment; previews protected; an owner and a client-
-  approved spending line per environment; a named night contact.
-- 3: no invented price; rotation date; the operations-manager names
+  approved spending line per environment; the client's own night contact
+  (we are not one and keep no watch).
+- 3: no invented price; rotation date; the client names
   the person and a second; rollback is protective.
 
 ## U05-W7: design tokens

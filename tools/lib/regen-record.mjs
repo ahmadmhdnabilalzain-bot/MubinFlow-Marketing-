@@ -9,7 +9,8 @@ import path from 'node:path';
 import { changedFiles, generatedOf, LEDGER } from './pool-ingest-check.mjs';
 import { loadMap, plan } from './pool-map.mjs';
 
-/** [{ file, service, segment }]; service is null with no seat. */
+/** [{ file, service, segment, unserved }]; service is null with no seat,
+ * and for a file the map keeps for no service (opened by name only). */
 export function toRecord(root) {
   const changed = (changedFiles(root) ?? []).filter((f) => f !== LEDGER
     && !generatedOf(root, f) && fs.existsSync(path.join(root, f)));
@@ -18,7 +19,8 @@ export function toRecord(root) {
   return changed.map((file) => {
     const e = entries.find((x) => x.source === file);
     return { file, service: e?.services[0] ?? null,
-      segment: e?.segment ?? null };
+      segment: e?.segment ?? null,
+      unserved: !!e && !e.services.length };
   });
 }
 
@@ -31,12 +33,13 @@ const pool = (root) => (...args) => spawnSync(process.execPath,
 export function record(root, run = pool(root), files = null) {
   let status = run('ingest-generated');
   const changed = files ?? toRecord(root);
-  for (const r of changed.filter((x) => x.service === null)) {
+  const seated = (x) => x.service !== null || x.unserved;
+  for (const r of changed.filter((x) => !seated(x))) {
     console.error(`${r.file}: no seat in the map; run node tools/`
       + 'pool.mjs ingest <file> --service <id> --segment <segment>');
     status = 1;
   }
-  if (changed.some((x) => x.service !== null)) {
+  if (changed.some(seated)) {
     status = run('ingest-changed') || status;
   }
   return status;

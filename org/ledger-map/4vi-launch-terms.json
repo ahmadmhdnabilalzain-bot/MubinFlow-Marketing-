@@ -1426,11 +1426,15 @@
  {
   "id": "5bb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "org/ledger-scope.json"
+   "tools/check-ui-bans.test.mjs",
+   "tools/site-bar-check.test.mjs",
+   "tools/rich-media-record.test.mjs",
+   "tools/site-optimise.test.mjs",
+   "tools/order-wiring.test.mjs"
   ],
-  "why": "handed to the website agents; the checks are briefed"
+  "why": "black, one of three in the order, speed reported: in code"
  },
  {
   "id": "5bc",

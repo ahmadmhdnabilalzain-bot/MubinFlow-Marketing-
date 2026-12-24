@@ -20,7 +20,7 @@ const AUD = "https://example.com/a.mp3";
 const MIN: Record<string, Record<string, unknown>> = {
   "generate": { prompt: "a loaf" },
   "edit": { prompt: "make it blue", image_urls: [IMG] },
-  "upsample": { image_urls: [IMG], resolution: "4K" },
+  "upsample": { image_urls: [IMG], resolution: "2K" },
   "layers": { image_url: IMG },
   "segment": { image_url: IMG, objects: ["the tin"] },
   "dense-perception": { image_url: IMG, task: "metric_depth" },

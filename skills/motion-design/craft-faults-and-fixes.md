@@ -33,8 +33,8 @@ measure the reviewer does not have is `not checked`, never `pass`.
 
 ## Faults of type
 
-- **Word arrives before it is spoken**: seen as: type early, feels wrong;
-  line: MG-K5; fix: move in 0 to 2 frames after the voice word.
+- **Word out of step with the voice**: seen as: type late, or far early;
+  line: MG-K5; fix: enter 3 to 6 frames before the voice word at 30 fps.
 - **Line too short to read**: seen as: viewer cannot repeat it; line: MG-K3;
   fix: hold to reading time, minimum 1 s.
 - **Two heroes**: seen as: eye jumps between lines; line: MG-K4; fix: shrink

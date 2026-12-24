@@ -5,6 +5,10 @@ Video Generation Task" reference, the release notes and the pricing
 overview (all on `platform.minimax.io`), plus the model card on Hugging
 Face. Nothing generated. H3 launched 31 July 2026.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+MiniMax is not one of ours.
+
 ## What it is
 
 - An open multimodal video model (weights on Hugging Face). It reads

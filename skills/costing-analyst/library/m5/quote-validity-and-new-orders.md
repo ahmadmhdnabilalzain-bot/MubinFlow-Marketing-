@@ -3,8 +3,7 @@
 Verified: 2026-12-14
 
 The agency sends no client quote: a price is shown and paid in full.
-Use the validity rules for supplier quotes and internal sheets; where
-"client quote" is written below, read the internal sheet.
+Use the validity rules for supplier quotes and internal sheets only.
 
 A figure with no end date is an open offer against moving vendor
 prices. A change with no price is free work. This file sets the
@@ -53,8 +52,8 @@ only. Delivery moves by the film run. Paid first, then run.
 - Payment before work for changes and for pass-throughs apart.
 - Currency, and no VAT charged (the proposal adds none)
   ([client price](../../frameworks/client-price-and-vat.md)).
-- Lapse and re-quote text in the client's language
-  ([Arabic line](../../frameworks/arabic-client-line.md)).
+- No lapse date goes to a client; the price line's wording is the
+  [Arabic line](../../frameworks/arabic-client-line.md).
 
 ## Traps
 
