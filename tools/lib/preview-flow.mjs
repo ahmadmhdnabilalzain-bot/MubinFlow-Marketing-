@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ownerJudges } from './judge-by.mjs';
+import { pictureFaultsOnFile } from './cheap-look/gate.mjs';
 import { madeProblems } from './picture-record.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
@@ -112,6 +113,11 @@ export function signoffPreviewProblems(order, body, read = readText) {
   const unmade = rows.filter((p) => p.image).flatMap((p) => madeProblems(
     path.resolve(job, p.image)).map((x) => `sign-off: ${p.concept}: ${x}`));
   if (unmade.length > 0) return unmade;
+  // 5co: no picture is signed off without a clear review of its bytes
+  const cheap = rows.filter((p) => p.image && p.outcome !== 'held')
+    .flatMap((p) => pictureFaultsOnFile(path.resolve(job, p.image))
+      .map((x) => `sign-off: ${p.concept}: ${x}`));
+  if (cheap.length > 0) return cheap;
   // judgeBy owner (4xe, 4xl): the creative director signs off the seen
   // concepts; the owner's pick comes after, so awaiting-owner stands
   if (ownerJudges(order)) {

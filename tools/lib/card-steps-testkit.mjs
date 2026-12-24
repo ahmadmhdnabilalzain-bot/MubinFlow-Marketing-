@@ -10,7 +10,7 @@ import { standInWriter } from './card-prompt-write.mjs';
 import { modelsOf } from './cards-command.mjs';
 import { standInAsk } from './cards-standin.mjs';
 import { otherOrder } from './cards-test-kit.mjs';
-import { PNG } from './preview-testkit.mjs';
+import { clearEye, PNG } from './preview-testkit.mjs';
 
 /** A made-up paid order on the card path; returns its file. */
 export function cardOrder(more = {}) {
@@ -58,6 +58,7 @@ export function standInDeps(file, o = {}) {
       ...facts.products, ...facts.actions, ...facts.marks] }) };
   };
   const deps = { models: modelsOf(), readerModel: modelsOf().sonnet,
+    eye: clearEye,
     brandDir: path.dirname(file),
     ask: async (q) => {
       if (q.prompting) return standInWriter(q);

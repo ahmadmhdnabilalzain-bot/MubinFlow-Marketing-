@@ -77,6 +77,8 @@ export function readPage() {
         text: own(e), full: e.textContent.replace(/\s+/g, ' ').trim(),
         size: parseFloat(s.fontSize), weight: Number(s.fontWeight),
         italic: s.fontStyle === 'italic', family: s.fontFamily,
+        synthesis: s.fontSynthesisWeight !== 'none',
+        slant: s.fontSynthesisStyle !== 'none',
         color: s.color, bg: bgOf(e), align: s.textAlign,
         transform: s.textTransform, spacing: parseFloat(s.letterSpacing) || 0,
         lineHeight: parseFloat(s.lineHeight) || parseFloat(s.fontSize) * 1.2,
@@ -149,7 +151,8 @@ export function readPage() {
     shown.includes(e)).map((e) => ({ el: name(e), rect: rect(e),
     lettering: e.hasAttribute('data-lettering'),
     chart: !!e.closest('[data-chart]'),
-    stroke: [...e.querySelectorAll('[stroke]:not([stroke=none]),[stroke-width]')]
+    stroke: [...e.querySelectorAll(
+      '[stroke]:not([stroke=none]),[stroke-width]')]
       .concat(e.matches('[stroke-width]') ? [e] : [])
       .map((x) => parseFloat(css(x).strokeWidth)).filter((n) => n > 0),
     parentBg: e.parentElement ? css(e.parentElement).backgroundColor : '',

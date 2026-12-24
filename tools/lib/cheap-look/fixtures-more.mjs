@@ -96,7 +96,8 @@ export const MORE = {
     + '</h2><h2>How we restore homes</h2><h2>Visit the workshop today</h2>') },
   C95: { w: 390, bad: page(box('width:700px', 'Wide words')),
     good: page('<p>Words that fit the phone</p>') },
-  C96: { w: 390, bad: page(many(5, (i) => `<a class="b" href="#x">Act ${i}</a>`),
+  C96: { w: 390, bad: page(many(5,
+    (i) => `<a class="b" href="#x">Act ${i}</a>`),
     '.b{display:block;width:300px;height:44px;margin:8px;background:#14211c;'
     + 'color:#fff}'), good: page('<a href="#x" style="display:block;width:'
     + '300px;height:44px;background:#14211c;color:#fff">One action</a>') },

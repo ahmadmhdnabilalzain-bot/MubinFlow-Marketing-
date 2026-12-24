@@ -119,8 +119,8 @@ export const C71 = (p) => p.svgs.filter((s) => !s.lettering && !s.chart
 
 const moved = (a) => a.frames.some((f) => f.t || f.s || f.r || f.tr);
 const fadeUp = (a) => !a.loop && a.frames.length >= 2
-  && Number(a.frames[0].o) === 0 && a.frames.some((f) => /translateY|translate3d|matrix/
-    .test(f.t) || f.tr);
+  && Number(a.frames[0].o) === 0 && a.frames.some(
+    (f) => /translateY|translate3d|matrix/.test(f.t) || f.tr);
 
 export function C72(p) {
   const n = p.animations.filter(fadeUp);

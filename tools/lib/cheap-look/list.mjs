@@ -28,8 +28,9 @@ export function parseList(md) {
   return out;
 }
 
-export const readList = (file = LIST) => parseList(fs.readFileSync(file,
-  'utf8'));
+/** The list whole, as the maker and the reviewer are given it. */
+export const listText = (file = LIST) => fs.readFileSync(file, 'utf8');
+export const readList = (file = LIST) => parseList(listText(file));
 
 export const CHECKS = Object.fromEntries(Object.entries({ ...layout,
   ...type, ...surface }).filter(([k]) => /^C\d+$/.test(k)));

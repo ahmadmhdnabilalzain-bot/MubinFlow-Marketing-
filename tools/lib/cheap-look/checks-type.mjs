@@ -47,7 +47,9 @@ export function C25(p) {
   return uniq(bad);
 }
 
-const DEFAULT = /^["']?(arial|helvetica|times( new roman)?|roboto|segoe ui|system-ui|-apple-system|verdana|tahoma|courier( new)?|serif|sans-serif|cursive)["']?$/i;
+const DEFAULT = new RegExp('^["\']?(arial|helvetica|times( new roman)?|roboto'
+  + '|segoe ui|system-ui|-apple-system|verdana|tahoma|courier( new)?|serif'
+  + '|sans-serif|cursive)["\']?$', 'i');
 const face = (t) => t.family.split(',')[0].trim();
 export const C26 = (p) => uniq(p.texts.filter((t) => DEFAULT.test(face(t)))
   .map((t) => `${t.el} set in ${face(t)}`));
@@ -59,13 +61,12 @@ export function C27(p) {
     const has = p.faces.filter((f) => f.family.toLowerCase()
       === fam.toLowerCase());
     if (!has.length) return [];
-    const fits = (f) => {
-      const [lo, hi = lo] = String(f.weight).replace('normal', '400')
-        .replace('bold', '700').split(' ').map(Number);
-      return t.weight >= lo - 50 && t.weight <= hi + 50;
-    };
-    const out = has.some(fits) ? [] : [`${t.el} faked weight ${t.weight}`];
-    if (t.italic && !has.some((f) => f.style !== 'normal')) {
+    const top = Math.max(...has.map((f) => Number(String(f.weight)
+      .replace('normal', '400').replace('bold', '700').split(' ').at(-1))));
+    // a browser fakes bold only when the heaviest face is under 600
+    const out = t.synthesis && t.weight >= 600 && top < 600
+      ? [`${t.el} faked weight ${t.weight}`] : [];
+    if (t.italic && t.slant && !has.some((f) => f.style !== 'normal')) {
       out.push(`${t.el} faked italic`);
     }
     return out;
@@ -117,7 +118,8 @@ export function C95(p) {
 }
 
 const arabic = (p) => p.texts.filter((t) => AR.test(t.text));
-const ARFACE = /arabic|naskh|kufi|cairo|tajawal|almarai|readex|amiri|reem|vazir|noto sans ar/i;
+const ARFACE = new RegExp('arabic|naskh|kufi|cairo|tajawal|almarai|readex'
+  + '|amiri|reem|vazir|noto sans ar', 'i');
 
 export function C101(p) {
   return uniq(arabic(p).filter((t) => !t.family.split(',')
