@@ -26,10 +26,12 @@ when each export line shows its ceiling and a reason for any gap.
    figure from that file; write the destination and "ceiling per
    platform-specs" in the sheet. The path is text, not a link, because
    a link into another pack's inner file fails the validator.
-3. Make one master at the highest size any destination needs, and large
-   enough for the tallest crop (below).
+3. Make one master at the highest delivery size any destination needs,
+   never above 1080p (1920 wide).
 4. Cut each destination's file from that master at its own ceiling.
-5. Never upscale: a file larger than its source adds no detail.
+5. Never enlarge past the source to look sharper: it adds no detail. One
+   case is allowed: a plain resize of a 720p shot inside a 1080p film. No
+   generation upscaler.
 6. If the ceiling file has no row for a destination, ask for it; do not
    guess.
 
@@ -86,11 +88,14 @@ ceiling. [judgment]
   platform says the same: 24, 25, 30, 48, 50 and 60 are common, others
   accepted. [S20][S17650] Do not convert 24 to 30 for a platform;
   a conversion creates judder. Fix mixed rates once, at conform
-  (conform-and-interchange.md).
+  (conform-and-interchange.md), with true in-between frames, never
+  repeated ones.
+- Our films: 24 fps for a cinematic film, 30 to 60 for all other
+  movement. A station's own sheet wins for its file only.
 - Interlaced footage is deinterlaced before upload to progressive
   platforms (1080i60 to 1080p30). [S20][S17650]
-- 25 fps (PAL region) is common for broadcast in some regions; the
-  Gulf's channels may use their own; ask in writing. [unverified]
+- We make no broadcast master; if a client's station asks for its own
+  rate (25 fps, say), get its sheet in writing.
 
 ## Aspect ratios and reframing one edit
 
@@ -98,10 +103,9 @@ ceiling. [judgment]
 2. Make the source large enough for the tallest crop. A vertical 9:16
    file at 1080 x 1920 cut from a 3840 x 2160 master uses a crop of
    1215 x 2160 (scaled down). The same cut from a 1920 x 1080 master is
-   608 x 1080 and would be enlarged to 1080 x 1920, an upscale. Either
-   shoot and frame the vertical as such, or shoot at 4K (a capture
-   setting for live shoots). Every export stays at its delivery size:
-   4K only when the client's brief asks for it in writing.
+   608 x 1080 and would be enlarged to 1080 x 1920, an upscale. Frame the
+   vertical as such, or crop from the client's own larger footage (a
+   capture setting). We export 1080p or 720p; no 4K export.
 3. Reframe by keyframing a crop per shot: record `x y w h` in source
    pixels in the EDL (artifacts-picture.md). Done when the face or
    product sits at the same relative position across the shots of a

@@ -59,7 +59,8 @@ Use one family with Arabic and Latin, or a pair designed together.
 Examples (check each licence for video use and for the client before
 using): a Noto Sans Arabic with Noto Sans pair; an IBM Plex Sans Arabic
 with IBM Plex Sans pair; a single family built for both scripts.
-[unverified]
+[unverified] Own work, and a client with no brand font: Inter with IBM
+Plex Sans Arabic. A client brand font is kept. Two families at most.
 
 Test string for every pair, rendered at the title size on a frame:
 `ليلى الرشيد Layla Al Rashid 2026 ٢٠٢٦ 50٪ AED`

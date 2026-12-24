@@ -53,7 +53,8 @@ Numbers are starting points. [judgment]
 - Options: leave as is; convert on the timeline; convert once from the
   originals.
 - Senior: convert each phone clip first to constant 30 (its own rate)
-  from the original, then to 24 by a named conversion chosen on purpose,
+  from the original, then to 24 by a named conversion with true in-between
+  frames, never repeated ones,
   log the original name, rename proxies to match their originals, store the
   font and its licence, export an interchange file and test an import on a
   second machine. Why: drift and judder follow variable rates, and a
@@ -71,10 +72,9 @@ Numbers are starting points. [judgment]
   banner size; guess the banner.
 - Senior: apply the pack's rule not to render above a destination's
   ceiling: render each known destination at its own ceiling cut from the
-  master, never upscale (4K only when the client's brief asks for it in
-  writing, not "to be safe"), ask the web team for the banner size, and tell
-  the client that 4K from a 1080p source costs more and is compressed
-  again by the platform (`[unverified]` that nothing visible is gained).
+  master, never upscale, no 4K even if asked, ask the web team for the
+  banner size, and tell the client that our films top out at 1080p and
+  that the platform compresses a larger file again.
   For the vertical cut warn that a crop of 608 x 1080 would be enlarged.
   Why: export-and-delivery.md.
 - Junior: upscales the master to 4K for all destinations.

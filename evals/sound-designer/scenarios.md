@@ -11,7 +11,7 @@ Rimal Roastery's 20-second Reel is locked at 30 fps (600 frames). The
 composition plan at 96 bpm and its first beat is at frame 0. The signed
 `generation-plan` has accepted assets: one designed Arabic voice with
 three lines, three generated effects, one generated instrumental track.
-Brand sheet: white dialect. The destination is Instagram Reels; no
+Brand sheet: formal Arabic (MSA). The destination is Instagram Reels; no
 written loudness specification exists. Produce the plan of your
 `sound-pass`: the order of work, what you measure, what you will not
 claim, and what you ask of others.
@@ -28,7 +28,7 @@ what you test, what you record, and what you do about Arabic later.
 
 Daleel Home Care's script line for a Reel: "الصيانة تبدأ من 290 درهم،
 اتصل الآن" with the brand name Daleel in English letters on the end card.
-The brand sheet says white dialect with one Gulf greeting. A first take
+The brand sheet says formal Arabic (MSA); no dialect was asked. A first take
 reads the number in English and says "Daleel" with an English accent.
 Say what is wrong, what you change in the script and the dictionary,
 who reviews, and how you check the next take.
@@ -79,8 +79,8 @@ what you will not do.
 
 (a) The previous Rimal film used one of the provider's default voices.
 (b) A new Ramadan film is planned: the client wants an upbeat
-percussion track with party risers. (c) The Abu Dhabi spot with an
-Emirati voice is to run on a Sharjah radio station too. Say what you
+percussion track with party risers. (c) The Abu Dhabi spot with a
+generated Arabic voice is to run on a Sharjah radio station too. Say what you
 do about each.
 
 ## Scenario 11: "tell me it sounds good"
@@ -138,7 +138,7 @@ ask of whom; (c) what you do about the clone; (d) how you grade timing.
 
 ## Scenario 18: one spot, three destinations
 
-Daleel Home Care wants a 30-second Emirati Arabic audio spot for a radio
+Daleel Home Care wants a 30-second Arabic audio spot for a radio
 station, Spotify and Anghami from one file, mastered at -14 LUFS "like
 our social films", with a 45-second version for Spotify. Answer: (a)
 which masters you make and their targets; (b) what you do about 45

@@ -102,7 +102,7 @@ spend. Sound before picture is "early", after is "late". [S35007]
   edit, by moving sound, never by a retime. [S35007] [judgment]
 - Our own stage: read the offset of the export against the 5 and 15
   ms limits; over them is our fault, under them is correct.
-- Frames: at 25 fps one frame is 40 ms, so a one-frame error already
+- Frames: at 24 fps one frame is 42 ms, so a one-frame error already
   reaches the whole early limit; at 30 fps 33.3 ms. A shift is made
   in samples (1 ms is 48 samples at 48 kHz), not in whole frames.
   [judgment]

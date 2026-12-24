@@ -6,11 +6,9 @@ captions.md. Output: rows of the title sheet
 ([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). An agent
 can look at a frame to see that text is present and where, but cannot
 judge whether Arabic is shaped correctly: the machine Arabic check
-(run `skills/arabic-editor/scripts/text-hygiene.mjs`
-and `dialect-markers.mjs`; steps in
+(the check runs on your text; steps in
 `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
-and the
-reader panel confirm every Arabic row (`automated check`).
+and the reader panel confirm every Arabic row (`automated check`).
 
 ## What the text standards say
 
@@ -99,10 +97,10 @@ as one word for the cap and three words of reading time, since it is
 read slowly. A numeral group (9:30, 17:00, AED 450) is no word for the
 cap and adds 0.5 s. [judgment] Worked line: "Book now at
 mubincafe.example, 9:30-17:00": cap 3 + 1 = 4 words; reading words
-3 + 3 = 6, so 0.3 + 0.25 x 6 = 1.8 s, plus 0.5 s for the numerals =
-2.3 s. The Arabic twin "احجز الآن عبر mubincafe.example، 9:30-17:00":
-cap 4; 0.3 + 0.3 x 6 = 2.1 s, plus 0.5 = 2.6 s. Shared hold = 2.6 +
-0.5 = 3.1 s.
+3 + 3 = 6, so 1.5 + 0.3 x 6 = 3.3 s, plus 0.5 s for the numerals =
+3.8 s. The Arabic twin "احجز الآن عبر mubincafe.example، 9:30-17:00":
+cap 4; 1.5 + 0.3 x 6 = 3.3 s, plus 0.5 = 3.8 s. Shared hold = 3.8 +
+0.5 = 4.3 s.
 When the formula cannot fit the fixed lines into the length, the answer is
 two files or fewer words. Do not shorten the hold below the formula, and do
 not shrink the type below the minimums.
@@ -131,9 +129,8 @@ Layla Al Rashid    (Latin, 48 px, bold, left)
 Founder            (Latin, 36 px, regular, left)
 ```
 (Gloss: Layla Al Rashid; the founder.) Four lines, one box of 936 by
-320 pixels, 4.0 seconds, in 8 frames. The Arabic is set at the ratio in the
-brand's guidelines (about 6 per cent larger, found by overlaying
-x-heights).
+320 pixels, 4.0 seconds, in 8 frames. The Arabic is set at the measured
+match of the pair, found by overlaying x-heights.
 
 ## Checks for the machine Arabic check and the reader panel (`automated check`)
 
@@ -170,8 +167,8 @@ the run:
 - Subtitle files (ASS) go through libass, which shapes with the same
   library: prefer them for timed bilingual captions, and `drawtext` for a
   single title card.
-- Looking at the frame is a person's check (`viewer-or-check`); the run
-  above proves the setting, not the beauty of the type.
+- Looking at the frame is `viewer-or-check`; the run above proves the
+  setting, not the beauty of the type.
 
 ## Choosing
 

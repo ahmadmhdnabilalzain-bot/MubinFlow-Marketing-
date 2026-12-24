@@ -68,8 +68,8 @@ prices) either in the main audio or the description.
 Pack rules [judgment]:
 
 1. Write cues in the picture's order, one idea each, shortest first.
-2. Say who, where, what changes: "A woman in an abaya sets two cups on a
-   low table" is a cue; "a beautiful moment" is not.
+2. Say who, where, what changes: "A woman in a grey blouse sets two cups
+   on a low table" is a cue; "a beautiful moment" is not.
 3. Name the product and the call to action once, in plain words.
 4. Put the cue at or just before the visual, never after [S7441].
 5. Arabic: write the cue in the language of the film, in the same
