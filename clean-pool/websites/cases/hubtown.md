@@ -69,7 +69,7 @@ the code was not read.
 - **Cut-corner panels.** Menu, buttons and project cards share one clipped
   corner. CSS clip-path.
 ## 7. Light, material, colour, type, layout
-- Light: the only warm source is the blue glow itself; all else is shade.
+- Light: the only light source is the blue glow; all else is shade.
 - Material: smooth matte ground, glass-like cube, mirrored water.
 - Colour (study): sky #051223, mid #113b6e, cube #1ec1fe to #1075fc,
   land #0b0b17, panels #d6e1ff, loader #010b17.
@@ -83,13 +83,14 @@ the code was not read.
 - Sound: off until chosen; a loop of about 56 s (study).
 - Phone (sheet 3): text left and larger, "next" button at the foot, since
   swipes did not move the story; about 5 s with no words at a change.
-- Load (study): 23.3 MB and 95 requests on desktop and phone alike, about
+- Load (study): 23.3 MB on both; 95 requests desktop, 86 phone; about
   18 MB of scene files; first scene about 64 s cold, 8 to 12 s later.
 ## 9. Take this, go further, not ours
 Take this:
 - Give the whole brand one light and let it be every object.
 - End the story on a map of real work, so mood turns into a list to open.
-- Keep one frame and one place for headline and button on every step.
+- Keep one frame and one place for headline and text on every step, with
+  the button under it where there is one.
 - Make even the error page part of the world.
 Go further: put a real project name and place into each step, so the
 landscape is proof as well as mood.
@@ -97,4 +98,4 @@ Not ours:
 - A long wait behind a loader before anything can be read (B27).
 - Scroll held and replaced by locked steps (B26).
 - Thin grey small text on a dark scene (B11).
-- The same heavy download sent to a phone (B31).
+- A first scene that took about 64 s cold (study) (B31).
