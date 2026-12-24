@@ -72,7 +72,8 @@ when true of that client's film. UAE only.
 or `tsx packages/studio/src/titles/cli.ts orders.json folder`. The
 order: `piece`, `words`, `sub`, `brand` (`primary`, `accent`),
 `style`, `shape` (9:16, 4:5, 1:1, 16:9, 21:9), `seconds`, `hits` (the
-music's hits in seconds), `tracking`, `size`, `fps`. Lay the files over the film with
+music's hits in seconds), `tracking`, `size`, `fps`. Lay the files over the
+film with
 `marketingEditLayOverlays` in `@payroll/marketing-edit`.
 
 ## Checks

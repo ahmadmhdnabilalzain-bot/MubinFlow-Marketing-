@@ -62,5 +62,6 @@ export function planOf(input: unknown): Plan {
       throw new Error(`a hit at frame ${h} is outside the ${frames} frames`);
     }
   }
-  return { ...o, seconds, frames, fps, size: o.size ?? '1080p', hitFrames: [first, second] };
+  return { ...o, seconds, frames, fps,
+    size: o.size ?? '1080p', hitFrames: [first, second] };
 }
