@@ -19,8 +19,8 @@ by hour or owner).
 ## Case 3
 
 - Right file: contact-hours-matrix-and-cover-gap.md.
-- Senior tells: Gap hours, no invented rate, three choices, change request, no
-  24/7 claim.
+- Senior tells: Gap hours, no invented rate, three choices sent in the app,
+  no change request, no 24/7 claim.
 
 ## Case 4
 
@@ -36,12 +36,12 @@ by hour or owner).
 ## Case 6
 
 - Right file: contact-hours-matrix-and-cover-gap.md.
-- Senior tells: Longest stretch counted; call route; neutral line; level 4.
+- Senior tells: Longest stretch counted; alert route; neutral line; level 4.
 
 ## Case 7
 
 - Right file: contact-hours-matrix-and-cover-gap.md.
-- Senior tells: Hours counted, rate not invented, change request.
+- Senior tells: Hours counted, rate not invented, extra work is a new order.
 
 ## Case 8
 
