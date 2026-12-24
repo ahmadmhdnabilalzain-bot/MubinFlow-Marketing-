@@ -23,17 +23,13 @@
   {"script": "seo-specialist/check-url-design",
    "kind": "page", "artifacts": ["website-copy", "landing-page-build"]},
   {"script": "web-developer/rich-site-check",
-   "kind": "page", "artifacts": ["landing-page-build"]},
+   "kind": "page", "artifacts": [], "at": "site-build"},
   {"script": "web-developer/motion-audit",
-   "kind": "page", "artifacts": ["landing-page-build"]},
+   "kind": "page", "artifacts": [], "at": "site-build"},
   {"script": "web-developer/csp-check",
-   "kind": "page", "artifacts": ["landing-page-build"]},
+   "kind": "page", "artifacts": [], "at": "site-build"},
   {"script": "creative-director/craft-checks",
    "kind": "sound", "artifacts": ["sound-pass"]},
-  {"script": "quality-reviewer/probe-report",
-   "kind": "sound", "artifacts": ["sound-pass"]},
-  {"script": "crm-email-specialist/email-check",
-   "kind": "email", "artifacts": ["email-campaign"]},
   {"script": "measurement/check-tracking-plan",
    "kind": "plan", "artifacts": ["measurement-plan"]},
   {"script": "ppc-specialist/check-meta-build",
@@ -135,6 +131,12 @@
   {"reason": "repeats arabic-editor/text-hygiene; to be removed",
    "scripts": [
     "quality-reviewer/arabic-lint"]},
+  {"reason": "no step makes an email's HTML: a build sheet only",
+   "scripts": [
+    "crm-email-specialist/email-check"]},
+  {"reason": "no step makes a video file probe for a sound pass",
+   "scripts": [
+    "quality-reviewer/probe-report"]},
   {"reason": "no caption timing file is in a step body",
    "scripts": [
     "quality-reviewer/caption-timing"]}

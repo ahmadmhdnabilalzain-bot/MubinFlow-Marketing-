@@ -25,7 +25,7 @@ air, the list of things that must be exact.
    specialist, motion, or the client's own photographs and footage).
 5. Check the misfit column: the route must not be the one the table
    marks as a misfit for this brief shape.
-6. Run `scripts/budget-gap.mjs` on the first plan against the limit.
+6. Read `scripts/budget-gap.mjs` on the first plan against the limit.
 7. Put the note in the creative direction with the reason.
 
 ## Quality gate

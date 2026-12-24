@@ -13,7 +13,7 @@ in [index](index.md).
 1. Read the brief; name the type: wayfinding, stand, print run, wide
    gamut screen work, lettering, seasonal, or a flow with a price.
 2. Wayfinding or stand: map journeys or zones; list signs with
-   distance and letter height; run `scripts/sign-size-check.mjs`
+   distance and letter height; apply by reading `scripts/sign-size-check.mjs`
    ([wayfinding](wayfinding.md), [stand design](stand-design.md)).
 3. Print: write the vendor brief; choose the proof by colour stakes
    ([print vendor and proofs](print-vendor-and-proofs.md)).

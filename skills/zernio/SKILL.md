@@ -44,7 +44,7 @@ content is released by the client first (48 hours of silence approves,
    [time zones](time-zones-gulf.md).
 3. Before any link goes to a client, read
    [scopes and access](scopes-and-access.md).
-4. Run the plan through `scripts/check-zernio-plan.mjs` before a
+4. Read the plan through `scripts/check-zernio-plan.mjs` before a
    month is queued.
 
 ## Operating principles

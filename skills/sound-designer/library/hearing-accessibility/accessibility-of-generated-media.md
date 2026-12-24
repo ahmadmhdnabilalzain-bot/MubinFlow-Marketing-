@@ -9,8 +9,8 @@ client's name. Verified: 2026-12-14. Tags: [S#] source; [judgment];
 - Run here: the flash count and contrast ratios in
   [photosensitivity and contrast](photosensitivity-and-contrast.md); the
   flicker index in
-  [generation metrics](
-../../../generation-specialist/library/open-generation/generation-metrics.md).
+  generation metrics (
+`../../../generation-specialist/library/open-generation/generation-metrics.md`).
 - Not run: a screen reader on a page, since this host has none. Alt text
   rules are the W3C's; the rest are pack rules.
 

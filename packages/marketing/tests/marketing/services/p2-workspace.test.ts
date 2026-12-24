@@ -36,6 +36,7 @@ function fakeHost(task: () => string, reply?: MarketingWorkspaceReply) {
       return { ok: true, n: calls.length, data: { written: "a" } };
     },
     putBytes: async () => ({ ok: true, n: 1, data: { imported: "a" } }),
+    builtFiles: () => [],
     resolvePreview: (client, t, id) => client === CLIENT && t === task()
       && id === ID ? { baseUrl: `${BASE}/${id}/` } : null,
     ownsUrl: (client, t, url) => client === CLIENT && t === task()
@@ -122,7 +123,8 @@ describe("site_workspace", () => {
     const { env } = await direct("web-developer", {
       act: async () => { throw new Error("secret path /data/x"); },
       putBytes: async () => { throw new Error("secret path /data/x"); },
-      resolvePreview: () => null, ownsUrl: () => false });
+      builtFiles: () => [], resolvePreview: () => null,
+      ownsUrl: () => false });
     const a = ask(await marketingToolWorkspace(env as never,
       { act: "build" }));
     expect(a.ok).toBe(false);

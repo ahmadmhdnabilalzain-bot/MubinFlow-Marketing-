@@ -258,7 +258,7 @@
   ]},
   {"file":
    "peak-ledger-showroom.md",
-   "hash":"70189e7f46",
+   "hash":"e6514d119f",
    "tags":[
    "peak","stems","short-term","gain","integrated","music","voice",
    "maximum"
@@ -610,7 +610,7 @@
   ]},
   {"file":
    "spatial-and-delivery-formats.md",
-   "hash":"41b7aced72",
+   "hash":"70252b73b6",
    "tags":[
    "stereo","spatial","venue","atmos","music","service","client","rate"
   ],"sections":[
@@ -676,7 +676,7 @@
  {"dir":"library/hearing-accessibility","files":[
   {"file":
    "accessibility-of-generated-media.md",
-   "hash":"154214a018",
+   "hash":"e83802d128",
    "tags":[
    "text","generated","picture","fits","captions","clips","flash",
    "screen"
@@ -705,7 +705,7 @@
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"b67ecd0c58",
+   "hash":"1a98e58324",
    "tags":[
    "captions","sound","sign","film","level","speech","ffmpeg","language"
   ],"sections":[
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "photosensitivity-and-contrast.md",
-   "hash":"bd4396da4d",
+   "hash":"adedc80d66",
    "tags":[
    "flashes","text","white","second","contrast","frame","gold","picture"
   ],"sections":[
@@ -934,7 +934,7 @@
   ]},
   {"file":
    "mix-space-and-buses.md",
-   "hash":"503e6f3249",
+   "hash":"b3b5c47278",
    "tags":[
    "tail","send","judgment","line","voice","fits","room","reverb"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"d3b2452b25",
+   "hash":"69119f5210",
    "tags":[
    "master","venue","rate","station","refresh","sheet","spec","written"
   ],"sections":[
@@ -1162,7 +1162,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"42703540de",
+   "hash":"f3e528eb71",
    "tags":[
    "frame","sound","effects","joins","done","first","blurred","contact"
   ],"sections":[
@@ -1234,7 +1234,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"ea71595528",
+   "hash":"9878d86282",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[

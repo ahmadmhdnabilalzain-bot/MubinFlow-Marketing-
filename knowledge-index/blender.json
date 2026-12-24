@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2ae4347941",
+   "hash":"57a29c08f3",
    "tags":[
    "reads","render","blender","film","finishing","nodes","build","every"
   ],"sections":[
@@ -200,9 +200,9 @@
   ]},
   {"file":
    "b4-product-films.md",
-   "hash":"49e2815a7a",
+   "hash":"5d981dc7ac",
    "tags":[
-   "light","product","frame","fits","turned","camera","judgment","macro"
+   "light","product","frame","fits","turned","read","camera","judgment"
   ],"sections":[
    [1,1,"Product films: turntables, exploded views, studio light…"],
    [19,2,"Choosing (brief to method)"],
@@ -1451,7 +1451,7 @@
   ]},
   {"file":
    "website-product-hero-scene.md",
-   "hash":"9d349f56c3",
+   "hash":"9b8a78c77d",
    "tags":[
    "object","slots","render","scene","camera","clay","picture","model"
   ],"sections":[

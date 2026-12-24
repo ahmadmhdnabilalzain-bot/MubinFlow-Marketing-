@@ -68,8 +68,8 @@ down, not the parts up [judgment].
 
 ## Cut-downs cropped from a wider master
 
-A crop trades pixels for ratio. Run
-`node skills/creative-director/scripts/crop-check.mjs <srcW> <srcH>
+A crop trades pixels for ratio. Apply by reading
+`skills/creative-director/scripts/crop-check.mjs <srcW> <srcH>
 <ratioW> <ratioH> <deliveryW>` and read its lines.
 
 1. **Crop width.** For each cut-down, crop width = master height x

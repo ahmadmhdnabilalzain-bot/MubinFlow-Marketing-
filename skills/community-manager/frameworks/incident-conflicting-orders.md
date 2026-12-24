@@ -18,7 +18,7 @@ manager disagree. It sits beside the
    goes to the agency owner (LEDGER 4gi); the managing director settles
    what lies outside policy.
 2. **"Say nothing."** Count what silence costs, then offer the line.
-   Run `node scripts/rates.mjs project --rate <comments an hour from
+   Apply by reading `scripts/rates.mjs project --rate <comments an hour from
    the log> --hours <hours to the end time>` and write the number of
    comments expected. Put it to the client with the drafted holding
    line and a pinned update (instead of replies). Silence is a decision

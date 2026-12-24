@@ -18,8 +18,8 @@ account manager, and a post-incident review.
 - S3: internal, no client impact.
 
 Mapping to the strategist's crisis levels
-([crisis response](
-../../marketing-strategist/frameworks/crisis-and-complaint-response.md),
+(crisis response (
+`../../marketing-strategist/frameworks/crisis-and-complaint-response.md`),
 Level 1 to 4): Level 1 maps to no operations incident unless our own
 fault caused it, then S2; Level 2 to S2, or S1 when our error is the
 cause and it is public; Levels 3 and 4 to S1. Where the two scales
@@ -82,11 +82,11 @@ Wrong order: re-running all 400 at once on the old key at 00:01.
 Client is a bank or insurer changing a critical operation (a new tool,
 vendor or workflow in its channel)? The change needs the Central Bank
 notice and no-objection steps first: read
-[bank and insurer clients](
-../../compliance/central-bank-outsourcing-and-op-risk.md)
+bank and insurer clients (
+`../../compliance/central-bank-outsourcing-and-op-risk.md`)
 and tell the account manager; operations never contacts the regulator.
-Exact clauses are in [Central Bank exact clauses](
-../../compliance/central-bank-exact-clauses.md): section 2, the steps
+Exact clauses are in Central Bank exact clauses (
+`../../compliance/central-bank-exact-clauses.md`): section 2, the steps
 before a material change to a critical system (parallel run where one
 system replaces another); section 3, what the no-objection request for
 material outsourcing must contain.
@@ -132,8 +132,8 @@ queue"). Do not press "replay all" first.
    still valid. Done when every item has one label.
 3. Wrong if replayed = duplicates + expired. Give the exact count and
    its share of the queue, never a range. Replay only the still-valid
-   items, once, with an idempotency token. Run
-   `node skills/operations-manager/scripts/replay-count.mjs <file>
+   items, once, with an idempotency token. Apply by reading
+   `skills/operations-manager/scripts/replay-count.mjs <file>
    --now <ISO time>` (lines: id, sent yes or no, expiry).
 4. Compare with the manual route: minutes by hand for the valid items
    against waiting for the fix. State both times.

@@ -48,8 +48,8 @@ measure only; they never set or discount a price.
       Done when both ratios and their n are written.
    2. Corrected demand = planned hours x each ratio. Show load three
       ways: as estimated, on the mean ratio, at the 85th percentile,
-      with the gap in hours to the 80 per cent line at each. Run
-      `node skills/operations-manager/scripts/capacity-check.mjs
+      with the gap in hours to the 80 per cent line at each. Apply by reading
+      `skills/operations-manager/scripts/capacity-check.mjs
       --available H --planned H --pairs est:act,est:act`.
    3. Fix the bias, not only the dates: name the task types that
       overrun, re-estimate them from the log, and put a monthly

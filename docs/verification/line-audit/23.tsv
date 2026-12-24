@@ -5,9 +5,9 @@ skills/crm-email-specialist/library/e3/crm-calendar-uae.md	131	0d1de72d1c3b	a6c5
 skills/crm-email-specialist/library/e3/index.md	30	cead51d841bd	-	0	Find the right UAE lifecycle note before doing the work
 skills/crm-email-specialist/library/e3/language-preference.md	92	082d1b928d7e	-	0	Capture and store each contact's chosen language before writing
 skills/crm-email-specialist/library/e3/uae-benchmarks.md	111	1cd69ab3204e	00f3973961af	1	Treat outside UAE figures as sanity checks and never targets
-skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	-	0	Screen message content for UAE rules before it is drafted
+skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	59b9bd652eda	0	Screen message content for UAE rules before it is drafted
 skills/crm-email-specialist/library/g6/accessible-email.md	71	145da7f468da	-	0	Build emails readable by screen readers, large text and low vision
-skills/crm-email-specialist/library/g6/build-and-test-an-email.md	72	ff6c00e07421	-	0	Build one email and test it across clients before release
+skills/crm-email-specialist/library/g6/build-and-test-an-email.md	72	ff6c00e07421	f2e0355168cf	0	Build one email and test it across clients before release
 skills/crm-email-specialist/library/g6/build-najd-dates-eid-email.md	68	80b1b5055d9b	-	0	Follow a worked bilingual Eid email build for a dates seller
 skills/crm-email-specialist/library/g6/bulk-sender-thresholds.md	101	f9e4383f83ea	-	0	Meet Gmail, Yahoo and Outlook rules once volume passes thresholds
 skills/crm-email-specialist/library/g6/email-attribution.md	60	05b8727f1a3a	-	0	Decide what credit an email honestly earns for a sale
@@ -129,7 +129,7 @@ skills/cro-specialist/library/f5/segmentation.md	86	a820d948aaed	-	0	Split resul
 skills/cro-specialist/library/f5/shipping-and-delivery-messaging.md	92	5b045887e6ad	-	0	Show delivery cost early and set a free-delivery threshold.
 skills/cro-specialist/library/f5/site-search-analysis.md	93	e4c3f76311f4	e2c4f86a25c1	2	Read search logs to find missing pages and words.
 skills/cro-specialist/library/f5/subscription-flows.md	101	7af2ab290648	9928f5a0faae	1	Design an easy-to-leave subscribe and cancel flow.
-skills/cro-specialist/library/f5/test-build-and-launch.md	69	ba9a0ea80b18	7bf00ca0c580	1	Take a planned test from build record to stop.
+skills/cro-specialist/library/f5/test-build-and-launch.md	69	ba9a0ea80b18	1786466d6e1b	1	Take a planned test from build record to stop.
 skills/cro-specialist/library/f5/test-build-marsa-furniture.md	62	028ad13962c7	966f65553a18	1	Works a delivery-cost test build, sizing and failure.
 skills/cro-specialist/library/f5/test-engineering.md	97	0199abd25c74	-	0	Choose client, server or platform delivery and limit flicker.
 skills/cro-specialist/library/f5/video-on-page.md	84	bc758dcfc582	e1ea8de17ac7	1	Decide whether video belongs on a page and test it.

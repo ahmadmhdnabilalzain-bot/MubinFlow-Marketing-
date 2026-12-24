@@ -62,7 +62,7 @@ updates, roadmap, the KPI tree with targets.
    6. Write the stop rule before work goes on: the day count past
       which the item falls below the next best.
    7. Tell the client what moved, what it costs and the new date.
-   Run it: `node scripts/replan.mjs plan.json` (items, days left;
+   Apply by reading: `scripts/replan.mjs plan.json` (items, days left;
    prints rates, order, fit and overrun). Done when the ranked table,
    the stop rule and the client line exist. Worked case:
    [Lamsa Pilates replan](../examples/replan-lamsa-pilates.md).

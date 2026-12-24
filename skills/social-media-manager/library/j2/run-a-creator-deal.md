@@ -30,7 +30,7 @@ A campaign job names creators; budget approved in the split.
 7. Request the ad code or Spark authorisation after 48 hours
    ([steps](partnership-ads-steps.md)); log its end date.
 8. Read at 7 and 28 days and report with [creator return](creator-roi.md):
-   range, total cost, no earned media headline. Run `scripts/creator-roi.mjs
+   range, total cost, no earned media headline. Read `scripts/creator-roi.mjs
    roi`.
 
 ## Quality gate

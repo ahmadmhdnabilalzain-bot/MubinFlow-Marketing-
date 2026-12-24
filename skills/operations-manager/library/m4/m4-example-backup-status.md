@@ -24,7 +24,7 @@ falls over."
 ## The log check
 
 After the first quarterly drill the operations manager runs
-`node scripts/restore-check.mjs backup-log.json` on this log:
+`scripts/restore-check.mjs backup-log.json` on this log:
 
 ```json
 {"now":"2026-12-14T09:00:00Z","rpoHours":24,"rtoMinutes":30,

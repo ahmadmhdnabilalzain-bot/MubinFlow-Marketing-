@@ -47,8 +47,8 @@ reveal) and the contact frame is not obvious.
 3. Know the asymmetry: sound early is noticed at a shorter offset than
    sound late. The broadcast detectability thresholds are about 45 ms
    with sound early and 125 ms with sound late; the recommended zone
-   is narrower, +25 ms to -100 ms [S38]. Run
-   `node scripts/sync-window.mjs <fps>` for the film's rate and write
+   is narrower, +25 ms to -100 ms [S38]. Apply by reading
+   `scripts/sync-window.mjs <fps>` for the film's rate and write
    both limits in frames on the cue row. Done when the window is on
    the row.
 4. Aim for the contact frame. The late allowance is a tolerance, not a
