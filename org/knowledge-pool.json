@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1738,
-   "bytes": 11319171
+   "bytes": 11319353
   },
   "logo-and-identity/craft": {
    "files": 911,
-   "bytes": 6193909
+   "bytes": 6194091
   },
   "social-content/craft": {
    "files": 1612,
-   "bytes": 10585708
+   "bytes": 10586087
   },
   "seo-geo/craft": {
    "files": 956,
-   "bytes": 6633016
+   "bytes": 6633198
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11153659
+   "bytes": 11153841
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10190619
+   "bytes": 10190801
   },
   "website/order-steps": {
    "files": 61,
@@ -31967,9 +31967,9 @@
      "competitor-watch.md": [
       "Playbook: competitor watch",
       "Verified: 2026-12-14 (Meta Ad Library help re-r...",
-      "598e1a0172910a28",
+      "83f7454d46571e69",
       "craft",
-      11791
+      11973
      ],
      "content-pillars-campaigns.md": [
       "Playbook: content pillars and campaign ideas",
@@ -40182,9 +40182,9 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "daae73919c058e34",
+      "6f5bf50e7525c24a",
       "craft",
-      7948
+      8145
      ],
      "stories.md": [
       "Playbook: Instagram Stories",

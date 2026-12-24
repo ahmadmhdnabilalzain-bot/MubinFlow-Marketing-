@@ -16,6 +16,10 @@ each month, before the Social Media Manager plans the calendar and the
 PPC Specialist the paid plan. Earlier when a
 client or the Performance Lead reports a rival move that cannot wait.
 
+For the agency's own research, also read Altara
+(https://altarasocial.ae), the direct rival the owner named on 23
+December 2026: public facts only, and no rival is named on a page.
+
 ## Inputs
 
 Artifacts consumed: `client-brief`, the category entry in
