@@ -16,6 +16,7 @@ type BrowserContext = ReturnType<Page["context"]>;
 const WEB = path.resolve(import.meta.dirname, "..");
 const out = path.resolve(process.argv[2] ?? "proof");
 mkdirSync(out, { recursive: true });
+process.env["MF_JOBS_ROOT"] = path.join(out, "jobs");
 await (await jobWorld()).kit.close();
 const port = await freePort();
 const url = `http://localhost:${port}`;
