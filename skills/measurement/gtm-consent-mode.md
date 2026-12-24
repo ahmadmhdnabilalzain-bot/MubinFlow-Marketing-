@@ -123,7 +123,7 @@ here. Use the client's own region list only if they supply it.
 - `url_passthrough` true keeps click ids in URL parameters between
   pages when cookies are denied; needs the Conversion Linker tag with
   "Enable linking on all page URLs" [S4123]. Trade-off: URLs carry
-  `gclid`; the client's adviser decides [judgment].
+  `gclid`; the client's lawyer decides [judgment].
 
 ## Behavioural modelling
 
