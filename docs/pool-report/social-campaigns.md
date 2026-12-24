@@ -6,19 +6,21 @@ measured.
 
 ## What was upgraded (from git)
 
-55 commits touched the pool's map, scope, cards or door in the last day:
+68 commits touched the pool's map, scope, cards or door in the last day:
+- Brief for the second half of the red list; refresh generated files
+- Refresh generated files
+- Join unit 43 and the platforms lane; refresh generated files
+- Join the sweep of the leftovers; refresh generated files [skip ci]
+- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
+  ci]
+- Clear the hosting, waiting and matrix checks
+- Join the record mends and the noes; refresh generated files
+- Only social previews approve by silence; allow a later re-read date
+- Join unit 4, the mend road, the review of the noes and the record mends;
+  refresh generated files
 - Record the joined pool files
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
-- Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
-- Record 5bh and 5bi: order of work, Projects as third product
-- Refuse a generated abaya or shayla too; the pack says so
-- Ledger 5bg: the pool is audited line by line; units and brief
-- Brief: batch record; four rulings
-- Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
 
 Ingest journal: 645 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.

@@ -93557,6 +93557,21 @@
    ]
   },
   {
+   "id": "skills/project-manager/scripts/earned-value.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is never approved by silence (4rm), nor is a regulated ",
+    "review."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/sources.md",
    "rules": 6,
    "kinds": "all",
@@ -110653,7 +110668,7 @@
   },
   {
    "id": "skills/web-developer/tools.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "calculated metrics. Register a parameter as a dimension ",
