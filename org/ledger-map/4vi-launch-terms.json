@@ -1420,5 +1420,14 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to the social agents; the order code is briefed"
+ },
+ {
+  "id": "5bb",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/ledger-scope.json"
+  ],
+  "why": "handed to the website agents; the checks are briefed"
  }
 ]

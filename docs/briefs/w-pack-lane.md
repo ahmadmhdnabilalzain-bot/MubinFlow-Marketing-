@@ -16,8 +16,7 @@ must be able to use it.
 
 1. Read `org/settled/README.md`, then `org/settled/ANSWERS.md` whole. The
    README's rulings stand above everything there, also where a line says
-   OWNER or open. Only the three things the README itself lists as open are
-   left alone. For the places in your packs, search the topic files for the
+   OWNER or open. Nothing is left open. For the places in your packs, search the topic files for the
    pack's name; you need not read those files whole.
    We sell: website, logo and brand kit, social content (with its
    scheduling), search and AI search, paid ads with replies. Not sold: email

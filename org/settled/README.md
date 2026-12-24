@@ -48,8 +48,16 @@ the topic files.
   three or four links in a header, no rows of equal cards.
 - **Ads**: where the answer is our own judgement and no platform page says
   it, the line says so.
+- **Pure black** is not a rule (5bb): allowed as ground, fill or text
+  colour in any piece. Lines that ban it, or that set a band of near-blacks,
+  go. Contrast, and surfaces that can be told apart, stay as craft.
+- **Depth of a brand website** (5bb): one of three, picked for the idea and
+  recorded: live 3D, film, or 3D made in advance (stills or a sequence from
+  real models). None of the three is a fail; so is a flat page.
+- **Speed** (5bb): the score of 90 is an aim, reported, never a fail by
+  itself. No page is slow: main content within 2.5 s, layout shift 0.1 at
+  most, blocking 200 ms at most, smooth scroll on an ordinary laptop and
+  phone; whatever is heavy is optimised as far as it goes. Search and
+  accessibility scores stay at 90.
 
-## Open: leave the line as it is, and do not mend
-
-Pure black; a brand page without live 3D; the lab score of a rich page. The
-owner decides these three.
+Nothing is open any more.
