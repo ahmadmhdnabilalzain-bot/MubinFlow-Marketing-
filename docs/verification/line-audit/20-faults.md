@@ -351,3 +351,16 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/website-order-copy-run.md line 15. Said: map line
   numbers 29, 66, 83, 98, 107. Now: 31, 69, 86, 102, 111. Why: headings had
   moved.
+
+## Final sweep, part two
+
+- skills/copywriter/frameworks/copy-rejections.md line 73. Said: replace a real
+  voice with a trained actor. Now: replace with a labelled invented
+  dramatisation. Why: no voice actor is hired; no generated Emirati voice in an
+  ad.
+- skills/copywriter/playbooks/radio-copy.md line 233. Said: use a trained actor
+  for radio. Now: generated voice or client's file. Why: no voice actor is
+  hired; no generated Emirati voice in an ad.
+- skills/copywriter/playbooks/radio-copy.md line 248. Said: dramatisation read
+  by a trained actor. Now: read by a generated voice. Why: no voice actor is
+  hired; no generated Emirati voice in an ad.

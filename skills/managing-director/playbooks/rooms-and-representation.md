@@ -34,7 +34,7 @@ their written consent.
    have said in writing, and seating guess to be checked. Done when
    the signer is named or the first question to find them is written.
 2. **Goal and ask**: the decision wanted, in one sentence; the fallback
-   outcome (a paid diagnostic, a second meeting with the signer).
+   outcome (a smaller package, a written follow-up to the signer).
 3. **Script**: opening minute, the three moves with one proof each,
    price script, five likely objections with answers tied to the
    pack's numbers, closing ask. Arabic lines for greeting and thanks
@@ -42,8 +42,8 @@ their written consent.
    (the `arabic-check` package and the gulf-reader's attested-usage
    check, `../../gulf-reader/frameworks/attested-usage.md`).
 4. **Brief page** for the attendee: one page, numbers on the front, the
-   price from the Costing Analyst's sheet and what may be offered (a
-   trade of output or speed, never a lower price).
+   owner's fixed price (4ml) and what may be offered (a change of
+   package as a new order, never a lower price).
 5. **Rehearsal plan**: one written run-through, the Account Manager
    playing the hardest attendee; the agent supplies three hard questions and
    marks the answers against the script. Done when the first minute

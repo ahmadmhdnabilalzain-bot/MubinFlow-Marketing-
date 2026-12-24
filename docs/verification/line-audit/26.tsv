@@ -18,7 +18,7 @@ skills/film-editor/frameworks/generated-faults.md	193	cd6af4c9523a	69e04602f403	
 skills/film-editor/frameworks/nle-seats-and-routes.md	132	a5ec2bdfda00	-	0	Says what to do without Premiere, Resolve or Final Cut
 skills/film-editor/frameworks/pace-by-platform.md	116	49e228c99920	-	0	Sets shot lengths and change rate by length and subject
 skills/film-editor/frameworks/picture-lock.md	86	4f0b1a82b33f	-	0	States what the lock holds and what a change costs
-skills/film-editor/frameworks/picture-side-of-a-dub.md	195	23e03e859208	a3460dea2f3e	4	Conforms picture and subtitles to a new language voice
+skills/film-editor/frameworks/picture-side-of-a-dub.md	198	0e3a8143e13d	-	4	Conforms picture and subtitles to a new language voice
 skills/film-editor/frameworks/reading-time.md	145	c9d387972f44	abc2cb7b8980	1	Times words on screen and places them against voice
 skills/film-editor/frameworks/reframing.md	128	4bfa210bceb2	905afc58e5da	3	Limits punch-ins and crops by source pixels
 skills/film-editor/frameworks/short-film-structure.md	132	2614ebbebbb9	-	0	Orders hook, proposition, turn and end in short films
@@ -91,7 +91,7 @@ skills/film-editor/playbooks/read-a-films-style.md	76	28d5359a28db	-	0	Measures 
 skills/film-editor/playbooks/review-and-brief-another-editor.md	116	6a50c6f5da7a	49927728c1c5	1	Reviews a cut with frames and briefs an editor
 skills/film-editor/playbooks/review-claims-and-samples.md	132	99f1846497fe	-	0	Tests fully generated claims and limits from samples
 skills/film-editor/playbooks/sacred-script-in-frame.md	68	f6efec02b481	-	0	Removes holy script from a shot, never blurs it
-skills/film-editor/playbooks/same-day-event-edit.md	134	c5bb711a8e42	b9ce74f550c3	1	Plans and cuts an event film on the day
+skills/film-editor/playbooks/same-day-event-edit.md	134	780c9a3f7006	74702ab67f3e	2	Plans and cuts an event film on the day
 skills/film-editor/playbooks/split-a-two-language-brief.md	85	ae4ec462442c	-	0	Makes two versions from two conflicting briefs
 skills/film-editor/playbooks/take-in-from-generation.md	91	305576cf81e7	-	0	Checks generated clips and sends faults back
 skills/film-editor/playbooks/take-in-the-assets.md	99	dfa733e5b7f1	fc8d2fee60a1	1	Probes, windows and conforms every asset before cutting
@@ -131,7 +131,7 @@ skills/film-producer/library/m10/playbook-event-and-animation-brief.md	51	dee733
 skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md	60	b13bb9441577	5932f16e9c54	0	Steps a hybrid film to cleared delivery
 skills/film-producer/library/m10/sector-plans.md	74	41fe8a070923	c08417919f80	1	Lists must-be-real items and routes by sector
 skills/film-producer/library/m10/uae-rates-and-drones-today.md	81	45915f7df315	-	0	Records failed reads of rates and drone times
-skills/film-producer/library/m10/voice-casting.md	60	01f8a423790b	26231a81c9cf	3	Casts, rights and directs a voice
+skills/film-producer/library/m10/voice-casting.md	60	26231a81c9cf	dbdbd4164019	7	Casts, rights and directs a voice
 skills/film-producer/library/money-development/budget-lines.md	111	72930c0aedbf	7b74b18f51b3	2	Lays out a shoot cost report that adds up
 skills/film-producer/library/money-development/concept-pitch-and-test.md	84	37afc2c3b37c	27e4addfe288	2	Pitches ideas and tests them before spend
 skills/film-producer/library/money-development/contingency-and-insurance.md	104	8da42d1ddbfb	-	0	Sets a risk reserve and broker questions

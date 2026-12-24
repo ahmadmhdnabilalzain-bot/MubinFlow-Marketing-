@@ -98,7 +98,7 @@ you report each G id. Every item binds.
 
 ### G32. Seamless page transitions
 - Do: intercept link clicks so the browser never hard-reloads: client
-  routing (Next.js App Router or an SPA router) with the View
+  routing (an SPA router in the Vite build) with the View
   Transitions API (`document.startViewTransition`, or cross-document
   `@view-transition`); the 3D canvas and any audio sit outside the
   routed content and persist. Move focus to the new `h1`, update the
