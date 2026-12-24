@@ -137,9 +137,14 @@ export async function conceptImage(seat: Seat, client: string,
   if (!row?.image) return null;
   const f = await k.value.ports.files.read(client, row.image);
   if (!f.ok) return null;
-  // a concept is shown before the work is approved: always marked (4kv)
+  // marked (4kv), but for the idea the client picked once their own
+  // approval of the job is on record; payment is established above
+  const picked = (await readPick(s, client, job))?.pick === concept;
+  const ok = picked ? await s.list(client, "job-approval",
+    (x) => x.jobNumber === job) : null;
   const out = await release({ bytes: Buffer.from(f.bytes),
-    type: "image/jpeg", id: job }, { approved: false, paid: true });
+    type: "image/jpeg", id: job }, { paid: true,
+    approved: !!ok && ok.ok && ok.records.length > 0 });
   return out?.bytes ?? null;
 }
 
