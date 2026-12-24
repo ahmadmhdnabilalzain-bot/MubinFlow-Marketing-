@@ -2809,3 +2809,10 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   other seat stays on Sonnet 5.6 and Opus 5.6 (5bm). The clean website pool also
   holds a security guide and a copywriting guide (words that read as a person
   wrote them), served to the seats that build and that write.
+- 5cr: the clean website pool holds the technical standard of the best
+  companies' sites (loading, streaming, caching, security), measured, and
+  checked by code before delivery; and the hosting guide for the client's own
+  company, given as a PDF with every website.
+- 5cs: nothing enters the clean pool unless it was tried for real, used by an
+  agent on a job with the result looked at, and read by a second reader; a file
+  without that record, or changed since, fails the check.
