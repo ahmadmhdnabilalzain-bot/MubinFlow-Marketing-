@@ -35,7 +35,7 @@ contacts and phone numbers, last quarter's `engagement-log`.
    transliterated forms; set the platform filters; give the review
    date. Done when filters are on and each rule has a number.
 6. Write escalation levels with a named person, an alert route (app and
-   email) and a deadline each. Done when a scripted test alert was
+   e-mail) and a deadline each; send one test alert. Done when it was
    answered.
 7. Write the machine boundaries: each reply class it may send alone with
    limits, owner and end date; what it never does; how an automated
@@ -44,8 +44,8 @@ contacts and phone numbers, last quarter's `engagement-log`.
 7a. Cover. Which hours count: count the hours of the contact list (who
    can be reached to decide a case), not the reception's or another
    team's, against 168 (`node scripts/rates.mjs cover`). A regulated
-   or fraud event never waits for a duty start: app alert and email to
-   the named person inside 15 minutes, a holding line in the window, the
+   or fraud event never waits for a duty start: app alert and e-mail to the
+   named person inside 15 minutes, a holding line in the window, the
    case to the next duty start. For a part-time budget design the
    staffed band, an on-call route and a weekend check, and write one
    headline figure:

@@ -23,7 +23,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Reviews: `arabic-editor`, <YYYY-MM-DD>, <agree | change | object>
 - Sign-off: `account-manager`, <YYYY-MM-DD>
 - Client approval: <name and role>, <YYYY-MM-DD>, <where the proof is>
-- Release: <person's name and role>, <YYYY-MM-DD>, level <0|1|2>,
+- Release: <client approver's name and role>, <YYYY-MM-DD>, level <0|1|2>,
   standing release `reply-rules` when one covers it
 
 ## Scope and voice
@@ -46,7 +46,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 | type | handler | window | reply pattern |
 |---|---|---|---|
 
-One row per intent class. Handler: machine, machine drafts and a person
+One row per intent class. Handler: machine, machine drafts and the client
 sends, me, client contact, account manager. Window: a number with its
 unit and "duty hours" or "any hour". Pattern: the shape of the reply,
 never a fixed text for a complaint. Medical, legal, tax and financial
@@ -67,7 +67,8 @@ questions are never a machine row.
 |---|---|---|---|
 
 Levels 1 to 4 as in the escalation speed framework: a named person's
-role, an alert route and a deadline each, and the out-of-hours rule.
+role, an alert route (app and e-mail) and a deadline each, and the out-of-hours
+rule.
 
 - Early review trigger: the incident level that reopens these rules.
 

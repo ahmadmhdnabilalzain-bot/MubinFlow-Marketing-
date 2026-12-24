@@ -5,7 +5,8 @@ shops in Sharjah. During Ramadan a post said its dates cake caused
 food poisoning. Run is [rumour response](rumour-response.md).
 
 Hour 0: claim in two local groups and 9 comments; count 9. The
-claim touches health, so level 3 and the client is called at once.
+claim touches health, so level 3: the client gets an app alert and an
+e-mail at once.
 Check: the municipality's last inspection card (held by the client)
 and batch records for that week. No complaint on file.
 Hour 3: 24 mentions; one comment said "my cousin was sick".
@@ -31,10 +32,10 @@ client's own records, and the correction names one checkable fact. The
 comment "my cousin was sick" gets an invitation to message, not an
 argument. Copy the sequence (log, call, check, one correction, recount),
 not the wording; the dates and hours of Ramadan are confirmed on the
-day [S8000 is not used here].
+day.
 
 ## Choosing (additional)
 
-- A health claim in Ramadan: level 3 and alert the client. Not
+- A health claim in Ramadan: level 3, client alerted at once. Not
   wait for the morning queue.
 - Under 20 mentions without a health word: answer in thread.
