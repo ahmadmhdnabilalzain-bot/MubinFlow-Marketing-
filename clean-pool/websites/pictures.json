@@ -158,5 +158,39 @@
     "stored": "20261224-203219-a-google-cloud-healthcare-2-motion.webp"
    }
   ]
+ },
+ "good-meat": {
+  "sheets": [
+   {
+    "file": "good-meat-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "e10d34dfd94d476c456230c48737d4d89bab5f150388b857687141d4d2a1f0e2",
+    "bytes": 597558,
+    "stored": "20261224-203547-a-good-meat-1-visit.webp"
+   },
+   {
+    "file": "good-meat-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "062eb628435bf19d0f2c70e9c8460264a2af914165a4479782d0afb9ec5ddff8",
+    "bytes": 634046,
+    "stored": "20261224-203558-a-good-meat-2-motion.webp"
+   },
+   {
+    "file": "good-meat-3-phone.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "16798aebf796e4c697b6546d88fec60ce349edf9e59bcf3e795478829c81abfe",
+    "bytes": 597846,
+    "stored": "20261224-203559-a-good-meat-3-phone.webp"
+   }
+  ]
  }
 }
