@@ -7,9 +7,9 @@ is not yet known write "Not known:" and how it will be found. A header
 line that cannot be filled yet (a sign-off, the client approval or the
 release) is left out, and the matter is a row of Open items. Playbook:
 [deliver the film](../playbooks/deliver-the-film.md). Examples follow
-this block heading for heading. The finished piece is described on the video sheet
-that fits it, in `docs/standards/video-sheets.md` (4oz); its fields are
-not copied here. UGC is held (4so).
+this block heading for heading. The finished piece is described on the video
+sheet that fits it, in `docs/standards/video-sheets.md` (4oz); its fields
+are not copied here. UGC is held (4so).
 
 ```
 # Video deliverable (`video-deliverable`)

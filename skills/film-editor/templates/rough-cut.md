@@ -66,8 +66,8 @@ each fault the cut hides or shows, with its frames.
   `draft: true` where the draft engine made it.
 
 ## Open issues
-One list item per fault that stays, or need that is not connected: the shot, what
-is open and who it went to; or "Not applicable:" and why.
+One list item per fault that stays, or need that is not connected: the
+shot, what is open and who it went to; or "Not applicable:" and why.
 
 ## Open items
 | Item | Owner | Due |
