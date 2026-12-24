@@ -182,5 +182,11 @@ the topic files.
   managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
+- **One film call or one a shot**: each shot is its own call. One call
+  holds several shots only when the shot list plans it so (quick cuts of
+  about 1.5 seconds) and a kept result shows the model keeps the order.
+- **Takes of a scene**: a cheap test of the movement first, then at most
+  two paid makes of the shot (4k); the best seconds of the kept takes are
+  used. "Three takes" is a film maker's habit, not our rule.
 
 Nothing is open any more.

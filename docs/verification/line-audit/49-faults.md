@@ -204,3 +204,157 @@ Each entry: file, line as read, what it said, what it says now, why.
   136, 138, 153. Said: empty brackets and stray semicolons left where
   citations were removed. Now: the sentences read whole. Why: an agent reads
   them.
+# Line audit unit 49: skills/media-generation faults
+
+- skills/media-generation/cgi-simulation-looks.md, line 6
+  - said: We have no simulation engine for video
+  - now: The finishing engine runs no simulation
+  - why: the blender pack bakes liquids
+- skills/media-generation/cgi-vfx-method.md, line 40
+  - said: The 3D route is a gap
+  - now: needs a supplied or generated model; points to the Blender playbook
+  - why: out of date: Blender route exists
+- skills/media-generation/cgi-vfx-method.md, line 85
+  - said: film at 25 or 30 frames a second
+  - now: 24 cinematic, 30 to 60 other
+  - why: settled frame rate (5ai)
+- skills/media-generation/cgi-vfx-method.md, line 133
+  - said: Interface on a phone: Code screen
+  - now: client screen capture, never rebuilt
+  - why: 5bd: app screens are not rebuilt
+- skills/media-generation/cgi-vfx-review-bar.md, line 112
+  - said: 3D product render: wait for the 3D unit
+  - now: needs a supplied or generated model
+  - why: out of date
+- skills/media-generation/cgi-vfx-review-bar.md, line 115
+  - said: Fluid simulation: no solver
+  - now: none in the finishing engine; bakes in blender pack
+  - why: out of date
+- skills/media-generation/cgi-vfx-uae-briefs.md, line 31
+  - said: Arabic and English titles
+  - now: titles in the order language
+  - why: 5bf: no default language
+- skills/media-generation/cgi-vfx-uae-briefs.md, line 136
+  - said: wider ratio for a story
+  - now: taller ratio
+  - why: a story is 9:16
+- skills/media-generation/cgi-vfx-uae-briefs.md, line 149
+  - said: interface built by the studio layers
+  - now: client capture, never rebuilt in code
+  - why: 5bd
+- skills/media-generation/choosing-models.md, line 36
+  - said: Muse has no start or end frame field
+  - now: start picture in image to video, no end frame
+  - why: fal page read 24 December
+- skills/media-generation/choosing-models.md, line 48
+  - said: fallback unless managing director names a route
+  - now: speech made in shot with recorded voice, or off screen
+  - why: settled lip movement
+- skills/media-generation/choosing-models.md, line 86
+  - said: smallest tier that reaches the master
+  - now: adds: 720p may be plain-resized to 1080p
+  - why: 5ay
+- skills/media-generation/choosing-models.md, line 104
+  - said: two models: own guide, price, last piece
+  - now: film: kept results, else one costed test
+  - why: settled film models
+- skills/media-generation/choosing-models.md, line 122
+  - said: client photo motion is Happy Wan
+  - now: either model by kept results; end frame Happy Wan
+  - why: no model fixed to a kind of shot
+- skills/media-generation/choosing-models.md, line 81
+  - said: Gulf dress: no Emirati rule named
+  - now: adds: no generated person in Emirati dress
+  - why: settled Emirati dress
+- skills/media-generation/judging.md, line 52
+  - said: Write the confirming person's role
+  - now: Write which check confirmed it
+  - why: no step waits for a person
+- skills/media-generation/judging.md, line 144
+  - said: every viewer or person item
+  - now: viewer or reader panel item
+  - why: same
+- skills/media-generation/model-parameters.md, line 40
+  - said: Muse has no start or end frame field
+  - now: start picture, no end frame
+  - why: fal page
+- skills/media-generation/model-parameters.md, line 56
+  - said: no start or end frame
+  - now: start picture, no end frame, with URL
+  - why: fal page
+- skills/media-generation/model-parameters.md, line 67
+  - said: Happy Wan chosen for 1080p
+  - now: size alone does not choose it
+  - why: 5ay
+- skills/media-generation/model-parameters.md, line 123
+  - said: Muse only if a smaller file is allowed
+  - now: 720p may be plain-resized to 1080p
+  - why: 5ay
+- skills/media-generation/muse-prompting.md, line 26
+  - said: client words are never spoken in a clip
+  - now: recorded voice as audio reference, or off screen
+  - why: settled lip movement
+- skills/media-generation/never-in-a-request.md, line 25
+  - said: no in-clip speech for exact words
+  - now: recorded voice, in shot or off screen
+  - why: settled lip movement
+- skills/media-generation/preflight.md, line 29
+  - said: no prepared-list check for film
+  - now: adds film-method prepared list
+  - why: joined film method
+- skills/media-generation/preflight.md, line 50
+  - said: write "pack, 2026-12-14"
+  - now: the file Verified date
+  - why: row 110 called that date stale
+- skills/media-generation/preflight.md, line 78
+  - said: no quoted speech in any request
+  - now: none in a picture; film line per muse rule 6
+  - why: clashed with film requests
+- skills/media-generation/product-fidelity.md, line 53
+  - said: Muse has no start frame; only Wan holds one
+  - now: either model holds the first frame
+  - why: fal page
+- skills/media-generation/product-fidelity.md, line 101
+  - said: failure rate with no tag
+  - now: tagged [judgment]
+  - why: unsourced figure
+- skills/media-generation/references-consistency.md, line 77
+  - said: otherwise a person
+  - now: otherwise the reader panel
+  - why: no step waits for a person
+- skills/media-generation/request-sheet.md, line 31
+  - said: pack date 2026-12-14
+  - now: the file Verified date
+  - why: stale date
+- skills/media-generation/request-sheet.md, line 71
+  - said: person_to_confirm
+  - now: to_confirm: the check that confirms
+  - why: no step waits for a person
+- skills/media-generation/route-decision.md, line 110
+  - said: otherwise a person
+  - now: otherwise the reader panel
+  - why: same
+- skills/media-generation/shot-library-places.md, line 90
+  - said: clinic may use a generated person
+  - now: never a generated professional if regulated
+  - why: clashed with lines 35-37
+- skills/media-generation/shot-library-products.md, line 23
+  - said: viewer or person
+  - now: viewer or reader panel
+  - why: no step waits for a person
+- skills/media-generation/shot-library-products.md, line 30
+  - said: viewer or person
+  - now: viewer or reader panel
+  - why: same
+- skills/media-generation/shot-library-products.md, line 35
+  - said: viewer or person
+  - now: viewer or reader panel
+  - why: same
+- skills/media-generation/shot-library-products.md, line 63
+  - said: person for cultural fit
+  - now: reader panel
+  - why: same
+- skills/media-generation/shot-library-products.md, line 83
+  - said: a person's check
+  - now: the reader panel check
+  - why: same

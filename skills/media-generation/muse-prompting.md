@@ -24,8 +24,9 @@ Our own words throughout; no text is copied.
 5. One idea per clip. Keep the client's own wording rather than
    rewriting it hard; heavy rewrites make results worse. official
 6. Spoken lines go in quotes with the speaker named, each line once.
-   official. (Client words are still never spoken in a clip: the pack
-   rule stands, and any needed words are laid on in the edit.)
+   official. (Words the client needs said exactly use the recorded
+   voice, given as the audio reference, or go off screen; on-screen
+   words are laid on in the edit.)
 7. Big motion and fast camera moves cost fine detail; a "static
    camera" on a sprint rarely holds. Match the camera to the action.
    official
