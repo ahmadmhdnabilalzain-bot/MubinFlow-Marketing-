@@ -111,7 +111,8 @@ describe("live run: one bakery orders its logo and its website", () => {
     expect(filed.handed.ok).toBe(true);
     // two orders in one basket: each interview worked out its own needs
     const talks = await w.h.ports.store.list(client, "intake-chat");
-    expect(talks.ok && talks.records.map((r) => [r.record.service,
+    type Talk = { record: { service: string; needs?: unknown[] } };
+    expect(talks.ok && talks.records.map((r: Talk) => [r.record.service,
       Boolean(r.record.needs?.length)]).sort()).toEqual(
       [["logo-identity", true], ["website", true]]);
     await payAndStart(w, { did: () => undefined },
