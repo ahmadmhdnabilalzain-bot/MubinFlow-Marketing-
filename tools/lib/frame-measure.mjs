@@ -69,15 +69,16 @@ export async function frames(file) {
   return { times: i.times.slice(0, n), changed: changed.slice(0, n) };
 }
 
-/** The verdict of the rule on a file, for one of the three classes. */
-export async function measureRate(cls, file) {
+/** The verdict of the rule on a file, for one of the three classes.
+ * `holds` are the shot list's named holds, `{ from, to }` in seconds. */
+export async function measureRate(cls, file, holds) {
   const f = await frames(file);
-  return judge(cls, f.times, f.changed);
+  return judge(cls, f.times, f.changed, holds);
 }
 
 /** Refuses a file outside its class, naming the span. */
-export async function assertFileRate(cls, file) {
-  const v = await measureRate(cls, file);
+export async function assertFileRate(cls, file, holds) {
+  const v = await measureRate(cls, file, holds);
   if (!v.ok) {
     throw new Error(`${path.basename(file)} is outside the ${cls} frame `
       + `rate: ${v.faults.join('; ')}`);

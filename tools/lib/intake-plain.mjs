@@ -1,7 +1,8 @@
 // LEDGER 4fy and 4fz: the plain-word intake. A checker over the intake
 // agent's record for a client who is not a marketer. Used by
 // tools/rules-u08b.test.mjs; the record shape is in intakeProblems.
-export const SOURCES = ['client-own', 'ai-made', 'shoot'];
+// 4so: we shoot nothing, so a shoot is never a media source
+export const SOURCES = ['client-own', 'ai-made'];
 export const MAX_QUESTIONS = 8;
 const FORMATS = new RegExp('\\b(reels?|carousels?|stills?|statics?'
   + '|motion graphics|stories|videos?|pictures?|posts?)\\b', 'gi');
@@ -64,9 +65,6 @@ function pieceProblems(pieces = []) {
     if (!p.why) out.push(`${p.name}: no reason`);
     if (p.source === 'client-own' && !(p.qualityChecked
       && p.rightsChecked)) out.push(`${p.name}: own media not checked`);
-    if (p.source === 'shoot' && !p.bookedBefore) {
-      out.push(`${p.name}: shoot not booked before the piece`);
-    }
   }
   return out;
 }

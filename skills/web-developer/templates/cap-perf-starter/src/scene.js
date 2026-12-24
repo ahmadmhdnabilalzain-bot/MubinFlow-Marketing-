@@ -9,7 +9,7 @@ import { createBudget } from './lib/budget.js';
 import { createLoop, disposeScene, disposeRenderer } from './lib/lifecycle.js';
 import { fitDpr } from './tier.js';
 
-const MODEL = '/models/product.glb';
+const MODEL = `${import.meta.env.BASE_URL}models/product.glb`;
 // The first frame is drawn at this pixel ratio and stepped up to the
 // target by `ramp()` once the canvas is showing: the first draw is the
 // costliest task on a phone, and the poster is still fading out.
@@ -20,7 +20,7 @@ async function loadModel(renderer) {
     .all([import('@add/loaders/GLTFLoader.js'),
       import('@add/loaders/KTX2Loader.js'),
       import('@add/libs/meshopt_decoder.module.js')]);
-  const ktx2 = new KTX2Loader().setTranscoderPath('/basis/')
+  const ktx2 = new KTX2Loader().setTranscoderPath(`${import.meta.env.BASE_URL}basis/`)
     .detectSupport(renderer);
   const gltf = await new GLTFLoader().setKTX2Loader(ktx2)
     .setMeshoptDecoder(MeshoptDecoder).loadAsync(MODEL);

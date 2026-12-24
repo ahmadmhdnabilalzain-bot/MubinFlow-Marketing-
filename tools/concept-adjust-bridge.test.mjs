@@ -23,6 +23,7 @@ const rig = () => {
   fs.writeFileSync(path.join(dir, 'intake.txt'), 'A family bakery.');
   fs.writeFileSync(file, JSON.stringify({ client: 'bakery-one', orderId: 'o1',
     brand: { kind: 'existing' }, orderVersion: 1, signed: [],
+    languages: ['en', 'ar'],
     intake: { kind: 'form', file: path.join(dir, 'intake.txt') },
     records: [] }));
   return file;

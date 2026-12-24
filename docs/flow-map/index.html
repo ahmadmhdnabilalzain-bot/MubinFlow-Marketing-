@@ -85,7 +85,7 @@ summary.bad{color:var(--bad)}
 <p class="sub">LEDGER 4lm, 4lo, 4lu, 4ln. 15 of 16 steps proven by code and
 tests. Generated from flow.json; nothing here is written by hand.</p>
 <p class="key">Red and dashed: no proof (missing). Dotted back-arrows are
-loops; pills are approvals. 2 elements are red.</p>
+loops; pills are approvals. 4 elements are red.</p>
 <svg class="chart" viewBox="0 0 1330 5664" role="img" aria-label="Flowchart of
 the website job">
 <defs>
@@ -598,14 +598,14 @@ proven</text>
 <text x="825" y="4511" class="p ok" text-anchor="middle">proven (1)</text>
 </g>
 <g id="n-host-grant">
-<rect class="shape ok" x="250" y="4067" width="250" height="74" rx="8"/>
+<rect class="shape bad" x="250" y="4067" width="250" height="74" rx="8"/>
 <text x="375" y="4086" class="t" text-anchor="middle">One link: the client
 grants</text>
 <text x="375" y="4102" class="t" text-anchor="middle">access</text>
 <text x="375" y="4116" class="s" text-anchor="middle">web-developer
 (sonnet-5-6), client</text>
-<text x="375" y="4133" class="p ok" text-anchor="middle">proof: 1 requirement
-proven</text>
+<text x="375" y="4133" class="p bad" text-anchor="middle">missing:
+host-grant</text>
 </g>
 <g id="n-host-set">
 <rect class="shape bad" x="250" y="4270" width="250" height="58" rx="8"/>
@@ -770,10 +770,11 @@ copy</text>
 <text x="599" y="3574" class="p ok" text-anchor="middle">approval: client</text>
 </g>
 <g id="n-ok-grant">
-<rect class="shape pill ok" x="514" y="4067" width="170" height="58" rx="25"/>
+<rect class="shape pill bad" x="514" y="4067" width="170" height="58" rx="25"/>
 <text x="599" y="4084" class="t small" text-anchor="middle">Client grants
 access</text>
-<text x="599" y="4100" class="p ok" text-anchor="middle">approval: client</text>
+<text x="599" y="4100" class="p bad" text-anchor="middle">missing:
+ok-grant-client</text>
 </g>
 <g id="n-ok-final">
 <rect class="shape pill ok" x="514" y="5369" width="170" height="58" rx="25"/>
@@ -1575,12 +1576,15 @@ what is wrong<br>
 </ul>
 </details>
 <details>
-<summary class="">step: One link: the client grants access &mdash;
-proven</summary>
+<summary class="bad">step: One link: the client grants access &mdash;
+missing</summary>
 <ul>
-<li class="ok">4mb: the client presses one link and grants access (Domain
+<li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry<br>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests<br>
 <code>packages/domain-connect/src/link.ts</code>
 <br>
 <code>export: marketingGrantLink</code>
@@ -1883,9 +1887,12 @@ it<br>
 </ul>
 </details>
 <details>
-<summary class="">approval: Client grants access &mdash; proven</summary>
+<summary class="bad">approval: Client grants access &mdash; missing</summary>
 <ul>
-<li class="ok">4mb: the client's grant is recorded with its scope and expiry<br>
+<li class="no">4mb: the client's grant is recorded with its scope and expiry
+&mdash; the client's grant is recorded with its scope and expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests<br>
 <code>packages/domain-connect/src/grant.ts</code>
 <br>
 <code>export: marketingOpenGrant</code>
@@ -3038,12 +3045,12 @@ GoDaddy or other<br>
 <code>packages/domain-connect/src/hosting-next.ts marketingConnectNext</code>
 <code>packages/site-deploy/src/connect.ts connectPath</code>
 </li>
-<li class="ok">4mb: the client presses one link and grants access (Domain
+<li class="no">4mb: the client presses one link and grants access (Domain
 Connect, OAuth, scoped token, invite or manual steps), with a scope and an
-expiry<br>
-<code>packages/domain-connect/src/link.ts marketingGrantLink</code>
-<code>packages/domain-connect/src/grant.ts marketingOpenGrant</code>
-</li>
+expiry &mdash; the client presses one link and grants access (Domain Connect,
+OAuth, scoped token, invite or manual steps), with a scope and an expiry:
+packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the flow
+calls it, only tests</li>
 <li class="no">4mb: the agent changes DNS and hosting only through an active
 grant, every change logged &mdash; the agent changes DNS and hosting only
 through an active grant, every change logged:
@@ -3186,7 +3193,7 @@ marketingFileLiveCheck</code>
 </details>
 </div>
 <section class="gaps">
-<h2>Gaps the code reports (37)</h2>
+<h2>Gaps the code reports (38)</h2>
 <ul>
 <li class="no">intake: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
@@ -3200,6 +3207,10 @@ the step loop; only static checks apply</li>
 step loop; only static checks apply</li>
 <li class="no">build: tools/visual-flow.mjs does not run this step through the
 step loop; only static checks apply</li>
+<li class="no">hosting: the client presses one link and grants access (Domain
+Connect, OAuth, scoped token, invite or manual steps), with a scope and an
+expiry: packages/domain-connect/src/grant.ts marketingOpenGrant: no code of the
+flow calls it, only tests</li>
 <li class="no">hosting: the agent changes DNS and hosting only through an active
 grant, every change logged: packages/domain-connect/src/grant.ts
 marketingRecordChange: no code of the flow calls it, only tests</li>

@@ -45,7 +45,8 @@ export const PROMPT_RULES = [
     String.raw`cript)`),
     'no Arabic in a picture; set it as live text (4mn)'),
   RULE('logo-drawn', /\blogos?\b|wordmark|monogram|brand mark/i,
-    'an image model never draws a logo or letters (4ta ruling 5)'),
+    'an image model draws no logo, wordmark or letters (4ta; 5be: '
+    + 'a symbol alone is asked)'),
   RULE('close-face', R('i',
     String.raw`close-?up (portrait|face)|headshot|portrait of (a |a`,
     String.raw`n )?(man|woman|person|ceo|founder)|\bselfie\b`),

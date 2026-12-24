@@ -341,3 +341,6 @@
   Now: the rework is an order delivered as a zip.
   Why: an existing client site is reworked only as an order
   whose delivery is the zip.
+- evals/web-developer/d4-questions-2.md line 62: said: "every width in both
+  languages"; now: "every width in every order language"; why: 5bf: the client
+  chooses the languages, never two by default.

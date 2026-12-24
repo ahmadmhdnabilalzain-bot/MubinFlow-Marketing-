@@ -21,10 +21,11 @@ applies any DNS change), security (headers, forms, bot protection), protected
 logins if
 any, phone testing, launch checks and hand-over. **We never host (4qt)**: a
 client with no host gets the finished site as a zip with plain EN/AR
-instructions, and the order is delivered and closed; once the client has a host,
-we help link it up. Our own client record keeps the history and raises the
-follow-up (for example "no host yet"). The domain and the host are the client's
-cost. Ask which the client has at the scope step and record the answer.
+instructions, and the order is delivered and closed; later questions about
+going live are answered in the chat (4rz). Our own client record keeps the
+history and raises the follow-up (for example "no host yet"). The domain and
+the host are the client's cost. Ask which the client has at the scope step and
+record the answer.
 
 Verified: 2026-12-13
 

@@ -11,8 +11,8 @@ a decision to the files worth opening.
 
 Map: how to read a study, 20; by kind of client, 32; UAE and Arabic,
 69; the ten patterns, 89; worked example, 131; by decision (hero,
-navigation, responsive, accessibility), 145; technique, 194;
-choosing, 202.
+navigation, responsive, accessibility), 145; technique, 195;
+choosing, 203.
 
 The designs belong to their makers. Take the judgement and the
 technique; never a composition, artwork, film, model or wording.

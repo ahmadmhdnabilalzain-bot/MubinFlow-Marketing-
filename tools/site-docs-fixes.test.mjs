@@ -55,13 +55,13 @@ test('b: the client\'s own legal text is carried word for word',
     const ctx = ctxOf(tmp());
     const { document } = await websiteCopy(ORDER, facts, ctx);
     const page = document.body.pages[1];
-    assert.equal(page.english, en.trim());
-    assert.equal(page.arabic, ar);
+    assert.equal(page.text.en.body, en.trim());
+    assert.equal(page.text.ar.body, ar);
     assert.ok(!ctx.calls.some((c) => c.includes('privacy')
       && !c.startsWith('legal-language-')));
     valid('website-copy', document);
     const long = structuredClone(document);
-    long.body.pages[0].english = 'word '.repeat(600);
+    long.body.pages[0].text.en.body = 'word '.repeat(600);
     // rule 4za: a long page is accepted, its size is an aim
     valid('website-copy', long);
     assert.equal((await websiteBrief(ORDER, facts)).document.body.pages[1]
@@ -93,7 +93,7 @@ test('d: a long title is kept whole, never refused or cut (4za)', async () => {
     return plain(spec);
   };
   const { document } = await websiteCopy(ORDER, FACTS, ctx);
-  assert.equal(document.body.pages[1].seo.titleEn, long.trim());
+  assert.equal(document.body.pages[1].text.en.seoTitle, long.trim());
   assert.doesNotMatch(JSON.stringify(document.body.pages), /…/);
 });
 

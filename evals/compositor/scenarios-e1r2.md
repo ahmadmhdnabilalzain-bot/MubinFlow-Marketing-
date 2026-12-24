@@ -4,7 +4,7 @@ Each gives the full input; the agent has only the pack. Written as
 practice, unlike any exam item. Pass notes are in `rubric-e1r2.md`.
 
 - E1R2-A: a brief says "slip under 2 px at 1080 width"; the master is
-  3840 x 2160 and a social cut is 1080 x 1920. Give the limit for each.
+  1920 x 1080 and a social cut is 1080 x 1920. Give the limit for each.
 - E1R2-B: a tracker report on a 960-wide proxy gives 1.2 px RMS; the
   delivery is 1920 wide. What do you report, against what limit?
 - E1R2-C: a real jar on a generated shelf looks like a model. What do

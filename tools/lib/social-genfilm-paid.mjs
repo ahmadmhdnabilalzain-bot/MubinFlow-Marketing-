@@ -12,7 +12,7 @@ import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
 export const PAID = ['speech', 'voiceCheck', 'shot', 'restyle',
-  'dubRelip', 'music'];
+  'music'];
 export const REUSES = 4;
 
 const sha = (x) => createHash('sha256').update(x).digest('hex')

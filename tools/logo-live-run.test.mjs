@@ -44,7 +44,7 @@ test('a logo order runs with no human of ours and delivers a whole kit',
     assert.deepEqual(REQUIRED.filter((p) => !have.has(p)), []);
     assert.deepEqual(await kitFileFaults(files), []);
     assert.deepEqual(await arabicFaults(files, 'zaytoon-cafe',
-      cafeSheet().tradeName.ar), []);
+      cafeSheet().tradeName.ar, { drawn: true }), []);
     const zip = path.join(order, 'delivery', 'logo-kit.zip');
     const sent = JSON.parse(fs.readFileSync(path.join(order, 'delivery',
       'listing.json'), 'utf8')).files;

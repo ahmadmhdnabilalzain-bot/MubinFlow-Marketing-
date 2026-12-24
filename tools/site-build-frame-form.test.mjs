@@ -15,7 +15,7 @@ w.consent = both('Used as the Privacy page says.',
   'كما هو مبيّن في إشعار الخصوصية.');
 const privacy = { key: 'privacy', name: 'Privacy', legal: true,
   files: { en: 'en/privacy.html', ar: 'ar/privacy.html' },
-  copy: { seo: { titleAr: 'إشعار الخصوصية | س' } } };
+  copy: { text: { ar: { seoTitle: 'إشعار الخصوصية | س' } } } };
 const en = { required: 'required', wrongName: 'Please enter your name.',
   wrongEmail: 'Please enter a full email address.',
   wrongMessage: 'Please write your message.', wrongConsent: 'Please tick.' };

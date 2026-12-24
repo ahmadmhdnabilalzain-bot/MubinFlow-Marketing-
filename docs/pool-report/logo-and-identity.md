@@ -6,10 +6,11 @@ measured.
 
 ## What was upgraded (from git)
 
-88 commits touched the pool's map, scope, cards or door in the last day:
+89 commits touched the pool's map, scope, cards or door in the last day:
+- Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
-- Keep the tested social rule; refresh generated files
 - Refresh generated files
+- Keep the tested social rule; refresh generated files
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -18,9 +19,8 @@ measured.
 - Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
 - Ledger cards: end the clauses that contradicted later entries
-- Mend the red list: cards, product screens, limits, types, stand-ins
 
-Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 512 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6119 KB |
+| craft | 919 | 6120 KB |
 | taste | 141 | 393 KB |
 | studies | 2269 | 11081 KB |
 | review-bar | 208 | 1102 KB |
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86897 |
-| review | 253 KB | 64676 |
-| plan | 212 KB | 54270 |
-| study | 504 KB | 129073 |
-| all | 208 KB | 53144 |
+| make | 340 KB | 86916 |
+| review | 253 KB | 64696 |
+| plan | 212 KB | 54289 |
+| study | 504 KB | 129092 |
+| all | 208 KB | 53163 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382409 | 95602 |
+| stable door prefix (cached) | 382456 | 95614 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

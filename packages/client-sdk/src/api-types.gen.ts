@@ -172,7 +172,7 @@ export interface Responses {
     unread: number;
     reply: 
       | {
-      chat: "intake" | "adjust";
+      chat: "intake" | "adjust" | "facts";
       job: string | null;
     }
       | null;
@@ -336,7 +336,7 @@ export interface Bodies {
   };
   "say": {
     text: string;
-    chat?: "intake" | "adjust";
+    chat?: "intake" | "adjust" | "facts";
     job?: string;
   };
   "confirm": {

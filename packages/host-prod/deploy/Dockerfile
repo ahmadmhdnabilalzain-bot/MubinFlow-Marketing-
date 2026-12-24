@@ -23,6 +23,7 @@ RUN S="$DEBIAN_SNAPSHOT" H=http://snapshot.debian.org/archive \
 RUN apt-get update \
     && apt-get install -y --no-install-recommends python3 python3-venv \
          curl ca-certificates ffmpeg libegl1 libgles2 ghostscript git \
+         poppler-utils \
     && rm -rf /var/lib/apt/lists/*
 
 # The search's pinned runtime in its own venv, and the models fetched

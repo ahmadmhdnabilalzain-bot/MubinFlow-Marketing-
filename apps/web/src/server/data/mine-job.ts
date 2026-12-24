@@ -12,10 +12,8 @@ type HostingDeps = import("@payroll/marketing-domain-connect")
 type Lang = "en" | "ar";
 type Delivery = typeof import("../job-delivery");
 const delivery = () => loadServer<Delivery>("job-delivery.ts");
-type Assist0 = typeof import("../assisted");
 export type JobView = NonNullable<Awaited<ReturnType<
-  Delivery["jobView"]>>> & { assisted: ReturnType<
-  Assist0["assistedState"]> } & {
+  Delivery["jobView"]>>> & {
   /** The checkout would take this job's payment now. */
   payable?: boolean;
   /** What the checkout needs first, when it refuses. */
@@ -30,41 +28,27 @@ Promise<Result<JobView>> {
   const v = await (await delivery()).jobView(s.value, client, job, deps,
     lang);
   if (!v) return no("no-job", "there is no such job");
-  const a = await loadServer<Assist0>("assisted.ts");
   const payable = v.order && !v.paid
     ? await payableNow(client, v.order, "awaiting-payment") : false;
   const need = v.order && !v.paid && !payable
     ? await payNeed(seat, client, v.order) : undefined;
-  return yes({ ...v, payable, need,
-    assisted: a.assistedState(client, job) });
+  return yes({ ...v, payable, need });
 }
 
 type Act = "saveHosting" | "askChange" | "approveFinal"
   | "checkConnected" | "connectCloudflare" | "adjustSay" | "sceneSay"
   | "quoteChange"
-  | "payChange" | "startChange" | "keepLogin" | "startAssisted"
-  | "sendCode";
+  | "payChange" | "startChange";
 type Done = { ok: boolean; code?: string; message?: string;
   url?: string };
 type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
-/** LEDGER 4rz: the assisted sign-in is withdrawn. Our help with going
- * live is guidance only; no client password is asked, taken or stored.
- * `server/assisted.ts` is kept, and no act of the pages reaches it. */
-export const loginRefused = (): Done => ({ ok: false, code: "withdrawn",
-  message: "We guide you through the connection and never take your "
-    + "password." });
-
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
   act: Act, f: FormData, deps?: HostingDeps | null): Promise<Done> {
   const s = await seatFor(seat, client, ["client-owner"]);
   if (!s.ok) return s;
   const d = await delivery();
-  if (act === "keepLogin" || act === "startAssisted"
-    || act === "sendCode") {
-    return loginRefused();
-  }
   if (act === "quoteChange" || act === "payChange"
     || act === "startChange") {
     // LEDGER 4qy: no new order is priced, paid or started

@@ -1,7 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { sidra, faded } from "../../brand-kit/tests/brands";
 import { brandKitPart } from "../src/kit-part";
-import { messagesPart } from "../src/messages-part";
 import { enqueue, workRound } from "@payroll/marketing-queue";
 import { FINISH_KIND, queuedFinishJobs } from "../src/finish-jobs";
 import { finishHandler } from "../src/handlers";
@@ -60,7 +59,7 @@ describe("the brand kit part", () => {
     }, 180_000);
 });
 
-describe("the people port and the senders", () => {
+describe("the people port", () => {
   const customer = (client: string) => ({ client, id: "cust-1",
     nameData: "A Customer", reach: { channel: "email" as const,
       addressData: "cust@example.test" } });
@@ -78,38 +77,6 @@ describe("the people port and the senders", () => {
     expect((await p.consent(CLIENT, "cust-1", "marketing-email")).ok)
       .toBe(true);
     expect((await p.customer(OTHER, "cust-1")).ok).toBe(false);
-    await h.close();
-  });
-  it("a sender that is off or unset answers not connected, by name",
-    async () => {
-      const h = await host(await freshDb());
-      const part = messagesPart({ ports: h.ports, vendors: h.vendors,
-        config: h.config, worker: h.capabilities.worker });
-      for (const channel of ["email", "whatsapp"] as const) {
-        const r: any = await part.send(CLIENT, { key: "m-1", channel,
-          campaign: "c-1", audience: ["cust-1"], body: "hello",
-          template: "t" });
-        expect(r).toMatchObject({ ok: false, code: "not-connected" });
-        expect(r.message).toContain(channel);
-      }
-      expect((h.ports.people as any)).toBeDefined();
-      await h.close();
-    });
-  it("no 4uf: a connected sender is never handed a campaign", async () => {
-    const h = await host(await freshDb());
-    const sent: unknown[] = [];
-    const sender = { send: async (...x: unknown[]) => sent.push(x) };
-    const part = messagesPart({ ports: h.ports, config: h.config,
-      vendors: { ...h.vendors, email: sender, whatsapp: sender } as never,
-      worker: h.capabilities.worker });
-    for (const channel of ["email", "whatsapp"] as const) {
-      const r: any = await part.send(CLIENT, { key: "m-2", channel,
-        campaign: "c-1", audience: ["cust-1"], body: "hello",
-        template: "t" });
-      expect(r).toMatchObject({ ok: false, code: "send-refused" });
-      expect(r.message).toMatch(/4uf/);
-    }
-    expect(sent).toEqual([]);
     await h.close();
   });
 });

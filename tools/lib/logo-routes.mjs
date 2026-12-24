@@ -4,16 +4,26 @@
 // differ in mark family, idea, palette and type, and a second set must
 // share no mark with the first. Code holds no route of its own (4le):
 // it only checks what the agent wrote and draws it.
-import { symbolFaults } from './lettering-craft.mjs';
+import { ROUNDS } from './logo-rounds.mjs';
+import { symbolFaults as drawnMarkFaults } from './lettering-craft.mjs';
 import './logo-tsx.mjs';
 import { LIB } from './logo-lib.mjs';
 import { readFileSync } from 'node:fs';
 import { overlap } from './concept-breadth.mjs';
+import { ideaFaults, symbolFaults } from './logo-symbol.mjs';
+import { makeSymbol } from './logo-symbol-road.mjs';
+import { identityOf } from './logo-kit.mjs';
+import { lettered } from './lettering-route.mjs';
+import { options } from './lettering-draw.mjs';
+import { weightFaults } from './lettering-weight.mjs';
 import { cleanMarks, clicheFaults } from './logo-ban-cliche.mjs';
 import { lowerSpec, onlyPantone, pantoneProblems } from
   './logo-pantone.mjs';
 
 const { marketingLogo, marketingLogoRoles, marketingLogoSvg } = LIB;
+const BKK = { ...await import(new URL('../../packages/brand-kit/src/'
+  + 'index.ts', import.meta.url).href), ...await import(new URL(
+  '../../packages/brand-kit/src/geometry.ts', import.meta.url).href) };
 
 /** The marks the kit can carry through cards, signatures and stamps:
  * the ones that pass the brand kit's own gates, from some size
@@ -53,18 +63,21 @@ export const catalogueLines = (sector) => (sector === undefined ? OFFERED
   : cleanMarks(OFFERED, sector))
   .map((l) => `${l.id} | ${l.family} | ${l.about}`).join('\n');
 
+const SYMBOL_ASK = 'Each route has its own symbol, designed by a picture '
+  + 'model from your written idea. Write the idea only, never a drawing: '
+  + '"symbol":{"says":"what it says","why":"why it is this brand\'s",'
+  + '"rivals":["what rivals use"],"subject":"the one thing shown, no '
+  + 'letters"}. No library mark is used.\n';
+
 export function routesTask(brief, set = 1, earlier = [], sector) {
   return `Brief (the client's own words):\n${JSON.stringify(brief)}\n\n`
     + `Make set ${set}: exactly ${SET_SIZE} logo routes that are `
     + 'literally different ideas, not one idea in five colours: each '
-    + 'tells a different story about the business, uses a different '
-    + 'mark from the list, a different palette world and a different '
-    + 'face. Marks you may use (id | family | feeling):\n'
-    + `${catalogueLines(sector)}\n\n`
-    + (earlier.length ? `Do not reuse these marks: ${earlier.join(', ')}.\n`
-      : '')
+    + 'tells a different story about the business, a different palette '
+    + 'world and a different face.\n'
+    + SYMBOL_ASK
     + `Faces: ${FONTS.join(', ')}. Layouts: ${LAYOUTS.join(', ')}.\n`
-    + 'JSON: {"routes":[{"name":"","idea":"","story":"","mark":"id",'
+    + 'JSON: {"routes":[{"name":"","idea":"","story":"","symbol":{},'
     + '"font":"","layout":"","palette":{"ground":"#hex","ink":"#hex",'
     + '"primary":"#hex","secondary":"#hex","accent":"#hex"},'
     + '"spec":{"#hex":{"pantone":"PANTONE ... C"}},'
@@ -99,12 +112,16 @@ const gap = (a, b) => {
   return Math.min(d, 360 - d);
 };
 
-export function one(r, i, sector) {
+export function one(r, i, sector, { unmade = false } = {}) {
   const out = [];
   const at = `route ${i + 1}`;
   const logo = OFFERED.find((l) => l.id === r?.mark);
-  const drawn = symbolFaults(r?.mark);
-  if (drawn.length) out.push(`${at}: ${drawn[0]}`);
+  const drawn = drawnMarkFaults(r?.mark);
+  if (unmade) {
+    // the symbol is not made yet: its words were checked as an idea
+  } else if (r?.symbol) {
+    out.push(...symbolFaults(r.symbol).map((f) => `${at}: ${f}`));
+  } else if (drawn.length) out.push(`${at}: ${drawn[0]}`);
   else if (!logo) {
     out.push(`${at}: the mark "${r?.mark}" is not in the library`);
   }
@@ -127,13 +144,11 @@ export function one(r, i, sector) {
   return out;
 }
 
-/** What is wrong with a set: empty means the five are different. */
-export function routeProblems(routes, earlierMarks = [], sector) {
-  if (routes.length !== SET_SIZE) {
-    return [`a set is exactly ${SET_SIZE} routes, not ${routes.length}`];
-  }
-  const out = routes.flatMap((r, i) => one(r, i, sector));
-  if (out.length) return out;
+// library routes must differ in family and mark; generated symbols are
+// kept apart by the look-alike check as each is made
+function markProblems(routes) {
+  if (routes.every((r) => r.symbol)) return [];
+  const out = [];
   const fam = (r) => marketingLogo(r.mark).family;
   if (new Set(routes.map(fam)).size < MIN_FAMILIES) {
     out.push(`the marks come from fewer than ${MIN_FAMILIES} families`);
@@ -141,11 +156,23 @@ export function routeProblems(routes, earlierMarks = [], sector) {
   if (new Set(routes.map((r) => r.mark)).size < SET_SIZE) {
     out.push('two routes use the same mark');
   }
+  return out;
+}
+
+/** What is wrong with a set: empty means the five are different. */
+export function routeProblems(routes, earlierMarks = [], sector,
+  { unmade = false } = {}) {
+  if (routes.length !== SET_SIZE) {
+    return [`a set is exactly ${SET_SIZE} routes, not ${routes.length}`];
+  }
+  const out = routes.flatMap((r, i) => one(r, i, sector, { unmade }));
+  if (out.length) return out;
+  if (!unmade) out.push(...markProblems(routes));
   if (new Set(routes.map((r) => r.font)).size < MIN_FONTS) {
     out.push(`fewer than ${MIN_FONTS} different faces`);
   }
   for (const r of routes) {
-    if (earlierMarks.includes(r.mark)) {
+    if (!unmade && earlierMarks.includes(r.mark)) {
       out.push(`${r.mark} was in the first set`);
     }
   }
@@ -162,13 +189,15 @@ export function routeProblems(routes, earlierMarks = [], sector) {
     }
   }
   // asked last, so that a set's own faults are told with them
-  routes.forEach((r, i) => out.push(...pantoneProblems(r)
+  // the colours of a mark are known only once it is made
+  if (!unmade) routes.forEach((r, i) => out.push(...pantoneProblems(r)
     .map((p) => `route ${i + 1}: ${p}`)));
   return out;
 }
 
 /** The route drawn: a lockup in its own colours and face. */
 export function drawRoute(r, name) {
+  if (r.symbol) return symbolLockup(r, name);
   const logo = marketingLogo(r.mark);
   const roles = marketingLogoRoles(logo);
   const set = [r.palette.primary, r.palette.secondary, r.palette.accent];
@@ -178,28 +207,103 @@ export function drawRoute(r, name) {
     animate: false, part: 'lockup', colours, finish: 'flat' });
 }
 
+/** A face that code cannot change for this name is asked for again
+ * before any picture is paid (5bd). */
+async function faceFaults(font, names) {
+  const none = [[font, names.en], ['arabic', names.ar]].flatMap(([f, n]) =>
+    (n && !options(f, n).length
+      ? [`the face ${f} offers no drawn change for "${n}"`] : []));
+  if (none.length) return none;
+  return (await weightFaults(font, names))
+    .map((f) => `the face ${font} sits badly beside the Arabic: ${f}`);
+}
+
+/** What is wrong with the five as written, before any picture. */
+async function ideaSetProblems(drafts, sector, names) {
+  if (drafts.length !== SET_SIZE) {
+    return [`a set is exactly ${SET_SIZE} routes, not ${drafts.length}`];
+  }
+  const each = await Promise.all(drafts.map(async (r, i) => [
+    ...ideaFaults(r?.symbol, { sector }),
+    ...one({ ...r, symbol: undefined, mark: OFFERED[0].id }, i),
+    ...FONTS.includes(r?.font) ? await faceFaults(r.font, names) : []]
+    .map((f) => (f.startsWith('route') ? f : `route ${i + 1}: ${f}`))));
+  return each.flat();
+}
+
+/** The symbol of each route, one after the other, each unlike the last. */
+async function symbolsFor(drafts, { symbols, sector, names }) {
+  const routes = [], taken = [...symbols.taken ?? []];
+  let budget = symbols.maxUsd;
+  for (const [i, r] of drafts.entries()) {
+    const made = await makeSymbol(r.symbol, { sector, taken,
+      ports: { ...symbols, maxUsd: budget } });
+    budget -= made.spentUsd;
+    if (!made.ok) {
+      return { ok: false, faults: made.faults.map((f) =>
+        `route ${i + 1}: ${f}`) };
+    }
+    taken.push({ id: `route ${i + 1}`, d: made.symbol.master.d });
+    const drawn = await lettered({ ...r, mark: 'symbol',
+      symbol: made.symbol }, names, { letter: symbols.letter,
+      about: r.symbol.says });
+    if (!drawn.ok) {
+      return { ok: false, faults: drawn.faults.map((f) =>
+        `route ${i + 1}: ${f}`) };
+    }
+    routes.push(drawn.route);
+  }
+  return { ok: true, routes };
+}
+
+/** A generated symbol set with the lettering of the code road: the
+ * brand kit's own lockup of the route's identity. */
+function symbolLockup(r, name) {
+  const ar = r.lettering?.ar?.label;
+  const id = BKK.parseIdentity(identityOf(r,
+    { tradeName: { en: name, ...ar ? { ar } : {} } }));
+  const lay = BKK.layout(id, ['stack', 'under'].includes(r.layout)
+    ? 'stacked' : 'horizontal');
+  const hex = Object.fromEntries(id.palette.map((p) => [p.id, p.hex]));
+  const b = BKK.union(lay.items.map((i) => BKK.bbox(i.cmds)));
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${b.x0} ${b.y0} `
+    + `${b.x1 - b.x0} ${b.y1 - b.y0}">${lay.items.map((i) => `<path fill="${
+      hex[i.colour]}" d="${BKK.toD(i.cmds)}"/>`).join('')}</svg>`;
+}
+
 /** Asks for a set until it passes the gate (three tries), then draws
  * it. `ask(task, system)` answers text; nothing here is paid itself. */
-export async function makeRoutes({ brief, name, set = 1, earlier = [], ask,
-  sector }) {
-  if (!markPool(earlier, sector).enough) {
-    return { ok: false, set, code: 'no-marks', problems: [
-      'the library has no more kit-ready marks for another set'
-      + (sector === undefined ? ''
-        : ` free of banned clichés (4ta) for ${sector}`)] };
+export async function makeRoutes({ brief, name, nameAr, set = 1,
+  earlier = [], ask, sector, symbols }) {
+  if (!symbols) {
+    return { ok: false, set, problems: ['a symbol is made only from a '
+      + 'picture request (5be)'] };
   }
   let notes = [];
-  for (let n = 0; n < 3; n++) {
+  for (let n = 0; n < ROUNDS.words; n++) {
     const task = routesTask(brief, set, earlier, sector)
       + (notes.length ? `\nFix these problems:\n${notes.join('\n')}` : '');
-    const routes = parseRoutes(await ask(task, SYSTEM));
+    const drafts = parseRoutes(await ask(task, SYSTEM));
+    // the words are checked before any picture is paid for
+    notes = await ideaSetProblems(drafts, sector,
+      { en: name, ar: nameAr });
+    if (notes.length) continue;
+    notes = routeProblems(drafts.map((r) => ({ ...r, symbol: undefined,
+      mark: 'symbol' })), earlier, sector, { unmade: true });
+    if (notes.length) continue;
+    const made = await symbolsFor(drafts, { symbols, sector,
+      names: { en: name, ar: nameAr } });
+    if (!made.ok) return { ok: false, set, problems: made.faults };
+    const routes = made.routes;
+    // pictures are paid for once a set: what is wrong now ends it
     notes = routeProblems(routes, earlier, sector);
-    if (notes.length === 0 || (n > 0 && onlyPantone(notes))) {
+    if (notes.length === 0 || onlyPantone(notes)) {
       return { ok: true, set, routes: routes.map((r, i) => ({
         ...r, spec: lowerSpec(r.spec), id: `s${set}-r${i + 1}`,
         svg: drawRoute(r, name),
         ...(sector === undefined ? {} : { sector }) })) };
     }
+    break;
   }
   return { ok: false, set, problems: notes };
 }

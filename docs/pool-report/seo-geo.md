@@ -19,17 +19,17 @@ token is counted as four characters unless a line says it was measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 200 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12687 KB.
+2103 sources, 12688 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 206 KB |
-| craft | 963 | 6542 KB |
+| craft | 963 | 6543 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4517 KB |
 | review-bar | 215 | 1147 KB |
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78081 |
-| review | 214 KB | 54684 |
-| plan | 182 KB | 46546 |
-| study | 290 KB | 74170 |
-| all | 179 KB | 45861 |
+| make | 305 KB | 78100 |
+| review | 214 KB | 54704 |
+| plan | 182 KB | 46565 |
+| study | 290 KB | 74189 |
+| all | 179 KB | 45880 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279402 | 69851 |
+| stable door prefix (cached) | 279449 | 69862 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

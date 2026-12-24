@@ -1,7 +1,7 @@
 // A help ticket (LEDGER 4np): the client says "I'm stuck" or raises a
 // complaint from the help widget on any client page. The ticket is
 // opened on the job with the page, the step and the client's own
-// words. A stuck ticket at the hosting step offers the assisted path.
+// words.
 // A complaint is held for a person: no agent answers it.
 import { z } from "zod";
 import { Lang, Timestamp, text } from "./primitives";
@@ -31,16 +31,10 @@ export const MarketingHelpTicket = z.strictObject({
   state: z.enum(["open", "closed"]),
   /** A complaint is never answered by an agent (LEDGER 4gj). */
   heldForPerson: z.boolean(),
-  /** What the ticket offers the client next, when it offers one. */
-  offers: z.literal("assisted-path").optional(),
 }).superRefine((t, ctx) => {
   if (t.kind === "complaint" && !t.heldForPerson) {
     ctx.addIssue({ code: "custom", path: ["heldForPerson"],
       message: "a complaint is held for a person" });
-  }
-  if (t.offers && t.kind !== "stuck") {
-    ctx.addIssue({ code: "custom", path: ["offers"],
-      message: "only a stuck ticket offers the assisted path" });
   }
 });
 export type MarketingHelpTicket = z.infer<typeof MarketingHelpTicket>;

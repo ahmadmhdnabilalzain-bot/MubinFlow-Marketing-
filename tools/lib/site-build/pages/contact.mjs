@@ -12,7 +12,7 @@ import { urlOf } from '../inputs.mjs';
 export const MESSAGE_MAX = 1900;
 
 const navLabel = (page, lang) => (lang === 'en' ? page.name
-  : page.copy.seo.titleAr.split(/\s+[|–—-]\s+|[:\u060c]\s/)[0].trim());
+  : page.copy.text.ar.seoTitle.split(/\s+[|–—-]\s+|[:\u060c]\s/)[0].trim());
 
 export const contactFaults = (page, ctx) => (ctx.contactForm ? [] : [
   `website-copy holds no contactForm: page "${page.name}" cannot be built`]);

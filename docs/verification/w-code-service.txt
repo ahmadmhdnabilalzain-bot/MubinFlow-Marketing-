@@ -1,0 +1,42 @@
+W-CODE-SERVICE live proof, 24 December 2026 (LEDGER 4kg)
+
+1. One order through the real flow (packages/road: sign-up to
+figures on the production host, in-process PostgreSQL, scripted
+agents and vendors, stand-in payment: no money, no paid calls).
+Command: npx vitest run road.test, in packages/road.
+Result: 22 of 23 steps pass. Step 12 (publish at the hours) fails
+identically on the base commit eeefac0e4; not from this branch.
+
+  - Sign-up
+  - Set-up
+  - Link x
+  - Link tiktok
+  - Open the client
+  - Study
+  - Tier chosen
+  - Order and payment
+  - The plan and the calendar
+  - The piece chain
+  - Media
+  - Meta on
+  - A picture is not finished
+  - A film is not finished
+  - Pieces wait for the client
+  - The client answers
+  - Silence
+  - Silence refused
+  - Thirty days
+  - Judged and alarmed
+  - Alarms answered
+  - Learning note
+  - The next calendar
+  - The next period is invoiced
+
+2. The changed rules, run against the real code:
+  call at 10:30: []
+  call at 18:30: [{"rule":"outside-send-window","reason":"18:30 is outside 
+09:00 to 18:00.","source":"Cabinet Resolution 56 of 2024, art 5(3)"}]
+  register undefined: msa
+  register levantine: levantine
+  register white dialect: refused
+  shoot source: opening: no source

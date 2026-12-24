@@ -1,14 +1,14 @@
-skills/studio-catalogue/recipes.md	246	1448f91a87f3	-	1	Pick a ready studio recipe and fill its text inputs
+skills/studio-catalogue/recipes.md	246	e492430ceb6d	-	0	use hook, price, offer and list recipes
 skills/studio-catalogue/reel-summary.md	223	01f22e9de84e	-	0	Build a reel summary clip from a few listed points
 skills/studio-catalogue/stylise.md	150	dd30e8134ed0	-	0	Apply a drawn style treatment to footage already supplied
 skills/studio-catalogue/text-warp.md	56	0de636018559	-	0	Bend lettering along a shape inside a motion clip
 skills/studio-catalogue/track-pin.md	50	385d931d82bc	-	1	Pin lettering to a tracked object moving through footage
-skills/studio-catalogue/type-in-motion-2.md	231	d3de2e07557c	-	1	Animate list and counter lettering with the second component set
+skills/studio-catalogue/type-in-motion-2.md	231	bbe9e2ba9858	-	0	compose bilingual pairs, captions, fact lists and text masks
 skills/studio-catalogue/type-in-motion-3.md	246	e16e440d4249	-	0	Animate phrase swaps with the third set of lettering components
 skills/studio-catalogue/type-in-motion-4.md	82	488c23d5c20c	-	0	Animate accent lettering with the fourth set of components
 skills/studio-catalogue/type-in-motion.md	229	fe816ed48b91	-	0	Choose an animated lettering component for a headline
 skills/studio-catalogue/write-on.md	65	0b5b1d9d0fd5	-	0	Draw lettering stroke by stroke as if written live
-skills/taste/SKILL.md	121	d3064a875843	7a162c100c65	1	Route a taste judgement to the right checklist or library
+skills/taste/SKILL.md	123	462e4cce8a2c	-	0	load the shared taste pack before making or judging creative work
 skills/taste/ai-tells.md	299	d917a14a064b	-	0	Spot and remove marks that make work look machine made
 skills/taste/award-principles.md	76	d9f9ff821611	-	0	Weigh a draft against what juries reward in strong work
 skills/taste/benchmark.md	93	dfcfd54cb676	-	0	Set the reference a draft must beat before review
@@ -191,7 +191,7 @@ skills/taste/slop-design-sound.md	79	eade8da5d5ba	-	0	Reject filler design and s
 skills/taste/slop-english.md	111	eb71b2f1ba33	-	0	Remove empty phrases and filler from English copy
 skills/taste/slop-picture-film.md	89	56e2df103d3b	-	0	Catch generated picture and film faults before delivery
 skills/taste/sources.md	150	4e171aba10e8	-	0	Trace which outside source each taste rule came from
-skills/trend-analyst/SKILL.md	235	2c2f1ea9d5f9	-	0	Watch trends and decide which are worth a brand joining
+skills/trend-analyst/SKILL.md	235	1737c4585c94	e4556c66911a	1	work as the trend analyst, from daily scan to ride
 skills/trend-analyst/checklists/pre-handoff.md	42	81dce4b4c887	-	0	Check a trend note is dated, sourced and usable
 skills/trend-analyst/checklists/trend-watch-review.md	36	87f1b0c7cd32	-	0	Review a trend watch for freshness and brand fit
 skills/taste/library/websites/airtix.md	69	07d85a8839d7	-	0	Shows taste sliders as filters for a simple search product.
@@ -217,8 +217,8 @@ skills/taste/library/websites/gulf-mediclinic.md	83	948c58a8eba9	-	0	Opens a hos
 skills/taste/library/websites/gulf-mohre.md	72	0a260d409e31	-	0	Sorts a ministry desk by audience with numbers in view.
 skills/taste/library/websites/gulf-rta.md	73	c521b3dec82c	-	0	Lays the commonest account-free checks on a service hero.
 skills/taste/library/websites/hodl-swiss.md	71	5bfb67dea1db	-	0	Stages small valuables on plinths and answers buyer fears.
-skills/taste/library/websites/igloo-inc.md	361	a7f0ce3e9706	-	0	Records a holding company's one-material 3D world, shot by shot.
-skills/taste/library/websites/index.md	389	04cd23bee7bd	f86e4a4b69d6	12	Lists studied websites, their shared patterns and which to choose.
+skills/taste/library/websites/igloo-inc.md	361	a7f0ce3e9706	c09360532312	1	Records a holding company's one-material 3D world, shot by shot.
+skills/taste/library/websites/index.md	389	04cd23bee7bd	97ce6d13419d	13	Lists studied websites, their shared patterns and which to choose.
 skills/taste/library/websites/ironflow.md	69	7828cbc5e7d2	-	0	Ties name, object and colour to one buyer metaphor.
 skills/taste/library/websites/kohen-avocats.md	75	92a50f0069b4	-	0	Puts an object metaphor and first-step price on screen one.
 skills/taste/library/websites/kvart-cafe.md	74	3333ee2e8b78	06c7728f5ee6	2	Lets a cafe's 3D cup guide the page with live hours.
@@ -226,15 +226,15 @@ skills/taste/library/websites/lexis-world.md	67	3fe3626eeab0	-	0	Explains a one-
 skills/taste/library/websites/likuid-studio.md	68	75a79ec6c3bc	-	0	Keeps a studio site colourless so the work carries colour.
 skills/taste/library/websites/m-mode.md	73	2d6f45120b07	-	0	Typesets a camera app site like the tool's own manual.
 skills/taste/library/websites/made-good.md	71	a334edc6c521	-	0	Explains a builder's services by assembling one house in stages.
-skills/taste/library/websites/monet-100.md	429	840af246d9c3	cb889a77e60c	1	Records a museum tribute's gate, film, gallery and catalogue.
+skills/taste/library/websites/monet-100.md	429	840af246d9c3	8dfd70227b9f	2	Records a museum tribute's gate, film, gallery and catalogue.
 skills/taste/library/websites/motive-one.md	74	0b8910a0f736	-	0	Gives an invisible energy service one recurring visual form.
 skills/taste/library/websites/nether.md	74	4d5cc075f49a	6739686e649a	1	Frames a small company's film and facts inside a train window.
 skills/taste/library/websites/nova-pharmaceuticals.md	74	6db4b7461644	-	0	Takes a medicine firm's brand colour from its product.
-skills/taste/library/websites/one-grain.md	68	65d31a88607d	-	0	Follows one grain to tell a big scale story.
+skills/taste/library/websites/one-grain.md	68	65d31a88607d	6a65c4857190	1	Follows one grain to tell a big scale story.
 skills/taste/library/websites/rasa-mantle.md	71	01b6bbe1e053	-	0	Explains software as a labelled 3D model followed by scroll.
 skills/taste/library/websites/sail-racing.md	71	45e77d7e9334	-	0	Sells technical clothing through expedition film and quiet type.
 skills/taste/library/websites/shaky.md	67	76a7026d38f9	-	0	Keeps a mascot system cheap by changing only colourways.
-skills/taste/library/websites/simetra-bio.md	70	fe1af74d5c60	9bf7bfd89b78	1	Opens a science story on one moving number, then evidence.
+skills/taste/library/websites/simetra-bio.md	70	fe1af74d5c60	ef1ae3b3e202	2	Opens a science story on one moving number, then evidence.
 skills/taste/library/websites/slx-management.md	67	99ca84886fde	204801f2ffff	1	Makes a solo consultant's hero an open question field.
 skills/taste/library/websites/stanza27.md	67	421b5ce3b657	-	0	Stages a freelancer portfolio as a film title, plainly worded.
 skills/taste/library/websites/the-great-harvest.md	71	dbfc501d9f2f	2aa9b5c61f0c	1	Opens an exhibition as a poster with one object.

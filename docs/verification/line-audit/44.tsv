@@ -20,7 +20,7 @@ skills/video-editing/storytelling.md	103	f2fb14b43cab	-	0	Decides what to cut an
 skills/video-editing/structure.md	94	a0e6fe51a260	-	0	Builds a paper edit from selects with one story sentence.
 skills/video-editing/sync-and-multicam.md	105	a39f8fa750d9	59a2e5c5554b	1	Syncs separate sound and several cameras within one frame.
 skills/video-editing/tool-map.md	215	9f5d751e2d42	-	0	Finds each editing control in the client's editing application.
-skills/video-editing/variants-and-sound-off.md	114	dc7165842e79	-	0	Edits for muted viewers and builds one-change hook variants.
+skills/video-editing/variants-and-sound-off.md	114	8505d588ee10	-	0	edit for sound off and build clean hook test variants
 skills/video-editing/worked-decisions-2.md	90	b7f859ede9d5	-	0	Shows senior choices for HDR, brand colour, names and ceilings.
 skills/video-editing/worked-decisions.md	86	95d564c314e7	c6ecf130b8d1	1	Shows senior choices for takes, claims, pacing and loudness.
 skills/video-production/SKILL.md	164	e2eb8e827edb	-	0	Routes video work and sets who films, signs and releases.
@@ -84,16 +84,16 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	501	b59f68441a72	-	1	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	241	34e64021c2d7	3f86d3c2de08	3	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	241	34e64021c2d7	6e96f8d90ef4	4	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.
-skills/web-developer/checklists/design-review.md	121	840146793b3c	c239035c6370	3	Judges rendered design on idea, six dimensions, originality.
+skills/web-developer/checklists/design-review.md	121	28feb551807f	-	0	judge rendered design by idea, gates and never list
 skills/web-developer/checklists/master-guide-2.md	4	ad0144327ee7	-	0	Points to moved build rules 22 to 42.
 skills/web-developer/checklists/master-guide-3.md	4	8b9aede50a5e	-	0	Points to moved build rules 43 to 52.
 skills/web-developer/checklists/master-guide.md	4	1969822beebb	-	0	Points to moved build rules 1 to 21.
 skills/web-developer/checklists/minimum-bar.md	4	05031ef68ec0	-	0	Points to the moved minimum quality bar.
-skills/web-developer/checklists/pre-handoff.md	162	3fb11e727fb3	-	1	Gates a build on evidence before the manager sees it.
+skills/web-developer/checklists/pre-handoff.md	163	b32eea6a387e	-	0	pass a build with evidence before launch
 skills/web-developer/checklists/premium-brand-site.md	4	dd5dca54440a	-	0	Points to the moved premium brand site checklist.
 skills/web-developer/checklists/review.md	50	492dbe9b5d09	-	0	Reviews another builder's site and ranks its defects.
 skills/web-developer/examples/assessment-website-sahaab.md	99	b97320bcf3d2	-	0	Shows a clinic site assessed from outside, findings labelled.

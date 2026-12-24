@@ -8,12 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
-import { PRICE, PAIR_TAKE_USD, SECOND } from './social-genfilm-price.mjs';
-import { FRAMINGS } from './social-genfilm-models.mjs';
+import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 
 /** One repair after the first ask, and one more. */
 const REPAIRS = 2;
@@ -62,7 +62,9 @@ const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + 'no scene and no line. Answer with one JSON object only, with these '
   + 'keys: aspect ("9:16"), beatSheet {kind, pace}, story [{line, place}], '
   + 'look {light, colour, lens, texture}, storyboard [{beat, who, size, '
-  + 'camera}], cast [{role, look, lead, expressions}], clothes [{who, '
+  + 'camera}], cast [{role, look, lead, age (young, middle_aged or old), '
+  + 'gender, accent (one word as the voice library labels it, such as '
+  + 'gulf, american or british), expressions}], clothes [{who, '
   + 'wear}], places [{name, look}], props [{name, use, look, room}], '
   + 'shotList [{shot, action, camera, framing, person, placement, place, '
   + 'side, end, direction, eyeline, hardest, model, reason, lens, sound: '

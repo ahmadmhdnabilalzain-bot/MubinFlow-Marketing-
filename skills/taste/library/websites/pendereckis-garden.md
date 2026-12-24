@@ -271,15 +271,16 @@ selects their text.
 
 ## 21. For our agents
 
-- A scanned place drawn as points is light on the machine and atmospheric.
+- A scanned place drawn as points looks atmospheric: theirs. Ours renders the
+  scan as a picture or film (5bc).
 - Put content markers on a plan view, but number them or group them.
 - Give each room one question or task; a hidden-item hunt holds people.
 - Always give a visible sound switch.
 - A small client (a venue, nursery or farm): one phone scan, five stops,
   one recording per stop.
-- Recipe: phone photogrammetry to a point cloud, a point-size shader,
-  marker data in a list, a lightbox, an audio file per room. The client
-  supplies the walk-through and recordings.
+- Recipe: phone photogrammetry to a textured model rendered in Blender, never
+  drawn as points by code (5bc), marker data in a list, a lightbox, an audio
+  file per room. The client supplies the walk-through and recordings.
 
 ## Return visit
 

@@ -3,17 +3,19 @@
 // those are code-drawn (4tn, 5bc). The writer's answer is outside input.
 import fs from 'node:fs';
 import path from 'node:path';
+import { MODEL_PATH, modelProblems } from './motion-model.mjs';
 import { conceptText } from './preview-prompt.mjs';
 
-export const MODEL_PATH = 'gateway-picture+image-to-3d+blender-clean';
+export { MODEL_PATH };
 const MESH = /\.(glb|gltf|obj|stl|ply)$/i;
 const VIEWS = 24;
 
-/** The order's models made by the approved path: [{ id, file }]. */
-export const approvedModels = (order) => (order.records ?? [])
-  .filter((r) => r.kind === 'make' && r.madeBy === MODEL_PATH)
-  .flatMap((r) => r.files ?? [])
-  .filter((f) => MESH.test(f) && fs.existsSync(f))
+/** The order's models made by the approved path: [{ id, file }]. Each
+ * carries its record beside it; `filed` are those of this step. */
+export const approvedModels = (order, filed = []) => [...(order.records
+  ?? []).filter((r) => r.kind === 'make' && r.madeBy === MODEL_PATH)
+  .flatMap((r) => r.files ?? []), ...filed]
+  .filter((f) => MESH.test(f) && !modelProblems(f).length)
   .map((f, i) => ({ id: `m${i + 1}`, file: path.resolve(f) }));
 
 const SHAPE = '{"version":1,"name":"hero","canvas":{"width":1280,'

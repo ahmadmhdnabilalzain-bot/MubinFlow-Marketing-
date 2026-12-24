@@ -4,6 +4,7 @@
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { whole } from './site-sentences.mjs';
+import { tongues } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const stop = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
@@ -48,7 +49,7 @@ function sentencesOf(name, f) {
       ? [f.approvalPromise] : []),
     'Shown with its own screens and its own action.'] };
   if (LEGAL.test(name)) return { must: [
-    `The client's own ${name} text, in English and Arabic.`,
+    `The client's own ${name} text, in ${tongues(f)}.`,
     stop(f.legalRule || 'Carried as filed, legal substance kept')],
     may: [] };
   if (/^contact/i.test(name)) return { must: [stop(`Takes ${

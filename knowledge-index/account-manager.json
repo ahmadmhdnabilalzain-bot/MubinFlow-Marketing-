@@ -1582,9 +1582,9 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"5cc35b85cd",
+   "hash":"4d1431dff9",
    "tags":[
-   "client","tiers","assessments","price","done","holds","line","never"
+   "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [33,2,"Social media: two packages from one plan"],
@@ -1729,7 +1729,7 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"82b9dad283",
+   "hash":"79ea31f325",
    "tags":[
    "client","line","tiers","choice","name","price","reads","saying"
   ],"sections":[

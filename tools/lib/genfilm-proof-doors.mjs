@@ -68,9 +68,10 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
   return { log,
     // fake doors: the prepared gate has its own tests
     prepared: () => [],
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+      reason: 'fits the character' }),
     // the order's spend cap and what it has spent (not a logged call)
-    budget: async () => ({ capUsd: cap, spentUsd: 0,
-      dubMicros: () => 1_400_000 }),
+    budget: async () => ({ capUsd: cap, spentUsd: 0 }),
     animatic: async (shots, out) => { note('animatic'); fs.writeFileSync(
       out, 'animatic'); return { seconds: shots.length }; },
     portrait: async () => { note('portrait'); return { bytes:

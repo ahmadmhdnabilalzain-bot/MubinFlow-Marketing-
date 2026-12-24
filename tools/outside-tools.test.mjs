@@ -78,3 +78,13 @@ test('asking for a slow package does not stop the process', async () => {
   assert.ok(Date.now() - t0 >= 1500, 'the slow program was not asked');
   assert.ok(turns >= 5, `the loop turned ${turns} times`);
 });
+
+test('a business kit waits for the renderer its card QR is read with',
+  async () => {
+    const none = { run: () => false, answers: async () => false };
+    assert.ok((await names(none, 'brand-kit')).includes('poppler'));
+    for (const f of ['packages/host-prod/deploy/Dockerfile',
+      '.github/actions/checks-setup/action.yml']) {
+      assert.match(fs.readFileSync(f, 'utf8'), /\bpoppler-utils\b/, f);
+    }
+  });
