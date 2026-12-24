@@ -752,3 +752,16 @@ He asked. The causes, so the next lead does not repeat them:
   names the studies and rules it needs, and the lead asks for the trace.
 - A question from him found the gap, not the lead. At each half-hour
   check take one thing reported as done and try to prove it false.
+
+## 24 December, 14:30Z
+
+- Put every built still beside the picked picture, one image, same size,
+  before a word to him. The lead praised a build he then refused.
+- "He dislikes it" about a build is not "he takes back his pick": ask
+  what he looked at before starting anything new (5cc).
+- A worker's screen choice is checked against docs/screen-choice.json:
+  the opening used a screen nobody had chosen.
+- A new file in docs/standards needs its rule in org/knowledge-map.json
+  BEFORE the push: every CI job stops on "not in the map".
+- A field added to a writer's answer must be added to its record in
+  packages/contract in the same change.

@@ -63,10 +63,10 @@ export const OWNER_TERM_PATTERNS: Record<string,
     flags: "i" },
   FREE: {
     source: "\\b(it|this(\u0020one)?|that|the\u0020(price|servi"
-      + "ce|work|website|logo|design))\\s*('s|is|will\u0020"
-      + "be|would\u0020be|comes)\\s+(completely\u0020|total"
-      + "ly\u0020)?free\\b|(هو|هي|الخدمة|الموقع|الشعار|السع"
-      + "ر|العمل)\\s+مجان",
+      + "ce|work|website|logo|design|package|campaign))\\s*"
+      + "('s|is|will\u0020be|would\u0020be|comes)\\s+(compl"
+      + "etely\u0020|totally\u0020)?free\\b|(هو|هي|الباقة|ا"
+      + "لخدمة|الموقع|الشعار|السعر|العمل)\\s+مجان",
     flags: "i" },
   PROMISE: {
     source: "(send|give|tell|share)\\s+(you\\s+)?(the\\s+|a\\s+"

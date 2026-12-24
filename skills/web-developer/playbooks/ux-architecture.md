@@ -45,8 +45,8 @@ an unproven structure, because colour hides structural faults. [judgment]
    either, mark the labels UNVERIFIED for real visitors, since models
    share each other's biases. Under about 30 pages, skip the tree
    test and read labels against the task list. [judgment]
-4. **Set navigation rules.** Five to seven top-level items; the
-   primary action stays visible; labels are nouns the visitor uses;
+4. **Set navigation rules.** Three or four header links and one main
+   action, which stays visible; labels are nouns the visitor uses;
    Arabic labels are written, not translated, by the `arabic-editor`.
    Group destinations by task. Links go to places and buttons do
    things: a header action is styled and labelled as an action, not

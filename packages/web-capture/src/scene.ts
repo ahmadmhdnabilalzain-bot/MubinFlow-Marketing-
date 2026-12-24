@@ -115,9 +115,10 @@ export async function openPage(l: Locked, o: CaptureOptions, url: string,
   const s = sizeOf(size);
   const context = await l.browser.newContext({
     viewport: { width: s.w, height: s.h }, isMobile: s.phone,
-    hasTouch: s.phone, deviceScaleFactor: 1, serviceWorkers: "block",
+    hasTouch: s.phone, deviceScaleFactor: o.scale ?? 1,
+    serviceWorkers: "block",
     userAgent: s.phone ? PHONE_UA : AGENT, acceptDownloads: false,
-    permissions: [], locale: "en-GB",
+    permissions: [], locale: o.locale ?? "en-GB",
     ...(video ? { recordVideo: { dir: video.dir,
       size: { width: s.w, height: s.h } } } : {}) });
   // tsx and vitest wrap functions in a __name helper the page lacks.

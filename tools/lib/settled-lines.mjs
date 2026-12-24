@@ -28,6 +28,48 @@ export const HELD = [
   // the answer here is that there is no such ban, so "never" is the fault
   { id: 'pure-black', says: 'pure black is not banned (5bb)', forbids: true,
     bad: /\b(never|avoid|banned?|no)\b[^.;]{0,20}\bpure black\b/i },
+  // websites, his rules kept as they are (settled README)
+  { id: 'third-font', says: 'two font families at most (4sh)',
+    bad: new RegExp('\\b(add|use|load|pick)\\w*\\b[^.;]{0,30}\\bthird (font|'
+      + 'typeface|face|family)\\b|\\bthree (font famil|typeface)', 'i') },
+  { id: 'page-ceiling', says: 'no whole-page weight ceiling (5bb)',
+    bad: /\bpages? (stays? )?(under|below|at most) [0-9.]+ ?MB\b/i },
+  { id: 'neon', says: 'no neon (4sd)',
+    bad: /\b(add|give|use|make|set)\w*\b[^.;]{0,30}\bneon\b/i },
+  { id: 'care-plan', says: 'no care plan is sold or run by us (4qt, 4rz)',
+    bad: new RegExp('(?<!client\'s own )\\bmonthly (care|maintenance)\\b|'
+      + '\\b(offer|sell|include)\\w*\\b[^.;]{0,30}\\b(care|maintenance) '
+      + '(plan|retainer|package)\\b', 'i') },
+  { id: 'taken-access', says: 'we take no hosting or DNS access (4rz)',
+    bad: new RegExp('\\b(gives?|ask for|take|needs?)\\b[^.;]{0,30}\\b'
+      + '(hosting|DNS|registrar) (access|login)\\b', 'i') },
+  { id: 'ready-made', says: 'no ready-made or template site (4tj)',
+    bad: new RegExp('\\b(pick|choose|buy|install) (a )?ready[- ]made '
+      + '(theme|template|site)', 'i') },
+  { id: 'card-rows', says: 'no rows of equal or rounded cards (4jb)',
+    bad: new RegExp('\\bcard grid with rounded\\b|\\b(lay|show|put|use|set)\\w*'
+      + '\\b[^.;]{0,40}\\brows? of (equal|three) cards\\b', 'i') },
+  { id: 'page-snap', says: 'no stepped page scroll (4sh item 103)',
+    bad: /scroll-snap-type:\s*y\s+mandatory/i },
+  // the words family of the rule hunt (5bf, 4uf, 4ho, 4wn)
+  { id: 'language-default', says: 'the client is asked every order; no '
+    + 'language is assumed (5bf)', bad: new RegExp('\\b((in|keep|add|use) '
+    + '(English|Arabic|both languages)( only)? by default|by default,? in '
+    + '(English|Arabic|both)\\b|English unless (the )?(brief|client) '
+    + 'asks)', 'i') },
+  { id: 'campaign-offer', says: 'no email or WhatsApp campaign service '
+    + '(4uf, 4ho)', bad: new RegExp('\\b(we (send|run|manage|offer|launch)'
+    + '\\b[^.;]{0,30}\\b(e-?mail|whatsapp)( marketing)? (campaigns?|'
+    + 'marketing|broadcasts?)|(e-?mail|whatsapp)\\b[^.;]{0,40}\\bcoming '
+    + 'soon)\\b', 'i') },
+  {
+    id: 'both-built',
+    says: 'only the languages the order chose are built (5bf)',
+    bad: new RegExp('(?<![a-z] )\\b(build|write|make)\\b[^.;]{0,30}'
+      + '\\bArabic (and|beside the) English\\b', 'i'),
+  },
+  { id: 'package-count', says: 'we sell 16 or 30 pieces a month (4wn)',
+    bad: /\bwe sell\b[^.;]{0,40}\b(?!16\b|30\b)\d+ (pieces|posts)\b/i },
 ];
 
 /** Sentences of a page, each with the line it starts on. */

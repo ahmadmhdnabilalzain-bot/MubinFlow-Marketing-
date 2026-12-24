@@ -3,7 +3,7 @@
 // The record keeps counts and prices the client may see, never cost
 // or any cost-based figure (4bh, 4ml).
 import { z } from "zod";
-import { IsoDate, Timestamp, text } from "./primitives";
+import { IsoDate, Money, Timestamp, text } from "./primitives";
 import { MarketingId } from "./marketing-id";
 import { MARKETING_REVISION_ROUNDS, MarketingJobNumber }
   from "./marketing-product-job";
@@ -34,7 +34,8 @@ export const MarketingServiceEstimate = z.strictObject({
   sheetDate: IsoDate,
   rateDate: IsoDate,
   /** What the client pays: the work and the rounds line together. */
-  price: MarketingPositiveMoney,
+  /** 0.00 only on a practice order (5ca): no price is set yet. */
+  price: Money,
   roundsSold: z.literal(MARKETING_REVISION_ROUNDS),
   /** The rounds line, shown apart and included in `price`, only when
    * the owner has set one (4ml): it is never worked out from cost. */
@@ -84,6 +85,8 @@ export const MarketingServiceOrder = z.strictObject({
     .default(0),
   changes: z.array(MarketingServiceChange).default([]),
   openedAt: Timestamp,
+  /** A dry run's order made while no price is set (5ca). */
+  practice: z.literal(true).optional(),
 }).superRefine((o, ctx) => {
   const bad = (path: string[], message: string) =>
     ctx.addIssue({ code: "custom", path, message });
@@ -91,7 +94,12 @@ export const MarketingServiceOrder = z.strictObject({
   if (priced && !o.estimate) bad(["estimate"], "an estimate is held");
   if (!priced && o.estimate) bad(["state"], "an estimate moves the state");
   const paid = !["inquiry", "estimated"].includes(o.state);
-  if (paid && (!o.charge || !o.paidAt)) {
+  const zero = !!o.estimate && Number(o.estimate.price) === 0;
+  if (zero && !o.practice) {
+    bad(["estimate", "price"], "only a practice order is at 0");
+  }
+  // a practice order at 0 is paid with no charge: none was made
+  if (paid && ((!o.charge && !zero) || !o.paidAt)) {
     bad(["charge"], "a paid order holds its charge and date");
   }
   if (!paid && o.paidAt) bad(["paidAt"], "an unpaid order has no paid date");

@@ -269,6 +269,7 @@ export * from "./marketing-tools-check";
 export * from "./marketing-tools-figures";
 export * from "./marketing-tools-finish";
 export * from "./marketing-tools-make";
+export * from "./marketing-tools-material";
 export * from "./marketing-tools-media";
 export * from "./marketing-tools-parts";
 export * from "./marketing-tools-public";

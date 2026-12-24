@@ -30,6 +30,14 @@ test('no other price is told', () => {
   }
 });
 
+test('nothing we sell is called free (5ca)', () => {
+  for (const t of ['The website is free.', 'The package comes free.',
+    'الباقة مجانية لكم.']) {
+    assert.ok(ids(t).includes('4qq/4qy'), t);
+  }
+  assert.deepEqual(ids('The first round of changes is free.'), []);
+});
+
 test('the owner terms say so, with no lock and one social round', () => {
   const block = ownerTermsBlock().replace(/\s+/g, ' ');
   // 5ca: no figure in the standing text, and none told while not set

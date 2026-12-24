@@ -18,8 +18,8 @@ change (4rz).
    host and mail host are named.
 2. **Domain ownership.** The client owns the registration, in their
    own registrar account, with two named contacts and a shared role
-   mailbox. Never hold a client's domain in an agency account without
-   a written agreement. [judgment] For `.ae`, see
+   mailbox. Never hold a client's domain
+   in an agency account (4rz). [judgment] For `.ae`, see
    [UAE specifics](../uae.md): registration is through an accredited
    registrar. [S99]
 3. **Lower the TTL** 72 hours before a move (to 300 seconds; earlier if

@@ -56,7 +56,8 @@ async function withRead(name, unread = []) {
   const file = openOrder(w.dir, { uploads: uploads(unread) });
   const o = { 'job-number': w.job, ...NAME };
   const r = await run('make', file, 'business-read', o, inOrder(
-    writesRead(readText()), says('VERDICT: approved\nGrounded.')));
+    writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\n'
+      + 'Grounded.')));
   assert.equal(r.code, 0, r.out);
   return { ...w, file, o };
 }
@@ -156,7 +157,7 @@ test('am-5: the business read is checked the same way, and a read '
     + readText();
   const r = await run('make', file, 'business-read', o, inOrder(
     writesRead(talk), writesRead(readText()),
-    says('VERDICT: approved\nGrounded.')));
+    says('VERDICT: approved\nSCORE: 95/100\nGrounded.')));
   assert.equal(r.code, 0, r.out);
   assert.doesNotMatch(fs.readFileSync(read(file).businessRead.file, 'utf8'),
     /task_update/);

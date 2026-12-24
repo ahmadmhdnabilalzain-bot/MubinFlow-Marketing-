@@ -6,30 +6,30 @@ measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
-- Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
-- Handover, lead notes, chat record; composer joined [skip ci]
-- Refreshed files
-- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
-- The owner lifts the review hold for his own site (5bl)
-- Bound guides by step, and cut the design and social design seats
-- The owner approves his site's brief, with one word off (5bk)
-- Send the concept step its own rules, once, under a cap
-- Two stale rows out of the lists
-- Leave the line audit's registry out of the pool, with a reason
-- Line sweep 8: seven changed files read whole, two faults mended
-- Regenerate after joining the integration branch
+131 commits touched the pool's map, scope, cards or door in the last day:
+- Rule hunt, websites: mend header, card, depth and drop wording
+- Rule hunt, websites: mend depth, stock, naming and access wording
+- Film rules: grades and records after the second round
+- LEDGER 5cb: an entered opening ends on the product's own full page
+- Rule hunt, websites: mend pages that offer what was refused
+- Owner terms: no price is stated while none is set (5ca)
+- Rule cards under the digest limit; social report needs replies only with ads
+- Ledger 5ca: no selling price is set until the builds are done
+- Rule cards: no set first question in any service
+- Ledger 5bz: a client's chat is never silent, never gone
+- Line audit sweep 15: 15 changed files read whole, three packs mended
+- Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 889 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 867 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4820 sources, 26675 KB.
+4821 sources, 26676 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 28 | 220 KB |
+| rules | 29 | 220 KB |
 | craft | 1693 | 10893 KB |
 | taste | 77 | 230 KB |
 | studies | 2685 | 13513 KB |
@@ -45,7 +45,7 @@ Ingest journal: 889 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10644 KB) are common to every service and copied into this one;
+1794 sources (10646 KB) are common to every service and copied into this one;
 2496 (13097 KB) are shared with some services; 531 (2940 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ service's own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 31 rule and order-step files
+The door: every call of the service carries 32 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 295 cards of 182 owner rules (28698 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 407 KB | 104216 |
-| review | 241 KB | 61650 |
-| plan | 198 KB | 50750 |
-| study | 545 KB | 139554 |
-| all | 193 KB | 49299 |
+| make | 408 KB | 104379 |
+| review | 241 KB | 61813 |
+| plan | 199 KB | 50913 |
+| study | 546 KB | 139717 |
+| all | 193 KB | 49462 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 299387 | 74847 |
+| stable door prefix (cached) | 300077 | 75019 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads

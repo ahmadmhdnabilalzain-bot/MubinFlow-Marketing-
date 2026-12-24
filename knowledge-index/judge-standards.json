@@ -12,7 +12,7 @@
   ]},
   {"file":
    "guidelines.md",
-   "hash":"b2408ca8b5",
+   "hash":"79e2c4b2e7",
    "tags":[
    "first","page","show","button","screen","phone","every","products"
   ],"sections":[
@@ -36,10 +36,10 @@
    [441,2,"industrial"],
    [461,2,"interiors-architecture"],
    [481,2,"law"],
-   [511,2,"logistics"],
-   [536,2,"property"],
-   [557,2,"software"],
-   [586,2,"travel-tourism"]
+   [512,2,"logistics"],
+   [538,2,"property"],
+   [559,2,"software"],
+   [587,2,"travel-tourism"]
   ]},
   {"file":
    "reference-notes.md",

@@ -16,6 +16,18 @@ const WRONG = {
   remotion: 'Render it with Remotion.',
   'stock-video': 'Buy stock footage for the street.',
   'pure-black': 'Never use pure black as a ground.',
+  'third-font': 'Add a third typeface for the prices.',
+  'page-ceiling': 'Keep the page under 4 MB.',
+  neon: 'Give the hero a neon rim around the word.',
+  'care-plan': 'Then sell the maintenance plan after launch.',
+  'taken-access': 'Ask for DNS access in the first week.',
+  'ready-made': 'Install a ready-made theme and swap the logo.',
+  'card-rows': 'Lay the services out as a row of three cards.',
+  'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'language-default': 'Write the captions in English by default.',
+  'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'both-built': 'Build Arabic and English versions of each template.',
+  'package-count': 'We sell 12 posts a month to small shops.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {

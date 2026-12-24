@@ -11,7 +11,9 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, prepared }.
+`film` = { speaker?, shots, prepared, title? }. A trailer or launch film
+carries a `title`; a social film may. The title's fields come with the
+order's instructions. A brief that asks for no title gets none.
 
 `prepared` is the film's prepared list and every film carries it (the
 method is in `media-generation`, `film-method.md`). Settle the story

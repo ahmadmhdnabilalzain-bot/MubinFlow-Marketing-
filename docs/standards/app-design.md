@@ -1,5 +1,8 @@
 # App design language
 
+This is the present look. New work follows `app-look.md` where they differ
+(`LEDGER.md` 5cf, 5cg).
+
 The look and feel of the MubinFlow - Marketing client app (LEDGER 4qu,
 4qv). Evidence: `app-design-study.md`. Code: `apps/web/src/styles/
 app-tokens.css` and `apps/web/src/components/app/`. Look at it:

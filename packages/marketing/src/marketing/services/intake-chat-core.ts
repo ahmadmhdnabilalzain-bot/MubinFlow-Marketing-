@@ -296,6 +296,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         break;
       }
       const passed = await gates(r, t, at, files);
+      // the step is told first: the client sees it while the watch reads
+      if (passed === "on" && d.watch) d.step?.("checking-brief");
       const go = passed === "on" ? await watched(r, t) : passed;
       if (go === "safe") return safely(r, at, base);
       if (go === "refuse") return refuseFacts(r.cur, r.bad, base);

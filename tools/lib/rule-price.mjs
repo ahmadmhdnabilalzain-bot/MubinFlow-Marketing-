@@ -35,3 +35,14 @@ export function priceRound({ services, drafts, role, root, sections,
   }
   return { batches: batches.length, before, after };
 }
+
+/** The one line a preflight prints: the rule read of `count` drafts of
+ * about `chars` characters, first read (cache written) and last. */
+export function readCost(services, count, chars = 1800) {
+  const drafts = Array.from({ length: count }, (_, i) =>
+    ({ id: `d${i}`, text: 'x'.repeat(chars) }));
+  const p = priceRound({ services, drafts });
+  const usd = p.after.usd + p.after.warmUsd;
+  return { usd, line: `rule read (${count} drafts, ${p.batches} batches of `
+    + `sections, then one last read): about USD ${usd.toFixed(2)}` };
+}

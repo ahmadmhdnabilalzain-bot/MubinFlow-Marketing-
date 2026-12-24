@@ -85,8 +85,14 @@ describe("the host refuses a question already answered (4bp)", () => {
       .toMatch(/known/);
   });
   it("refuses a field set on the set-up screen", () => {
-    for (const f of ["settings.offers", "settings.considerArabic"]) {
+    for (const f of ["settings.messages", "settings.considerArabic"]) {
       expect(marketingQuestionRefusal(f, body), f).toMatch(/set-up/);
+    }
+  });
+  it("lets the interview ask for business facts (5by)", () => {
+    for (const f of ["settings.offers", "settings.leads",
+      "settings.focus"]) {
+      expect(marketingQuestionRefusal(f, body), f).toBeNull();
     }
   });
   it("lets a field nothing has answered through", () => {

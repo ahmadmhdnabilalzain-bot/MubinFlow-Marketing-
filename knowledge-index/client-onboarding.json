@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c338781dfa",
+   "hash":"f0f77ad9ab",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -357,7 +357,7 @@
   ]},
   {"file":
    "sahaab-client-brief.md",
-   "hash":"e872ee1c28",
+   "hash":"1bc354336c",
    "tags":[
    "faisal","booking","clinic","known","number","business",
    "consultations","month"
@@ -607,24 +607,10 @@
    [47,2,"Traps"]
   ]},
   {"file":
-   "needs-method.md",
-   "hash":"ddd200e886",
-   "tags":[
-   "needs","work","never","file","show","openly","real","answers"
-  ],"sections":[
-   [1,1,"What this order needs: the method"],
-   [8,2,"1. Work backwards to the needs"],
-   [35,2,"2. Look before you ask"],
-   [41,2,"3. Ask the fewest, most telling questions"],
-   [52,2,"4. React"],
-   [77,2,"5. Real material"],
-   [98,2,"6. When you may stop"]
-  ]},
-  {"file":
    "plain-word-intake.md",
-   "hash":"2f0054c5b5",
+   "hash":"696304561b",
    "tags":[
-   "clients","know","never","line","price","questions","don't","answer"
+   "clients","know","line","never","price","questions","don't","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
@@ -1109,7 +1095,7 @@
   ]},
   {"file":
    "package-and-kickoff-choice.md",
-   "hash":"6a4908aa64",
+   "hash":"f6205cbb2a",
    "tags":[
    "kickoff","package","choosing","client's","format","goal","budget",
    "call"
@@ -1173,7 +1159,7 @@
   ]},
   {"file":
    "success-plan-sama-travel.md",
-   "hash":"7f3726d12b",
+   "hash":"6f79e98900",
    "tags":[
    "client","booked","first","tour","gate","goal","agency","days"
   ],"sections":[

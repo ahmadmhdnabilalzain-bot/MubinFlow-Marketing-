@@ -61,7 +61,7 @@ const askOn = (order, job) => ({ seat, task, files }) => {
     root: process.env.MF_JOBS_ROOT, spend: order.spend }, () => claudeAsk({
     model: models[role], system: SYSTEM, task, files,
     step: seat === 'check' ? 'review' : 'screen-choice',
-    actions: ['website-guide'], actionText: SYSTEM }));
+    actions: ['website-guide', 'app-screen'], actionText: SYSTEM }));
 };
 
 const rel = (f) => path.relative(process.cwd(), path.resolve(f));

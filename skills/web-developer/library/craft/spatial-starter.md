@@ -25,7 +25,9 @@ not build cards, pills, dashboards or browser mock-ups as the subject
    or generated model in its place (below).
 2. Edit only four places: `src/scene/` (the subject), `src/config.ts`
    (stops, palette), `src/copy.ts` (every string, both locales) and
-   `src/styles.css` (tokens). The nine modules stay as they are.
+   `src/styles.css` (tokens). The nine modules are plumbing and stay.
+   The layout, type and story are this client's own, never the demo's
+   (4tj, 4rf); change the stops and styles until it is.
 3. Declare sections as depth stops in `STOPS`. One stop is one
    section, one camera point, one headline.
 4. Imagery the scene needs comes from the picture seat or the
