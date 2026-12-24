@@ -105,3 +105,18 @@
   stock photograph (4sg); own or model-made pictures.
 - skills/graphic-designer/frameworks/photo.md, "Choosing": avoided only
   stock "with non-local settings". Now: no stock photograph at all (4sg).
+- skills/graphic-designer/frameworks/sector-fmcg.md, sector-government.md
+  and sector-luxury.md, "Rules to check": said industry-playbooks had no
+  FMCG, government or luxury file. All three exist. Now they are linked.
+  sector-government also said "ask the lead"; agents have none. Now: tell
+  the Creative Director.
+- skills/graphic-designer/frameworks/sector-luxury.md and
+  sector-hospitality.md, "Hand-offs": named a photographer to hand to. Now:
+  a shot list for the client's own photographer; no shoot orderable yet.
+- skills/graphic-designer/frameworks/dev-handoff.md, step 4, and
+  design-system-governance.md, "Training": a walk-through meeting. Now
+  written. Why: no meetings or calls.
+- skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md, Tools: "a
+  person builds the file". Now the client or its developer.
+- skills/graphic-designer/frameworks/wcag-22-design.md, example: "the audit
+  by a person is listed as open". Now the client's own audit.
