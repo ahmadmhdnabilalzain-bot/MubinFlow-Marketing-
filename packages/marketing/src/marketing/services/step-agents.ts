@@ -14,10 +14,6 @@ export const MARKETING_STEP_AGENTS = {
   connection: { verb: "prepares", agent: "web-developer" },
   /** The set-up guide the client reads is served by the same agent. */
   guide: { verb: "serves", agent: "web-developer" },
-  /** Every DNS change under the client's grant is the web developer's. */
-  "dns-change": { verb: "makes", agent: "web-developer" },
-  /** The same agent ends the grant once the live check has passed. */
-  "grant-close": { verb: "closes", agent: "web-developer" },
 } as const;
 
 export type MarketingStepAgentId = keyof typeof MARKETING_STEP_AGENTS;

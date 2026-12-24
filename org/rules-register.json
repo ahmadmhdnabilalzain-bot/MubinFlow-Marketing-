@@ -21690,7 +21690,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/site-rule.test.ts"
+    "packages/domain-connect/tests/route.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },

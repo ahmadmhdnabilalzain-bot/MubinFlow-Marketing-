@@ -18092,11 +18092,9 @@
     "// them (LEDGER 4me): a part of the Arabic messages is ",
     "shown only when"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/arabic-gate/tests/messages-cover.test.ts"
    ]
   },
   {
@@ -22809,21 +22807,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-host-grant.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "* the Secrets port, never the token itself. */ ⏎ /** When ",
-    "the grant ends; absent only when `openEnded` is true. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-intake-chat.ts",
    "rules": 2,
    "kinds": "all",
@@ -24212,20 +24195,6 @@
    ]
   },
   {
-   "id": "packages/domain-connect/src/check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Runs the check; ends the grant only when the check ",
-    "passed. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/arabic-gate.test.ts",
-    "packages/domain-connect/tests/check.test.ts"
-   ]
-  },
-  {
    "id": "packages/domain-connect/src/cli.ts",
    "rules": 1,
    "kinds": "all",
@@ -24251,21 +24220,6 @@
    "check": "code",
    "evidence": [
     "packages/domain-connect/tests/arabic-gate.test.ts",
-    "packages/domain-connect/tests/check.test.ts"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/grant.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// it is a kind of record the site never needs, or when it ",
-    "is mail. ⏎ * refuse, or nothing. It can only narrow what ",
-    "the grant allows. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
     "packages/domain-connect/tests/check.test.ts"
    ]
   },
@@ -24423,8 +24377,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/domain-connect/tests/route.test.ts",
-    "packages/domain-connect/tests/site-rule.test.ts"
+    "packages/domain-connect/tests/route.test.ts"
    ]
   },
   {

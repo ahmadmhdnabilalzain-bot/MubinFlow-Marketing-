@@ -914,15 +914,6 @@
         "done": "I have done this: check my site",
         "picture": "Picture of this screen"
       },
-      "token": {
-        "label": "Cloudflare token",
-        "hint": "Only here, never in the chat. We destroy it when done.",
-        "hours": "How long may we use it?",
-        "h24": "24 hours",
-        "open": "Until I take it away",
-        "send": "Connect my site",
-        "deleted": "Your site is connected. You can delete the token now."
-      },
       "adjust": {
         "title": "Ask for a change",
         "say": "Tell us what you would like changed",

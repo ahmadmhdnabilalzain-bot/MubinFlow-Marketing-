@@ -14,11 +14,9 @@ Standard wording; nothing tells a client a native speaker read them.
 
 ## Added by w-grant-wire, awaiting the Arabic record gate (4me)
 
-- `me.job.token.*` (the secret field's label, hint, hours, send and
-  done lines): plain Modern Standard wording, no record yet.
-- The advice that says where to delete the Cloudflare token
-  (`marketingCfDeleteAdvice`) and the "could not make a change" lines
-  are served in English only until they have an Arabic record.
+- The "could not make a change" lines are served in English only until
+  they have an Arabic record. The token field and its delete advice are
+  gone with the grant (4rz).
 
 ## Added by w-app-visual-2, awaiting the attested-usage check (4cx)
 
