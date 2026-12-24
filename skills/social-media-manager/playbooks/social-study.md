@@ -46,15 +46,15 @@ recorded. Files are for study and comparison only, never republished.
 
 ## A report per piece
 
-Each downloaded piece is watched once and gets its own report, kept by
-file fingerprint so nothing is watched twice: the reference (account,
+Each downloaded piece is read once and gets its own report, kept by
+file fingerprint so nothing is read twice: the reference (account,
 post address, date, fingerprint, stills at timecodes); what it is;
 shot-by-shot structure; effects; sound (track, voice, effects,
 loudness); text on screen; hook; cover; caption; visible results; what
 works, what is weak, and the direction to beat it. Planning comes from
 these reports, before anything is generated.
 
-## Read everything, watch everything
+## Read everything, videos included
 
 For each account, over its last 30 posts (and for a rival post you
 re-read, the same way):

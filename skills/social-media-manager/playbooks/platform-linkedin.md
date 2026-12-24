@@ -130,7 +130,7 @@ rate window; read both. [judgment]
 5. Publish through the native scheduler or the approved tool. An
    executive's account is posted from by the executive or by an
    assistant with consent; never from a shared login. [S31]
-6. Comment on peers' posts as the executive for 15 minutes a day;
+6. Ask each executive to comment on peers' posts for 15 minutes a day;
    replies in the first hour carry the post (practice, [judgment]).
 7. Log it in the `publishing-log`. Done when the live URL is logged.
 
