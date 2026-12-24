@@ -10,8 +10,9 @@ without: those are still asked once ([discovery](
 ../playbooks/discovery-interview.md)).
 
 ## Map
-Read "The questions" to ask. Read "I don't know" for a vague or wrong
-answer. Read "A clear request wins" when the client names a format.
+Read "What must be known" for the facts. Read "I don't know" for a vague
+or wrong answer. Read "A clear request wins" when the client names a
+format.
 
 ## The rule
 Ask about the business, never about marketing. The client answers in
@@ -21,28 +22,27 @@ you chose and why in one plain line, and let the client correct it.
 Never ask "reels, carousels or static?". Never use a term the client
 did not use first.
 
-## The questions (plain words)
-1. What do you sell, and to whom? ("Who is your best customer?")
-2. What would make this worth it in three months? (more calls,
-   walk-ins, orders, bookings, or just being known)
-3. Where do customers find you today?
-4. What is your best-selling or most profitable thing?
-5. Is there an offer or a season coming up?
-6. What do you want to spend each month? Offer a ladder to tick:
-   under AED 5,000, 5,000 to 15,000, over 15,000, not sure.
-7. Do you have photos and videos of your place, your food or your
-   products? Are they good enough to show a customer?
-8. Is there anything we must never show or say?
-9. Which languages should the work be in? No default: the client picks
-   (5bf). For ads, say that Federal Law 15 of 2020, article 26, asks for
-   Arabic in adverts to consumers, with other languages beside it.
-Nine questions fit a phone screen. Ask the others later, one at a
-time, only if the work needs them.
+## What must be known before payment
+The interview is an open conversation (5by): follow the client, ask only
+what they have not yet told you, in plain words. Before payment, know:
+- what they sell and to whom ("Who is your best customer?");
+- what would make this worth it (calls, walk-ins, orders, bookings, or
+  being known), and by when;
+- where customers find them today;
+- the best-selling or most profitable thing;
+- any offer or season coming up;
+- what they want to spend each month (offer a ladder to tick: under AED
+  5,000, 5,000 to 15,000, over 15,000, not sure);
+- which photos and videos they have, and whether a customer can see them;
+- anything we must never show or say;
+- which languages the work is in. No default: the client picks (5bf).
+  For ads, say that Federal Law 15 of 2020, article 26, asks for Arabic
+  in adverts to consumers, with other languages beside it.
 
 ## "I don't know" and wrong answers
 "I don't know", a blank, "you decide" or an answer that does not fit
 the business is a normal answer, not a stall.
-1. Make the recommended choice yourself from questions 1 to 6.
+1. Make the recommended choice yourself from what they have told you.
 2. Say it in one plain line the client can correct: "I chose X
    because Y; tell me if you would rather Z."
 3. Record the field `assumed`, with who confirms and the date.
@@ -102,10 +102,10 @@ message; tell me if you would rather show your team instead."
   the goal behind it in one line.
 - Client says "I don't know": choose for them and say it in one plain
   line.
-- Client is a marketer: skip the plain-word set, never the language
-  question.
+- Client is a marketer: drop the plain wording, never skip the
+  language.
 
 ## Traps
 
 - Jargon in the first message.
-- Asking all nine questions at once.
+- Reading the facts out to the client as a script.

@@ -186,3 +186,62 @@ Line numbers are those of the text as read.
   when the browser shapes it, then offered an MSDF atlas and
   troika-three-text for it. Now neither is used for Arabic. Why:
   scene-craft-techniques.md holds troika for Latin only.
+
+## Page reading 2
+
+- skills/web-developer/library/floor/guidelines-automotive.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-beauty-salons.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-construction.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-consultancy.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-consumer.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-education.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-events.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-fashion-jewellery.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-finance.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-fitness-wellness.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-food-drink.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-hardware.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-health.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-hotels-hospitality.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-industrial.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-interiors-architecture.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-law.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-logistics.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-property.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-software.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/guidelines-travel-tourism.md:
+  mended: header links, equal cards, languages, proof and mail lines.
+- skills/web-developer/library/floor/health.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/hotels-hospitality.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/industrial.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/law.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/property.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/software-3.md:
+  mended: floor lines on links, cards, language, proof or pictures.
+- skills/web-developer/library/floor/travel-tourism.md:
+  mended: floor lines on links, cards, language, proof or pictures.

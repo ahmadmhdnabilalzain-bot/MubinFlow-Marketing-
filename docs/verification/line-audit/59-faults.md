@@ -319,3 +319,8 @@
   line 312; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+## Page reading 2
+
+- skills/taste/library/websites/vibrant-wellness.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.

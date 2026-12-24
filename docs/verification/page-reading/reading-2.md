@@ -217,3 +217,13 @@ Mended: page, what it says now, rule.
 
 Re-read: four fresh readers over all 66 mended pages, two planted
 faults each; 8 of 8 found. Their real findings are mended above.
+
+## The lead's rulings
+
+- pricing-and-packaging.md: no talent percentage; we hire nobody; a
+  change of scope is a new order, not a change sheet.
+- client-onboarding plain-word-intake.md and SKILL.md: the interview is
+  an open conversation; the page names what must be known before
+  payment, with no count and no order (5by).
+- sector-bar-depth-choice fixture and the line audit's long-history
+  crash: already mended on the lead's branch.

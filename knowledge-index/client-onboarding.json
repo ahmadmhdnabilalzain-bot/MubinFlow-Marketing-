@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e61c9cff8d",
+   "hash":"1fc615e0fc",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -622,14 +622,14 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"901937b616",
+   "hash":"f4be283b51",
    "tags":[
-   "clients","know","never","price","line","questions","don't","answer"
+   "clients","know","never","price","line","don't","plain","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
-   [16,2,"The rule"],
-   [24,2,"The questions (plain words)"],
+   [17,2,"The rule"],
+   [25,2,"What must be known before payment"],
    [42,2,"\"I don't know\" and wrong answers"],
    [53,2,"A clear request wins"],
    [60,2,"The package offer (LEDGER 4hi, 4hj)"],

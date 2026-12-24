@@ -1521,10 +1521,10 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"068780d3bf",
+   "hash":"17cb6f9c07",
    "tags":[
-   "price","sheet","costing","client","owner's","package","pricing",
-   "never"
+   "price","sheet","costing","client","owner's","package","never",
+   "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],

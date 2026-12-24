@@ -75,7 +75,7 @@ skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
 skills/business-kit-designer/tools.md	158	bc8f049707b1	99aef05672c6	3	Tells which packages and programs the kit can run.
 skills/business-kit-designer/uae.md	106	e1244cbaaf53	-	0	Adds UAE licence, Arabic, calendar and sector angles.
-skills/client-onboarding/SKILL.md	249	daedaaa1acc2	06c57490b5a7	3	Routes intake into brief, access list and onboarding pack.
+skills/client-onboarding/SKILL.md	250	daedaaa1acc2	4a55273c11aa	3	Routes intake into brief, access list and onboarding pack.
 skills/client-onboarding/checklists/onboarding-metrics.md	104	1973bb9bb1c3	-	0	Sets onboarding service levels, action log and day-30 review.
 skills/client-onboarding/checklists/pre-handoff.md	48	b83cdb704c0c	-	0	Gates the three onboarding artifacts before account manager sees them.
 skills/client-onboarding/checklists/signoff-review.md	49	7815e1e9b9ac	-	0	Tells account manager what to pass or return on sign-off.
@@ -103,7 +103,7 @@ skills/client-onboarding/frameworks/expectations-14-days.md	82	06c5001e68e6	-	0	
 skills/client-onboarding/frameworks/goal-and-ceiling.md	90	5aa01e9ccbd0	-	0	Restates a goal as number, ceiling and lead definition.
 skills/client-onboarding/frameworks/handoff-quality.md	68	acc395f95859	-	0	Tests the brief on ten points before hand-off.
 skills/client-onboarding/frameworks/media-source-per-piece.md	50	26753c18a157	-	0	Picks client's own or generated media for each piece.
-skills/client-onboarding/frameworks/plain-word-intake.md	107	9a93fe70dcfb	fba9705c2dd7	1	Asks non-marketers nine plain questions and chooses for them.
+skills/client-onboarding/frameworks/plain-word-intake.md	111	2a68610d64ca	c48068355179	1	Asks non-marketers nine plain questions and chooses for them.
 skills/client-onboarding/frameworks/platform-access-models.md	175	179342366055	fde8e1ae8e2d	0	Routes each platform access through Connect with least rights.
 skills/client-onboarding/frameworks/property-in-notes.md	59	626d6f76336d	-	0	Puts property adverts in the plan, held for permits.
 skills/client-onboarding/frameworks/qualification-and-budget-ratios.md	141	9c6a9b18b009	046c3f1a4fa3	1	Computes budget coverage and decides fit, decline or redirect.

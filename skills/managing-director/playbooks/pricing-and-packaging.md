@@ -16,8 +16,8 @@ client brief and baseline, `proposal` draft; `request-routing` when the
 Account Manager asks you to sign off a change to scope, price or dates.
 
 The price rule (4ml): a price is never cost times a number. You quote
-the owner's fixed prices (4hj, 4ho, 4hq) and outside talent at their
-price plus 20% (4hp); anything else has no price: the owner sets it.
+only the owner's fixed prices; none is set yet (5ca), and we hire nobody.
+Anything without a price has none: the owner sets it.
 The Costing Analyst's total API cost for the exact package is shown
 with the margin and a flag over half the price. You set no margin of
 your own. Models and failure modes:
@@ -55,11 +55,11 @@ your own. Models and failure modes:
    tool.
 8. **Set payment terms.** The full price is paid once intake is
    complete, before any work: no deposit, no milestones (4qs).
-9. **Add the change clause.** A new sheet when a rate or the package
-   changes, priced at the owner's fixed price and paid in advance. [judgment]
+9. **A change of scope is a new order**, at the owner's fixed price and
+   paid in advance. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
-    Manager issues from the catalogue. You settle the price move on a
-    new sheet and record the decision in four lines.
+    Manager issues from the catalogue. You settle a change of scope as
+    a new order and record the decision in four lines.
 11. **One order, one service.** See the section below. Done when
     every line names one of the five services sold.
 
@@ -100,14 +100,14 @@ total of AED 3,700 and no price is set yet (5ca); concentration 6%.
 
 ## Sign off a request-routing
 
-Run the gate in [quality governance](../frameworks/quality-governance.md):
-the new sheet at the revised scope, no matching of a
-competitor, extra work
-counted and priced by the owner, media kept off the fee and with the
-client, dates and capacity confirmed, liability and terms unchanged. Your
-Sign-off line goes on the `request-routing`; each defect is an Open items
-row. The Account Manager then prepares it for release to the client; a
-price or contract term is never automatic.
+Run the gate in [quality
+governance](../frameworks/quality-governance.md): the revised scope
+raised as a new order, no matching of a competitor, extra work priced by
+the owner, media kept off the fee and with the client, dates and
+capacity confirmed, liability and terms unchanged. Your Sign-off line
+goes on the `request-routing`; each defect is an Open items row. The
+Account Manager then prepares it for release to the client; a price or
+contract term is never automatic.
 
 ## The small-client ladder
 

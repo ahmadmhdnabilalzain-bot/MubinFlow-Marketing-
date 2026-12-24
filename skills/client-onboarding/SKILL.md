@@ -175,7 +175,7 @@ Frameworks:
 - [Question design](frameworks/question-design.md): writing questions.
 - [Needs method](frameworks/needs-method.md): every intake chat.
 - [Question banks](frameworks/question-banks.md): by service, sector.
-- [Plain-word intake](frameworks/plain-word-intake.md): nine questions.
+- [Plain-word intake](frameworks/plain-word-intake.md): what to know.
 - [Media source](frameworks/media-source-per-piece.md): photo/video source.
 - [Goal and ceiling](frameworks/goal-and-ceiling.md): restating a goal.
 - [The assumed path](frameworks/assumed-path.md): read when the client

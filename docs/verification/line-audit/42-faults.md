@@ -197,3 +197,30 @@ row shows 0 faults although it has these (mended).
   line 391; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+## Page reading 2
+
+- skills/taste/library/cards/gulf-nasab.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/gulf-simply-brazilian.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/gulf-virgin-megastore.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/gulf-wandersons.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/little-italy-amman.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/omakase-room.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/philip-attar.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/cards/talor-jorgen.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/logos/culture-pass-club.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/profiles/formulate-hermes-retreats.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/profiles/topshelf-reports.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.
+- skills/taste/library/websites/ventra-marketing.md:
+  mended: study line carried over, hired or drew art, or assumed Arabic.

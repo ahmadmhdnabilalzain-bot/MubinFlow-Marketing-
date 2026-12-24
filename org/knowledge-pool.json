@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249071
+   "bytes": 11248976
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130148
+   "bytes": 6130053
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523642
+   "bytes": 10523547
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571187
+   "bytes": 6571092
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167450
+   "bytes": 11167355
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173796
+   "bytes": 10173701
   },
   "website/order-steps": {
    "files": 61,
@@ -15588,9 +15588,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "06c57490b5a7c757",
+     "4a55273c11aaa40a",
      "craft",
-     13590
+     13588
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15796,9 +15796,9 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "2a68610d64ca59d4",
+      "c480683551797b5c",
       "craft",
-      5239
+      5204
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -30307,9 +30307,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "ddbddf295ae23cfd",
+      "c25e27d1b37b34bf",
       "craft",
-      9928
+      9870
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
