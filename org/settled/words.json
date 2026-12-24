@@ -524,6 +524,12 @@
           "line": 113,
           "says": "always LEARN_MORE",
           "becomes": "Preset by goal; no fixed LEARN_MORE"
+        },
+        {
+          "file": "tools/lib/ui-bans-words.mjs",
+          "line": 23,
+          "says": "site ban: Submit, Click here, OK, Learn more",
+          "becomes": "a platform's own ad button label is allowed"
         }
       ]
     },
@@ -569,6 +575,18 @@
           "line": 7,
           "says": "copy lint list",
           "becomes": "One shared list"
+        },
+        {
+          "file": "tools/lib/ui-bans-words.mjs",
+          "line": 5,
+          "says": "site text bans its own list of stock words",
+          "becomes": "one shared list with copy-lint"
+        },
+        {
+          "file": "packages/copy-lint/src/data/tells-a.ts",
+          "line": 8,
+          "says": "copy-lint list; no unlock, elevate or empower",
+          "becomes": "one shared list with ui-bans"
         }
       ]
     },
@@ -614,6 +632,24 @@
           "line": 19,
           "says": "refused always, 'first' in any sense",
           "becomes": "Read the claims log; match 'first' only as a rank"
+        },
+        {
+          "file": "packages/copy-lint/src/data/claims-trust.ts",
+          "line": 37,
+          "says": "error unless the claims log proves it",
+          "becomes": "stands"
+        },
+        {
+          "file": "packages/worker-service/src/ads-words-gate.ts",
+          "line": 19,
+          "says": "ads refuse best, first, guaranteed even with proof",
+          "becomes": "read the claims log, as copy-lint does"
+        },
+        {
+          "file": "packages/engine/src/marketing/preflight-words.ts",
+          "line": 25,
+          "says": "a claim needing a substantiation record",
+          "becomes": "stands"
         }
       ]
     },
@@ -752,6 +788,12 @@
           "line": 55,
           "says": "one a paragraph",
           "becomes": "Same threshold"
+        },
+        {
+          "file": "packages/copy-lint/src/rules/doc-checks.ts",
+          "line": 16,
+          "says": "copy of 150 words or more may keep a few dashes",
+          "becomes": "say so in the writing rule"
         }
       ]
     },
