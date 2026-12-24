@@ -368,9 +368,9 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"49b5900e60",
+   "hash":"1e64fdde09",
    "tags":[
-   "month","client","leads","linkedin","page","cost","measure","call"
+   "month","client","leads","linkedin","cost","measure","page","call"
   ],"sections":[
    [1,1,"Proposal draft (proposal-draft)"],
    [9,2,"Situation"],
@@ -421,9 +421,9 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"1ab29d1ace",
+   "hash":"5e86178620",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","page","report"
+   "month","client","leads","linkedin","work","emailed","report","cost"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
    [12,2,"Situation"],

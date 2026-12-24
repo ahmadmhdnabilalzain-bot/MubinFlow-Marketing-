@@ -11786,13 +11786,6 @@
    ]
   },
   {
-   "match": [
-    "skills/social-media-manager/playbooks/social-comme",
-    "rce-and-dm-funnels.md"
-   ],
-   "services": []
-  },
-  {
    "match": "skills/zernio/SKILL.md",
    "segment": "order-steps",
    "inline": true,

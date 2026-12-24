@@ -28,6 +28,9 @@ the client to choose from.
   80 pixels, the other test-sheet views (one colour, reversed,
   blurred, shelf) each with whether it holds and a note, two or
   three mock-ups, and the weakest point
+- Where a route has a symbol: the written idea the picture model drew
+  it from, without letters (5be), and the clean vector master made from
+  it; all lettering is made by code (5bd)
 
 ## Check plan
 - The table of checks for these routes: check, how, against which

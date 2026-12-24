@@ -202,7 +202,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
 - id: rr-voice-1
 - purpose: V1, the Arabic line over S3
 - kind: voice
-- model: ElevenLabs speech, Gulf register as the `arabic-brand-sheet` says
+- model: ElevenLabs speech, formal MSA as the `arabic-brand-sheet` says
 - why: voice stays with ElevenLabs; Arabic speech is made as its own
   asset (Route A) and accepted by its transcript
 - promptData: the line from `copy-deliverable` v2, as written there; names

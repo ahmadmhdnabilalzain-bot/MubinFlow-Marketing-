@@ -256,18 +256,18 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"6cd1d2b926",
+   "hash":"8b1705cb64",
    "tags":[
-   "client","pages","site","approval","events","live","owner","qa-report"
+   "client","maktab","guide","live","pages","approval","events","owner"
   ],"sections":[
    [1,1,"Website launch: go-live sign-off and client approval (w…"],
    [10,2,"Go-live"],
-   [17,2,"Signed versions"],
-   [22,2,"Checklist"],
-   [32,2,"Client approval line"],
-   [37,2,"Post-launch watch"],
-   [45,2,"Open items"],
-   [51,2,"Hand-off"]
+   [18,2,"Signed versions"],
+   [23,2,"Checklist"],
+   [33,2,"Client approval line"],
+   [38,2,"Post-launch watch"],
+   [46,2,"Open items"],
+   [52,2,"Hand-off"]
   ]},
   {"file":
    "meeting-notes-rimal.md",
@@ -1469,10 +1469,10 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"d1640c8175",
+   "hash":"e5005e0467",
    "tags":[
-   "yyyy-mm-dd","client","check","approval","live","site","times",
-   "client's"
+   "yyyy-mm-dd","client","check","approval","guide","live","releases",
+   "times"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

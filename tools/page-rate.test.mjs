@@ -75,6 +75,14 @@ test('planted: over 60 frames a second', () => {
   assert.match(r.faults.join(), /at most 60/);
 });
 
+test('one bunch of frames on a busy machine is not a faster page', () => {
+  const times = Array.from({ length: 180 }, (_, i) => i / 60);
+  // two frames held back and handed over with the next second's
+  const bunched = [...times, 1.001, 1.002].sort((a, b) => a - b);
+  const r = judgePage(bunched, bunched.map(() => 500));
+  assert.doesNotMatch(r.faults.join(), /at most 60/);
+});
+
 test('a page of 45 screens is held and scrolled to its end', async () => {
   const { chromium } = await import('playwright');
   const browser = await chromium.launch();
