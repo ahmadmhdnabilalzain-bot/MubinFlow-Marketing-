@@ -42,17 +42,17 @@ route and the rest only trim it.
 | Brief shape | Route | Misfit |
 |---|---|---|
 | Exact product, long life | Client photo held, scene generated | words only |
-| New idea, no assets, 3 days | Motion graphics, type and scenes | waiting for photos |
+| New idea, no assets, 3 days | Motion graphics, type, scenes | await photos |
 | Many SKUs, one layout | Template plus data | hand cut per item |
-| Voice of a real person | Their own photo or film, with consent | a generated face |
+| Voice of a real person | Own photo or film, with consent | generated face |
 | Mood, rough, pitch | Generated stills, labelled | final media |
 | Roadside | Static, 3-second read | video loop with small text |
 | Lobby, cinema | Sound and slow pace | a social cut projected |
 | Real product, impossible scene | Hybrid: their photo, built set | all words |
 
 Each row names the nearest alternative and why not: the misfit column.
-We sell no shoot and no creator work until talent signs up. The hybrid and the labels in
-[smart assets](../../frameworks/ai-asset-direction.md).
+We sell no shoot and no creator work until talent signs up. The hybrid and the
+labels in [smart assets](../../frameworks/ai-asset-direction.md).
 
 ## Starting points
 

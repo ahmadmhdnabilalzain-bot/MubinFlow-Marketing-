@@ -31,8 +31,8 @@ test frames and the client's usage always override a figure here.
    [judgment]. Ask for the aperture band, not "blurry background".
 4. **Casting.** A named or real person is shown only in the client's
    own photograph with consent. For generated people write age, look,
-   clothes and manner from the brand and the role. Consent and release forms are signed
-   before the shoot ([rights](../../checklists/pre-handoff.md)).
+   clothes and manner from the brand and the role. Consent and release forms are
+   signed before the shoot ([rights](../../checklists/pre-handoff.md)).
 5. **Styling and props.** Wardrobe, colour palette (list the three
    colours to keep out), surfaces, props, hands. Modest wardrobe
    rules for the client are written down on the brief, not guessed
@@ -90,7 +90,8 @@ what is there, and your only calls are coverage and consent.
 - **Stock or free library.** Never (4sg): generate the picture or use
   the client's own photograph.
 - **Generated.** Fits scenes and variants. A client's real product is
-  held from their photograph, never drawn from words ([smart assets](../../frameworks/ai-asset-direction.md)).
+  held from their photograph, never drawn from words ([smart
+  assets](../../frameworks/ai-asset-direction.md)).
 
 Selection test: a clinic wanting trust in a week sends its own
 photographs of real staff, never a generated face for them.

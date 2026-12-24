@@ -74,8 +74,9 @@ them in other words), nor the same layout order with the same palette; no
 screen is in more than two; the five carry at least three statements.
 Fit is signed by `creative-director`. At this stage only fixed facts are
 checked (true product names and status, UAE only, no claims; "AI" only
-where the page states an AI integration, never a headline) and the suite; build rules (a real screen, the swap test,
-stock looks, a sector file's hero judgement) are run on the chosen design
+where the page states an AI integration, never a headline) and the suite; build
+rules (a real screen, the swap test, stock looks, a sector file's hero
+judgement) are run on the chosen design
 and its pictures, not on the idea. For a rejected concept, why. A rejected
 concept stays in the record. The `generation-specialist` makes pictures
 only after five are approved.
@@ -94,8 +95,8 @@ must differ from it. Empty otherwise.
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
-One row per page; languages: en and ar (every page has both); the action is the one thing
-the visitor does there.
+One row per page; languages: en and ar (every page has both); the action is the
+one thing the visitor does there.
 
 ## Look and motion
 Typography: families and use, Arabic and Latin.

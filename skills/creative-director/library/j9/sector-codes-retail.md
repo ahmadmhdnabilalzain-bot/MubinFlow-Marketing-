@@ -58,8 +58,8 @@ on the price perception of the brand, not on awards.
 
 Dinar Mart (invented): three-day offer; frame shows a basket with one
 price (AED 49), end date in Arabic and English, terms line at least 24 px
-on a 1080 px picture (40 px in a story); delivery promise checked with operations
-(60 minutes) before the claim ran.
+on a 1080 px picture (40 px in a story); delivery promise checked with
+operations (60 minutes) before the claim ran.
 
 ## What the sources add, read 14 Dec 2026
 

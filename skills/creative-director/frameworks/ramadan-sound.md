@@ -36,8 +36,8 @@ For a luxury or craft product, build the sound from four layers and
 nothing else, each with a job:
 
 1. **Room tone.** The air of the real room, from the client's own
-   recording (we do not shoot), at least 30 s per set-up. It is the floor under every shot and the
-   first sound of the film.
+   recording (we do not shoot), at least 30 s per set-up. It is the floor under
+   every shot and the first sound of the film.
 2. **Foley.** Cloth, ceramic, a chair, a breath: the sounds of the
    human scene, recorded or made to picture, never from a library
    "ambience" loop.

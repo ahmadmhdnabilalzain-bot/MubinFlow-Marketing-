@@ -162,8 +162,9 @@ checked in the platform preview before sign-off.
 ## Templates and applications
 
 Locked Canva templates for five assets, each in Arabic and English:
-Instagram post (4x5), Story (9x16), paid ad (1x1), 4x5 carousel slide and a one-page price list (A4). Mock-ups show the compact mark on
-a bag, the stamp on a box and the post on a phone.
+Instagram post (4x5), Story (9x16), paid ad (1x1), 4x5 carousel slide and a
+one-page price list (A4). Mock-ups show the compact mark on a bag, the stamp on
+a box and the post on a phone.
 
 ## Rights
 

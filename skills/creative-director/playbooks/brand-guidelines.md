@@ -136,8 +136,8 @@ Three to ten working days; a minimum viable version in two.
   guidelines for a logo-only sale: why not, they carry no voice, type
   or imagery rules; the logo designer's short set is its seed.
 - Four to eight pages: the logo package's guidelines; fits a small
-  business that needs what it will use (logo, colour, type, voice, three do-and-don'ts); the rest is
-  theatre, as the section above says.
+  business that needs what it will use (logo, colour, type, voice, three
+  do-and-don'ts); the rest is theatre, as the section above says.
 - Arabic brand sheet: fits any brand that writes Arabic; made and
   signed before the first brief.
 - Licence line per font: fits all; read the licence text itself

@@ -112,8 +112,9 @@ Law and policy: [compliance](../../compliance/SKILL.md).
   offer card or a dated call. Near alternative, one format across the
   funnel: why not, it tires and reads as a promotion at every stage.
 - UAE peaks replace US peaks: use Ramadan, Eid, National Day, the white
-  Friday (usage check first) and summer period windows from the uae-market calendar, not a
-  US retail calendar; treat all dates as estimates until announced.
+  Friday (usage check first) and summer period windows from the uae-market
+  calendar, not a US retail calendar; treat all dates as estimates until
+  announced.
 - Automatic variants on (Advantage+ creative): fits a catalogue with
   neutral imagery. Off: fits regulated work and any asset where the
   words or the picture must not change [S86][S57].

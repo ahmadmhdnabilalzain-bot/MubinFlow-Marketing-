@@ -102,8 +102,8 @@ The locked templates for the five core assets in both languages, and
 mock-ups on a phone, a pack, a vehicle or a page.
 
 ## Rights
-Font licences, picture source (no stock, 4sg), music source, consent-form rules, who
-holds the files.
+Font licences, picture source (no stock, 4sg), music source, consent-form rules,
+who holds the files.
 
 ## Governance
 Sign-off: who signs off what.

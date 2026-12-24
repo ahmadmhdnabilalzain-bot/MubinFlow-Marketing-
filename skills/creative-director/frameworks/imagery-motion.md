@@ -74,8 +74,9 @@ formats ([production direction](../playbooks/production-direction.md)).
 ## Worked mini-example (Sahaab Skin Clinic)
 
 Imagery: natural window light, 3200 K to 4500 K, the clinic's own
-photographs of its doctors in uniform, no before-and-after frames, hands and skin close-ups
-only with signed consent and captions the doctor has approved. Motion: slow
+photographs of its doctors in uniform, no before-and-after frames, hands and
+skin close-ups only with signed consent and captions the doctor has approved.
+Motion: slow
 push-ins of 3 seconds, soft ease-out, no fast cuts; logo reveal 1.2
 seconds; subtitles on every video in the order's languages.
 

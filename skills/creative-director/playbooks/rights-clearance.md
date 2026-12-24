@@ -21,8 +21,9 @@ asset's source log; client contracts.
    line in the asset's source log.
 2. **Stock.** We add no stock or free-library picture to our work.
    For a client-supplied stock file, check the licence tier against
-   the use. One major licence caps reproduction at 500,000 copies on the standard tier,
-   bars resale products where the asset is the main value, and limits
+   the use. One major licence caps reproduction at 500,000 copies on the
+   standard tier, bars resale products where the asset is the main value, and
+   limits
    editorial-only files to editorial uses [S17]. Done when tier and
    use match, or the extended licence is bought.
 3. **Fonts.** Open licences (SIL OFL) allow use, embedding and bundling
