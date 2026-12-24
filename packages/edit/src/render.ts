@@ -17,7 +17,7 @@ import { gateRender } from "./render-gate";
 import type { NarrationJoin, NarrationTiming }
   from "./narration-join-check";
 import { loudnessOf, probeSource, type SourceInfo } from "./probe";
-import { videoTrack, type Refusal, type Timeline } from "./timeline";
+import { videoTrack, type Refusal, type Timeline, type Clip } from "./timeline";
 
 export type Mode = "stills" | "draft" | "final";
 export type EngineTag = { id: string; tier: "draft" | "professional";
@@ -57,6 +57,18 @@ Promise<Ctx | Refused> {
   return refusals.length ? { ok: false, refusals } : { files, infos };
 }
 
+/** Why a clip would need a frame twice: its source, at its slowest,
+ * gives fewer frames a second than the canvas runs at. */
+function fewFrames(t: Timeline, c: Clip, fps: number): string | null {
+  if (c.hold !== undefined) return null;
+  const slowest = Math.min(c.speed, c.ramp?.to ?? c.speed);
+  const has = fps * slowest / 100;
+  if (has >= t.canvas.fps - 0.05) return null;
+  return `${fps} frames a second at ${slowest}% speed gives `
+    + `${Math.round(has * 100) / 100}, under the canvas's ${t.canvas.fps}: `
+    + "a frame is never repeated; use footage made at the higher rate";
+}
+
 /** Ranges against what the files hold; the checks a schema cannot. */
 export function checkRanges(t: Timeline, infos: Map<string, SourceInfo>):
 Refusal[] {
@@ -69,6 +81,8 @@ Refusal[] {
       out.push({ where: c.id, message: `out ${c.out} s is after the end `
         + `of "${c.source}" (${i.seconds.toFixed(2)} s)` });
     }
+    const few = i?.video && fewFrames(t, c, i.video.fps);
+    if (few) out.push({ where: c.id, message: few });
   }
   return out;
 }

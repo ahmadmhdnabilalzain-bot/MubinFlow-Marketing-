@@ -1,4 +1,5 @@
 // The composition: a video described as data.
+import { filmSizeProblem } from '../../../org/film-sizes.mjs';
 import { MAKER_FPS } from '../../../tools/lib/frame-rate.mjs';
 import { z } from 'zod';
 
@@ -12,6 +13,10 @@ export const canvasSchema = z.strictObject({
   height: z.number().int().min(64).max(4096),
   fps: z.number().int().min(MAKER_FPS.min).max(MAKER_FPS.max),
   frames: z.number().int().min(1).max(14400),
+}).superRefine((c, ctx) => {
+  // a moving composition is a film (5ay); a single still is not
+  const why = c.frames > 1 ? filmSizeProblem(c.width, c.height) : null;
+  if (why) ctx.addIssue({ code: 'custom', message: why });
 });
 
 export const safeSchema = z.strictObject({
