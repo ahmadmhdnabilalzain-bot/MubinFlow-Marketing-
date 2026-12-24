@@ -134,7 +134,7 @@ test('what the buyer found wrong reaches the writer before a picture',
   });
 
 test('the writer is told to start from the buyer', () => {
-  const g = guidesFor(['a carousel (kind carousel)'], {});
+  const g = guidesFor(['a carousel (kind carousel)'], { languages: ['en'] });
   assert.match(g, /Start from the buyer/);
   assert.match(g, /positioning\.difference/);
   assert.match(g, /no emergencies, accidents/);

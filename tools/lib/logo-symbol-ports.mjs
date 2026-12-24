@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { loopConfig } from './gen-loop-config.mjs';
+import { orderAsk } from './order-context.mjs';
 import { judgingOpenHere } from './judging-hold.mjs';
 import { paidJobsDir, keptThenLetGo } from './paid-jobs.mjs';
 import { config, premake } from './pre-make.mjs';
@@ -28,13 +29,15 @@ async function metered(job, step, role, fn) {
     service: 'logo-and-identity' }, fn);
 }
 
-/** One metered seat call; `d.ask` stands in for the network. */
-async function seat({ job, d }, step, role, call) {
+/** One metered seat call; `d.ask` stands in for the network. The order's
+ * context goes first, except to the letter reader, which reads blind. */
+async function seat({ job, orderFile, d }, step, role, call) {
   if (d.ask) return d.ask(call);
   if (!judgingOpenHere()) throw new Error(HELD);
   const { claudeAsk } = await import('./claude-ask.mjs');
-  return metered(job, step, role, () => claudeAsk({ ...call,
-    actions: ACTIONS }));
+  const ask = call.step === 'read' ? claudeAsk
+    : orderAsk(claudeAsk, orderFile);
+  return metered(job, step, role, () => ask({ ...call, actions: ACTIONS }));
 }
 
 /** A maker's job through the five-step loop: its calls are the seat's
@@ -199,8 +202,9 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
 
 /** The ports a paid logo order runs the symbol road with. */
 export function symbolPorts({ job, dir, maxUsd = 2, model = 'nano_banana_3',
-  rivals = [], d = {} }) {
-  return { model, maxUsd, rivals, judge: judgePort({ job, d }),
-    read: readPort({ job, d }), letter: letterPort({ job, d }),
+  rivals = [], orderFile, d = {} }) {
+  const ctx = { job, orderFile, d };
+  return { model, maxUsd, rivals, judge: judgePort(ctx),
+    read: readPort(ctx), letter: letterPort(ctx),
     picture: picturePort({ job, dir, maxUsd, model, d }) };
 }

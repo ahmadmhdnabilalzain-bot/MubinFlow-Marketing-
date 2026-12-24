@@ -360,7 +360,7 @@ sheets.
 
 ## Where this stands
 
-Sheets opened of made, by `tools/sheets-seen.mjs`: the main walks, phone,
+Sheets opened of made, by the sheet counter: the main walks, phone,
 tablet, first return walk and lane r1's return, all of them opened. The
 study is ready for the lead and is not marked studied.
 

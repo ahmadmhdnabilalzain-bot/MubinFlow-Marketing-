@@ -198,7 +198,7 @@ Weak points: very small body text; scrambled headings delay reading.
 ## Second look
 
 2026-12-23, lane r20, every sheet read at ten pictures a second and counted
-with tools/sheets-seen.mjs. Sheets opened: desktop 92 of 92 sheets, phone 5 of
+with the sheet counter. Sheets opened: desktop 92 of 92 sheets, phone 5 of
 5 sheets, return walk 36 of 36 sheets.
 
 | Item | Result |

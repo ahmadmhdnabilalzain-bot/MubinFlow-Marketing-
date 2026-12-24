@@ -86,5 +86,5 @@ export function orderPorts({ dir, job, brief, sheet, cap = 3 }) {
   const orderFile = orderFileOf(dir, brief, sheet);
   return { ask: routeWriter({ job, orderFile }),
     seatAsk: approver({ job, orderFile }), readBack: readBack({ job }),
-    symbols: symbolPorts({ job, dir: jobDir, maxUsd: cap }) };
+    symbols: symbolPorts({ job, dir: jobDir, maxUsd: cap, orderFile }) };
 }

@@ -273,7 +273,7 @@ cards.
 ## Second look
 
 Every kept recording was opened whole, at most eight sheets a turn, counted
-with tools/sheets-seen.mjs. The two walks were cut finer than one a second.
+with the sheet counter. The two walks were cut finer than one a second.
 
 - desktop-walk: 100 of 100 sheets (99 frame sheets and the sound picture).
 - phone-walk: 23 of 23 sheets.

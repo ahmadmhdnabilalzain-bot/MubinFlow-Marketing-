@@ -222,7 +222,7 @@ grid of shades.
 ## Second look
 
 23 December 2026, lane r23. From films; the site was never visited. Sheets
-were opened at most eight at a time (tools/sheets-seen.mjs).
+were opened at most eight at a time (the sheet counter).
 
 - Film sheets: 37 of 37; sound drawings: 5 of 5.
 - Close-up sheets at thirty a second (cap, card turn, red cloud): 6 of 6.

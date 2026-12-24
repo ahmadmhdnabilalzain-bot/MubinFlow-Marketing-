@@ -1,6 +1,7 @@
 // A loop seat writes through its tools, not in its answer: its claim is
 // checked against what it wrote. A stored run is replayed through the
 // loop's door with no model behind it.
+import { withOrderFile } from './lib/sector-bar-door.mjs';
 import './lib/open-hold-for-tests.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -29,6 +30,9 @@ function aRule() {
   throw new Error('no carried file has a plain line');
 }
 
+const ORDER = new URL('../jobs/mubinflow-ae-site/order.json',
+  import.meta.url).pathname;
+
 async function replay(input, said) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-claim-'));
   const dir = path.join(root, 'internal', 'INT-test');
@@ -40,12 +44,14 @@ async function replay(input, said) {
     return { reason: 'finished', turns: 1, costMicros: 1000,
       usage: { inputTokens: 10, outputTokens: 5 } };
   } };
-  await withUsage({ job: 'INT-test', step: 'assessment-website',
+  // the order in hand, as the flow gives it to the door (5af)
+  await withOrderFile(ORDER, () => withUsage({ job: 'INT-test',
+    step: 'assessment-website',
     role: 'web-developer', service: 'website', root },
   () => doorSession(inner, { estimateUsd: 0.1 }).run({ system: 's',
     first: 'f', model: 'claude-opus-5-5', tools: [], native: [],
     limits: {}, signal: new AbortController().signal,
-    dispatch: async () => ({ answer: 'ok' }), emit: () => {} }));
+    dispatch: async () => ({ answer: 'ok' }), emit: () => {} })));
   return readUsage(dir).at(-1).pool.worked;
 }
 

@@ -366,7 +366,7 @@ a card grid.
 ## Second look
 
 2026-12-23. Every kept recording was opened whole, eight or fewer
-sheets at a time (sheet counts from tools/sheets-seen.mjs, the sound
+sheets at a time (sheet counts from the sheet counter, the sound
 picture included where one was made).
 
 - First walk, desktop-walk.mp4: 159 of 159 sheets.

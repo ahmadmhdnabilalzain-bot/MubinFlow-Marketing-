@@ -388,7 +388,7 @@ particle shaders."
 
 2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
 second, at most eight pictures at a time, and counted with
-`tools/sheets-seen.mjs` (each count includes the sound picture).
+the sheet counter (each count includes the sound picture).
 
 - Desktop walk: 94 of 94 sheets.
 - Phone walk: 17 of 17 sheets.

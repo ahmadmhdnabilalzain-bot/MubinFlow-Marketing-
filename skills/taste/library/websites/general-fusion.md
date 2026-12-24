@@ -260,7 +260,7 @@ and contact forms (nothing is sent).
 ## Second look
 
 Every recording kept for this site was opened whole, at one picture a
-second or finer. Counts are from tools/sheets-seen.mjs; the walk counts
+second or finer. Counts are from the sheet counter; the walk counts
 include the sound picture.
 
 - desktop-walk (home walk): 22 of 22 sheets

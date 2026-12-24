@@ -194,7 +194,7 @@ A cheaper version would put cut-outs on a beach photograph.
 ## Second look
 
 23 December 2026, lane r23. From films; the site was never visited. Sheets
-were opened at most eight at a time (tools/sheets-seen.mjs).
+were opened at most eight at a time (the sheet counter).
 
 - Film sheets: 57 of 57.
 - Close-up sheets at thirty a second (name rise, print trail, cross-fade):

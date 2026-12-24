@@ -260,7 +260,7 @@ map and a table of flats in another style.
 ## Second look
 
 23 December 2026, lane r23. From films; the site was never visited. Sheets
-were opened at most eight at a time (tools/sheets-seen.mjs).
+were opened at most eight at a time (the sheet counter).
 
 - Film sheets: 24 of 24.
 - Close-up sheets at thirty a second (arrival, ripple, edge wipe, water

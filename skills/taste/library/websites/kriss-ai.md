@@ -4,7 +4,7 @@
 - Kind: AI chat assistant for dental and health practices, shown as a toy
   3D clinic whose rooms are the product's uses
 - Business and audience: software sold by the month to clinic owners and
-  staff; the site prints a monthly price and a setup fee [judgment]
+  staff; the site prints a recurring price and a setup fee [judgment]
 - Source: the owner's sector bar (tech, AI, SaaS); Awwwards Site of the Day
   24 October 2024, credited to Studio 28K
 - Seen: 2026-12-23, live, on an RTX 4090; desktop 1920 x 1080 and 2560 x
@@ -194,7 +194,7 @@ other pages.
 - Offer: a chat bot for the practice's website, one click to try (the K).
 - Proof: none from customers; a table against "traditional chatbots",
   six rows of which three are ticked for Kriss alone.
-- Price: on Plans, a monthly fee with a setup fee, a "Sign Up" button and
+- Price: on Plans, a recurring fee with a setup fee, a "Sign Up" button and
   five features.
 - Contact: "Book Demo" on every screen and a phone number in the footer.
   The booking box failed on the day ("this Calendly URL is not valid").
@@ -264,7 +264,7 @@ list of features.
 23 December 2026, by a later checker (check-8), from the stored recordings,
 then closed the same day by a second one (lane r11) with a return visit.
 The second checker opened every sheet of both walks, at most eight a turn
-(tools/sheets-seen.mjs): desktop walk 158 of 158 sheets, phone walk 20 of
+(the sheet counter): desktop walk 158 of 158 sheets, phone walk 20 of
 20 sheets (each count includes its sound chart). The return recordings were
 read at one frame a second.
 
@@ -288,6 +288,6 @@ address the site gives wrongly.
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 158 of 158,
+Sheets seen of made (the sheet counter): desktop walk 158 of 158,
 phone walk 20 of 20. Nothing is open beyond the "Unseen" line above. Not
 marked studied: that is the lead's step.
