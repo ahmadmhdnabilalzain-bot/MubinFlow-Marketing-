@@ -61,14 +61,21 @@ function guidesWithout(text, rows, root) {
   }).join('');
 }
 
+const POINTS = '### The points, by number';
+
 /** What the door packed, with the bar first and nothing beaten. */
 export function barFirst(k, block, rows = beaten(), root = barRoot()) {
   const passages = list(k.passages).filter((p) => !hit(p, rows));
   const kept = k.passages ? passageBlock(passages) : k.passageBlock;
-  const barBlock = `${block}\n\n${WINS}`;
-  // `passageBlock` is all of it, for the record and the checks; a call
-  // sends `barBlock` in the cached system and `taskPassages` with the task
+  // `passageBlock` is all of it, for the record and the checks. A call
+  // sends the guides and studies (`barBlock`) in the cached system; the
+  // points and how to answer them stay with the task (`taskPassages`).
+  const at = block.indexOf(POINTS);
+  const [guides, points] = at < 0 ? [block, '']
+    : [block.slice(0, at).trimEnd(), block.slice(at)];
   return { ...k, passages, guides: guidesWithout(k.guides, rows, root),
-    barBlock, taskPassages: kept,
-    passageBlock: [barBlock, kept].filter(Boolean).join('\n\n') };
+    barBlock: `${guides}\n\n${WINS}`,
+    taskPassages: [kept, points].filter(Boolean).join('\n\n'),
+    passageBlock: [`${block}\n\n${WINS}`, kept].filter(Boolean)
+      .join('\n\n') };
 }

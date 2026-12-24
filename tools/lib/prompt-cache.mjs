@@ -35,7 +35,8 @@ export const CACHE_BOUNDARY = "__SYSTEM_PROMPT_DYNAMIC_BOUNDARY__";
 export function stableOf(k, own = "") {
   const bad = volatileIn(own);
   if (bad.length) throw new Error(`stable guides: ${bad.join("; ")}`);
-  return [k.barBlock, k.stepGuides ? k.guides : null, own].filter(Boolean).join("\n\n");
+  return [k.barBlock, k.stepGuides ? k.guides : null, own]
+    .filter(Boolean).join("\n\n");
 }
 
 /** The system text of a call through the command line or the SDK:

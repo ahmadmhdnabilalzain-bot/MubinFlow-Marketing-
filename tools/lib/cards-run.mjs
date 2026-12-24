@@ -55,7 +55,8 @@ export function preflight(order, models) {
     STEP_SELECT, FRESH_SYSTEM, freshTask(stub.map((c) => ({ id: c.id,
       headline: c.headline, message: c.lead,
       heroTreatment: c.firstScreen, layout: [] }))));
-  const rank = sized('blind ranking', models.cd, 'creative-director', STEP_SELECT,
+  const rank = sized('blind ranking', models.cd, 'creative-director',
+    STEP_SELECT,
     rankSystem, rankTask(stub.slice(0, 8), t, sheet.text));
   const calls = [...writers, fresh, rank];
   const one = calls.reduce((n, c) => n + c.usd, 0);

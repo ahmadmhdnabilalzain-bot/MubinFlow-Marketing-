@@ -25,7 +25,8 @@ const order = JSON.parse(fs.readFileSync(new URL(
   '../jobs/mubinflow-ae-site/order.json', import.meta.url), 'utf8'));
 const call = (query) => barFirst(assemble('creative-director', undefined,
   { service: 'website', step: 'concept-cards', query,
-    actions: ['web-concept'], byStep: { gap: null } }), barBlock(barFor(order), { studied: true }));
+    actions: ['web-concept'], byStep: { gap: null } }),
+  barBlock(barFor(order), { studied: true }));
 const staticPart = (s) => s.slice(0, s.indexOf(CACHE_BOUNDARY));
 
 test('two calls of one step send the same cached text, rules then '
