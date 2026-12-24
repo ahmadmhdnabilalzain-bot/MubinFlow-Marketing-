@@ -101,7 +101,7 @@ const { designFaults, defaultBrand, normaliseDesign } = await import(
   './social-design-spec.mjs');
 const { designTexts } = await import('./social-order-design.mjs');
 const { winnersOf, seedLines } = await import('./social-winners.mjs');
-const P = { proof: true };
+const P = { proof: true, languages: ['en', 'ar'] };
 const ok = { family: 'hearth', copy };
 const row = (i, n) => ({ network: 'meta', adId: `a${i}`, variantId: null,
   currency: 'AED', impressions: n, clicks: i * 10, conversions: 1,
@@ -110,7 +110,7 @@ const thin = await winnersOf([row(1, 5000), row(2, 5000), row(3, 50)]);
 out.unit = { good: await designFaults(ok, P),
   bad: await designFaults({ ...ok, look: 'nope', sizes: ['3:1'],
     overlay: [{ layer: 'x', anchor: 'y' }], shape: '2:3' }, P),
-  held: await designFaults(ok),
+  held: await designFaults(ok, { languages: ['en', 'ar'] }),
   trend: await designFaults({ ...ok, trend: { format: 'caption' } }, P),
   many: await designFaults({ ...ok, variants: { hooks: ['a', 'b', 'c',
     'd'], ctas: ['w', 'x', 'y', 'z'] } }, P),
@@ -123,7 +123,7 @@ out.unit = { good: await designFaults(ok, P),
     variants: { hooks: ['H'], ctas: ['C'] } }),
   norm: normaliseDesign({ loop: { line: { en: 'Order', ar: 'اطلب' },
     accentWords: { en: ['Order'] } }, variants: { hooks: [{ en: 'h' }, 'g'],
-    ctas: [{ en: 'c' }] } }),
+    ctas: [{ en: 'c' }] } }, ['en', 'ar']),
   bothTexts: designTexts({ copy, loop: { line: { en: 'Order', ar: 'اطلب' } },
     variants: { hooks: [{ en: 'h', ar: 'ه' }], ctas: [] } }),
   none: await winnersOf([]), thin: { held: thin.held.length,
