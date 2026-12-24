@@ -1010,6 +1010,46 @@
           "line": 51,
           "says": "Gulf speech is the social keyword register",
           "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/rimal-arabic-brand-sheet.md"
+          ],
+          "line": 22,
+          "says": "example: MSA captions with light Gulf words",
+          "becomes": "plain MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/rimal-arabic-brand-sheet.md"
+          ],
+          "line": 161,
+          "says": "example brand has a plain Gulf voice",
+          "becomes": "plain MSA voice"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/sahaab-arabic-brand-sheet.md"
+          ],
+          "line": 29,
+          "says": "example: light Gulf words in clinic posts",
+          "becomes": "plain MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/greetings-table.md"
+          ],
+          "line": 52,
+          "says": "unlisted greeting answered Gulf-neutral",
+          "becomes": "answered in MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/m1-examples.md"
+          ],
+          "line": 87,
+          "says": "a price line moved to plain Gulf",
+          "becomes": "moved to MSA"
         }
       ]
     },
@@ -1248,6 +1288,14 @@
             "noun forms are first choice for mixed audience"
           ],
           "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/review-crisis-statement.md"
+          ],
+          "line": 41,
+          "says": "crisis instruction in masculine plural",
+          "becomes": "stands: the sheet rules"
         }
       ]
     },
@@ -1459,6 +1507,41 @@
             "a mark is settled by read-back and a listener"
           ],
           "becomes": "gate read-back"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/review-generated-speech.md"
+          ],
+          "line": 69,
+          "says": "effort counts a person's listen",
+          "becomes": "gate read-back"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/review-generated-speech.md"
+          ],
+          "line": 98,
+          "says": "a listener judges a recording",
+          "becomes": "say: client's own ear, optional"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            [
+              "review-lettering-and-subtitles-in-motion.md"
+            ]
+          ],
+          "line": 186,
+          "says": "example asks a person to confirm a sign",
+          "becomes": "machine render check"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/review-crisis-statement.md"
+          ],
+          "line": 114,
+          "says": "gate lists what only a person settles",
+          "becomes": "client or render"
         }
       ]
     },
@@ -1508,6 +1591,183 @@
           "becomes": [
             "keep, as a source figure for interface strings"
           ]
+        }
+      ]
+    },
+    {
+      "id": "dialect-marker-shu",
+      "question": "Is the word shu a dialect marker?",
+      "answer": [
+        "Yes in MSA copy: it is a dialect word and a finding",
+        "there."
+      ],
+      "condition": [
+        "In copy where the client asked for a dialect it may",
+        "stand."
+      ],
+      "authority": [
+        "LEDGER.md 4ke and 4rh (formal Arabic unless the",
+        "client asks)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/review-website-arabic.md"
+          ],
+          "line": 39,
+          "says": "listed as a dialect marker",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/run-the-arabic-gate.md"
+          ],
+          "line": 57,
+          "says": "not a marker: also heard in the UAE",
+          "becomes": "not flagged by script; still not MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/slang-and-youth-arabic.md"
+          ],
+          "line": 24,
+          "says": "slang table: UAE word",
+          "becomes": "stands for asked-for dialect"
+        }
+      ]
+    },
+    {
+      "id": "unread-source-lines",
+      "question": [
+        "May a line resting on a page that was not read be",
+        "used as a rule?"
+      ],
+      "answer": [
+        "No: read the page now; until then it is advice,",
+        "marked unverified."
+      ],
+      "condition": [
+        "Where the page refuses reading, say so and ask the",
+        "client."
+      ],
+      "authority": [
+        "docs/briefs/w-pool-conflicts.md (who wins, rule 3)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/arabic-editor/library/g4/terms-health.md"
+          ],
+          "line": 28,
+          "says": "licensing authority per emirate not read",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/g4/terms-property-retail.md"
+          ],
+          "line": 130,
+          "says": "trade-name rules not read",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/g4/legal-notice-arabic.md"
+          ],
+          "line": 84,
+          "says": "legal Arabic label words not read",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/terms-to-avoid.md"
+          ],
+          "line": 29,
+          "says": "government wording page not reached",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/mqm-and-iso-17100.md"
+          ],
+          "line": 104,
+          "says": "TAUS pages unread",
+          "becomes": "stays unread"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/nlp-tools-and-corpora.md"
+          ],
+          "line": 35,
+          "says": "tool licences not read",
+          "becomes": "check before use"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/uae-address-format.md"
+          ],
+          "line": 15,
+          "says": "postal page read only as a summary",
+          "becomes": "read now"
+        }
+      ]
+    },
+    {
+      "id": "arabic-gate-fail",
+      "question": [
+        "What happens to an Arabic line the gate does not",
+        "pass?"
+      ],
+      "answer": [
+        "Rewrite to the plain line; if it still fails it is",
+        "not shown."
+      ],
+      "condition": [
+        "LEDGER 4wa: before launch an ungated group shows",
+        "English."
+      ],
+      "authority": "LEDGER.md 4me and 4wa (owner, 21 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/run-the-arabic-gate.md"
+          ],
+          "line": 133,
+          "says": [
+            "plain line or leave it out until the client answers"
+          ],
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/build-arabic-brand-sheet.md"
+          ],
+          "line": 67,
+          "says": "sheet: two rewrites, then refused",
+          "becomes": "stands for the sheet"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 14,
+          "says": "ships with a risk line; nothing waits",
+          "becomes": "add: only a line the gate passed"
+        },
+        {
+          "file": [
+            "skills/copywriter/checklists/arabic-review.md"
+          ],
+          "line": 56,
+          "says": "a piece failing twice is refused",
+          "becomes": "stands"
         }
       ]
     }
