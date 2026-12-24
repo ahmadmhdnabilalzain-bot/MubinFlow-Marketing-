@@ -10,7 +10,7 @@ skills/copywriter/examples/rimal-ramadan-whatsapp.md	179	a9f771dfff77	1bedf95660
 skills/copywriter/examples/sahaab-landing-page.md	250	ce14ac8e1416	c47ee88199d5	2	Model a bilingual clinic landing page with regulated claims held back.
 skills/copywriter/examples/tharwa-article.md	183	763e64fbd1af	-	0	Model a tax article that states no figure until the client confirms.
 skills/copywriter/frameworks/ad-script-craft.md	267	2c362dde786b	c340cd016662	3	Write ad scripts: one job, proof first, hook by two seconds, loop.
-skills/copywriter/frameworks/ad-script-fields.md	106	b6ae55379c8f	-	0	Fill the adScript JSON fields and pass the script checker first.
+skills/copywriter/frameworks/ad-script-fields.md	106	b6ae55379c8f	02c90d470027	1	Fill the adScript JSON fields and pass the script checker first.
 skills/copywriter/frameworks/arabic-address-gender.md	166	4bd210b7d796	-	0	Choose and state the Arabic address gender before writing any line.
 skills/copywriter/frameworks/arabic-craft.md	235	6adf76b6eb03	addba4443a96	1	Write formal MSA, dialect only on request, mirrored right-to-left layout.
 skills/copywriter/frameworks/awareness-stages.md	139	20908b918084	83e88558ad37	1	Classify the reader's stage from traffic, then open lines for it.
@@ -75,7 +75,7 @@ skills/copywriter/library/g2/message-house.md	110	a1ecef4dde99	a44101ed5d00	1	Or
 skills/copywriter/library/g2/objection-mining.md	102	a130b254096f	7146d605a0a8	1	Mine real objections and answer them where doubt arises.
 skills/copywriter/library/g2/offer-and-price-framing.md	140	77c0dbb27581	33a8e68f84a6	1	Choose an honest price frame from the buyers first doubt.
 skills/copywriter/library/g2/paid-social-copy.md	118	7a40a6c078dd	d2d3bdeabb53	1	Write paid social fields within limits and test one variable.
-skills/copywriter/library/l8/ad-script-shapes.md	166	999ef6cf2d42	a46368e4bfb6	1	Write explainer and launch scripts in fixed beats and timings.
+skills/copywriter/library/l8/ad-script-shapes.md	166	999ef6cf2d42	aa4405477195	2	Write explainer and launch scripts in fixed beats and timings.
 skills/copywriter/library/l8/app-store-copy.md	101	218c6789acd1	418112cc7af5	0	Advise on app store listing fields within published limits.
 skills/copywriter/library/l8/arabic-saj-and-wordplay.md	89	4c57e594fa62	5a74f2219f58	2	Craft Arabic rhyme, root play and equal bilingual lockups.
 skills/copywriter/library/l8/award-jury-copy.md	82	bdff9569726c	-	0	Judge award-worthiness of copy and its case before entering.
@@ -122,5 +122,5 @@ skills/copywriter/playbooks/radio-copy.md	300	dc5efc6ffd0e	11e277f89130	5	Advise
 skills/copywriter/playbooks/seasonal-copy.md	171	8713aeb4ad71	85b1b1376576	4	Set date status, greeting and one job per seasonal asset.
 skills/copywriter/playbooks/seo-article.md	149	ae0405ae237c	-	0	Turn a keyword brief into a cited, dated, expert article.
 skills/copywriter/playbooks/social-captions.md	171	5be0c11dbee0	303bfc84ed37	1	Write one-message captions per platform with alt text.
-skills/copywriter/playbooks/video-and-reel-scripts.md	255	db3a4537a8f7	fc3fbe231752	1	Script hook, beats, voice and on-screen text within zones.
+skills/copywriter/playbooks/video-and-reel-scripts.md	255	db3a4537a8f7	93ae3c206e64	2	Script hook, beats, voice and on-screen text within zones.
 skills/copywriter/playbooks/website-order-copy-run.md	121	18dc98693982	-	6	Run website copy from page table to proofed bilingual deck.

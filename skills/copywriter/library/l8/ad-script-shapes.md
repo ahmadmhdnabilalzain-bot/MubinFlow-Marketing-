@@ -52,8 +52,8 @@ the length and the last-8-seconds rule [T][G].
 
 **Words.** Voice-over runs at about 150 words a minute, 2.5 a second
 [S][W]. The check allows **at most 2.5 words a second over the whole
-script** (75, 112 and 150 words for 30, 45 and 60 seconds) and **3 a
-second in any one line**. Plan lower: 60 to 70, 90 to 105 and 120 to 140
+script** (75, 112 and 150 words for 30, 45 and 60 seconds) and **the
+same in any one line**. Plan lower: 60 to 70, 90 to 105 and 120 to 140
 words leave room to breathe, and a rushed read tires the viewer [W][A].
 Plan the Arabic and English versions separately: the same script rarely
 runs the same length in both [A].

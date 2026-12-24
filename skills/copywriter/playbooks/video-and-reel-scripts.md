@@ -45,7 +45,7 @@ Inputs: `video-brief` (length, format, location, talent), `creative-direction`,
    payoff** arrives soon after the hook; the **story payoff** is the
    fourth beat. Write both, name each.
 4. **Write the voice-over at speaking pace**: about 2.5 words a second
-   in English, never above 3 in a line (2.5 for a generated shot), and
+   in English, never above it in a line, and
    about 2 a second in Arabic with diacritic-free MSA;
    confirm against the talent's read [judgment]. Short sentences;
    spoken words (contractions allowed if voice permits).
