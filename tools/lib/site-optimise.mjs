@@ -82,6 +82,11 @@ function films(html, out) {
     if (has(tag, 'autoplay') && /<(video|source)\b[^>]*\ssrc\s*=/i
       .test(body)) faults.push('autoplays a src at once: use data-src and '
       + 'load it when near');
+    if (has(tag, 'autoplay') && !(has(tag, 'muted')
+      && has(tag, 'playsinline'))) {
+      faults.push('autoplay without muted playsinline: a phone will not '
+        + 'play it in the page');
+    }
     if (faults.length) out.bad.push(`a film: ${faults.join(', ')}`);
     else out.films++;
   }
@@ -128,6 +133,15 @@ function files(root, all, out) {
   }
 }
 
+function typefaces(text, name, out) {
+  for (const face of text.match(/@font-face\s*\{[^}]*\}/gi) ?? []) {
+    if (!/font-display\s*:/i.test(face)) {
+      out.bad.push(`${name}: a typeface without font-display: words stay `
+        + 'unseen while it loads');
+    }
+  }
+}
+
 function scripts(root, page, html, out) {
   const head = /<head[\s\S]*?<\/head>/i.exec(html)?.[0] ?? '';
   for (const tag of head.match(/<script\b[^>]*\ssrc\s*=[^>]*>/gi) ?? []) {
@@ -155,6 +169,10 @@ export function optimiseSite(root) {
     pictures(base, page, html, out);
     films(html, out);
     scripts(base, page, html, out);
+    typefaces(html, path.relative(base, page), out);
+  }
+  for (const f of all.filter((x) => /\.css$/i.test(x))) {
+    typefaces(fs.readFileSync(f, 'utf8'), path.relative(base, f), out);
   }
   files(base, all, out);
   const problems = [...new Set(out.bad)];
