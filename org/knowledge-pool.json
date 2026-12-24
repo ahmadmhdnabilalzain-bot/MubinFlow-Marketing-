@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637638
+   "bytes": 15637597
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837055
+   "bytes": 13836727
   },
   "website/craft": {
    "files": 1723,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502139
+   "bytes": 10502158
   },
   "seo-geo/craft": {
    "files": 944,
@@ -864,27 +864,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431077
+   "bytes": 431389
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235113
+   "bytes": 235425
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 380974
+   "bytes": 381286
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 149464
+   "bytes": 149776
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 310900
+   "bytes": 311212
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 261800
+   "bytes": 262112
   },
   "website/rules": {
    "files": 31,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "9da60a70c365528a",
+   "95953c5e0aadc38c",
    "rules",
-   297460
+   298363
   ],
   "docs": {
    "benchmarks": {
@@ -11075,9 +11075,9 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "475d1d760fe2ec53",
+     "820c505779746a57",
      "order-steps",
-     32643
+     32955
     ]
    },
    "references": {
@@ -16994,9 +16994,9 @@
      "escalation-speed.md": [
       "Escalation: who is told, in what time, by what...",
       "Use the moment an item is not yours to answer a...",
-      "dc453fcd7cbdc93f",
+      "d8d2df4fb956c72d",
       "studies",
-      6575
+      6247
      ],
      "holding-lines.md": [
       "Holding lines: pre-approved, per platform",
@@ -40543,9 +40543,9 @@
     "uae.md": [
      "The UAE: what changes in this craft",
      "Verified: 2026-12-06",
-     "d51e9bb3c4e4de7c",
+     "c52834c45fad9bc1",
      "craft",
-     15891
+     15910
     ]
    },
    "sound-designer": {
@@ -47037,9 +47037,9 @@
       "3d-shaders-glsl-tsl.md": [
        "Shaders for site effects: GLSL patch, ShaderMat...",
        "Use when a material needs an effect the standar...",
-       "293d7564c998a823",
+       "c5c2e55e5172979e",
        "studies",
-       11527
+       11486
       ],
       "3d-three-core.md": [
        "three.js core: loaders, light, shadows, tiers,...",

@@ -357,3 +357,11 @@ with 5bi, 5bl and 5bo. No fault.
 
 Read: entry 5bq, the only lines added since the last reading,
 with 4ty, 4yh and 5bp. No fault.
+
+## Sweep 15
+
+Read whole.
+
+- LEDGER.md entries 4lz and 4ph: said: a fixed first question (website,
+  sector); 5by: no fixed order and no scripted question. Not mended: the
+  owner's record. Why: two entries say differently.

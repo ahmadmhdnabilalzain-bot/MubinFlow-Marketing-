@@ -5275,3 +5275,15 @@ The owner's words are in
   replaces the staged questions of 4pj); it ends when the agent is confident
   the work can be built and an independent check by meaning agrees; behind a
   sign-in the client is asked for screenshots, never for an account.
+- **5bz** (2026-12-24) Owner: "just make sure that there is a sign of a loader
+  or something in the conversation, or the agent will tell the customer, can
+  you hold up with me for some time? ... such things should happen in maximum
+  2-3 minutes ... never, never, ever a chat gets refreshed or gone or
+  something. It stays even for 1 day ... The moment he texts, it carries on
+  straight away ... The agent will tell him, yes, I'm still with you ... It
+  has to be programmed ... all those need to be archived in his profile
+  properly. So the agent will always know the history of this client." Rule: a
+  client's chat is never silent, a sign shows what is truly being done and the
+  agent speaks again within 3 minutes; a client who writes meanwhile is
+  answered at once; no chat is ever reset, lost or started again by itself;
+  every chat is kept in the client's profile and the agent knows it.

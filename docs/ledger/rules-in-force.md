@@ -1177,9 +1177,8 @@ replaced is left out. The full entry is in LEDGER.md
   and every approval shows who it goes to. It is not a picture: it is the code.
   - **Owner, later**: a client with a website already has a logo; do not read
   the owner's words literally where logic fills the gap.
-- 4lz: "Do you have a website?" is the first question (owner, 16 Dec) | -
-  **Owner**: whether the client has a website is asked at the start of the chat,
-  before any requirements, because everything after depends on it.
+- 4lz: Settle whether the client has a website, by looking or asking, before any
+  requirement is written. (Replaced in part by 5by.)
 - 4lz-a: On an upgrade, ask for the logo file (owner, 16 Dec) | - **Owner**:
   with a website the logo is there, but we still ask the client for the logo
   file; it is easier than pulling it off the site.
@@ -1426,9 +1425,9 @@ replaced is left out. The full entry is in LEDGER.md
   w-motion-notes.
 - 4pg: there is no "general" sector. A check fails on a "general" or missing
   sector label, and no judge or maker reads a "General" reference group.
-- 4ph: Ask the business sector first and record it on the order; every later
-  step reads it from there. The order carries the sector as a required field.
-  (Replaced in part by 4pi.)
+- 4ph: The order carries the business sector, in the client's own words; no
+  order moves on without it, and every later step reads it there. (Replaced in
+  part by 4pi, 5by.)
 - 4pi: the intake agent never shows the client a list of the sectors we cover.
   It asks an open question and records the client's own words. If they match one
   of our sectors, the order takes that sector; if not, we improvise: a new
@@ -2738,3 +2737,7 @@ replaced is left out. The full entry is in LEDGER.md
   4pj); it ends when the agent is confident the work can be built and an
   independent check by meaning agrees; behind a sign-in the client is asked for
   screenshots, never for an account.
+- 5bz: a client's chat is never silent, a sign shows what is truly being done
+  and the agent speaks again within 3 minutes; a client who writes meanwhile is
+  answered at once; no chat is ever reset, lost or started again by itself;
+  every chat is kept in the client's profile and the agent knows it.

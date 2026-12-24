@@ -122,8 +122,8 @@ export async function draftCards(order, d, round = 1, turned) {
 }
 
 /** The cards that stand the gates and the faults of those that do not:
- * { kept, dropped: [{ id, faults }] }. Each card meets every gate by
- * itself; then the later of two cards that say one thing is dropped. */
+ * { kept, dropped: [{ id, faults }], again }. Each card meets every gate
+ * by itself; `again` names the later of two that say one thing. */
 export function gateCards(order, cards) {
   const dropped = [];
   const stands = cards.filter((c) => {
@@ -134,15 +134,14 @@ export function gateCards(order, cards) {
     if (faults.length > 0) dropped.push({ id: c.id, faults });
     return faults.length === 0;
   });
-  const twins = new Set();
+  // the later of two that say one thing goes back to its writer: a note
+  const again = [];
   stands.forEach((b, j) => {
-    const a = stands.slice(0, j).find((x) => !twins.has(x.id)
-      && distinctCardFaults([x, b]).length > 0);
-    if (!a) return;
-    twins.add(b.id);
-    dropped.push({ id: b.id, faults: distinctCardFaults([a, b]) });
+    const a = stands.slice(0, j).find((x) => distinctCardFaults([x, b])
+      .length > 0);
+    if (a) again.push({ id: b.id, faults: distinctCardFaults([a, b]) });
   });
-  return { kept: stands.filter((c) => !twins.has(c.id)), dropped };
+  return { kept: stands, dropped, again };
 }
 
 /** Gives the card gates to an agent's `artifact_check`, the way the

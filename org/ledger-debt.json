@@ -1409,5 +1409,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bz",
+  "grade": "partial",
+  "unit": "w-live-chat",
+  "plan": [
+   "Words kept at once, the turn runs behind, live signs, a word within",
+   "3 minutes, one history; a check that no code resets a chat."
+  ],
+  "files": [
+   "packages/marketing/src/marketing/services/intake-chat.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
