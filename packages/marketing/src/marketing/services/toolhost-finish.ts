@@ -88,6 +88,7 @@ async function start(env: MarketingToolEnv, i: Input):
   const again: FinishPayload = { job, run: env.run, input: {
     piece: i.piece, timeline: i.timeline!,
     ...(i.profile ? { profile: i.profile } : {}),
+    ...(i.rateClass ? { rateClass: i.rateClass } : {}),
     ...(i.profiles ? { profiles: i.profiles } : {}),
     ...(i.times ? { times: i.times } : {}) } };
   await jobsOf(env).start(job, (j) => work(env, i, j), again);
@@ -110,6 +111,7 @@ async function work(env: MarketingToolEnv, i: Input, j: FinishJob):
     piece: i.piece, act, pass: MARKETING_FINISH_PASS[act],
     engine: j.engine, timeline: i.timeline!,
     ...(i.profile ? { profile: i.profile } : {}),
+    ...(i.rateClass ? { rateClass: i.rateClass } : {}),
     ...(i.profiles ? { profiles: i.profiles } : {}),
     ...(i.times ? { times: i.times } : {}) });
   const done: FinishJob = r.ok ? { ...j, state: "done", out: r.out }
@@ -146,6 +148,7 @@ async function keep(env: MarketingToolEnv, i: Input, j: FinishJob) {
     ...(file && !bad ? { file } : {}),
     ...(j.act === "export" && j.out?.delivered
       ? { profile: j.out.delivered } : {}),
+    ...(j.act === "export" && i.rateClass ? { rateClass: i.rateClass } : {}),
     outcome: j.state === "done" && !bad ? "done"
       : j.state === "failed" || j.state === "not-connected" ? "failed"
         : "refused",

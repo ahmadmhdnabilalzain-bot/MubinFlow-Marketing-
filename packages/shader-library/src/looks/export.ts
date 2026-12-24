@@ -67,8 +67,10 @@ const MOUNT = `function mfLook(box, cfg) {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now) => { if (vis && seen) draw(now / 1000);
-    raf = requestAnimationFrame(tick); };
+  let last = 0;
+  const tick = (now) => { raf = requestAnimationFrame(tick);
+    if (now - last < 14.7) return; /* at most 60 a second */
+    last = now; if (vis && seen) draw(now / 1000); };
   const mv = (e) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };
@@ -147,8 +149,10 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
-  const tick = (now: number) => { if (vis && seen) draw(now / 1000);
-    raf = requestAnimationFrame(tick); };
+  let last = 0;
+  const tick = (now: number) => { raf = requestAnimationFrame(tick);
+    if (now - last < 14.7) return; /* at most 60 a second */
+    last = now; if (vis && seen) draw(now / 1000); };
   const mv = (e: PointerEvent) => { const r = box.getBoundingClientRect();
     mx = (e.clientX - r.left) / r.width;
     my = 1 - (e.clientY - r.top) / r.height; };

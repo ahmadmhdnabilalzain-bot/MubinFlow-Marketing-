@@ -44,7 +44,7 @@ describe("export through a delivery profile", () => {
         seconds: 1, width: 320, height: 180, fps: 30, bytes: 1,
         loudnessLufs: null, sha256: null } }) });
     const r = await deliver(stub, film(w.w, w.h), { base: "/", work: dir,
-      mode: "final" }, reel);
+      mode: "final" }, reel, "film");
     expect(r.ok).toBe(false);
     const said = r.ok ? "" : r.refusals.map((x) => x.message).join();
     expect(said).toContain("not a deliverable");

@@ -6,6 +6,7 @@
 // its props, this file makes the frames the component plays and says,
 // in words, why it could not. The rig of a character needs no making:
 // puppet-figure builds its own. Run under tsx.
+import { CLASSES } from './frame-rate.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -13,7 +14,7 @@ import { gatedFetch } from './usage.mjs';
 import { pickFile } from './social-motion-files.mjs';
 
 const pkg = (f) => new URL(`../../packages/${f}`, import.meta.url).href;
-const FPS = 30;
+const FPS = CLASSES.animation.deliver;
 /** Made layers are small: the studio scales a layer to the frame. */
 const SIZE = { width: 540, height: 960 };
 const OPEN_FONTS = 'https://raw.githubusercontent.com/notofonts/'
@@ -103,7 +104,7 @@ async function threeD(motion, work, d, clientFiles) {
   const ask = { subject: pr.subject, text: pr.text, lang: pr.lang ?? 'en',
     ...(own ? { file: own.name } : {}),
     flight: pr.flight ?? 'orbit', light: pr.light ?? 'sweep', ...SIZE,
-    fps: 24, seconds: 5 };
+    fps: FPS, seconds: 5 };
   const why = three.orderShotRefusal(ask);
   if (why.length) return fail(`scene-3d: ${why.join('; ')}`);
   const { shot, assets } = three.orderShot(ask);
@@ -111,7 +112,7 @@ async function threeD(motion, work, d, clientFiles) {
   const files = own ? own.dir : await d.assets(assets, path.join(
     os.tmpdir(), 'mf-order-assets'));
   const r = await d.shot(shot, { outDir: dir, textureDir: files });
-  return sources([{ id: 'layer', kind: 'sequence', fps: 24, alpha: true,
+  return sources([{ id: 'layer', kind: 'sequence', fps: FPS, alpha: true,
     path: path.join(dir, 'frame_%04d.png') }], { frames: r.frames });
 }
 

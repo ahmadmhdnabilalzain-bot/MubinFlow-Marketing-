@@ -1,16 +1,18 @@
 // The export choice of a website order (CAP-BAKE-EXPORTS): the client
 // may ask, in the intake, for the scene clip as a file of their own,
-// beyond the page clip (MP4, 640 wide, 24 frames a second). The answer
+// beyond the page clip (MP4, 640 wide, 30 frames a second). The answer
 // is one optional intake field, `exports`, in the client's words; this
 // reads it into a format, a width and a frame rate. What the choice
 // costs (time, weight) is said in the intake question itself (4me).
+import { CLASSES } from './frame-rate.mjs';
 import { FILM_SIZES } from '../../org/film-sizes.mjs';
 import { overNote } from './client-bounds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
 /** What the page clip is, always (the page carries no heavier clip). */
-export const PAGE_CLIP = { format: 'mp4', width: 640, fps: 24 };
+export const PAGE_CLIP = { format: 'mp4', width: 640,
+  fps: CLASSES.animation.deliver };
 
 /** The widest export a client can choose. Films are 1080p or 720p
  * only (5ay). The 4K entry below (3840) stays in the code, off. */
@@ -37,8 +39,13 @@ export function parseExports(text) {
   const asked = size ? size[1] : px ? Number(px[1]) : 1920;
   const width = asked <= HD_WIDTH ? HD_WIDTH : CLIENT_MAX_WIDTH;
   const rate = /\b(\d{2,3})\s*(?:fps|f\/s|frames|hz)/i.exec(t);
-  const fps = rate ? Number(rate[1]) : 30;
-  const capped = width < asked ? { reason: NO_4K } : {};
+  const { min, max, deliver } = CLASSES.animation;
+  const want = rate ? Number(rate[1]) : deliver;
+  const fps = Math.min(max, Math.max(min, want));
+  const why = [width < asked ? NO_4K : '', fps !== want ? `a clip runs `
+    + `at ${min} to ${max} frames a second; made at ${fps}` : '']
+    .filter(Boolean).join('; ');
+  const capped = why ? { reason: why } : {};
   return { format, width, fps, words: t, ...capped };
 }
 

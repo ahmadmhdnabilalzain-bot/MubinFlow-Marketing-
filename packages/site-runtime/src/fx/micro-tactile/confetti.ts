@@ -1,6 +1,9 @@
 // A short burst of paper. It is decoration only: aria-hidden, never
 // takes a click, removes itself when done, and under reduced motion
 // it draws nothing at all (the page confirms in words instead).
+import {
+  nextFrame, stopFrame,
+} from "../../../../../tools/lib/governor.mjs";
 export interface Particle {
   x: number; y: number; vx: number; vy: number;
   rot: number; vr: number; size: number; colour: number;
@@ -75,9 +78,9 @@ function run(cv: HTMLCanvasElement, ps0: Particle[], o: BurstOpts,
       g.globalAlpha = Math.max(0, 1 - (t - t0) / life);
       g.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2); g.restore();
     }
-    if (t - t0 < life) raf = requestAnimationFrame(frame); else cancel();
+    if (t - t0 < life) raf = nextFrame(frame); else cancel();
   };
-  const cancel = () => { cancelAnimationFrame(raf); cv.remove(); stop(); };
-  raf = requestAnimationFrame(frame);
+  const cancel = () => { stopFrame(raf); cv.remove(); stop(); };
+  raf = nextFrame(frame);
   return { count: ps.length, done, cancel };
 }

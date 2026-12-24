@@ -1,5 +1,8 @@
 // The three.js part of the hero. It is imported only when the scene
 // tier is chosen and the hero is near the viewport.
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import { disposeTree } from "./scenes/dispose";
 import type { Env } from "./capabilities";
 import { pixelRatioCap } from "./capabilities";
@@ -71,11 +74,11 @@ function loop(renderer: import("three").WebGLRenderer,
     model.rotation.y += 0.005;
     renderer.render(scene, camera);
     frames++;
-    raf = requestAnimationFrame(tick);
+    raf = nextFrame(tick);
   };
-  const pause = () => { cancelAnimationFrame(raf); raf = 0; };
+  const pause = () => { stopFrame(raf); raf = 0; };
   return {
-    start: () => { if (!raf) raf = requestAnimationFrame(tick); },
+    start: () => { if (!raf) raf = nextFrame(tick); },
     pause, frames: () => frames, dpr: () => dpr,
     dispose: () => {
       pause();
