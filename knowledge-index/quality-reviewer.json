@@ -409,21 +409,21 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"35794a169e",
+   "hash":"b5634f6dfa",
    "tags":[
    "caption","pass","arabic","clean","findings","holds","opening","dbtp"
   ],"sections":[
    [1,1,"Film review"],
    [10,2,"Summary"],
-   [18,2,"The file"],
-   [22,2,"Delivery by destination"],
-   [32,2,"Viewer"],
-   [42,2,"Opening, pace, sound, words, end"],
-   [58,2,"Shots"],
-   [65,2,"Against the references"],
-   [70,2,"Findings"],
-   [80,2,"Held items"],
-   [86,2,"Hand-off"]
+   [19,2,"The file"],
+   [23,2,"Delivery by destination"],
+   [33,2,"Viewer"],
+   [43,2,"Opening, pace, sound, words, end"],
+   [59,2,"Shots"],
+   [66,2,"Against the references"],
+   [71,2,"Findings"],
+   [81,2,"Held items"],
+   [87,2,"Hand-off"]
   ]},
   {"file":
    "daleel-picture-attempt.md",
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"65d96f9769",
+   "hash":"42665d10dc",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"cca9c01b28",
+   "hash":"960b1cd50f",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[

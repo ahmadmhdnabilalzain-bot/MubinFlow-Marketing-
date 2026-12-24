@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666738
+   "bytes": 15667646
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11195406
+   "bytes": 11196323
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873830
+   "bytes": 12874869
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837567
+   "bytes": 13838606
   },
   "website/craft": {
    "files": 1723,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430446
+   "bytes": 430577
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424961
+   "bytes": 5426000
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488121
+   "bytes": 4489038
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520254
+   "bytes": 1520320
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404234
+   "bytes": 1404300
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507661
+   "bytes": 1507727
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450826
+   "bytes": 1450892
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554576
+   "bytes": 1554642
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480468
+   "bytes": 1480534
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -19889,9 +19889,9 @@
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
       "Client: Sahil Surf School (fictional). Card rea...",
-      "8d93fcdc77a03422",
+      "4d24efa1ba4abae2",
       "studies",
-      3096
+      3227
      ],
      "package-daily.md": [
       "Cost sheet: Package C, daily, 30 posts in the p...",
@@ -19917,9 +19917,9 @@
      "price-study-gulf-clinic.md": [
       "Example: a price study for a clinic content pac...",
       "Context: the managing director asks whether the...",
-      "4eec45f7bc138725",
+      "5b04bba85373c7cd",
       "studies",
-      3319
+      3450
      ],
      "scheduling-four-times-a-week.md": [
       "Cost sheet: scheduling inside the 16-piece pack...",
@@ -19931,9 +19931,9 @@
      "tamar-cost-model.md": [
       "Cost model (`cost-model`)",
       "director signs off after review",
-      "f43b7d09b1945ae6",
+      "bd755d8a6d4cf152",
       "studies",
-      1682
+      1813
      ],
      "three-months-gym.md": [
       "Three periods: Sadaf Fitness, a new branch",
@@ -19952,9 +19952,9 @@
      "variance-split-no-coverage.md": [
       "Variance note: Falaj Bikes, one month, an old s...",
       "Client: Falaj Bikes (fictional). Sheet card rea...",
-      "2a366e5c4a13848d",
+      "7ed09e47d415ce81",
       "studies",
-      3271
+      3402
      ]
     },
     "frameworks": {
@@ -24915,9 +24915,9 @@
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "2027-06-07; the clinic's regulator approval is...",
-      "bd5d769b7d6a17ce",
+      "4443fda4e0438e7c",
       "studies",
-      5566
+      5602
      ],
      "sidr-recitation-cut.md": [
       "Worked example: a film cut to a five-line verse",
@@ -26278,9 +26278,9 @@
      "dar-al-hilwa-sweets-film.md": [
       "Example: a 20 s film on a small reserve (invent...",
       "Client Dar Al Hilwa, a one-shop sweets maker in...",
-      "71e1b2afe19ac09f",
+      "788cfe027022d122",
       "studies",
-      2013
+      2072
      ],
      "glass-ferry-trailer-plates.md": [
       "Example: plates for \"The Last Ferry\" (invented)",
@@ -29735,9 +29735,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "dade2aacb21bb938",
+      "c533da5af50a6a33",
       "order-steps",
-      3238
+      3369
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29749,9 +29749,9 @@
      "msa-negotiation-case.md": [
       "Example: an enterprise paper answered (fictional)",
       "Context: Al Noor Medical Group (fictional, thre...",
-      "51e5712df7aa3851",
+      "d99f53689b9458be",
       "studies",
-      4127
+      4258
      ],
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
@@ -29763,9 +29763,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "45a781edcfd37e0e",
+      "187ea687637846c1",
       "studies",
-      5860
+      5991
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -37498,9 +37498,9 @@
      "daleel-film-audit.md": [
       "Film review",
       "checksum recorded; signed `rough-cut` v1 and th...",
-      "258f58559a9aa08d",
+      "7c1f08e863219483",
       "review-bar",
-      3967
+      4031
      ],
      "daleel-picture-attempt.md": [
       "Attempt review",
@@ -37512,9 +37512,9 @@
      "disclosure-record-film.md": [
       "Disclosure record: Daleel Home Care, the first...",
       "Daleel Home Care (fictional), a 24-second bilin...",
-      "bc001a47db6c0de8",
+      "2f8050bd88ca20d6",
       "review-bar",
-      4282
+      4280
      ],
      "disclosure-record-picture.md": [
       "Disclosure record: Rimal Roastery, the first po...",
@@ -37526,9 +37526,9 @@
      "disclosure-record-voice.md": [
       "Disclosure record: Sahaab, your first visit (`d...",
       "Sahaab Skin Clinic (fictional), a 20-second Ree...",
-      "688b89a292ceaea4",
+      "01038a060eb0539e",
       "review-bar",
-      3582
+      3586
      ],
      "hayat-routes-review.md": [
       "Example: Hayat Bakeries, three logo routes",
@@ -40653,9 +40653,9 @@
      "sound-pass-rimal-film.md": [
       "Sound pass (`sound-pass`)",
       "off, voice, effects and music assets accepted);...",
-      "2806cbbffed54453",
+      "8d86736279f1ce21",
       "studies",
-      6056
+      6083
      ],
      "worked-decisions.md": [
       "Worked decisions",

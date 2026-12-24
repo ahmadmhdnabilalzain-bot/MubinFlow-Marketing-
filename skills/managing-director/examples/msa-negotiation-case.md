@@ -1,5 +1,8 @@
 # Example: an enterprise paper answered (fictional)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Context: Al Noor Medical Group (fictional, three clinics in Dubai and
 Sharjah) sends its standard supplier agreement for a 12-month social,
 content and lead-form package. Agreed scope from the `proposal`: 20

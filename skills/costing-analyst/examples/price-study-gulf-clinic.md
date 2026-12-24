@@ -1,5 +1,8 @@
 # Example: a price study for a clinic content package (fictional)
 
+> Illustration of the method only, not a package we sell: we sell
+> 16 or 30 pieces a month, and reels run 30 to 45 s (up to 60).
+
 Context: the managing director asks whether the clinic content package
 for Rawdah Dental (fictional), a programme of 12 posts and 2
 films, sits inside a fair range. Sheet (dated 13 December 2026): cost

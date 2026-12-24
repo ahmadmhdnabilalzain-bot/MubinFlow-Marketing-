@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 313 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12691 KB.
+2103 sources, 12692 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 206 KB |
 | craft | 944 | 6409 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4383 KB |
+| studies | 814 | 4384 KB |
 | review-bar | 256 | 1417 KB |
 | order-steps | 21 | 145 KB |
 
