@@ -27,3 +27,11 @@ evals/ai-search/d3-questions.md	179	8e5ccb20c6a7	-	0	quiz: snippet controls, ent
 evals/ai-search/d51-questions.md	172	80cd9ee835ef	-	0	quiz: AI search reports, commerce terms, llms.txt, crawlers
 evals/ai-search/questions-gaps.md	18	820c6467043c	291e7775119c	1	quiz: Arabic prompt forms, GEO test, featured snippets
 evals/ai-search/questions.md	255	23fdc69e4079	4efe356cd237	1	quiz: AI crawlers, measurement, evidence, ads in answers
+evals/app-marketing/d25-questions-2.md	127	a6fcef882e03	-	0	quiz: deep links, retention, UAE figures, paywalls
+evals/app-marketing/d25-questions.md	270	b44505d6cec7	-	0	quiz: store listings, keywords, app ads, events, privacy
+evals/app-marketing/d47-questions.md	62	dd3d209ddeb1	-	0	quiz: Play promotions, grace periods, Apple Ads types
+evals/app-marketing/d81-questions.md	29	6aa4796d7e94	-	0	quiz: universal links, Arabic keywords, push prompts, experiments
+evals/app-marketing/d89-questions.md	27	a64a8b107677	-	0	quiz: playable ads, privacy labels, LinkedIn post limits
+evals/app-marketing/questions.md	245	7e7b0dccbacc	-	0	quiz: factual store, ads, attribution and launch answers
+evals/app-marketing/rubric-4k.md	14	ff57c67956e7	-	0	marks refusing 4K sizes for event media
+evals/app-marketing/scenarios-4k.md	9	61ab364f760f	-	0	task: size App Store event media without 4K
