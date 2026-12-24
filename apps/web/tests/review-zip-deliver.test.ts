@@ -2,7 +2,7 @@
 // handover files, and the QA gate over the delivered bundle can stop
 // the delivery. The free scripted proof of the same is
 // docs/verification/review-web.txt.
-import { mkdtempSync, readdirSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
@@ -43,7 +43,37 @@ async function set() {
 
 const NO_FAULT = async () => [] as string[];
 
+/** A stand-in reviewer: every line clear that the pictures can show, and
+ * the work never the cheapest. The stills and the gate are the real ones. */
+async function standIn(r: { system?: string; task?: string }) {
+  if (r.system?.includes("pieces A, B and C")) {
+    return { text: '{"cheapest":"A","apart":"none"}', costUsd: 0 };
+  }
+  const ids = [...(r.system ?? "").matchAll(/^(C\d+)\. /gm)]
+    .map((m) => m[1] as string);
+  const unseen = (/can show (.*?): answer/.exec(r.task ?? "")?.[1] ?? "")
+    .split(", ");
+  return { costUsd: 0, text: JSON.stringify({ unseen: ids.filter((i) =>
+    unseen.includes(i)), clear: ids.filter((i) => !unseen.includes(i)) }) };
+}
+
 describe("a delivered website order", () => {
+  it("reaches delivery with a reviewer, and is refused without", async () => {
+    const sheets = mkdtempSync(path.join(tmpdir(), "cases-"));
+    for (const site of ["one", "two"]) {
+      mkdirSync(path.join(sheets, site));
+      writeFileSync(path.join(sheets, site, "visit.jpg"), site);
+    }
+    process.env["MF_CASE_SHEETS"] = sheets;
+    const { w, k } = await set();
+    const order = { client: C, job: w.job, version: 1, name: "Rimal Cafe",
+      files: SITE, reports: REPORTS, pageRate: NO_FAULT };
+    const none = await deliverSiteZip(k, order);
+    expect(!none.ok && none.code).toBe("look-gate");
+    const d = await deliverSiteZip(k, { ...order, ask: standIn });
+    expect(d.ok ? "" : d.message).toBe("");
+    delete process.env["MF_CASE_SHEETS"];
+  });
   it("holds every handover file and passed the QA gate", async () => {
     const { w, k } = await set();
     const seen: string[] = [];
