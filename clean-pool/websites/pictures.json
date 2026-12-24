@@ -896,5 +896,331 @@
     "stored": "20261224-211202-b-terminal-industries-3-phone.webp"
    }
   ]
+ },
+ "cartier-le-choeur-des-pierres": {
+  "sheets": [
+   {
+    "file": "cartier-le-choeur-des-pierres-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "d4c03d379607b917f86f28ee79f23ce1082e254cacf366836ba982e1ce3847f8",
+    "bytes": 422018,
+    "stored": "20261224-201505-c-cartier-le-choeur-des-pierres-1-visit.webp"
+   },
+   {
+    "file": "cartier-le-choeur-des-pierres-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "82e51557c05be3e4de00b3e4b0239aa1a2e45f78b98eb617688a0d93870bba42",
+    "bytes": 236172,
+    "stored": "20261224-201516-c-cartier-le-choeur-des-pierres-2-motion.webp"
+   },
+   {
+    "file": "cartier-le-choeur-des-pierres-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "0bb33965fbab7aefc2770c84f61f5bdf483a4e2328a72b02ab1c85b973b829bb",
+    "bytes": 143902,
+    "stored": "20261224-201518-c-cartier-le-choeur-des-pierres-3-phone.webp"
+   }
+  ]
+ },
+ "cartier-watches-and-wonders": {
+  "sheets": [
+   {
+    "file": "cartier-watches-and-wonders-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "846d5888a5f03a5d6243b75592acb9b9ef8ac0e8537920025d32cb22d5c836ad",
+    "bytes": 351404,
+    "stored": "20261224-201820-c-cartier-watches-and-wonders-1-visit.webp"
+   },
+   {
+    "file": "cartier-watches-and-wonders-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "6b600e2ecbf991ba55687783a108da7ba3cec0b61aa8bda823984d2cde3c5e5a",
+    "bytes": 281596,
+    "stored": "20261224-201832-c-cartier-watches-and-wonders-2-motion.webp"
+   },
+   {
+    "file": "cartier-watches-and-wonders-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "1aa89353a2365e1f22e3ef1d94481feb64714cb2f0b3cddf38af5797989124fb",
+    "bytes": 194602,
+    "stored": "20261224-201834-c-cartier-watches-and-wonders-3-phone.webp"
+   }
+  ]
+ },
+ "dior-dioriviera": {
+  "sheets": [
+   {
+    "file": "dior-dioriviera-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "e6060f8a895889fde45c0be3ce80630df62892d32de4941a9b2f738b4c9d637e",
+    "bytes": 534344,
+    "stored": "20261224-202325-c-dior-dioriviera-1-visit.webp"
+   },
+   {
+    "file": "dior-dioriviera-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "4e6aaf7626756d8226b7d46f17ced403ba9a0ba65ed6ba029f58daeb65be64c0",
+    "bytes": 669360,
+    "stored": "20261224-202329-c-dior-dioriviera-2-motion.webp"
+   },
+   {
+    "file": "dior-dioriviera-3-print.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "fb173de7b77b834a648dccfbd3dddac9af8d40b634f8c5a656ad8e51f23b90e8",
+    "bytes": 182904,
+    "stored": "20261224-202331-c-dior-dioriviera-3-print.webp"
+   },
+   {
+    "file": "dior-dioriviera-4-phone.webp",
+    "stills": [
+     35,
+     40
+    ],
+    "sha256": "1e5dba280aaa32c77e0bf7f3ae62db29f854378c7ac9639f3c69006d64297d62",
+    "bytes": 190670,
+    "stored": "20261224-202332-c-dior-dioriviera-4-phone.webp"
+   }
+  ]
+ },
+ "dior-rouge-dior": {
+  "sheets": [
+   {
+    "file": "dior-rouge-dior-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "dbb8a78827b4dc0b19c2a744a46e1e15f9039d5e827febf799b33666b89912ff",
+    "bytes": 136068,
+    "stored": "20261224-202428-c-dior-rouge-dior-1-visit.webp"
+   },
+   {
+    "file": "dior-rouge-dior-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "d86f4a65f56ae8c451363f5ef32e16cf4e4fcf5ba2907f7ea05a2426a4fc1b7c",
+    "bytes": 103716,
+    "stored": "20261224-202433-c-dior-rouge-dior-2-motion.webp"
+   },
+   {
+    "file": "dior-rouge-dior-3-gallery.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "35e13049e9a89cf8515d70c1d402ddc18e1fb9c25581c820b952248aa7bbae4e",
+    "bytes": 106108,
+    "stored": "20261224-202435-c-dior-rouge-dior-3-gallery.webp"
+   },
+   {
+    "file": "dior-rouge-dior-4-phone.webp",
+    "stills": [
+     35,
+     40
+    ],
+    "sha256": "afa224be2731f7c4fc55c80cdbeba57303f6043e4f418322952e83864a66e443",
+    "bytes": 98460,
+    "stored": "20261224-202436-c-dior-rouge-dior-4-phone.webp"
+   }
+  ]
+ },
+ "gucci-dive": {
+  "sheets": [
+   {
+    "file": "gucci-dive-1-stills.webp",
+    "stills": [
+     1,
+     3
+    ],
+    "sha256": "0214f22c8ef6b9cfac70f904f66f634eed8432449af71109d676fccad904c1e4",
+    "bytes": 90646,
+    "stored": "20261224-203304-c-gucci-dive-1-stills.webp"
+   },
+   {
+    "file": "gucci-dive-2-visit.webp",
+    "stills": [
+     4,
+     12
+    ],
+    "sha256": "b88643573d267793a417a390956763ef85bf41fc75acca76f98d1f4ee22e357f",
+    "bytes": 267476,
+    "stored": "20261224-203306-c-gucci-dive-2-visit.webp"
+   },
+   {
+    "file": "gucci-dive-3-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "8ac8dc5f849b732fd9f9e24a598d62c8846d84332ad272a97c2b585a6d0a0e0e",
+    "bytes": 341592,
+    "stored": "20261224-203309-c-gucci-dive-3-motion.webp"
+   }
+  ]
+ },
+ "moncler-mondogenius": {
+  "sheets": [
+   {
+    "file": "moncler-mondogenius-1-visit.webp",
+    "stills": [
+     1,
+     9
+    ],
+    "sha256": "197f138d7824255b79a46d481149d2d78fc62dc15e5e87d8533885a1ecf81623",
+    "bytes": 215050,
+    "stored": "20261224-203357-c-moncler-mondogenius-1-visit.webp"
+   },
+   {
+    "file": "moncler-mondogenius-2-motion.webp",
+    "stills": [
+     10,
+     21
+    ],
+    "sha256": "9c89908a063c3ff9d3fca46c0c6f614af9179482b7946ea6e18278ce3c610173",
+    "bytes": 291564,
+    "stored": "20261224-203400-c-moncler-mondogenius-2-motion.webp"
+   },
+   {
+    "file": "moncler-mondogenius-3-phone.webp",
+    "stills": [
+     22,
+     25
+    ],
+    "sha256": "94fa63ed87029b78359d196d6fc9594eaca69d6a2be707b5ece900ce5bc33980",
+    "bytes": 78454,
+    "stored": "20261224-203401-c-moncler-mondogenius-3-phone.webp"
+   }
+  ]
+ },
+ "chartogne-taillet": {
+  "sheets": [
+   {
+    "file": "chartogne-taillet-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "12fbbf6ba80a656cd095f315160a26288c2e552ccc4b5b4080591354414f4ade",
+    "bytes": 298814,
+    "stored": "20261224-203951-c-chartogne-taillet-1-visit.webp"
+   },
+   {
+    "file": "chartogne-taillet-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "bfc32f3bb1928a19b1a4f2efc345a0c5e09de00c85825f2d8fccd687bf69dfc2",
+    "bytes": 260222,
+    "stored": "20261224-203959-c-chartogne-taillet-2-motion.webp"
+   },
+   {
+    "file": "chartogne-taillet-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "e9d424c748e18d4c34756746f063bf5ac9803b99ab0f4dff4d585c8e2355e880",
+    "bytes": 117088,
+    "stored": "20261224-204001-c-chartogne-taillet-3-phone.webp"
+   }
+  ]
+ },
+ "santioni-spirits": {
+  "sheets": [
+   {
+    "file": "santioni-spirits-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "fc11c753279f84d1752034d5e7a6a831470dfc39444cef682ddad709cf1d48a4",
+    "bytes": 436726,
+    "stored": "20261224-204212-c-santioni-spirits-1-visit.webp"
+   },
+   {
+    "file": "santioni-spirits-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "229af88858e3dea4a2f7ff0843ad1ce43e07d989a803cca20e5d6e2d355a9267",
+    "bytes": 369246,
+    "stored": "20261224-204221-c-santioni-spirits-2-motion.webp"
+   },
+   {
+    "file": "santioni-spirits-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "1482e728dbebd0232730d25f5a00e2d279078447b4006baa28d5bedbc580c256",
+    "bytes": 132298,
+    "stored": "20261224-204223-c-santioni-spirits-3-phone.webp"
+   }
+  ]
+ },
+ "kombu": {
+  "sheets": [
+   {
+    "file": "kombu-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "e6bfd38316514dee12a3c2f281d5e8b0aafd96d166d61b4e262d6e7f70239205",
+    "bytes": 206248,
+    "stored": "20261224-204653-c-kombu-1-visit.webp"
+   },
+   {
+    "file": "kombu-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "889fff6ac126e09106d8c1ffb3291aedac1c4b26194a1ede8544f9f3298cb5b8",
+    "bytes": 184152,
+    "stored": "20261224-204659-c-kombu-2-motion.webp"
+   },
+   {
+    "file": "kombu-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "4888160e100dfb9d792b08de83a43a1471695c66502e05b4b1530efd102af7aa",
+    "bytes": 66732,
+    "stored": "20261224-204701-c-kombu-3-phone.webp"
+   }
+  ]
  }
 }
