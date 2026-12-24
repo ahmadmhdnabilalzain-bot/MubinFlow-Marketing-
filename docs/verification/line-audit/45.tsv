@@ -40,7 +40,7 @@ skills/web-developer/library/bar/atlas-eleken.md	267	36653e3a8019	-	0	Records cr
 skills/web-developer/library/bar/atlas-eleken-2.md	253	c363ca2b723b	-	0	Records craft, phone behaviour and faults of Eleken sites two
 skills/web-developer/library/bar/atlas-lapa.md	261	cd170c4a7c13	-	0	Records craft and faults of Lapa sites two to thirty-one
 skills/web-developer/library/bar/atlas-lapa-2.md	263	b89ef68cac8d	-	0	Records craft and faults of Lapa sites thirty-two to sixty-six
-skills/web-developer/library/craft/index.md	153	64287085e052	-	0	Routes a layout, type, motion or 3D problem to its recipe
+skills/web-developer/library/craft/index.md	153	64287085e052	be91382f5e7b	6	Routes a layout, type, motion or 3D problem to its recipe
 skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	ceffe94e91e9	1	Decides when splat walk-throughs fit and sets their weight budget
 skills/web-developer/library/craft/3d-gltf-animation.md	43	34ea01e062f1	-	0	Plays model clips with one mixer, reduced motion and cleanup
 skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	-	0	Loads and normalises openly licensed models with licence records
@@ -54,3 +54,15 @@ skills/web-developer/library/craft/3d-product-screens.md	71	fd9151fd183b	-	0	Kee
 skills/web-developer/library/craft/3d-scroll-scene.md	81	1ffc2c2e9660	-	0	Drives a camera from native scroll without blanking panels
 skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	-	0	Recreates fanned cards, spring books, wire sphere and clay grids
 skills/web-developer/library/craft/3d-studio-look.md	86	4aa2d840e24b	-	0	Lights scenes with one HDRI, key, rim and soft floor
+skills/web-developer/library/craft/art-ordering.md	203	3f2b6b9e9c63	0efa5a8beccc	3	Orders every picture, loop, model and sound before building
+skills/web-developer/library/craft/review-loop.md	145	6407ae2bc91b	-	0	Runs three filmed critique rounds on premium pages
+skills/web-developer/library/craft/study-set.md	87	df571523368b	f956cdabe270	1	Sets weekend or agency-scale grade from studied award sites
+skills/web-developer/library/craft/study-set-art.md	184	34af159c5e49	9a60d6a73c5a	2	Studies seven art-led sites and what matching them needs
+skills/web-developer/library/craft/study-set-type.md	134	a489cd2cec7d	9fd99e52cc25	1	Studies five type and idea sites with nearest recipes
+skills/web-developer/library/craft/study-set-3d.md	207	bbcc6c5b088d	-	0	Studies eight shader, authored 3D and custom engine sites
+skills/web-developer/library/craft/gpu-studio.md	161	32ba062165c4	11660b58ee66	1	Orders generated photography and Blender shots through host tools
+skills/web-developer/library/craft/licence-traps.md	52	2b7437001776	-	0	Checks tool and code licences before paid client work
+skills/web-developer/library/craft/css-anchor-positioning.md	102	ad63cba2357c	-	0	Positions menus and tooltips with CSS anchors, sheet fallback
+skills/web-developer/library/craft/css-sizing-text.md	97	7dcaa9e11b71	-	0	Animates auto height, grows textareas and balances headline wrapping
+skills/web-developer/library/craft/svg-for-sites.md	187	0d28c74922d8	-	0	Draws, animates, optimises and sanitises SVG safely on sites
+skills/web-developer/library/craft/spatial-starter.md	106	250849f6b2c3	009ebb3b93f2	3	Seeds a scroll-camera 3D hero and swaps its subject
