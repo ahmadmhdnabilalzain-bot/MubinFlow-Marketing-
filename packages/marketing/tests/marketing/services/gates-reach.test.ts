@@ -58,7 +58,7 @@ describe("reach 1: no gate can say not run", () => {
   });
   it("a measurement plan's key events and retention are read", async () => {
     const r = await marketingRunPackGates("measurement-plan", {
-      consent: { retentionMonths: 2 }, events: { list: [{ keyEvent: true,
+      consentPrivacy: { retentionMonths: 2 }, events: { list: [{ keyEvent: true,
         event: `lead_${"x".repeat(40)}` }] } });
     expect(r.faults.join()).toMatch(/over 40 characters/);
     expect(r.advice.join()).toMatch(/Retention is 2/);
@@ -91,5 +91,14 @@ describe("reach 4: an Arabic headline on a picture", () => {
     const said = [...r.faults, ...r.advice].join();
     expect(said).not.toMatch(/English has/);
     expect(said).toMatch(/Arabic has 8 words/);
+  });
+});
+
+describe("reach live: a redirect page is not a page", () => {
+  it("is not held to a heading or a viewport", async () => {
+    const r = await marketingRunSiteGates([{ path: "index.html", content:
+      '<html><head><meta http-equiv="refresh" content="0; url=/en/">'
+      + "</head></html>" }]);
+    expect(r.faults.join()).not.toMatch(/index\.html/);
   });
 });

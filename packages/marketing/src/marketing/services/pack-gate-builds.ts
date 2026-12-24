@@ -79,7 +79,7 @@ const tracking: Adapter = (m, body) => {
   const keyEvents = list(rec(body.events).list)
     .filter((e) => e.keyEvent === true).map((e) => str(e.event));
   const flags: Flag[] = m.checkPlan!({ consent: { mode: "none" }, ga4: {
-    keyEvents, retentionMonths: rec(body.consent).retentionMonths } });
+    keyEvents, retentionMonths: rec(body.consentPrivacy).retentionMonths } });
   tell(f, flags, ["key events"], true);
   tell(f, flags, ["retention"], false);
   return f;
@@ -94,13 +94,16 @@ export const BUILD_GATES: Record<string, Adapter> = {
 export type BuiltFile = { path: string; content: string };
 type SiteGate = (mod: Parameters<Adapter>[0], files: BuiltFile[]) => Found;
 
+/** A page that only sends the reader on has nothing to check. */
+const REDIRECT = /<meta[^>]+http-equiv=["']?refresh["']?/i;
 const CSP = /content-security-policy:\s*(.+)/i;
 
 const rich: SiteGate = (m, files) => {
   const f = none();
   const scripts = files.filter((x) => x.path.endsWith(".js"))
     .map((x) => x.content).join("\n");
-  for (const page of files.filter((x) => x.path.endsWith(".html"))) {
+  for (const page of files.filter((x) => x.path.endsWith(".html")
+    && !REDIRECT.test(x.content))) {
     for (const x of m.checkPage!(page.content, scripts)) {
       (x.level === "fail" ? f.faults : f.advice)
         .push(`${page.path}: ${x.id}: ${x.msg}`);
