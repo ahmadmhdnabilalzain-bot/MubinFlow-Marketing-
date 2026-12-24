@@ -102,3 +102,7 @@ Before and after of each mend, left is before:
 `make-blender-stills/before-after-1-facets.jpg` (close crop),
 `-2-pale-base.jpg`, `-3-label.jpg`, `-4-place.jpg`. The place still's wall is
 now deep green, not beige.
+
+Afterwards `camera.md`, `export.md`, `faults.md`, `from-photo.md`, `when.md`
+and `MAP.md` had long lines wrapped and two table rows shortened. No script
+or figure changed. `clean-pool-shape.mjs check` run again: ok.
