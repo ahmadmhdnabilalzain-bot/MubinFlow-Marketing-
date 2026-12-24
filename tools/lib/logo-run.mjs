@@ -175,7 +175,7 @@ async function openFaults(sheet, files) {
     slugOf(sheet.tradeName.en), ar) : []];
 }
 
-function listKit(dir) {
+export function listKit(dir) {
   const root = path.join(dir, 'kit');
   const out = [];
   const walk = (d) => {
