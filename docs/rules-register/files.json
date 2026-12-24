@@ -89457,7 +89457,7 @@
   },
   {
    "id": "skills/performance-lead/library/g1/bigquery-ad-data.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "results must be joined to ⏎ Rule: build a warehouse only ",
@@ -89560,12 +89560,12 @@
   },
   {
    "id": "skills/performance-lead/library/l1/billing.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-campaigns",
    "words": [
-    "partner with the lowest role that works. Never the ",
-    "reverse. ⏎ 5. Never share one login; add people with their ",
-    "own addresses."
+    "from the client's Connect button, at the lowest role that ",
+    "works. Never the ⏎ person; never a condition of the work ",
+    "[judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89896,12 +89896,12 @@
   },
   {
    "id": "skills/performance-lead/library/m14/team-and-commercial.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "For reading a client's other contracts; not a service we ",
-    "sell. Never ⏎ a hybrid, which carries a bonus we never ",
-    "offer."
+    "sell. Never quote a ⏎ For reading a client's contract with ",
+    "another party; we never offer or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90174,7 +90174,7 @@
   },
   {
    "id": "skills/performance-lead/playbooks/planted-flaw-read.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "flaw must point to a line, and a clean artifact must come ",
@@ -90275,8 +90275,8 @@
    "kinds": "social-campaigns",
    "words": [
     "strategy must name where the rest comes from (organic, ",
-    "referral, ⏎ CRM email, retention) or lower the goal. Do ",
-    "not stretch CPA."
+    "referral, ⏎ the client's own CRM email, retention) or ",
+    "lower the goal. Do not stretch CPA."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90371,8 +90371,8 @@
    "kinds": "social-campaigns",
    "words": [
     "1-day view [S13]. Read the ad set; do not assume. ⏎ say ",
-    "who is looking and when the answer comes. Never state a ",
-    "cause"
+    "that we are looking and when the answer comes. Never state ",
+    "a cause"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93227,9 +93227,9 @@
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "and the others). One build sheet per platform. A person ",
-    "must be able to ⏎ turns on, never the author. A sheet that ",
-    "says \"enabled\" at upload"
+    "and the others). One build sheet per platform. It must be ",
+    "complete ⏎ turns on, never the author. A sheet that says ",
+    "\"enabled\" at upload"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -93274,9 +93274,9 @@
    "rules": 12,
    "kinds": "social-campaigns",
    "words": [
-    "never a shared login. Work from exports. Each entry: use, ",
-    "reports, ⏎ campaigns, 25 drafts [S24][S45]; ads per group ",
-    "at most"
+    "checklist lists what is covered); never an invite or ",
+    "shared login. Work from ⏎ campaigns, 25 drafts [S24][S45]; ",
+    "ads per group at most"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -33,7 +33,7 @@ outcome.
 - **Demand.** Searches, local market size or audience in the area
   served. The source is a keyword planner export, a platform audience
   estimate, a public statistic or the client's own enquiry log; the
-  client's account holder exports the planner and pastes it in. Name
+  client's account holder sends screenshots of the planner. Name
   the source and
   date. Platform estimates are modelled and overlap; do not add them
   across platforms [judgment].
@@ -75,11 +75,11 @@ say so and choose a bigger lever or a proxy.
 
 ## Tools
 - **Keyword planner, platform audience tools:** the demand figure. The
-agent cannot log in; the client's account holder or the PPC specialist exports
-  it.
+agent cannot log in; the client's account holder sends screenshots, or the PPC
+  specialist reads it.
 - **Sheets:** the chain and score table
   ([spreadsheets](spreadsheet-methods.md)); the agent writes the
-  formulas and the client's account holder pastes the data.
+  formulas and works from the screenshots.
 - **Market reports:** read only what the web fetch tool can open;
   otherwise mark `[unverified]` and ask the Account Manager.
 

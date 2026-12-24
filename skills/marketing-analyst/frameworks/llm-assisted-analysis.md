@@ -34,8 +34,8 @@ check proves.
    [personal data in reports](personal-data-reports.md).
 7. **Do not let the model decide significance.** Run the test in
    [signal vs noise](signal-vs-noise.md) yourself.
-8. **Say when a model helped.** The method note names the step and the
-   check.
+8. **Record when a model helped.** The internal method note names the
+   step and the check; none of it goes to the client.
 
 ## Worked mini-example
 

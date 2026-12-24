@@ -2,8 +2,9 @@
 
 Verified: 2026-12-06
 
-Access arrives through the client's access checklist as granted roles;
-never a shared login. Work from exports. Each entry: use, reports,
+Access comes from the client's Connect button and yes (the access
+checklist lists what is covered); never an invite or shared login. Work from
+exports. Each entry: use, reports,
 limits, API, pitfalls.
 
 ## Google Ads and Google Ads Editor

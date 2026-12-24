@@ -16,11 +16,11 @@ Marks: `[M]` must be settled before signing; the rest are notes.
 
 - [M] Who is the contracting party with each platform: the client's
   own ad accounts, where it pays on its own card. Ad spend is never
-  re-billed by us; an agency-owned account is a fault to flag, with the
-  agency as an admin so an exit is clean [judgment].
+  re-billed by us; an agency-owned account is a fault to flag; our
+  access is by Connect, so an exit is clean [judgment].
 - [M] Scope in plain words: channels, deliverables, rounds of
-  revision, reports, meetings, response times, languages (Arabic
-  and English), what is out of scope and how a new order is priced
+  revision, reports, meetings, response times, languages (as the client
+  chose them), what is out of scope and how a new order is priced
   and signed.
 - Named people or roles; replacement rules.
 
