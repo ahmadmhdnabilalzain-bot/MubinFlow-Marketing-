@@ -830,8 +830,8 @@ The owner's words are in
 
 ### 4du. Product name and home (owner, 2026-12-11)
 
-- **Owner's words**: "Btw the app will be "mubinflow - marketing" And it will
-  on the same website of "www.mubinflow.ae" as an app extension"
+- **Owner's words**: "Btw the app will be \"mubinflow - marketing\" And it will
+  on the same website of \"www.mubinflow.ae\" as an app extension"
 
 - **Owner, same day**: "MubinFlow - Marketing This way": the name is confirmed
   with these capitals.
@@ -2739,7 +2739,7 @@ The owner's words are in
 - **4ou** (2026-12-18) Owner: the description is "literally a full
   breakdown of the video ... length with caption, hooks, transition
   details, effects, sfx, vfx, literally everything". Rule: every note
-  carries the full section list (unit w-motion-notes); "none" only
+  carries the full section list (unit w-motion-notes); the word none only
   where code confirms it; Arabic words are read by Claude, not Gemini.
 - **4ov** (2026-12-18) Owner, on the second test video (a product launch film,
   kept in the private repo as lab/owner-tests/videos/gpt-astra-intro.mp4): "gpt
@@ -4146,7 +4146,7 @@ The owner's words are in
   the staging run. Reads against the live account are allowed; no post,
   connect, move or disconnect without the owner's word.
 - **4xd** (2026-12-21) Owner: "once you finish the current running
-  tasks. we should finish website upgrade first. "mubinflow.ae"".
+  tasks. we should finish website upgrade first. \"mubinflow.ae\"".
   Rule: the order of work changes: the running units finish and merge,
   the full suite goes green (4vx), then our own site (mubinflow.ae,
   order mubinflow-ae-site, 4wq) is made through the coded flow before
@@ -5112,7 +5112,7 @@ The owner's words are in
   visuals. Then start injecting the study of websites we did, double check
   conflicts again for websites after adding them. Confirm agents are having
   full access and utilizing the pool perfectly, then start upgrading my
-  website "mubinflow.ae"". Rule: this is the order of work, each step
+  website \"mubinflow.ae\"". Rule: this is the order of work, each step
   finished before the next is called done. Where two lines of the pool
   clash and no word of his settles it, the higher standard holds, in
   visuals above all; his own decisions stand, and no no of his is loosened

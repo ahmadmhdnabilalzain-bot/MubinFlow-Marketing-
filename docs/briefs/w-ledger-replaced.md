@@ -16,7 +16,9 @@ new one in the same call.
 
 1. For each of the 75: read the old entry, the later ones and the settled
    answer (`org/settled/README.md` above all). Decide wholly or in part.
-   Wholly: `"gone": "all"`. In part: patterns that match only the ended
+   Wholly: `"gone": "all"`, and name it as "to remove" in your report: the
+   lead takes the entry out of the ledger (4uh, `docs/ledger/removed.md`).
+   In part: patterns that match only the ended
    half, and check the half still in force keeps reaching its agents. Where
    the finding is wrong, say so and leave it out. Never drop a rule in
    force: when unsure, part, not all.
