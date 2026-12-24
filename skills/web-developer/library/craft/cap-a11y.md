@@ -165,12 +165,12 @@ export function heroMode(state) {
 
 ### 5. Weight budget and carbon per view
 
-Budgets (wire bytes, brotli text) enforced by the audit:
-full 200 KB, reduced 75 KB, lite 80 KB. Carbon from the Sustainable
-Web Design model v4 [S39581]: 0.300 kWh/GB (0.067 data centre,
-0.072 network, 0.161 device, operational plus embodied), grid 494
-gCO2e/kWh (global default, replace with a local value if known),
-75% new visitors, 25% returning with 2% cached (our assumption).
+Budgets (wire bytes, brotli text) are aims the audit reports:
+full 200 KB, reduced 75 KB, lite 80 KB; size alone fails nothing. Carbon from
+the Sustainable Web Design model v4 [S39581]: 0.300 kWh/GB (0.067 data centre,
+0.072 network, 0.161 device, operational plus embodied), grid 494 gCO2e/kWh
+(global default, replace with a local value if known), 75% new visitors, 25%
+returning with 2% cached (our assumption).
 
 | Scenario | HTML | CSS | JS | Images | Total KB | mg CO2e |
 |---|---|---|---|---|---|---|
@@ -205,7 +205,8 @@ shows the order of magnitude only.
 Phone: header holds brand and Menu only; theme and motion controls
 live in the collapsed panel (a three-row header ate 170 px of 812).
 Square poster (1:1) above 3D on phones, camera pulled back for
-aspect under 1.2 so the ring and sphere stay in frame. Reduced: still
+aspect under 1.2 so the object stays in frame. We do
+not make ring or sphere heroes (5bc). Reduced: still
 poster plus fades; shots `reduced-*` next to `full-*`.
 
 ## Audit result (`reports/REPORT.md`)

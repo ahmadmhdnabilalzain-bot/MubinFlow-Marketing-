@@ -1,8 +1,8 @@
 # Lines kept apart
 
 Ad spend is not here: it is the client's own money, paid on the
-client's own card, and never on the agency's quotation or invoice
-(LEDGER 4gr). A quotation may state the client's planned ad budget as
+client's own card, and never on the agency's sheet or invoice
+(LEDGER 4gr). The sheet may state the client's planned ad budget as
 information, outside every total.
 
 Use for what is listed beside the sheet total, at what it costs the
@@ -26,7 +26,7 @@ source; printing and other bought-in services use the three-source rule. A
 supplier's written quote for those counts as one of the three dated sources,
 not as the price: find two more, take the higher, and keep the quote's
 validity and lapse date. Fewer than three readable: no line, and the
-quotation waits.
+sheet stays incomplete.
 
 ## Rules
 - At cost and outside the total: these lines are shown apart from

@@ -197,3 +197,6 @@ row shows 0 faults although it has these (mended).
   line 391; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+- `skills/taste/benchmark.md` line 13: said "Use platform ad libraries and
+  public feeds."; now "Use platform ad libraries and public feeds. The visual
+  bar is also set from the biggest in the field worldwide (4ax)."; 4ax.

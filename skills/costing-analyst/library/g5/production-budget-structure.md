@@ -55,7 +55,8 @@ order:
    sized by how open the scope is: 5% known, 10% mixed, 15% open
    [judgment]; the estimating-science unit sets the
    classes. Trap: spending contingency on a client
-   change; a change is priced as a change.
+   change; there is no paid change beyond the
+   included rounds (4qr, 5ba).
 4. **Day-count rule.** Cost the day the crew is booked, with prep,
    shoot and wrap days each at their own rate. Start: a half day
    is billed as a half only if the supplier quotes it so. Trap:

@@ -13,10 +13,10 @@ confirms every claim, and no compliance is claimed.
 
 ## Map
 
-- How to use a list, line 21; Property, 29; Finance and money, 58; Health and
-  disability, 85; Food, restaurants and Ramadan offers, 104; Government and
-  public service, 127; Schools and education, 140; Choosing the depth of a
-  read for a sector line, 151.
+- How to use a list, line 21; Property, 29; Finance and money, 62; Health and
+  disability, 89; Food, restaurants and Ramadan offers, 108; Government and
+  public service, 131; Schools and education, 144; Choosing the depth of a
+  read for a sector line, 155.
 
 ## How to use a list
 
@@ -54,6 +54,10 @@ title and return; starting point, grid cells 2 and 4; depart when the
 client's approved wording holds the claim (read it, mark "client's
 wording"); trap, passing a line because the editor fixed the grammar.
 Result: cell 2 yes returns `unsure` with the claim named.
+
+An advertisement about a specific property needs its advertising permit
+(in Dubai from Trakheesi, with the permit number and QR code): ask the
+client for it (4hb).
 
 ## Finance and money
 
@@ -169,7 +173,8 @@ Raseef Realty (invented): `بيت العمر بملكية حرة وعائد مض
 الله.` Grid: cell 2 yes (title and return claims), cell 4 yes (a
 blessing as a sales tag), cell 5 no, cell 6 cannot say. Verdict:
 `refused-risky`, level 1 for the blessing; claim named too. Fix:
-`مشاريع على الخارطة بحساب ضمان مسجّل.` The editor takes or leaves it.
+`مشاريع على الخارطة.` Add an escrow or registration claim only where
+the client's own answer gives it (4ze). The editor takes or leaves it.
 
 ## Failure modes
 

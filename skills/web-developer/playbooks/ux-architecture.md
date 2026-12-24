@@ -79,11 +79,12 @@ an unproven structure, because colour hides structural faults. [judgment]
   put the offer, proof and primary action there. [S190]
 - Fewer form fields beat fewer steps: the average checkout was 5.1
   steps and 11.3 fields, and 17% of users had abandoned because of
-  complexity. [S191] A first enquiry form has 3 to 5 fields
+  complexity. [S191] A first enquiry form has 3 to 6 fields
   [judgment]; remove any field nobody reads.
 - One primary action per screen; the same label for the same action
   everywhere.
-- Mirror the whole layout for Arabic from the wireframe stage, not
+- Where Arabic is chosen (5bf), mirror the layout from the wireframe
+  stage, not
   after visual design. See
   [bilingual RTL](bilingual-rtl-pages.md).
 
@@ -99,10 +100,10 @@ an unproven structure, because colour hides structural faults. [judgment]
 
 ## Tools
 
-- Figma, FigJam: the client's designer or graphic-designer draws them; the agent
+- Figma, FigJam: the graphic-designer draws them; the agent
   writes the sitemap as an indented list, flows as numbered steps with
   decision points, and wireframes as a block-by-block outline (block,
-  heading, content, action, state) that the designer draws.
+  heading, content, action, state) that the graphic-designer draws.
 - Figma also publishes prototypes and sites; the agent does not run
   them. It reviews screenshots or the live link with `site_look`.
 - Not available to the agent: drawing, clicking through a prototype.
@@ -110,8 +111,8 @@ an unproven structure, because colour hides structural faults. [judgment]
 ## Quality gate
 
 Sitemap with a job per page; each key flow has entry, error and exit;
-mobile and Arabic wireframes exist; one primary action per template;
-labels checked by the agent-run tree test or by search-term
+mobile wireframes exist, and Arabic ones where chosen (5bf); one primary action
+per template; labels checked by the agent-run tree test or by search-term
 evidence, else marked UNVERIFIED.
 
 ## Failure modes

@@ -69,10 +69,10 @@ not a substitute for the instruction [judgment].
 
 ## Arabic and audience
 
-The public is Emirati, Arab and expatriate; services must work in
-Arabic and English at least. Write the languages the client chose for
-the order (5bf); Urdu, Hindi or another beyond English and Arabic is
-marked "not Arabic-checked" (4rk).
+The public is Emirati, Arab and expatriate; ask the client which
+languages the entity's service must carry. Write the languages the client chose
+for the order (5bf); Urdu, Hindi or another beyond English and Arabic is marked
+"not Arabic-checked" (4rk).
 
 - **Which leads:** where both are chosen, Arabic leads: write it first,
   from the entity's legal or service text, then the English; do not

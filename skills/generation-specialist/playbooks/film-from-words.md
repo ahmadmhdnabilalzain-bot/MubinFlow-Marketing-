@@ -36,9 +36,8 @@ anatomy](../frameworks/prompt-method.md).
 5. If the subject recurs in other shots, do not generate it from words
    again: attach it by reference (reference to video) [judgment]. Done when
    no recurring subject is described afresh in two assets.
-6. Set the aspect ratio as a field (text to video has one; default 16:9, so
-   set 9:16) [judgment]. Done when the field is set; a vertical piece with a
-   16:9 default is the commonest first-attempt loss.
+6. The aspect ratio follows the first picture: make it 9:16 for a
+   vertical piece [judgment]. Done when the picture has the ratio.
 7. Add the audio line and the exclusions: no subtitles, no text, no music
    when a music bed is added later [judgment].
 8. No Flash or cheaper model (`LEDGER.md` 4db): settle the camera move
@@ -51,13 +50,12 @@ anatomy](../frameworks/prompt-method.md).
 
 ## Choosing
 
-- Single arc, 2 to 6 beats of 2 to 3 seconds: one prompt of five
-  layers.
+- Single arc of one or two beats: one prompt of five layers.
 - Over 15 seconds or over two beats: stages, each with an end state a
   reviewer can see.
 - A recurring subject: attach it by reference; never describe it afresh.
-- Near alternative: film from a still; try it first, since it leaves
-  less of the look to the model.
+- Always with an accepted first picture ([film from a
+  still](film-from-a-still.md)); these words only direct its movement.
 
 ## Decision points
 
@@ -79,7 +77,7 @@ audio decision made; the movement test is the only trial (5ax).
 
 ## Output
 
-The asset row with `kind: film-from-words`, `promptData` as the layers or
+The asset row with `kind: film-from-still`, `promptData` as the layers or
 stages, `settings` including the ratio and the audio flag.
 
 ## Failure modes

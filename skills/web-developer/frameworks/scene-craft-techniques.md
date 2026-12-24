@@ -17,8 +17,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
 - The first view is real HTML text and a poster, never an empty DOM.
 - A block-list screen ("browser not supported") is forbidden: a
   device we cannot grade gets the poster and the full text.
-- A first view over its written budget is refused; the scene loads
-  after it under its own budget.
+- The first view loads first; a budget is an aim, never a refusal
+  on size alone (5bb). The scene loads after, under its own budget.
 
 ## The techniques, each with its open tool and test of done
 
@@ -38,7 +38,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
 3. **Environment-lit and matcap-lit objects.** A glossy object lit by
    one small HDR map or a matcap texture needs no real lights.
    - Tool: three.js `PMREMGenerator`, `MeshMatcapMaterial`. Matcaps
-     are drawn by the team or generated; never taken from a site.
+     are made by the picture model; never taken from a site.
    - Done when: the object holds its look at pixel ratio 1.5 on a
      mid phone at 30 frames a second or better.
 4. **Instanced particles.** Dust or petals over a real picture as one
@@ -73,8 +73,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
    - Done when: the same words are in HTML for readers and search,
      and the Arabic passed the automated Arabic checks
      (text hygiene and dialect markers; steps in
-     `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
-     .
+     `skills/arabic-editor/playbooks/run-the-arabic-gate.md`).
 9. **Virtual scroll is refused by default.** A page that traps the
    wheel and hides the native scroll bar breaks find, anchors, the
    keyboard and zoom. Use native scroll with a sticky stage; a camera-led

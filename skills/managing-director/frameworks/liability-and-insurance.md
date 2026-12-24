@@ -78,12 +78,12 @@ hold. Tie the cap to fees, and to cover only if cover is held.
 
 ## Penalties and service credits
 
-- A late-delivery penalty is declined; the agency offers dated
-  milestones and re-planning, because the court may reduce a penalty
-  and the agency's payment in advance is final (4qr) [S5801].
+- A late-delivery penalty is declined; the agency offers re-planning
+  (no promised dates outside social, 4xm), because the court may reduce a
+  penalty and the agency's payment in advance is final (4no) [S5801].
 - A service credit (a refund in effect) is declined for the same
   reason; the nearest alternative is re-performance of the deficient
-  work within 5 working days.
+  work.
 - Where a buyer's paper insists on liquidated damages, decline: it moves
   money by hand. Offer re-performance, or do not bid.
 
@@ -118,10 +118,9 @@ hold. Tie the cap to fees, and to cover only if cover is held.
 - **Cap at 12 months' fees plus a separate data cap**: fits CRM,
   email, lead forms. Misfit: a one-off logo, where it adds length.
 - **Higher cap with cover and logged checks**: fits a regulated sector
-  or a large buyer that will pay for it through the sheet's longer
-  checks. Misfit: any brief where the agency holds no cover and the
-  buyer needs a certificate; decline with the reason and offer the
-  standard cap.
+  or a large buyer; the price stays the catalogue's (4ml, 4qy). Misfit: any
+  brief where the agency holds no cover and the buyer needs a certificate;
+  decline with the reason and offer the standard cap.
 - **Uncapped**: declined every time with one sentence (the cap cannot
   be removed, the carve-out covers fraud and gross fault) and the
   nearest alternative: a higher cap.

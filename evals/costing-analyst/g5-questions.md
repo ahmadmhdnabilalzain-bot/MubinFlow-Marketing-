@@ -84,7 +84,8 @@ File: library/g5/licence-chain-costing.md
 ### G5-Q12 (expert)
 Why is a contingency spent on a client change wrong?
 
-Expected: A change is priced as a change; contingency covers unknowns in scope.
+Expected: Contingency covers unknowns in the agreed scope only; beyond the
+included rounds there is no further change (4qr, 5ba).
 
 File: library/g5/production-budget-structure.md
 
@@ -191,8 +192,8 @@ Expected: Short term UAE only; a buy-out pays for years not used.
 File: library/g5/talent-usage-and-buyouts.md
 
 ### G5-Q26 (selection)
-Brief: a 30-second TV spot needs music. Library standard social tier or
-extended?
+Brief: the client strictly asks for a library track on a 30-second TV
+spot. Standard social tier or extended?
 
 Expected: Extended: TV needs the extended audio tier; social tier is not valid.
 
@@ -208,15 +209,16 @@ File: library/g5/print-runs-and-wastage.md
 ### G5-Q28 (selection)
 Brief: a restaurant opening with a tight budget. One micro creator or a macro?
 
-Expected: One micro, organic only; a macro's reach exceeds what the venue can
-serve.
+Expected: Neither is ordered: creator work waits until enough talent is
+registered (4wc, 4so); advice only, and one micro is the advice.
 
 File: library/g5/influencer-and-creator-fees.md
 
 ### G5-Q29 (selection)
 Brief: one product shot, half a day. Full sectioned bid or one quote?
 
-Expected: One all-in quote; no sections to compare; a bid hides nothing here.
+Expected: We order no shoot yet (4wc). Advice to a client booking their
+own: one all-in quote; no sections to compare.
 
 File: library/g5/production-budget-structure.md
 
@@ -232,7 +234,7 @@ File: library/g5/stock-and-font-licence-costing.md
 Brief: a client with an owner relationship buys billboards. Via agency or
 direct?
 
-Expected: Direct at net may suit; via the agency suits a client without a
-media account.
+Expected: Neither is ours: outdoor is advice only (4vi). The client buys,
+direct at net or through their own media agency; we take none of it.
 
 File: library/g5/ooh-press-net-from-card.md

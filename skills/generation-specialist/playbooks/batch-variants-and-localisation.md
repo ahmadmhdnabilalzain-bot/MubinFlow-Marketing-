@@ -20,8 +20,8 @@ Copywriter and Arabic Editor, the reserve.
 
 - First wave of 3 to 5 variants on two real axes; the rest only after
   the first wave is accepted and read.
-- Reframe or outpaint to a new ratio: where the subject survives;
-  re-make from the anchor only when crop and extend fail the accept rows.
+- Crop to a new ratio where the subject survives; re-make from the
+  anchor only when the crop fails the accept rows.
 - Language versions: Arabic and English laid by the renderer, not drawn.
 Near alternative: cosmetic copies (colour or crop alone); not allowed,
 they test nothing.
@@ -44,25 +44,24 @@ they test nothing.
 5. Give each variant a cost line: its estimate, its attempts (1 or 2), and
    its stop. A variant over its cap is dropped, not rescued.
 6. Generate the base ratio once, then resize that same piece
-   (`LEDGER.md` 4df): reframe the film with the host's Reframe where the
-   subject survives; for a still, crop where the key area survives, or
-   extend with the host's Outpaint to the new ratio [S31]. Never crop a
+   (`LEDGER.md` 4df): by a plain crop where
+   the key area survives; the host's Reframe and Outpaint use models
+   outside our list, so they are not used (4pa, 4zm). Never crop a
    face or a product label. A re-make at the new ratio from the same
-   anchor is the stated fall-back, used only when crop and extend fail
+   anchor is the stated fall-back, used only when the crop fails
    the placement's accept rows; the plan names it and its cost. Test
    that the key area still sits in each placement's safe zone
    (`platform-specs`).
 7. Language is a separate asset, not a swap. Arabic is right-to-left: the
    layout, the clean area and the voice change. The Arabic is laid by the
    renderer ([rule](../frameworks/arabic-in-images.md)). For voice, make the
-   Arabic voice-over its own asset, planned at about 2 words a second and
+   Arabic voice-over its own asset, planned at about 2.5 words a second and
    then timed. The voice
    is laid with the mouth off screen or closed, or the shot is made again
    with the speech in it; no lip-sync tool moves a mouth on a finished
    clip [judgment]. The Arabic passes the attested-usage voice step.
-8. Run a sample check, not a skim. Check 100 per cent of anchors, and a
-   named sample of the variants (at least one in five, and every one that
-   carries a person, a product label or a price). Done when the sheet shows
+8. Run a sample check, not a skim. Every anchor and every variant
+   is looked at and passed; none goes out unjudged. Done when the sheet shows
    which variants were looked at by whom.
 9. Write the disclosure and consent line once per anchor and carry it to
    every child; a variant of a real person's likeness needs the same
@@ -80,7 +79,7 @@ they test nothing.
 ## Quality gate
 
 Every variant has two named axes, a cost cap, a name that parses, and a
-checked sample; Arabic copy has passed the Arabic Editor.
+passing verdict; Arabic copy has passed the Arabic Editor.
 
 ## Worked example: Rimal Roastery, Ramadan box
 

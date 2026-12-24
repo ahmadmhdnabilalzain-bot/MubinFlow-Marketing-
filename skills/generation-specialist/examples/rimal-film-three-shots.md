@@ -61,11 +61,11 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - keep: framing, box and wall unchanged
   - motion: thin steam rises from one cup; nothing else moves
   - light: dusk window light from the left, constant
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no on-screen text
 - references: rr-still-1 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
-  generate_audio false (the music bed and voice are laid in the edit);
+  generate_audio false (the voice is laid in the edit);
   ratio follows the still
 - after: rr-still-1
 - estimate: 1400000 (2 attempts of 700000, 2027-03-02)
@@ -80,20 +80,21 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
 - purpose: S2 start frame, a woman at a window at dusk, seen from behind
 - kind: picture
 - model: Nano Banana 3, text with one style reference
-- why: a new photorealistic person from text and one style reference
-  [S3]; invented person, recorded for compliance review; model row,
-  2027-02-20
+- why: a photorealistic person from her accepted reference views (4zk)
+  and one style reference [S3]; invented person, recorded for compliance review;
+  model row, 2027-02-20
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
     a tall window at dusk, holding a small finjan cup in both hands.
-    She wears a plain long-sleeved dark dress and a plain headscarf. The
+    She wears a plain cream jumper, her hair tied back. The
     room is a modern living room with a low table; the city lights are
     soft and out of focus. Soft side light, shallow depth of field,
     natural colour, editorial style. Her face is not visible.
 - references: image 1: the style board, role: palette and light only; do
-  not use its subjects
+  not use its subjects; image 2: her accepted reference views (4zk)
 - settings: ratio 9:16; size 2K
-- after: none
+- after: none (a person is cast, her reference views accepted and on
+  file, before any scene of her: 4zk)
 - estimate: 340000 (2 attempts of 170000, 2027-03-02)
 - accept:
   - one woman, seen from behind, no face visible; hands holding the cup
@@ -113,7 +114,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - shot: locked camera, no movement
   - motion: she slowly lifts the cup a few centimetres and lowers it; the
     city lights flicker softly; one action only
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no text, no second person
 - references: rr-still-2 as the first frame
 - settings: duration 5; resolution 1080p; bitrate_mode high;
@@ -184,7 +185,7 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - the video begins from the first frame and reaches the last frame after
     one continuous action: the lid lifts and leans back; the camera is
     locked; nothing else moves
-  - audio: none asked; the field is off and the bed is laid later
+  - audio: none asked; the field is off and the voice is laid later
   - exclusions: no subtitles, no text, no hands
 - references: rr-still-3a as the first frame; rr-still-3b as the last frame
   (same ratio)
@@ -218,25 +219,6 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - no clipping; about 6 seconds with half a second of silence each end
 - attempts: 2
 
-### Asset rr-music-1
-- id: rr-music-1
-- purpose: M1, a warm instrumental bed, 15 seconds
-- kind: music
-- model: ElevenLabs music
-- why: music stays with ElevenLabs; instrumental only; rights as the
-  provider's terms say, checked by the sound designer
-- promptData: a warm instrumental with oud and soft percussion, slow, no
-  vocals, no words, 15 seconds, a gentle ending
-- references: none
-- settings: length 15 seconds; instrumental on; format as the host's list
-- after: none
-- estimate: 240000 (1 attempt)
-- accept:
-  - no vocals and no speech; tempo steady; no clipping
-  - a clean ending within 0.5 second of 15 seconds
-  - mood as brief: warm, not festive
-- attempts: 1
-
 ## Risks
 - rr-s1, rr-s3, box label drift in motion: trigger, the label differs from
   the photograph at the last frame; fall-back, composite the real box
@@ -263,21 +245,17 @@ request (`LEDGER.md` 5at) and are not shown here. The music bed
   - Rejected 2: a still with a pan on the bench. Why: the brief asks
     for steam and a hand. Tried: no.
   - Reopen when: the brief drops the hand.
-- rr-still-2: Chosen: Nano Banana 3 because the person is new and from text.
+- rr-still-2: Chosen: Nano Banana 3 because her accepted views hold.
   - Rejected 2: a supplied photograph of a person. Why: none cleared
     for this use. Tried: no.
   - Reopen when: a consent id is on file.
-- rr-voice-1, rr-music-1: Chosen: ElevenLabs because the voice and
-  the music stay in one licence.
+- rr-voice-1: Chosen: ElevenLabs for the voice.
   - Rejected 1: a second voice host. Why: a second licence to read for
     no gain. Tried: no.
-  - Rejected 2: library music. Why: the cue length and the film's cut
-    would not match. Tried: no.
-  - Reopen when: the client names a track.
 
 ## Total
-- Total: 6420000, within the reserve of 9000000
-- Over the reserve: Not applicable:
+- Total: 6180000, within the reserve of 9000000
+- Over the reserve: Not applicable
 
 ## Open items
 | Item | Owner | Due |

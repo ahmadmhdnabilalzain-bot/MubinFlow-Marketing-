@@ -386,3 +386,6 @@ Each entry: file, line as read, what it said, what it says now, why.
 
 - `skills/copywriter/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+- `skills/copywriter/frameworks/sector-government.md` line 72: said "services
+  must work in Arabic and English at least. Write"; now "ask the client which
+  languages the entity's service must carry. Write"; 5bf.

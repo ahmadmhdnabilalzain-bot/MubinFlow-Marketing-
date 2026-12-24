@@ -45,7 +45,7 @@ dated sheets, for the owner to price (no price: the owner sets it,
 4ml):
 
 - **Variant A, 12 posts and 1 film**: sheet USD 517.
-- **Variant B, 8 posts and 2 films**: sheet USD 545.
+- **Variant B, 8 posts and 2 films**: sheet USD 702.
   (A film costs more than a post; B keeps the films clinics asked for.)
 
 Either variant would sit inside the range if the owner priced it at an
@@ -55,20 +55,15 @@ that want it.
 ## Step 7: the discount audit
 
 The managing director passes on a clinic's ask: "three periods at 10% off,
-paid net 60". Neither is given: no discount, and payment is in full in
-advance (4qs). Equivalents, for the owner: 10% off is a 10% discount; net 60
-would add about 1.5% (60 days at 9% a year). Break-even lift for a 10%
-discount at an 80% margin: 14.3% more volume ([discounts and
-ladders](../frameworks/discount-ladder.md)). Answer: no discount; offer
-Variant B in a three-period term whose sheet spreads the one-off set-up (USD
-163): sheet 163 + 3 x 382 = 1,309 for the term; the cause is the set-up
-spread, not a discount; paid in full in advance.
+paid net 60". Neither is given: there is no discount (4ml) and payment is
+in full in advance (4qs). Answer: a smaller package (Variant B), never a
+lower price.
 
 ## Step 8: the hand-in
 
 One page to the managing director: the question; Van Westendorp on 12
 (exploratory) and the log (14 quotes); range 50 to 71 and the won-lost
 split; the rule price above the range; two variants with their
-sheets; the term variant with its cause; what was not tested (demand,
+sheets; what was not tested (demand,
 rivals' scope, other sectors); next step: add the form to the proposal
 flow and rerun at 100 answers or on 31 March 2027, whichever is first.

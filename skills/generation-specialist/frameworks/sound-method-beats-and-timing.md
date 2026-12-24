@@ -41,16 +41,16 @@ frame and every silence is marked as chosen.
 
 Time in frames at the clip's own rate, not at 30. The anchor film was 24
 frames a second (one frame is 41.7 ms); a social export is often 30 (33.3
-ms) [anchor file]. Sound a frame late reads as sync; a frame early reads
-as a fault; effects sit within one frame of the event; a hit starts 1 to 2
-frames early [judgment; beat grid]. Read the rate from the clip with
-ffprobe before computing any frame.
+ms) [anchor file]. Sound a frame late reads as sync; a sound
+more than two frames early reads as a fault; effects sit within one frame of the
+event; a hit starts 1 to 2 frames early [judgment; beat grid]. Read the rate
+from the clip with ffprobe before computing any frame.
 
 Beat n of a track at tempo T sits at round(n x 60 x fps / T) frames from
 the first beat. At 24 fps and 100 bpm that is 14.4 frames, so beats fall
 on 14, 29, 43, 58; computed from the exact time so rounding never
-accumulates [beat grid; engine test]. Ask a generated track for a tempo,
-then measure the tempo you got and plan on the measured number.
+accumulates [beat grid; engine test]. Where a track is used,
+measure the tempo you got and plan on the measured number.
 
 ## The sound sentence in a film prompt
 
@@ -119,10 +119,8 @@ its own ambience, level and music guess.
 - Extension drifts: after one or two extensions of a clip, re-anchor
   with a fresh start frame [judgment]; the extended sound drifts too, so
   re-lay its music and speech from the separate files.
-- A model that makes one 45 s clip in one pass (Happy Wan to 45 s) gives
-  one continuous track; check the seams between its nine shots on the
-  anchor-style cuts: hard cuts on speech pauses and impacts hold best
-  in the samples [samples files, cuts lines].
+- Each shot is its own call; one call holds several shots only for
+  planned quick cuts that a kept result shows the model keeps in order.
 - Do not duplicate a clip's native music at the start of the next:
   repeated bars at a join read as a loop fault.
 

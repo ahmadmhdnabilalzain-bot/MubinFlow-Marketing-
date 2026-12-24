@@ -12,9 +12,9 @@ LEDGER 4dc). The numbers here are for the cinema job only.
 
 ## Inputs
 
-The locked cut map (shot, length in the cut, what it needs), the
-reserve with its hold, the free generations on the plan, consent rows,
-the client's approved stills, the film's frame rate and ratio.
+The locked cut map (shot, length in the cut, what it needs), the reserve with
+its hold, consent rows, the client's approved stills, the film's frame rate and
+ratio.
 
 ## Steps
 
@@ -31,18 +31,16 @@ the client's approved stills, the film's frame rate and ratio.
    the table
    shows first pass, repairs, worst case, hold, reserve.
 3. Order by risk, hardest first. Faces that turn, particles, crowds,
-   falls and rolls go first and take the free generations; an easy
-   wide that fails costs little. Done when the free generations are
-   named against the plates.
+   falls and rolls go first; an easy wide that fails costs little. Done
+   when the plates are listed hardest first.
 4. Frame and rate. Set `aspect_ratio` to the nearest ratio the model lists
    (21:9 for a scope trailer) in the field, never as words in the prompt. The
    model's own frame rate is read from the render; the conform to 24 fps is
-   declared to the editor, not asked of the model. Scope is 2.39:1; a cinema
-   container for it is 2048 by 858 (SMPTE ST 428-1, DCI), so a 21:9 frame
-   (2.33:1) is cropped by about 2 per cent top and bottom: keep faces and the
-   action inside the middle 90 per cent of the height. The upscale to the
-   container is the finishing house's step; you make no 4K and no "studio
-   grade" claim [S94][S95] [unverified].
+   declared to the editor, not asked of the model. Scope is 2.39:1, so a 21:9
+   frame (2.33:1) is cropped by about 2 per cent top and bottom: keep faces and
+   the action inside the middle 90 per cent of the height. We deliver at 1080p,
+   enlarged by a plain resize only; a larger cinema container is not something
+   we supply (5ay); no "studio grade" claim.
 5. Handles are real action, not padding: the first and last second
    carry the same light and a slow, continuing move, so the editor can
    slide the in and out. A plate whose handles hold a different face or
@@ -52,13 +50,13 @@ the client's approved stills, the film's frame rate and ratio.
    leaves a clean area; the designer sets the type, right to left and
    left to right as the brief says; the sound is the Sound Designer's.
 7. Delivery to the editor: plates only, no sound (`audio` off), neutral
-   grade, no grain and no "cinematic" in the prompt (the colourist and
-   the finishing house add the look). The note lists the frame rate,
+   grade, no grain and no "cinematic" in the prompt (the colourist adds
+   the look). The note lists the frame rate,
    the handles, the `served_model` of each render and the plates made
    to be replaced if a payoff cannot be shown.
-8. Anyone who must look like a real star: written consent that names
-   generation by a model, or an invented person. A contract for live action
-   does not cover it; stop and tell the Director ([people and
+8. A real star is shown only by their own photograph, never generated; else
+   use an invented person. A contract for live action does not cover a
+   generated likeness; stop and tell the Director ([people and
    consent](people-and-consent.md)).
 
 ## Choosing
@@ -81,8 +79,8 @@ the client's approved stills, the film's frame rate and ratio.
 
 ## Output
 
-The plate rows of the `generation-plan`, the money table, the free
-generation list and the note to the editor and the sound designer.
+The plate rows of the `generation-plan`, the money table and the note to the
+editor and the sound designer.
 
 ## Failure modes
 

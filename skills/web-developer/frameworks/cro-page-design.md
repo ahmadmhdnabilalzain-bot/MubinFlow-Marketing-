@@ -196,8 +196,8 @@ age rule. [S246] Rules differ by emirate and by regulator and change;
 read the current text, and never write that a page complies.
 
 Page moves: price and "from" terms next to the offer; risks and
-"results vary" in plain text under any result; photos only from the
-stock the clinic cleared; no comparison with other clinics; no fear
+"results vary" in plain text under any result; photos only the clinic's own,
+cleared ones (no stock); no comparison with other clinics; no fear
 copy.
 
 ## The 20-hour trade-off table
@@ -215,15 +215,15 @@ and say what is cut to fit. State no price (4qq). [judgment]
 - Hand-over: 2 h (restore point, notes, client release).
 - Total: 20 h.
 
-Fits only if: one language, five fields or fewer, no custom motion,
-no stock hunt, two revision rounds in the 2 h of hand-over. Options
-when the client asks for more:
-- Arabic twin: about +20 % (4 h): trade for a smaller QA pass, or
-  state the gap in writing. Never ship a machine translation.
+Fits only if: the chosen languages counted, five fields or fewer, no custom
+motion, no stock hunt, two revision rounds in the 2 h of hand-over. Options when
+the client asks for more:
+- A second chosen language is built in full (5bf, 4kg): it adds hours,
+  never cuts QA. Never ship a machine translation.
 - Custom animation: not in 20 h; offer a short film or a 3D-made still
   set for the hero (5bb).
 - Second landing page for another offer: a new order.
-- Extra fields or a booking calendar: swap with the Arabic twin.
+- Extra fields or a booking calendar: add the hours.
 The client decides; write the choice and the hours in the build.
 
 ## How this agent gets the result
@@ -246,7 +246,7 @@ The client decides; write the choice and the hours in the build.
 
 Quote page, 46% of leads become jobs, target AED 45 per job. Before:
 hero image, a 9-field form, a "Submit" button. After: headline "AC
-repair in Abu Dhabi, booked for today", 5 fields, "Get my quote"
+repair in Abu Dhabi", 5 fields, "Get my quote"
 button, tap-to-call bar, 4.6 rating from 540 reviews under the button.
 Hand the single-change hypothesis (fields 9 to 5) to the
 cro-specialist.

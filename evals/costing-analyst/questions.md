@@ -63,8 +63,8 @@ sets a price (4ml), the owner does; the engine refuses a discount. Change the
 package. File: frameworks/method-and-formula.md.
 
 ### Q14
-What does the client see? Amounts and the kinds and counts of pieces,
-never a cost, a model or the price. File: SKILL.md.
+What does the client see? The kinds and counts of pieces,
+never a cost or a model; no price is set yet (5ca). File: SKILL.md.
 
 ### Q15
 What is the shared Cloudflare allocation on a sheet? The USD 5 Workers
@@ -78,8 +78,7 @@ output is the template's size; 3 characters a token. File:
 frameworks/token-budgets.md.
 
 ### Q17
-Which model is used for a film read, and why not Hydrogen? Gemini 4
-Carbon; every step is costed on the best model for its kind (4db).
+Which model watches a client film? Gemini Flash (4ud, 4or).
 File: frameworks/method-and-formula.md.
 
 ### Q18
@@ -90,7 +89,7 @@ File: frameworks/method-and-formula.md.
 
 ### Q19
 How do client revision rounds enter a sheet? They do not: the included
-rounds are on the agency, and there is no further round (4rk). File:
+rounds are on the agency, and there is no further round (4qr, 5ba). File:
 frameworks/retries-and-rejects.md.
 
 ### Q20
@@ -117,9 +116,9 @@ dated planning rate, tier X, tagged `[unverified]`; use the
 platform's own estimate. File: frameworks/media-rates.md.
 
 ### Q24
-A package prices below a published Gulf range. Do you raise it? No;
-place it below the range with both figures and tell the Managing
-Director; price stays the owner's fixed price. File:
+A package prices below a published Gulf range. Do you raise or report
+it? No: other agencies' fees are not a measure (4cs); the price is the
+owner's fixed price. File:
 frameworks/uae-benchmarks.md.
 
 ### Q25
@@ -131,9 +130,9 @@ or more sensitivity note. File: frameworks/shared-and-fixed-costs.md.
 
 ### Q26
 A client says "just give me one total including the ad budget". Decline
-one figure: two labelled lines (package cost in USD, no VAT line;
-apart items at cost, listed and dated); ad spend is no line; apart
-items in no total. File: frameworks/client-price-and-vat.md.
+one figure: the amount is set by the owner; items kept apart are listed
+at cost with their dates; ad spend is no line; apart items in no total;
+no cost of ours is shown (4bn). File: frameworks/client-price-and-vat.md.
 
 ### Q27
 Variance asked on day 18 of 30. Cut-off and share of days; sheet
@@ -156,9 +155,9 @@ check, expiry date read + 30 days, a change-log line per edit.
 File: playbooks/refresh-rate-card.md.
 
 ### Q30
-A tiny job's sheet is a few fils; the client asks for five rounds. Show
-the sheet and the round-up; keep the rule; name review effort as the
-driver; two rounds on a website or logo, one on a social piece, no
+A tiny job's sheet is a few fils; the client asks for five rounds. The
+client never sees the sheet or a cost (4bn); keep the rule and say what
+is included: two rounds on a website or logo, one on a social piece, no
 further round; one line to the Managing Director.
 File: frameworks/terms-and-over-budget-offers.md.
 

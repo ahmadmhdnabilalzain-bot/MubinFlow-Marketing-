@@ -23,7 +23,7 @@ skills/web-developer/library/floor/guidelines-property.md	43	feee64cf7b29	a57d68
 skills/web-developer/library/floor/guidelines-software.md	57	acbbbf2fb02a	8e0a7c3d8e6f	1	Floors real product shown, working action and logo proof
 skills/web-developer/library/floor/guidelines-travel-tourism.md	23	b17a8b773fb5	357ccb49560c	0	Floors destination rails and pale rounded hero
 skills/web-developer/library/floor/automotive.md	169	0e49cd9c78b0	-	0	Raises vehicle pages with price blocks and rental search
-skills/web-developer/library/floor/beauty-salons.md	188	86557d0f10ae	-	0	Requires booking controls, faces and price lists for salons
+skills/web-developer/library/floor/beauty-salons.md	188	2911efb83326	2911efb83326	0	Requires booking controls, faces and price lists for salons
 skills/web-developer/library/floor/construction.md	134	6b545e8db42d	-	0	Demands real project pictures and dated proof from contractors
 skills/web-developer/library/floor/consultancy.md	130	cf86fa98f26c	-	0	Asks one confident idea, specific figures and leaders' faces
 skills/web-developer/library/floor/consumer.md	244	204b2875f795	3f952be1ec03	1	Sets one picture, one line, one action for goods
@@ -32,8 +32,8 @@ skills/web-developer/library/floor/education.md	184	64330de24409	-	0	Leads stude
 skills/web-developer/library/floor/events.md	222	ad4380736b05	-	0	Puts date, venue and one action on first screen
 skills/web-developer/library/floor/fashion-jewellery.md	123	26d5c1debffd	-	0	Shows worn product, signature type and calm product grid
 skills/web-developer/library/floor/finance.md	130	41e3f238fde0	-	0	States the money job, trust marks and product shown
-skills/web-developer/library/floor/fitness-wellness.md	186	130413860d36	dd6b951b205b	2	Dark photography, fixed booking bar and enquiry dialog rules
-skills/web-developer/library/floor/food-drink.md	258	5fbe1ee54c41	-	0	Keeps food as first picture and order button always
+skills/web-developer/library/floor/fitness-wellness.md	186	797451a585e8	f6b63c61df3a	4	Dark photography, fixed booking bar and enquiry dialog rules
+skills/web-developer/library/floor/food-drink.md	258	0142b93f7430	befa9c495e8b	5	Keeps food as first picture and order button always
 skills/web-developer/library/floor/hardware.md	255	4ca6870c912e	db6b57bb1e2c	1	Makes the hardware product fill the screen, one action
 skills/web-developer/library/floor/health.md	272	d1e425b96e7b	-	0	Sets who, what, how to start for health pages
 skills/web-developer/library/floor/home-services.md	177	82b623d8de2c	88f53a4f0de8	2	Shows phone, quote button and ratings for tradespeople
@@ -72,7 +72,7 @@ skills/web-developer/library/m13/physics-on-the-web.md	76	7868eb553f5e	-	0	Uses 
 skills/web-developer/library/m13/technique-choice.md	88	187f18aea57f	fb3176cb5433	3	Picks the cheapest or depth technique a brief needs
 skills/web-developer/library/m13/web-audio.md	99	c37924655a17	-	0	Plays cues only after a press, silent first
 skills/web-developer/library/rich/index.md	16	5922f460bc75	-	0	Sends rich-site loading, font and playbook questions to files
-skills/web-developer/library/rich/accessibility-3d-motion.md	194	51f1c9c871ea	4492bb6e6751	1	Keeps canvas actions in HTML, keyboard and reduced motion
+skills/web-developer/library/rich/accessibility-3d-motion.md	193	2dd10831403f	2dd10831403f	0	Keeps canvas actions in HTML, keyboard and reduced motion
 skills/web-developer/library/rich/field-measurement.md	204	44220dc7002c	cc239d149aa5	1	Beacons vitals, frame rate and rung from real visits
 skills/web-developer/library/rich/fonts-arabic-english.md	249	04adf84bb483	-	0	Subsets Arabic and Latin faces and tunes fallbacks
 skills/web-developer/library/rich/loading-order.md	269	ee4fe12bf125	-	0	Paints poster and text before any scene byte loads
@@ -102,7 +102,7 @@ skills/web-developer/library/w1/3d-configurator-site.md	154	c21913556d17	f7b5a74
 skills/web-developer/library/w1/3d-engine-choice.md	194	406aa1b7d0e2	-	0	Picks the 3D engine by who maintains the scene
 skills/web-developer/library/w1/3d-gltf-pipeline.md	229	e5c9323b6389	-	0	Turns Blender models into compressed measured web files
 skills/web-developer/library/w1/3d-menu-site.md	146	80fd80b8d151	5f09dc67ad9f	1	Builds a turning dish menu over an HTML list
-skills/web-developer/library/w1/3d-post-and-budgets.md	211	a565aebdf848	31d8fcb824c9	1	Adds effects one at a time under measured budgets
+skills/web-developer/library/w1/3d-post-and-budgets.md	214	86a1238b7f06	86a1238b7f06	0	Adds effects one at a time under measured budgets
 skills/web-developer/library/w1/3d-r3f-patterns.md	293	38541ad54f4f	b9c69e93875f	1	Writes scroll menus and URL-state configurators in React
 skills/web-developer/library/w1/3d-shaders-glsl-tsl.md	247	293d7564c998	c5c2e55e5172	3	Patches materials or writes shaders for reveals and glows
 skills/web-developer/library/w1/3d-three-core.md	299	734c801285e5	185e2f79e954	1	Writes plain three.js loaders, light, shadows and cleanup

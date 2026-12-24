@@ -83,7 +83,8 @@ media [S39218][S39219][S39220]. Decide live or baked first.
 - [Performance tier](3d-performance-tier.md): read when choosing DPR,
   passes and load order by device.
 - [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
-  spring books, a wire sphere, frosted panels or clay stills.
+  spring books, frosted panels or clay stills (no code-built shapes,
+  5bd).
 - [Gaussian splats](3d-gaussian-splats.md): read for a captured
   property or showroom walk-through; budget, poster, file route.
 - [Licence traps](licence-traps.md): read before using any tool,
@@ -91,7 +92,7 @@ media [S39218][S39219][S39220]. Decide live or baked first.
 
 ## Capabilities with starters
 
-Each recipe below comes with a code starter in
+A recipe below that names a starter has it in
 `skills/web-developer/templates/`. Seed it with `site_workspace`,
 then replace every copy string and image slot before building. A
 starter is engineering only, never a ready-made site (4tj): design its
@@ -125,15 +126,15 @@ layout, type, colour and story anew for this client (4rf).
   and moving light; starter `cap-depth-starter`.
 - [Performance and loading](cap-perf.md): read when a heavy WebGL
   hero must load fast on any device; starter `cap-perf-starter`.
-- [Physics and tactile play](cap-physics.md): read for a Rapier pile,
-  pointer field or physical cards; starter `cap-physics-starter`.
+- [Physics and tactile play](cap-physics.md): read for pointer play on
+  supplied pieces or physical cards; starter `cap-physics-starter`.
 - [Scroll sequence](cap-scrollseq.md): read when a product should turn
   or open under scroll from pre-rendered frames; starter
   `cap-scrollseq-starter`.
 - [WebCodecs scrub](cap-scrollseq-webcodecs.md): read when scrubbed
   video lags on seeks; part of scroll sequence, no own starter.
-- [GPU particles](cap-gpgpu.md): read for tens of thousands of
-  morphing points, with field and assemble siblings; starter
+- [GPU particles](cap-gpgpu.md): read for particles moving
+  over a real picture, never forming one; starter
   `cap-gpgpu-starter`.
 - [AI UX](cap-aiux.md): read for a streaming assistant, generative UI
   or voice built as a page; starter `cap-aiux-starter`.
@@ -141,7 +142,7 @@ layout, type, colour and story anew for this client (4rf).
   clips play on a page; one mixer, reduced motion, cleanup.
 - [SVG for sites](svg-for-sites.md): read when a page draws, animates,
   optimises or receives an SVG; viewBox, masks, filters, sprites,
-  draw-on lines, morphing, SVGO, names, sanitising.
+  SVGO (small icons and lettering only, 4sf, 5bd), names, sanitising.
 - [Accessible foundations](cap-a11y.md): read when rich visuals must
   still pass axe, keyboard, forced colours and reduced motion (no
   starter).

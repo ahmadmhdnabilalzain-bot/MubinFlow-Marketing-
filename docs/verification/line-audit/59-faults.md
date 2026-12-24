@@ -319,3 +319,7 @@
   line 312; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+- `skills/taste/library/websites/hubtown.md` line 346: said "A small client's
+  site would do less: one scene that loads in under 5 s or a still of it at
+  once,"; now "For any client, large or small: a still of the scene at once,
+  the scene after it,"; 4rb, 5bb.

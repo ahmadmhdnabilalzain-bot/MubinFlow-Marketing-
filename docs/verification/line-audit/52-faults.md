@@ -422,3 +422,50 @@
   invitation or opt-in campaign; now: the client asks at its form, till or
   page; the list is never mailed for consent; why: such a mail is itself
   marketing.
+- `evals/costing-analyst/g5-questions.md` line 87: said "A change is priced as
+  a change; contingency covers unknowns in scope."; now "Contingency covers
+  unknowns in the agreed scope only; beyond the included rounds there is no
+  further change (4qr, 5ba)."; 4qr, 5ba.
+- `evals/costing-analyst/g5-questions.md` line 195: said "Brief: a 30-second TV
+  spot needs music. Library standard social tier or extended?"; now "Brief: the
+  client strictly asks for a library track on a 30-second TV spot. Standard
+  social tier or extended?"; 4ch: a licence only when the client strictly asks.
+- `evals/costing-analyst/g5-questions.md` line 212: said "Expected: One micro,
+  organic only; a macro's reach exceeds what the venue can serve."; now
+  "Expected: Neither is ordered: creator work waits until enough talent is
+  registered (4wc, 4so); advice only, and one micro is the advice."; 4wc, 4so.
+- `evals/costing-analyst/g5-questions.md` line 220: said "Expected: One all-in
+  quote; no sections to compare; a bid hides nothing here."; now "Expected: We
+  order no shoot yet (4wc). Advice to a client booking their own: one all-in
+  quote; no sections to compare."; 4wc.
+- `evals/costing-analyst/g5-questions.md` line 237: said "Expected: Direct at
+  net may suit; via the agency suits a client without a media account."; now
+  "Expected: Neither is ours: outdoor is advice only (4vi). The client buys,
+  direct at net or through their own media agency; we take none of it."; 4vi,
+  4hn.
+- `evals/costing-analyst/questions.md` line 81: said "Which model is used for a
+  film read, and why not Hydrogen? Gemini 4 Carbon; every step is costed on the
+  best model for its kind (4db)."; now "Which model watches a client film?
+  Gemini Flash (4ud, 4or)."; 4ud, 4mk.
+- `evals/costing-analyst/questions.md` line 92: said "there is no further round
+  (4rk)."; now "there is no further round (4qr, 5ba)."; 4qr, 5ba.
+- `evals/costing-analyst/questions.md` line 119: said "A package prices below a
+  published Gulf range. Do you raise it? No; place it below the range with both
+  figures and tell the Managing Director; price stays the owner's fixed
+  price."; now "A package prices below a published Gulf range. Do you raise or
+  report it? No: other agencies' fees are not a measure (4cs); the price is the
+  owner's fixed price."; 4cs.
+- `evals/costing-analyst/questions.md` line 132: said "Decline one figure: two
+  labelled lines (package cost in USD, no VAT line; apart items at cost, listed
+  and dated); ad spend is no line; apart items in no total."; now "Decline one
+  figure: the amount is set by the owner; items kept apart are listed at cost
+  with their dates; ad spend is no line; apart items in no total; no cost of
+  ours is shown (4bn)."; 4bn, 5ca.
+- `evals/costing-analyst/questions.md` line 158: said "Show the sheet and the
+  round-up; keep the rule; name review effort as the driver;"; now "The client
+  never sees the sheet or a cost (4bn); keep the rule and say what is
+  included:"; 4bn.
+- `evals/costing-analyst/questions.md` line 66: said "Amounts and the kinds and
+  counts of pieces, never a cost, a model or the price."; now "The kinds and
+  counts of pieces, never a cost or a model; no price is set yet (5ca)."; 4bh,
+  5ca.

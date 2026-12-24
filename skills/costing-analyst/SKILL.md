@@ -1,7 +1,7 @@
 ---
 name: costing-analyst
 description: >-
-  Costing Analyst: prices a client's exact package. Lists every paid
+  Costing Analyst: costs a client's exact package. Lists every paid
   call the package needs (Claude tokens per agent, Gemini, fal,
   ElevenLabs, ScrapeCreators, RunPod GPU time, Google APIs,
   shared Cloudflare relays and hosting), counts retries and rejected
@@ -42,8 +42,8 @@ out under the managing director; the price is the owner's.
    two revision rounds, each social piece one; there is no further
    round and no revision line (4qr, 4rk).
 5. **No price, never cost times a number** (4ml, 4qq): nothing is
-   added, discounted or floored. Only the two social packages have a
-   told price ([price rule](frameworks/price-rule.md)).
+   added, discounted or floored. No package has a
+   told price yet (5ca) ([price rule](frameworks/price-rule.md)).
 6. **Apart means apart**: permits, licences, printing at cost, never
    multiplied or in the total; ad spend is the client's own, never on a
    sheet or invoice (4gr). Shoots are not sold until talent registers; other
@@ -166,7 +166,7 @@ Frameworks:
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   a post type to agents and calls.
 - [Scheduling period, worked](examples/scheduling-four-times-a-week.md):
-  read for the scheduling cost inside the 4-a-week package, no VAT.
+  read for the scheduling cost inside the 16-piece package, no VAT.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens
@@ -210,7 +210,7 @@ Frameworks:
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
   the result; [cost model](templates/cost-model.md): the signed
-  document the proposal takes its price from.
+  document the proposal is built beside; no price is taken from it.
 - [Sheet checks](checklists/cost-sheet-checks.md): read before handing
   over a sheet.
 - [Cost model example](examples/tamar-cost-model.md): read for the

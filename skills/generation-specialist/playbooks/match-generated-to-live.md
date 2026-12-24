@@ -51,7 +51,7 @@ agrees with nothing in the live footage.
    lists a deflicker tool for shimmer, to be used before the grade [S31].
 5. Grain and sharpness: a generated clip is cleaner than camera footage.
    Do not add noise in the prompt; ask the editor or Colourist to add
-   matched grain after the upscale, and to soften an over-sharp clip. Done
+   matched grain after the resize, and to soften an over-sharp clip. Done
    when the brief says "no grain added; match in finishing".
 6. Sound: generate with audio off when a bed or live sound is laid; a
    generated ambience under a live scene breaks the room [judgment]. The
@@ -71,16 +71,16 @@ agrees with nothing in the live footage.
 
 ## Decision points
 
-- Live and generated differ in frame rate: the editor decides between
-  frame blending, re-time or choosing another model's rate; you say which
-  rate the model offers [S31].
+- Live and generated differ in frame rate: true in-between frames or the
+  take is refused; never blended frames (5ai). You say which rate the
+  model offers [S31].
 - The match fails twice: stop generating; ask the producer for another file
   from the client ([stall plan](stall-plan-no-photographs.md)).
 
 ## Quality gate
 
 Rate, light side and sound plan written for the shot; no baked look; a
-person has looked at it inside the cut.
+viewer has looked at it inside the cut.
 
 ## Worked example: Daleel Home Care, 20-second ad
 

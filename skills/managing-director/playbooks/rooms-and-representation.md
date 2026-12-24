@@ -17,11 +17,11 @@ and pitching](../frameworks/presenting-and-pitching.md).
 - A client's own pitch or board room: the client's own people, with the
   written material we prepare.
 - Our own pitches, reviews and relationships: written, in the app and
-  email; no agent attends a room.
+  order mail only (4uf); no agent attends a room.
 - Talk, panel or award: the client's own face when the client is the
   story (written permission first); otherwise written entries only.
 
-[judgment] You decide any variation, on the record. A generated presenter or
+No meeting exception is made (5bc). A generated presenter or
 an avatar may not stand in for the agency in a pitch, a review or a
 public talk; it may be used for internal training clips if the audience
 is told it is generated. A voice or likeness of a real person needs
@@ -52,7 +52,7 @@ their written consent.
    to send before, the interpreter or Arabic speaker, prayer and
    Ramadan timing ([UAE market](../../uae-market/SKILL.md)).
 
-## After the room (agent drafts, person sends)
+## After the room (the client sends)
 
 - Within 24 hours: one-page summary, decisions, open questions, dated
   next step.
@@ -64,13 +64,13 @@ their written consent.
 
 ## Executive relationship plan (per key client)
 
-1. Name the sponsor on our side and on theirs.
-2. Contact rhythm: a written quarterly review plus one note after a
-   milestone; no gifts beyond the agency's policy.
+1. Name the sponsor on their side.
+2. Contact rhythm: a written quarterly review inside order mail (4uf); no gifts
+   beyond the agency's policy.
 3. Keep a relationship log in the client file: roles, preferences
    (language, channel), commitments made, dates. Done when a new
    sponsor could take over from it.
-4. Reduce key-person risk: a second contact on each side within six
+4. Reduce key-person risk: a second contact on their side within six
    months ([decision rights](../frameworks/decision-rights.md)).
 5. Never share one client's information with another.
 

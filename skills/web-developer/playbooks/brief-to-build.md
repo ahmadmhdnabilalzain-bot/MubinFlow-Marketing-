@@ -5,12 +5,13 @@ matrix, 64; default and directions, 100 to 132; material sheet and
 moodboard, 133; hero, 149; spec format, 157; render and filter, 186
 to 201; show and hand over, 202; failure modes, 259.
 
-**Trigger**: a client buys "Website Design & Build" on its own, or an
-approved estimate arrives for a site. The client picks colours and
+**Trigger**: a client buys "Website Design & Build" on its own, on its order
+(we send no estimate). The client picks colours and
 writes a short brief; the agent and the team do the rest.
-**Inputs**: the inquiry and estimate, the client's colours, the short
+**Inputs**: the inquiry, the client's colours, the short
 brief (what the business does, who for, the feel in a few lines, three
-sites they like for feel only), logo and words if they exist.
+sites they like for feel only), logo and words if they exist (no
+logo: offer the logo service, 4lu).
 **Output**: `site-spec`, a staged `site-build`, `site-qa-report`,
 `site-handover`.
 
@@ -25,11 +26,9 @@ open is in
 
 List what is known, missing and unclear: business, audience, the one
 action (call, WhatsApp, booking, order), languages, pages, words and
-pictures in hand, integrations, host, deadline. Send the gaps as one
-message of at most ten questions through the account manager, each
-with the default you will use if no answer comes by a stated date.
-The language is asked and never defaulted (5bf). [judgment] A second
-round is only for an answer that came back unclear.
+pictures in hand, integrations, host, deadline. Ask only what nobody
+can read elsewhere, and the language (5bf), through the account manager
+(4bq, 5by). No default is applied on silence. [judgment]
 Nothing paid starts before the spec is complete
 ([no dead ends](no-dead-ends.md)).
 
@@ -54,9 +53,8 @@ unknown, never guessed.
   analytics report, the client's enquiry log, or a blind task run
   ([user research](user-research-and-usability.md)). [judgment]
 - Technical: stack, host, domain, integrations, analytics, sign-in,
-  accessibility and security needs. Inspect an existing repository only
-  when the host gives access; take its status, lock file and a
-  baseline before any change, and overwrite nothing working.
+  accessibility and security needs. We take no access to a client's
+  host or repository (4dv, 4rz); work from what the client sends.
 
 Done when you can say who the site is for, what it must do and how
 success is judged. [judgment]
@@ -64,9 +62,9 @@ success is judged. [judgment]
 ## 2. Read the field
 
 Open three to five studied pieces of the client's kind and two of a
-different kind, then look at the client's two nearest rivals with the
-capture tool. Write one paragraph: what this category's sites all do.
-That paragraph is the benchmark the taste pack asks for
+different kind, then look at the biggest companies worldwide in this kind
+of service (4yj), with the capture tool. Write one paragraph: what this
+category's sites all do. That paragraph is the benchmark the taste pack asks for
 ([taste](../../taste/SKILL.md)).
 
 Look at three kinds of rival: direct (same offer), indirect (another
@@ -117,13 +115,11 @@ Each line is a different idea the page could act out, in the form
 belongings. Cheap and wide: no layouts, no palettes, no judging yet.
 Lines that restate the default or a UAE cliché are struck.
 
-Pick three and say why each fits this buyer. Then pick one, with the
-creative-director when the site is sold with a brand. Keep the other
-two: one is the second route if the first fails in the hero.
+Make five concepts and let the client choose one (4jq, 4rf, 4rp).
+The other four stay; one is the second route if the first fails.
 
-Also pick the level yourself, from the brief's signals: a brand or
-sales brief has depth (live 3D, film or 3D made in advance, picked for
-the idea and recorded);
+Every website sold carries depth (live 3D, film or 3D made in advance),
+which the client picks (5bb, 5bu);
 [premium brand sites](../frameworks/premium-brand-sites.md). Never
 ask the owner to choose it (`LEDGER.md` 4ik, 4in).
 
@@ -202,8 +198,8 @@ client.
 ## 10. Show, release, hand over
 
 Show staging: link, phone and desktop pictures in each language,
-what changes when it goes live, how it rolls back. The client's
-owner approves go-live; the client releases (release level, LEDGER 4a); then
+what changes when it goes live. The client gets a zip and a guide
+(4qt, 4rx); their people put it live and hold the restore; then
 [host and domain set-up](host-and-domain-setup.md) and
 [hand-over notes](handover-notes.md).
 
@@ -212,10 +208,9 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. The client may pick another concept within the
-day; there is no lock window (4yc). A new direction after that is
-refused (4rk). Payment is before work starts. [judgment on the check;
-the terms are the owner's]
+point to be made exact. The pick starts the build (5cc); a later new
+direction is a new order, offered with the refusal (4gi, 4rq). Payment is before
+work starts. [judgment on the check; the terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)
 
@@ -231,10 +226,12 @@ bookings by WhatsApp; like a calm film."
   Chosen: one night, because the buyer is a family choosing between
   an evening and an overnight tour and wants to know what happens
   when. Second route: the guide's map.
+- Depth: a short film made in advance on the first screen (5bb), picked
+  by the client.
 - Materials: a serif with one Arabic calligraphic word per headline;
   deep blue ground that lightens down the page as the night passes,
   sand for type, one ember orange for WhatsApp only; film grain;
-  the sky changes with scroll and holds still with motion off;
+  the sky is a supplied or generated film, still with motion off;
   real guests at the camp, no stunts. Leaned on: `one-grain.md`
   (one thing followed through time), `simetra-bio.md` (ground colour
   marks a change of chapter).
@@ -264,8 +261,8 @@ bookings by WhatsApp; like a calm film."
   list of eight to twelve exists and the default is struck on it.
 - Building the page before the hero is reviewed. Catch: no second
   section in the repository until the cold review is on file.
-- Five rounds of questions. Catch: one list, with defaults.
+- Five rounds of questions. Catch: ask only what nobody can read.
 - A flat, static brand site that "weighed" the 3D wish and dropped
-  it. Catch: the level chosen at step 4 is the top for a brand brief.
+  it. Catch: the depth the client picked stays.
 - 3D on a form or content page. Catch: ambition per page, in the spec.
 - A paid render before the spec is approved. Catch: the launch gate.

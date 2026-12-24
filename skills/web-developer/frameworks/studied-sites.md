@@ -10,9 +10,9 @@ separate the top from the average. Reach them through
 a decision to the files worth opening.
 
 Map: how to read a study, 20; by kind of client, 32; UAE and Arabic,
-69; the ten patterns, 89; worked example, 131; by decision (hero,
-navigation, responsive, accessibility), 145; technique, 195;
-choosing, 203.
+69; the ten patterns, 89; worked example, 132; by decision (hero,
+navigation, responsive, accessibility), 147; technique, 197;
+choosing, 205.
 
 The designs belong to their makers. Take the judgement and the
 technique; never a composition, artwork, film, model or wording.
@@ -108,8 +108,8 @@ decision it asks of you, the piece to open, and when to leave it.
 5. **Type does the work of a picture.** Decide whether a line can
    carry the first screen alone. Open `breakpoint-club.md`,
    `the-great-harvest.md`.
-6. **Waiting is designed and can be skipped.** Decide whether there
-   is a wait at all; most client sites should have none. Open
+6. **Waiting is designed and can be skipped.** Client sites have no
+   loading screen that makes a visitor wait. Open
    `monet-100.md`, `simetra-bio.md`.
 7. **One action, always in the same place.** Decide the action and
    its fixed seat; a second path only if it is the cheaper yes. Open
@@ -125,7 +125,8 @@ decision it asks of you, the piece to open, and when to leave it.
     `nova-pharmaceuticals.md`.
 
 A page need not use all ten. The first, the seventh and the tenth
-hold for almost every client site; the second and sixth apply to few.
+hold for almost every client site; the second applies to few, and no client site
+makes a visitor wait.
 [judgment]
 
 ## Worked mini-example
@@ -138,9 +139,10 @@ from them: a worried visitor wants the cost and the next step
 the clinic agrees; real patients are not shown without consent, so
 the image family is the clinic's own rooms and hands at work
 (pattern 8); the consent note is written in the clinic's calm voice
-with equal buttons (pattern 10). Left alone: 3D (no job here) and
-any loader. Treatment claims and before-and-after pictures go to the
-account-manager first ([compliance](../../compliance/SKILL.md)).
+with equal buttons (pattern 10). Depth: a short film made in advance on
+the first screen (5bb). Left alone: any loader. Treatment claims and
+before-and-after pictures go to the account-manager first
+([compliance](../../compliance/SKILL.md)).
 
 ## Find a study by decision
 

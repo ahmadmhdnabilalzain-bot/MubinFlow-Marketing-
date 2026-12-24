@@ -35,7 +35,8 @@ What each word promises, and the evidence you hold for it:
 
 - picture, film from a still: all five.
 - voice: brief, words, rights.
-- music and effects: brief, sizes, rights.
+- effects: brief, sizes, rights. No music is asked for a client piece
+  until the paid plan for it is in place.
 
 Write only what is true. A word you cannot evidence is left out; the host
 then names it, and you fix the plan rather than guess.
@@ -52,8 +53,8 @@ then names it, and you fix the plan rather than guess.
 
 ## Choosing
 
-- Picture, film from a still, film from words: all five words.
-- Voice: brief, words, rights. Music and effects: brief, sizes, rights.
+- Picture, film from a still: all five words.
+- Voice: brief, words, rights. Effects: brief, sizes, rights.
 - Write only what is true; a word without evidence is left out and the
   plan is fixed, not guessed.
 Near alternative: write all five for every asset; never, since a false

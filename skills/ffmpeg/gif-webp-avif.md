@@ -22,7 +22,7 @@ shows. Every animation shows 30 to 60 new frames a second, GIFs
 included, so the source must already hold 30 fps or more; frames are
 never repeated to reach it [judgment].
 
-## A good GIF: a palette
+## A good GIF: a palette (reference only, we send none)
 
 GIF has 256 colours. A palette made from the clip's own colours
 beats the default one by a wide margin: two passes through
@@ -88,8 +88,8 @@ delivering: support is the question, not the encode.
 
 ## Decision rules
 
-- Rule: video first, WebP next, GIF last; palette always.
-- Default: 30 fps, width 480, palettegen/paletteuse, loop 0.
+- Rule: video first, WebP next; no GIF.
+- Default: 30 fps.
 - Depart when: alpha needed: WebP, APNG or WebM (alpha-and-
   sequences.md), not GIF (1-bit transparency).
 - Trap: a GIF of a dark scene or a gradient: it bands; make a short
@@ -108,10 +108,8 @@ comparing formats only; we do not ship it. Sizes:
 | GIF, default palette | 1.33 MB |
 | GIF, `palettegen` and bayer dither | 2.29 MB |
 
-- The MP4 was 17 times smaller than the GIF. A GIF is a fallback
-  for places that accept nothing else; everywhere else use MP4 or
-  WebM with `autoplay muted loop
-  playsinline`.
+- The MP4 was 17 times smaller than the GIF. We send no GIF;
+  use MP4 or WebM with `autoplay muted loop playsinline`.
 - Dithering raised the GIF by 72% here: it buys smoother gradients
   at a size cost. Use `dither=none` for flat brand graphics and
   `bayer` only for photographic content.
@@ -128,8 +126,7 @@ looks worse than a 100 KB MP4.
 
 - A short loop on a web page: MP4 or WebM with the loop attributes;
   not a GIF.
-- A place that shows no video: a GIF, flat in colour, with a still
-  first frame (email campaigns are not a service we sell) [judgment].
+- A place that shows no video: a still picture, not a GIF.
 - A sticker or reaction with transparency: animated WebP or a PNG
   sequence; not a GIF, whose edge is one bit.
 - A still for the web: WebP or AVIF with a JPEG fallback; not PNG

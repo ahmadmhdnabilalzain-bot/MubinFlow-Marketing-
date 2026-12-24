@@ -1,6 +1,7 @@
 # Sources
 
-Every source below was opened and read on the date it shows. The model list
+Sources were opened and read on the date each shows, except where an
+entry says otherwise. The model list
 in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 
 ## S3
@@ -20,8 +21,8 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - published: n.d.
 - retrieved: 2026-12-20
 - tier: P
-- supports: the three models, their functions, fields, caps and limits on
-  2026-12-18
+- supports: functions, fields, caps and limits of the listed models on
+  2026-12-18 (the list now holds Flux 3.1 and Muse Image 2 too, 4zm)
 
 ## S39
 - title: C2PA guidance for AI and ML
@@ -227,7 +228,8 @@ in code (S31) was read on 2026-12-18 and re-read on 2026-12-20.
 - retrieved: 2026-12-16
 - tier: P
 - supports: layers and layered SVG with live text, masks, transparent
-  output, references, 1K and 2K native with upscale to 4K and 8K,
+  output, references, 1K and 2K native with upscale to 4K and 8K (we do
+  not supply it, 5ay),
   SynthID and C2PA credentials. Verbatim: "Split images into reusable
   layers". No request field names are given on this page.
 

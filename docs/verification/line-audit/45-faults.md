@@ -258,3 +258,172 @@ Line numbers are those of the text as read.
 - skills/web-developer/frameworks/scene-craft-techniques.md line 92: said: "or
   howler (MIT) for cues"; now: "the Web Audio API (not howler)"; why: The
   owner's guide rules howler out (4jg, G35, G41).
+- `skills/web-developer/frameworks/cro-page-design.md` line 221: said "- Arabic
+  twin: about +20 % (4 h): trade for a smaller QA pass, or state the gap in
+  writing. Never ship a machine translation."; now "- A second chosen language
+  is built in full (5bf, 4kg): it adds hours, never cuts QA. Never ship a
+  machine translation."; 5bf, 4kg: quality is not cut.
+- `skills/web-developer/frameworks/cro-page-design.md` line 226: said "- Extra
+  fields or a booking calendar: swap with the Arabic twin."; now "- Extra
+  fields or a booking calendar: add the hours."; 5bf, 4kg.
+- `skills/web-developer/frameworks/cro-page-design.md` line 218: said "one
+  language, five fields or fewer,"; now "the chosen languages counted, five
+  fields or fewer,"; 5bf.
+- `skills/web-developer/frameworks/cro-page-design.md` line 199: said "photos
+  only from the stock the clinic cleared;"; now "photos only the clinic's own,
+  cleared ones (no stock);"; settled: no stock photos.
+- `skills/web-developer/frameworks/cro-page-design.md` line 248: said ""AC
+  repair in Abu Dhabi, booked for today""; now ""AC repair in Abu Dhabi""; the
+  page: never invent a deadline.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 52: said
+  "**Easy** (hours; CSS or a platform setting), **Moderate** (a day; some
+  script, tested), **Hard** (days; new logic, integration),"; now "**Easy**
+  (CSS or a platform setting), **Moderate** (some script, tested), **Hard**
+  (new logic, integration),"; 4xm: no promised days.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 103: said
+  "Hard, planned in days."; now "Hard."; 4xm.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 156: said
+  "Easy, shipped in a day. The map goes to the phase-two list with an
+  estimate."; now "Easy. The map waits for a later order."; 4xm, 4qq, 4qy.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 129: said
+  "prototype it for a day first."; now "prototype it first."; 4xm.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 138: said
+  "move down the route list (video loop, then Motion, then scene) rather than
+  say no."; now "move to the lighter route (video loop, then Motion) rather
+  than say no."; the page: a broken budget moves to the lighter route.
+- `skills/web-developer/frameworks/media-and-fonts.md` line 129: said "-
+  Self-host Inter and IBM Plex Sans Arabic."; now "- The brand's own faces come
+  first; where it has none, self-host Inter and IBM Plex Sans Arabic."; 4lu:
+  never replace a client brand face.
+- `skills/web-developer/frameworks/media-and-fonts.md` line 45: said "SVG:
+  draw, animate and sanitise"; now "SVG (small icons and lettering only, 4sf,
+  5bd): animate and sanitise"; 5bd, 4sf.
+- `skills/web-developer/frameworks/media-and-fonts.md` line 178: said "-
+  **SVG**: logos, icons, simple shapes."; now "- **SVG**: supplied logos and
+  small icons."; 5bd, 4sf.
+- `skills/web-developer/frameworks/page-patterns-from-teardown.md` line 11:
+  said "**Sticky local nav with a buy pill.**"; now "**Sticky local nav with a
+  buy button.**"; 4jb: no pill buttons.
+- `skills/web-developer/frameworks/page-patterns-from-teardown.md` line 25:
+  said "Cards in a row, one centred, the rest dimmed,"; now "Real product
+  pictures, one centred, the rest dimmed,"; no rows of equal cards.
+- `skills/web-developer/frameworks/premium-brand-sites.md` line 28: said "-
+  **Restraint is for** content-heavy sites (documentation, news, catalogues)
+  and form-heavy flows (booking, checkout, portals). Then the ladder starts low
+  (CSS, Motion, loop). Write which of the two reasons applies; "I prefer it" is
+  not one. A brand page on a small budget still has depth: film or 3D made in
+  advance (5bb)."; now "- **Restraint is for** form-heavy flows and plain pages
+  (policy, terms, booking, forms, buying): the ladder starts low (CSS, Motion,
+  loop). Every website sold still has depth on its brand pages: film or 3D made
+  in advance at the least (5bb). Write which reason applies."; 5bb, settled:
+  depth of a brand website.
+- `skills/web-developer/frameworks/scene-craft-techniques.md` line 17: said "-
+  A first view over its written budget is refused; the scene loads after it
+  under its own budget."; now "- The first view loads first; a budget is an
+  aim, never a refusal on size alone (5bb). The scene loads after, under its
+  own budget."; 4za, 4yi.
+- `skills/web-developer/frameworks/scene-craft-techniques.md` line 40: said
+  "Matcaps are drawn by the team or generated;"; now "Matcaps are made by the
+  picture model;"; 5bd: code draws no picture.
+- `skills/web-developer/frameworks/scene-fallbacks-and-rtl.md` line 91: said "a
+  still pose, or at most a 2 to 4 degree sway."; now "a still pose."; the page:
+  reduced motion gives the poster alone.
+- `skills/web-developer/frameworks/studied-sites.md` line 111: said "Decide
+  whether there is a wait at all; most client sites should have none."; now
+  "Client sites have no loading screen that makes a visitor wait."; the page:
+  none, always.
+- `skills/web-developer/frameworks/studied-sites.md` line 141: said "(pattern
+  8); the consent note is written in the clinic's calm voice with equal buttons
+  (pattern 10). Left alone: 3D (no job here) and any loader."; now "(pattern
+  8); the consent note is written in the clinic's calm voice with equal buttons
+  (pattern 10). Depth: a short film made in advance on the first screen (5bb).
+  Left alone: any loader."; 5bb.
+- `skills/web-developer/frameworks/style-materials.md` line 173: said
+  "Signature moment: the one memorable thing, or "none" with the reason"; now
+  "Signature moment: the one memorable thing Depth: live 3D, film or 3D made in
+  advance (5bb)"; 5bb.
+- `skills/web-developer/frameworks/style-materials.md` line 181: said "The
+  signature moment must not hide the main message or break the budget; not
+  every site needs one. [judgment]"; now "The signature moment must not hide
+  the main message or break the budget. [judgment]"; 5bb: no flat brand site.
+- `skills/web-developer/frameworks/video-led-pages.md` line 94: said "- Words
+  in the video are baked into a frame, so every language needs its own render;
+  plan two renders, not a subtitle trick on one. Each Arabic word"; now "- A
+  generated film carries no words; the site lays them in code, in the languages
+  the client chose (5bf). Each Arabic word"; settled: no words in a generated
+  film; 5bf.
+- `skills/web-developer/frameworks/video-led-pages.md` line 97: said "rendered
+  (attested usage"; now "laid (attested usage"; settled.
+- `skills/web-developer/frameworks/video-led-pages.md` line 21: said "when the
+  clip would run over about 6 s,"; now "when the clip would run over about 8
+  s,"; the page: eight seconds or shorter.
+- `skills/web-developer/library/craft/3d-studio-look.md` line 11: said "and
+  ground objects with a contact-shadow decal over a blurred reflective floor.";
+  now "and ground objects with a contact-shadow decal (no reflective floor: see
+  below)."; 5ad.
+- `skills/web-developer/library/craft/cap-a11y.md` line 168: said "Budgets
+  (wire bytes, brotli text) enforced by the audit: full 200 KB, reduced 75 KB,
+  lite 80 KB."; now "Budgets (wire bytes, brotli text) are aims the audit
+  reports: full 200 KB, reduced 75 KB, lite 80 KB; size alone fails nothing.";
+  4za, 4yi.
+- `skills/web-developer/library/craft/cap-a11y.md` line 208: said "so the ring
+  and sphere stay in frame."; now "so the object stays in frame. We do not make
+  ring or sphere heroes (5bc)."; 5bc.
+- `skills/web-developer/library/craft/cap-shaders.md` line 137: said "the fluid
+  turns scroll speed into three fluid jets; the glass tilts the slab and drifts
+  the screen."; now "the studied pages also turn scroll into fluid and glass
+  effects; we make neither (5bc)."; 5bc.
+- `skills/web-developer/library/craft/cap-shaders.md` line 202: said
+  "(particles above 100k, fluid at 512+ grid);"; now "(particles above 100k);";
+  5bc.
+- `skills/web-developer/library/craft/index.md` line 86: said "spring books, a
+  wire sphere, frosted panels or clay stills."; now "spring books, frosted
+  panels or clay stills (no code-built shapes, 5bd)."; 5bd, 5bc.
+- `skills/web-developer/library/craft/index.md` line 129: said "read for a
+  Rapier pile, pointer field or physical cards;"; now "read for pointer play on
+  supplied pieces or physical cards;"; 5bd.
+- `skills/web-developer/library/craft/index.md` line 136: said "read for tens
+  of thousands of morphing points, with field and assemble siblings;"; now
+  "read for particles moving over a real picture, never forming one;"; 5bd;
+  settled: particles.
+- `skills/web-developer/library/craft/index.md` line 145: said "draw-on lines,
+  morphing, SVGO,"; now "SVGO (small icons and lettering only, 4sf, 5bd),";
+  4sf, 5bd.
+- `skills/web-developer/frameworks/scene-craft-techniques.md` line 76: said
+  "run-the-arabic-gate.md`) ."; now "run-the-arabic-gate.md`)."; broken text.
+- `skills/web-developer/library/craft/cap-shaders.md` line 162: said "Demo 2
+  swaps screens"; now "The screen swap changes screens"; no numbered demo.
+- `skills/web-developer/library/craft/cap-shaders.md` line 200: said "port of
+  the backdrop should"; now "port of the fragment work should"; no backdrop
+  pattern remains.
+- `skills/web-developer/frameworks/premium-brand-sites.md` line 13: said "Pick
+  one of three for the idea and record the pick (5bb):"; now "The client picks
+  one of three with the concept (5bb, 5bu):"; settled: the client picks.
+- `skills/web-developer/frameworks/frontend-feasibility.md` line 138: said
+  "move to the lighter route (video loop, then Motion)"; now "move to a lighter
+  depth (live 3D, then film), keeping depth (5bb),"; 5bb.
+- `skills/web-developer/library/craft/index.md` line 95: said "Each recipe
+  below comes with a code starter in"; now "A recipe below that names a starter
+  has it in"; the page: some have none.
+- `skills/web-developer/library/craft/3d-studio-look.md`: said "- Floor:
+  strength 0.12, blur 0.03, fade to the backdrop by 85% of the radius, mirror
+  target 256 to 512 px. It must read as a soft satin floor; at 0.32 with blur
+  0.012 a saturated blue object bled a bright sharp column down the page
+  [judgment]."; now "(removed)"; 5ad: no reflective floor.
+- `skills/web-developer/library/craft/3d-studio-look.md`: said "- A visible
+  floor edge: tone mapping on the floor shader changes the plain ground colour;
+  leave tone mapping out of that shader. - A sparkle trail in the reflection:
+  unclamped taps on small highlights. - A hard mirror: strength above about 0.2
+  or blur under 0.02 repeats every bright object, sharp, on the floor."; now
+  "(removed)"; 5ad.
+- `skills/web-developer/library/craft/3d-studio-look.md` line 72: said "Floor
+  off on the low tier (`floor.visible = false`), shadow res 256, no mirror
+  target."; now "Shadow res 256 on the low tier."; 5ad.
+- `skills/web-developer/frameworks/studied-sites.md` line 128: said "the second
+  and sixth apply to few."; now "the second applies to few, and no client site
+  makes a visitor wait."; the page: none, always.
+- `skills/web-developer/frameworks/studied-sites.md` line 13: said "worked
+  example, 131; by decision (hero, navigation, responsive, accessibility), 145;
+  technique, 195; choosing, 203."; now "worked example, 132; by decision (hero,
+  navigation, responsive, accessibility), 147; technique, 197; choosing, 205.";
+  map line numbers.

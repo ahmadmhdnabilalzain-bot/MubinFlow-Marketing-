@@ -14,8 +14,8 @@ Map: "The value test" first; "Willingness to pay" for research;
 Rule: before a package goes out, state the client's expected gain in the
 client's numbers and compare it with the price.
 
-1. Baseline from the brief: current monthly leads or sales, the close
-   rate, the average order or job value, the gross margin.
+1. Baseline only from what the client gave in the intake; never ask for
+   figures we can read ourselves (4bq), and skip this test without them.
 2. Expected change, stated as a range with the source of each end
    (past campaigns of similar size, platform benchmarks from the
    [measurement](../../measurement/SKILL.md) pack). No single-point
@@ -25,10 +25,9 @@ client's numbers and compare it with the price.
 4. Value ratio = incremental gross profit over the term / the package
    price (the owner's fixed price), media excluded.
 5. Decision: ratio at or above 3 at the low end of the range `[judgment]`
-   goes forward as proposed. Between 1 and 3, offer a smaller scope or a
-   longer measurement window. Below 1, say so and propose a smaller
-   order; selling a package that cannot pay for itself ends in
-   churn.
+   goes forward as proposed. Between 1 and 3, a longer measurement window or
+   the 16-piece package. Below 1, say so; selling a package that cannot pay for
+   itself ends in churn.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
@@ -36,7 +35,7 @@ from ads; a patient is worth AED 2,400 in gross profit over a year. The
 yet, 5ca); the plan expects 3 to 6 extra patients a month. Yearly
 incremental gross profit: low end 3 x 12 x 2,400 = AED 86,400, high end
 AED 172,800. Divide each by twelve periods of the price once the owner
-has set it. If the low end is under 1, the 30-piece package is not sold
+has set it. If the low end is between 1 and 3, the 30-piece package is not sold
 as it stands: offer the 16-piece package and a six-month measurement
 date. [judgment]
 
@@ -99,6 +98,6 @@ the answer is the smaller scope, never a smaller price.
 ## Choosing
 
 - **Package at the owner's fixed price with a value test**: fits most briefs.
-  Misfit: a client with no baseline; get the baseline first.
+  Misfit: a client with no baseline; skip the test.
 - **Fixed project fee**: fits a defined end product. Misfit: ongoing
   optimisation.

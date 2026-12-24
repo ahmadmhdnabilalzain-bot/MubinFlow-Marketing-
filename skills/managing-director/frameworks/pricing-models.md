@@ -26,8 +26,8 @@ packages in one survey, with a majority citing packages as the main
 model in others, depending on sample and wording; treat any single
 share as a guide only [S2][S7]. [judgment]
 
-For services produced by agents, packages, cost per approved piece and
-results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
+For how agent-made services are priced elsewhere: [pricing an AI
+agency](ai-agency-pricing.md).
 
 ## Package
 
@@ -37,13 +37,12 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 - Fails by drift: favours add up. Track actual spend against the
   sheet monthly; the Operations Manager flags 20% over, and a new
   sheet follows. [judgment]
-- Fixed term of three months at least, no auto-renewal; a renewal is a
-  new agreement (4qr).
+- One order a month, no auto-renewal (4nr, 4qr).
 
 ## Project
 
-- Fixed fee, milestones, a counted number of revisions, a cut-off date
-  after which the project closes.
+- Fixed fee paid in full first, a counted number of revisions; a paid
+  project is finished, never closed by a date (4ea, 5ae, 4xm).
 - Fails by overrun. Ask the Costing Analyst to count expected retries
   in the sheet for first-time work types. [judgment]
 
@@ -55,12 +54,11 @@ client's own data; more work is a new order.
 
 ## Price increases
 
-- A price moves when a rate or the package moves: the Costing Analyst
-  re-estimates and the owner's fixed price is the new price. No other
-  uplift is added.
+- A price moves only when the owner changes it; a rate change goes to the
+  owner as cost information (4ml, 4qy).
 - Method: tell the client the new sheet's kinds and counts before the
-  next invoice; offer alternatives (fewer pieces), each costed by a new
-  sheet and priced at the owner's fixed price, paid in advance. [judgment]
+  next invoice; the other package is the alternative, at the owner's price.
+  [judgment]
 
 ## Discounts
 

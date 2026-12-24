@@ -279,3 +279,47 @@ Line numbers are those of the text as read.
   banner or lower third: hand it to `motion-design` (see Motion templates
   above).". Why: no templates; no hired editors; films only Muse Video 2 /
   Happy Wan.
+- `skills/gulf-reader/frameworks/address-and-honorifics.md` line 29: said "A
+  bare name, or the wrong honorific, offends."; now "The wrong honorific
+  offends."; the page: a missing title is safe, use the bare name.
+- `skills/gulf-reader/frameworks/address-and-honorifics.md` line 78: said "an
+  Emirati host, a bot."; now "an Arabic-speaking host (never presented as
+  Emirati), a bot."; settled: no generated person presented as Emirati.
+- `skills/gulf-reader/library/g4/heritage-and-identity.md` line 161: said "is
+  level 3 and needs the client's cultural consultant [judgment]."; now "is
+  level 3: rewrite the line so the custom stays a custom [judgment]."; 4er,
+  4qp: no waiting on a person.
+- `skills/gulf-reader/library/g4/heritage-and-identity.md` line 93: said
+  "Sultan Al Nahyan, the Founder President [S5922]."; now "Sultan Al Nahyan,
+  the Founder President [S5922] [unverified]."; the cited entry supports the
+  holidays only.
+- `skills/gulf-reader/library/g4/sector-word-lists-1.md` line 175: said "Fix:
+  `مشاريع على الخارطة بحساب ضمان مسجّل.` The editor takes or leaves it."; now
+  "Fix: `مشاريع على الخارطة.` Add an escrow or registration claim only where
+  the client's own answer gives it (4ze). The editor takes or leaves it."; 4ze.
+- `skills/gulf-reader/library/g4/values-and-imagery.md` line 92: said "costume
+  or a joke is level 1 [judgment]."; now "costume or a joke is level 1
+  [judgment]. No generated person wears the kandura, ghutra and agal, or the
+  Emirati abaya and shayla, at all."; settled: Emirati national dress.
+- `skills/gulf-reader/library/g4/sector-word-lists-1.md` line 58: said "(no
+  advertising permit line)"; now "An advertisement about a specific property
+  needs its advertising permit (in Dubai from Trakheesi, with the permit number
+  and QR code): ask the client for it (4hb)."; 4hb.
+- `skills/gulf-reader/library/g4/values-and-imagery.md` line 19: said "- What
+  the media law says, line 24; Family and hospitality, 34; Children, parents
+  and schools, 48; Dress, modesty and imagery with text, 75; Alcohol, pork and
+  chance cues, 101; Sport and car lines, 131; Money and debt, 142; Choosing the
+  reading approach, 153."; now "- What the media law says, line 24; Family and
+  hospitality, 34; Children, parents and schools, 48; Dress, modesty and
+  imagery with text, 75; Alcohol, pork and chance cues, 102; Sport and car
+  lines, 132; Money and debt, 143; Choosing the reading approach, 154."; map
+  line numbers.
+- `skills/gulf-reader/library/g4/sector-word-lists-1.md` line 16: said "- How
+  to use a list, line 21; Property, 29; Finance and money, 58; Health and
+  disability, 85; Food, restaurants and Ramadan offers, 104; Government and
+  public service, 127; Schools and education, 140; Choosing the depth of a read
+  for a sector line, 151."; now "- How to use a list, line 21; Property, 29;
+  Finance and money, 62; Health and disability, 89; Food, restaurants and
+  Ramadan offers, 108; Government and public service, 131; Schools and
+  education, 144; Choosing the depth of a read for a sector line, 155."; map
+  line numbers.

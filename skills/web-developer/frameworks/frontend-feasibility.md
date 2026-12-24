@@ -49,8 +49,8 @@ carries a rating.
 4. Does it need a server or an API? Then it is a project, not a page.
 5. Does it break in Arabic, on a phone, or with a screen reader?
 
-Rate each element: **Easy** (hours; CSS or a platform setting),
-**Moderate** (a day; some script, tested), **Hard** (days; new logic,
+Rate each element: **Easy** (CSS or a platform setting),
+**Moderate** (some script, tested), **Hard** (new logic,
 integration), **Not on this plan** (move plan or drop). [judgment]
 
 Examples a senior knows by heart:
@@ -100,7 +100,7 @@ break is a reason to change the route, never to say no. Tools:
    (emulated, not a real handset). [judgment]
 
 Rate the element after the route is chosen: a CSS scroll scene is
-Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
+Moderate; a lazy three.js hero with fallbacks is Hard.
 
 ## JavaScript habits that matter
 
@@ -127,7 +127,7 @@ Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
 - **Rate each element Easy, Moderate, Hard or Not on this plan** before
   any promise: the default for every design review. Does not replace
   a build spike when a Hard item decides the whole brief; prototype it
-  for a day first.
+  first.
 - **CSS alone versus script**: choose CSS (native `<details>`, scroll
   timelines, `position: sticky`) when it does the job; script only when
   state or input must be handled, with its weight and INP cost named.
@@ -135,8 +135,8 @@ Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
   checkout and forms for catalogues; custom only when the platform
   cannot reach the brief and the plan allows the code.
 - **Change the route, never refuse the craft**: when a budget breaks,
-  move down the route list (video loop, then Motion, then scene) rather
-  than say no.
+  move to a lighter depth (live 3D, then film), keeping depth (5bb), rather than
+  say no.
 - Decide by who owns the page after hand-off and what the plan allows.
   [judgment]
 
@@ -153,5 +153,4 @@ Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
 A designer wants a live technician map on the quote page. Rating: Hard
 (server data, a map script, consent for the map cookie set). Nearest
 alternative: area pages with a static map image and an ETA line,
-Easy, shipped in a day. The map goes to the phase-two list with an
-estimate.
+Easy. The map waits for a later order.

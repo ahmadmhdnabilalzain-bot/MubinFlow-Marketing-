@@ -104,3 +104,18 @@
   Now says so, with its source. (maker pages re-read 2026-12-24).
 - skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+- `skills/ffmpeg/gif-webp-avif.md` line 25: said "## A good GIF: a palette";
+  now "## A good GIF: a palette (reference only, we send none)"; the page rule:
+  we make and send no GIF.
+- `skills/ffmpeg/gif-webp-avif.md` line 91: said "- Rule: video first, WebP
+  next, GIF last; palette always. - Default: 30 fps, width 480,
+  palettegen/paletteuse, loop 0."; now "- Rule: video first, WebP next; no GIF.
+  - Default: 30 fps."; the page rule: no GIF.
+- `skills/ffmpeg/gif-webp-avif.md` line 111: said "A GIF is a fallback for
+  places that accept nothing else; everywhere else use MP4 or WebM with
+  `autoplay muted loop playsinline`."; now "We send no GIF; use MP4 or WebM
+  with `autoplay muted loop playsinline`."; the page rule: no GIF.
+- `skills/ffmpeg/gif-webp-avif.md` line 129: said "- A place that shows no
+  video: a GIF, flat in colour, with a still first frame (email campaigns are
+  not a service we sell) [judgment]."; now "- A place that shows no video: a
+  still picture, not a GIF."; the page rule: no GIF.

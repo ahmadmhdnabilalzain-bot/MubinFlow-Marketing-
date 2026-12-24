@@ -18,8 +18,8 @@ fixed in the line.
 
 - What the media law says, line 24; Family and hospitality, 34; Children,
   parents and schools, 48; Dress, modesty and imagery with text, 75; Alcohol,
-  pork and chance cues, 101; Sport and car lines, 131; Money and debt, 142;
-  Choosing the reading approach, 153.
+  pork and chance cues, 102; Sport and car lines, 132; Money and debt, 143;
+  Choosing the reading approach, 154.
 
 ## What the media law says
 
@@ -89,7 +89,8 @@ client's approver.
   The caption must not contradict the picture: "beach day" over a street scene
   reads off.
 - Traditional dress is identity; a kandura or abaya used as a theme
-  costume or a joke is level 1 [judgment].
+  costume or a joke is level 1 [judgment]. No generated person wears the
+  kandura, ghutra and agal, or the Emirati abaya and shayla, at all.
 - Gender: avoid caption lines that rank the sexes; mixed-audience
   address is in [address
   forms](../../frameworks/address-and-honorifics.md).

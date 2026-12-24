@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 A generated piece is never one tool. It is a chain of steps, each with an
 owner and a check. This map shows which steps the Generation Specialist
-owns, which belong to another role, and what a person must still do. The
+owns, which belong to another role, and what the host cannot yet do. The
 craft of each other step lives in the owning pack; here you brief it and
 judge it. Read it before writing the `production-plan`'s generated parts.
 
@@ -25,8 +25,8 @@ offers, the check, and who confirms.
    accept rows (brief, truth, faults, fit, delivery) read by the Quality
    Reviewer.
 3. B-roll and shots: you. Muse Video 2.0 or Happy Wan
-   [S31]. Check: [fault catalogue](fault-catalogue.md); viewer report or a
-   person for motion. B-roll is generated only where no true product,
+   [S31]. Check: [fault catalogue](fault-catalogue.md); viewer report
+   for motion. B-roll is generated only where no true product,
    place or person is needed (`video-production`, `ai-video.md`).
 4. Voice-over and dubbing: you for the voice asset (ElevenLabs, the host's
    dubbing for Arabic `ara`) [S31]; the Sound Designer owns the mix. Check:
@@ -103,8 +103,7 @@ Pick who does a step by what it needs:
   client, logged.
 - A step that is a finish (cut-out, relight, colour, sound): the
   named role's pack.
-- A step that needs a person to build or release outside the host:
-  the chain says so; do not assume it.
+- A step the host cannot run: the chain says so; do not assume it.
 - Near alternative: one tool for the whole chain. Wrong; each step has
   its own check.
 

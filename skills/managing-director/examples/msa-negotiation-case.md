@@ -26,7 +26,7 @@ civil law applies [S5800][S5801].
 - **9 audit on site** (clinic's team in the agency's systems): redraft;
   yearly questionnaire and a controls report.
 - **11 exclusivity for medical aesthetics** (no rival in Dubai):
-  decline; priced alternative below.
+  decline; alternative below, unpriced.
 - **12 non-solicit of the clinic's staff** (one way): redraft; mutual,
   12 months [S5810].
 - **14 DPA** (names the agency a processor): accept with a schedule.
@@ -45,11 +45,7 @@ civil law applies [S5800][S5801].
   indemnity policy held"; cover is being considered and recorded in the
   risk register.
 - Exclusivity: the clinic gets a named-rival list of two groups, for
-  the term, in Dubai only. The cost is the forgone gross profit of
-  approaching them: the managing director values it at AED 90,000 on
-  the record, and the clinic is asked to take it as a priced option on a
-  new sheet; the clinic declines it, and the clause is dropped. No
-  premium is invented.
+  the term, in Dubai only. No premium is priced and none is invented (4qy, 5ca).
 - Rights: assignment on payment in full; AI-use statement and the client
   AI policy attached; no promise of copyright in machine output [S5815].
 - In return the agency asks for a fixed term of 12 months (already agreed), one
@@ -60,12 +56,12 @@ civil law applies [S5800][S5801].
 Subject: lead forms and CRM sync for appointment enquiries. Categories:
 name, phone, email, treatment interest; no medical records. Processing
 only on the SOW's instruction [S5811]. Sub-processors: the lead-form
-tool, the scheduler, two model providers (named). Breach notice within
+tool, the scheduler, the model providers, not named. Breach notice within
 24 hours of awareness; deletion within 30 days of the end [S5812].
 
 ## The reply (step 7), sent the same day
 
-"Dear Dr Hana, thank you for the agreement. Nine clauses are accepted or
+"Dear Dr Hana, thank you for the agreement. Five clauses are accepted or
 adjusted as shown in the attached table. Three we cannot sign as
 written: payment net 75 (we invoice monthly 30 days ahead, which fits
 your payment run), unlimited liability (we offer a cap at 12 months'

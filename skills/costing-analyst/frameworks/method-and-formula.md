@@ -28,10 +28,10 @@ price, no margin and no flag.
 - Best model for the kind of step: Claude at the model in
   `org/runtime.json`, film on Muse Video 2.0 or Happy Wan, pictures on Nano
   Banana 3,
-  film reads on Gemini 4 Carbon, speech on Eleven v4. No Flash, Fast,
-  Lite, Turbo or draft tier. One small costed test of an exact
-  movement, in the same model at its smallest size, is counted where
-  kept results do not settle the model; it is never delivered (5at).
+  film reads on Gemini Flash (4ud), speech on Eleven v4. Otherwise no Flash,
+  Fast, Lite, Turbo or draft tier. One small costed test of an exact movement,
+  in the same model at its smallest size, is counted where kept results do not
+  settle the model; it is never delivered (5at).
 - Delivery size: every piece at the best upload size of its network
   (1080p film and 2K pictures for vertical social). Films are never 4K;
   stills 2K at most for screens and social, 4K only for print or a crop
@@ -68,8 +68,8 @@ Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
 
 ## When the standard move is wrong
 - A package that is mostly human work (live shoot, studio): the sheet
-  still prices the API cost; the shoot is a third-party line at cost
-  and the Managing Director is told the package is not API-led.
+  still prices the API cost; a shoot is advice only until talent
+  registers (4so), and the Managing Director is told.
 - A page you cannot read, for a line above 10% of the total: a row
   with an earlier reading keeps it, dated and tagged `[unverified]`,
   and the Managing Director is told before the sheet goes out; a row
@@ -84,9 +84,8 @@ Worked: a 20-second film at 1080p = 20 x 0.20 / 0.9 = USD 4.44 on Happy Wan.
 - A plan over several months: [multi-month](
   ../playbooks/cost-a-multi-month-package.md).
 - A live shoot inside a package: [hybrid](hybrid-shoot-and-quotes.md);
-  a shoot the agency arranges: [field-work card](
-  field-work-card.md), the shooter's quote at cost, never cost times a
-  number.
+  advice on a shoot: [field-work card](field-work-card.md); we arrange
+  none until talent registers (4so).
 
 ## Check first when a sheet looks wrong
 A free-revision line (remove it); mix typed wrongly (films counted

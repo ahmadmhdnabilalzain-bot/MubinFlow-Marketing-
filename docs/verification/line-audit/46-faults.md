@@ -186,3 +186,33 @@ Line numbers are those of the text as read.
   when the browser shapes it, then offered an MSDF atlas and
   troika-three-text for it. Now neither is used for Arabic. Why:
   scene-craft-techniques.md holds troika for Latin only.
+- `skills/web-developer/library/floor/fitness-wellness.md` line 19: said "1.
+  Dark or warm-black ground with photography as the only colour; one neutral or
+  metal accent;"; now "1. The client's own colours (4lu, 4dw), else a dark
+  ground; one accent;"; 4lu, 4dw.
+- `skills/web-developer/library/floor/fitness-wellness.md` line 25: said "18 to
+  25 pictures a page;"; now "as many pictures as the page needs;"; 4za.
+- `skills/web-developer/library/floor/fitness-wellness.md` line 78: said "2.
+  Black ground with photography as the only colour."; now "2. Seen there: black
+  ground, photography as the only colour; the client's own colours come first
+  (4lu)."; 4lu.
+- `skills/web-developer/library/floor/fitness-wellness.md` line 62: said "There
+  is no hero film to stop; under"; now "Under"; the page: it has a hero film.
+- `skills/web-developer/library/floor/food-drink.md` line 40: said "five to
+  seven items with the order or shop one visible at all times;"; now "three or
+  four header links, the order or shop one visible at all times;"; 4jg: three
+  or four header links.
+- `skills/web-developer/library/floor/food-drink.md` line 41: said "a footer
+  with places, contact and a language choice (Delta, Thunderbuns)."; now "a
+  footer with places and contact; a language choice only where the client chose
+  two (5bf)."; 5bf.
+- `skills/web-developer/library/floor/food-drink.md` line 96: said "5. Language
+  switch visible in the nav."; now "5. Language switch in the nav only if two
+  languages were chosen (5bf)."; 5bf.
+- `skills/web-developer/library/floor/food-drink.md` line 143: said "4. Hero
+  picture under 400 KB per view; no page ceiling (5bb)."; now "4. Hero picture
+  optimised (an aim, never a fail on size); no page ceiling (5bb)."; 4za, 5bb.
+- `skills/web-developer/library/floor/food-drink.md` line 242: said "1. A
+  product mock in the first screen with real-looking numbers."; now "1. A
+  product screen in the first view from the client's real product (5ce); no
+  invented figures (4yo, 5bv)."; 4yo, 5bv, 5ce.

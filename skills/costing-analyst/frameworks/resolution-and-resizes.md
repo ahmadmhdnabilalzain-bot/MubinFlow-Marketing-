@@ -30,8 +30,7 @@ on the big wall" and "make it look premium" are not reasons.
   Account Manager with the answer: the film is delivered at 1080p. No
   4K video line is costed.
 - 4K applies to stills for print only, where Nano Banana 3 lists 4K (USD
-  0.133 an image on fal); the coverage ratios and the 0.9 apply as on any
-  film.
+  0.133 an image on fal); the 0.9 applies as on any generated line.
 
 Worked, a 30-second film (storyboard: three hero, one people, two
 plates shots): generated 5 x (3 x 3 + 4 + 2 x 2) = 85 s; billed

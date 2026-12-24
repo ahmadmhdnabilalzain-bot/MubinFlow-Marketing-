@@ -16,8 +16,9 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
   million [S1]. **Mix**: the 4hg models (`org/runtime.json`): Sonnet 5.6
   (a quarter of Fable), Opus 5.6 (half) for the rows marked O. The
   figures mark only the Managing Director and the three prompt
-  writers; `org/runtime.json` now also puts the Account Manager, Client
-  Onboarding and the Creative Director on Opus (4lf, 4na), so the mix
+  writers; `org/runtime.json` now also puts Client Onboarding and the
+  Creative Director on Opus (4lf, 4na; the account manager is Sonnet,
+  5bn), so the mix
   is understated on their rows until re-priced.
 - **Rework** (lead, 4hm "never simplify"): every quality-gated task
   (marked *, anything a reviewer or checker can return) takes x1.5
@@ -54,13 +55,14 @@ Perplexity web search USD 0.0025 a call [S35496]; DataForSEO Google
 SERP from USD 0.0006 a SERP [S35497]; Resend (unused) Pro USD 20 a
 month for 50,000 emails [S35498]; WhatsApp UAE, marketing USD 0.0576
 [S35499], reference only (not offered, 4ho); Zernio Inbox 10,000
-messages included [S23].
+messages included [S14624].
 See [rate card](rate-card.md).
 
 Sections 4 to 6b (6b not offered, 4hq) are in
 [service costs, part 2](service-costs-2.md).
 
 ## 1. Search, monthly and climbing
+Counted here for two languages; the client chooses them (5bf).
 Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Weekly rank and AI-answer analysis: analyst S, 4 x 0.618 = 2.47
 - Prompt set upkeep, 50 prompts AR+EN: strategist S, 1 x 0.704 = 0.70

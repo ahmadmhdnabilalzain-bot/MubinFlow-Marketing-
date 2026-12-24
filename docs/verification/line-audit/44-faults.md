@@ -254,3 +254,19 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+- `skills/web-developer/checklists/design-review.md` line 60: said "3D or depth
+  (N/A allowed),"; now "3D or depth (N/A only for policy, form and buying
+  pages),"; 5bb; settled depth of a brand website.
+- `skills/web-developer/checklists/design-review.md` line 70: said "in a
+  canvas, a copy of another site, a first load over its budget."; now "in a
+  canvas, a copy of another site. Size alone never fails a page (5bb)."; 5bb.
+- `skills/web-developer/checklists/pre-handoff.md` line 158: said "the build
+  and performance blocks only for a copy or image edit."; now "for a copy or
+  image edit, the build and performance blocks and also the Arabic, claims,
+  launch gate and creative review lines."; 4me, 4ss.
+- `skills/web-developer/checklists/pre-handoff.md` line 140: said "quality
+  reviewer names at most five highest-impact defects; fix them,"; now "quality
+  reviewer names every defect, highest impact first; fix them,"; 4tq, 4za.
+- `skills/web-developer/checklists/design-review.md` line 43: said "a "no" on 1
+  or 2 sends the page back"; now "a "yes" on 1 or a "no" on 2 sends the page
+  back"; question 1 is inverted.

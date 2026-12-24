@@ -170,7 +170,8 @@ Motion: what moves and what that says; the still version
 Image: the family, how it is shot, what never appears
 Taken from: the client's product, place or buyer, per line
 Studied pieces leaned on: file, and what was taken (technique only)
-Signature moment: the one memorable thing, or "none" with the reason
+Signature moment: the one memorable thing
+Depth: live 3D, film or 3D made in advance (5bb)
 Composition: the grid, the density, the first-screen layout
 Phone: what changes at 390 px, not just what shrinks
 Performance: the weight and timing limits this sheet must keep
@@ -178,7 +179,7 @@ Avoid: the defaults and never-list items this page will not use
 ```
 
 The signature moment must not hide the main message or break the
-budget; not every site needs one. [judgment] The moodboard that feeds
+budget. [judgment] The moodboard that feeds
 the sheet is built per
 [brand design references](brand-design-references.md); personality
 words become behaviour through

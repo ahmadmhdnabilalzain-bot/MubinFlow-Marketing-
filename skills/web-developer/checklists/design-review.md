@@ -40,7 +40,7 @@ inaccessible, sophisticated but ineffective: all fail. [judgment]
 
 ## The ten-question originality test
 
-Answer each in a line; a "no" on 1 or 2 sends the page back to
+Answer each in a line; a "yes" on 1 or a "no" on 2 sends the page back to
 creative direction before any decoration is added. [judgment]
 
 1. Could this visual system belong to five unrelated businesses?
@@ -57,17 +57,17 @@ creative direction before any decoration is added. [judgment]
 ## The score you build to
 
 The quality reviewer scores the finished site on its website sheet:
-ten lines, each 0 to 4: concept, craft, motion, 3D or depth (N/A
-allowed), type, detail, performance, accessibility, Arabic (N/A only
-if none was asked) and mobile. Pass line (4uc): a mean of 3.6, no line
-under 2, lines 1 to 3 each 3 or more, lines 7 to 10 each 3 or more.
-Every 0, 1 and 4 needs one line of evidence; performance lines carry
-the number measured. A reviewer who did not make the page scores it.
+ten lines, each 0 to 4: concept, craft, motion, 3D or depth (N/A only
+for policy, form and buying pages), type, detail, performance, accessibility,
+Arabic (N/A only if none was asked) and mobile. Pass line (4uc): a mean of 3.6,
+no line under 2, lines 1 to 3 each 3 or more, lines 7 to 10 each 3 or more.
+Every 0, 1 and 4 needs one line of evidence; performance lines carry the number
+measured. A reviewer who did not make the page scores it.
 
 Stops that return the page whatever the score: sideways scroll at
 390 px, no usable page without WebGL, autoplay sound, no reduced-
 motion state, machine-translated or unread Arabic, claims held only
-in a canvas, a copy of another site, a first load over its budget.
+in a canvas, a copy of another site. Size alone never fails a page (5bb).
 
 Five pass or fail gates come before any score; one failed returns
 the page unscored, so build to them:

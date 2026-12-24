@@ -21,9 +21,9 @@ playbook changes size.
 - Claude total 6.277. Stills: 3 route stills and 3 mock-up stills,
   Nano Banana 3 at USD 0.059, / 0.9: 6 x 0.066 = 0.396. Files: exports
   none paid.
-- Sheet USD 6.68. Pricing is parked (4qq); the sheet shows cost only.
+- Sheet USD 6.67. Pricing is parked (4qq); the sheet shows cost only.
 - Round cost (information only, never a line): Logo Designer revision run
-  0.338, Quality Reviewer 0.498, 3 stills 0.444 = USD 1.28.
+  0.338, Quality Reviewer 0.498, 3 stills 0.198 = USD 1.03.
   The round is on the agency.
 - A logo with no Arabic drops the Arabic Editor and Reader runs
   (0.809). A mark with a second language edition adds them again.
@@ -36,9 +36,9 @@ bilingual RTL build 0.944 for a site in two languages. Total
 USD 5.985.
 Per page: Web Developer page build 2.060; page copy (Copywriter 0.863
 a language, Arabic Editor 0.361, Gulf Arabic Reader 0.448) 2.535;
-one hero still 0.148. Page USD 4.743.
-Worked: five pages in Arabic and English: 5.985 + 5 x 4.743 =
-USD 29.70. A page type repeated (ten
+one hero still 0.066. Page USD 4.661.
+Worked: five pages in Arabic and English: 5.985 + 5 x 4.661 =
+USD 29.29. A page type repeated (ten
 product pages from one template) is one page build plus a copy run
 and a still each; say the count on the sheet. The client's domain,
 host, gateway and shop are never a line.
@@ -51,11 +51,11 @@ bilingual editions 0.863; confirm gate 0.371; hand-off to print
 Arabic Editor 0.361; Gulf Arabic Reader 0.448. Total USD 5.13.
 Per item: business card 1.016; stationery 0.490; invoice and
 quotation 0.484; email signature 0.474; stamp artwork 0.368; one
-still each, 0.148.
+still each, 0.066.
 Profile: write the profile 1.291, then per page a Graphic Designer
-plan 0.590, a still 0.148 and copy 0.863 = 1.601.
-Worked: five items and a four-page profile: 5.131 + 2.832 + 7.695
-+ 0.740 = USD 16.40. Printing and paper
+plan 0.590, a still 0.066 and copy 0.863 = 1.519.
+Worked: five items and a four-page profile: 5.131 + 2.832 + 7.367
++ 0.330 = USD 15.66. Printing and paper
 are a line kept apart at cost.
 
 ## When a playbook has no counted run

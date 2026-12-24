@@ -75,14 +75,14 @@ plan](../playbooks/choose-the-model.md).
 
 ## Total
 - Total: USD micros, the sum of the estimates; at or under the reserve.
-- Over the reserve: the assets to drop or lower, with their costs, for the
+- Over the reserve: the shots to redesign, with their costs, for the
   Creative Director to choose; or "Not applicable:".
 
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-Consents, pictures awaited, clearances, decisions; owner is an agent id,
-`client` or a named person with their role; due is YYYY-MM-DD or a dash.
+Consents, pictures awaited, clearances, decisions; owner is an agent id or
+`client`; due is YYYY-MM-DD or a dash.
 
 ## Hand-off
 | To | What they do next | By |

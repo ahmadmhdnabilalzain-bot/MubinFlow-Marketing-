@@ -27,7 +27,8 @@ inbox or a flagged test route, never to a client's live CRM or phone.
    [accessibility](../frameworks/accessibility-aa.md). Done when each
    page has counts and a list of selectors.
 2. **Responsive screenshots.** Load each page at 320, 390, 768, 1024,
-   1440 and 1920 pixels, and a phone held sideways, in English and Arabic; save
+   1440 and 1920 pixels, and a phone held sideways, in each
+   language the order chose (5bf); save
    full-page screenshots; compare
    against the previous run and flag a pixel change over about 2%.
    [judgment] Also check: no horizontal scroll (document width equals
@@ -78,7 +79,7 @@ Checked: run on the agent environment's Chromium with Playwright,
 
 ```
 UX check <date> <site> <build>
-Pages: n  Widths: 7  Languages: en, ar
+Pages: n  Widths: 7  Languages: as the order chose
 A11y: counts per category, new since last run
 Layout: pages with scroll, overlap, or >2% change
 Flows: path, result, failing step
@@ -109,13 +110,13 @@ Action: Tier 1 done on our site (log id) | prepared (Tier 2) | client
 
 ## Effort
 
-Five pages, two languages: about 30 to 60 minutes, mostly waiting on
-loads. A full site crawl is a separate half hour. [judgment]
+Five pages (two languages chosen here): about 30 to 60 minutes, mostly waiting
+on loads. A full site crawl is a separate half hour. [judgment]
 
 ## Choosing
 
-- **Run all five checks, or a subset**: all five before a release and
-  monthly on a maintained site; accessibility and form path alone for
+- **Run all five checks, or a subset**: all five before a release (we keep no
+  watch on a delivered site, 4qt, 4rz); accessibility and form path alone for
   a copy change. Does not fit: a site whose main path needs a login
   the agent cannot hold; use the client's manual test script.
 - **Scanner pass, or manual pass**: the scanner finds only part of the

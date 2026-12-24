@@ -8,7 +8,7 @@ A picture or film where shape, camera or layout must hold, and the look
 is the model's job. Not the route for a website's hero or section
 pictures: the picture model makes those directly from the chosen concept
 (`LEDGER.md` 4kp); a website uses this route only for a real object that
-must keep its exact shape. Owner decision `LEDGER.md` 4jx: Blender owns the
+must keep its exact shape. Blender owns the
 shape, the camera and the layout; Nano Banana 3 (pictures) or a film
 model owns the look, taking the Blender passes as references.
 
@@ -103,8 +103,9 @@ so they line up with the beauty render pixel for pixel.
 
 ### 3. Render the look with Nano Banana 3
 
-Call: `packages/media-gen/src/google-current-image.ts`, model
-`gemini-nano-banana-3`. Up to 14 references in all (the page: up to
+Call: Nano Banana 3 through fal (4qi). The limits below were read in
+`packages/media-gen/src/google-current-image.ts`; check each on the fal
+model before relying on it. Up to 14 references in all (the page: up to
 10 objects and 4 characters); the adapter refuses more. Each reference
 adds an input allowance to the estimate, so send what the shot needs
 and no more [S40203].
@@ -140,7 +141,7 @@ to change. Write it through the [prompt method](
 > left, a pale stone counter, a shallow depth of field.
 
 No words, logos or Arabic are asked of the model
-([rule](../frameworks/arabic-in-images.md)). Thinking level, background, tier
+([rule](../frameworks/arabic-in-images.md)). Thinking level, background
 and ratio: see
 "What the adapter does today".
 
@@ -233,14 +234,13 @@ Read from `google-current-image.ts` on 2026-12-16. Never promise more.
 ## Cost
 
 Every Nano Banana 3 call, including the hard-mask re-run, is a
-generated picture: it counts against the picture cap of the order
-(`LEDGER.md` 4jm) and sits in the plan's estimate and attempts
-([write the plan](write-the-generation-plan.md)). Each asset carries
-its `confirmed` setting before a paid call ([confirm before
-paid](confirm-before-paid.md)). One scene, many views, is cheaper in
-model calls than many separate prompts only if every view passes the
-drift check at the first attempt [judgment]. The Blender passes cost no
-model call.
+generated picture: it counts against the picture cap of the order and sits in
+the plan's estimate and attempts ([write the
+plan](write-the-generation-plan.md)). Each asset carries its `confirmed` setting
+before a paid call ([confirm before paid](confirm-before-paid.md)). One scene,
+many views, is cheaper in model calls than many separate prompts only if every
+view passes the drift check at the first attempt [judgment]. The Blender passes
+cost no model call.
 
 ## Accept rows
 

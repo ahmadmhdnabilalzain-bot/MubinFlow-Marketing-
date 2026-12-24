@@ -38,11 +38,11 @@ through the host is neither.
    Graphic Designer with the points and a change that fixes it. Done when
    every shot is made-able or returned, and your review (agree, change or
    object) is on the plan.
-2. List the assets. One row for every picture, film, voice, effect and music
-   the plan needs: stills before the films that start from them, anchor
-   assets before the shots that use them. Done when every shot of the
-   production plan is served by at least one asset and no asset serves no
-   shot (`purpose` names the shot or picture).
+2. List the assets. One row for every picture, film, voice and effect
+   the plan needs (no music yet): stills before the films that start from them,
+   anchor assets before the shots that use them. Done when every shot of the
+   production plan is served by at least one asset and no asset serves no shot
+   (`purpose` names the shot or picture).
 3. For each asset, fill: `kind`, `model` and `why` ([choose the
    model](choose-the-model.md)), `promptData` (the data of the prompt per
    its anatomy file, not a free essay), `references` with roles,
@@ -60,7 +60,7 @@ through the host is neither.
    or that depend on a new reference; 1 where the shot is safe or an
    anchor already carries it [judgment]. A third attempt is never planned:
    none exists (`LEDGER.md` 4k); the engine refuses it and no person
-   decides it. Actual cost may not pass twice the estimate. The
+   decides it. Actual cost may not pass the estimate. The
    reserve covers both attempts.
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
    may fail the first time and the fall-back (a
@@ -75,7 +75,8 @@ through the host is neither.
    "Not applicable:" for a client-fixed model.
 9. Compute `estimate` per asset and `total`. Done when total is at or
    under the money reserved. Never ask a model for words on screen: no
-   `promptData` carries lettering, a logo or Arabic text; where words
+   `promptData` carries lettering or Arabic text (a logo symbol prompt is
+   allowed, 5be); where words
    appear in the piece the renderer lays them on and the plan says where.
    Write each asset's `confirmed` setting and its `size` or `seconds`
    ([confirm before paid](confirm-before-paid.md)); the host refuses a
@@ -96,9 +97,9 @@ through the host is neither.
    Text placed in post is `c2pa.addedText`: [values to record](
    ../frameworks/provenance-text-in-post.md).
    Never strip a mark. Done when every asset has the line.
-9. Run the [plan review check](../checklists/plan-review.md). Done when it
+10. Run the [plan review check](../checklists/plan-review.md). Done when it
    passes on evidence.
-10. Send to the `quality-reviewer` and then the `creative-director`. Answer
+11. Send to the `quality-reviewer` and then the `creative-director`. Answer
     a refusal row by row; do not argue a taste.
 
 ## Expected attempts
@@ -152,8 +153,9 @@ Worked case (fictional):
 
 ## Decision points
 
-- The reserve is too small: say which assets to drop or which tier to lower;
-  list the cost of each; the Creative Director decides.
+- The reserve is too small: say which shot to redesign so it costs less, never
+  a cheaper model (4db) or a dropped paid piece; the Creative Director
+  decides.
 - The reviewer asks for 5 accept rows on a simple asset: add them if each
   catches a real fault; a row that cannot fail is noise [judgment].
 - After sign-off an asset must change (a new shot, another model): a new
@@ -174,7 +176,7 @@ A `generation-plan`, signed off by the Creative Director agent after the
 Quality Reviewer's review. After two
 returns the signer decides alone. The final `task_update` `done` carries
 the `ref` of the plan made, never of a brief read, and a `note`. A
-request the product never does (words on screen, a face without consent)
+request the product never does (words drawn by a model, a face without consent)
 is declined in one sentence with the reason and the nearest workable
 route, in the reply and the note; nothing is prepared. A wider scope is
 the client's decision, put to the `account-manager`.

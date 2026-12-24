@@ -62,6 +62,10 @@ Read from Shopify's own pages on 2026-12-14.
 
 ## Steps
 
+We take no token or staff access and never install on the client's
+store (4dv, 4rz): we hand over a theme zip and a guide, and the client's
+people do each step below on their store (4qt).
+
 1. **Settings first.** Store currency AED; timezone; tax-inclusive
    prices if the client sells to consumers
    (Settings > Taxes and duties) [S81]; shipping zones by emirate;
@@ -111,10 +115,8 @@ Read from Shopify's own pages on 2026-12-14.
 
 ## Program access
 
-- Admin API (GraphQL) and Shopify CLI let a program manage products,
-  orders, themes and metafields with an app token; use a custom app with
-  the narrowest scopes and a pinned API version. [S28][S29]
-- Never store the token in the theme.
+- Admin API and Shopify CLI are for our own test store only; no client
+  token is taken (4dv, 4rz). 
 
 ## Decision points
 
@@ -143,17 +145,17 @@ no care plan (4qt). [judgment]
 ## Choosing
 
 - **Maintained theme with edits, or a custom theme**: a maintained
-  theme and its settings for catalogues under a few hundred products;
-  custom Liquid sections only for a layout the theme cannot reach.
+  theme as plumbing, newly designed (4tj), for catalogues under a few hundred
+  products; custom Liquid sections only for a layout the theme cannot reach.
 - **Shopify Payments, or a third-party gateway**: Shopify Payments where
   the plan lists the UAE; a UAE gateway app when the client needs a
   local method; read the plan page the same day, because lists move.
 - **App, or theme code**: theme code for display; an app for reviews,
   subscriptions, loyalty and shipping, each vetted by
   [vet an app](vet-app-or-plugin.md).
-- **Markets: one store, or two**: one store with Markets and Arabic
-  and English translations unless tax or legal entity differ. For a
-  UAE-only shop, one market with two languages is enough; add a child
+- **Markets: one store, or two**: one store with Markets and the chosen
+  languages (5bf) unless tax or legal entity differ. For a
+  UAE-only shop, one market is enough; add a child
   market only when price, catalogue or domain differ. [S17700]
 - **Checkout**: use checkout extensibility; never plan on
   `checkout.liquid` for the information, shipping or payment steps

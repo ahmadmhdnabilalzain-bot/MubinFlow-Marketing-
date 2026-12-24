@@ -41,18 +41,17 @@ account.
 
 ## Position chosen
 
-One sentence: for appointment-led and service businesses in Dubai and
-Abu Dhabi, we turn paid and search demand into booked consultations and
-jobs in Arabic and English, shown by cost per booked appointment.
-A stranger can repeat it; a generalist cannot claim "booked
+One sentence: for UAE businesses of any sector, we turn paid and search demand
+into booked consultations and jobs in Arabic and English, shown by cost per
+booked appointment. A stranger can repeat it; a generalist cannot claim "booked
 appointment" as the measure.
 
 ## Catalogue
 
 Five services, each at the owner's price: website, logo and brand kit,
-social content (scheduling inside it), SEO and GEO, and paid
+social content (scheduling inside it), search (all five parts, 4lg), and paid
 ads with replies. Email and CRM is not sold: advice only. Social
-content is sold as the two packages (16 or 30 pieces, no VAT charged),
+content is sold as the two packages (16 or 30 pieces),
 one free round per piece. No diagnostic, bundle or tier. No price is set
 yet (5ca): ask the owner and state no figure.
 

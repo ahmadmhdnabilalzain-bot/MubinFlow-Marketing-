@@ -42,11 +42,11 @@ Verified: 2026-12-14
 8. Generated images: check each for anatomy, text and logo defects
    before use; the grade and sheet are in
    [art-directed imagery](../library/craft/cap-imagery.md).
-9. SVG: draw, animate and sanitise by the rules in
-   [SVG for sites](../library/craft/svg-for-sites.md). Never inline an
-   SVG from an unknown source; use `img`, which runs no script and loads
-   nothing external. [S45501] Meaningful SVG gets `role="img"` and a
-   `title`; decorative gets `aria-hidden`. [S45502]
+9. SVG (small icons and lettering only, 4sf, 5bd): animate and sanitise by the
+   rules in [SVG for sites](../library/craft/svg-for-sites.md). Never inline an
+   SVG from an unknown source; use `img`, which runs no script and loads nothing
+   external. [S45501] Meaningful SVG gets `role="img"` and a `title`; decorative
+   gets `aria-hidden`. [S45502]
 
 ```html
 <img src="hero-800.jpg" width="800" height="600" alt="Clinic reception"
@@ -126,7 +126,8 @@ agent environment), 2026-12-06.
   [RTL playbook](../playbooks/bilingual-rtl-pages.md).
 - Two families and up to three weights: regular (400), medium (500)
   and bold (600 or 700). Every extra weight spends the 150 KB aim.
-- Self-host Inter and IBM Plex Sans Arabic. SF Pro and SF Arabic are
+- The brand's own faces come first; where it has none, self-host Inter
+  and IBM Plex Sans Arabic. SF Pro and SF Arabic are
   reached only through the system stack, never shipped as files.
 - Self-host the font files (fewer origins) with long `Cache-Control`
   on hashed filenames: `public, max-age=31536000, immutable`; HTML
@@ -174,7 +175,7 @@ zoomed.
 
 ## Choosing
 
-- **SVG**: logos, icons, simple shapes. Does not fit photographs;
+- **SVG**: supplied logos and small icons. Does not fit photographs;
   a traced photo is larger than the JPEG.
 - **AVIF with JPEG fallback**: photographs and hero images where
   bytes matter, which is every paid page. Does not fit a page built

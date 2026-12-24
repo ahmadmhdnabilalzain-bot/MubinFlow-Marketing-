@@ -747,3 +747,336 @@ Line numbers are those of the text as read.
 - `skills/marketing-analyst/examples/effectiveness-case-daleel.md` line 53:
   said "positive, also after the package fee."; now "positive."; lead's ruling
   on clash 7: our price never appears, ad spend may.
+- `skills/managing-director/checklists/signoff-recommendation.md` line 6: said
+  "click is the acceptance, and nothing is generated before it."; now "click is
+  the acceptance; nothing is generated before it is accepted and paid, and
+  while no price is set no client is served (4qs, 5ca)."; 4qs, 4re, 5ca.
+- `skills/managing-director/checklists/signoff-recommendation.md` line 32: said
+  "- [ ] Each tier is a plan a client can read and an agency can deliver: by
+  platform, the kinds and pieces a month, each with a reason. The sizing for
+  its sum, dated, is only the ceiling; a tier that states the ceiling as its
+  plan fails. A rhythm no account keeps fails. - [ ] No model, provider or tool
+  is named; services apart from content stand as lines of their own, not inside
+  the content sum. - [ ] A tier with no publishing action names no piece and
+  says what its sum buys. - [ ] The three tiers differ in what they hold and
+  what they leave out, not only in size. - [ ] Each tier's total is the sum of
+  its lines and sits at or under the sums the client entered, with a line on
+  what is unspent."; now "- [ ] Each of the two social packages (16 and 30
+  pieces) says, by platform, the kinds and pieces a month, each with a reason;
+  a rhythm no account keeps fails. No other tier or sum is built. - [ ] No
+  model, provider or tool is named; services apart from content stand as lines
+  of their own, with no figure (5ca)."; 4wn, 4nr, 4qy, 5ca: two packages, no
+  tiers or sums.
+- `skills/managing-director/checklists/signoff-recommendation.md` line 61: said
+  "A social-media client has two packages (16 and 30 pieces) at the price the
+  table holds"; now "A social-media client chooses between the two packages at
+  the price the table holds"; the page: two packages.
+- `skills/managing-director/examples/msa-negotiation-case.md`: said "The cost
+  is the forgone gross profit of approaching them: the managing director values
+  it at AED 90,000 on the record, and the clinic is asked to take it as a
+  priced option on a new sheet; the clinic declines it, and the clause is
+  dropped. No premium is invented."; now "It is carved out by name for the
+  term; no premium is priced and none is invented (4qy, 5ca)."; 4qy, 4ml, 5ca.
+- `skills/managing-director/examples/msa-negotiation-case.md` line 59: said
+  "two model providers (named)"; now "the model providers, not named"; 4bh,
+  4bn.
+- `skills/managing-director/examples/positioning-and-catalogue-case.md` line
+  44: said "for appointment-led and service businesses in Dubai and Abu
+  Dhabi,"; now "for UAE businesses of any sector,"; 4zg, 4zf.
+- `skills/managing-director/examples/positioning-and-catalogue-case.md` line
+  52: said "SEO and GEO"; now "search (all five parts, 4lg)"; 4lg, 4kw.
+- `skills/managing-director/examples/positioning-and-catalogue-case.md` line
+  54: said "(16 or 30 pieces, no VAT charged),"; now "(16 or 30 pieces),"; 4ru:
+  no VAT wording.
+- `skills/managing-director/examples/tender-response-bahar.md` line 7: said "of
+  which AED 5,000 is subcontracted events. The margin"; now "of which AED 5,000
+  was asked for events, which we do not sell (4rw, 4vi): they are left out. The
+  margin"; 4rw, 4vi.
+- `skills/managing-director/examples/tender-response-bahar.md` line 46: said
+  "and whether a paid pitch or a written method note may replace the unpaid
+  spec?"; now "and whether a written method note may replace the unpaid spec?";
+  4qy: no paid pitch.
+- `skills/managing-director/examples/tender-response-bahar.md` line 56: said
+  "spec paid or replaced by a written method note, the fee at the owner's"; now
+  "spec replaced by a written method note, payment in full in advance for our
+  fee (4qs), the fee at the owner's"; 4qs, 4uo.
+- `skills/managing-director/frameworks/liability-and-insurance.md` line 81:
+  said "the agency offers dated milestones and re-planning,"; now "the agency
+  offers re-planning (no promised dates outside social, 4xm),"; 4xm.
+- `skills/managing-director/frameworks/liability-and-insurance.md` line 85:
+  said "deficient work within 5 working days."; now "deficient work."; 4xm.
+- `skills/managing-director/frameworks/liability-and-insurance.md` line 120:
+  said "a regulated sector or a large buyer that will pay for it through the
+  sheet's longer checks."; now "a regulated sector or a large buyer; the price
+  stays the catalogue's (4ml, 4qy)."; 4ml, 4qy.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 12:
+  said "the timesheet (hours worked), the project tool (hours booked to tasks),
+  payroll (cost per hour) and the AI usage bill. Delivery margin is fees minus
+  the cost of the people and agents who worked on the account, over fees"; now
+  "the run log (agent runs on the account), the project tool (tasks booked) and
+  the AI usage bill; we have no staff, timesheets or payroll. Delivery margin
+  is fees minus the cost of the agent runs on the account, over fees"; settled:
+  no staff, capacity is agent runs.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 18:
+  said "1. Cost the work from the record nearest to the hours actually worked:
+  the timesheet. The project tool shows scoped work only; the gap is unscoped
+  work or booking errors, not a saving. 2. Compute both margins and show them
+  side by side: timesheet hours and project-tool hours, each x blended hourly
+  cost, plus the AI bill."; now "1. Cost the work from the record nearest to
+  the runs actually made: the run log and bill. The project tool shows scoped
+  work only; the gap is unscoped work or booking errors, not a saving. 2.
+  Compute both margins and show them side by side: from the run log and bill,
+  and from the booked tasks at their sheet cost."; settled: no staff.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 24:
+  said "Mark it "provisional" while the gap is over 20% of timesheet hours
+  [judgment]."; now "Mark it "provisional" while the gap is over 20% of the run
+  cost [judgment]."; settled: no staff.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 33:
+  said "Worked case (fictional): Al Rawda, fee F (no price set, 5ca); timesheet
+  140 h, project tool 105 h, AED 120 an hour, AI bill AED 3,100. Timesheet:
+  16,800 + 3,100 = 19,900, margin (F - 19,900) / F. Project tool: 12,600 +
+  3,100 = 15,700, margin (F - 15,700) / F. Report the timesheet's margin
+  provisional (35 hours, 25% of timesheet hours, unreconciled); the tool's is
+  the best case. Next step: Operations reconciles the 35 hours by Thursday, in
+  the account's time export; any unscoped work goes to the Account Manager for
+  a new order."; now "Worked case (fictional): Al Rawda, fee F (no price set,
+  5ca); run log and bill AED 3,100, booked tasks AED 2,300. Margins (F - 3,100)
+  / F and (F - 2,300) / F. Report the first as provisional (26% of the run cost
+  unreconciled); the second is the best case. Next step: Operations reconciles
+  the gap by Thursday; any unscoped work goes to the Account Manager for a new
+  order."; settled: no staff.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 59:
+  said "Key person leaves: loss 120,000 at 25% = 30,000; cover plan 20,000,";
+  now "A provider drops a model: loss 120,000 at 25% = 30,000; second-route
+  plan 20,000,"; settled: no staff.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 49:
+  said "ranked; they are taken first (a new paid service needs the owner).";
+  now "ranked; they are taken first (a new paid service needs the owner). Spend
+  outside an order's own budget needs the owner (4gi)."; 4gi.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 75:
+  said "(media on the supplier's dates)"; now "(the client pays its own media,
+  4gr)"; 4gr, 4hn.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  12: said "never fronts media from its own cash and never holds client media
+  money in its own bank account unless counsel has set up a client-money
+  arrangement. [judgment]"; now "never fronts media from its own cash and never
+  holds client media money (4gr)."; 4gr.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  43: said "Treat mark-up as a contract matter and disclose it. [unverified]";
+  now "We take no mark-up on media at all (4gr)."; 4gr.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  65: said "- Never invoice a platform cost above what the platform charged,
+  unless the contract names principal buying and the mark-up. - Show fees and
+  media on separate lines in proposals, invoices and reports."; now "- Media
+  never goes on our invoice (4gr, 4hn); a report shows it apart from our
+  fees."; 4gr, 4hn.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  87: said "costs AED 800,000 a year, more than a 4% fee on AED 24m of media
+  earns after cost."; now "costs AED 800,000 a year."; no percentage fee: the
+  price is the catalogue price.
+- `skills/managing-director/frameworks/pricing-models.md` line 29: said "For
+  services produced by agents, packages, cost per approved piece and
+  results-linked fees:"; now "For how agent-made services are priced
+  elsewhere:"; no results-linked fee; catalogue price.
+- `skills/managing-director/frameworks/pricing-models.md` line 40: said "-
+  Fixed term of three months at least, no auto-renewal; a renewal is a new
+  agreement (4qr)."; now "- One order a month, no auto-renewal (4nr, 4qr).";
+  4nr.
+- `skills/managing-director/frameworks/pricing-models.md` line 44: said "-
+  Fixed fee, milestones, a counted number of revisions, a cut-off date after
+  which the project closes."; now "- Fixed fee paid in full first, a counted
+  number of revisions; a paid project is finished, never closed by a date (4ea,
+  5ae, 4xm)."; 4ea, 5ae, 4xm.
+- `skills/managing-director/frameworks/pricing-models.md` line 57: said "- A
+  price moves when a rate or the package moves: the Costing Analyst
+  re-estimates and the owner's fixed price is the new price. No other uplift is
+  added."; now "- A price moves only when the owner changes it; a rate change
+  goes to the owner as cost information (4ml, 4qy)."; 4ml, 4qy.
+- `skills/managing-director/frameworks/pricing-models.md` line 60: said "offer
+  alternatives (fewer pieces), each costed by a new sheet and priced at the
+  owner's fixed price, paid in advance. [judgment]"; now "the other package is
+  the alternative, at the owner's price. [judgment]"; 4hi, 4wn: two packages.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 8:
+  said "Do not use it for informal quotes under AED 5,000; those use the
+  one-page variant in the template. [judgment]"; now "We send no quote: a price
+  is shown to the client and paid (5ca)."; ruling: we send no quote; 5ca.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 13:
+  said "A proposal does three jobs: it persuades the buyer, it prices the
+  work,"; now "A proposal does three jobs: it persuades the buyer, it states
+  the price,"; 4ml.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 20:
+  said "If you cannot state the baseline, ask for it in writing; no diagnostic
+  is sold."; now "Use what the client holds in the intake; never ask for
+  figures we can read ourselves (4bq)."; 4bq.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 27:
+  said "(media spend, stock licences, translation beyond the languages
+  chosen,"; now "(media spend, licences,"; 4rk.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 30:
+  said "6. **Timeline**: start, first deliverable, first report; dates, not
+  weeks, once access is granted."; now "6. **Timeline**: the order of work; no
+  promised date outside the social schedule (4xm)."; 4xm.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 32:
+  said "7. **Fees and billing**: fee, billing date, payment term, no tax line
+  (4ru), currency, late-payment position."; now "7. **Fees and billing**: fee,
+  paid in full before work (4qs), no tax line (4ru), currency."; 4qs.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 50:
+  said "A new order is quoted from a new sheet, the owner's price, and paid
+  first before work starts."; now "A new order is at the owner's price and paid
+  first, before work starts."; we send no quote.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 120:
+  said "- **Named people locked for 36 months.** Position: name roles, not
+  lives. Fall-back: name up to three; replace in 30 days at equal seniority,
+  buyer may object once; free to replace on leaving, illness or leave."; now "-
+  **Named people locked for 36 months.** Position: refuse; agents do the work
+  and no human team is claimed (4in, 4er)."; 4in, 4er: no staff.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 124:
+  said "category, 12 months; falls away if invoices run 30 days late."; now
+  "category, 12 months."; 4qs: nothing is invoiced late.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 147:
+  said "### Key-person rule A named person is a risk to both sides. Write the
+  role and the seniority, the time they give (hours a week), the replacement
+  route (30 days, equal seniority, the client may object once with a reason),
+  and the right to replace at once for a departure or illness. Never write a
+  lock for longer than 12 months."; now "### Key-person rule We name no person
+  and no seniority: agents do the work (4in, 4er)."; 4in, 4er.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md`: said "and
+  add a release if the buyer is late paying."; now "nothing is paid late
+  (4qs)."; 4qs.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 178:
+  said "extra against the account and review monthly; if favours exceed 5% of
+  hours for two months, cut scope by a new sheet and record the decision."; now
+  "extra against the account; an extra is a new order (4wn), and a paid package
+  is never cut."; 4wn.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 169:
+  said "A package includes "twelve LinkedIn posts, one monthly report"."; now
+  "A package (invented shape, not one we sell) includes "twelve LinkedIn posts,
+  one monthly report"."; 4hi, 4wn.
+- `skills/managing-director/frameworks/value-pricing-and-rises.md` line 17:
+  said "1. Baseline from the brief: current monthly leads or sales, the close
+  rate, the average order or job value, the gross margin."; now "1. Baseline
+  only from what the client gave in the intake; never ask for figures we can
+  read ourselves (4bq), and skip this test without them."; 4bq.
+- `skills/managing-director/frameworks/value-pricing-and-rises.md` line 28:
+  said "Between 1 and 3, offer a smaller scope or a longer measurement window.
+  Below 1, say so and propose a smaller order;"; now "Between 1 and 3, a longer
+  measurement window or the 16-piece package. Below 1, say so;"; 4wn, 4qy: no
+  unlisted package.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 19:
+  said "for [client type] in [place]"; now "for businesses of any sector in the
+  UAE"; 4zg, 4zf.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 21:
+  said "Narrow by sector, by outcome, or by method;"; now "Set it apart by
+  outcome or method, never by sector (4zg);"; 4zg.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 25:
+  said "SEO and GEO, paid ads with"; now "search (all five parts, 4lg), paid
+  ads with"; 4lg.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 28:
+  said "5. **Remove.** Drop a service if it fails two of:"; now "5. **Remove.**
+  Only the owner drops a service (4ri, 4vi). Propose it when it fails two of:";
+  4ri, 4rw, 4vi.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 32:
+  said "then update the site, decks and partner profiles."; now "then, with the
+  owner's yes, update the site, decks and partner profiles."; 4xe, 5bj.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 38:
+  said "- Specialise or stay broad: specialise when one sector gives over 40%
+  of wins and above-average margin; stay broad while the pipeline has no
+  pattern after 20 opportunities. [judgment]"; now "- Sector: the agency takes
+  businesses of any sector (4zg); do not narrow."; 4zg, 4zf.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 40:
+  said "Pilot it at a fixed fee for one client first;"; now "No pilot fee is
+  set by us (4qy, 5ca);"; 4qy, 4ml, 5ca.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 81:
+  said "- Over 40% of wins in one sector at above-average margin: specialise. -
+  No pattern after 20 opportunities: stay broad; record why."; now "- Never
+  narrow to one sector (4zg)."; 4zg.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 83:
+  said "then pilot at a fixed fee."; now "then ask the owner."; 4qy.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 19:
+  said "written, in the app and email;"; now "written, in the app and order
+  mail only (4uf);"; 4uf.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 24:
+  said "[judgment] You decide any variation, on the record."; now "No meeting
+  exception is made (5bc)."; 5bc: a no is not softened.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 55:
+  said "## After the room (agent drafts, person sends)"; now "## After the room
+  (the client sends)"; 4er, 4qp.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 67:
+  said "1. Name the sponsor on our side and on theirs."; now "1. Name the
+  sponsor on their side."; no staff.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 68:
+  said "a written quarterly review plus one note after a milestone;"; now "a
+  written quarterly review inside order mail (4uf);"; 4uf.
+- `skills/managing-director/playbooks/rooms-and-representation.md` line 73:
+  said "a second contact on each side within six months"; now "a second contact
+  on their side within six months"; no staff.
+- `skills/managing-director/examples/msa-negotiation-case.md` line 29: said
+  "decline; priced alternative below."; now "decline; alternative below,
+  unpriced."; 4qy, 5ca.
+- `skills/managing-director/examples/msa-negotiation-case.md` line 48: said "It
+  is carved out by name for the term; no premium"; now "No premium"; broken
+  text from the earlier edit.
+- `skills/managing-director/examples/msa-negotiation-case.md` line 64: said
+  "Nine clauses are accepted or adjusted as shown"; now "Five clauses are
+  accepted or adjusted as shown"; sum: nine clauses, four declined.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 92:
+  said "Method: Section 1, timesheet as the figure. Why: The nearest record to
+  hours worked."; now "Method: Section 1, run log as the figure. Why: The
+  nearest record to runs made."; settled: no staff.
+- `skills/managing-director/frameworks/margin-and-risk-budgets.md` line 56:
+  said "five risks, six mitigations."; now "four risks, four mitigations."; the
+  case lists four.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  82: said "Over a third of a year's fee, refuse."; now "We never front media,
+  whatever the figure (4gr)."; 4gr.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  61: said "pass it on or credit it to the client, even with the client's
+  consent."; now "pass it on to the client; never keep it, even with the
+  client's consent."; broken sentence.
+- `skills/managing-director/frameworks/media-money-and-transparency.md` line
+  113: said "are the client's unless the contract says otherwise;"; now "are
+  the client's;"; the page: never kept, even by agreement.
+- `skills/managing-director/frameworks/proposal-and-sow-anatomy.md` line 157:
+  said "(carved out by name); nothing is paid late (4qs)."; now "(carved out by
+  name)."; orphan clause.
+- `skills/managing-director/examples/tender-response-bahar.md` line 16: said
+  "Method: price from the sheet, read"; now "Method: cost from the sheet,
+  read"; 4ml: cost sets no price.
+- `skills/managing-director/examples/tender-response-bahar.md` line 23: said
+  "The sheet is AED 22,000 per period of cost."; now "The sheet without events
+  is AED 17,000 a month of cost."; arithmetic: without events the sheet is AED
+  17,000; our fee F is unset.
+- `skills/managing-director/examples/tender-response-bahar.md` line 26: said
+  "sheet cost AED 264,000 a year."; now "sheet cost AED 204,000 a year.";
+  arithmetic: without events the sheet is AED 17,000; our fee F is unset.
+- `skills/managing-director/examples/tender-response-bahar.md` line 27: said
+  "(F - 264,000) / F"; now "(F - 204,000) / F"; arithmetic: without events the
+  sheet is AED 17,000; our fee F is unset.
+- `skills/managing-director/examples/tender-response-bahar.md` line 31: said "-
+  Concentration: 0.72 over (3.6 plus 0.72) is 16.7%, under the cap. Top three
+  after the win: 0.72 plus 0.576 plus 0.504 over 4.32 is 41.7%, as the new
+  account displaces the 10%. Largest lot: 3.6 over 3 is AED 1.2m a year."; now
+  "- Concentration: F over (3.6m plus F), and the new top three, are checked
+  against the cap once the owner sets F. Largest lot: 3.6 over 3 is AED 1.2m a
+  year."; arithmetic: without events the sheet is AED 17,000; our fee F is
+  unset.
+- `skills/managing-director/examples/tender-response-bahar.md` line 37: said
+  "Financing at 8% would cost AED 320,000 a year, 44% of the fee."; now
+  "Financing at 8% would cost AED 320,000 a year."; arithmetic: without events
+  the sheet is AED 17,000; our fee F is unset.
+- `skills/managing-director/examples/tender-response-bahar.md` line 54: said
+  "concentration pass, float fail."; now "concentration to check, float fail.";
+  arithmetic: without events the sheet is AED 17,000; our fee F is unset.
+- `skills/managing-director/frameworks/liability-and-insurance.md` line 83:
+  said "is final (4qr) [S5801]."; now "is final (4no) [S5801]."; 4no is the
+  no-refund rule.
+- `skills/managing-director/frameworks/value-pricing-and-rises.md` line 101:
+  said "Misfit: a client with no baseline; get the baseline first."; now
+  "Misfit: a client with no baseline; skip the test."; 4bq.
+- `skills/managing-director/frameworks/value-pricing-and-rises.md` line 38:
+  said "If the low end is under 1,"; now "If the low end is between 1 and 3,";
+  the page step 5.
+- `skills/managing-director/playbooks/positioning-and-catalogue.md` line 42:
+  said "- Regulated sectors: add health, finance or legal only with the
+  compliance pack's automated checks"; now "- Regulated sectors: health,
+  finance and legal work runs the compliance pack's automated checks"; 4zg,
+  4gk.

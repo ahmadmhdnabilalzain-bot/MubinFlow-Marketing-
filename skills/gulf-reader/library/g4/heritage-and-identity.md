@@ -90,8 +90,8 @@ check each Arabic spelling in the attested-usage check before it runs
    gives National Day as 2 and 3 December, marking the start of
    federal unification in 1971, with the theme `روح الاتحاد` (Spirit of
    the Union), drawn from the vision of the late Sheikh Zayed bin
-   Sultan Al Nahyan, the Founder President [S5922]. A line may quote
-   that; it may not retell it differently.
+   Sultan Al Nahyan, the Founder President [S5922] [unverified]. A line may
+   quote that; it may not retell it differently.
 
 Method: rule, one heritage element, named, used once and respectfully;
 starting point, the element's own name; depart when the client is the
@@ -158,8 +158,8 @@ imagery](values-and-imagery.md).
 - The majlis is a cultural and social space on UNESCO's list [S5921].
   A brand "majlis" (a lounge, a corner) as a plain space name is
   natural; a line that makes the custom itself a lounge brand, a sale
-  room or an experience to buy is level 3 and needs the client's
-  cultural consultant [judgment].
+  room or an experience to buy is level 3: rewrite the line so the
+  custom stays a custom [judgment].
 - Hospitality words in a majlis frame (`قهوة`, `ضيافة`, `حيّاكم الله`):
   see [address](../../frameworks/address-and-honorifics.md). Arabic coffee is "a
   symbol of generosity" in UNESCO's title [S5921]; a line that treats

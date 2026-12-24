@@ -8,7 +8,7 @@ Verified: 2026-12-11
 
 ## The patterns, each with its open tool and test of done
 
-1. **Sticky local nav with a buy pill.** A second bar under the
+1. **Sticky local nav with a buy button.** A second bar under the
    global one holds the page name, section links and one button; the
    name fades in as the hero leaves.
    - Tool: `position: sticky; top: 0`, a CSS view timeline
@@ -22,8 +22,8 @@ Verified: 2026-12-11
      with a solid fill as the default.
    - Done when: text contrast is checked on the solid fill and on the
      worst photo behind the glass, and it passes 4.5 to 1.
-3. **Snap carousel with faded neighbours.** Cards in a row, one
-   centred, the rest dimmed, previous and next buttons beneath.
+3. **Snap carousel with faded neighbours.** Real product pictures,
+   one centred, the rest dimmed, previous and next buttons beneath.
    - Tool: `scroll-snap-type: x mandatory` on a list, `scroll-snap-align:
      center` on cards, buttons calling `scrollBy`. Neighbour fade from
      a view timeline.

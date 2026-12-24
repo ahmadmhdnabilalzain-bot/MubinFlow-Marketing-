@@ -220,8 +220,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-13
 - tier: P
 - supports: processing fee AED 520; scripted long-form government location fee
-  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 681, 6,807,
-  4,084); licensed producer or broadcaster; opened again 2026-12-24
+  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 6,807,
+  4,084, 6,807); licensed producer or broadcaster; opened again 2026-12-24
 
 ## S6001
 - title: Adobe Stock license information
@@ -255,8 +255,7 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: nothing confirmed: on 2026-12-24 the page returned no text. Lines
   cite it as [unverified] for: from 1 February 2026 an individual publishing
-  advertising content online from the UAE needs an advertiser permit.; the
-  regulator's own page returned no text
+  advertising content online from the UAE needs an advertiser permit
 
 ## S6004
 - title: UAE film tax credits and incentives

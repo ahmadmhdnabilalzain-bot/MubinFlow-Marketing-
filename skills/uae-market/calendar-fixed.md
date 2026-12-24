@@ -60,7 +60,8 @@ break and Eid breaks drive family travel and leisure offers.
 
 - Dubai Shopping Festival (32nd edition): 4 Dec 2026 to 17 Jan 2027.
 - Hag Al Leila: last week of January. Chinese New Year: 29 Jan to 7 Feb.
-- Ramadan and Eid: 8 Feb to 14 Mar. Eid Al Adha: 13 to 23 May.
+- Ramadan and Eid (estimates): 8 Feb to 14 Mar. Eid Al Adha: 13 to 23
+  May.
 - Dubai Esports and Games Festival: 9 to 25 Apr.
 - Dubai Summer Surprises: 1 Jul to 29 Aug. Back to School: 2 to 29 Aug.
 - K-Fest: 30 Sep to 10 Oct. Home Festival: 7 to 24 Oct. Festival of
@@ -72,10 +73,10 @@ break and Eid breaks drive family travel and leisure offers.
 Trade shows: Gulfood 2027, 15 to 18 Mar [S18]. Arabian Travel Market 2027, 3
 May start [S19]; its 2026 edition moved to 14 to 17 Sep, so confirm each year
 [S19]. Dubai Airshow 2027 is 15 to 19 Nov [S72]; Art Dubai Fair 2027 is 7 to
-11 Apr [S73]. GITEX GLOBAL 2027 is announced by its organiser for 6 to 9
+11 Apr [S73]. GITEX GLOBAL 2027 is reported for 6 to 9
 December 2027 at Dubai Exhibition Centre, Expo City [S19911]. The organiser's
-about page, opened 2026-12-14, still shows only 7 to 11 Dec 2026, so quote the
-2027 dates as announced and re-check before booking [S19911] [unverified].
+about page, opened 2026-12-14, still shows only 7 to 11 Dec 2026, so call the
+2027 dates unconfirmed and check before booking [S19911] [unverified].
 
 White Friday 2026: offers began 27 Nov 2026 beside Dubai's 3 Day Super
 Sale, 27 to 29 Nov [S93]. 2027 dates are not announced; retailers set
@@ -99,7 +100,7 @@ Pick the plan date by the kind of day, not by the habit of last year
 - Festival or retail season: the Dubai 2027 calendar [S17]; a season
   with no published date (White Friday, 3-Day Super Sale) is a task,
   not a date.
-- Trade show: the organiser's page; GITEX 2027 is announced, re-check it.
+- Trade show: the organiser's page; GITEX 2027 dates are [unverified].
 - Outdoor, delivery or field work in summer: midday ban 15 June to
   15 September, 12:30 to 15:00 [S16].
 

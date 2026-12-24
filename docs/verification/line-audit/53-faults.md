@@ -157,3 +157,26 @@
 - evals/graphic-designer/rubric-assessment.md
   Line: pass mark. Said: mean of at least 2.5.
   Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+- `evals/graphic-designer/f1-questions-2.md` line 123: said "A vehicle wrap
+  proposal and an early packaging concept both need mockups. Choose a type for
+  each and say why not a 3D render for the second."; now "A vehicle wrap
+  proposal needs a mockup. Choose its type and say why not a drawn outline of
+  the vehicle."; 4wy, 4sf.
+- `evals/graphic-designer/f1-questions-2.md` line 126: said "Expected answer:
+  Perspective on a straight-on photo of the real vehicle; flat dieline view for
+  early packaging, because a 3D render costs time before direction is agreed.";
+  now "Expected answer: Perspective on a straight-on photo of the real vehicle;
+  a drawn or wireframe shape is no preview (4sf)."; 4wy, 4sf.
+- `evals/graphic-designer/f1-questions-2.md` line 130: said "A luxury perfume
+  box wants Gulf heritage."; now "A luxury perfume launch post wants Gulf
+  heritage."; 4wy: no packaging.
+- `evals/design-foundations/questions.md` line 260: said "Expected answer:
+  Amiri or El Messiri headings with Cormorant or Playfair (24 px and up), quiet
+  sans body. Not Reem Kufi or Lalezar (tech, poster); not Noto Sans Arabic
+  alone (neutral, no luxury voice)."; now "Expected answer: Inter Display
+  weight 300 to 400 (36 px and up) with IBM Plex Sans Arabic 400; the family is
+  the owner's, luxury comes from weight, size and spacing. Not Cormorant or
+  Amiri: a second family per script breaks the rule."; 4jg and the font page:
+  the family never changes by register.
+- `evals/graphic-designer/f1-questions-2.md` line 39: said "one stroke (2 px)";
+  now "one stroke (1.25 px at 24 px)"; the page iconography.md: 1 to 1.25 px.

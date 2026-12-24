@@ -10,7 +10,8 @@ down. Do this before any route.
    Done when it fits in six words.
 2. **Collect five to eight recent pieces** from leading brands in
    the category in this market: film, post, poster, page, reply.
-   Use platform ad libraries and public feeds. Done when each piece
+   Use platform ad libraries and public feeds. The visual bar is
+   also set from the biggest in the field worldwide (4ax). Done when each piece
    has a date and a link on file; no screenshot of a private asset.
 3. **Write the benchmark paragraph.** Four lines: the common idea,
    the common tone, the common look, the common sound. Done when

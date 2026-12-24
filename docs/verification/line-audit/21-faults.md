@@ -652,3 +652,180 @@ Line numbers are those of the text as read.
   included unless the buyer's sheet asks otherwise."; now "cinema included; a
   sheet that asks for 4K is told we do not supply it (5ay).". Why: films 720p
   or 1080p only, no 4K; contradicts L11.
+- `skills/costing-analyst/library/g5/production-budget-structure.md` line 58:
+  said "a change is priced as a change."; now "there is no paid change beyond
+  the included rounds (4qr, 5ba)."; 4qr, 5ba.
+- `skills/costing-analyst/frameworks/method-and-formula.md` line 31: said "film
+  reads on Gemini 4 Carbon,"; now "film reads on Gemini Flash (4ud),"; 4ud,
+  4mk.
+- `skills/costing-analyst/frameworks/method-and-formula.md` line 31: said "No
+  Flash, Fast, Lite,"; now "Otherwise no Flash, Fast, Lite,"; 4ud: the film
+  read is the one exception.
+- `skills/costing-analyst/SKILL.md` line 4: said "Costing Analyst: prices a
+  client's exact package."; now "Costing Analyst: costs a client's exact
+  package."; 4ml, 5ca.
+- `skills/costing-analyst/SKILL.md` line 45: said "Only the two social packages
+  have a told price"; now "No package has a told price yet (5ca)"; 5ca.
+- `skills/costing-analyst/SKILL.md` line 213: said "the proposal takes its
+  price from."; now "the proposal is built beside; no price is taken from it.";
+  4ml.
+- `skills/costing-analyst/checklists/cost-sheet-checks.md`: said "- [ ] The
+  shoot has a booking date before the first piece that uses it; a reshoot is a
+  new order, paid first."; now removed; 4so, 4wc: no shoot is ordered.
+- `skills/costing-analyst/checklists/cost-sheet-checks.md` line 66: said "A
+  price that cannot be read leaves the quotation waiting, with what is missing
+  named"; now "A rate that cannot be read leaves the sheet incomplete, with
+  what is missing named"; the price rule: the agency sends no quote.
+- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 57: said
+  "The managing director passes on a clinic's ask: "three periods at 10% off,
+  paid net 60". Neither is given: no discount, and payment is in full in
+  advance (4qs). Equivalents, for the owner: 10% off is a 10% discount; net 60
+  would add about 1.5% (60 days at 9% a year). Break-even lift for a 10%
+  discount at an 80% margin: 14.3% more volume ([discounts and
+  ladders](../frameworks/discount-ladder.md)). Answer: no discount; offer
+  Variant B in a three-period term whose sheet spreads the one-off set-up (USD
+  163): sheet 163 + 3 x 382 = 1,309 for the term; the cause is the set-up
+  spread, not a discount; paid in full in advance."; now "The managing director
+  passes on a clinic's ask: "three periods at 10% off, paid net 60". Neither is
+  given: there is no discount (4ml) and payment is in full in advance (4qs).
+  Answer: a smaller package (Variant B), never a lower price."; 4ml, 4qs: no
+  discount, margin or term break.
+- `skills/costing-analyst/examples/price-study-gulf-clinic.md`: said "; the
+  term variant with its cause"; now removed; 4ml.
+- `skills/costing-analyst/examples/tamar-cost-model.md` line 54: said "Use the
+  cost in the recommendation"; now "Write the recommendation, with no cost in
+  it"; 4bh: the client never sees cost.
+- `skills/costing-analyst/examples/tamar-cost-model.md` line 42: said "- Ad
+  spend: the client's own, none in this package: USD 0.00."; now "- Ad spend:
+  the client's own, never a line on a sheet (4gr)."; 4gr.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 33: said
+  "Arabic first, English under it. Fill each slot from the proposal;"; now
+  "Write the line in the languages the client chose (5bf); where both, Arabic
+  first, English under it. Fill each slot from the proposal;"; 5bf.
+- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 26:
+  said "language at a minute per 1,000 characters; one music track (no
+  generated track goes to a client)."; now "language at a minute per 1,000
+  characters; no generated music, and a licensed track only where the client
+  asks for one."; settled: generated music; no licence unless asked.
+- `skills/costing-analyst/frameworks/method-and-formula.md` line 71: said "the
+  shoot is a third-party line at cost and the Managing Director is told the
+  package is not API-led."; now "a shoot is advice only until talent registers
+  (4so), and the Managing Director is told."; 4so.
+- `skills/costing-analyst/frameworks/method-and-formula.md` line 87: said "a
+  shoot the agency arranges: [field-work card]( field-work-card.md), the
+  shooter's quote at cost, never cost times a number."; now "advice on a shoot:
+  [field-work card](field-work-card.md); we arrange none until talent registers
+  (4so)."; 4so, 4wc.
+- `skills/costing-analyst/frameworks/pass-through-lines.md` line 4: said
+  "agency's quotation or invoice"; now "agency's sheet or invoice"; the price
+  rule: no quote.
+- `skills/costing-analyst/frameworks/pass-through-lines.md` line 5: said "A
+  quotation may state"; now "The sheet may state"; the price rule: no quote.
+- `skills/costing-analyst/frameworks/pass-through-lines.md` line 29: said
+  "quotation waits."; now "sheet stays incomplete."; the price rule: no quote.
+- `skills/costing-analyst/frameworks/price-rule.md` line 44: said "- A price is
+  asked for: the owner sets it; give the cost of making and say so."; now "- A
+  price is asked for: the owner sets it. The owner may see the cost of making;
+  a client is told only that the price is shown before paying."; 4bh, 5ca.
+- `skills/costing-analyst/frameworks/rate-card.md` line 20: said "model of
+  Managing Director, Account Manager, Client Onboarding,"; now "model of
+  Managing Director, Client Onboarding,"; 5bn: the account manager runs Sonnet.
+- `skills/costing-analyst/frameworks/rate-card.md` line 37: said "Sheets cost
+  each kind on the dearer of the allowed models."; now "Sheets cost each kind
+  on the dearer of the allowed models. Flux 3.1 and Muse Image 2 are also
+  allowed (4zm); no rate is read here [unverified]."; 4zm.
+- `skills/costing-analyst/frameworks/service-costs.md` line 19: said "now also
+  puts the Account Manager, Client Onboarding and the Creative Director on Opus
+  (4lf, 4na)"; now "now also puts Client Onboarding and the Creative Director
+  on Opus (4lf, 4na; the account manager is Sonnet, 5bn)"; 5bn.
+- `skills/costing-analyst/frameworks/service-costs.md` line 65: said "Monthly
+  (task: agent, model, runs x Fable unit; * is quality-gated): - Weekly rank";
+  now "Counted here for two languages; the client chooses them (5bf). Monthly
+  (task: agent, model, runs x Fable unit; * is quality-gated): - Weekly rank";
+  5bf.
+- `skills/costing-analyst/frameworks/two-part-costing.md` line 16: said "puts
+  the Account Manager, Client Onboarding and the Creative Director on Opus
+  (4lf, 4na)"; now "puts Client Onboarding and the Creative Director on Opus
+  (4lf, 4na; the account manager is Sonnet, 5bn)"; 5bn.
+- `skills/costing-analyst/frameworks/two-part-costing.md` line 25: said "**P2
+  is planned once**, before the quote."; now "**P2 is planned once**, before
+  the proposal."; the price rule: no quote.
+- `skills/costing-analyst/frameworks/resolution-and-resizes.md` line 33: said
+  "the coverage ratios and the 0.9 apply as on any film."; now "the 0.9 applies
+  as on any generated line."; a still has no coverage ratio.
+- `skills/costing-analyst/library/m5/analogy-and-parametric.md` line 52: said
+  "Does not fit: a signed price, which comes from the counted sheet"; now "Does
+  not fit: a signed cost, which comes from the counted sheet"; 4ml: cost never
+  sets a price.
+- `skills/costing-analyst/library/m5/example-clinic-range.md` line 39: said
+  "outline is valid 14 days; a brief fixes the scope." No cost, no"; now
+  "outline is here; a brief fixes the scope, and the price is shown before you
+  pay." No cost, no"; the price rule: no quote.
+- `skills/costing-analyst/sources.md` line 223: said "(USD 681, 6,807, 4,084)";
+  now "(USD 6,807, 4,084, 6,807)"; arithmetic: AED / 3.6725.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 39: said "one
+  hero still 0.148. Page USD 4.743."; now "one hero still 0.066. Page USD
+  4.661."; 5ay: a still is 2K, USD 0.059 / 0.9 = 0.066.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 40: said "5 x
+  4.743 = USD 29.70."; now "5 x 4.661 = USD 29.29."; 5ay: a still is 2K, USD
+  0.059 / 0.9 = 0.066.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 54: said
+  "still each, 0.148."; now "still each, 0.066."; 5ay: a still is 2K, USD 0.059
+  / 0.9 = 0.066.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 56: said "a
+  still 0.148 and copy 0.863 = 1.601."; now "a still 0.066 and copy 0.863 =
+  1.519."; 5ay: a still is 2K, USD 0.059 / 0.9 = 0.066.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 57: said
+  "5.131 + 2.832 + 7.695 + 0.740 = USD 16.40."; now "5.131 + 2.832 + 7.367 +
+  0.330 = USD 15.66."; 5ay: a still is 2K, USD 0.059 / 0.9 = 0.066.
+- `skills/costing-analyst/library/m5/example-clinic-range.md` line 38: said
+  ""For two languages, 20 posts and two 8-second films a month, the outline is
+  here;"; now ""For the 30-piece package in the two languages you name, the
+  outline is here;"; 5bf, 4wn: no language assumed, no package of 20.
+- `skills/costing-analyst/examples/price-study-gulf-clinic.md` line 48: said
+  "sheet USD 545."; now "sheet USD 702."; the three sheets now add up.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 24: said
+  "Sheet USD 6.68."; now "Sheet USD 6.67."; arithmetic.
+- `skills/costing-analyst/frameworks/service-run-counts.md` line 26: said "3
+  stills 0.444 = USD 1.28."; now "3 stills 0.198 = USD 1.03."; 5ay: stills at
+  2K.
+- `skills/costing-analyst/frameworks/rate-card.md` line 43: said "the only
+  route (4pc;"; now "the route for this model (4pc;"; 4zm: other picture models
+  are allowed.
+- `skills/costing-analyst/frameworks/two-part-costing.md` line 73: said "the
+  only route (4pc)"; now "the route for this model (4pc; 4zm allows others)";
+  4zm.
+- `skills/costing-analyst/SKILL.md` line 169: said "inside the 4-a-week
+  package"; now "inside the 16-piece package"; stale name.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 41: said "ولا
+  تُحتسب أي ضريبة قيمة مضافة. [ترخيص"; now "[ترخيص"; 4ru: no VAT wording.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 48: said "No
+  VAT is charged. [Licence, permit, ad spend]"; now "[Licence, permit, ad
+  spend]"; 4ru: no VAT wording.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 60: said "ولا
+  تُحتسب أي ضريبة قيمة مضافة. الصوت"; now "الصوت"; 4ru: no VAT wording.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 64: said
+  "films of 20 seconds each, in Arabic and English. No VAT is charged. The
+  voice"; now "films of 20 seconds each, in Arabic and English. The voice";
+  4ru: no VAT wording.
+- `skills/costing-analyst/frameworks/arabic-client-line.md` line 97: said "-
+  Decision: send the line in the language the client wrote in; when the brief
+  mixes both, answer in Arabic and put the English figures beside it."; now "-
+  Decision: send the line in the languages the client chose (5bf)."; 5bf.
+- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 11:
+  said "(scheduling to up to three platforms)"; now "(scheduling to any number
+  of platforms)"; 4uk.
+- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 24:
+  said "shot of 5 seconds, so four for 20 seconds)"; now "shot of 5 seconds, so
+  six for 30 seconds)"; 4wi: a reel is 30 to 45 s.
+- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 29:
+  said "the 4 shots of 5 seconds above are the first-pass line."; now "those
+  shots are the first-pass line."; 4wi.
+- `skills/costing-analyst/frameworks/deliverable-to-service-map.md` line 31:
+  said "**Long film**, over 30 seconds:"; now "**Long film**, over 60
+  seconds:"; 4wi: a reel runs up to 60.
+- `skills/costing-analyst/frameworks/service-costs.md` line 58: said "messages
+  included [S23]."; now "messages included [S14624]."; the inbox source.
+- `skills/costing-analyst/sources.md` line 258: said "needs an advertiser
+  permit.; the regulator's own page returned no text"; now "needs an advertiser
+  permit"; broken text.

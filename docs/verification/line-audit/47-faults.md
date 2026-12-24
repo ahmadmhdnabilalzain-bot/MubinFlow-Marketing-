@@ -188,3 +188,154 @@ Line numbers are those of the text as read.
 
 - `skills/web-developer/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+- `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 38:
+  said "**Cost**: tier 1. **Trap**: voice without proof;"; now "**Cost**: tier
+  1, with depth made in advance (5bb). **Trap**: voice without proof;"; 5bb.
+- `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 52:
+  said "**Cost**: tier 1. **Trap**: 7 MB JPEGs;"; now "**Cost**: tier 1 with
+  depth made in advance (5bb). **Trap**: 7 MB JPEGs;"; 5bb.
+- `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 83:
+  said "A client with no photographs of its own and no model cannot have tier 3
+  on time."; now "Where the client has no photographs or model, we generate or
+  render them."; 5bb; settled: the client picks the depth.
+- `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 87:
+  said "**Default**: if two patterns fit, take the lower tier."; now
+  "**Default**: if two patterns fit, take the depth the client picked; never a
+  flat site (5bb)."; 5bb, settled.
+- `skills/web-developer/playbooks/automated-ux-checks.md` line 30: said "a
+  phone held sideways, in English and Arabic;"; now "a phone held sideways, in
+  each language the order chose (5bf);"; 5bf.
+- `skills/web-developer/playbooks/automated-ux-checks.md` line 82: said
+  "Languages: en, ar"; now "Languages: as the order chose"; 5bf.
+- `skills/web-developer/playbooks/automated-ux-checks.md` line 113: said "Five
+  pages, two languages:"; now "Five pages (two languages chosen here):"; 5bf.
+- `skills/web-developer/playbooks/automated-ux-checks.md` line 118: said "all
+  five before a release and monthly on a maintained site;"; now "all five
+  before a release (we keep no watch on a delivered site, 4qt, 4rz);"; 4qt,
+  4rz.
+- `skills/web-developer/playbooks/brief-to-build.md` line 8: said "or an
+  approved estimate arrives for a site."; now "on its order (we send no
+  estimate)."; 4qy: no estimate.
+- `skills/web-developer/playbooks/brief-to-build.md` line 27: said "List what
+  is known, missing and unclear: business, audience, the one action (call,
+  WhatsApp, booking, order), languages, pages, words and pictures in hand,
+  integrations, host, deadline. Send the gaps as one message of at most ten
+  questions through the account manager, each with the default you will use if
+  no answer comes by a stated date. The language is asked and never defaulted
+  (5bf). [judgment] A second round is only for an answer that came back
+  unclear."; now "List what is known, missing and unclear: business, audience,
+  the one action (call, WhatsApp, booking, order), languages, pages, words and
+  pictures in hand, integrations, host, deadline. Ask only what nobody can read
+  elsewhere, and the language (5bf), through the account manager (4bq, 5by). No
+  default is applied on silence. [judgment]"; 5by, 4bq, 5bw, 5bx.
+- `skills/web-developer/playbooks/brief-to-build.md` line 56: said "Inspect an
+  existing repository only when the host gives access; take its status, lock
+  file and a baseline before any change, and overwrite nothing working."; now
+  "We take no access to a client's host or repository (4dv, 4rz); work from
+  what the client sends."; 4dv, 4rz.
+- `skills/web-developer/playbooks/brief-to-build.md` line 65: said "the
+  client's two nearest rivals with the capture tool."; now "the biggest
+  companies worldwide in this kind of service (4yj), with the capture tool.";
+  4yj, 4ax.
+- `skills/web-developer/playbooks/brief-to-build.md` line 118: said "Pick three
+  and say why each fits this buyer. Then pick one, with the creative-director
+  when the site is sold with a brand. Keep the other two: one is the second
+  route if the first fails in the hero."; now "Make five concepts and let the
+  client choose one (4jq, 4rf, 4rp). The other four stay; one is the second
+  route if the first fails."; 4jq, 4rf, 4rp.
+- `skills/web-developer/playbooks/brief-to-build.md` line 121: said "Also pick
+  the level yourself, from the brief's signals: a brand or sales brief has
+  depth (live 3D, film or 3D made in advance, picked for the idea and
+  recorded);"; now "Every website sold carries depth (live 3D, film or 3D made
+  in advance), which the client picks (5bb, 5bu);"; 5bb, 5bu; settled: client
+  picks.
+- `skills/web-developer/playbooks/brief-to-build.md` line 201: said "what
+  changes when it goes live, how it rolls back. The client's owner approves
+  go-live; the client releases (release level, LEDGER 4a); then"; now "what
+  changes when it goes live. The client gets a zip and a guide (4qt, 4rx);
+  their people put it live and hold the restore; then"; 4qt, 4rx.
+- `skills/web-developer/playbooks/brief-to-build.md` line 211: said "The client
+  may pick another concept within the day; there is no lock window (4yc). A new
+  direction after that is refused (4rk)."; now "The pick starts the build
+  (5cc); a later new direction is a new order, offered with the refusal (4gi,
+  4rq)."; 5cc, 4gi, 4rq.
+- `skills/web-developer/playbooks/brief-to-build.md` line 229: said "-
+  Materials: a serif"; now "- Depth: a short film made in advance on the first
+  screen (5bb), picked by the client. - Materials: a serif"; 5bb.
+- `skills/web-developer/playbooks/brief-to-build.md` line 234: said "the sky
+  changes with scroll and holds still with motion off;"; now "the sky is a
+  supplied or generated film, still with motion off;"; 5bd.
+- `skills/web-developer/playbooks/brief-to-build.md` line 13: said "logo and
+  words if they exist."; now "logo and words if they exist (no logo: offer the
+  logo service, 4lu)."; 4lu.
+- `skills/web-developer/playbooks/shopify-store-setup.md` line 63: said "##
+  Steps 1. **Settings first.**"; now "## Steps We take no token or staff access
+  and never install on the client's store (4dv, 4rz): we hand over a theme zip
+  and a guide, and the client's people do each step below on their store (4qt).
+  1. **Settings first.**"; 4qt, 4rz, 4dv; settled: zip and guide.
+- `skills/web-developer/playbooks/shopify-store-setup.md` line 118: said "-
+  Admin API (GraphQL) and Shopify CLI let a program manage products, orders,
+  themes and metafields with an app token; use a custom app with the narrowest
+  scopes and a pinned API version. [S28][S29] - Never store the token in the
+  theme."; now "- Admin API and Shopify CLI are for our own test store only; no
+  client token is taken (4dv, 4rz). A connection is by the Connect button
+  (4gm)."; 4dv, 4rz, 4gm.
+- `skills/web-developer/playbooks/shopify-store-setup.md` line 147: said "a
+  maintained theme and its settings for catalogues"; now "a maintained theme as
+  plumbing, newly designed (4tj), for catalogues"; 4tj.
+- `skills/web-developer/playbooks/shopify-store-setup.md` line 156: said "one
+  store with Markets and Arabic and English translations"; now "one store with
+  Markets and the chosen languages (5bf)"; 5bf.
+- `skills/web-developer/playbooks/shopify-store-setup.md` line 158: said "one
+  market with two languages is enough;"; now "one market is enough;"; 5bf.
+- `skills/web-developer/playbooks/ux-architecture.md` line 82: said "A first
+  enquiry form has 3 to 5 fields"; now "A first enquiry form has 3 to 6
+  fields"; the page uses six.
+- `skills/web-developer/playbooks/ux-architecture.md` line 86: said "Mirror the
+  whole layout for Arabic from the wireframe stage,"; now "Where Arabic is
+  chosen (5bf), mirror the layout from the wireframe stage,"; 5bf.
+- `skills/web-developer/playbooks/ux-architecture.md` line 114: said "mobile
+  and Arabic wireframes exist;"; now "mobile wireframes exist, and Arabic ones
+  where chosen (5bf);"; 5bf.
+- `skills/web-developer/playbooks/ux-architecture.md` line 103: said "- Figma,
+  FigJam: the client's designer or graphic-designer draws them; the agent"; now
+  "- Figma, FigJam: the graphic-designer draws them; the agent"; 4er, 4qp:
+  nothing waits on a person.
+- `skills/web-developer/playbooks/ux-architecture.md` line 106: said "heading,
+  content, action, state) that the designer draws."; now "heading, content,
+  action, state) that the graphic-designer draws."; 4er.
+- `skills/web-developer/playbooks/wordpress-build-maintain.md` line 9: said
+  "**Inputs**: a staff role the client grants (never their password or host
+  login),"; now "**Inputs**: no staff role, password or host login is taken
+  (4rz); work from the client's export,"; settled: no access to the client
+  host.
+- `skills/web-developer/playbooks/wordpress-build-maintain.md` line 66: said "-
+  Monthly: major updates on staging, full QA, prepared for the client's release
+  out of hours. - Quarterly: remove unused plugins, audit users, restore
+  test."; now "- Monthly and quarterly upkeep is the client's own; we prepare
+  none (4qt)."; 4qt: no care plan.
+- `skills/web-developer/playbooks/wordpress-build-maintain.md` line 85: said
+  "one per app, revocable, via HTTP Basic Auth; not for interactive login.
+  [S77] Use one per integration, named after the tool."; now "one per app,
+  revocable, via HTTP Basic Auth; not for interactive login. [S77] We take none
+  from a client (4rz); our own site only."; 4rz: no client password or token.
+- `skills/web-developer/playbooks/wordpress-build-maintain.md` line 3: said
+  "Verified: 2026-12-06"; now "Verified: 2026-12-14"; the page reports a read
+  on 2026-12-14.
+- `skills/web-developer/playbooks/shopify-store-setup.md`: said "A connection
+  is by the Connect button (4gm)."; now removed; contradicts the zip-and-guide
+  route.
+- `skills/web-developer/playbooks/wordpress-build-maintain.md` line 26: said
+  "## New build steps"; now "## New build steps We build on our own staging and
+  hand over a zip and a guide; the host steps are done by the client's people
+  (4qt, 4rz)."; 4qt, 4rz.
+- `skills/web-developer/playbooks/brief-to-build.md` line 11: said "**Inputs**:
+  the inquiry and estimate,"; now "**Inputs**: the inquiry,"; 4qy: no estimate.
+- `skills/web-developer/playbooks/brief-to-build.md` line 264: said "Catch: one
+  list, with defaults."; now "Catch: ask only what nobody can read."; 5by, 4bq.
+- `skills/web-developer/playbooks/brief-to-build.md` line 266: said "the level
+  chosen at step 4 is the top for a brand brief."; now "the depth the client
+  picked stays."; 5bb, 5bu.
+- `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 84:
+  said "we generate or render them."; now "we generate or render the scene,
+  never a real product (4cq, 5ad)."; 4cq, 5ad.

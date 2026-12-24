@@ -17,7 +17,7 @@ size; films 1080p or 720p only, never 4K (5ay).
   2026-12-21 [S1]. The model `org/runtime.json` gives every agent it
   does not put on Opus (LEDGER 4hg).
 - Claude Opus 5.6: input USD 4, output USD 20, 2026-12-21 [S1]. The
-  model of Managing Director, Account Manager, Client Onboarding,
+  model of Managing Director, Client Onboarding,
   Creative Director, Generation Specialist, Sound Designer and
   Graphic Designer (4hg, 4lf, 4na).
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
@@ -34,12 +34,13 @@ size; films 1080p or 720p only, never 4K (5ay).
   an older model; never used.
 
 ## Video, pictures and music: costing rates (LEDGER 4hi, 4pa)
-Sheets cost each kind on the dearer of the allowed models.
+Sheets cost each kind on the dearer of the allowed models. Flux 3.1 and
+Muse Image 2 are also allowed (4zm); no rate is read here [unverified].
 - Happy Wan, 1080p: USD 0.20 a second (fal's page, 2026-12-18; 480p
   0.05, 720p 0.10). Muse Video 2.0: USD 0.08 a second. Both on fal.
 - Nano Banana 3, 2K: USD 0.059 an image on fal (4K, for print only:
   USD 0.133) (35.294 a million
-  image tokens, 2026-12-18), the only route (4pc; kept in
+  image tokens, 2026-12-18), the route for this model (4pc; kept in
   `org/packages.json`). Google's own list, not our route: 1K 0.0336,
   2K 0.0504, 8K 0.3402 [S35494].
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.

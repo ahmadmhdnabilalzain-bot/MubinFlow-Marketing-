@@ -35,8 +35,9 @@ flag line of 20%: the estimate may go.
 
 ## Reply (what the client sees)
 
-"For two languages, 20 posts and two 8-second films a month, the
-outline is valid 14 days; a brief fixes the scope." No cost, no
+"For the 30-piece package in the two languages you name, the
+outline is here; a brief fixes the scope, and the price is shown before
+you pay." No cost, no
 multiple, no figure. The languages are asked of the client, never
 assumed (5bf); this example costs two.
 

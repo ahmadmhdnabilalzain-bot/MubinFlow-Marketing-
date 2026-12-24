@@ -1,13 +1,13 @@
 # Playbook: build and maintain on WordPress
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 **Trigger**: a new WordPress build, or a new order to change an
 existing site (Sahaab Skin Clinic, Daleel Home Care). No care plan is
 sold and no delivered site is kept (4qt, 4rz): update steps below are
 for the client's own people, or our own site.
-**Inputs**: a staff role the client grants (never their password or host
-login), the spec or change request, a
+**Inputs**: no staff role, password or host login is taken (4rz);
+work from the client's export, the spec or change request, a
 list of installed plugins.
 **Output**: working site or change, change log entry, `qa-report`.
 
@@ -24,6 +24,10 @@ MySQL 8.4 or newer, over HTTPS; the old minimums are end of life. [S22]
 Recheck on the day you work.
 
 ## New build steps
+
+We build on our own staging and hand over a zip and a guide; the host
+steps are done by the client's people (4qt, 4rz).
+
 
 1. **Host.** Managed hosting with staging, daily backups and PHP 8.3+.
    Done when staging and a restore test exist.
@@ -59,9 +63,8 @@ Recheck on the day you work.
 - Weekly: check updates; apply security and minor ones on staging, test
   forms and tracking, then live (our own site only, Tier 1, see
   [auto-fix limits](../frameworks/auto-fix-limits.md) if staged).
-- Monthly: major updates on staging, full QA, prepared for the client's
-  release out of hours.
-- Quarterly: remove unused plugins, audit users, restore test.
+- Monthly and quarterly upkeep is the client's own; we prepare none
+  (4qt).
 
 Command line, where the host allows it:
 
@@ -80,7 +83,7 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 
 - The REST API accepts Application Passwords over HTTPS: 24 characters,
   one per app, revocable, via HTTP Basic Auth; not for interactive
-  login. [S77] Use one per integration, named after the tool.
+  login. [S77] We take none from a client (4rz); our own site only.
 - WP-CLI covers updates, database and content tasks. [S24][S27]
 - Choose the narrowest user role for an integration.
 

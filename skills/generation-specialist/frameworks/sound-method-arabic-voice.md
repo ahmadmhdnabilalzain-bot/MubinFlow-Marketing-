@@ -60,7 +60,8 @@ register and the reviewer who will attest it.
 
 1. Decide the register first: formal Arabic (MSA) by default; a dialect
    only when the client asks for it (`LEDGER.md` 4rh), and then only
-   after the line passes the Arabic gate (4me).
+   after the line passes the Arabic gate (4me). No generated voice speaks
+   Emirati dialect in an ad.
 2. Write the line as spoken: numbers as Arabic words, "dirhams" after
    the number words, dates and times in full, URLs as said.
 3. Tashkeel only where a word reads two ways and on names.
@@ -85,7 +86,7 @@ A voice that sounds right on English demo text proves nothing.
 2. Get a transcript of the take (Scribe)
    and compare with the script: wrong, dropped, added words.
 3. No model rates the accent (Gemini never touches Arabic, 4mn): write
-   "accent not verified" on the sheet and use Modern Standard (voice
+   "accent not verified" on the sheet (voice
    test: `../../sound-designer/playbooks/native-listener-test.md`). No
    person listens (ledger 4er); the agent never marks an Arabic
    delivery "approved" itself.
@@ -116,7 +117,7 @@ run starts only then.
   recitation of scripture; route to the Arabic editor and compliance.
 - Music with a regional character (oud, qanun, riq, khaleeji rhythms):
   name instruments and tempo, never an artist or a song [music-craft];
-  the maker's curated "Arabic Groove" finetune is a listener's call.
+  no generated music goes in a client piece (`org/settled/README.md`).
 
 ## Voices, rights and labels
 
@@ -140,7 +141,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
   A segment is at most 5 minutes; a file with copyrighted music is
   refused (`400 copyrighted_material_detected`).
 - No real person's voice is cloned, consent or not.
-- Cloning strength (dubbing, 0 to 10, default 7): higher keeps more of
+- Dubbing strength (0 to 10, default 7): higher keeps more of
   the speaker and can carry the source accent into the new language, so
   an English accent can ride into the Arabic. Lower it and check again.
 - Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
@@ -151,8 +152,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 
 - A short English hook in Arabic content: keep it in English for
   the hook and use Arabic for the promise; test the join.
-- A listener base across several countries: do not reuse an Emirati
-  voice elsewhere without a local check; consider standard Arabic.
+- Mixed listeners in the UAE: standard Arabic.
 - A piece where the Arabic must be exact (a price, a legal line): put
   it on screen as lettering laid by the renderer, and keep the voice
   to the idea [media-generation rule on words in motion].
@@ -171,11 +171,10 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
 
 Mini-example: a 12 s Ramadan evening piece for a coffee brand. Route:
 separate voice, formal Arabic;
-price spoken as words after a test of one price; a 76 bpm instrumental
-bed with oud and soft percussion, set 16 dB under the voice; proof of 12
-s checked by transcript, accent noted unverified; the Arabic editor attests the
-line; the film goes to the client for release (LEDGER 4a) only after the
-automated readers have listened.
+price spoken as words after a test of one price; no generated music (closed for
+clients); proof of 12 s checked by transcript, accent noted unverified; the
+Arabic editor attests the line; the film goes to the client for release (LEDGER
+4a) only after the automated readers have listened.
 
 ## Choosing
 

@@ -64,7 +64,7 @@ skills/gulf-reader/examples/anbar-award-entry-read.md	78	79b104eda9b5	-	0	read a
 skills/gulf-reader/examples/daleel-reel-read.md	59	8fc5bbe3f115	-	0	flag unlisted Emirati negator and unvoiced sounds on a reel
 skills/gulf-reader/examples/hayyak-double-charge-reply-read.md	99	355ce4b05326	-	0	hold billing replies naming a cause or refund day
 skills/gulf-reader/examples/rimal-caption-read.md	59	a1505a613529	-	0	strike unbriefed discounts and dialect words from a Ramadan caption
-skills/gulf-reader/frameworks/address-and-honorifics.md	169	910471f2e008	-	0	check gender, plural of respect and titles against client materials
+skills/gulf-reader/frameworks/address-and-honorifics.md	168	fbba3d59e502	cc0558345c38	2	check gender, plural of respect and titles against client materials
 skills/gulf-reader/frameworks/attested-usage.md	126	5d7a152aac00	410ebd491ac2	2	prove a word's real use before keeping it
 skills/gulf-reader/frameworks/dialect-markers-by-country.md	15	e5a389962fcd	-	0	redirect old links to Emirati markers
 skills/gulf-reader/frameworks/emirati-markers.md	190	d443f27491bb	1ca174890300	1	read Emirati markers and return unsure for untabled words
@@ -81,14 +81,14 @@ skills/gulf-reader/frameworks/words-that-shift-meaning.md	178	4c3aabe74669	-	0	f
 skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md	45	940ede8cf734	f3b052337781	1	model findings for a dated Eid post
 skills/gulf-reader/library/g11/index.md	29	5a56c0e2ce15	-	0	find the right culture reading file
 skills/gulf-reader/library/g11/playbook-read-a-culture-line.md	57	2b58877467fb	-	0	run heritage, values and date cue sweep
-skills/gulf-reader/library/g4/heritage-and-identity.md	209	68f03e5defb0	e938953ee1a6	2	read heritage, majlis and identity references
+skills/gulf-reader/library/g4/heritage-and-identity.md	209	57f0fb19c36d	14cc4481580a	2	read heritage, majlis and identity references
 skills/gulf-reader/library/g4/index.md	34	e7edf5088157	3a7f0da53197	1	route a sector or culture read
 skills/gulf-reader/library/g4/islamic-calendar-tone.md	198	c35a1627cfde	a45af65636cc	1	check Hijri season dates and tone
 skills/gulf-reader/library/g4/read-a-sector-line.md	100	75c706ac3f72	-	0	step through a claim-bearing sector read
 skills/gulf-reader/library/g4/sector-and-culture-reads.md	107	79110a0976d4	e47c588e917f	1	see four worked sector reads
-skills/gulf-reader/library/g4/sector-word-lists-1.md	181	c203cc6f08c0	85adce23c51a	1	flag property, finance, health and food words
+skills/gulf-reader/library/g4/sector-word-lists-1.md	182	db044e86204a	c7e8a100a58d	3	flag property, finance, health and food words
 skills/gulf-reader/library/g4/sector-word-lists-2.md	169	263355c3baa8	-	0	flag retail, motor, telecom and job words
-skills/gulf-reader/library/g4/values-and-imagery.md	197	0f2805f11977	c70fa6d69215	1	judge image and caption cues together
+skills/gulf-reader/library/g4/values-and-imagery.md	197	cc7cf981b0a3	407578be869b	2	judge image and caption cues together
 skills/gulf-reader/library/l10/index.md	29	9649ae6f8a21	-	0	find voice, slang and evidence playbooks
 skills/gulf-reader/library/l10/panel-and-split-verdicts.md	94	e31f086abace	a2d988b3dc23	1	resolve split verdicts without adding readers
 skills/gulf-reader/library/l10/read-a-voice-over.md	100	481516a6a1a5	d2b59df30355	1	read scripts, subtitles and lockups
@@ -107,7 +107,7 @@ skills/gulf-reader/templates/review-read-report.md	49	d6f55aeb4b32	-	0	fill the 
 skills/gulf-reader/tools.md	101	1e1d7b71a870	8d6777a325bc	1	know each tool's reach and blind spots
 skills/gulf-reader/uae.md	71	d7475fadad5a	-	0	apply UAE calendar and language facts
 skills/gulf-reader/playbooks/read-a-business-website.md	167	6ab4086f5c34	fde230dd088c	3	read a website's Arabic pages for trust
-skills/gulf-reader/sources.md	971	59e363bb3548	-	0	record sources behind gulf-reader tags
+skills/gulf-reader/sources.md	984	f6f25074fd50	f6f25074fd50	0	record sources behind gulf-reader tags
 skills/industry-playbooks/SKILL.md	103	1f6468ee493d	-	0	route a client to their sector playbook
 skills/industry-playbooks/automotive.md	228	f45108551ae6	-	0	price an enquiry for dealers, rentals, service centres
 skills/industry-playbooks/b2b-professional-services.md	260	6028e1a45a17	c02497e850ad	1	sell accounting and advisory with a deadline-led funnel

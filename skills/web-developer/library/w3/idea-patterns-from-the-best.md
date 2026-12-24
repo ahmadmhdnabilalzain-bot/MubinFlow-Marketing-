@@ -35,7 +35,8 @@ could repeat, then check the cost tier before showing it to the client.
    scenes; swap materials and lights instead.
 4. **One type voice and one colour.** No engine, a strong voice, small
    videos. Seen on a 1.0 MB studio page. **Fits**: law, advice, consulting,
-   a studio, a clinic. **Cost**: tier 1. **Trap**: voice without proof;
+   a studio, a clinic. **Cost**: tier 1, with depth made in
+   advance (5bb). **Trap**: voice without proof;
    still show real work.
 5. **A place that changes.** A terrain, a night scene, a season. Seen on a
    resort (28 MB with seasonal maps) and a developer's night scene (24
@@ -49,7 +50,8 @@ could repeat, then check the cost tier before showing it to the client.
 7. **A photograph and a reservation.** The room and a button. Seen on a
    fine-dining site (27 MB, nearly all photographs) and a hotel group (11.9 MB,
    video-led). **Fits**: a restaurant, a café, a salon, a clinic. **Cost**: tier
-   1. **Trap**: 7 MB JPEGs; a pop-up over the button.
+   1 with depth made in advance (5bb). **Trap**: 7 MB JPEGs; a pop-up over the
+   button.
 8. **Film first, numbers second.** A film or photograph, then three spec
    counters or one proof line. Seen on three car makers (Lotus, Lucid, McLaren).
    **Fits**: cars, bikes, boats, property. **Cost**: tier 2 (video weight).
@@ -78,10 +80,12 @@ the page's budget by stage and measure it.
 1. Ask what the client sells: an object, a place, a service, software,
    food, or a vehicle.
 2. Ask what proof exists: product shots, a site, real work, footage.
-3. Match a pattern; read the cost tier against the budget. A client with
-   no photographs of its own and no model cannot have tier 3 on time.
+3. Match a pattern; read the cost tier against the budget. Where the client has
+   no photographs or model, we generate or render the scene, never a real
+   product (4cq, 5ad).
 4. Show the client the one-sentence idea and a still, before any build.
-5. **Default**: if two patterns fit, take the lower tier.
+5. **Default**: if two patterns fit, take the depth the client picked;
+   never a flat site (5bb).
 6. **Depart when**: the client's competitors already use the same pattern;
    then change one of its parts (the verb, the place, the toggle) so the
    site is not a copy of the category.

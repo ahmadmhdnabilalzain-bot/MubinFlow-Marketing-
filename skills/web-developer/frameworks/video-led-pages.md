@@ -18,7 +18,7 @@ about 20 MB on desktop and 8.7 MB when reduced motion was on.
 need to be turned by the visitor.
 
 Know when not to use a clip: a still or a poster beats a loop when the
-point is one fact, when the clip would run over about 6 s, or when
+point is one fact, when the clip would run over about 8 s, or when
 reduced motion or Save-Data is on. Captions, transcript, no autoplay
 sound and the fallback chain are in
 [media and fonts](media-and-fonts.md). Video is never the only route
@@ -91,13 +91,11 @@ to a key fact. [judgment]
 
 ## Arabic and the Arabic twin
 
-- Words in the video are baked into a frame, so every language
-  needs its own render; plan two renders, not a subtitle trick on
-  one. Each Arabic word passes the automated Arabic checks
-  (text hygiene and dialect markers; steps in
-  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
-  before it is
-  rendered (attested usage; checked by automated readers).
+- A generated film carries no words; the site lays them in code, in
+  the languages the client chose (5bf). Each Arabic word passes the automated
+  Arabic checks (text hygiene and dialect markers; steps in
+  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`) before it is laid
+  (attested usage; checked by automated readers).
 - Keep every claim, price and button in HTML over the video, never
   inside it.
 - Mirror the composition on the Arabic page: the subject and text

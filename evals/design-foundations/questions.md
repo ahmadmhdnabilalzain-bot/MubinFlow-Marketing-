@@ -257,9 +257,9 @@ File: `SKILL.md`
 ### Q41 (expert)
 Brief: a Dubai jeweller wants a luxury site, Arabic and English. Choose the
 Arabic and Latin faces, say why they fit, and why two near alternatives do not.
-Expected answer: Amiri or El Messiri headings with Cormorant or Playfair (24 px
-and up), quiet sans body. Not Reem Kufi or Lalezar (tech, poster); not Noto
-Sans Arabic alone (neutral, no luxury voice).
+Expected answer: Inter Display weight 300 to 400 (36 px and up) with IBM Plex
+Sans Arabic 400; the family is the owner's, luxury comes from weight, size and
+spacing. Not Cormorant or Amiri: a second family per script breaks the rule.
 File: `fonts/choose-by-register.md`
 
 ### Q42 (expert)

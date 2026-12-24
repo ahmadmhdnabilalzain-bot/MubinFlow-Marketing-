@@ -36,9 +36,9 @@ lettering [S5110][S5111]. File: `library/f1/tools-fontforge.md`
 ### Q25 (expert)
 Set an icon grid and say which icons to mirror for right to left.
 
-Expected answer: 24 px artboard, 20 px live area, one stroke (2 px) and one cap
-and corner, keylines; draw the ten hardest icons first. Mirror back arrow, list
-indent and send; do not mirror a clock, a logo or a tick. File:
+Expected answer: 24 px artboard, 20 px live area, one stroke (1.25 px at 24 px)
+and one cap and corner, keylines; draw the ten hardest icons first. Mirror back
+arrow, list indent and send; do not mirror a clock, a logo or a tick. File:
 `library/f1/iconography.md`
 
 ### Q26 (expert)
@@ -120,16 +120,15 @@ heavy and outline in a warm consumer tab bar can feel thin. File:
 `library/f1/iconography.md`
 
 ### Q35 (selection)
-A vehicle wrap proposal and an early packaging concept both need mockups. Choose
-a type for each and say why not a 3D render for the second.
+A vehicle wrap proposal needs a mockup. Choose its type and say why not a
+drawn outline of the vehicle.
 
-Expected answer: Perspective on a straight-on photo of the real vehicle; flat
-dieline view for early packaging, because a 3D render costs time before
-direction is agreed. File: `library/f1/mockups.md`
+Expected answer: Perspective on a straight-on photo of the real vehicle; a
+drawn or wireframe shape is no preview (4sf). File: `library/f1/mockups.md`
 
 ### Q36 (selection)
-A luxury perfume box wants Gulf heritage. Choose the pattern use and say why not
-a full-bleed lantern repeat.
+A luxury perfume launch post wants Gulf heritage. Choose the pattern use and say
+why not a full-bleed lantern repeat.
 
 Expected answer: A fine constructed geometric line as one foil border; the
 lantern is the stock cliché and competes with the product. File:

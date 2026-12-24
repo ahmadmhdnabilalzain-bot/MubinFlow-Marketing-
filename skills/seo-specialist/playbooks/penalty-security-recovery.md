@@ -35,9 +35,10 @@ Rule: open both reports first, every time, before any other theory.
 2. Find the cause on the whole site, not only the examples: fixing some
    pages earns no partial return. [S124] Typical causes by action:
    - Unnatural links to your site: paid or scheme links. Download links
-     from Search Console, review, ask owners to remove, disavow what
-     cannot be removed, with `domain:` lines; disavowing everything
-     without trying removal can get the request rejected. [S124][S104]
+     from Search Console, review, list them for the client to ask owners to
+     remove, disavow what cannot be removed, with `domain:` lines; disavowing
+     everything without trying removal can get the request rejected.
+     [S124][S104]
    - Unnatural links from your site: remove paid outbound links or
      qualify them with `nofollow` or `sponsored`. [S124][S27]
    - Thin content with little added value: scraped, doorway, shallow
@@ -50,8 +51,8 @@ Rule: open both reports first, every time, before any other theory.
 3. Make sure Google can reach the pages (no login, no robots block, no
    noindex). [S124]
 4. Document every change with dates and counts: URLs fixed, links
-   removed, emails sent, files attached. Done when a reviewer could
-   verify each claim.
+   removed, the client's requests sent, files attached. Done when a reviewer
+   could verify each claim.
 5. Prepare the reconsideration request; the client submits it from
    their Search Console. A good request does three
    things: explain the exact problem, describe the steps taken, show the
@@ -72,7 +73,7 @@ Rule: open both reports first, every time, before any other theory.
 2. Do not open infected pages in a normal browser. View them with URL
    Inspection (hackers often serve content only to Googlebot or by referrer) or
    have the web-developer fetch with `curl` using a Google referrer and
-   user-agent. [S125] Look for hidden links and text, injected pages changed
+   user-agent. [S125] Look for hidden links and text, injected pages, changed
    redirects. [S130] Common signs, by experience: pages in odd folders,
    foreign-language or pharmaceutical text, edited `.htaccess` [judgment].
 3. Have the web-developer or host contain it: take the site offline or
@@ -89,8 +90,8 @@ Rule: open both reports first, every time, before any other theory.
    fixed. [S125]
 6. Close the hole: the client's people patch the cause and add
    monitoring (file-change alerts, login limits, WAF; we keep no watch,
-   4rz); add a weekly check of both reports to
-   [monitoring](monitoring-report.md).
+   4rz); with an SEO order only, check both reports in
+   the [monitoring](monitoring-report.md) work.
 
 ## Negative SEO and spam attacks
 
@@ -165,8 +166,8 @@ no date promised.
 1. Triage by report. Open Manual Actions and Security Issues first; the
    answer decides whether the plan is a cleanup or a ranking review.
 2. Evidence log. Keep dated screenshots, the list of removed URLs, the
-   emails to link owners and the vulnerability patch notes; the review
-   request cites them.
+   client's requests to link owners and the vulnerability patch notes; the
+   review request cites them.
 3. Hacked-site cleanup order: take a backup, find the entry point, patch
    or update, remove injected files and users, change all credentials,
    check sitemaps and robots for injected URLs, then request review.
@@ -174,15 +175,16 @@ no date promised.
    the pattern in the template or the content, then sample 20 URLs.
 5. Link cleanup order: remove what you can, log attempts, disavow the
    rest only with a manual action, then request review [S14023].
-6. After review, monitor weekly for 8 weeks: manual actions, security
-   issues, new injected URLs in a `site:` search, crawl errors.
+6. After review, with an SEO order, the order's own checks cover: manual
+   actions, security issues, new injected URLs in a `site:` search, crawl
+   errors.
 
 ## Choosing
 
 - Brief: manual action for unnatural links. Cleanup log, disavow file,
   reconsideration request with the three parts.
 - Brief: hacked pages. Security first; the request follows the
-  cleanup; tell the client's host and developer the same day.
+  cleanup; tell the client the same day.
 - Brief: ranking drop with no action in either report. Not a penalty;
   use the traffic-drop playbook. Why not a request: there is nothing to
   revoke.

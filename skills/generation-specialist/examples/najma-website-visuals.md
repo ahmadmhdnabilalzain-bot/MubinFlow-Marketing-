@@ -3,7 +3,7 @@
 - Client: Najma Dental Clinic (fictional)
 - Version: v1, 2027-06-14
 - Author: `generation-specialist`
-- Status: in review
+- Status: signed off
 - Built from: `website-concept-pictures` v1 (signed off, 2027-06-08),
   `brand-guidelines` v1 (signed off, 2027-05-20)
 - Reviews: `creative-director`: agree, 2027-06-15;
@@ -150,15 +150,15 @@
 - route: graphic
 - prompt: six line icons for the services list, one stroke weight, brand
   green on transparent, square, no words inside the icon
-- model: vector drawing, SVG (small one-colour menu icons)
-- size: 64 x 64 grid, scalable
-- format: SVG
+- model: Nano Banana 3 (an illustrated icon set, 5bd)
+- size: 1K square each
+- format: PNG, transparent
 - alt: Not applicable: decorative, the service name sits beside each icon
 - words in the picture: none
 - checks:
   - one stroke weight and one corner style across the six
   - each icon reads at 24 px on a phone
-- licence: drawn for the client; the icon set is original
+- licence: made for the client; the icon set is original
 
 ## Prompt review
 | Asset | Verdict | Note | Date |
@@ -185,7 +185,7 @@
 - home-hero, home-hero-phone, home-hero-ar, kit-packshot,
   services-icons: Not applicable: the route follows from the rule; the
   base is the chosen picture, an edit keeps it, only the box needs
-  Blender, and graphics are drawn.
+  Blender, and the icons are made by the picture model.
 
 ## Open items
 | Item | Owner | Due |
@@ -196,6 +196,6 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `web-developer` | Place each asset on its page from the plan | - |
-| `graphic-designer` | Draw the icon set from the brief | 2027-06-18 |
+| `graphic-designer` | Check the icon set against the brief | 2027-06-18 |
 | `seo-specialist` | Read the alt texts and file names | - |
 | `creative-director` | Review and approve the set | 2027-06-16 |

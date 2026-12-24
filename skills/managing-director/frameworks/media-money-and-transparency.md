@@ -10,9 +10,7 @@ channels; that belongs to the Performance Lead.
 
 The agency invoices its fees. The client pays the platform for media,
 directly, or pre-funds a client-owned account. The agency never fronts
-media from its own cash and never holds client media money in its own
-bank account unless counsel has set up a client-money arrangement.
-[judgment]
+media from its own cash and never holds client media money (4gr).
 
 ## Why
 
@@ -42,7 +40,7 @@ bank account unless counsel has set up a client-money arrangement.
 - TikTok: prepayment or invoicing options; the billing party remains
   liable [S21].
 - No opened platform page stated a rule on agency mark-ups of media.
-  Treat mark-up as a contract matter and disclose it. [unverified]
+  We take no mark-up on media at all (4gr).
 
 ## Models, and when each is acceptable
 
@@ -60,14 +58,12 @@ or principal; the ANA's 2026 guidance says the same [S49].
 ## Rebates, mark-ups and disclosure
 
 - If any platform, vendor or publisher pays the agency anything linked
-  to a client's spend, pass it on or credit it to the client, even with
+  to a client's spend, pass it on to the client; never keep it, even with
   the client's consent. Keeping it breaks at-cost. When a model needs
   that money to close a profit gap, say the gap cannot close that way
   and choose scope or cost actions instead. [judgment]
-- Never invoice a platform cost above what the platform charged, unless
-  the contract names principal buying and the mark-up.
-- Show fees and media on separate lines in proposals, invoices and
-  reports.
+- Media never goes on our invoice (4gr, 4hn); a report shows it apart
+  from our fees.
 
 ## Float calculator
 
@@ -83,13 +79,12 @@ a platform, before the client has paid it.
 5. Cost of float a year = peak float times the cost of funds. Use the
    agency's borrowing rate, or 8% if it has none. [judgment]
 6. Compare: peak float against one year of fee revenue and against
-   cash in the bank. Over a third of a year's fee, refuse.
+   cash in the bank. We never front media, whatever the figure (4gr).
 
 Worked: AED 2.0m of media a month, up to 30 days to invoice, 120 days
 to pay: 2.0 times 150 over 30 is AED 10.0m at the peak (about 8m at
 120 days alone). A year's fee revenue is AED 6.0m. At 8% the float
-costs AED 800,000 a year, more than a 4% fee on AED 24m of media
-earns after cost. Answer: client-owned accounts paid direct, or
+costs AED 800,000 a year. Answer: client-owned accounts paid direct, or
 pre-funded monthly; never agency cash.
 
 If the client insists on credit, decline: media is paid by the client
@@ -115,7 +110,7 @@ The ANA's own transparency pages rank rebates second among marketers'
 concerns [S68].
 
 Rules: platform credits given to the agency's account for a
-client's spend are the client's unless the contract says otherwise;
+client's spend are the client's;
 a rebate is never kept or split, even by agreement; an audit right
 for the client on this form is offered, not resisted. Stating the
 treatment later than the money arrives is a disclosure failure.

@@ -41,8 +41,9 @@ owner gives.
 
 ## Choosing
 
-- A price is asked for: the owner sets it; give the cost of making and
-  say so.
+- A price is asked for: the owner sets it. The owner may see the cost
+  of making; a client is told only that the price is shown before
+  paying.
 - A lower price is asked for: a smaller package; never a discount.
 - A margin or a floor is asked for on the sheet: refused (4cl, 4ml);
   the sheet is a cost.

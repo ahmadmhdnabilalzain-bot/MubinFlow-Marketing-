@@ -4,10 +4,10 @@ Verified: 2026-12-06
 
 ## Trigger
 
-A person speaks on screen: a founder-style piece, a presenter, a testimony
-read by an invented person, an explainer. This is the job that fails most
-often at first attempt, because the model must make a face, a mouth, a
-voice and the exact words agree [judgment].
+A person speaks on screen: a founder-style piece, a presenter, a script read by
+an invented presenter (never posed as a customer), an explainer. This is the job
+that fails most often at first attempt, because the model must make a face, a
+mouth, a voice and the exact words agree [judgment].
 
 ## Inputs
 
@@ -88,7 +88,7 @@ can be filmed, and removes every consent and lip-sync risk.
 
 - A real founder's recorded clip exists but is in the wrong language:
   subtitles, or they record it again; their voice is never cloned.
-- More than 12 seconds of continuous speech: split into two clips at a
+- More than 8 seconds of continuous speech: split into two clips at a
   natural pause and join in the edit; one long take of a generated mouth
   drifts [judgment].
 - A line with a figure, price, date or name: Route A; check the spoken

@@ -342,3 +342,44 @@ Line numbers are those of the text as read.
 
 - `skills/seo-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+- `skills/seo-specialist/playbooks/site-order-seo-brief.md` line 69: said
+  "Website Arabic is Modern Standard Arabic (LEDGER 4ke): Gulf, dialect and
+  Latin-letter forms are research inputs only, and the Arabic editor decides
+  what enters a page."; now "Website Arabic is formal Modern Standard unless
+  the client asks for a dialect (4rh, 4um, 5bf): Gulf and Latin-letter forms
+  are otherwise research inputs, and the Arabic editor decides what enters a
+  page."; 4rh, 4um, 5bf.
+- `skills/seo-specialist/playbooks/site-order-seo-brief.md` line 104: said "-
+  Week 1: coverage, errors, hreflang errors, sitemap read. - Day 30: queries,
+  pages, language split, demos or enquiries from search. The plan in [first 90
+  days](first-90-days.md)."; now "- With an SEO order only (we keep no watch on
+  a delivered site, 4qt): week 1 coverage, errors and sitemap read; day 30
+  queries, pages, language split and enquiries ([first 90
+  days](first-90-days.md))."; 4qt, 4rz.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 38: said
+  "ask owners to remove, disavow"; now "list them for the client to ask owners
+  to remove, disavow"; 4uf: we email no third party.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 53: said
+  "links removed, emails sent, files attached."; now "links removed, the
+  client's requests sent, files attached."; 4uf.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 168: said
+  "the emails to link owners and"; now "the client's requests to link owners
+  and"; 4uf.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 93: said
+  "add a weekly check of both reports to [monitoring](monitoring-report.md).";
+  now "with an SEO order only, check both reports in the
+  [monitoring](monitoring-report.md) work."; 4rz: no watch after delivery.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 178: said
+  "6. After review, monitor weekly for 8 weeks:"; now "6. After review, with an
+  SEO order, the order's own checks cover:"; 4qt, 4rz.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 187: said
+  "tell the client's host and developer the same day."; now "tell the client
+  the same day."; the client deals with its host.
+- `skills/seo-specialist/playbooks/search-console-settings.md` line 12: said
+  "No agent tool reads it: you work from the client's export;"; now "Where the
+  client has connected Google, `packages/connect-google` reads it; otherwise
+  work from the client's export;"; w-rule-order; the package reads Search
+  Console.
+- `skills/seo-specialist/playbooks/penalty-security-recovery.md` line 76: said
+  "injected pages changed redirects."; now "injected pages, changed
+  redirects."; broken text.

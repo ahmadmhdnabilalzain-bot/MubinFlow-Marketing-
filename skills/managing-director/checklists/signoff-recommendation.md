@@ -3,9 +3,10 @@
 You are the signer, after one reviewer
 (marketing-strategist), and only after `cost-model` is signed. After you
 sign, the client reads it, chooses a package and accepts; that one
-click is the acceptance, and nothing is generated before it. Each item passes or
-fails on evidence. A fail is a row under Open items with owner and due
-date, and the recommendation is returned to the account manager.
+click is the acceptance; nothing is generated before it is accepted and
+paid, and while no price is set no client is served (4qs, 5ca). Each item passes
+or fails on evidence. A fail is a row under Open items with owner and due date,
+and the recommendation is returned to the account manager.
 
 ## Every discipline took part
 - [ ] `Built from` lists the signed `client-brief`, the signed
@@ -32,19 +33,11 @@ date, and the recommendation is returned to the account manager.
 - [ ] The diagnosis names one cause and points to the dossier.
 
 ## It is sound as a business
-- [ ] Each tier is a plan a client can read and an agency can
-      deliver: by platform, the kinds and pieces a month, each with a
-      reason. The sizing for its sum, dated, is only the ceiling; a
-      tier that states the ceiling as its plan fails. A rhythm no
-      account keeps fails.
+- [ ] Each of the two social packages (16 and 30 pieces) says, by
+      platform, the kinds and pieces a month, each with a reason; a
+      rhythm no account keeps fails. No other tier or sum is built.
 - [ ] No model, provider or tool is named; services apart from content
-      stand as lines of their own, not inside the content sum.
-- [ ] A tier with no publishing action names no piece and says what
-      its sum buys.
-- [ ] The three tiers differ in what they hold and what they leave
-      out, not only in size.
-- [ ] Each tier's total is the sum of its lines and sits at or under
-      the sums the client entered, with a line on what is unspent.
+      stand as lines of their own, with no figure (5ca).
 - [ ] Nothing sits in the agency's account; media is paid by the
       client direct to the platform.
 - [ ] The agency's own fee is not stated in the document; fees live in
@@ -65,7 +58,7 @@ date, and the recommendation is returned to the account manager.
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
-- [ ] A social-media client has two packages (16 and 30 pieces) at the
+- [ ] A social-media client chooses between the two packages at the
       price the table holds (none yet, 5ca: no figure), the signed `cost-model`
       checked for margin, and the recommendation says the plans are
       made and, after the choice, the agency generates.

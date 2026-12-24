@@ -8,7 +8,7 @@ Models and limits come from the generation packs; this file only maps.
 Claude runs by the post's agents: Copywriter (each language the client
 chose), Arabic Language Editor and Gulf Arabic Reader where there is
 Arabic, Creative Director review,
-Quality Reviewer, Social Media Manager (scheduling to up to three
+Quality Reviewer, Social Media Manager (scheduling to any number of
 platforms). Done when each run has a token budget
 ([budgets](token-budgets.md)).
 
@@ -21,14 +21,14 @@ platforms). Done when each run has a token budget
 - **Short film (reel)**, 30 to 45 seconds, up to 60 (4wi):
   Generation Specialist, Film
   Editor, Sound Designer and Compositor runs; start stills (one per
-  shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
+  shot of 5 seconds, so six for 30 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
-  language at a minute per 1,000 characters; one music track (no
-  generated track goes to a client).
+  language at a minute per 1,000 characters; no generated music, and
+  a licensed track only where the client asks for one.
   Generated film seconds are seconds generated: shots by class and
-  takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
-  5 seconds above are the first-pass line.
-- **Long film**, over 30 seconds: as a short film at its seconds, plus
+  takes ([coverage](coverage-and-film-seconds.md)); those shots
+  are the first-pass line.
+- **Long film**, over 60 seconds: as a short film at its seconds, plus
   a Colourist run; the generated seconds scale with length.
 - **3D or rendered shot**: add RunPod GPU time at the frames and
   seconds a frame ([rate card](rate-card.md)).

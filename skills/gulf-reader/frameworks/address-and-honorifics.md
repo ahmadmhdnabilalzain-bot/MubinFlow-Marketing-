@@ -26,7 +26,7 @@ this file does not repeat them. It adds how a Gulf reader reacts.
    to a stranger. [judgment]
 5. **Honorifics.** `معالي` for ministers, `سعادة` for senior officials
    and executives, `صاحب السمو` for rulers and their families, `الشيخ`
-   as a title. A bare name, or the wrong honorific, offends. Use the
+   as a title. The wrong honorific offends. Use the
    person's own materials for their title; never infer one. [judgment]
 6. **Kunya.** `أبو` or `أم` with a child's name is warm between
    friends and family and presumptuous in a mass message. [S13]
@@ -75,7 +75,8 @@ what the person supplied, and nothing is added.
 A persona (a concierge, an assistant, a mascot) has its own voice and
 its own origin; the voice must fit the persona, not the market.
 1. Write the persona's origin and role in the brief: a Filipino team
-   member, an Emirati host, a bot. Done when the report names it.
+   member, an Arabic-speaking host (never presented as
+   Emirati), a bot. Done when the report names it.
 2. Check that the words fit: a persona who is Filipino does not speak
    Emirati slang with `يا شيخ`, `مب` or `وايد` to a stranger. That
    is a costume: level 2 if it mocks, level 4 if it is only odd.

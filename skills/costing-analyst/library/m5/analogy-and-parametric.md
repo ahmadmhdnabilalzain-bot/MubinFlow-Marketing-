@@ -49,7 +49,7 @@ confirms or corrects it; a gap above 15% is queried.
 ## Choosing
 
 - Fits: a first range from an inquiry; a sanity check on a counted
-  sheet. Does not fit: a signed price, which comes from the counted
+  sheet. Does not fit: a signed cost, which comes from the counted
   sheet ([estimate](../../playbooks/estimate-a-package.md)).
 - Near alternative: three-point on counted runs
   ([simulation](cost-simulation.md)). Better once run counts exist;

@@ -10,7 +10,7 @@ Verified: 2026-12-14
 ## The rule
 
 - **A brand or agency site that must sell a premium service has depth.**
-  Pick one of three for the idea and record the pick (5bb): live 3D
+  The client picks one of three with the concept (5bb, 5bu): live 3D
   (three.js, or React Three Fiber), film, or 3D made in advance (stills
   or a sequence from real models). None of the three is a fail; so is a
   flat page. With the pick:
@@ -25,11 +25,10 @@ Verified: 2026-12-14
   being sold (agency, studio, software, property, clinic brand, hotel,
   luxury); the brief says premium, expensive, award, 3D, advanced,
   "wow"; the buyer compares on feel; the price point is high.
-- **Restraint is for** content-heavy sites (documentation, news,
-  catalogues) and form-heavy flows (booking, checkout, portals).
-  Then the ladder starts low (CSS, Motion, loop). Write which of
-  the two reasons applies; "I prefer it" is not one. A brand page on a
-  small budget still has depth: film or 3D made in advance (5bb).
+- **Restraint is for** form-heavy flows and plain pages (policy, terms,
+  booking, forms, buying): the ladder starts low (CSS, Motion, loop).
+  Every website sold still has depth on its brand pages: film or 3D
+  made in advance at the least (5bb). Write which reason applies.
 
 ## Motion tools
 

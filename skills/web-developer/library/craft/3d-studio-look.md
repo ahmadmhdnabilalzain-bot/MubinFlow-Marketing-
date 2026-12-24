@@ -9,7 +9,7 @@ code"; the numbers are under "Settings".
 
 Light every scene from one HDRI through PMREM, add one key and one rim
 light, map tones with Neutral (or AgX), and ground objects with a
-contact-shadow decal over a blurred reflective floor.
+contact-shadow decal (no reflective floor: see below).
 
 ## Who uses it
 
@@ -58,10 +58,6 @@ picture (5ad), so the camera starter has none.
   product photography) [judgment].
 - Contact shadow: res 512 (256 on phones), blur 3, darkness 1.6,
   opacity 0.7 [judgment].
-- Floor: strength 0.12, blur 0.03, fade to the backdrop by 85% of the
-  radius, mirror target 256 to 512 px. It must read as a soft satin
-  floor; at 0.32 with blur 0.012 a saturated blue object bled a bright
-  sharp column down the page [judgment].
 - Copy never sits over or under an object: fit the objects into the
   band below the copy block (see portrait fit), at every width.
 
@@ -70,16 +66,11 @@ picture (5ad), so the camera starter has none.
 - Flat grey look: no environment, so metal and glass reflect nothing.
 - Floating objects: no contact shadow, or the shadow decal clears to
   an opaque colour (set clear alpha to 0 during the shadow pass).
-- A visible floor edge: tone mapping on the floor shader changes the
-  plain ground colour; leave tone mapping out of that shader.
-- A sparkle trail in the reflection: unclamped taps on small highlights.
-- A hard mirror: strength above about 0.2 or blur under 0.02 repeats
-  every bright object, sharp, on the floor.
 
 ## Phone version
 
-Floor off on the low tier (`floor.visible = false`), shadow res 256,
-no mirror target. Keep the environment: it is the cheapest quality.
+Shadow res 256 on the low tier. Keep the environment: it is the cheapest
+quality.
 
 ## Sources
 

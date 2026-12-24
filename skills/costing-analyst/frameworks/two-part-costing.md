@@ -13,15 +13,16 @@ agents' talk from understanding the business to the proposal and its
 sign-off, down to the final generation prompts (LEDGER 4he), and the
 work after acceptance. The stored figures price the Managing Director
 and the three prompt writers on Opus 5.6 and every other agent on
-Sonnet 5.6; `org/runtime.json` now also puts the Account Manager,
-Client Onboarding and the Creative Director on Opus (4lf, 4na), so
+Sonnet 5.6; `org/runtime.json` now also puts Client Onboarding and
+the Creative Director on Opus (4lf, 4na; the account manager is Sonnet,
+5bn), so
 they are understated: say so on the sheet ([token counts](
 token-budgets.md)). Do not recount playbook characters.
 - **Two packages, per month** (LEDGER 4hi, 4wn). P1: 4 static
   posts, 4 carousels, 4 motion reels, 4 cinematic reels = 16 pieces.
   P2: 6 static posts, 8 carousels and 16 videos = 30 pieces; the
   client picks the videos, 8 motion and 8 cinematic by default.
-- **P2 is planned once**, before the quote. P1 is a subset of its
+- **P2 is planned once**, before the proposal. P1 is a subset of its
   pieces and takes only its own at the same per-piece planning
   figures, never a new plan ([spreading rule](
   average-agent-work.md)).
@@ -69,8 +70,8 @@ Costed on the dearest model of each kind, rates read 2026-12-14; USD,
 before part one.
 
 Unit costs:
-- Picture, Nano Banana 3 at 2K: 0.059 on fal, the only route (4pc); the
-  figure is kept in `org/packages.json`.
+- Picture, Nano Banana 3 at 2K: 0.059 on fal, the route for this model (4pc; 4zm
+  allows others); the figure is kept in `org/packages.json`.
 - Footage, Happy Wan at 1080p: USD 0.20 a second, the dearer of the
   two allowed models (4pa), read from fal's page
   on 2026-12-18 ([rate card](rate-card.md)).

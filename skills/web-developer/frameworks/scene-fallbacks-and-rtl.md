@@ -89,7 +89,7 @@ before the build, not a fallback found at QA. [judgment]
 Under `prefers-reduced-motion: reduce`: [S192]
 
 - No autoplay camera moves, no scroll-hijack, no parallax; a still
-  pose, or at most a 2 to 4 degree sway.
+  pose.
 - A scroll scene becomes a stack of stills, each with its words.
 - Anything moving over five seconds has a visible pause control
   (WCAG 2.2.2). [S225] No more than three flashes a second.

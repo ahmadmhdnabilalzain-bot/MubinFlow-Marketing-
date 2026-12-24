@@ -40,6 +40,26 @@ request (`LEDGER.md` 5at) and is not shown here.
   - the empty area is free of objects and the horizon is level
 - attempts: 2
 
+### Asset dl-still
+- id: dl-still
+- purpose: A2 start frame, the villa street at 4 pm
+- kind: picture
+- model: Nano Banana 3
+- why: a film starts from a first picture made and checked first (5at)
+- promptData:
+  - scene: a quiet villa street, cream villas, palms, no people
+  - light: low afternoon sun from the right; warm, hazy
+  - exclusions: no text, no signs, no number plates
+- references: none
+- settings: ratio 9:16; size 2K; PNG
+- after: none
+- estimate: 340000 (2 attempts of 170000, 2027-05-06)
+- accept:
+  - no person and no readable text, plate or sign
+  - the ratio is 9:16; light from the right
+  - villas and palms stand upright with no warped edge
+- attempts: 2
+
 ### Asset dl-est
 - id: dl-est
 - purpose: A2, the street at 4 pm, the heat visible
@@ -55,10 +75,10 @@ request (`LEDGER.md` 5at) and is not shown here.
   - light: low afternoon sun from the right; warm, hazy
   - audio: none asked; the field is off and the sound is laid later
   - exclusions: no subtitles, no text, no signs, no number plates
-- references: none
-- settings: ratio 9:16 (field); duration 4; resolution 1080p;
-  bitrate_mode high; generate_audio false; output mp4
-- after: none
+- references: dl-still as the first frame
+- settings: duration 4; resolution 1080p; bitrate_mode high;
+  generate_audio false; output mp4; ratio follows the still
+- after: dl-still
 - estimate: 1100000 (2 attempts of 550000, 2027-05-06)
 - accept:
   - no person and no readable text, plate or sign
@@ -88,16 +108,16 @@ change, 2027-05-05.
   - Rejected 1: a found photograph. Why: no frame fits the street and
     the van together. Tried: no.
   - Reopen when: the client supplies a street photograph.
-- dl-est: Chosen: Happy Wan text to video because no still of the
-  client holds this street.
-  - Rejected 1: a held-frame film from a still. Why: the stills have no
-    street to start from. Tried: no.
+- dl-est: Chosen: Happy Wan image to video from dl-still, made
+  because no picture of the client holds this street.
+  - Rejected 1: text to video. Why: no film is made from words alone
+    (5at). Tried: no.
   - Rejected 2: a composite of van footage. Why: no footage supplied.
     Tried: no.
   - Reopen when: van footage arrives.
 
 ## Total
-- Total: 1460000, within the reserve of 3000000
+- Total: 1800000, within the reserve of 3000000
 - Over the reserve: Not applicable:
 
 ## Open items

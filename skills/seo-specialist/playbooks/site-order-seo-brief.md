@@ -66,9 +66,9 @@ article, contact) write, in each language the order chose (5bf):
 - internal link rules ([architecture and linking](
   ../frameworks/architecture-linking.md)).
 
-Website Arabic is Modern Standard Arabic (LEDGER 4ke): Gulf, dialect
-and Latin-letter forms are research inputs only, and the Arabic editor
-decides what enters a page.
+Website Arabic is formal Modern Standard unless the client asks for a
+dialect (4rh, 4um, 5bf): Gulf and Latin-letter forms are otherwise
+research inputs, and the Arabic editor decides what enters a page.
 
 The Arabic text is written by the Arabic writer with the Arabic editor's
 attested-usage check; you supply queries and constraints, not Arabic copy.
@@ -101,9 +101,9 @@ attested-usage check; you supply queries and constraints, not Arabic copy.
   hreflang pairs, sitemap, titles, redirects, structured data.
 - Day 1: the client's team submits sitemaps and inspects the home page,
   one product page and one Arabic page with URL Inspection.
-- Week 1: coverage, errors, hreflang errors, sitemap read.
-- Day 30: queries, pages, language split, demos or enquiries from search.
-  The plan in [first 90 days](first-90-days.md).
+- With an SEO order only (we keep no watch on a delivered site, 4qt):
+  week 1 coverage, errors and sitemap read; day 30 queries, pages,
+  language split and enquiries ([first 90 days](first-90-days.md)).
 
 ## 8. Owner decisions
 

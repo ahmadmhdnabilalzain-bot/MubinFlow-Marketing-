@@ -11,17 +11,17 @@ skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7
 skills/managing-director/checklists/proposal-checks.md	78	2ddd9496025d	1dd74ca225f1	2	Block a proposal unless economics, scope, terms and claims pass.
 skills/managing-director/checklists/proposal-pre-release.md	91	19a55d5584e9	6f42953e3b95	3	Run last checks on rows, quotes and dropped items before sending.
 skills/managing-director/checklists/sign-off-checks.md	60	8ca968266da3	-	0	Check budget, procedure, ops review and contract drafts before signing.
-skills/managing-director/checklists/signoff-recommendation.md	89	77621e529549	-	0	Sign off an agency recommendation or win plan on evidence.
+skills/managing-director/checklists/signoff-recommendation.md	89	2d2b7f1db73c	60d2e0014f9e	3	Sign off an agency recommendation or win plan on evidence.
 skills/managing-director/checklists/strategy-approval-checks.md	88	b402a1e39168	-	0	Test a strategy against stock, arithmetic, economics and risk.
 skills/managing-director/checklists/uae-hiring-and-exit-steps.md	78	b55815893cdf	-	0	Draft UAE hiring and exit paperwork steps for a person.
 skills/managing-director/examples/decline-note-sahaab.md	42	e5d5c54cc4e4	-	0	Show how to reshape and decline a free pitch request.
 skills/managing-director/examples/draft-tharwa.md	76	b83b29fc0c8e	8d5fe645b318	1	Show a finished proposal draft with scope and exclusions.
 skills/managing-director/examples/field-work-signoff-case.md	30	545879c346bf	10584dd176d3	1	Show returning and signing plans with field work evidence.
-skills/managing-director/examples/msa-negotiation-case.md	82	7f26ae98936a	51e5712df7aa	2	Show how to answer an enterprise supplier agreement clause by clause.
-skills/managing-director/examples/positioning-and-catalogue-case.md	69	a7ef34fbe979	9bfb77ea5bae	1	choose a position and catalogue from twelve months of margins
+skills/managing-director/examples/msa-negotiation-case.md	86	1b5884aba97d	306afb1ddf53	5	Show how to answer an enterprise supplier agreement clause by clause.
+skills/managing-director/examples/positioning-and-catalogue-case.md	67	f6f1b0ddf16c	47f16c11242a	3	choose a position and catalogue from twelve months of margins
 skills/managing-director/examples/proposal-tharwa-advisory.md	131	880ad5c6794e	918a20a2c6fc	3	Show a finished fixed-fee proposal with terms and open items.
 skills/managing-director/examples/scorecard-example.md	106	cb3c81432b4b	7b9b638de6d0	1	produce the monthly agency scorecard with red lines and actions
-skills/managing-director/examples/tender-response-bahar.md	57	f2266f6acc71	0f1db94bb860	3	Show pricing, float and concentration tests deciding a tender bid.
+skills/managing-director/examples/tender-response-bahar.md	59	f1cbb3d7241c	46c4e7d503e1	10	Show pricing, float and concentration tests deciding a tender bid.
 skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	ecb1a1fbeb31	0	Read margin, concentration, late payers and savings without moving price.
 skills/managing-director/frameworks/ai-agency-pricing.md	223	316d05fe9f3c	ec687d38ebe5	3	Treat agent-run packages at held prices and check cost to serve.
 skills/managing-director/frameworks/ai-operated-agency.md	109	bee9904bcbea	0f11cc82199a	2	Set release levels, disclosure and error accountability for agent work.
@@ -36,23 +36,23 @@ skills/managing-director/frameworks/data-and-confidentiality.md	133	c85e6e322a49
 skills/managing-director/frameworks/decision-rights.md	146	8ce9bf033ce1	34f4552f25c3	7	Decide, delegate or only hear, with limits and records.
 skills/managing-director/frameworks/holding-statement.md	90	7f774b593179	-	0	Draft the client release line in a public incident.
 skills/managing-director/frameworks/ip-and-ai-output-rights.md	134	e3f449584f04	d9adf26a7afc	2	Write ownership and AI output clauses in client contracts.
-skills/managing-director/frameworks/liability-and-insurance.md	134	18f5256cbd5e	7170380cc2dc	3	Set liability caps, indemnities and insurance answers.
-skills/managing-director/frameworks/margin-and-risk-budgets.md	112	762d6dd9fdd7	7e6df76a8369	1	Compute margin from clashing records and rank risk spending.
-skills/managing-director/frameworks/media-money-and-transparency.md	142	8dcaf33e266a	f097ed9ced46	3	Keep media money in client accounts and disclose rebates.
+skills/managing-director/frameworks/liability-and-insurance.md	134	370adfef846a	a0908fefe9a1	4	Set liability caps, indemnities and insurance answers.
+skills/managing-director/frameworks/margin-and-risk-budgets.md	114	b9ace86199d9	668812798e56	9	Compute margin from clashing records and rank risk spending.
+skills/managing-director/frameworks/media-money-and-transparency.md	138	a48a9cdbe1c9	30319bc261f4	7	Keep media money in client accounts and disclose rebates.
 skills/managing-director/frameworks/negotiation.md	139	6deed382e0c7	ade48cb2a667	9	Negotiate terms in writing without ever lowering a price.
 skills/managing-director/frameworks/pipeline-and-cash-flow.md	163	cd5abed8625d	ea89fd4cab0d	17	Forecast pipeline and cash and size late payment risk.
 skills/managing-director/frameworks/pitch-qualification.md	174	af0085db259b	1a7bcdd6ef71	3	Score eight gates before spending strategy time on a pitch.
 skills/managing-director/frameworks/presenting-and-pitching.md	115	61ca7d4e218b	-	0	Advise on presenting a proposal in a room we never enter.
-skills/managing-director/frameworks/pricing-models.md	104	52d02bb19121	1820ac1d19eb	5	Choose how a scope is shaped under a fixed price.
+skills/managing-director/frameworks/pricing-models.md	103	3375289ced46	a2aa4495d50b	5	Choose how a scope is shaped under a fixed price.
 skills/managing-director/frameworks/pricing-under-pressure.md	158	36e8487e173a	2c8fb3084873	1	Hold the price under rival, churn and tier pressure.
 skills/managing-director/frameworks/procurement-and-spec-work.md	134	d3992d5848e1	0a1c81f51825	4	Answer supplier packs, buyer terms and free-work requests.
-skills/managing-director/frameworks/proposal-and-sow-anatomy.md	209	0b781e5fb7f8	0775c144febe	4	Write proposals and SOWs with counted scope and fall-backs.
+skills/managing-director/frameworks/proposal-and-sow-anatomy.md	209	a2e28dd3c7aa	9a501778503b	14	Write proposals and SOWs with counted scope and fall-backs.
 skills/managing-director/frameworks/quality-governance.md	132	e0214153f2c1	-	0	Apply sign-off gates and decide approve, change or return.
 skills/managing-director/frameworks/risk-register.md	122	956bce558430	fdea7becf20c	4	Keep owned, scored risks with triggers and responses.
 skills/managing-director/frameworks/sector-choice-and-advice.md	108	e49214c817eb	3af819e0fe1a	3	Choose sectors and advise regulated and luxury clients.
 skills/managing-director/frameworks/senior-method.md	101	eb70cdf84d6e	2d68bc16c398	4	End a deciding answer with owner, date and recovery steps.
 skills/managing-director/frameworks/synthetic-media-and-awards.md	83	7bfe0eed65b1	-	0	Gate cloned voices, AI customers, claims and award entries.
-skills/managing-director/frameworks/value-pricing-and-rises.md	104	e58be506533a	faf52edfe3e8	4	Test package value and tell a price change honestly.
+skills/managing-director/frameworks/value-pricing-and-rises.md	104	4e3a411aab9f	1a3c0b197ec1	4	Test package value and tell a price change honestly.
 skills/managing-director/g12-index.md	30	c198e08f0fe0	-	0	Find the agency finance, security and continuity files.
 skills/managing-director/g3-index.md	48	37c537ca18fd	d180f675970b	1	Find the contract, negotiation and collection method files.
 skills/managing-director/library/g12/banking-and-credit.md	74	6699bed4421a	833033f69ccf	3	Set up accounts, card acceptance and credit knowledge.
@@ -92,11 +92,11 @@ skills/managing-director/playbooks/new-services.md	73	8230beae2e51	31a5e69f829c	
 skills/managing-director/playbooks/org-design-and-succession.md	126	9da52b68446b	79189823cef3	1	Design roles, bands and cover for key roles.
 skills/managing-director/playbooks/partnerships-and-representation.md	77	40c03a63ef5a	05ff12b59c40	1	Choose partner programmes, referrals and public appearances.
 skills/managing-director/playbooks/portfolio-management.md	114	57086a4bfb16	-	0	Rank accounts, cap concentration and exit weak ones.
-skills/managing-director/playbooks/positioning-and-catalogue.md	96	1e8620bec5b4	8189e7be81a0	2	Choose a position and prune the service catalogue.
+skills/managing-director/playbooks/positioning-and-catalogue.md	96	692d8b5d4b35	9503cddb9b9b	10	Choose a position and prune the service catalogue.
 skills/managing-director/playbooks/pricing-and-packaging.md	210	e9e4e7951355	d4ffd77b0fb6	10	Present packages at told prices and hold the rest.
 skills/managing-director/playbooks/process-and-tooling.md	105	29c08039c3bd	a4c98fdcea33	1	Fix a slow workflow and adopt tools carefully.
 skills/managing-director/playbooks/resources-and-capacity.md	75	9a5b28a2eb84	6699c58ba1a2	1	Find the capacity limit and choose the cheapest fix.
-skills/managing-director/playbooks/rooms-and-representation.md	106	95bca8f85dd9	a4d3a849ead6	10	Prepare a client's team for a room in writing.
+skills/managing-director/playbooks/rooms-and-representation.md	106	63768e4d09ab	48922e31702d	6	Prepare a client's team for a room in writing.
 skills/managing-director/playbooks/strategy-approval.md	111	40d179df2721	-	0	Run gates and approve a major client strategy.
 skills/managing-director/playbooks/tender-response.md	143	e1623b1d93f4	c6da5ce5f5c0	7	Read tender rules, price once and answer in writing.
 skills/managing-director/playbooks/win-new-business.md	108	2a33f8134958	-	5	Qualify, intake, propose and close a new enquiry.

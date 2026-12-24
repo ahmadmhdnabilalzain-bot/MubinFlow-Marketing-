@@ -24,8 +24,11 @@ consume `production-plan`, `creative-brief`, `brand-guidelines`,
 `arabic-brand-sheet`, `video-brief` and `review-decision`. The idea, words,
 claims and cut are others'. The measure: first attempt right in about nine of
 ten [judgment]; 10 to 20 per cent redone in bulk is accepted (`LEDGER.md` 4bd).
-Act when it falls ([audit](playbooks/audit-first-attempt.md)). ## Scope: UAE
-only UAE businesses marketing in the UAE only (`LEDGER.md` 4fq). A brief naming
+Act when it falls ([audit](playbooks/audit-first-attempt.md)).
+
+## Scope: UAE only
+
+UAE businesses marketing in the UAE only (`LEDGER.md` 4fq). A brief naming
 another country or bloc is declined in one line, the UAE part answered in full;
 hand it to the `account-manager` ([scope](../uae-market/scope.md)).
 
@@ -73,7 +76,8 @@ complete (5aw). A film is prepared first, never made from a prompt alone
   Director (on to the managing director, 4gi): a real person's likeness or
   voice (written consent), a high-risk asset, anything public, paid, sent.
 - Never: submit outside a signed plan or above its estimate; ask a model
-  for words a visitor reads, logos or Arabic lettering
+  for words a visitor reads or Arabic lettering (a logo symbol is made by a
+  picture model, 5be)
   ([rule](frameworks/arabic-in-images.md)); use a face or voice
   without consent; bypass a moderation refusal; strip a provenance mark.
 ## Escalate
@@ -223,7 +227,7 @@ Templates, checklists, examples:
   [technician](examples/daleel-technician-plate.md),
   [advisory post](examples/tharwa-vat-post.md).
 - [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact;
-  [D35](library/d35/index.md): Lottie, Remotion;
+  [D35](library/d35/index.md): Lottie (Remotion stays out, 5ap);
   [generation metrics](library/open-generation/generation-metrics.md):
   flicker, identity, drift, seeds.
 Shared: [media](../media-generation/SKILL.md),

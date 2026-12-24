@@ -30,6 +30,7 @@ Western digits when it used those. Never mix in one line. The
 English line carries Western digits.
 
 ## The form
+Write the line in the languages the client chose (5bf); where both,
 Arabic first, English under it. Fill each slot from the proposal;
 a slot with nothing in it is deleted, not left blank.
 
@@ -37,7 +38,6 @@ a slot with nothing in it is deleted, not left blank.
 نقترح لكم باقة من [عدد] منشوراً: [عدد] صور، و[عدد] كاروسيل
 (٥ شرائح)، و[عدد] أفلام قصيرة مدة كل فيلم [عدد] ثانية،
 باللغات المختارة: [اللغات]،
-ولا تُحتسب أي ضريبة قيمة مضافة.
 [ترخيص/تصريح/إعلان] يُدفع بشكل منفصل بحسب عرض الجهة المعنية،
 وسنزوّدكم بعرضها قبل البدء.
 ```
@@ -45,7 +45,7 @@ a slot with nothing in it is deleted, not left blank.
 ```
 We propose [n] posts: [n] pictures, [n] carousels (5 slides) and
 [n] short films of [n] seconds each, in [the chosen languages].
-No VAT is charged. [Licence, permit, ad spend] is paid separately at the
+[Licence, permit, ad spend] is paid separately at the
 issuer's
 quote, and we will send it before work starts.
 ```
@@ -57,11 +57,11 @@ month (4wn). This client chose Arabic and English.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية،
-ولا تُحتسب أي ضريبة قيمة مضافة. الصوت مولَّد آلياً، أو من ملف
+الصوت مولَّد آلياً، أو من ملف
 صوتي تزوّدوننا به.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
-films of 20 seconds each, in Arabic and English. No VAT is charged. The
+films of 20 seconds each, in Arabic and English. The
 voice is generated, or comes from an audio file you supply.
 Method: fill each slot from the proposal digit for digit; delete a
 slot with nothing in it.
@@ -94,6 +94,5 @@ Guidance for the agency's wording, not legal advice.
 - Trap: reading a thousands mark as a comma (٤٬٨٠٠ is 4,800) or a
   decimal mark as a dot; repeat the figure back in Latin digits.
 - Trap: a VAT line or "+5%" added to a figure; none is charged.
-- Decision: send the line in the language the client wrote in; when
-  the brief mixes both, answer in Arabic and put the English figures
-  beside it. A cost or model never appears in either.
+- Decision: send the line in the languages the client chose (5bf). A cost or
+  model never appears in either.

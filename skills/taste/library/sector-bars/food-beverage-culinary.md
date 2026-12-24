@@ -114,9 +114,9 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
   rules and bands).
 - Body text 16 px or more on a desktop screen (Santioni captions about 18 px
   and GOOD Meat intro about 20 px; Chartogne under 20 px).
-- Where sound plays: made for the brand, with a visible switch that fades it
-  out (Santioni about 1.5 s; Chartogne note button). Silence is a proper choice
-  (GOOD Meat, Kombu).
+- Where sound plays: made for the brand, heard only after a press on a
+  control that names it, with a visible switch that fades it out (Santioni about
+  1.5 s; Chartogne note button). Silence is a proper choice (GOOD Meat, Kombu).
 - Its own page for a wrong address (GOOD Meat, Chartogne, Kombu).
 
 ## Principles for a scene
@@ -159,8 +159,8 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 
 Kept at every budget: one visual world, one subject a screen, the chapters,
 the signature change that answers the hand, designed changes between them,
-the facts, the price or the shop. Made smaller: the number of chapters
-(4 to 6 screens), the products (3), the length of any story. Never dropped
+the facts, the price or the shop. Only the scope follows the order
+(chapters, products, length of story), never the bar (4rb). Never dropped
 to a plain page. [judgment]
 
 - A date farm, honey or coffee maker: one drawn map with four stops, a
@@ -202,7 +202,7 @@ Recipes are our reading of what the screen shows, not the studios' code.
 | (Santioni) | scroll timeline, letters as paths | catalogue/scroll-2 |
 | Bottle by hand, pour | one 3D bottle, soft front light, | blender |
 | (Santioni) | pointer tilt; stream as loop or | b4-playbook-liquid, |
-| | simple particles | web-blocks/interact |
+| | generated clip | web-blocks/interact |
 | Word swap under a wipe | pinned line, CSS clip wipe, | web-library |
 | (GOOD Meat) | two short videos, SVG rings | open-motion-reveal |
 | Letters assemble (Chartogne) | SVG or canvas letter scatter | web-library |
@@ -212,6 +212,7 @@ Recipes are our reading of what the screen shows, not the studios' code.
   angle over about 2.4 s, eased out. Our reading.
 - Light: bottle and glass with one soft key in front and no floor shadow; food
   with warm side light. Our reading.
-- Keep each file small: the whole first load stays under about 10 MB.
+- Keep each file small: aim the first load under about 10 MB; size alone never
+  fails.
 - Read `motion-design/catalogue/choosing.md` before any code, and give every
   move a reduced-motion version.

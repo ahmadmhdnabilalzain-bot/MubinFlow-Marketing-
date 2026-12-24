@@ -134,8 +134,8 @@ owner's rule bans blob and primitive-sphere subjects.
 `{p, v}`; `ease()` smooths it once per frame.
 
 - Scroll uniforms: the transition adds scroll to the
-  transition progress (button still flips it); the fluid turns scroll speed
-  into three fluid jets; the glass tilts the slab and drifts the screen.
+  transition progress (button still flips it); the studied pages also turn
+  scroll into fluid and glass effects; we make neither (5bc).
 - Entrance: `.copy > *` start at opacity 0, 26 px down, clip-path
   `inset(0 0 100% 0)`; `body.in` releases them, 110 ms stagger.
 - Beats: two statements per page, revealed by IntersectionObserver.
@@ -159,7 +159,7 @@ phone source). Posters are captures of the live scene: take them with
 `web_capture`
 at 1600x1000 and 780x1688 (jpg, 33 to 80 KB each), with the copy
 hidden.
-Demo 2 swaps screens by changing the image on the button, no motion.
+The screen swap changes screens by changing the image on the button, no motion.
 Under SwiftShader the tier is `poster`; the lab forces `tier=high`
 only for captures.
 
@@ -197,9 +197,9 @@ screens.
 
 Not measured: frame rate on a real GPU or phone (SwiftShader only),
 dither effect in numbers. WebGPU/TSL: not built, no adapter here. A
-TSL `Fn` port of the backdrop should map one to one (`mx_noise_float` for
+TSL `Fn` port of the fragment work should map one to one (`mx_noise_float` for
 simplex), but this is unverified. Use WebGPU only when compute is
-needed (particles above 100k, fluid at 512+ grid); for fullscreen
+needed (particles above 100k); for fullscreen
 fragment work WebGL2 is enough and ships everywhere. R3F: wrap the same
 fragment in `shaderMaterial` from drei; not built or tested.
 

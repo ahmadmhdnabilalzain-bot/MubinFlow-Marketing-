@@ -96,7 +96,7 @@ skills/ffmpeg/analysis-quality-metrics.md	140	2b62c3f90398	db72844c90ee	1	compar
 skills/ffmpeg/arabic-captions-libass.md	229	ca3aa52d47c3	-	0	burn Arabic with libass, embed marks, ship font
 skills/ffmpeg/audio-codecs-layouts-rates.md	150	edfd4426c698	7c8343921794	2	48 kHz AAC 192k stereo; Opus web; PCM masters
 skills/ffmpeg/audio-loudness.md	217	790d0aa46d19	-	0	two-pass loudnorm to house targets, measure after encode
-skills/ffmpeg/audio-mixing-and-ducking.md	176	186ba03cf527	-	0	music 12 to 18 dB under voice, sidechain duck
+skills/ffmpeg/audio-mixing-and-ducking.md	175	b2972e0f3f4d	b2972e0f3f4d	0	music 12 to 18 dB under voice, sidechain duck
 skills/ffmpeg/colour-conversion-and-tonemap.md	188	7beaab952792	-	0	convert once with zscale; tone map HDR, hable
 skills/ffmpeg/colour-tags-and-range.md	189	cfbccc25920e	-	0	tag BT.709 limited range on every file
 skills/ffmpeg/command-anatomy.md	169	e15e08e8d4a0	3b88e3fe0876	2	order options by file; check exit codes and outputs
@@ -107,7 +107,7 @@ skills/ffmpeg/encoding-prores-and-masters.md	157	21d6e281b99d	-	0	one ProRes 422
 skills/ffmpeg/encoding-vp9-av1.md	157	175368b9670a	-	0	VP9 for WebM alpha; AV1 on request only
 skills/ffmpeg/filtergraphs.md	159	b60e54fafd39	-	0	label pads, use filter_complex for two inputs
 skills/ffmpeg/frame-rate-conversion.md	159	0e1411dab30d	-	0	one rate per job; true in-between frames only
-skills/ffmpeg/gif-webp-avif.md	136	aab9c7c8a5e6	-	0	video first, WebP next, GIF last, 30 fps
+skills/ffmpeg/gif-webp-avif.md	136	bd7710f47a10	c2cc385316cb	4	video first, WebP next, GIF last, 30 fps
 skills/ffmpeg/hardware-encoders-and-licence.md	138	0c9a33d09c43	-	0	software for delivery; no licence claims
 skills/ffmpeg/headless-at-scale.md	171	8bf9a9fe3226	-	0	nostdin, own log, temp name, check output
 skills/ffmpeg/joining-concat.md	183	620af5a7fac8	-	0	normalise then concat filter; probe every join

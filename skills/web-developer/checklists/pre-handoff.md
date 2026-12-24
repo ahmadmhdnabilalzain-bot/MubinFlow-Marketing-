@@ -137,7 +137,7 @@ Before release, against [design review](design-review.md): designed
 for this business, no template residue, first impression holds,
 rhythm varies, copy is specific, phone equals desktop, the whole site
 is polished and not only the home page. Without a premium loop, the
-quality reviewer names at most five highest-impact defects; fix them,
+quality reviewer names every defect, highest impact first; fix them,
 re-run the checks, compare with the earlier stills, add one lesson
 line to the build notes. [judgment]
 
@@ -155,8 +155,8 @@ line to the build notes. [judgment]
   [review checklist](review.md) for another builder's work or an
   inherited site.
 - **Full run, or the short run**: the full list for a new build or a
-  template change; the build and performance blocks only for a copy or
-  image edit.
+  template change; for a copy or image edit, the build and performance blocks
+  and also the Arabic, claims, launch gate and creative review lines.
 - **Evidence, never recall**: an item with no evidence in the
   `qa-report` fails.
 - **Does not fit**: a design not yet built; use the

@@ -39,7 +39,7 @@ free round on each social piece costs no line. Change the mix here only.
 
 ## Listed apart
 
-- Ad spend: the client's own, none in this package: USD 0.00.
+- Ad spend: the client's own, never a line on a sheet (4gr).
 
 ## Open items
 
@@ -51,6 +51,7 @@ free round on each social piece costs no line. Change the mix here only.
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `account-manager` | Use the cost in the recommendation | 2027-01-23 |
+| `account-manager` | Write the recommendation, with no cost in it | 2027-01-23
+|
 | `managing-director` | Sign off the model | 2027-01-23 |
 | `project-manager` | Read the mix before the plan is set | 2027-01-23 |

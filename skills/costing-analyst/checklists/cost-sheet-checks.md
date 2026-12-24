@@ -63,10 +63,9 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Every other real-world service is its own line at the higher
       end of three named, dated sources; outside talent + 20% (4hp),
       nothing added to travel, permits, printing or licences.
-- [ ] A price that cannot be read leaves the quotation waiting, with
+- [ ] A rate that cannot be read leaves the sheet incomplete, with
       what is missing named; no guessed figure.
-- [ ] The shoot has a booking date before the first piece that uses
-      it; a reshoot is a new order, paid first.
+
 - [ ] No licence line unless the client asked for one.
 - [ ] The all-pictures and all-films costs are shown.
 - [ ] No client name, figure or secret from a real client.

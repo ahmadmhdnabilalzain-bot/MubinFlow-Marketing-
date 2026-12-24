@@ -66,10 +66,9 @@ The request's status and error from the host, the asset row, the plan's
   project manager a time, never a duration no page states.
 - One at a time: a first asset whose acceptance decides the rest.
 - No fall-back to a second film model that nobody asked for. A refused
-  shot follows the coded road: one remake, two rewrites, then another
-  shot. A model that is retired is replaced by plan amendment.
-Near alternative: a second account to widen concurrency; never, since
-the limits are the host's.
+  shot gets at most two paid makes in all (4k), then the shot is changed. A
+  model that is retired is replaced by plan amendment. Near alternative: a
+  second account to widen concurrency; never, since the limits are the host's.
 
 ## Decision points
 

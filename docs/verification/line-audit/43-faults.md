@@ -248,3 +248,17 @@ One entry a fault. Line numbers are those before the mend.
   and motion](../out-of-home/loops-and-motion.md)); ask the media owner for the
   current manual."; lead's ruling on clash 6: the newer dated read of the
   manual [S14500].
+- `skills/uae-market/calendar-fixed.md` line 78: said "so quote the 2027 dates
+  as announced and re-check before booking [S19911] [unverified]."; now "so
+  call the 2027 dates unconfirmed and check before booking [S19911]
+  [unverified]."; 3g: an unconfirmed claim never stands as fact.
+- `skills/uae-market/calendar-fixed.md` line 76: said "GITEX GLOBAL 2027 is
+  announced by its organiser for 6 to 9"; now "GITEX GLOBAL 2027 is reported
+  for 6 to 9"; 3g.
+- `skills/uae-market/calendar-fixed.md` line 103: said "- Trade show: the
+  organiser's page; GITEX 2027 is announced, re-check it."; now "- Trade show:
+  the organiser's page; GITEX 2027 dates are [unverified]."; 3g.
+- `skills/uae-market/calendar-fixed.md` line 63: said "- Ramadan and Eid: 8 Feb
+  to 14 Mar. Eid Al Adha: 13 to 23 May."; now "- Ramadan and Eid (estimates): 8
+  Feb to 14 Mar. Eid Al Adha: 13 to 23 May."; settled: moving dates are
+  estimates.

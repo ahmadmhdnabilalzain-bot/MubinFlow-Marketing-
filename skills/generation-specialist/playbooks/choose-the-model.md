@@ -22,9 +22,7 @@ whose cause is the model (see [after a refusal](after-a-refusal.md)).
    job; "a nice coffee picture" is not [judgment]. Done when the sentence names
    the kind (picture, film from a still), the inputs you
    hold and the destination's shape.
-   Also ask whether a bigger size serves the piece at all: a 6 s title
-   on a phone gains nothing from 4K. Write the question and the answer
-   [judgment].
+   Never ask for more than the delivery size; no film is 4K (5ay).
 2. Settle the two filters first: does the job need a real product, place
    or person, and does it need exact words [judgment]? A real thing means a
    reference or a composite ([composite or generate](composite-or-generate.md));
@@ -60,9 +58,8 @@ or Happy Wan. No other model is named in any plan.
   reaches the delivery size [judgment].
 - A film shot: chosen for that shot from kept results
   (`org/film-model-results.json`), else one small test of both; no model
-  is fixed to a kind of shot. Where a person's realism is not in question
-  Muse Video 2 is the default ([film method](
-  ../../media-generation/film-method.md)).
+  is fixed to a kind of shot. Neither model is a
+  default ([film method](../../media-generation/film-method.md)).
 - Film that needs an end frame, 1080p, or more than 30 s: Happy Wan.
 - A clip from an accepted still: image to video on the shot's model
   (Happy Wan when the ending is fixed by a second still).
@@ -85,7 +82,7 @@ Where a public board or a guide orders models, distrust it when:
 2. The board tests text to video or text to image; your job is from a
    reference or a still, which it does not test [judgment].
 3. The board does not test a real product kept true, 9:16 framing, a
-   person in Emirates dress or a brand colour; those are our jobs.
+   brand colour; those are our jobs.
 4. Your own record disagrees: the share accepted at the first attempt, by
    model and kind of job, over the last 30 days with at least 10 assets
    of that model and kind, outranks the board [judgment].
@@ -129,8 +126,9 @@ Rules [judgment]:
 ## Decision points
 
 - Two film models fit: the one that serves the contract (frames,
-  resolution, length), then the one the client's last accepted asset used
-  (continuity). Price is never the tie-break.
+  resolution, length), then the one kept results
+  (`org/film-model-results.json`) favour, else one small test of both.
+  Price is never the tie-break.
 - The job sits between two kinds (a product shot with a person): split it
   into two assets joined by a composite or a reference.
 - No model can do it (a close hand on a fine tool, a crowd): change the
@@ -148,7 +146,7 @@ The `model` and `why` fields of each asset row of the `generation-plan`.
 ## Failure modes
 
 - Choosing by name: the famous model on a job its guide does not describe.
-- Naming a model outside the three above.
+- Naming a model outside those above.
 - Taking a lower tier to save credits. Settings follow the job's need
   (see [settings](settings-and-cost.md)); the model never steps down.
 - Choosing on a board older than the version in use.

@@ -5,33 +5,32 @@ follows the published-expectation rule in [S15504]; terms are house
 rules [judgment].
 
 Use when writing or checking a `proposal`, a scope of work (SOW) or a
-change request. Template: [proposal](../templates/proposal.md). Do not
-use it for informal quotes under AED 5,000; those use the one-page
-variant in the template. [judgment]
+change request. Template: [proposal](../templates/proposal.md). We send no
+quote: a price is shown to the client and paid (5ca).
 
 ## Purpose
 
-A proposal does three jobs: it persuades the buyer, it prices the work,
+A proposal does three jobs: it persuades the buyer, it states the price,
 and it becomes the contract's scope. Write for the third job first; the
 first two follow.
 
 ## The ten parts, in order
 
 1. **Situation**: the client's goal and baseline in their numbers, taken
-   from the brief. Two sentences. If you cannot state the baseline,
-   ask for it in writing; no diagnostic is sold.
+   from the brief. Two sentences. Use what the client holds in
+   the intake; never ask for figures we can read ourselves (4bq).
 2. **Approach**: the three to five moves, each tied to the goal.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
    five working days, feedback in three days).
 5. **Exclusions**: named things that look included but are not (media
-   spend, stock licences, translation beyond the languages chosen,
+   spend, licences,
    photography, platform fees).
-6. **Timeline**: start, first deliverable, first report; dates, not
-   weeks, once access is granted.
-7. **Fees and billing**: fee, billing date, payment term, no tax
-   line (4ru), currency, late-payment position.
+6. **Timeline**: the order of work; no promised date outside the social
+   schedule (4xm).
+7. **Fees and billing**: fee, paid in full before work (4qs), no tax
+   line (4ru), currency.
 8. **Change control**: how extra work is raised, priced and approved;
    extra work is a new order, the owner's price, paid first; who can approve
    on the client side.
@@ -48,8 +47,7 @@ first two follow.
 - One free round per social piece (5ba), two on a website or logo (4qr),
   never a third. A new direction after the pick
   is refused: the pick is locked (4rk).
-- A new order is quoted from a new sheet, the owner's price, and paid first
-  before work starts.
+- A new order is at the owner's price and paid first, before work starts.
 - Media spend is never in the fee line and is never held by the agency
   ([media money](media-money-and-transparency.md)).
 - Success measures are what the client can influence and the agency can
@@ -119,13 +117,11 @@ When a buyer's paper carries a hard term, answer each with a position
 and a fall-back. Counsel reads the final words; these are the
 agency's starting positions; you settle them and record the decision.
 
-- **Named people locked for 36 months.** Position: name roles, not
-  lives. Fall-back: name up to three; replace in 30 days at equal
-  seniority, buyer may object once; free to replace on leaving,
-  illness or leave.
+- **Named people locked for 36 months.** Position: refuse; agents do the
+  work and no human team is claimed (4in, 4er).
 - **No other client in the sector for 36 months.** Position: refuse.
   Fall-back: a named competitive set (at most three names), one city
-  or category, 12 months; falls away if invoices run 30 days late.
+  or category, 12 months.
 - **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
   paid in the last 12 months, or three months' fees for a short
   contract; no indirect loss; counsel settles; insurance if held.
@@ -150,11 +146,7 @@ booking system. No commission on spend, ever.
 
 ### Key-person rule
 
-A named person is a risk to both sides. Write the role and the
-seniority, the time they give (hours a week), the replacement route
-(30 days, equal seniority, the client may object once with a reason),
-and the right to replace at once for a departure or illness. Never
-write a lock for longer than 12 months.
+We name no person and no seniority: agents do the work (4in, 4er).
 
 ### Exclusivity rule
 
@@ -162,8 +154,7 @@ An open ban on a sector is a ban on the agency's growth. You price no
 premium for it (see [AI agency pricing](ai-agency-pricing.md) 2b);
 settle the position yourself. Offer a named list, a place and a
 date; agree what happens to clients the
-agency already holds (carved out by name); and add a release if the
-buyer is late paying.
+agency already holds (carved out by name).
 
 ### Liability cap rule
 
@@ -175,8 +166,8 @@ client type.
 
 ## Worked mini-example
 
-A package includes "twelve LinkedIn posts, one
-monthly report". Assumption: briefs by the 25th.
+A package (invented shape, not one we sell) includes
+"twelve LinkedIn posts, one monthly report". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
 two extra carousels is a new order from a new sheet, the owner's price,
 paid first and approved by the named client contact before work starts.
@@ -184,8 +175,8 @@ paid first and approved by the named client contact before work starts.
 ## Failure modes
 
 - Scope creep by goodwill: a favour becomes the baseline. Log every
-  extra against the account and review monthly; if favours exceed 5% of
-  hours for two months, cut scope by a new sheet and record the decision.
+  extra against the account; an extra is a new order (4wn), and a paid
+  package is never cut.
 - Ambiguous success: "grow the brand". Replace with a measure and a
   baseline.
 - Legal text copied from another agency: the clause may not fit UAE
