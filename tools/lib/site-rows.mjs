@@ -62,13 +62,17 @@ function sentencesOf(name, f) {
     + 'confirmed in the signed brief.'].filter(Boolean), may: [] };
 }
 
+// a concept's own line may name the brand bare ("What is <Brand>?"): the
+// brief never carries it on; a product's full name stays (4sv)
+export const unbranded = (line, client) => String(line).replace(new RegExp(
+  `\\b${String(client).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b(?! - )`,
+  'g'), 'the company');
+
 const clip = (xs) => xs.map((x) => String(x).trim()).filter(Boolean);
 
 function sectionsOf(name, f) {
   const own = productOf(name, f);
-  // a concept's own line may name the brand bare: never carried on
-  const layout = list(f.concept.layout).map((l) => String(l)
-    .replace(new RegExp(`\\b${f.client} is\\b`, 'g'), 'the company is'));
+  const layout = list(f.concept.layout).map((l) => unbranded(l, f.client));
   if (name.toLowerCase() === 'home') return clip(layout);
   if (own) return clip([`What ${own.name} covers`,
     ...layout.filter((l) => l.includes(own.name) && /tour/i.test(l)),
