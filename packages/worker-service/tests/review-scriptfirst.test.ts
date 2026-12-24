@@ -30,7 +30,7 @@ describe("a film refused for unprepared parts", () => {
     await r.tick();
     const error = "the film has no prepared list (beatSheet, story)";
     let made = 0, asked = 0;
-    r.ports.makeVideo = async (_c, _o, p) => { made++;
+    r.ports.makeVideo = async (_c, _o, p) => { made += +(p.id === "p9");
       return { ...p, files: ["p9.png"], film: { error,
         unprepared: true } }; };
     const senior = r.ports.senior, repair = r.ports.repair;

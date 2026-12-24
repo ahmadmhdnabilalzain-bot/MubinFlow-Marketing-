@@ -136,3 +136,21 @@ test('no generated person in Emirati dress or dialect', () => {
   assert.match(faults((l) => { l.clothes = [{ who: 'owner',
     wear: 'ghutra and agal' }]; }), /Emirati/);
 });
+
+test('the sound is timed at the film\'s own rate', async () => {
+  const s = await import('./lib/social-genfilm-sound.mjs');
+  assert.equal(s.FPS, 24);
+  for (const bpm of s.TEMPI) assert.equal((s.FPS * 60) % bpm, 0, `${bpm}`);
+});
+
+test('the picture path offers no Emirati national dress', async () => {
+  const { DRESS, characterOf } = await import('./lib/social-people.mjs');
+  const { guidesFor } = await import('./lib/social-guides.mjs');
+  for (const d of ['abaya', 'kandura']) {
+    assert.ok(!(d in DRESS), d);
+    assert.equal(characterOf({ business: 'b', order: 'o', dress: d }).ok,
+      false);
+  }
+  assert.doesNotMatch(guidesFor(['a post (kind post)'], { facts: 1 }),
+    /abaya|kandura/);
+});

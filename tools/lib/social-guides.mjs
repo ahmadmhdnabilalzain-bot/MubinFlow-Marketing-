@@ -26,7 +26,7 @@ const LAID = 'Our own designer lays the piece out from your words, '
 
 const PEOPLE = 'A scene may show a person: then set `design.people` to '
   + '{"who","sex","age","dress"} of the main person: sex man or woman, age '
-  + '21 or more, dress one of smart-modest, casual-modest, abaya, kandura, '
+  + '21 or more, dress one of smart-modest, casual-modest, '
   + 'apron. A slide about another main person carries its own `people` '
   + 'with the same fields; other people are described in the scene. They '
   + 'are invented, adult, never named or like anyone real; '
