@@ -19,7 +19,7 @@ colour. Figures are starting points [judgment].
 - Interiors mix daylight with warm LED (2,700 to 3,000 K) in malls,
   majlis and cafés. Balance for the face; let the room run warm by up
   to 1,000 to 1,500 K.
-- Dusk is short; evening shoots for Ramadan are warm and low. Protect
+- Dusk is short; evening footage for Ramadan is warm and low. Protect
   skin from being pushed to orange by the warm look.
 
 ## People and dress

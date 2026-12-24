@@ -72,3 +72,28 @@ skills/colourist/library/m8/playbook-grade-handoff-and-qc.md	95	8709a8982046	-	0
 skills/colourist/library/m8/probes-and-profiling.md	109	124b90c1dd02	-	0	States what is unknown when no screen probe exists.
 skills/colourist/library/m8/resolve-node-tree.md	130	b1aa9e6127d2	-	0	Specifies Resolve node trees, mixers and grade levels.
 skills/colourist/library/m8/resolve-studio-colour-tools.md	112	65e5373965ed	-	0	Marks Studio-only tools as needing the owner, with alternatives.
+skills/colourist/SKILL.md	250	beae8f87e31a	-	0	Sets how the colourist grades and routes each task.
+skills/colourist/playbooks/brand-across-media.md	107	4e778a9cc4bb	-	0	Carries one brand look to stills and web by number.
+skills/colourist/playbooks/brief-the-shooter.md	110	56109758aca4	5c63d1b66fbe	1	Briefs a client's own filming so the grade starts clean.
+skills/colourist/playbooks/build-a-look.md	125	12c037af7b49	-	0	Builds a look as numbers and proves it on frames.
+skills/colourist/playbooks/calibration-and-viewing.md	147	369cec87443f	ce863d64e331	1	Replaces viewing with measured screen checks.
+skills/colourist/playbooks/client-review-session.md	148	6d1bf6620ae9	6500d339966e	2	Runs the client's look review and records approval in app.
+skills/colourist/playbooks/deliver-for-platforms.md	96	0fa9c0b49112	-	0	Checks levels and tags before platform exports.
+skills/colourist/playbooks/deliver-hdr-or-not.md	147	22fae9726a3d	5fda58d131bd	2	Decides SDR only or HDR master with evidence.
+skills/colourist/playbooks/grade-a-film.md	103	5d21881390aa	-	0	Orders the full grade of a signed rough cut.
+skills/colourist/playbooks/grade-generated-footage.md	107	6f08cd0dabcc	-	0	Grades or refuses model-made footage.
+skills/colourist/playbooks/grade-to-the-real-place.md	95	6dccf186a998	-	0	Grades to the real place, hour and person.
+skills/colourist/playbooks/hook-and-cover-frame.md	104	f0d94fa93ede	-	0	Makes first seconds and cover read on phones.
+skills/colourist/playbooks/keep-the-product-true.md	169	13c67018cba2	-	0	Holds product colour and refuses claim-creating grades.
+skills/colourist/playbooks/match-shots.md	164	776ece2d2076	-	0	Matches shots to a hero by measure.
+skills/colourist/playbooks/prove-consistency.md	133	0df5d0281770	-	0	Proves shots belong together with sheets and tables.
+skills/colourist/playbooks/resolve-node-finishing.md	158	c96afba2bdec	-	0	Specifies the Resolve node tree when a host passes it.
+skills/colourist/playbooks/rework-after-refusal.md	77	b0f1b06b1487	-	0	Answers each refusal point with a measure or reason.
+skills/colourist/playbooks/secondary-grading.md	173	e00d31903566	-	0	Isolates one area with windows, keys and tracking.
+skills/colourist/playbooks/skin-and-dress.md	190	86da681e626a	-	0	Keeps skin and dress true within bands.
+skills/colourist/playbooks/variants-and-same-day.md	210	4b6fe33bd1be	fb449337876f	1	Carries one grade across ratios and fast jobs.
+skills/colourist/playbooks/version-and-hand-off.md	87	a8b7f0208e8a	-	0	Versions grade files and hands them on.
+skills/colourist/sources.md	993	147226bf7021	f91a7da9a4c3	1	Lists the sources behind the colourist figures.
+skills/colourist/templates/grade-pass.md	86	59dbefa4cea0	a80037e76556	1	Gives the grade-pass form every film fills.
+skills/colourist/tools.md	110	e953fa740a51	a7267519b2a0	2	Says which grading engines and probes exist here.
+skills/colourist/uae.md	79	4735fb1e6d93	f4f0bc790c49	1	Adds UAE light, dress, season and screen points.

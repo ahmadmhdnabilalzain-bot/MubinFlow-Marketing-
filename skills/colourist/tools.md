@@ -8,7 +8,7 @@ you rely on one [unverified].
 
 - Use: only where a host passes it: correction, match, look, scopes,
   render. Resolve Studio is the paid edition (listed at $295 on the vendor
-  page, 2026-12-07); the vendor describes 32-bit float processing, its
+  page, 2026-12-10); the vendor describes 32-bit float processing, its
   own colour science and a wide-gamut space [S16]. Which of its
   features are Studio only: the vendor page lists temporal noise
   reduction as Studio [S16]; deflicker is not named there [unverified].

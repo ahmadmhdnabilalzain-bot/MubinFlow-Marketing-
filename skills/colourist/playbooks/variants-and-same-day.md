@@ -99,8 +99,8 @@ Read when dozens of short clips arrive for one night.
 
 1. Probe all of them (tags, transfer, range, size). Done when each has
    a class: generated (display-referred BT.709), phone (some HLG, to
-   be converted once), creator export (ask for the original; mark
-   "needs source" where none comes).
+   be converted once), app export, a file saved out of an editing app
+   (ask for the original; mark "needs source" where none comes).
 2. Measure all: median, floor, ceiling, clipped share, flicker (frame
    deviation above 1.5 per cent), skin angle and band. Cost is low.
 3. Set the look once as a CDL plus at most one LUT in a named space;
@@ -133,22 +133,22 @@ compare with the hours left. Starting figures [judgment], per clip:
 
 - Measured (all clips, automatic): 0.5 minute.
 - Graded, generated clip: 2 minutes. Phone clip (convert once, match
-  to hero): 4 minutes. Creator export with an original: 4 minutes.
+  to hero): 4 minutes. App export with an original: 4 minutes.
 - Refused (write the note, name the owner, return it): 1 minute.
 - Sampled check (view at two brightnesses, read the parade): 3
   minutes per clip sampled.
 - Fixed: look built once, 30 minutes; report, 20 minutes.
 
-Worked, invented: 48 clips (30 generated, 12 phone, 6 creator
-exports, of which 2 have no original), 7 hours left. Measure 48 x
+Worked, invented: 48 clips (30 generated, 12 phone, 6 app exports,
+of which 2 have no original), 7 hours left. Measure 48 x
 0.5 = 24; look 30; generated 30 x 2 = 60; phone 12 x 4 = 48;
-creator with original 4 x 4 = 16; refused 2 x 1 = 2; sample, the
+export with original 4 x 4 = 16; refused 2 x 1 = 2; sample, the
 larger of 10 clips or 15 per cent (7.2, so 10): 10 x 3 = 30; report
 20. Total 230 minutes, 3 hours 50 minutes: it fits with 3 hours 10
 minutes spare. Do the work in that order, cheapest first.
 
 When time runs out, clips drop to "needs source" in this order, and
-the report says which and why: (1) creator exports with no original,
+the report says which and why: (1) app exports with no original,
 (2) phone clips more than 300 K from the hero that still have no
 better take, (3) generated clips whose flicker is above 1.5 per cent
 after one fixed correction (these go back to the Generation

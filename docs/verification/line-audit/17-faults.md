@@ -49,3 +49,27 @@
   "Re-shoot" offered a shoot we do not book; now ask for a re-film.
 - skills/colourist/library/m8/example-rimal-recut-handoff.md, about line
   62: called a space-to-space LUT a view LUT; now "a LUT".
+- skills/colourist/playbooks/brief-the-shooter.md, top: named a creator as
+  a shooter, though we book none (4so); now the client's crew or phone.
+- skills/colourist/playbooks/calibration-and-viewing.md, about line 77:
+  "ask the owner" meant the media owner; now says so.
+- skills/colourist/playbooks/client-review-session.md, about line 33: an
+  "invite"; now "message" (no meetings).
+- skills/colourist/playbooks/client-review-session.md, last traps: "during
+  the call"; now a chat note (no calls).
+- skills/colourist/playbooks/deliver-hdr-or-not.md, about line 69: check
+  "by eye", which nobody does; now waveform and probe.
+- skills/colourist/playbooks/deliver-hdr-or-not.md, about line 82: a
+  broken sentence in the quality gate; mended.
+- skills/colourist/playbooks/variants-and-same-day.md, about lines 101 to
+  151: "creator export" (we sell no creators); now "app export".
+- skills/colourist/sources.md, S7017: URL was an old Pixel page; re-read
+  2026-12-24, now the phones page and what it lists.
+- skills/colourist/templates/grade-pass.md, Look block: lacked "Rejected
+  alternatives", which the examples and library require; added.
+- skills/colourist/tools.md, top: called Resolve the grade of record while
+  it is not bought; now only where a host passes it.
+- skills/colourist/tools.md, about line 11: price page date differed from
+  sources.md S16; now 2026-12-10.
+- skills/colourist/uae.md, about line 22: "evening shoots" (we book none);
+  now "evening footage".
