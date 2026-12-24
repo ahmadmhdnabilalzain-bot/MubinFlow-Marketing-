@@ -533,6 +533,18 @@
 "line": 16,
 "says": "10 to 12 pt",
 "becomes": "holds as the aim"
+},
+{
+"file": "skills/graphic-designer/library/f1/density-and-rhythm.md",
+"line": 44,
+"says": "Brochure text 9 to 11 pt.",
+"becomes": "No change; 9 pt floor."
+},
+{
+"file": "skills/graphic-designer/library/f1/grids.md",
+"line": 105,
+"says": "10 to 12 pt running text.",
+"becomes": "No change."
 }
 ]
 },
@@ -2090,6 +2102,12 @@
 "line": 26,
 "says": "Uncoated solid 60/50/50/100 (260).",
 "becomes": "No change; say uncoated."
+},
+{
+"file": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
+"line": 53,
+"says": "100K with 50 of each other ink.",
+"becomes": "No change; printer mix first."
 }
 ]
 },
@@ -2117,6 +2135,99 @@
 "line": 29,
 "says": "Arabic 60 to 70 characters.",
 "becomes": "40 to 70, never above 75."
+}
+]
+},
+{
+"question": "May a licensed stock photograph be used?",
+"answer": [
+"No. No stock or free-library photograph is used; use the",
+"client own photograph, a generated picture within the fidelity",
+"rules, or an illustration or type."
+],
+"condition": "",
+"authority": [
+"Owner rule 4sg in LEDGER.md, as quoted by the AI images",
+"playbook"
+],
+"date": "2026-12-20",
+"places": [
+{
+"file": "skills/graphic-designer/playbooks/ai-images.md",
+"line": 90,
+"says": "No stock or free library photo.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/stock-look.md",
+"line": 59,
+"says": "Licensed stock as alternative.",
+"becomes": "Remove the stock option."
+},
+{
+"file": "skills/graphic-designer/playbooks/shot-list-per-frame.md",
+"line": 78,
+"says": "Licensed stock as alternative.",
+"becomes": "Remove the stock option."
+}
+]
+},
+{
+"question": "Which favicon and app icon files does a website get?",
+"answer": [
+"The files the brand kit code makes: favicon.ico (head line",
+"says 48x48), favicon.svg, apple-touch-icon-180.png,",
+"icon-192.png, icon-512.png, icon-maskable-512.png,",
+"site.webmanifest."
+],
+"condition": "A hand-built set uses the same names.",
+"authority": [
+"packages/brand-kit/src/favicon.ts, the code that writes the",
+"set"
+],
+"date": "2026-12-14",
+"places": [
+{
+"file": "packages/brand-kit/src/favicon.ts",
+"line": 86,
+"says": "ICO line at 48x48.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/playbooks/web-brand-assets-and-icons.md",
+"line": 33,
+"says": "ICO is one 32 x 32 image.",
+"becomes": "Name the files the code makes."
+},
+{
+"file": "skills/graphic-designer/library/f1/iconography.md",
+"line": 53,
+"says": "SVG, 32 px PNG, 180 px.",
+"becomes": "Point to the code set."
+}
+]
+},
+{
+"question": "What colour difference is accepted on a brand colour at press?",
+"answer": [
+"The tolerance agreed in writing before the run; with none,",
+"delta E 2000 of 3 or under on the job stock."
+],
+"condition": "A printer own stated tolerance may be agreed in writing.",
+"authority": "Print basics, the spot colour section",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 177,
+"says": "Delta E 2000 of 3 or under.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/playbooks/press-and-screen-on-site.md",
+"line": 56,
+"says": "Delta E 3 to 5.",
+"becomes": "3 or under unless agreed in writing."
 }
 ]
 }
