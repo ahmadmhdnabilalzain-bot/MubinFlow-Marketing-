@@ -71,7 +71,7 @@ Operations never re-prices; it reports the gap with the method.
 
 ## Definitions the page prints
 
-- **Fees**: invoiced fees (no VAT is charged) and excluding media paid
+- **Fees**: invoiced fees (no VAT is charged), excluding media paid
   through to platforms; show pass-through on its own line.
 - **Delivery cost**: loaded staff hours (salary, gratuity accrual,
   visa and insurance, divided by paid hours) at the hours logged to

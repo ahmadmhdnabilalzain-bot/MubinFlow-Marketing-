@@ -358,3 +358,6 @@ One line a fault: file, line after mending, said, now, why.
 - evals/motion-design/questions.md line 134: said: "(rebuild or recapture)";
   now: "(recapture)"; why: README: app screens are the client's capture, never
   rebuilt (5bd).
+- `evals/operations-manager/rubric.md`:
+  scenario 9 level 2 accepted the vendor's copywriters on the order; now it
+  declines them
