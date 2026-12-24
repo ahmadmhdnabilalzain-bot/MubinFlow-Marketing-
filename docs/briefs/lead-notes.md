@@ -774,3 +774,10 @@ He asked. The causes, so the next lead does not repeat them:
 - `tools/lead/push.sh` is the only way to push: twice a file missing from
   the knowledge map turned every GitHub job red.
 - One blind reader with a whole family finds nothing: at most 40 pages.
+
+## 24 December, 16:30Z
+
+- 73 of 100 GitHub runs were cancelled by the lead's own pushes: join in
+  small batches and let each run end. Until green, only its mends go in.
+- A join that adds a field to a shared input breaks the other package's
+  tests in types only: push.sh finds it, vitest does not.

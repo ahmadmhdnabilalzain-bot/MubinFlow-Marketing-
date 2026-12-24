@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675028
+   "bytes": 15674989
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,11 +832,11 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884528
+   "bytes": 12884489
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846763
+   "bytes": 13846724
   },
   "website/craft": {
    "files": 1722,
@@ -860,7 +860,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171501
+   "bytes": 10171398
   },
   "website/order-steps": {
    "files": 61,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432462
+   "bytes": 5432423
   },
   "seo-geo/studies": {
    "files": 814,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "e7daa6c0e98368ca",
+   "93c50a75232e9b3a",
    "rules",
-   302725
+   303068
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "a83173aa68e7cb4b",
+     "87a702e913539b6a",
      "order-steps",
      31957
     ]
@@ -14400,9 +14400,9 @@
       "repos-b3.md": [
        "Open repositories for characters and animation...",
        "Read: 2026-12-13; read again in full 2026-12-14...",
-       "7ef65c07f32953ca",
+       "f9b76b2c94614e97",
        "studies",
-       11508
+       11469
       ]
      },
      "vehicles-action": {
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "47e50173856379cf",
+      "9cbb375d26bf5020",
       "craft",
-      15243
+      15178
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -44949,9 +44949,9 @@
     "framing-composition.md": [
      "Cinematography: framing and composition",
      "We never shoot or reshoot: where this page says...",
-     "bcf7b563e821d7ef",
+     "a106cf3eea51c991",
      "craft",
-     14196
+     14158
     ],
     "light-numbers.md": [
      "Light: numbers for planning",
