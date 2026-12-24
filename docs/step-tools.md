@@ -10,7 +10,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 475
+- reachable: 471
 - works: 7
 - cannot-reach: 7
 
@@ -148,14 +148,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - website-motion-choice start: write-doc
   artifact_submit: reachable
-- proposal sign-off: read-docs
-  artifact_read: reachable
-- proposal sign-off: verdict
-  signoff_decide: reachable
-- proposal-draft sign-off: read-docs
-  artifact_read: reachable
-- proposal-draft sign-off: verdict
-  signoff_decide: reachable
 - account-plan start: read-docs
   artifact_read: reachable
 - account-plan start: write-doc
