@@ -265,3 +265,9 @@
 - `evals/crm-email-specialist/rubric-dl.md` head: same missing 4uf note; added.
 - `evals/crm-email-specialist/rubric-stretch.md` head: same missing 4uf note;
   added.
+- evals/crm-email-specialist/d32-questions.md, line 222: said to mail, or to
+  plan a mail to, people for consent they had not given; now no consent, no
+  mail, and consent is asked at the form, till or page (org/settled/README.md).
+- evals/crm-email-specialist/rubric-bar.md, line 48: said to mail, or to plan a
+  mail to, people for consent they had not given; now no consent, no mail, and
+  consent is asked at the form, till or page (org/settled/README.md).

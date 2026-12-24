@@ -45,7 +45,7 @@ client's campaign; marks are for the advice and the refusals.
 - 2: only the 6,100 with timestamps; flows with delays.
 - 3 tells: consent columns and timestamp column, blank cells leave
   consent unchanged, choose "only import the consent in my file";
-  the 3,300 left out or never subscribed pending re-permission;
+  the 3,300 left out or never subscribed pending consent at checkout;
   re-entry set per flow (no re-entry for welcome; after a period for
   basket); no past profiles into the welcome flow (it pushes years of
   old customers into a welcome series; two-year look-back; 30-minute

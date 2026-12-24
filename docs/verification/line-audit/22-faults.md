@@ -332,3 +332,15 @@ Line numbers are those of the text as read.
   sentence with no subject: "prices only on 1 January...""; now "Meta changes
   prices only on those dates". an agent could not tell who changes prices or
   what moves.
+- skills/crm-email-specialist/examples/rimal-roastery-flows.md, line 128: said
+  to mail, or to plan a mail to, people for consent they had not given; now no
+  consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/examples/tharwa-nurture-scoring.md, line 43: said
+  to mail, or to plan a mail to, people for consent they had not given; now no
+  consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).
+- skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md, line 54:
+  said to mail, or to plan a mail to, people for consent they had not given; now
+  no consent, no mail, and consent is asked at the form, till or page
+  (org/settled/README.md).

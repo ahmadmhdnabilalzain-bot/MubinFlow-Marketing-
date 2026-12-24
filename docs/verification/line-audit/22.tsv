@@ -105,9 +105,9 @@ skills/crm-email-specialist/examples/fanar-micro-budget.md	93	085cfcb6635b	8dad1
 skills/crm-email-specialist/examples/raha-kids-launch-send.md	162	cac2e1c0282a	-	0	Model refusing an unconsented launch send and offering alternatives
 skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md	93	da0cd128fba7	-	0	Model assessing a coffee client's lifecycle from evidence
 skills/crm-email-specialist/examples/rimal-lifecycle-report.md	91	72ae4752904e	-	0	Model reporting flow results with honest caveats
-skills/crm-email-specialist/examples/rimal-roastery-flows.md	137	fef2d45d54ac	-	0	Model welcome, basket and replenishment flows for a roaster
+skills/crm-email-specialist/examples/rimal-roastery-flows.md	137	fef2d45d54ac	42ccaa1b025c	1	Model welcome, basket and replenishment flows for a roaster
 skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md	116	b42f721a7f5c	-	0	Model a clinic WhatsApp offer plan with approvals and costs
-skills/crm-email-specialist/examples/tharwa-nurture-scoring.md	139	0d1ff9cfb625	-	0	Model lead scoring, routing and nurture for an advisory firm
+skills/crm-email-specialist/examples/tharwa-nurture-scoring.md	139	0d1ff9cfb625	863919947465	1	Model lead scoring, routing and nurture for an advisory firm
 skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md	81	7e74d2610de7	-	0	Nurture slow business-to-business leads alongside the salesperson
 skills/crm-email-specialist/frameworks/bimi-records.md	88	dd42d98a4828	2ab23a56fdec	1	Publish the logo-in-inbox record safely around change freezes
 skills/crm-email-specialist/frameworks/chatbots-ai-replies.md	72	72e140e5b743	-	0	Decide what a bot may answer and what goes to people
@@ -133,7 +133,7 @@ skills/crm-email-specialist/frameworks/list-growth-optin.md	129	cd7cb8d4ad4f	-	0
 skills/crm-email-specialist/frameworks/message-queue-and-stale-rules.md	107	5b7aaa563d13	-	0	Cap one person across tools and drop late messages
 skills/crm-email-specialist/frameworks/metrics-after-mpp.md	101	0ebe5422ed46	-	0	Judge results on clicks and revenue, not inflated opens
 skills/crm-email-specialist/frameworks/platform-braze-moengage.md	186	70bfe6d338c9	-	0	Spec enterprise engagement platforms only when the client qualifies
-skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md	232	a1d42f06fd49	-	0	Spec shop and newsletter platform settings for a client operator
+skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md	232	a1d42f06fd49	3cd9ffbed3c2	1	Spec shop and newsletter platform settings for a client operator
 skills/crm-email-specialist/frameworks/privacy-duties.md	77	2964e4fa9f02	-	0	Set retention, erasure and data-minimisation duties for a CRM
 skills/crm-email-specialist/frameworks/refused-practices.md	74	29339d776d79	-	0	Refuse bought lists, fake urgency and other deceptive tactics
 skills/crm-email-specialist/frameworks/rejection-codes.md	107	bcbf4dd28bdf	-	0	Read mail provider rejection codes and fix the cause
