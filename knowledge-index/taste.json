@@ -4118,18 +4118,29 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3bfe0748b7",
+   "hash":"3a9dfa177b",
    "tags":[
-   "seen","pages","sites","arabic","round","studied","tool","contrast"
+   "seen","pages","sites","study","arabic","kind","round","tool"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [76,2,"Ten patterns that separate the top from the average"],
-   [128,2,"Gulf and Arabic pieces"],
-   [183,2,"Gulf government services"],
-   [216,2,"Not studied"],
-   [265,2,"Choosing"],
-   [280,2,"Sector bar references"]
+   [74,2,"Ten patterns that separate the top from the average"],
+   [126,2,"Gulf and Arabic pieces"],
+   [181,2,"Gulf government services"],
+   [214,2,"Not studied"],
+   [263,2,"Choosing"],
+   [278,2,"The sector references (23 December 2026)"],
+   [283,3,"gaming-sports-entertainment"],
+   [293,3,"automotive-mobility"],
+   [303,3,"real-estate-architecture-hospitality"],
+   [313,3,"luxury-fashion-watchmaking"],
+   [324,3,"finance-commodities-web3"],
+   [334,3,"tech-ai-saas"],
+   [344,3,"healthcare-biotech-wellness"],
+   [354,3,"energy-industrial-engineering"],
+   [364,3,"food-beverage-culinary"],
+   [374,3,"museums-culture-education"],
+   [384,3,"climate-sustainability-non-profit"]
   ]},
   {"file":
    "ironflow.md",
@@ -4494,7 +4505,7 @@
   ]},
   {"file":
    "monet-100.md",
-   "hash":"fd5b10d44a",
+   "hash":"61df4b1aaf",
    "tags":[
    "painting","years","return","gallery","corridor","framed","phone",
    "works"
@@ -4523,7 +4534,8 @@
    [351,2,"20. Why it feels expensive"],
    [362,2,"21. For our agents"],
    [380,2,"Second look"],
-   [407,2,"Where this stands"]
+   [407,2,"Where this stands"],
+   [417,2,"Kept from the 2026-12-11 look"]
   ]},
   {"file":
    "montfort.md",

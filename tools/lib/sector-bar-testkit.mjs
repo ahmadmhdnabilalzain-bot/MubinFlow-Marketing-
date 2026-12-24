@@ -49,7 +49,7 @@ useBarRoot(STAND_IN);
 
 /** The scene lines and sector points a maker states for this order. */
 export function barLines(order) {
-  return { scenes: [{ subject: 'The product on a plain table',
+  return { depth: 'film', scenes: [{ subject: 'The product on a plain table',
     source: 'a picture made from the client\'s own photograph',
     camera: 'eases from wide to close as the page scrolls',
     visitor: 'opens each detail and books from any screen' }],

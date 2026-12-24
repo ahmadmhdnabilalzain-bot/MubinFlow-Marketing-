@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2835,
-   "bytes": 15717545
+   "bytes": 15719610
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -42847,10 +42847,10 @@
       ],
       "index.md": [
        "Websites: studied library",
-       "Forty-one live sites studied by eye on 2026-12-...",
-       "ce3fec0acb7efbf8",
+       "Live sites studied by eye on 2026-12-11, each f...",
+       "cc0b3cda3d5362e8",
        "studies",
-       16556
+       18341
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42960,9 +42960,9 @@
       "monet-100.md": [
        "100 Years Without Monet",
        "views, a catalogue of all works",
-       "8ee491ede235ee4a",
+       "8247c8d5d09faa8c",
        "studies",
-       20429
+       20709
       ],
       "montfort.md": [
        "Montfort",

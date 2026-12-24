@@ -413,3 +413,10 @@ The third visit walked the phone gallery to its end. All its sheets are
 opened.
 
 Unseen: the sound by ear: the brief allows no listening model.
+
+## Kept from the 2026-12-11 look
+
+- The loader carries the message: the count to 100 is the hundred years.
+- The headline is framed inside the arch, and the phone crop keeps it so.
+- A line saying the page is linked to no museum or estate builds trust for
+  an unofficial piece.

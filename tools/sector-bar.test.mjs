@@ -90,6 +90,16 @@ test('planted: a concept without scene lines or a point', () => {
   }
 });
 
+test('planted: a concept that records no depth, or a flat one (5bb)', () => {
+  for (const depth of [undefined, '', 'flat', '2d-motion']) {
+    assert.match(faults(ORDER, concept(ORDER, (c) => ({ ...c, depth }))),
+      /`depth` must be one of live-3d, film or pre-made-3d/);
+  }
+  for (const depth of ['live-3d', 'film', 'pre-made-3d']) {
+    assert.equal(faults(ORDER, concept(ORDER, (c) => ({ ...c, depth }))), '');
+  }
+});
+
 test('the concept step runs the gate', () => {
   const gate = CONCEPT_GATES.find((g) => g.id === 'sector-bar');
   assert.equal(gate.ledger, '5af');

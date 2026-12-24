@@ -1,7 +1,8 @@
 // The concept step of the sector bar (LEDGER 5af): each approved concept
 // states, per scene, the subject, its model or picture source, the
 // camera's path and what the visitor can do, and says point by point
-// how it reaches the sector's guide and any-site.md. Code refuses a
+// how it reaches the sector's guide and any-site.md. It also records its
+// depth: live 3D, film or 3D made in advance (5bb). Code refuses a
 // concept that leaves one out; the creative director, who reads the
 // same guides at the door, returns one that would not reach a point.
 // Pure: nothing here runs a model or writes a file.
@@ -9,6 +10,7 @@ import { barFor } from './sector-bar.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 export const SCENE_FIELDS = ['subject', 'source', 'camera', 'visitor'];
+export const DEPTHS = ['live-3d', 'film', 'pre-made-3d'];
 const SHORT = 8;
 const HOW = 15;
 const said = (v, min) => String(v ?? '').trim().length >= min;
@@ -25,6 +27,10 @@ function sceneFaults(c, at) {
       + bare.join(', ')] : [];
   });
 }
+
+const depthFaults = (c, at) => (DEPTHS.includes(c.depth) ? []
+  : [`${at}: \`depth\` must be one of live-3d, film or pre-made-3d `
+    + '(a flat page fails, 5bb)']);
 
 function pointFaults(c, at, points) {
   const met = new Set(list(c.barPoints).filter((p) => said(p?.how, HOW))
@@ -43,7 +49,8 @@ export function sectorBarFaults(order, body) {
     c.status === 'approved');
   return approved.flatMap((c) => {
     const at = `concept ${c.id}`;
-    return [...sceneFaults(c, at), ...pointFaults(c, at, bar.points)];
+    return [...depthFaults(c, at), ...sceneFaults(c, at),
+      ...pointFaults(c, at, bar.points)];
   });
 }
 

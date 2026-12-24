@@ -251,7 +251,8 @@ export const CONCEPT_GATES = [
       + 'patterns: <list> (4xt)'],
     run: (c) => patternGate(c.order, c.body) },
   { id: 'sector-bar', ledger: '5af', by: 'code',
-    checks: 'Each approved concept states `scenes`, one per scene, each '
+    checks: 'Each approved concept records its `depth`, one of live-3d, '
+      + 'film or pre-made-3d, and states `scenes`, one per scene, each '
       + 'with its subject, its model or picture `source`, the `camera` '
       + 'path and what the `visitor` can do; and `barPoints`, one '
       + '{point, how} for every point of the sector bar listed below. '

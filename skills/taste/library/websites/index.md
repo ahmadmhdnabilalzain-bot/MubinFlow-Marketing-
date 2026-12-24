@@ -1,6 +1,6 @@
 # Websites: studied library
 
-Forty-one live sites studied by eye on 2026-12-11, each from its own captured
+Live sites studied by eye on 2026-12-11, each from its own captured
 pictures and scroll video (desktop 1440, phone 390). Sources: the Awwwards 3D
 collection and the Made in Webflow 3D animation tag. The designs belong to
 their makers, named in each file; we describe and learn, and reuse techniques
@@ -19,10 +19,8 @@ Round 58 added three UAE government sites; round 59 added two more.
 
 | Piece | Kind | Seen |
 |---|---|---|
-| [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
-| [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |
 | [Chef Masa](chef-masa.md) | chef brand site | D P V |
 | [Rasa Orchestrator](rasa-mantle.md) | software story page | D P V |
 | [Sail Racing](sail-racing.md) | clothing shop | D P V |
@@ -277,35 +275,116 @@ Each study's "Suits and does not suit" section says what the
 reference fits. They are ideas, not standards; check weight and
 contrast on a phone before borrowing.
 
-## Sector bar references
+## The sector references (23 December 2026)
 
-Studied for the sector bar (org/sector-bar.json):
+The studies of the websites in `org/sector-bar.json`: each seen on film and
+on screen; the study wins where it differs from the pool.
 
-[anduril](anduril.md), [anima-wellness](anima-wellness.md),
-[artis-milky-way](artis-milky-way.md), [autopilot](autopilot.md), [bbf](bbf.md),
-[bennos-light](bennos-light.md),
-[cartier-le-choeur-des-pierres](cartier-le-choeur-des-pierres.md),
-[cartier-watches-and-wonders](cartier-watches-and-wonders.md),
-[casa-momo](casa-momo.md), [chartogne-taillet](chartogne-taillet.md),
-[dior-dioriviera](dior-dioriviera.md), [dior-rouge-dior](dior-rouge-dior.md),
-[esa-eclipse-trio](esa-eclipse-trio.md), [everswap](everswap.md),
-[explore-primland](explore-primland.md), [floema](floema.md),
-[forge-automotive](forge-automotive.md), [general-fusion](general-fusion.md),
-[good-meat](good-meat.md),
-[google-cloud-healthcare](google-cloud-healthcare.md),
-[gucci-dive](gucci-dive.md), [hanwha-ocean](hanwha-ocean.md),
-[hubtown](hubtown.md), [kombu](kombu.md), [kpr](kpr.md),
-[kriss-ai](kriss-ai.md), [landonorris](landonorris.md),
-[lightship](lightship.md), [m2-clinic](m2-clinic.md),
-[messenger-abeto](messenger-abeto.md),
-[moncler-mondogenius](moncler-mondogenius.md), [montfort](montfort.md),
-[navigate](navigate.md), [on-energy](on-energy.md), [oryzo](oryzo.md),
-[pebble](pebble.md), [pendereckis-garden](pendereckis-garden.md),
-[polestar](polestar.md), [rivian](rivian.md),
-[rspca-animal-futures](rspca-animal-futures.md),
-[santioni-spirits](santioni-spirits.md),
-[sea-shepherd-no-fishing-net](sea-shepherd-no-fishing-net.md), [seed](seed.md),
-[siena-film](siena-film.md), [springs](springs.md), [star-atlas](star-atlas.md),
-[terminal-industries](terminal-industries.md), [tracing-art](tracing-art.md),
-[umami-land](umami-land.md), [vibrant-wellness](vibrant-wellness.md),
-[zentry](zentry.md), [zettajoule](zettajoule.md).
+### gaming-sports-entertainment
+
+| Study | Kind |
+|---|---|
+| [Lando Norris](landonorris.md) | athlete site |
+| [Messenger by Abeto](messenger-abeto.md) | 3D game world |
+| [Star Atlas](star-atlas.md) | space game sites |
+| [Tracing Art](tracing-art.md) | museum story |
+| [Siena Film Foundation](siena-film.md) | film body site |
+
+### automotive-mobility
+
+| Study | Kind |
+|---|---|
+| [Forge Automotive](forge-automotive.md) | car workshop |
+| [Rivian](rivian.md) | electric car maker |
+| [Lightship](lightship.md) | electric trailer maker |
+| [Pebble](pebble.md) | electric trailer maker |
+| [Polestar](polestar.md) | electric car maker |
+
+### real-estate-architecture-hospitality
+
+| Study | Kind |
+|---|---|
+| [Hubtown](hubtown.md) | property developer |
+| [BBF](bbf.md) | investment firm |
+| [Explore Primland](explore-primland.md) | 3D resort map |
+| [Springs](springs.md) | residence tower sales |
+| [Casa Momo](casa-momo.md) | guest house |
+
+### luxury-fashion-watchmaking
+
+| Study | Kind |
+|---|---|
+| [Cartier Watches & Wonders](cartier-watches-and-wonders.md) | campaign world |
+| [Cartier](cartier-le-choeur-des-pierres.md) | jewellery story |
+| [Gucci Dive](gucci-dive.md) | browser game |
+| [Moncler Grenoble](moncler-mondogenius.md) | online fashion show |
+| [Dior Sauvage and Parfums](dior-dioriviera.md) | collection world |
+| [Rouge Dior](dior-rouge-dior.md) | product launch page |
+
+### finance-commodities-web3
+
+| Study | Kind |
+|---|---|
+| [Montfort](montfort.md) | trading group |
+| [Zentry](zentry.md) | gaming platform |
+| [Igloo Inc.](igloo-inc.md) | holding company world |
+| [KPR](kpr.md) | collectible world |
+| [EverSwap](everswap.md) | finance protocol |
+
+### tech-ai-saas
+
+| Study | Kind |
+|---|---|
+| [Oryzo AI](oryzo.md) | AI product story |
+| [Kriss.ai](kriss-ai.md) | AI product |
+| [Navigate](navigate.md) | data platform story |
+| [Terminal Industries](terminal-industries.md) | yard software |
+| [Autopilot](autopilot.md) | investing app launch |
+
+### healthcare-biotech-wellness
+
+| Study | Kind |
+|---|---|
+| [Vibrant Wellness](vibrant-wellness.md) | 3D body explorer |
+| [M2 Clinic](m2-clinic.md) | clinic |
+| [Seed](seed.md) | supplement brand |
+| [Google Cloud Healthcare](google-cloud-healthcare.md) | playable 3D demos |
+| [Anima Wellness](anima-wellness.md) | wellness brand |
+
+### energy-industrial-engineering
+
+| Study | Kind |
+|---|---|
+| [ON Energy](on-energy.md) | energy storage |
+| [ZettaJoule](zettajoule.md) | reactor developer |
+| [Hanwha Ocean FPSO](hanwha-ocean.md) | shipbuilder |
+| [Anduril](anduril.md) | defence technology |
+| [General Fusion](general-fusion.md) | fusion energy |
+
+### food-beverage-culinary
+
+| Study | Kind |
+|---|---|
+| [Santioni Spirits](santioni-spirits.md) | spirits launch story |
+| [Chartogne-Taillet](chartogne-taillet.md) | champagne grower |
+| [Umami Land](umami-land.md) | food theme park |
+| [GOOD Meat](good-meat.md) | food brand |
+| [Kombu](kombu.md) | drink shop |
+
+### museums-culture-education
+
+| Study | Kind |
+|---|---|
+| [Penderecki's Garden](pendereckis-garden.md) | virtual garden tribute |
+| [ARTIS](artis-milky-way.md) | science museum |
+| [ESA Solar Eclipses](esa-eclipse-trio.md) | eclipse outreach |
+| [Benno's Light](bennos-light.md) | testimony site |
+| [Monet 100](monet-100.md) | art tribute |
+
+### climate-sustainability-non-profit
+
+| Study | Kind |
+|---|---|
+| [Sea Shepherd](sea-shepherd-no-fishing-net.md) | campaign page |
+| [RSPCA, Animal Futures](rspca-animal-futures.md) | campaign game |
+| [Floema](floema.md) | materials maker |

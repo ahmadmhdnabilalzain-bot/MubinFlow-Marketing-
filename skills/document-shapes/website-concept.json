@@ -1136,6 +1136,10 @@
             "aim": 120
           },
           "distinct": {"$ref": "#/$defs/__schema30"},
+          "depth": {
+            "type": "string",
+            "enum": ["live-3d", "film", "pre-made-3d"]
+          },
           "scenes": {
             "type": "array",
             "items": {
