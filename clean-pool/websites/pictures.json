@@ -192,5 +192,39 @@
     "stored": "20261224-203506-d-casa-momo-3-phone.webp"
    }
   ]
+ },
+ "siena-film": {
+  "sheets": [
+   {
+    "file": "siena-film-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "dc55171c5970927c720b86ccbd97ba988039308747fddde0807439d9c8dd7798",
+    "bytes": 363180,
+    "stored": "20261224-204040-d-siena-film-1-visit.webp"
+   },
+   {
+    "file": "siena-film-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "6ba95db0394502e1cd6a5aa4bb4c6085099a2bee6dc403bc9733b81347bdb265",
+    "bytes": 209956,
+    "stored": "20261224-204057-d-siena-film-2-motion.webp"
+   },
+   {
+    "file": "siena-film-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "677840313fac065e9344ad8cd92666c892fb85789b027a2f9f72f403482b16be",
+    "bytes": 292944,
+    "stored": "20261224-204059-d-siena-film-3-phone.webp"
+   }
+  ]
  }
 }
