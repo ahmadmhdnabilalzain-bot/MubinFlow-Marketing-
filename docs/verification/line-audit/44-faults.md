@@ -80,3 +80,23 @@ Line numbers are those of the text as read.
   got a new hook and cover; line 180 says ship a new concept. Aligned.
 - skills/video-production/performance-rights-and-screens.md 117: "a clear
   UAE register"; now formal Modern Standard Arabic, as line 102 says.
+- skills/video-production/permits-and-consent.md 87: pointed to "care rules
+  in live.md" that are not there; now says live streams follow its minor
+  rules.
+- skills/video-production/photography.md 67: "the doctor's client approval";
+  now "the client doctor's approval".
+- skills/video-production/plan-scoring.md 2: "or briefed to a creator"; cut,
+  as creator work is not sold yet.
+- skills/video-production/preproduction.md 3-4: "a person shoots"; now the
+  client films or scenes are generated (no shoot is sold).
+- skills/video-production/preproduction.md 10-12, 94-95: plan 2 words a
+  second and 55 to 65 words in 25 s; now 2.5 English, about 2 Arabic, at most
+  62, as the settled speech speed says.
+- skills/video-production/preproduction.md 96-97: offered a creator-led
+  shoot; now the client's own people filming.
+- skills/video-production/programmatic-video.md 62-63: a flat 100 posts a
+  day; now plan 50, as the Instagram playbook does.
+- skills/video-production/repurposing.md 21: garbled "give client approval";
+  now the client approves the cuts.
+- skills/video-production/repurposing.md 23-24: vary the hook per version,
+  against its own ledger 4df line (first line stays the same).
