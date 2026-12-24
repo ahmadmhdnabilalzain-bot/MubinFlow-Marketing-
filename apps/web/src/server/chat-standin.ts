@@ -54,7 +54,12 @@ function agent(seconds: number, hang: number): MarketingIntakeAgent {
     if (spoke && seconds > 0) {
       await new Promise((r) => setTimeout(r, seconds * 1000));
     }
-    if (!spoke) return { say: "Tell me about your business." };
+    // a second order opens on what was said before (5bz)
+    if (!spoke) {
+      return { say: i.profile?.includes("Earlier talks")
+        ? "I have what you told us before. What is new this time?"
+        : "Tell me about your business." };
+    }
     return { say: `Send this? ${DIFFERENCE}. We deliver: Your ${service}, `
       + "as agreed.", ready: true, floor: floorOf(service),
       needs: NEEDS, positioning: POSITIONING,

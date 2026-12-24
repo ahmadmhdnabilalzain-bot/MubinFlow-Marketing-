@@ -10,13 +10,19 @@ import path from "node:path";
 import type { Page } from "playwright";
 import { chromium, signInAs } from "../tests/e2e/kit";
 import { freePort } from "../tests/e2e/launch";
-import { jobWorld } from "../tests/job-world";
+import { CLIENT, jobWorld } from "../tests/job-world";
 
 const WEB = path.resolve(import.meta.dirname, "..");
 const out = path.resolve(process.argv[2] ?? "screens");
 mkdirSync(out, { recursive: true });
 const w = await jobWorld();
 const folder = process.env["MARKETING_RUN_FOLDER"]!;
+// the second order of the same client, paid before the walk begins
+const later = new Date(Date.now() + 90 * 86_400_000).toISOString()
+  .slice(0, 10);
+const second = await w.w.flow.choose(CLIENT, "lean",
+  { start: later, days: 30 }, "logo-identity");
+if (!second.ok) throw new Error(second.message);
 await w.kit.close();
 const port = await freePort();
 const url = `http://localhost:${port}`;
