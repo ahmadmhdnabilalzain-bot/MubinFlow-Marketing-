@@ -128,7 +128,7 @@ fix that breaks the idea. Do not defend; diagnose.
   [honest picture](../frameworks/honest-picture.md)).
 - Say what the smart version cannot show (real product, real person,
   real result). Quote no price.
-- Name the risk: a client who loves a smart frame that cannot be
+- Name the risk: a client who loves an smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).

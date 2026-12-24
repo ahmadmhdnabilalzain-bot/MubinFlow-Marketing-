@@ -24,8 +24,9 @@ and 8 cinematic reels. A different split is a new sheet.
 Section D of `docs/plan/quote-flow-design.md` (the counted runs of
 [token counts](token-budgets.md), repriced to the models of
 `org/runtime.json`: Sonnet 5.6 USD 2 in, 10 out per million; Opus
-5.6 4 / 20 on the Managing Director and the three prompt writers
-[S1]; no cache or batch credit):
+5.6 4 / 20 [S1], counted on the Managing Director and three prompt
+writers only; `org/runtime.json` now seats more on Opus, so these are
+low until re-priced; no cache or batch credit):
 - **One-off per client: 11.29** (36 runs, 320 calls): brief, study,
   sign-offs, strategy, direction, calendar, cost model, the
   recommendation and their reviews.
