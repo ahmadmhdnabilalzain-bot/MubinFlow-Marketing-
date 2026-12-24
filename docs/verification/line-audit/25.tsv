@@ -1,7 +1,7 @@
 skills/elevenlabs/music-api.md	170	d7ee6b1ff502	-	0	Calls the music endpoint, plans chunks and reads limits
 skills/elevenlabs/music-craft.md	119	473acec92ccd	-	0	Briefs a track and judges it before use
 skills/elevenlabs/normalisation-and-pronunciation.md	147	7f6d523b8cf9	d45876e78781	1	Fixes numbers and names so speech reads them right
-skills/elevenlabs/pricing-and-quotas.md	111	88e74a7f1bed	36c5d29b1e34	1	Costs a voice or music job from list prices
+skills/elevenlabs/pricing-and-quotas.md	111	88e74a7f1bed	9b69229647e2	1	Costs a voice or music job from list prices
 skills/elevenlabs/prompting-and-audio-tags.md	137	60f1d7d81763	4f68d19b65b8	2	Writes scripts and tags to direct the voice
 skills/elevenlabs/recipes.md	115	30916ac03300	7a30ddeb20f9	3	Picks the route and checks for each audio piece
 skills/elevenlabs/sound-effects.md	112	d71d331941b4	c4cb0302a41d	2	Prompts and checks effects and ambience loops
