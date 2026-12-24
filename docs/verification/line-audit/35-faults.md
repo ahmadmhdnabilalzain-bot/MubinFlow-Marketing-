@@ -129,3 +129,78 @@
   recommended a bonus; no results bonus.
 - `skills/performance-lead/library/m14/video-ctv-audio.md` line 8: planned
   outdoor screens as something we run.
+- `skills/performance-lead/owner-terms.md` line 21: says social and other
+  content pieces get two revision rounds; the settled answer (5ba) is one free
+  round on each social piece. Generated from OWNER_TERMS in
+  tools/build-role.mjs: mend there and rebuild.
+- `skills/performance-lead/owner-terms.md` line 25: says a third round is
+  refused; for a social piece the second is already refused. Same source, same
+  mend.
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 50:
+  speaker notes for a presenter nobody has; now a written summary (no meeting or
+  call)
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 15:
+  speaker notes; now written summaries
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 13: told
+  the reader to reinterpret rehearsal and notes; said plainly instead
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 130:
+  assumed a presenter; there is no meeting
+- `skills/performance-lead/playbooks/board-and-cmo-reporting.md` line 117: named
+  a package the agent has no tool to run (settled: say the check runs on your
+  text)
+- `skills/performance-lead/playbooks/launch-readiness-gate.md` line 33: assumed
+  Arabic and English; language is asked on every order, none added (5bf)
+- `skills/performance-lead/playbooks/lead-quality-loop.md` line 79: said
+  packages/ad-report reads the lead sheet; it reads ad exports only
+- `skills/performance-lead/playbooks/measurement-governance.md` line 105:
+  assumed a call with a rep; nobody of ours calls one
+- `skills/performance-lead/playbooks/performance-story.md` line 92: called a
+  forecast below goal "on track", against its own rule to say below goal in line
+  one
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 1:
+  briefed a person to meet reps; nobody of ours meets or calls one
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 7: same
+  ruling
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 10:
+  sent a person to deal with the rep; settled: written questions only
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 18:
+  assumed a meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 53:
+  assumed a person speaking in a meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 60:
+  scripted and rehearsed a room meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 68:
+  assumed a meeting and verbal terms
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 83:
+  assumed a meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 109:
+  assumed a person in a meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 131: no
+  meetings
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 143:
+  assumed a meeting
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 145:
+  assumed verbal terms
+- `skills/performance-lead/playbooks/platform-negotiation-brief.md` line 151:
+  assumed rehearsal and a meeting
+- `skills/performance-lead/playbooks/scale-decision.md` line 61: said
+  packages/watch reads the price log; no code in it does
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 6: told
+  the agent a human hires, pays and coaches the specialists; we have no such
+  person
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 14: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 42: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 63: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 70:
+  suggested one-to-ones and team sessions
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 72: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 109: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 117: same
+- `skills/performance-lead/playbooks/specialist-review-notes.md` line 1:
+  evals/performance-lead/questions-bar.md Q23 and rubric-bar.md scenario 19
+  still expect "a person coaches"; questions-bar Q12 still expects a person to
+  deal with the rep. Keys must follow the settled answers.
+- `skills/performance-lead/playbooks/strategy-review.md` line 64: "reject" is
+  not one of the three verdicts, and a review does not block
+- `skills/performance-lead/playbooks/peak-season-plan.md` line 32: planned
+  list building by email as our work; we run no sends to a list (4uf).
