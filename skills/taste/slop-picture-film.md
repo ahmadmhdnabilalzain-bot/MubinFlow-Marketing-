@@ -57,10 +57,13 @@ rules are in [compliance](../compliance/SKILL.md).
 
 ## Review method
 
-1. Scrub at one-second steps, then at every cut. [judgment]
-2. Look at 100% on faces, hands, text and edges.
-3. Mute and watch; then listen with eyes shut.
-4. A second agent repeats on different frames.
+1. A film: read its full written watch and the code-measured figures,
+   second by second and at every cut. No frames are cut for a Claude
+   seat (4ox). [judgment]
+2. A picture: look at 100% on faces, hands, text and edges.
+3. A film: judge the sound notes without the picture notes, then the
+   picture notes without the sound.
+4. A second agent repeats without seeing the first log.
 5. Log each tell, the fix and who confirmed it.
 
 Done when the log has no open item.
