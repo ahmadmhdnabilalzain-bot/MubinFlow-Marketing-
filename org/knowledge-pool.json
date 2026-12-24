@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250142
+   "bytes": 11250228
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6131316
+   "bytes": 6131402
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525522
+   "bytes": 10525833
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572378
+   "bytes": 6572464
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168741
+   "bytes": 11168827
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174966
+   "bytes": 10175052
   },
   "website/order-steps": {
    "files": 61,
@@ -32237,9 +32237,9 @@
      "competitor-watch.md": [
       "Playbook: competitor watch",
       "Verified: 2026-12-14 (Meta Ad Library help re-r...",
-      "4e9af0cf073cf088",
+      "217d13037d4c107c",
       "craft",
-      12123
+      12209
      ],
      "content-pillars-campaigns.md": [
       "Playbook: content pillars and campaign ideas",
@@ -40505,9 +40505,9 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "49fcdb32557be0d6",
+      "80936bf869b880ad",
       "craft",
-      8204
+      8402
      ],
      "stories.md": [
       "Playbook: Instagram Stories",
@@ -44024,9 +44024,9 @@
      "new-client-baseline.md": [
       "Playbook: set up the watch for a new client",
       "A client's `research-dossier` is signed. Output...",
-      "47756daa7d802909",
+      "368d2cca3189701b",
       "craft",
-      2450
+      2477
      ],
      "ramadan-quarter.md": [
       "Playbook: the Ramadan quarter",

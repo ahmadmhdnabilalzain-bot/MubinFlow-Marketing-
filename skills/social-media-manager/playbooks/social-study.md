@@ -22,12 +22,15 @@ public read of accounts and its video reader, the sizing.
 1. Read the entry for the client's category in
    `org/category-rivals.json` for the client's city: five accounts, each
    with its handle, site, why it works and the post ids already studied.
-   None for that city: write "no entry for this city yet" and ask for it
-   to be built; another city's list never stands in.
+   The study step picks it (`tools/social-study.mjs --category --city`,
+   filed in `rivals.json`). None for that city: write "no entry for this
+   city yet", then find and open five rivals of the sector in that city
+   as part of this order's study and file them in the client's folder
+   with the opened pages. Never invent one; if fewer exist, say so.
+   Another city's list never stands in.
 2. Check `asOf`. An entry older than 45 days is stale: ask the
    trend-analyst to refresh it (its playbook `refresh-category-rivals`)
-   and wait for the strategist's signature before you use it. A
-   category with no entry is built once, on first use, the same way.
+   and wait for the strategist's signature before you use it.
 3. Cite the entry and the studied post ids; re-read a rival post only
    where the client's gap needs it. Write the client's gap against
    the five, not a new rival search.

@@ -2287,21 +2287,21 @@
   ]},
   {"file":
    "competitor-watch.md",
-   "hash":"6ee10cfe1b",
+   "hash":"aac6b1f695",
    "tags":[
-   "rivals","page","read","date","library","month","lists","reviews"
+   "rivals","pages","read","date","library","month","lists","reviews"
   ],"sections":[
    [1,1,"Playbook: competitor watch"],
    [9,2,"Trigger"],
-   [24,2,"Inputs"],
-   [39,2,"What is public, and what is not"],
-   [70,2,"Steps"],
-   [152,2,"Alert thresholds: when it cannot wait for the month"],
-   [173,2,"Decision points"],
-   [192,2,"Quality gate"],
-   [204,2,"Failure modes"],
-   [215,2,"Effort"],
-   [220,2,"Choosing"]
+   [25,2,"Inputs"],
+   [40,2,"What is public, and what is not"],
+   [71,2,"Steps"],
+   [153,2,"Alert thresholds: when it cannot wait for the month"],
+   [174,2,"Decision points"],
+   [193,2,"Quality gate"],
+   [205,2,"Failure modes"],
+   [216,2,"Effort"],
+   [221,2,"Choosing"]
   ]},
   {"file":
    "content-pillars-campaigns.md",

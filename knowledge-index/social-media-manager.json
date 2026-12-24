@@ -2900,29 +2900,29 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"03519d9c40",
+   "hash":"79e5b46036",
    "tags":[
-   "post","rivals","reads","account","best","client's","client","study"
+   "post","rivals","reads","account","best","client's","study","client"
   ],"sections":[
    [1,1,"Playbook: the social study, the client and five rivals,…"],
    [3,2,"Trigger"],
    [14,2,"Inputs"],
    [20,2,"Take the five rivals from the stored list"],
-   [38,2,"Download the last 30 posts of each account"],
-   [48,2,"A report per piece"],
-   [58,2,"Read everything, videos included"],
-   [77,2,"Mark the faults"],
-   [97,2,"Gaps, repetition, dullness"],
-   [111,2,"The visual report"],
-   [118,2,"The bar: beat both, in every content type"],
-   [133,2,"The plan from the study"],
-   [141,2,"Quality gate"],
-   [150,2,"Failure modes"],
-   [157,2,"Worked example"],
-   [161,2,"Platform limits on the study (read 2026-12-14)"],
-   [171,2,"Advanced method: the bar"],
-   [178,2,"Traps"],
-   [186,2,"Choosing (additional)"]
+   [41,2,"Download the last 30 posts of each account"],
+   [51,2,"A report per piece"],
+   [61,2,"Read everything, videos included"],
+   [80,2,"Mark the faults"],
+   [100,2,"Gaps, repetition, dullness"],
+   [114,2,"The visual report"],
+   [121,2,"The bar: beat both, in every content type"],
+   [136,2,"The plan from the study"],
+   [144,2,"Quality gate"],
+   [153,2,"Failure modes"],
+   [160,2,"Worked example"],
+   [164,2,"Platform limits on the study (read 2026-12-14)"],
+   [174,2,"Advanced method: the bar"],
+   [181,2,"Traps"],
+   [189,2,"Choosing (additional)"]
   ]},
   {"file":
    "stories.md",

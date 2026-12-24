@@ -12,10 +12,11 @@ For a new social-media client, once after payment and intake, from the
 signed `client-brief` alone: cite the stored top five of its category for
 the client's own city (`org/category-rivals.json`) and add only the
 client's gap; no rival search is made. None for that city: write "no entry
-for this city yet" and ask for it to be built. After that, the first
-working week of each month, before the Social Media Manager plans the
-calendar and the PPC Specialist the paid plan. Earlier when a client or
-the Performance Lead reports a rival move that cannot wait.
+for this city yet", then find and open five rivals there as part of the
+order, file them with the opened pages and never invent one. After that,
+the first working week of each month, before the Social Media Manager
+plans the calendar and the PPC Specialist the paid plan. Earlier when a
+client or the Performance Lead reports a rival move that cannot wait.
 
 For the agency's own research, also read Altara
 (https://altarasocial.ae), the direct rival the owner named on 23

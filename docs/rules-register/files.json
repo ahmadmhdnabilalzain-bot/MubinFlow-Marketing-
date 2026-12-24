@@ -84460,12 +84460,12 @@
   },
   {
    "id": "skills/marketing-strategist/playbooks/competitor-watch.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "never ask a customer or an employee of a rival for ",
-    "anything. ⏎ - **Pretext**: the agency never gets a rival's ",
-    "information under a"
+    "order, file them with the opened pages and never invent ",
+    "one. After that, ⏎ never ask a customer or an employee of ",
+    "a rival for anything."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100602,7 +100602,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/social-study.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content",
    "words": [
     "holds for the client's category. You do not search for ",

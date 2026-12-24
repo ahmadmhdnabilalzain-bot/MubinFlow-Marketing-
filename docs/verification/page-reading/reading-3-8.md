@@ -277,3 +277,11 @@ scratch copies; it found both.
 - said: every picture is own, licensed or built
 - says: every picture is the client's own or built by us
 - rule: no stock; the reviewer's copy of the same list
+
+### Rivals with no list (lead ruling)
+
+- social-study, competitor-watch, new-client-baseline: said write "no
+  entry" and ask for a list; says find and open five rivals in that
+  city, file them with the pages, never invent one.
+- tools/social-study.mjs picks by city (`--category --city`) and files
+  rivals.json; stand-in test tools/social-study-rivals.test.mjs.

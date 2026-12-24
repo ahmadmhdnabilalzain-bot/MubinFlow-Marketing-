@@ -10,6 +10,7 @@
 // through the usage gateway (job INT-social-study, service
 // social-content). Nothing is written to the profile.
 //   node tools/social-study.mjs --ig <handle> [--fb <page>] --out <dir>
+//     --category <sector> --city <client's city>
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -18,6 +19,7 @@ import { collectInstagram, collectFacebook } from
 import { askClaude, FAL_COSTS, falAsk, openJob, watchReel } from
   './social-study-read.mjs';
 import { agree, sheetText } from './social-study-agree.mjs';
+import { pickRivals } from './lib/rivals.mjs';
 
 const require = createRequire(import.meta.url);
 
@@ -41,6 +43,25 @@ export function parseArgs(argv) {
   }
   if (!o.ig || !o.out) throw new Error('needs --ig <handle> and --out <dir>');
   return o;
+}
+
+const RIVALS = new URL('../org/category-rivals.json', import.meta.url);
+
+/** The rivals of this order, filed in its folder. With no stored entry
+    for the client's city, the seat is handed the search itself. */
+export function rivalStep({ category, city, out }) {
+  if (!category || !city) throw new Error('needs --category and --city');
+  const file = JSON.parse(fs.readFileSync(RIVALS, 'utf8'));
+  const { entry, note } = pickRivals(file, category, city);
+  const got = entry
+    ? { category, city, accounts: entry.accounts }
+    : { category, city, accounts: [], note,
+      task: `Find and open five ${category} rivals in ${city}; file each `
+        + 'here with the pages opened. Never invent one; if fewer '
+        + 'exist, say so.' };
+  fs.writeFileSync(path.join(out, 'rivals.json'),
+    JSON.stringify(got, null, 1));
+  return got;
 }
 
 export function reportTask(parts) {
@@ -70,11 +91,14 @@ async function reels(dir, posts, ask, log) {
   return parts;
 }
 
-export async function main(argv, ask) {
+const chromium = () => require('playwright').chromium.launch();
+
+export async function main(argv, ask, launch = chromium) {
   const a = parseArgs(argv);
   fs.mkdirSync(a.out, { recursive: true });
+  const rivals = rivalStep(a);
   openJob(path.join(a.out, 'jobs'));
-  const b = await require('playwright').chromium.launch();
+  const b = await launch();
   const log = [];
   const ig = await collectInstagram(b, a.ig, a.out);
   const fb = a.fb ? await collectFacebook(b, a.fb, a.out) : null;
@@ -83,6 +107,7 @@ export async function main(argv, ask) {
     .map((f) => path.join(a.out, f)).filter(fs.existsSync);
   const parts = ig.posts.map((p, i) => ({ title: `Post ${i + 1} facts`,
     text: factsOf(p, i) }));
+  parts.push({ title: 'Rivals of the order', text: JSON.stringify(rivals) });
   parts.push(...await reels(a.out, ig.posts, ask, log));
   if (fb) parts.push({ title: 'Facebook page plugin', text: fb.text });
   const r = await askClaude({ task: reportTask(parts), stills });
