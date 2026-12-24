@@ -16,9 +16,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"4ae065f51c",
+   "hash":"d45015057b",
    "tags":[
-   "round","client","never","work","hours","terms","free","owner"
+   "round","client","never","work","hours","price","terms","free"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
@@ -337,9 +337,9 @@
   ]},
   {"file":
    "plan-review.md",
-   "hash":"be6e748059",
+   "hash":"d9ef6ac23d",
    "tags":[
-   "every","asset","plan","fails","item","pass","rows","words"
+   "every","asset","plan","fails","item","pass","person","real"
   ],"sections":[
    [1,1,"Checklist: plan review"],
    [7,2,"Must pass"],
@@ -622,19 +622,19 @@
   ]},
   {"file":
    "wahat-cinema-review.md",
-   "hash":"6681052258",
+   "hash":"0c807ce262",
    "tags":[
-   "shots","owner","arabic","change","film","line","cinema","held"
+   "shots","owner","change","film","line","arabic","cinema","held"
   ],"sections":[
    [1,1,"Example: Wahat Clinics, 45-second cinema film"],
    [9,2,"Verdict: return"],
    [19,2,"Fix list, by timecode and owner"],
-   [45,2,"Shot 7, the hero hand"],
-   [59,2,"The mix"],
-   [66,2,"The voice"],
-   [72,2,"The Arabic"],
-   [77,2,"The entry (held)"],
-   [83,2,"Quality line"]
+   [44,2,"Shot 7, the hero hand"],
+   [58,2,"The mix"],
+   [65,2,"The voice"],
+   [71,2,"The Arabic"],
+   [76,2,"The entry (held)"],
+   [82,2,"Quality line"]
   ]},
   {"file":
    "zahra-batch-under-deadline.md",
@@ -827,9 +827,9 @@
   ]},
   {"file":
    "fault-catalogue.md",
-   "hash":"3deaf6a730",
+   "hash":"1c545661d0",
    "tags":[
-   "cure","shows","major","code","critical","shot","faults","picture"
+   "cure","shows","major","code","shot","critical","faults","picture"
   ],"sections":[
    [1,1,"The catalogue of faults"],
    [14,2,"How to read a row"],
@@ -1087,7 +1087,7 @@
   ]},
   {"file":
    "voice-and-likeness-stop.md",
-   "hash":"53b1ecab18",
+   "hash":"296d478cdf",
    "tags":[
    "consent","voice","stop","file","person","like","name","record"
   ],"sections":[
@@ -1588,9 +1588,9 @@
   ]},
   {"file":
    "accept-voice-effects-music.md",
-   "hash":"3b459a1d4f",
+   "hash":"d3ebf9824a",
    "tags":[
-   "audio","voice","test","file","read","sound","track","blocked"
+   "voice","audio","test","read","sound","track","blocked","match"
   ],"sections":[
    [1,1,"Playbook: accept or refuse a voice, effect or music ass…"],
    [3,2,"Trigger"],

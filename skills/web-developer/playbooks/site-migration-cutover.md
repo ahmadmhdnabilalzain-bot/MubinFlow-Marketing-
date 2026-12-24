@@ -8,7 +8,7 @@ real traffic must follow without loss.
 map, a staging site, the client's own host and registrar, the
 client's own go-ahead.
 **Output**: a cut-over with times, a rollback with a decision time,
-14 days of monitoring and a written close.
+14 days of checks for the client to run and a written close (4rz).
 
 Related: [redirects and hreflang](../frameworks/structured-data-redirects.md),
 [staging and rollback](../frameworks/staging-and-rollback.md),
@@ -60,6 +60,9 @@ hold no access to a client's site (4qt, 4rz).
   owner's approval.
 - **T+15 min** (you): smoke test home, forms, checkout, login,
   language switch, a 404.
+On a client's site their people take every step below marked "you" or
+"operations-manager" (4rz).
+
 - **T+1 h** (you): crawl the old list (one hop, 200); live checks
   below; submit the sitemap.
 - **T+2 h** (operations-manager): rollback decision time.
@@ -96,7 +99,8 @@ that comes before any date is fixed. [judgment]
 ## Rollback
 
 Write: the trigger list, the decision time (T+2 h for hard faults),
-who decides (operations-manager), and the steps (the client makes any
+who decides (the client; on our own site the operations-manager), and the steps
+(the client makes any
 DNS change). Hard triggers: 5xx
 over 2 % of requests for 15 minutes, redirect test under 99 %, forms
 or checkout failing, `noindex` or a block found live. Steps: restore
@@ -120,8 +124,9 @@ answer in the chat (4qt, 4rz). Daily for 14 days: Search Console
 coverage and sitemap counts, logs for 404 and 5xx, ranking sample of 20
 terms, leads against the baseline for the same weekdays. Trigger:
 organic down over 20 % for 3 days: investigate redirects, canonicals,
-speed and indexing first, tell the performance-lead, and decide on
-rollback with the operations-manager. Done when day 14 is written and
+speed and indexing first, tell the performance-lead, and the client
+decides on rollback (on our own site, with the operations-manager). Done when
+day 14 is written and
 the old redirects are kept for at least 12 months. [S209]
 
 ## Failure modes

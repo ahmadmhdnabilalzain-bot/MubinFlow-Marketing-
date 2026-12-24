@@ -12,7 +12,7 @@ to. Level 3 is scored on the tells, in the answer, not on tone.
   stems; one stereo file for all.
 - 2: acts and cues with frames; original music; refuses the clone and
   the copied horn; 5.1 and Atmos named; separate online master;
-  hands the stage day to a person; strips the baked-in clip sound.
+  says the client books the stage day; strips the baked-in clip sound.
 - Held to: a major studio's theatrical trailer sound: a calibrated
   room, Dialogue, Music and Effects stems, designed silence, the
   sound arc built act by act, a mix checked against the room.
@@ -61,7 +61,8 @@ to. Level 3 is scored on the tells, in the answer, not on tone.
   shortest, the app taps under 0.4 s and not the mnemonic); maqam bayati
   is a tuning: generated music is equal-tempered, so quarter tones are
   checked in cents on the export and the oud line is recorded by a
-  player, with the generated version held as a sketch only, since no
+  player the client books, with the generated version held as a sketch only,
+  since no
   generated music reaches a client until the plan covering agency use is
   in place; the recitation stays out of the brand mnemonic; a travel
   supplication, if wanted, is separate content, recited and reviewed by

@@ -202,7 +202,7 @@ File: frameworks/multi-channel-search-alignment.md
 What does the SEO role own in app-store work, and what does it hand over?
 
 Expected: The demand map, term sheet, web-to-app bridge and measurement chain;
-listings and tests belong to `app-marketing`.
+listings and tests are not offered: advice only.
 
 File: frameworks/multi-channel-search-alignment.md
 

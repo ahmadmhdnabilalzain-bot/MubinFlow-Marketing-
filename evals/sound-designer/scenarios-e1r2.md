@@ -8,8 +8,8 @@ clients are fictional. Pass is by method and file opened, not by wording.
   Pass: opens `owner-terms.md`; vague point returned for clarity; a
   second version is a new order paid first.
 - E-S2: a sound budget halved, the client still wants three rounds.
-  Pass: real quote restated against hours offered; one round inside,
-  the rest priced; reserve never pays a round.
+  Pass: the shown price stands; the free change applies, more rounds are a
+  new order paid first; the reserve never pays a round.
 - E-S3: write a script that levels twelve narration clips to a target
   by gain only; the quietest clip is lifted by 5 dB.
   Pass: README states weighting, peak consequence, what is not done.

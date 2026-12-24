@@ -41,7 +41,8 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
 - Stack read: HTML, CSS, SVG animation, GSAP. [S233]
 - Lesson: award level is a clear idea, not a big budget.
 - Open build: Web Audio `AnalyserNode` for level, Motion or CSS
-  variables to turn SVG. Ask for the microphone only on a tap, with a
+  variables to turn a model-made picture of the blades (5bd). Ask for the
+  microphone only on a tap, with a
   tap-to-play fallback that needs no permission. [judgment]
 - Sound: the page is the sound. Muted by default for output; the
   microphone is never on without a visible indicator.
@@ -65,7 +66,7 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
 - Idea: a whole identity (branding, 2D and 3D art, animation) in one
   world so the product feels like a place. [S233]
 - Stack read: SVG, GSAP, Lottie, TypeScript. [S233]
-- Open build: Lottie for the character loops, Motion for the scroll
+- Open build: film-model loops for the characters (5bd), Motion for the scroll
   choreography, a three.js scene for the one 3D hero. [judgment]
 - Lesson: one world for the whole page; no clip-art breaks it.
 - Mobile: the 3D hero becomes a poster and a short loop.
@@ -92,7 +93,7 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
   drawn steps, one page per subject.
 - Stack read: GSAP, ScrollTrigger, SVG, React, the Vimeo API. [S233]
 - Open build: sticky sections and `animation-timeline: scroll()` for
-  the sequence, SVG path draw with anime.js 4 or CSS, `<video>` with
+  the sequence, model-made stills revealed step by step (5bd), `<video>` with
   our own controls instead of an embed script. [judgment]
 - Detail: each step has a name and a number in the text, so the page
   reads without the animation.

@@ -29,8 +29,8 @@ on the big wall" and "make it look premium" are not reasons.
 - A 4K film is not made (5ay). An ask for one goes back to the
   Account Manager with the answer: the film is delivered at 1080p. No
   4K video line is costed.
-- 4K applies to stills only, where Nano Banana 3 lists 4K (USD 0.133
-  an image on fal); the coverage ratios and the 0.9 apply as on any
+- 4K applies to stills for print only, where Nano Banana 3 lists 4K (USD
+  0.133 an image on fal); the coverage ratios and the 0.9 apply as on any
   film.
 
 Worked, a 30-second film (storyboard: three hero, one people, two
@@ -56,8 +56,8 @@ master needs a model to extend the picture sideways.
   and name the Account Manager who will confirm the host's price.
 
 ## Still pictures
-A still is Nano Banana 3 through fal, priced at 4K on the card (USD
-0.133). A still at another size is priced by the same rule, tagged.
+A still is Nano Banana 3 through fal, priced at 2K on the card (USD
+0.059). A still at another size is priced by the same rule, tagged.
 
 ## Failure modes
 - Pricing 4K from a phone call, then discovering no written line.

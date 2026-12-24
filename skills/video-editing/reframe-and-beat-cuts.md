@@ -1,5 +1,12 @@
 # Reframing a master edit and cutting on the beat
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when one master edit must leave as 9:16, 4:5 and 1:1, when cuts
 must sit on the music, or when a human editor will open the edit. The
 order options are `reframe`, `beats` and `handoff` in the reel's

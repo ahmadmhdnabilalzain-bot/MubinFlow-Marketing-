@@ -135,8 +135,9 @@ File: `frameworks/data-and-confidentiality.md`
 Level: basic
 How does the agency treat a client's request for exclusivity?
 
-Expected answer: Never free: priced from the forgone gross profit, limited to
-a named list, one sector in one emirate, for the SOW term; a blanket 'no
+Expected answer: Never free: the forgone gross profit goes to the owner,
+who sets any price; limited to a named list, one sector in one emirate, for the
+SOW term; a blanket 'no
 competing campaigns' clause is declined and replaced by a conflicts clause.
 File: `frameworks/data-and-confidentiality.md`
 
@@ -243,9 +244,9 @@ Level: selection
 A client owes AED 33,000 on an unpaid new order, 40 days late, with a
 signed approval email. Which route?
 
-Expected answer: Chase ladder to day 21 demand with five days, then payment
-order on the written right. Not DIFC arbitration (cost outweighs the sum), not
-a travel ban (heavy for a client in the same market).
+Expected answer: None: work starts only after payment in full, so nothing
+is owed and nothing is chased; the order stays unstarted. Not DIFC
+arbitration, a payment order or a travel ban.
 File: `frameworks/collections-and-disputes.md`
 
 ### Q25

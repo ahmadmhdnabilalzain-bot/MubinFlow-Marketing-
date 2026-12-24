@@ -86,7 +86,7 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"cd0813b997",
+   "hash":"e3e43a5cfe",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "geo-decision-test.md",
-   "hash":"96646b37e5",
+   "hash":"2d44f5aa52",
    "tags":[
    "questions","verdicts","prompt","invest","pilot","search","test",
    "answer"
@@ -197,7 +197,7 @@
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"100c80bed2",
+   "hash":"de638ee5b9",
    "tags":[
    "page","campaign","client","answers","budget","conversion","listed",
    "overviews"
@@ -372,7 +372,7 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"d8127acfdb",
+   "hash":"55fa9c5c38",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
@@ -382,33 +382,33 @@
    [18,2,"Method"],
    [42,2,"Choosing"],
    [58,2,"Roundups and comparison posts"],
-   [78,2,"Link and mention rules read from Google, 2026-12-14"],
-   [96,2,"Advanced methods"],
-   [115,2,"More Choosing"],
-   [127,2,"More traps"],
-   [134,2,"Rules"],
-   [143,2,"Failure modes"]
+   [79,2,"Link and mention rules read from Google, 2026-12-14"],
+   [97,2,"Advanced methods"],
+   [116,2,"More Choosing"],
+   [128,2,"More traps"],
+   [135,2,"Rules"],
+   [144,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "audit.md",
-   "hash":"b421483fbc",
+   "hash":"6c56da2872",
    "tags":[
-   "access","facts","page","search","check","steps","test","arabic"
+   "facts","page","access","search","check","steps","test","arabic"
   ],"sections":[
    [1,1,"Playbook: AI visibility audit"],
    [6,2,"Inputs"],
-   [12,2,"Steps"],
-   [48,2,"Settings and commands, read or run 2026-12-14"],
-   [73,2,"Advanced methods"],
-   [87,2,"More Choosing"],
-   [98,2,"More traps"],
-   [105,2,"Decision points"],
-   [113,2,"Quality gate"],
-   [118,2,"Output"],
-   [125,2,"Failure modes"],
-   [132,2,"Choosing the depth"]
+   [13,2,"Steps"],
+   [49,2,"Settings and commands, read or run 2026-12-14"],
+   [74,2,"Advanced methods"],
+   [88,2,"More Choosing"],
+   [99,2,"More traps"],
+   [106,2,"Decision points"],
+   [114,2,"Quality gate"],
+   [119,2,"Output"],
+   [126,2,"Failure modes"],
+   [133,2,"Choosing the depth"]
   ]},
   {"file":
    "first-90-days.md",

@@ -27,7 +27,8 @@ buy-out are in
 4. **Ask rights before the final**: term, territory (UAE or wider),
    media, exclusivity and category conflict (a voice already known for a
    competitor), and whether the recording may train or clone a voice.
-   No clone without written consent naming that use.
+   We clone no real person's
+   voice.
 5. **Direct** with one line per note, in terms of effect ("slower, a
    smile, lean on the price"), not mechanics. Generate three takes per
    direction and keep the director's pick and a safe one.
@@ -37,8 +38,8 @@ buy-out are in
 ## Human or generated
 
 Our voice is generated (ElevenLabs, Eleven v4). We hire no human voice
-actor: a human voice is the client's own recording file. A cloned real
-voice needs the person's written consent and a read of the tool's terms.
+actor: a human voice is the client's own recording file. No real
+person's voice is cloned, consent or not.
 [judgment]
 
 ## Trap
@@ -56,5 +57,4 @@ list. Cast each language on its own.
   needs the licence read and the disclosure rule (compliance pack,
   `ai-generated-content.md`); does not fit a film that depends on
   acting.
-- **Cloning a person** fits only with written consent; never as a
-  shortcut for missing consent.
+- **Cloning a person**: never, with consent or without.

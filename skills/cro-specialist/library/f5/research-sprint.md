@@ -9,14 +9,13 @@ Map: steps from "Steps"; the gate from "Quality gate"; the hand-in from
 
 ## Inputs
 
-Access to analytics and the search log, the client's existing call notes,
-chats and reviews from recent buyers (names removed), the list of pages and menu
-labels, the business
-question in one line ("why do paid visitors not book?"). Frameworks used:
-[research-led model](research-led-model.md),
-[JTBD](jtbd-and-language-mining.md), [site search](site-search-analysis.md),
-[segmentation](segmentation.md), [card and tree
-tests](card-sorting-and-tree-tests.md), [first-click and
+Analytics and search log exports sent in the chat, the client's existing
+call notes, chats and reviews from recent buyers (names removed), the
+list of pages and menu labels, the business question in one line ("why
+do paid visitors not book?"). Frameworks used: [research-led
+model](research-led-model.md), [JTBD](jtbd-and-language-mining.md),
+[site search](site-search-analysis.md), [segmentation](segmentation.md),
+[card and tree tests](card-sorting-and-tree-tests.md), [first-click and
 five-second](first-click-and-five-second.md).
 
 ## Steps
@@ -45,8 +44,8 @@ five-second](first-click-and-five-second.md).
 ## Decision points
 
 - No buyer records: skip the force ranking and say so.
-- Under 3,000 visits a month: skip tree test and maps; do steps 1, 2,
-  4 and 6 with 5 task-visitor runs.
+- Under 3,000 visits a month: skip tree test and maps; do steps 1
+  to 4 and 6 with 5 task-visitor runs.
 - Tree test mean success under 60 percent: the menu is the first
   fix; hold page tests until it is fixed.
 - Results contradict the owner: show the quotes and the numbers; the

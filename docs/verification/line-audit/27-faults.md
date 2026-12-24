@@ -211,3 +211,155 @@
   shown to the client; now to the managing director. Rule 4bn.
 - skills/google-data/youtube-terms-errors.md (page reading, reading-4): said ask
   counsel; now do not do the thing; show no rate. Rule 4er.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/graphic-designer/examples/daleel-banners.md L47: was "the price
+  follows at one second."; now "the price follows at 2.5 seconds.". Why:
+  contradiction within the page (minor).
+- skills/graphic-designer/examples/incident-qahwa.md L38: was "The printer is
+  told by the account lead to hold the flyer batches; the designer does no...";
+  now "The account lead asks the client to have the printer hold the flyer
+  batches; nobody of...". Why: nobody of ours contacts a vendor; contacting
+  real people goes to the owner.
+- skills/graphic-designer/examples/incident-qahwa.md L9: was "3 roadside
+  screens (8-second slots)"; now "3 roadside screen files the client runs
+  (8-second slots)". Why: no outdoor adverts as a service (advice only).
+- skills/graphic-designer/examples/mazaya-sale-conflicts.md L48: was "offers
+  the unchanged signed claim, says the change is a new order, paid first, and
+  asks"; now "offers the unchanged signed claim, says the change uses the free
+  round if unused and is...". Why: one free round per social piece; no change
+  orders.
+- skills/graphic-designer/examples/rimal-carousel.md L81: was "6 columns of
+  112, gutters 24."; now "6 columns of 136, gutters 24.". Why: internal
+  arithmetic fault.
+- skills/graphic-designer/examples/rimal-carousel.md L88: was "- Slide 1: green
+  field, amber crescent 220 px top right, headline Inter 700 96/105 crea...";
+  now "- Slide 1: green field, a cream card with a large "4" (minutes), amber
+  crescent 220 px...". Why: contradiction within page (thumb-stop device lost).
+- skills/graphic-designer/examples/rimal-carousel.md L120: was "- Icons and
+  illustrations: crescent line art, source drawn in-house; licence agency
+  wor..."; now "- Icons and illustrations: crescent line art, source a picture
+  model (Nano Banana 3), c...". Why: code never draws symbols or illustrations.
+- skills/graphic-designer/examples/sahaab-variations.md L48: was "Copy asset
+  whose hook is shown: `sah_c0310_img_4x5_en_v1`."; now "Copy asset whose hook
+  is shown: `sah_c0311_img_4x5_en_v1`.". Why: contradiction within page.
+- skills/graphic-designer/examples/tharwa-data-post.md L72: was "6 columns of
+  160, gutters 20."; now "6 columns of 135, gutters 22.". Why: internal
+  arithmetic fault.
+- skills/graphic-designer/examples/tharwa-data-post.md L79: was "a bar 960 x 56
+  at y = 760, filled 576 px amber (60%)"; now "a bar 920 x 56 at y = 760,
+  filled 552 px amber (60%)". Why: 7 words at most on a static ad or post.
+- skills/graphic-designer/examples/tharwa-data-post.md L85: was "headline "3 من
+  كل 5 عملاء جدد لم يسجلوا بعد" (3 of every 5 new clients had not register...";
+  now "headline "3 من 5 عملاء جدد لم يسجلوا" (3 of 5 new clients had not
+  registered);". Why: 7 words at most on a static ad or post.
+- skills/graphic-designer/examples/tharwa-data-post.md L111: was "statement in
+  the caption is dated and checked by Hessa, managing partner."; now "statement
+  in the caption is to be dated and confirmed by Hessa, managing partner
+  (open...". Why: never say a person checked something.
+- skills/graphic-designer/frameworks/brand-presence.md L139: was "add a panel
+  or use the reversed mark [judgment]."; now "move it to a quiet area or use
+  the reversed mark [judgment].". Why: no floating plate behind text over a
+  picture.
+- skills/graphic-designer/frameworks/design-system-governance.md L36: was "Done
+  when a second person makes an on-brand asset from the kit alone."; now "Done
+  when a second agent makes an on-brand asset from the kit alone.". Why: no
+  person on our side is ever waited for.
+- skills/graphic-designer/frameworks/hierarchy.md L30: was "24 px gutters,
+  column 112 px."; now "24 px gutters, column 136 px.". Why: internal
+  arithmetic fault.
+- skills/graphic-designer/frameworks/large-format-and-objects.md L137: was "-
+  Pedestrian poster or shelter: size from 2 to 3 m and allow 15 to 25 words
+  [judgment]...."; now "- Pedestrian poster or shelter: size from 2 to 3 m; the
+  headline stays at 7 words at mo...". Why: 7 words at most on a static ad or
+  post.
+- skills/graphic-designer/frameworks/large-format-and-objects.md L10: was
+  "outdoor media and permits are in the out-of-home pack."; now "outdoor media
+  and permits are in the out-of-home pack. Outdoor adverts are advice only...".
+  Why: no outdoor adverts as a service (advice only).
+- skills/graphic-designer/frameworks/licensing.md L63: was "Treat AI output as
+  possibly unprotectable: do not use it for a logo or the core brand a..."; now
+  "Treat AI output as possibly unprotectable: tell the client, and claim no
+  exclusive owne...". Why: logo symbol is designed by a picture model; "no
+  image model touches a logo" is wrong.
+- skills/graphic-designer/frameworks/licensing.md L74: was "Content Credentials
+  kept; the logo is hand-built, not AI."; now "Content Credentials kept; the
+  logo's lettering is made by code.". Why: logo symbol is designed by a picture
+  model; "no image model touches a logo" is wrong.
+- skills/graphic-designer/frameworks/print.md L106: was "Test on a blank dummy
+  cut from the stock: fold it, then turn the pages and read the fol..."; now
+  "Check the page order and folios on a folded imposition proof of the files
+  before release.". Why: no person on our side is waited for; never say a
+  person checked something.
+- skills/graphic-designer/frameworks/print.md L208: was "2. Order a physical
+  swatch of that film and put it beside the offset or screen master,..."; now
+  "2. Have the client order a swatch of that film and compare it with the
+  offset or screen...". Why: no person on our side; money goes to the owner.
+- skills/graphic-designer/frameworks/responsive-layout.md L92: was "- Figma:
+  auto layout,"; now "- Figma (the client's own; we hold no connection): auto
+  layout,". Why: no Figma connection.
+- skills/graphic-designer/frameworks/responsive-layout.md L98: was "- The
+  agent: writes the table and the frames' specification; a builder runs the
+  design..."; now "- The agent: writes the table and the frames' specification;
+  the site build follows it;". Why: no Figma connection.
+- skills/graphic-designer/frameworks/screens-at-distance.md L45: was "of the
+  screen height; confirm the reading distance on site."; now "of the screen
+  height; ask the client for the reading distance.". Why: no person on our
+  side; nobody of ours visits or meets.
+- skills/graphic-designer/frameworks/screens-at-distance.md L85: was "Test with
+  two phones before the event."; now "Ask the client to test it with two
+  phones.". Why: no person on our side; never say a person checked.
+- skills/graphic-designer/frameworks/screens-at-distance.md L132: was
+  "Photograph the screen from the real distance. If a line cannot be read in
+  the photograph,"; now "Ask the client for a photo of the screen from the real
+  distance. If a line cannot be re...". Why: no person on our side is waited
+  for.
+- skills/graphic-designer/frameworks/sector-government.md L41: was "improve it.
+  A proposed change goes to the Creative Director, who takes it to the
+  entity..."; now "improve it. A proposed change goes to the Creative Director,
+  who puts it to the client...". Why: nobody of ours contacts anyone;
+  contacting real people goes to the owner.
+- skills/graphic-designer/frameworks/sector-luxury.md L68: was "check the file
+  under the shop's lighting before printing the run."; now "ask the client to
+  view a proof under the shop's lighting before printing the run.". Why: no
+  person on our side; nobody of ours visits; never say a person checked.
+- skills/graphic-designer/frameworks/text-in-images.md L23: was "4. Text over
+  photographs needs a stable backing: a solid or gradient scrim of 40 to
+  60%..."; now "4. Text over photographs needs a stable backing: a quiet image
+  zone, or a soft gradient...". Why: no person on our side; never say a person
+  checked.
+- skills/graphic-designer/frameworks/text-in-images.md L47: was "check it on a
+  real phone before you call it legible."; now "check it at 360 px preview
+  before you call it legible.". Why: no person on our side; never say a person
+  checked.
+- skills/graphic-designer/frameworks/text-in-images.md L98: was "- Busy
+  photograph: gradient scrim, or a solid panel in a brand colour."; now "- Busy
+  photograph: gradient scrim, or move the text to a quiet area.". Why: no
+  floating plate behind text over a picture.
+- skills/graphic-designer/frameworks/tokens.md L46: was "5. Publish to the tool
+  the team uses (Figma variables, Canva brand kit and templates, a..."; now "5.
+  Publish as files the client can load (a JSON export; Figma or Canva kits are
+  the cli...". Why: no Figma connection.
+- skills/graphic-designer/frameworks/tokens.md L50: was "Done when a second
+  person can"; now "Done when a second agent can". Why: no Figma connection.
+- skills/graphic-designer/library/f1/free-tool-route.md L35: was
+  "[Canva](tools-canva-depth.md)"; now "[Canva](tools-canva-depth.md), only if
+  the client builds them". Why: no Figma connection.
+- skills/graphic-designer/library/f1/illustration.md L87: was
+  "`playbooks/ai-images.md` and `licensing.md` and say so to the client."; now
+  "`playbooks/ai-images.md` and `licensing.md`.". Why: client never sees how
+  work was made.
+- skills/graphic-designer/library/f1/layout-craft.md L10: was "document, a
+  deck, an email, a share image,"; now "document, a deck, a share image,". Why:
+  no email or bulk campaign service.
+- skills/graphic-designer/library/f1/marjan-pattern-and-mockup.md L29: was "a
+  short Node script wrote the star as 16 alternating points and tiled it 3 by 3
+  in SVG,..."; now "the star motif is made by an allowed picture model and
+  cleaned as a vector; Inkscape ti...". Why: code draws lettering only, never
+  symbols, backgrounds or patterns.
+- skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
+  team cut a second hero variant to get under it."; now "a second hero variant
+  was cut to get under it.". Why: no staff, no human team claimed.

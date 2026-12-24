@@ -48,7 +48,7 @@ ranking [judgment].
    ([Arabic and RTL evidence](../../frameworks/arabic-rtl-evidence.md)).
 4. Read installs per view; check that the winning variant does not lower
    day-7 retention (cohort read) for installs in the test window.
-5. Apply the winner; record in the rollout log
+5. Advise the client to apply the winner; record in the rollout log
    ([rollout and learning](../../playbooks/rollout-and-learning.md)).
 
 ## Choosing

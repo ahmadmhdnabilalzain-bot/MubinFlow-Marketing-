@@ -34,8 +34,8 @@ granted. A change to any is a new order.
 
 - A charity or public body with a tender form: follow its form and
   state scope in its terms.
-- A pitch: free pitching is a business decision, not a design one;
-  the Creative Director passes it up and the agency rule applies.
+- A pitch: no unpaid concept work; the full price is paid before any
+  concept.
 
 ## Trap
 

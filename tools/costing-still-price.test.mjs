@@ -1,4 +1,4 @@
-// The 4K still's price is written once, in org/packages.json. Every sum
+// The 2K still's price is written once, in org/packages.json. Every sum
 // in the costing pages is that price times its count.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -481,3 +481,71 @@ One line a fault: file, line after mending, said, now, why.
 - skills/blender/playbook-3d-routes.md line 124: said: "Quote from the proof
   run before promising a price"; now: "time the job; price is the catalogue's";
   why: 4qq: agents set no price.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/business-kit-designer/checklists/pre-handoff.md L3: was "A pass names
+  the file or the person who checked it."; now "A pass names the file or the
+  check that ran.". Why: never say a person checked; no person is waited for.
+- skills/business-kit-designer/examples/hadaf-book-plan.md L21: was "Ask the
+  printer for an 8-page signature,"; now "Have the client ask the printer for
+  an 8-page signature,". Why: nobody of ours contacts a vendor.
+- skills/business-kit-designer/examples/request-recorded-in-task.md L30: was "a
+  send outside the client's own users is a release a person makes."; now "a
+  send outside the client's own users needs the client's own release.". Why: no
+  person on our side is ever waited for.
+- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L32:
+  was "ask the landlord if the band can grow."; now "have the client ask the
+  landlord if the band can grow.". Why: nobody of ours contacts real people.
+- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L46:
+  was "Installer says "15 days"; asked in writing:"; now "Installer says "15
+  days"; the client asks in writing:". Why: nobody of ours contacts a vendor.
+- skills/business-kit-designer/examples/wahat-fleet-and-facade-sizing.md L51:
+  was "it lands Friday 1 October. We ask, and never promise the date."; now "it
+  lands Friday 1 October. The client asks; we never promise the date.". Why:
+  nobody of ours contacts a vendor.
+- skills/business-kit-designer/examples/warda-small-budget-triage.md L18: was
+  "the menu is a free digital price list."; now "the menu is a digital price
+  list.". Why: no page or agent states "free" for our service.
+- skills/business-kit-designer/examples/warda-small-budget-triage.md L21: was
+  "## Free digital kit"; now "## Digital kit, no print cost". Why: no page or
+  agent states "free" for our service.
+- skills/business-kit-designer/examples/warda-small-budget-triage.md L40: was
+  "so no spare day: ask the printer in writing for the date,"; now "so no spare
+  day: the client asks the printer in writing for the date,". Why: nobody of
+  ours contacts a vendor.
+- skills/business-kit-designer/frameworks/arabic-setting-and-kashida.md L198:
+  was "- Ragged right, no justification:"; now "- Ragged left, aligned right,
+  no justification:". Why: contradicts another line on the page.
+- skills/business-kit-designer/frameworks/bilingual-options.md L21: was "check
+  the spine with the printer."; now "state the spine side in the print spec.".
+  Why: nobody of ours contacts a vendor.
+- skills/business-kit-designer/frameworks/card-library-uae-sectors.md L167: was
+  "Not for: a client with no Arabic reader to check the other face."; now "Not
+  for: a client who did not choose Arabic.". Why: Who does the work (Arabic
+  checked by tools and agents) / never refuse, never drop a language.
+- skills/business-kit-designer/frameworks/formats-and-libraries.md L61: was
+  "our own IDML templates; an IDML of this job needs an outside designer with
+  InDesign, a..."; now "our own IDML templates; we do not supply an IDML of
+  this job, and the PDF, SVG and EPS...". Why: Who does the work (no owner or
+  designer waited for, we hire no staff).
+- skills/business-kit-designer/frameworks/print-arithmetic.md L99: was "and ask
+  the account manager to confirm with the printer before the margin is fixed
+  [jud..."; now "and ask the client to confirm it with their printer before the
+  margin is fixed [judgment].". Why: Who does the work (no account person
+  waited for, nobody of ours calls a vendor).
+- skills/business-kit-designer/frameworks/sector-hospitality.md L63: was "Ask
+  the client for better pictures, or make generated ones with a disclosure
+  record, be..."; now "Ask the client for better pictures of the real place, or
+  lead with something else; a ge...". Why: Pictures (a real product is shown by
+  its own photograph).
+- skills/business-kit-designer/library/f2/colour-and-proofs.md L120: was
+  "Starting point: name one master (a Pantone number), buy a physical swatch,";
+  now "Starting point: name one master (a Pantone number), have the client buy
+  a physical swatch,". Why: Money spent goes to the owner / page contradiction.
+- skills/business-kit-designer/library/f2/finishes-reference.md L60: was "its
+  own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
+  own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
+  [S521...". Why: contradicts another page.

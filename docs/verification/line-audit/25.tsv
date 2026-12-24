@@ -48,7 +48,7 @@ skills/external/blender-simulation/PROVENANCE.md	52	667fb3067d33	-	0	blender-sim
 skills/external/blender-simulation/SKILL.md	49	17b9ec2b1a44	-	0	Sets up physics and bakes motion to keys
 skills/external/blender-video-editing/PROVENANCE.md	53	d7cb15dbe972	-	0	blender-video-editing: record source, licence and file hashes
 skills/external/blender-video-editing/SKILL.md	55	a1eb8ac9db06	-	0	Assembles a cut and tracks a camera
-skills/external/_bridge/SKILL.md	121	71766ef6ff1b	5432a6606bd3	1	Maps brought-in motion skills onto our render tool
+skills/external/_bridge/SKILL.md	121	71766ef6ff1b	6fb64a5362f7	1	Maps brought-in motion skills onto our render tool
 skills/external/cro/PROVENANCE.md	28	c184b6479a84	-	0	cro: record source, licence and file hashes
 skills/external/cro/SKILL.md	204	f9395dc5fc68	-	0	Diagnose a page in seven steps, then recommend fixes
 skills/external/cro/references/form.md	439	8116d9efcd8c	-	0	Cut form fields, fix errors, test one change

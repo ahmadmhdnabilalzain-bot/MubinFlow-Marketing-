@@ -40,8 +40,9 @@ same.
 
 ## Needed from you
 
-Your own account and payment, Business Profile link, prices, areas, hours,
-WhatsApp number, a how-did-you-find-us log, the monthly cap in writing.
+Your own account and payment, a how-did-you-find-us log and the monthly
+cap in writing. We read your profile, prices, areas, hours and number
+from your public pages and ask only where they differ or are missing.
 
 ## Traps in this case
 

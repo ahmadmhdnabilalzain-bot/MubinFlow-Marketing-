@@ -69,7 +69,7 @@
 - Destination: a shared clinic mailbox and a sheet, through the
   server; owner Faisal, operations manager of the clinic.
 - Failure path: submissions are queued and retried; after three
-  failures `operations-manager` is alerted.
+  failures the server emails the clinic's operations manager.
 - Thank-you state: an inline message with the reply time (2 working
   hours) and a WhatsApp button.
 - Conversion event: generate_lead, fired once when the server accepts
@@ -145,4 +145,5 @@
 | `ppc-specialist` | point ads at the URL once released | 2026-12-05 |
 | `seo-specialist` | check noindex and the sitemap | 2026-12-08 |
 | `cro-specialist` | plan a hero test using the hooks | 2026-12-12 |
-| `marketing-analyst` | confirm events reach analytics | 2026-12-07 |
+| `marketing-analyst` | confirm events reach analytics before handover |
+2026-12-07 |

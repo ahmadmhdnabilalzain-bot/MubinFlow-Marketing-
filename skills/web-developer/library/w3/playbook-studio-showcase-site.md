@@ -37,7 +37,8 @@ HTML, the QA report with the gate.
 4. **Build the home page**: type voice, one colour logic, the layer,
    the case list as links. Page transitions use view transitions where
    the browser has them. [S712]
-5. **Arabic and English**: separate URLs, mirrored layout, the layer
+5. **Where Arabic and English are both chosen**: separate URLs, mirrored
+   layout, the layer
    composed for both directions.
 6. **Fallbacks**: poster or still for the layer, reduced motion, the
    no-script reading of the home page.

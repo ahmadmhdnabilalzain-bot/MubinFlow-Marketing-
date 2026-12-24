@@ -55,7 +55,8 @@ Server events and de-duplication are in
 - Name tags `<platform> - <event> - <trigger>`; keep a change log with
   date, author and reason. Most "sudden changes" in a report are an
   unlogged container change.
-- Restrict publish rights to two named people per client.
+- Restrict publish rights to the client's own named owner and the
+  agency's connected account.
 - The Google tag and analytics configuration must fire early (on
   initialisation, before page view) or sessions lose their start event
   and `(not set)` values appear [S88].

@@ -39,8 +39,9 @@ cannot.
    needs, and say why in the plan. The model is supplied, scanned or
    generated, never shapes drawn in code. How: `generation-specialist`,
    `playbooks/blender-scene-then-render.md`.
-5. **M5.** Fully generated from text: mood plates and atmosphere with
-   no product in them. Never for the thing sold.
+5. **M5.** Fully generated: mood plates and atmosphere with no product
+   in them, each from a prepared first picture, never from text alone.
+   Never for the thing sold.
 
 Decide the route per shot, not per film. A 15-second spot is often M1
 for the hero, M3 for one flourish, and M5 for the opening mood.

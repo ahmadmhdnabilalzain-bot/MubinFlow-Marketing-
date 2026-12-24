@@ -14,8 +14,8 @@ Verified: 2026-12-14. Read that day: MDN container-type and container-name
 - 4 columns below 768 px, 8 from 768 to 1023 px, 12 from 1024 px.
 - Margins and gutters: 16 px at 4 columns, 24 px at 8, 32 px at 12.
   [judgment]
-- Column span rules: a text block spans 6 to 8 of 12 columns; a card
-  3 to 4 of 12 (3 or 4 cards a row); a feature image 5 to 7.
+- Column span rules: a text block spans 6 to 8 of 12 columns; a feature
+  image 5 to 7. In apps and catalogues a card spans 3 to 4 of 12.
 - Do not centre everything: set one strong left (start) axis, and align
   headings, text and the first button to it.
 
@@ -89,10 +89,10 @@ Pick the layout system by the brief. [judgment]
   with mixed blocks (text, cards, media) that must align across
   sections. Does not fit a single long article or a one-product
   landing page, where one centred column does the job with less code.
-- Auto-fill card grid (`minmax(min(100%, 16rem), 1fr)`): fits a
-  catalogue, a blog index or a team page, where the card count
-  changes. Does not fit a page where a card must line up with text
-  above it: use the 12 columns there.
+- Auto-fill card grid (`minmax(min(100%, 16rem), 1fr)`): fits an app
+  list, an admin screen or a product catalogue, where the card count
+  changes. Does not fit a brand website page (no rows of equal cards,
+  4jb), nor cards that must line up with text above: use the 12 columns.
 - One column at 65ch with a wide figure break-out: fits editorial and
   long service pages and reads best on a phone. Does not fit a
   comparison table or a dashboard.

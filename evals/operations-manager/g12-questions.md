@@ -13,8 +13,8 @@ library/g12/restore-and-recovery-drill.md.
 ### QG2 [core]
 Q: What does restic's README warn about the repository password?
 Key: Losing the password means the data is irrecoverably lost; keep it in the
-vault and with a second person. File: library/g12/restore-and-recovery-
-drill.md.
+vault and in a second, separate secret store. File:
+library/g12/restore-and-recovery- drill.md.
 
 ### QG3 [core]
 Q: Which restic command reads every stored block, and how often is it run?
@@ -188,6 +188,7 @@ last month. File: library/g12/month-end-close.md.
 
 ### QG33 [expert]
 Q: How is a supplier's changed bank detail handled?
-Key: Only after a callback to a known number, approved by a second person; it
-is the usual fraud route. File: library/g12/procure-to-pay.md.
+Key: Only after the owner confirms it with the supplier on a known number
+and approves it; it is the usual fraud route. File:
+library/g12/procure-to-pay.md.
 

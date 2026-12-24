@@ -23,3 +23,13 @@ describe("the desk's records", () => {
       "chat-talk");
   });
 });
+
+describe("a production server with nowhere to keep a talk", () => {
+  it("fails loudly instead of holding it in memory", async () => {
+    vi.stubEnv("MARKETING_SERVICE_FOLDER", undefined);
+    vi.stubEnv("MARKETING_RUN_FOLDER", undefined);
+    vi.stubEnv("MARKETING_HOST", "file");
+    vi.stubEnv("NODE_ENV", "production");
+    await expect(deskRecords()).rejects.toThrow(/kept in memory/);
+  });
+});

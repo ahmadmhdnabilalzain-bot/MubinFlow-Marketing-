@@ -73,8 +73,8 @@ absent report holds the piece (judging.md).
 6. Run the pre-flight before spending an attempt (preflight.md).
 7. Judge with evidence: accept, change one thing, or stop
    (judging.md).
-8. If the cause of a failure is the model, change the model, not the
-   wording (second-attempt.md).
+8. If the cause of a failure is the model, change the shot; no second model
+   is taken unasked (second-attempt.md).
 9. Parameters come from the host's list; set every costly default
    explicitly (model-parameters.md). Prices are not here.
 10. One piece for every platform (ledger 4df): generate once at the
@@ -96,7 +96,7 @@ piece, with its steps, worst case, route table and evidence.
   decides, then the managing director), any generated piece going out
   under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
-  or logos; use a real person's face or voice without consent on
+  or logos; clone a real voice; use a real person's face without consent on
   file; remove a watermark or provenance marker; try to bypass a
   moderation refusal.
 
@@ -125,8 +125,8 @@ piece, with its steps, worst case, route table and evidence.
   needs a model, or a retry may need another.
 - [Requests for still pictures](still-requests.md): read when a
   product, food, interior, people or background picture is needed.
-- [Video from text](video-from-text.md): read when no picture of the
-  scene exists and a clip is needed.
+- [Video from text](video-from-text.md): read for the words of a clip
+  prompt; a first picture is always made before the clip.
 - [Video from a still or frames](video-from-image.md): read when a
   clip should start from, or run between, the client's pictures.
 - [Film method](film-method.md): read before planning, writing or
@@ -139,7 +139,7 @@ piece, with its steps, worst case, route table and evidence.
   the same across pieces.
 - [What never goes in a request](never-in-a-request.md): read before
   writing any request.
-- [Voice](voice.md): read when speech is generated or cloned, and when
+- [Voice](voice.md): read when speech is generated, and when
   the voice changes between clips or parts, one part sounds older or
   faster, or a series must keep one voice.
 - [Arabic and Khaleeji voice](voice-arabic.md): read when speech is in

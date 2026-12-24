@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 When you need X, read from the line of Y:
 - A highlight that should bleed light: "Bloom".
 - A light source with streaks or a ghost: "Flare".
@@ -45,7 +48,7 @@ Rule: a real flare belongs to a real light and a real lens: it moves
 opposite to the light across the frame and ghosts sit on the line from
 the light through the frame centre. Keep it one per light, and time its
 brightness to the light's.
-Start: use a licensed element or a render of a lens ghost set, one per
+Start: use a render of a lens ghost set, one per
 shot, logged (`frameworks/licensed-element-log.md`); add it with Screen
 or Add, in linear; a faint veil lifts the blacks a little round the
 source (`library/h5/camera-match.md` for black level).

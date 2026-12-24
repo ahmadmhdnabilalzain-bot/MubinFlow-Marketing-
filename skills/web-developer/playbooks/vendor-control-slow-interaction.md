@@ -59,7 +59,7 @@ no other tags. The field is every visitor at the 75th percentile. [S1]
   has its cost in milliseconds shown to the owner before it goes on.
 - Keep a register: script, purpose, owner, date added, consent
   category ([vet an app or plugin](vet-app-or-plugin.md)).
-- Re-measure INP after every tag or app change; alert in monitoring
+- Re-measure INP after every tag or app change; on our own site alert
   when field INP leaves "good" ([monitor](monitor-and-maintain.md)).
 
 ## Failure modes

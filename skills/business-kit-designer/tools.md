@@ -48,7 +48,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
   `withBleedAndMarks` (pdf-lib) adds bleed in the ground colour and
   crop marks. No CMYK file comes from this path: a piece that must
   go to press in CMYK goes through the brand kit's print code and
-  the outline route, or the printer converts by its own sheet. Say
+  the outline route; never leave the printer to convert. Say
   which in the hand-off; a PNG or RGB PDF is a proof.
 - Limits recorded by the trial: one Latin face and one Arabic face
   per piece; the registered fonts are Bold only, so a direction that
@@ -124,7 +124,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 ## What the role does not use
 
-- InDesign, Canva and Figma, unless the client supplies the account. No
+- InDesign, Canva and Figma: the agents hold no connection. No
   IDML of a client job is promised (our own IDML templates only). LibreOffice
   and sharp are not used; Scribus only as
   [DTP tools](library/m7/dtp-tools-and-dielines.md) says.
@@ -141,7 +141,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 - Limits: starting swatches, not the client's; text is placeholders in
   square brackets; the Arabic is the attested labels only (4me).
   Opened here as a zip with the required parts; not yet opened in
-  InDesign itself, so open one before sending to a client.
+  InDesign itself, so send it marked "not yet opened in InDesign".
 
 ## Choosing
 

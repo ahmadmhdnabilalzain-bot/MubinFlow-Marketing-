@@ -62,7 +62,7 @@ adjustment instead of cycling bids. [S25]
    another for in-app actions; Arabic apart from English, since cost
    and creative differ.
    [judgment]
-3. **Languages.** Supply Arabic and English text and Arabic video;
+3. **Languages.** Supply text and video in each language the client chose (5bf);
    Google mixes assets, so every combination must read well. [S24]
 4. **Creative refresh.** Replace the weakest asset by report rating
    each month; leave top assets alone during learning. [S25][judgment]

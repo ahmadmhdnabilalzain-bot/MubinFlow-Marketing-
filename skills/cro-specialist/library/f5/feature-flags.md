@@ -73,7 +73,8 @@ boundary or exclude the crossover.
 2. After the decision, ship the winner as code, delete the flag and the losing
    branch, and record the result in the [learning
    library](../../playbooks/rollout-and-learning.md).
-3. Check the flag list monthly; ask the developer to list flags by age.
+3. Ask the client's developer to check the flag list monthly and
+   list flags by age.
 
 ## Choosing
 

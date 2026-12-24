@@ -58,7 +58,7 @@ English (60 words): "A gift tag in our Eid image carried an Arabic
 greeting with misplaced dots, so it read as a coarse word. That was
 our mistake, and we apologise. We have removed the image and checked
 everything else we published this season. From now on, no design with
-Arabic text goes live until an Arabic editor has read and signed it."
+Arabic text goes live until its Arabic is checked letter by letter."
 
 Arabic, written natively by the Arabic editor, 45 words or fewer;
 count it before release. Drafted by the agent only as a marked draft

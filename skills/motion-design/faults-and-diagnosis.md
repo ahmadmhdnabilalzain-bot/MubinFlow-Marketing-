@@ -1,5 +1,9 @@
 # Faults and their diagnosis from frames and scores
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when a render looks wrong, or a check has failed. Each fault
 gives the symptom in the data, the cause to test first, and the
 exact change. Measures are in [measuring-a-render.md](measuring-a-render.md);

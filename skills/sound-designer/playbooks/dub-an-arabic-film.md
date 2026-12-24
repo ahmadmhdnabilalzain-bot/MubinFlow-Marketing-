@@ -131,10 +131,8 @@ Nothing here says the dub is cleared or approved.
 
 ## Decision points
 
-- A voice clone of the source actor speaking Arabic: only with the
-  actor's written consent for the language, the use and the term;
-  otherwise cast a different voice. See compliance people-consent
-  rules in [compliance](../../compliance/SKILL.md).
+- A clone of the source actor's voice speaking Arabic: never, with
+  consent or without; cast a different voice.
 - A one-take automatic dub tool (an ElevenLabs dubbing run, say) is
   a first draft, not a deliverable: the translated script must go
   through the `arabic-editor`, and a run costs credit, so it needs
