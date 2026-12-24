@@ -5,6 +5,7 @@
 // seats later, once the hold is lifted. The page is checked in code
 // before it is kept: a document, a language and direction, a title,
 // no placeholder text, no claim of compliance.
+import { removedWords } from './removed-words.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -195,11 +196,6 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
-/** A word the owner had taken out of our own headline (4zc). */
-const REMOVED = /see complete business systems|شاهدوا أنظمة أعمال/i;
-export const removedWords = (html) => (REMOVED.test(html)
-  ? ['the headline as it was: it is said without the word see (4zc)'] : []);
-
 const pageGates = (credits, onFile) => (html, signed) => [...pageFaults(html,
   signed),
   ...banFaults(html), ...termFaults(html, credits), ...removedWords(html),
