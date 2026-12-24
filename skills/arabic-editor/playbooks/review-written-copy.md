@@ -28,10 +28,10 @@ when the piece carries Arabic.
 2a. **Fresh-write test.** For promotional lines that read fluent but
    translated, hide the English, write the line fresh from a gloss,
    compare clause by clause, check the copied intensifier and the
-   copied purpose clause, and run `scripts/translated-tells.mjs`
-   (machine-and-translated framework, "Fresh-write test"). Done when
-   the script's count is reported and every difference is a finding
-   or a noted taste.
+   copied purpose clause; the tells count runs on your text
+   (`scripts/translated-tells.mjs`; machine-and-translated framework,
+   "Fresh-write test"). Done when the count, or "count not seen", is
+   reported and every difference is a finding or a noted taste.
 3. **Check the sheet.** Every name, term, number, price, date and unit
    against its entry. Done when each is ticked or is a finding.
 4. **Check register and address** against the sheet. Done when one

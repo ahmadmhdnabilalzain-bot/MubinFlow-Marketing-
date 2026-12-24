@@ -93,9 +93,9 @@ platform's own normalisation]
    depend on. Done when the pattern lists those code points, not a
    category.
 3. **Compare before and after** on a word list and report every
-   letter that changed:
-   `node skills/arabic-editor/scripts/strip-marks.mjs <words>`. Done
-   when the report is on the note.
+   letter that changed (the check of `scripts/strip-marks.mjs` runs
+   on your text). Done when the changed letters, or "none seen", are
+   on the note.
 4. **Work the cost of the opt-out.** A reader who opts out of
    stripping keeps exact matching but loses recall for unmarked
    queries; state both and who decides.

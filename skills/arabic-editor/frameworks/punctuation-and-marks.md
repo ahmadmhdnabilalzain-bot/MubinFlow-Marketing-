@@ -78,9 +78,9 @@ Arabic. Three different things get mixed up; keep them apart. [S2]
    Done when the list of affected names is in the client question.
 4. **Give a test plan:** render the string in the named font, search
    for the string, match it against the raw name held in the data.
-   Run `node skills/arabic-editor/scripts/joining-scan.mjs <strings>`
-   to list U+0640, U+200C, U+200D, U+200E, U+200F and U+061C with
-   positions. Done when each string has a scan line.
+   The check runs on your text (`scripts/joining-scan.mjs`): it lists
+   U+0640, U+200C, U+200D, U+200E, U+200F and U+061C with positions.
+   Done when each string has a scan line or "scan not seen".
 
 Worked example (Nujoom Rewards, fictional loyalty card). The layout
 asks: "stretch each member name to fill the strip". The designer's

@@ -1,5 +1,6 @@
 Lane arabic: every file of skills/arabic-editor and skills/gulf-reader.
-All read whole, first line to last. Base commit ed458680.
+All read whole, first line to last. Base commit ed458680, then merged
+6aa81b1f and mended for the later rulings (scripts wording).
 
 file | read | mended
 skills/arabic-editor/SKILL.md | whole | no change
@@ -29,18 +30,18 @@ skills/arabic-editor/frameworks/arabic-keywords-hashtags-handles.md
 skills/arabic-editor/frameworks/arabic-web-typography.md
   | whole | mended (+9 -9)
 skills/arabic-editor/frameworks/checklist-marks.md | whole | no change
-skills/arabic-editor/frameworks/diacritics.md | whole | mended (+2 -2)
+skills/arabic-editor/frameworks/diacritics.md | whole | mended (+5 -5)
 skills/arabic-editor/frameworks/gender-and-address.md | whole | mended (+9 -8)
 skills/arabic-editor/frameworks/gulf-dialect-by-placement.md
   | whole | mended (+2 -5)
 skills/arabic-editor/frameworks/machine-and-translated-arabic.md
-  | whole | mended (+3 -2)
+  | whole | mended (+7 -6)
 skills/arabic-editor/frameworks/machine-made-phrasing.md | whole | no change
 skills/arabic-editor/frameworks/mixed-direction-lines.md
-  | whole | mended (+1 -1)
+  | whole | mended (+3 -3)
 skills/arabic-editor/frameworks/numerals-dates-currency.md | whole | no change
 skills/arabic-editor/frameworks/punctuation-and-marks.md
-  | whole | mended (+2 -1)
+  | whole | mended (+5 -4)
 skills/arabic-editor/frameworks/registers.md | whole | mended (+17 -11)
 skills/arabic-editor/frameworks/religious-and-cultural-phrases.md
   | whole | mended (+7 -5)
@@ -51,7 +52,7 @@ skills/arabic-editor/frameworks/spelling-agreement-grammar.md
   | whole | no change
 skills/arabic-editor/frameworks/term-base.md | whole | no change
 skills/arabic-editor/frameworks/transliteration-of-names.md
-  | whole | mended (+2 -2)
+  | whole | mended (+5 -5)
 skills/arabic-editor/frameworks/uae-address-format.md | whole | no change
 skills/arabic-editor/frameworks/verse-and-poetry.md | whole | no change
 skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md
@@ -59,7 +60,7 @@ skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md
 skills/arabic-editor/frameworks/writing-for-the-ear.md | whole | mended (+3 -3)
 skills/arabic-editor/library/g4/index.md | whole | no change
 skills/arabic-editor/library/g4/legal-notice-arabic.md | whole | mended (+2 -2)
-skills/arabic-editor/library/g4/review-sector-copy.md | whole | no change
+skills/arabic-editor/library/g4/review-sector-copy.md | whole | mended (+6 -5)
 skills/arabic-editor/library/g4/sector-copy-reviews.md | whole | mended (+3 -3)
 skills/arabic-editor/library/g4/terms-finance.md | whole | no change
 skills/arabic-editor/library/g4/terms-health.md | whole | mended (+3 -2)
@@ -72,15 +73,16 @@ skills/arabic-editor/library/m1/formal-case-endings.md | whole | no change
 skills/arabic-editor/library/m1/greetings-table.md | whole | mended (+5 -3)
 skills/arabic-editor/library/m1/index.md | whole | no change
 skills/arabic-editor/library/m1/m1-examples.md | whole | mended (+1 -1)
-skills/arabic-editor/library/m1/mqm-and-iso-17100.md | whole | no change
+skills/arabic-editor/library/m1/mqm-and-iso-17100.md | whole | mended (+5 -5)
 skills/arabic-editor/library/m1/name-form-choice.md | whole | no change
 skills/arabic-editor/library/m1/nlp-tools-and-corpora.md | whole | no change
 skills/arabic-editor/library/m1/official-titles.md | whole | no change
 skills/arabic-editor/library/m1/play-culture-and-name-check.md
   | whole | no change
-skills/arabic-editor/library/m1/play-formal-copy-review.md | whole | no change
+skills/arabic-editor/library/m1/play-formal-copy-review.md
+  | whole | mended (+3 -3)
 skills/arabic-editor/library/m1/play-strings-and-print-proof.md
-  | whole | no change
+  | whole | mended (+3 -3)
 skills/arabic-editor/library/m1/sentence-order-and-readability.md
   | whole | no change
 skills/arabic-editor/library/m1/slang-and-youth-arabic.md
@@ -101,7 +103,7 @@ skills/arabic-editor/playbooks/handle-disagreement-with-author.md
 skills/arabic-editor/playbooks/maintain-term-base.md | whole | no change
 skills/arabic-editor/playbooks/review-at-volume.md | whole | no change
 skills/arabic-editor/playbooks/review-bilingual-equivalence.md
-  | whole | no change
+  | whole | mended (+7 -7)
 skills/arabic-editor/playbooks/review-crisis-statement.md
   | whole | mended (+1 -1)
 skills/arabic-editor/playbooks/review-generated-speech.md
@@ -111,12 +113,14 @@ skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md
 skills/arabic-editor/playbooks/review-replies-and-community.md
   | whole | mended (+2 -1)
 skills/arabic-editor/playbooks/review-timed-text.md | whole | no change
-skills/arabic-editor/playbooks/review-titles-and-graphics.md | whole | no change
-skills/arabic-editor/playbooks/review-transcreated-advert.md | whole | no change
+skills/arabic-editor/playbooks/review-titles-and-graphics.md
+  | whole | mended (+3 -3)
+skills/arabic-editor/playbooks/review-transcreated-advert.md
+  | whole | mended (+3 -2)
 skills/arabic-editor/playbooks/review-voice-script.md | whole | no change
 skills/arabic-editor/playbooks/review-website-arabic.md | whole | no change
-skills/arabic-editor/playbooks/review-written-copy.md | whole | no change
-skills/arabic-editor/playbooks/run-the-arabic-gate.md | whole | mended (+3 -0)
+skills/arabic-editor/playbooks/review-written-copy.md | whole | mended (+4 -4)
+skills/arabic-editor/playbooks/run-the-arabic-gate.md | whole | mended (+9 -3)
 skills/arabic-editor/playbooks/site-audit-fix-list.md | whole | no change
 skills/arabic-editor/playbooks/voice-lexicon-and-normalisation.md
   | whole | no change
@@ -144,7 +148,7 @@ skills/arabic-editor/scripts/translated-tells.test.mjs | whole | no change
 skills/arabic-editor/sources.md | whole | mended (+20 -0)
 skills/arabic-editor/templates/arabic-brand-sheet.md | whole | mended (+2 -2)
 skills/arabic-editor/templates/assessment-arabic.md | whole | no change
-skills/arabic-editor/tools.md | whole | no change
+skills/arabic-editor/tools.md | whole | mended (+2 -2)
 skills/arabic-editor/uae.md | whole | mended (+15 -11)
 skills/gulf-reader/SKILL.md | whole | no change
 skills/gulf-reader/checklists/gulf-read-before-release.md
@@ -188,8 +192,9 @@ skills/gulf-reader/library/g4/sector-word-lists-1.md | whole | no change
 skills/gulf-reader/library/g4/sector-word-lists-2.md | whole | no change
 skills/gulf-reader/library/g4/values-and-imagery.md | whole | mended (+3 -2)
 skills/gulf-reader/library/l10/index.md | whole | no change
-skills/gulf-reader/library/l10/panel-and-split-verdicts.md | whole | no change
-skills/gulf-reader/library/l10/read-a-voice-over.md | whole | no change
+skills/gulf-reader/library/l10/panel-and-split-verdicts.md
+  | whole | mended (+4 -4)
+skills/gulf-reader/library/l10/read-a-voice-over.md | whole | mended (+1 -1)
 skills/gulf-reader/library/l10/read-hashtags-and-handles.md | whole | no change
 skills/gulf-reader/library/l10/slang-table.md | whole | no change
 skills/gulf-reader/library/l10/translated-and-light-fixes.md | whole | no change

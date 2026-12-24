@@ -151,8 +151,8 @@ character is used anywhere. Not run here: the render on a device
 U+061F (؟) and U+061B (؛) are Arabic letters for ordering (class AL),
 U+060C (،) is a common separator (CS), U+066A (٪) a terminator (ET).
 None is "neutral". [S1] [unverified here: a platform's own handling]
-1. **Look the class up, do not guess.** Run
-   `node skills/arabic-editor/scripts/bidi-class.mjs "<string>"`.
+1. **Look the class up, do not guess.** The classes are above; the
+   check of `scripts/bidi-class.mjs` also runs on your text.
    Done when each mark beside the code has its class on the note.
 2. **Build a table per surface** (SMS, WhatsApp, email subject, app
    string, web, PDF): the string, the expected order, what to test.

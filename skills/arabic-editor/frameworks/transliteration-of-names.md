@@ -117,9 +117,9 @@ shared phone number settles it.
   the full name or a neutral greeting.
 - Joining characters: a name on the sheet holds no tatweel U+0640 and
   no ZWJ or ZWNJ unless the sheet says so; a layout that stretches
-  names does it by justification, never in the string. Scan with
-  `scripts/joining-scan.mjs` ([punctuation](punctuation-and-marks.md),
-  "Joining and stretching").
+  names does it by justification, never in the string. The joining
+  check runs on your text (`scripts/joining-scan.mjs`;
+  [punctuation](punctuation-and-marks.md), "Joining and stretching").
 - In a voice script, the name carries a mark where it can be read two
   ways, and the transliteration the voice reads is confirmed by the
   client or the Arabic gate (4me); the agent cannot hear it.
