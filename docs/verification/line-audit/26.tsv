@@ -1,5 +1,5 @@
 skills/film-editor/examples/rimal-rough-cut.md	113	ccc29fb48795	eecaf155c13e	1	Shows an 18 second rough cut with holds and beats
-skills/film-editor/examples/rimal-video-deliverable.md	174	523411817902	-	0	Shows delivery of four cuts with checks, scores and rights
+skills/film-editor/examples/rimal-video-deliverable.md	174	69a7521852c0	2fc3a2aa771d	1	Shows delivery of four cuts with checks, scores and rights
 skills/film-editor/examples/sahaab-video-deliverable.md	148	bd5d769b7d6a	-	0	Shows a clinic film delivery with no claim and regulator approval
 skills/film-editor/examples/sidr-recitation-cut.md	82	1368de430cbb	631f62470a86	3	Cuts a five line verse film without touching the voice
 skills/film-editor/examples/zayna-split-brief.md	72	500a9b17f726	9bc241e44ee2	4	Turns two disagreeing launch briefs into two timed versions
@@ -26,7 +26,7 @@ skills/film-editor/frameworks/shot-request.md	44	cc4da1002edc	-	0	Asks for a new
 skills/film-editor/frameworks/sound-off.md	90	fe7f0b874699	-	0	Tests every cut muted and carries claims visibly
 skills/film-editor/frameworks/speed-and-time.md	165	6cba706ef7dc	-	0	Sets speed changes and retime filters for generated clips
 skills/film-editor/frameworks/subtitle-timing.md	110	5fc6bb84c247	-	0	Places subtitle in and out times around audio and cuts
-skills/film-editor/frameworks/trailer-sound-request.md	61	89f4a0211a6f	-	0	Sends the sound designer layers and stems by frame
+skills/film-editor/frameworks/trailer-sound-request.md	61	7bcdaec40ddc	-	0	Sends the sound designer layers and stems by frame
 skills/film-editor/frameworks/trailer-structure.md	119	8ecdcba3b2e9	3edd6f397e22	1	Shapes a trailer in acts with beat grid pace
 skills/film-editor/frameworks/voice-handover-elevenlabs.md	112	0706edafa6cc	ea7e3b81af53	3	Sends voice lines out and takes files into the cut
 skills/film-editor/library/h4/avid-and-frameio.md	81	de62268f9f20	88fe08e0cfb0	2	Briefs a Media Composer house and reads Frame.io reviews
@@ -78,7 +78,7 @@ skills/film-editor/playbooks/cut-a-trailer.md	111	5812e71f659e	-	0	Fits a traile
 skills/film-editor/playbooks/cut-an-action-sequence.md	99	7019b288d234	-	0	Cuts fights and crashes with carried elements and hits
 skills/film-editor/playbooks/cut-creator-style.md	252	32622f876248	-	0	Turns a creator look into frames and keeps disclosures
 skills/film-editor/playbooks/cut-for-continuity.md	131	a950a0f8d558	-	0	Checks each entity across cuts for drift
-skills/film-editor/playbooks/cut-to-voice-and-music.md	103	944c5ab8c2fa	e4ec263c7b97	1	Places cuts on voice phrases and music beats
+skills/film-editor/playbooks/cut-to-voice-and-music.md	104	51167eed3fb4	-	0	Places cuts on voice phrases and music beats
 skills/film-editor/playbooks/deliver-the-film.md	99	a55caf48ca12	-	0	Exports, audits and submits each destination file
 skills/film-editor/playbooks/drive-the-edit-suite.md	74	23c6c4eadbba	-	0	Looks, tries and renders inside suite budgets
 skills/film-editor/playbooks/fine-cut-and-lock.md	85	ce3eadfbdc6a	-	0	Rolls and trims the cut, then locks it
@@ -96,10 +96,10 @@ skills/film-editor/playbooks/split-a-two-language-brief.md	85	ae4ec462442c	-	0	M
 skills/film-editor/playbooks/take-in-from-generation.md	91	305576cf81e7	-	0	Checks generated clips and sends faults back
 skills/film-editor/playbooks/take-in-the-assets.md	99	dfa733e5b7f1	fc8d2fee60a1	1	Probes, windows and conforms every asset before cutting
 skills/film-editor/playbooks/take-in-the-passes.md	99	0b8b09092eef	-	0	Lays grade, sound and composite on the locked frames
-skills/film-editor/playbooks/versions-and-cover.md	147	e64445ed19eb	ecc6fda8bcd4	1	Makes length, ratio and language versions with safe names
+skills/film-editor/playbooks/versions-and-cover.md	147	cbe7b3026c20	-	0	Makes length, ratio and language versions with safe names
 skills/film-editor/playbooks/words-and-captions.md	189	83191890c4ee	a19054630eaf	0	Times and draws on-screen words and checks digits
 skills/film-editor/playbooks/write-a-film-brief.md	94	fbb1b1472e82	6f0d1fbbdd1b	1	Writes or returns a film brief with timed blocks
-skills/film-editor/sources.md	968	390b191ba969	-	1	Lists every source the pack's tags cite
+skills/film-editor/sources.md	966	7bcc96d441f3	-	0	Lists every source the pack's tags cite
 skills/film-editor/templates/rough-cut.md	96	0136e042f11f	3e51721c0a25	1	Structures the rough cut that locks the picture
 skills/film-editor/templates/video-deliverable.md	132	650dd7006f2f	e02cab5926e5	2	Structures the delivery sheet, checks and rights
 skills/film-editor/tools.md	170	4ccc5ca6bc55	fa96bfcc544c	1	States what the edit suite and finishing engines do

@@ -86,3 +86,6 @@
 - skills/media-generation/transformations.md line 164: said: "upscale" offered
   for a frame below the ceiling; now: only under the rule in "Upscaling"; why:
   Same rule.
+
+- skills/media-generation/video-from-text.md
+  - mended after the fresh read (reading-6, part C)

@@ -164,3 +164,6 @@ Files mended:
   only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording
   everywhere (lead, sweep 7 ruling 1).
+
+- skills/compliance/people-consent-in-media.md
+  - mended after the fresh read (reading-6, part C)

@@ -1,19 +1,19 @@
 skills/video-editing/mixing-and-loudness.md	188	0ec10badcd03	-	0	Sets mix levels, ducking and loudness by measured stems and meters.
 skills/video-editing/motion-and-titles.md	127	b3e5b5a5a75c	e4821b7c3546	2	Times name cards, titles, captions and end cards on screen.
 skills/video-editing/motion-numbers.md	126	48ebc832dfde	a4dc9660e1a6	1	Gives easing curves, legibility sizes and filter settings for motion.
-skills/video-editing/music-direction.md	108	cc0801599a55	3cde8fccec37	1	Chooses licensed or generated music and records the source.
+skills/video-editing/music-direction.md	108	6c69ad2a5f37	-	0	Chooses licensed or generated music and records the source.
 skills/video-editing/music-editing.md	98	0d419652e4fe	-	0	Cuts, loops and ends a track on whole bars.
-skills/video-editing/music-led-and-synthesised-sound.md	117	611dfc7233ea	-	0	Mixes pieces without voice and records sound synthesised in code.
+skills/video-editing/music-led-and-synthesised-sound.md	117	3e6c5cac0e05	-	0	Mixes pieces without voice and records sound synthesised in code.
 skills/video-editing/pace-review.md	133	0b134f397e00	-	0	Runs the pace tool and judges each quiet stretch of a cut.
 skills/video-editing/performance-action.md	112	f3f3097fba0a	-	0	Prompts sport, dance and stunt movement in four counted beats.
 skills/video-editing/performance-faces.md	154	48c0d6bbb36d	-	0	Names face, gaze, blink and breath cues for generated people.
 skills/video-editing/performance-failures.md	88	902614633a37	-	0	Fails generated clips showing named face, body or prop faults.
 skills/video-editing/performance-prompts.md	88	4c5aa29e6084	-	0	Writes the performance and action fields of a shot request.
-skills/video-editing/problem-solving.md	194	e39ba930e72a	-	0	Picks the cheapest honest fix for thin footage or bad audio.
+skills/video-editing/problem-solving.md	194	6738da334482	-	0	Picks the cheapest honest fix for thin footage or bad audio.
 skills/video-editing/reframe-and-beat-cuts.md	63	a290404d5cff	-	0	Crops one master into three shapes and snaps cuts to beats.
 skills/video-editing/rhythm-by-format.md	141	2017c11ddc32	58e807dc7838	1	Sets shot length, speech pace and text hold for each format.
 skills/video-editing/scoring-sheet.md	156	296e4fabc172	-	0	Scores a finished cut on eleven lines before sign-off.
-skills/video-editing/sound-design.md	175	1ef1a5ea6ee5	-	0	Places ambience, effects, transitions and silence on the mix sheet.
+skills/video-editing/sound-design.md	175	47d3a47153c3	-	0	Places ambience, effects, transitions and silence on the mix sheet.
 skills/video-editing/sound-finishing.md	113	57ab09969efb	-	0	De-esses, converts rate, builds stems and matches two microphones.
 skills/video-editing/sources.md	680	b584b5406d06	-	0	Lists the sources behind each sound, colour and delivery figure.
 skills/video-editing/storytelling.md	103	f2fb14b43cab	-	0	Decides what to cut and protects claims and emotion.
@@ -64,19 +64,19 @@ skills/video-production/talking-head.md	80	28a39c956343	5a0a56c748ac	1	Prepares 
 skills/video-production/ugc-and-rights.md	111	63156cd8bc02	58c543ebff3c	1	Briefs creators and clears reuse of customer posts.
 skills/video-production/sources.md	605	3c67a9286a84	-	0	Holds the dated sources behind every tagged video claim.
 skills/web-blocks/SKILL.md	78	e7857c9e1f8c	-	0	Lists 18 block families and how a block gets placed.
-skills/web-blocks/background.md	70	0915ab7f3e01	-	0	Offers liquid, retro and electric backdrops behind words.
+skills/web-blocks/background.md	25	514dd7d21c75	-	0	Offers liquid, retro and electric backdrops behind words.
 skills/web-blocks/camera.md	21	ad50a163264f	-	0	Draws the visitor's camera as squares on their press.
-skills/web-blocks/embed.md	36	8ca70506a0e9	-	0	Writes one shader for the client's developer to embed.
+skills/web-blocks/embed.md	11	cda7955e3188	-	0	Writes one shader for the client's developer to embed.
 skills/web-blocks/form.md	21	634f63bcc44c	-	0	Makes the enquiry form submit with consent time.
 skills/web-blocks/interact.md	197	b1f43c843c30	-	0	Adds toggled sound, cursors, loaders, holds and flips.
-skills/web-blocks/layers.md	92	135ed5b2424a	-	0	Stacks layers with blur, distortion and pointer feedback.
+skills/web-blocks/layers.md	92	a73220fb8d1b	-	0	Stacks layers with blur, distortion and pointer feedback.
 skills/web-blocks/media.md	141	aaaf21c8ac0e	-	1	Places cut-out loops, AR viewers, streamed and device video.
 skills/web-blocks/navigation.md	27	dfde604c51c5	-	0	Adds a swelling, flowing or gooey menu effect.
-skills/web-blocks/pictures.md	290	8d2581a958a8	-	1	Animates, relights, restyles or bakes pictures of the order.
-skills/web-blocks/scene.md	278	1b79856cf6ba	-	0	Runs 3D heroes, scroll-driven models and graded scenes.
+skills/web-blocks/pictures.md	257	d2da75d70cb2	-	0	Animates, relights, restyles or bakes pictures of the order.
+skills/web-blocks/scene.md	246	a9aa6bb805f6	-	0	Runs 3D heroes, scroll-driven models and graded scenes.
 skills/web-blocks/scroll.md	125	3b67117c5dc0	-	0	Reveals, pins and slides content as the visitor scrolls.
 skills/web-blocks/section.md	231	450455ba02c6	-	1	Lays out hero, prices, FAQ, contact and footer sections.
-skills/web-blocks/shaders.md	462	d35a88ee2c44	-	1	Lists WebGL shader backdrops with speeds, colours and pointer.
+skills/web-blocks/shaders.md	170	3f9ee79ff7ec	-	0	Lists WebGL shader backdrops with speeds, colours and pointer.
 skills/web-blocks/style.md	26	a6a0d79477fd	-	0	Picks one of eleven whole site style systems.
 skills/web-blocks/text.md	110	74f8859fb0df	-	0	Animates the page's own words without changing them.
 skills/web-blocks/type.md	57	62d4c5609969	-	0	Forms words from particles and animates headline glyphs.

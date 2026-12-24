@@ -596,3 +596,113 @@ experiment-qa.
 
 Settled later: meta-app-promotion. Meta's page (read 2026-12-24) states
 both lines; the page now says to plan on one ad account per app.
+
+## Part C of left-407 (86 pages)
+
+Six fresh readers, five planted faults, all found. A second fresh reader
+went over the 19 changed pages with two planted faults, both found.
+Mends made after the second read were not read a third time.
+
+Mended (old and new text are in the branch diff):
+
+- skills/compliance/people-consent-in-media.md
+- skills/film-editor/examples/rimal-video-deliverable.md
+- skills/graphic-designer/frameworks/licensing.md
+- skills/graphic-designer/frameworks/product-interface.md
+- skills/graphic-designer/playbooks/ai-images.md
+- skills/graphic-designer/playbooks/banners.md
+- skills/graphic-designer/playbooks/build-a-modular-kit.md
+- skills/graphic-designer/playbooks/piece-with-pages.md
+- skills/logo-designer/examples/tharwa-logo-routes.md
+- skills/media-generation/judging.md
+- skills/media-generation/never-in-a-request.md
+- skills/media-generation/references-consistency.md
+- skills/media-generation/second-attempt.md
+- skills/media-generation/sound-finish.md
+- skills/media-generation/video-from-text.md
+- skills/operations-manager/examples/service-levels-manar.md
+- skills/ppc-specialist/examples/sahaab-plan.md
+- skills/ppc-specialist/sources.md
+- skills/project-manager/library/g10/lessons-register.md
+
+Named, not mended:
+
+- skills/media-generation/product-fidelity.md
+  - judges video from sampled frames (4ox); not in this list
+- evals/media-generation/questions.md
+  - Q12 speaks of four sampled frames; not in this list
+- evals/operations-manager/rubric-stretch.md
+  - expects an on-call rota and 30-minute tiers, against the 15-minute
+    rule the example now follows; not in this list
+- skills/web-blocks/shaders.md
+  - shader-ripples needs nothing real under it; with the picture unit
+
+Nothing changed:
+
+- evals/generation-specialist/d12-questions-2.md
+- evals/generation-specialist/questions-bar.md
+- evals/generation-specialist/rubric-a7.md
+- evals/generation-specialist/rubric-bar.md
+- evals/generation-specialist/rubric-bg3.md
+- evals/generation-specialist/rubric-choose.md
+- evals/generation-specialist/scenarios-a7.md
+- skills/compliance/digital-accessibility.md
+- skills/crm-email-specialist/library/g6/accessible-email.md
+- skills/film-editor/frameworks/trailer-sound-request.md
+- skills/film-editor/playbooks/cut-to-voice-and-music.md
+- skills/film-editor/playbooks/versions-and-cover.md
+- skills/film-editor/sources.md
+- skills/graphic-designer/examples/najma-website-design.md
+- skills/graphic-designer/frameworks/accessibility.md
+- skills/graphic-designer/frameworks/dev-handoff.md
+- skills/graphic-designer/frameworks/formats.md
+- skills/graphic-designer/frameworks/micro-interaction.md
+- skills/graphic-designer/frameworks/naming.md
+- skills/graphic-designer/frameworks/small-screen.md
+- skills/graphic-designer/frameworks/visual-language.md
+- skills/graphic-designer/frameworks/wcag-22-design.md
+- skills/graphic-designer/library/f1/geometric-pattern.md
+- skills/graphic-designer/library/f1/image-craft.md
+- skills/graphic-designer/library/f1/mockups.md
+- skills/graphic-designer/library/f1/tools-canva-depth.md
+- skills/graphic-designer/library/m7/brief-to-handin.md
+- skills/graphic-designer/playbooks/paid-ads.md
+- skills/graphic-designer/playbooks/social-carousel.md
+- skills/graphic-designer/playbooks/web-brand-assets-and-icons.md
+- skills/graphic-designer/playbooks/web-visuals.md
+- skills/graphic-designer/sources.md
+- skills/logo-designer/examples/rimal-logo-routes.md
+- skills/logo-designer/sources.md
+- skills/logo-designer/templates/logo-routes.md
+- skills/media-generation/SKILL.md
+- skills/media-generation/cgi-vfx-method.md
+- skills/media-generation/choosing-models.md
+- skills/media-generation/film-method.md
+- skills/media-generation/preflight.md
+- skills/media-generation/sound-and-music.md
+- skills/operations-manager/examples/change-price-sharjah.md
+- skills/operations-manager/examples/margin-memo-ajman.md
+- skills/performance-lead/checklists/challenge-platform-structure.md
+- skills/performance-lead/frameworks/automation-governance.md
+- skills/performance-lead/frameworks/rejected-practices.md
+- skills/performance-lead/library/m14/funnel-cro-handoff.md
+- skills/performance-lead/sources.md
+- skills/performance-lead/uae.md
+- skills/ppc-specialist/library/l2/pinterest-x-reddit.md
+- skills/project-manager/library/g10/project-charter.md
+- skills/project-manager/library/g10/project-closure.md
+- skills/project-manager/sources.md
+- skills/video-editing/media-management.md
+- skills/video-editing/music-direction.md
+- skills/video-editing/music-led-and-synthesised-sound.md
+- skills/video-editing/problem-solving.md
+- skills/video-editing/sound-design.md
+- skills/web-blocks/background.md
+- skills/web-blocks/embed.md
+- skills/web-blocks/layers.md
+- skills/web-blocks/pictures.md
+- skills/web-blocks/scene.md
+- skills/web-blocks/shaders.md
+- skills/website-guide/concept-lessons.md
+- skills/website-guide/master-guide-3.md
+- skills/website-guide/owner-guide-2.md

@@ -352,3 +352,8 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+- skills/graphic-designer/frameworks/licensing.md
+  - mended after the fresh read (reading-6, part C)
+- skills/graphic-designer/frameworks/product-interface.md
+  - mended after the fresh read (reading-6, part C)

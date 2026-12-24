@@ -4,7 +4,7 @@ skills/performance-lead/examples/marjan-heights-funnel-read.md	73	4370a04a6b33	-
 skills/performance-lead/examples/rimal-budget-allocation.md	186	62ac4f63eef6	06e5ca962d0d	1	Split a monthly envelope with floors, stop-losses, checkpoints and hand-offs
 skills/performance-lead/examples/sadaf-sweets-small-account.md	48	652a43a47b8e	-	0	Spend only what kitchen capacity can serve, with stop-loss reads
 skills/performance-lead/frameworks/allocation-and-pacing.md	117	8db259dae1b4	0e89fdb6b578	3	Choose a split method, pace spend daily, adjust mid-month
-skills/performance-lead/frameworks/automation-governance.md	263	b1ff178f7968	76523ece7e6c	1	Accept, constrain, audit and roll back platform bidding and automated campaigns
+skills/performance-lead/frameworks/automation-governance.md	258	2c622c13c9af	-	0	Accept, constrain, audit and roll back platform bidding and automated campaigns
 skills/performance-lead/frameworks/blended-vs-platform.md	147	2ce5c4c07a66	-	0	Reconcile platform claims to business orders and pick what to trust
 skills/performance-lead/frameworks/channel-roles.md	128	e01015beea4d	22ae2f348e5b	1	Label each channel capture, creation or closing and check its ceiling
 skills/performance-lead/frameworks/creative-lever.md	173	9fa795e0e374	d56a9d0ef673	4	Ask for distinct angles and formats, prove claims, judge creative tests
@@ -18,7 +18,7 @@ skills/performance-lead/frameworks/marginal-returns.md	197	6aafdc21f74d	8be6e611
 skills/performance-lead/frameworks/new-brand-split-and-tests.md	98	273b3175f547	-	0	Split a new brand budget by what each channel can learn
 skills/performance-lead/frameworks/our-fee.md	28	37dcf5e06472	d02039808bac	1	Answer a fee-cut or bonus offer without moving the price
 skills/performance-lead/frameworks/platform-rep-advice.md	161	33b1e3d5e7de	a7d55b9e38ee	1	Treat rep and in-platform suggestions as claims to test
-skills/performance-lead/frameworks/rejected-practices.md	105	93cb80ae86e5	588ee12c2a85	2	Refuse fake signals, pressure and consent shortcuts; offer true ones
+skills/performance-lead/frameworks/rejected-practices.md	105	1c07ab98b7bc	-	0	Refuse fake signals, pressure and consent shortcuts; offer true ones
 skills/performance-lead/frameworks/risk-controls.md	175	5b988bb6f9b4	89f471eaef20	4	Set spend caps, alerts, stop-loss and anomaly response per account
 skills/performance-lead/frameworks/seasonality-auction.md	200	a0d74929c83d	c8ca602c8809	1	Index the season, choose adjustment, budget or exclusion for peaks
 skills/performance-lead/frameworks/testing-roadmap.md	145	4a135fe1c099	0c6bc0085ff9	0	Score and order tests, write read rules before launch
@@ -53,7 +53,7 @@ skills/performance-lead/library/m14/dashboards.md	64	b30b910a8e0f	-	0	Build thre
 skills/performance-lead/library/m14/example-sahm-mmm-plan.md	47	e1850253596f	-	0	Example: model with staged shift and a geo test
 skills/performance-lead/library/m14/example-wasl-creative-cadence.md	51	a5d6fc3775bd	-	0	Example: two concepts under a small clinic budget
 skills/performance-lead/library/m14/experiments-at-scale.md	86	6a298f571acd	193efee10813	1	Pre-register tests, correct many comparisons, keep guardrails
-skills/performance-lead/library/m14/funnel-cro-handoff.md	58	a5cedfb05c43	-	0	Hand a flat funnel to the CRO with numbers and cost
+skills/performance-lead/library/m14/funnel-cro-handoff.md	59	79b829eec0dd	-	0	Hand a flat funnel to the CRO with numbers and cost
 skills/performance-lead/library/m14/index.md	56	8e3ee9fcbd46	a0262c3527da	1	Index of modelling, testing, creative and regulated files
 skills/performance-lead/library/m14/mmm-in-practice.md	98	a33dc579d94d	132ae9a97a0f	1	Judge mix-model data, calibrate with lifts, report ranges
 skills/performance-lead/library/m14/playbook-mmm-engagement.md	67	e0284597ac67	12043a8282fd	2	Run a mix-model job from written brief to gated readout
@@ -85,11 +85,11 @@ skills/performance-lead/playbooks/specialist-review-notes.md	122	da15fe0391b6	57
 skills/performance-lead/playbooks/strategy-review.md	106	3ec1ae5a50cc	489ad29db0df	2	Recompute economics; agree, change or object to strategy.
 skills/performance-lead/playbooks/underperformance-diagnosis.md	105	2bd025ec20bf	-	0	Find the first failing layer before proposing fixes.
 skills/performance-lead/playbooks/weekly-review.md	172	06c7c47b71ac	-	0	Reconcile, read guardrails, choose at most three changes.
-skills/performance-lead/sources.md	2139	44b0c2372c18	-	0	Registry of dated vendor sources behind every tag.
+skills/performance-lead/sources.md	2136	9bfb1916e26e	-	0	Registry of dated vendor sources behind every tag.
 skills/performance-lead/templates/budget-allocation.md	115	372c010b7f5f	-	0	Lay out the monthly allocation artifact and hand-off.
 skills/performance-lead/templates/optimisation-plan.md	107	a4153f667e62	-	0	Lay out the weekly optimisation plan and boundaries.
 skills/performance-lead/tools.md	159	335b7f169e73	b9081f8a6ab8	1	Says what is connected and how reports and alerts are read.
-skills/performance-lead/uae.md	164	68098cd88971	749b37584eb1	1	Count WhatsApp and calls; UAE dates, currency, consent, breakdowns.
+skills/performance-lead/uae.md	163	eb3fd021e996	-	0	Count WhatsApp and calls; UAE dates, currency, consent, breakdowns.
 skills/performance-lead/worked/dental-clinic-fee-case.md	38	48b7cb71948a	1be15cd038e2	1	Answer a bonus or fee-cut request without quoting a price.
 skills/performance-lead/worked/sahaab-diagnosis.md	92	ebf581820f98	-	0	Diagnose a clinic where page views count as bookings.
 skills/performance-lead/worked/tharwa-strategy-review.md	100	d33752f56936	4e0496a0aa6b	4	Send back a strategy whose arithmetic does not close.

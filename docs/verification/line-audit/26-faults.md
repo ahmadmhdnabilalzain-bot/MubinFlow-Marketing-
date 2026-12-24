@@ -387,3 +387,6 @@
 
 - `skills/film-editor/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/film-editor/examples/rimal-video-deliverable.md
+  - mended after the fresh read (reading-6, part C)

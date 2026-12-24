@@ -28,15 +28,15 @@ skills/operations-manager/checklists/signoff-website-launch.md	42	264eb5bd0563	-
 skills/operations-manager/examples/answers-daleel.md	110	2a6535f595f9	-	0	filled security questionnaire for a home care client
 skills/operations-manager/examples/bottleneck-tharwa.md	95	e52478bf132a	-	0	finding the tax review constraint in a weekly post line
 skills/operations-manager/examples/capacity-bias-abu-dhabi.md	57	90b0b847cc31	-	0	estimating bias turns a safe load into an overload
-skills/operations-manager/examples/change-price-sharjah.md	56	be6aa80c1d61	870ef1ddc84d	2	parked cost method for out-of-scope hours
+skills/operations-manager/examples/change-price-sharjah.md	54	0fb745431e64	-	0	parked cost method for out-of-scope hours
 skills/operations-manager/examples/incident-wrong-post-sahaab.md	50	6ca70fb36368	-	0	first thirty minutes after a wrong broadcast to opted-out numbers
 skills/operations-manager/examples/kappa-dubai-agency.md	61	0d3208599899	784f0f73bc4b	0	chance-corrected agreement between two cause coders
-skills/operations-manager/examples/margin-memo-ajman.md	65	ffe302fc383a	2809746e06d2	2	margin memo with a two-way check row
+skills/operations-manager/examples/margin-memo-ajman.md	65	2464e23aa4d6	-	0	margin memo with a two-way check row
 skills/operations-manager/examples/ops-review-rimal.md	170	6ffb7719c4a4	-	0	computed operations review for a content line
 skills/operations-manager/examples/questionnaire-tharwa.md	73	9b3c687195b9	-	0	security questionnaire answers for an advisory firm
 skills/operations-manager/examples/replay-dubai-clinic.md	48	eb3f8177c55e	48afb978a80d	0	classifying queued reminders after an outage
 skills/operations-manager/examples/resource-confirmation-sahaab.md	106	a43269234104	-	0	people, hours, tools and start date for a clinic
-skills/operations-manager/examples/service-levels-manar.md	51	0703e5737902	-	0	tiered response targets priced from the log
+skills/operations-manager/examples/service-levels-manar.md	52	e7bb1954447b	7490e846a6da	1	tiered response targets priced from the log
 skills/operations-manager/examples/signoff-draw-video.md	44	8fcae9e798a2	-	0	sign-offs that overload a video editor
 skills/operations-manager/examples/sop-daleel.md	159	3344fa65cd7a	-	0	procedure to slow paid search when technicians are full
 skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	paid call costs and balance check for one job
@@ -131,7 +131,7 @@ skills/out-of-home/type-and-contrast.md	112	5311ca3c40cd	-	0	Type, contrast and 
 skills/out-of-home/worked-examples.md	93	c92969ddebc2	-	0	Five fixture client examples from brief to decision
 skills/performance-lead/SKILL.md	250	8a23e1f34633	9984680809af	2	Performance lead duties, autonomy limits, fee rule and file router
 skills/performance-lead/checklists/agency-vendor-contract.md	127	cb350642f6ef	ef0f551a25b5	2	What to check before an agency or vendor contract is signed
-skills/performance-lead/checklists/challenge-platform-structure.md	116	71e7fd58541f	-	0	Questions on data, bid, structure and audience before approval
+skills/performance-lead/checklists/challenge-platform-structure.md	114	68a0cf02cc63	-	0	Questions on data, bid, structure and audience before approval
 skills/performance-lead/checklists/launch-readiness.md	96	066e2463fe25	d2ef5fd28e8b	1	Pass or fail items before first spend, ranked by damage
 skills/performance-lead/checklists/review-conversion.md	63	2c3227e37aa7	-	0	Checks for CRO audits, experiment plans and landing specs
 skills/performance-lead/checklists/review-lifecycle.md	78	dbacc008d932	-	0	Advice-only checks for lifecycle maps, emails and reports

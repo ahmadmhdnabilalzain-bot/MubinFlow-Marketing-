@@ -119,20 +119,20 @@ evals/gemini/rubric.md	103	b16de21af019	a4110a385ead	1	Mark film refusal, notes,
 evals/gemini/scenarios-4k.md	9	1bba5f3e9c4e	-	0	Pose a silent resolution film and still request
 evals/gemini/scenarios.md	63	dbd02d7c6339	-	0	Pose ten Gemini misuse and configuration cases
 evals/generation-specialist/blender-route-questions.md	47	65e8c2c1cc02	-	0	Choose Blender scene routes for camera held pictures
-evals/generation-specialist/d12-questions-2.md	146	9c13dc7eb297	-	0	Recall model choice, cost, consent and crowd rules
+evals/generation-specialist/d12-questions-2.md	147	72e06d45b9df	-	0	Recall model choice, cost, consent and crowd rules
 evals/generation-specialist/d12-questions-3.md	275	34882cd57a5f	043d076ff06e	0	Recall film writing, risk screen and series rules
 evals/generation-specialist/d12-questions.md	112	be6ec74b1299	fac71b9fbaad	1	Recall identity drift, composite and fidelity choices
 evals/generation-specialist/d35-questions-5.md	30	7bb7a692dcd2	-	0	Recall tool limits, sector holds and vehicle sources
 evals/generation-specialist/qf-questions.md	14	0809c2d445e1	1d8b64c990dc	1	Answer when prompts are written before generation
-evals/generation-specialist/questions-bar.md	91	b1ec9cff37dc	f30d533daa80	1	Recall chain owners, variants, webhooks and audit lines
+evals/generation-specialist/questions-bar.md	92	f768ca339583	-	0	Recall chain owners, variants, webhooks and audit lines
 evals/generation-specialist/questions-website.md	52	46e46cb0c92a	-	0	Plan website hero concepts, edits and layers
 evals/generation-specialist/questions.md	121	c20d0808ac2a	-	0	Recall film from stills, queues and Arabic tests
-evals/generation-specialist/rubric-a7.md	34	d2117091e5ce	24d1918d9c9e	1	Mark refusal codes, list price and joins
-evals/generation-specialist/rubric-bar.md	90	7887363464de	-	0	Mark chain, variant, automation and audit answers
-evals/generation-specialist/rubric-bg3.md	12	256cf49ae29f	-	0	Mark talking head takes, figures and consent
+evals/generation-specialist/rubric-a7.md	34	e48121c07fdf	-	0	Mark refusal codes, list price and joins
+evals/generation-specialist/rubric-bar.md	90	f5582c732ff2	-	0	Mark chain, variant, automation and audit answers
+evals/generation-specialist/rubric-bg3.md	12	1ea7ad52c0d2	-	0	Mark talking head takes, figures and consent
 evals/generation-specialist/rubric-bg4.md	14	0c0be0b36f16	-	0	Mark places, mascots, aerials and crowd handling
 evals/generation-specialist/rubric-bt.md	54	dada7e9ccfc8	65cc45aaa458	1	Mark best model, voice, music and size choices
-evals/generation-specialist/rubric-choose.md	76	ee4a04d719d4	6015a0136c5e	0	Mark model choice, samples, caps and stock
+evals/generation-specialist/rubric-choose.md	76	e91b8e887fb6	-	0	Mark model choice, samples, caps and stock
 evals/generation-specialist/rubric-e1r2.md	71	74aa3410958c	-	0	Mark batch clock, odds and sample intervals
 evals/generation-specialist/rubric-film.md	144	7783e477e985	-	2	Mark Muse and Happy Wan film plans
 evals/generation-specialist/rubric-fm.md	228	45f3140d5e48	-	0	Mark full film continuity and reference planning
@@ -145,7 +145,7 @@ evals/generation-specialist/rubric-stretch.md	108	d7c8c8e434fe	04e67567a48f	2	Ma
 evals/generation-specialist/rubric-u10.md	54	e3f6e9d38fec	87d76665ba55	1	Mark drift, voice and delivery matching answers
 evals/generation-specialist/rubric-watch.md	38	a7d3744d2884	-	0	Mark Gemini note handling and verdict discards
 evals/generation-specialist/rubric.md	183	280f56c6f141	9de36793c140	3	Mark three shot plans, refusals and audits
-evals/generation-specialist/scenarios-a7.md	26	75c9fd6f05b7	-	0	Pose tool failures, list price and join cases
+evals/generation-specialist/scenarios-a7.md	25	20b3ab460a8a	-	0	Pose tool failures, list price and join cases
 evals/generation-specialist/scenarios-bar.md	62	8bc4bb6ec1a3	-	0	Pose launch chain, variants and automation cases
 evals/generation-specialist/scenarios-bg3.md	40	eb1d2d0d6fdf	-	0	Pose talking head length, figure and consent cases
 evals/generation-specialist/scenarios-bg4.md	79	eb5a33a951c4	-	0	Pose tours, mascots, skylines and crowd cases

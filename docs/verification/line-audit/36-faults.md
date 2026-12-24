@@ -325,3 +325,6 @@ Line numbers are those of the text as read.
 - `skills/ppc-specialist/library/examples/snapchat-build-gym.md` line 25: said
   "Arabic and English subtitles,"; now "subtitles in Arabic and English (the
   client's choice),"; 5bf the client chooses the language.
+
+- skills/ppc-specialist/examples/sahaab-plan.md
+  - mended after the fresh read (reading-6, part C)

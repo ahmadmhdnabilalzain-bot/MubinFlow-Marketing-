@@ -537,3 +537,6 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+- skills/operations-manager/examples/service-levels-manar.md
+  - mended after the fresh read (reading-6, part C)

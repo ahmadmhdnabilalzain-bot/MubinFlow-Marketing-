@@ -274,3 +274,6 @@ Line numbers are those of the text as read.
   release against a written purchase order: fits a client with a finance
   process; the f..."; now "Full payment comes first (4qs); no purchase order
   stands in for it.". Why: full price paid before any work; only Stripe.
+
+- skills/logo-designer/examples/tharwa-logo-routes.md
+  - mended after the fresh read (reading-6, part C)

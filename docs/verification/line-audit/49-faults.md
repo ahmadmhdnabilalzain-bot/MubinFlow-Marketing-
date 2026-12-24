@@ -483,3 +483,14 @@ One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/media-generation/judging.md
+  - mended after the fresh read (reading-6, part C)
+- skills/media-generation/never-in-a-request.md
+  - mended after the fresh read (reading-6, part C)
+- skills/media-generation/references-consistency.md
+  - mended after the fresh read (reading-6, part C)
+- skills/media-generation/second-attempt.md
+  - mended after the fresh read (reading-6, part C)
+- skills/media-generation/sound-finish.md
+  - mended after the fresh read (reading-6, part C)
