@@ -30,9 +30,9 @@
 - Countdown numerals, the date line and the call to action: drawn in
   code. The date is data the client confirms; a model must not invent a
   deadline.
-- Background graphic of the calendar grid: drawn in code. Each shape
-  has its own layout, so the vertical is a second composition and not a
-  crop of the square.
+- Ground: one flat colour; code draws no background graphic (5bc).
+  Each shape has its own layout, so the vertical is a second
+  composition and not a crop of the square.
 - Sound: none. LinkedIn and Reels autoplay muted; the file is built
   to read with sound off.
 

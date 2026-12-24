@@ -70409,12 +70409,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/code-rendered-video.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "Lenis, never GSAP (the framework allows GSAP; this agency ",
-    "does not ⏎ the count of versions is above about ten, and ",
-    "every version must be the"
+    "client's film is real, generated or supplied, never drawn ",
+    "by code (5bc). ⏎ Lenis, never GSAP (the framework allows ",
+    "GSAP; this agency does not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72768,12 +72768,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/write-the-production-plan.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "step is two calls at most (`media-generation` pack, ",
-    "`attempt-budget`). ⏎ total from its lines. (2) List ",
-    "differences beside the budget, never"
+    "`attempt-budget`). ⏎ code (lettering, real figures and ",
+    "flat grounds only, never a drawn"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107742,7 +107742,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/gpu-studio.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "website",
    "words": [
     "chose. You never see a key, an endpoint or a GPU: you ask ",

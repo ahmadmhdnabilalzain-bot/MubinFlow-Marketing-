@@ -22,7 +22,7 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 864 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 870 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 356961 | 89240 |
+| stable door prefix (cached) | 357081 | 89270 |
 | pack list after it | 462 | 116 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

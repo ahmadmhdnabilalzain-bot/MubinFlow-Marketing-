@@ -70,12 +70,38 @@ design seat's choice is `picture` or `none`.
 - Software study: the real product or a film of it, no drawn mechanism
   (`--mend`, no paid call).
 
-Left as they are, not named by either ruling: the shockwave and dot-trail
-cursors; ring, band, zigzag, vignette and spot surfaces.
+Later rulings: the dot-trail cursor and the ring, band, zigzag and spot
+surfaces are refused; shockwave and the vignette only over a real picture.
 
 The finished page is checked: `assembledFaults` runs the same list. The
 design pass, which looks at the built pages, is told that a picture drawn
 by code is a fault by what it looks like.
+
+## Social design kit
+
+No drawn mark: the six overlay layers, the mirror family, doodles, tape,
+rings, waves, grids, crop marks, stripes, grain, bubble tails, object icons
+and the carried carousel line are gone. A carousel "walk" is one system of
+full pictures. Ready-made families are never a client's (4tj). Kept:
+straight rules and frames, rounded picture masks, plates that hold words,
+arrow, swipe, phone and web signs. Samples:
+`code-backgrounds-proof/social/families.jpg`.
+
+## Web blocks and guides
+
+- Refused and marked: `loader-intro`, the loader pieces, orb, thinking and
+  assistant pill, `nav-fx` gooey, `live-cursors` (no relay on a built
+  site). `fx-piece` and `shader-ripples` say they need a picture.
+- The stock Rive character is not offered; a client's own file plays.
+- Guides: the physics grid is uneven, a device is a supplied or generated
+  model, no wire sphere, no drawn pattern or calendar ground, no money cap
+  before launch, the language is asked of the client.
+
+Declined: `scroll-hscroll` (native scroll, nothing captured); lettering set
+in code; one-colour service icons; button press and progress feedback.
+
+Open for a ruling: the site starters still lay a grain texture over their
+grounds.
 
 ## Tests that fail when it is broken
 
@@ -84,6 +110,7 @@ by code is a fault by what it looks like.
 - `tools/code-backgrounds-lines.test.mjs` (no page offers it again)
 - `tools/web-shader-pointer.test.mjs`, `web-bake-gen.test.mjs`
 - `tools/owner-noes-over-picture.test.mjs`, `texture-pack.test.mjs`
+- `tools/no-drawn-guides.test.mjs`, social-templates `drawn.test.ts`
 - in packages: `refused-backgrounds`, `review-offered`, `drawn-surfaces`,
   `style-systems`, `starters`, `starter-look`
 

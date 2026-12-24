@@ -113,10 +113,10 @@ recipes say.
 
 ## Budget
 
-- Every call has a price known before it is made. The plan's money
-  and attempt limits are the host's: when a call is refused for money,
-  stop and report it; do not split a picture into smaller asks to get
-  round the limit.
+- Every call has a price known before it is made. No money cap stands
+  before launch (4ys). When the supplier really refuses a call, stop
+  and report it; do not split a picture into smaller asks to get round
+  the refusal.
 - A picture costs the seconds the worker ran, at a per-second GPU
   rate. Cold start is billed too and a model download during cold
   start is billed [S39652]. So: plan all pictures of a page in one

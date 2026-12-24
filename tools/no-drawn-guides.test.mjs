@@ -46,3 +46,22 @@ test('the gpgpu recipe says it is refused for client work', () => {
   assert.match(read('library/craft/cap-gpgpu.md'),
     /Refused for client work/);
 });
+
+const SKILLS = new URL('../skills/', import.meta.url);
+const skill = (f) => fs.readFileSync(new URL(f, SKILLS), 'utf8');
+
+test('film and design pages give code no drawn background', () => {
+  assert.doesNotMatch(skill('film-producer/examples/tharwa-production-'
+    + 'plan.md'), /calendar grid: drawn/);
+  assert.match(skill('film-producer/playbooks/write-the-production-'
+    + 'plan.md'), /never a drawn/);
+  assert.match(skill('film-editor/frameworks/code-rendered-video.md'),
+    /never drawn by code/);
+  assert.match(skill('graphic-designer/library/f1/geometric-pattern.md'),
+    /Not for client work/);
+});
+
+test('no page offers a money cap before launch', () => {
+  assert.doesNotMatch(read('library/craft/gpu-studio.md'),
+    /money\s+and attempt limits/);
+});

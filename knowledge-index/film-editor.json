@@ -463,18 +463,18 @@
   ]},
   {"file":
    "code-rendered-video.md",
-   "hash":"a4f07c2cba",
+   "hash":"dc5510986c",
    "tags":[
-   "frame","render","code","timeline","data","files","versions","video"
+   "code","frame","render","timeline","data","files","versions","video"
   ],"sections":[
    [1,1,"Framework: code-rendered video (HyperFrames)"],
    [5,2,"When to use"],
-   [15,2,"The tool"],
-   [28,2,"A decision rule: code or timeline"],
-   [37,2,"Settings that decide the result"],
-   [56,2,"Hand-over to the timeline"],
-   [62,2,"Traps"],
-   [70,2,"Choosing"]
+   [18,2,"The tool"],
+   [31,2,"A decision rule: code or timeline"],
+   [40,2,"Settings that decide the result"],
+   [59,2,"Hand-over to the timeline"],
+   [65,2,"Traps"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "cover-frame.md",

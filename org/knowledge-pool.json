@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675300
+   "bytes": 15675464
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199303
+   "bytes": 11199460
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885563
+   "bytes": 12885729
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847863
+   "bytes": 13848029
   },
   "website/craft": {
    "files": 1720,
@@ -860,11 +860,11 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174238
+   "bytes": 10174383
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431038
+   "bytes": 431158
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379223
+   "bytes": 379343
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308929
+   "bytes": 309049
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260361
+   "bytes": 260481
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433561
+   "bytes": 5433727
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491482
+   "bytes": 4491639
   },
   "social-content/rules": {
    "files": 34,
@@ -24987,9 +24987,9 @@
      "code-rendered-video.md": [
       "Framework: code-rendered video (HyperFrames)",
       "Verified: 2026-12-14",
-      "e19f0144789384cf",
+      "ea91471b25ddab3e",
       "craft",
-      3470
+      3615
      ],
      "cover-frame.md": [
       "Cover frame",
@@ -25674,9 +25674,9 @@
     "SKILL.md": [
      "Producer-Director",
      "You plan every media piece the agency makes bef...",
-     "e66bcc4ddf547a3e",
+     "e75d56ace4a51d6d",
      "order-steps",
-     13453
+     13476
     ],
     "checklists": {
      "plan-check.md": [
@@ -25705,9 +25705,9 @@
      "tharwa-production-plan.md": [
       "Production plan (`production-plan`)",
       "off), `brand-guidelines` v1",
-      "25dbac4298c82ebd",
+      "ec9b56b17ccaef66",
       "studies",
-      4741
+      4750
      ]
     },
     "frameworks": {
@@ -26100,9 +26100,9 @@
      "write-the-production-plan.md": [
       "Playbook: write the production plan",
       "Verified: 2026-12-14",
-      "6a73670ed9e6af7a",
+      "70c40cf4b0c6c4bd",
       "order-steps",
-      8174
+      8271
      ]
     },
     "sources.md": [
@@ -27758,9 +27758,9 @@
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
        "Verified: 2026-12-13",
-       "0043cb784e8963af",
+       "9892c4a1190219f5",
        "studies",
-       4235
+       4392
       ],
       "grids.md": [
        "Grids: baseline, column and modular layout systems",
@@ -46069,9 +46069,9 @@
       "gpu-studio.md": [
        "GPU studio: generated photography and Blender r...",
        "Verified: 2026-12-15",
-       "cfede2c1b4ada4f4",
+       "55eeb6e61907973a",
        "studies",
-       7383
+       7381
       ],
       "index.md": [
        "Craft: layout, type and motion recipes",
