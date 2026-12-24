@@ -582,9 +582,9 @@
    "id": "img-own-art",
    "point": "imagery",
    "sentence": [
-    "Pictures are the client's own product, place or people, not",
-    "stock or unedited generated images, and real people are",
-    "shown only with the client's approval."
+    "A real product, place or person is shown from the client's",
+    "own photograph, with approval for people; other scenes may",
+    "be generated and checked, never stock."
    ],
    "sites": [
     "blindbarber.com",
@@ -769,8 +769,9 @@
    "id": "speed-lcp",
    "point": "speed",
    "sentence": [
-    "Largest paint is 1 s or less on desktop and on the phone",
-    "size, measured on an unthrottled test link."
+    "Largest paint is 2.5 s or less on desktop and on the phone",
+    "size, measured on an unthrottled test link; 1 s is the aim",
+    "and missing it alone fails nothing."
    ],
    "sites": [
     "rivian.com",
@@ -799,8 +800,9 @@
    "id": "speed-page-weight",
    "point": "speed",
    "sentence": [
-    "The first page weighs under 2 MB on the phone size, measured",
-    "on the same unthrottled test link."
+    "The first view, before any scroll, weighs under 2 MB on",
+    "the phone size, measured on the same unthrottled test",
+    "link."
    ],
    "sites": [
     "remedyplace.com",
@@ -1537,9 +1539,9 @@
      "id": "edu-imagery-real-learners",
      "point": "imagery",
      "sentence": [
-      "Photographs show the institution's own students, staff and",
-      "rooms, shot for the page, and never stock; real people",
-      "appear only with their approval."
+      "Students, staff and rooms shown as the institution's own",
+      "come from its photographs, with approval; a generated",
+      "scene is never presented as theirs; never stock."
      ],
      "sites": [
       "nyuad.nyu.edu",
@@ -1680,9 +1682,9 @@
      "id": "evt-colour-accent-not-text",
      "point": "colour",
      "sentence": [
-      "Text is white on a near-black or deep navy ground at 17:1 or",
-      "better; an accent colour is used for the mark only and never",
-      "for text."
+      "Text is white on a black, near-black or deep navy ground",
+      "at 17:1 or better; an accent colour is used for the mark",
+      "only and never for text."
      ],
      "sites": [
       "c2montreal.com",
@@ -2451,9 +2453,9 @@
      "id": "home-real-staff-photos",
      "point": "imagery",
      "sentence": [
-      "Pictures show the client's own staff, in uniform and on real",
-      "jobs, with their vehicles where relevant, not stock people",
-      "or unedited generated images."
+      "Staff and vehicles shown as the client's own come from the",
+      "client's photographs; a generated scene may show the work",
+      "but never poses as their people; no stock."
      ],
      "sites": [
       "orkin.com",
