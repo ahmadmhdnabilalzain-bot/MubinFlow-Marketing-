@@ -38,7 +38,13 @@
         ["skills/project-manager/examples/tamar-service-plan.md", [19,22],
          "Rounds sold: 1; more is a new order", "Rounds sold: 2"],
         ["skills/managing-director/frameworks/procurement-and-spec-work.md",
-         [78], "one round included; more by new order", "two rounds; no third"]
+         [78], "one round included; more by new order", "two rounds; no third"],
+        ["skills/project-manager/playbooks/change-control.md", [72,73],
+         "the second revision round on one asset is a new order",
+         "two rounds are included"],
+        ["skills/costing-analyst/SKILL.md", [41],
+         "an extra revision round is a new order, paid first",
+         "no third round"]
       ]
     },
     {
@@ -103,7 +109,12 @@
         ["packages/contract/src/marketing-product-client.ts", [227],
          "comment: window absent means 24", "absent means 48"],
         ["skills/project-manager/playbooks/scope-and-acceptance.md", [70],
-         "final preview: 24 hours", "48 hours each time"]
+         "final preview: 24 hours", "48 hours each time"],
+        ["skills/client-onboarding/playbooks/kickoff-meeting.md", [94],
+         "script: if we hear nothing, nothing goes out",
+         "48-hour rule; regulated needs the client's yes"],
+        ["skills/project-manager/playbooks/consolidate-feedback.md", [96,97],
+         "a final preview approves after 24 hours (4ft)", "48 hours (4ry)"]
       ]
     },
     {
@@ -132,7 +143,10 @@
         ["skills/project-manager/playbooks/client-input-chasing.md",
          [22,31,37],
          "2 working days; day 2 call or WhatsApp; date moves after 5 days",
-         "client orders: 24-hour email reminders, no call"]
+         "client orders: 24-hour email reminders, no call"],
+        ["skills/operations-manager/playbooks/client-service-levels.md",
+         [61,65], "approval in 2 working days; day 2 reminder, day 3 sponsor",
+         "client orders: S04"]
       ]
     },
     {
@@ -183,7 +197,10 @@
         ["skills/account-manager/playbooks/recommend-after-assessment.md",
          [145,146], "same fixed prices quoted to clients", "as above"],
         ["skills/account-manager/examples/agency-recommendation-rimal.md",
-         [137,138,140,143], "same prices shown", "as above"]
+         [137,138,140,143], "same prices shown", "as above"],
+        ["skills/managing-director/playbooks/pricing-and-packaging.md", [19],
+         "quote 4hj, 4ho, 4hq prices; banner says never",
+         "only the two packages, until O1"]
       ]
     },
     {
@@ -197,7 +214,10 @@
         ["skills/account-manager/templates/agency-recommendation.md", [86],
          "scheduling 800 a period, on its own line", "line removed"],
         ["skills/account-manager/examples/agency-recommendation-rimal.md",
-         [137], "scheduling 800 a period", "line removed"]
+         [137], "scheduling 800 a period", "line removed"],
+        ["skills/managing-director/playbooks/pricing-and-packaging.md",
+         [88,89], "scheduling its own service; content is a zip, not posted",
+         "one content and scheduling service"]
       ]
     },
     {
@@ -246,7 +266,10 @@
          "Waiting for your price; Set the price; Pay it and it starts",
          "strings removed"],
         ["skills/project-manager/playbooks/scope-and-acceptance.md", [84],
-         "out of baseline: size in days and AED, give options", "apply S09"]
+         "out of baseline: size in days and AED, give options", "apply S09"],
+        ["skills/account-manager/playbooks/feedback-rounds.md", [150],
+         "beyond the rounds: new order at the cost sheet price",
+         "no third round, no price"]
       ]
     },
     {
@@ -271,7 +294,11 @@
          "says no meeting, then agenda, timekeeping, monthly call",
          "written update only"],
         ["skills/account-manager/playbooks/monthly-report.md", [50,54,97],
-         "pre-wire by phone; 20-minute walk-through", "written report only"]
+         "pre-wire by phone; 20-minute walk-through", "written report only"],
+        ["skills/client-onboarding/playbooks/kickoff-meeting.md", [7,8],
+         "a live call is offered to the client", "note in the inbox only"],
+        ["skills/project-manager/playbooks/consolidate-feedback.md", [82],
+         "hold a short call with the decider", "written question"]
       ]
     },
     {
@@ -319,7 +346,9 @@
         ["skills/web-developer/playbooks/pre-launch-qa.md", [6],
          "a person's release", "as above"],
         ["skills/client-onboarding/frameworks/scope-and-rounds.md", [71],
-         "a person releases the piece", "the client approves"]
+         "a person releases the piece", "the client approves"],
+        ["skills/account-manager/playbooks/feedback-rounds.md", [126,127],
+         "the reply is prepared for release by a person", "agent sends"]
       ]
     },
     {
@@ -389,7 +418,23 @@
          "terms are accepted and plan approved"], "they follow payment"],
         ["skills/account-manager/playbooks/recommend-after-assessment.md",
          [23,30], "a quote the client accepts before generation",
-         "payment on the order page"]
+         "payment on the order page"],
+        ["skills/client-onboarding/playbooks/contract-scope-handoff.md",
+         [8,24], "card charged only when the client approves the plan",
+         "paid in full once intake is complete"],
+        ["skills/account-manager/frameworks/commercial-basics.md", [32,33,35],
+         "invoiced on the first working day; 15 to 30 day terms; deposit",
+         "paid in advance on the order; no terms"],
+        ["skills/managing-director/playbooks/pricing-and-packaging.md",
+         [57,58], "50% at start for projects; milestones",
+         "full price in advance"],
+        ["skills/managing-director/frameworks/proposal-and-sow-anatomy.md",
+         [100,136], "fall-back: net 30", "no credit terms on orders"],
+        ["skills/account-manager/frameworks/negotiation-scope.md", [38,153],
+         "deposit or instalment plan for late terms", "neither"],
+        ["skills/project-manager/frameworks/budget-and-commercials.md",
+         [69,72], "billing milestones; a person raises the invoice",
+         "orders: paid in full up front, by the provider"]
       ]
     },
     {
@@ -405,6 +450,18 @@
          "say not offered"],
         ["skills/crm-email-specialist/playbooks/email-campaign.md", [3],
          "not offered for now (4hq)", "cite 4uf: none for anyone"]
+      ]
+    },
+    {
+      "id": "S18",
+      "question": "Is VAT shown on a price?",
+      "answer": "No VAT is charged and no tax line is shown.",
+      "condition": "Supplier and permit costs may carry their own VAT.",
+      "authority": "LEDGER.md 4io, 4ru",
+      "date": "2026-12-20",
+      "places": [
+        ["skills/managing-director/playbooks/pricing-and-packaging.md",
+         [196,197], "quality gate: VAT on its own line", "no VAT line"]
       ]
     }
   ],
