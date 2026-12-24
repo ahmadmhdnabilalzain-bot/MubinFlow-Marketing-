@@ -68,7 +68,7 @@ describe("one account, one profile (4zq)", () => {
     const at = "2026-12-24T10:05:00.000Z";
     const took = takeLockedPick(file, { pick: "c2",
       order: ["c2", "c1", "c3", "c4", "c5"], comments: "the calm one",
-      by: { name: "Noor" }, at, lockedAt: at },
+      by: { name: "Noor", role: "client-owner" }, at, lockedAt: at },
     "2026-12-24T10:06:00.000Z");
     expect(took).toMatchObject({ status: "taken" });
     // the app's next look at the order files what was taken onto it
