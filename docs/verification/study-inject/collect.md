@@ -18,7 +18,8 @@ in a scratch copy, linking three real studies; the studies and the bar file
 were the real ones.
 
 ```
-BAR ok true row tech-ai-saas studies oryzo, kriss-ai, terminal-industries points 4
+BAR ok true row tech-ai-saas points 4
+studies oryzo, kriss-ai, terminal-industries
 PROMPT characters 70202
 PROMPT holds whole study oryzo true
 PROMPT holds whole study kriss-ai true
