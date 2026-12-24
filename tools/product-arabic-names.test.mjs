@@ -21,3 +21,9 @@ test('F&B is the site\'s own Arabic word and is put into Latin', () => {
   assert.ok(read('site-v2/src/content/source.js').includes(`"${ar}"`));
   assert.equal(latinNames(`MubinFlow - ${ar}`), 'MubinFlow - F&B');
 });
+
+test('Legal is the site\'s published word, marked for the Arabic gate', () => {
+  assert.equal(cfg.arabicNames['القانون'], 'Legal');
+  assert.ok(read('site-v2/src/content/source.js').includes('"القانون"'));
+  assert.deepEqual(cfg.forArabicGate, ['القانون']);
+});

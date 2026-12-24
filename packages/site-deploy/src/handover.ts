@@ -68,7 +68,7 @@ export function deleteDue(i: {
   return i.confirmed || i.closed || aged;
 }
 
-/** Deletes the stored secret (delete-stored-host-access). */
+/** Deletes the stored secret. */
 export async function forgetAccess(
   o: DeployOptions, h: HostRef,
 ): Promise<Answer> {
