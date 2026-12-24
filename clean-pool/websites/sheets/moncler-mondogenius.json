@@ -1,0 +1,126 @@
+{
+ "site": "moncler-mondogenius",
+ "sheets": [
+  {
+   "name": "visit",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "m04.mp4",
+     "t": 1
+    },
+    {
+     "video": "m04.mp4",
+     "t": 4.5
+    },
+    {
+     "video": "m04.mp4",
+     "t": 10
+    },
+    {
+     "video": "m04.mp4",
+     "t": 15
+    },
+    {
+     "video": "m04.mp4",
+     "t": 19.5
+    },
+    {
+     "video": "m04.mp4",
+     "t": 25
+    },
+    {
+     "video": "m03.mp4",
+     "t": 0.6
+    },
+    {
+     "video": "m06.mp4",
+     "t": 0.3
+    },
+    {
+     "video": "m06.mp4",
+     "t": 3.6
+    }
+   ]
+  },
+  {
+   "name": "motion",
+   "cols": 3,
+   "width": 664,
+   "stills": [
+    {
+     "video": "m04.mp4",
+     "t": 1.6
+    },
+    {
+     "video": "m04.mp4",
+     "t": 1.9
+    },
+    {
+     "video": "m04.mp4",
+     "t": 2.1
+    },
+    {
+     "video": "m04.mp4",
+     "t": 2.2
+    },
+    {
+     "video": "m04.mp4",
+     "t": 2.3
+    },
+    {
+     "video": "m04.mp4",
+     "t": 2.45
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.1
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.3
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.4
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.5
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.6
+    },
+    {
+     "video": "m04.mp4",
+     "t": 3.8
+    }
+   ]
+  },
+  {
+   "name": "phone",
+   "cols": 2,
+   "width": 998,
+   "stills": [
+    {
+     "video": "m05.mp4",
+     "t": 1
+    },
+    {
+     "video": "m05.mp4",
+     "t": 8
+    },
+    {
+     "video": "m05.mp4",
+     "t": 10
+    },
+    {
+     "video": "m05.mp4",
+     "t": 12
+    }
+   ]
+  }
+ ]
+}

@@ -869,3 +869,7 @@ He asked. The causes, so the next lead does not repeat them:
   line against the master cases AND against what the owner himself asked
   (panels that lean, a border that lights) before a block is built on it.
 - Second readers find about two faults a case; no writer found them alone.
+- 21:46Z: whoever builds a block must not set its exam: the exam's maker
+  found seven kinds the builder's list had missed.
+- Sample code in a guide must carry no usable colours or sizes: agents
+  copy them and every site comes out alike.

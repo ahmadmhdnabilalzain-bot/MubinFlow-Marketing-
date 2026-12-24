@@ -1,5 +1,4 @@
 # Websites: what looks cheap or poorly designed (all of it is a no)
-
 Read with `blacklist.md`, `rules.md`. Every line stops the piece (LEDGER 5co).
 No score, seat, setting or flag lets one pass; no "minor"; the client never
 sees it. [code] is measured on the rendered page and the plan; [eye] is
@@ -14,28 +13,29 @@ C1. **Never** a headline on a photo dimmed only so words can be read;
   **instead** a picture made with a calm place for the words [eye] (B15)
 C2. **Never** a centred headline, a small line and two buttons under it as the
   whole first screen; **instead** one composed scene, one action [both] (B1)
-C3. **Never** words one side and a boxed picture facing them in equal halves;
-  **instead** one scene (words and picture as one field are free) [eye]
-C4. **Never** a badge or pill above the headline ("New", "Trusted by"); **instead**
-  let the headline start the page [both] (B4)
-C5. **Never** a row of three or more numbers on the first screen; **instead** one
-  proof, lower down, with its source [both] (B20)
-C6. **Never** a "scroll" word, mouse outline or bouncing arrow; **instead** the
-  next section peeking or a moving cause to go on [both] (B29)
+C3. **Never** halves where a boxed picture faces words; **instead** one scene
+  the words live in (two full halves parted by picture or colour are free) [eye]
+C4. **Never** a badge or pill above the headline ("New", "Trusted by");
+  **instead** let the headline start the page [both] (B4)
+C5. **Never** a row of three or more numbers on the first screen; **instead**
+  one proof, lower down, with its source [both] (B20)
+C6. **Never** a mouse outline or bouncing arrow; **instead** a cause to go on (a
+  small still "scroll" cue is free) [both] (B29)
 C7. **Never** a first screen where nothing of the business is seen; **instead**
   its thing, place or work, at first glance [eye] (B18, B53)
 
 ## Layout
-C8. **Never** every block centred down the whole page; **instead** a few
-  centred moments among left and offset ones [code]
-C9. **Never** every section the same height and padding; **instead** a rhythm
-  of tall, short and full-bleed [code] (B1)
-C10. **Never** three or more equal cards as the way to tell things (a real list
-  to choose from, with prices, is free); **instead** one big, others small [code]
+C8. **Never** every block centred down the whole page; **instead** a few centred
+  moments among left and offset ones [code]
+C9. **Never** every section the same height and padding; **instead** a rhythm of
+  tall, short and full-bleed [code] (B1)
+C10. **Never** three or more equal cards to tell things (ordered steps, or a
+  real list to choose from, shelf, homes, menu, are free); **instead** vary size
+  [code] (B3)
 C11. **Never** picture-left, picture-right rows repeated; **instead** change the
   form of each part [eye] (B3)
-C12. **Never** bento tiles used to fill space; **instead** one subject a screen,
-  sized by what matters [eye] (B4)
+C12. **Never** bento tiles as filler (a working dashboard grid is free);
+  **instead** one subject a screen, sized by what matters [eye] (B4)
 C13. **Never** a box inside a box inside a box; **instead** space and alignment
   group things [code] (B3)
 C14. **Never** edges that almost line up; **instead** one grid, every edge on it
@@ -46,8 +46,8 @@ C16. **Never** one small thing lost in a large empty field; **instead** make it
   big, or fill the field with its world [eye] (B7)
 C17. **Never** a crammed screen where nothing has air; **instead** cut, or give
   it its own screen [eye]
-C18. **Never** a grid whose last row holds one lonely card; **instead** change the
-  count or the layout so it ends whole [code]
+C18. **Never** a grid whose last row holds one lonely card; **instead** change
+  the count or the layout so it ends whole [code]
 C19. **Never** solid heavy divider lines between parts; **instead** space, tone
   or a faint hairline [code] (B9)
 
@@ -58,32 +58,32 @@ C21. **Never** thin, pale grey text; **instead** 4.5:1 or better, weight to
   match the size [code] (B11)
 C22. **Never** a headline small for its screen (under 40 px on desktop, 28 px on
   a phone); **instead** type as large as its job [code]
-C23. **Never** a headline wrapped to one word a line; **instead** set the measure
-  so lines carry phrases [code]
-C24. **Never** long text in all capitals; **instead** capitals only for short
-  labels [code]
+C23. **Never** a headline squeezed to one word a line (a huge word or motto set
+  as one piece is free); **instead** phrases [code]
+C24. **Never** long running text in all capitals (a short headline is free);
+  **instead** capitals for labels and short lines [code]
 C25. **Never** wide-tracked lowercase headlines, capitals with no tracking, or
   body lines crushed together; **instead** tight display, 1.4+ body [code]
 C26. **Never** default or system fonts (Arial, Times, Roboto, Segoe, system-ui
   as the face); **instead** the brand's, else Inter and Plex Arabic [code] (B10)
 C27. **Never** a browser-faked bold or italic; **instead** load the real weight
   [code]
-C28. **Never** one word alone on the last line of a headline; **instead** rewrap
-  or rewrite [code]
+C28. **Never** one word alone on a headline's last line (a stacked motto is
+  free); **instead** rewrap or rewrite [code]
 C29. **Never** text laid over a busy part of a picture; **instead** keep a calm
   area, or move the words [eye]
-C30. **Never** gradient, outlined or shadowed words; **instead** solid ink or
-  paper [code] (B6)
+C30. **Never** gradient, outlined or shadowed words (one outlined mark set as an
+  object in a scene is free); **instead** solid ink or paper [code] (B6)
 
 ## Colour
 C31. **Never** a third accent hue (a brand's second colour, and colour flooding
   from the picture itself, are free); **instead** used rarely [code]
-C32. **Never** a saturated purple, blue or teal glow; **instead** light that
-  belongs to the thing shown [code] (B6)
+C32. **Never** a saturated purple, blue or teal glow (light sampled from the
+  shown picture is free); **instead** the thing's own light [code] (B6)
 C33. **Never** a rainbow, or purple-pink-cyan gradient; **instead** tones of the
   brand hue [code] (B6)
-C34. **Never** pure white grounds, or pure black words on pure white; **instead**
-  tinted paper and ink (pure black ground is free) [code] (B8)
+C34. **Never** pure white grounds or pure black on white; **instead** tinted
+  paper and ink (black ground, off-white words is free) [code] (B8)
 C35. **Never** two colours so close they muddy; **instead** clear steps of
   lightness [eye]
 C36. **Never** a colour that comes from nowhere in the brand or its picture;
@@ -92,23 +92,24 @@ C37. **Never** gold as a stand-in for "luxury"; **instead** material, light and
   restraint show worth [eye]
 
 ## Surface and light
-C38. **Never** frosted glass as decoration (three or more panes); **instead** one
-  pane only where words must sit over life [code]
-C39. **Never** a standing glow round cards or buttons (a border lit on the panel
-  pointed at is free); **instead** light on the object [code] (B6)
+C38. **Never** cheap glass: blurred panes over flat colour (real layered glass
+  is free: something lives behind each pane and its edge catches light);
+  **instead** glass with life behind it [code]
+C39. **Never** a standing glow round cards or buttons; **instead** a lit border
+  on the hovered panel, or a faint top light [code] (B6)
 C40. **Never** the same rounded corner and shadow on everything; **instead** a
   small set, chosen by role [code] (B5)
 C41. **Never** heavy, black or coloured drop shadows; **instead** soft, faint,
   tinted depth [code] (B9)
 C42. **Never** bevels, emboss or fake gloss; **instead** one honest light [eye]
-C43. **Never** solid borders round everything (faint hairlines are free);
-  **instead** space does the grouping [code] (B9)
+C43. **Never** solid or heavy borders round everything; **instead** space does
+  the grouping (a faint hairline on a pane is free) [code] (B9)
 C44. **Never** light falling from two sides in one scene; **instead** one
   direction, one shadow [eye]
 C45. **Never** a cut-out thing with no contact shadow; **instead** ground it
   [eye]
-C46. **Never** noise or grain laid to hide an empty field; **instead** fill the
-  field with its subject [eye] (B7)
+C46. **Never** grain laid to hide an empty field (2-3% over a gradient, against
+  banding, is free); **instead** fill the field [eye] (B7)
 
 ## Pictures
 C47. **Never** the stock look (handshake, laptop team, smiling headset);
@@ -127,16 +128,17 @@ C53. **Never** the skyline as a stand-in for "UAE"; **instead** this business's
   own street, hands and goods [eye] (B39)
 C54. **Never** a phone floating at an angle; **instead** the screen large and
   square, in use [eye] (B19)
-C55. **Never** a flat screenshot dropped in a box; **instead** show the strongest
-  real screen as the hero of its own view [eye] (B19)
-C56. **Never** a broken picture, empty frame or grey placeholder; **instead** the
-  real thing or no frame [code] (B15)
+C55. **Never** a flat screenshot dropped in a box; **instead** show the
+  strongest real screen as the hero of its own view [eye] (B19)
+C56. **Never** a broken picture, empty frame or grey placeholder; **instead**
+  the real thing or no frame [code] (B15)
 
 ## 3D
 C57. **Never** primitive shapes as the subject; **instead** real models [eye]
   (B16)
-C58. **Never** floating blobs, orbs, rings or glass knots; **instead** the
-  client's own thing in 3D [both] (B6)
+C58. **Never** cheap shapes: blobs, orbs, rings or knots any firm could use
+  (free when data or the client's thing drives them: change that and the shape
+  changes); **instead** that [both] (B6)
 C59. **Never** toy plastic material; **instead** true roughness and reflection
   [eye]
 C60. **Never** a thing with no floor, contact or shadow; **instead** set it
@@ -149,77 +151,80 @@ C63. **Never** a model that is not the client's thing; **instead** model theirs
   [eye]
 
 ## Drawn things
-C64. **Never** icons of mixed line weights; **instead** one fine set [code] (B12)
+C64. **Never** icons of mixed line weights; **instead** one fine set [code]
+  (B12)
 C65. **Never** emoji; **instead** a drawn icon or none [code] (B12)
-C66. **Never** an icon in a tinted or gradient square; **instead** the icon alone,
-  or no icon [code] (B12)
+C66. **Never** an icon in a tinted or gradient square; **instead** the icon
+  alone, or no icon [code] (B12)
 C67. **Never** line drawings or flat figures of people; **instead** real people,
   or none [eye]
 C68. **Never** waves, slants or shapes as section dividers; **instead** a change
   of picture or tone [eye]
-C69. **Never** dot grids, mesh, particles or stars as filler (the subject's own
-  matter or the brand's world is free); **instead** a ground with light [eye] (B7)
-C70. **Never** hand-drawn arrows and squiggles; **instead** layout points the way
-  [eye]
-C71. **Never** a code-drawn illustration (a large SVG scene; the client's own
-  vector logo is free); **instead** picture or 3D tools [code] (B14)
+C69. **Never** cheap particles, dots or mesh: even, flat, drifting behind words
+  (free at a case's level: the brand's own matter, with depth, forming or
+  answering); **instead** light [eye] (B7)
+C70. **Never** hand-drawn arrows and squiggles; **instead** layout points the
+  way [eye]
+C71. **Never** a large code-drawn SVG scene or object (the client's logo, icons,
+  data charts are free); **instead** picture or 3D tools [code] (B14)
 
 ## Movement
-C72. **Never** one fade-up on everything; **instead** each part moves as its
-  subject would, some not at all [code] (B25)
-C73. **Never** idle bounce, spin, wobble or pulse; **instead** movement with a
-  cause [code] (B29)
-C74. **Never** text typed letter by letter for show (letters decoding as part of
-  a thing opening are free); **instead** words arrive whole [eye]
-C75. **Never** a marquee of logos or words; **instead** show the few that matter,
-  still [code]
-C76. **Never** all cards leaning at once (the pointed panel leaning 8 degrees at
-  most, others dimmed, is free); **instead** one object answers [eye] (B29)
-C77. **Never** numbers counting up for show (a live figure rolling as data
+C72. **Never** one fade-up on everything (a short cascade, a page step in and
+  out, are free); **instead** move as the subject would [code] (B25)
+C73. **Never** idle bounce, spin or pulse (one slow lead loop, a loading
+  shimmer, are free); **instead** movement with a cause [code] (B29)
+C74. **Never** typing for show (letters decoding as a thing opens, ghost text in
+  a field, are free); **instead** whole words [eye]
+C75. **Never** a self-running marquee of logos or words (big words the scroll
+  moves are free); **instead** the few that matter [code]
+C76. **Never** all cards tilting at once; **instead** one leans, 8 degrees at
+  most; hovered: straight, 1.04, lit border, others dim [eye] (B29)
+C77. **Never** numbers counting up for show (a digit that rolls when live data
   changes is free); **instead** the figure, plainly [code]
 C78. **Never** a carousel or slides that move on their own; **instead** the
   visitor steps through [code]
 C79. **Never** many things moving at once; **instead** one lead movement [eye]
 C80. **Never** jumps, shifting layout or pictures arriving late; **instead**
   reserved space and preload [code] (B31)
-C81. **Never** a custom pointer that replaces the hand and lags; **instead** keep
-  the real pointer [code]
-C82. **Never** a scroll taken over, held waiting or jumping (a pinned scene that
-  answers native scroll both ways is free); **instead** read the scroll [code] (B26)
+C81. **Never** a custom pointer that replaces the hand and lags; **instead**
+  keep the real pointer [code]
+C82. **Never** a scroll taken over, jumping or made to wait; **instead** read
+  the native scroll (a pinned scene driven by it is wanted) [code] (B26)
 
 ## Components
 C83. **Never** tabs, accordions or price tables as a library ships them;
   **instead** restyle to the client [eye] (B5)
-C84. **Never** a wall of badges or pills; **instead** one line of plain facts
-  [code]
+C84. **Never** a wall of badges or pills (filter choices are free); **instead**
+  one line of plain facts [code]
 C85. **Never** rows of stars as proof; **instead** a named, sourced fact [code]
   (B20)
-C86. **Never** quote cards with round faces; **instead** one large true quote with
-  a name, or none [eye] (B20)
+C86. **Never** quote cards with round faces; **instead** one large true quote
+  with a name, or none [eye] (B20)
 C87. **Never** a logo strip in grey; **instead** show the work for the client
   [code] (B1)
-C88. **Never** sticky bars or cookie boxes that cover the page; **instead** thin,
-  out of the way [code] (B32)
-C89. **Never** a floating chat bubble over the page; **instead** contact where it
-  is asked for [code] (B32)
-C90. **Never** default browser form fields; **instead** fields in the page's type
-  and tone [code] (B5)
+C88. **Never** sticky bars or cookie boxes that cover the page; **instead**
+  thin, out of the way [code] (B32)
+C89. **Never** a floating chat bubble over the page; **instead** contact where
+  it is asked for [code] (B32)
+C90. **Never** default browser form fields; **instead** fields in the page's
+  type and tone [code] (B5)
 
 ## Words as they look
 C91. **Never** a slogan that fits any firm; **instead** what only this firm can
   say [eye] (B33)
-C92. **Never** three one-word commands ("Design. Build. Grow."); **instead** a
-  true sentence [code] (B33)
+C92. **Never** three one-word commands ("Design. Build. Grow.") as filler (the
+  brand's own motto, set huge, is free); **instead** a true sentence [code]
+  (B33)
 C93. **Never** a coloured word in every heading (once, for one idea, is fine);
   **instead** size and weight [code]
-C94. **Never** title case on every heading (names keep capitals);
-  **instead** sentence case [code]
+C94. **Never** title case on every heading; **instead** sentence case; names
+  keep their capitals [code]
 
 ## Phone
 C95. **Never** the desktop squeezed (sideways scroll, clipped text, text under
   13 px); **instead** a phone layout of its own [code] (B13)
-C96. **Never** five or more buttons stacked; **instead** one or two, the rest in a
-  menu [code]
+C96. **Never** five or more buttons stacked; **instead** one or two, the rest in
+  a menu [code]
 C97. **Never** words on a picture that cannot be read at phone size; **instead**
   crop for the phone, or set words below [eye] (B11)
 C98. **Never** the main thing cut off by the narrow crop; **instead** a phone
@@ -228,14 +233,13 @@ C99. **Never** the menu a plain list on bare white; **instead** a designed sheet
   in the brand [eye]
 C100. **Never** the rich part dropped with nothing in its place; **instead** a
   phone version of the moment [eye] (B25)
-
 ## Arabic
 C101. **Never** a Latin face falling back for Arabic; **instead** a real Arabic
   face, loaded [code] (B41)
-C102. **Never** tracking or broken joins on Arabic; **instead** none, ever [code]
-  (B41)
-C103. **Never** tight Arabic lines: body under 1.6, large headlines under 1.35
-  (1.65 with vowel marks); **instead** open lines [code]
+C102. **Never** tracking or broken joins on Arabic; **instead** none, ever
+  [code] (B41)
+C103. **Never** Arabic body under 1.6, headline under 1.4 (1.75 with stacked
+  marks); **instead** open lines [code]
 C104. **Never** an Arabic page not mirrored; **instead** dir="rtl" and logical
   sides [code] (B41)
 C105. **Never** arrows or progress pointing the wrong way in Arabic; **instead**
@@ -244,7 +248,6 @@ C106. **Never** mixed digit kinds (Arabic-Indic and Western) on one page;
   **instead** one kind [code]
 C107. **Never** English and Arabic of different weight side by side; **instead**
   pair the two faces by eye [eye] (B41)
-
 ## The whole
 C108. **Never** a page that is any other firm's if the logo changes; **instead**
   built from this firm's own world [eye] (B1)
@@ -256,9 +259,8 @@ C111. **Never** one good first screen and then plain sections; **instead** the
   idea carries to the end [eye] (B25)
 C112. **Never** two parts that look made by different people; **instead** one
   grade, type and motion voice [eye]
-C113. **Never** invented dashboards, charts or numbers as decoration; **instead**
-  real screens and figures [eye] (B4, B20)
-
+C113. **Never** invented dashboards, charts or numbers as decoration;
+  **instead** real screens and figures [eye] (B4, B20)
 ## Broken, unfinished or machine-made
 C114. **Never** banding steps in dark or soft gradients; **instead** smooth tone
   with faint grain [eye]
@@ -284,8 +286,8 @@ C124. **Never** the same picture twice on a page; **instead** one of its own for
   each place [code]
 C125. **Never** a link that goes nowhere; **instead** a real place or no link
   [code]
-C126. **Never** no answer on keyboard focus; **instead** a visible focus on every
-  control [code]
+C126. **Never** no answer on keyboard focus; **instead** a visible focus on
+  every control [code]
 C127. **Never** words or parts overlapping, or cut by their box or the frame;
   **instead** room for each, at every width [code]
 C128. **Never** maker's notes shown to the visitor (pixel sizes, "stand-in",
@@ -294,3 +296,5 @@ C129. **Never** flat tiles holding one word or number each; **instead** tell
   what each means, or one line [code]
 C130. **Never** a word broken in two across lines; **instead** a smaller size or
   other words [code]
+C131. **Never** a control with no answer on hover or press; **instead** each
+  answers at once [eye] (B29)
