@@ -39,7 +39,9 @@ Pick the format after the idea, not before. [judgment]
   brand personality; high cost in script and acting; poor for brands
   that need gravity.
 - **Customer story or review.** Real person, written consent
-  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof.
+  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof; UGC is not sold until
+  talent
+  signs up.
 - **Day in the life or tour.** A place and a person. Good for
   hospitality, schools.
 - **Reply to a comment or question.** Reuses a real viewer question
