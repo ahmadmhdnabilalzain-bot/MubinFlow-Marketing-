@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1f04e15c83",
+   "hash":"af33ec3d2c",
    "tags":[
    "picture","frame","line","camera","clips","move","word","depth"
   ],"sections":[
@@ -37,7 +37,7 @@
   ]},
   {"file":
    "brand.md",
-   "hash":"2c6b5e5e64",
+   "hash":"a6d13a0f4e",
    "tags":[
    "text","colour","default","lang","rrggbb","card","number","required"
   ],"sections":[
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "data-race.md",
-   "hash":"dc20f25d6c",
+   "hash":"3aaa3e4a1a",
    "tags":[
    "text","default","colour","numbers","lang","steps","whole","frames"
   ],"sections":[
@@ -70,7 +70,7 @@
   ]},
   {"file":
    "diagram.md",
-   "hash":"f5031f064b",
+   "hash":"814fefcdd1",
    "tags":[
    "default","colour","number","line","text","lang","whole","frames"
   ],"sections":[
@@ -114,7 +114,7 @@
   ]},
   {"file":
    "graphics.md",
-   "hash":"b75306da94",
+   "hash":"72c6c1dbed",
    "tags":[
    "default","number","colour","marks","frames","whole","text","label"
   ],"sections":[
@@ -201,31 +201,31 @@
   ]},
   {"file":
    "picture-2.md",
-   "hash":"7ea7d6519d",
+   "hash":"fbcc6b9d32",
    "tags":[
-   "default","number","source","frame","frames","tile","picture","whole"
+   "default","number","frames","source","frame","tile","picture","whole"
   ],"sections":[
    [1,1,"Studio catalogue: Picture (part 2)"],
    [6,2,"split-grid"],
    [58,2,"speed-ramp"],
-   [118,2,"text-matte"],
-   [180,2,"cutout-in-scene"]
+   [116,2,"text-matte"],
+   [178,2,"cutout-in-scene"]
   ]},
   {"file":
    "picture.md",
-   "hash":"9dd2084a63",
+   "hash":"05472687e4",
    "tags":[
-   "default","number","picture","frames","edge","source","clip","opens"
+   "default","number","picture","frames","edge","source","opens","clip"
   ],"sections":[
    [1,1,"Studio catalogue: Picture"],
    [6,2,"picture"],
-   [66,2,"overlay"],
-   [113,2,"glow"],
-   [159,2,"mask-reveal"]
+   [64,2,"overlay"],
+   [111,2,"glow"],
+   [157,2,"mask-reveal"]
   ]},
   {"file":
    "recipes-2.md",
-   "hash":"4a29a26630",
+   "hash":"17c551cea9",
    "tags":[
    "text","lang","required","example","frames","line","terms","action"
   ],"sections":[
@@ -236,7 +236,7 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"e60b65b0d1",
+   "hash":"2af30b238f",
    "tags":[
    "text","lang","frames","example","lines","number","required","default"
   ],"sections":[
@@ -305,7 +305,7 @@
   ]},
   {"file":
    "type-in-motion-2.md",
-   "hash":"e17ff228cc",
+   "hash":"af09c3740f",
    "tags":[
    "default","text","number","words","colour","frames","lang","none"
   ],"sections":[

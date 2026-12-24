@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2769,
-   "bytes": 14771765
+   "bytes": 14771738
   },
   "logo-and-identity/studies": {
    "files": 2264,
-   "bytes": 11336000
+   "bytes": 11335973
   },
   "social-content/studies": {
    "files": 2531,
-   "bytes": 13002662
+   "bytes": 13002610
   },
   "social-campaigns/studies": {
    "files": 2700,
-   "bytes": 13947126
+   "bytes": 13947099
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11375505
+   "bytes": 11375313
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254933
+   "bytes": 6254837
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621008
+   "bytes": 10620786
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6695223
+   "bytes": 6695127
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216668
+   "bytes": 11216413
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10273017
+   "bytes": 10272921
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559608
+   "bytes": 5559581
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624163
+   "bytes": 4624136
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243800
+   "bytes": 1243818
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128040
+   "bytes": 1128058
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231326
+   "bytes": 1231344
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174540
+   "bytes": 1174558
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278342
+   "bytes": 1278360
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204165
+   "bytes": 1204183
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -12878,9 +12878,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "62c0944ec526eaf5",
+      "9bfc5abe989bb088",
       "craft",
-      14951
+      14950
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -12950,9 +12950,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "e8210863295d5e13",
+      "76faafcc68652860",
       "craft",
-      6232
+      6262
      ],
      "client-update.md": [
       "Template: client-update",
@@ -18931,9 +18931,9 @@
      "ad-script-fields.md": [
       "Ad and video script fields",
       "The script step returns this, as one JSON objec...",
-      "b6ae55379c8fa5da",
+      "ea981ed18b79e14e",
       "craft",
-      5223
+      5241
      ],
      "arabic-address-gender.md": [
       "Arabic address and gender",
@@ -20570,9 +20570,9 @@
      "script-review.md": [
       "Checklist: script review",
       "For the creative director (and any reviewer) re...",
-      "91e26a39fe450396",
+      "01f17b102f8c43bd",
       "review-bar",
-      2899
+      2917
      ],
      "sign-assessments.md": [
       "Checklist: sign an assessment of a new client",
@@ -28298,39 +28298,39 @@
      "anbar-award-entry-read.md": [
       "Gulf read: Anbar anniversary entry",
       "An example for the fixture client Anbar Perfume...",
-      "7173c04bd0ad58cf",
+      "79b104eda9b591e7",
       "studies",
-      3425
+      3416
      ],
      "daleel-reel-read.md": [
       "Gulf read: Daleel summer reel",
       "An example for the fixture client Daleel Home C...",
-      "579cd180682a2772",
+      "8fc5bbe3f115251f",
       "studies",
-      2087
+      2060
      ],
      "hayyak-double-charge-reply-read.md": [
       "Gulf read: Hayyak double-charge replies",
       "An example for the fixture client Hayyak Fitnes...",
-      "c914e9f118c450ed",
+      "355ce4b053262743",
       "studies",
-      4388
+      4370
      ],
      "rimal-caption-read.md": [
       "Gulf read: Rimal Ramadan caption",
       "An example for the fixture client Rimal Roaster...",
-      "077e3a6d9917ba38",
+      "a1505a6135291a40",
       "studies",
-      2135
+      2119
      ]
     },
     "frameworks": {
      "address-and-honorifics.md": [
       "Address and honorifics: who is spoken to, and how",
       "Verified: 2026-12-11",
-      "074db3113d13ec5d",
+      "910471f2e008a52e",
       "craft",
-      8652
+      8648
      ],
      "attested-usage.md": [
       "The attested-usage check",
@@ -28349,9 +28349,9 @@
      "emirati-markers.md": [
       "Emirati markers: what reads Emirati, and a word...",
       "Verified: 2026-12-13",
-      "a60559ebe3315b4b",
+      "d443f27491bb1f7d",
       "craft",
-      9401
+      9348
      ],
      "humour-and-wordplay.md": [
       "Humour and wordplay: will it land?",
@@ -28391,9 +28391,9 @@
      "register-by-audience-and-channel.md": [
       "Audience and channel: which Arabic the reader e...",
       "Read first on every read. It fixes who the read...",
-      "6b3510e6401edcce",
+      "990700dd044e1cd3",
       "craft",
-      8142
+      8091
      ],
      "sector-readings.md": [
       "Sector readings: a word that is safe in general...",
@@ -28419,9 +28419,9 @@
      "words-that-shift-meaning.md": [
       "Words with a second reading for an Emirati reader",
       "Verified: 2026-12-11",
-      "24d86bd4e974e8ae",
+      "4c3aabe74669896a",
       "craft",
-      8726
+      8692
      ]
     },
     "library": {
@@ -28590,9 +28590,9 @@
      "read-a-piece.md": [
       "Read a piece",
       "Finished Arabic arrives for a read: a caption,...",
-      "aefee20793b6f555",
+      "99600f2d6c58e908",
       "craft",
-      7844
+      7840
      ],
      "read-what-a-gulf-audience-says.md": [
       "Read what a Gulf audience says",
@@ -41221,14 +41221,14 @@
     "SKILL.md": [
      "Studio catalogue",
      "Generated from the families of `packages/studio...",
-     "867651f249fdbf13",
+     "f79f78c3e6f0dacc",
      "craft",
-     26737
+     26741
     ],
     "brand.md": [
      "Studio catalogue: Brand",
      "Generated from the families of packages/studio...",
-     "5da21f03b5e9bfde",
+     "f701ba4e49e9fa06",
      "craft",
      3151
     ],
@@ -41242,16 +41242,16 @@
     "data-race.md": [
      "Studio catalogue: Data race",
      "Generated from the families of packages/studio...",
-     "3cebda0693acc851",
+     "d79cd418105663b3",
      "craft",
-     2789
+     2795
     ],
     "diagram.md": [
      "Studio catalogue: Flow diagram",
      "Generated from the families of packages/studio...",
-     "8775f4cd993de648",
+     "37a2dd4cf62d0174",
      "craft",
-     2336
+     2339
     ],
     "finish-2.md": [
      "Studio catalogue: Finish (part 2)",
@@ -41277,9 +41277,9 @@
     "graphics.md": [
      "Studio catalogue: Graphics and data",
      "Generated from the families of packages/studio...",
-     "8d8f2375d404d925",
+     "e85af7dea02baaf1",
      "craft",
-     7434
+     7437
     ],
     "joins-2.md": [
      "Studio catalogue: Transitions and joins (part 2)",
@@ -41333,28 +41333,28 @@
     "picture-2.md": [
      "Studio catalogue: Picture (part 2)",
      "Generated from the families of packages/studio...",
-     "2baa9cc82d29989d",
+     "3775634ba8bb804c",
      "craft",
-     8814
+     8745
     ],
     "picture.md": [
      "Studio catalogue: Picture",
      "Generated from the families of packages/studio...",
-     "9aca81f8992e4563",
+     "33637313f14c0348",
      "craft",
-     8223
+     8150
     ],
     "recipes-2.md": [
      "Studio catalogue: Recipes (part 2)",
      "Generated from the families of packages/studio...",
-     "d6b07def86218c91",
+     "257b96117d8a12f6",
      "craft",
      2654
     ],
     "recipes.md": [
      "Studio catalogue: Recipes",
      "Generated from the families of packages/studio...",
-     "1448f91a87f3534d",
+     "e492430ceb6d87b4",
      "craft",
      5493
     ],
@@ -41389,7 +41389,7 @@
     "type-in-motion-2.md": [
      "Studio catalogue: Type in motion (part 2)",
      "Generated from the families of packages/studio...",
-     "d3de2e07557c4b9e",
+     "bbe9e2ba9858090c",
      "craft",
      7075
     ],
