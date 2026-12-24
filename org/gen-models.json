@@ -187,6 +187,10 @@
  ],
  "exemptions": [
   {
+   "path": "org/pool-ingests.json",
+   "reason": "record of study file names and hashes; not a generation path"
+  },
+  {
    "path": "org/craft-handover.json",
    "reason": "names the maker pages that are kept unread, and why"
   },
