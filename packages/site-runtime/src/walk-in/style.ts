@@ -41,14 +41,20 @@ height:100%}
 .wi-3d .wi-leaf{position:absolute;left:0;top:0;z-index:3;
 white-space:nowrap;text-align:center;will-change:transform}
 .wi-3d .wi-card,.wi-3d .wi-summary{display:none}
+.wi-3d:not([data-ready]) .wi-leaf{visibility:hidden}
+.wi-button:hover{filter:brightness(1.12)}
+.wi-link:hover,.wi-contact a:hover{color:var(--accent)}
+.wi-name:hover,.wi-back:hover{color:var(--paper);
+border-color:var(--accent);text-decoration:underline}
 .wi-3d .wi-name{display:inline-block;padding:.35rem .6rem;
 text-decoration:none;font-size:clamp(.8rem,1.15vw,1.05rem);
 transition:transform .25s,color .25s;color:var(--slate)}
 .wi-3d .wi-leaf.on .wi-name{color:var(--paper);transform:scale(1.14)}
 .wi-3d .wi-leaf.on .wi-name{box-shadow:inset 0 -2px var(--accent)}
 .wi-3d .wi-leaf.off{opacity:.55}
-.wi-head,.wi-3d .wi-leaf{transition:opacity .35s}
-.wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf{opacity:0}
+.wi-head,.wi-3d .wi-leaf{transition:opacity .3s .85s}
+.wi[data-inside] .wi-head,.wi[data-inside] .wi-leaf{opacity:0;
+transition-delay:0s}
 .wi-page{position:fixed;inset:0;z-index:10;overflow-y:auto;
 overscroll-behavior:contain;background:var(--ink);opacity:0;
 transition:opacity .22s linear;scrollbar-width:thin}

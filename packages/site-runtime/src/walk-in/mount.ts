@@ -24,7 +24,12 @@ const all = <T extends Element>(s: string): T[] =>
 async function stageFor(spec: WalkInSpec, files: WalkInFiles,
   root: HTMLElement): Promise<Stage | null> {
   const env = detectEnv();
-  if (!env.webgl || env.saveData || env.lowMemory) return null;
+  if (!env.webgl || env.saveData || env.lowMemory) {
+    root.classList.remove("wi-3d");
+    return null;
+  }
+  // the words are painted before the scene's heavy work begins
+  await new Promise((r) => requestAnimationFrame(() => setTimeout(r)));
   const narrow = env.width / window.innerHeight < 0.9;
   const slot = root.querySelector<HTMLElement>(".wi-slot")!;
   const plates = all<HTMLElement>(".wi-leaf");
@@ -38,7 +43,9 @@ async function stageFor(spec: WalkInSpec, files: WalkInFiles,
       calm: env.reducedMotion,
       slot: () => {
         const r = slot.getBoundingClientRect();
-        return { x: r.x, y: r.y, w: r.width, h: r.height };
+        const y = r.y - root.querySelector("canvas")!
+          .getBoundingClientRect().y;
+        return { x: r.x, y, w: r.width, h: r.height };
       },
       plate: (i, x, y) => {
         plates[i]!.style.transform =

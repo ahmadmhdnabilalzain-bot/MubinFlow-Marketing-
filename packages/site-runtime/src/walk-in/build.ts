@@ -47,7 +47,8 @@ const html = (spec: WalkInSpec): string => `<!doctype html>
 <style>${styleSheet(spec)}</style></head><body>
 ${pageHtml(spec)}
 <script defer src="assets.js"></script>
-<script defer src="walk-in.js"></script>
+<script defer src="walk-in.js" onerror="document.querySelector(
+'[data-walk-in]').classList.remove('wi-3d')"></script>
 </body></html>
 `;
 
@@ -60,6 +61,11 @@ export async function buildWalkIn(dataFile: string,
   const model = (await readFile(path.resolve(from, read.model)))
     .toString("base64");
   await writeFile(path.join(out, "index.html"), wrapLines(html(spec)));
+  // the site's plan for depth (rule 5bb)
+  await writeFile(path.join(out, "rich-media.json"), `${JSON.stringify({
+    routes: [{ kind: "live-3d",
+      why: "Each product is entered through its own screen." }] },
+    null, 1)}\n`);
   await writeFile(path.join(out, "assets.js"),
     `window.WALK_IN=${JSON.stringify({ spec, model, pictures })};\n`);
   const here = path.dirname(fileURLToPath(import.meta.url));

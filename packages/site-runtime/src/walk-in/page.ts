@@ -32,7 +32,10 @@ const links = (s: WalkInSpec): string => s.links.map((l, i) =>
   `href="${esc(l.href)}">${esc(l.label)}</a>`).join("");
 
 export function pageHtml(s: WalkInSpec): string {
+  // the 3D layout is set before first paint, so nothing jumps later
   return `<main class="wi" data-walk-in>
+<script>if(window.WebGL2RenderingContext)
+document.currentScript.parentElement.classList.add("wi-3d")</script>
 <section class="wi-opening"><div class="wi-pin">
 <canvas class="wi-canvas" aria-hidden="true"></canvas>
 <header class="wi-head"><p class="wi-brand">${esc(s.brand)}</p>

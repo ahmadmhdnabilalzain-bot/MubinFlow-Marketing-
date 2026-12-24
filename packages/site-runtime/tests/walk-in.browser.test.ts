@@ -134,6 +134,17 @@ describe("other ways in", () => {
     await page.waitForFunction(() =>
       window.walkIn!.stage!.state().facing === 2);
   });
+  it("lets the lit leaf follow the scroll after walking out", async () => {
+    const { page } = await open();
+    await page.getByRole("link", { name: "Product b" }).click();
+    await arrived(page);
+    await page.keyboard.press("Escape");
+    await out(page);
+    await page.mouse.wheel(0, 900);
+    await page.waitForFunction(() =>
+      window.walkIn!.stage!.state().facing === 2);
+    expect((await state(page)).hovered).toBeNull();
+  });
   it("is used in full by keyboard, without a trap", async () => {
     const { page } = await open();
     const seen: string[] = [];
@@ -171,6 +182,33 @@ describe("other ways in", () => {
     await page.waitForTimeout(150);
     expect((await state(page)).travelling).toBe(false);
     await arrived(page);
+  });
+});
+
+describe("the release bar", () => {
+  it("draws nothing while still, under reduced motion", async () => {
+    const { page } = await open("", { ...LAPTOP,
+      reducedMotion: "reduce" });
+    await page.waitForTimeout(500);
+    const before = (await state(page)).memory;
+    const frames = (await state(page)).frames;
+    expect(frames).toBeGreaterThan(0);
+    await page.waitForTimeout(600);
+    expect((await state(page)).frames).toBe(frames);
+    expect(before.textures).toBeGreaterThan(3);
+  });
+  it("does not shift the layout when the 3D takes over", async () => {
+    const { page } = await open();
+    await page.waitForTimeout(500);
+    const shift = await page.evaluate(() => new Promise<number>((done) => {
+      let sum = 0;
+      new PerformanceObserver((list) => {
+        for (const e of list.getEntries() as (PerformanceEntry &
+          { value: number })[]) sum += e.value;
+      }).observe({ type: "layout-shift", buffered: true });
+      setTimeout(() => done(sum), 200);
+    }));
+    expect(shift).toBeLessThan(0.1);
   });
 });
 
