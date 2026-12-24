@@ -37,7 +37,9 @@ const TABLE: Record<string, string> = {
 export type CheckInput = { client: string; platform: string; kind: string;
   file: string; bytes?: Uint8Array; path?: string; profile?: string;
   /** Rule 5ai: animation, cinematic or film; a film needs one. */
-  rateClass?: string | undefined };
+  rateClass?: string | undefined;
+  /** The file's recorded holds (rule 5ai). */
+  holds?: { from: number; to: number }[] | undefined };
 export type CheckAnswer = { ok: true }
   | { ok: false; differences: string[] };
 
@@ -59,7 +61,7 @@ export function profileCheck(today: () => string):
       if (!i.path) fs.writeFileSync(file, i.bytes ?? new Uint8Array(),
         { mode: 0o600 });
       const r = await checkFile(file, p, { now: today(),
-        rateClass: classNamed(i.rateClass) });
+        rateClass: classNamed(i.rateClass), holds: i.holds });
       const stale = r.stale ? [r.stale.message] : [];
       for (const w of r.warnings ?? []) console.warn(w);
       const all = [...r.differences, ...stale];

@@ -100,6 +100,21 @@ describe("a signed piece becomes a post", () => {
       expect((await posts(r))[0].rateClass).toBe(want);
     }
   });
+  it("gives the post the holds its film was exported with", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    const file = `${r.client}/media/a1.mp4`;
+    const holds = [{ from: 4, to: 6, name: "end card" }];
+    await marketingRecordAct(S(r), { client: r.client, piece:
+      marketingPieceIdOf(r.client, KEY, "slot"), pass: "video-deliverable",
+    n: 1, act: "export", engine: "resolve", device: "test", machineMs: 1,
+    file, profile: "instagram.reel", rateClass: "film", holds,
+    outcome: "done", at: "2026-12-06T09:00:00Z" });
+    await marketingMakePosts(S(r) as any, r.client);
+    expect((await posts(r))[0].holds).toEqual({ [file]: holds });
+  });
+
   it("is not made from films of two classes, and says why", async () => {
     const r = await rigged();
     await put(r, "design-deliverable", {}, KEY);

@@ -249,11 +249,14 @@
    "instead": [
     "what the client asked"
    ],
-   "gap": [
-    "refusal is briefed to the settled unit"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-settled-code"
+   "block": {
+    "file": "tools/lib/social-genfilm-finish.mjs",
+    "fn": "musicDoor"
+   },
+   "attempt": {
+    "file": "tools/music-guard.test.mjs",
+    "test": "a client who wants no music gets none, plan in place or not"
+   }
   },
   {
    "id": "4um-dress",
@@ -264,11 +267,14 @@
    "instead": [
     "approved references"
    ],
-   "gap": [
-    "built on the other branch, not merged here"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-settled-code"
+   "block": {
+    "file": "tools/lib/national-dress.mjs",
+    "fn": "emiratiFault"
+   },
+   "attempt": {
+    "file": "tools/national-dress.test.mjs",
+    "test": "a people scene in national dress is refused"
+   }
   },
   {
    "id": "4pg-general",

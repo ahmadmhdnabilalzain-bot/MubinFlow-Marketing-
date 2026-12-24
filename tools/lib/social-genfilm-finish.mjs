@@ -79,15 +79,27 @@ async function oneShot({ m, ref, id, dir, d }) {
 }
 const rounded = (x) => ({ mean: round(x.mean), spread: round(x.spread) });
 
+// "no music", "without any music", "بدون موسيقى" in the client's words
+const NO_MUSIC = new RegExp('\\b(?:no|without)\\s+(?:(?:any|background)'
+  + '\\s+)?music\\b|(?:بدون|بلا) (?:أي )?(?:موسيقى|موسيقا)', 'i');
+
+/** Whether any of the client's words ask for no music (4um). */
+export const noMusicAsked = (v) => (typeof v === 'string' ? NO_MUSIC.test(v)
+  : Boolean(v) && typeof v === 'object'
+    && Object.values(v).some(noMusicAsked));
+
+const refusing = (why) => async () => { throw new Error(why); };
+
 /** The door to generated music: shut unless the setting that says the
  * music plan covers client work is on (off by default). An owner's own
  * test sets it; a client piece waits for the plan. */
-export function musicDoor({ music, musicPlanInPlace }) {
+export function musicDoor({ music, musicPlanInPlace, brief }) {
+  if (music && noMusicAsked(brief)) {
+    return refusing('the client asked for no music (4um)');
+  }
   if (!music || musicPlanInPlace === true) return music;
-  return async () => {
-    throw new Error('generated music is refused: the music plan that '
-      + 'covers client work is not set as in place');
-  };
+  return refusing('generated music is refused: the music plan that '
+    + 'covers client work is not set as in place');
 }
 
 /** The music bed made and laid under the joined film; { error } and

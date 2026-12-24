@@ -123,12 +123,14 @@
    "instead": [
     "1 round"
    ],
-   "gap": [
-    "built on claude/w-settled-code (revisions.ts, social-order-",
-    "rules.ts); not merged here"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-settled-code"
+   "block": {
+    "file": "packages/worker-service/src/social-order-rules.ts",
+    "fn": "freeChange"
+   },
+   "attempt": {
+    "file": "packages/worker-service/tests/social-order.test.ts",
+    "test": "is made once, previewed again; a second is declined politely"
+   }
   },
   {
    "id": "4qs",
