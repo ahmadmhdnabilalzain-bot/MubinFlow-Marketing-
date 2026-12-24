@@ -948,9 +948,11 @@ Each block gives its own retrieval date. Quotes are at most 25 words.
 - published: 2026-12-06
 - retrieved: 2026-12-14
 - tier: P
-- supports: GITEX GLOBAL 2027 on 6 to 9 December 2027 at Dubai Exhibition
-  Centre, Expo City Dubai; text seen in search results only, the post
-  page was not opened; gitex.com/about, opened, still shows 2026
+- supports: nothing confirmed: on 2026-12-24 the site refuses robots and was
+  left alone. Lines cite it as [unverified] for: GITEX GLOBAL 2027 on 6 to 9
+  December 2027 at Dubai Exhibition Centre, Expo City Dubai; text seen in
+  search results only, the post page was not opened; gitex.com/about, opened,
+  still shows 2026
 
 ## S19930
 - title: Online Supplier Registration Guideline

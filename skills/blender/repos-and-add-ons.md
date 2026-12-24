@@ -1,8 +1,8 @@
 # Open repositories, add-ons and free libraries
 
-Verified: 2026-12-13. Licence files were read from each repository
-and last-activity dates from the GitHub search listing the same day
-[S427]. Nothing here is vendored into this repository.
+Verified: 2026-12-13. Licence files were read from each repository and
+last-activity dates from the GitHub search listing the same day [S427]
+[unverified]. Nothing here is vendored into this repository.
 
 Read for: which open tools to use or study for cities, buildings,
 map import, scatter and sky, which free asset libraries are safe for
@@ -124,11 +124,11 @@ no longer in development [S420]. Headless: not stated. Verdict:
 **study only** for the method; the agency's own geometry-nodes
 scatter (city-scatter-and-instancing.md) is the working route.
 
-**Sky**. Blender's own Sky Texture node (Multiple Scattering) is the
-default; no add-on is needed for a daylight city [S401]. A search for
-sky and atmosphere add-ons on 2026-12-13 returned no repository with
-a permissive licence worth adopting [S427]. Verdict: **use** the
-built-in node.
+**Sky**. Blender's own Sky Texture node (Multiple Scattering) is the default;
+no add-on is needed for a daylight city [S401]. A search for sky and
+atmosphere add-ons on 2026-12-13 returned no repository with a permissive
+licence worth adopting [S427] [unverified]. Verdict: **use** the built-in
+node.
 
 **Poly Haven** (polyhaven.com). Facts only: not used in client work.
 All assets CC0: any purpose,

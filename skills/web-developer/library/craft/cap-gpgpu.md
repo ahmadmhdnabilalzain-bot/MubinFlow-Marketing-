@@ -23,7 +23,8 @@ target textures (from, to) and a progress uniform; each particle
 springs to `mix(from, to, m)` with its own staggered `m`, while curl
 noise swirls it in flight. Particles move over a real picture, film or
 model and never form one (5bc): the only shape they may make is
-lettering (5bd), baked from text on a 2D canvas, or a loose cloud.
+lettering (5bd), baked from text on a 2D canvas. A cloud or a field of
+particles on its own is a picture drawn by code: not used.
 
 ## Who uses it
 

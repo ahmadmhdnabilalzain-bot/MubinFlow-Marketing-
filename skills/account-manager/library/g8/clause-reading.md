@@ -11,11 +11,11 @@ is not drafting: you spot, explain and route.
 
 1. Payment terms: client wants 60 to 90 days; ours is full payment before work;
    flag a "pay when paid" clause.
-2. Liability cap: client wants no cap; agency wants fees paid. A cap
-   cannot exclude liability for fraud or gross negligence under the old
-   Civil Transactions Law, article 383 [S6329]; the new law
-   renumbered provisions and the new number was not readable, so
-   counsel checks [S6327][S8806].
+2. Liability cap: client wants no cap; agency wants fees paid. A cap cannot
+   exclude liability for fraud or gross negligence under the old Civil
+   Transactions Law, article 383 [S6329] [unverified]; the new law renumbered
+   provisions and the new number was not readable, so counsel checks
+   [S6327][S8806].
 3. Indemnity: who pays if a third party sues over the work. Ask for
    mutual, limited to the fees, and exclusion for client-supplied
    material.

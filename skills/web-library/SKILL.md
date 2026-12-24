@@ -12,6 +12,10 @@ description: >-
 
 # Web library
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Technique only, never copies. Each entry records what an idea is and
 how open tools build it. It holds no site's code, text, images, models
 or sound, and no layout to repeat. A site is named by its public URL
@@ -104,7 +108,8 @@ Scene and 3d:
 - `product-turntable`: a product rotates, lit like a studio shot
 - `glb-model`: a loaded glTF model, with Draco or Meshopt compression
 - `particles`: a particle field, often forming a shape
-- `shader-background`: a fragment shader fills or distorts a surface
+- `shader-background`: a fragment shader fills or distorts a surface; a
+  tag of studied sites, never our build: ours lights or bends a picture
 - `glass-refraction`: glass, liquid or refractive material
 - `camera-path`: the camera travels through a scene on scroll
 - `instanced-grid`: many small instances reacting to the pointer

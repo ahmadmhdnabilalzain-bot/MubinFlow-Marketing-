@@ -208,7 +208,7 @@ export function standInAsk(log = []) {
     const json = unit === 'design-pass' ? { faults: [{ page: 'marketing',
       say: 'the statement reads small; give it more scale' }] }
       : unit === 'system' ? { ground: 'dark', accent: '#F7C948',
-      scene: 'shader-light', css: CSS.system }
+      scene: 'picture', css: CSS.system }
       : { ...PLANS[key], css: CSS[key] ?? '' };
     return { text: JSON.stringify(json), model, costUsd: 0 };
   };

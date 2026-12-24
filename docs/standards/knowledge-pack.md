@@ -145,6 +145,10 @@ or API capability, a date.
 2. Open the page and read the statement before citing it. A fact you
    recall but could not confirm on a page you opened is tagged
    `[unverified]`, never given a source id.
+   A source whose page was not opened says `nothing confirmed` in its
+   `supports`; every line that cites it says `[unverified]`
+   (`tools/check-sources-opened.mjs`). A search summary or excerpt is
+   not an opened page, and a site that refuses robots is left alone.
 3. A threshold or rule of thumb that is your professional judgement is
    tagged `[judgment]`.
 4. Primary sources first: the platform's own documentation, the law or

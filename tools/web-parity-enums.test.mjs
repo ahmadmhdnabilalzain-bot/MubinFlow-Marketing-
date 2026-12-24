@@ -30,14 +30,14 @@ test('the four enums offer the new modes and nothing else new', () => {
   assert.ok(enumOf('site-utils', 'mode').includes('exit'));
 });
 
-test('glyph columns are placed; a kind outside the list is refused',
+test('glyph columns behind the words are drawn by code: refused',
   async () => {
-    const ok = await run(pageOf([], mountOf('bg-retro', { kind: 'glyphs' })));
-    assert.equal(ok.ok, true, JSON.stringify(ok.faults));
-    assert.match(ok.html, /"kind":"glyphs"/);
+    const no = await run(pageOf([], mountOf('bg-retro', { kind: 'glyphs' })));
+    assert.equal(no.ok, false);
+    assert.match(no.faults.join(' '), /bg-retro: refused, code draws/);
     const bad = await run(pageOf([], mountOf('bg-retro', { kind: 'rain' })));
     assert.equal(bad.ok, false);
-    assert.match(bad.faults.join(' '), /bg-retro\.props\.kind/);
+    assert.match(bad.faults.join(' '), /bg-retro(\.props\.kind|: refused)/);
   });
 
 test('the glyph palette is grey and paper, never a hue', async () => {
@@ -51,12 +51,12 @@ test('the glyph palette is grey and paper, never a hue', async () => {
   }
 });
 
-test('metal paint is refused: a liquid drawn in code', async () => {
-  for (const inner of ['<h2>Dorata</h2>', '<h2>دورا</h2>']) {
-    const r = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      inner)));
-    assert.equal(r.ok, false);
-    assert.match(r.faults.join(' '), /bg-liquid: refused, it draws liquid/);
+test('the liquid block is refused, whatever its kind', async () => {
+  for (const kind of ['metaballs', 'ferro', 'metal']) {
+    const r = await run(pageOf([], swap('bg-liquid', { kind },
+      '<h2>Dorata</h2>')));
+    assert.equal(r.ok, false, kind);
+    assert.match(r.faults.join(' '), /bg-liquid: refused, code draws/);
   }
 });
 

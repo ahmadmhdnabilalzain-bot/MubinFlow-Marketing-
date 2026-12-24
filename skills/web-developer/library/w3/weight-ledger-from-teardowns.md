@@ -71,8 +71,8 @@ The lesson is where the megabytes sat, and each has a rule.
   scene, simplify and compress in the build with glTF Transform [S715],
   and keep the stage limits above.
 - **Photographs**: a restaurant site sent three JPEGs of 7.5, 6.1 and
-  3.0 MB; a video-AI site one 11.7 MB WebP. Rule: aim a hero photo light
-  at the size shown (flat-page aim); art-direct per width.
+  3.0 MB; a video-AI site one 11.7 MB WebP. Rule: aim a hero photo at 150 KB
+  at the size shown (flat-page budget); art-direct per width.
 - **Video**: hero films of 6.8 to 11 MB were common on car and hotel pages.
   Rule: hero loop aim 1.5 MB as in
   [video-led pages](../../frameworks/video-led-pages.md); long films play on a
