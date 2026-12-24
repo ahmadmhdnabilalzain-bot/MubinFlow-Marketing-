@@ -189,65 +189,32 @@ Props (JSON):
 ## mockup-screen-clip
 
 **Not on client pages:** its device is built from shapes, not
-photographed; objects are never drawn in code: ask the picture seat
-for a generated picture or film, or use the client's own picture or a
-supplied 3D model. Withdrawn.
+photographed; objects are never drawn in code, nor any picture or
+background: use a generated picture or film from the client's own
+idea, the client's own material or a supplied 3D model, or a plain
+ground. Withdrawn.
 
 ## mockup-still
 
 **Not on client pages:** its boxes, bags, phones and shirts are built
-from shapes, not photographed; objects are never drawn in code: ask
-the picture seat for a generated picture or film, or use the client's
-own picture or a supplied 3D model. Withdrawn.
+from shapes, not photographed; objects are never drawn in code, nor
+any picture or background: use a generated picture or film from the
+client's own idea, the client's own material or a supplied 3D model,
+or a plain ground. Withdrawn.
 
 ## scene-sequence
 
-Two to four shader looks joined by a transition, their speed eased,
-baked into one H.264 MP4 clip the page plays.
-
-**Package:** `@payroll/marketing-scene-sequence`, `renderSequence`
-(bake)
-**Needs:** none
-**Budget:** 82500 bytes gzip
-**Reduced motion:** The poster frame stays; the clip never autoplays.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A poster <img> inside the <video>; no script
-needed.
-
-Props (JSON):
-
-- `looks` (array, default `a list of 2`): Look ids of the shader library,
-  in order
-- `shotSeconds` (number, default `3`): Seconds each look is on screen.
-  values: 1 to 4
-- `join` (string, default `fade`): How one look gives way to the next.
-  values: fade, dissolve, fadeblack, wipeleft, slideleft, zoomin
-- `joinSeconds` (number, default `0.8`): Seconds each join lasts. values:
-  0.3 to 1.5
-- `ease` (string, default `inOut`): How the speed of each look moves.
-  values: linear, in, out, inOut, outCubic, outBack
-- `width` (number, default `640`): Width of the clip in pixels. values:
-  320 to 1280
+**Not on client pages:** it films shader looks drawn by code; objects
+are never drawn in code, nor any picture or background: use a
+generated picture or film from the client's own idea, the client's own
+material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-author-loop
 
-A shader written from the client's brief, compile-checked and drawn as
-a 12 second seamless loop baked into an H.264 MP4 the page plays; its
-GLSL source is kept in the build.
-
-**Package:** `@payroll/marketing-shader-author`, `authorShader` (bake)
-**Needs:** none
-**Budget:** 82500 bytes gzip
-**Reduced motion:** The poster frame stays; the clip never autoplays.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A poster <img> inside the <video>; no script
-needed.
-
-Props (JSON):
-
-- `brief` (string, default `Warm light moving across desert dunes at
-  dusk`): What the picture is, in the client's words
-- `colours` (array, default `[]`): Up to five hex colours, dark to light
+**Not on client pages:** it has a model write a picture as a shader;
+objects are never drawn in code, nor any picture or background: use a
+generated picture or film from the client's own idea, the client's own
+material or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## stylise-picture
 

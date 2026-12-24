@@ -6,7 +6,8 @@ agencies will pitch in eight weeks; by Thursday 2027-09-23 he wants
 20 per cent off the fee from November; 30 per cent of the fee at risk
 against 900 showroom appointments a month; a notice period for the
 client; all intellectual property assigned; a live dashboard plus written
-weekly updates. We bill AED 48,000 per period, the owner's fixed price, for 170
+weekly updates. We bill the owner's price per period (none is set yet, 5ca)
+for 170
 hours; sheet cost AED 9,600. The account is 24 per
 cent of agency revenue. Method: [roster review](../playbooks/roster-review.md).
 
@@ -32,7 +33,8 @@ Monday to Friday; the written response before his date.
 
 Method: the price is the owner's fixed price and does not move. Hours
 worked against hours on the sheet show where the load sits.
-170 hours on the sheet cost AED 9,600; fee AED 48,000 (the owner's fixed price).
+170 hours on the sheet cost AED 9,600; the fee is the owner's price (none is
+set yet).
 The 20 per cent off, the fee at risk and any lower fee for a longer
 term are declined in one line: the price is the owner's fixed price.
 

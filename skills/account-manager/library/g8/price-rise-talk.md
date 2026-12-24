@@ -34,12 +34,12 @@ this file is how to say it.
    ([negotiation moves](negotiation-moves.md)).
 8. Put the agreement in writing: new rate, start date, term.
 
-## Script (fictional Tharwa Advisory, package AED 18,000)
+## Script (fictional Tharwa Advisory; no price is set yet, 5ca)
 
 "Since March the package has delivered 41 qualified enquiries a month
 against a target of 30. Costs for the specialist team have risen, so from
-1 February the package is AED 19,800 (+10%). To keep your budget, option
-B holds AED 18,000 with five fewer social posts a week. Which fits better?"
+1 February the package rises by 10%. To keep your budget, option
+B holds the old price with five fewer social posts a week. Which fits better?"
 
 ## Choosing
 

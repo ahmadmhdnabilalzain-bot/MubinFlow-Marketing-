@@ -47,8 +47,8 @@ in a glance.
 - Rule: every screen has a title, a primary action, an empty state and
   an error state. A director checks the empty state first: it is the
   first screen new users see.
-- Starting point: tap targets 44 px for main actions, never under
-  24 by 24 px.
+- Starting point: anything tapped on a phone is 44 by 44 px or more, 48 for
+  the main action.
 - Trap: marketing gloss on a utility screen; the person is mid-task.
 
 ## Method 4: Arabic and Latin together

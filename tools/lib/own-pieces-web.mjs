@@ -38,9 +38,9 @@ export const BLOCK_SHOWS = {
 /** Cursors that stay: type, dots, lines and light. */
 export const KEPT_CURSORS = ('aero-arrow custom-pointer bit-arrow ghost '
   + 'silky swirl stardust pixel-trail dot-trail text-flag click-burst '
-  + 'shockwave flashlight particle-web rope squish cloth ascii-field '
-  + 'magnet-lines dot-grid-warp crosshair dot-ring '
-  + 'figma magnetic liquid-glass liquid-glass-trail variable-type')
+  + 'shockwave flashlight particle-web rope squish ascii-field '
+  + 'magnet-lines dot-grid-warp crosshair dot-ring figma magnetic '
+  + 'liquid-glass liquid-glass-trail variable-type')
   .split(' ');
 
 export const STARTER_SHOWS = {
@@ -49,7 +49,7 @@ export const STARTER_SHOWS = {
     + 'spatial-starter cap-camera-starter imagery-starter'),
   ...all('type, layout, light and particles; a thing only from a file',
     'cap-aiux-starter cap-gpgpu-starter cap-physics-starter '
-    + 'cap-scrollseq-starter cap-shaders-starter cap-transitions-starter '
+    + 'cap-scrollseq-starter cap-transitions-starter '
     + 'domgl-starter kinetic-starter micro-starter'),
 };
 

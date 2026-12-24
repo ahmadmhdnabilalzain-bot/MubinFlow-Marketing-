@@ -74,8 +74,9 @@ marketing agency can claim.
 - Animation triggered by interaction can be switched off (2.3.3) at level
   AAA only. Honour `prefers-reduced-motion` anyway as a build rule.
   [judgment]
-- Pointer targets at least 24 by 24 CSS pixels (2.5.8, AA, new in 2.2):
-  close buttons on consent banners, tags, chips, carousel dots.
+- Pointer targets (2.5.8, AA, new in 2.2): the standard asks 24 by 24 CSS
+  pixels, on close buttons on consent banners, tags, chips and carousel
+  dots. Ours on a phone is 44 by 44, 48 for the main action.
 - Language: set the page language and mark passages in the other
   language (3.1.1 A, 3.1.2 AA). On a bilingual page, set `lang` and
   `dir` per block so screen readers switch voice.

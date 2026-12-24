@@ -20,9 +20,11 @@ function verdict(ids: string[], ours = 9) {
   const aspects = Object.fromEntries(Object.entries(whole.aspects).map(
     ([a, s]) => [a, { ours: s!.ours, refs: Object.fromEntries(ids.map(
       (id) => [id, 6])) }]));
+  const outcome: "pass" | "fail" = ids.length >= 3 && ours > 6
+    ? "pass" : "fail";
   return { ...whole, references, aspects, notSeen: ["ref-without-picture"],
     basis: "bar" as const,
-    outcome: ids.length >= 3 && ours > 6 ? "pass" : "fail", cd: v.cd };
+    outcome, cd: v.cd };
 }
 const shown = (v: ReturnType<typeof verdict>) =>
   marketingVisualShownProblems([v], { kind: "page", subject: "J1",

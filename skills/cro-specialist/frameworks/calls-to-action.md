@@ -19,9 +19,9 @@ booking routes. For the page-level layout see
    lead to a quote request, not a sales funnel.
 4. Reduce risk beside the button: "No obligation", "Reply within 15
    minutes in working hours", only if the business keeps the promise.
-5. Make the control large enough: at least 24 by 24 CSS px under WCAG
-   2.2 level AA [S16]; Google advises about 48 px with about 8 px
-   spacing [S17]. Use 48 px for primary mobile buttons.
+5. Make the control large enough: 44 by 44 CSS px or more for anything
+   tapped on a phone, 48 for primary mobile buttons, about 8 px apart [S17];
+   only a link inside a running sentence is exempt. WCAG AA asks less [S16].
 6. On mobile keep the primary action reachable: a sticky bar with
    WhatsApp, call and book works on long pages. Make sure it does not
    cover the content or the cookie banner.

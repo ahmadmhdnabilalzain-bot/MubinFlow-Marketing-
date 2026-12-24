@@ -83,11 +83,11 @@ client's approver.
   word claims a religious standard for a garment: the line says what
   the garment is (long sleeves, loose cut) [judgment].
 - A person's image needs consent; privacy is a standard [S5920] (standard 10).
-- Visit Dubai advises modest dress and avoiding revealing clothing in
-  public places; swimwear only at hotel pools, resorts and beaches
-  [S6612]. Visit Sharjah asks visitors to dress conservatively
-  [S6614]. The caption must not contradict the picture: "beach day"
-  over a street scene reads off.
+- Visit Dubai advises modest dress and avoiding revealing clothing in public
+  places; swimwear only at hotel pools, resorts and beaches [S6612]
+  [unverified]. Visit Sharjah asks visitors to dress conservatively [S6614].
+  The caption must not contradict the picture: "beach day" over a street scene
+  reads off.
 - Traditional dress is identity; a kandura or abaya used as a theme
   costume or a joke is level 1 [judgment].
 - Gender: avoid caption lines that rank the sexes; mixed-audience
@@ -118,8 +118,8 @@ read in compliance, not here.
 - Drink: `نخب` (a toast), `كأس` beside a party scene, `سكران`,
   `ثمل`, `قنينة` [judgment]; a mocktail or a juice is fine, and the
   line says `بدون كحول` only if the client's sheet does.
-- Pork: any dish name or ingredient list that hints (`لحم مقدد`,
-  `بيكون`); a halal claim is a certificate claim [S5924].
+- Pork: any dish name or ingredient list that hints (`لحم مقدد`, `بيكون`); a
+  halal claim is a certificate claim [S5924] [unverified].
 - Chance: `اربح` (win) with a paid entry, `سحب` (draw), `رهان`,
   `يانصيب`; `ربح` also means profit, so a line that wins and pays can
   read as chance [judgment]. Lottery and commercial gaming are licensed

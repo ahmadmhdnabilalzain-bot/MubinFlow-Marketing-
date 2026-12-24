@@ -58,8 +58,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
    Flat colour, noise, a colour look-up table and a few small
    meshes can carry a whole look in under 1 MB. [judgment]
    - Tool: a 3D look-up texture for grading; Blender for baking.
-   - Done when: the whole first view loads in 1.5 MB or less, or the
-     reason it cannot is written in the build file.
+   - Done when: the poster and first words show at once; the first view aims
+     at 1.5 MB.
 7. **Post-processing, last and optional.** Bloom, depth of field and
    grain only on a high tier, off on mid phones and under reduce.
    - Tool: the three.js `EffectComposer` (MIT) before any
@@ -91,7 +91,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
     tap; a control that names sound
     (not a plain "start") gates music, and sound is off by default.
     - Tool: the Web Audio API (not howler); files in ogg or m4a,
-      1.5 MB or less in all.
+      aim 1.5 MB in all.
     - Done when: nothing plays before a tap, a mute control is
       reachable and remembers the choice, and reduced motion keeps
       sound off.

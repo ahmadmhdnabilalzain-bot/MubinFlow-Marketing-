@@ -31,10 +31,17 @@ const WRONG = {
   'ready-made': 'Install a ready-made theme and swap the logo.',
   'card-rows': 'Lay the services out as a row of three cards.',
   'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'size-ceiling': 'The hero is 1 MB or less.',
+  'target-floor': 'Targets are at least 24 by 24.',
+  'pick-final': 'The client may pick again within the day.',
+  'concept-mark': 'A picture is never watermarked.',
   'language-default': 'Write the captions in English by default.',
   'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
   'both-built': 'Build Arabic and English versions of each template.',
   'package-count': 'We sell 12 posts a month to small shops.',
+  'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
+  'own-account': 'Ask for a demo account to film in.',
+  'our-price': 'Package 1 costs AED 5,000 a month.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {
@@ -72,4 +79,18 @@ test('4sd: the style once named for neon says we make no neon look', () => {
     + 'styles/type-and-screen.md'), 'utf8');
   const part = page.split('## Retro grid')[1].split('\n## ')[0];
   assert.match(part, /we make no neon look/);
+});
+
+// 4uc: a judged piece passes at 90 of 100, on whatever scale a sheet uses.
+const SHEETS = { 'checklists/logo-sheet.md': [/(\d+) or more, \*\*and\*\*/, 20],
+  'checklists/social-post-sheet.md': [/mean ([\d.]+),/, 4],
+  'frameworks/website-standard.md': [/at least ([\d.]+) \(90/, 4] };
+
+test('4uc: no reviewer sheet passes a piece under 90 of 100', () => {
+  for (const [page, [line, top]] of Object.entries(SHEETS)) {
+    const text = fs.readFileSync(
+      path.join(ROOT, 'skills/quality-reviewer', page), 'utf8');
+    const mark = text.match(line);
+    assert.ok(mark && Number(mark[1]) >= 0.9 * top, page);
+  }
 });

@@ -91,7 +91,7 @@ shows them; the machine Arabic check and the reader panel check the screens.
 
 ## Checks
 
-From sampled frames:
+From code measures and the watching note:
 
 1. Screen corners coincide with tracked corners within 2 px on a frame 1080
    pixels wide (scale by width over 1080) at three samples.

@@ -27,12 +27,11 @@ an application you cannot open. Control names per application are in the
 
 ## Premiere Pro
 
-- Senior use: the agency-standard editor for client hand-over; multi-
-  sequence assembly (one sequence per version), text-based and paper edits
-  from a transcript, Essential Graphics titles, Dynamic Link to After
-  Effects, a proxy workflow for heavy footage, project files a client's
-  own editor can open. Adobe's help pages refuse a plain fetch [S27];
-  they were read on
+- Senior use: the agency-standard editor for client hand-over; multi- sequence
+  assembly (one sequence per version), text-based and paper edits from a
+  transcript, Essential Graphics titles, Dynamic Link to After Effects, a
+  proxy workflow for heavy footage, project files a client's own editor can
+  open. Text-based editing was read on 2026-12-24 [S27]; other Adobe pages on
   2026-12-14 through a browser reader [S16703] to [S16709].
 - What the senior gets: speed on long timelines and a project file the
   client's team already knows.

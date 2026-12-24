@@ -26,8 +26,8 @@ Method: write counts first, per period, and the sum across periods.
   is not priced: 1080p. The lobby screens have no pixel size: the
   Account Manager asks the operator in writing; costed at 1080p.
 - A call note "make it look premium" is not a spec.
-Method: a spec is a written line for a network that keeps it; else
-price the default and say what is asked.
+Method: 4K needs a print or crop reason on the job; else price the
+default and say what was asked.
 
 ## 3. Per piece (USD)
 Picture 4.55; carousel 4.92; film of 20 s 20.26 (Happy Wan at 0.20 a

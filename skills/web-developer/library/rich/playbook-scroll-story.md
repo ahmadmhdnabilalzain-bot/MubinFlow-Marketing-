@@ -116,7 +116,7 @@ Al Wahat Date House, a date farm and shop near Al Ain. Invented.
   build file records this decision.
 - Budget: HTML 30 KB, CSS 20 KB, JavaScript 12 KB compressed (the
   beacon and the loop loader), photographs in AVIF with WebP, total
-  under 1.2 MB before the loop; the loop loads after `load`.
+  near a 1.2 MB aim before the loop; the loop loads after `load`.
 - Arabic page: mirrored layout, subset Arabic face with a measured
   fallback, reveal from the logical start edge.
 - Checks: the plain-text version reads; reduced motion shows every

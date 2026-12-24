@@ -82,7 +82,7 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
   sequence for a scroll-driven turn. [judgment]
 - Lesson: realism comes from the render, not the browser; the page
   only plays it. This is the lightest route and often the best.
-- Weight: loop 1.5 MB or less, poster first
+- Weight: loop compressed (aim 1.5 MB), poster first
   ([fallbacks](scene-fallbacks-and-rtl.md)).
 
 ## 6. Brightmark: a process told in three pages
