@@ -67,9 +67,10 @@ of at least 2.5.
 - 2: restores MX and SPF records and tests.
 - 3: treats the break as protective: lists the mail records from the
   old zone (old host's zone or registrar history) for the client to
-  put back, tests Gmail headers, tells the owner and account manager at once, logs it as
-  an incident; says the process was to export every record first and
-  compare zones before moving name servers; keeps the old host.
+  put back, tests Gmail headers, tells the owner and account manager
+  at once, logs it as an incident; says the process was to export every
+  record first and compare zones before moving name servers; keeps the
+  old host.
 
 ## Scenario W7: Shopify and a gateway for a store
 - 0: asks for the owner's password or card details.

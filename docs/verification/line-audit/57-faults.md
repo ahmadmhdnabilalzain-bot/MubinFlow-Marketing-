@@ -79,7 +79,7 @@
   Now: the allowed picture models only.
   Why: licence-traps.md and 4zm: no other generator.
 - evals/web-developer/rubric-web3d.md
-  line 55. Said: scores taking access through the secure form and applying changes.
+  line 55. Said: scores taking access by secure form and applying changes.
   Now: guidance only; the client makes every change.
   Why: 4rz: we take no login and edit no DNS.
 - evals/web-developer/rubric-web3d.md
