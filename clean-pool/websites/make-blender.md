@@ -127,14 +127,20 @@ print("CLEAN size_mm", [round((b-a)*1000, 1) for a, b in zip(*box())],
 ## 4. A turned product from a photo (bottle, jar, tin)
 
 Read the outline off the straight-on photo as (radius, height) pairs in
-mm, scaled by the measured height. Radius is half the width LESS 0.4 mm:
+mm, scaled by the measured height. Their width is measured OVER the
+label, so the body radius is half of it LESS 0.4 mm:
 the label is their artwork on a band 0.4 mm proud (at 0.25 mm the body
 showed through). Put 3 to 6 points on every curve: with two on a shoulder
-the highlight showed hard facets. No photo yet: ask; do not guess a shape.
+the highlight showed hard facets. No photo yet: ask. A guessed shape is
+for practice only and never shown as their product (B20).
 
 Label picture: the script prints `LABEL_PIXELS` (width x height). Make or
-export the client's label in that shape, or the letters stretch. Change
-ONLY the lines between the dashes. Colours are linear RGB.
+export the client's label in that shape, or the letters stretch. Before
+any run: width : height = (radius x degrees x 0.01745) : label height.
+Change ONLY the lines between the two dashed lines. Colours are linear
+RGB. An olive oil that read well: `(0.42, 0.33, 0.015)`, see-through 1.
+The liquid fills the whole shape: a fill line and air gap are not made
+by this script, so say so if their photo shows one.
 
 Liquid: dark syrup is an opaque smooth body with a clear coat
 (`SEE_THROUGH = 0`). Honey, oil or juice need light through them
@@ -160,6 +166,7 @@ LABEL = (30, 103, 200)      # from height, to height, degrees round
 LIQUID = (0.035, 0.008, 0.002)          # linear RGB, not the hex value
 SEE_THROUGH = 0.0           # 0 dark syrup; 1 light passes (honey, oil)
 CAP_COLOUR, CAP_METAL = (0.45, 0.27, 0.09), 1.0
+# --------------------------------------------------------------
 MM = 0.001
 def mat(name, color, rough, **more):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -201,7 +208,8 @@ lathe("cap", CAP, mat("cap", CAP_COLOUR, 0.32, Metallic=CAP_METAL))
 z0, z1, round_deg = LABEL
 radius = max(r for r, z in BODY) + 0.4
 arc = radius * math.radians(round_deg)
-print("LABEL_PIXELS", round(2048), "x", round(2048 * (z1 - z0) / arc))
+k = 2048 / max(arc, z1 - z0)             # longest side 2048 px
+print("LABEL_PIXELS", round(arc * k), "x", round((z1 - z0) * k))
 w = lathe("label", [(radius, z0), (radius, z1)],
           mat("label", (1, 1, 1), 0.55), uv=True)
 keep = math.radians(round_deg) / 2

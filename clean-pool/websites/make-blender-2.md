@@ -2,7 +2,9 @@
 
 Read `make-blender.md` first (setup, model, light). Arguments of
 `studio.py`: model, output, width, height, samples, then `still`, `move`
-or `loop`, the number of frames, and `alpha` for a clear ground.
+or `loop`, the number of frames, and `alpha` for a clear ground. The
+ground's colour is the `surface((0.52, 0.40, 0.27), 0.7)` line: set the
+client's (linear RGB), and the world colour near it.
 
 ```sh
 S="$BL -b --factory-startup -P studio.py --"

@@ -13,8 +13,8 @@ called; no machine was rented.
 | EEVEE and compositor die, exit 134 | skills/blender/headless-troubleshooting.md |
 | Failed script may exit 0 | same; `b`, `c`, `s` logs were searched |
 | Denoise first, samples after | skills/blender/cycles-settings-measured.md |
-| 85-135 mm, large soft key | skills/blender/three-d-lighting-camera-choosing.md |
-| Cheap tells | skills/blender/judging-a-finish.md, cheap list, own renders |
+| 85-135 mm, soft key | skills/blender/three-d-lighting-camera-choosing.md |
+| Cheap tells | skills/blender/judging-a-finish.md and own renders |
 | Product file from client, scan or generated | decisions 4kp, 5bd |
 | No 4K; 1080p or 720p | blacklist B22 |
 | Cases named | clean-pool/websites/cases/ (read: kombu, springs, oryzo, |
@@ -51,6 +51,15 @@ the fix: label picture shape (script prints it); 0.4 mm radius rule; the
 lines to change are now one block; see-through liquid added; script names
 given; "level" corrected; doubled table row removed; warnings explained.
 The same jar after the fixes read as a photographed honey jar.
+
+## Fresh reader, run 2
+
+A second Sonnet sub-agent with the fixed pages, "Liwa Olive Press" (Abu
+Dhabi), asked nothing: `hero.png` (480 x 600, 17 s) and a 167 KB GLB.
+Verdict: a plausible studio photograph at a glance. Its open tells: no
+fill line or air gap, plain cap, label with no paper texture. Its page
+points (label size over 2048, one dashed line, width over the label, oil
+colour, ground colour, stand-in shapes) are mended.
 
 ## Not tried
 
