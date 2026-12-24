@@ -1,6 +1,6 @@
 # The product policy map, part 3
 
-Part 3 of 8.
+Part 3 of 9.
 
 #### `auto-create-ads-or-targeting`
 Auto-created ads and auto-set targeting

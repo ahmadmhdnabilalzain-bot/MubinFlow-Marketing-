@@ -1,6 +1,6 @@
 # The product policy map, part 5
 
-Part 5 of 8.
+Part 5 of 9.
 
 #### `change`
 Performed by: the client.

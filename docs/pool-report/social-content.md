@@ -20,16 +20,16 @@ measured.
 - Regenerate after the merge
 - Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 850 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 864 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4549 sources, 25171 KB.
+4549 sources, 25170 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 257 KB |
+| rules | 33 | 256 KB |
 | craft | 1614 | 10390 KB |
 | taste | 77 | 230 KB |
 | studies | 2538 | 12721 KB |
@@ -45,7 +45,7 @@ Ingest journal: 850 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10639 KB) are common to every service and copied into this one;
+1793 sources (10638 KB) are common to every service and copied into this one;
 2436 (12846 KB) are shared with some services; 320 (1697 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 435 KB | 111249 |
-| review | 271 KB | 69440 |
-| plan | 236 KB | 60399 |
-| study | 560 KB | 143430 |
-| all | 230 KB | 58785 |
+| make | 433 KB | 110966 |
+| review | 270 KB | 69156 |
+| plan | 235 KB | 60115 |
+| study | 559 KB | 143146 |
+| all | 229 KB | 58501 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 448183 | 112046 |
+| stable door prefix (cached) | 447049 | 111762 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

@@ -1,6 +1,6 @@
 # The product policy map, part 4
 
-Part 4 of 8.
+Part 4 of 9.
 
 #### `research-pull-rules`
 Research pull rules.

@@ -1,6 +1,6 @@
 # The product policy map, part 6
 
-Part 6 of 8.
+Part 6 of 9.
 
 #### `brand-guidelines-ordered`
 Row: website-concept needs brand-guidelines (signed-off).
@@ -285,9 +285,3 @@ Service: always. Cadence: monthly.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
-
-#### `marketing-strategy`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by client.
-Screen: strategy.
-Needs: client-brief, research-dossier.

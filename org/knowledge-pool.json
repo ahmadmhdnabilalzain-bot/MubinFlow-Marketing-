@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13967263
+   "bytes": 13967219
   },
   "website/craft": {
    "files": 1742,
@@ -855,8 +855,8 @@
    "bytes": 6699698
   },
   "social-campaigns/craft": {
-   "files": 1699,
-   "bytes": 11222787
+   "files": 1698,
+   "bytes": 11218900
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288565
+   "bytes": 287431
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262971
+   "bytes": 261837
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211533
+   "bytes": 210399
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 226194
+   "bytes": 225060
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240664
+   "bytes": 239530
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204541
+   "bytes": 203407
   },
   "website/taste": {
    "files": 91,
@@ -11823,58 +11823,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "c3779524f7423c16",
+     "1d5eb95879fda1c2",
      "rules",
-     5620
+     5390
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Launch or unpause a campaign",
-     "fdf16d3a9986baec",
+     "Auto-created ads and auto-set targeting",
+     "dff7d15025454852",
      "rules",
-     4865
+     5055
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Test programme.",
-     "6f7d3918e7ec6f6a",
+     "Research pull rules.",
+     "24417b3b99b53e13",
      "rules",
-     8065
+     8109
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person who makes the grant.",
-     "83c906c386b85917",
+     "Performed by: the client.",
+     "7b96756384884067",
      "rules",
-     9537
+     9470
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: request-routing needs service-plan (signed...",
-     "48006a8b95b1f852",
+     "Row: website-concept needs brand-guidelines (si...",
+     "96769a7a21ab2092",
      "rules",
-     9635
+     9489
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
      "Service: always. Cadence: once.",
-     "b1fa5f152b78db5b",
+     "3abb204c1862d61c",
      "rules",
-     8430
+     8336
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: organic-social. Cadence: weekly.",
-     "5258cf080d8099ca",
+     "Service: paid. Cadence: quarterly.",
+     "cc4ea13e518923b8",
      "rules",
-     8463
+     8380
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
-     "Service: logo-identity. Cadence: once.",
-     "c1a4c4d71b9cbd7a",
+     "Service: standalone. Cadence: weekly.",
+     "4b3664a9b2f39e3b",
      "rules",
-     966
+     218
     ],
     "product-policy.md": [
      "The product policy map",
@@ -21606,9 +21606,9 @@
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
      "campaign is offered or sent (4uf); only order s...",
-     "fb97c7f99c51c502",
+     "86f670298809ae6e",
      "craft",
-     14736
+     14658
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -21679,9 +21679,9 @@
      "rimal-lifecycle-report.md": [
       "Lifecycle report (`lifecycle-report`)",
       "AED 210,000 monthly revenue; flows made AED 30,...",
-      "72ae4752904e3dcb",
+      "6317f3baaff31f7d",
       "studies",
-      3753
+      3732
      ],
      "rimal-roastery-flows.md": [
       "Lifecycle map (`lifecycle-map`)",
@@ -22242,9 +22242,9 @@
      "email-campaign.md": [
       "Playbook: plan, build, check and send an email...",
       "is planned, quoted or sent for anyone.",
-      "16980cf212b95757",
+      "a9fab1f8e8b842e8",
       "craft",
-      4448
+      4403
      ],
      "incident-misend-deliverability.md": [
       "Playbook: mis-send and deliverability incidents",
@@ -22256,9 +22256,9 @@
      "launch-send.md": [
       "Playbook: the flagship launch send on a new pla...",
       "Verified: 2026-12-11",
-      "b45ad50066a79ad3",
+      "351e9b1bbb82006e",
       "craft",
-      5253
+      5207
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
@@ -22361,9 +22361,9 @@
      "whatsapp-marketing.md": [
       "Playbook: WhatsApp marketing",
       "is planned, quoted or sent for anyone.",
-      "3e0b41d4ea193c6d",
+      "22e26ef96e06d66b",
       "craft",
-      9306
+      9261
      ]
     },
     "sources.md": [
@@ -22381,13 +22381,6 @@
       "studies",
       3461
      ],
-     "email-campaign.md": [
-      "Template: email-campaign",
-      "Artifact `email-campaign`: a build sheet for on...",
-      "1563d5acc5fa5db0",
-      "craft",
-      3673
-     ],
      "lifecycle-map.md": [
       "Template: lifecycle-map",
       "Artifact `lifecycle-map`, produced by this role...",
@@ -22398,9 +22391,9 @@
      "lifecycle-report.md": [
       "Template: lifecycle-report",
       "Artifact `lifecycle-report`: the monthly email,...",
-      "78cdc9f61f1960b8",
+      "0048a1e6d0d58c68",
       "studies",
-      2708
+      2685
      ]
     },
     "tools.md": [

@@ -1,6 +1,13 @@
 # The product policy map, part 8
 
-Part 8 of 8.
+Part 8 of 9.
+
+#### `paid-media-plan`
+Service: paid. Cadence: quarterly.
+Client approval: always. Release: yes, by client.
+Screen: plan.
+Needs: budget-allocation, marketing-strategy, measurement-plan,
+research-dossier, keyword-map (campaign-is-search).
 
 #### `campaign-build`
 Service: paid. Cadence: per-campaign.
@@ -275,9 +282,3 @@ Service: standalone. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: order.
 Needs: client-brief.
-
-#### `service-update`
-Service: standalone. Cadence: weekly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: service-plan, usage-report.
