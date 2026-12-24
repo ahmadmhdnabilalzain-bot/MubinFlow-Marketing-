@@ -133,7 +133,8 @@ File: `judging-an-ffmpeg-output.md`
 ### D119
 (S) A creative grade and a rendering regression?
 
-Expected answer: A person judges the grade; a metric pass for the regression.
+Expected answer: A reviewing agent judges the grade; a metric pass for the
+regression.
 File: `judging-an-ffmpeg-output.md`
 
 ### D120
