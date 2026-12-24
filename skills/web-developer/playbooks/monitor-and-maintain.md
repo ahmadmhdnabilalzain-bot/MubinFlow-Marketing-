@@ -5,7 +5,7 @@ Requirements; S18922).
 
 **Trigger**: a site goes live (set up once), then a recurring routine
 and any alert.
-**Inputs**: list of client sites with URLs, hosts, owners, risk level.
+**Inputs**: list of our own sites with URLs, hosts, owners, risk level.
 **Output**: a monitoring set-up, a weekly log, and incident notes.
 
 We never host or sign in to a client's site (4qt, 4rz): these steps

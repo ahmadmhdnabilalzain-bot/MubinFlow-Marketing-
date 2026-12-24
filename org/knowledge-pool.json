@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248432
+   "bytes": 11248433
   },
   "logo-and-identity/craft": {
    "files": 899,
@@ -47436,9 +47436,9 @@
      "monitor-and-maintain.md": [
       "Playbook: monitor and maintain live sites",
       "Verified: 2026-12-14 (certificate schedule read...",
-      "83eacdb5271cfd36",
+      "195a1624ec1ac2b5",
       "craft",
-      9401
+      9402
      ],
      "no-code-and-cms-builds.md": [
       "Playbook: building in a CMS or no-code platform",
