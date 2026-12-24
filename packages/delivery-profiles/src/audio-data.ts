@@ -9,7 +9,7 @@ const KB200 = 200 * 1024;
 const ENCODE = {
   tool: "ffmpeg" as const,
   audio: ["-c:a", "libmp3lame", "-b:a", "256k", "-ar", "44100",
-    "-ac", "2", "-af", "loudnorm=I=-16:TP=-1:LRA=7"],
+    "-ac", "2", "-af", "loudnorm=I=-16:TP=-2:LRA=7"],
   container: ["mp3"],
   notes: ["WAV and OGG are also taken; MP3 at 256 kbps sits inside "
     + "the 192 to 320 kbps range."],
@@ -22,17 +22,17 @@ export const SPOTIFY_SPOT = xrow({
   fileBytes: { max: 50 * 1024 * 1024 },
   audio: { required: true, channels: [2],
     sampleRateHz: { oneOf: [44100] }, bitRateKbps: { min: 192, max: 320 } },
-  loudness: { targetLufs: -16, maxTruePeakDb: -1, toleranceLu: 1.5 },
+  loudness: { targetLufs: -16, maxTruePeakDb: -2, toleranceLu: 1.5 },
   notes: ["Long-form music ads of up to 60 seconds are offered in "
     + "select markets only, skippable after 30: confirm with the "
     + "platform for the UAE.",
-  "The page gives no true-peak limit; -1 dBTP is the product's "
+  "The page gives no true-peak limit; -2 dBTP is the product's "
     + "choice and is advice, not a refusal. A WAV has no bit rate "
     + "in the file's header the checker reads: it is skipped there.",
   "50 MB is held as 50 x 1024 x 1024 bytes."],
   facts: { ...FX("spotify-audio", "formats", "lengthSeconds",
     "fileBytes", "audio", "loudness.targetLufs", "loudness.toleranceLu"),
-  "loudness.maxTruePeakDb": own("not stated on the page; -1 dBTP is "
+  "loudness.maxTruePeakDb": own("not stated on the page; -2 dBTP is "
     + "the figure the product holds for every spot") },
   encode: ENCODE,
 });
