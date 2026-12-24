@@ -1,0 +1,20 @@
+<link rel=stylesheet href=base.css>
+<style>video{width:100%;max-width:960px;display:block}
+.cue{transition:opacity .3s,translate .3s;opacity:0;translate:0 12px}
+.cue.on{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.cue{opacity:1;translate:0 0;
+  transition:none}}</style>
+<h1>Words that keep time with the film</h1>
+<video id=v src=frames/film.webm muted playsinline></video>
+<p class=cue data-at=0.5>The door opens</p>
+<p class=cue data-at=2>The table is laid</p>
+<p><button id=b>Play the film</button></p>
+<script>
+const cues=[...document.querySelectorAll('.cue')];
+const show=(t)=>cues.forEach(c=>c.classList.toggle('on',t>=+c.dataset.at));
+function tick(_,m){show(m.mediaTime);v.requestVideoFrameCallback(tick);}
+v.requestVideoFrameCallback(tick);
+v.addEventListener('ended',()=>show(v.duration));
+b.onclick=()=>{v.currentTime=0;v.play();};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play();
+</script>

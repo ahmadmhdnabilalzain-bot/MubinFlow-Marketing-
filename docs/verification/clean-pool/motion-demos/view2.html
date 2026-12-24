@@ -1,0 +1,10 @@
+<link rel=stylesheet href=base.css>
+<style>@view-transition{navigation:auto}
+.card{view-transition-name:a;width:100%;height:60vh}
+::view-transition-group(a){animation-duration:.5s}
+::view-transition-old(a),::view-transition-new(a){height:100%;width:100%;
+  object-fit:none;object-position:0 0;overflow:clip}
+a{color:#d9a441}
+@media (prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}}</style>
+<p><a href=view.html>Back</a></p><div class=card>A, on its own page</div>
