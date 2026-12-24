@@ -124,8 +124,8 @@ File: playbooks/multi-market-adaptation.md
 
 ### Q21
 Who does the in-person part of a live event, and what do you prepare?
-Expected: the on-site lead named by the Operations Manager with the
-Account Manager; run-sheet, venue rules file, supplier day sheet,
+Expected: the client's named on-site contact, asked via the Account
+Manager; run-sheet, venue rules file, supplier day sheet,
 dry-run list, contingency.
 File: frameworks/person-in-the-room-routes.md
 

@@ -232,7 +232,7 @@
   ]},
   {"file":
    "formats-and-trends.md",
-   "hash":"35afa36e97",
+   "hash":"72a21d97e3",
    "tags":[
    "trends","formats","good","date","sectors","weeks","check","judgment"
   ],"sections":[
@@ -414,26 +414,26 @@
   ]},
   {"file":
    "plan-scoring.md",
-   "hash":"36ff173e3d",
+   "hash":"4a30bc3c10",
    "tags":[
-   "line","cost","plan","frame","returned","change","client","gates"
+   "line","plan","frame","cost","hook","client","scoring","change"
   ],"sections":[
    [1,1,"Scoring a plan before money is spent"],
    [23,2,"Gate 0: should this be a video at all?"],
    [32,2,"The sheet"],
    [36,3,"1. The hook"],
-   [48,3,"2. The story"],
-   [60,3,"3. Clarity of the one message"],
-   [70,3,"4. Fit to the brand"],
-   [82,3,"5. Fit to the platform and its viewer"],
-   [95,3,"6. Cost against return"],
-   [105,3,"7. What can go wrong on the day"],
-   [114,2,"The cost sum, from the client's own numbers"],
-   [125,2,"The gate: what lets a plan be shot or generated"],
-   [148,2,"What to change, by line"],
-   [162,2,"The note the agent writes"],
-   [175,2,"Worked example (Daleel Home Care)"],
-   [194,2,"Failure modes"]
+   [52,3,"2. The story"],
+   [68,3,"3. Clarity of the one message"],
+   [82,3,"4. Fit to the brand"],
+   [98,3,"5. Fit to the platform and its viewer"],
+   [115,3,"6. Cost against return"],
+   [129,3,"7. What can go wrong on the day"],
+   [141,2,"The cost sum, from the client's own numbers"],
+   [152,2,"The gate: what lets a plan be shot or generated"],
+   [174,2,"What to change, by line"],
+   [188,2,"The note the agent writes"],
+   [201,2,"Worked example (Daleel Home Care)"],
+   [220,2,"Failure modes"]
   ]},
   {"file":
    "preproduction.md",

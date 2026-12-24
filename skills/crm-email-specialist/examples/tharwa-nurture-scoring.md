@@ -40,14 +40,14 @@
 ## Flows
 | Flow | Trigger | Steps | Goal |
 |---|---|---|---|
-| T1 Re-permission | list upload | 2 emails, 7 days | one click to stay |
+| T1 Consent capture | enquiry, booking, visit | form tick | consent saved |
 | T2 Lead response | enquiry form or WhatsApp | reply, alert | call in 5 min |
 | T3 Calendar nurture | calendar download | 5 emails, 21 days | meeting booked |
 | T4 Proposal follow-up | proposal sent | 1 summary, calls | decision |
 | T5 Onboarding | engagement signed | 4 emails, 30 days | first filing |
 | T6 Renewal | 60 days before end | 3 emails, a call | renewal |
 - Suppression and priority: T2 over T3 over T1; referral-source leads go
-  to Hessa and receive no nurture; clients leave T1 and T3.
+  to Hessa and receive no nurture; clients leave T3.
 - Release gate: threshold 300 contacts for any send; releaser Hessa
   (managing partner); review is a content accuracy read of every dated
   rule item.
@@ -55,10 +55,11 @@
   downloads with consent; trigger a form post or a download; hours 08:00
   to 18:00 UAE time; frequency cap 2 emails a week; stop rule one
   complaint; owner Hessa (managing partner); end date 2027-03-18.
-- Back-fill: the 1,900 enter T1 only, in batches of 400 a week.
+- Back-fill: none. The 1,900 have no consent on record, so no mail goes
+  to them, not even to ask; T1 asks each at their next contact.
 
 ## Timing and frequency
-- Delays, T1: day 0 and day 7.
+- Delays, T1: none; consent is asked on the form itself.
 - Delays, T2: instant reply, owner alert within 1 minute, call within 5.
 - Delays, T3: instant, day 2, day 5, day 9, day 14, day 21 (the last is
   the invitation to talk).
@@ -102,8 +103,8 @@
   guess until then.
 
 ## Channels and consent
-- Email: opt-in by form with wording v1, and for the 1,900 a recorded
-  one-click re-permission; record in HubSpot; sender
+- Email: opt-in by form with wording v1 only; no mail to the 1,900
+  until they tick it; record in HubSpot; sender
   `hessa@tharwaadvisory.example`; hours 08:00 to 18:00; cap 2 a week;
   replies go to Arjun (business development).
 - WhatsApp: booking reminders only; opt-in at the booking form, wording
@@ -128,12 +129,12 @@
 | Item | Owner | Due |
 |---|---|---|
 | Referral leads go to Hessa, no nurture | Arjun (business dev) | 2026-12-21 |
-| Count clickers of the 1,900 | `crm-email-specialist` | 2027-01-15 |
+| Count consents from the 1,900 | `crm-email-specialist` | 2027-01-15 |
 | Weights review on won and lost data | `crm-email-specialist` | 2027-03-15 |
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `copywriter` | Write T1 and T3 with dated rule items | 2026-12-23 |
+| `copywriter` | Write T1 wording and T3, dated items | 2026-12-23 |
 | `graphic-designer` | Design the email shell and calendar page | 2026-12-23 |
 | `marketing-analyst` | Wire events and the booked-call event | 2026-12-21 |

@@ -1,6 +1,6 @@
-# Example: a plain-word intake (Noor Bakery, Mina Grill, Zahra Jewels)
+# Example: a plain-word intake (Noor, Jabal, Mina, Zahra)
 
-Invented clients. Intake agent's work on three non-marketers.
+Invented clients. Intake agent's work on four non-marketers.
 
 ## Noor Bakery: "you decide"
 Questions sent (ticks where a range; the languages wanted is asked

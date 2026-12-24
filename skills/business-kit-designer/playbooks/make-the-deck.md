@@ -35,8 +35,9 @@ files, the language decision, where the deck will be shown.
 6. Speaker notes only if the client asks; if included, the client's
    words. Done when notes match the slide.
 7. Write the PPTX with the writer package; set direction per paragraph
-   for Arabic. Test in PowerPoint and Google Slides. Done when the Arabic
-   slide, checked in each app, keeps order, joins and alignment.
+   for Arabic. Test in PowerPoint and Google Slides where either can be
+   opened. Done when the Arabic slide keeps order, joins and alignment in
+   each app opened, and any other is noted "not checked in <app>".
 8. Export a PDF for sending, under the client's mail limit. Done when the
    PDF matches the PPTX slide by slide.
 9. Google Slides copy only by import of the PPTX into the client's own

@@ -122,5 +122,5 @@ about what binds.
   clarification route and keep your changes few.
 - Trade, never discount: a longer term or a smaller scope, by a new
   sheet, for a softer clause.
-- Trap: agreeing a payment term of the client's choice without costing
-  the cash gap. Run the cash model first.
+- Trap: agreeing any payment term other than the full price before work
+  starts (4qs). Decline it and say why.

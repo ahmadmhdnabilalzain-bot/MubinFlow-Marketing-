@@ -71,16 +71,17 @@ beside it; otherwise it goes back to the field-work card.
 When the budget, the cap or the capacity forces an element out (a film,
 a language, a shoot day, a report):
 1. Do not remove it silently and do not discount to keep it. The price
-   rule stays: the owner's fixed price, rounded, no discount.
-2. Price the reduced package from its own sheet, and the dropped element
-   from a second sheet. Done when both prices are on the page.
+   rule stays: the owner's fixed price, no discount.
+2. Cost the reduced package and the dropped element on their own
+   sheets; take each price from the owner's table. Done when both are on
+   the page.
 3. Show the dropped element as an option the client can add, with its
    price, what it adds and what the package lacks without it. Done when
    the client can choose in one sentence.
 4. Record the choice and the date; a later add is a new order paid
    first.
 Worked: a client wants social content and a logo, but the budget holds
-one. Price each from its own sheet; show the logo as "Add: logo and
+one. Cost each on its own sheet; show the logo as "Add: logo and
 brand kit" with what it adds. The client chooses one or both.
 
 ## Fail handling

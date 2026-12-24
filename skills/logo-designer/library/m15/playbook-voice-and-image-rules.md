@@ -19,8 +19,8 @@ look-alike lists, any pictures the client already owns.
    ([voice](verbal-identity.md)). Done when four numbers exist.
 2. Score the three moments; write three "we are, we are not" pairs
    and run the opposite test. Done when each trait has a sane opposite.
-3. Write five sample lines; make two Arabic-first. Run the machine
-   Arabic check and label it as a machine read.
+3. Write five sample lines in the languages the client chose (5bf).
+   For Arabic, run the machine check and label it as a machine read.
 4. Sort the pictures into those that inform and those that decorate;
    write five "shows" and five "never shows"
    ([imagery](imagery-direction.md)).

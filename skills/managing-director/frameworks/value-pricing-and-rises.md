@@ -32,13 +32,13 @@ client's numbers and compare it with the price.
 
 Worked case: Rawdah Dental (fictional) books 40 new patients a month
 from ads; a patient is worth AED 2,400 in gross profit over a year. The
-full package costs AED 16,000 per period (AED 192,000 over 12 periods); the
-plan expects 6 to 12 extra patients a month. Yearly incremental gross
-profit: low end 6 x 12 x 2,400 = AED 172,800, ratio 0.9; high end 345,600,
+full package costs AED 8,000 per period (AED 96,000 over 12 periods); the
+plan expects 3 to 6 extra patients a month. Yearly incremental gross
+profit: low end 3 x 12 x 2,400 = AED 86,400, ratio 0.9; high end 172,800,
 ratio 1.8. The low end is under 1, so the full package is not sold as it
-stands. The costing analyst sheets a smaller package at AED 6,000 a
-month (AED 72,000 a year): low-end ratio 2.4, in the band that goes
-forward with a six-month measurement date. [judgment]
+stands. The smaller package at AED 5,000 a period (AED 60,000 a year)
+gives a low-end ratio of 1.4, so it goes forward with a smaller scope and
+a six-month measurement date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.
 
@@ -68,16 +68,16 @@ Gabor-Granger and conjoint, with a script). Three rules:
 
 ## Price rises
 
-Rule: a price moves only when its sheet moves (a rate on the card, a
-count in the package). The rise is communicated as a new sheet.
+Rule: a price moves only when the owner changes it (never because a
+cost moved). The rise is told as old and new scope and price.
 
-1. **Trigger**: the costing analyst's refresh shows a changed rate on a
-   line, or the package changed.
-2. **New sheet and price**: the owner's fixed price on the new sheet; the
-   percentage rise follows from it and is not set first.
+1. **Trigger**: the owner changes the price, or the package changes. A
+   changed rate on the sheet is only a margin flag.
+2. **New sheet and price**: the owner's fixed price; the percentage rise
+   follows from it and is not set first.
 3. **Notice**: at least 60 days before renewal `[judgment]`, with the old
-   and new sheets side by side, the cause line by line (a model price, a
-   permit fee), and two alternatives: the same price with a smaller
+   and new scope and price side by side (the sheet stays internal), and
+   two alternatives: the same price with a smaller
    scope, or the same scope at the new price.
 4. **Term**: a rise applies at renewal, which is a new agreement; the
    fixed term holds its price. A mid-term pass-through clause covers

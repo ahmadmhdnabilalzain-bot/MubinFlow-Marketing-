@@ -149,8 +149,8 @@ from data scores no higher than 1 on that point.
   to f95 are re-lit, cut or regenerated, not hand-rotoscoped; says
   the key is not
   done until the measures pass and an automated check confirms those frames;
-  advises a new take from the client or a plain wall if the budget for hand
-  work is not there; effort stated in hours as judgment.
+  advises a new take from the client, on a plain wall, where the measures
+  still fail; no hand work is done.
 
 ## Scenario 10: transparency and delivery
 

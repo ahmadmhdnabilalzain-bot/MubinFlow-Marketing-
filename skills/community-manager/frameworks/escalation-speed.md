@@ -31,7 +31,7 @@ this file gives the rule for choosing the level.
   clock: 15 minutes,
   any hour. One exception: a single insult to religion, the state or
   the rulers is hidden on sight, and the Account Manager is told
-  inside 60 minutes in duty hours and at the next duty start at night;
+  inside 60 minutes, any hour;
   it moves to the 15-minute clock when others repost it, press asks
   or a regulator is named.
 
@@ -53,8 +53,8 @@ them, is a press watch even when no journalist has written. Rules:
 - Evidence is saved first; the platform's own tool is used by rule (on
   X, hide is the only comment tool; the account cannot delete another
   person's reply; a person reports it).
-- The Account Manager is told inside 60 minutes in duty hours, at the
-  next duty start at night. The clock is 15 minutes, any hour, once
+- The Account Manager is told inside 60 minutes, any hour. The clock is
+  15 minutes, any hour, once
   press asks, reposts spread or a regulator is named.
 - Abuse of a group by nationality is law-adjacent (online content):
   hand it up for a person to read; do not judge the law
@@ -62,9 +62,10 @@ them, is a press watch even when no journalist has written. Rules:
 
 At levels 3 and 4 nobody phones. The item is handed over at once,
 marked urgent; the client's named person gets an alert in the app and an
-email in the same minute, repeated every 15 minutes until answered. Our
-replies in that thread and the next planned posts wait. A person in danger
-is asked, in the public reply, to call the emergency number.
+email in the same minute, repeated every 15 minutes until answered. Our own
+replies in that thread and the next planned posts wait; one holding line
+may stand, in the client's released wording. A person in danger also gets
+the emergency-number line at once.
 
 ## Rule for choosing the level
 

@@ -9,7 +9,7 @@ explored, where layouts live and where a client may look. It extends
 the one-paragraph entries in [tools](../../tools.md) with what each
 tool's own pages state today. Prices are as listed in US dollars on the
 vendor's page on 14 December 2026; no dirham price was shown, and a
-paid plan is settled by the managing-director agent, never assumed.
+new paid plan needs the owner, never assumed.
 
 ## What the pages say
 
@@ -25,7 +25,7 @@ paid plan is settled by the managing-director agent, never assumed.
   $20 per member per month, billed yearly [S11426].
 - Penpot is open source (MPL 2.0), can be self-hosted and works with
   SVG, CSS, HTML and JSON [S11428]. Self-hosting has a server cost that
-  the managing-director agent settles.
+  needs the owner.
 - Excalidraw is MIT licensed, exports PNG and SVG, and saves an open
   `.excalidraw` JSON file; its look is hand-drawn [S11429].
 - Canva and Adobe Express: the pricing and terms pages were refused from

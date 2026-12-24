@@ -75,7 +75,7 @@ in the haa, none) are the same sound written two ways.
 A subsidiary that already has a respected mark keeps it until the
 owner of that business decides otherwise; the group's chief
 executive calling it old is not that decision. Offer three options,
-drawn small, each with the cost:
+drawn small, each with what it gives up:
 
 - Keep: the mark stays, the group mark endorses it (pattern 2).
 - Reduce: the old mark is redrawn on the same idea, with fewer
@@ -136,7 +136,7 @@ group keeps its mark under pattern 2 until its owner decides.
 
 - The group name used as an endorsement on companies whose customers
   do not trust or know the group.
-- Fourteen marks redrawn when the sale was one: price it as a new order.
+- Fourteen marks redrawn when the sale was one: treat it as a new order.
 - A UAE company whose licensed trade name must appear as written in the
   licence; check the name on the licence before it goes in a lockup
   [judgment; confirm with the client's licence].

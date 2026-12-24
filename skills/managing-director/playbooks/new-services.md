@@ -4,8 +4,9 @@ Verified: 2026-12-10
 
 Trigger: two clients ask for the same new thing; an emerging channel
 (AI search, a new platform) shows demand; the portfolio is too dependent
-on one sector. You recommend with a costed plan; you settle spend, a licence, a
-partner contract or contact with real people, on the record. Licences and
+on one sector. You recommend with a costed plan; new spend, a licence, a
+partner contract or contact with real people needs the owner, as does a
+sixth service. Licences and
 permits: [UAE market](../../uae-market/SKILL.md).
 
 ## What a senior does and refuses

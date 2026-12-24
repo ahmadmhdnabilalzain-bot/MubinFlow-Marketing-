@@ -113,11 +113,13 @@ test("scripts: joint chance", () => {
 });
 
 test("scripts: earned value silence rule", () => {
+  // 4ry: silence counts at 48 hours, no longer at 24 for a final
   const r = earnedValue({ pv: 100, ac: 50, bac: 200, items: [
-    { name: "a", weight: 100, state: "preview", hoursSince: 24,
+    { name: "a", weight: 100, state: "preview", hoursSince: 47,
       final: true },
-    { name: "b", weight: 100, state: "preview", hoursSince: 30 }] });
+    { name: "b", weight: 100, state: "preview", hoursSince: 48 }] });
   assert.equal(r.ev, 100);
+  assert.deepEqual(r.lines.map((l) => l.c), [0, 1]);
 });
 
 test("scripts: back-plan finds start and preview", () => {

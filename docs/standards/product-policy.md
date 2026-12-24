@@ -52,17 +52,10 @@ Standing release: none.
 Person: managing director (host queue `operator`).
 
 #### `send-proposal-price-or-contract-term`
-Send a proposal, price, discount or contract term
+Send a proposal, price or contract term
 Agent: managing-director. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
-Person: managing director (host queue `operator`).
-
-#### `send-invoice-reminder`
-Invoice reminder on the chase ladder to day 15
-Agent: managing-director. Kind: sent-to-client. In product: no.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: invoice-chase-release.
 Person: managing director (host queue `operator`).
 
 #### `send-monthly-scorecard-to-owner`
@@ -291,6 +284,13 @@ Person: client.
 #### `send-claims-register-to-compliance-owner`
 Send the claims register to the compliance owner
 Agent: marketing-strategist. Kind: sent-to-client. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
+Person: client.
+
+#### `change-strategy-or-roadmap`
+Change the strategy or the roadmap
+Agent: marketing-strategist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.

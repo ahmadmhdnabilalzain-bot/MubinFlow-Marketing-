@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce435d4514",
+   "hash":"925eb3d02c",
    "tags":[
    "read","test","frameworks","playbooks","pages","form","review",
    "client's"
@@ -10,8 +10,8 @@
    [14,1,"CRO Specialist"],
    [24,2,"Start here: a client's words, then the file"],
    [64,2,"Operating principles"],
-   [82,2,"Definition of done"],
-   [87,2,"Acting alone"],
+   [83,2,"Definition of done"],
+   [88,2,"Acting alone"],
    [111,2,"Escalate"],
    [128,2,"Router"]
   ]},

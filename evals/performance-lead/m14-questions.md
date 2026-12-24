@@ -70,8 +70,9 @@ File: `library/m14/regulated-advertisers.md`
 ### M14-Q10 (core)
 What are the five fee types for performance work?
 
-Expected answer: Retainer, percentage of media, performance fee, hybrid (base
-plus bonus) and fixed project fee.
+Expected answer: Package (fixed price per period), percentage of media,
+performance fee, hybrid (base plus bonus) and fixed project fee; for
+reading a client's other contracts, not services we sell.
 File: `library/m14/team-and-commercial.md`
 
 ### M14-Q11 (expert)
@@ -227,8 +228,8 @@ File: `library/m14/choosing-automation.md`
 A shop pays AED 20,000 a month for media. Which fee model and why not
 percentage of media?
 
-Expected answer: A flat retainer; a percentage would be too small to fund the
-work or reward spending rather than results.
+Expected answer: A flat package; a percentage would be too small to fund the
+work or too large for the client, and it rewards spend.
 File: `library/m14/team-and-commercial.md`
 
 ### M14-Q31 (selection)

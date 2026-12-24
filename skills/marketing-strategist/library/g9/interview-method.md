@@ -11,6 +11,9 @@ the future.
 
 ## Running them
 
+The client, or a supplier the owner approves, runs them; you write the
+guide and do the synthesis.
+
 1. Number: 8 to 12 per segment; stop when three interviews in a row
    add no new theme.
 2. Recruit: from category buyers, including lapsed and rival buyers,
@@ -52,8 +55,8 @@ the future.
 
 A spreadsheet with one row per quote and a theme column works. Open
 source options exist for coding text; check licence and upkeep before
-adoption. Miro and Dovetail style tools are paid; the managing-director
-agent settles any spend under the standing rules.
+adoption. Miro and Dovetail style tools are paid; a new one needs
+the owner.
 Not run here: no tool installed for this file.
 
 ## Choosing

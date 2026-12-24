@@ -4,8 +4,8 @@ Use when choosing how a site will look and feel, before any layout
 exists, and again when a page looks competent but anonymous.
 
 Map: principle, 16; sources of materials, 32; type, 49; colour, 78;
-texture, 101; motion, 118; image, 141; the material sheet, 161;
-when the standard move is wrong, 197; choosing, 208.
+texture, 101; motion, 118; image, 140; the material sheet, 160;
+when the standard move is wrong, 196; choosing, 207.
 
 Studied pieces are named by file in the shared taste library:
 the file named in the

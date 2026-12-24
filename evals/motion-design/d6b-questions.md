@@ -85,8 +85,8 @@ File: `keying-and-roto.md`
 
 ### Q15 (selection)
 A subject wears green against a green screen. Route?
-Expected answer: Rotoscope or ask the client for a new take; do not key.
-File: `keying-and-roto.md`
+Expected answer: Ask the client for a new take, or regenerate the shot; do not
+key, and no hand roto. File: `keying-and-roto.md`
 
 ### Q16 (selection)
 Which check for a smoothness question on one move?

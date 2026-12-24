@@ -35,9 +35,11 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 
 ## When Arabic is made (owner rules)
 
-- Websites: English and Arabic, always.
-- Social pieces: English unless the client's brief asks for Arabic.
-  Whether an ad must carry both is not yet decided by the owner.
+- Every service: the client is asked the language before work starts and
+  the answer rules the whole order; no default, none added (5bf).
+- An ads order's question says plainly that Federal Law 15 of 2020,
+  article 26, asks for Arabic in adverts to consumers, with other
+  languages beside it.
 - Written Arabic is formal unless the client asks for a dialect; a
   voiceover uses the dialect asked for, never a generated Emirati
   voice. The rules below choose language where Arabic is made.

@@ -26,9 +26,10 @@ horizon at 60 to 68 per cent.
 File: `vertical-composition.md`
 
 ### Q37
-How do you make a drawn piece richer without footage, and when do you stop?
+How do you make flat artwork richer without footage, and when do you stop?
 
-Expected answer: At least four depth layers, one light direction, three tones
+Expected answer: Code draws lettering only, so the pictures are supplied or
+generated. On them: at least four depth layers, one light direction, three tones
 per object, contact and cast shadows, specular and rim, occlusion, grain 2 to 4
 per cent seeded by frame, atmosphere, parallax (scale = 1 + push x depth),
 colour depth from the palette. Tone bins from 4 to 6 up to 9 or more. Stop at
@@ -64,7 +65,7 @@ How can a hold pass a frozen-frame check, and where may ambient motion go?
 Expected answer: Every frame differs from the next by 0.0005 to 0.01 of full
 scale (target 0.001 to 0.004). Values: push-in 1.00 to 1.04 over 60 to 90
 frames, drift 0.3 to 0.5 px a frame, breathing 0.6 per cent, a turn of 0.2 to
-0.5 degrees a frame, a 3 to 6 per cent light change, motes. On ground, hero
+0.5 degrees a frame, a 3 to 6 per cent light change. On ground, hero
 and decoration; never on text being read.
 File: `holds-and-ambient-motion.md`
 

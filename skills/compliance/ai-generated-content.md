@@ -249,7 +249,7 @@ The agency labels first. Platform labels are the second layer.
 4. Record each piece in the disclosure record, one line per piece:
    piece id; tool and version; what the AI did (generated, edited,
    upscaled, voice); human edit made; label applied and where; the
-   client's approval (LEDGER 4a). An artifact id `disclosure-record` is planned.
+   client's approval (LEDGER 4a). This is the `disclosure-record` artifact.
 5. Done when the record line exists before the piece is released and the
    automated readers have checked the label on the final export.
 

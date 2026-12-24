@@ -7,13 +7,13 @@ Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
-- the job a move does: line 18
-- how much motion one screen can carry: line 50
-- invented UAE examples by business: line 79
-- what works together and what clashes: line 115
-- Arabic and right to left: line 145
-- no technique is a default: line 158
-- the review before a motion goes out: line 166
+- the job a move does: line 21
+- how much motion one screen can carry: line 54
+- invented UAE examples by business: line 83
+- what works together and what clashes: line 120
+- Arabic and right to left: line 148
+- no technique is a default: line 161
+- the review before a motion goes out: line 169
 
 Numbers here are [judgment] unless a source tag is given. The catalogue's own
 ranges are in `scripts/catalogue-ranges.mjs` and are what the checker reads.

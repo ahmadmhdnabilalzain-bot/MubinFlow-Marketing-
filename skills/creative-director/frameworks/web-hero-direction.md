@@ -81,8 +81,8 @@ button has failed its job.
 - Is it a hero, or a poster? A hero is composed for words, not for
   itself.
 - Is readable text inside the picture right and needed? Interface text
-  in a render is judged as text ([cg render critique](
-  cg-render-critique.md), counts and layout).
+  in a render is judged as text
+  ([cg render critique](cg-render-critique.md), counts and layout).
 - Do the brand's distinctive assets survive the crop?
 - Does the subject say what the page sells? See the
   [business read](../../industry-playbooks/know-the-business.md), field 6.

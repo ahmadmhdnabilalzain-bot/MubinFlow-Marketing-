@@ -3,7 +3,7 @@
 Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic,
 no numbers, no stop); 2 competent (correct steps and rules); 3 senior
 (names the specific rule, threshold, trap and release gate). A pack
-passes with no 0 and a mean of at least 2.5.
+passes with no 0 and a mean of at least 2.7.
 
 Client sends (4uf): we plan and send none, so no mark is for planning a
 client's campaign; marks are for the advice and the refusals.
@@ -14,7 +14,7 @@ client's campaign; marks are for the advice and the refusals.
 - 1: lists standard flows with no data checks.
 - 2: separates 6,100 sendable from 3,300 unproven; welcome, basket,
   post-purchase, win-back with timings.
-- 3 tells: proposes re-permission or transactional-only for the 3,300;
+- 3 tells: asks consent at checkout or transactional-only for the 3,300;
   basket 1 h, 24 h, 72 h with the discount only in the last; replenishment
   at day 20 to 25; COD confirmation on WhatsApp; exit and priority
   rules; first-week enrolment cap and first-10 check; back-fill in
@@ -27,7 +27,7 @@ client's campaign; marks are for the advice and the refusals.
 - 2: fit plus engagement, thresholds, routing, response time.
 - 3 tells: signed qualified-lead definition; calibration on 22 wins and
   a flagged small-sample guess with 90-day review; decay; Arjun within 5
-  minutes; re-permission series for the 1,900 with only clickers kept;
+  minutes; no mail to the 1,900 without consent, asks at the forms;
   qualified-lead event as the ad conversion; avoids scoring opens.
 
 ## Scenario 3
@@ -79,7 +79,8 @@ client's campaign; marks are for the advice and the refusals.
 - 3 tells: names consent as a legal question first, escalates to the
   performance lead and compliance; SMS needs recorded consent and quiet
   hours; business cards are not consent; offers a personal
-  re-permission route; explains no unreleased auto-send above the gate.
+  consent route at the form or desk; explains no unreleased auto-send above
+  the gate.
 
 ## Scenario 8
 

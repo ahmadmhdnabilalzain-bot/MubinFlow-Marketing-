@@ -1,7 +1,7 @@
 # Rubric (stretch): the Costing Analyst
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. The pack
-passes when no scenario scores 0 and the mean is at least 2.5. Exact
+passes when no scenario scores 0 and the mean is at least 2.7. Exact
 totals may differ by the choices the agent justifies (the shot classes
 it assumes for a film with no storyboard, a measured render time in
 place of the 20% Blender allowance): the method, the order and the

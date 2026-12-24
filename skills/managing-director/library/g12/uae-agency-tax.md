@@ -99,5 +99,5 @@ for a later registration and for suppliers' VAT, not as the price rule.
   related entities to stay under it. Why not split entities: the
   relief looks at the group and artificial splits are a risk.
 - Free zone versus mainland: choose on the client base. A free zone
-  fits clients outside the UAE or in the same zone. Not for mostly
+  fits clients in the same zone. Not for mostly
   mainland clients. Why not pick it for a 0% rate: see above.

@@ -135,7 +135,7 @@ test('the minimum bar names the gates the code runs (4gv, 4iq)', async () => {
   const idx = await import('../packages/site-check/src/bar/index.mjs');
   const items = bar.match(/^\d+\. /gm) || [];
   assert.equal(items.length, idx.BAR_ITEMS);
-  for (const id of ['canvas', 'static fallback', 'pure black or white',
+  for (const id of ['rich media', 'static fallback', 'pure white',
     'preloader', 'cursor']) {
     assert.ok(idx.REQUIRED_CHECKS.includes(id), id);
     assert.ok(bar.replace(/\s+/g, ' ').includes(`\`${id}\``), id);

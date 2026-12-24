@@ -263,3 +263,13 @@
   write into the pack; now the order's notes
 - `skills/platform-specs/ads/broadcast-cinema-and-anghami.md` line 85: told an
   agent to write into the pack; now the order's notes
+- `skills/performance-lead/playbooks/strategy-review.md` line 8:
+  called the performance lead a listed reviewer of the strategy
+- `skills/performance-lead/playbooks/strategy-review.md` line 14:
+  told it to write on the Reviews line, which only reviewers do
+- `skills/performance-lead/playbooks/strategy-review.md` line 59:
+  same, in the last step
+- `skills/performance-lead/worked/tharwa-strategy-review.md` line 4:
+  recorded the verdict on a Reviews line it has no place on
+- `skills/performance-lead/worked/tharwa-strategy-review.md` line 11:
+  same: a Reviews entry for an agent not listed

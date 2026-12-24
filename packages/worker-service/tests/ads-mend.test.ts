@@ -162,3 +162,33 @@ describe("a pause that does not go through", () => {
     expect((await r.records.list("senior-queue")).length).toBeGreaterThan(0);
   });
 });
+
+describe("best and first need a proof on the claims record", () => {
+  const ar = "خبز طازج";
+  const proof = [{ words: "the first bakery in Ajman",
+    source: "trade licence dated 2019" }];
+  it("refuses them with no proof", () => {
+    for (const en of ["The best bread", "The first bakery in Ajman",
+      "A leading bakery"]) {
+      expect(adWordsWhy({ en, ar })).toContain("claim");
+    }
+  });
+  it("passes the proven claim and nothing beside it", () => {
+    const en = "Visit the first bakery in Ajman";
+    expect(adWordsWhy({ en, ar }, [], proof)).toBeNull();
+    expect(adWordsWhy({ en: `${en}, the best`, ar }, [], proof))
+      .toContain("claim");
+    expect(adWordsWhy({ en, ar }, [], [{ ...proof[0]!, source: " " }]))
+      .toContain("claim");
+  });
+  it("reads first as a rank only", () => {
+    for (const en of ["10% off your first order", "First, pick a loaf",
+      "Be the first to taste it"]) {
+      expect(adWordsWhy({ en, ar })).toBeNull();
+    }
+  });
+  it("never passes a guarantee", () => {
+    expect(adWordsWhy({ en: "Guaranteed fresh", ar }, [],
+      [{ words: "Guaranteed fresh", source: "us" }])).toContain("claim");
+  });
+});

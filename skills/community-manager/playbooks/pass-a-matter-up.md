@@ -36,8 +36,12 @@ public line is the one the level allows.
 5. Put the one public line in the thread if the level allows it. Done
    when the line is posted and says only that a person will be in touch.
 6. Wait for an acknowledgement inside the clock: 2 hours at level 2,
-   30 minutes at level 3, 15 at level 4. If none, go to the next
-   named person and tell the Account Manager. Done when a person has
+   30 minutes at level 3, 15 at level 4. At levels 3 and 4 the client's
+   named person gets an app alert and an e-mail at once, again every 15
+   minutes until answered; our replies in the thread and the next planned
+   posts wait; one holding line may stand, in the client's released
+   wording. If none, go to the next named person and tell the Account
+   Manager. Done when a person has
    said "mine".
 7. Do what they ask and nothing else; do not answer for them. Done
    when their wording is the one published.
@@ -46,22 +50,21 @@ public line is the one the level allows.
 
 ## Decision points
 
-- Out of hours at level 2: wait for the next duty period unless the
-  rules say otherwise; at level 3 and 4, the
-  urgent hand-over: app alert and email, repeated every 15 minutes until
-  answered. Nobody phones ([escalation speed](
-  ../frameworks/escalation-speed.md)).
+- Level 2 at any hour: hand up at once; the client's own person takes it
+  at their duty start unless the rules say otherwise; at level 3 and 4, the app
+  alert
+  and e-mail, never a phone call.
 - Self-harm or a threat to life: level 4 at once. Do not discuss it in
   the thread beyond one line. Where the person may be in danger now, the
   public reply asks them to call the local emergency number or a person
   they trust, using the numbers the rules list (set at onboarding from
   the official UAE source; the number is never typed from memory), and
-  hand it over urgent in the same minute. Never wait for the
+  alert the Account Manager while you send it. Never wait for the
   client contact to answer before that line.
 - Press asking for a comment: tell nobody outside the chain; no public
   reply; Account Manager decides.
 - A person in distress about a product (a child, an allergy): level 3 at
-  least; the client contact calls.
+  least; the client contact follows up.
 
 ## Quality gate
 
@@ -99,7 +102,7 @@ hand-up at random and says whether they could act from it alone.
 ## Traps
 
 - A hand-up that includes your guess at the cause.
-- An alert without the five lines: nothing to refer to.
+- An alert that does not carry the five lines: nothing to refer to.
 - A hand-up sent to the wrong person at night with no second name.
 - Acting on the person's instruction when it is not in writing.
 
@@ -107,8 +110,9 @@ hand-up at random and says whether they could act from it alone.
 
 - Law or regulator: leave the post out, tell the client plainly what
   is needed. Not a holding reply.
-- A person at risk: the public line with the emergency number, then
-  the urgent hand-over. Not the client contact first.
+- A person at risk: one private line with the emergency number, then
+  the urgent alert. Not the client contact first.
 - Press: nobody outside the chain, Account Manager decides. Not a
   public "no comment".
-- A level 2 at night: next duty period. Not an urgent alert.
+- A level 2 at night: hand up now; the client's person answers at their
+  duty start. Not an urgent alert.

@@ -8,7 +8,7 @@ encodes, and choosing a CRF by evidence.
 Metrics compare a reference with a distorted copy. They are objective
 checks that catch a gross loss; they do not replace a viewer, because
 a score cannot see banding, a colour shift or a lip-sync fault the way a
-person does [judgment].
+viewer does [judgment].
 
 ## Preconditions
 

@@ -50,7 +50,7 @@ content [judgment].
 - A site with medical, financial or children's data.
 - No working banner: fix consent first.
 - Low traffic: under about 1,000 sessions a month gives few useful
-  recordings; use interviews or usability sessions instead
+  recordings; use interviews or usability sessions the client runs instead
   [judgment].
 
 ## Clarity settings, read 2026-12-14
@@ -97,7 +97,7 @@ Pick by the page and the question, not by habit [judgment].
 - Patient, client or HR portal: no recording; masking misses free
   text and layout.
 - Under 1,000 sessions a month: interviews and five usability
-  sessions; too few recordings to show a pattern.
+  sessions, run by the client; too few recordings to show a pattern.
 - Need "where do they click", not "why": heatmaps only, so less
   personal data is held.
 - Client cannot gate scripts by consent: do not install.

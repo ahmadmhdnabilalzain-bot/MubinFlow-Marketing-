@@ -28,8 +28,8 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
 ## Failure modes
 
 - Five voices: the editor is not enforcing; cut to one.
-- An expert approves nothing in time: move to a 15-minute weekly call
-  and draft from the recording.
+- An expert approves nothing in time: send one short written question a
+  week and draft from the answer (no calls, 4wd).
 
 ## Platform and legal facts (read 2026-12-14)
 

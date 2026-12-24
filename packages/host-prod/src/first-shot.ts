@@ -41,7 +41,8 @@ export function rulesOf(s: ShotSpec): RulesRequest | undefined {
     fields: fieldsOf(s.size) ?? {} };
 }
 
-/** The best model of a kind (4db, 4pc): every picture is Nano Banana 3.
+/** The best model of a kind (4db, 4pc): a shot's still is Nano
+ * Banana 3 (4zm: the model goes by picture kind).
  * A film's model is one of two by what the clip needs (the rule of
  * org/gen-models.json and hf-routing.ts), which the gate checks as the
  * allow-list, not as one best row. */

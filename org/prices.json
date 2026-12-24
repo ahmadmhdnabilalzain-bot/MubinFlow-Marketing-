@@ -54,15 +54,6 @@
       ]
     },
     {
-      "id": "hosting",
-      "name": "Hosting on Cloudflare, lean plan",
-      "price": 500,
-      "per": "year",
-      "ledger": [
-        "4hs"
-      ]
-    },
-    {
       "id": "extra-card-name",
       "name": "Extra business card name",
       "price": 10,

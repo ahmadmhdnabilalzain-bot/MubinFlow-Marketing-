@@ -6,7 +6,13 @@ import { brandConditions } from './brand-source.mjs';
 import { cardNeeds, onCardPath } from './card-path.mjs';
 const list = (v) => (Array.isArray(v) ? v : []);
 export const COUNCIL_LIMIT_SECONDS = 300;
-export const MOTIONS = ['static', '3d', 'animated'];
+// 5bb: the client picks one of three; "static" is no longer a choice
+export const MOTIONS = ['live-3d', 'film', 'made-3d'];
+
+/** The choice on the order, when it is still one of the three; a stored
+ * "static" reads as not chosen, so the client is asked again. */
+export const motionOf = (order) => (MOTIONS.includes(order?.motion?.motion)
+  ? order.motion.motion : undefined);
 export const BUILT_ON_PICK = ['website-visuals', 'website-design',
   'website-motion'];
 
@@ -14,7 +20,7 @@ export const BUILT_ON_PICK = ['website-visuals', 'website-design',
 export function jobConditions(order) {
   return [...brandConditions(order),
     ...(order?.scenario === 'upgrade' ? ['site-is-upgrade'] : []),
-    ...(['3d', 'animated'].includes(order?.motion?.motion)
+    ...(['film', 'made-3d'].includes(order?.motion?.motion)
       ? ['motion-is-moving'] : [])];
 }
 
@@ -26,7 +32,7 @@ export function heldNeeds(row, order) {
   return onCardPath(order) ? cardNeeds(needs) : needs;
 }
 
-/** Why a step is skipped by rule (the static site has no motion). */
+/** Why a step is skipped by rule (live 3D is made in the build). */
 export function onlyWhenProblems(step, row, order) {
   const w = row?.onlyWhen;
   if (!w || jobConditions(order).includes(w.whenId)) return [];
@@ -89,7 +95,7 @@ export function motionChoiceProblems(choice, order) {
     out.push('motion: the pick comes before the choice of motion');
   }
   if (!MOTIONS.includes(choice?.motion)) {
-    out.push(`motion: "${choice?.motion}" is not static, 3d or animated`);
+    out.push(`motion: "${choice?.motion}" is not live-3d, film or made-3d`);
   }
   const who = order?.job === 'client' ? 'client' : 'owner';
   if (choice?.by?.role !== who) {

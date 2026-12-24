@@ -125,7 +125,7 @@
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| 3,300 unproven: re-permission or not? | Layla (founder) | 2026-12-21 |
+| 3,300 unproven: no mail; ask at checkout? | Layla (founder) | 2026-12-21 |
 | Re-read the Ramadan forecast | `crm-email-specialist` | 2027-01-25 |
 | Review the map | `crm-email-specialist` | 2027-03-17 |
 
