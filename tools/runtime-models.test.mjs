@@ -4,20 +4,22 @@ import fs from 'node:fs';
 
 const OPUS = 'claude-opus-5-6';
 // LEDGER 4hg (managing director, final-prompt writers) and 4lf
-// (the two agents that talk to clients).
+// (client onboarding; 5bn moved the account manager to Sonnet).
 // and 4na (the creative director, on Opus for good).
-const OPUS_SET = ['account-manager', 'client-onboarding',
+const OPUS_SET = ['client-onboarding',
   'creative-director', 'generation-specialist', 'graphic-designer',
   'managing-director', 'sound-designer'];
 
 const models = JSON.parse(
   fs.readFileSync('org/runtime.json', 'utf8')).models;
 
-test('client-facing agents run Opus (4lf)', () => {
-  for (const id of ['account-manager', 'client-onboarding']) {
-    assert.equal(models[id], OPUS, `${id} must run ${OPUS}`);
-  }
-});
+test('client onboarding runs Opus (4lf), the account manager Sonnet (5bn)',
+  () => {
+    assert.equal(models['client-onboarding'], OPUS);
+    assert.equal(models['account-manager'], 'claude-sonnet-5-6');
+    assert.match(fs.readFileSync('agents/account-manager/agent.md', 'utf8'),
+      /^model: claude-sonnet-5-6$/m);
+  });
 
 test('the Opus set is exactly the named agents (4hg, 4lf)', () => {
   const got = Object.keys(models).filter((k) => models[k] === OPUS);
@@ -55,18 +57,18 @@ test('every role names a model the runner can run', () => {
   }
 });
 
-// LEDGER 4lf: the two agents that talk to clients run the top model in
-// their own agent files too, not only in org/runtime.json; and no other
+// LEDGER 4lf: client onboarding runs the top model in its own
+// agent file too, not only in org/runtime.json; and no other
 // runtime row may sit above them (no model outranks Opus here).
-test('4lf: account-manager and client-onboarding agent files run Opus',
+test('4lf: the client-onboarding agent file runs Opus',
   () => {
-    for (const id of ['account-manager', 'client-onboarding']) {
+    for (const id of ['client-onboarding']) {
       const file = fs.readFileSync(`agents/${id}/agent.md`, 'utf8');
       assert.match(file, new RegExp(`^model: ${OPUS}$`, 'm'), id);
       assert.equal(models[id], OPUS);
     }
     const rank = (m) => /opus/.test(m) ? 3 : /sonnet/.test(m) ? 2 : 1;
-    for (const id of ['account-manager', 'client-onboarding']) {
+    for (const id of ['client-onboarding']) {
       for (const m of Object.values(models)) {
         assert.ok(rank(models[id]) >= rank(m), `${id} outranked by ${m}`);
       }

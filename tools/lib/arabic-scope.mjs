@@ -333,6 +333,9 @@ export const RULES = [
     'the one variety name refused (a white dialect); never shown'),
   M('tools/lib/captions-script.mjs',
     'the letter stretcher stripped before two words are compared'),
+  M(['tools/lib/social-genfilm-bed.mjs',
+    'tools/lib/social-genfilm-finish.mjs'],
+  'Ramadan words and "no music" matched in a client\'s words; never shown'),
 ];
 
 

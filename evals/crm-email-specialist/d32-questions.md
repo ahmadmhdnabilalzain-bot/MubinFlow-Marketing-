@@ -200,29 +200,6 @@ Expected: WhatsApp stays on with proof; email is off; service messages continue.
 
 File: frameworks/engagement-merges-and-rule-checks.md
 
-### D32-Q26 (selection)
-Wrong sender price in a Friday launch: what raises complaints less, a wave or a
-blast?
-
-Expected: Waves with a read between; a wrong segment or price is then not total.
-
-File: playbooks/email-campaign.md
-
-### D32-Q27 (selection)
-A stakeholder wants the whole list in 24 hours on a new IP. Response?
-
-Expected: Decline once with the reason; offer tiers A and B on launch day.
-
-File: playbooks/launch-send.md
-
-### D32-Q28 (expert)
-The client holds a file with no consent wording and asks to include it.
-Response?
-
-Expected: Refuse; offer to ask for consent at checkout, on site and in store.
-
-File: playbooks/launch-send.md
-
 ### D32-Q29 (selection)
 Tiny owner-run shop, order value AED 60: email only or WhatsApp too?
 

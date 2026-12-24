@@ -34,9 +34,9 @@ Rules:
 3. One message, one channel at a time; a second channel only after
    the first has had its window.
 4. Cost, windows and rules per channel come from their own files:
-   [WhatsApp](../../playbooks/whatsapp-marketing.md),
-   [SMS](../../playbooks/sms-marketing.md), email
-   ([deliverability](../../playbooks/deliverability.md)).
+   WhatsApp [cost model](../../frameworks/whatsapp-cost-model.md), SMS
+   rules in [uae](../../uae.md), email
+   [deliverability](../../playbooks/deliverability.md).
 5. Reply channel follows the first reply: if a person writes on
    WhatsApp, the client answers there; the agency answers no WhatsApp
    chat.

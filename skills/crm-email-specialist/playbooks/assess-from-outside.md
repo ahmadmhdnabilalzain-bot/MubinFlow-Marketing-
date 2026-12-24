@@ -58,8 +58,7 @@ inside (lists, flows, results) is `given` or not assessed.
   contract, a nurture for a long sales cycle).
 - Name the channel to the customer's habit: WhatsApp where the
   customer already writes to the business; email where the order
-  or invoice already lives; SMS only for time-bound messages
-  ([SMS](sms-marketing.md)).
+  or invoice already lives; SMS only for time-bound messages.
 - Never propose a send to the existing list in the assessment. Any
   send waits for the client's release and the consent check.
 - Where the sender's domain is known from intake, say that its

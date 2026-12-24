@@ -573,26 +573,26 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"fae77952ac",
+   "hash":"b2ee1885c6",
    "tags":[
-   "read","page","free","rate","month","prices","second","costs"
+   "read","page","free","rate","month","prices","second","account"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [36,2,"Video, pictures and music: costing rates (LEDGER 4hi, 4…"],
-   [54,2,"Gemini (Google AI Studio, paid tier)"],
-   [65,2,"ElevenLabs (API)"],
-   [79,2,"Search visibility data fees, read 2026-12-14"],
-   [95,2,"Rivals' films read once"],
-   [100,2,"ScrapeCreators (called directly)"],
-   [107,2,"RunPod GPU time (Blender and other renders)"],
-   [116,2,"Cloudflare relays and hosting"],
-   [124,2,"Google APIs"],
-   [135,2,"Scheduling API (posting a client's content)"],
-   [150,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [189,2,"Lines with no rate read"],
-   [199,2,"Choosing"],
-   [205,2,"Readings of 2026-12-14"]
+   [53,2,"Gemini (Google AI Studio, paid tier)"],
+   [64,2,"ElevenLabs (API)"],
+   [78,2,"Search visibility data fees, read 2026-12-14"],
+   [94,2,"Rivals' films read once"],
+   [99,2,"ScrapeCreators (called directly)"],
+   [106,2,"RunPod GPU time (Blender and other renders)"],
+   [115,2,"Cloudflare relays and hosting"],
+   [123,2,"Google APIs"],
+   [134,2,"Scheduling API (posting a client's content)"],
+   [149,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [188,2,"Lines with no rate read"],
+   [198,2,"Choosing"],
+   [204,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"3d294635e3",
+   "hash":"0b231e8f04",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -650,24 +650,24 @@
    [6,2,"4. Paid ads management, about 20 live ads a month"],
    [54,2,"5. Community management, comments and DMs daily"],
    [90,2,"6a. Website, per site, full scope (LEDGER 4ho)"],
-   [150,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
-   [164,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
+   [146,3,"Hosting: withdrawn (LEDGER 4qt); the old figures are hi…"],
+   [160,2,"6b. Email, monthly: reference only, not offered (LEDGER…"]
   ]},
   {"file":
    "service-costs.md",
-   "hash":"81c15d9dcc",
+   "hash":"11ca1b12a9",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
    [1,1,"Service costs, full scope, dearest model"],
    [14,2,"Method"],
-   [36,2,"Unit runs (Fable USD; tokens in / out)"],
-   [52,2,"New rates read 2026-12-14"],
-   [64,2,"1. Search, monthly and climbing"],
-   [119,2,"2. Scheduling, one subscription a client"],
-   [149,2,"3. Logo and identity, a project"],
-   [223,2,"Totals, USD; old (report 6) in brackets"],
-   [236,2,"Which service is costed, and what is not"]
+   [35,2,"Unit runs (Fable USD; tokens in / out)"],
+   [51,2,"New rates read 2026-12-14"],
+   [63,2,"1. Search, monthly and climbing"],
+   [118,2,"2. Scheduling, one subscription a client"],
+   [148,2,"3. Logo and identity, a project"],
+   [222,2,"Totals, USD; old (report 6) in brackets"],
+   [235,2,"Which service is costed, and what is not"]
   ]},
   {"file":
    "service-route-lines.md",
@@ -748,7 +748,7 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"4d7c56f908",
+   "hash":"45c25d105c",
    "tags":[
    "costing","generation","rate","card","sheet","cinematic","seconds",
    "agents"

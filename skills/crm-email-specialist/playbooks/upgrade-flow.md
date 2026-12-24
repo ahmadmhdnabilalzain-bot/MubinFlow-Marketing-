@@ -40,8 +40,7 @@ consent state, approved copy.
 5. Keep service and marketing apart: a limit warning that stops work
    is a service message; the offer to upgrade is marketing and needs
    marketing consent on that channel. WhatsApp offers need opt-in for
-   the marketing category (see
-   [WhatsApp marketing](whatsapp-marketing.md)). Done when each
+   the marketing category. Done when each
    message is tagged service or marketing.
 6. Make cancelling as easy as joining: one page, no call needed, a
    confirmation in the same channel, an email receipt. Done when a

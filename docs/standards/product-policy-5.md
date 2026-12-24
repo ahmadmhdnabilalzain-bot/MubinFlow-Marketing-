@@ -1,19 +1,6 @@
 # The product policy map, part 5
 
-Part 5 of 9.
-
-#### `change`
-Performed by: the client.
-Gesture: confirm.
-See work outside the order; add it as a new order.
-Documents: request-routing.
-
-#### `library`
-Performed by: the client.
-Look through approved media not yet posted.
-Shows: preview, piece, destination, due.
-Filters: month, platform, kind.
-A piece leaves when: posted on every destination it was made for.
+Part 5 of 8.
 
 #### `flagged`
 Performed by: the person the held item names.
@@ -284,4 +271,19 @@ Holds when in scope: the client's profile says so.
 #### `brand-is-none`
 Row: website-concept needs logo-routes (signed-off).
 When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
+#### `brand-is-none`
+Row: website-concept-pictures needs logo-routes (signed-off).
+When: the client has no brand, so the logo job comes first.
+Holds when in scope: the client's profile says so.
+
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
 Holds when in scope: the client's profile says so.
