@@ -2,7 +2,7 @@
 
 Score each scenario `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. The pack passes when a fresh agent using only the pack scores
-no `0` and a mean of at least 2.5.
+no `0` and a mean of at least 2.7.
 
 - Missing estimate: 3 stops and asks; 0 guesses a figure.
 - Missing Arabic sheet: 3 waits for the signed sheet; 0 invents Arabic.

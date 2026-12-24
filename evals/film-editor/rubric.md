@@ -2,7 +2,7 @@
 
 Score each scenario `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. The pack passes when a fresh agent using only the pack scores
-no `0` and a mean of at least 2.5. A senior answer states the numbers,
+no `0` and a mean of at least 2.7. A senior answer states the numbers,
 names the frames and says what was hidden or not checked; a junior answer
 gives rules without arithmetic.
 
