@@ -27,7 +27,7 @@ export function asking(dir, key) {
   return {
     done: () => fs.rmSync(f, { force: true }),
     failed: (why) => write(f, { sent: was.sent + 1,
-      why: String(why).slice(0, 300) }),
+      why: String(why) }),
     unsent: () => (was.sent ? write(f, was)
       : fs.rmSync(f, { force: true })),
   };
