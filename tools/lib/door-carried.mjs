@@ -17,8 +17,8 @@ function ruleParts(o, add) {
   }
   for (const x of o.mods.filter((m) => !m.dup)) {
     for (const f of x.m.files) {
-      if (!x.text) add(f, "check only: its text is not sent");
-      else if (o.lean) add(f, "lean: only the rules of this action");
+      if (!x.text) continue; // a check only: nothing was sent
+      if (o.lean) add(f, "lean: only the rules of this action");
       else if (x.m.inline === "whole") add(f);
       else add(f, "a list drawn from the file, not the file");
     }
