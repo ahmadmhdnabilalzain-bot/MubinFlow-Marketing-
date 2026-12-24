@@ -55,6 +55,8 @@ test('4zf 4zg: our website is told the brand and each product', () => {
 });
 
 const BAD = {
+  'an app store claim': ['Download it on the App Store.',
+    'Get our app on Google Play.', 'حمله من متجر التطبيقات'],
   'another brand': ['Better than Odoo.', 'مثل زوهو'],
   'modules as our offer': ['Choose your modules.', 'Add our module.'],
   'work said to vanish': ['No more paperwork.', 'Fully automated.',

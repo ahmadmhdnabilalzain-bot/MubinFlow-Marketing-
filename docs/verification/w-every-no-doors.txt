@@ -1,0 +1,14 @@
+# live run, Thu Dec 24 02:55:14 UTC 2026: each attempt at its real door
+owner noes: 101 stand, 88 with a block, 13 without, 0 fault(s)
+ok 1 - no 4kl: our own copy says AI
+ok 2 - no 4pg: an order in a general sector
+ok 3 - no 4ft: a password at sign-in
+ok 4 - no 4us: the metered interface before go-live
+ok 5 - no 4pi: an intake reply that lists our sectors
+ok 6 - no 4zs: a refused social picture put in a download
+ok 7 - no 4sf: a built site page with drawn art
+ok 8 - no 4zc: a built page with the headline as it was
+ok 9 - no drawn-record: a card picture no maker made
+ok 10 - no drawn-preview-record: a preview picture no maker made
+# pass 10
+# fail 0

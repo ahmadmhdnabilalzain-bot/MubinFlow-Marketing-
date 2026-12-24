@@ -195,9 +195,14 @@ function takeAssets(out, list = []) {
 
 /** A page's gates, without the one-page rules of the doctype and length:
  * those stay in pageFaults, which a whole site's pages also pass. */
+/** A word the owner had taken out of our own headline (4zc). */
+const REMOVED = /see complete business systems|شاهدوا أنظمة أعمال/i;
+export const removedWords = (html) => (REMOVED.test(html)
+  ? ['the headline as it was: it is said without the word see (4zc)'] : []);
+
 const pageGates = (credits, onFile) => (html, signed) => [...pageFaults(html,
   signed),
-  ...banFaults(html), ...termFaults(html, credits),
+  ...banFaults(html), ...termFaults(html, credits), ...removedWords(html),
   ...claimTextFaults(html, onFile)];
 // the words are read as a page would hold them, so a ban on a word is
 // found before any seat is paid

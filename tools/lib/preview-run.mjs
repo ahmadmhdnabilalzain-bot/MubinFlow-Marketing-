@@ -13,6 +13,7 @@
 // cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import { recordMade } from './picture-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -210,6 +211,8 @@ async function make(c, i, d, k) {
   spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');
   fs.writeFileSync(png, img.png);
+  recordMade(png, { model: img.plan?.endpoint ?? 'picture seat',
+    costUsd: img.costUsd });
   return { png };
 }
 

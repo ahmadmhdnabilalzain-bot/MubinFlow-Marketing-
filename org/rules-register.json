@@ -29833,8 +29833,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "One list of his noes, each with its block and a refused ",
-    "attempt; a check fails when either is missing."
+    "The list, its blocks and the check are in ",
+    "(org/owner-noes). The noes listed there as gaps still want ",
+    "a block by their dates."
    ],
    "kinds": "all"
   },
