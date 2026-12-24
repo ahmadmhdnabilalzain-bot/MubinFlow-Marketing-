@@ -71,7 +71,7 @@ skills/compositor/library/h5/tools-nuke.md	85	1b9856b5628f	abd5a45dcc75	1	routed
 skills/compositor/library/h5/tools-open-code.md	83	0337fac39007	355a6c32f303	1	final composite given to a person
 skills/compositor/library/m9/alternatives-rejected.md	64	90d45c0f3367	b538458af536	1	reopened on a booked screen day
 skills/compositor/library/m9/capture-to-comp.md	86	14e0426f206c	-	0	capture licences and checks read
-skills/compositor/library/m9/comfyui-repair.md	78	741a372e6db3	-	0	advice-only repair bench read
+skills/compositor/library/m9/comfyui-repair.md	78	741a372e6db3	9a9037aafda7	3	advice-only repair bench read
 skills/compositor/library/m9/compositing-colour-viewing.md	82	b77567a442e5	-	0	view numbers and roles read
 skills/compositor/library/m9/exr-aovs-cryptomatte.md	93	aa8acecef02c	-	0	channel request and id rules read
 skills/compositor/library/m9/film-defects-repair.md	99	8df3a90e63df	-	0	dust, banding and flicker order read
@@ -82,13 +82,13 @@ skills/compositor/library/m9/tools-fusion-and-natron-notes.md	58	969041ca9f54	50
 skills/compositor/library/m9/tools-scripts-and-expressions.md	88	0f8960cf8007	-	0	advice-only script reading read
 skills/compositor/playbooks/accept-returned-work.md	94	8648a92c715a	d346250d2c41	1	return note priced an enlargement service
 skills/compositor/playbooks/action-effects-and-the-hit-frame.md	178	c6932d018e58	cfbc2daa508a	1	allowed an enlargement asset
-skills/compositor/playbooks/brief-enlarge-and-repair.md	73	dafa389eacc6	-	0	re-make and repair brief read
+skills/compositor/playbooks/brief-enlarge-and-repair.md	73	dafa389eacc6	94367e18ce84	2	re-make and repair brief read
 skills/compositor/playbooks/brief-the-desk.md	204	5fe1e41dad8c	cc101f1a0e68	0	advice-only desk brief and estimates read
 skills/compositor/playbooks/clean-up-and-remove.md	101	51734953d463	-	0	removal ladder and gate read
 skills/compositor/playbooks/client-in-the-room.md	91	346b426c9cd6	-	0	advice-only room notes read
 skills/compositor/playbooks/cut-out-a-subject.md	92	d02975fd3dde	e924fc6ee050	1	implied a person could fix a matte
 skills/compositor/playbooks/deadline-clock.md	122	0d82c1d049a1	-	0	36-hour clock and triage read
-skills/compositor/playbooks/enlarge-and-add-frames.md	81	0cf782014091	-	0	resize-only and ramp rules read
+skills/compositor/playbooks/enlarge-and-add-frames.md	81	0cf782014091	aab015ad1176	1	resize-only and ramp rules read
 skills/compositor/playbooks/glass-caustics-and-hero-finish.md	143	e27fc9366e3f	-	0	glass layers and caustic rules read
 skills/compositor/playbooks/graphics-over-film.md	95	b8e0c30e739f	-	0	contrast ratios recomputed
 skills/compositor/playbooks/hand-off-to-nuke-and-after-effects.md	106	f1f11b5a5998	-	0	advice-only desk package read

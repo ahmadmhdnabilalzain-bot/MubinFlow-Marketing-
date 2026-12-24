@@ -89,8 +89,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
       code in the bundle.
 11. **Sound only after a gesture.** The browser blocks audio before a
     tap; a "start" control gates music, and sound is off by default.
-    - Tool: the Web Audio API, or howler (MIT) for cues; files in
-      ogg or m4a, 1.5 MB or less in all.
+    - Tool: the Web Audio API (not howler); files in ogg or m4a,
+      1.5 MB or less in all.
     - Done when: nothing plays before a tap, a mute control is
       reachable and remembers the choice, and reduced motion keeps
       sound off.

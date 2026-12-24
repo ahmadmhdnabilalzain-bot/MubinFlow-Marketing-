@@ -6,7 +6,7 @@ import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
-import { clearMatter } from "./team-matter";
+import { clearMatter, readBackMatter } from "./team-matter";
 import { logError } from "./error-log";
 import { approvedPieces } from "./approved-job";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
@@ -206,6 +206,7 @@ export async function runSlot(e: JobEnv, row: JobRow, client: string,
     r, at, row.every === "order");
     if (next.state === "gave-up") next.mark = await changeMark(e, client);
     await e.records.put("job-state", key(client, name), next);
+    await readBackMatter(e, next, again, at);
     if (next.state === "gave-up") await report(e, client, next, at);
     // it works again: the matter filed when it gave up is cleared
     // a later day's run says nothing of the day that failed

@@ -17,7 +17,7 @@
     ],
     "gulf-reader": [
       [
-        "You review `email-campaign` and `copy-deliverable` (and the",
+        "You review `copy-deliverable` (and the",
         "other documents you are listed on) only where the piece holds",
         "Arabic copy. The catalogue lists you always and has no condition",
         "form for a reviewer; the host asks you only when the piece",
@@ -43,12 +43,6 @@
         "On a website, Arabic is Modern Standard Arabic and no dialect",
         "(LEDGER 4ke). You review `website-copy` for it; read",
         "`skills/industry-playbooks/website-order.md`."
-      ]
-    ],
-    "crm-email-specialist": [
-      [
-        "The gulf reader reviews your `email-campaign` only where it",
-        "holds Arabic copy; with none, say so and expect no such review."
       ]
     ],
     "costing-analyst": [

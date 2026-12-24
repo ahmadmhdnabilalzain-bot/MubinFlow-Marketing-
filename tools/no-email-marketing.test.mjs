@@ -101,17 +101,26 @@ test('planted: a message goes to someone else than its named address '
   assert.match(outboxProblems(f).join(), /client-send.ts/);
 });
 
-test('4uf: no product screen, artefact or release is a list send', () => {
-  const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f),
-    'utf8'));
-  const flows = ['approved-message-flow'];
-  const standing = Object.values(read('org/product.json').screens)
-    .flatMap((s) => [...(s.standing ?? []),
-      ...(s.grants ?? []).map((g) => g.standing)]);
-  assert.deepEqual(standing.filter((x) => flows.includes(x)), []);
-  const art = read('org/artifacts.json').artifacts
-    .find((a) => a.id === 'email-campaign');
-  assert.equal(art.inProduct, false);
-  const releases = read('org/release-policy/standing.json').standingReleases;
-  assert.equal(releases.find((r) => r.id === flows[0]).inProduct, false);
+test('4uf: the client-send path is defined nowhere', () => {
+  const gone = /email-campaign|approved-message-flow|message_send|/.source
+    + /send-in-approved-flow|send-one-off-campaign|/.source
+    + /write-copy-inside-approved-flow/.source;
+  const at = ['org/artifacts.json', 'org/artifact-actions.json',
+    'org/approvals.json', 'org/services.json', 'org/product.json',
+    'org/release-policy/standing.json', 'org/release-policy/copywriter.json',
+    'org/release-policy/crm-email-specialist.json',
+    'org/lifecycle/execution.json', 'org/lifecycle/production.json',
+    'org/lifecycle/reporting.json',
+    ...['lifecycle', 'org', 'policy', 'product', 'stage-convert', 'tools',
+      'tools-parts', 'product-class-payloads']
+      .map((n) => `packages/contract/src/marketing-${n}.ts`),
+    'packages/marketing/src/marketing/services/toolhost.ts',
+    'packages/runner/src/tool-rules.ts'];
+  const hits = at.filter((f) => new RegExp(gone)
+    .test(fs.readFileSync(path.join(ROOT, f), 'utf8')));
+  assert.deepEqual(hits, []);
+  // no stored action can be a send to a client's customers
+  const actions = fs.readFileSync(path.join(ROOT,
+    'packages/contract/src/marketing-product-action.ts'), 'utf8');
+  assert.doesNotMatch(actions, /"send"/);
 });

@@ -1707,8 +1707,7 @@
                               "type": "string",
                               "enum": [
                                 "intake",
-                                "adjust",
-                                "facts"
+                                "adjust"
                               ]
                             },
                             "job": {
@@ -1896,8 +1895,7 @@
                     "type": "string",
                     "enum": [
                       "intake",
-                      "adjust",
-                      "facts"
+                      "adjust"
                     ]
                   },
                   "job": {

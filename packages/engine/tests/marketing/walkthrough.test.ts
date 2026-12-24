@@ -72,7 +72,8 @@ describe("walk: regulated, level 1", () => {
     const based = ["content-calendar", "lifecycle-map"];
     const kinds = MARKETING_STANDING_RELEASES
       .filter((k) => k.basedOn !== null && based.includes(k.basedOn));
-    expect(kinds.length).toBe(2);
+    // the lifecycle map bases no release: we send no campaigns (4uf)
+    expect(kinds.length).toBe(1);
     for (const kind of kinds) {
       const c = classOf(kind, "level1");
       expect(c, kind.id).toBeDefined();

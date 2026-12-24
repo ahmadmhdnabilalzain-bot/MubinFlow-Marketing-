@@ -93,12 +93,12 @@ These are craft judgments from practice unless tagged. [judgment]
   `skills/platform-specs/delivery-ceilings.md` and the smallest tier
   that reaches it; a 720p shot may be enlarged to 1080p by a plain
   resize, with no upscaler. A film is 1080p or 720p only, never 4K.
-- Nano Banana 3 sizes: draft at 1K or 2K; make the master at the
-  smallest tier that reaches the destination; upscale last, a still
-  only when print or a crop needs 4K or 8K; a film never past 1080p
-  [S17630] (official) [S17631]
-  (official). A test saw no gain from 4K to 8K [S17633] (reported). Fields:
-  `generation-specialist`,
+- Nano Banana 3 sizes: draft at 1K or 2K; make the master at the smallest tier
+  that reaches the destination; take 4K or 8K only when print needs it
+  [S17630] (official) [S17631] (official). A test saw no gain from 4K to 8K
+  [S17633] (reported). Make a still at the size needed. Upscale only a finished
+  still, for print past the model's largest size, last, inventing no detail;
+  never a face or a film. Fields: `generation-specialist`,
   `frameworks/makers-picture-nano-banana.md`.
 - Sound: both models can make native sound. Happy Wan has an `audio`
   field (default on): set it in every request. Muse Video 2 has no such

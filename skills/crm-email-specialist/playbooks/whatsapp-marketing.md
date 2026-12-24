@@ -149,8 +149,8 @@ fit, hand-over test, release gate named.
 
 ## Output
 
-`email-campaign` build sheet for the WhatsApp channel
-([template](../templates/email-campaign.md)); flow entries in the
+`email-campaign` build sheet for the WhatsApp channel;
+flow entries in the
 `lifecycle-map`.
 
 ## Failure modes

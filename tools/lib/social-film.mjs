@@ -125,7 +125,10 @@ export function checkText({ checks, shots = [], finish, voice }) {
 
 /** The piece's files: the film first (when made), then the plate. */
 export const filesOf = (id, film) => [
-  ...(film?.file ? [film.file] : []), ...(film?.more ?? []),
+  ...(film?.file ? [film.file] : []),
+  // a generated film's takes and records stay with us; what it hands
+  // over is listed in `deliver`
+  ...(film?.route === 'generated' ? film.deliver ?? [] : film?.more ?? []),
   `${id}.png`];
 
 export const sameMotion = (a, b) =>

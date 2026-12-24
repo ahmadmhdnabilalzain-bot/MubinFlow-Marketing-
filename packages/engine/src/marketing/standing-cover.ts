@@ -88,12 +88,12 @@ export const MARKETING_PLATFORM_WORDS: readonly string[] =
   ["platforms", "channels"];
 /** The stated words that name the items a record covers. */
 export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
-  "campaigns", "reply classes", "moderation classes", "audience",
+  "campaigns", "reply classes", "moderation classes",
   "named pages"];
 /** The stated words that are matched against nothing: limits, times,
  * rules, wording. */
 export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
-  "end date", "trigger", "hours", "frequency cap", "stop rules", "wording",
+  "end date", "wording",
   "send times", "named recipients", "budget limits", "bid limits",
   "test reserve", "step size", "envelope", "documents", "recipients",
   "frequency",
