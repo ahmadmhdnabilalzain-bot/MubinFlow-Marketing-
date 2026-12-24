@@ -35,7 +35,11 @@ template: an ordinary headline, a pill button, three cards.
    (`pictures/client-photos.md`).
 9. Compose the phone frame as its own picture, and first when the
    buyer is in a hurry (`concept/hurry.md`). [case] forge-automotive
-   31-36: the phone frame is the stronger of the two.
+   31-36: the phone frame is the stronger of the two. The phone's
+   picture is its own crop of the subject, never the middle of the
+   desktop's. [tried] a centred slice of our wide photo lost the cab
+   and left a stranger's lettering loudest; a slice chosen for the
+   tank and hoses holds (`raise/weak-strong.jpg`, lower right).
 
 Check: shrink the frame to a quarter. If you cannot still name the one
 subject and read the hook, it is not composed (`build/review.md`).
