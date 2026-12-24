@@ -148,3 +148,7 @@ lab/w-app-visuals/**/private/
 jobs/practice-clients/private/
 # review words name weaknesses; the repository is public
 jobs/*/internal/**/page-review.*
+
+# Clean pool picture sheets show other sites: kept in the private store,
+# listed by sha256 in clean-pool/websites/pictures.json, never committed.
+clean-pool/websites/pictures/
