@@ -76,7 +76,7 @@ Objects are real pictures or models, never shapes drawn by code.
 - Type: a text serif for story and names, a plain sans for captions. Names
   span three quarters to nine tenths of the width; captions under 1% of the
   height. At 1920 wide (measured): headline capitals about 50 px, story
-  text about 30.
+  capitals about 30.
 - Layout: one centre column, free pictures at both edges, small progress
   gauge on the right, year line at the foot.
 ## 8. Pointer, sound, phone, load
