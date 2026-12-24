@@ -36,7 +36,8 @@ one figure and counts of pieces.
 ## Price
 - One of the two social packages: its price in AED, sheet date. Any other
   service: "price not set yet", and the order waits (4ro, 4vf)
-- Paid in full before any paid work, date the terms were shown (on or after the sheet date)
+- Paid in full before any paid work, date the terms were shown (on or
+  after the sheet date)
 
 ## Paid by the client
 - Items the client pays direct, never through us: host, domain,
