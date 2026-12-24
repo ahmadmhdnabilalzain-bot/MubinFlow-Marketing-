@@ -12,9 +12,9 @@ client agrees it is getting results makes renewal a non-event [S6328].
 - T-120 days: health check against
   [account health](../../playbooks/account-health.md);
   list wins in numbers, open risks, and who left or joined the client.
-- T-90: owner call with the sponsor: how do they judge the year? Draft
-  the renewal proposal and any price change ([price rise](price-rise-talk.md)).
-- T-75: the review meeting ([QBR](qbr.md)) with a forward plan.
+- T-90: written note to the sponsor: how do they judge the year? Draft
+  the renewal proposal; no price change is offered by the agent.
+- T-75: the written review ([QBR](qbr.md) is advice only) with a plan.
 - T-60: send the proposal and a draft of the new scope and term.
 - T-30: signatures or a documented extension; check the notice period
   and any auto-renewal clause ([clause reading](clause-reading.md)).

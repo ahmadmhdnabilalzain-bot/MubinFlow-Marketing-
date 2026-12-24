@@ -1,5 +1,8 @@
 # Example: a QBR and a satisfaction check (Daleel Home Care)
 
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
+
 Invented client, invented figures. Daleel Home Care, a package client
 for 14 months. Uses [QBR](qbr.md), [satisfaction](client-satisfaction.md)
 and [numbers storytelling](numbers-storytelling.md); the template is

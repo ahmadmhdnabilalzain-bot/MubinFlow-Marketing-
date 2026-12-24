@@ -13,14 +13,15 @@ rules, not examples.
 | First preview out | agency | at least 5 days before due | n/a |
 | First answer | client | 48 hours | approval |
 | Revision back | agency | 24 hours from the revision ask | n/a |
-| Final preview answer | client | 24 hours | approval |
+| Final preview answer | client | 48 hours | approval |
 
 - The second preview is final. A final "no" takes the piece off the
   schedule; no refund [S37600].
-- Silence at either client step is approval (4ry); the piece goes out as
-  it stands [S37600]. Never for a client in a regulated sector: its piece
-  waits for a person's release, with reminders and escalation.
-- Two rounds per piece, on clear workable feedback [S37601].
+- Silence at either client step is approval (4ry) for a social piece; it goes
+  out as it stands [S37600]. Never for a client in a regulated sector: its
+  piece waits for the client's own approval, with reminders.
+- Free rounds: one on each social piece (5ba), two on a website or logo
+  (4qr), on clear workable feedback [S37601].
 
 ## Numbered checks (run in order)
 1. **Which preview?** First or final. Done when the log names it.
@@ -31,7 +32,7 @@ rules, not examples.
    correction (done, no round); unclear (questions
    back). One class per point.
 4. **Same class given earlier?** Look in the log. A point already
-   used as the two rounds are not free again; a point that undoes an
+   used as a free round is not free again; a point that undoes an
    earlier written approval is a change request: show the approval,
    ask what changed ([feedback rounds](feedback-rounds.md)).
 5. **A "no" on the first preview** is feedback: ask what to change,
@@ -46,8 +47,8 @@ rules, not examples.
    (a client who is not regulated), so a point that arrives later is not
    feedback inside the round:
    a) Work out the window's end: the preview's show minute plus 48
-   hours (first) or 24 hours (final). Write both times in the log.
-   b) The point is later than that minute: the approval stands, the two rounds
+   hours. Write both times in the log.
+   b) The point is later than that minute: the approval stands, the rounds
    are not reopened and no refund follows.
    c) If the piece has not gone out, say so in writing and offer a
    new order for a new piece (priced and paid first, 4qr). The
