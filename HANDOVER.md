@@ -158,6 +158,8 @@ subsessions?" Six more started 11:22Z, none pays anything:
 - Archived today, all pushed: 2dUAK, 2epE5, 2dexS, 2fWXk, 2dX9e, 2gXYH,
   2edPD, 2ebnE, 2hLdV, 2f5rw, 2gJfe, 2gWMr, 2gieH, 2eiYn,
   2fYek, 2g5Vs (logo, joined; NO paid run before the lead says so), 2d1o4.
+- Launch item: the payment message `order.received` has its Arabic held,
+  so Arabic clients read English there until the Arabic is approved.
 - Open from the reports, not started: the finish proof.test must be
   rewritten onto the film flow; a held price typed in a free chat
   message is refused by the prompt only; adsListen and adsCommerce are
