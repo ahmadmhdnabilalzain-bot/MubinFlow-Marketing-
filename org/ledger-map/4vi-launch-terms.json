@@ -1575,6 +1575,7 @@
   "evidence": [
    "tools/lib/card-preview.mjs",
    "tools/prompt-door.test.mjs",
+   "packages/media-gen/tests/written-prompt.test.ts",
    "docs/verification/prompt-door.md"
   ],
   "why": "no record, no payment; some roads still lack the write step"

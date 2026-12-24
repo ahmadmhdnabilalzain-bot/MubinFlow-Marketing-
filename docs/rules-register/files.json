@@ -34867,7 +34867,7 @@
   },
   {
    "id": "packages/media-gen/src/types.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "/** Limits the pages do not give, set by the host from a ",
@@ -34892,6 +34892,21 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/written.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the plan's words are the brief, never the prompt. The ",
+    "reviewed record is"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

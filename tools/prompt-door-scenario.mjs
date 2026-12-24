@@ -19,6 +19,8 @@ import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
 const NANO = 'google/nano-banana-3';
 const JOB = 'INT-prompt-door';
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'door-scenario-'));
+// stand-in calls never reach the repository's spend ledger
+process.env.MF_SPEND_ROOT = path.join(root, 'spend');
 const dir = jobDir(root, JOB);
 writeCap(dir, 100);
 fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
