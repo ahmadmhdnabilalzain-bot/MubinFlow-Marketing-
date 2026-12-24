@@ -66,7 +66,8 @@ export function briefWords(order) {
 
 /** The amendments override the signed brief body, field by field, the
  * later one winning: a change that defines the brand sets the business
- * line, "Customers:" the audience, "Actions:" the actions. */
+ * line, "Customers:" the audience, "Actions:" the actions. "Actions: X"
+ * with a `to` sets one product's action and keeps the others'. */
 export function amendedWords(order, w) {
   const out = { ...w };
   for (const a of list(order?.amendments)) {
@@ -78,7 +79,9 @@ export function amendedWords(order, w) {
         out.audience = c.name.replace(/^Customers:\s*/i, '')
           .split(';')[0];
       } else if (/^Actions\b/i.test(c.name)) {
-        out.actions = c.name.replace(/^Actions:\s*/i, '');
+        const said = c.name.replace(/^Actions:\s*/i, '');
+        out.actions = c.to ? [out.actions, `${said}: ${c.to}`]
+          .filter(Boolean).join('; ') : said;
       }
     }
   }
