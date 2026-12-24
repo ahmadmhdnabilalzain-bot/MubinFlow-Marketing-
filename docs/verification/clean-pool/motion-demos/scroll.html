@@ -1,0 +1,18 @@
+<link rel=stylesheet href=base.css>
+<style>
+.bar{position:fixed;inset:0 0 auto 0;height:4px;background:#d9a441;
+  transform-origin:0 50%;scale:0 1}
+.card{margin-bottom:24px}
+@supports (animation-timeline:view()){
+  .bar{animation:grow linear both;animation-timeline:scroll(root)}
+  .card{animation:in linear both;animation-timeline:view();
+    animation-range:entry 0% cover 35%}
+}
+@keyframes grow{to{scale:1 1}}
+@keyframes in{from{translate:-60px 0;opacity:.2;rotate:-2deg}}
+@media (prefers-reduced-motion:reduce){.card{animation:none}}
+</style>
+<div class=bar></div><h1>Tied to the scroll, no script</h1>
+<div class=tall></div>
+<div class=card>One</div><div class=card>Two</div><div class=card>Three</div>
+<div class=card>Four</div><div class=tall></div>

@@ -1,0 +1,57 @@
+{
+ "chromium": "159.0.8154.112",
+ "letters-1440": {
+  "widths": [
+   702,
+   865,
+   1045
+  ],
+  "labels": [
+   22,
+   24,
+   24
+  ],
+  "errors": []
+ },
+ "letters-390": {
+  "widths": [
+   299,
+   368,
+   444
+  ],
+  "labels": [
+   22,
+   24,
+   24
+  ],
+  "errors": []
+ },
+ "letters-1440-calm": {
+  "widths": [
+   702,
+   865,
+   1045
+  ],
+  "labels": [
+   22,
+   24,
+   24
+  ],
+  "errors": []
+ },
+ "scroll-1440": {
+  "barAtEnd": "1",
+  "barAtTop": "0 1",
+  "errors": []
+ },
+ "scroll-390": {
+  "barAtEnd": "1",
+  "barAtTop": "0 1",
+  "errors": []
+ },
+ "scroll-1440-calm": {
+  "barAtEnd": "1",
+  "barAtTop": "0 1",
+  "errors": []
+ }
+}

@@ -1,0 +1,38 @@
+<link rel=stylesheet href=base.css>
+<style>
+svg{width:min(100%,640px);display:block;fill:none;stroke:#d9a441;
+  stroke-width:3}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;
+  animation:draw 1.6s ease-in-out .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.shot{height:200px;margin-top:16px;max-width:640px;
+  background:linear-gradient(120deg,#6b4a2b,#d9a441 60%,#f1e9dc);
+  mask:linear-gradient(#000 0 0) 0 0/0 100% no-repeat;
+  animation:wipe 1s .6s cubic-bezier(.6,0,.2,1) forwards}
+@keyframes wipe{to{mask-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.draw,.shot{animation:none}
+  .draw{stroke-dashoffset:0}
+  .shot{mask:none}}
+</style>
+<h1>Draw, change shape, uncover</h1>
+<svg viewBox="0 0 640 200"><path class=draw pathLength=1
+ d="M20 180 H180 V60 L320 20 L460 60 V180 H620"/></svg>
+
+<svg viewBox="0 0 640 200"><path id=m
+ d="M20 100 C120 20 240 180 340 100 S520 40 620 100"/></svg>
+<div class=shot role=img aria-label="stand-in for a client picture"></div>
+<p><button id=b>Change shape</button></p>
+<script>
+// Safari has no CSS `d`, so the numbers are stepped by script
+const wave=m.getAttribute('d'),flat=wave.replace(/ (20|180|40)\b/g,' 100');
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const num=/-?[\d.]+/g,to=(d)=>d.match(num).map(Number);
+let on=false,raf=0;
+function morph(target){const a=to(m.getAttribute('d')),z=to(target);
+  const t0=performance.now(),ms=calm.matches?0:600;cancelAnimationFrame(raf);
+  (function step(t){const k=ms?Math.min(1,(t-t0)/ms):1,e=1-(1-k)**3;
+    let i=0;m.setAttribute('d',target.replace(num,
+      ()=>{const v=a[i]+(z[i]-a[i])*e;i++;return v.toFixed(1);}));
+    if(k<1)raf=requestAnimationFrame(step);})(t0);}
+b.onclick=()=>{on=!on;morph(on?flat:wave);};
+</script>
