@@ -3,31 +3,15 @@
 // maker's guides opened whole. A second reading against the same guides
 // adjusts it. Code supplies the exact facts, cuts the screen crops from
 // the real files and refuses a picture whose prompt has no such record.
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { cardRecord, flat, GUIDES, guideText, list, WRITER_SEAT,
+  writerModel } from './card-prompt-record.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
 const sharp = createRequire(new URL('packages/asset-pipe/package.json',
   ROOT))('sharp');
-
-export const GUIDES = [
-  'docs/benchmarks/makers/picture-nano-banana-3.md',
-  'docs/benchmarks/makers/picture-nano-banana-3-road.md',
-  'skills/generation-specialist/frameworks/makers-picture-nano-banana.md',
-  'skills/media-generation/still-requests.md',
-  'skills/website-guide/minimum-bar.md'];
-export const WRITER_SEAT = 'generation-specialist';
-export const writerModel = () => JSON.parse(fs.readFileSync(new URL(
-  'org/runtime.json', ROOT), 'utf8')).models[WRITER_SEAT];
-
-const list = (v) => (Array.isArray(v) ? v : []);
-const sha = (s) => crypto.createHash('sha256').update(s).digest('hex');
-const flat = (s) => String(s).replace(/[*_`>#-]+/g, ' ')
-  .replace(/\s+/g, ' ').trim().toLowerCase();
-const guideText = () => GUIDES.map((f) => ({ file: f,
-  text: fs.readFileSync(new URL(f, ROOT), 'utf8') }));
 
 export const SYSTEM = 'You are the generation specialist of a UAE '
   + 'agency. You write the prompt one picture maker receives. Follow the '
@@ -112,23 +96,6 @@ export function promptFaults(written, b) {
     : ['"followed" must quote at least three lines of the guides'])];
 }
 
-/** Why a picture may not be paid: its prompt has no record of a writer
- * and a second reading on the guides. */
-export function recordFaults(record, prompt) {
-  if (!record) return ['the prompt has no written record (4ty, 4tz)'];
-  const have = list(record.guides).map((g) => g.file);
-  return [...GUIDES.filter((g) => !have.includes(g))
-    .map((g) => `the prompt's record lacks the guide ${g} (4tz)`),
-  ...(record.model === writerModel() ? []
-    : ['the prompt was not written on the generation specialist\'s model']),
-  ...(record.writerCallId && record.reviewCallId ? []
-    : ['the prompt\'s record lacks its writer or second-reading call']),
-  ...(list(record.followed).length ? []
-    : ['the prompt\'s record names no guide line followed']),
-  ...(record.promptSha === sha(prompt) ? []
-    : ['the prompt sent is not the prompt on record'])];
-}
-
 /** One write and its second reading: { prompt, crops, record } or
  * { faults }. `ask` answers both calls; `cost(r)` counts each. */
 async function once(card, b, d, files, fix) {
@@ -146,11 +113,9 @@ async function once(card, b, d, files, fix) {
   const final = { ...draft.got, ...second.got };
   const faults = promptFaults(final, b);
   if (faults.length) return { faults };
-  const record = { seat: WRITER_SEAT, model: writerModel(),
-    writerCallId: draft.callId, reviewCallId: second.callId,
-    guides: guideText().map((g) => ({ file: g.file, sha256: sha(g.text) })),
-    followed: final.followed, adjustments: list(second.got.adjustments),
-    crops: list(final.crops), promptSha: sha(final.prompt) };
+  const record = cardRecord(final, { writerCallId: draft.callId,
+    reviewCallId: second.callId,
+    adjustments: list(second.got.adjustments) });
   return { prompt: final.prompt, crops: record.crops, record };
 }
 
@@ -173,8 +138,6 @@ export async function cropOf(file, [x, y, w, h]) {
     .toBuffer();
 }
 
-export const recordPath = (dir) => path.join(dir, 'prompt-record.json');
-
 /** The writer's recorded stand-in (USD 0): a prompt of the right form. */
 export function standInWriter({ brief: b, prompting }) {
   const lines = guideText()[0].text.split('\n')
@@ -186,3 +149,7 @@ export function standInWriter({ brief: b, prompting }) {
     crops: b.screenIds.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5],
       words: [] })), followed: lines.slice(0, 3), adjustments: [] }) };
 }
+
+export { GUIDES, WRITER_SEAT, writerModel };
+import { recordFaults, recordPath } from './card-prompt-record.mjs';
+export { recordFaults, recordPath };
