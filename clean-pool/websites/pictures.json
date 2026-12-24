@@ -192,5 +192,39 @@
     "stored": "20261224-203559-a-good-meat-3-phone.webp"
    }
   ]
+ },
+ "seed": {
+  "sheets": [
+   {
+    "file": "seed-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "1244db62b2b62ed97a6d0e25c50a0f29794a51045e7dc2459a1335edfc295ef3",
+    "bytes": 421036,
+    "stored": "20261224-204128-a-seed-1-visit.webp"
+   },
+   {
+    "file": "seed-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "d22fa83741161b9dbd76015d2fd3d3baca19ef5d1514c73563180905bad85150",
+    "bytes": 348030,
+    "stored": "20261224-204135-a-seed-2-motion.webp"
+   },
+   {
+    "file": "seed-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "b1236dbc6345b8a8c69eadb4dbf2bf462cde690b770f21999f37daee4bef39ca",
+    "bytes": 218408,
+    "stored": "20261224-204136-a-seed-3-phone.webp"
+   }
+  ]
  }
 }
