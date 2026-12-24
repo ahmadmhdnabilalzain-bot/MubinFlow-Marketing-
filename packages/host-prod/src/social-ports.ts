@@ -111,8 +111,10 @@ export function briefOfBook(h: ProdHost) {
       doc.body);
     // 5bf: no social work starts until the client has said which
     // language (the ads order answers on its own form)
+    // only a signup for another service answers elsewhere; with no
+    // signup record at all, nobody has answered: hold and ask
     const order = await h.ports.store.get(c, "signup-order", o);
-    if (!asked && order.ok && order.record.service === SOCIAL_SERVICE) {
+    if (!asked && !(order.ok && order.record.service !== SOCIAL_SERVICE)) {
       throw new Error(`order ${o}: the client has not said which `
         + "language they want; ask before any work starts");
     }
