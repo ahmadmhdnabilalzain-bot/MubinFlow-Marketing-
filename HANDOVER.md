@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T19:40Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T20:15Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -19,13 +19,20 @@ at a time, WEBSITES FIRST: his cases (53 on file, he says 52), each a short
 report with numbered pictures, motion speeds, effects and what happens;
 the few top rules; the blacklist. "once you're done and confirmed, let me
 know. We will do them one by one." NO NEW READING OF THE OLD POOL STARTS.
-- 2dS25kaZgzUkARcjmB `w-clean-pool-model`: Igloo as the model and the
-  picture tool; stops for the lead's look; then lanes a to f, 9 cases each
-  (docs/briefs/w-clean-pool-cases.md). No picture goes into git.
-- 2h6vEg2TPHVr8PMwfr `w-clean-pool-rules`: blacklist and top rules, ten
-  planted plans caught by a fresh reader (w-clean-pool-rules.md).
-- After both: website seats read only the clean pool, proved by a real
-  read; the lead checks every case against its study; then he is told.
+- DONE AND JOINED: blacklist.md (B1 to B55, the ten worst on top) and
+  rules.md (R1 to R31), 4 planted runs 10/10; 4 rules reworded after the
+  last run, so one more run when the cases stand. The model case Igloo and
+  tools/clean-pool-pictures.mjs (sheet, fetch, check); sheets looked at.
+- RUNNING since 20:09Z, 53 cases (54 on file, he was told): lanes
+  a 2cuHdLbLvM5ngWkNJD, b 2e2dgHubPSyFPbgyET, c 2eb935Cr4Z9qFP4P54,
+  d 2fvepiTLo27m64jyK7, e 2g8WhSPJhMmAXdtwuQ, f 2dS25kaZgzUkARcjmB (also
+  Igloo's part 6 as a list); branches claude/w-clean-pool-<lane>; lists in
+  docs/briefs/w-clean-pool-cases.md. Each reports after its second case:
+  THE LEAD LOOKS AT THOSE SHEETS EARLY. pictures.json conflicts at the
+  join: merge the keys of both sides.
+- AFTER: index page by business and need, a page of the standard over all
+  cases, website seats read only the clean pool (proved by a real read),
+  a private place for the pictures in production, then he is told.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
 3D IS MADE meanwhile (5cm), and later none without its filed reason.
 PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
@@ -66,17 +73,16 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. OLD POOL: reading stopped by 5cn; what was mended is kept, waiting to
-   join after main: reading 1 681e2b076, 2 9401b2554, 3 75a72dbdf, 4
+   join after main: reading 1 681e2b076, 2 ed38921cb, 3 75a72dbdf, 4
    (costing at two takes, running), 5 d5d18fc1e, 6 10465851a, 7 3c1ab383b,
    8 894a87afb, 9 de131c248 (its last hunt NOT accepted as read),
    hunt-visuals 76de35682, hunt-service 96be34712. A whole read found 28
    real faults a search had passed over: only whole reading counts.
 2. FIXES IN CODE
    - REASON BEFORE ANYTHING (5cm): 2eG5Jz2iZ6zhX7rJVt `w-strategy-first`
-     f7edc1bc8: strategy, plan, scenario, words, judge in social, ads,
-     logo, website, search, on stand-ins only; now merges
-     `w-picture-direction` baa20cdf7 (hold on all generation, no picture
-     without its chain). ONE branch to join, after main.
+     085cc15ab: strategy, plan, scenario, words, judge in social, ads,
+     logo, website, search, on stand-ins only; holds picture-direction
+     (no generation at all; no picture without its chain). RESTS.
    - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` 671f903ce can be joined; one
      reader by meaning for site pages, films, people being added; word
      lists refuse until it is proved.
@@ -106,10 +112,20 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 ## Code
 
-- PR 69 red. The candidate (79c33091e and 73dbec632f) is joined here with
-  LEDGER 5cn; push WITHOUT [skip ci], let GitHub run whole, merge when
-  green (4bb). Known red: the "road" test, posts stay "ready" (red-tools-2
-  has it); publish-gate payment by month (hunt-website).
+- PR 69: head bfacb8c8c5 ran whole on GitHub: 29 of 32 green. Mended
+  since: 5cf in the rules list, stale step table (now in regen.sh). LEFT:
+  journeys (2), website-launch.test.ts stands still for 480 s in both
+  languages (red-tools-2 has it). Then push WITHOUT [skip ci], and merge
+  when green (4bb).
+- WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
+  w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
+  (hunt-website, last hole of the payment gate open: an unpaid month's
+  post may go out on another month's payment), w-code-backgrounds
+  663b4eb520, w-rule-order 21fa513a44, w-live-chat e8bdda9a5, w-no-operator
+  c4bbecaa85, w-meaning-check fd1811d3d, hunt-visuals 76de35682,
+  hunt-service 96be34712, the readers below.
+- LATER UNIT: design families out (docs/briefs/w-families-out.md on
+  w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
   site; we never host (4qt), guidance only. Our own site's part stays.
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
