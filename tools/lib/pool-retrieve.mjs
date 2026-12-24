@@ -166,6 +166,15 @@ function bonusOf(f, own, kind) {
     + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
+/** A seat's own craft: its name and the packs it owns, without those
+ * every seat holds, which are a common shelf and not a craft. */
+export function craftPacks(root, role) {
+  const owners = loadPool(root).owners ?? {};
+  const seats = new Set(Object.values(owners).flat()).size;
+  return new Set([role, ...ownedPacks(root, role)]
+    .filter((p) => p === role || (owners[p]?.length ?? 0) < seats));
+}
+
 export function ownedPacks(root, role) {
   const owners = loadPool(root).owners ?? {};
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
@@ -212,10 +221,10 @@ export function retrieve(o) {
   const q = { ...q0, terms: [...new Set(q0.terms.map(stem))],
     excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
+  const craft = craftPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
     open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
-    .filter((f) => wanted(f.path, kind, o.opened,
-      new Set([...own, o.role])));
+    .filter((f) => wanted(f.path, kind, o.opened, craft));
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))
