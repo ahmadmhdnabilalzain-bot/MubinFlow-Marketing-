@@ -6,7 +6,7 @@ import type { Http } from "../src/http";
 import type { LaunchState } from "../src/launch/state";
 import { memoryBackups } from "./backups";
 import { ROOT } from "./fake-cpanel";
-import { CLIENT, file, opts } from "./kit";
+import { CLIENT, file, opts, OWN } from "./kit";
 
 export const NOW = Date.parse("2026-12-23T08:00:00Z");
 export const DOMAIN = "demo.example";
@@ -33,6 +33,7 @@ export function inputOf(type: Kind, http: Http, over: Partial<{
   state.staging = { fingerprint: print, stamp: print,
     url: "https://s.example", at: "t" };
   return { site: { job: "J-1", client: CLIENT, files, config: null },
+    own: OWN,
     tools: { now: () => NOW }, stamp: print, options: opts(http),
     host: refOf(type), domain: DOMAIN,
     approved: { fingerprint: print, at: "t" }, gates: "g", state,

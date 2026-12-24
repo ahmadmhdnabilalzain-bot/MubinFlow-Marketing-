@@ -161,8 +161,7 @@ Craft, once an idea is chosen:
 - [Vertical frame](vertical-composition.md): read to lay out 9:16.
 - [Depth and richness](depth-and-richness.md): read when a piece
   looks flat.
-- [Holds and ambient motion](holds-and-ambient-motion.md): read
-  for holds.
+- [Holds and ambient motion](holds-and-ambient-motion.md): for holds.
 - [The product and the hook frame](product-and-hook-frame.md):
   read to plan the first seconds and show the product from a file.
 - [End cards](end-cards.md): read to design the last card.

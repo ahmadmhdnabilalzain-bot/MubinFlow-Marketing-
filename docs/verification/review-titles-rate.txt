@@ -1,0 +1,24 @@
+Review: film titles (w-title-kit) and frame rates (w-frame-rate),
+24 December.
+
+Titles, mended (test first, packages/*/tests/review-titles.test.ts):
+1. Two cards of one shape and language had one file name; the second
+   overwrote the first.
+2. An overlay at another frame rate than its film was laid over it,
+   which repeats or drops frames.
+3. No length was checked against the words (1.5 s plus 0.3 s a word).
+4. The studio mark drew a ring around the initial in code (5bd).
+One rendered test now orders two words, so its length can be read.
+Titles suites: studio 54 passed, edit overlays and review 13 passed.
+Four failing tests before the mends in studio, one in edit.
+
+Titles, noted and not changed: sparks, smoke and flares are drawn by
+code (the owner's guide asks for them); thin rules and the overlay
+panel are drawn by code; titles state 24 and 30 to 60 themselves, to
+move to tools/lib/frame-rate.mjs once both units are joined.
+
+Frame rates, at the head of w-frame-rate before the join:
+tools tests 29 passed. Noted and not changed: the measure does not see
+movement slower than about 4.5 changes a second; a half-second freeze
+reads as a hold; a 30 fps take written at 60 passes, since 30 new
+frames is inside the animation and film ranges.

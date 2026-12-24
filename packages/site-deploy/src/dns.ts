@@ -2,6 +2,7 @@
 // records in the approved plan changed, mail records compared before
 // and after, any break a stop with the zone put back. Ownership,
 // contacts, transfer and the authorisation code are not here at all.
+import { isOwnSite, type OwnSite } from "./own-site";
 import { type Answer, ok, refuse } from "./answer";
 import { HostError } from "./adapter";
 import { checkRelease, hashOf, type ReleaseRecord } from "./release";
@@ -167,11 +168,8 @@ export type ApplyInput = {
   mailRelease?: ReleaseRecord; at: string;
   /** Our own site's recorded order and the owner's yes; no other DNS
    * is ever written by us. */
-  own?: { order: string; ownerYes: string };
+  own?: OwnSite;
 };
-
-/** The one order whose DNS we may write: our own site's. */
-export const OWN_SITE_ORDER = "mubinflow-ae-site";
 
 /** Applies the plan the client owner released. The web part and the
  * mail part each need their own release. After it the mail records
@@ -180,7 +178,7 @@ export const OWN_SITE_ORDER = "mubinflow-ae-site";
 export async function applyPlan(
   p: DnsProvider, i: ApplyInput,
 ): Promise<Answer<Applied>> {
-  if (i.own?.order !== OWN_SITE_ORDER || !i.own.ownerYes.trim()) {
+  if (!isOwnSite(i.own)) {
     return refuse("client-dns", "we do not change a client's DNS: hand "
       + "over the files and the guide, and the client makes every change",
     "client");

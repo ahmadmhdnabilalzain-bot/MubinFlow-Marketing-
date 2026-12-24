@@ -10,6 +10,8 @@
 // here calls fal; the media-gen code is loaded on demand under tsx (as
 // the ports).
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
+import { sourceSeconds } from './social-genfilm-extend.mjs';
+import { filmCost } from './social-genfilm-cost.mjs';
 import { LIMITS, MUSIC_MICROS, RATES, filmRefusal, fitSeconds, handleOf,
   planShots, priceOf }
   from './social-genfilm-plan.mjs';
@@ -110,34 +112,32 @@ export async function expandFilm(film) {
   return { film: out, cut, faults: filmRefusal(out) };
 }
 
-/** The film's cheapest honest cost in USD millionths before anything is
- * made: the shots at the model's rate (a spoken shot at the length its
- * voice will fit it to), the speech, the speaker's picture, and a dub
- * at `dubMicros(seconds)` when one is asked. */
+/** The film's whole cost in USD millionths before anything is made
+ * (social-genfilm-cost): parts, test take, shots (a spoken one at the
+ * length its voice will fit it to) and voice; on top, a second make of
+ * every shot (`retry`), a paid music bed and a dub at
+ * `dubMicros(seconds)` when one is asked. */
 export function estimate(film, { dubMicros = () => 0,
-  voiceSeconds } = {}) {
+  voiceSeconds, list } = {}) {
   const plan = planShots(film);
   const words = (l) => l.trim().split(/\s+/).length;
-  let chars = 0;
   const shots = plan.shots.map((s) => {
     if (!s.spoken) return s;
-    chars += s.line.length;
     const voice = voiceSeconds ?? words(s.line) / 2.5;
     return { ...s, seconds: fitSeconds(voice, s.seconds) };
   });
   const total = shots.reduce((a, s) => a + s.seconds, 0);
   const spoken = shots.find((s) => s.spoken);
-  // worst case: every shot made twice (`retry`), and a paid music bed
-  const again = film.retry ? (total + shots.reduce((a, s) => a
-    + handleOf(s), 0)) * RATES[plan.size] : 0;
-  const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
-  // the handles are paid for too
+  // each shot is ordered, and paid for, with its second of handle
   const asked = shots.map((s) => ({ ...s,
     seconds: s.seconds + handleOf(s) }));
-  const paid = asked.reduce((a, s) => a + s.seconds, 0);
-  const micros = priceOf({ ...plan, shots: asked, total: paid }, { chars })
-    + again + bed
-    + (film.dub && spoken ? dubMicros(spoken.seconds) : 0);
+  const whole = filmCost({ shots: asked, list, size: plan.size });
+  // an extension bills its source's seconds as well
+  const source = sourceSeconds(plan) * RATES[plan.size] * 2;
+  const again = film.retry ? whole.lines.shots * 1e6 : 0;
+  const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
+  const micros = Math.round(whole.usd * 1e6 + source + again + bed
+    + (film.dub && spoken ? dubMicros(spoken.seconds) : 0));
   return { micros, seconds: total, class: lengthClass(total) };
 }
 

@@ -34,6 +34,7 @@ async function buildAll(items) {
   for (const item of items) {
     const built = await buildItem(item);
     if (built.problems.length) throw new Error(built.problems.join('\n'));
+    for (const note of built.notes) console.warn(note);
     fs.mkdirSync(path.join(HELD, item.id), { recursive: true });
     fs.writeFileSync(heldPath(item.id, `${item.id}.glb`), built.glb);
     const row = catalogueRow(item, built);

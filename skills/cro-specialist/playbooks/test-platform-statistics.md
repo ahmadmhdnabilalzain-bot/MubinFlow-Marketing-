@@ -109,12 +109,13 @@ change worth acting on, run length, and who may stop the test.
 Numbered checks to run in order; files hold the settings [S33000][S33005].
 
 1. Learning or releasing? To learn an effect: an experiment. To ship a
-   fix safely: a [safe rollout](../library/f5/
-   growthbook-rollouts-and-ramps.md); an inconclusive end means ship.
+   fix safely: a [safe rollout](
+   ../library/f5/growthbook-rollouts-and-ramps.md); an inconclusive end means
+   ship.
 2. Write the decision criteria and target MDE before launch
-   ([decision framework](../library/f5/
-   growthbook-decisions-bandits-holdouts.md)): "Clear Signals" for a
-   redesign, "Do No Harm" for a fix. One or two goal metrics.
+   ([decision framework](
+   ../library/f5/growthbook-decisions-bandits-holdouts.md)): "Clear Signals" for
+   a redesign, "Do No Harm" for a fix. One or two goal metrics.
 3. Set the minimum runtime to 7 days or more; the default is 3.
 4. Split check first. GrowthBook warns only below p 0.001; this
    pack acts from 0.01 (section 5 above). Paused ramps are resumed by

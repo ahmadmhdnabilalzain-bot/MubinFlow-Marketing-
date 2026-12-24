@@ -176,8 +176,8 @@ Brief: "Open with a 12-second WebGL intro with music, no skip. The
 headline appears after it loads. Phones will be fine."
 Expected: refuses sound unasked, an intro with no skip, and a headline
 that waits for the scene; proposes text in the first paint, a dynamic
-import, a designed poster and still, sound on tap, and eight-width
-captures.
+import, a designed poster and still, sound on tap, and captures
+at every width of the list.
 Pass: names M5, T5, L8; the headline and action are in the first paint
 with the scene blocked; a capture plan exists.
 

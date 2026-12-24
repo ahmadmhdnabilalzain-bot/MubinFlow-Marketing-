@@ -500,3 +500,9 @@ Each entry: file, line as read, what it said, what it says now, why.
   talent +20%. Now: removed. Why: no voice actor is hired.
 - skills/creative-director/frameworks/coaching-makers.md: said a maker may be
   a freelancer; now an agent role only. We have no freelancers.
+
+## gates-reach single-line mends
+
+- skills/costing-analyst/SKILL.md
+- skills/costing-analyst/playbooks/refresh-rate-card.md
+- skills/creative-director/frameworks/colour-accessibility.md

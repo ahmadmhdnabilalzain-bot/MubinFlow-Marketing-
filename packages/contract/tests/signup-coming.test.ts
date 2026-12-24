@@ -24,6 +24,15 @@ describe("the services of sign-up", () => {
       expect(services.find((s) => s.id === id)?.available).toBe(false);
     }
   });
+  it("email and messaging is not shown as coming", () => {
+    expect(MARKETING_SIGNUP_COMING as readonly string[])
+      .not.toContain("email-and-messaging");
+    for (const f of ["en.json", "ar.json"]) {
+      const text = readFileSync(path.join(import.meta.dirname, "..", "..",
+        "..", "apps", "web", "src", "messages", f), "utf8");
+      expect(text).not.toMatch(/"email-and-messaging": "[^"]*(soon|قريب)/);
+    }
+  });
   it("no service is both live and coming", () => {
     for (const id of MARKETING_SIGNUP_COMING) {
       expect(MARKETING_SIGNUP_SERVICES as readonly string[])

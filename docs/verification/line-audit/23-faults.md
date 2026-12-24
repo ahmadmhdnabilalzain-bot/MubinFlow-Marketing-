@@ -278,3 +278,11 @@ Line numbers are those of the text as read.
   mail, or to plan a mail to, people for consent they had not given; now no
   consent, no mail, and consent is asked at the form, till or page
   (org/settled/README.md).
+
+## gates-reach single-line mends
+
+- skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md
+- skills/crm-email-specialist/library/g6/build-and-test-an-email.md
+- skills/cro-specialist/SKILL.md
+- skills/cro-specialist/library/f5/growthbook-setup.md
+- skills/cro-specialist/library/j8/listing-tests.md

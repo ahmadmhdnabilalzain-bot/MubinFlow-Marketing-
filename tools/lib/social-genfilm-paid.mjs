@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { refusals } from './social-genfilm-refused.mjs';
+import { countCall } from './social-genfilm-calls.mjs';
+import { shotUsd, voiceUsd } from './social-genfilm-price.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
 export const PAID = ['speech', 'voiceCheck', 'shot', 'restyle',
@@ -49,6 +51,16 @@ function taken(file) {
     ? { bytes: fs.readFileSync(`${file}.bin`) } : {}) };
 }
 
+/** A shot or a voice bought now is written down; a kept one is not. */
+function bought(dir, id, name, a) {
+  if (name === 'speech') countCall(dir, id, 'voice', voiceUsd(a.text));
+  if (name !== 'shot') return;
+  const model = a.model ?? 'happy_wan';
+  const n = /^test(\d+)$/.exec(a.shot)?.[1];
+  countCall(dir, id, n ? `test take ${n} ${model}` : `shot ${a.shot}`,
+    shotUsd(model, a.seconds, a.video, a.size));
+}
+
 /** `d` with each paid door answering from `dir` when the same was asked
  * before. A door that throws keeps nothing. `id` names the film whose
  * refused shots are remembered (`d.refusals`). */
@@ -69,6 +81,8 @@ export function paidOnce(d, dir, id = 'film') {
         memo.asked(args.shot, key, words);
       }
       if (had) return had;
+      // written down before it is asked for
+      bought(dir, id, name, args);
       const got = await d[name](args);
       keep(entry(key), got);
       return got;

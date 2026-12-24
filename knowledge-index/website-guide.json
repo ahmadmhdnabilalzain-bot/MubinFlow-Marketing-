@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"f2fd3ae01f",
+   "hash":"42fccf2ab1",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -66,20 +66,20 @@
    [62,3,"L6. Default tiny pill buttons"],
    [69,3,"L7. Voids, filler and covered content"],
    [77,3,"L8. A page that breaks at some width"],
-   [84,2,"Surface and colour"],
-   [86,3,"S1. Default library look"],
-   [92,3,"S2. Cliché AI palettes"],
-   [107,3,"S3. Flat, lifeless surfaces"],
-   [113,3,"S4. Glass with no edge, or ornament by habit"],
-   [125,3,"S5. Text that cannot be read"],
-   [134,3,"S6. Emoji or stock icons as decoration"],
-   [140,2,"Imagery"],
-   [142,3,"I1. Hand-drawn placeholder art"],
-   [152,3,"I2. Generic stock visuals"],
-   [159,3,"I3. Work that would not sit on the reference page"],
-   [165,3,"I4. Placeholder, lorem or broken frames"],
-   [172,3,"I5. 3D with no job or no light"],
-   [179,3,"I6. Another maker's work"]
+   [85,2,"Surface and colour"],
+   [87,3,"S1. Default library look"],
+   [93,3,"S2. Cliché AI palettes"],
+   [108,3,"S3. Flat, lifeless surfaces"],
+   [114,3,"S4. Glass with no edge, or ornament by habit"],
+   [126,3,"S5. Text that cannot be read"],
+   [135,3,"S6. Emoji or stock icons as decoration"],
+   [141,2,"Imagery"],
+   [143,3,"I1. Hand-drawn placeholder art"],
+   [153,3,"I2. Generic stock visuals"],
+   [160,3,"I3. Work that would not sit on the reference page"],
+   [166,3,"I4. Placeholder, lorem or broken frames"],
+   [173,3,"I5. 3D with no job or no light"],
+   [180,3,"I6. Another maker's work"]
   ]},
   {"file":
    "concept-lessons.md",
@@ -203,7 +203,7 @@
   ]},
   {"file":
    "owner-guide-2.md",
-   "hash":"1f43323e50",
+   "hash":"e9bd9d9ea4",
    "tags":[
    "page","first","never","site","every","words","fine","headline"
   ],"sections":[
@@ -214,20 +214,20 @@
    [66,2,"8. Delivery and hosting"],
    [76,2,"9. Studies and checklists"],
    [88,2,"10. Our own website (mubinflow.ae)"],
-   [104,2,"Sources"]
+   [107,2,"Sources"]
   ]},
   {"file":
    "owner-guide.md",
-   "hash":"40beff67d1",
+   "hash":"0c27604a59",
    "tags":[
-   "site","concept","every","agent","client","design","look","shows"
+   "site","concept","every","agent","client","design","look","website"
   ],"sections":[
    [1,1,"The owner's website guide: all that is in force, part 1"],
    [9,2,"1. The standard"],
    [46,2,"2. Rules the agents follow"],
    [67,2,"3. Intake, money and the order"],
    [99,2,"4. Concepts and pictures"],
-   [125,2,"Sources"]
+   [128,2,"Sources"]
   ]},
   {"file":
    "premium-brand-site.md",

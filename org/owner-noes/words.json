@@ -316,11 +316,14 @@
    "instead": [
     "ask the client"
    ],
-   "gap": [
-    "an order form or chat that starts work with no language answer"
-   ],
-   "due": "2026-12-31",
-   "blockToBe": "claude/w-language-asked"
+   "block": {
+    "file": "tools/lib/social-languages.mjs",
+    "fn": "languagesOf"
+   },
+   "attempt": {
+    "file": "tools/social-languages.test.mjs",
+    "test": "a silent one is refused"
+   }
   }
  ]
 }

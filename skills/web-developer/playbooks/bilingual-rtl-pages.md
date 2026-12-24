@@ -159,13 +159,13 @@ Use for any Arabic display line, a kinetic headline or a verse.
    Western digits for prices and phones, or Arabic-Indic for editorial
    text if the client's materials use them. [S241] Never mix in one
    block.
-8. **Browsers**: there is no real iPad, Safari or cloud device here.
-   Run the WebKit engine with the iPad profile and Chromium at eight
-   widths, and write that it is the engine, not the device: never write
-   "tested on iPad". Read the verse back letter for letter and run the
-   automated Arabic check (text hygiene and dialect markers; the Arabic
-   editor runs it), logged beside the string. No native-reader approval
-   is claimed.
+8. **Browsers**: there is no real iPad, Safari or cloud device here. Run the
+   WebKit engine with the iPad profile and Chromium at every width of the list
+   (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways), and write
+   that it is the engine, not the device: never write "tested on iPad". Read the
+   verse back letter for letter and run the automated Arabic check (text hygiene
+   and dialect markers; the Arabic editor runs it), logged beside the string. No
+   native-reader approval is claimed.
 
 ## Decision points
 
