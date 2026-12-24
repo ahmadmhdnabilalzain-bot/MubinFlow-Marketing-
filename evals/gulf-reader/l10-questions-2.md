@@ -72,7 +72,7 @@ File: `library/l10/usage-check-recipes.md`
 
 ### Q26 (expert)
 Type: expert
-Gemini's two extra reads disagree. Do they count as votes?
+Two Claude Opus extra reads disagree. Do they count as votes?
 Expected: No; they are extra ears, not votes, and a fourth model of the same
 family adds little evidence.
 File: `library/l10/panel-and-split-verdicts.md`
