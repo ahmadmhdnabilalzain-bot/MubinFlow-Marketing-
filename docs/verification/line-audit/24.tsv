@@ -83,3 +83,26 @@ skills/design-foundations/type/measure-leading-tracking.md	107	c61344f86512	3515
 skills/design-foundations/type/type-scales.md	137	c8b6a53e09be	b3581b517553	1	choose the sizes a page may use and how they scale
 skills/design-foundations/type/variable-fonts-and-loading.md	117	6e25bd2096dd	b56d7c2817fc	2	choose font files and load them without layout shift
 skills/document-shapes/SKILL.md	43	74097e0a528b	-	0	open the matching shape file before submitting any artifact body
+skills/ecommerce/SKILL.md	98	dd72e1099c81	-	0	route an online store question to its file and act within limits
+skills/ecommerce/amazon-ads.md	131	6d7ba10f5aff	35017ff9a383	2	choose Amazon ad products and read attribution for a seller
+skills/ecommerce/checkout.md	135	73e7428989b0	61164d70feb4	2	design and audit checkout states and find the losing step
+skills/ecommerce/customer-service.md	142	b177a53b6929	3c0d36d3ec4e	3	set service targets and WhatsApp costs for a client's staff
+skills/ecommerce/delivery-returns.md	121	f7316aaa57ba	-	0	set delivery promises, carriers and a returns policy
+skills/ecommerce/marketplace-advertising.md	118	30c0fb2b7d28	-	0	plan marketplace campaigns from each product's break-even cost
+skills/ecommerce/marketplace-listings.md	128	a31105da8daf	c5c5c1ec4210	2	cost and write a marketplace listing before it goes live
+skills/ecommerce/noon-ads.md	133	aa2ce4e9773f	-	0	bid, budget and read noon ads with its own rules
+skills/ecommerce/payments.md	129	f1f109462457	40a0c18bcff4	1	choose payment methods by net margin, not conversion
+skills/ecommerce/pricing-promotions.md	117	3df1f6fb5419	-	0	work out the volume a discount must add to pay
+skills/ecommerce/product-feeds.md	130	262a18612534	-	0	fix feed attributes and disapprovals before shopping ads run
+skills/ecommerce/product-page.md	127	2f532c1efa6d	2600f98e51dd	1	audit a product page so buyers can decide at once
+skills/ecommerce/quick-commerce-retail-media.md	113	a401f43ef919	a076507fa984	3	buy unpriced retail networks only with measurement written down
+skills/ecommerce/referral-and-affiliate.md	178	76bd7255b013	a4cff0fe3218	2	size a referral or affiliate reward from first-order margin
+skills/ecommerce/retail-media-measurement.md	144	9fe2eecfbac7	-	0	pick which return to trust and test that ads add sales
+skills/ecommerce/retention.md	110	dc722044d2ab	6e6ecf8f1738	1	set repeat-purchase and churn targets for a client's own flows
+skills/ecommerce/reviews-ugc.md	113	629c7580bf8b	55830bda34a9	4	collect and answer reviews honestly within marketplace rules
+skills/ecommerce/seasonal-playbooks.md	137	1caa05864fd4	d053a8b9aef4	2	back-plan Ramadan, Eid and sale season work by date
+skills/ecommerce/sources.md	776	1b5f1ed62a45	-	0	look up the page behind each commerce tag
+skills/ecommerce/store-platforms.md	117	fde93afe4de5	-	0	choose Shopify or WooCommerce on total cost and fit
+skills/ecommerce/store-structure.md	133	717c7bf500e8	08de426b602c	2	structure menus, search, filters and home page
+skills/ecommerce/uae-landscape.md	101	0ba4849e7b3d	-	0	pick own store, marketplace, quick commerce or social routes
+skills/ecommerce/unit-economics.md	98	5af5dde6a1c4	-	0	compute contribution, break-even and acquisition cost per order

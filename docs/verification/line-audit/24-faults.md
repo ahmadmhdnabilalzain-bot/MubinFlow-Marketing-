@@ -644,3 +644,139 @@ Line numbers are those of the text as read.
   Plex Sans Arabic at one or two weights (the ruled face) or, for a client
   brand, Cairo.
   Why: own work and no-brand-font sites use the ruled Arabic face
+- skills/ecommerce/amazon-ads.md, line 70.
+  Said: need a budget that justifies a person's time. [judgment]
+  Now: need a budget big enough to repay the managed minimum. [judgment]
+  Why: no person step exists in the agency
+- skills/ecommerce/amazon-ads.md, line 39.
+  Said: so ask Amazon Ads for the UAE figure before quoting it [unverified]
+  Now: so quote a UAE figure only when the client's account shows one
+  [unverified]
+  Why: the agent has no way to ask Amazon
+- skills/ecommerce/checkout.md, line 33.
+  Said: 7. **Bilingual**: Arabic checkout in right-to-left, with numerals and
+  the address fields tested.
+  Now: 7. **Languages**: every language the client chose; Arabic checkout in
+  right-to-left, with numerals and the address fields tested.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/checkout.md, line 80.
+  Said: - Recovery is a CRM flow (see the CRM role pack); here, set the sources:
+  abandoned checkout with phone or email captured. - Send the first message
+  within one hour, the second at 24 hours; do not discount in the first
+  message. [judgment]
+  Now: - Recovery is the client's own CRM flow (see the CRM role pack); its
+  source is an abandoned checkout with phone or email captured. - Advice for
+  that flow: first message within one hour, second at 24 hours, no discount in
+  the first. [judgment]
+  Why: read as an order to send messages, which no agent does (4uf)
+- skills/ecommerce/customer-service.md, line 117.
+  Said: **Service-window discipline.** Train agents to reply inside the 24
+  hours;
+  Now: **Service-window discipline.** The client's staff reply inside the 24
+  hours;
+  Why: "agents" read as our AI agents; the agency does not answer chats
+- skills/ecommerce/customer-service.md, line 115.
+  Said: **Cost per resolved ticket.** Messages per ticket x R_msg plus agent
+  minutes;
+  Now: **Cost per resolved ticket.** Messages per ticket x R_msg plus staff
+  minutes;
+  Why: means the client's staff, not an AI agent
+- skills/ecommerce/customer-service.md, line 128.
+  Said: - Large store: a bot for status and policy, a person for complaints;
+  Now: - Large store: a bot for status and policy, the client's staff for
+  complaints;
+  Why: the agency has no person; complaints go to the client's staff
+- skills/ecommerce/marketplace-listings.md, line 32.
+  Said: cent. New today: Professional
+  Now: cent. New that day: Professional
+  Why: "today" is false on any later day
+- skills/ecommerce/marketplace-listings.md, line 55.
+  Said: 4. **Bullets and description**: benefits first, then specifications;
+  keep Arabic and English versions where supported.
+  Now: 4. **Bullets and description**: benefits first, then specifications; keep
+  a version in each language the client chose, where supported.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/payments.md, line 36.
+  Said: rate card was published on a page read today.
+  Now: rate card was published on a page read that day.
+  Why: "today" is false on any later day
+- skills/ecommerce/product-page.md, line 70.
+  Said: - Done when a stranger can answer "what is it, what does it cost, when
+  does it arrive, how do I return it" in 10 seconds. [judgment]
+  Now: - Done when an automated cold reader shown the page can answer "what is
+  it, what does it cost, when does it arrive, how do I return it". [judgment]
+  Why: the agency has no human tester; the settled form is an automated cold
+  reader
+- skills/ecommerce/quick-commerce-retail-media.md, line 20.
+  Said: listings inside Careem Quik; ask the Careem ads team before planning
+  them. [unverified]
+  Now: listings inside Careem Quik; have the client confirm with Careem before
+  planning them. [unverified]
+  Why: the agent cannot contact a company; the client asks
+- skills/ecommerce/quick-commerce-retail-media.md, line 42.
+  Said: 1. Ask for the ad products,
+  Now: 1. Have the client ask for the ad products,
+  Why: the agent cannot contact a company; the client asks
+- skills/ecommerce/quick-commerce-retail-media.md, line 45.
+  Said: 2. Ask five measurement questions
+  Now: 2. Have the client ask five measurement questions
+  Why: the agent cannot contact a company; the client asks
+- skills/ecommerce/referral-and-affiliate.md, line 64.
+  Said: Pre-fill in the customer's language; offer both Arabic and English.
+  Now: Pre-fill in the customer's language; offer each language the client
+  chose.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/referral-and-affiliate.md, line 70.
+  Said: Put the terms next to the reward, in both languages.
+  Now: Put the terms next to the reward, in every language the client chose.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/seasonal-playbooks.md, line 66.
+  Said: - Messages: warm, no hard-sell tone. Ads and social are in English
+  unless the brief asks Arabic; websites carry both.
+  Now: - Messages: warm, no hard-sell tone. Ads, social and websites are in the
+  language or languages the client chose.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/seasonal-playbooks.md, line 113.
+  Said: each wave with its own copy; Arabic only when the brief asks.
+  Now: each wave with its own copy, in the client's chosen languages.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/retention.md, line 76.
+  Said: - Tiny list, under 500 customers: manual personal messages by WhatsApp
+  with consent before any tool.
+  Now: - Tiny list, under 500 customers: advise the client's own staff to write
+  personally by WhatsApp, with consent, before buying a tool.
+  Why: read as the agent messaging customers (4uf)
+- skills/ecommerce/reviews-ugc.md, line 26.
+  Said: text today, so the compensation rule
+  Now: text that day, so the compensation rule
+  Why: "today" is false on any later day
+- skills/ecommerce/reviews-ugc.md, line 52.
+  Said: - Reply to every review under 4 stars within two business days, in the
+  language written:
+  Now: - Draft a reply to every review under 4 stars for the client to release
+  within two business days, in the language written:
+  Why: replies to complaints are never automatic; the client releases them
+- skills/ecommerce/reviews-ugc.md, line 93.
+  Said: - High-ticket durable: a personal request after use, by WhatsApp with
+  consent.
+  Now: - High-ticket durable: the client's own personal request after use, by
+  WhatsApp with consent.
+  Why: we send no messages (4uf)
+- skills/ecommerce/reviews-ugc.md, line 61.
+  Said: - Ask permission in writing before reposting
+  Now: - Have the client get written permission before reposting
+  Why: the agent does not contact real people
+- skills/ecommerce/store-structure.md, line 10.
+  Said: 1. Name top-level categories in the words shoppers type, in both
+  languages.
+  Now: 1. Name top-level categories in the words shoppers type, in each language
+  the client chose.
+  Why: language is asked of every client, none assumed (5bf)
+- skills/ecommerce/store-structure.md, line 27.
+  Said: - Support Arabic and English queries, common transliterations and
+  misspellings ("qahwa", "kahwa", "قهوة"). Test 20 real queries in each
+  language before launch.
+  Now: - Support queries in each language the client chose, common
+  transliterations and misspellings ("qahwa", "kahwa", "قهوة"). Test 20 real
+  queries in each language before launch.
+  Why: language is asked of every client, none assumed (5bf)
