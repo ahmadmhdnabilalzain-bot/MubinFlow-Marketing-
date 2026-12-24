@@ -15,7 +15,8 @@ S reputable secondary, X practitioner or vendor.
 ## S2
 - title: Does Anthropic crawl the web, and how can site owners block it?
 - publisher: Anthropic Help Center
-- url: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+- url:
+  https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
 - published: 2026-11-04
 - retrieved: 2026-12-06
 - tier: P
@@ -24,7 +25,8 @@ S reputable secondary, X practitioner or vendor.
 ## S3
 - title: Optimizing your website for generative AI features on Google Search
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- url:
+  https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - published: 2026-12-02
 - retrieved: 2026-12-06
 - tier: P
@@ -42,7 +44,8 @@ S reputable secondary, X practitioner or vendor.
 ## S5
 - title: Attribution and factuality in Search generative AI features
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+- url:
+  https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -78,7 +81,8 @@ S reputable secondary, X practitioner or vendor.
 ## S9
 - title: List of Google's common crawlers and user agents
 - publisher: Google Crawling Infrastructure
-- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+- url:
+  https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -87,7 +91,8 @@ S reputable secondary, X practitioner or vendor.
 ## S10
 - title: List of Google user-triggered fetchers
 - publisher: Google Crawling Infrastructure
-- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+- url:
+  https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -114,7 +119,8 @@ S reputable secondary, X practitioner or vendor.
 ## S13
 - title: Machine-Readable Training Preference Signal (aipref draft 01)
 - publisher: IETF Datatracker
-- url: https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
+- url:
+  https://datatracker.ietf.org/doc/draft-kelley-aipref-training-preference-signal/
 - published: 2026
 - retrieved: 2026-12-06
 - tier: P
@@ -150,7 +156,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17
 - title: Which crawlers does Bing use?
 - publisher: Bing Webmaster Tools Help
-- url: https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
+- url:
+  https://www.bing.com/webmasters/help/which-crawlers-does-bing-use-8c184ec0
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -204,7 +211,8 @@ S reputable secondary, X practitioner or vendor.
 ## S25
 - title: Google users less likely to click links when an AI summary appears
 - publisher: Pew Research Center
-- url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- url:
+  https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: 2025-07-22
 - retrieved: 2026-12-06
 - tier: S
@@ -231,7 +239,8 @@ S reputable secondary, X practitioner or vendor.
 ## S28
 - title: Introducing AI Performance in Bing Webmaster Tools Public Preview
 - publisher: Bing Webmaster Blog
-- url: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- url:
+  https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
 - published: 2026-02
 - retrieved: 2026-12-06
 - tier: P
@@ -276,7 +285,8 @@ S reputable secondary, X practitioner or vendor.
 ## S36
 - title: Organization structured data
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- url:
+  https://developers.google.com/search/docs/appearance/structured-data/organization
 - published: 2026-09-08
 - retrieved: 2026-12-06
 - tier: P
@@ -285,7 +295,8 @@ S reputable secondary, X practitioner or vendor.
 ## S37
 - title: Introduction to structured data markup in Google Search
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- url:
+  https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
 - published: 2025-12-10
 - retrieved: 2026-12-06
 - tier: P
@@ -303,7 +314,8 @@ S reputable secondary, X practitioner or vendor.
 ## S39
 - title: Introducing AI Mode in Arabic
 - publisher: Google Blog, Middle East and North Africa
-- url: https://blog.google/intl/en-mena/product-updates/explore-get-answers/introducing-ai-mode-in-arabic/
+- url:
+  https://blog.google/intl/en-mena/product-updates/explore-get-answers/introducing-ai-mode-in-arabic/
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: P
@@ -348,16 +360,18 @@ S reputable secondary, X practitioner or vendor.
 ## S45
 - title: ChatGPT Ads FAQ for advertisers
 - publisher: OpenAI Help Center
-- url: https://help.openai.com/en/articles/20001220-ads-in-chatgpt-advertiser-faq
+- url:
+  https://help.openai.com/en/articles/20001220-ads-in-chatgpt-advertiser-faq
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: beta status; CPC and conversion measurement; no benchmarks;
+- supports: beta status; CPC and conversion measurement; no benchmarks
 
 ## S46
 - title: Creating campaigns for ChatGPT Ads
 - publisher: OpenAI Help Center
-- url: https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads
+- url:
+  https://help.openai.com/en/articles/20001210-creating-campaigns-for-chatgpt-ads
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
@@ -379,7 +393,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: geographic
+- supports: geographic targeting options
 
 ## S49
 - title: About ads in AI-powered experiences in Google Search
@@ -388,7 +402,7 @@ S reputable secondary, X practitioner or vendor.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: eligible campaign types; country and language list; no opt-out;
+- supports: eligible campaign types; country and language list; no opt-out
 
 ## S51
 - title: Featured snippets and your website
@@ -440,7 +454,8 @@ S reputable secondary, X practitioner or vendor.
 ## S12200
 - title: Robots meta tag, data-nosnippet, and X-Robots-Tag specifications
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- url:
+  https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -452,7 +467,8 @@ S reputable secondary, X practitioner or vendor.
 - title: Optimizing your website for generative AI features on Google
   Search (re-read for the myths list and Search Console steps)
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- url:
+  https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -463,7 +479,8 @@ S reputable secondary, X practitioner or vendor.
 ## S12202
 - title: Organization structured data
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- url:
+  https://developers.google.com/search/docs/appearance/structured-data/organization
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -516,7 +533,8 @@ S reputable secondary, X practitioner or vendor.
 ## S12211
 - title: Build and submit a sitemap
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- url:
+  https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -561,7 +579,8 @@ S reputable secondary, X practitioner or vendor.
 ## S14051
 - title: How site owners can block Anthropic crawlers
 - publisher: Anthropic Support
-- url: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+- url:
+  https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -582,7 +601,8 @@ S reputable secondary, X practitioner or vendor.
 ## S14053
 - title: Tell Google about localized versions of your page
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- url:
+  https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -641,7 +661,8 @@ S reputable secondary, X practitioner or vendor.
 ## S14058
 - title: Qualify your outbound links to Google
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- url:
+  https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -685,7 +706,8 @@ S reputable secondary, X practitioner or vendor.
 ## S14062
 - title: Introducing AI Performance in Bing Webmaster Tools Public Preview
 - publisher: Microsoft Bing Webmaster Blog
-- url: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- url:
+  https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
 - published: 2026-02
 - retrieved: 2026-12-14
 - tier: P
@@ -717,7 +739,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17002
 - title: Google users are less likely to click links when an AI summary appears
 - publisher: Pew Research Center
-- url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- url:
+  https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -738,7 +761,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17004
 - title: Attribution and factuality in Search generative AI features
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+- url:
+  https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -753,7 +777,7 @@ S reputable secondary, X practitioner or vendor.
 - url: https://arxiv.org/html/2311.09735v3
 - published: n.d.
 - retrieved: 2026-12-14
-- tier: X
+- tier: S
 - supports: GEO-bench; visibility gains up to 40%; Cite Sources +115.1% for
   fifth-ranked sites; academic 2023-24
 
@@ -770,7 +794,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17007
 - title: A content analysis of llms.txt files from the July 2026 crawl archive
 - publisher: Common Crawl
-- url: https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
+- url:
+  https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
@@ -803,7 +828,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17010
 - title: Google user-triggered fetchers
 - publisher: Google crawling infrastructure
-- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+- url:
+  https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
@@ -856,7 +882,8 @@ S reputable secondary, X practitioner or vendor.
 ## S17015
 - title: Intro to how structured data markup works
 - publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- url:
+  https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P

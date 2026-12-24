@@ -1605,3 +1605,15 @@ joined across line breaks and cut short where long.
   in [Commercial basics](..." Now: "- We are paid in full in advance, before
   any concept: no order runs on credit and there is nothing to chase. - A
   returned cheque is no longer a cri..."
+
+## skills/ai-search/sources.md
+
+- skills/ai-search/sources.md line 355: line broke off mid-list. Said: "CPC and
+  conversion measurement; no benchmarks;" Now: "CPC and conversion measurement;
+  no benchmarks"
+- skills/ai-search/sources.md line 382: entry said only one word. Said: "-
+  supports: geographic" Now: "- supports: geographic targeting options"
+- skills/ai-search/sources.md line 391: line broke off mid-list. Said: "country
+  and language list; no opt-out;" Now: "country and language list; no opt-out"
+- skills/ai-search/sources.md line 756: same paper rated S as S26. Said: "-
+  tier: X - supports: GEO-bench;" Now: "- tier: S - supports: GEO-bench;"
