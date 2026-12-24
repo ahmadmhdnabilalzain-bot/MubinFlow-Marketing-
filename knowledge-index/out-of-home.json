@@ -2,32 +2,32 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9395e3d302",
+   "hash":"b7c5d53f31",
    "tags":[
-   "read","specs","screen","owner","outdoor","rules","worked","content"
+   "read","specs","screen","outdoor","owner","rules","worked","content"
   ],"sections":[
    [17,1,"Out-of-home: creative craft and delivery"],
    [26,2,"How to use this pack"],
    [39,2,"Rules that decide most jobs"],
-   [50,2,"Home of other facts"],
-   [58,2,"Router"]
+   [51,2,"Home of other facts"],
+   [59,2,"Router"]
   ]},
   {"file":
    "approvals-and-permits.md",
-   "hash":"767c43d955",
+   "hash":"a1354c6f36",
    "tags":[
-   "owner","approvals","signed","authority","site","category","content",
-   "file"
+   "owner","approvals","signed","authority","client","file","permits",
+   "site"
   ],"sections":[
    [1,1,"Approvals and permits"],
    [9,2,"Layer 1: the media owner"],
    [23,2,"Layer 2: the site and emirate"],
    [44,2,"Layer 3: the category"],
    [51,2,"The approval path (use as the plan)"],
-   [69,2,"What an approval record holds"],
-   [75,2,"What the agent never does"],
-   [87,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
-   [101,2,"Choosing"]
+   [71,2,"What an approval record holds"],
+   [77,2,"What the agent never does"],
+   [89,2,"From Dubai's OOH Advertising Manual (read 2026-12-14)"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "bilingual-lockups.md",
@@ -48,7 +48,7 @@
   ]},
   {"file":
    "daypart-and-weather.md",
-   "hash":"84c324d5aa",
+   "hash":"145bdd642b",
    "tags":[
    "triggered","owner","files","versions","feed","approval","creative",
    "data"
@@ -58,16 +58,17 @@
    [23,2,"Rules that hold"],
    [38,2,"UAE day-part logic (judgment)"],
    [49,2,"Building a trigger map"],
-   [62,2,"When not to trigger"],
-   [71,2,"Dubai limits that cap a trigger map (read 2026-12-14)"],
-   [84,2,"Choosing"],
-   [95,2,"Failure modes"]
+   [63,2,"When not to trigger"],
+   [72,2,"Dubai limits that cap a trigger map (read 2026-12-14)"],
+   [85,2,"Choosing"],
+   [96,2,"Failure modes"]
   ]},
   {"file":
    "film-delivery-playbook.md",
-   "hash":"f8a281817d",
+   "hash":"9fd4542649",
    "tags":[
-   "owner's","file","owner","approval","master","done","judgment","sheet"
+   "owner's","file","owner","approval","master","client","done",
+   "judgment"
   ],"sections":[
    [1,1,"Delivering a film to a screen network"],
    [8,2,"Trigger"],
@@ -115,10 +116,10 @@
   ]},
   {"file":
    "landscape-and-owners.md",
-   "hash":"9de72babd0",
+   "hash":"43c38706fe",
    "tags":[
-   "dubai","owners","permits","content","advertising","media",
-   "municipality","site"
+   "dubai","owners","permits","advertising","client","content","media",
+   "municipality"
   ],"sections":[
    [1,1,"UAE landscape and who decides"],
    [5,2,"The market in one paragraph"],
@@ -130,7 +131,7 @@
   ]},
   {"file":
    "led-wall-test-card.md",
-   "hash":"da59225a72",
+   "hash":"757729ee27",
    "tags":[
    "card","owner's","test","wall","owners","steps","cent","colour"
   ],"sections":[
@@ -159,33 +160,33 @@
   ]},
   {"file":
    "reading-a-spec-sheet.md",
-   "hash":"8fc43858a6",
+   "hash":"027f7db6de",
    "tags":[
    "owner","file","motion","sheet","spec","spot","bitrate","screen"
   ],"sections":[
    [1,1,"Reading a spec sheet"],
-   [12,2,"The request form to send"],
-   [39,2,"Reading the answers"],
-   [53,2,"When the owner cannot or will not give a spec"],
-   [61,2,"Worked reading"],
-   [73,2,"Choosing"]
+   [12,2,"The request form for the client to send"],
+   [40,2,"Reading the answers"],
+   [54,2,"When the owner cannot or will not give a spec"],
+   [62,2,"Worked reading"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "refresh-and-gaps.md",
-   "hash":"176e315a5f",
+   "hash":"3bbd1cb5c6",
    "tags":[
-   "dubai","owner","reading","media","blocked","spec","content","dhabi"
+   "dubai","owner","reading","client","media","blocked","spec","content"
   ],"sections":[
    [1,1,"Refresh and known gaps"],
    [5,2,"When to re-check"],
    [16,2,"Known gaps on 2026-12-10"],
-   [34,2,"How to close each gap"],
-   [46,2,"Sources that are weaker than they look"],
-   [52,2,"Choosing"]
+   [35,2,"How to close each gap"],
+   [47,2,"Sources that are weaker than they look"],
+   [53,2,"Choosing"]
   ]},
   {"file":
    "restricted-content-flags.md",
-   "hash":"5f3e14b3f4",
+   "hash":"f19cc5c81e",
    "tags":[
    "stop","compliance","dubai","outdoor","owners","advertising",
    "category","claims"
@@ -204,9 +205,10 @@
   ]},
   {"file":
    "review-checklist.md",
-   "hash":"09ff637669",
+   "hash":"7a3cf52e50",
    "tags":[
-   "file","arabic","dubai","judgment","owner","digital","owner's","read"
+   "file","arabic","dubai","judgment","owner's","client","digital",
+   "owner"
   ],"sections":[
    [1,1,"Review checklist"],
    [7,2,"Spec and file"],
@@ -214,9 +216,9 @@
    [24,2,"Contrast and light"],
    [31,2,"Language"],
    [39,2,"Approval"],
-   [49,2,"Delivery"],
-   [54,2,"Dubai digital face (read 2026-12-14, S14500)"],
-   [64,2,"Choosing"]
+   [48,2,"Delivery"],
+   [53,2,"Dubai digital face (read 2026-12-14, S14500)"],
+   [63,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -260,7 +262,7 @@
   ]},
   {"file":
    "static-and-print-files.md",
-   "hash":"e61e1b2b25",
+   "hash":"4cfeb561ee",
    "tags":[
    "print","bleed","building","files","artwork","banners","boards",
    "colour"
@@ -268,14 +270,14 @@
    [1,1,"Static and print files"],
    [10,2,"What the owner or printer will usually want"],
    [22,2,"Scale and proofing"],
-   [34,2,"Building banners and facades"],
-   [43,2,"Shopfront signs"],
-   [55,2,"Failure modes"],
-   [66,2,"Choosing"]
+   [35,2,"Building banners and facades"],
+   [44,2,"Shopfront signs"],
+   [56,2,"Failure modes"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "type-and-contrast.md",
-   "hash":"063597aac3",
+   "hash":"ff86f57445",
    "tags":[
    "contrast","dark","faces","ground","text","area","bright","owners"
   ],"sections":[
@@ -292,18 +294,18 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"b409cdbfac",
+   "hash":"8abd79a1d3",
    "tags":[
-   "owner","judgment","approval","board","frame","line","example",
-   "arabic"
+   "owner","clients","judgment","approval","board","frame","line",
+   "example"
   ],"sections":[
    [1,1,"Worked examples"],
    [8,2,"Example 1: Rimal Roastery, roadside and mall screens in…"],
    [31,2,"Example 2: Daleel Home Care, weather-triggered Abu Dhab…"],
-   [52,2,"Example 3: Sahaab Skin Clinic, static board with approv…"],
-   [74,2,"Example 4: Tharwa Advisory, a rejected idea"],
-   [82,2,"Example 5: a rejected file"],
-   [88,2,"Choosing"]
+   [53,2,"Example 3: Sahaab Skin Clinic, static board with approv…"],
+   [75,2,"Example 4: Tharwa Advisory, a rejected idea"],
+   [83,2,"Example 5: a rejected file"],
+   [89,2,"Choosing"]
   ]}
  ]}
 ]}

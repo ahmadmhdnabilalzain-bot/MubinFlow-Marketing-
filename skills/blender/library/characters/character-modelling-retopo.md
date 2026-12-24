@@ -43,7 +43,9 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   subdivide at render. Depart when: the body never moves, so remesh and
   render. Trap: a voxel remesh used as the final mesh [S712].
 - **Many different people.** Decision rule: generated, scanned or
-  client-supplied models only; we take no free-library body [S730]. Trap:
+  client-supplied models only; we take no free-library body [S730].
+  Starting point: one approved body varied by clothes and hair. Depart
+  when: a hero needs its own sculpt. Trap:
   topology edited after rigging breaks shape keys [S708].
 - **Skin-modifier blockout.** Decision rule: pick it to test a pose or a
   layout fast. Starting point: layout only. Depart when: never for a final

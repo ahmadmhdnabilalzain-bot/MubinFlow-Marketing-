@@ -73,18 +73,18 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"2851e08833",
+   "hash":"2ac2d3b2f0",
    "tags":[
-   "model","plan","tools","request","file","film","ledger","made"
+   "model","plan","tools","request","file","film","generation","ledger"
   ],"sections":[
    [1,1,"Tools"],
    [9,2,"fal: the picture route"],
    [30,2,"The film route"],
    [36,2,"The host's analysis"],
-   [44,2,"ElevenLabs: voice, sound effects, music"],
-   [50,2,"What no tool here does"],
-   [57,2,"Choosing"],
-   [75,2,"Decision rule"]
+   [44,2,"ElevenLabs: voice and sound effects"],
+   [51,2,"What no tool here does"],
+   [58,2,"Choosing"],
+   [76,2,"Decision rule"]
   ]},
   {"file":
    "uae.md",
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "najma-website-visuals.md",
-   "hash":"bb5a990434",
+   "hash":"751978d300",
    "tags":[
    "home-hero","edit","picture","asset","home","page","model","tooth"
   ],"sections":[
@@ -208,45 +208,45 @@
    [17,2,"Picture plan"],
    [26,2,"Assets"],
    [28,3,"Asset home-hero"],
-   [47,3,"Asset home-hero-ring"],
-   [67,3,"Asset home-hero-cards"],
-   [86,3,"Asset home-hero-phone"],
-   [105,3,"Asset home-hero-ar"],
-   [124,3,"Asset kit-packshot"],
-   [145,3,"Asset services-icons"],
-   [163,2,"Prompt review"],
-   [175,2,"Alternatives rejected"],
-   [190,2,"Open items"],
-   [195,2,"Hand-off"]
+   [49,3,"Asset home-hero-ring"],
+   [69,3,"Asset home-hero-cards"],
+   [88,3,"Asset home-hero-phone"],
+   [107,3,"Asset home-hero-ar"],
+   [126,3,"Asset kit-packshot"],
+   [147,3,"Asset services-icons"],
+   [165,2,"Prompt review"],
+   [177,2,"Alternatives rejected"],
+   [192,2,"Open items"],
+   [197,2,"Hand-off"]
   ]},
   {"file":
    "qahwa-pictures.md",
-   "hash":"e3c0c91b92",
+   "hash":"c93a50340f",
    "tags":[
    "concept","words","picture","drum-glow","file","bean-path","preview",
    "cup-layers"
   ],"sections":[
    [1,1,"Website concept pictures (website-concept-pictures)"],
    [13,2,"Concepts"],
-   [24,2,"Pictures"],
-   [26,3,"Picture bean-path"],
-   [39,3,"Picture drum-glow"],
-   [52,3,"Picture cup-layers"],
-   [65,3,"Picture quoz-map"],
-   [78,3,"Picture sack-skyline"],
-   [93,2,"Prompt review"],
-   [103,2,"References"],
-   [109,2,"Ranking"],
-   [118,2,"Choice"],
-   [124,2,"Shortlist"],
-   [128,2,"Client pick"],
-   [137,2,"Retired looks"],
-   [140,2,"Open items"],
-   [145,2,"Hand-off"]
+   [27,2,"Pictures"],
+   [29,3,"Picture bean-path"],
+   [42,3,"Picture drum-glow"],
+   [55,3,"Picture cup-layers"],
+   [68,3,"Picture quoz-map"],
+   [81,3,"Picture sack-skyline"],
+   [96,2,"Prompt review"],
+   [105,2,"References"],
+   [111,2,"Ranking"],
+   [120,2,"Choice"],
+   [126,2,"Shortlist"],
+   [130,2,"Client pick"],
+   [139,2,"Retired looks"],
+   [142,2,"Open items"],
+   [147,2,"Hand-off"]
   ]},
   {"file":
    "rimal-film-three-shots.md",
-   "hash":"89ac7ff138",
+   "hash":"7f703247a2",
    "tags":[
    "frame","attempts","text","light","photograph","accept","hands",
    "setting"
@@ -261,19 +261,18 @@
    [153,3,"Asset rr-still-3b"],
    [176,3,"Asset rr-s3"],
    [201,3,"Asset rr-voice-1"],
-   [221,3,"Asset rr-music-1"],
-   [240,2,"Risks"],
-   [251,2,"Alternatives rejected"],
-   [278,2,"Total"],
-   [282,2,"Open items"],
-   [288,2,"Hand-off"]
+   [221,2,"Risks"],
+   [232,2,"Alternatives rejected"],
+   [256,2,"Total"],
+   [260,2,"Open items"],
+   [266,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-picture-set.md",
-   "hash":"e07824b8ff",
+   "hash":"05b9a5bf9d",
    "tags":[
-   "label","products","photograph","attempts","bottle","edit","hands",
-   "accept"
+   "label","photograph","products","bottle","attempts","hands","accept",
+   "real"
   ],"sections":[
    [1,1,"Generation plan (generation-plan)"],
    [16,2,"Assets"],
@@ -283,13 +282,13 @@
    [95,3,"Asset sk-pic-3"],
    [121,2,"Risks"],
    [137,2,"Alternatives rejected"],
-   [158,2,"Total"],
-   [162,2,"Open items"],
-   [168,2,"Hand-off"]
+   [156,2,"Total"],
+   [160,2,"Open items"],
+   [166,2,"Hand-off"]
   ]},
   {"file":
    "shot-plan-from-reports.md",
-   "hash":"4ea2171728",
+   "hash":"ea1c1da0d1",
    "tags":[
    "shot","client","reason","rival","beats","clip","close","pouring"
   ],"sections":[
@@ -297,15 +296,15 @@
   ]},
   {"file":
    "sidra-court-programme.md",
-   "hash":"7cdd4b4b1d",
+   "hash":"281c36f0d3",
    "tags":[
-   "stills","aerial","cost","count","every","films","list","reads"
+   "stills","aerial","checks","count","every","films","list","reads"
   ],"sections":[
    [1,1,"Example: a bulk programme (invented client)"],
    [12,2,"Count (method: count the list, not the number said)"],
-   [27,2,"Review time"],
-   [35,2,"Waves"],
-   [49,2,"Stakeholders"]
+   [27,2,"Checks"],
+   [32,2,"Waves"],
+   [46,2,"Stakeholders"]
   ]},
   {"file":
    "sweets-attempts.md",
@@ -320,18 +319,18 @@
   ]},
   {"file":
    "tharwa-vat-post.md",
-   "hash":"0a05a3a367",
+   "hash":"093b388e05",
    "tags":[
    "text","accept","left","sizes","th-bg","thirds","abstract","arches"
   ],"sections":[
    [1,1,"Generation plan (generation-plan)"],
    [11,2,"Assets"],
    [13,3,"Asset th-bg"],
-   [39,2,"Risks"],
-   [43,2,"Alternatives rejected"],
-   [51,2,"Total"],
-   [55,2,"Open items"],
-   [60,2,"Hand-off"]
+   [40,2,"Risks"],
+   [44,2,"Alternatives rejected"],
+   [52,2,"Total"],
+   [56,2,"Open items"],
+   [61,2,"Hand-off"]
   ]},
   {"file":
    "tin-photo-request.md",
@@ -392,18 +391,18 @@
   ]},
   {"file":
    "ai-production-chain.md",
-   "hash":"4b8852b212",
+   "hash":"bd27ea866b",
    "tags":[
-   "step","check","editor","generated","arabic","film","chain","model"
+   "step","check","generated","editor","arabic","client","film","chain"
   ],"sections":[
    [1,1,"The smart production chain: who owns each step"],
    [11,2,"The chain, step by step"],
-   [63,2,"The rule for every row"],
-   [71,2,"What the agent cannot do in the chain"],
-   [78,2,"Worked example: Rimal Roastery, 15-second Reel"],
-   [88,2,"Failure modes"],
-   [96,2,"Choosing"],
-   [111,2,"Decision rule"]
+   [64,2,"The rule for every row"],
+   [72,2,"What the agent cannot do in the chain"],
+   [79,2,"Worked example: Rimal Roastery, 30-second Reel"],
+   [89,2,"Failure modes"],
+   [97,2,"Choosing"],
+   [112,2,"Decision rule"]
   ]},
   {"file":
    "arabic-in-images.md",
@@ -417,20 +416,20 @@
   ]},
   {"file":
    "automation-and-release-gate.md",
-   "hash":"4f56ecf7e8",
+   "hash":"d014595396",
    "tags":[
-   "plan","judgment","release","requests","pipeline","accept","agent",
+   "plan","release","judgment","requests","pipeline","accept","agent",
    "asset"
   ],"sections":[
    [1,1,"Automation: what the role may automate, and the release…"],
-   [9,2,"What the role may automate, and what it may not"],
-   [22,2,"The pipeline: plan, queue, accept, store, release"],
-   [53,2,"The release gate"],
-   [67,2,"Tools for building it, and how this agent uses them"],
-   [81,2,"Failure modes"],
-   [89,2,"Worked example: Sahaab Skin Clinic, six pictures"],
-   [97,2,"Choosing"],
-   [110,2,"Decision rule"]
+   [10,2,"What the role may automate, and what it may not"],
+   [23,2,"The pipeline: plan, queue, accept, store, release"],
+   [54,2,"The release gate"],
+   [68,2,"Tools for building it, and how this agent uses them"],
+   [82,2,"Failure modes"],
+   [90,2,"Worked example: Sahaab Skin Clinic, six pictures"],
+   [98,2,"Choosing"],
+   [111,2,"Decision rule"]
   ]},
   {"file":
    "camera-and-motion-words.md",
@@ -450,7 +449,7 @@
   ]},
   {"file":
    "craft-camera-colour-index.md",
-   "hash":"92d47ebd37",
+   "hash":"fe9f3a2e8b",
    "tags":[
    "shot","look","moves","lines","colour","clip","lens","light"
   ],"sections":[
@@ -492,7 +491,7 @@
   ]},
   {"file":
    "craft-continuity.md",
-   "hash":"4339c5932a",
+   "hash":"05d3497a79",
    "tags":[
    "shots","same","reference","light","right","keep","left","person"
   ],"sections":[
@@ -508,20 +507,20 @@
   ]},
   {"file":
    "craft-cutting-rhythm.md",
-   "hash":"d8e48ef650",
+   "hash":"ca66670f46",
    "tags":[
    "shots","beats","frame","seconds","hold","action","clips","size"
   ],"sections":[
    [1,1,"Craft: cutting rhythm for generated shots"],
    [13,2,"The idea"],
    [52,2,"How long each shot is on screen, and how much longer to…"],
-   [64,2,"A fifteen-second reel: how long each shot runs (fiction…"],
-   [79,2,"Cut to the beat, and where to hold the end frame"],
-   [84,2,"Where to hold the end frame so the call to action can b…"],
-   [92,2,"Prompt patterns per model"],
-   [106,2,"Checks a reviewer can apply"],
-   [116,2,"Failures and fixes"],
-   [128,2,"Choosing"]
+   [64,2,"A thirty-second reel: how long each shot runs (fictiona…"],
+   [81,2,"Cut to the beat, and where to hold the end frame"],
+   [86,2,"Where to hold the end frame so the call to action can b…"],
+   [94,2,"Prompt patterns per model"],
+   [108,2,"Checks a reviewer can apply"],
+   [118,2,"Failures and fixes"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "craft-light-setups.md",
@@ -702,7 +701,7 @@
   ]},
   {"file":
    "gulf-method.md",
-   "hash":"a903fd2052",
+   "hash":"1866c8875d",
    "tags":[
    "arabic","gulf","voice","words","model","beats","dialect","line"
   ],"sections":[
@@ -781,7 +780,7 @@
   ]},
   {"file":
    "model-facts.md",
-   "hash":"49e3361859",
+   "hash":"0a649a87b9",
    "tags":[
    "model","plans","video","fields","code","references","change","date"
   ],"sections":[
@@ -796,7 +795,7 @@
   ]},
   {"file":
    "picture-lessons.md",
-   "hash":"c082c8ad90",
+   "hash":"f300590da6",
    "tags":[
    "model","picture","stills","line","first","lock","call","list"
   ],"sections":[
@@ -861,10 +860,10 @@
   ]},
   {"file":
    "provenance-text-in-post.md",
-   "hash":"9632a6e48d",
+   "hash":"4e2e947506",
    "tags":[
-   "c2pa","file","opens","text","digitalsourcetype","generated","picture",
-   "placed"
+   "c2pa","file","digitalsourcetype","text","generated","opens","picture",
+   "action"
   ],"sections":[
    [1,1,"Provenance when text is placed over a generated picture"],
    [9,2,"Values to record (table)"],
@@ -977,7 +976,7 @@
   ]},
   {"file":
    "sound-method-arabic-voice.md",
-   "hash":"69f7b4df81",
+   "hash":"8fd6d66928",
    "tags":[
    "arabic","voice","line","accent","tests","english","names","read"
   ],"sections":[
@@ -987,16 +986,16 @@
    [59,2,"The script, in order"],
    [79,2,"The test, before the full run"],
    [103,2,"Gulf and national settings in sound"],
-   [121,2,"Voices, rights and labels"],
-   [132,2,"Fall-backs and accent carry-over"],
-   [150,2,"When the standard method is wrong"],
-   [162,2,"Failure modes"],
-   [180,2,"Choosing"],
-   [195,2,"Decision rule"]
+   [120,2,"Voices, rights and labels"],
+   [131,2,"Fall-backs and accent carry-over"],
+   [149,2,"When the standard method is wrong"],
+   [161,2,"Failure modes"],
+   [179,2,"Choosing"],
+   [194,2,"Decision rule"]
   ]},
   {"file":
    "sound-method-beats-and-timing.md",
-   "hash":"1ba88f097a",
+   "hash":"cb9a13a1b2",
    "tags":[
    "sound","beats","music","frame","line","film","frames","judgment"
   ],"sections":[
@@ -1031,7 +1030,7 @@
   ]},
   {"file":
    "sound-method.md",
-   "hash":"8e04186ee8",
+   "hash":"0e0eb005d7",
    "tags":[
    "sound","native","voice","music","separate","beats","prompt","film"
   ],"sections":[
@@ -1222,20 +1221,19 @@
   ]},
   {"file":
    "bulk-programme.md",
-   "hash":"e4539a55fa",
+   "hash":"d27f5cdf83",
    "tags":[
-   "waves","planning","assets","list","checked","first","reserve",
-   "review"
+   "check","waves","planning","assets","list","first","reserve","rule"
   ],"sections":[
    [1,1,"Playbook: a bulk programme (hundreds of assets)"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [16,2,"Choosing"],
    [26,2,"Steps"],
-   [61,2,"Decision points"],
-   [68,2,"Output"],
-   [73,2,"Failure modes"],
-   [79,2,"Effort"]
+   [59,2,"Decision points"],
+   [66,2,"Output"],
+   [71,2,"Failure modes"],
+   [77,2,"Effort"]
   ]},
   {"file":
    "choose-the-model.md",
@@ -1258,23 +1256,23 @@
   ]},
   {"file":
    "client-in-the-room.md",
-   "hash":"8e7b86f4a9",
+   "hash":"9111de0a60",
    "tags":[
-   "consent","label","first","change","arabic","client","never","person"
+   "consent","label","client","first","change","arabic","agent","never"
   ],"sections":[
-   [1,1,"Playbook: the client in the room (a person's script)"],
+   [1,1,"Playbook: the client in the room (the Account Manager's…"],
    [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [21,2,"Choosing"],
-   [30,2,"Steps (the note you write for the person)"],
-   [73,2,"Worked note (fixture): \"the face looks different\""],
-   [89,2,"Phrases the person can use [judgment]"],
-   [98,2,"Decision points"],
-   [107,2,"Hand-in check"],
-   [114,2,"Quality gate"],
-   [121,2,"The client declines the label"],
-   [162,2,"Worked example: Sahaab Skin Clinic"],
-   [171,2,"Failure modes"]
+   [12,2,"Inputs"],
+   [20,2,"Choosing"],
+   [29,2,"Steps (the note you write for the answering agent)"],
+   [72,2,"Worked note (fixture): \"the face looks different\""],
+   [88,2,"Phrases to use [judgment]"],
+   [97,2,"Decision points"],
+   [106,2,"Hand-in check"],
+   [113,2,"Quality gate"],
+   [120,2,"The client declines the label"],
+   [161,2,"Worked example: Sahaab Skin Clinic"],
+   [170,2,"Failure modes"]
   ]},
   {"file":
    "composite-or-generate.md",
@@ -1296,7 +1294,7 @@
   ]},
   {"file":
    "confirm-before-paid.md",
-   "hash":"303d432b51",
+   "hash":"b153482f68",
    "tags":[
    "words","sizes","brief","evidence","asset","confirm","rights","every"
   ],"sections":[
@@ -1422,7 +1420,7 @@
   ]},
   {"file":
    "mascot-held-across-clips.md",
-   "hash":"18de873467",
+   "hash":"1125318b0e",
    "tags":[
    "mascot","sheet","shot","clips","colours","drift","every","scene"
   ],"sections":[
@@ -1438,9 +1436,9 @@
   ]},
   {"file":
    "match-generated-to-live.md",
-   "hash":"b16df8eab6",
+   "hash":"ceb2fffa1b",
    "tags":[
-   "live","shot","generated","match","grade","rate","clips","footage"
+   "live","shot","generated","match","grade","rate","notes","clips"
   ],"sections":[
    [1,1,"Playbook: match generated footage to live footage"],
    [5,2,"Trigger"],
@@ -1633,7 +1631,7 @@
   ]},
   {"file":
    "series-identity-drift.md",
-   "hash":"faa30aed63",
+   "hash":"7dff1d93a6",
    "tags":[
    "episode","episodes","first","model","anchor","character","chaining",
    "clips"
@@ -1642,9 +1640,9 @@
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [22,2,"Steps"],
-   [71,2,"Decision points"],
-   [82,2,"Choosing"],
-   [95,2,"Quality gate"],
+   [70,2,"Decision points"],
+   [81,2,"Choosing"],
+   [94,2,"Quality gate"],
    [101,2,"Failure modes"],
    [108,2,"Effort"]
   ]},
@@ -1702,7 +1700,7 @@
   ]},
   {"file":
    "speech-to-camera.md",
-   "hash":"e077ad35c7",
+   "hash":"679b99587b",
    "tags":[
    "voice","clip","judgment","line","mouth","words","face","real"
   ],"sections":[
@@ -1752,7 +1750,7 @@
   ]},
   {"file":
    "website-pictures-from-concept.md",
-   "hash":"610f8d0d97",
+   "hash":"421010513f",
    "tags":[
    "picture","client","concept","approves","edit","five","never",
    "pictures"
@@ -1767,7 +1765,7 @@
   ]},
   {"file":
    "write-the-generation-plan.md",
-   "hash":"02e282d1ed",
+   "hash":"d02cfa6b7a",
    "tags":[
    "asset","plan","attempts","shot","film","done","first","model"
   ],"sections":[

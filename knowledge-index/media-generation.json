@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2ca0ed272c",
+   "hash":"67d8915fac",
    "tags":[
-   "read","request","shot","generation","model","never","piece","judging"
+   "read","request","shot","generation","piece","model","never","judging"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
@@ -12,7 +12,7 @@
    [55,2,"Operating principles"],
    [84,2,"Definition of done"],
    [89,2,"Acting alone"],
-   [103,2,"Router"]
+   [102,2,"Router"]
   ]},
   {"file":
    "attempt-budget.md",
@@ -35,39 +35,39 @@
   ]},
   {"file":
    "cgi-compositing-and-plates.md",
-   "hash":"95020b1ed5",
+   "hash":"30007e5dad",
    "tags":[
    "plate","elements","light","shadow","colour","same","reviewer","move"
   ],"sections":[
    [1,1,"Compositing, clean plates, set extension and tracking f…"],
-   [14,2,"The order of layers"],
-   [26,2,"Matching the pieces: the six matches"],
-   [48,2,"Shadows, reflections, contact"],
-   [62,2,"Clean plates"],
-   [94,2,"Set extension"],
-   [122,2,"Tracking and match moving, for what we can do"],
-   [146,2,"Keying, mattes and edges for generated plates"],
-   [158,2,"Handing a composite to the finish step"],
-   [170,2,"Common faults and the fix"],
-   [191,2,"Checks a reviewer applies"],
-   [204,2,"Sources"]
+   [18,2,"The order of layers"],
+   [30,2,"Matching the pieces: the six matches"],
+   [52,2,"Shadows, reflections, contact"],
+   [66,2,"Clean plates"],
+   [98,2,"Set extension"],
+   [126,2,"Tracking and match moving, for what we can do"],
+   [150,2,"Keying, mattes and edges for generated plates"],
+   [162,2,"Handing a composite to the finish step"],
+   [174,2,"Common faults and the fix"],
+   [195,2,"Checks a reviewer applies"],
+   [208,2,"Sources"]
   ]},
   {"file":
    "cgi-product-shots.md",
-   "hash":"d6a3a98ec9",
+   "hash":"e161e2ce7d",
    "tags":[
-   "product","soft","light","ground","label","surface","colour","look"
+   "product","soft","light","ground","label","look","surface","colour"
   ],"sections":[
    [1,1,"Product CGI: hero shots, light, material, camera"],
    [14,2,"Start from the client's own picture"],
    [26,2,"The five looks of a hero shot"],
-   [49,2,"Light, in words a model reads"],
-   [72,2,"Material cues that make it real"],
-   [86,2,"Camera for a product"],
-   [102,2,"Prompt patterns"],
-   [133,2,"Common faults and the fix"],
-   [154,2,"Checks a reviewer applies"],
-   [173,2,"Sources"]
+   [52,2,"Light, in words a model reads"],
+   [75,2,"Material cues that make it real"],
+   [89,2,"Camera for a product"],
+   [105,2,"Prompt patterns"],
+   [136,2,"Common faults and the fix"],
+   [157,2,"Checks a reviewer applies"],
+   [176,2,"Sources"]
   ]},
   {"file":
    "cgi-simulation-looks.md",
@@ -107,27 +107,27 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"6a040511fa",
+   "hash":"df2be5867a",
    "tags":[
-   "shot","change","effects","cause","checks","plate","single","typical"
+   "shot","change","effects","cause","plate","checks","frames","single"
   ],"sections":[
    [1,1,"CGI and effects: the review bar, failures and gaps"],
    [14,2,"The bar: ten checks, each pass or fail"],
-   [45,2,"Scoring in four bands"],
-   [58,2,"Failures and fixes, in one index"],
-   [82,2,"Routes when a model is the cause"],
-   [88,2,"The line plan: what a plan names"],
-   [103,2,"Gaps: tools and models we lack"],
-   [133,2,"Sources"]
+   [47,2,"Scoring in four bands"],
+   [60,2,"Failures and fixes, in one index"],
+   [84,2,"Routes when a model is the cause"],
+   [90,2,"The line plan: what a plan names"],
+   [105,2,"Gaps: tools and models we lack"],
+   [135,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
-   "hash":"e95c9e589a",
+   "hash":"e58226a914",
    "tags":[
    "slow","briefs","light","soft","still","step","push-in","shot"
   ],"sections":[
    [1,1,"Effects for UAE businesses: worked decisions"],
-   [12,2,"Worked brief 1: a cafe in Dubai, a 12-second reel"],
+   [12,2,"Worked brief 1: a cafe in Dubai, a 12-second clip"],
    [55,2,"Worked brief 2: a real-estate launch in Dubai, an 18-se…"],
    [101,2,"Worked brief 3: a perfume brand, a retail piece, a 10-s…"],
    [123,2,"Worked brief 4: a dental clinic, a set-extension and at…"],
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "fallbacks.md",
-   "hash":"c66406c3dc",
+   "hash":"2029e338e4",
    "tags":[
    "piece","template","fallbacks","client's","real","shot","words",
    "attempt"
@@ -161,9 +161,9 @@
    [10,2,"The order"],
    [25,2,"When to go straight to a template (no generation)"],
    [42,2,"When a second attempt fails"],
-   [56,2,"What the client is told"],
-   [77,2,"Failure modes"],
-   [83,2,"Choosing"]
+   [54,2,"What the client is told"],
+   [75,2,"Failure modes"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "film-method.md",
@@ -332,7 +332,7 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"7d37e88e2b",
+   "hash":"3cfc16526b",
    "tags":[
    "attempt","sheet","step","call","never","fields","piece","plate"
   ],"sections":[
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "sound-and-music.md",
-   "hash":"4ba5b54fe7",
+   "hash":"bc491c2f0d",
    "tags":[
    "music","prompts","loop","sound","length","model","route","seconds"
   ],"sections":[
@@ -440,7 +440,7 @@
    [73,2,"Music: the prompt route"],
    [104,2,"Loops"],
    [126,2,"Native sound inside video"],
-   [133,2,"Worked piece: a bed under speech (fictional client Thar…"],
+   [133,2,"Worked piece: a test bed, never for a client (fictional…"],
    [151,2,"Failure modes"],
    [158,2,"Choosing"]
   ]},
@@ -562,9 +562,9 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"b35e841fdc",
+   "hash":"681c1e7f80",
    "tags":[
-   "still","clip","shot","moves","camera","frame","frames","calls"
+   "still","clip","shot","moves","camera","calls","step","first"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],
@@ -573,14 +573,14 @@
    [66,2,"Loops"],
    [81,2,"Edit and extend"],
    [91,2,"Sequences longer than one shot (the 15-second case)"],
-   [112,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [145,2,"People and movement"],
-   [155,2,"Failure modes"],
-   [162,2,"Choosing"]
+   [111,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [142,2,"People and movement"],
+   [152,2,"Failure modes"],
+   [159,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"1e4598577e",
+   "hash":"46f0f3c8ec",
    "tags":[
    "shots","action","first","models","camera","video","audio","subject"
   ],"sections":[
@@ -590,9 +590,9 @@
    [53,2,"Parameters that matter"],
    [59,2,"Shot lengths"],
    [70,2,"Worked piece: a background clip (fictional client Dalee…"],
-   [93,2,"People and movement"],
-   [103,2,"Failure modes"],
-   [109,2,"Choosing"]
+   [94,2,"People and movement"],
+   [104,2,"Failure modes"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "voice-arabic.md",
@@ -614,7 +614,7 @@
   ]},
   {"file":
    "voice.md",
-   "hash":"44fcfba46a",
+   "hash":"2bb5a5dc12",
    "tags":[
    "voice","part","models","script","read","requested","step","judgment"
   ],"sections":[
@@ -627,19 +627,19 @@
    [93,2,"Controls"],
    [107,2,"Rewriting the script for the ear"],
    [123,2,"One voice across a series or several clips"],
-   [162,2,"Cloning"],
-   [169,2,"Judging speech"],
-   [174,2,"Failure modes"]
+   [161,2,"Cloning"],
+   [168,2,"Judging speech"],
+   [173,2,"Failure modes"]
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"0171be6dae",
+   "hash":"cd66a86e8f",
    "tags":[
-   "senior","junior","options","situation","words","attempt","generate",
-   "calls"
+   "senior","junior","options","situation","words","attempt","clip",
+   "generate"
   ],"sections":[
    [1,1,"Worked decisions"],
-   [13,2,"1. A printed coffee pack in a Reel"],
+   [13,2,"1. A printed coffee pack in a clip"],
    [24,2,"2. A price card: do not generate"],
    [37,2,"3. A listed car: do not generate"],
    [49,2,"4. First result: one wrong thing, one change"],

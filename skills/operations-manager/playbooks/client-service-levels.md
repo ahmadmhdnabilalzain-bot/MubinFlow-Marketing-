@@ -10,7 +10,7 @@ needs reporting; the escalation path is unnamed or out of date.
 level is a promise to a client, so the Managing Director signs it and
 the account manager presents it (see the account-manager pack). Operations
 never sends it to a client. No claim of a guarantee. We have no counsel: a
-question of law on our side goes to the owner.
+question of law on our side is put to the owner.
 
 **Inputs:** `proposal`, capacity table, `task-log`, approvals trail, inbox and
 chat timestamps (exported by the account manager, or the tool is read through
@@ -145,7 +145,7 @@ the client's clauses; we have none.
   half of the margin.
 - Do not propose a cap or a credit. A clause a buyer insists on, and any
   wording that the Arabic text prevails, is declined; a question of law on
-  our side goes to the owner.
+  our side is put to the owner.
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
   availability of a 30-day month is about 43 minutes of failure a month,
   which this service cannot promise [S88].

@@ -156,7 +156,8 @@ has to be set and then measured.
    of voice at the join.
 6. Only the odd parts are re-read, each with a named cause; a re-read is
    attempt 2 of its step (attempt-budget.md). A part still odd after
-   that goes to a fallback (fallbacks.md).
+   that is the managing director's decision, with the option of re-reading
+   the whole series on one model.
 
 ## Cloning
 

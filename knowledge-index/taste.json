@@ -138,9 +138,9 @@
   ]},
   {"file":
    "gulf-cliches.md",
-   "hash":"6ce41947f7",
+   "hash":"a71a8719b7",
    "tags":[
-   "clichés","asked","idea","real","emirati","gulf","product","skyline"
+   "clichés","asked","idea","real","client","emirati","gulf","product"
   ],"sections":[
    [1,1,"Gulf clichés and what leading work does instead"],
    [8,2,"The list"],
@@ -248,9 +248,9 @@
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"320ac5d08a",
+   "hash":"f2bf6bc611",
    "tags":[
-   "tells","frame","method","every","first","hands","models","film"
+   "tells","method","every","first","hands","models","film","frame"
   ],"sections":[
    [1,1,"Picture and film slop"],
    [10,2,"Stills"],
@@ -442,9 +442,9 @@
   ]},
   {"file":
    "fox-real-estate.md",
-   "hash":"47cc0b94ae",
+   "hash":"573a3209ec",
    "tags":[
-   "agent","foil","name","agency","hunt","idea","lines","side"
+   "agent","foil","name","idea","agency","cards","hunt","lines"
   ],"sections":[
    [1,1,"Fox Real Estate: \"The hunt is over.\""],
    [13,2,"What you see"],
@@ -452,8 +452,8 @@
    [26,2,"Why it works"],
    [39,2,"Why it sells"],
    [45,2,"What a weak version does instead"],
-   [50,2,"Lessons for our agent"],
-   [58,2,"Suits and does not suit"]
+   [52,2,"Lessons for our agent"],
+   [60,2,"Suits and does not suit"]
   ]},
   {"file":
    "fracas.md",
@@ -641,9 +641,9 @@
   ]},
   {"file":
    "gulf-virgin-megastore.md",
-   "hash":"7c7c9b02e3",
+   "hash":"fb123abfa7",
    "tags":[
-   "idea","suits","white","brand","card","global","gulf","hello"
+   "card","idea","suits","white","brand","global","gulf","hello"
   ],"sections":[
    [1,1,"Virgin Megastore, Gulf: red set (an average one)"],
    [15,2,"What you see"],
@@ -652,7 +652,7 @@
    [30,2,"Why it sells"],
    [34,2,"What a weak version does instead"],
    [40,2,"Lessons for our agent"],
-   [48,2,"Suits and does not suit"]
+   [49,2,"Suits and does not suit"]
   ]},
   {"file":
    "gulf-wandersons.md",
@@ -732,19 +732,19 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0ecb49cafe",
+   "hash":"c812340c06",
    "tags":[
-   "cards","script","arabic","name","page","seen","average","restaurant"
+   "cards","script","arabic","name","page","seen","average","line"
   ],"sections":[
    [1,1,"Business cards by business category: studied library"],
-   [17,2,"Where the pieces came from"],
-   [29,2,"The pieces"],
-   [84,2,"Ten patterns that separate the top from the average"],
-   [136,2,"By business category"],
-   [158,2,"What the UAE and Arabic pieces do well"],
-   [183,2,"Dubai-made cards"],
-   [241,2,"Not captured, or captured and not studied"],
-   [265,2,"Choosing"]
+   [19,2,"Where the pieces came from"],
+   [31,2,"The pieces"],
+   [86,2,"Ten patterns that separate the top from the average"],
+   [138,2,"By business category"],
+   [160,2,"What the UAE and Arabic pieces do well"],
+   [185,2,"Dubai-made cards"],
+   [243,2,"Not captured, or captured and not studied"],
+   [267,2,"Choosing"]
   ]},
   {"file":
    "kisume.md",
@@ -856,10 +856,10 @@
   ]},
   {"file":
    "northzone.md",
-   "hash":"7b0cd3304f",
+   "hash":"a4938cf351",
    "tags":[
-   "cards","fund","line","suits","answered","borrowed","capital",
-   "category"
+   "cards","line","fund","studied","suits","answered","borrowed",
+   "capital"
   ],"sections":[
    [1,1,"Northzone: a masthead and a sentence"],
    [12,2,"What you see"],
@@ -867,8 +867,8 @@
    [27,2,"Why it works"],
    [39,2,"Why it sells"],
    [45,2,"What a weak version does instead"],
-   [50,2,"Lessons for our agent"],
-   [59,2,"Suits and does not suit"]
+   [52,2,"Lessons for our agent"],
+   [61,2,"Suits and does not suit"]
   ]},
   {"file":
    "nota-bene.md",
@@ -1054,9 +1054,9 @@
   ]},
   {"file":
    "seegno.md",
-   "hash":"cbf46e4d43",
+   "hash":"2dea7005c1",
    "tags":[
-   "line","name","card","print","black","production","suits","white"
+   "line","card","name","print","black","production","suits","white"
   ],"sections":[
    [1,1,"Seegno: black on black, then one clear line"],
    [16,2,"What you see"],
@@ -1064,8 +1064,8 @@
    [31,2,"Why it works"],
    [42,2,"Why it sells"],
    [48,2,"What a weak version does instead"],
-   [53,2,"Lessons for our agent"],
-   [61,2,"Suits and does not suit"]
+   [55,2,"Lessons for our agent"],
+   [63,2,"Suits and does not suit"]
   ]},
   {"file":
    "shoparound.md",
@@ -2275,7 +2275,7 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "any-site.md",
-   "hash":"f1a3e41bce",
+   "hash":"18a275a891",
    "tags":[
    "websites","craft","library","web-developer","every","film","chapters",
    "page"
@@ -2308,24 +2308,24 @@
   ]},
   {"file":
    "climate-sustainability-non-profit.md",
-   "hash":"857217e079",
+   "hash":"2315a48fc8",
    "tags":[
-   "floema","animal","fishing","futures","film","every","globe","scene"
+   "fishing","floema","animal","futures","film","every","globe","scene"
   ],"sections":[
    [1,1,"Climate, sustainability and non-profit: the minimum web…"],
    [12,2,"Yes or no, from looking"],
-   [89,2,"Also"],
-   [103,2,"Principles for a scene"],
-   [115,2,"How it still sells"],
-   [124,2,"Weak versions"],
-   [134,2,"What a small UAE client can have"],
-   [154,2,"How to build it"]
+   [90,2,"Also"],
+   [104,2,"Principles for a scene"],
+   [116,2,"How it still sells"],
+   [125,2,"Weak versions"],
+   [135,2,"What a small UAE client can have"],
+   [155,2,"How to build it"]
   ]},
   {"file":
    "energy-industrial-engineering.md",
-   "hash":"6e55c4b52f",
+   "hash":"9fa9cd9a5f",
    "tags":[
-   "line","filmed","model","camera","craft","machine","library","part"
+   "line","filmed","model","camera","craft","machine","renders","library"
   ],"sections":[
    [1,1,"Energy, industrial and engineering: the minimum website"],
    [14,2,"Yes or no, from looking"],
@@ -2333,24 +2333,24 @@
    [88,2,"How it still sells"],
    [97,2,"Weak versions"],
    [105,2,"How to build it"],
-   [166,2,"What a small UAE client can have"],
-   [181,2,"Also"]
+   [167,2,"What a small UAE client can have"],
+   [182,2,"Also"]
   ]},
   {"file":
    "finance-commodities-web3.md",
-   "hash":"df7f0e3dc0",
+   "hash":"88d567ce82",
    "tags":[
-   "chapters","words","light","painted","craft","camera","library",
-   "model"
+   "chapters","light","words","model","painted","craft","camera",
+   "library"
   ],"sections":[
    [1,1,"Finance, commodities and Web3: the minimum website"],
    [13,2,"Yes or no, from looking"],
-   [90,2,"Principles for a scene"],
-   [100,2,"How it still sells"],
-   [111,2,"Weak versions"],
-   [120,2,"How to build it"],
-   [188,2,"What a small UAE client can have"],
-   [204,2,"Also"]
+   [91,2,"Principles for a scene"],
+   [101,2,"How it still sells"],
+   [112,2,"Weak versions"],
+   [121,2,"How to build it"],
+   [189,2,"What a small UAE client can have"],
+   [205,2,"Also"]
   ]},
   {"file":
    "food-beverage-culinary.md",
@@ -2369,18 +2369,18 @@
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"44da4a696e",
+   "hash":"cdfb57546c",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[
    [1,1,"Gaming, sports and entertainment: the minimum website"],
    [14,2,"Yes or no, from looking"],
-   [101,2,"Also"],
-   [119,2,"Principles for a scene"],
-   [135,2,"How it still sells"],
-   [143,2,"Weak versions"],
-   [155,2,"What a small UAE client can have"],
-   [180,2,"How to build it"]
+   [102,2,"Also"],
+   [120,2,"Principles for a scene"],
+   [136,2,"How it still sells"],
+   [144,2,"Weak versions"],
+   [156,2,"What a small UAE client can have"],
+   [181,2,"How to build it"]
   ]},
   {"file":
    "healthcare-biotech-wellness.md",
@@ -2423,19 +2423,19 @@
   ]},
   {"file":
    "museums-culture-education.md",
-   "hash":"a8668187b5",
+   "hash":"f1a6dc3de5",
    "tags":[
    "monet","artis","benno","eclipse","penderecki","chapters","trio",
    "film"
   ],"sections":[
    [1,1,"Museums, culture and education: the minimum website"],
    [19,2,"Yes or no, from looking"],
-   [105,2,"Also"],
-   [119,2,"Principles for a scene"],
-   [130,2,"How it still sells"],
-   [138,2,"Weak versions"],
-   [148,2,"What a small UAE client can have"],
-   [171,2,"How to build it"]
+   [106,2,"Also"],
+   [120,2,"Principles for a scene"],
+   [131,2,"How it still sells"],
+   [139,2,"Weak versions"],
+   [149,2,"What a small UAE client can have"],
+   [172,2,"How to build it"]
   ]},
   {"file":
    "real-estate-architecture-hospitality.md",
@@ -2454,19 +2454,19 @@
   ]},
   {"file":
    "tech-ai-saas.md",
-   "hash":"91963276ba",
+   "hash":"2c57488435",
    "tags":[
    "libraries","cards","craft","page","change","product","web-developer",
    "light"
   ],"sections":[
    [1,1,"Tech, AI and SaaS: the minimum website"],
    [15,2,"Yes or no, from looking"],
-   [82,2,"Principles for a scene"],
-   [92,2,"How it still sells"],
-   [102,2,"Weak versions"],
-   [110,2,"How to build it"],
-   [175,2,"What a small UAE client can have"],
-   [192,2,"Also"]
+   [84,2,"Principles for a scene"],
+   [94,2,"How it still sells"],
+   [104,2,"Weak versions"],
+   [112,2,"How to build it"],
+   [177,2,"What a small UAE client can have"],
+   [194,2,"Also"]
   ]}
  ]},
  {"dir":"library/social","files":[
@@ -3224,7 +3224,7 @@
   ]},
   {"file":
    "bennos-light.md",
-   "hash":"6005cfa9a9",
+   "hash":"2d910e2b61",
    "tags":[
    "chapters","page","card","film","title","content","sound","blue"
   ],"sections":[
@@ -3751,7 +3751,7 @@
   ]},
   {"file":
    "good-meat.md",
-   "hash":"54ca2de6be",
+   "hash":"d80d6f3d97",
    "tags":[
    "page","phone","line","arrow","black","desktop","meat","menu"
   ],"sections":[
@@ -3777,9 +3777,9 @@
    [253,3,"Figures"],
    [259,2,"19. The owner's words"],
    [267,2,"20. Why it feels expensive"],
-   [277,2,"21. For our agents"],
-   [297,2,"Second look"],
-   [307,2,"Where this stands"]
+   [278,2,"21. For our agents"],
+   [298,2,"Second look"],
+   [308,2,"Where this stands"]
   ]},
   {"file":
    "google-cloud-healthcare.md",
@@ -3906,10 +3906,10 @@
   ]},
   {"file":
    "gulf-emaar.md",
-   "hash":"59796f9a88",
+   "hash":"51de227861",
    "tags":[
-   "search","arabic","page","bedrooms","black","price","buyers",
-   "community"
+   "search","arabic","page","properties","bedrooms","black","price",
+   "buyers"
   ],"sections":[
    [1,1,"Emaar Properties"],
    [12,2,"What you see"],
@@ -4444,7 +4444,7 @@
   ]},
   {"file":
    "messenger-abeto.md",
-   "hash":"1a2e1e0006",
+   "hash":"bbe2ee6f6e",
    "tags":[
    "button","walk","second","camera","opening","arrows","letter","begin"
   ],"sections":[
@@ -4470,8 +4470,8 @@
    [249,2,"19. The owner's words"],
    [258,2,"20. Why it feels expensive"],
    [269,2,"21. For our agents"],
-   [285,2,"Second look"],
-   [300,2,"Where this stands"]
+   [286,2,"Second look"],
+   [301,2,"Where this stands"]
   ]},
   {"file":
    "moncler-mondogenius.md",
@@ -4906,34 +4906,34 @@
   ]},
   {"file":
    "santioni-spirits.md",
-   "hash":"e53d1f81fd",
+   "hash":"c0880f964f",
    "tags":[
-   "screen","phone","desktop","bottle","holds","panel","sound","line"
+   "screen","phone","desktop","bottle","holds","panel","sound","gate"
   ],"sections":[
    [1,1,"Santioni Spirits, the Notturno experience"],
    [21,2,"1. Page list"],
    [39,2,"2. Arrival"],
-   [65,2,"3. Shot list"],
-   [112,2,"4. Models and scenes"],
-   [122,2,"5. Materials, light, effects"],
-   [129,2,"6. Colour and theme"],
-   [137,2,"7. Type"],
-   [146,2,"8. Layout"],
-   [155,2,"9. Menu and moving about"],
-   [166,2,"10. Page changes"],
-   [173,2,"11. Buttons, links, cursor"],
-   [189,2,"12. Play"],
-   [212,2,"13. Pictures and film"],
-   [217,2,"14. Sound"],
-   [231,2,"15. Words"],
-   [240,2,"16. How it sells"],
-   [249,2,"17. Phone"],
-   [274,2,"18. Speed"],
-   [281,2,"19. The owner's words"],
-   [289,2,"20. Why it feels expensive"],
-   [301,2,"21. For our agents"],
-   [314,2,"Second look"],
-   [347,2,"Where this stands"]
+   [66,2,"3. Shot list"],
+   [113,2,"4. Models and scenes"],
+   [123,2,"5. Materials, light, effects"],
+   [130,2,"6. Colour and theme"],
+   [138,2,"7. Type"],
+   [147,2,"8. Layout"],
+   [156,2,"9. Menu and moving about"],
+   [167,2,"10. Page changes"],
+   [174,2,"11. Buttons, links, cursor"],
+   [190,2,"12. Play"],
+   [213,2,"13. Pictures and film"],
+   [218,2,"14. Sound"],
+   [232,2,"15. Words"],
+   [241,2,"16. How it sells"],
+   [250,2,"17. Phone"],
+   [275,2,"18. Speed"],
+   [282,2,"19. The owner's words"],
+   [290,2,"20. Why it feels expensive"],
+   [302,2,"21. For our agents"],
+   [315,2,"Second look"],
+   [348,2,"Where this stands"]
   ]},
   {"file":
    "sea-shepherd-no-fishing-net.md",

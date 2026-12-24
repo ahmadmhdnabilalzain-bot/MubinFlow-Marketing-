@@ -49,6 +49,7 @@ they own; every delivered file is derived from it, never the reverse.
 6. VTracer handles colour images, offers presets (`bw`, `poster`,
    `photo`), `--simplify` and a fixed palette, and is open source
    [S11415]. Not run here: the build was not started.
+Figma is not connected; its export page was read [S11417].
 7. Illustrator and Glyphs are paid: a paid tool needs the owner. Their
    help pages were refused or empty from here, so this file teaches no
    setting of either as read; use the checks above on what they export.

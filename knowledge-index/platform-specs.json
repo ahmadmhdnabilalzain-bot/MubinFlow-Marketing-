@@ -16,7 +16,7 @@
   ]},
   {"file":
    "api-limits.md",
-   "hash":"feae3a1600",
+   "hash":"5533a4c2bd",
    "tags":[
    "posts","limits","page","hours","account","read","access","publish"
   ],"sections":[
@@ -30,8 +30,8 @@
    [82,2,"Not covered: not read on a platform page"],
    [93,2,"Advanced methods"],
    [104,2,"Choosing"],
-   [111,2,"Traps"],
-   [117,2,"Read log 2026-12-14"]
+   [110,2,"Traps"],
+   [116,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "delivery-ceilings.md",
@@ -78,7 +78,7 @@
   ]},
   {"file":
    "encoding-settings.md",
-   "hash":"237702a066",
+   "hash":"c45ed412a8",
    "tags":[
    "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
@@ -115,7 +115,7 @@
   ]},
   {"file":
    "refresh-procedure.md",
-   "hash":"efe065b4a7",
+   "hash":"369bc8d393",
    "tags":[
    "pages","file","readings","figure","specs","every","help","organic"
   ],"sections":[
@@ -485,7 +485,7 @@
   ]},
   {"file":
    "amazon-ads.md",
-   "hash":"1e2430a9d5",
+   "hash":"77669b36be",
    "tags":[
    "video","mbps","pages","seconds","brands","minimum","creative","files"
   ],"sections":[
@@ -504,7 +504,7 @@
   ]},
   {"file":
    "audio-ads.md",
-   "hash":"a8df2cd851",
+   "hash":"e9532c4058",
    "tags":[
    "seconds","peak","lufs","page","spotify","audio","file","anghami"
   ],"sections":[
@@ -517,12 +517,12 @@
    [74,2,"When the standard move is wrong"],
    [83,2,"Advanced methods"],
    [95,2,"Choosing"],
-   [103,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [104,2,"Traps"],
+   [109,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "broadcast-cinema-and-anghami.md",
-   "hash":"82c152e87f",
+   "hash":"be10d16a57",
    "tags":[
    "file","cinema","read","house","lufs","page","sales","unverified"
   ],"sections":[
@@ -576,7 +576,7 @@
   ]},
   {"file":
    "dooh.md",
-   "hash":"33cc6e74af",
+   "hash":"2673f4558c",
    "tags":[
    "files","owner","pixel","seconds","sheet","loops","judgment","reading"
   ],"sections":[
@@ -617,10 +617,10 @@
   ]},
   {"file":
    "google-bidding-edges.md",
-   "hash":"83a40a7716",
+   "hash":"1280a8148b",
    "tags":[
-   "target","pinning","conversions","headline","campaign","adjustments",
-   "days","roas"
+   "target","pinning","conversions","headline","campaign","days",
+   "adjustments","roas"
   ],"sections":[
    [1,1,"Google ads: pinning, bidding edge cases and experiments"],
    [10,2,"Pinning (responsive search ads)"],
@@ -666,7 +666,7 @@
   ]},
   {"file":
    "meta-ads.md",
-   "hash":"df5308a932",
+   "hash":"2a364a4b7e",
    "tags":[
    "feed","reels","video","text","pages","placements","second",
    "instagram"
@@ -691,7 +691,7 @@
   ]},
   {"file":
    "meta-advantage-creative.md",
-   "hash":"653244dffb",
+   "hash":"bdba548093",
    "tags":[
    "generated","image","text","read","features","creative","crops",
    "opt-in"
@@ -773,7 +773,7 @@
   ]},
   {"file":
    "noon-talabat-careem.md",
-   "hash":"ca3a13d5ec",
+   "hash":"70720aa2e6",
    "tags":[
    "brand","banner","page","noon","careem","logo","name","read"
   ],"sections":[
@@ -786,13 +786,13 @@
    [67,2,"Careem Ads [S100]"],
    [83,2,"When the standard move is wrong"],
    [91,2,"Advanced methods"],
-   [101,2,"Choosing"],
-   [109,2,"Traps"],
-   [114,2,"Read log 2026-12-14"]
+   [102,2,"Choosing"],
+   [110,2,"Traps"],
+   [115,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "tiktok-snap-ads.md",
-   "hash":"a05a450f27",
+   "hash":"1a32e18be2",
    "tags":[
    "seconds","characters","snaps","caption","post","page","sponsored",
    "spark"
@@ -803,9 +803,9 @@
    [40,2,"Snapchat ads [S37]"],
    [67,2,"When the standard move is wrong"],
    [73,2,"Advanced methods"],
-   [90,2,"Choosing"],
-   [100,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [89,2,"Choosing"],
+   [99,2,"Traps"],
+   [107,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "youtube-ctv.md",
@@ -829,7 +829,7 @@
  {"dir":"organic","files":[
   {"file":
    "ai-content-labels.md",
-   "hash":"492d15e0dc",
+   "hash":"c634f0ddde",
    "tags":[
    "labels","youtube","content","tiktok","real","realistic","edits",
    "instagram"
@@ -865,7 +865,7 @@
   ]},
   {"file":
    "creator-partnerships.md",
-   "hash":"8a8b97b753",
+   "hash":"34f658d5c3",
    "tags":[
    "post","brand","creator","partnerships","code","instagram","tiktok",
    "boost"
@@ -911,7 +911,7 @@
   ]},
   {"file":
    "hashtags-and-handles.md",
-   "hash":"3f990ab5c5",
+   "hash":"98d6419734",
    "tags":[
    "arabic","page","caption","read","unverified","judgment","tags",
    "hashtags"
@@ -929,10 +929,10 @@
   ]},
   {"file":
    "instagram.md",
-   "hash":"d6095bd248",
+   "hash":"9da34baf4b",
    "tags":[
-   "stories","caption","reels","carousel","covers","polls","publishing",
-   "read"
+   "stories","caption","reels","carousel","covers","polls","read",
+   "publishing"
   ],"sections":[
    [1,1,"Instagram: feed, carousel, Reels, Stories, profile"],
    [14,2,"Feed image [S38]"],
@@ -985,7 +985,7 @@
   ]},
   {"file":
    "snapchat.md",
-   "hash":"ab2435ccad",
+   "hash":"5fd4d30125",
    "tags":[
    "judgment","spotlight","seconds","upload","snapchat","snaps",
    "accepted","chat"
@@ -1001,7 +1001,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"73926e28f8",
+   "hash":"840b76965a",
    "tags":[
    "posting","video","caption","chunks","read","judgment","photo","file"
   ],"sections":[

@@ -48574,7 +48574,7 @@
   },
   {
    "id": "skills/blender/b4-daily-production-line.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
@@ -48638,11 +48638,12 @@
   },
   {
    "id": "skills/blender/b4-playbook-liquid.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "- A calm pour or a splash that must look physical: a fluid ",
-    "bake"
+    "The reason comes first: whom it is for, what it must ",
+    "change for them and ⏎ - A calm pour or a splash that must ",
+    "look physical: a fluid bake"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48668,12 +48669,12 @@
   },
   {
    "id": "skills/blender/b4-playbook-loop.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "longer, do not stretch it; fade it on the final repeat. ⏎ ",
-    "- Drift: a noise offset that never returns; use the ",
-    "circle."
+    "The reason comes first: whom it is for, what it must ",
+    "change for them and ⏎ longer, do not stretch it; fade it ",
+    "on the final repeat."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48684,12 +48685,12 @@
   },
   {
    "id": "skills/blender/b4-playbook-product.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "reference. The label is applied from the client's artwork, ",
-    "never ⏎ photograph itself (never shapes built by hand, ",
-    "5bd); real size, label as"
+    "The reason comes first: whom it is for, what it must ",
+    "change for them and ⏎ reference. The label is applied from ",
+    "the client's artwork, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48793,7 +48794,7 @@
   },
   {
    "id": "skills/blender/city-sky-light-atmosphere.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "- **Depart when**: the shot must match a plate or a brand ",
@@ -48916,7 +48917,7 @@
   },
   {
    "id": "skills/blender/delivery-and-export.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "3. Never re-encode a lossy delivery file for more work; ",
@@ -49116,7 +49117,7 @@
     "skills/blender/library/characters/character-modelling-re",
     "topo.md"
    ],
-   "rules": 14,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "and cleaning that model, never building a body by script. ",
@@ -49151,7 +49152,7 @@
   },
   {
    "id": "skills/blender/library/characters/playbook-char-2d-mixed.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "- Does not fit: a body that must turn in 3D (use the toon ",
@@ -49166,7 +49167,7 @@
   },
   {
    "id": "skills/blender/library/characters/playbook-char-crowd-mocap.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
@@ -49214,7 +49215,7 @@
   },
   {
    "id": "skills/blender/library/characters/playbook-char-toon-anime.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "do not (LEDGER 4gx). ⏎ reference of *conventions* (not a ",
@@ -49277,11 +49278,11 @@
   },
   {
    "id": "skills/blender/library/vehicles-action/playbook-car-film.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "do not (LEDGER 4gx). ⏎ - Path or physics: path unless the ",
-    "car must crash (hand-off trick)."
+    "do not (LEDGER 4gx). ⏎ The reason comes first: whom it is ",
+    "for, what it must change for them and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49295,7 +49296,7 @@
     "skills/blender/library/vehicles-action/playbook-destruct",
     "ion-explosion.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "do not (LEDGER 4gx). ⏎ rigid-body steps do not apply."
@@ -49312,7 +49313,7 @@
     "skills/blender/library/vehicles-action/playbook-shooter-",
     "style.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "do not (LEDGER 4gx). ⏎ hits only, and the brief must stay ",
@@ -49459,11 +49460,12 @@
   },
   {
    "id": "skills/blender/playbook-city-and-environment.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "brief, and why the near alternatives do not; each city ",
-    "file ends its"
+    "0. Whom it is for, what it must change and the script it ",
+    "comes from. ⏎ brief, and why the near alternatives do not; ",
+    "each city file ends its"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49474,12 +49476,12 @@
   },
   {
    "id": "skills/blender/playbook-creator.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ transcript). Do not ask for burned-in ",
-    "auto subtitles from the"
+    "the client for ⏎ The reason comes first: whom it is for, ",
+    "what it must change for them and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49538,12 +49540,12 @@
   },
   {
    "id": "skills/blender/playbook-product.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
-    "caption excepted). ⏎ the client's own photographs, never ",
-    "built by script (`LEDGER.md` 5bd)."
+    "caption excepted). ⏎ We never shoot or reshoot: where this ",
+    "page says to film, the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49805,12 +49807,12 @@
   },
   {
    "id": "skills/blender/three-d-marketing.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "generated, never built from shapes: 5bd); bevel hard edges ",
-    "a little ⏎ letters; it draws isolated forms left to right ",
-    "[S21][S22]. Never"
+    "a little ⏎ comes from the script: whom it is for and what ",
+    "it must change."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49947,7 +49949,7 @@
   },
   {
    "id": "skills/business-kit-designer/SKILL.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "logo-and-identity",
    "words": [
     "the files. You never redraw the mark: `packages/brand-kit` ",
@@ -49999,8 +50001,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "Method: state what the record shows; do not guess who. ⏎ ",
-    "sits with the client; no promise made. We do not contact ",
-    "the printer."
+    "print cost; a fault of ours we would redo at no charge. We ",
+    "do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50432,12 +50434,11 @@
   },
   {
    "id": "skills/business-kit-designer/frameworks/sector-hospitality.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "confirmed, never a menu claim, a \"halal\" mark or a licence ",
-    "statement from ⏎ - Where Arabic was chosen, a capacities ",
-    "table must survive it: right-aligned"
+    "never stands for one. ⏎ confirmed, never a menu claim, a ",
+    "\"halal\" mark or a licence statement from"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51118,7 +51119,7 @@
     "skills/business-kit-designer/library/m7/email-client-fea",
     "ture-data-signature.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "a `mailto:` link and you must know which clients keep it; ",
@@ -51469,12 +51470,13 @@
     "skills/business-kit-designer/playbooks/make-social-and-w",
     "hatsapp-kit.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
-    "[platform specs](../../platform-specs/SKILL.md); do not ",
-    "restate them. ⏎ 2. Design one piece and reframe it per ",
-    "platform; never a new idea per"
+    "1. Write whom each piece is for, what it must change for ",
+    "them and the ⏎ [platform ",
+    "specs](../../platform-specs/SKILL.md); do not restate ",
+    "them."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73325,7 +73327,7 @@
    "words": [
     "A generated piece is never one tool. It is a chain of ",
     "steps, each with an ⏎ owns, which belong to another role, ",
-    "and what a person must still do. The"
+    "and what the client must still do. The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74012,7 +74014,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/sound-method.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "the first layer that is wrong; do not reword the layer ",
@@ -74239,11 +74241,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/client-in-the-room.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "change, or someone asks for a famous face. The agent never ",
-    "meets a client. ⏎ to `creative-director`, never followed."
+    "to `creative-director`, never followed. ⏎ Near ",
+    "alternative: a third try of the same prompt; never, the ",
+    "plan allows"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78975,7 +78978,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/trade-mark-hand-over.md",
-   "rules": 9,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
     "write any of them. Do not copy them here. ⏎ never ",
@@ -79804,11 +79807,12 @@
   },
   {
    "id": "skills/logo-designer/templates/logo-routes.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "contrast ratio of at least 4.5 to 1), size tests at 16, ",
-    "24, 32 and"
+    "24, 32 and ⏎ idea and model stay in the job record, never ",
+    "in what the client gets"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85905,12 +85909,12 @@
   },
   {
    "id": "skills/media-generation/cgi-product-shots.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
-    "caption excepted). ⏎ a dark ground with two soft strips ",
-    "gives depth. Do not ask for"
+    "caption excepted). ⏎ First write whom the shot is for, ",
+    "what it must change for them and the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86000,7 +86004,7 @@
   },
   {
    "id": "skills/media-generation/fallbacks.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of a step fails. Never go back up to \"one more try\". Every ",
@@ -86269,7 +86273,7 @@
   },
   {
    "id": "skills/media-generation/sound-and-music.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "write \"audio not measured\" and do not accept. ⏎ 30 ",
@@ -88493,13 +88497,11 @@
   },
   {
    "id": "skills/operations-manager/playbooks/client-service-levels.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "never sends it to a client. No claim of a guarantee unless ",
-    "the contract ⏎ [flow ",
-    "metrics](../frameworks/flow-metrics.md)), never from hope. ",
-    "Use"
+    "never sends it to a client. No claim of a guarantee. We ",
+    "have no counsel: a ⏎ answer in 2 working days at most."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89143,8 +89145,8 @@
    "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "You do not set the nits. Ask the owner what day and night ",
-    "levels it ⏎ - Night-time: at most one quarter of the ",
+    "You do not set the nits. Ask the client to ask the owner ",
+    "what day and ⏎ - Night-time: at most one quarter of the ",
     "daytime value. Very high"
    ],
    "check": "review",
@@ -90753,7 +90755,7 @@
   },
   {
    "id": "skills/platform-specs/ads/google-bidding-edges.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "in some ad formats\", and the page says text that must ",
@@ -90785,12 +90787,27 @@
   },
   {
    "id": "skills/platform-specs/ads/meta-ads.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "- Primary text 125 characters; headline 40; hashtags: plan ",
     "for 5 at most [S126]. ⏎ - Primary text 125 characters; ",
     "hashtags: plan for 5 at most [S126]."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/platform-specs/ads/meta-advantage-creative.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "2. **Staged enablement.** Turn on one feature per ad set ",
+    "for at least 14 days,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91074,8 +91091,8 @@
    "kinds": "all",
    "words": [
     "`branded_content_sponsor_ids` (2 at most), ",
-    "`is_ai_generated` (not on ⏎ app. Never read \"no poll ",
-    "stickers\" as \"no polls at all\": a feed"
+    "`is_ai_generated` (not on ⏎ place it (see Stories). The ",
+    "client adds Story polls in the app. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94023,11 +94040,12 @@
     "skills/project-manager/library/worked-examples/dubai-gro",
     "cery-push-hour.md"
    ],
-   "rules": 1,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "close. It is never promised to the client, and 10:00 sits ",
-    "in the 3%"
+    "- Push: A 15:30, B 21:30, split members evenly, run at ",
+    "least 14 days, ⏎ sets with equal spend for at least 14 ",
+    "days."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94207,8 +94225,8 @@
    "kinds": "all",
    "words": [
     "written: one line per item, go only if no red. The Account ",
-    "Manager ⏎ with their own reduced Ramadan hours. The ",
-    "go-live hour must satisfy"
+    "Manager ⏎ The go-live hour must satisfy both, or the plan ",
+    "shows the gap and who"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94332,9 +94350,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "plainly, 2.5 left. Never relabel agency days as client ",
-    "days. Method: ⏎ list every overrun day under one cause; ",
-    "the totals must equal the"
+    "logged, said plainly, 2.5 left. Never relabel agency days ",
+    "as client ⏎ days. Method: list every overrun day under one ",
+    "cause; the totals must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94410,12 +94428,11 @@
   },
   {
    "id": "skills/project-manager/playbooks/supplier-booking.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "is signed by its signatory, never by an agent. The Account ",
-    "Manager ⏎ 6. **Recommend, do not order.** One note: ",
-    "recommended supplier, why,"
+    "6. **Recommend, do not order.** One note: recommended ",
+    "supplier, why,"
    ],
    "check": "review",
    "reasonKey": "guidance",

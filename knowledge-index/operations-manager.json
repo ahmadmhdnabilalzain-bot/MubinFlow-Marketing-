@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"baa211f254",
+   "hash":"25d6b674d7",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -445,7 +445,7 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"8e52542e8b",
+   "hash":"9c46befba4",
    "tags":[
    "cent","miss","credit","hour","level","reply","arabic","client"
   ],"sections":[
@@ -565,7 +565,7 @@
   ]},
   {"file":
    "ai-agent-operations.md",
-   "hash":"94370e733b",
+   "hash":"a794b76862",
    "tags":[
    "agents","levels","retries","spend","client","release","limits",
    "stopping"
@@ -1138,19 +1138,19 @@
   ]},
   {"file":
    "client-service-levels.md",
-   "hash":"1fbde8eb68",
+   "hash":"e157f6be90",
    "tags":[
-   "tiers","cent","hours","monthly","client","days","service","targets"
+   "cent","client","monthly","days","work","targets","hours","reporting"
   ],"sections":[
    [1,1,"Client service levels, triage and escalation"],
    [22,2,"What an SLA is"],
    [30,2,"Build the sheet, step by step"],
-   [84,2,"Measure and report breaches honestly"],
-   [106,2,"Set each target from the log, and name its attainment"],
-   [128,2,"Hours, the overlap and out-of-hours tier 1"],
-   [146,2,"What we refuse to offer: a credit clause, and the cost …"],
-   [174,2,"Worked example (Sahaab Skin Clinic)"],
-   [189,2,"Failure modes"]
+   [78,2,"Measure and report breaches honestly"],
+   [99,2,"Set each target from the log, and name its attainment"],
+   [121,2,"Hours and review windows"],
+   [130,2,"What we refuse to offer: a credit clause, and the cost …"],
+   [159,2,"Worked example (Sahaab Skin Clinic)"],
+   [174,2,"Failure modes"]
   ]},
   {"file":
    "confirm-resources.md",
@@ -1316,16 +1316,16 @@
   ]},
   {"file":
    "service-levels-arabic.md",
-   "hash":"bf20e8d0ef",
+   "hash":"9478dcf840",
    "tags":[
-   "arabic","lines","targets","reads","english","word","clause","hours"
+   "arabic","lines","reads","english","targets","hours","word","clause"
   ],"sections":[
    [1,1,"Service levels in Arabic and the editor hand-off"],
    [16,2,"Rules for the Arabic lines"],
    [30,2,"The Arabic lines (headline targets)"],
    [48,2,"Hand-off to the arabic-editor"],
-   [58,2,"Choosing"],
-   [74,2,"Traps"]
+   [59,2,"Choosing"],
+   [75,2,"Traps"]
   ]},
   {"file":
    "sign-off-gates.md",

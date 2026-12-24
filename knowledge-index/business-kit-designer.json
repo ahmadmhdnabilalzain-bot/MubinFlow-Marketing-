@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b758591da7",
+   "hash":"d091c849bb",
    "tags":[
    "playbook","frameworks","library","arabic","files","print","cards",
    "read"
@@ -189,9 +189,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"052158808e",
+   "hash":"96bb2fff95",
    "tags":[
-   "arabic","fonts","limits","marks","profile","client","open","file"
+   "arabic","fonts","client","limits","marks","profile","file","open"
   ],"sections":[
    [1,1,"Tools"],
    [8,2,"packages/brand-kit"],
@@ -203,10 +203,10 @@
    [102,2,"Printer and sign-maker sheets"],
    [107,2,"Image and font sources"],
    [117,2,"Client apps"],
-   [125,2,"What the role does not use"],
-   [132,2,"IDML templates (packages/business-kit/src/idml)"],
-   [146,2,"Choosing"],
-   [155,2,"Traps"]
+   [124,2,"What the role does not use"],
+   [131,2,"IDML templates (packages/business-kit/src/idml)"],
+   [145,2,"Choosing"],
+   [154,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -230,7 +230,7 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"bb24ef5c10",
+   "hash":"5987a0b576",
    "tags":[
    "every","file","check","arabic","item","line","note","sheet"
   ],"sections":[
@@ -257,7 +257,7 @@
  {"dir":"examples","files":[
   {"file":
    "hadaf-book-plan.md",
-   "hash":"7177d123c1",
+   "hash":"190e111af7",
    "tags":[
    "pages","proof","method","foil","november","ribbon","slipcase","base"
   ],"sections":[
@@ -281,9 +281,10 @@
   ]},
   {"file":
    "lamsa-printed-error.md",
-   "hash":"be54b4cfd1",
+   "hash":"7719488ad5",
    "tags":[
-   "page","sheet","matches","method","printed","number","opens","proof"
+   "page","printed","sheet","matches","method","client's","number",
+   "opens"
   ],"sections":[
    [1,1,"Example: a printed error, Lamsa Veterinary Clinic"],
    [10,2,"Comparison"],
@@ -335,7 +336,7 @@
   ]},
   {"file":
    "tharwa-card-and-letterhead.md",
-   "hash":"5a0171ff0d",
+   "hash":"ac3a8ed037",
    "tags":[
    "lines","arabic","card","licence","confirmed","contact","english",
    "letterhead"
@@ -517,22 +518,21 @@
   ]},
   {"file":
    "brochure-library.md",
-   "hash":"429c4084cd",
+   "hash":"e506e72ff1",
    "tags":[
-   "page","patterns","arabic","fold","print","line","category",
-   "printer's"
+   "page","patterns","arabic","fold","print","line","category","profile"
   ],"sections":[
    [1,1,"Framework: brochure and profile production notes"],
    [5,2,"When to use it"],
    [17,2,"What is in the library"],
    [35,2,"Formats (codes used in every pattern)"],
    [52,2,"Print classes (the print line of each pattern names one)"],
-   [74,2,"Arabic modes (the Arabic line of each pattern names one)"],
-   [98,2,"Rules"],
-   [114,2,"Using a pattern"],
-   [124,2,"When the standard move is wrong"],
-   [130,2,"Choosing"],
-   [142,2,"Traps"]
+   [75,2,"Arabic modes (the Arabic line of each pattern names one)"],
+   [99,2,"Rules"],
+   [115,2,"Using a pattern"],
+   [125,2,"When the standard move is wrong"],
+   [131,2,"Choosing"],
+   [143,2,"Traps"]
   ]},
   {"file":
    "card-library-commerce.md",
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"6caba6a2e2",
+   "hash":"b01b99828a",
    "tags":[
    "arabic","stock","colour","card","print","finish","type","layout"
   ],"sections":[
@@ -603,7 +603,7 @@
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"0cbd26c5b1",
+   "hash":"500c17623f",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -629,13 +629,13 @@
    [154,3,"P3 Transparent accent card"],
    [163,3,"P4 Two-sided bilingual pair"],
    [173,3,"P5 Edge colour on a plain card"],
-   [182,2,"Trade"],
-   [184,3,"T1 Range line and price-list route"],
-   [194,3,"T2 Catalogue QR on the back"],
-   [203,3,"T3 Product silhouette mark"],
-   [213,3,"T5 Mini card for a sample set"],
-   [223,2,"Choosing"],
-   [232,2,"Traps"]
+   [183,2,"Trade"],
+   [185,3,"T1 Range line and price-list route"],
+   [195,3,"T2 Catalogue QR on the back"],
+   [204,3,"T3 Product silhouette mark"],
+   [214,3,"T5 Mini card for a sample set"],
+   [224,2,"Choosing"],
+   [233,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"3ab572daf1",
+   "hash":"89afb9c0a0",
    "tags":[
    "client","docx","file","indesign","written","formats","idml","marks"
   ],"sections":[
@@ -697,24 +697,24 @@
   ]},
   {"file":
    "kit-spec-table.md",
-   "hash":"5e4ed74bc1",
+   "hash":"fbd057efcc",
    "tags":[
-   "card","item","sheet","printer","printer's","minimums","proof","text"
+   "card","item","sheet","printer's","minimums","printer","proof","text"
   ],"sections":[
    [1,1,"Framework: kit spec by item"],
    [5,2,"When to use it"],
-   [12,2,"Print items"],
-   [34,2,"Arabic type minimums [judgment]"],
-   [44,2,"Common rules"],
-   [61,2,"Digital items"],
-   [72,2,"Proofs every item passes [judgment]"],
-   [83,2,"Worked mini-example"],
-   [89,2,"When the standard move is wrong"],
-   [94,2,"Choosing"]
+   [13,2,"Print items"],
+   [35,2,"Arabic type minimums [judgment]"],
+   [45,2,"Common rules"],
+   [62,2,"Digital items"],
+   [73,2,"Proofs every item passes [judgment]"],
+   [84,2,"Worked mini-example"],
+   [90,2,"When the standard move is wrong"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "print-arithmetic.md",
-   "hash":"c2e9fc7bda",
+   "hash":"616253b91e",
    "tags":[
    "page","sheet","modules","version","leaf","margins","bytes","capacity"
   ],"sections":[
@@ -723,9 +723,9 @@
    [16,2,"Catalogue grid capacity with overhead rows"],
    [47,2,"QR version from payload and modules"],
    [88,2,"Creep, with two leaves on every sheet"],
-   [126,2,"Ramadan and Eid capacity in a schedule"],
-   [138,2,"Traps"],
-   [147,2,"Choosing"]
+   [127,2,"Ramadan and Eid capacity in a schedule"],
+   [139,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "printed-arabic-bars-check.md",
@@ -799,21 +799,21 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"c31836a4f6",
+   "hash":"35b7b7916c",
    "tags":[
-   "menus","capacities","client","page","photography","room","show",
+   "menus","rooms","capacities","client","page","photography","show",
    "client's"
   ],"sections":[
    [1,1,"Framework: sector page, hospitality"],
    [5,2,"When to use it"],
    [12,2,"Lead with the place [judgment]"],
-   [19,2,"Add"],
-   [30,2,"Copy rules"],
-   [37,2,"Credentials"],
-   [43,2,"Layout notes"],
-   [52,2,"Worked mini-example"],
-   [61,2,"When the standard move is wrong"],
-   [71,2,"Choosing"]
+   [20,2,"Add"],
+   [31,2,"Copy rules"],
+   [38,2,"Credentials"],
+   [44,2,"Layout notes"],
+   [53,2,"Worked mini-example"],
+   [62,2,"When the standard move is wrong"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "sector-professional-services.md",
@@ -853,7 +853,7 @@
   ]},
   {"file":
    "sign-arithmetic.md",
-   "hash":"76eda77309",
+   "hash":"488dda0f08",
    "tags":[
    "arabic","colour","sign","both","distance","reading","film","latin"
   ],"sections":[
@@ -862,8 +862,8 @@
    [13,2,"Optical parity of two scripts"],
    [45,2,"One brand colour on vinyl"],
    [60,2,"Spot colour to process (CMYK)"],
-   [72,2,"Traps"],
-   [82,2,"Choosing"]
+   [73,2,"Traps"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "studied-cards.md",
@@ -915,7 +915,7 @@
  {"dir":"library/f2","files":[
   {"file":
    "colour-and-proofs.md",
-   "hash":"fb7db85686",
+   "hash":"e7f256eb95",
    "tags":[
    "colour","proofing","spot","coated","press","swatch","uncoated","cmyk"
   ],"sections":[
@@ -1010,21 +1010,21 @@
   ]},
   {"file":
    "make-exhibition-graphics.md",
-   "hash":"e1d84fdcb2",
+   "hash":"57553b20e6",
    "tags":[
-   "stand","banners","hanging","element","counter","done","roll-ups",
+   "stand","banners","element","hanging","counter","done","roll-ups",
    "size"
   ],"sections":[
    [1,1,"Playbook: make exhibition graphics, roll-ups and banners"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [18,2,"Steps"],
-   [69,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [84,2,"Choosing"],
-   [95,2,"Worked example (invented): Bahar Marine, Dubai"],
-   [107,2,"Effort"],
-   [111,2,"Sourced figures and traps"]
+   [70,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [85,2,"Choosing"],
+   [96,2,"Worked example (invented): Bahar Marine, Dubai"],
+   [108,2,"Effort"],
+   [112,2,"Sourced figures and traps"]
   ]},
   {"file":
    "make-id-and-passes.md",
@@ -1127,7 +1127,7 @@
   ]},
   {"file":
    "print-condition-data-sets.md",
-   "hash":"10902871c3",
+   "hash":"0fd5ee2c35",
    "tags":[
    "coated","film","laminated","proofs","print","stock","matt","names"
   ],"sections":[
@@ -1136,10 +1136,10 @@
    [56,2,"The sets"],
    [90,2,"Laminated work"],
    [118,2,"Pick the set"],
-   [147,2,"Proof control strip"],
-   [170,2,"When the stock is unknown"],
-   [193,2,"Traps"],
-   [206,2,"Not read"]
+   [148,2,"Proof control strip"],
+   [171,2,"When the stock is unknown"],
+   [194,2,"Traps"],
+   [207,2,"Not read"]
   ]},
   {"file":
    "print-processes.md",
@@ -1351,7 +1351,7 @@
   ]},
   {"file":
    "sector-events.md",
-   "hash":"f915d8e291",
+   "hash":"9fb8880c10",
    "tags":[
    "printed","invitation","name","cards","events","client","date","list"
   ],"sections":[
@@ -1517,7 +1517,7 @@
   ]},
   {"file":
    "email-client-feature-data-signature.md",
-   "hash":"e1065b7843",
+   "hash":"e06e0b6b14",
    "tags":[
    "mail","gmail","sets","supported","alias","email","partial","send-as"
   ],"sections":[
@@ -1572,7 +1572,7 @@
   ]},
   {"file":
    "email-signature-clients.md",
-   "hash":"f3b3a05ac0",
+   "hash":"bfc57397bc",
    "tags":[
    "outlook","client","signature","arabic","mail","microsoft","roaming",
    "signatures"
@@ -1580,12 +1580,12 @@
    [1,1,"Email signatures: what each mail client does to them"],
    [21,2,"Limits"],
    [28,2,"Roaming and central signatures"],
-   [63,2,"Client by client"],
-   [89,2,"Arabic"],
-   [98,2,"Ran here"],
-   [105,2,"Worked example (invented)"],
-   [113,2,"Choosing"],
-   [125,2,"Quality gate"]
+   [64,2,"Client by client"],
+   [90,2,"Arabic"],
+   [99,2,"Ran here"],
+   [106,2,"Worked example (invented)"],
+   [114,2,"Choosing"],
+   [126,2,"Quality gate"]
   ]},
   {"file":
    "ghostscript-pdfx-switches.md",
@@ -1649,7 +1649,7 @@
   ]},
   {"file":
    "office-cloud-fonts.md",
-   "hash":"f873361a25",
+   "hash":"4b36653ade",
    "tags":[
    "fonts","arabic","cloud","builds","list","embed","embedding","office"
   ],"sections":[
@@ -1763,39 +1763,39 @@
   ]},
   {"file":
    "hand-off-to-print.md",
-   "hash":"4b9f8a5a3a",
+   "hash":"9a0a634c09",
    "tags":[
-   "proof","file","printer","printer's","item","bleed","done","print"
+   "printer","proof","file","item","printer's","bleed","done","print"
   ],"sections":[
    [1,1,"Playbook: hand off to print"],
    [6,2,"Trigger"],
    [11,2,"Inputs"],
    [19,2,"Steps"],
-   [71,2,"Back-timing a tender"],
-   [87,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [100,2,"Output"],
-   [104,2,"Failure modes"],
-   [109,2,"Effort"],
-   [113,2,"Choosing"],
-   [126,2,"Sourced figures and traps"]
+   [72,2,"Back-timing a tender"],
+   [88,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [101,2,"Output"],
+   [105,2,"Failure modes"],
+   [110,2,"Effort"],
+   [114,2,"Choosing"],
+   [127,2,"Sourced figures and traps"]
   ]},
   {"file":
    "handle-a-printed-error.md",
-   "hash":"a00f6e8eb7",
+   "hash":"82aa537457",
    "tags":[
-   "printed","field","reprint","client","items","cost","every","wrong"
+   "printed","field","reprint","cost","items","client","every","wrong"
   ],"sections":[
    [1,1,"Playbook: handle an error found in printed work"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [16,2,"Steps"],
-   [65,2,"Decision points"],
-   [73,2,"Quality gate"],
-   [80,2,"Output"],
-   [85,2,"Failure modes"],
-   [91,2,"Effort"],
-   [95,2,"Choosing"]
+   [64,2,"Decision points"],
+   [72,2,"Quality gate"],
+   [79,2,"Output"],
+   [84,2,"Failure modes"],
+   [90,2,"Effort"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "make-brochures-and-folders.md",
@@ -1854,25 +1854,25 @@
   ]},
   {"file":
    "make-social-and-whatsapp-kit.md",
-   "hash":"580c535267",
+   "hash":"237dec8af8",
    "tags":[
-   "client","done","text","number","platforms","profile","sizes",
-   "business"
+   "client","done","text","business","number","platforms","profile",
+   "sizes"
   ],"sections":[
    [1,1,"Playbook: make the social and WhatsApp Business kit"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [14,2,"Steps"],
-   [45,2,"Decision points"],
-   [62,2,"Quality gate"],
-   [67,2,"Output"],
-   [71,2,"Failure modes"],
-   [77,2,"Effort"],
-   [81,2,"Choosing"]
+   [48,2,"Decision points"],
+   [65,2,"Quality gate"],
+   [70,2,"Output"],
+   [74,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "make-the-business-card.md",
-   "hash":"0e1fc302b3",
+   "hash":"d65fcdc3c1",
    "tags":[
    "card","faces","client","sheet","done","arabic","sizes","line"
   ],"sections":[
@@ -1987,7 +1987,7 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"5634174607",
+   "hash":"d219f0c191",
    "tags":[
    "client","items","logo","note","order","done","list","stamp"
   ],"sections":[

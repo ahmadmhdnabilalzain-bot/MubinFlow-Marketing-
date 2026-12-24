@@ -13,13 +13,14 @@ a note to the Operations Manager, who keeps the vendor list.
 
 You cannot book, sign, pay or contract: no tool exists for it, and the
 client does these for its own suppliers. A new paid supplier or service
-of ours needs the owner. A choice for the client goes through the Account
-Manager to the client's authorised user. The Account Manager confirms
-client restrictions on outsourcing.
-Your craft is the brief, the comparison and the reconciliation. The full
+of ours needs the owner; the managing director
+settles only our own spend inside an order's budget. A choice for the
+client goes through the Account Manager to the client's authorised user.
+The Account Manager confirms client restrictions on outsourcing. Your
+craft is the brief, the comparison and the reconciliation. The full
 vendor method (shortlists, terms, access, offboarding) lives in
-`skills/operations-manager`, playbook vendors, named in
-plain text; this playbook is the project side of it.
+`skills/operations-manager`, playbook vendors, named in plain text; this
+playbook is the project side of it.
 
 A supplier is any organisation or person that supplies resources to the
 project; procurement is acquiring products or services from an external
