@@ -87,8 +87,9 @@ Rule: open both reports first, every time, before any other theory.
    [judgment].
 5. Request review in the Security issues report when everything is
    fixed. [S125]
-6. Close the hole: patch cause, add monitoring (file-change alerts,
-   login limits, WAF), and add a weekly check of both reports to
+6. Close the hole: the client's people patch the cause and add
+   monitoring (file-change alerts, login limits, WAF; we keep no watch,
+   4rz); add a weekly check of both reports to
    [monitoring](monitoring-report.md).
 
 ## Negative SEO and spam attacks

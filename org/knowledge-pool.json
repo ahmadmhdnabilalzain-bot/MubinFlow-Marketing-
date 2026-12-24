@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637972
+   "bytes": 15638222
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194284
+   "bytes": 11194331
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873141
+   "bytes": 12873188
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836727
+   "bytes": 13836774
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11242785
+   "bytes": 11242942
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121929
+   "bytes": 6121968
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502360
+   "bytes": 10502399
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562469
+   "bytes": 6562557
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148182
+   "bytes": 11148221
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146000
+   "bytes": 10146039
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431728
+   "bytes": 431702
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424277
+   "bytes": 5424324
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487534
+   "bytes": 4487581
   },
   "social-content/rules": {
    "files": 32,
@@ -912,7 +912,7 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1519928
+   "bytes": 1519960
   },
   "logo-and-identity/review-bar": {
    "files": 249,
@@ -920,19 +920,19 @@
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507303
+   "bytes": 1507335
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450500
+   "bytes": 1450532
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554250
+   "bytes": 1554282
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480142
+   "bytes": 1480174
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -15546,9 +15546,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "34b5bff4a19db3ed",
+     "4b7e30f85ebd64f3",
      "craft",
-     13541
+     13532
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -15640,9 +15640,9 @@
      "sahaab-client-brief.md": [
       "Client brief (`client-brief`)",
       "answers; `proposal-draft` v1, as the clinic cam...",
-      "f8910ad04679e650",
+      "ed2f5bea5aefdfdb",
       "order-steps",
-      10172
+      10163
      ],
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
@@ -15990,9 +15990,9 @@
       "package-and-kickoff-choice.md": [
        "Choosing the package and the kickoff format",
        "Use at the end of triage, to decide what to off...",
-       "6999711125243ecb",
+       "5205a1864c71beb6",
        "studies",
-       1315
+       1306
       ],
       "pulse-check.md": [
        "Pulse check at day 14 and day 45",
@@ -16025,9 +16025,9 @@
       "success-plan-sama-travel.md": [
        "Worked example: 30-60-90 plan, Sama Travel (inv...",
        "Sama Travel is an invented tour operator in Abu...",
-       "599aecf30203eac0",
+       "77e87318b5892b69",
        "studies",
-       2970
+       2961
       ],
       "time-to-value.md": [
        "Time to value: the first-value moment per service",
@@ -20656,9 +20656,9 @@
      "qahwa-hadi-website-concept.md": [
       "Website concept (`website-concept`)",
       "his written reply in the account folder",
-      "8605b3b5fcf94fee",
+      "aba4d617af89b1dd",
       "studies",
-      5930
+      6013
      ],
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
@@ -21503,9 +21503,9 @@
      "the-ambition-bar.md": [
       "Playbook: the ambition bar",
       "When you need the three questions, read from \"...",
-      "921956756768a6a6",
+      "2026a61102be1975",
       "craft",
-      6333
+      6399
      ],
      "website-concept-pictures.md": [
       "Playbook: the concept loop, the choice, then mo...",
@@ -21575,9 +21575,9 @@
      "website-concept.md": [
       "Template: website-concept",
       "The concept of a whole website: five landing-pa...",
-      "6ddbbdcee705eca0",
+      "7df56f4a4ac451d9",
       "craft",
-      7147
+      7211
      ]
     },
     "tools.md": [
@@ -29721,9 +29721,9 @@
      "positioning-and-catalogue-case.md": [
       "Worked case: positioning and service catalogue",
       "Verified: 2026-12-10",
-      "9bfb77ea5bae4a91",
+      "9e7a9377a3706156",
       "studies",
-      2747
+      2738
      ],
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
@@ -30251,16 +30251,16 @@
      "positioning-and-catalogue.md": [
       "Playbook: set agency positioning and the servic...",
       "Trigger: a new agency, a quarterly strategy rev...",
-      "8189e7be81a0897c",
+      "692d8b5d4b35bc2a",
       "craft",
-      4044
+      4035
      ],
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "d4ffd77b0fb6f65a",
+      "85d92f6fd6fe3dce",
       "craft",
-      10056
+      10047
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -37745,9 +37745,9 @@
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
       "Read before reviewing any website, landing page...",
-      "dc2d4b674f703235",
+      "5d690e971544ad07",
       "review-bar",
-      9519
+      9551
      ],
      "words-on-screen-and-captions.md": [
       "Words on screen, lettering and captions",
@@ -39109,9 +39109,9 @@
      "penalty-security-recovery.md": [
       "Playbook: manual actions, hacks, spam attacks a...",
       "Trigger: a manual action or security issue appe...",
-      "2eeddb791be9842c",
+      "7495c1bbef64ea1d",
       "craft",
-      10892
+      10941
      ],
      "read-site-audit.md": [
       "Playbook: read the site audit and write the SEO...",
@@ -45504,9 +45504,9 @@
      "frontend-feasibility.md": [
       "Front-end literacy: inspect a live build and ju...",
       "Use when reading a developer's work, the client...",
-      "376db5b3c5aa125a",
+      "607e67272ace936d",
       "craft",
-      7450
+      7433
      ],
      "gsap-to-open-map.md": [
       "GSAP to open tools: the map by technique",
@@ -45602,9 +45602,9 @@
      "premium-brand-sites.md": [
       "Premium brand sites: pick the level yourself",
       "Use at the start of any brand, agency or sales...",
-      "22174ce6aa13b493",
+      "94981771f113924c",
       "craft",
-      5550
+      5547
      ],
      "prerender-and-passkeys.md": [
       "Framework: instant navigation and passkey login",
@@ -45672,16 +45672,16 @@
      "studied-sites.md": [
       "The studied sites: which to open, and the ten p...",
       "Use at the start of any site or landing page, t...",
-      "07c496a75f504988",
+      "b6100deea43c23fd",
       "craft",
-      10948
+      10955
      ],
      "style-materials.md": [
       "A style is its materials",
       "Use when choosing how a site will look and feel...",
-      "3f227e5cfc3a5ffc",
+      "81f4ad1820509571",
       "craft",
-      9807
+      9817
      ],
      "token-governance.md": [
       "Token governance: owner, review, drift, regress...",
@@ -46807,9 +46807,9 @@
       "technique-choice.md": [
        "Choosing the 3D or motion technique for a brief",
        "Verified: 2026-12-14 (links checked; Spline lic...",
-       "fb3176cb54334e63",
+       "5feafc59c84dfc1e",
        "studies",
-       4350
+       4384
       ],
       "web-audio.md": [
        "Sound on the web: Web Audio, autoplay and cues",
@@ -47002,9 +47002,9 @@
       "3d-engine-choice.md": [
        "3D engine and renderer choice",
        "Use when a site needs real-time 3D and you must...",
-       "406aa1b7d0e26769",
+       "17e3d325d6beba57",
        "studies",
-       9464
+       9519
       ],
       "3d-gltf-pipeline.md": [
        "glTF pipeline: Blender to a fast .glb",
@@ -47272,9 +47272,9 @@
       "recurring-stacks-by-site-kind.md": [
        "Recurring stacks, by kind of site",
        "Use when a brief names a kind of site (product...",
-       "693ddcabcfd5a2a3",
+       "0933876f7cfa44da",
        "studies",
-       9015
+       9120
       ],
       "repos-w3.md": [
        "Open-source libraries for creative web (W3)",
@@ -47331,9 +47331,9 @@
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
       "Map: read the brief and discovery sheet, 24; th...",
-      "449673388296b666",
+      "d560b48ab39756d8",
       "order-steps",
-      13113
+      13096
      ],
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
@@ -47352,9 +47352,9 @@
      "domains-dns-hosting.md": [
       "Playbook: domains, DNS, email authentication, c...",
       "Verified: 2026-12-14 (Let's Encrypt, HSTS prelo...",
-      "cef6be14d4e72127",
+      "051577360a24adfd",
       "craft",
-      6892
+      6870
      ],
      "eight-widths.md": [
       "Playbook: render and look at every width of the...",
@@ -47366,9 +47366,9 @@
      "first-screen-category-leader.md": [
       "Playbook: the first screen of a category leader",
       "When you need the parts in order, read from \"A...",
-      "65e95562c79735f8",
+      "8f96b1324f65c7db",
       "craft",
-      5631
+      5717
      ],
      "forms-crm-whatsapp.md": [
       "Playbook: forms to CRM and WhatsApp",
@@ -47387,9 +47387,9 @@
      "hero-first.md": [
       "Playbook: the hero first, reviewed cold",
       "been built; or a built page tests as forgettabl...",
-      "c06f935014dfce99",
+      "f17b2fe38eda917f",
       "craft",
-      7760
+      7749
      ],
      "host-and-domain-setup.md": [
       "Playbook: host and domain guidance for the client",
@@ -48153,9 +48153,9 @@
     "anti-patterns-2.md": [
      "The web never list (part 2: Motion, Copy, Tech,...",
      "Verified: 2026-12-14",
-     "5ccab2aaae00f3b5",
+     "15367e23d242489b",
      "craft",
-     10458
+     10450
     ],
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
@@ -48167,9 +48167,9 @@
     "concept-lessons.md": [
      "Concept lessons",
      "Verified: 2026-12-16. What went wrong with earl...",
-     "d09de0d91ed3088f",
+     "a9f06b0b0505aee4",
      "craft",
-     2164
+     2169
     ],
     "master-guide-2.md": [
      "The master guide (part 2: layout, motion, loadi...",
@@ -48181,9 +48181,9 @@
     "master-guide-3.md": [
      "The master guide (part 3: copy, light, wayfindi...",
      "Verified: 2026-12-14",
-     "aa76bd345c127b9d",
+     "a59d938ebec22f56",
      "craft",
-     5188
+     5195
     ],
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",

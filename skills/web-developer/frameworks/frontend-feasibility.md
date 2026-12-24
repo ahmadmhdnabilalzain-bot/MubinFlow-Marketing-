@@ -79,8 +79,8 @@ break is a reason to change the route, never to say no. Tools:
    element and tells the story alone. Motion and 3D arrive after it.
 2. **Route by brief.** A brand or sales site starts at the top: a
    lazy three.js scene, scroll choreography, a designed fallback
-   ([premium brand sites](premium-brand-sites.md)). Content-heavy,
-   form-heavy or very-low-budget work: CSS and View Transitions,
+   ([premium brand sites](premium-brand-sites.md)). Content-heavy or
+   form-heavy work: CSS and View Transitions,
    then a video loop, then Motion, then a scene. [judgment]
 3. **Weight budgets** (starting numbers, measured in the build):
    hero under 1 MB (poster plus first paint assets); first load under

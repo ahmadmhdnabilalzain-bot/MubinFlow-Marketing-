@@ -110118,9 +110118,8 @@
    "rules": 8,
    "kinds": "website",
    "words": [
-    "mailbox. Never hold a client's domain in an agency account ",
-    "without ⏎ HSTS. Preload only if every subdomain serves ",
-    "HTTPS, with"
+    "mailbox. Never hold a client's domain ⏎ HSTS. Preload only ",
+    "if every subdomain serves HTTPS, with"
    ],
    "check": "review",
    "reasonKey": "guidance",

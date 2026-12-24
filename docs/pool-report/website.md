@@ -20,7 +20,7 @@ token is counted as four characters unless a line says it was measured.
 - Reach every pool file: judge's pages, step guides, unsold pages
 - Ledger 5bu: after the pick the agents finish alone [skip ci]
 
-Ingest journal: 4357 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4383 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -32,7 +32,7 @@ Ingest journal: 4357 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | rules | 31 | 279 KB |
 | craft | 1723 | 10979 KB |
 | taste | 91 | 276 KB |
-| studies | 2822 | 15271 KB |
+| studies | 2822 | 15272 KB |
 | review-bar | 283 | 1484 KB |
 | order-steps | 61 | 422 KB |
 
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415380 | 103845 |
+| stable door prefix (cached) | 415363 | 103841 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

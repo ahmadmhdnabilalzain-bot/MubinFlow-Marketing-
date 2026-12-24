@@ -116,6 +116,8 @@ One set was turned down; the new five differ from it.
   comes from `website-concept-pictures`, and Blender only where the
   client's own bag must keep its exact shape.
 - Fallback: Not applicable: no 3D on the page.
+- Depth: a short film of the drum roasting, from the client's own
+  footage (5bb).
 - Weight: before the first words and picture show, under 1.5 MB, the
   concept's own budget.
 

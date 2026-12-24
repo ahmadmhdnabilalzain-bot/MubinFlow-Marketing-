@@ -47,3 +47,27 @@ session: pages met are passed on, not mended here.
 
 ## Hunt
 
+Looked for: the rules above by word search over skills/, evals/ and org/,
+then by reading each candidate whole. Not every file of the pool was read.
+
+Mended:
+
+| page | it offered | it now says |
+| --- | --- | --- |
+| floor studies and guidelines | a third face; a page MB cap | two; no cap |
+| six web-developer playbooks, policy | watching, keys, care | theirs |
+| shopify, craft starters | theme or starter as the design | plumbing only |
+| motion-design styles | a retro neon look | a lit grid, no neon |
+| peachweb-tech | a neon stage | not ours |
+| catalogue scroll 50 | mandatory full-page snap | proximity |
+| page patterns, grid reference | rows of rounded cards | pictures, apps |
+| web-library tag list | loading screen, locking snap | studied only |
+| SEO playbooks, core web vitals | taking DNS or host access | theirs |
+| store and CMS playbooks | monthly care as our work | theirs |
+| web3d rubric | page weight cap | first view |
+
+Checks: eight held answers in tools/lib/settled-lines.mjs. They find the
+plain wordings only; other wordings need a reader.
+
+Passed to the drawn-picture session: three pages. Left to the website
+conflicts session: skills/web-blocks.

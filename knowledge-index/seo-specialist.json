@@ -2222,7 +2222,7 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"7c3754a7d5",
+   "hash":"f0cd138cf8",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
@@ -2230,16 +2230,16 @@
    [14,2,"What a senior does first"],
    [30,2,"Manual action: steps"],
    [68,2,"Hacked site: steps"],
-   [94,2,"Negative SEO and spam attacks"],
-   [112,2,"Decision points"],
-   [123,2,"UAE notes"],
-   [133,2,"Quality gate"],
-   [140,2,"Settings read from Google, 2026-12-14"],
-   [162,2,"Advanced methods"],
-   [179,2,"Choosing"],
-   [193,2,"Failure modes"],
-   [202,2,"Worked example: Daleel Home Care (fictional)"],
-   [214,2,"Effort"]
+   [95,2,"Negative SEO and spam attacks"],
+   [113,2,"Decision points"],
+   [124,2,"UAE notes"],
+   [134,2,"Quality gate"],
+   [141,2,"Settings read from Google, 2026-12-14"],
+   [163,2,"Advanced methods"],
+   [180,2,"Choosing"],
+   [194,2,"Failure modes"],
+   [203,2,"Worked example: Daleel Home Care (fictional)"],
+   [215,2,"Effort"]
   ]},
   {"file":
    "read-site-audit.md",

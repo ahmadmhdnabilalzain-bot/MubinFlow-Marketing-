@@ -1888,7 +1888,7 @@
   ]},
   {"file":
    "frontend-feasibility.md",
-   "hash":"fe3bf5203f",
+   "hash":"e611a4bf0f",
    "tags":[
    "page","budget","scripts","reading","build","hard","plan","done"
   ],"sections":[
@@ -2106,9 +2106,9 @@
   ]},
   {"file":
    "premium-brand-sites.md",
-   "hash":"a0ac34cb5b",
+   "hash":"def1935ad2",
    "tags":[
-   "scene","sites","take","never","brand","first","premium","hero"
+   "scene","sites","take","brand","never","page","first","premium"
   ],"sections":[
    [1,1,"Premium brand sites: pick the level yourself"],
    [10,2,"The rule"],
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"3cd03edb27",
+   "hash":"ee03a355f4",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -2278,9 +2278,9 @@
   ]},
   {"file":
    "style-materials.md",
-   "hash":"5a4b3fd23a",
+   "hash":"240b56cac8",
    "tags":[
-   "materials","colour","motion","page","texture","type","image","word"
+   "materials","colour","motion","page","texture","type","image","client"
   ],"sections":[
    [1,1,"A style is its materials"],
    [16,2,"The principle"],
@@ -4632,7 +4632,7 @@
   ]},
   {"file":
    "technique-choice.md",
-   "hash":"3ab00fb1fc",
+   "hash":"54c3a8102f",
    "tags":[
    "rungs","fallback","frameworks","motion","traps","first","live","pick"
   ],"sections":[
@@ -4640,7 +4640,7 @@
    [17,2,"The ladder"],
    [44,2,"Choosing"],
    [72,2,"Misfits and traps"],
-   [85,2,"Quality gate"]
+   [86,2,"Quality gate"]
   ]},
   {"file":
    "web-audio.md",
@@ -5024,7 +5024,7 @@
   ]},
   {"file":
    "3d-engine-choice.md",
-   "hash":"1a074452f4",
+   "hash":"545c29dbe7",
    "tags":[
    "scene","engine","three","imports","canvas","const","asset","webgpu"
   ],"sections":[
@@ -5037,7 +5037,7 @@
    [154,2,"Spline and no-code scenes"],
    [168,2,"Quality gate"],
    [175,2,"Choosing"],
-   [188,2,"Fits and does not fit"]
+   [189,2,"Fits and does not fit"]
   ]},
   {"file":
    "3d-gltf-pipeline.md",
@@ -5602,9 +5602,9 @@
   ]},
   {"file":
    "recurring-stacks-by-site-kind.md",
-   "hash":"a7d6208dee",
+   "hash":"fdeef98ab7",
    "tags":[
-   "scroll","site","page","default","engine","ideas","three","trap"
+   "scroll","page","site","default","engine","ideas","three","trap"
   ],"sections":[
    [1,1,"Recurring stacks, by kind of site"],
    [16,2,"The rule behind all of it"],
@@ -5614,13 +5614,13 @@
    [71,2,"4. Technology product page"],
    [81,2,"5. Vehicle, workshop, showroom"],
    [87,2,"6. Restaurant, café, hospitality"],
-   [92,2,"7. Campaign game"],
-   [101,2,"8. Consumer store"],
-   [108,2,"Kinds with no teardown playbook"],
-   [145,2,"Picking an engine when it is not Three.js"],
-   [158,2,"Arabic and right to left"],
-   [166,2,"Fits and does not fit"],
-   [173,2,"Choosing"]
+   [93,2,"7. Campaign game"],
+   [102,2,"8. Consumer store"],
+   [109,2,"Kinds with no teardown playbook"],
+   [147,2,"Picking an engine when it is not Three.js"],
+   [160,2,"Arabic and right to left"],
+   [168,2,"Fits and does not fit"],
+   [175,2,"Choosing"]
   ]},
   {"file":
    "repos-w3.md",
@@ -5754,7 +5754,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"12402271e0",
+   "hash":"b47ab02cee",
    "tags":[
    "pages","site","default","brand","hero","build","client","client's"
   ],"sections":[
@@ -5813,7 +5813,7 @@
   ]},
   {"file":
    "domains-dns-hosting.md",
-   "hash":"bed5e4d22c",
+   "hash":"5fa6daafd5",
    "tags":[
    "record","hosting","read","every","cname","domains","hsts","preload"
   ],"sections":[
@@ -5841,9 +5841,9 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"c2c494326e",
+   "hash":"0e3702e45e",
    "tags":[
-   "products","screen","headline","buttons","first","live","hero","lines"
+   "products","screen","headline","live","buttons","first","hero","lines"
   ],"sections":[
    [1,1,"Playbook: the first screen of a category leader"],
    [7,2,"Trigger"],
@@ -5851,11 +5851,11 @@
    [24,2,"Anatomy"],
    [56,2,"Product visual rules"],
    [68,2,"Coming soon, without weakening the hero"],
-   [86,2,"Decision points"],
-   [97,2,"Quality gate"],
-   [112,2,"Failure modes"],
-   [120,2,"Output"],
-   [126,2,"Effort"]
+   [88,2,"Decision points"],
+   [99,2,"Quality gate"],
+   [114,2,"Failure modes"],
+   [122,2,"Output"],
+   [128,2,"Effort"]
   ]},
   {"file":
    "forms-crm-whatsapp.md",
@@ -5885,7 +5885,7 @@
   ]},
   {"file":
    "hero-first.md",
-   "hash":"a407dac019",
+   "hash":"7ce0b55ba5",
    "tags":[
    "hero","reviewed","page","answers","first","idea","cold","headline"
   ],"sections":[
