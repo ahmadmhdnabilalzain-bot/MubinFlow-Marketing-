@@ -42258,8 +42258,8 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "packages/spec-cost/tests/spec-cost.test.ts",
-    "packages/worker-service/tests/month-runs.test.ts"
+    "packages/package-plan/tests/sizes.test.ts",
+    "packages/spec-cost/tests/spec-cost.test.ts"
    ]
   },
   {

@@ -16923,11 +16923,9 @@
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
     "short\", ⏎ \"becomes\": \"QR at most 14 mm, short link\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/settled-card.test.ts"
    ]
   },
   {
@@ -17471,11 +17469,9 @@
     "\"word count alone refuses a headline (4zc).\" ⏎ \"At most 7 ",
     "words. A platform's own character field\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/taste-exclaim.test.ts"
    ]
   },
   {
@@ -35057,11 +35053,9 @@
     "/** Share of a package that the study may move, at most. ",
     "*/"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/package-plan/tests/sizes.test.ts"
    ]
   },
   {
@@ -35420,8 +35414,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// Instagram takes no caption on a story (connect-meta ",
-    "refuses one)."
+    "// Our connector sends no caption on a story (connect-meta ",
+    "refuses)."
    ],
    "check": "code",
    "evidence": [
@@ -42940,7 +42934,8 @@
    "kinds": "all",
    "words": [
     "// nothing the client said never to say. A reader of ",
-    "claims looks at the ⏎ // look for, never shown to anyone)"
+    "claims looks at the ⏎ // Claim words we look for, never ",
+    "shown to anyone. These are refused"
    ],
    "check": "review",
    "reasonKey": "guidance",
