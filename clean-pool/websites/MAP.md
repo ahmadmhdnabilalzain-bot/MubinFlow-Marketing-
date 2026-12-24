@@ -42,7 +42,8 @@ names has no page yet.
 
 Merge the branch `claude/w-clean-pool-entry` first. Write what you ran and
 what you saw in a file outside the pool, commit it (the commit carries your
-`Claude-Session` line), then run, and commit `clean-pool/entries.json`:
+`Claude-Session` line) on its own, never inside a merge commit (it is then
+refused: "names no commit"). Then run, and commit `clean-pool/entries.json`:
 
 ```
 node tools/clean-pool-entry.mjs add <page> --writer <session> --tried <file>
