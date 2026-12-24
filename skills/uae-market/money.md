@@ -7,9 +7,9 @@ Read when showing prices, VAT or currency.
 - Currency: UAE dirham (AED), divided into 100 fils. It has been pegged
   to the US dollar since February 2002 at 1 USD = AED 3.6725 [S58];
   the Central Bank page, updated 10 Dec 2026, shows 3.6725.
-- VAT is 5% [S29]. Advise inclusive consumer prices; not
-  confirmed as a legal rule [judgment]. The law as read does not set
-  it: see the consumer protection file in
+- VAT is 5% [S29]. Show consumer prices with
+  VAT included: press reports say the VAT executive regulation asks it
+  [unverified]; see the consumer protection file in
   [compliance](../compliance/SKILL.md). Reported penalty amounts
   conflict, so quote none [S30].
 - Consumer-law rules on invoices and price display sit in the
@@ -61,8 +61,8 @@ never show notes torn, burnt or defaced; use props marked as such.
   Arabic copy. One style per asset.
 - Inclusive or exclusive price: consumer-facing offers inclusive;
   a client's trade and B2B quotes show net and VAT lines (the agency
-  charges none). Not a legal rule;
-  the consumer-protection file says what the law asks.
+  charges none); the
+  consumer-protection file says what the law asks.
 - Quote in AED always; show a dollar figure only as a second line
   for an international buyer, using the 3.6725 peg.
 

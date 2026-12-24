@@ -13,8 +13,8 @@ Term "iftar garden" (Arabic and English summed, UAE, one daily series).
 
 | Weeks | Last year | This year | Ratio |
 |---|---|---|---|
-| D-28 to D-22 | 2.0 | 2.2 | 1.10 |
-| D-21 to D-15 | 3.1 | 3.3 | 1.06 |
+| D-35 to D-29 | 2.0 | 2.2 | 1.10 |
+| D-28 to D-22 | 3.1 | 3.3 | 1.06 |
 
 A planner compares the same Gregorian weeks of 2026 (mean 1.4) and
 reads 3.3 / 1.4 = 2.36, "rising". On D the ratio is 1.06 and 1.10:

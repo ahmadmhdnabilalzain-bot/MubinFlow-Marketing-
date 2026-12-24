@@ -54,20 +54,20 @@ and the finished UAE deliverable.
   one line naming the supplier option as passed on.
 - A two-country brief with a count per country. A launch plan asks for
   post counts and budgets for the UAE and a neighbour. Strike the
-  neighbour. Give the UAE counts and, for a social package only (4vf), its
-  price in full, and
-  the one line. Do not split or scale the totals to leave room.
+  neighbour. Give the UAE counts and the one line; no figure is stated
+  (5ca): the client is shown the price before paying. Do not split or
+  scale the totals to leave room.
 - A foreign time zone or tax rate. A client asks what time to post for
   an overseas audience, and what tax goes on that invoice. Strike both.
   Give the UAE posting window and the UAE VAT display from
   [money](money.md). Never state a foreign offset or rate.
 - A UAE client with an imported brand. A Dubai shop sells a brand made
   elsewhere to UAE shoppers on UAE platforms. In scope: the buyer, the
-  platform and the law are the UAE's. Plan, write and price it fully;
+  platform and the law are the UAE's. Plan and write it fully;
   mention the origin only as a story point.
 - Rights priced for UAE use only. A client wants image rights for a
-  campaign that may later run elsewhere. Price and state the rights for
-  UAE use only, with the territory written as the UAE. A wider territory
+  campaign that may later run elsewhere. State the rights for UAE
+  use only, with the territory written as the UAE. A wider territory
   is a separate request, outside scope, passed on in one line.
 
 ## Choosing

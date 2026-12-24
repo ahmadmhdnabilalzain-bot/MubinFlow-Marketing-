@@ -99,10 +99,9 @@ Say "estimate" on every one of these in client documents.
 
 ## Release timing in Ramadan
 
-Release social posts and email offers after iftar; SMS and WhatsApp
-promotion stays inside 09:00 to 18:00. Keep the end date movable with
-the moon. See
-[working week](working-week.md) for the hour.
+Release social posts after iftar (and the client's own email offers); SMS
+and WhatsApp promotion stays inside 09:00 to 18:00. Keep the end date
+movable with the moon. See [working week](working-week.md) for the hour.
 
 ## Choosing the plan for a moving date
 

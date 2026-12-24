@@ -23,8 +23,8 @@ use them. General facts live in the shared packs: see
   behaviour differs: conversion, average order and repeat rates by
   language from the client's own data. Arabic is the official language;
   English is used widely; Urdu, Hindi, Malayalam, Bengali and Farsi
-  are widely spoken [S27]. Check the client's mix before deciding on
-  Arabic, English and others.
+  are widely spoken [S27]. The languages of a piece are the client's
+  answer at the order; the mix informs what we suggest.
 - Male-heavy population: interest and offer testing by gender matters
   for categories such as laser, coffee and tax advisory; do not default
   to women-only targeting.

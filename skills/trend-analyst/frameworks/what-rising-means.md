@@ -105,11 +105,12 @@ Gulf` (built in [speed and timing](speed-and-timing.md)). Never round
 
 ## A watch row names its one figure
 
-A sign alone (one source kind) is written as a sign: the count, the
-span, the one figure that would make it rising and the re-read. Seen
-on 3 accounts in 6 days: it moves to rising only when the search ratio
-reaches 2.0 with three days above, or the posts rule holds across 14
-days. Write one of the two, not "keep watching".
+A sign alone (one source kind) is written as a sign: the count, the span,
+the one figure that would make it rising and the re-read. Seen on 3
+accounts in 6 days: it moves to rising only when a second kind of source
+meets its rule too (for search, the ratio at 2.0 with three days above;
+for posts, the rule across 14 days). Write one of the two, not "keep
+watching".
 
 ## When the standard move is wrong
 

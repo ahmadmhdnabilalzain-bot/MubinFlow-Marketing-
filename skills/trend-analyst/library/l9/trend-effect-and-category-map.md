@@ -34,7 +34,7 @@ Steps:
 4. Separate paid from organic columns (trend-formats-and-paid).
 5. Write what else moved: a sale, a holiday, a rival's campaign.
 6. Report as "up X% against the baseline of Y, window Z; other
-   changes: ...; no cause claimed" unless step 3 or 4 of the ladder
+   changes: ...; no cause claimed" unless step 4 of the ladder
    was run.
 
 Starting point: rung 2 for any ride with a sum; rung 1 for a free

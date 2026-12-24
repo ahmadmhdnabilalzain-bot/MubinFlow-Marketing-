@@ -65,8 +65,8 @@ Rules [judgment unless tagged]:
 Needs the client's signed-in yes: any paid media sum; nothing here
 is bought.
 Trap: boosting to rescue a trend post that did not work. When to
-depart: an event day with a fixed start; a tiny test sum bought early
-is fine if the post is ready.
+depart: an event day with a fixed start; a tiny test sum asked for
+early, with the client's yes, is fine if the post is ready.
 
 ## Search capture
 
@@ -84,7 +84,8 @@ can catch some of it [judgment].
 4. Give a video or a page the term in the title and first line; a
    post on the platform is found by the platform's search
    (social-search).
-5. Review in 7 days: if the series fell, retire the page's banner,
+5. Review in 7 days: if the series fell, tell the client to retire
+   the page's banner,
    keep the page if it answers a lasting question.
 
 The seo-specialist and ai-search packs hold the page work and the

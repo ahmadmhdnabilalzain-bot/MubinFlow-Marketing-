@@ -20,7 +20,8 @@ saying no. All figures are invented. Follows the
   accounts (five leaders of the field in Dubai and one nearest-field
   account), 121 posts since 2026-12-14, all lists complete; the
   TikTok region feed and hashtag search for beauty and personal care
-  on 2027-01-06 and 2027-01-09; the market pack's
+  on 2027-01-06 and 2027-01-09 (that route is held, 4ic: a watch made
+  while it is held writes it as not read); the market pack's
   calendars, read 2027-01-10.
 - Sources not read: sounds trending for the Emirates (no route);
   rivals' adverts (read monthly through the library routes); comments (read only

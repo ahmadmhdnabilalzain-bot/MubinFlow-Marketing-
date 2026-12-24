@@ -126,8 +126,9 @@ Worked case, Lamsa Furniture: a sound seen Wed 09:00 at 6 posts, up
 from 2 a day earlier (about 3 times a day, two accounts the client
 follows, none the field's leaders). Stage Rise. Row and screen to 12:00,
 a still from a template 6 hours (Wed 12:00 to 18:00), check 4 hours
-(Thu 09:00 to 13:00): `ride`, by Thu 13:00 Gulf, sound
-cleared for paid use or a substitute named. Had it been seen on Thu
+(Thu 09:00 to 13:00). One kind of source is a sign, not rising: a
+labelled test in an open slot, by Thu 13:00 Gulf, sound cleared for
+paid use or a substitute named. Had it been seen on Thu
 14:00 the make would meet Friday's half day and the by hour would fall
 on Monday; if that is past the window end, `pass`.
 

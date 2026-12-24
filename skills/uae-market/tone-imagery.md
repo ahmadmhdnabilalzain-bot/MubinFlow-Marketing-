@@ -30,7 +30,8 @@ Read when writing or reviewing copy, visuals or video. The reasons are in
 ## Tone dials [judgment]
 
 - Formal-warm in Arabic; plain and friendly in English.
-- Use "Ramadan Kareem" before and during the month; "Eid Mubarak" for
+- Use "Ramadan Kareem" once the month is announced (never on a
+  forecast) and during it; "Eid Mubarak" for
   Eid. National Day: "Eid Al Etihad" is the official name [S6].
 - Humour: keep to wordplay; avoid religion, nationality and gender
   jokes.

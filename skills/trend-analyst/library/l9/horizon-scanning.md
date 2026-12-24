@@ -70,7 +70,7 @@ match the plan.
 
 - Scan: fits "what should we watch"; does not fit "what do we do on
   Monday". Near alternative: the weekly watch.
-- PESTLE grid: fits sorting a long list for a client meeting; does not
+- PESTLE grid: fits sorting a long list for a client document; does not
   fit finding new signals. Near alternative: the scan.
 - Scenarios: fit a three-year plan with a big bet; do not fit a
   campaign. Near alternative: a single-trend insight.

@@ -51,7 +51,8 @@ UAE one; the UAE rows are often a small sample [judgment].
   from the client's own buyers [judgment].
 - Discovery is the job of social; checkout may sit on a store, a
   marketplace or WhatsApp. Map the path before choosing a format.
-- Live shopping and creator sales: test small, with a tracked code.
+- Live shopping and creator sales (advice only; creators are not yet
+  sold): test small, with a tracked code.
   Platform availability changes; check the platform's own page the
   day you plan, never this file.
 - Trap: counting views as sales; read
@@ -71,8 +72,8 @@ plan.
   post, where a scan is enough.
 - Client-data-led reading: for any budget decision; reports only
   frame the question.
-- Creator-led social commerce: for impulse categories with a
-  visual proof. Misfit: considered, high-ticket buys.
+- Creator-led social commerce (advice only): for impulse categories
+  with a visual proof. Misfit: considered, high-ticket buys.
 - Search-led: for high-intent needs.
 - Why not "the biggest platform": reach is not buying; the
   category's path decides.

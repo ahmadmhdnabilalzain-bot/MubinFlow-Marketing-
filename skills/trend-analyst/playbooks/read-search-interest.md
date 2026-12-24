@@ -21,10 +21,11 @@ Arabic and English; the season.
 3. Run groups of at most 8 per query; 50 terms a group [S2]. Region
    UAE, past 90 days, daily points; save the series. Done when each
    query is saved with its parameters.
-4. Read from that one series: the 7-day mean over the 28-day mean
-   for the rate; the same weeks last year for a fixed season, the
-   same days from the moon event for Ramadan or Eid. Done when each
-   term has a ratio, a season note and a verdict.
+4. Read from that one series: the 7-day mean over the 28-day mean for the
+   rate; the same weeks last year for a fixed season (from a second query
+   of the past five years, weekly points), the same days from the moon
+   event for Ramadan or Eid. Done when each term has a ratio, a season
+   note and a verdict.
 5. Convert to Gulf time (UTC+4): charts of 7 days or shorter use the
    viewer's browser time, 30 days or longer use UTC, and 7 to 30 days
    is not stated [S34602]. Done when the zone is in the saved row.

@@ -37,7 +37,7 @@ Stay within 40 accounts and 600 posts a task.
 ## Reading steps
 
 1. Read each account once: followers, post count.
-2. Read posts since 28 days ago, maximum 60 a handle.
+2. Read posts since 42 days ago (step 4 needs both spans), maximum 60 a handle.
 3. Ask the measures for posts a week by kind and the median views over
    followers by kind.
 4. A kind is moving when its share of the last 14 days is at least
@@ -61,7 +61,7 @@ Stay within 40 accounts and 600 posts a task.
 
 ## Worked mini-example
 
-Rimal Roastery. Five leaders' accounts, 28 days, 164 posts read
+Rimal Roastery. Five leaders' accounts, 42 days, 164 posts read
 (`complete` true for four, false for one that is cut at 40). Reels
 were 31 per cent of posts in the earlier 28 days and 58 per cent in the
 last 14. Pour-over reels: 12 posts, median views over followers 0.21

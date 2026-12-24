@@ -113,7 +113,8 @@ only; Dr Reem reads it.
 ## Traps
 
 - Testing rank from a logged-in account that follows the client: the
-  post shows first for you only. Test from a clean account.
+  post shows first for you only. Test signed out, or from an account
+  that does not follow them.
 - A suggestion that shows for one account's history is not a public
   suggestion: repeat on a second account.
 - Alt text and captions in one language only.

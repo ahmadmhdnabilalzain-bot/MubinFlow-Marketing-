@@ -64,6 +64,7 @@ uses a meme about a faith, a ruler or a tragedy.
   (a cafe's queue); does not fit a new brand with no followers.
   Near alternative: a creator's own take (advice only;
   see creator-trend-partnership).
-- Skip: fits any meme in saturation, irony or residue.
+- Skip: fits any meme in saturation or residue, and irony unless the
+  brand is self-aware.
 - Rights check first: any meme that is a film or music clip; use
   rights-in-trends before the brief.

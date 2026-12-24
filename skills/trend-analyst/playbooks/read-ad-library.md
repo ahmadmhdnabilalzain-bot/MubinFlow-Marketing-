@@ -68,8 +68,8 @@ Page, the audience and the month.
   performer, possibly neglected. Do not call it a winner [judgment].
 - A rival shows a before-and-after or a price anchor: report it with
   its risk flag; it may be non-compliant [S22].
-- No rival runs ads: say so; widen to the adjacent brand and to other
-  platforms' own libraries.
+- No rival's ad is seen in the library: say so ("not seen"); widen to the
+  adjacent brand and to other platforms' own libraries.
 - The client says "copy the leader": give the principle and the swap
   test, not the execution.
 

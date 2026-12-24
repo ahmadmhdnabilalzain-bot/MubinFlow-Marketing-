@@ -20,7 +20,8 @@ read at set-up. All figures are invented. Follows the
   leaders of the field in Dubai, two nearest-field accounts), 164
   posts since 2026-11-16, one list cut at 40 posts (`complete`
   false); the TikTok region feed and hashtag search for food and
-  drink on 2026-12-09 and 2026-12-12; the video chart for
+  drink on 2026-12-09 and 2026-12-12 (that route is held, 4ic: a watch
+  made while it is held writes it as not read); the video chart for
   the region, titles only, daily; the market pack's calendars, read
   2026-12-13.
 - Sources not read: a list of trending sounds for the Emirates (no

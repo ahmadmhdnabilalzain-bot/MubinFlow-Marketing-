@@ -23,8 +23,9 @@ UAE, and treat Gulf and other dialects as different
 
 ## The week and the day
 
-- Friday is a short working day with prayers at midday; weekends are
-  Saturday and Sunday for most [judgment]. A signal seen on Thursday
+- Friday is a short working day with prayers at midday; government
+  weekends are Saturday and Sunday, and private firms choose their own
+  ([working week](../uae-market/working-week.md)). A signal seen on Thursday
   night is read on Friday morning: write the ride's "by" hour with that.
 - Gulf time is UTC+4 all year; there is no daylight saving. Charts of
   30 days or longer use UTC [S1].
@@ -37,8 +38,8 @@ UAE, and treat Gulf and other dialects as different
 - The market pack holds the fixed, moving and sport-and-culture
   calendars. This role adds what they lack: sporting finals, sales
   windows, festivals, found by the daily scan, written with a source
-  and "to confirm" until the organiser says; a person accepts them
-  into the calendar file.
+  and "to confirm" until the organiser says; they enter the calendar
+  file once the organiser's page says it.
 - Moon dates: window plus three days of slack; never one day before the
   announcement.
 - Retail days of Western origin matter for the expatriate and retail

@@ -18,8 +18,8 @@ count it as "no".
 2. Does it mock or make light of the state, its rulers, emblems,
    flag, army or police, or put a ruler's image, the flag or an
    emblem to commercial use? A plain celebration of a national moment
-   in the client's own words and colours is not a stop: it goes to a
-   person with the national-symbols rules of the `compliance` pack.
+   in the client's own words and colours is not a stop: it is
+   checked against the national-symbols rules of the `compliance` pack.
 3. Does it make light of death, illness, disaster, war or a named
    conflict, or use a tragedy for attention?
 4. Does it mock a nationality, a tribe, a sect, a group, women or

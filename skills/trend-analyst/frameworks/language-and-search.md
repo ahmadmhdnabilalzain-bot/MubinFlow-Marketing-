@@ -70,7 +70,7 @@ which language the post is in.
 - Arabic-first audience: run Arabic first with the variant sum; the
   English series is the second opinion.
 - Young bilingual audience: run both and write the mix; one post per
-  language, not one mixed caption.
-- Community audience (Hindi, Urdu, Tagalog): name the group and have
-  a reader of that language screen the lyrics.
+  language the client chose, not one mixed caption.
+- Community audience (Hindi, Urdu, Tagalog): name the group and ask
+  the client to have a reader of that language screen the lyrics.
 - One-language trend: send it for that audience only.

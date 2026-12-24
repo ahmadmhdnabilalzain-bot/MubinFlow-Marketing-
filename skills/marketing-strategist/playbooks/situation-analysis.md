@@ -50,7 +50,8 @@ CRM or booking records.
    factor of 2 or the gap is explained.
 4b. **Costed reach test.** For a niche, a platform's reach figure is
    relative size, not people. Do not size the audience from it.
-   1. Run a small costed reach test: a stated spend over a stated
+   1. Propose a small costed reach test, run only once the client
+      approves the spend: a stated spend over a stated
       number of days, and the unique people it reached (from the
       platform's own reach count for that campaign).
    2. Cost per person = spend over unique people. Note the average
@@ -77,9 +78,10 @@ CRM or booking records.
 7. **Profile competitors.** Run the
    [competitor playbook](competitor-analysis.md). Done when five to
    eight rivals are mapped with offers, live ads and share of search.
-8. **Check the company.** Send the owner or operator written questions in the
-   app on capacity, margin per product, best customers, what they refuse to do
-   and the sales process. Done when you know the unit economics that bound the
+8. **Check the company.** Read capacity, margin per product, best
+   customers, what they refuse to do and the sales process from the intake
+   talk and their files; ask in the open talk for what is missing, and mark
+   the rest assumed. Done when you know the unit economics that bound the
    plan: contribution per sale, capacity and payback (method in the
    [measurement](../../measurement/SKILL.md) pack, unit economics file).
 9. **Write the diagnosis.** Name the one to three obstacles that
@@ -159,5 +161,5 @@ wrong in a stated way. The goal arithmetic appears on page one.
 ## Effort
 
 Two to four working days for a new account; one day for a refresh.
-Interviews and data access are the usual delay: request them on day
-one.
+Data access is the usual delay: ask for it on day one. Interviews,
+if any, are the client's own to run.

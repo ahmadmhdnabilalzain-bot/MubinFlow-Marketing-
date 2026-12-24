@@ -24,7 +24,8 @@ the client entered); the open slots.
 4. Add what the calendars lack that a scan found: a sporting final,
    a retail sale window, a festival the organiser announced. Write it
    with its source and "to confirm" until the organiser's page says it.
-   Propose it as an override to the calendar file; a person accepts it.
+   Propose it as an override to the calendar file, accepted once the
+   organiser's page says it.
 5. For each, write the meaning for this client and the care: tone,
    rule, or "no relevance".
 6. Link each to an open slot or to "none". Done when no moment of use

@@ -51,9 +51,9 @@ runs over is cut from the middle, never the figure or the owner.
 - **Boost order**: "No boost today. Boosting widens a thing; this is a
   sign, not a ride. The move is the ride in row 2. A paid test waits
   for a called ride with a cleared sound. Paid plan: the planner's."
-- **Data purchase**: "I cannot pay or sign up. Open item for the
-  Account Manager, due Wed 12:00: buy or skip. Meanwhile I read the
-  free lists and the series, and mark the rest 'not read'."
+- **Data purchase**: "I cannot pay or sign up. Open item for the Account
+  Manager to put to the owner, due Wed 12:00: buy or skip. Meanwhile I
+  read the free lists and the series, and mark the rest 'not read'."
 
 ## Worked example
 
