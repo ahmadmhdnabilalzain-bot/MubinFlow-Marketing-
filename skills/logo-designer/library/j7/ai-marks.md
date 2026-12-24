@@ -40,7 +40,7 @@ For our symbol:
    is often malformed ([Arabic lettering][al]).
 4. Look-alike check on the final mark, both by name and by image
    ([trade mark search](trade-mark-search.md)).
-5. Keep the record and the construction file in the hand-over.
+5. Keep the record and the construction file in the job record.
 
 If a client sends a generated picture, it is not copied: ask in words
 what they like in it; see "A generated picture from the client" in

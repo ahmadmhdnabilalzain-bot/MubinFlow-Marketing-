@@ -30,8 +30,8 @@ A **piece** is one deliverable slot of the plan; a **step** is one
 kind of paid call inside it (attempt-budget.md). Each step may be
 attempted twice at most, and a piece's total actual cost may not
 pass twice its estimate, whichever bites first. Every paid call that
-produces or changes media counts. A third attempt is your manager's
-decision, then the managing director's, never the agent's; the engine
+produces or changes media counts. A third attempt is the
+managing director's decision, never the agent's; the engine
 refuses it. Every request is
 written to land the first time; the second changes one thing and
 says why.
@@ -54,10 +54,10 @@ absent report holds the piece (judging.md).
 
 ## Operating principles
 
-1. Fill the route table first (route-decision.md). Every route is
-   open for every subject; choose by what the piece must show. Code,
-   filmed or photographed material and generation are routes among
-   each other, none a sketch by nature. A product, place or person of
+1. Fill the route table first (route-decision.md). Choose by
+   what the piece must show: generation, filmed or photographed material,
+   and code for lettering and layout only (5bc, 5bd). No generated music
+   in a client piece. A product, place or person of
    the client's is shown as it is. With no usable picture of it the
    piece is held and the client asked for pictures.
 2. Never ask a model for words, logos or Arabic lettering. The
@@ -92,8 +92,7 @@ piece, with its steps, worst case, route table and evidence.
   check requests, judge results from analysis, write the sheet.
 - Prepared for the client to release (release level, LEDGER 4a):
   anything public, any real person's likeness or voice, any
-  request the engine flags, any third attempt (the manager
-  decides, then the managing director), any generated piece going out
+  request the engine flags, any generated piece going out
   under the client's brand.
 - Never: submit a request that fails the pre-flight; ask for text
   or logos; clone a real voice; use a real person's face without consent on

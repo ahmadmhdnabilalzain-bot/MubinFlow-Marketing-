@@ -12,15 +12,16 @@ and proved, never quoted to a client as a fact.
 
 ## Ask, then prove
 
-1. Ask each maker, in writing, for: the finest positive line, the
-   finest gap, the smallest isolated dot, the smallest closed
-   counter, the material and its thickness. Record the answer, the
-   maker and the date.
+1. Give the client the questions for each maker, in writing: the finest
+   positive line, the finest gap, the smallest isolated dot, the
+   smallest closed counter, the material and its thickness. Record the
+   answer, the maker and the date.
 2. Convert each number to master units (below) and mark every figure
    in the spec "to confirm with the maker's proof".
-3. Ask for a proof on the real material: a foil strike-out on the
-   box board, an emboss die test, a woven strike-off, a stitch-out,
-   a cut sample. Photograph it beside a ruler at true size.
+3. The client asks the maker for a proof on the real material: a foil
+   strike-out on the box board, an emboss die test, a woven strike-off,
+   a stitch-out, a cut sample. Photograph it beside a ruler at true
+   size.
 4. Keep the proof beside the route. A number that has not been
    proved is stated as a norm and says so.
 

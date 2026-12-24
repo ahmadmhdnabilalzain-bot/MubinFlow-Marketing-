@@ -26,7 +26,7 @@ director`. The discovery answers for the logo package.
   social, print, packaging, uniform), smallest and largest size
 
 ## Reference marks
-- Six to ten marks read from the category: what to learn, what to avoid
+- Twelve to fifteen marks read from the category: what to learn, what to avoid
 
 ## Colours the client owns
 - Name, value, owned by the client or none; empty only if none

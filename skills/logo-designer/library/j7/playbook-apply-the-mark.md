@@ -6,8 +6,8 @@ Verified: 2026-12-14
 
 A mark is chosen or in routes and the client needs to see or order it
 in use: a sign, a van, a set of scenes, a name-and-tagline
-lockup. The output is the "mark in use" sheet, handed to the sign
-maker, the wrap printer and the Graphic Designer.
+lockup. The output is the "mark in use" sheet, given to the
+client for its sign maker and wrap printer, and to the Graphic Designer.
 
 ## Inputs
 

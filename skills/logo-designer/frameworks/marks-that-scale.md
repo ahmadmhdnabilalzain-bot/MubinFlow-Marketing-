@@ -25,7 +25,7 @@ sizes. A mark that scales is a small family, not one drawing
   characters.
 - Signage and billboard: full lockup, flat, no gradients.
 - Embroidery and engraving: one colour, thicker; the maker sets the
-  minimum line, so ask and record it.
+  minimum line: the client asks it and we record it.
 
 ## How
 
@@ -40,8 +40,8 @@ sizes. A mark that scales is a small family, not one drawing
    navbar). Print 20 mm wide; screen 96 px for the lockup (80 floor);
    24 px for the icon [judgment].
 4. Check legibility at the smallest stated size with the kit.
-5. For anything over A3, deliver vector only. Ask a large-format
-   printer for its profile before converting colour.
+5. For anything over A3, deliver vector only. The client asks its large-format
+   printer for the profile before converting colour.
 6. For a sign, view the mark at 1 m wide from 10 m; it must read in
    three seconds [judgment].
 

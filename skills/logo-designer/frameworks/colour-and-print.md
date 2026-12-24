@@ -42,7 +42,7 @@ A hex is a screen colour and cannot specify a film [judgment].
 
 ## Spot to process (CMYK) matching
 
-1. The spot is the master. Ask the printer for the CMYK build for
+1. The spot is the master. The client asks its printer for the CMYK build for
    that spot on that stock and press, and for a warning where the
    spot lies outside what the process can reach.
 2. Write a tolerance and how it is measured, as a delta E against the

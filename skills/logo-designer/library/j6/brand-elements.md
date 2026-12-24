@@ -22,7 +22,8 @@ divide, signal) and a rule for when they stay away from the mark.
 1. Take the construction grid of the mark
    ([construction](../../frameworks/construction-and-grids.md)) and
    list its parts: arcs, angles, counters, terminals.
-2. Make one element per purpose:
+2. Make only what the order holds, drawn by our picture models (code
+   does lettering and simple one-colour repeats only):
    - Pattern: repeats the module; for backgrounds, tissue, wraps.
    - Frame: crops images; one corner treatment from the mark.
    - Divider or ornament: one line weight from the mark's stroke.

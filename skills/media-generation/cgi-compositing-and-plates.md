@@ -2,6 +2,10 @@
 
 Verified: 2026-12-21
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead.
+
 Read when two or more pictures must become one believable shot: a
 product over a made background, a smoke plate over a scene, an empty
 plot drawn into a skyline, a room made larger, an object taken out.

@@ -21,10 +21,11 @@ framework.
    delivered, with a line saying what it permits. Done when each face
    in the mark has its text.
 3. Write the rights line: the client owns the mark when paid; fonts
-   are licensed as stated; a symbol's picture model and written idea
-   are on record (5be); no
+   are licensed as stated; no
    claim of registrability or uniqueness. Done when the line is in the
-   guidelines and the hand-over message.
+   guidelines and the hand-over message. A symbol's picture model and
+   written idea stay in the job record (5be), not in what the client
+   gets.
 4. Add the editable masters note: the SVG, EPS and PDF masters open
    in Illustrator and Affinity [S12][S13].
 5. Write the trade mark note (trade mark hand-over framework): a

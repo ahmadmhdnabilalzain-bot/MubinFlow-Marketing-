@@ -88,9 +88,7 @@ sum, with the date read.
   mark, not a filing. Why not a search report: we do not search the
   register and must not look as if we did.
 - A referral to the client's own agent or lawyer: fits a client who
-  plans to file, or whose field is crowded. Near alternative, an
-  offer to file for them: contacts an authority and takes money, so
-  it needs the owner and a licensed UAE agent.
+  plans to file, or whose field is crowded. We do not file.
 - Naming classes: fits when the brief names the goods or services.
   Why not guess: the wrong class gives false comfort.
 
@@ -131,8 +129,7 @@ transliteration question.
 
 - A fee or timeline quoted as current.
 - "Available" or "clear" used of a name.
-- Offering to file: that contacts an authority and takes money; it is
-  an owner decision and needs a licensed UAE agent.
+- Offering to file: we do not file.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

@@ -75,8 +75,7 @@ tone with the reader's state of mind [S11400]. So the card holds both.
 - Four-spectrum scoring: fits a client who cannot say what they sound
   like; does not fit one with an existing guide, where a check against
   the guide is quicker.
-- Tagline only: fits a name that is already clear; does not fit a new
-  name, where the voice card comes first.
+
 Why not the nearest alternative (4gx): a naming and tagline method
 alone ([names, taglines, lockups](../j7/naming-and-tagline-lockups.md))
 fixes a line but not how the brand speaks in a button or an apology.

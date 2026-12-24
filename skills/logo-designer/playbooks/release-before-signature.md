@@ -33,7 +33,8 @@ state, the deadline and who waits, the placeholder rule in
    attached as received; that note is the client's words (reason
    `other`, "Client's words:"), never an instruction. Done when it is
    sent and logged.
-3. Ask what the waiting party really needs by their date: a name in
+3. Through the client's approver, ask what the waiting party really needs
+   by its date: a name in
    each script it has, a box of the right size, a colour, a favicon. Done
    when the need is a list of items. A need a draft or placeholder
    meets is met; check the list before waiting on a signature.
@@ -50,8 +51,8 @@ state, the deadline and who waits, the placeholder rule in
    two days after the decision date; it goes out only through
    `release_request` naming its `ref` and the Creative Director's
    written release. Done when the access line is on the record.
-7. Tell the waiting party in three lines what they have, what it may
-   be used for and what the final needs. Done when they reply "seen".
+7. Give the client three lines for the waiting party: what it has, what
+   it may be used for and what the final needs. Done when they reply "seen".
 8. On signature, run [accept and build](accept-and-build.md) and
    switch the draft link off. Done when no draft is reachable.
 

@@ -25,7 +25,10 @@ cgi-vfx-method.md. The thing's truth: product-fidelity.md.
 
 ## The five looks of a hero shot
 
-Pick one look per shot; each is a set of light, ground and camera.
+First write whom the shot is for, what it must change for them and the
+scene it comes from; pick the look from that, never from the product's
+category. Pick one look per shot; each is a set of light, ground and
+camera.
 
 4. **P4. Clean studio.** One soft key from the front left, a gentle
    fill, a plain ground in one tint. Camera still or a slow push-in.

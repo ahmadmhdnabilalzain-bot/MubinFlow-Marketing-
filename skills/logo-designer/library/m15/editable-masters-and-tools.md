@@ -16,9 +16,8 @@ craft map.
 Rule: the master is the file a stranger can edit in a year with a tool
 they own; every delivered file is derived from it, never the reverse.
 1. Choose the master format. SVG is open and every tool reads it. Keep a
-   native file (Illustrator, Figma, Glyphs) only as an extra, and mark
-   it for the Creative Director, who passes it to the
-   managing-director agent to settle where the tool is paid.
+   native file (Illustrator, Glyphs) only as an extra; a paid tool
+   needs the owner.
 2. Apply by reading `scripts/master-check.mjs` on the SVG. It reports live text,
    embedded raster, hidden items, filters, gradients, stroke use,
    default layer names and the count of colours. Done when the list is
@@ -50,14 +49,9 @@ they own; every delivered file is derived from it, never the reverse.
 6. VTracer handles colour images, offers presets (`bw`, `poster`,
    `photo`), `--simplify` and a fixed palette, and is open source
    [S11415]. Not run here: the build was not started.
-7. Figma: export frames, layers or slices; "Copy as SVG" moves a
-   selection into another tool; export is open to all plans if the
-   file's owner allows copying [S11417]. Whether text is outlined on
-   SVG export was not on the page: export, then run the script.
-8. Illustrator and Glyphs are paid: the Creative Director passes
-   it to the managing-director agent, who settles. Their help pages
-   were refused or empty from here, so this file teaches no setting of
-   either as read; use the checks above on what they export.
+7. Illustrator and Glyphs are paid: a paid tool needs the owner. Their
+   help pages were refused or empty from here, so this file teaches no
+   setting of either as read; use the checks above on what they export.
 
 ## Starting points
 

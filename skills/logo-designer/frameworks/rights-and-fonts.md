@@ -13,7 +13,8 @@ rights line.
    and logo use, and delivery of the outlined mark. Keep the licence
    text. The kit's registry lists the faces cleared so far (Inter and
    Noto Sans Arabic, SIL Open Font Licence 1.1 at the last read
-   [unverified]); another face needs its licence read first.
+   [unverified]); another face needs its licence read first. The default
+   Arabic face is IBM Plex Sans Arabic unless the brand has its own.
 2. A symbol is designed by one of our picture models and made a
    clean vector master; letters are code (5be, 5bd; the rule is in
    the [skill](../SKILL.md)). A generated picture a client sends is
@@ -22,7 +23,8 @@ rights line.
 3. No raw trace is delivered, and a client's bitmap logo is redrawn
    as shapes. A trace of one is only to look at.
 4. The client owns the mark on payment. The rights line says so, lists
-   each font and its licence, and says where the symbol came from.
+   each font and its licence. Which model made a symbol stays in the job
+   record.
 5. No claim that the mark is registrable, available or unique.
 6. Avoid copying a well-known mark, a flag, a state emblem, or
    religious text or imagery; do not offer a verse or a name of God
@@ -33,14 +35,14 @@ rights line.
 A licence for print, web or app use covers setting text. A logo is
 an altered or fixed artwork, and many licences reserve that: the
 letters are modified, outlined, redrawn or shipped as artwork the
-client reproduces. Ask in writing for a logo clause (use as, or in, a
-logo, modification, delivery as outlines). Without it the face is a
-reference for proportion only, and the mark is drawn from new
-shapes. An open-licence face is read for what it allows and for
-conditions on modified versions before it is used.
-Tell the client: a mark is drawn, not set, and a licence for print
-does not cover an altered logo. Write one licence line for each
-face used; a face used only as proportion reference is named as such.
+client reproduces. The client asks the foundry in writing for a logo
+clause (use as, or in, a logo, modification, delivery as outlines).
+Without it the face is a reference for proportion only, and the mark is
+drawn from new shapes. An open-licence face is read for what it allows
+and for conditions on modified versions before it is used. Tell the
+client: a mark is drawn, not set, and a licence for print does not cover
+an altered logo. Write one licence line for each face used; a face used
+only as proportion reference is named as such.
 
 ## What the open licence says, read 14 Dec 2026
 
@@ -81,7 +83,8 @@ decide a logo job:
 1. List every face used with its licence text before drawing.
 2. Re-check the licence when a face is swapped.
 3. Put the rights line in the guidelines and the hand-over message.
-4. Record which picture model made a symbol, and the written idea.
+4. Record which picture model made a symbol, and the written idea, in the
+   job record only.
 
 ## Worked mini-example
 

@@ -57,8 +57,8 @@ night, both).
    50 m: a sign then needs about 417 mm letters [judgment].
 4. Weights. The thinnest stroke is a manufacturing limit, not a taste:
    cut vinyl has to weed, routed letters have a bit width, channel
-   letters have a return depth. Ask the maker for the minimum stroke and
-   the minimum gap; add them to the file before the artwork is final.
+   letters have a return depth. The client asks the maker for the minimum
+   stroke and gap; add them to the file before the artwork is final.
 5. Contrast in the field. Test the colour pair at the real surface:
    sun on glass, a night wash behind a halo. WCAG's ratio is a screen
    test [S8300]; it exempts logotypes from the text rule [S8300], so a

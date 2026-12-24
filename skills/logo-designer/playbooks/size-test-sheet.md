@@ -147,8 +147,8 @@ dots, then re-run. It would flip to a pass at 4 or fewer misreads in
 - Lost on the shelf but strong alone: change form or colour away
   from the nearest rival, both if it is well known.
 - The usage list has a sign or a print smaller than 20 mm: also
-  view a printer's proof at true size, and ask the maker for the
-  minimum line; no stroke or gap of the mark under 1.5 pt at card
+  view a printer's proof at true size, and have the client ask the maker
+  for the minimum line; no stroke or gap of the mark under 1.5 pt at card
   size, other lines not under 0.25 pt [judgment].
 
 ## Quality gate
