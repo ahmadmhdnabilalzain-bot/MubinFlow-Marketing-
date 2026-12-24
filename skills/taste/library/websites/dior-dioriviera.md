@@ -206,7 +206,8 @@ light recorded.
 
 ## Where this stands
 
-23 December 2026. Counted "from films", never as visited; the site is not to
-be opened. `studied` not set. Unseen: live behaviour, hovers, menus, sound,
-price and the monogram reveal, for the reasons above.
+23 December 2026. Counted "from films", never as visited; the site is
+not to be opened. Its mark in org/sector-bar.json rests on public films
+only. Unseen: live behaviour, hovers, menus, sound, price and the
+monogram reveal, for the reasons above.
 

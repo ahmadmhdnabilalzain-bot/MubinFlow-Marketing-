@@ -178,7 +178,8 @@ sentence with email and phone inside it.
 
 - Offer: nine apartments, 40 to 120 m², 2 to 6 guests, parking shown on
   some.
-- Proof: verified review count and two platform scores, named quotes,
+- Proof: a review count the page labels verified (the site's own word), two
+  platform scores, named quotes,
   the host's face and promise.
 - Price: none seen on the pages visited.
 - Contact: "book now" on every screen (desktop); email and phone in
@@ -271,4 +272,4 @@ Desktop 161 of 161 sheets and phone 22 of 22 sheets seen.
 The return walk (desktop) measured the cold load and filmed the
 card-to-page change. Nothing else is open.
 
-`studied` stays null.
+Its mark in org/sector-bar.json covers what is said above.

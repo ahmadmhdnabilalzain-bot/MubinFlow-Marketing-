@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2835,
-   "bytes": 15735030
+   "bytes": 15735379
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -42603,9 +42603,9 @@
       "casa-momo.md": [
        "Casa Momo",
        "film, warm photography, large type, one object...",
-       "b85d733e133f4b79",
+       "06aa387049f08421",
        "studies",
-       11690
+       11766
       ],
       "cat-labs.md": [
        "Cat Labs",
@@ -42652,16 +42652,16 @@
       "dior-dioriviera.md": [
        "Dioriviera (Christian Dior, collection world)",
        "NOT VISITED: the house's sites are barred to au...",
-       "288962bd6c87a1e8",
+       "036515767bdefc08",
        "studies",
-       8417
+       8458
       ],
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
        "NOT VISITED: the house's site is barred to auto...",
-       "9f33be8568845540",
+       "93d51e75e5a63a18",
        "studies",
-       10215
+       10394
       ],
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
@@ -42736,9 +42736,9 @@
       "gucci-dive.md": [
        "Gucci Dive",
        "NOT VISITED: the house's site refuses automated...",
-       "77a19025ef2277b1",
+       "3645571b4182f71e",
        "studies",
-       9156
+       9197
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42953,9 +42953,9 @@
       "moncler-mondogenius.md": [
        "Moncler Mondogenius (nearest project found for...",
        "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
-       "d8e6fb6a6f542f88",
+       "9ca1c60d66052411",
        "studies",
-       6432
+       6473
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -43086,9 +43086,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "53788e0bc9722ff5",
+       "5cc03d095e65609a",
        "studies",
-       17212
+       17183
       ],
       "shaky.md": [
        "Shaky Lab",

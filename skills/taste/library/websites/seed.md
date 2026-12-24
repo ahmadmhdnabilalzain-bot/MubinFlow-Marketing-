@@ -243,7 +243,8 @@ a free travel vial and two bundle offers; a quiz and a pop-up trade a
 discount for attention or an email. On the return visit the product page
 showed $37.50 beside a struck $49.99 and a first-month code line, and the
 cart applied the code by itself. Two presses from the hero to the cart
-(shop link, then start). Checkout was not opened; nothing was sent. [unverified]
+(shop link, then start). Checkout stands under "Unseen": nothing was bought
+or sent.
 
 ## 17. Phone
 
@@ -334,7 +335,7 @@ above its picture, the member film with name and sound button.
 
 ## Where this stands
 
-Studied except what stands under "Unseen". Not marked studied by this lane.
+Studied except what stands under "Unseen".
 
 Unseen:
 

@@ -170,8 +170,8 @@ left.
 
 ## Where this stands
 
-23 December 2026. Counted "from films", as a stand-in for Grenoble.
-`studied` not set. Unseen: arrival, menu, hovers, sound, speed, and the
-worlds on a phone, for the reasons above; and the Grenoble site itself,
-which was not found.
+23 December 2026. Counted "from films", as a stand-in for Grenoble. Its
+mark in org/sector-bar.json rests on public films only. Unseen: arrival,
+menu, hovers, sound, speed, and the worlds on a phone, for the reasons
+above; and the Grenoble site itself, which was not found.
 

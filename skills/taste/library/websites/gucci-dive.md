@@ -218,6 +218,7 @@ and were served without refusal.
 
 ## Where this stands
 
-23 December 2026. Counted "from films". `studied` not set. Unseen: loader
+23 December 2026. Counted "from films". Its mark in
+org/sector-bar.json rests on public films only. Unseen: loader
 and title motion, changes into the chooser and into play, results and pause,
 sound, phone and speed, each for the reason given above.

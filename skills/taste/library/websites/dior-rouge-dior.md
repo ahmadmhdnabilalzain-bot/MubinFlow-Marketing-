@@ -8,8 +8,8 @@ how fast the live page runs. Nothing was hovered or pressed by us.
 
 This is Dior's perfume and beauty company, but a lipstick relaunch: NOT a
 Sauvage or perfume-bottle site. No such web project was found in our
-searches. It is the nearest real Dior Parfums work with a product turned
-in real-time 3D.
+searches. It is the nearest real Dior Parfums work whose maker reports a
+product turned in real-time 3D; films alone do not show how it is drawn.
 
 - Link: the maker says the landing page sat inside the house's beauty site;
   not opened
@@ -67,9 +67,10 @@ settles after the hand stops. Reason: we could not scroll it ourselves.
 
 ## 4. Models and scenes
 
-Real-time models of the case, cap, tube, bullet with the name pressed into
-it, and monogram. The shade row repeats the model with many colours. Film
-cards are flat planes in the same 3D space, turning in perspective.
+Models (real-time by the maker's account) of the case, cap, tube, bullet
+with the name pressed into it, and monogram. The shade row repeats the
+model with many colours. Film cards are flat planes in the same 3D
+space, turning in perspective.
 
 ## 5. Materials, light, effects
 
@@ -182,8 +183,9 @@ to be opened.
 
 ## 19. The owner's words
 
-- "Full-screen 3D worlds": full-screen real-time 3D is SHOWN, as a product
-  on a plain ground; a spatial world is not.
+- "Full-screen 3D worlds": a full-screen 3D product on a plain ground is
+  SHOWN in the films; that it runs in real time is the maker's account; a
+  spatial world is not shown.
 - "Golden-hour atmospheric shaders": not on this site.
 - "Interactive 3D bottle inspection": SHOWN for a lipstick case that opens
   and is travelled along by scroll; no bottle. Unseen: free turning by
@@ -232,7 +234,8 @@ phone note found.
 ## Where this stands
 
 23 December 2026. Counted "from films", never as visited; the site is not to
-be opened. `studied` not set. Unseen: live behaviour, hovers, menus, sound,
+be opened. Its mark in org/sector-bar.json rests
+on public films only. Unseen: live behaviour, hovers, menus, sound,
 price and basket. Reason: the site bars automated visitors and the case
 material does not show them. No Sauvage or perfume-bottle project was found;
 this is the nearest real Dior Parfums work. The sector guide does not yet
