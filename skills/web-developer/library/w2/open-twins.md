@@ -149,7 +149,7 @@ with no sideways overflow. The frame rate held at 60.
 anime.js is a second open option for SVG morph and path draw; the
 registry lists 5.0.1 as latest and 4.5.0 is the version the stack
 pins until a build tests the new one. [S607][S637] Not run in this
-unit.
+unit, and not on the `site_workspace` install allowlist.
 
 ## Fits and does not fit
 

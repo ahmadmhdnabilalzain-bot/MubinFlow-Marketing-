@@ -14059,11 +14059,12 @@
   },
   {
    "id": "evals/web-developer/d4-questions-2.md",
-   "rules": 3,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "Expected: No: a font loads only when styling used on the ",
-    "page asks for it. ⏎ and never pixel streaming."
+    "page asks for it. ⏎ Expected: Never on: no smooth-scroll ",
+    "library. Native scroll is read,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14281,7 +14282,7 @@
   },
   {
    "id": "evals/web-developer/master-guide-cases.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "`master-guide-2.md` and the never list, and names the id. ",
@@ -14327,12 +14328,12 @@
   },
   {
    "id": "evals/web-developer/p3-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
-    "A menu must sit beside its button and work in Arabic. How ",
-    "is it built, ⏎ a starter or `site_workspace` import, never ",
-    "hotlinked; the import"
+    "Expected: Do not use it. The weights come under a FLUX ⏎ A ",
+    "menu must sit beside its button and work in Arabic. How is ",
+    "it built,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14422,7 +14423,7 @@
   },
   {
    "id": "evals/web-developer/rubric-stretch.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "website",
    "words": [
     "world. Passes at no 0 and a mean of at least 2.5. Held to: ",
@@ -14438,11 +14439,12 @@
   },
   {
    "id": "evals/web-developer/rubric-u05.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "never the only signal; forced-colours borders; vision ",
-    "emulation noted"
+    "emulation noted ⏎ only, never multiplied by a rate or ",
+    "margin into a price."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14617,12 +14619,11 @@
   },
   {
    "id": "evals/web-developer/u11-questions.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "Expected: Only when the first route's adapter is not ",
-    "connected, found ⏎ before anything is spent, and only if ",
-    "the generation plan lists the"
+    "no fallback: never switch to another model, and never ",
+    "write the plan"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14649,12 +14650,12 @@
   },
   {
    "id": "evals/web-developer/w2-questions.md",
-   "rules": 17,
+   "rules": 20,
    "kinds": "website",
    "words": [
-    "script visitor then never has content hidden, and ",
-    "matchMedia reverts the ⏎ true. Three to six beats, one ",
-    "idea each; a pin of at most four screens."
+    "Expected: Never on anything we build or change. It is read ",
+    "to judge a ⏎ script visitor then never has content hidden, ",
+    "and matchMedia reverts the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17026,6 +17027,22 @@
     "\"0.1 to 0.2 s before the spoken word or on it, never ",
     "after\", ⏎ \"MG-K5: 0 to 2 frames after the voice word or ",
     "beat, never before\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-36.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"Target cost per qualified lead at least 3 times the ",
+    "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
+    "estimated cost per\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78882,6 +78899,21 @@
    ]
   },
   {
+   "id": "skills/managing-director/examples/msa-negotiation-case.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "per period (invented: the owner sets it, never cost times ",
+    "a number);"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/managing-director/examples/proposal-tharwa-advisory.md",
    "rules": 7,
    "kinds": "all",
@@ -78984,7 +79016,7 @@
     "skills/managing-director/frameworks/arabic-and-uae-leade",
     "rship.md"
    ],
-   "rules": 10,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "English share the work, when a message must be sent to an ",
@@ -79017,7 +79049,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/client-honesty.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Every statement the client could rely on must be true, ",
@@ -79068,7 +79100,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/contract-terms.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "standing rule wins and the clause is redrafted, never ",
@@ -79103,7 +79135,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/decision-rights.md",
-   "rules": 5,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "Do not use it to override a role's own pack: a ",
@@ -79185,7 +79217,7 @@
     "skills/managing-director/frameworks/media-money-and-tran",
     "sparency.md"
    ],
-   "rules": 12,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "ownership is in question. Do not use it for budget ",
@@ -79268,9 +79300,9 @@
    "rules": 5,
    "kinds": "all",
    "words": [
-    "exact package, in AED, never worked from cost (4ml). ⏎ - ",
-    "Fixed term of three months at least, no auto-renewal; a ",
-    "renewal is a"
+    "package, in AED, never worked from cost (4ml). The model ",
+    "decides the shape ⏎ - Fixed term of three months at least, ",
+    "no auto-renewal; a renewal is a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79300,7 +79332,7 @@
     "skills/managing-director/frameworks/procurement-and-spec",
     "-work.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Rule: never claim a certificate, tier or registration the ",
@@ -79370,7 +79402,7 @@
     "skills/managing-director/frameworks/sector-choice-and-ad",
     "vice.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "## What a senior does and refuses ⏎ - Refuses outcome ",
@@ -79385,12 +79417,12 @@
   },
   {
    "id": "skills/managing-director/frameworks/senior-method.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "1. Stop the harm through the channel owner; unpublish, ",
-    "never delete. ⏎ 5. Remedy and credit are your decision, on ",
-    "the record; never offered"
+    "never delete. ⏎ AED 5,600 at most, plus queues. End now: ",
+    "AED 0 but guests turned away"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79439,9 +79471,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "media. Client money is never counted as agency cash. ⏎ - ",
-    "Rule: the agency should never fund more media than the ",
-    "cash model"
+    "by card; the card fee is our cost, never added to the ",
+    "price. ⏎ - Rule: the agency should never fund more media ",
+    "than the cash model"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79738,9 +79770,9 @@
    "rules": 6,
    "kinds": "all",
    "words": [
-    "nearest AED 10. Do not add or remove margin. Done when the ",
-    "figure ⏎ definition (one free round on a social piece, ",
-    "never quoted as a"
+    "3. **Take the price.** Price = the owner's fixed price. Do ",
+    "not round it ⏎ definition (one free round on a social ",
+    "piece, never quoted as a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79921,12 +79953,12 @@
   },
   {
    "id": "skills/managing-director/playbooks/pricing-and-packaging.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ The price rule (4ml): a price is never cost ",
-    "times a number. You quote"
+    "other price is held data, never quoted to a client, set by ",
+    "the owner, paid ⏎ The price rule (4ml): a price is never ",
+    "cost times a number. You quote"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80001,7 +80033,7 @@
    "kinds": "all",
    "words": [
     "disqualify the bid. Do not ask anyone's network to \"put a ",
-    "word ⏎ points; never cut it."
+    "word ⏎ accept the lost points; never cut it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80012,11 +80044,12 @@
   },
   {
    "id": "skills/managing-director/playbooks/win-new-business.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "lower tier, never shave margin. Timing: agree the first ",
-    "dated step."
+    "smaller scope, never cut the price. Timing: agree the ",
+    "first dated step. ⏎ still paid before work (4qs), never ",
+    "re-priced for financing."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80517,7 +80550,7 @@
     "skills/marketing-analyst/frameworks/list-health-and-deli",
     "verability.md"
    ],
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "6. **Check the list itself** (duplicates, role addresses, ",
@@ -90085,12 +90118,12 @@
   },
   {
    "id": "skills/platform-specs/organic/whatsapp.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "all",
    "words": [
-    "- Quick replies: up to 10; group them together, never ",
-    "between other ⏎ - Auto-scaling needs high message quality ",
-    "and use of at least half the"
+    "We do not answer client WhatsApp chats: an ad sends people ",
+    "to the ⏎ - Quick replies: up to 10; group them together, ",
+    "never between other"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -90117,7 +90150,7 @@
   },
   {
    "id": "skills/platform-specs/organic/x.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "- Photos, GIFs and videos do not count towards the limit ",
@@ -90324,8 +90357,8 @@
    "kinds": "social-campaigns",
    "words": [
     "where it runs, fits it to the platform, and refuses what ",
-    "breaks ⏎ formal Modern Standard; a dialect only when the ",
-    "client asks, then any"
+    "breaks ⏎ dialect only when the client asks, then any ",
+    "dialect asked (4rh, 4um)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91586,7 +91619,7 @@
    "kinds": "social-campaigns",
    "words": [
     "test result, never from taste. \"Prefer Google\" fails the ",
-    "test. ⏎ 2. Why not must be checkable: \"under the 50 ",
+    "test. ⏎ 2. Why not must be checkable: \"under the 30 ",
     "conversions a month the"
    ],
    "check": "review",
@@ -91613,7 +91646,7 @@
   },
   {
    "id": "skills/ppc-specialist/library/m17/rescue-an-account.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "release level. Pause, never delete: history feeds bidding. ",
@@ -91879,7 +91912,7 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/launch-72h.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "1a. Meta: upload at least a working day earlier. Review ",
@@ -92039,12 +92072,12 @@
   },
   {
    "id": "skills/ppc-specialist/playbooks/paid-media-plan.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "read there from Google, Meta and TikTok pages [S16][S75]; ",
-    "do not ⏎ - LinkedIn only when target cost per qualified ",
-    "lead is at least 3"
+    "do not ⏎ - LinkedIn only when the target cost per ",
+    "qualified lead is at least 3"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108582,8 +108615,8 @@
    "kinds": "website",
    "words": [
     "signed generation plan names. You do not write the plan, ",
-    "and you never ⏎ quality reviewer judges each attempt; you ",
-    "never accept your own."
+    "and you never ⏎ The quality reviewer judges each attempt; ",
+    "you never accept your own."
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -46,7 +46,7 @@ Why this: one line the client's finance lead would accept.
 ## Scope of work
 Deliverables: a table, one row per deliverable: deliverable | count |
 frequency | format.
-Diagnostic or phase 0: scope and fixed fee in AED, or Not applicable.
+Phase 0: scope, or Not applicable (no paid diagnostic is sold).
 Service levels: reply time in business days; report date each month.
 Languages: English, Arabic, others; who checks the Arabic.
 
@@ -67,11 +67,10 @@ Review point: day 90, <YYYY-MM-DD>.
 Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
-Filling note (never printed): each fee is the Costing Analyst's cost
-the owner's fixed price; quote the sheet's date
-in the file, not here. The client sees amounts, never the price,
+Filling note (never printed): each fee is the owner's fixed price; keep
+the sheet's date in the file, not here. The client sees amounts, never
 the sheet or any cost (LEDGER 4bh).
-Fee model: package | project | performance | hybrid.
+Fee model: package | project.
 Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's
