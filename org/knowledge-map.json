@@ -12794,6 +12794,11 @@
    }
   },
   {
+   "match": "docs/standards/maker-refusals.md",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
    "match": "skills/media-generation/references-consistency.md",
    "services": "all",
    "segment": "craft"
