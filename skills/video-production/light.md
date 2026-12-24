@@ -147,8 +147,9 @@ Reflective products show whatever is in front of them.
   tones and kit (in winter it stays under 45 degrees,
   light-numbers.md); in summer schedule outdoors for the first and
   last two hours of daylight ([preproduction.md](preproduction.md)).
-  Outside those hours, shoot in shade (a building side, an arcade) with the sky as
-  a giant softbox, and keep the subject out of dappled sun.
+  Outside those hours, shoot in shade (a building side, an arcade)
+  with the sky as a giant softbox, and keep the subject out of dappled
+  sun.
 - Dust or haze, common in the UAE, diffuses light and flattens the
   sky; expect a pale sky and write a note for the edit (contrast and
   sky are the `video-editing` pack's colour files). Midday heat haze
