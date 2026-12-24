@@ -150,7 +150,7 @@ same goes for a leader's picture.
 - Level 3: a chosen Arabic page missing or thin; no licence or contact line
   where the sector needs one; a form that breaks a UAE pattern in a way that
   blocks use.
-- Level 4: a dialect marker, an old-fashioned or chatty register, a
+- Level 4: an unasked dialect marker, an old-fashioned or chatty register, a
   non-preferred word, a missing language switcher label; a stock picture with a
   foreign sign; a retail endearment (`زبوننا الغالي`) or a segmenting welcome
   (`المقيمين الأجانب`) on a business page; a promise that runs ahead of what is

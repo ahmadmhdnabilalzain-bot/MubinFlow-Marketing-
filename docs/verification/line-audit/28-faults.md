@@ -104,3 +104,38 @@
   for counsel, a person step we do not have. Now left out, client told.
 - skills/gulf-reader/examples/daleel-reel-read.md: verdict named a pun with no
   finding, and left a generated Emirati voice to be heard. Both mended.
+- skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md: fix said
+  reshoot; we hold no shoot (4so). Now remake the picture or crop.
+- skills/gulf-reader/library/g4/values-and-imagery.md: "before the shoot".
+  Now before the pictures are made.
+- skills/gulf-reader/library/g4/heritage-and-identity.md: linked panel verdicts
+  to the marks playbook and called every heritage slip level 1 or 2 where the
+  file gives 3 and 4. Link fixed, "can be".
+- skills/gulf-reader/library/g4/islamic-calendar-tone.md: let an unsure prayer
+  wording be settled by the usage check. Now refused-risky.
+- skills/gulf-reader/library/g4/sector-and-culture-reads.md and
+  skills/gulf-reader/library/g4/sector-word-lists-1.md: a blessing sales tag
+  scored level 2 and unsure; sensitivities says level 1, refused-risky.
+- skills/gulf-reader/library/g4/index.md: named a file g4-index.md that does
+  not exist. Now library/g4/index.md.
+- skills/gulf-reader/library/l10/panel-and-split-verdicts.md: all pass read as
+  passed; the panel alone passes nothing (4me, 4mn). Said.
+- skills/gulf-reader/library/l10/read-a-voice-over.md and
+  skills/gulf-reader/library/l10/worked-reads.md: named another maker's voices
+  as the UAE locale's; we do not use them. Removed; worked subtitle check now
+  uses the 17 a second limit for phone-first films.
+- skills/gulf-reader/library/l10/slang-table.md: wanted Gulf sources where the
+  pack counts UAE ones. Now UAE.
+- skills/gulf-reader/tools.md: panel pass read as enough. Gate said.
+- skills/gulf-reader/playbooks/mark-findings-and-unsure.md: listed religious or
+  royal lines as unsure; they are refused-risky.
+- skills/gulf-reader/playbooks/read-a-piece.md: told the agent to message the
+  owner, which agents do not. Now whoever asked.
+- skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md: cited a
+  "six-market read"; we serve the UAE only (4fq).
+- skills/gulf-reader/SKILL.md, frameworks/register-by-audience-and-channel.md,
+  playbooks/read-a-business-website.md and
+  frameworks/website-culture-and-trust-cues.md (all under skills/gulf-reader/):
+  said a site never carries dialect. 4rh (newer than 4ke) lets a client ask for
+  one. Now "unless asked". The website playbook also demanded parity for
+  languages the client did not choose (5bf).

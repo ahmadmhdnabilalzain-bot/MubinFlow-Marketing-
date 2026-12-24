@@ -58,7 +58,7 @@ skills/graphic-designer/templates/design-deliverable.md	130	187ef8448b19	-	0	fil
 skills/graphic-designer/templates/website-design.md	56	a99df7506933	-	0	fill the page design record
 skills/graphic-designer/tools.md	284	e645f8221d88	825667cac2e5	1	choose and operate design tools and their limits
 skills/graphic-designer/uae.md	134	4886f6ff6ec1	-	0	apply UAE imagery, season and Arabic norms
-skills/gulf-reader/SKILL.md	223	d628fa9aad84	-	0	route an Arabic read to the right pack file
+skills/gulf-reader/SKILL.md	223	d628fa9aad84	eea137a9679f	1	route an Arabic read to the right pack file
 skills/gulf-reader/checklists/gulf-read-before-release.md	68	f35d01d86d03	67ea247023f5	2	gate a launch set before release
 skills/gulf-reader/checklists/read-checklist.md	38	e02b73b03995	-	0	pass or fail a read report before return
 skills/gulf-reader/examples/anbar-award-entry-read.md	78	7173c04bd0ad	-	0	rank award lines without inventing puns
@@ -74,8 +74,37 @@ skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md	95	3de75b690de6	-	
 skills/gulf-reader/frameworks/names-and-transliteration.md	124	096ee15a5685	-	0	match names to the owner's own forms
 skills/gulf-reader/frameworks/numerals-and-dates.md	159	57e4f92e7ed4	1ba10bae06ec	1	check figures, dates and unannounced holidays
 skills/gulf-reader/frameworks/ramadan-and-eid-tone.md	180	764cf9bbca17	-	0	judge seasonal tone across the month's beats
-skills/gulf-reader/frameworks/register-by-audience-and-channel.md	165	8d8d94d713d3	-	0	fix the reader and expected register first
+skills/gulf-reader/frameworks/register-by-audience-and-channel.md	165	8d8d94d713d3	6b3510e6401e	1	fix the reader and expected register first
 skills/gulf-reader/frameworks/sector-readings.md	142	6ed84a9eef8d	-	0	find trade, religious and sound second meanings
 skills/gulf-reader/frameworks/sensitivities.md	214	3aeb33d18dfb	a96a79c295e8	1	route religious, royal, national and custom findings
-skills/gulf-reader/frameworks/website-culture-and-trust-cues.md	171	b0cd632da7e6	98b1f9b0fe73	1	read a site's pictures, trust lines and forms
+skills/gulf-reader/frameworks/website-culture-and-trust-cues.md	171	b0cd632da7e6	f847c9e69de6	2	read a site's pictures, trust lines and forms
 skills/gulf-reader/frameworks/words-that-shift-meaning.md	178	2122787cae65	24d86bd4e974	1	spot words read differently by resident groups
+skills/gulf-reader/library/g11/example-read-nakhla-eid-adha.md	45	940ede8cf734	f3b052337781	1	model findings for a dated Eid post
+skills/gulf-reader/library/g11/index.md	29	5a56c0e2ce15	-	0	find the right culture reading file
+skills/gulf-reader/library/g11/playbook-read-a-culture-line.md	57	2b58877467fb	-	0	run heritage, values and date cue sweep
+skills/gulf-reader/library/g4/heritage-and-identity.md	209	68f03e5defb0	e938953ee1a6	2	read heritage, majlis and identity references
+skills/gulf-reader/library/g4/index.md	34	e7edf5088157	3a7f0da53197	1	route a sector or culture read
+skills/gulf-reader/library/g4/islamic-calendar-tone.md	198	c35a1627cfde	6abad8bd48a4	1	check Hijri season dates and tone
+skills/gulf-reader/library/g4/read-a-sector-line.md	100	75c706ac3f72	-	0	step through a claim-bearing sector read
+skills/gulf-reader/library/g4/sector-and-culture-reads.md	107	79110a0976d4	e47c588e917f	1	see four worked sector reads
+skills/gulf-reader/library/g4/sector-word-lists-1.md	181	c203cc6f08c0	85adce23c51a	1	flag property, finance, health and food words
+skills/gulf-reader/library/g4/sector-word-lists-2.md	169	263355c3baa8	-	0	flag retail, motor, telecom and job words
+skills/gulf-reader/library/g4/values-and-imagery.md	197	0f2805f11977	c70fa6d69215	1	judge image and caption cues together
+skills/gulf-reader/library/l10/index.md	29	9649ae6f8a21	-	0	find voice, slang and evidence playbooks
+skills/gulf-reader/library/l10/panel-and-split-verdicts.md	94	e31f086abace	a2d988b3dc23	1	resolve split verdicts without adding readers
+skills/gulf-reader/library/l10/read-a-voice-over.md	100	481516a6a1a5	5b011f71560b	1	read scripts, subtitles and lockups
+skills/gulf-reader/library/l10/read-hashtags-and-handles.md	74	c231b46fd2db	-	0	test hashtag word cuts and handles
+skills/gulf-reader/library/l10/slang-table.md	89	57074751c768	fff519c446c8	1	record slang only with dated attestations
+skills/gulf-reader/library/l10/translated-and-light-fixes.md	69	46e51359cf35	-	0	fix translated-sounding lines without rewriting
+skills/gulf-reader/library/l10/usage-check-recipes.md	125	069bf54cb172	-	0	search public text to attest usage
+skills/gulf-reader/library/l10/worked-reads.md	84	d7e7f8bedb41	8118e7cd35b3	1	see voice, hashtag and split examples
+skills/gulf-reader/playbooks/mark-findings-and-unsure.md	139	99ae2cdcad2c	9af5c998a9a6	1	level findings and decide the verdict
+skills/gulf-reader/playbooks/read-a-crisis-reply-set.md	172	7e0ccbf47685	-	0	hold unapproved claims in crisis replies
+skills/gulf-reader/playbooks/read-a-piece.md	168	cdbd237f0a0e	aefee20793b6	1	run the five passes over a piece
+skills/gulf-reader/playbooks/read-what-a-gulf-audience-says.md	105	ea3185cdfeb8	72a53770fc62	1	group and read incoming audience comments
+skills/gulf-reader/playbooks/work-with-the-editor.md	146	dc7160379575	-	0	return reads and keep reader independence
+skills/gulf-reader/templates/review-attested-usage-sheet.md	50	82ee508ede5f	-	0	record evidence for one piece's wording
+skills/gulf-reader/templates/review-read-report.md	49	d6f55aeb4b32	-	0	fill the read report fields
+skills/gulf-reader/tools.md	101	1e1d7b71a870	8d6777a325bc	1	know each tool's reach and blind spots
+skills/gulf-reader/uae.md	71	d7475fadad5a	-	0	apply UAE calendar and language facts
+skills/gulf-reader/playbooks/read-a-business-website.md	167	580f07822f8e	6ab4086f5c34	2	read a website's Arabic pages for trust
