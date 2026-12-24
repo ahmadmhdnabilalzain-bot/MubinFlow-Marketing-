@@ -9,6 +9,7 @@
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
 import { directDoor } from './social-genfilm-mend.mjs';
+import { directs } from './picture-direction.mjs';
 import { compareBarDoor } from './film-bar-door.mjs';
 import { titlePorts } from './social-genfilm-title-ports.mjs';
 import { REEL } from './social-genfilm-shape.mjs';
@@ -190,6 +191,7 @@ export async function genFilmPorts(o) {
     const r = await generateWith({ actions: ACTIONS,
       id: `${o.job}:${kind}`, kind,
       service: 'social', madeBy: 'gateway', ...more,
+      directs: kind === 'picture' && directs(o),
       task: 'Write the full prompt '
         + `of one ${kind}. Answer with the prompt only.\n\n${prompt}` },
     ask, { config: o.config, render: ({ plan }) => build(plan) });

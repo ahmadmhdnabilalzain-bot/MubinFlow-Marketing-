@@ -22,6 +22,7 @@ import { buildSystem } from './media-review.mjs';
 import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
+import { directs } from './lib/picture-direction.mjs';
 import { pathToFileURL } from 'node:url';
 
 // what these calls make or judge, for the guides (4zn)
@@ -82,6 +83,7 @@ function pictureLoop(k, direction, ask, d) {
   return generateWith({ actions: ACTIONS,
     id: `${JOB}:profile-${k}`, kind: 'picture',
     service: 'social-content', madeBy: 'gateway', premakeConfig: d.premake,
+    directs: directs(d),
     task: `Write the full prompt of the ${k} picture. Answer with the `
       + `prompt only.\n\n${direction}` },
   (c) => withUsage({ actions: ACTIONS,

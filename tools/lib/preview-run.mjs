@@ -22,6 +22,7 @@ import {
 } from './preview-prompt.mjs';
 import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
+import { directionBlock, directPicture } from './picture-direction.mjs';
 import { ownerFixOf, ownerJudges } from './judge-by.mjs';
 import { ENDPOINT, makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
@@ -88,6 +89,7 @@ function held(prompt, c, i) {
 async function reviewed(c, i, d, k, draft) {
   const got = await secondReading({ maker: ENDPOINT, prompt: draft.prompt,
     writerCallId: draft.callId, brief: draft.task, system: i.system,
+    direction: k.direction,
     ask: (q) => d.ask({ model: i.model, ...q }),
     hold: (p) => held(p, c, i).faults });
   spend(i, k, got.costUsd);
@@ -101,9 +103,16 @@ async function reviewed(c, i, d, k, draft) {
  * once with its faults. { prompt } or { faults }; each cost is spent. */
 async function writePrompt(c, i, d, k) {
   let fix = k.fix;
+  // 5ck: no prompt before the director's direction for this concept
+  if (d.direct && !k.direction) {
+    k.direction = await directPicture({ ask: (q) => d.ask(q),
+      brief: conceptText(c), order: i.order });
+    spend(i, k, k.direction.costUsd);
+  }
+  const block = k.direction ? `\n\n${directionBlock(k.direction)}` : '';
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
-      context: i.context, refs: k.labels, limit: i.limit, fix });
+      context: i.context, refs: k.labels, limit: i.limit, fix }) + block;
     const r = await d.ask({ model: i.model, system: i.system,
       task: `${guidesText(ENDPOINT)}\n\n${task}` });
     k.planId = r.callId;

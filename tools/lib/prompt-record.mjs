@@ -14,6 +14,8 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makerRows, ROOT } from './craft-handover.mjs';
+import { directionFaults, PICTURE_KINDS }
+  from './picture-direction-check.mjs';
 import { modelOf } from './usage-meter.mjs';
 import { WATCHERS } from './usage-kind.mjs';
 
@@ -43,11 +45,12 @@ export const marksOf = (files) => files.map((file) => ({ file,
  * have handed them whole). */
 export function buildRecord({ prompt, model, seat = WRITER_SEAT,
   writerModel, writerCallId, reviewCallId, followed, adjustments = [],
-  guides }) {
+  guides, direction }) {
   return { seat, model: writerModel ?? seatModel(seat), writerCallId,
     reviewCallId, maker: model,
     guides: marksOf([...new Set(guides ?? requiredGuides(model))]),
-    followed: list(followed), adjustments, promptSha: sha(prompt) };
+    followed: list(followed), adjustments, promptSha: sha(prompt),
+    ...(direction ? { direction } : {}) };
 }
 
 /** The voice lines of an approved script filed on the order
@@ -225,7 +228,10 @@ export function takeRecord(r, dir, lines) {
   const hit = filed[at];
   const faults = recordFaults(hit?.record, call.prompt, call.model);
   if (!faults.length) {
-    faults.push(...callFaults(hit.record, lines));
+    faults.push(...callFaults(hit.record, lines),
+      // 5ck: no picture without a filed direction and its studies
+      ...(PICTURE_KINDS.has(call.kind)
+        ? directionFaults(hit.record.direction, lines) : []));
     // a record naming a call that never happened is thrown away
     if (faults.length) filed.splice(at, 1);
   }

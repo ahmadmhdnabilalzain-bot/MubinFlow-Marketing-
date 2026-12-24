@@ -3,6 +3,7 @@
 // becomes the loop's model port, so every call of the loop passes the
 // usage gateway the caller wrapped it in (job, step, cap, door).
 import { generate, HELD_NOTE } from "./gen-loop.mjs";
+import { directPicture } from "./picture-direction.mjs";
 
 /** The model port over an ask function; it is told the loop step
  * (draft, review, adjust) so the caller can name its usage step. */
@@ -23,7 +24,13 @@ export function askPorts(ask, extra = {}) {
  * while 4ts holds the review, and then nothing is final. */
 export async function generateWith(job, ask, extra = {}) {
   const ports = askPorts(ask, extra);
-  const a = await generate(job, ports);
+  // 5ck: a picture road that directs has its direction before any draft
+  const directed = job.directs && !job.direction
+    ? { ...job, direction: await directPicture({ brief: job.task,
+      leading: false, ask: (c) => ask({ ...c, step: 'direction',
+        files: [] }) }) } : job;
+  ports.cost.usd += directed.direction?.costUsd ?? 0;
+  const a = await generate(directed, ports);
   return { ...a, held: a.record.status === "review-held",
     costUsd: ports.cost.usd };
 }

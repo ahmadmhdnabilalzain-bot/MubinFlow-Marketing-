@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: under the shipped hold the text job stops after the draft
+ok 1 - under the shipped hold the text job stops after the draft
+# Subtest: under the shipped hold the picture job is not made
+ok 2 - under the shipped hold the picture job is not made
+# Subtest: with the hold flipped (test config) all five steps run
+ok 3 - with the hold flipped (test config) all five steps run
+# Subtest: the Opus review passes the gateway like every seat
+not ok 4 - the Opus review passes the gateway like every seat
+  location: '/home/user/MubinFlow-Marketing-/tools/gen-loop-live.test.mjs:39...
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /models claude-sonnet-5-6...
+    
+    'PART A: the shipped hold (reviewHold.held true, 4ts)\n' +
+      'wrote /tmp/gen-loop-live-bNAXg5/w-loop-text-held/o.md; review held (4...
+      'TEXT job w-loop-text-held\n' +
+      '  status: review-held (review held (4ts))\n' +
+      '  pool: social-content / social-content/bar@cf31ee24\n' +
+      '  steps: pool:done draft:done review:held adjust:held final:held\n' +
+      '  models: draft claude-sonnet-5-6, review claude-opus-5-6\n' +
+      '  final hash: none\n' +
+      '  calls made: draft@claude-sonnet-5-6\n' +
+      '  out file: DRAFT v1 for: ated here. --- job --- {"message":"where is...
+      '<bar>\n' +
+      'am-1: scripted stand-in\n' +
+      'am-2: scripted stand-in\n' +
+      'am-3: scripted stand-in\n' +
+      'am-4: scripted stand-in\n' +
+      'am-5: scripted stand-in\n' +
+      'am-6: scripted stand-in\n' +
+      'am-7: scripted stand-in\n' +
+      'am-8: scripted stand-in\n' +
+      'am-9: scripted stand-in\n' +
+      'am-10: scripted stand-in\n' +
+      'am-11: scripted stand-in\n' +
+      'am-12: scripted stand-in\n' +
+      'am-14: scripted stand-in\n' +
+      'am-15: scripted stand-in\n' +
+      'am-16: scripted stand-in\n' +
+      'am-13: scripted stand-in\n' +
+      'am-17: scripted stand-in\n' +
+      'am-18: scripted stand-in\n' +
+      'am-19: scripted stand-in\n' +
+      'am-20: scripted stand-in\n' +
+      'am-21: scripted stand-in\n' +
+      'am-22: scripted stand-in\n' +
+      'am-23: scripted stand-in\n' +
+      'am-24: scripted stand-in\n' +
+      'am-25: scripted stand-in\n' +
+      'am-26: scripted stand-in\n' +
+      'am-28: scripted stand-in\n' +
+      'am-29: scripted stand-in\n' +
+      'am-30: scripted stand-in\n' +
+      'am-31: scripted stand-in\n' +
+      'am-32: scripted stand-in\n' +
+      'am-33: scripted stand-in\n' +
+      'am-34: scripted stand-in\n' +
+      'am-35: scripted stand-in\n' +
+      'am-36: scripted stand-in\n' +
+      'am-37: scripted stand-in\n' +
+      'am-38: scripted stand-in\n' +
+      'am-39: scripted stand-in\n' +
+      'am-40: scripted stand-in\n' +
+      '</bar>\n' +
+      '  delivery: refused: step review is held; step adjust is held; step f...
+      'PICTURE job w-loop-pic-held\n' +
+      '  calls made: director@claude-sonnet-5-6 director@claude-sonnet-5-6 d...
+      '  result: not made, "review held (4ts)"; status review-held\n' +
+      '\n' +
+      'PART B: hold flipped in a test config only (org/gen-loop.json unchang...
+      'wrote /tmp/gen-loop-live-bNAXg5/w-loop-text-open/o.md; final; cost US...
+      'TEXT job w-loop-text-open\n' +
+      '  status: final\n' +
+      '  pool: social-content / social-content/bar@cf31ee24\n' +
+      '  steps: pool:done draft:done review:done adjust:done final:done\n' +
+      '  models: draft claude-sonnet-5-6, review claude-opus-5-6\n' +
+      '  adjustment: shorten the opening line -> applied\n' +
+      '  adjustment: name the brand once -> refused (the brand is already na...
+      '  final hash: 9b451e7da20e999effa38eaa3f17b09e4cce492327a367719752e82...
+      '  calls made: draft@claude-sonnet-5-6 review@claude-opus-5-6 adjust@c...
+      '  out file: ADJUSTED v2 (opening shortened)\n' +
+      '  delivery: accepted\n' +
+      'PICTURE job w-loop-pic-open\n' +
+      '  calls made: director@claude-sonnet-5-6 director@claude-sonnet-5-6 d...
+      '  steps: pool:done draft:done review:done adjust:done final:done\n' +
+      "  final: PNG(final): ADJUSTED v2 (opening shortened) Editorial photog...
+      '  delivery: accepted (record whole)\n' +
+      '\n' +
+      'gateway: 16 metered calls, models claude-sonnet-5-6, claude-opus-5-6;...
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual: |-
+    PART A: the shipped hold (reviewHold.held true, 4ts)
+    wrote /tmp/gen-loop-live-bNAXg5/w-loop-text-held/o.md; review held (4ts)...
+    TEXT job w-loop-text-held
+      status: review-held (review held (4ts))
+      pool: social-content / social-content/bar@cf31ee24
+      steps: pool:done draft:done review:held adjust:held final:held
+      models: draft claude-sonnet-5-6, review claude-opus-5-6
+      final hash: none
+      calls made: draft@claude-sonnet-5-6
+      out file: DRAFT v1 for: ated here. --- job --- {"message":"where is my...
+    <bar>
+    am-1: scripted stand-in
+    am-2: scripted stand-in
+    am-3: scripted stand-in
+    am-4: scripted stand-in
+    am-5: scripted stand-in
+    am-6: scripted stand-in
+    am-7: scripted stand-in
+    am-8: scripted stand-in
+    am-9: scripted stand-in
+    am-10: scripted stand-in
+    am-11: scripted stand-in
+    am-12: scripted stand-in
+    am-14: scripted stand-in
+    am-15: scripted stand-in
+    am-16: scripted stand-in
+    am-13: scripted stand-in
+    am-17: scripted stand-in
+    am-18: scripted stand-in
+    am-19: scripted stand-in
+    am-20: scripted stand-in
+    am-21: scripted stand-in
+    am-22: scripted stand-in
+    am-23: scripted stand-in
+    am-24: scripted stand-in
+    am-25: scripted stand-in
+    am-26: scripted stand-in
+    am-28: scripted stand-in
+    am-29: scripted stand-in
+    am-30: scripted stand-in
+    am-31: scripted stand-in
+    am-32: scripted stand-in
+    am-33: scripted stand-in
+    am-34: scripted stand-in
+    am-35: scripted stand-in
+    am-36: scripted stand-in
+    am-37: scripted stand-in
+    am-38: scripted stand-in
+    am-39: scripted stand-in
+    am-40: scripted stand-in
+    </bar>
+      delivery: refused: step review is held; step adjust is held; step fina...
+    PICTURE job w-loop-pic-held
+      calls made: director@claude-sonnet-5-6 director@claude-sonnet-5-6 draf...
+      result: not made, "review held (4ts)"; status review-held
+    
+    PART B: hold flipped in a test config only (org/gen-loop.json unchanged)
+    wrote /tmp/gen-loop-live-bNAXg5/w-loop-text-open/o.md; final; cost USD 0...
+    TEXT job w-loop-text-open
+      status: final
+      pool: social-content / social-content/bar@cf31ee24
+      steps: pool:done draft:done review:done adjust:done final:done
+      models: draft claude-sonnet-5-6, review claude-opus-5-6
+      adjustment: shorten the opening line -> applied
+      adjustment: name the brand once -> refused (the brand is already named...
+      final hash: 9b451e7da20e999effa38eaa3f17b09e4cce492327a367719752e8222e...
+      calls made: draft@claude-sonnet-5-6 review@claude-opus-5-6 adjust@clau...
+      out file: ADJUSTED v2 (opening shortened)
+      delivery: accepted
+    PICTURE job w-loop-pic-open
+      calls made: director@claude-sonnet-5-6 director@claude-sonnet-5-6 draf...
+      steps: pool:done draft:done review:done adjust:done final:done
+      final: PNG(final): ADJUSTED v2 (opening shortened) Editorial photograp...
+      delivery: accepted (record whole)
+    
+    gateway: 16 metered calls, models claude-sonnet-5-6, claude-opus-5-6; op...
+    
+  operator: 'match'
+  stack: |-
+    TestContext.<anonymous> (file:///home/user/MubinFlow-Marketing-/tools/ge...
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5585.329217

@@ -18,6 +18,6 @@ export function cardDeps(deps = {}) {
   if (!deps.live) return undefined;
   return { live: true, jobsRoot: deps.jobsRoot, brandDir: deps.brandDir,
     screensDir: deps.screensDir, models: modelsOf(),
-    readerModel: readerModel(), ask: claudeAsk,
+    readerModel: readerModel(), ask: claudeAsk, direct: true,
     image: (a) => makeImage(a), expand: expandViaFlow };
 }

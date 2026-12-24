@@ -58,5 +58,6 @@ export function recordPlan(ctx, plan) {
     seat: ctx.job.seat ?? 'generation-loop',
     writerModel: ctx.models.draft, writerCallId: writer,
     reviewCallId: review, followed, guides: files,
+    direction: ctx.job.direction,
     adjustments: ctx.record.adjustments }), { draws: ctx.job.draws ?? 1 });
 }

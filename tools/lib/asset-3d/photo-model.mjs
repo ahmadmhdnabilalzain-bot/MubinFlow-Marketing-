@@ -6,6 +6,7 @@
 // NODE_USE_ENV_PROXY=1 where a proxy adds the fal key.
 import { gatedFetch, withUsage, usageContext } from "../../lib/usage.mjs";
 import { generateWith } from "../gen-loop-ports.mjs";
+import { directs } from "../picture-direction.mjs";
 import { guidelinesOf } from "../plan-guidelines.mjs";
 
 // what these calls make or judge, for the guides (4zn)
@@ -105,6 +106,7 @@ export async function makeModel3d(what, job, d) {
     id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
     model: 'nano_banana_3', makerKind: 'picture', fixed: [PRODUCT_SHOT],
+    directs: directs(d),
     premakeKind: 'models-3d', premakeConfig: d.premake,
     ...(d.shelf ? { shelf: d.shelf } : {}),
     task: 'Write the full prompt of one studio product photograph that a '

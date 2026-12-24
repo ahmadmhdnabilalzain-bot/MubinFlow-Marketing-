@@ -1726,9 +1726,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-picture-direction.md"
+   "tools/picture-direction.test.mjs",
+   "docs/verification/w-picture-direction/README.md"
   ],
-  "why": "the picture's writer still gets no idea, study or example"
+  "why": "no direction, no paid picture; judge only on social posts"
  },
  {
   "id": "5cj",

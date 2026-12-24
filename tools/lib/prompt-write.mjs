@@ -13,6 +13,9 @@ import { buildRecord, fileRecord, recordFaults, requiredGuides }
 import { quoted, SYSTEM, writerSystem } from './maker-write.mjs';
 import { askRecords, onlyQuotes } from './prompt-set.mjs';
 import { isRuleSystem } from './rule-reader.mjs';
+import { directionBlock, directPicture, isPictureMaker }
+  from './picture-direction.mjs';
+import { usageContext, withUsage } from './usage.mjs';
 
 export { SYSTEM };
 
@@ -23,8 +26,8 @@ export const guidesText = (maker) => requiredGuides(maker).map((f) =>
 /** The writer's seat as one metered call, inside the caller's `withUsage`:
  * its usage line is the call a record names. A call that carries an order
  * file is told that order first (4px). */
-export async function seatAsk({ system, task, maker, model, review },
-  stand) {
+export async function seatAsk({ system, task, maker, model, review,
+  director }, stand) {
   const ask = stand ?? (await import('./claude-ask.mjs')).claudeAsk;
   // a rule read goes with its own rules only (rule-door.mjs)
   const order = isRuleSystem(system) ? null : orderInHand();
@@ -39,11 +42,15 @@ export async function seatAsk({ system, task, maker, model, review },
   const carried = write ? [writerSystem(write),
     ...(system === SYSTEM || system.startsWith(writerSystem(write))
       ? [] : [system])].join('\n\n') : system;
-  const r = await ask({ maker: write, step: review ? 'review' : undefined,
+  const send = () => ask({ maker: write, step: review ? 'review' : undefined,
     model: model ?? models['generation-specialist'],
     system: write && system.startsWith(writerSystem(write))
       ? system : carried,
     task: order ? `${orderContext(order)}\n\n${said}` : said });
+  // the direction is the creative director's own metered call (5ck)
+  const r = await (director ? withUsage({ ...usageContext(),
+    service: usageContext().service, role: 'creative-director',
+    step: 'picture-direction' }, send) : send());
   if (!r.callId) throw new Error("the writer's call left no usage line");
   return { text: r.text, costUsd: r.costUsd, callId: r.callId,
     model: r.model };
@@ -68,8 +75,10 @@ const json = (text) => {
  * filed for payment, or { faults, costUsd }. `hold(prompt)`: the road's
  * own checks on the reviewed words. */
 export async function secondReading({ ask, maker, prompt, writerCallId,
-  brief = '', system = SYSTEM, hold = () => [] }) {
-  const task = `${guidesText(maker)}\n\n${brief}\n\n## The draft\n${prompt}`
+  brief = '', system = SYSTEM, hold = () => [], direction, take = 0 }) {
+  const block = direction ? `\n\n${directionBlock(direction, take)}` : '';
+  const task = `${guidesText(maker)}\n\n${brief}${block}\n\n## The draft\n${
+    prompt}`
     + `\n\nRead the draft against the guides and the brief. ${SHAPE}`;
   const r = await ask({ system, task, review: true, draft: prompt, maker });
   const got = json(r.text);
@@ -80,7 +89,7 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
   }
   const build = (followed) => buildRecord({ prompt: got.prompt,
     model: maker, writerCallId, reviewCallId: r.callId, followed,
-    adjustments: got.adjustments ?? [] });
+    adjustments: got.adjustments ?? [], direction });
   let record = build(quoted(maker, got.followed));
   let spent = costUsd;
   let faults = [...hold(got.prompt),
@@ -99,16 +108,22 @@ export async function secondReading({ ask, maker, prompt, writerCallId,
   return { prompt: got.prompt, record, costUsd: spent };
 }
 
-/** The whole step: the writer drafts from the pages and the brief, the
- * second reading adjusts. */
+/** The whole step: the director directs a picture (5ck), the writer
+ * drafts from the pages, the brief and that direction, the second reading
+ * adjusts. `direction`: one already filed for this picture. */
 export async function writeForMaker({ ask, maker, brief, system = SYSTEM,
-  hold }) {
-  const task = `${guidesText(maker)}\n\n## The brief\n${brief}\n\nAnswer `
-    + 'with the prompt alone, as plain text.';
+  hold, direction, take = 0 }) {
+  const directed = direction ?? (isPictureMaker(maker)
+    ? await directPicture({ ask, brief }) : undefined);
+  const block = directed ? `\n\n${directionBlock(directed, take)}` : '';
+  const task = `${guidesText(maker)}\n\n## The brief\n${brief}${block}`
+    + '\n\nAnswer with the prompt alone, as plain text.';
   const draft = await ask({ system, task, maker });
   const got = await secondReading({ ask, maker, system, brief, hold,
+    direction: directed, take,
     prompt: String(draft.text).trim(), writerCallId: draft.callId });
-  return { ...got, costUsd: got.costUsd + (draft.costUsd ?? 0) };
+  return { ...got, costUsd: got.costUsd + (draft.costUsd ?? 0)
+    + (direction ? 0 : directed?.costUsd ?? 0) };
 }
 
 /** An image seam for the card road, whose record card-preview-run files

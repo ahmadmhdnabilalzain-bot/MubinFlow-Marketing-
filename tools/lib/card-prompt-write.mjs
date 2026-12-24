@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { directionBlock, directPicture } from './picture-direction.mjs';
 import { cardRecord, flat, GUIDES, guideText, list, WRITER_SEAT,
   writerModel } from './card-prompt-record.mjs';
 
@@ -150,11 +151,12 @@ async function recrop(card, b, d, files, final) {
 /** One write and its second reading: { prompt, crops, record } or
  * { faults }. `ask` answers each call; `cost(r)` counts it. */
 async function once(card, b, d, files, fix) {
-  const draft = await call(card, b, d, 'write', writeTask(card, b, fix),
-    files);
+  const block = d.direction ? `\n\n${directionBlock(d.direction)}` : '';
+  const draft = await call(card, b, d, 'write',
+    writeTask(card, b, fix) + block, files);
   if (!draft.got) return { faults: ['the writer gave no readable answer'] };
   const second = await call(card, b, d, 'review',
-    reviewTask(card, b, draft.got), files);
+    reviewTask(card, b, draft.got) + block, files);
   if (!second.got) return { faults: ['the second reading gave no answer'] };
   const final = await recrop(card, b, d, files,
     { ...draft.got, ...second.got });
@@ -162,13 +164,22 @@ async function once(card, b, d, files, fix) {
   if (faults.length) return { faults };
   const record = cardRecord(final, { writerCallId: draft.callId,
     reviewCallId: second.callId,
-    adjustments: list(second.got.adjustments) });
+    adjustments: list(second.got.adjustments),
+    direction: d.direction });
   return { prompt: final.prompt, crops: record.crops, record };
 }
 
 /** The written prompt of one card, asked a second time with the faults
  * code found. { prompt, crops, record } or { faults }. */
 export async function writePrompt(card, b, d, files, fix = []) {
+  // 5ck: no prompt before the director's direction for this card
+  const direction = d.direction ?? (d.direct ? await directPicture({
+    brief: facts2text(card, b), ask: async (q) => {
+      const r = await d.ask({ ...q, step: 'direction', card: card.id });
+      d.cost(r.costUsd ?? 0);
+      return r;
+    } }) : undefined);
+  d = { ...d, direction };
   const first = await once(card, b, d, files, fix);
   return first.faults ? once(card, b, d, files, [...fix, ...first.faults])
     : first;

@@ -7,6 +7,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { DIRECTOR_CALLS, standDirection }
+  from './lib/picture-direction-testkit.mjs';
 import { orderContext } from './lib/order-context.mjs';
 import { onRecord, seatAsk, secondReading, standInReading, writeForMaker }
   from './lib/prompt-write.mjs';
@@ -25,7 +27,7 @@ const writer = (seen) => async (q) => {
 test('the pages go to both calls and the record holds', async () => {
   const seen = [];
   const got = await writeForMaker({ ask: writer(seen), maker: MAKER,
-    brief: 'a cup' });
+    brief: 'a cup', direction: standDirection() });
   assert.equal(got.prompt, WORDS);
   assert.equal(seen.length, 2);
   for (const f of requiredGuides(MAKER)) {
@@ -38,7 +40,8 @@ test('the second reading\'s adjusted words are the ones sent', async () => {
   const ask = async (q) => (q.review ? standInReading(q,
     `${WORDS} Seen through a 50mm lens.`)
     : { callId: 'd', text: WORDS });
-  const got = await writeForMaker({ ask, maker: MAKER, brief: 'a cup' });
+  const got = await writeForMaker({ ask, maker: MAKER, brief: 'a cup',
+    direction: standDirection() });
   assert.match(got.prompt, /50mm/);
 });
 
@@ -51,7 +54,8 @@ test('an unreadable second reading buys nothing', async () => {
 test('a fault of the road\'s own check holds the reviewed words',
   async () => {
     const got = await writeForMaker({ ask: writer([]), maker: MAKER,
-      brief: 'a cup', hold: () => ['no cup is named'] });
+      brief: 'a cup', hold: () => ['no cup is named'],
+      direction: standDirection() });
     assert.deepEqual(got.faults, ['no cup is named']);
   });
 
@@ -59,14 +63,14 @@ test('the card road\'s filed record pays for exactly its words', async () => {
   const out = fs.mkdtempSync(path.join(os.tmpdir(), 'on-record-'));
   fs.mkdirSync(path.join(out, 'card-1'));
   const got = await writeForMaker({ ask: writer([]), maker: MAKER,
-    brief: 'a cup' });
+    brief: 'a cup', direction: standDirection() });
   const words = `${WORDS} Card road.`;
   fs.writeFileSync(path.join(out, 'card-1', 'prompt-record.json'),
     JSON.stringify({ ...got.record,
       promptSha: crypto.createHash('sha256').update(words).digest('hex') }));
   const call = (prompt) => takeRecord({ provider: 'fal',
     path: `/${MAKER}`, json: { prompt } }, out,
-  ['draft-1', 'stand-in-review'].map((callId) => ({ callId,
+  ['draft-1', 'stand-in-review', ...DIRECTOR_CALLS].map((callId) => ({ callId,
     outcome: 'ok' })));
   const image = onRecord(out, ({ prompt }) => call(prompt));
   assert.ok(image({ prompt: words }).promptSha);
