@@ -17,11 +17,32 @@ import { dryRun, fakeRender, findBpy, orderCtx }
 
 const bpy = findBpy();
 
+/** queue.fal.run and its file store, answering without a paid call. */
+function falStandIn(glb, calls) {
+  const json = (v) => new Response(JSON.stringify(v),
+    { headers: { 'content-type': 'application/json' } });
+  return async (url, init = {}) => {
+    const u = String(url);
+    if (init.method === 'POST') calls.push(u);
+    if (u.startsWith('https://files/')) return new Response(glb);
+    const mesh = /hunyuan/.test(u);
+    if (init.method === 'POST') {
+      return json({ request_id: `r${calls.length}`,
+        status_url: `${u}/status`, response_url: `${u}/result` });
+    }
+    if (u.endsWith('/status')) return json({ status: 'COMPLETED' });
+    return json(mesh ? { model_glb: { url: 'https://files/m.glb' } }
+      : { images: [{ url: 'https://files/p.png' }], usage: {
+        prompt_tokens: 50, completion_tokens: 1120 } });
+  };
+}
+
 test('a dry run files the model, renders it and passes the build check',
   { skip: !bpy && 'no bpy' }, async () => {
     // the real Blender cleans the mesh; the 24-view render is stood in
     // here (minutes on a CPU) and runs in the recorded proof
-    const run = await dryRun({ config: config(false), ask: fakeModel(),
+    const run = await dryRun({ vendor: falStandIn,
+      config: config(false), ask: fakeModel(),
       premake: openGate(), motionRender: fakeRender });
     const { r, ctx, root, calls } = run;
     assert.ok(r.records, r.message);
@@ -79,7 +100,8 @@ test('an unfiled model on the order is not used: the road is asked',
 
 test('while the review is held (4ts) nothing is filed or rendered',
   async () => {
-    const run = await dryRun({ config: config(true), ask: fakeModel(),
+    const run = await dryRun({ vendor: falStandIn,
+      config: config(true), ask: fakeModel(),
       premake: openGate(), motionRender: async () => assert.fail('render'),
       blenderClean: () => assert.fail('clean') });
     assert.match(run.r.message, /no model is filed/);

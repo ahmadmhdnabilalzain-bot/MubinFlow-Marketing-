@@ -36,3 +36,23 @@ describe("the profile check by path", () => {
     expect(!r.ok && r.differences.join()).toContain("no frame-rate class");
   }, 60_000);
 });
+
+describe("a planned still at posting", () => {
+  it("passes the rate rule with its hold, and fails without", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "chk-"));
+    const file = join(dir, "still.mp4");
+    execFileSync("ffmpeg", ["-v", "error", "-f", "lavfi", "-i",
+      "color=c=gray:size=320x240:rate=30", "-t", "2", "-pix_fmt",
+      "yuv420p", file]);
+    const check = (holds?: { from: number; to: number }[]) =>
+      profileCheck(() => "2026-12-23")({ client: "demo-bakery",
+        platform: "tiktok", kind: "video", file: "still.mp4", path: file,
+        rateClass: "film", holds });
+    const freeze = async (holds?: { from: number; to: number }[]) => {
+      const r = await check(holds);
+      return !r.ok && /freeze/.test(r.differences.join());
+    };
+    expect(await freeze()).toBe(true);
+    expect(await freeze([{ from: 0, to: 2 }])).toBe(false);
+  }, 60_000);
+});

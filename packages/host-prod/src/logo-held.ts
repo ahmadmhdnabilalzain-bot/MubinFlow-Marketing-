@@ -28,7 +28,7 @@ export async function logoMissing(env: Env): Promise<string[]> {
 export function heldMakers(reason: () => Promise<string>): LogoMakers {
   const no = async () => ({ ok: false as const, code: "failed" as const,
     message: await reason() });
-  return { routes: no, adjust: no, revise: no, fix: no, kit: no,
+  return { brief: no, routes: no, adjust: no, revise: no, fix: no, kit: no,
     gates: no, approve: no, deliver: no,
     maySpend: async () => ({ ok: false as const,
       reason: await reason() }) };

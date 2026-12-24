@@ -23,6 +23,7 @@ export const NOT_CALLS = {
   "tools/lib/concept-testkit.mjs": "scripted answers for tests",
   "tools/lib/motion-model-testkit.mjs": "scripted answers for tests",
   "tools/lib/sector-bar-live-make-testkit.mjs": "scripted answers for tests",
+  "tools/lib/motion-model-kit.mjs": "scripted answers for tests",
   "tools/lib/usage.mjs": "the gateway itself",
   "tools/lib/claude-spawn.mjs": "starts the process; callers carry",
 };

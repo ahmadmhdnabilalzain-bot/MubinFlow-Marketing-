@@ -1,0 +1,12 @@
+[
+  {
+    "generator": ["tools/gen-review-bar.mjs"],
+    "sources": [
+      "org/cd-rubric.json",
+      "skills/creative-director/checklists/signoff-review.md",
+      "skills/creative-director/checklists/pre-handoff.md"
+    ],
+    "pages": ["skills/creative-director/checklists/review-bar.md"],
+    "check": ["node", "tools/gen-review-bar.mjs", "--check"]
+  }
+]

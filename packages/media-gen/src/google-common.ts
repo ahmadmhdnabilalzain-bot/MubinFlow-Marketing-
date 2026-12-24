@@ -3,6 +3,7 @@
 // Written from https://ai.google.dev/gemini-api/docs/interactions-overview
 // and /api-reference/interactions-api, and /docs/api-errors, read on
 // 2026-12-06. One call, never repeated: a repeat is the engine's rule.
+import { limited } from "./ask-limit";
 import {
   errorWords, keyRefused, providerWords, unknownCharge,
 } from "./answer";
@@ -42,6 +43,15 @@ export function keyHeader(c: CallContext): Record<string, string> {
 /** Makes the one paid call; the key goes in one header only. */
 export async function createInteraction(c: CallContext, body: object,
   extra: Record<string, string> = {}):
+Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
+  return limited({ jobs: c.jobs, client: c.client, work: c.work,
+    url: "interactions", body }, () => interact(c, body, extra),
+  (why): Failure => ({ ok: false, code: "render-refused",
+    message: `google: ${why}` }));
+}
+
+async function interact(c: CallContext, body: object,
+  extra: Record<string, string>):
 Promise<{ ok: true; json: Interaction; res: HttpResponse } | Failure> {
   let res: HttpResponse;
   const req = { method: "POST" as const,

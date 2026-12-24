@@ -211,7 +211,7 @@ export function aiLabelOf(p: Plan): "sent" | "holder-must-label"
 export async function tiktokPublish(ctx: TtCtx, client: string,
   s: Session, _post: MarketingPost, p: Plan, steps: Steps):
   Ans<Record<string, unknown>> {
-  ctx = classed(ctx, _post.rateClass);
+  ctx = classed(ctx, _post.rateClass, _post.holds);
   let creatorNote: Record<string, unknown> = {};
   if (p.mode === "direct" && !steps.get("publishId")) {
     const c = await creator(ctx, client, s, p);

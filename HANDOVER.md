@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T08:55Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T09:35Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -37,10 +37,9 @@ Nobody signs, types his words or adds a lift for him.
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. `node tools/line-audit.mjs status` tells the true share. At
-   08:50Z: 7,852 files, 7,830 read whole as they stand; none unread, none
-   outside a unit; 22 changed by later joins, most of them generated
-   pages. The tool stood at 0 left on the sweep's own branch at 08:12Z.
-   2fYekHvJ85akpxwXHs (`claude/w-line-sweep-8`) reads the rest and makes
+   09:20Z: 7,851 files, 7,850 read whole as they stand; none unread, none
+   outside a unit; 1 edited after its reading (skill-matrix-web.md).
+   2fYekHvJ85akpxwXHs (`claude/w-line-sweep-9`) reads the rest and makes
    the audit steady for generated pages. Never say the pool is audited
    before the tool exits 0 on this branch.
    `node tools/pool.mjs audit --full`: all twelve checks pass (08:50Z).
@@ -72,21 +71,22 @@ Nobody signs, types his words or adds a lift for him.
 
 ## Code units
 
-- Pull request 69 is red. Run 51545132954 on 37dc2747f5: green are
-  types, quick, studio, site, packs, pool, devices, journeys 3, Python;
-  red are the eight tool legs, package tests, journeys 1, 2, 4. The logo
-  journeys and the client-send tests are mended since and joined.
-  Holders: 2fESNBNYMWT69qiY9d `claude/w-red-tools-1` legs 1-4;
-  2edPDUG662hAScL7bq `claude/w-red-list-4` legs 5-8. Merge to `main`
-  when green (4bb). A push stops the running check: [skip ci] while
-  waiting for one.
+- Pull request 69 is red, by little. Run 51549706973 on 0a88eca7a5:
+  every journey, types, studio, site and Python green; about ten tool
+  tests, one marketing and one road test red, most mended since. A run
+  on b9ca4e72c0 is under way. Left: the CRM matrix row (2epE5), three
+  library lists (composer branch), marketing no-silent-cut and road step
+  12 (2hMbY). Merge to `main` when green (4bb). A push stops the running
+  check: [skip ci] while waiting for one.
+- The owner woke at about 09:30Z.
 - Joined since 06:00Z: studies and bar; six model guides on their calls;
   title and name lettering; logo symbol, its most cost down from about
   104 to 39.51 dollars counted worth; frame sets placed on a site; motion
   scenes through the loop; every made thing paid once, twice at most;
   a website in English only, Arabic only or both; no fixed voice, a
-  voice cast per film; speech straight to ElevenLabs; eight free licensed
-  music beds; captions from the approved script; no client password or
+  voice cast per film; speech straight to ElevenLabs; free licensed music
+  beds (the first eight are being taken out: their site refuses
+  robots); captions from the approved script; no client password or
   host key held; the road that sent to a client's customers deleted;
   sound effects really in the film; rendered 3D at 24 true frames;
   Lenis and Remotion out; the site film's script approved by the client;
@@ -119,7 +119,6 @@ Nobody signs, types his words or adds a lift for him.
   - 2dX9eqQcKC34qcnBsw `claude/w-named-people`: private people's names
     and lists of lacks out of pushed files.
   - 2hMbY9hBqMzr5tA7gg `claude/w-settled-code`: package tests.
-  - 2gWMrZ4U9uKVL2jKeq `claude/w-site-rules`: journeys 1, 2, 4.
   - Standing by: 2fBo7YJHWbfmeCbJSr (proof per agent, once the owner's
     site order has run).
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the

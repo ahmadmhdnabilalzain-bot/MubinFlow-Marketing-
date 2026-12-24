@@ -77,13 +77,14 @@ async function raw(o, at) {
     role: 'media-generation', service: 'website', root: o.root,
     spend: o.spend }, () => makeModel3d(o.what, `${o.job}:model`, {
     ask: o.ask, service: 'website', call: o.deps.modelCall,
-    get: o.deps.modelGet, config: o.deps.loopConfig,
-    premake: o.deps.premake }));
+    get: o.deps.modelGet, config: o.deps.loopConfig, views: o.views,
+    shelf: { dir: o.dir, take: true }, premake: o.deps.premake }));
   if (got.held) return { held: true };
-  // the job's usage lines price every call, the writer's among them
+  // the job's usage lines price every call, the writer's among them; a
+  // mesh taken from file was paid for by an earlier run's call
   const paid = lines().filter((l) => !had.has(l.callId));
   const meta = { prompt: got.prompt, loop: got.record.job,
-    call: paid.findLast((l) => l.model === MESH && l.outcome === 'ok')
+    call: lines().findLast((l) => l.model === MESH && l.outcome === 'ok')
       ?.callId, costUsd: spentUsd(paid) };
   fs.writeFileSync(at.raw, got.content);
   fs.writeFileSync(at.meta, JSON.stringify(meta, null, 1));
@@ -91,7 +92,8 @@ async function raw(o, at) {
 }
 
 /** Files the model of an order in `dir`. { file, costUsd } or
- * { message }. `clean(src, dst)` is the Blender clean. */
+ * { message }. `clean(src, dst)` is the Blender clean; `views` the renders
+ * the mesh is judged from (motion-model-views.mjs). */
 export async function fileModel({ clean, ...o }) {
   fs.mkdirSync(o.dir, { recursive: true });
   const file = path.join(o.dir, 'model.glb');

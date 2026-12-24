@@ -68,12 +68,15 @@ export function poolFiles(root) {
 
 const HASH = /^[0-9a-f]{12}$/;
 const COUNT = /^\d+$/;
+const STAMP = /^gen:[0-9a-f]{12} src:[0-9a-f]{12}$/;
 
 /** One TSV line as a row, or {error} saying what is malformed. */
 function parseRow(line) {
   const c = line.split('\t');
-  if (c.length !== 6) return { error: `${c.length} columns, not 6` };
-  const [file, lines, read, after, faults, does] = c;
+  if (c.length !== 6 && c.length !== 7) {
+    return { error: `${c.length} columns, not 6` };
+  }
+  const [file, lines, read, after, faults, does, stamp] = c;
   if (line.includes('\r')) return { error: 'carriage return' };
   if (!file) return { error: 'empty path' };
   if (!COUNT.test(lines)) return { error: `lines read "${lines}"` };
@@ -83,8 +86,11 @@ function parseRow(line) {
   if (after !== '-' && !HASH.test(after)) {
     return { error: `hash after mends "${after}"` };
   }
+  if (stamp !== undefined && !STAMP.test(stamp)) {
+    return { error: `generator stamp "${stamp}"` };
+  }
   return { file, lines: Number(lines), read, after,
-    faults: Number(faults), does };
+    faults: Number(faults), does, stamp };
 }
 
 /** All rows of the rows directory, and the problems of reading them. */
