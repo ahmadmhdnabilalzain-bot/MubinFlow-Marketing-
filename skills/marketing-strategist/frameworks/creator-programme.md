@@ -89,8 +89,8 @@ screenshots. Done when each shortlisted creator has those four items.
   production, tracking and permits. [judgment]
 - Hold 20 per cent of the programme budget uncommitted until the first
   four posts are read. Done when the plan shows a held line.
-- Where the agency's own creators are not used, an agency or talent
-  management fee is added; ask for it as a line, not inside the fee.
+- Where creators are booked through an agency or talent manager, its
+  fee is added; ask for it as a line, not inside the creator's fee.
 
 ## Contract clauses (the senior list)
 

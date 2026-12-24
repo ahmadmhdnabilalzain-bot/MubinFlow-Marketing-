@@ -7,7 +7,7 @@ evidence; a fail blocks sending.
 
 - [ ] Eight gates scored with a line of evidence each; no more than one
       fail, and none on authority, reputation or economics.
-- [ ] Discovery answered in writing; decision maker and date named.
+- [ ] Intake complete; decision maker and date named in writing.
 - [ ] Pitch hours logged against the opportunity.
 
 ## Economics
@@ -24,8 +24,9 @@ evidence; a fail blocks sending.
 ## Scope
 
 - [ ] Every deliverable has a count and frequency.
-- [ ] Two rounds with clear, workable feedback; a new direction after the pick
-  is refused: the pick is locked (4rk) (4qr).
+- [ ] One free round on a social piece (5ba), two on a website or logo
+      (4qr), never a third; a new direction after the pick is refused:
+      the pick is locked (4rk).
 - [ ] Assumptions and exclusions listed; media spend excluded.
 - [ ] Change control route (new order, the owner's price, paid first)
       attached.
@@ -34,7 +35,7 @@ evidence; a fail blocks sending.
 
 ## Money and terms
 
-- [ ] AED, no tax line, billing date and payment term in days.
+- [ ] AED, no tax line; full price paid before work starts (4qs).
 - [ ] Media paid by the client directly to the platform, or pre-funded
       into a client-owned account.
 - [ ] Mark-ups, rebates and third-party margins disclosed or absent.
@@ -73,5 +74,5 @@ evidence; a fail blocks sending.
 ## Send
 
 - [ ] Validity date 30 days; version and status recorded.
-- [ ] Presented live, not emailed cold.
+- [ ] Sent in writing, in the client's app and email; no call or meeting.
 - [ ] The [pre-release check](proposal-pre-release.md) is run last.

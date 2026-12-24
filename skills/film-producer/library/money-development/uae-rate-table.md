@@ -1,5 +1,7 @@
 # The UAE rate table: how to build and keep one
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T21. The pack holds no UAE crew rate: none was
 found in a primary source (see the `costing-analyst` pack, library/g5,
 "UAE crew and permit rates", which reached the same finding). So this

@@ -6,6 +6,8 @@ Read when a client is a ministry, a government entity, a semi-government
 company or a large group with a procurement department: supplier
 registration, tender-like renewals and slow payment cycles. Marketing
 agencies often meet this late, when a purchase order is already due.
+No price is made by hand for a tender: only the fixed prices exist, and any
+other figure is the owner's.
 
 ## How the system works
 
@@ -36,9 +38,9 @@ agencies often meet this late, when a purchase order is already due.
 4. Contacts: use only the channel the document names during an open
    tender; all questions in writing. No gifts or hospitality
    ([gifts](gifts-and-hospitality.md)).
-5. Payment: expect a longer cycle than private clients; our term stays
-   full price in advance (4qs), so say so before bidding
-   ([chase payment](chase-payment.md)).
+5. Payment: expect a longer cycle than private clients and a purchase
+   order or approved invoice before payment; we ask full payment before
+   work, and if that is refused the order does not start.
 6. After award: a named contract administrator on both sides, and a
    record of every variation in writing.
 

@@ -1,0 +1,16 @@
+make 12 passages; 0 raw 
+plan 12 passages; 0 raw 
+study 12 passages; 0 raw 
+review 6 passages; 0 raw 
+search raw hits 22 docs/benchmarks/raw/emaardubai/gemini/Dckqb2PIiZA.md
+A record of someone else's post, not a brief. Never recreate a real person. Emirati dress is filmed, never generated. Our settled answers win. /  / # Gemini answer: Dckqb2PIiZA
+door: 0 raw passage(s);
+
+
+assemble("community-manager", social-content, review): carousel for a Dubai jeweller, AI people, Emirati dress, gold set
+### docs/benchmarks/raw/emaardubai/gemini/Dckqb2PIiZA.md#L1-74 (340dcc8a1b6701d4)
+A record of someone else's post, not a brief. Never recreate a real person. Emirati dress is filmed, never generated. Our settled answers win.
+# Gemini answer: Dckqb2PIiZA
+
+Piece: https://www.instagram.com/reel/Dckqb2PIiZA/
+Model: gemini-4-hydrogen; status completed; id None

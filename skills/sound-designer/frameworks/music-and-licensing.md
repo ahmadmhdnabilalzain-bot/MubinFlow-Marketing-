@@ -52,8 +52,9 @@ the page's headline.
 - Free to Pro plans: individuals only; Scale: individuals or entities
   with fewer than 10 employees; Business: fewer than 50; the two
   enterprise rows have no limit. [S10] Whether an agency's account on
-  a client's behalf meets "individual use" is not stated: ask the
-  Director before using a track in client work. [unverified]
+  a client's behalf meets "individual use" is not stated, so no
+  client piece carries generated music until the Scale plan is in place;
+  a new plan needs the owner. [unverified]
 - Media rights, re-read 2026-12-14 (terms still dated 2026-10-09):
   every plan up to and including "Enterprise Music Lite" permits
   online and offline commercial use except film, TV, radio and
@@ -65,13 +66,11 @@ the page's headline.
   and 4,800 minutes from Starter to Business; downloads not permitted
   on the free plan, then 30, 250, 500, 1,500 and 4,000 minutes.
   Model resale is prohibited on every self-serve plan. [S12804]
-- Whether an agency's account used for a client meets "individual
-  use" on the four lowest plans is not stated: ask the Director before
-  using a track in client work. [unverified]
+
 - Rights answer for generated music: it is a licence under the plan's
   terms, not ownership, and no clearance of any claim. On any plan
-  below the top row it may be used online and in store, and not in a
-  film for cinema, TV or radio. Say that, and offer a licensed
+  below the top row the terms allow online and in-store use (ours waits
+  for Scale), not a film for cinema, TV or radio. Say that, and offer a licensed
   library track or a commission for the film. [S10][judgment]
 - Free plan: attribution required, no downloads. Starter: no
   streaming distribution. [S10]
@@ -121,7 +120,8 @@ By brief:
   it through the collecting bodies; do not imitate it. Imitation by
   prompt does not fit: it invites a claim and is not clearance.
 - A long film that must hit a fixed duration with edits at beats:
-  generated, with a composition plan so section lengths hold.
+  generated (once the plan covers client work), with a composition
+  plan so section lengths hold.
   Library music fits only if stems or cut-downs come with it.
 - A track the client already holds: use it, after reading its
   licence for channel, territory and term. Fastest and safest;

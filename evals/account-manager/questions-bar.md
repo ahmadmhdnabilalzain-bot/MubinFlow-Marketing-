@@ -109,8 +109,8 @@ How does a tier's plan state its pieces, and how are the platforms and
 resizes priced?
 
 Expected: Kinds of piece and how many a week, each made once and
-published on every platform the tier uses in that platform's size; one
-price per piece, plus resizes at their own unit price.
+published on every platform the tier uses in that platform's size; name
+the platforms once; never a price per piece.
 
 File: templates/agency-recommendation.md
 

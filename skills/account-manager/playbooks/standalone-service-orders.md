@@ -5,12 +5,13 @@ A client asks for a website, a logo or a company profile and kit on
 its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
 
 ## The service list the client is offered (LEDGER 4gk, 4gq)
-Five services only (4rw, 4vi): website; logo and brand identity with
-business cards, email signatures and stamps; social content; social
-campaigns (ads management); SEO and GEO. No all-in-one bundle and no
-UGC or shoot is sold. Scheduling is not sold apart: it is inside the
-content package, which posts the client's pieces (4ul). Ad spend is
-the client's own and never on our invoice.
+Five services only: website, logo and brand kit, social content with
+scheduling, SEO and GEO, paid ads with replies. Each is sold on its own;
+there are no bundles: the old all in one and
+all in one plus full rework packages are not sold. UGC is not sold until talent
+signs up, and campaigns are not a service. Ad spend is the client's own,
+never on our invoice. Scheduling is inside content, with posting rights
+only.
 
 ## Inputs
 The inquiry; the costing analyst's estimate shown as counts and one
@@ -32,8 +33,9 @@ price; the terms of the order; the delivered items.
    that can be done, inside the signed brief. Done when every point
    passes.
 5. A vague point goes back to the client with a plain question and a
-   date. A new direction after the pick is refused: the pick is locked (4rk). A
-   new page or an extra language is inside the order. Another service gets the
+   date. A new direction after the pick is refused: a logo pick locks (4rn), a
+   website pick follows 4yc. A new page or an extra language is inside the
+   order. Another service gets the
    link to its own chat.
 6. Count a round only when it starts. A website or logo has two (4qr),
    each social piece one (5ba); no further round is taken.
@@ -43,7 +45,7 @@ price; the terms of the order; the delivered items.
   the signed brief; if it matches, the round is the answer.
 - A refund or credit is asked for: there is none (LEDGER 4no). Show
   the client the chat record of what they chose and asked for, say
-  the order held its included rounds, and offer a round left or a
+  the price held the free rounds, and offer a round left or a
   paid new order. If the client says a law gives them a right,
   pass the facts to the managing director; promise nothing.
 
@@ -64,7 +66,8 @@ Ten minutes to check a round; thirty to take an inquiry.
 
 ## Choosing
 
-- Client wants one service: take that service alone; do not push more.
-- Client wants several: each is its own order; no bundle is sold.
+- Client wants one service: take that service alone; do not push a
+  package.
+- Client wants several: each is its own order; no package option, no discount.
 - Revision on a standalone order: within the stated rounds, else a
   new order.

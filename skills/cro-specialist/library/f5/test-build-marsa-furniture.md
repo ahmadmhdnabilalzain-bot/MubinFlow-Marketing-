@@ -16,7 +16,7 @@ the template's traffic. A 20 percent lift needs 13,016 per arm, 26,032 in all,
 about 22 days. Delivery cost on the page is a bold change with strong prior
 evidence ([shipping and delivery
 messaging](shipping-and-delivery-messaging.md)), so a 20 percent minimum effect
-is sensible. Plan: 3 full weeks, read once at 26,032.
+is sensible. Plan: 4 full weeks, read once at the end.
 
 ## Route
 

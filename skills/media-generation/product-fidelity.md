@@ -50,8 +50,9 @@ the frames [judgment].
   label in the prompt; put the one needing the most precise reference
   first. It re-draws the subject from the references, so the label
   may drift.
-- Muse Video 2.0 has no start or end frame: a real pack held as a
-  first frame goes to Happy Wan.
+- Muse Video 2.0 has no start or end frame field (a picture can be
+  named as the opening keyframe): a real pack that must be exact is
+  composited, or held as a first frame on Happy Wan.
 - Video edit on either model redraws what it touches, so a real pack
   is judged as for any generation.
 

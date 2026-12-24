@@ -18,8 +18,8 @@ fixed in the line.
 
 - What the media law says, line 24; Family and hospitality, 34; Children,
   parents and schools, 48; Dress, modesty and imagery with text, 75; Alcohol,
-  pork and chance cues, 101; Sport and car lines, 130; Money and debt, 141;
-  Choosing the reading approach, 152.
+  pork and chance cues, 101; Sport and car lines, 131; Money and debt, 142;
+  Choosing the reading approach, 153.
 
 ## What the media law says
 
@@ -155,7 +155,7 @@ read in compliance, not here.
 - Text-image pair read as one. Fits: social, OOH, packaging. Does not
   fit: a plain-text email. Why: the pair makes the meaning.
 - Text-only read with the image flagged as unseen. Fits: scripts and
-  captions drafted before the shoot. Does not fit: a final check.
+  captions drafted before the pictures are made. Does not fit: a final check.
   Why: the verdict cannot clear what was not seen.
 - Cue scan (alcohol, pork, chance) as a separate pass. Fits: food,
   hospitality, events and prize promotions. Does not fit: a dense

@@ -37,18 +37,16 @@ by Thursday.
 A contract rule that stays in the contract protects no one. Put each rule
 that governs the message into the message, in the client's language.
 
-1. List the rules the reply touches: a counted round, the price of a
-   further round, the delivery clock, the 48-hour content approval, who may
-   approve.
-2. For each, write one sentence with its number: "one free round of
-   changes on each social piece; two on a website or logo".
-3. State the clock for what you send back: "a social piece is approved
-   after 48 hours of silence" (4ry; never a website, logo or regulated
-   client).
+1. List the rules the reply touches: a free round, the delivery clock, the
+   48-hour content approval, who may approve.
+2. For each, write one sentence with its number: "one round of changes on a
+   social
+   piece; a third round on a website or logo is refused plainly".
+3. State the clock for what you send back (social posts only: approved after
+   48 hours of silence).
 4. Name the default if there is no answer, and who the answer must come
-   from. Never promise a time the contract does not give you.
-5. Ask for one written yes, in a form you can file (an email reply to the
-   new order), and say that work starts on it.
+   from. Never promise a time the rules do not give you.
+5. For extra work, say it is a new order the client places and pays first.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
 "only the music", on a social piece. Reply: the free round is used; no
@@ -61,13 +59,12 @@ Next step: that reply sent by 09:00.
 
 1. Name the conflict in one line: who said what, and when.
 2. Rank: a signed contract and an owner rule outrank a spoken
-   instruction. A spoken instruction cannot change a price; a waiver is
-   written and dated by the person who holds the right (price: the
-   Managing Director, with the owner for terms).
+   instruction. Nobody waives a price; a change to a term is the
+   owner's, written and dated.
 3. Do what both allow: prepare the invoice at the contract rate, held.
-4. Send the decider a one-page note with options (apply the term; waive
-   once, in writing, with a trade; phase in) and a date before the
-   invoice date. Never tell the client either answer first.
+4. Send the decider a one-page note with options (apply the term; ask the
+   owner to change it) and a date before the invoice date. Never tell the client
+   either answer first.
 5. Done when one written ruling exists and the invoice matches it.
 
 ## 5. Working back from a target

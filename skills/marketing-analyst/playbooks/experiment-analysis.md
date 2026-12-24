@@ -99,8 +99,8 @@ Template: [staged test budget](../frameworks/staged-budget-format.md).
 Worked: [Lamsa Candles](../examples/staged-test-noor.md).
 
 ## Advanced methods (vendor settings read 2026-12-14)
-Settings below are GrowthBook's, an open-source platform the pack names
-in [tools](../tools.md); the reasoning holds for any platform, but read
+Settings below are GrowthBook's, an open-source
+platform; the reasoning holds for any platform, but read
 the platform's own page for its numbers.
 
 ### Looking early: sequential testing

@@ -95,6 +95,5 @@ every cut. See `tools.md` ("Measures from frames") and
 - Does not fit: a deep blemish across many frames of a moving face;
   that is beauty or clean-plate work (`library/h5/clean-plates-and-beauty.md`).
 - Does not fit: grain that is wanted; match it, do not remove it.
-- Near alternatives: an AI restorer (Topaz, ComfyUI repair, see
-  `comfyui-repair.md`): fast on soft footage, invents detail; not for a
-  face a person will recognise or a product whose detail must be true.
+- Near alternative: a new take or the client's own better copy. AI
+  restorers and upscalers are not used; they invent detail (4pa, 5ay).

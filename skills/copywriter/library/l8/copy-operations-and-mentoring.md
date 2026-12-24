@@ -17,7 +17,7 @@ this file adds the system around it.
    the channels, languages and the claims log. No brief, no start
    ([copy deliverable](../../templates/copy-deliverable.md)).
 2. Name files by a fixed rule: client, piece, language, version, status
-   (for example `rimal_ramadan-email2_ar_v3_review`). One naming rule
+   (for example `rimal_ramadan-post2_ar_v3_review`). One naming rule
    across the team; the rule is written down.
 3. Version with meaning: v1 draft, v2 reviewed, v3 client round; the
    status word says where it stands: draft, review, client, approved,

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e3d94f4b09",
+   "hash":"ebac42b2ad",
    "tags":[
    "read","frameworks","playbooks","examples","plan","test","strategy",
    "client"
@@ -301,9 +301,9 @@
  {"dir":"examples","files":[
   {"file":
    "audience-survey-daleel-home-care.md",
-   "hash":"667fe24aa4",
+   "hash":"7645f436c0",
    "tags":[
-   "month","form","arabic","call","poll","research","stop","urdu"
+   "month","form","arabic","call","client","poll","research","stop"
   ],"sections":[
    [1,1,"Audience research plan: Daleel Home Care (fictional)"],
    [6,2,"Decision"],
@@ -361,9 +361,9 @@
   ]},
   {"file":
    "creator-programme-rimal-roastery.md",
-   "hash":"cea6f109c4",
+   "hash":"e0885b481d",
    "tags":[
-   "posts","creator","cent","days","checks","cost","permit","plus"
+   "posts","creator","cent","days","checks","cost","permit","product"
   ],"sections":[
    [1,1,"Creator programme: Rimal Roastery (fictional)"],
    [9,2,"Decision"],
@@ -376,10 +376,9 @@
   ]},
   {"file":
    "dossier-daleel-home-care.md",
-   "hash":"3b8ea6d724",
+   "hash":"bfc8bb1ade",
    "tags":[
-   "known","jobs","export","review","contracts","month","calls",
-   "interviews"
+   "known","jobs","export","review","calls","contracts","month","price"
   ],"sections":[
    [1,1,"Research dossier (research-dossier)"],
    [14,2,"Summary"],
@@ -388,17 +387,17 @@
    [64,2,"Market and demand"],
    [90,2,"Audience"],
    [110,2,"Competitors"],
-   [137,2,"Keywords"],
-   [151,2,"Voice of customer"],
-   [158,2,"Diagnosis and implications"],
-   [168,2,"Claims limits"],
-   [182,2,"Method and limits"],
-   [192,2,"Open items"],
-   [200,2,"Hand-off"]
+   [138,2,"Keywords"],
+   [152,2,"Voice of customer"],
+   [159,2,"Diagnosis and implications"],
+   [169,2,"Claims limits"],
+   [183,2,"Method and limits"],
+   [193,2,"Open items"],
+   [201,2,"Hand-off"]
   ]},
   {"file":
    "dossier-website-only-wadi-dental.md",
-   "hash":"5018aacf86",
+   "hash":"fa325b3a62",
    "tags":[
    "known","booked","read","owner","page","public","site","price"
   ],"sections":[
@@ -409,13 +408,13 @@
    [60,2,"Market and demand"],
    [72,2,"Audience"],
    [86,2,"Competitors"],
-   [112,2,"Keywords"],
-   [120,2,"Voice of customer"],
-   [126,2,"Diagnosis and implications"],
-   [134,2,"Claims limits"],
-   [144,2,"Method and limits"],
-   [152,2,"Open items"],
-   [161,2,"Hand-off"]
+   [113,2,"Keywords"],
+   [121,2,"Voice of customer"],
+   [127,2,"Diagnosis and implications"],
+   [135,2,"Claims limits"],
+   [145,2,"Method and limits"],
+   [153,2,"Open items"],
+   [162,2,"Hand-off"]
   ]},
   {"file":
    "effectiveness-case-rimal-roastery.md",
@@ -446,7 +445,7 @@
   ]},
   {"file":
    "launch-uncertain-date-marjan-dunes.md",
-   "hash":"a10dbbbc3e",
+   "hash":"116e7129b9",
    "tags":[
    "date","gates","licence","tournament","pack","booked","days","method"
   ],"sections":[
@@ -458,8 +457,8 @@
    [47,2,"4. Three dates, then gates as calendar dates"],
    [79,2,"5. Budget (AED 500,000, one reserve)"],
    [95,2,"6. Sign-ups"],
-   [99,2,"7. Answers"],
-   [109,2,"8. Asks"]
+   [100,2,"7. Answers"],
+   [110,2,"8. Asks"]
   ]},
   {"file":
    "odds-and-reach-badiya-tours.md",
@@ -473,7 +472,7 @@
   ]},
   {"file":
    "offline-plan-daleel-home-care.md",
-   "hash":"da8d7a2da9",
+   "hash":"fa8ab9340b",
    "tags":[
    "plan","weeks","books","branded","calls","creative","dhabi","first"
   ],"sections":[
@@ -485,7 +484,7 @@
   ]},
   {"file":
    "pillars-tharwa-advisory.md",
-   "hash":"2f021b1e05",
+   "hash":"e3d1ff32e9",
    "tags":[
    "client","partner","pillars","month","posts","ideas","call","cases"
   ],"sections":[
@@ -493,10 +492,10 @@
    [18,2,"Purpose and mix"],
    [41,2,"Pillars"],
    [51,3,"Pillar A, \"What changed and what you must do\""],
-   [66,3,"Pillar B, \"Inside a month-end close\""],
-   [76,3,"Pillar C, \"Founder money questions\""],
-   [87,3,"Pillar D, \"How we work\""],
-   [100,2,"Campaign ideas"],
+   [67,3,"Pillar B, \"Inside a month-end close\""],
+   [77,3,"Pillar C, \"Founder money questions\""],
+   [88,3,"Pillar D, \"How we work\""],
+   [101,2,"Campaign ideas"],
    [123,2,"Test slate"],
    [129,2,"Voice notes"],
    [138,2,"Not making"],
@@ -505,7 +504,7 @@
   ]},
   {"file":
    "plan-for-a-non-marketer-noor-bakery.md",
-   "hash":"b233656b19",
+   "hash":"be2d55d9d0",
    "tags":[
    "pictures","carousels","instagram","piece","pieces","reels","cakes",
    "items"
@@ -533,7 +532,7 @@
   ]},
   {"file":
    "roadmap-daleel-home-care.md",
-   "hash":"57b8e641b2",
+   "hash":"c2875ce0f3",
    "tags":[
    "test","owner","reviews","rule","booked","calls","capacity","date"
   ],"sections":[
@@ -570,7 +569,7 @@
   ]},
   {"file":
    "strategy-sahaab-clinic.md",
-   "hash":"b97939b225",
+   "hash":"3975d761e2",
    "tags":[
    "booked","table","rate","search","month","cost","reviews","page"
   ],"sections":[
@@ -602,9 +601,9 @@
   ]},
   {"file":
    "win-plan-rimal-roastery.md",
-   "hash":"ff22aec70a",
+   "hash":"29ed488f28",
    "tags":[
-   "leaders","finding","basis","discipline","rests","reading","figure",
+   "leaders","finding","basis","discipline","reading","rests","figure",
    "none"
   ],"sections":[
    [1,1,"How we win (win-plan)"],
@@ -612,9 +611,9 @@
    [26,2,"Where each leader is strong"],
    [38,2,"What none of them does"],
    [43,2,"What we will do better"],
-   [66,2,"What we will not copy"],
-   [70,2,"Open items"],
-   [74,2,"Hand-off"]
+   [67,2,"What we will not copy"],
+   [71,2,"Open items"],
+   [75,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -697,7 +696,7 @@
   ]},
   {"file":
    "brand-and-activation.md",
-   "hash":"f22e5f14a1",
+   "hash":"ebb3c4193e",
    "tags":[
    "reach","brand","search","capture","split","budget","categories",
    "days"
@@ -747,9 +746,9 @@
   ]},
   {"file":
    "content-planning.md",
-   "hash":"a1d6768356",
+   "hash":"29c9693739",
    "tags":[
-   "pieces","rules","audience","content","date","help","planning",
+   "pieces","rules","content","date","help","audience","planning",
    "calendar"
   ],"sections":[
    [1,1,"Content planning: hero, hub, help, types, balance, seri…"],
@@ -784,9 +783,9 @@
   ]},
   {"file":
    "creator-programme.md",
-   "hash":"aaa6210021",
+   "hash":"994a4be3e7",
    "tags":[
-   "post","creator","cent","brand","creator's","judgment","permit",
+   "post","creator","cent","creator's","brand","judgment","permit",
    "programme"
   ],"sections":[
    [1,1,"Creator programme: tiers, budget, contract, measures"],
@@ -841,7 +840,7 @@
   ]},
   {"file":
    "derive-the-plan.md",
-   "hash":"4f15baf0a5",
+   "hash":"aa6aa77a44",
    "tags":[
    "platforms","client","pictures","formats","carousels","first","offer",
    "reels"
@@ -863,7 +862,7 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"d014f0649d",
+   "hash":"2cc0eb3025",
    "tags":[
    "line","pilot","pass","channels","search","client","first","never"
   ],"sections":[
@@ -946,7 +945,7 @@
   ]},
   {"file":
    "growth-models.md",
-   "hash":"0acb3c3138",
+   "hash":"c6019a8d13",
    "tags":[
    "funnel","loops","reviews","link","month","repeat","flywheel",
    "referrals"
@@ -956,15 +955,15 @@
    [12,2,"The models"],
    [31,2,"How to choose"],
    [40,2,"Worked mini-example: Daleel Home Care"],
-   [52,2,"Choosing"],
-   [67,2,"More traps"],
-   [73,2,"Failure modes"]
+   [50,2,"Choosing"],
+   [65,2,"More traps"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "gulf-audience-research.md",
-   "hash":"0b8c4814f8",
+   "hash":"72c4d2ae3f",
    "tags":[
-   "give","weighting","client","group","arabic","client's","interviews",
+   "give","weighting","client","client's","group","arabic","interviews",
    "judgment"
   ],"sections":[
    [1,1,"Gulf audience research: sources, survey, weighting, qua…"],
@@ -978,7 +977,7 @@
   ]},
   {"file":
    "incrementality-and-budget-cuts.md",
-   "hash":"6dd5ea16b5",
+   "hash":"5a7b8fbde4",
    "tags":[
    "test","lines","return","platform","weeks","below","read","spend"
   ],"sections":[
@@ -1260,9 +1259,9 @@
   ]},
   {"file":
    "playbook-shapes.md",
-   "hash":"d3adca62ab",
+   "hash":"f1ceb2c9af",
    "tags":[
-   "traps","kpis","search","booked","capacity","tests","call","cost"
+   "traps","kpis","search","booked","capacity","tests","call","client's"
   ],"sections":[
    [1,1,"Playbook shapes"],
    [6,2,"1. Local service (Daleel Home Care)"],
@@ -1289,7 +1288,7 @@
   ]},
   {"file":
    "recruitment-and-employer.md",
-   "hash":"4300dfd486",
+   "hash":"4c51154f54",
    "tags":[
    "page","recruitment","applications","candidates","content","hires",
    "hiring","s15708"
@@ -1325,7 +1324,7 @@
   ]},
   {"file":
    "research-methods.md",
-   "hash":"71dec19644",
+   "hash":"1e000ccdfb",
    "tags":[
    "arabic","decision","search","interviews","needs","shows","check",
    "client's"
@@ -1333,10 +1332,10 @@
    [1,1,"Research methods and their limits"],
    [5,2,"When to use"],
    [11,2,"Method table"],
-   [44,2,"Survey limits"],
-   [59,2,"Worked mini-example"],
-   [71,2,"Choosing"],
-   [79,2,"Failure modes"]
+   [45,2,"Survey limits"],
+   [60,2,"Worked mini-example"],
+   [72,2,"Choosing"],
+   [81,2,"Failure modes"]
   ]},
   {"file":
    "seasonality-planning.md",
@@ -1360,7 +1359,7 @@
   ]},
   {"file":
    "sequencing-and-refresh.md",
-   "hash":"8a8a604282",
+   "hash":"2170a468c2",
    "tags":[
    "weeks","creative","refresh","audience","offer","frequency","reach",
    "different"
@@ -1372,7 +1371,7 @@
    [62,2,"The refresh cadence rule"],
    [80,2,"The refresh ladder"],
    [93,2,"Worked mini-example: Rimal Roastery (fictional)"],
-   [105,2,"Failure modes"]
+   [104,2,"Failure modes"]
   ]},
   {"file":
    "stp-and-entry-points.md",

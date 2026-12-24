@@ -92,7 +92,8 @@ Do not ask "is 3D good". Ask one of the three, one at a time.
 - Report enquiries by tier, not only the average.
 - Never write "3D raises conversion". Write what the arm showed, its
   interval, the guardrails, and what was not tested.
-- A hero decision belongs to the owner when it changes what the public
-  sees under the brand; bring the evidence and a recommendation.
+- A hero decision belongs to the client's authorised user when it
+  changes what the public sees under their brand; bring the evidence and
+  a recommendation.
 
 Sources hold the studies; none is a UAE test.

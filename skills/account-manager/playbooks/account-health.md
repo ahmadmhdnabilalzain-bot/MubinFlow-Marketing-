@@ -1,5 +1,8 @@
 # Playbook: manage account health, retention and growth
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 Monthly (health score), quarterly (business review and `account-plan` refresh),
@@ -37,12 +40,12 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    what changes next quarter), none left out. The shape refuses a plan whose
    rows are fewer than the roadmap's objectives. Done when the rows match the
    roadmap's objective count and each result names its source.
-5. **Send the quarterly business review** (QBR) in writing; no meeting or
-   call is held (4wd). To: the economic buyer and the day-to-day contact;
-   the Performance Lead supplies results. Three slides: (1) results
+5. **Send the quarterly review** (QBR) in writing to the economic buyer and
+   the day-to-day contact, signed by the Managing Director; the Performance
+   Lead checks the results. Three parts: (1) results
    against each goal, with status and cause; (2) what we learned and the plan
-   for next quarter, with cost and expected range; (3) the decisions needed and
-   the renewal outlook. Pre-read one page, sent three days before. Done when the
+   for next quarter, with the expected range; (3) the decisions needed and
+   the renewal outlook. One page. Done when the
    buyer has approved the next quarter's focus in writing.
 6. **Spot upsell triggers** and test the fit: a goal met early, a new product or
    branch, a budget increase, a channel gap that blocks the goal. Numeric
@@ -51,12 +54,12 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
    that caps results. Stop rule: no upsell while the primary goal is below 90
    percent of target or the health score is below 60; offer a diagnostic only.
    Done when each proposal states the business case in the client's goal metric.
-7. **Prepare renewal 120 days ahead.** Book the review, collect the proof of
+7. **Prepare renewal 120 days ahead.** Set the review date, collect the proof of
    results, agree the next-year scope, check payment history. Done when the
-   renewal conversation has happened and an outcome is logged at least 60 days
+   renewal note has been answered and an outcome is logged at least 60 days
    before the end date.
 8. **Close the loop.** Share what changed since the last review and thank the
-   client. Done when the next review date is booked.
+   client. Done when the next review date is set.
 
 ## Decision points
 
@@ -67,7 +70,7 @@ logs, satisfaction pulse results, stakeholder map, margin on the account.
   extras to new order, with the data, before the
   renewal.
 - Single-threaded relationship (only one contact): add a second relationship in
-  30 days by sending the next level the review.
+  30 days by adding the next level to the written review.
 - Champion leaves: write to the successor within 10 working days, restate the
   value
   with the results record; see [roster review](roster-review.md).
@@ -108,8 +111,8 @@ Monthly scoring 30 minutes per account; quarterly plan and QBR 4 hours.
 ## Choosing
 
 - Green and growing: quarterly review and an upsell step.
-- Amber: a written note to the day-to-day contact this week and a plan at
-  the next report; no upsell.
+- Amber: a written note to the day-to-day contact this week and a plan at the
+  next report; no upsell.
 - Red: executive reset and a save play (scope, timing or format; never
   rate); prepare the close pack in parallel.
 - Contract ending inside 120 days: use [renewal](../library/g8/renewal.md).

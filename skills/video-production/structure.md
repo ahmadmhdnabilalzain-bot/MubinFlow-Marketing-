@@ -11,7 +11,8 @@ examples: [decision-frameworks.md](decision-frameworks.md).
 
 ## The hook window
 
-The first frame and the first second carry the subject. The hook is
+The first frame and the first second carry the subject, and the hook
+has landed by 2 seconds. It is
 judged at 3 seconds: [measurement](../measurement/SKILL.md) defines
 hook rate as 3-second views over impressions (file
 `kpi-reach-engagement.md`). Every "first seconds" rule in this pack
@@ -62,7 +63,7 @@ sound off [S25]. Both platforms say to test several hooks [S24][S25].
   seconds, so a viewer who leaves early still knows whose video it
   was. [judgment]
 - Deliver value or emotion within 10 to 20 seconds on short-form
-  platforms [S25]. Most client videos should be 15 to 35 seconds;
+  platforms [S25]. Our reels run 30 to 45 seconds (never over 60);
   go longer only when each added 5 seconds has its own new beat.
   [judgment]
 - One video, one idea, one action. Two offers in one video halve

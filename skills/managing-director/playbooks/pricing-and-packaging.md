@@ -54,16 +54,15 @@ your own. Models and failure modes:
    the owner's. Done when the
    client sees pieces and counts only, never a model, provider or
    tool.
-8. **Set payment terms.** The full price is paid in advance, once the
-   intake is complete: no deposit, no milestone (4qs, 4re).
+8. **Set payment terms.** The full price is paid once intake is
+   complete, before any work: no deposit, no milestones (4qs).
 9. **Add the change clause.** A new sheet when a rate or the package
    changes, priced at the owner's fixed price and paid in advance. [judgment]
 10. **Sign off.** You sign non-standard terms; all else the Account
     Manager issues from the catalogue. You settle the price move on a
     new sheet and record the decision in four lines.
-11. **Price the services.** Five services only (4rw, 4vi): see the
-    section below. Only the two content packages are told to a client
-    (4ro, 4vf); every other price stays held data.
+11. **One order, one service.** See the section below. Done when
+    every line names one of the five services sold.
 
 ## Decision points
 
@@ -82,19 +81,16 @@ your own. Models and failure modes:
   Costing Analyst for the sheet and take the owner's fixed price; where the
   sheet cannot cost it, say so in the internal note. [judgment]
 
-## Services sold (4rw, 4vi)
+## Services sold
 
-Website; logo and identity (business cards, email signatures, stamps);
-social content; social campaigns (ads management); SEO and GEO. No
-all-in-one bundle, UGC or shoot is sold. Scheduling is not sold apart:
-the content package schedules and posts (4ul).
-
-Rules:
-1. No bundle and no discount (4ml). Each order is one service.
-2. Ad spend is the client's own money on the client's own ad account
-   and never on the agency's invoice. Done when the invoice shows none.
-3. Held figures (ads management AED 3,000, 4hq; others) are internal
-   until the owner sets prices from measured cost.
+Five services, each on its own order at the owner's price: website;
+logo and brand kit; social content (its scheduling inside it, no price
+of its own, 4ul); search and AI search; paid ads with replies (ads
+management is separate and quoted nowhere yet, 4un). No all-in-one
+package, bundle or bundle discount. Ad spend is the client's own money
+on its own ad account, never on the agency's invoice. Only the two
+social content packages have a told price; every other price is held
+until real cost is measured (4vf).
 
 ## Internal sheet
 
@@ -128,7 +124,7 @@ the agency cannot stand behind.
    first period to set up), and the whole list as a later stage.
 3. **Cash by period**: fee plus media plus anything at cost, for each
    of the first three periods, against the budget. Show what remains
-   for creators or extras at cost.
+   for extras at cost.
 4. **Round**: the owner's fixed price, with no tax line (4ru).
 5. **Media**: ads run from an account in the client's name and are
    paid direct. Never the agency's card.
@@ -137,19 +133,19 @@ the agency cannot stand behind.
    level 0 for the first 30 days; AI-use statement in the contract.
 
 Worked (fictional juice maker): the core is social package 1, AED
-5,000 a period, scheduling inside it (4ul). The larger choice is
-package 2 at AED 8,000. With a budget of AED 12,000 a period: core plus
-AED 3,000 of media is 8,000 a period, 24,000 over three periods,
-AED 4,000 for the period left for creators at cost. No VAT is charged
-(4io). Method: the owner's fixed price; add media; compare with the
-budget period by period.
+5,000 a period. The whole list adds search work and paid ads
+management, whose prices are not told yet: show them as "later", with
+no figure. With a budget of AED 12,000 a period: core plus AED 2,500
+of media is AED 7,500 a period, 22,500 over three periods, AED 4,500 a
+period left. No VAT is charged (4io). Method: the owner's fixed price;
+add media; compare with the budget period by period.
 
 ### Equity for fees
 
 Never accept equity or revenue share in place of the fee. You decline
 and record it: it brings no cash, no control and a value nobody can
 state. Claim no value for it. The nearest workable alternative is the
-owner's fixed base fee; if the client still wants equity involved,
+owner's fixed price; if the client still wants equity involved,
 it is a separate, lawyer-drafted matter outside the fee.
 
 ### Food and health claims at small scale
@@ -172,8 +168,9 @@ for the rest, without apology.
 ## Quality gate
 
 Sheet attached and dated, price = the owner's fixed price; media shown
-separately; every deliverable counted; no VAT line (4io, 4ru); term and notice
-stated; AED currency; arithmetic re-run by the cost-sheet check, not the author.
+separately; every deliverable counted; no
+VAT or tax line; term and notice stated; AED currency; arithmetic re-run
+by the cost-sheet check, not the author.
 
 ## Output
 
@@ -198,15 +195,14 @@ One hour per proposal; half a day for the annual review.
 Pick the package shape by the client's brief; the figure is the owner's
 price whichever shape you choose (4cl, 4gq) [judgment].
 
-- One service on its own (website, SEO) fits a client who knows the
-  job and buys it once. A client needing more takes more orders; no
-  bundle is sold (4rw, 4vi).
+- One service on its own (website, logo, search) fits a client who
+  knows the job. A client who needs several places one order for each.
 - The small-client ladder fits a founder with a small first spend. It
   does not fit a client who wants the top rung's result at the first
   rung's cost: show the sheet for the result, then the rung that fits.
-- Campaign work is paid ads management at the owner's AED 3,000
-  (4hq), its cost lines shown for the margin; the client's ad spend stays on the
-  client's card and never enters the sheet. Mixing them overstates the cost.
+- Campaign work is paid ads management; the client's ad spend stays on
+  the client's card and never enters the sheet. Mixing them overstates
+  the cost.
 - Near alternative: a quote built line by line. Why not: it invites
   haggling over lines; a package fixes counts and a new order moves
   them.

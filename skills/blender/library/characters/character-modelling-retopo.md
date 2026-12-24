@@ -14,7 +14,11 @@ crowd member) whose mesh will bend cleanly under a rig. Rigging is in
 look in [character-looks-photoreal.md](character-looks-photoreal.md)
 and [character-looks-toon-npr.md](character-looks-toon-npr.md). Only
 invented characters: no real person's likeness, no real brand's
-character (4fq).
+character.
+
+A client piece's body comes from a generated, scanned or supplied
+model (`LEDGER.md` 5bd): where this file says sculpt, it means shaping
+and cleaning that model, never building a body by script.
 
 ## Choosing
 

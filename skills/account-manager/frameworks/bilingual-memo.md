@@ -1,5 +1,8 @@
 # Framework: bilingual decision memo (Arabic and English)
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 When you need X, read from the line of Y:
 - a first line for a status or update on a phone: "First line for a phone"
 - a decision memo: "Rules", then "Shape"
@@ -10,12 +13,12 @@ When you need X, read from the line of Y:
 Read on to the end after the map.
 
 A one-page memo that asks a client for a decision, written in English and formal
-Modern Standard Arabic with identical figures. Use for a decision, a recap of a
-meeting or a change. The Arabic is drafted by the agent from the English, then
+Modern Standard Arabic with identical figures. Use for a decision, a recap or a
+change. The Arabic is drafted by the agent from the English, then
 reviewed by the arabic-editor and put through the gulf-reader's attested-usage
 check (`../../gulf-reader/frameworks/attested-usage.md`) before it is shown; the
 agent does not release its own Arabic unreviewed. Voice notes and late-hour asks
-on WhatsApp get a short written recap in this shape the next morning.
+in the app chat get a short written recap in this shape the next morning.
 
 ## Rules
 
@@ -31,9 +34,8 @@ on WhatsApp get a short written recap in this shape the next morning.
 6. Decision line carries an owner and a date; deemed approval only
    for a content piece (48 hours, 4ry) and never for a regulated client.
 7. The "If no reply" line uses the fallback the client or the contract
-   has stated (for example "we will write to you at 10:00"); never swap in
-   our own default. With none stated, write "we will write to you at
-   <time> to confirm" and keep the work held.
+   has stated; never swap in our own default. With none stated, write
+   "we will write to you at <time>" and keep the work held.
 8. Client-facing text carries no internal tags: no [judgment],
    [unverified] or reader-panel notes. Keep them in the hand-off note.
 9. Send a dated PDF as the record; the chat message only points to it.
@@ -54,23 +56,26 @@ Subject: Decision needed by <weekday>, <date>: <topic>
 
 ## Worked example: Rimal Roastery, Ramadan gift box
 
-English: "Decision needed by Thursday, 2027-01-28: approve the gift-box
-pictures by 2027-02-01. Option A: your new product photos, live
-2027-02-05. Option B: your current photos, live 2027-02-03. We
-recommend A. We proceed only on your written yes." (No shoot is sold.)
+English: "Decision needed by Thursday, 2027-01-28: choose the pictures for
+the gift-box posts. Option A: we make pictures from your product photos,
+live 2027-02-05. Option B: we use your finished photos as they are, live
+2027-02-03. Neither costs extra. We recommend A. If we hear nothing by
+17:00 Thursday, the posts stay held."
 
 Arabic (formal, MSA):
 
-الموضوع: مطلوب قرار قبل الخميس 2027-01-28: صور علبة الهدايا
+الموضوع: مطلوب قرار قبل الخميس 2027-01-28: صور منشورات علبة الهدايا
 
 الأستاذة ليال المحترمة،
 
-نرجو التكرم باعتماد صور علبة الهدايا قبل يوم 2027-02-01.
+نرجو التكرم باختيار صور منشورات علبة الهدايا.
 
-الخيار (أ): صور جديدة للمنتج من طرفكم، والنشر في 2027-02-05.
-الخيار (ب): صوركم الحالية، والنشر في 2027-02-03.
+الخيار (أ): نصنع الصور من صور منتجكم، والنشر في 2027-02-05.
+الخيار (ب): نستخدم صوركم الجاهزة كما هي، والنشر في 2027-02-03.
+لا توجد تكلفة إضافية في أي من الخيارين.
 
-توصيتنا هي الخيار (أ). ولن نمضي إلا بعد موافقتكم الكتابية.
+توصيتنا هي الخيار (أ). وفي حال عدم وصول ردكم قبل الساعة 17:00 من يوم
+الخميس، تبقى المنشورات معلقة.
 
 وتفضلوا بقبول فائق الاحترام والتقدير،
 
@@ -104,10 +109,10 @@ client's legal team, launch Monday, media AED 90,000 not at risk.
 
 Body: 11 of 14 assets approved; 3 wait on your legal team; AED 90,000
 media is not at risk. Ask: legal reply on the 3 assets by Saturday
-2027-02-27 12:00. If none: the 3 stay held and we write to you at 13:00 with
+2027-02-27 12:00. If none: the 3 stay held and we write at 13:00 with
 dated options. The Arabic is reviewed by the arabic-editor and
-gulf-reader before it is shown. Next step: confirm the 13:00 hour
-with the client's assistant by Thursday 2027-02-25 17:00.
+gulf-reader before it is shown. Next step: the 13:00 note with the dated options
+is drafted by Thursday 2027-02-25 17:00.
 
 ## Late-night asks: log, hold, reply at the hour
 
@@ -126,7 +131,7 @@ When a transcript marks a figure unclear, never assume it.
 1. Show both readings with their effects side by side. Example
    (invented): budget AED 180,000; "30 per cent or 13 per cent" gives
    AED 54,000 (total AED 234,000) or AED 23,400 (total AED 203,400).
-2. Ask for written confirmation by a stated hour, and say the work holds
+2. Ask for a written answer by a stated hour, and say the work holds
    until then.
 3. Confirm in the same document afterwards, with the weekday.
 4. Digits that look alike in speech (thirteen and thirty) and in
@@ -231,8 +236,8 @@ the reply shows each result.
 
 ## Terms and recap lines (reuse)
 
-- Recap opener: "Thank you for your time today. We record the following
-  decisions:" / "نشكركم على وقتكم اليوم، وفيما يلي القرارات المتفق عليها:"
+- Recap opener: "Thank you for your message. We record the following
+  decisions:" / "نشكركم على رسالتكم، وفيما يلي القرارات المتفق عليها:"
 - Open item: "Still open: <item>, owner <name>, by <date>" /
   "ما يزال معلقاً: <البند>، المسؤول <الاسم>، حتى <التاريخ>"
 

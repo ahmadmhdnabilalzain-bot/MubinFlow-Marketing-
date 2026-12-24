@@ -2,8 +2,8 @@
 
 Verified: 2026-12-20
 
-The one picture model of this pack, called through fal (`LEDGER.md` 4qi,
-4ud). Fields are read from the typed endpoints in code
+One of the three picture models of this pack (`LEDGER.md` 4zm), called
+through fal (4qi). Fields are read from the typed endpoints in code
 (`packages/media-gen`, read 2026-12-18) [S31]; the maker's prompting
 advice is Google's guide [S3]. A fact the pages do not state is "not
 found". Back to [makers-picture.md](makers-picture.md).

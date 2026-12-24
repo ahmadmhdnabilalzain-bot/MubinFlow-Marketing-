@@ -6,7 +6,7 @@ the agency fee; the account manager owns pricing.
 
 ## The decision-maker test
 
-Ask three questions in the first call, in this order:
+Ask three questions, once, in the account manager's inbox item:
 1. "Who decides to hire us, and who signs?"
 2. "Who approves content and ads before they go live?"
 3. "Who would be unhappy if this failed, and what would they want to
@@ -16,7 +16,7 @@ Pass: one named person can answer yes to hiring and to budget, and a
 named approver can respond within two working days. Fail: the contact
 is a gatekeeper, a "will ask my boss" with no decider named, or two
 people who each hold a veto. Treat a fail as "qualify with
-conditions": ask for the decider's written yes before scoping [judgment].
+conditions": ask for the decider's name before scoping [judgment].
 
 ## The budget-to-goal ratio
 
@@ -129,11 +129,11 @@ is computed from it: the verdict says "Not known:" until it is known.
 
 ## Choosing
 
-- Decision-maker not on the call: ask for a second call; do not size.
+- Decision-maker not named: ask once for the name; do not size.
 - Budget below the ratio for the goal: show the gap and offer the
   nearest scope; never refuse without an option.
 - Goal and budget match: qualify and move on.
-- Budget undisclosed: use the pilot route.
+- Budget undisclosed: write "Not known:" and ask once.
 
 ## Traps
 

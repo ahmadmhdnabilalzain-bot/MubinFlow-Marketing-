@@ -22,7 +22,9 @@ approval to grant access.
 
 ## Role model for client assets
 
-Use the platform's own roles, with this default:
+Use the platform's own roles, with this default. A client gives Meta access
+by pressing Connect in the app: never ask it for a partner add, an admin
+invite or a shared login.
 
 - Agency staff and agents: lowest role that does the job. Media
   buyers get campaign-edit access, not user management. Analysts get

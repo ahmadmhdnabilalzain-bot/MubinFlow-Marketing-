@@ -5,7 +5,8 @@ Verified: 2026-12-13. Counts are text and URL matches by
 on each home page load plus scroll [S724]. A match shows the code is
 in a loaded file, not that it runs. `webaudio` (22 sites) is left out:
 analytics and video players also create audio contexts. Licences and
-verdicts are in [repos-w3](../../../skills/web-developer/repos-w3.md).
+verdicts are in [repos-w3](
+../../../skills/web-developer/library/w3/repos-w3.md).
 
 ## Counts (sites out of 41)
 

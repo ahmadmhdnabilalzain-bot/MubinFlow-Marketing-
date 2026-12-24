@@ -25,12 +25,11 @@ the result is in the client's own system.
 - Repeatable, hard to measure (content calendars, community replies):
   counted package plus a quality gate, never a results fee.
 - Not repeatable, measurable (a new channel launch, a CRO test
-  programme): project or package with a milestone, then a bonus.
+  programme): project or package with a milestone; no bonus.
 - Not repeatable, hard to measure (brand strategy, crisis advice):
   senior time, priced on value of the decision, not on hours.
 
-Rule: only the measurable column can carry any results-linked fee. A
-service scoring 1 on measurability never does. [judgment]
+Rule: no column carries a results-linked fee.
 
 ## 2. The price rule and the output packages
 
@@ -43,16 +42,17 @@ assumptions) is attached to the proposal for the file and kept
 internal: the client sees the kind and count of pieces, never a
 model, a provider or a tool.
 
-Real-world work is not on the sheet. A shoot is the shooter's price +
-20% (LEDGER 4gc), never cost times a number; every other real-world
+Real-world work is not on the sheet. A shoot (not sold until talent
+signs up) is the shooter's price + 20% (LEDGER 4gc), never cost times a
+number; every other real-world
 service is its own line at the higher end of three dated UAE sources,
 with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
-- Scheduling is inside the content package, not sold apart (4ul).
-  Campaign work (audit, build, launch, optimise, report) is paid ads
-  management, held at AED 3,000 (4hq) and not quoted; ad spend is the
-  client's own, on its own ad account, never on our invoice. No all-in-one
-  bundle is sold (4rw, 4vi).
+- Scheduling is inside the social content package, with no price of
+  its own (4ul). Ads management is separate and quoted nowhere yet
+  (4un); ad spend is the client's own, never on our invoice. Only the
+  two content packages have a told price; all other prices are held
+  until real cost is measured (4vf).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
   a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
@@ -72,8 +72,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 - There is no minimum package price (4cl). No discount, margin
   test, fee review or retention offer changes the price (4ml, 4bh).
 - Define "approved": passed the automated reader check and was
-  released at the client's release level, with two rounds
-  of clear, workable feedback (4qr).
+  released at the client's release level, with one free
+  round on a social piece (5ba), two on a website or logo (4qr).
   A changed brief after approval is a new sheet.
 - Unused pieces lapse at period end; a carry-over of one period is the
   most to offer. [judgment]
@@ -129,8 +129,9 @@ means review is being skipped. Check first when spend rises: approval
 rate and retries, then brief quality, then rate changes.
 
 Fictional illustration, Rimal Roastery, 17 pieces in the period: if the
-sheet totals AED 1,310 in API cost, the price is AED 6,550 (1,310 x
-5), shown to the client as 17 pieces and a monthly report. If actual
+sheet totals AED 1,310 in API cost and the package carries the owner's
+fixed price, never cost times a number (4ml), shown to the client as 17 pieces
+and a monthly report. If actual
 spend reaches AED 1,600, that is 22% over: the Operations Manager
 flags it, the sheet is re-estimated, and the price changes only by
 that new sheet.
@@ -141,7 +142,8 @@ A package priced by the rule can still sit below what it costs to
 serve (review-heavy packages, many rounds, Arabic checks).
 
 1. **Cost to serve** = the sheet's API cost plus the automated review
-   and re-run cost the package really triggers: re-runs after the two rounds (on
+   and re-run cost the package really triggers: re-runs after the free rounds
+   (on
    the agency, never a sheet line: take them from
    the run log), automated reader panels, OCR round trips. Take the
    rest from the Costing Analyst's sheet, or mark the missing line as
@@ -167,9 +169,9 @@ checks is added; no hours are costed at a person's rate. [judgment]
 
 ## 4. The reply to "AI made it cheaper, so discount it"
 
-1. Agree on what fell: drafting time. Show the sheet: the price is the owner's
-   fixed one, never a multiple of cost (4ml). Done when the client sees what it
-   holds.
+1. Agree on what fell: drafting time. Say the price is the owner's
+   fixed price, never cost times a number (4ml); the sheet stays
+   internal. Done when the reply shows counts of pieces, not costs.
 2. Show what did not fall: senior judgement, review, brand and legal
    checks, platform fees, and the agency's accountability.
 3. Offer the trade: fewer pieces, one language or a shorter film,
@@ -180,32 +182,13 @@ checks is added; no hours are costed at a person's rate. [judgment]
 5. Record the agreed change as a scope and price change in the
    contract, from the new sheet.
 
-## 5. Hybrid fee with a base
+## 5. Results-linked fees: not offered
 
-Structure: base fee from the owner's fixed price, then
-a variable part on a result.
-
-- Base: the owner's fixed price for planned scope. The variable part is
-  upside, never needed to clear cost.
-- Variable: a tiered bonus on a metric the client's own system holds
-  (booked jobs, attended consultations), with a cap of 30% of the
-  base and a measurement window of at least 90 days. [judgment]
-- Lock before work starts: metric definition, data source, window,
-  baseline, who owns the exclusions (client price cuts, seasonality).
-- Review the bonus rate after six periods of data.
-
-Hard limits:
-
-- Media money: the bonus is calculated on results, never on media
-  spend, and never paid out of or deducted from client media money.
-  See [media money](media-money-and-transparency.md).
-- Honesty: results are reported as in [client honesty](
-  client-honesty.md); the agency does not claim credit for client
-  actions. A fee tied to a result the agency does not control is
-  refused.
-- Regulated sectors (Sahaab Skin Clinic): no results-linked fee where
-  outcome claims are restricted; price the output package only. Rules
-  sit in [compliance](../../compliance/SKILL.md).
+No results bonus and no results-linked fee on top of a price: the price
+is the catalogue's and paid in advance. Report the result against the
+client's own data; more work is a new order.
+Honesty: results are reported as in [client honesty](
+client-honesty.md); the agency claims no credit for client actions.
 
 ## 6. Context: the holding companies and outcome pricing
 
@@ -223,8 +206,8 @@ was not read: its investor pages returned 404 (www.omc.com
 /investor-relations/) and a bot wall, status 403 (investor.omc.com).
 Read them live before quoting it to a client. [unverified]
 
-Use: a client citing "the big groups are moving to outcomes" gets the
-hybrid fee in section 5, not a pure outcome fee.
+Use: a client citing "the big groups are moving to outcomes" is told we
+charge the catalogue price only (section 5).
 
 ## Failure modes
 
@@ -233,7 +216,7 @@ hybrid fee in section 5, not a pure outcome fee.
 - Hiding the AI saving: the client finds out and demands all of it.
   Disclose AI use as in [AI agency](ai-operated-agency.md) and show
   the cost trend.
-- Bonus on a metric the agency can game (clicks): use booked jobs.
+- Offering a results bonus: none is offered.
 - A price cut to win a deal: change the scope and re-cost it.
 
 Guidance for marketers, not legal advice; check the primary source and note the

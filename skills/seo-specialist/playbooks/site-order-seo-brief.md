@@ -99,8 +99,8 @@ attested-usage check; you supply queries and constraints, not Arabic copy.
 - Run [change-set review](../checklists/change-set-review.md) on staging
   and again on production within an hour of launch: robots, canonical,
   hreflang pairs, sitemap, titles, redirects, structured data.
-- Day 1: submit sitemaps; inspect the home page, one product page and
-  one Arabic page with URL Inspection.
+- Day 1: the client's team submits sitemaps and inspects the home page,
+  one product page and one Arabic page with URL Inspection.
 - Week 1: coverage, errors, hreflang errors, sitemap read.
 - Day 30: queries, pages, language split, demos or enquiries from search.
   The plan in [first 90 days](first-90-days.md).

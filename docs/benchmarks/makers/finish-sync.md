@@ -137,7 +137,7 @@ and `developer-guides/sync-mode`. No sign-up, no paid call.
   unchanged video as output) until 17 December 2026; from that date
   they end as `NO_OP`. Whether such a COMPLETED-but-unchanged job is
   billed before that date: not stated. Read `Get Generation Costs` on
-  it (ask support@sync.so to switch earlier).
+  it (ask [email] to switch earlier).
   Retry with the same `Idempotency-Key` returns the same NO_OP job;
   fix the input and send a new key.
 - FAILED: not charged. A job that came out wrong is credited back to

@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14.
 
+Advice only: app store work is not a service we sell (4vi).
+
 Use when a timed offer, season or feature launch should be visible on
 the store itself. Page variants are in
 [product-page-variants](product-page-variants.md).

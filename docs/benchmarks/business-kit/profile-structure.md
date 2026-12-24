@@ -24,27 +24,27 @@ Covered (build on it, do not repeat it):
   `sector-fmcg.md`. No sector page for trade, contracting, professional
   services or health.
 - Client facts to collect: `skills/client-onboarding/playbooks/
-  write-client-brief.md` (line 24 names the company profile as a
+  write-client-brief.md` (names the company profile as a
   document to take from the client).
-- Invoice facts: `skills/managing-director/uae.md` lines 39 to 51
+- Invoice facts: `skills/managing-director/uae.md`
   (Article 59 particulars, e-invoicing dates) and
-  `skills/client-onboarding/uae.md` line 71 (finance issues invoices).
+  `skills/client-onboarding/uae.md` (intake invoice details).
 
-Missing (the build must add):
+Built since this study, so build on these too:
 
-- No pack or playbook for a company profile as a document: page plan,
-  length, sector order, proof pages, bilingual edition choice.
-- No sector pages for trade, contracting, professional services, health.
-- Nothing writes a multi-page document, a letterhead, a card, a
-  signature, a vCard or a deck. The brand kit stops at one-page print.
-- No editable source output (DOCX, PPTX, IDML, Google formats).
-- No trade-licence confirmation step in the client intake (see
+- The pack `skills/business-kit-designer`: profile playbook, core
+  order and pages for trade, contracting, professional services,
+  hospitality and health.
+- `packages/business-kit`: multi-page profile PDF, letterhead, card,
+  signature, vCard, deck, DOCX, PPTX and IDML templates.
+- Google formats come by importing the DOCX or PPTX.
+- Licence and authority facts pass the confirm gate (see
   `confirm-items.md`).
 
 ## The profile in one sentence [judgment]
 
 A company profile is the document a buyer, bank, tender office or
-partner reads to decide whether to take a meeting. It answers four
+partner reads to decide whether to go further. It answers four
 questions in order: who are you, can you do it, who has trusted you,
 how do I reach you. Design serves that order; it is not a brochure of
 adjectives.
@@ -148,7 +148,8 @@ engineering, design, agencies)
 
 Options, with the case for each [judgment]:
 
-1. Two editions, one per language (recommended default): each is
+1. Two editions, one per language (recommended when the order asks
+   both): each is
    complete and designed natively; no shrinking, no compromise.
    Cost: two print runs and two files to keep in step.
 2. Back-to-back (tête-bêche) binding: English from the front, Arabic

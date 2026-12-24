@@ -58,8 +58,8 @@ live pricing][live]):
 - No fake surge: a price or a "high demand" banner that does not
   match real stock or real demand is refused
   ([rejected practices](../frameworks/rejected-practices.md)).
-- `packages/watch` reads the price log weekly; the client can switch
-  the price test off.
+- Read the price log at the weekly review; the client can switch the
+  price test off.
 
 ## Scale sideways before you scale up
 

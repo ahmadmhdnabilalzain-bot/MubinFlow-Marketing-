@@ -50,7 +50,7 @@ named only) and the ppc-specialist `disapproval` playbook.
 5. Appeal once, well: the account, the policy named, what happened,
    what changed, what stops it recurring; plain, true, short.
    Never argue the policy; never ask staff for exceptions
-   by other routes. Done when the text is read by a second person
+   by other routes. Done when a second agent has read the text
    against the evidence.
 6. Wait without rebuilding elsewhere. Do not open a new account to
    keep spending [S9010]. Run the client's demand through channels
@@ -67,9 +67,9 @@ named only) and the ppc-specialist `disapproval` playbook.
 - Policy suspension, true violation, fixable: fix then appeal once.
   Does not fit: appeal without a change; the same text fails again.
 - Policy suspension, a mistake in the platform's reading: appeal with
-  the proof of the page as it was. Near alternative: a platform rep
-  escalation; use only for large accounts, and the written appeal
-  stays the record.
+  the proof of the page as it was. Near alternative: a written note to
+  the platform representative, only for large accounts; the written
+  appeal stays the record.
 - Billing suspension: pay or verify first; the appeal comes after.
   Does not fit: a policy-style explanation.
 - Hijacked access: the platform's security form first, then rotate

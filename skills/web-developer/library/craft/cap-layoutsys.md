@@ -65,12 +65,12 @@ screen. Idle drift adds a slow sine to height, tilt and roll.
 ## Backdrop shader
 
 A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013; never
-pure black); haze from 4-octave noise warped once; a warm key at the
-cursor (core `exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool
-rim on the top-right; vignette; grain re-seeded every frame. Two nested
-noise calls cost too much on a phone; one warp is enough. Postprocess:
-bloom .55 (threshold .62), noise .05, vignette, filmic tone mapping last.
+the glass refracts it. Warm near-black ground (.02, .014, .013); haze
+from 4-octave noise warped once; a warm key at the cursor (core
+`exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool rim on the
+top-right; vignette; grain re-seeded every frame. Two nested noise calls
+cost too much on a phone; one warp is enough. Postprocess: bloom .55
+(threshold .62), noise .05, vignette, filmic tone mapping last.
 
 ## The type
 
@@ -162,4 +162,4 @@ headline or the main action; drop the veil if it would.
 - Fragments lit by strong lights read as paper; by weak ones as dark.
   Transmission with edge lines, lit by the panels, reads as glass.
 - Software rendering cannot show frame rate: stills are reliable, the
-  60 fps gate needs a real GPU.
+  frame-rate gate (30 to 60) needs a real GPU.

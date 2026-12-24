@@ -1,7 +1,7 @@
 # QBR template
 
-We hold no call or meeting with a client (4wd): where this page says
-meet, call or live, send it in writing.
+Advice only: we hold no meetings or calls with clients; updates are written in
+the client's app and email.
 
 Quarterly business review pack, produced by the Account Manager and
 signed off by the Managing Director agent before it goes to the client.

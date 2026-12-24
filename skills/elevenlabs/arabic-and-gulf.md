@@ -32,8 +32,8 @@ rules on advertising and consent in [compliance](../compliance/SKILL.md).
 ## Which Arabic to write
 
 The default is formal MSA. A dialect is written only when the client
-asks for one, and then any asked. Social posts and ads are in English
-unless the brief asks for Arabic. No generated Emirati-dialect voice goes
+asks for one, and then any asked. Social posts, ads and audio are in the
+language or languages the client chose. No generated Emirati-dialect voice goes
 in an ad. Within that, the forms are [judgment]:
 
 1. Modern Standard Arabic (MSA): safe for government-linked, financial,

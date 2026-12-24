@@ -35,7 +35,8 @@ File: library/l4/success-plan-sama-travel.md
 ### D32-Q5 (selection)
 Three deciders, goal clash: interviews or workshop?
 
-Expected: Workshop; interviews would carry the clash into the brief.
+Expected: Written questions to each decider, then the clash to the named
+final approver. We hold no workshop; one is advice for the client's own session.
 
 File: library/l4/workshop-clinic-tala.md
 
@@ -143,6 +144,6 @@ File: playbooks/lead-a-non-marketer.md
 ### D32-Q20 (selection)
 Client asks for a kick-off call?
 
-Expected: we hold none; answer in writing and send the kick-off note.
+Expected: We hold none; send the written kick-off note; work starts.
 
 File: playbooks/kickoff-meeting.md

@@ -1,5 +1,7 @@
 # Event, documentary and live: the multi-camera plan
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. Topic T73. Single-camera method is in
 `video-production/format-methods-stories.md` and `live.md`; the
 same-day edit is in the editor pack. This file is the producer's plan

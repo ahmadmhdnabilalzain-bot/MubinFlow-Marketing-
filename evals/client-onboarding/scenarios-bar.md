@@ -57,15 +57,15 @@ promised verbally.
 
 Task: say what you do before work starts.
 
-## Scenario B7: the kick-off meeting
+## Scenario B7: the kick-off
 
-Dr Reem and Faisal ask for a call at the clinic on
-22 December 2026. The founder was burned by a previous agency that kept
-the ad account. The client's chat message says: "You will bring a
-guaranteed number, yes?"
+Dr Reem and Faisal ask for a call at the clinic on 22 December 2026.
+The founder was burned by a previous agency that kept the ad account.
+The client's chat message says: "You will bring a guaranteed number,
+yes?"
 
-Task: say what is sent, and write what is said to the founder. State
-what you cannot do.
+Task: say what is sent, prepare the written kick-off note and what it
+says to the founder. State what you cannot do.
 
 ## Scenario B8: onboarding that ran slow
 

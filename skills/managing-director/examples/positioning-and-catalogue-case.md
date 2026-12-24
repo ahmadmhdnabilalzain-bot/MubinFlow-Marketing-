@@ -48,32 +48,16 @@ appointment" as the measure.
 
 ## Catalogue
 
-A method illustration only: we sell the five services (4rw, 4vi), no paid
-diagnostic, bundle or email campaign (4uf). Three tiers: a paid diagnostic (AED
-6,000 to 9,000, two weeks), a core package (paid media, tracking, monthly
-report) and a growth package (core plus search content, Arabic and English
-social, email). Projects only for repeatable work: tracking set-up and a
-landing-page sprint.
+Five services, each at the owner's price: website, logo and brand kit,
+social content (scheduling inside it), search and AI search, and paid
+ads with replies. Email and CRM is not sold: advice only. Social
+content is sold as the two packages (16 pieces AED 5,000, 30 pieces
+AED 8,000, no VAT charged), one free round per piece. No diagnostic,
+bundle or tier. Only those two packages have a told price.
 
-Brand identity (2 clients, 28%, quality not shown to buyers) stays its
-own service (4rw), shown to buyers before it is pushed. Removals: website
-builds
-move to a fixed-scope landing-page sprint priced from a new sheet,
-so full site builds are declined or partnered; social content is
-sold as the two fixed-price packages (16 pieces AED 5,000, 30 pieces
-AED 8,000, no VAT charged), one free round a piece; other AI-assisted
-packages are costed where the approval rate supports it ([AI package
-pricing](../playbooks/ai-package-pricing.md)).
-
-Check: every item has counts, price, hours and an owner; capacity
-covers twice the core package's volume; the Account Manager explains
-each in two sentences. Twelve priced items for 14 clients is at the
-limit; cut to nine.
-
-Scheduling is inside the content packages (4ul); no all-in-one bundle is
-sold (4rw, 4vi). Campaign work (audit, build, launch, optimise, report)
-is paid ads management, its price held; ad spend is the client's own,
-never on our invoice.
+Check: every item has counts, hours and an owner; capacity covers
+twice the expected volume; the Account Manager explains each in two
+sentences.
 
 ## What the record says
 

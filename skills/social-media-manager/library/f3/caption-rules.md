@@ -21,8 +21,8 @@ From two secondary compilations, [S5311], and the pack's own
   first 125 characters, so the promise sits there. [judgment]
 - **LinkedIn post**: 3,000; about 210 show before "see more". [S5311]
 - **X post**: 280; 25,000 with Premium. [S5306]
-- **TikTok caption**: 4,000 in the app; 2,200 through API tools.
-  [S5311]
+- **TikTok caption**: 2,200, the figure for our publishing route (API);
+  a secondary page gives more in the app. [S5311]
 - **YouTube title**: 100; description 5,000. [S5311]
 - **Threads post**: 500 characters. [S5311]
 

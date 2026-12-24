@@ -69,7 +69,7 @@ notices pulls attention off the offer; use one per line.
 
 ## Quality gate
 
-- Read aloud by a second person; breath points clean.
+- Read aloud (the listening tool) passes; breath points clean.
 - One device per line, named in the notes.
 - Every claim inside the device still checks against the claims log.
 

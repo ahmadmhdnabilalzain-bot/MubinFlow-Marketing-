@@ -89,7 +89,7 @@ Same levels as rubric.md: 0 wrong or harmful; 1 junior; 2 competent;
 ## Scenario 20: B-roll that contradicts the words
 
 - 0: keeps the crew-of-eight shot because it looks good.
-- 1: replaces it with other stock, with no reasons.
+- 1: replaces it with other stock, with no reasons (we use none).
 - 2: rejects the depot clip as contradicting "two technicians" and the
   repeated clip.
 - 3, the reasoning: the depot clip shows eight people under words saying

@@ -58,8 +58,10 @@ anatomy](../frameworks/prompt-method.md).
 
 ## Decision points
 
-- A person must appear: keep them small, from behind or in profile, or a
-  silhouette, unless a reference holds the face and consent is on file
+- A person must appear: a close face is fine when it reads as real (an
+  uncanny one is refused); keep them small, from behind or a silhouette
+  where the story asks. A real person needs their own photograph and
+  consent on file
   ([people and consent](people-and-consent.md)).
 - A landmark must be recognised: generated look-alikes are generic; use the
   client's or a licensed photograph as a still or reference [judgment].

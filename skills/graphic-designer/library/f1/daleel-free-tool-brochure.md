@@ -58,9 +58,9 @@ route](free-tool-route.md).
 
 ## Open items
 
-- The printer returns a proof and a preflight result; a person
+- The printer returns a proof and a preflight result; the client
   approves the final file.
-- The annual price is checked by the owner before print.
+- The client confirms the annual price before print.
 - Paid route: if Scribus fails the Arabic shaping test, the layout
   moves to a paid tool, which needs the owner.
 

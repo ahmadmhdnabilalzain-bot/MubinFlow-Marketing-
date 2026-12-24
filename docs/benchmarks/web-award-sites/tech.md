@@ -160,4 +160,4 @@ number are in [the index](index.md).
 - Reduced motion: 49 web animations still running with the setting on (script
   and canvas loops are not counted).
 - What makes it stand out: Arabic is declared as a locale and font, loaded only
-  when needed; a model for right-to-left pages.
+  when needed; a way to load Arabic fonts [judgment].

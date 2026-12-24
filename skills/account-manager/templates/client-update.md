@@ -24,8 +24,7 @@ phone, add the first line in both languages: [bilingual memo](
 ../frameworks/bilingual-memo.md), "First line for a phone".
 
 ## Meeting
-No meeting is held (4wd). Give the date sent (YYYY-MM-DD), who receives it
-(agent ids or named people with roles) and the next update date.
+None: we hold no meetings; this update is written only.
 
 ## Decisions made
 One bullet per decision, each naming: what; who decided (name and role);

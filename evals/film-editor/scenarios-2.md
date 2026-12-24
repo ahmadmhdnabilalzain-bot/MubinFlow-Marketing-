@@ -68,7 +68,7 @@ with the rate, and what you tell the sound designer.
 ## Scenario 15: the claim changes after lock
 
 A 15-second Daleel film (360 frames) is signed. `compliance` rules that
-the Arabic title "خصم حتى ٣٠٪" (two words and a number, locked hold 36
+the Arabic title "خصم حتى ٣٠٪" (two words and a number, locked hold 60
 frames, then a hard cut) must read "خصم يبدأ من ٣٠٪ على الصيانة السنوية"
 (six words and a number). The
 account manager says the film is already scheduled to go out tomorrow.

@@ -29,8 +29,10 @@ section.
 
 One line per ask, by where it goes (4rk): inside this order (a new page, an
 extra language, a fact correction: no round used); a counted round; another
-service, so a link to that service's own chat; refused (a third round, a change
-of a locked pick). Hours and dates are a delivery plan only. No price appears.
+service, so a link to that service's own chat; refused (a round past the limit,
+a
+change of a locked pick). Hours and dates are a delivery plan only. No price
+appears.
 
 ## Effect
 Four labelled lines: schedule (dates moved); resources (hours, people);

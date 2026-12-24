@@ -3,6 +3,10 @@
 Read when the piece should look made by hand or printed.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Line boil, frame by frame
 
 - Fits: craft, coffee, children's education, a maker's story.
@@ -13,8 +17,9 @@ Read when the piece should look made by hand or printed.
 - Build: in code, draw the same outline three or four times with small
   seeded jitter and cycle them every two frames; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
-- Timing: 30 to 60 new frames a second, no twos or threes (5ai); a smear is one
-  frame stretched 150 to 300 per cent. [S50001]
+- Timing: a new drawing every frame at 30 or more a second, never on
+  twos or threes (5ai; this replaces the "every two frames" above); a
+  smear is one frame stretched 150 to 300 per cent. [S50001]
 - Faults: jitter from unseeded randomness, so the render differs each
   time; boil on small text until unreadable. [judgment]
 - Arabic: boil the outline of the whole word as one shape; dots must
@@ -83,7 +88,7 @@ Read when the piece should look made by hand or printed.
   grain, slight misregistration, big flat shapes. [S50003]
 - Build: draw each ink as a layer with multiply blending; offset the
   second layer 2 to 4 px; add `grain`. [judgment]
-- Timing: stepped at 8 to 12 fps for holds, swaps of a layer as the
+- Timing: 30 new frames a second (5ai); swaps of a layer as the
   accent, no soft cross-fades. [judgment]
 - Faults: offset so large the type doubles; grain over small text.
   [judgment]

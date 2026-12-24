@@ -29,7 +29,7 @@ account, the contract's success measure.
    the decision easy. Done when the ask is on the first page.
 6. **Record your verdict** on the artifact's Reviews line: agree,
    change (list the changes as Open items rows, due in one working
-   day) or object (call the Account Manager). Done when the line is
+   day) or object (message the Account Manager). Done when the line is
    filled.
 7. **Feed the scorecard**: account health, any risk, any upsell idea.
 
@@ -39,8 +39,8 @@ account, the contract's success measure.
   platform data anyway.
 - A result over target: ask what the client did that helped before
   claiming it as yours.
-- Review the written report yourself when the account is red for two
-  months or a renewal is within 90 days.
+- Write to the client yourself when the account is red for two months
+  or a renewal is within 90 days.
 
 ## Quality gate
 
@@ -68,7 +68,7 @@ Verified: 2026-12-14. Review depth by risk follows reporting against
 stated indicators [S15502]; the thresholds are house rules [judgment].
 
 - Top five by revenue, above 15% of revenue, red two months or renewal
-  within 90 days: full review (all seven steps) and join the call.
+  within 90 days: full review (all seven steps) and write yourself.
 - Other accounts: one report in four, steps 1, 2 and 5 only.
 - A report with a missed target: read the diagnosis first; if it
   names no cause, return it.

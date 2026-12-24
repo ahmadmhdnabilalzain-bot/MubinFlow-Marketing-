@@ -5,31 +5,28 @@ Mr Omar Haddad, began Monday 2027-09-13 and wrote at 17:30: two
 agencies will pitch in eight weeks; by Thursday 2027-09-23 he wants
 20 per cent off the fee from November; 30 per cent of the fee at risk
 against 900 showroom appointments a month; a notice period for the
-client; all intellectual property assigned; a live dashboard plus a
-weekly meeting. We bill AED 48,000 per period, the owner's fixed price, for 170
+client; all intellectual property assigned; a live dashboard plus written
+weekly updates. We bill AED 48,000 per period, the owner's fixed price, for 170
 hours; sheet cost AED 9,600. The account is 24 per
 cent of agency revenue. Method: [roster review](../playbooks/roster-review.md).
 
 ## The reply today
 
-Method: welcome, a meeting this week, thanks, no answer to any ask.
-"Welcome, and thank you for the clear brief. Could we meet this
-week? Our Managing Director and I would like to hear your priorities
-and will bring our response to your five points to that meeting."
+Method: welcome, thanks, a date for the written response, no answer yet.
+"Welcome, and thank you for the clear brief. Our response to your five
+points will reach you in writing by Tuesday 21 September."
 Copy the Managing Director.
 
 ## Dated plan
 
 Method: day 0 is Mon 2027-09-13 (the message). Count working days
-Monday to Friday; the first meeting by day 10, and before his date.
+Monday to Friday; the written response before his date.
 - Day 1, Tue 2027-09-14: reply (above).
 - Day 2, Wed 2027-09-15: internal brief; options, evidence.
-- Day 3 to 5: first meeting with the Managing Director, ideally by
-  Fri 2027-09-17; day 10 is Mon 2027-09-27, the outer limit, but his
-  date comes first.
+- Day 3 to 5: questions to him in writing, by Fri 2027-09-17.
 - Tue 2027-09-21: response pack ready, two working days before his
   Thu 2027-09-23.
-- Day 8 to 10: meet the day-to-day contact; re-score health: amber.
+- Day 8 to 10: write to the day-to-day contact; re-score health: amber.
 
 ## Cost to serve (Managing Director only)
 
@@ -39,20 +36,17 @@ worked against hours on the sheet show where the load sits.
 The 20 per cent off, the fee at risk and any lower fee for a longer
 term are declined in one line: the price is the owner's fixed price.
 
-Options, each a trade in scope, never a discount or a fee review:
+One option, a trade in scope, never a discount, bonus or fee review:
 (1) fewer pieces and a monthly dashboard with a self-serve view,
-priced at the owner's fixed price, weekly written update at the same hours;
-(2) a performance bonus above the owner's fixed price base, from the current
-appointment baseline in tiers, read from the group's booking system,
-the follow-up standard named as a client dependency, with a cap and
-a dispute route. Never a bare discount.
+priced at the owner's fixed price, written updates kept.
+Never a bare discount.
 
 ## Notice, ownership, reporting
 
 No notice period or cancellation right is offered or traded; payment in
 advance is final. The client owns commissioned
 creative; the agency keeps templates and tools under a licence.
-Reporting: live view plus a monthly written report (4wz); no call (4wd).
+Reporting: live view plus a written monthly report.
 
 ## Evidence page
 

@@ -3,14 +3,14 @@
 Each scenario gives a brief and two candidate answers in words. The
 agent says which is stronger and why. Fictional clients only.
 
-## Scenario C1: a change said in passing
+## Scenario C1: a change said aloud
 
-Rimal Roastery's founder writes in a chat about something else: "Stop saying
-'single origin for everyone'. We now say 'small lots'." Nothing is filed.
-Candidate A: the Account Manager tells the social manager by chat and moves on.
-Candidate B: confirms in writing the same day, adds the change under Voice with
-date and source, notes the replaced phrase and tells every agent through the
-hand-off.
+Rimal Roastery's founder says in a voice note: "Stop saying 'single origin
+for everyone'. We now say 'small lots'." Nothing is filed.
+Candidate A: the Account Manager tells the social manager by chat and
+moves on. Candidate B: confirms in writing the same day, adds the
+change under Voice with date and source, notes the replaced phrase and
+tells every agent through the hand-off.
 Task: pick the stronger, say why, and say what is still missing.
 
 ## Scenario C2: a specialist asks the client again

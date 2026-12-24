@@ -17,6 +17,8 @@ stay in [industry-playbooks](../industry-playbooks/SKILL.md) and
 `video-editing` pack's.
 
 Verified: 2026-12-06. Methods are working practice, [judgment].
+`Person:` steps are the client's side (we sell no shoot); editing,
+grading and checks are our agents' work.
 `viewer-or-check` marks what only eyes on motion or ears can judge.
 
 ## Brand film
@@ -26,11 +28,11 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
 - **Steps**: (1) Agent: the proposition and the one-sentence story
   ([finding-the-idea.md](finding-the-idea.md)); (2) Agent: treatment
   and storyboard, with a look reference
-  ([story-craft.md](story-craft.md)); (3) Person: creative director
+  ([story-craft.md](story-craft.md)); (3) Agent: creative director
   approves the look; (4) Agent: shot list, continuity sheet, permit
-  and consent list ([continuity.md](continuity.md)); (5) Person: shoot
-  with a director of photography and sound; (6) Agent: selects and
-  rough cut plan; (7) Person: editor and grade (`video-editing`);
+  and consent list ([continuity.md](continuity.md)); (5) Person: the client
+  films, or the shots are generated; (6) Agent: selects and
+  rough cut plan; (7) Agent: edit and grade (`video-editing`);
   (8) Agent: cut-down plan (30, 15, 6 seconds) and stills; (9) Person:
   client sign-off and release.
 - **Delivered**: hero film, cut-downs, stills, captions in
@@ -78,11 +80,11 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   ([quality-checklist.md](quality-checklist.md)); (f) anonymity: a
   client who asked not to be named stays unnamed, voice and
   details too.
-- **Steps**: (1) Person: account manager finds and asks the
+- **Steps**: (1) Person: the client finds and asks the
   customer; (2) Agent: consent form text and the question list
   (open questions, no leading); (3) Person: customer records or is
   interviewed; (4) Agent: checks the transcript for claims against
-  the client's record; (5) Person: edits keep the meaning of every
+  the client's record; (5) Agent: the edit keeps the meaning of every
   statement; (6) Person: customer approves; (7) Person: client
   releases.
 - **Delivered**: a full story, 15 to 30 second proof clips, captions.
@@ -105,12 +107,12 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   does the task once while the agent notes the real order and time;
   (4) Agent: chapters and on-screen numbering; (5) Person: capture
   (phone or screen, [software-demos.md](software-demos.md)); (6) Agent:
-  transcript, chapter markers, a one-page summary; (7) Person: a
-  learner tries the steps and reports where they stuck
-  (`viewer-or-check`); (8) Agent: fixes.
+  transcript, chapter markers, a one-page summary; (7) Agent: walks
+  the steps list against the cut (the client may also have a learner
+  try them); (8) Agent: fixes.
 - **Delivered**: lesson video, chapter list, transcript, captions.
 - **Usual failure**: skipped steps and unstated prerequisites; fix:
-  the trial by a real learner. Safety: a step that can hurt (electrical
+  walking the list against the cut. Safety: a step that can hurt (electrical
   work, hot machines) carries the warning and the expert's approval.
 
 ## Interview or podcast
@@ -125,7 +127,7 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   Person: record, with a clap and room tone; (5) Agent: timed
   transcript with speaker labels ([captions.md](captions.md)),
   highlights list (3 to 8 candidates,
-  [repurposing.md](repurposing.md)); (6) Person: editor cuts the
+  [repurposing.md](repurposing.md)); (6) Agent: cuts the
   episode; (7) Agent: titles, speaker graphics text, chapters; (8)
   Person: guest approves quotes where agreed, client releases.
 - **Delivered**: full episode, audio file, 3 to 8 clips, transcript.
@@ -143,10 +145,11 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   closing); (2) Person: permits and venue permission, a consent
   notice for guests where required
   ([permits-and-consent.md](permits-and-consent.md)); (3) Person:
-  camera operator and a second shooter, a sound feed; (4) Person: shoot
+  camera operator and a second shooter, a sound feed; (4) Person: the client
+  films
   with the coverage checklist (wide, medium, detail, reactions,
   branding); (5) Agent: select the moments by the run sheet and
-  transcript, the story to tell (one line); (6) Person: fast edit for
+  transcript, the story to tell (one line); (6) Agent: fast edit for
   the same day; (7) Agent: captions and a photo-select list; (8)
   Person: release.
 - **Delivered**: a recap, 3 to 6 highlight clips, photo selects.

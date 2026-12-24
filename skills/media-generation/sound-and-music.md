@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+**No generated music goes into a client piece** until ElevenLabs' Scale
+plan is in place; film, TV and radio need its enterprise terms. The
+music method here is for tests and for later.
+
 Both come from ElevenLabs. Mixing, ducking and placing them is
 editing (video-production pack). Music clearance and platform music
 rules: the music file of the video-production pack. Fields:

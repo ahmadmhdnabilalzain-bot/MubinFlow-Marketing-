@@ -26,8 +26,9 @@ Do not scale down. Re-compose from the task:
 
 ## Patterns
 
-- Header: logo, language switch, menu button (44 px); the menu opens a
-  full-height sheet with large rows (56 px); the action stays visible.
+- Header: logo, language switch (two-language sites), menu button (44 px); the
+  menu opens a full-height sheet with large rows (56 px); the action stays
+  visible.
 - Hero: image 4:5 or 1:1 above, or behind with a scrim; a short heading
   (aim 2 to 4 words; a signed or approved headline stands); one button.
   Not three buttons.

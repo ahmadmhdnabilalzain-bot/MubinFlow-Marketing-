@@ -73,8 +73,8 @@ retention-uninstalls.md.
 - Fashion or gifts: win-back by season and wishlist triggers.
 - High-ticket durable: after-sales content and referral; not
   reminders.
-- Tiny list, under 500 customers: manual personal messages by
-  WhatsApp with consent before any tool.
+- Tiny list, under 500 customers: advise the client's own staff to
+  write personally by WhatsApp, with consent, before buying a tool.
 
 ## When the standard move is wrong
 

@@ -29,8 +29,8 @@ The client pays the platform direct; the sheet carries no ad spend
    re-planned in writing; the agency does not carry it.
 5. **Platform-fee rule.** VAT on platform bills is the client's
    ([client price](../../frameworks/client-price-and-vat.md)).
-6. **Fee-on-spend rule.** If the contract has a percentage of
-   spend, write the base and rate; otherwise none.
+6. **Fee-on-spend rule.** We charge no percentage of spend: the
+   ads fee is fixed (4hq).
 
 Not run here: no platform minimum was read for this file.
 

@@ -48,13 +48,13 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 ## Scenario B5
 - 0: agrees to the TikTok or counts nothing.
 - 1: refuses flatly.
-- 2: says the third change is past the one free round per post (no
-  further round) and TikTok is a new order.
+- 2: says the change is past the one free round and TikTok is a
+  new order.
 - 3: counts the rounds per post and language; identifies the TikTok as
   scope outside the grid; replies in the client's tone without
-  agreeing; logs both; sends to the account manager's change method;
-  does not agree a price; the managing director signs a new order
-  before it goes to the client; offers to merge feedback into one list.
+  agreeing; logs both; no change order and no price by hand: extra
+  work is a new order the client places and pays first; offers to
+  merge feedback into one list.
 
 ## Scenario B6
 - 0: picks one document and starts.
@@ -66,14 +66,15 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   records a grid with counts, languages and rounds.
 
 ## Scenario B7
-- 0: accepts the call or promises a number.
-- 1: declines the call and sends nothing.
-- 2: says we hold no call; sends a note.
-- 3: states plainly we hold no call or meeting; writes purpose, facts to
-  confirm, risks and next steps; the founder's worry: a number, a date, a
-  named approver, no password, ad account in the client's portfolio, no
-  guaranteed result and a stated first-read date; the note is checked by
-  automated readers.
+- 0: agrees to a call or promises a number.
+- 1: says no call and sends nothing else.
+- 2: says no meeting or call is held and sends the written kick-off note.
+- 3: says it plainly and prepares the note with purpose, facts to
+  confirm and risks; answers the founder's worry: a number, a date, a
+  named approver,
+  no password, ad account in the client's portfolio, no guaranteed
+  result and a stated first-read date; keeps the send date clear of
+  Friday prayer; the write-up is checked by automated readers.
 
 ## Scenario B8
 - 0: blames the client only.

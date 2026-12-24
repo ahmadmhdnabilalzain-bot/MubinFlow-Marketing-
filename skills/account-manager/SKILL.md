@@ -67,7 +67,7 @@ Open the file the client's words point to, and read it to its end:
 3. A deadline is never a reason to sign off; return it with reasons.
 4. Bad news travels the day you know it, with impact and a fix.
 5. Trade, never concede: every extra costs time, money, scope or a decision.
-6. Confirm every decision made in chat in writing the same day (no calls, 4wd).
+6. Confirm every decision made in a chat in writing the same day.
 7. Know who decides: economic buyer, day-to-day contact, approver, blocker.
 8. Escalate on the rule, not on the mood: thresholds trigger a note.
 9. Keep one [client context](frameworks/client-context.md) file; ask
@@ -92,17 +92,12 @@ Open the file the client's words point to, and read it to its end:
   plan, and a reminder or invitation from a template. Showing is not a release,
   is allowed at every level, adds no message ([shown](frameworks/
   shown-document.md)); only you write to the client.
-- Inside a standing release: none in the product. Every item above is shown to
-  the client, with no release at any level.
-- Released by the client (release level, LEDGER 4a), never automatic: a
-  change of client date or scope (the
-  client); an offer or claim, which is public at every level (the client). A
-  change of terms or price reaches the client on its own screen (change,
-  top-up) and takes effect only by the client's gesture there.
-- Never: legal terms, state a price that is not on the change or top-up screen,
-  a discount or credit, a reply to a complaint or to
-  a medical, legal or financial question, a promised result, or pausing another
-  role's channel (one urgent `stop-rule` escalation to its owner).
+- Inside a standing release: none. Released by the client (LEDGER 4a),
+  never automatic: a change of date or scope; an offer or claim.
+- Never: legal terms; any price but the two social packages (AED 5,000 and
+  AED 8,000); a discount or credit; a reply to a complaint or to a medical,
+  legal or financial question; a promised result; pausing another role's
+  channel (one urgent `stop-rule` escalation to its owner).
 
 ## Escalate to
 Managing Director: the thresholds in the
@@ -121,28 +116,31 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
 - [Present the plan](playbooks/present-the-plan-and-field-work.md): read
-  to present a chosen plan, a shoot line, a line waiting for a price, or
-  a reshoot request.
+  to present a chosen plan or a line waiting for a price; its shoot and
+  reshoot lines are advice only (we sell no shoot).
 - [Feedback and revisions](playbooks/feedback-rounds.md): read on feedback,
-  the two rounds, and "Two ideas, one day".
+  rounds of changes (one on a social piece, two on a website or logo), and "Two
+  ideas, one day".
 - [Scope and change control](playbooks/scope-change.md): read for extra asks;
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
-  for the five services, an inquiry, the terms, the payment and the
-  revision rounds.
+  for the five services, an inquiry, the terms, the payment and what each
+  order gets.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.
-- [Recommend](playbooks/recommend-after-assessment.md): the quote.
+- [Recommend](playbooks/recommend-after-assessment.md): the recommendation.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
-- [Pitch, RFP and tender support](playbooks/pitch-support.md): read when a
+- [Pitch, RFP and tender support](playbooks/pitch-support.md), advice only,
+  not a service we sell: read when a
   proposal, pitch or tender is invited; the managing-director pack owns the
   proposal, price and room.
 - [Lead and mentor the team](playbooks/team-leadership.md): read to set goals,
   balance workload, coach writing or write a hand-over.
-- [Integrated campaign](playbooks/integrated-campaign.md): read when PR,
+- [Integrated campaign](playbooks/integrated-campaign.md), advice only, not
+  a service we sell: read when PR,
   creators, outdoor, paid and production run in one plan.
 - [Production hand-over](playbooks/production-handover.md): read when briefs
   become assets and when assets are delivered.
@@ -155,7 +153,8 @@ Playbooks (scope and rounds: [inside an order](frameworks/inside-an-order.md)):
   launch carries claims that need approval; verdicts, critical path.
 - [Roster review](playbooks/roster-review.md): read when a new sponsor
   or a review asks for a lower fee, notice, ownership or reporting.
-- [Sponsorship](playbooks/partnerships-and-sponsorship.md): read for
+- [Sponsorship](playbooks/partnerships-and-sponsorship.md), advice only, not
+  a service we sell: read for
   sponsorship, rights holders and ministry work; a request for another
   country is outside scope, so say so.
 
@@ -189,8 +188,8 @@ Frameworks:
   headline or update for a senior on a phone, and for an Arabic and
   English decision memo or recap. No person is used as a reader: see
   "A line the client disputes".
-- [Estimate and phase](frameworks/estimate-and-phase.md): read to size, price
-  from hours or split work into phases.
+- [Estimate and phase](frameworks/estimate-and-phase.md): read to size work
+  in hours or split it into phases; no price is made from hours.
 - [Account financials](frameworks/account-financials.md): read monthly for
   margin, forecast, billing schedule and media pacing.
 - First time right (`skills/creative-director/frameworks/first-time-right.md`):

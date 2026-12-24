@@ -23,8 +23,8 @@ page.
    in the ad's words, unless the facts do not carry it (3a);
    sub-headline with the mechanism or who it is for;
    primary CTA; one trust cue (rating with count and date, licence,
-   years). Done when a visitor from the ad confirms they are in the
-   right place in under five seconds [judgment].
+   years). Done when a fresh reader agent, given only the ad and the
+   screen, says it is the right place [judgment].
 3a. **Ad promise check, before the first screen.** List each promise
     in the ad and check it against the client's price list, extras and
     terms. A promise such as "no surprises" beside a page that lists

@@ -7,10 +7,9 @@ is not yet known write "Not known:" and how it will be found. A header
 line that cannot be filled yet (a sign-off, the client approval or the
 release) is left out, and the matter is a row of Open items. Playbook:
 [deliver the film](../playbooks/deliver-the-film.md). Examples follow
-this block heading for heading. The finished piece is described on the
-> video sheet that fits it, in
-> `docs/standards/video-sheets.md` (4oz); its fields
-> are not copied here. UGC is held (4so).
+this block heading for heading. The finished piece is described on the video
+sheet that fits it, in `docs/standards/video-sheets.md` (4oz); its fields
+are not copied here. UGC is held (4so).
 
 ```
 # Video deliverable (`video-deliverable`)
@@ -85,7 +84,7 @@ recorded score is the creative director's, in the `review-decision`.
 ## Rights and assets
 - Manifest: one list item per licence, consent or release, by id, with
   its kind, what it covers, its holder and its limits; one for each
-  music track, font, stock clip, person, place and client-supplied file.
+  music track, font, clip, person, place and client-supplied file.
 - Smart-tool use: Markdown table, Part | Provider | Model | Step; or "Not
   applicable:" and why. Step is the declared step id.
 - Disclosure: Markdown table, Destination id | Disclosure. What each

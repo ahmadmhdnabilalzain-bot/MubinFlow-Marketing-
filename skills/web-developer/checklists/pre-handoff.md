@@ -16,8 +16,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 ## Build
 - [ ] One `h1`; headings in order; landmarks present.
 - [ ] `lang` and `dir` set on each language version.
-- [ ] No horizontal scroll or clipped text at the eight widths, both
-      languages; pictures linked
+- [ ] No horizontal scroll or clipped text at the eight widths, each
+      order language (5bf); pictures linked
       ([eight widths](../playbooks/eight-widths.md)).
 - [ ] The hero's cold review is on file
       ([hero first](../playbooks/hero-first.md)); each bend has its
@@ -96,7 +96,7 @@ risk written in the `qa-report`. Never name a person as an owner.
 
 ## Launch gate (nothing goes live until every line passes)
 - [ ] Staging was approved in writing by the client's owner, with a
-      link, phone and desktop screenshots in both languages.
+      link, phone and desktop screenshots in each order language.
 - [ ] Speed on a throttled mobile profile is inside the budgets. First
       view only: hero under 1 MB, first load under 3 MB; the rich scene
       or film loads after under its own written budget. Plain booking,
@@ -122,8 +122,9 @@ risk written in the `qa-report`. Never name a person as an owner.
       a local still checked against the client's reference.
 - [ ] The best route was chosen and written, with a second route for
       failure ([no dead ends](../playbooks/no-dead-ends.md)).
-- [ ] No paid call is a cheap draft; a second paid attempt names its
-      cause and fix, and the cause is logged as a lesson.
+- [ ] No paid call is a cheap draft (the one costed movement test of
+      5at, never delivered, is the exception); a second paid attempt
+      names its cause and fix, and the cause is logged as a lesson.
 - [ ] Any paid output not used is recorded as waste with its cause.
 - [ ] The quality reviewer scored the work against the brief; weak
       work was fixed before it reached the client.

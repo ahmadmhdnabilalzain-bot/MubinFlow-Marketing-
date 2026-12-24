@@ -70,9 +70,9 @@ not a substitute for the instruction [judgment].
 ## Arabic and audience
 
 The public is Emirati, Arab and expatriate; services must work in
-Arabic and English at least. We write English and Arabic; Urdu, Hindi
-or another language only inside a website order that asks for it,
-marked "not Arabic-checked".
+Arabic and English at least. Write the languages the client chose for
+the order (5bf); Urdu, Hindi or another beyond English and Arabic is
+marked "not Arabic-checked" (4rk).
 
 - **Which leads:** Arabic leads. Write the Arabic first, from the
   entity's legal or service text, then the English; do not translate

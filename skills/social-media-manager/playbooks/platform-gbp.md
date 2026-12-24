@@ -146,7 +146,8 @@ One hour a week per profile plus review replies.
 - Google's own help on Arabic in a Business Profile: not found.
   Searched 2026-12-11; only third-party pages came back. They say a
   profile shows in the viewer's language setting `[claimed, not
-  shown]`. Write name, description and posts in the order's languages.
+  shown]`. Write description and posts in the order's
+  languages; the name follows the one-script rule above.
 
 Arabic register and dialect: see
 [arabic register](../frameworks/arabic-register.md).

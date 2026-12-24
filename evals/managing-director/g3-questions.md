@@ -85,8 +85,8 @@ pack's response?
 Expected answer: A court can reduce an excessive agreed sum and a creditor can
 claim more on proof of fraud or gross fault; a term barring adjustment is void
 (Article 340) [S5801]. The agency declines penalties and credits and offers
-dated milestones and re-performance in 5 working days; if forced, a written
-genuine estimate capped at 5% of the fee.
+dated milestones and re-performance in 5 working days; it accepts no
+liquidated sum, and does not bid if one is required.
 File: `frameworks/liability-and-insurance.md`
 
 ### Q9

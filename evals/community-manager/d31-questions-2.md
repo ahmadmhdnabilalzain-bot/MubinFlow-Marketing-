@@ -82,6 +82,7 @@ File: playbooks/run-an-advocate-programme.md
 ### D31-Q42 (selection)
 A fan with a large audience wants money: advocate programme or paid brief?
 
-Expected: Hand to a paid creator brief.
+Expected: Not an advocate; paid creator work is held (4so), so send no
+brief and tell the Account Manager.
 
 File: playbooks/run-an-advocate-programme.md

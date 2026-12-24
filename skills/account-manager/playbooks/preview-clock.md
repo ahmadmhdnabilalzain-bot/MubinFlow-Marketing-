@@ -17,10 +17,11 @@ rules, not examples.
 
 - The second preview is final. A final "no" takes the piece off the
   schedule; no refund [S37600].
-- Silence at either client step is approval (4ry); the piece goes out as
-  it stands [S37600]. Never for a client in a regulated sector: its piece
-  waits for a person's release, with reminders and escalation.
-- One free round on each social piece (5ba); two on a website or logo.
+- Silence at either client step is approval (4ry) for a social piece; it goes
+  out as it stands [S37600]. Never for a client in a regulated sector: its
+  piece waits for the client's own approval, with reminders.
+- Free rounds: one on each social piece (5ba), two on a website or logo
+  (4qr), on clear workable feedback [S37601].
 
 ## Numbered checks (run in order)
 1. **Which preview?** First or final. Done when the log names it.
@@ -31,7 +32,7 @@ rules, not examples.
    correction (done, no round); unclear (questions
    back). One class per point.
 4. **Same class given earlier?** Look in the log. A point already
-   covered by the used free round is not free again; a point that undoes an
+   used as a free round is not free again; a point that undoes an
    earlier written approval is a change request: show the approval,
    ask what changed ([feedback rounds](feedback-rounds.md)).
 5. **A "no" on the first preview** is feedback: ask what to change,
@@ -46,9 +47,9 @@ rules, not examples.
    (a client who is not regulated), so a point that arrives later is not
    feedback inside the round:
    a) Work out the window's end: the preview's show minute plus 48
-   hours (first or final). Write both times in the log.
-   b) The point is later than that minute: the approval stands, the round
-   is not reopened and no refund follows.
+   hours. Write both times in the log.
+   b) The point is later than that minute: the approval stands, the rounds
+   are not reopened and no refund follows.
    c) If the piece has not gone out, say so in writing and offer a
    new order for a new piece (priced and paid first, 4qr). The
    piece goes out as it stands [judgment].
@@ -90,10 +91,11 @@ it stands.
 ## Refunds and credits
 - We give no refund and no credit, on any service, and no agent may
   offer one: the API cost is already paid (LEDGER 4no). The client
-  gets what the chat records they chose and asked for, plus one minor
-  revision [S37601].
+  gets what the chat records they chose and asked for, plus the free
+  rounds above [S37601].
 - A final "no", cancelled work or a lost slot earns no refund.
-- UGC is one open request to every matching creator. The client's
+- UGC is not sold until talent registers. When it is, a request is one open
+  request to every matching creator. The client's
   payment is held, not taken, while it is open; when a creator
   accepts it is taken, and when none accepts by the deadline the hold
   is let go: the card was never debited, so it is not a refund

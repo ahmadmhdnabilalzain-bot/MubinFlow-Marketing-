@@ -49,9 +49,10 @@ pack already works ([severity](../../frameworks/severity-ranking.md)).
 
 Category mapping for the review record [judgment]: wrong meaning or a
 claim not in the brief is Accuracy; wrong name, number or date is
-Accuracy or Locale convention; spelling, agreement, mood are Fluency;
-a settled term broken is Terminology; register mix and calques are
-Style or Fluency; digits and date form are Locale convention.
+Accuracy or Locale convention; spelling, agreement, mood are
+Linguistic conventions; a settled term broken is Terminology; register
+mix and calques are Style or Linguistic conventions; digits and date
+form are Locale convention.
 
 ## What the score gives
 

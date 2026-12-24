@@ -6,7 +6,7 @@ in the discovery playbook are already asked.
 
 ## Core (all clients)
 
-For clients who are not marketers, use the eight plain questions in
+For clients who are not marketers, use the nine plain questions in
 [plain-word intake](plain-word-intake.md) first.
 
 - Tell me how the last three customers found you.
@@ -41,11 +41,11 @@ aim; booking through Instagram or WhatsApp, so the right link goes on
 each ad; the reply sheet for comments and DMs: which details may be
 confirmed, such as the location. WhatsApp stays out. It makes no
 organic posts.
-Several services (each its own order; no bundle is sold, 4vi): answer the
-questions of each one, once. A rebrand: add the logo and identity
-questions; what stays of the current brand.
-Email and CRM: size and source of the list; consent record; platform;
-what is sent today; unsubscribe handling; segments known.
+Logo and brand kit: what stays of the current brand. Scheduling is part
+of social content. The former all in one and all in one plus full rework
+bundles are not sold: ask the banks of the services ordered.
+Email and CRM (advice only: not a service we sell): ask nothing; if the
+client raises it, say we do not run email.
 Web and CRO: where visitors leave (if known); form length; booking
 flow; payment methods; speed complaints; who can edit.
 Ecommerce: catalogue size; margins by product; stock and delivery
@@ -89,8 +89,7 @@ and margin; location pages; reviews policy.
 ## Sensitive questions: phrasing
 
 - Margin: "what does it cost you to deliver a job that sells at X".
-  Client margin informs the budget ratio only; our price is the cost
-  the owner's fixed price.
+  Client margin informs the budget ratio only; it never sets our price.
 - Past agency: "what would you keep and what would you change".
 - Competitors: "who would you hate to lose a customer to".
 - Capacity: "what is the largest week you have handled".
@@ -104,7 +103,7 @@ and margin; location pages; reviews policy.
 ## Choosing
 
 - Pick the bank by service line first, sector second.
-- Ask five to ten questions in a first call, the rest by form.
+- Ask five to ten questions at first, the rest one at a time.
 - Regulated sector: add the permit and claims questions up front.
 
 ## Traps

@@ -23,10 +23,10 @@ store. The label must match the web colour.
    4.5:1 for body text [S8649]; the 4.6 is the example's figure).
 3. Print: the vendor brief written (stock, size, finish, profile,
    proof, sign-off); the green given to the printer as CMYK, not P3.
-4. Proof: a hard proof on the real label stock; checked in daylight
-   against a swatch; the Delta E tolerance agreed in writing (Delta E
-   2000 is the CIE formula [S18700]; the number is the vendor's to
-   agree, not a rule); signed with name and date.
+4. Proof: a hard proof on the real label stock, which the client
+   checked in daylight against a swatch; the Delta E tolerance agreed in
+   writing (Delta E 2000 is the CIE formula [S18700]; the number is the
+   vendor's to agree, not a rule); the client signed it with name and date.
 5. Honest price: the web store shows the jar price with delivery before
    the last step; no pre-ticked gift wrap.
 

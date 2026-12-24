@@ -35,7 +35,9 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 1. Shot list with camera type (first person, over the shoulder, kill
    cam), length and action beat per shot. Done when the total length
    fits and each shot has one beat.
-2. Previz in EEVEE with a box level and a camera on a curve. Done when
+2. Previz in EEVEE with a box level and a camera on a curve (the
+   final level and props are supplied, scanned or generated models,
+   `LEDGER.md` 5bd). Done when
    the route shows no clipping and the FOV is set in degrees and mm
    ([shooter-style-action.md](shooter-style-action.md)).
 3. Build the packages: flash (3 frames), tracer, sparks, impact.

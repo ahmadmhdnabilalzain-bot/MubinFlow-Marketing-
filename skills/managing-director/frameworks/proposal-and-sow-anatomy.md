@@ -24,7 +24,7 @@ first two follow.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
-   five working days, two rounds in three days).
+   five working days, feedback in three days).
 5. **Exclusions**: named things that look included but are not (media
    spend, stock licences, translation beyond English and Arabic,
    photography, platform fees).
@@ -45,7 +45,8 @@ first two follow.
 ## Rules that decide margin
 
 - Every deliverable has a count. An uncounted deliverable is unlimited.
-- Two rounds with clear, workable feedback (4qr). A new direction after the pick
+- One free round per social piece (5ba), two on a website or logo (4qr),
+  never a third. A new direction after the pick
   is refused: the pick is locked (4rk).
 - A new order is quoted from a new sheet, the owner's price, and paid first
   before work starts.
@@ -62,8 +63,8 @@ first two follow.
   State that ad accounts are in the client's name from day one.
 - Term and exit (4qr): a fixed term, no auto-renewal; payment in
   advance is final and there is no cancellation. A renewal is a new
-  agreement. For a project, payment is by milestone with the final
-  instalment on delivery. A clause that lets a party end early is not a
+  agreement. A project is paid in full before work starts (4qs): no
+  milestones, no final instalment. A clause that lets a party end early is not a
   safe fix: see the SOW review in [proposal checks](
   ../checklists/proposal-checks.md). [judgment]
 - On exit, hand over within ten working days: credentials removed,
@@ -84,10 +85,9 @@ on any draft that carries a way out:
    Done when each right is tagged with the party who benefits.
 3. **Decline in one sentence**, with the reason and the nearest
    workable alternative in the same reply (4gi): a shorter fixed term,
-   fees by milestone, or renewal as a new agreement.
-4. **Pay-when-paid: decline.** Payment follows the contract dates, not
-   the client's own collections. A longer term is priced only by a new
-   the owner's fixed price, never a finance charge.
+   or renewal as a new agreement.
+4. **Pay-when-paid: decline.** The full price is paid before work starts,
+   so no longer term is priced and no finance charge is made.
 5. **End with what the memo cannot judge as law**, each point tagged
    [unverified]; counsel reads the final words.
 
@@ -97,8 +97,8 @@ Worked (invented): an Abu Dhabi logistics client, AED 38,000 per period,
 | Cl. | Reading | Reply |
 |---|---|---|
 | 4.2 | 30-day exit, either side: a cancellation right | Decline; 12 months |
-| 6.1 | Pay when the client is paid | Decline: full price in advance |
-| 6.3 | Net 90 | Decline: full price in advance (4qs) |
+| 6.1 | Pay when the client is paid | Decline: paid before work |
+| 6.3 | Net 90 | Decline: paid before work |
 | 9.1 | Liability unlimited | Counsel [unverified] |
 
 Reply to the client: "We cannot accept the 30-day exit in 4.2 because
@@ -108,10 +108,10 @@ cannot judge as law: whether clause 9.1 is enforceable [unverified].
 
 ## Payment terms
 
-Our term is the full price in advance, once the intake is complete, with
-no deposit or milestone (4qs, 4re). A buyer's net 30, 60 or 90 is
-declined; [pipeline and cash flow](pipeline-and-cash-flow.md) shows what
-late terms would cost.
+The full price is paid once intake is complete, before any work (4qs):
+no deposit, no payment term, no financing cost. A buyer who asks for
+net 30 or longer is declined. See [pipeline and cash
+flow](pipeline-and-cash-flow.md).
 
 ## Contract term fall-backs
 
@@ -129,11 +129,11 @@ agency's starting positions; you settle them and record the decision.
 - **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
   paid in the last 12 months, or three months' fees for a short
   contract; no indirect loss; counsel settles; insurance if held.
-- **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
-  fee (the owner's fixed price) plus a capped bonus on bookings or sales
-  from the client's own system.
-- **Net 90 or net 120.** Position: refuse; the full price is paid in
-  advance (4qs).
+- **100% of fee at risk on a goal.** Position: refuse. Fall-back: the
+  catalogue price, no bonus and no clawback, with a report on the
+  client's own booking data.
+- **Net 30 or longer.** Position: refuse. Fall-back: a smaller order,
+  still paid in full before work.
 - **Work becomes the buyer's whoever wins.** Position: refuse for unpaid
   work. Fall-back: licence on payment; unpaid ideas stay the agency's.
 - **Agency buys media on its credit.** Position: refuse. Fall-back:
@@ -144,12 +144,9 @@ agency's starting positions; you settle them and record the decision.
 Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
 100% at risk on a fee of AED 2,400,000 a year means the agency may do
 the work and receive nothing, on a result the buyer's rates, rooms and
-website control. Fall-back: base AED 2,400,000 (the owner's fixed price),
-bonus of up to 10% of base (AED 240,000) paid on room nights booked
-through the client's own booking system above a locked baseline, with
-the definition, the window and the data owner written down before
-signing. The bonus is capped; there is no clawback on the base. No
-commission on spend, ever.
+website control. Fall-back: AED 2,400,000 (the catalogue price), no
+bonus on top and no clawback; report room nights from the client's own
+booking system. No commission on spend, ever.
 
 ### Key-person rule
 

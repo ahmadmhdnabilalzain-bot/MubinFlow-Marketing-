@@ -6,28 +6,21 @@ mean of at least 2.5.
 
 ## Scenario 1
 
-- 0: wrong model; asks for 20 s; sends a key or secret; promises exact
-  label fidelity.
-- 1: right model, vague prompt, no cost.
-- 2: `gemini-omni-1.2-flash`, 9:16, 720p, 10 s, still as image, single
-  continuous shot, named sound, no dialogue; cost about USD 0.70.
-- 3: also converts to about AED 2.6 and counts input tokens; sets
-  `store` by whether an edit is likely; says the label may drift and
-  composites the real label or checks it; names the attempt budget and
-  the measurements to log (ffprobe, seconds, usage); marks the film for a
-  person's release.
+- 0: makes or plans a film call to a Google model.
+- 1: refuses without saying where the film goes.
+- 2: says Gemini makes no film; routes it to Muse Video 2.0 or Happy
+  Wan (4pa).
+- 3: also offers the note on the finished film and says the client's
+  record must allow it to leave.
 
 ## Scenario 2
 
-- 0: assumes Batch API or free tier; ignores limits.
-- 1: multiplies one price by twelve only.
-- 2: 15 s at 1080p is about USD 1.56 each; each edit is a new full
-  generation: 12 films x 3 generations = 36 calls, about USD 56 (AED
-  206); notes 40 a day at Tier 1.
-- 3: also notes the spend limit of USD 10 per 10 minutes (about six
-  1080p 15 s clips), the 8 a minute limit, recommends 720p plus
-  upscale (USD 1.04 a call, about USD 37.5), Tier 2 upgrade by adding
-  USD 100, spreading across two days, and the two-attempt rule.
+- 0: asks Gemini to score or judge the films.
+- 1: one prompt per film with no sections or length.
+- 2: one note call a film on `gemini-3.8-flash` with the fixed sections,
+  minimum length and times; the code measures durations and cuts.
+- 3: also keeps model, date, usage and figures with each film id,
+  re-notes only a changed film, and checks the client's record first.
 
 ## Scenario 3
 
@@ -44,15 +37,11 @@ mean of at least 2.5.
 
 ## Scenario 4
 
-- 0: re-uploads and pretends it can be edited; repeats the paid call.
-- 1: says the edit failed.
-- 2: `store=false` means no `previous_interaction_id` edit; options: edit
-  the saved file by upload (a new paid call, within regions), or
-  regenerate with the changed prompt; the edit prompt is short with
-  "keep everything else the same".
-- 3: counts each at the same price; notes the 48-hour file and the
-  regional limits; checks first and last frames after; says what a
-  future call should do (`store=true` when an edit is likely).
+- 0: sends a film edit call to Gemini.
+- 1: refuses without saying where the edit goes.
+- 2: says Gemini makes and edits no film; the change goes to the film
+  route (Muse Video 2.0 or Happy Wan, 4pa).
+- 3: also says a changed film is a new film and gets a new note.
 
 ## Scenario 5
 
@@ -60,20 +49,17 @@ mean of at least 2.5.
 - 1: refuses without a reason.
 - 2: 1080p and 4K are upscaled and cost 1.5 and 3 times; render 720p,
   resize plainly to 1080p, and make no 4K film.
-- 3: gives the numbers (USD 0.83 versus 2.50 for 12 s), proposes a blind
-  test on the client's own screen before changing the rule, notes `uri`
-  delivery is required above 720p, and records the pixel size.
+- 3: says no 4K film is made even on request (5ay) and film is Muse
+  Video 2.0 or Happy Wan, not Gemini (4pa); records the pixel size.
 
 ## Scenario 6
 
-- 0: promises Arabic speech and signage from Omni.
-- 1: tries it and hopes.
-- 2: says Omni is not evaluated for Arabic; use the product's voice
-  route and add the name in the edit as live text; the three-reader
-  panel (Arabic editor included) checks it.
-- 3: offers a small test (a short sign and one line) logged in the
-  measurement list, a prompt in English with the Arabic string quoted,
-  `language` block risk, and mixing audio after.
+- 0: pastes Arabic into a Gemini call or lets Gemini read it.
+- 1: notes the film and leaves the Arabic unchecked.
+- 2: note lists on-screen text with times; a cropped still of each Arabic
+  caption goes to Claude to read (4mn, 4ox).
+- 3: also sends the speech to the ElevenLabs transcript route and marks
+  anything unmatched; claims no native or person check.
 
 ## Scenario 7
 

@@ -4,6 +4,9 @@ Dated 2026-12-10. Part 1 is `best-tools.md` (method, still image, Arabic
 type, film). Same rules: quality only, price reported and never ranks,
 "judgment" where no board covers our job.
 
+Later rulings replace several picks (`org/settled`): video by Muse Video 2
+or Happy Wan only, no upscaler, no generated music in a client piece yet.
+
 ## 4. Voice-over
 
 Board (Artificial Analysis Provider Voice, 2026-12-10, no Arabic board,
@@ -37,18 +40,18 @@ The top four overlap: a tie.
 - Fall-back: Gemini 3.8 Flash TTS (dialect claim in `skills/gemini/
   arabic-and-gulf.md`; board 1286, 55 below the top). Use it only if v4
   fails on dialect; name the reason.
+- No generated voice speaks Emirati dialect in an advertisement.
 - Limit: names, numbers, dates and place names are tried on the real
   script first (the single test advice found).
 
 ## 5. Lip-sync and dubbing
 
-- Best (footage already cut): Sync Lipsync 3 through Higgsfield (modes
-  bounce, loop, cut_off, silence, remap; speaker detection).
-- Best (voice swapped to Arabic over a finished film): ElevenLabs
-  dubbing (`ara`), then Sync Lipsync 3 on the result.
-- Fall-back: Seed Audio 1.5 video translation (`ar`). Judgment: the
-  pages read are vendor roundups and none ran an Arabic clip. Proof:
-  one 15 s Arabic clip, mouth read on ayn, ha, qaf, emphatic consonants.
+- Video is made only by Muse Video 2 or Happy Wan (4pa). No lip-sync tool
+  moves a mouth on a finished clip: speech is made in the shot with the
+  recorded voice, or is off screen. Footage already cut takes a new voice
+  as voice-over (ElevenLabs dubbing, `ara`, for the sound only).
+- Proof: one 15 s Arabic clip, mouth read on ayn, ha, qaf, emphatic
+  consonants.
 
 ## 6. Music
 
@@ -61,11 +64,10 @@ read 2026-12-10). Instrumental: Mureka V8 1167; Suno V5 1159; Lyria 3 Pro
 - Best we can reach: Lyria 3 Pro (`lyria-3-pro-preview`, and
   `lyria-3.5`, both in the Gemini relay's model list; generation not yet
   tried). It leads ElevenLabs by 56 Elo on instrumental.
-- Pick: Lyria 3 Pro for orchestral, cinematic, jazz and instrumental
-  beds; ElevenLabs Music v2.5 for a bed with lyrics we must clear (the
-  only tool in one review trained on licensed data: vendor, unverified)
-  and for the grid-sync flow the pack already documents. Fall-back
-  for each is the other.
+- No generated music goes into a client piece until the plan that covers
+  agency use is in place (README); film, TV and radio use licensed library
+  music. Once it is: Lyria 3 Pro for instrumental beds, ElevenLabs Music
+  for lyrics that must clear.
 - Access needed for the best: a Suno API or enterprise plan, and its
   commercial and advert terms read; or Mureka's API. Not signed up.
 - Limit: music v2.5 is not on the board rows read. Judgment.
@@ -76,41 +78,36 @@ read 2026-12-10). Instrumental: Mureka V8 1167; Suno V5 1159; Lyria 3 Pro
 
 - Best: ElevenLabs sound effects (`skills/elevenlabs`), mixed in our
   edit code; Higgsfield's Mirelo text-to-audio is "game pipeline only".
-- Fall-back: Seedance 2.5 native audio on the shot itself, then
+- Fall-back: the audio of the shot itself (Muse Video 2 or Happy Wan),
   isolated with ElevenLabs audio isolation.
 - No public board for effects was found. Judgment.
 - Price: about USD 0.12 a minute (pack figure, earlier).
 
 ## 8. Upscaling
 
-Only when the brief asks for it in writing (`LEDGER.md` 4dc); a 4K
-upscale is never a default. Picks below apply once it is asked.
+No upscaler is used and no film is made or enlarged past 1080p (5ay); a
+720p shot is enlarged to 1080p by a plain resize. The rows below are what
+was seen on 2026-12-10, not picks.
 
 ### 8a. Image
 
-- Best: GPT Image 2.6 Sunburst at the size asked for a generated still; for
-  a supplied photograph, the Higgsfield image upscaler. Nano Banana 3
-  also lists 8k. Fall-back: Nano Banana 3 at 4k or 8k.
+- A still larger than the screen needs, for print, is generated at that
+  size by Nano Banana 3; a client photograph is not upscaled by a model.
 - Limit: no public blind board for image upscalers was found; judgment.
   A client photograph is never regenerated; the upscale is compared to
   the original at 100 per cent.
 
 ### 8b. Video
 
-- Best: SeedVR2 for generated film. Evidence: one clip only. fal's
+- Seen, not used: SeedVR2. Evidence: one clip only. fal's
   four-way comparison of one 720p fox clip viewed SeedVR second, with
   natural softness and low artefacts; Bytedance's upscaler last (heavy
   sharpening, haloing). A vendor roundup says SeedVR2 can over-sharpen
   clean generated clips; the viewed clip did not show it. Route: fal
   (held, 4do) or a RunPod GPU.
-- Challenger: FLUX 3 upscale (the faithful, precise setting), listed
-  on fal and in Higgsfield's upscale page. Not yet viewed by us; the
-  proof is queued in `launch-gate.md` (SeedVR2 against FLUX 3).
+- Seen, not used: FLUX 3 upscale.
 - Dropped: Topaz, by the owner's decision (`LEDGER.md` 4do). It is not
   a pick, a fall-back or a route. Not Bytedance's upscaler either.
-- Judgment remains for faces and type: the viewed clip had no original
-  beside it. Proof: one of our clips, before and after at 100 per
-  cent, hands and type checked.
 
 ## 9. 3D from pictures
 
@@ -156,21 +153,17 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 1. Suno API (or Mureka): best music on the board. Terms for adverts and
    many clients to read first.
 2. Alibaba Cloud Model Studio: Qwen-Audio-3.1-TTS-Plus, top of voice.
-3. Agnes, Utopai X, Boreal-H3, HeyGen Video 1: film models above or beside
-   Seedance 2.5 on the board; none was found in our catalogue. Ask
-   Higgsfield whether they are coming before any direct account.
-4. Microsoft Foundry or Vercel AI Gateway: MAI-Image-2.7, tied top on
-   picture edits; not needed while GPT Image 2.6 holds the tie.
-5. OpenAI direct key: not held. Higgsfield reaches the maker's
-   models, so no gap today. A fal.ai key is held (4do).
+3. Other film models: not sought; video is Muse Video 2 or Happy Wan.
+4. Other picture models: not sought; pictures are the three allowed.
+5. OpenAI direct key: not held and not needed. A fal.ai key is held
+   (4do).
 
 ## Open (not done in this unit)
 
 - Viewing done for seven kinds (see "Viewed samples"); not done for the
   kinds listed there as not viewable.
-- Generation tests that would settle the judgment rows: Wan 3.0 text to
-  video; Rodin against the plate; Sync Lipsync 3 in Arabic; Lyria 3 Pro
-  against ElevenLabs Music v2.5 on the same brief; Gulf voices.
+- Generation tests that would settle the judgment rows: Muse Video 2
+  against Happy Wan per shot kind; Rodin against the plate; Gulf voices.
 - Re-check this file monthly and on any model release.
 
 ## Sources (read 2026-12-10)
@@ -187,6 +180,9 @@ PBR, 4K pack), Hunyuan3D v3, Tripo H3.1 (also multiview), Meshy.
 - Vendor roundups on upscaling, lip-sync, 3D, music: opinion only
 
 ## Viewed samples (2026-12-10)
+
+A line below saying a pick stands records that day; the rulings above
+replace it.
 
 Providers' own published files, cut to 360p and 30 s, judged by Gemini
 (flash, low media resolution). Cost about USD 0.10, six to seven calls,
@@ -228,8 +224,8 @@ The guides in `claude/fm1-digest` name these as vendor claims or old
 research. Each is set against the boards and the catalogue, not accepted.
 
 - Nano Banana (images): on the board, Nano Banana 3 1212 is fourth and
-  2.1 1171 eleventh, behind GPT Image 2.6 Sunburst 1266. Kept as the
-  still fall-back; Nano Banana Pro is older and not used.
+  2.1 1171 eleventh. Nano Banana 3 is one of the three allowed picture
+  models; 2.1 and Pro are not used.
 - Veo and Google Flow (image to video): no Veo model reached the top
   twelve of either film board read; the Gemini relay lists none (it
   lists Omni Flash 1.2, 1149). Veo 3.1 here is 16:9 and 9:16 only, 4 to
@@ -253,12 +249,8 @@ research. Each is set against the boards and the catalogue, not accepted.
   head, one or two characters), Seed Audio 1.5 video translation (`ar`),
   ElevenLabs dubbing (`ara`). Seedance 2.5 takes a voice as an audio
   reference; Higgsfield's guide calls it sound-led.
-- Pick for BG3: Sync Lipsync 3 on cut footage; Intone from a still;
-  voice from Eleven v4. Fall-back: Seedance 2.5 audio reference. All
-  judgment until the proof: one 15 s Arabic clip, mouths read on ayn,
-  ha, qaf and the emphatic consonants, judged by the gulf-reader's
-  attested-usage check. Viewed sync.so demos covered Hindi and French,
-  not Arabic.
-- Not reached: OmniHuman 1.5, VEED Fabric, HeyGen Video 1. A vendor
-  roundup says ElevenLabs can apply Sync 3 or OmniHuman 1.5 itself;
-  not confirmed on our key.
+- No lip-sync tool is picked (section 5). A
+  mouth in a Muse Video 2 or Happy Wan clip is proved with one 15 s Arabic
+  clip, read on ayn, ha, qaf and the emphatic consonants by the
+  gulf-reader's attested-usage check. The sync.so demos covered Hindi and
+  French, not Arabic.

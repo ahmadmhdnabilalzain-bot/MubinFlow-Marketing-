@@ -118,9 +118,8 @@ strategy notes (what the wrap promises). Criteria: "a passer-by
 knows the cost" and "the wrap does not date when prices change".
 Cost: a second artwork, 6 hours. Owner: the head of marketing who
 signed the brief. Ask: "Does the brief put a price on the wrap?",
-answer by 11 March. Result: the owner chooses "from AED" with the
-phone number and no figure; the log entry closes with the brief
-amended.
+answer by 11 March. Result: the owner chooses no price, only the
+phone number; the log entry closes with the brief amended.
 
 ## Weak notes and what to do
 
@@ -173,8 +172,8 @@ defends nothing. [judgment]
 - Each round has one consolidated note and a date; a note after the
   date waits for the next round.
 - A change of direction after the pick is refused: the pick is locked (4rk).
-  Inside the 5 minutes the client may pick another concept of the same set
-  (4rn).
+  A logo pick may move inside its 5 minutes (4rn); a website client has the
+  day to pick, and the build starts on the pick (4yc).
 
 ### After the counted rounds
 

@@ -29,8 +29,7 @@ yes.
 ## Quality gate
 
 - One owner of the words; one written yes per text.
-- No blame, no credit or compensation offered without the Managing
-  Director (the pack's rule).
+- No blame, credit or compensation is offered by any agent (4no, 4ro).
 - No claim of compliance; the adviser confirms any legal wording.
 - No internal figures in anything the client may share.
 
@@ -44,7 +43,7 @@ Fits public harm, safety, a regulator or senior client. Does not fit a
 small factual error (fix it and recap), and does not replace the first-
 hour steps in escalation talks; it sits on top of them.
 
-## Choosing
+## Cases
 
 - Error on one post, no regulator or injury: a short correction in the
   place of the error and a freeze of related scheduled posts; no full
@@ -54,9 +53,8 @@ hour steps in escalation talks; it sits on top of them.
   logged.
 - Law, a regulator, a death, a child or an injury: the client's
   adviser reads the text before it posts; no exceptions for speed.
-- Compensation or credit asked in public: take it to a private channel
-  and let the managing-director agent settle; do not offer in the
-  thread.
+- Compensation or credit asked in public: take it to a private message;
+  no agent offers or agrees compensation or credit.
 - Client approver unreachable: the named deputy approves; if none
   answers inside the clock, post only the holding line already
   approved.

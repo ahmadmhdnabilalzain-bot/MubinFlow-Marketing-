@@ -66,8 +66,8 @@ each task's length, add a spare to every task that can fail.
 | 05:00 | Hand-back, trucks out | Site lead | gate 2 | receipt |
 
 Rules on the night: a task over its slot by 15 minutes is called to the
-site lead; over 30 minutes it goes to the named decider (the Events
-Director), who chooses between cutting the next spare-covered task and
+site lead; over 30 minutes it goes to the named decider (the client's
+Events Director), who chooses between cutting the next spare-covered task and
 a later opening. Gate 2 is a no-go for opening if the venue's duty
 officer has not signed; nothing is opened on a verbal "fine". Contingency:
 the phone tree and the printed run-sheet are in the site lead's folder,

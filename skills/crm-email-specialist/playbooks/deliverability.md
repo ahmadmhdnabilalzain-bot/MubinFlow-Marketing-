@@ -10,8 +10,8 @@ inbox placement, a bounce or complaint spike, or a quarterly audit.
 Tool: the connect-email package checks the three records
 (`checkSpf`, `checkDkim`, `checkDmarc`), parses DMARC aggregate
 reports (`parseReport`, `summarise`), judges counts (`judgeRates`)
-and prints the ramp plan (`rampPlan`). Sending stays off
-until the owner turns it on; every tool answer here is read-only.
+and prints the ramp plan (`rampPlan`). The agency sends no
+campaign (4uf); every tool answer here is read-only.
 
 Inputs: sending domain and platform, DNS access, list sources, last 90 days of
 send data, Google Postmaster access, `access-checklist` (DNS and platform
@@ -44,8 +44,9 @@ access).
    [stop rules](../frameworks/stop-rules.md). Gmail withdraws
    mitigation eligibility above 0.30 per cent
    until seven consecutive days below it [S2]. Read Postmaster Tools
-   spam rate, reputation and compliance dashboards weekly; data lags up
-   to 24 hours [S9]. Done when a named weekly check exists.
+   spam rate and compliance dashboards weekly (the domain and IP
+   reputation dashboards are being retired); data lags up to 24 hours
+   [S9]. Done when a named weekly check exists.
 5. Honour unsubscribes at once. Mailbox providers set two days as the
    limit [S3]; Google's FAQ recommends 48 hours [S2]. The UAE working
    rule is to act at once and within 24 hours at most [judgment]; see
@@ -90,9 +91,9 @@ access).
   passes; stage via none, then quarantine with `t=y`, then quarantine,
   then reject with `t=y`, then reject. There is no `pct` in the current
   specification [S31200] [judgment].
-- Outlook.com: non-compliant mail goes to Junk, with rejection
-  announced for later [S4]; treat a sudden Outlook drop as an
-  authentication fault first.
+- Outlook.com: non-compliant bulk mail is rejected with 550 5.7.515
+  [S16203]; treat a sudden Outlook drop as an authentication fault
+  first.
 - DMARC specification: RFC 9989 (May 2026) replaced RFC 7489; quote it,
   with RFC 9990 and 9991 for reports [S31200] [S31201]. Tags, discovery
   and the eight-query limit are in

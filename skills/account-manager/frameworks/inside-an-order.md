@@ -9,9 +9,9 @@ reasoning, not by script. No reply is drafted per case (4rq).
 ## Inside every order
 
 - **New pages and extra languages** are accepted inside the order (4rk).
-  The languages are those the client chose before work started, asked on
-  every order; none is assumed, added or dropped (5bf). Say yes to an
-  extra one, add it to the plan, carry on.
+  The languages are the ones the client chose for the order (5bf); none is
+  added or dropped without their yes. Say yes, add it to the plan, carry
+  on.
 - **All site text is ours** (4rr): we write it, and we rework any text
   the client's existing site already has, as part of the order. Ask for
   the old site's address or text only to improve it, never to make the

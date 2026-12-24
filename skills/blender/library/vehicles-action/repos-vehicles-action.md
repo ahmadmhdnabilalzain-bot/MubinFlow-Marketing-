@@ -137,7 +137,8 @@ copy no code instead.
 - Gives: an agent skill for scripted procedural cars: a code-first
   project, checks, tagged source dimensions.
 - Verdict: study only; its example is a real make, which must not be
-  copied. Take the workflow of sources, checks and code-first models.
+  copied. Take the workflow of sources and checks; no client object is
+  built by code (5bd).
 
 ### Houdini destruction guide (SideFX)
 - Link: https://www.sidefx.com/docs/houdini/destruction/overview.html

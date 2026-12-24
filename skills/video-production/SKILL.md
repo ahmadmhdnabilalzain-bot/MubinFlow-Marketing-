@@ -31,7 +31,9 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 - The agent produces: concept, script, shot list, storyboard, call
   sheet, creator brief, edit list, captions, on-screen text,
   generated footage and voice, renders, thumbnails, sign-off checks.
-- A person on the shoot must: film, direct talent, collect consent
+- We sell no shoot: footage comes from the client or is generated. Where
+  the client shoots, the person on their side must: film, direct talent,
+  collect consent
   forms, hold permits, fly drones and give consent for AI likeness.
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
@@ -46,7 +48,8 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
 3. Plan sound before picture: bad audio loses viewers faster than
    soft focus (phone-shooting.md).
 4. Burn in or attach captions for every video, in the language
-   spoken, and check Arabic shaping by eye (captions.md).
+   spoken, and check Arabic shaping with the automated
+   Arabic checks (captions.md).
 5. Use only music cleared for the account type and the use, paid
    included; if unsure, use no music (music-and-sound.md).
 6. Disclose AI use where a platform or the law needs it, and never

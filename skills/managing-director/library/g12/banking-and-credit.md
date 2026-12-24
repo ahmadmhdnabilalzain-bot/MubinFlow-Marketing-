@@ -43,6 +43,8 @@ so each is compared on the day.
 
 ## Media float and credit
 
+We fund no media: the client pays the platform direct. Knowledge only.
+
 - Rule: the agency should never fund more media than the cash model
   can carry for the longest payment gap plus a safety week. Set a
   credit limit per client: the lower of a fixed amount and a share of
