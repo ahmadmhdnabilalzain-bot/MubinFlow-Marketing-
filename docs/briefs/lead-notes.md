@@ -796,7 +796,7 @@ He asked. The causes, so the next lead does not repeat them:
   brief: briefs by hand, no director, no study, one take, no judge. That
   broke 4lc and 4nt. An example picture is an order like any other.
 
-## 24 December, 17:58Z
+## 24 December, 17:48Z
 
 - The spending stop ordered at 17:20Z for our own tests was wrong: 4ui and
   4ys let no money limit stand before launch. Withdrawn. In its place the

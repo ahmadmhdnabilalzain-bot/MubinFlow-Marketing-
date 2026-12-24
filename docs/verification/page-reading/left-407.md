@@ -1,6 +1,6 @@
 # Pages with no valid audit row, touched by no open branch
 
-Counted 24 December, 17:55Z: 407 pages, four parts (LEDGER 5bg). Each page
+Counted 24 December, 17:47Z: 407 pages, four parts (LEDGER 5bg). Each page
 is read whole, judged by today's rules, mended, and its row written.
 
 ## Part A: 102 pages, 20919 lines
@@ -421,3 +421,87 @@ is read whole, judged by today's rules, mended, and its row written.
 - skills/trend-analyst/library/l9/platform-trend-lists.md
 - skills/trend-analyst/library/l9/trend-statistics.md
 - skills/trend-analyst/sources.md
+
+## Part E: 18 pages, read on claude/w-red-tools-2
+
+- skills/client-onboarding/SKILL.md
+- skills/costing-analyst/examples/hybrid-shoot-surf.md
+- skills/costing-analyst/examples/package-daily.md
+- skills/costing-analyst/examples/package-four-times-a-week.md
+- skills/costing-analyst/examples/package-twice-a-week.md
+- skills/costing-analyst/examples/three-months-gym.md
+- skills/generation-specialist/playbooks/make-a-full-film.md
+- skills/managing-director/examples/draft-tharwa.md
+- skills/managing-director/examples/proposal-tharwa-advisory.md
+- skills/project-manager/examples/maktab-website-launch.md
+- skills/project-manager/templates/website-launch.md
+- skills/quality-reviewer/examples/daleel-film-audit.md
+- skills/quality-reviewer/examples/disclosure-record-film.md
+- skills/quality-reviewer/examples/disclosure-record-voice.md
+- skills/quality-reviewer/frameworks/rubric-by-deliverable.md
+- skills/sound-designer/examples/sound-pass-rimal-film.md
+- skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md
+- skills/zernio/pricing-and-cost.md
+
+## Proof sample: 60 of 3,933 approved pages, drawn by lot
+
+- skills/account-manager/checklists/asset-verdicts.md
+- skills/account-manager/frameworks/client-context.md
+- skills/arabic-editor/examples/crisis-recall-review.md
+- skills/arabic-editor/library/g4/legal-notice-arabic.md
+- skills/arabic-editor/playbooks/review-crisis-statement.md
+- skills/business-kit-designer/library/j3/menu-layout.md
+- skills/business-kit-designer/library/m7/office-cloud-fonts.md
+- skills/colourist/library/h3/chroma-and-illuminants.md
+- skills/colourist/playbooks/resolve-node-finishing.md
+- skills/community-manager/examples/engagement-log-rimal.md
+- skills/community-manager/frameworks/instagram-controls-and-spam-folder.md
+- skills/community-manager/frameworks/matters-of-law.md
+- skills/compliance/music-and-broadcast-rights.md
+- skills/compositor/frameworks/cinema-delivery-exr-acescg.md
+- skills/copywriter/library/l8/l8-store-listing-rasid.md
+- skills/copywriter/playbooks/arabic-copy-and-transcreation.md
+- skills/creative-director/examples/najma-council-record.md
+- skills/creative-director/frameworks/brand-architecture-naming.md
+- skills/creative-director/library/j9/hiring-and-culture.md
+- skills/crm-email-specialist/library/g6/transactional-and-newsletter.md
+- skills/cro-specialist/uae.md
+- skills/design-foundations/fonts/choose-by-register.md
+- skills/ecommerce/checkout.md
+- skills/ecommerce/uae-landscape.md
+- skills/elevenlabs/voice-settings.md
+- skills/external/_blender-bridge/SKILL.md
+- skills/generation-specialist/frameworks/provenance-text-in-post.md
+- skills/google-data/pagespeed-metrics.md
+- skills/industry-playbooks/lead-platforms-car.md
+- skills/logo-designer/library/m15/index.md
+- skills/marketing-analyst/frameworks/platform-vs-analytics.md
+- skills/marketing-analyst/library/l7/looker-blends.md
+- skills/marketing-strategist/frameworks/audience-knowledge.md
+- skills/marketing-strategist/frameworks/creative-testing.md
+- skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md
+- skills/marketing-strategist/library/m14/ai-use-in-strategy-outputs.md
+- skills/measurement/event-taxonomy.md
+- skills/media-generation/fallbacks.md
+- skills/out-of-home/approvals-and-permits.md
+- skills/out-of-home/worked-examples.md
+- skills/performance-lead/checklists/sign-assessments.md
+- skills/performance-lead/frameworks/when-to-call-a-lift-test.md
+- skills/platform-specs/ads/google-ads.md
+- skills/ppc-specialist/frameworks/conversion-signals.md
+- skills/ppc-specialist/playbooks/disapproval.md
+- skills/project-manager/library/g10/event-delivery.md
+- skills/project-manager/playbooks/client-input-chasing.md
+- skills/quality-reviewer/library/measured-qc/video-metrics.md
+- skills/seo-specialist/frameworks/search-intent-serp.md
+- skills/social-listening/query-basics.md
+- skills/social-listening/worked-example.md
+- skills/social-media-manager/library/j2/kpi-tree.md
+- skills/taste/library/cards/fox-real-estate.md
+- skills/taste/library/websites/oryzo.md
+- skills/taste/library/websites/santioni-spirits.md
+- skills/trend-analyst/checklists/pre-handoff.md
+- skills/trend-analyst/examples/ramadan-quarter-sidra.md
+- skills/trend-analyst/frameworks/ramadan-time.md
+- skills/video-production/performance-rights-and-screens.md
+- skills/web-developer/templates/cap-perf-starter/README.md
