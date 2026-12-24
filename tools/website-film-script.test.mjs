@@ -12,6 +12,7 @@ import { register } from 'tsx/esm/api';
 import { approveHeadlines } from './lib/arabic-headlines.mjs';
 import { approveFilmScript, changeFilmScript, filmScriptOf }
   from './lib/website-film-script.mjs';
+import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 import { runBound } from './lib/website-steps.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { stateOf } from './lib/website-state.mjs';
@@ -42,9 +43,10 @@ function world() {
   const seen = { asked: [], paid: [] };
   const said = [shots('a baker lifts a loaf'), shots('a full shelf')];
   const maker = motionMaker({ filmPorts: async () => ({}),
-    ask: async (q) => { seen.asked.push(q.task);
+    loop: config(false),
+    ask: stepAsk(async (q) => { seen.asked.push(q.task);
       return { text: JSON.stringify(said[seen.asked.length - 1]),
-        costUsd: 0.1 }; },
+        costUsd: 0.1 }; }),
     filmRoad: async ({ w, dir: at, id }) => { seen.paid.push(w.film);
       ff(['-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=24:duration=1',
         '-pix_fmt', 'yuv420p', path.join(at, `${id}.mp4`)]);

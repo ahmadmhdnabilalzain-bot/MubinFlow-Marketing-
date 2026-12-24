@@ -137,3 +137,30 @@ Files mended:
 - skills/copywriter/SKILL.md
 - skills/copywriter/checklists/arabic-text-hygiene.md
 - skills/copywriter/examples/furniture-offer-vat.md
+
+## Sweep 7
+
+- skills/compositor/library/m9/comfyui-repair.md line 11: said: "A soft frame
+  to enlarge"; now: "A finished still to enlarge for print"; why: Films are
+  never upscaled.
+- skills/compositor/library/m9/comfyui-repair.md line 48: said: ESRGAN offered
+  with no rule, new texture allowed; now: "Make a still at the size needed.
+  Upscale only a finished still, for print past the model's largest size, last,
+  inventing no detail; never a face or a film."; why: Upscaling: one wording
+  everywhere (lead, sweep 7 ruling 1).
+- skills/compositor/library/m9/comfyui-repair.md line 74: said: "a one-off
+  enlargement of a hero still"; now: the same, for print, under the rule above;
+  why: Upscaling is for print only.
+- skills/compositor/playbooks/brief-enlarge-and-repair.md line 25: said: no
+  rule for stills; now: "Make a still at the size needed. Upscale only a
+  finished still, for print past the model's largest size, last, inventing no
+  detail; never a face or a film."; why: Upscaling: one wording everywhere
+  (lead, sweep 7 ruling 1).
+- skills/compositor/playbooks/brief-enlarge-and-repair.md line 75: said: "Using
+  an upscaler ... at all"; now: "Using a generation upscaler ... at all"; why:
+  It clashed with the print exception.
+- skills/compositor/playbooks/enlarge-and-add-frames.md line 29: said: an
+  earlier upscaling wording; now: "Make a still at the size needed. Upscale
+  only a finished still, for print past the model's largest size, last,
+  inventing no detail; never a face or a film."; why: Upscaling: one wording
+  everywhere (lead, sweep 7 ruling 1).

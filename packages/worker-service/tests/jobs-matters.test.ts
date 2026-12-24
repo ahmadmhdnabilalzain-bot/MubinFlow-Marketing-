@@ -45,3 +45,36 @@ describe("a turn that hangs", () => {
     stop.abort();
   });
 });
+
+// W-APP-SUBMIT: nothing in the app makes the read-back page of a paid
+// website order, so its hold must reach a person
+describe("a paid order held for its read-back", () => {
+  it("files one team matter, and clears it when the hold lifts",
+    async () => {
+      const records = memoryRecords();
+      const yes = async () => ({ ok: true, lease: {} });
+      const e = { records, owner: "o", ports: {},
+        settings: { retryMinutes: [1, 1, 1], leaseSeconds: 60 },
+        host: { ports: { store: { acquireRunLease: yes,
+          renewRunLease: yes, releaseRunLease: yes } } },
+      } as unknown as JobEnv;
+      const turn = (min: number, r: { ok: true } | { ok: false;
+        code: "not-connected"; message: string }) => runSlot(e,
+        { id: "website-order", every: "order" } as never, "cafe",
+        "j1:concept-cards", "website-order:j1",
+        `2026-12-23T08:${String(min).padStart(2, "0")}:00.000Z`,
+        "Asia/Dubai", async () => r);
+      const held = { ok: false as const, code: "not-connected" as const,
+        message: "held-by-read-back: no read-back of the signed brief "
+          + "is made; concept-cards waits for it" };
+      await turn(0, held);
+      await turn(30, held);
+      const queue = async () => (await records.list("senior-queue"))
+        .map((x) => x.value);
+      expect(await queue()).toMatchObject([{ client: "cafe",
+        kind: "read-back-waiting", status: "open",
+        at: "2026-12-23T08:00:00.000Z" }]);
+      await turn(59, { ok: true });
+      expect(await queue()).toMatchObject([{ status: "cleared" }]);
+    });
+});

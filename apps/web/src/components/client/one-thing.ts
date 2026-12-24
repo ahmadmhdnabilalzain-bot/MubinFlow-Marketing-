@@ -16,9 +16,5 @@ export async function oneThing(seat: Seat): Promise<OneThing | null> {
       href: `/client/piece/${a.post.id}` } };
   }
   if (a.type === "document") return { title: a.name, go };
-  if (a.type === "send") {
-    return { title: t(a.channel === "email" ? "sendEmail"
-      : "sendWhatsapp"), go };
-  }
   return { title: t("otherTitle"), go };
 }

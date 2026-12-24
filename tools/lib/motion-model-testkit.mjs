@@ -1,7 +1,7 @@
 // The dry run of a website order that chose "3D made in advance": the
-// paid services are stood in at the network (queue.fal.run), everything
-// else is the real road. For the test and the recorded proof. The sector
-// guides are the testkit's stand-ins.
+// paid services are stood in at the network by the caller's `vendor`,
+// everything else is the real road. For the test and the
+// recorded proof. The sector guides are the testkit's stand-ins.
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,10 +43,11 @@ function meshGlb(python) {
 }
 
 const small = (width, height, count) => ({ width, height, count });
-/** Small frame sets: the real ones take over an hour of CPU; not tiny,
- * or a soft shadow steps as hard as an edge between two pixels. */
-const SMALL = { quick: small(480, 270, 2), desk: small(480, 270, 3),
-  phone: { ...small(225, 450, 2), fit: 2 } };
+/** The frame set's own sizes and counts (frame-set.ts), as the build
+ * check reads them; only the quick look is small. Stand-in frames are flat,
+ * so they stay cheap. */
+const SIZED = { quick: small(480, 270, 2), desk: small(1920, 1080, 120),
+  phone: { ...small(450, 900, 60), fit: 2 } };
 
 /** A render stood in: a box clear of the frame's edges on a dark
  * ground, reported as scene-kit reports frames. */
@@ -54,35 +55,19 @@ export async function fakeRender(spec, out) {
   fs.mkdirSync(out, { recursive: true });
   const { width, height } = spec.canvas;
   const n = spec.camera.views[0].count;
+  // the box moves as an orbit would: a still film is refused as frozen
+  const box = `${Math.round(width / 3)}x${Math.round(height / 3)}`;
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
-    `color=c=0x101010:size=${width}x${height}:rate=1:duration=${n}`,
-    '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill',
-    path.join(out, 'f%d.png')]);
+    `color=c=0x101010:size=${width}x${height}:rate=24,format=rgb24`, '-f',
+    'lavfi', '-i', `color=c=white:size=${box}:rate=24,format=rgb24`,
+    '-filter_complex', 'overlay=x=W/4+mod(n\\,4)*2:y=H/3:format=rgb',
+    '-frames:v', String(n), path.join(out, 'f%d.png')]);
   return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
     files: { beauty: `f${i + 1}.png` } })) } };
 }
 
-/** queue.fal.run and its file store, answering without a paid call. */
-function falStandIn(glb, calls) {
-  const json = (v) => new Response(JSON.stringify(v),
-    { headers: { 'content-type': 'application/json' } });
-  return async (url, init = {}) => {
-    const u = String(url);
-    if (init.method === 'POST') calls.push(u);
-    if (u.startsWith('https://files/')) return new Response(glb);
-    const mesh = /hunyuan/.test(u);
-    if (init.method === 'POST') {
-      return json({ request_id: `r${calls.length}`,
-        status_url: `${u}/status`, response_url: `${u}/result` });
-    }
-    if (u.endsWith('/status')) return json({ status: 'COMPLETED' });
-    return json(mesh ? { model_glb: { url: 'https://files/m.glb' } }
-      : { images: [{ url: 'https://files/p.png' }], usage: {
-        prompt_tokens: 50, completion_tokens: 1120 } });
-  };
-}
-
-/** The motion step of that order. `deps` adds the seats and the gate. */
+/** The motion step of that order. `deps` adds the seats, the gate and
+ * `vendor(glb, calls)`: the fetch that answers for the paid services. */
 export async function dryRun(deps) {
   const ctx = orderCtx();
   const root = temp();
@@ -113,13 +98,13 @@ export async function dryRun(deps) {
   const held = process.env.MF_SPEND_ROOT;
   // stand-in charges never go into the repository's spend ledger
   process.env.MF_SPEND_ROOT = temp();
-  globalThis.fetch = falStandIn(python ? meshGlb(python) : Buffer.from('x'),
-    calls);
+  globalThis.fetch = deps.vendor(
+    python ? meshGlb(python) : Buffer.from('x'), calls);
   try {
     // the flow runs every step inside its order file; so does this
     const r = await withOrderFile(ctx.file, () => motionMaker({ ...deps,
       ask, jobsRoot: root, loop: deps.config, loopConfig: deps.config,
-      motionSizes: SMALL })(ctx));
+      motionSizes: SIZED })(ctx));
     // the built folder holds the step's three files
     const build = (made) => {
       const dir = temp();

@@ -26,8 +26,10 @@ shot generated at its best size?), the rough cut's speed changes.
 3. A film is delivered at 1080p or 720p and never enlarged past 1080p
    (5ay): a 720p shot goes into 1080p by a plain resize, 1.5 times.
    [judgment on how it looks]
-4. No generation upscaler is used (4pa, 5ay). A still that must be
-   larger is made again at size by one of the three picture models.
+4. No generation upscaler is used on film (4pa, 5ay). A still that must be
+   larger is made again at size by one of the three picture models. Make a
+   still at the size needed. Upscale only a finished still, for print past the
+   model's largest size, last, inventing no detail; never a face or a film.
 5. Check the resized shot on a face, an edge and a fine texture.
 6. Scale the result back down to the source size with the same plain
    resize; structural similarity should be above 0.95 [S17]

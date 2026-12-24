@@ -144,3 +144,8 @@ Line numbers are those of the text as read.
 - `docs/standards/skill-matrix-project-manager.md`:
   line 136: named a change-order price function that no longer exists (no
   change orders); gap line rewritten
+
+## Sweep 7
+
+- org/gen-models.json line 152: said: "Falcon (Alibaba)"; now: "Alibaba"; why:
+  The maker is Alibaba (ruling 4).

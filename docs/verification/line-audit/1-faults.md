@@ -287,3 +287,15 @@ Old entry, then the later entry, then what was replaced.
 - docs/benchmarks/binghatti-pieces-4.md line 3: said every piece was looked at
   in full, but carousels say cover viewed; the AI-character notes include
   people in Emirati dress with no bar (README).
+
+## Sweep 7
+
+- docs/benchmarks/best-tools-2.md line 88: said: an earlier upscaling wording;
+  now: "Make a still at the size needed. Upscale only a finished still, for
+  print past the model's largest size, last, inventing no detail; never a face
+  or a film."; why: Upscaling: one wording everywhere (lead, sweep 7 ruling 1).
+
+## Sweep 9
+
+- LEDGER.md line 3302: said: 4sx: Marketing shows as Live; now: not mended (the
+  lead's file); why: 5bk: no product carries a readiness mark.

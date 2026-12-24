@@ -1,5 +1,6 @@
 // The runner's wiring from the environment: what a host that starts it
 // sets, named in docs/deploy/runner.md. Nothing here holds a value.
+import { jobPorts, reportJobs } from "./job-ports";
 import { commentsOf } from "./comment-wiring";
 import fs from "node:fs";
 import path from "node:path";
@@ -13,6 +14,7 @@ import { filesIn, loadTools, type OrderDeps,
 import { searchWiring, type Ask } from "./search-doors";
 import { gscOf } from "./search-gsc";
 import type { RunnerWiring } from "./runner-steps";
+import type { LogoMakers } from "@payroll/marketing-worker-service";
 import { logoWiring } from "./logo-wiring";
 import { httpsMailTransport } from "./mail-transport";
 import { reportMail } from "./runner-mail";
@@ -155,7 +157,9 @@ const motionNote = (m: { motion: boolean; made3d: boolean }) => !m.motion
 /** What a test may stand in at the edge of the wiring: the model and
  * picture seams of the website makers, and the bar's ports. */
 export type WiringSeams = { website?: object; bar?: BarPorts;
-  conceptPath?: OrderDeps["conceptPath"] };
+  conceptPath?: OrderDeps["conceptPath"];
+  /** A walk's stand-in logo makers; production passes none. */
+  logoMakers?: LogoMakers };
 
 export async function wiringOf(h: ProdHost, env: Env = process.env,
   seams: WiringSeams = {}): Promise<RunnerWiring> {
@@ -184,7 +188,8 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const comments = social?.comments || !tools ? undefined
     : await commentsOf(h, env).catch(() => undefined);
   const self: { w?: RunnerWiring } = {};
-  const logo = logoWiring(h, () => self.w!, "runner");
+  const logo = logoWiring(h, () => self.w!, "runner",
+    seams.logoMakers);
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
   const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
@@ -212,5 +217,6 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
       env.MARKETING_BASE_PATH.replace(/\/+$/, "") } : {}),
     ...(orders ? { orders: withSupportLink(orders, env) } : {}) };
   self.w = wired;
+  reportJobs(h, jobPorts(h, wired));
   return wired;
 }

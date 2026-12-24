@@ -169,7 +169,6 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
   frameworks/gsap-to-open-map.md
 - Backed by: packages/scroll-kit/src/pacing.ts,
   packages/scroll-kit/src/budget.ts, packages/site-runtime/src/reveal.ts,
-  packages/site-runtime/src/smooth-scroll.ts,
   skills/web-developer/frameworks/motion-design.md,
   packages/site-runtime/src/scroll-timeline/pin.ts,
   packages/site-runtime/src/scroll-timeline/scrub.ts,

@@ -55,14 +55,23 @@ export function compute(part = 0, of = 1) {
 const run = promisify(execFile);
 const self = fileURLToPath(import.meta.url);
 
+/** One part of the list, worked out in its own process. */
+export async function computePart(part, of) {
+  const r = await run(process.execPath,
+    ['--import', 'tsx', self, '--part', `${part}/${of}`]);
+  process.stderr.write(r.stderr);
+  return JSON.parse(r.stdout);
+}
+
+/** The ids `part` of `of` answers for. */
+export const partIds = (part, of) => [...LIB.MARKETING_LOGOS,
+  ...LIB.MARKETING_KIT_LOGOS].filter((_, i) => i % of === part)
+  .map((l) => l.id);
+
 /** The whole list, worked out on every core and put in library order. */
 export async function computeAll(of = Math.min(4, availableParallelism())) {
-  const parts = await Promise.all(Array.from({ length: of }, async (_, k) => {
-    const r = await run(process.execPath,
-      ['--import', 'tsx', self, '--part', `${k}/${of}`]);
-    process.stderr.write(r.stderr);
-    return JSON.parse(r.stdout);
-  }));
+  const parts = await Promise.all(Array.from({ length: of },
+    (_, k) => computePart(k, of)));
   const got = Object.assign({}, ...parts);
   return Object.fromEntries([...LIB.MARKETING_LOGOS,
     ...LIB.MARKETING_KIT_LOGOS].filter((l) => got[l.id])

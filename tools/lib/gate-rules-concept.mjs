@@ -199,6 +199,7 @@ export const CONCEPT_GATES = [
       + 'the lead says who it is for and what they get.',
     run: (c) => conceptCopyProblems(c.body, c.order.job) },
   { id: 'bench', ledger: '4lk', by: 'code',
+    applies: (o) => !cardPickOf(o),
     checks: '`conceptReview.bench` names the bench file the task gives, '
       + 'unchanged; the five are not beaten in it.',
     run: (c) => (!benchOfFive(c.order) ? []
@@ -216,6 +217,7 @@ export const CONCEPT_GATES = [
     lists: (c) => ({ 'element fields': neededFields(c.order) }),
     run: (c) => elementAskFaults(approvedOf(c.body), c.order) },
   { id: 'distinct', ledger: '4rf', by: 'code',
+    applies: (o) => !cardPickOf(o),
     checks: DISTINCT_NOTE,
     limits: { 'visual worlds': VISUAL_WORLDS, structures: STRUCTURES,
       'hero devices': HERO_DEVICES,

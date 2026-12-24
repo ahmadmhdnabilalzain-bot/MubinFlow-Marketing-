@@ -24,6 +24,8 @@ own (its value); the part that uses it is "not connected" without it.
 
 ## Optional
 
+- `ELEVENLABS_API_KEY`: the ElevenLabs key; turns the weekly voice check on.
+  Without it: the voice check is off.
 - `MARKETING_HOST_CONFIG`: the host's configuration file (absolute). Without
   it: give the file as the command's argument instead.
 - `MARKETING_APP_COMMAND`: command that runs the web app as a child. Without

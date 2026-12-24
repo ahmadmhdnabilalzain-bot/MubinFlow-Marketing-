@@ -32,7 +32,7 @@ import { makeTodo } from './make-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { verdictOf } from './make-rules.mjs';
 import {
-  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, reviewContext,
+  brandHeader, CONCEPT_TODO, conceptsOf, makerShared, ownTokens, reviewContext,
   reviewOf, reviewTask,
 } from './make-concept.mjs';
 import { cardPickOf } from './card-pick.mjs';
@@ -53,6 +53,7 @@ import { applyDirections, directionsBlock, independentCheck }
   from './concept-wire-ctx.mjs';
 import { barRecordOf, wired } from './concept-wire-run.mjs';
 import { withNo } from './sector-bar-concept.mjs';
+import { sharedOf } from './make-text.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -185,11 +186,18 @@ async function startOf(w, order, base, kept, extra, bench0, version,
     if (d) from.push({ artifact: a, version: d.record.envelope.version });
   }
   const screens = [...new Set(kept.flatMap((c) => c.screenIds))].join(', ');
+  const lean = sharedOf(order, undefined, false, true);
+  const shared = makerShared(lean, order, kept, extra, bench0,
+    screens || 'none named', distinct0,
+    [directions, elementNote()].filter(Boolean).join('\n'));
+  // the order's own words are never cut; what we add is printed apart
+  const words = [lean, orderContext(order)];
+  console.log(`SIZE concept maker: our task and gates ${
+    ownTokens(shared, words)} tokens (capped); the order's words ${
+    words.join('').length} characters (never cut)`);
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
-    shared: makerShared(base.shared, order, kept, extra, bench0,
-      screens || 'none named', distinct0,
-      [directions, elementNote()].filter(Boolean).join('\n')) };
+    shared };
 }
 
 /** A refusal's whole reasons, written in full to the run folder; the

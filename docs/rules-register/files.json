@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ (`claude/w-line-sweep-7`) reads until the tool ",
-    "exits 0. Never say the"
+    "(4zr). ⏎ the audit steady for generated pages. Never say ",
+    "the pool is audited"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3266,7 +3266,7 @@
   },
   {
    "id": "evals/copywriter/rubric.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "website social-content seo-geo",
    "words": [
     "the pack scores no 0 and a mean of at least 2.7. Scenario ",
@@ -10744,7 +10744,7 @@
   },
   {
    "id": "evals/ppc-specialist/questions-t3-a.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "social-campaigns",
    "words": [
     "Expected: After at least 5 conversions and 3 days of ",
@@ -10760,7 +10760,7 @@
   },
   {
    "id": "evals/ppc-specialist/questions-t3-b.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "Expected: Search and Shopping: at least 15 conversions in ",
@@ -12401,11 +12401,11 @@
   },
   {
    "id": "evals/social-media-manager/d31-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
-    "do not build the calendar on it. ⏎ Expected: Swap for a ",
-    "cleared sound or skip; do not use it."
+    "do not build the calendar on it. ⏎ hours with the noise ",
+    "rule. The ads management service's replies are never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13079,7 +13079,7 @@
   },
   {
    "id": "evals/taste/questions.md",
-   "rules": 15,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "moment with a service link. B must still pass the Gulf ",
@@ -16843,7 +16843,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 6,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -16873,7 +16873,7 @@
   },
   {
    "id": "org/owner-noes/looks.json",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -21896,6 +21896,21 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-arabic-variety.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// asks for by name, never a \"white dialect\". Nothing ",
+    "infers a dialect."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-agency-recommendation.ts",
    "rules": 2,
    "kinds": "all",
@@ -22231,7 +22246,7 @@
    "check": "code",
    "evidence": [
     "packages/contract/tests/marketing-art-website-copy.test.ts",
-    "packages/contract/tests/website-copy-by-code.test.ts"
+    "packages/contract/tests/no-white-dialect.test.ts"
    ]
   },
   {
@@ -23235,7 +23250,7 @@
   },
   {
    "id": "packages/contract/src/marketing-product-ids.ts",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "// cost is `MarketingUsdMicros`; a secret is never held, ",
@@ -28448,7 +28463,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-runner-pace.test.ts"
+    "packages/host-prod/tests/review-runner-pace.test.ts",
+    "packages/host-prod/tests/six-orders.test.ts"
    ]
   },
   {
@@ -31916,36 +31932,6 @@
    ]
   },
   {
-   "id": "packages/marketing/src/marketing/services/queue-allow.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// a send stays held: the tool sends it, never the action ",
-    "worker"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/queue-decline.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// same action a release would name. A declined send never ",
-    "goes."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/marketing/src/marketing/services/queue-expert.ts",
    "rules": 1,
    "kinds": "all",
@@ -33552,11 +33538,9 @@
    "words": [
     "/** The answer must be audio. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/paid-asks.test.ts"
    ]
   },
   {
@@ -34088,11 +34072,12 @@
   },
   {
    "id": "packages/media-gen/src/matte-runpod.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** Whose film it is: one client never collects another's. ",
-    "*/"
+    "*/ ⏎ // twice at most for one cut of an order, then held ",
+    "(ask-limit.ts)"
    ],
    "check": "code",
    "evidence": [
@@ -34478,7 +34463,7 @@
   },
   {
    "id": "packages/media-gen/src/queue-film.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "// only to the hosts the spec names, never to the film's ",
@@ -34611,7 +34596,7 @@
   },
   {
    "id": "packages/media-gen/src/runpod-studio-film.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// /run once and never again, GET /status/{id} with a ",
@@ -34783,6 +34768,20 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/stt.test.ts"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/stt-types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* sent twice at most (ask-limit.ts). */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -35970,8 +35969,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "// only when the form is not \"static\", and after the first ",
-    "paint. ⏎ // but never longer than a second and a half."
+    "// Three.js loads only when the form is not \"static\", ",
+    "after first paint. ⏎ // but never longer than a second and ",
+    "a half."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -39185,11 +39185,9 @@
     "// Do Not Track or Global Privacy Control. A visible ",
     "button turns the"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/mount-fallback.test.ts"
    ]
   },
   {
@@ -57172,10 +57170,12 @@
   },
   {
    "id": "skills/compositor/library/m9/comfyui-repair.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "for you [S10813]; pad no more than needed."
+    "for you [S10813]; pad no more than needed. ⏎ the model's ",
+    "largest size, last, inventing no detail; never a face or a ",
+    "film."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57329,11 +57329,12 @@
   },
   {
    "id": "skills/compositor/playbooks/brief-enlarge-and-repair.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "3. Write what the result must be; check two seconds first. ",
-    "⏎ the rate or refused (5ai). Never across a cut."
+    "⏎ past the model's largest size, last, inventing no ",
+    "detail; never a face or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57422,12 +57423,12 @@
   },
   {
    "id": "skills/compositor/playbooks/enlarge-and-add-frames.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "3. A film is delivered at 1080p or 720p and never enlarged ",
-    "past 1080p ⏎ 4. No generation upscaler is used (4pa, 5ay). ",
-    "A still that must be"
+    "past 1080p ⏎ 4. No generation upscaler is used on film ",
+    "(4pa, 5ay). A still that must be"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75028,7 +75029,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/cutouts-and-masters.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "design must become many sizes. File types, profiles and ",
@@ -85493,7 +85494,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -85796,7 +85797,7 @@
   },
   {
    "id": "skills/media-generation/still-requests.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "2. **Edit from the client's photo.** Use when the product ",
@@ -85812,7 +85813,7 @@
   },
   {
    "id": "skills/media-generation/transformations.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "change media that already exists. Each is a step: it must ",
@@ -90402,7 +90403,7 @@
   },
   {
    "id": "skills/platform-specs/delivery-ceilings.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "5. Never upscale to reach a ceiling. A source smaller than ",
@@ -98460,12 +98461,12 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/engagement-tactics.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content",
    "words": [
     "posts reach people who do not react. Do not treat ",
-    "engagement as the ⏎ the ads management service (4uo), ",
-    "never the content service"
+    "engagement as the ⏎ poorly; never the content service ",
+    "[judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",

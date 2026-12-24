@@ -84,13 +84,13 @@ skills/web-developer/library/rich/threads-and-budgets.md	226	adf309dbc417	-	0	Ca
 skills/web-developer/library/tools/index.md	90	a505d1228522	-	0	Lists the nine tools and their per-task call counts
 skills/web-developer/library/tools/install-allowlist.md	64	dfed3e3aeefe	-	0	Limits installs to listed packages at exact versions
 skills/web-developer/library/tools/media-make.md	92	ccf03ba603e4	2ba9a94a77c2	1	Calls make for planned art, two attempts at most
-skills/web-developer/library/tools/media-render.md	85	9ff10a7e0bd0	-	0	Renders 3D stills, drafts, finals and GLB models
+skills/web-developer/library/tools/media-render.md	93	9f0cc7e63a92	-	0	Renders 3D stills, drafts, finals and GLB models
 skills/web-developer/library/tools/shot-source.md	130	d591297fef87	-	0	Writes the 3D shot JSON the renderer accepts
 skills/web-developer/library/tools/site-check.md	98	c114366d665a	-	0	run mechanical page checks and read their evidence
 skills/web-developer/library/tools/site-look.md	65	960e80ef6168	-	0	look at one allowed page with measured facts
 skills/web-developer/library/tools/site-speed.md	45	86831231c0ea	-	0	Reads lab and field speed of a live page
 skills/web-developer/library/tools/site-survey.md	43	26dd9b308022	-	0	Reads what intake already saw of a client site
-skills/web-developer/library/tools/site-workspace.md	110	c12e17bc8bfd	-	0	Writes, installs, builds and previews the site
+skills/web-developer/library/tools/site-workspace.md	114	99f64680cb3b	-	0	Writes, installs, builds and previews the site
 skills/web-developer/library/tools/web-capture.md	51	f1c3689be8f4	-	0	capture pictures of allowed pages at chosen widths
 skills/web-developer/library/tools/web-read.md	53	ec649bc35a13	-	0	Reads public pages as text, maps or crawls them
 skills/web-developer/library/w3/first-frame-and-gates.md	254	55125c3ee0fb	-	0	Makes the first screen a usable poster before scenes

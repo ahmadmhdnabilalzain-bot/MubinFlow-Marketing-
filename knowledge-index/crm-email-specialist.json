@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"af82117d19",
+   "hash":"542c4a6953",
    "tags":[
    "read","frameworks","playbook","send","email","flows","reporting",
    "stop"
@@ -15,7 +15,7 @@
    [107,2,"Escalate"],
    [120,2,"Router"],
    [122,3,"Playbooks"],
-   [247,3,"Reference"]
+   [246,3,"Reference"]
   ]},
   {"file":
    "sources.md",
@@ -467,7 +467,7 @@
   ]},
   {"file":
    "rimal-lifecycle-report.md",
-   "hash":"ae0ec592da",
+   "hash":"3c26120a2e",
    "tags":[
    "cent","order","rates","against","flows","leads","revenue","arabic"
   ],"sections":[
@@ -1682,7 +1682,7 @@
   ]},
   {"file":
    "email-campaign.md",
-   "hash":"4c9caec0ff",
+   "hash":"08616f9fc9",
    "tags":[
    "send","tested","done","list","build","check","cent","email"
   ],"sections":[
@@ -1726,7 +1726,7 @@
   ]},
   {"file":
    "launch-send.md",
-   "hash":"b697d004fc",
+   "hash":"1f35a1cbe0",
    "tags":[
    "send","launch","tier","frameworks","ramp","consent","counts",
    "platform"
@@ -1736,8 +1736,8 @@
    [60,2,"Decision points"],
    [74,2,"Quality gate"],
    [80,2,"Output"],
-   [87,2,"Failure modes"],
-   [98,2,"Choosing"]
+   [86,2,"Failure modes"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "lead-nurture-renewal.md",
@@ -1963,7 +1963,7 @@
   ]},
   {"file":
    "whatsapp-marketing.md",
-   "hash":"9d6beb8dbe",
+   "hash":"12d1f74b66",
    "tags":[
    "marketing","template","messages","send","utility","inside","window",
    "category"
@@ -1990,15 +1990,6 @@
    [87,2,"Notes for the author"]
   ]},
   {"file":
-   "email-campaign.md",
-   "hash":"f044b35627",
-   "tags":[
-   "client","campaign","name","yyyy-mm-dd","approval","checked","flows",
-   "release"
-  ],"sections":[
-   [1,1,"Template: email-campaign"]
-  ]},
-  {"file":
    "lifecycle-map.md",
    "hash":"a67809dcc2",
    "tags":[
@@ -2009,7 +2000,7 @@
   ]},
   {"file":
    "lifecycle-report.md",
-   "hash":"6ca8389092",
+   "hash":"91496a9b6c",
    "tags":[
    "lead","rates","cent","applicable","client","monthly","orders",
    "source"

@@ -13,7 +13,7 @@ describe("website-copy", () => {
   });
   it.each([
     ["a missing reader", "body.brief.reader", undefined],
-    ["a dialect register", "body.brief.arabic.register", "khaleeji"],
+    ["a white dialect", "body.brief.arabic.register", "white dialect"],
     ["no pages", "body.pages", []],
     ["a page with no Arabic script", "body.pages.0.text.ar.body", "Home"],
     ["Arabic script in the English text", "body.pages.0.text.en.body",

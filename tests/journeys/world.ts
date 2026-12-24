@@ -19,6 +19,10 @@ import { giveRecommendation } from "../../packages/signup/tests/kit";
 import { loadFixture } from "../../packages/contract/tests/marketing-fixture";
 import { marketingFixture } from "../../packages/marketing/src/marketing";
 import { pgRecords } from "../../packages/host-prod/src/kv";
+import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
+import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
+import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
+  from "../../packages/worker-service/src";
 import { noPicture } from "./no-picture";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
@@ -86,12 +90,17 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   const jobsRoot = fs.mkdtempSync(path.join(os.tmpdir(), "wj-jobs-"));
   // the flow's tools read the jobs root from the worker's environment
   if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
+  const records = pgRecords(h.db, h.time.iso);
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
       fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },
   // most walks drive the older council path, which orders opened
   // before the card path still take
   { conceptPath: o.conceptPath ?? "council",
+    // while judging is held (4ts) a real logo order only waits, so the
+    // walks give the stand-ins the host itself never imports
+    logoMakers: standInMakers(records, logoEvents(records).list,
+      keepLogoZip),
     ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
@@ -228,4 +237,16 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
+}
+
+/** The client reads their logo brief and types yes: only then is any
+ * design made. */
+export async function confirmLogoBrief(w: World, client: string,
+  order: string) {
+  const env = jobsEnv(w.h, w.wiring, "live") as unknown as JobEnv;
+  const ev = logoEvents(pgRecords(w.h.db, w.h.time.iso));
+  const r = await logoAct(env, ev, client, order,
+    { kind: "confirm-brief", text: "yes" }, w.h.time.iso());
+  if (!r.ok) throw new Error(`brief not confirmed: ${r.message}`);
+  await runJobs(env, client, w.h.time.iso());
 }

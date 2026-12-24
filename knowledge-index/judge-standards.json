@@ -68,13 +68,13 @@
   ]},
   {"file":
    "standards-ad.md",
-   "hash":"83c26d81bd",
+   "hash":"5495e5778d",
    "tags":[
-   "copy","picture","proof","text","business","piece","scores","brand"
+   "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
    [1,1,"Standards for an ad"],
-   [44,2,"The creative director's rubric"],
-   [76,2,"Reference sites"]
+   [45,2,"The creative director's rubric"],
+   [77,2,"Reference sites"]
   ]},
   {"file":
    "standards-card-page.md",
@@ -147,23 +147,23 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"37487d1e7f",
+   "hash":"f64b2ebd09",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[
    [1,1,"Standards for a page"],
-   [124,2,"The creative director's rubric"],
-   [156,2,"Reference sites"]
+   [125,2,"The creative director's rubric"],
+   [157,2,"Reference sites"]
   ]},
   {"file":
    "standards-post.md",
-   "hash":"a38aa2656a",
+   "hash":"880c11f597",
    "tags":[
-   "copy","picture","proof","text","business","piece","scores","brand"
+   "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
    [1,1,"Standards for a post"],
-   [43,2,"The creative director's rubric"],
-   [75,2,"Reference sites"]
+   [44,2,"The creative director's rubric"],
+   [76,2,"Reference sites"]
   ]},
   {"file":
    "standards-report.md",
@@ -177,13 +177,13 @@
   ]},
   {"file":
    "standards-story.md",
-   "hash":"c2446dfe65",
+   "hash":"020e734375",
    "tags":[
-   "copy","picture","proof","text","business","piece","scores","brand"
+   "copy","picture","proof","scores","text","business","piece","brand"
   ],"sections":[
    [1,1,"Standards for a story"],
-   [44,2,"The creative director's rubric"],
-   [76,2,"Reference sites"]
+   [45,2,"The creative director's rubric"],
+   [77,2,"Reference sites"]
   ]},
   {"file":
    "standards-ui-component.md",

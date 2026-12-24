@@ -10,6 +10,8 @@ import path from "node:path";
 import { ownerItems } from "./lib/pool-audit-owner.mjs";
 import { isModelGuide } from "./lib/pool-audit-scope.mjs";
 import { serviceDefaultProblems } from "./lib/door-scan-pool.mjs";
+import { fileProblems, walk } from "./lib/door-scan.mjs";
+import { REPO } from "./lib/knowledge-pool.mjs";
 
 const FILE = "skills/costing-analyst/price.md";
 const items = (text) => {
@@ -46,4 +48,16 @@ test("the proof report's label is no service default of a call", () => {
     line), []);
   assert.equal(serviceDefaultProblems("tools/lib/other.mjs", line).length,
     1);
+});
+
+test("the 3D dry run is a scripted testkit, not a model call", () => {
+  const kit = "tools/lib/motion-model-testkit.mjs";
+  const read = (f) => fs.readFileSync(path.join(REPO, f), "utf8");
+  assert.deepEqual(fileProblems(kit, read(kit)), []);
+  // the exemption holds only while tests alone run it
+  const users = ["tools", "packages", "engines", "apps"]
+    .flatMap((d) => walk(path.join(REPO, d)))
+    .filter((f) => /from ['"][^'"]*motion-model-testkit/
+      .test(fs.readFileSync(f, "utf8")));
+  assert.deepEqual(users, []);
 });

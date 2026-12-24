@@ -3,6 +3,8 @@
 //   line-audit.mjs unit <n>        the files of one unit
 //   line-audit.mjs check [<n>...]  refuse bad or missing rows
 //   line-audit.mjs status [--json] the whole pool and the exams
+//   line-audit.mjs stamp <file>... a reader of a generated page records
+//     its generator and sources, so a later regeneration needs no read
 // Options: --rows <dir> (rows and faults files), --root <dir> (repository).
 // A line count is the number of newline characters, plus one when the
 // last line has none; an empty file has 0 lines. A hash is the first 12
@@ -13,6 +15,8 @@ import { fileURLToPath } from 'node:url';
 import { versions } from './lib/line-audit-git.mjs';
 import { countLines, sha12, version, textLines, loadUnits, poolFiles,
   loadRows, onDisk } from './lib/line-audit-data.mjs';
+import { accepted, loadRegistry, stampOf }
+  from './lib/line-audit-generated.mjs';
 
 export { countLines, sha12 };
 export const ROWS = 'docs/verification/line-audit';
@@ -134,12 +138,26 @@ export function status(root, dir) {
     g.paths.push(f);
   }
   const refusals = problems.filter((p) => !p.missing).map((p) => p.text);
-  const done = out.read.files === all.size && !refusals.length;
+  out.generated = regenerated(root, out, valid, now);
+  const done = out.read.files + out.generated.files === all.size
+    && !refusals.length;
   const perUnit = {};
   for (const f of out.notRead.paths) {
     perUnit[unitOf.get(f)] = (perUnit[unitOf.get(f)] ?? 0) + 1;
   }
   return { done, total: all.size, ...out, perUnit, refusals };
+}
+
+/** Moves the changed pages that need no new read into their group. */
+function regenerated(root, out, valid, now) {
+  const ok = accepted(root, out.changed.paths, new Set(out.read.paths),
+    valid);
+  const group = { files: ok.size, lines: 0, paths: [...ok] };
+  for (const f of ok) group.lines += now.get(f).lines;
+  out.changed.files -= ok.size;
+  out.changed.lines -= group.lines;
+  out.changed.paths = out.changed.paths.filter((f) => !ok.has(f));
+  return group;
 }
 
 function printStatus(s) {
@@ -150,6 +168,7 @@ function printStatus(s) {
   say('not read', s.notRead);
   say('not in any unit', s.unassigned);
   say('changed after reading', s.changed);
+  say('generated from read sources', s.generated);
   for (const f of s.unassigned.paths) console.log(`  no unit: ${f}`);
   for (const f of s.changed.paths) console.log(`  changed: ${f}`);
   for (const [n, k] of Object.entries(s.perUnit)) {
@@ -158,8 +177,8 @@ function printStatus(s) {
   console.log(`rows refused: ${s.refusals.length}`);
   for (const t of s.refusals) console.log(`  ${t}`);
   console.log(s.done ? 'audit done: every file has a valid row'
-    : `audit NOT done: ${s.total - s.read.files} files without a valid `
-      + 'row for their present text');
+    : `audit NOT done: ${s.total - s.read.files - s.generated.files} files `
+      + 'without a valid row for their present text');
 }
 
 class Usage extends Error {}
@@ -200,6 +219,30 @@ function runCheck(opts, args) {
   return bad.length ? 1 : 0;
 }
 
+/** Writes the generator stamp on the rows of pages just read. */
+function runStamp(opts, files) {
+  const { valid } = audit(opts.root, opts.rows);
+  const now = onDisk(opts.root, files);
+  const registry = loadRegistry(opts.root);
+  const todo = files.map((f) => {
+    const entry = registry.find((e) => e.pages.includes(f));
+    if (!entry) throw new Usage(`${f} is not a registered generated page`);
+    const r = valid.get(f);
+    const last = r && (r.after === '-' ? r.read : r.after);
+    if (!last || now.get(f)?.sha !== last) {
+      throw new Usage(`${f} has no valid row for its present text`);
+    }
+    return { file: f, unit: r.unit, stamp: stampOf(opts.root, entry) };
+  });
+  for (const { file, unit, stamp } of todo) {
+    const tsv = path.join(opts.rows, `${unit}.tsv`);
+    const lines = textLines(tsv).map((l) => (l.split('\t')[0] === file
+      ? [...l.split('\t').slice(0, 6), stamp].join('\t') : l));
+    fs.writeFileSync(tsv, `${lines.join('\n')}\n`);
+  }
+  return 0;
+}
+
 export function main(argv) {
   const opts = parseArgs(argv);
   const [cmd, ...args] = opts.rest;
@@ -210,13 +253,15 @@ export function main(argv) {
     return 0;
   }
   if (cmd === 'check') return runCheck(opts, args);
+  if (cmd === 'stamp' && args.length) return runStamp(opts, args);
   if (cmd === 'status' && !args.length) {
     const s = status(opts.root, opts.rows);
     if (opts.json) console.log(JSON.stringify(s, null, 1));
     else printStatus(s);
     return s.done ? 0 : 1;
   }
-  throw new Usage('use: unit <n> | check [<n>...] | status [--json]');
+  throw new Usage(
+    'use: unit <n> | check [<n>...] | status [--json] | stamp <file>...');
 }
 
 if (process.argv[1]

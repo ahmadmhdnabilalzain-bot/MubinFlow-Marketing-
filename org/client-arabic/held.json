@@ -16,6 +16,15 @@
    ]
   },
   "app-logo": {
+   "brief-title": [
+    "Your logo brief: please check it"
+   ],
+   "brief-yes": [
+    "Type yes to confirm it. We design only after that."
+   ],
+   "brief-confirm": [
+    "Confirm the brief"
+   ],
    "title": [
     "Your logo"
    ],
@@ -942,6 +951,9 @@
     "To finish your logo files we still need: ",
     "{items}. Please reply to this message with it."
    ],
+   "confirm-brief": [
+    "Please read your logo brief on your order page and confirm it."
+   ],
    "fact-noted": [
     "Thank you. We noted {fact}: ",
     "{value}. Reply if that is wrong."
@@ -1664,6 +1676,16 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "team-question": [
+    "A question from your team"
+   ],
+   "new-order": [
+    "That is more work than this order holds, so it was not kept ",
+    "as an answer."
+   ],
+   "new-order-link": [
+    "Place a new order"
    ]
   },
   "app-setup": {

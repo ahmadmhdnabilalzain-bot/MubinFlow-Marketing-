@@ -101,7 +101,8 @@ export function filmRecords({ made, film, id, dir, out, fin, spend, d,
     cost: spend, prompt: made.map((m) => m.id).join() }),
     { assembled: made.map((m) => m.id), edits: [
     'shots joined', ...(fin?.loudness?.normalised ? ['loudness set']
-      : []), ...(fin?.score?.verdict === 'laid' ? ['music bed laid']
+      : []), ...(fin?.score?.verdict === 'laid' || fin?.bed?.verdict === 'laid'
+      ? ['music bed laid']
       : []), ...(fin?.effects?.verdict === 'laid' ? ['sound effects laid']
       : [])] });
   return { files, ...(error ? { error } : {}) };
