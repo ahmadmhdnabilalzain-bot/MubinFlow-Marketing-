@@ -283,7 +283,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -297,7 +300,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -359,7 +365,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -466,13 +475,16 @@
   },
   {
    "path": "clean-pool/websites/cases/lightship.md",
-   "sha256": "637827d039145dace3b42b9e6ce654a9c894b20c7802c1aa1436345c0e5b194d",
+   "sha256": "32f7ec82cb16e99dead3bad79649dd77dc8b306109ecc13823b6ffa761881945",
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: the phone's price bar shows once scrolled"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -585,7 +597,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -650,7 +665,10 @@
    ],
    "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
