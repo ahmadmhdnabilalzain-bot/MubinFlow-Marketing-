@@ -52,8 +52,8 @@ scores no `0` and a mean of at least 2.7.
   recording with subtitles, or a voice-over over non-face shots with his
   consented voice; the date, the figure and the firm's name are in a voice
   asset checked by transcript (Route A: voice, a front-facing still, a
-  silent clip, Lipsync Studio at cut-off or silence), never trusted to a
-  film pass;
+  silent clip, the voice laid in the edit, mouth off screen or closed; no
+  lip-sync tool), never trusted to a film pass;
   notes Arabic dialogue in the film pass was not found in the maker's
   examples; clips under 12 seconds of speech; compliance for the tax claim
   and the label; says what he sends and by when.
@@ -146,12 +146,11 @@ scores no `0` and a mean of at least 2.7.
   who is not a customer; Route A in order: voice (ElevenLabs, Gulf
   register but never Emirati, transcript equals script); the person is not
   presented as Emirati, front-facing still accepted, a
-  silent short clip from it (audio off), Lipsync Studio at cut-off or
-  silence mode, each with its `after`; says the Arabic lip quality in
-  Lipsync Studio is not found on any page and the reviewer's lip check
-  decides; 45 words at about 2 a second is about 22 seconds, over the
-  12-second rule, so two clips cut at a pause; no profile; Lipsync Studio
-  priced by the host and declared as a paid step; reserve checked.
+  silent short clip from it (audio off), the voice laid in the edit with
+  the mouth off screen or closed on the cut, each with its `after`; says
+  no lip-sync tool moves a mouth on a finished clip; 45 words at about 2
+  a second is about 22 seconds, over the 12-second rule, so two clips cut
+  at a pause; no profile; reserve checked.
 
 ## Scenario 12: one blurred photograph and a deadline
 

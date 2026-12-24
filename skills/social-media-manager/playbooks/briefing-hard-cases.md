@@ -55,7 +55,9 @@ goes to the support form (4rt).
 - Customer photos or reviews: ask for permission to use, and whether
   names may show; never use a review the client did not receive.
 - His old reels with trending sound: we do not reuse unlicensed music;
-  say so and offer calm or lively generated music.
+  say so and offer calm or lively library music with a licence; no
+  generated music goes into a client piece until the agency's music plan
+  allows it.
 
 ## Voice, music and look
 

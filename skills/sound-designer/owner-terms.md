@@ -45,14 +45,15 @@ OWNER_TERMS in build-role.mjs. Edit there. -->
   licence, refund or re-export. See "Classify every point" in
   [client feedback repair](playbooks/client-feedback-repair.md).
 
-- A second master is the second counted round only if the feedback is
-  clear and workable (what to change, where, by how much) and inside
-  the signed brief. A third is refused plainly.
+- A new master is a counted round (one on a social piece, two on a website
+  or logo; 4qr, 5ba) only if the feedback is clear and workable (what to
+  change, where, by how much) and inside the signed brief. One past the
+  count is refused plainly.
 - A reserve covers risk (a failed measure, a re-export), never a revision round.
 - When the hours are cut, write: the real hours (for the lines,
-  with two rounds); the allocation, which sums to the
+  with the order's counted rounds); the allocation, which sums to the
   hours offered; the share cut; what is refused (rights, the measured
-  export, the check). A round beyond the second is refused.
+  export, the check). A round past the count is refused.
 - A hearing or amplifier risk (a loud venue, a weak speaker) is written
   to the creative director, who passes it to the managing director,
   not decided alone.
@@ -65,4 +66,5 @@ credit); the order's agreed work is delivered in full; the request is
 written down as a churn risk and raised in writing with the creative
 director, who passes it to the managing director; the client's words go
 to the account manager. No discount is offered to keep the client;
-the revisions stay at two rounds, and a third is refused.
+the revision count stays as sold, and a round past it
+is refused.

@@ -224,7 +224,7 @@ Read from `google-current-image.ts` on 2026-12-16. Never promise more.
   promise it.
 - Upscale: `task` `upscale`, 1 to 14 pictures, no words, no ratio, 2K
   or above; one picture back per input, each counted in the estimate.
-- 4K only when the brief asks in writing, with a call time limit of
+- A larger still only when print needs it, with a call time limit of
   300000 ms; 8K is never picked by the adapter.
 - Every picture carries a SynthID watermark. The announcement also
   names C2PA content credentials on the Interactions API [S40203]; do
