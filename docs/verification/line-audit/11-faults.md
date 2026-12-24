@@ -192,3 +192,10 @@ not edited. Faults to mend at source:
   `packages/engine/src/marketing/gulf-calendar-table.ts` forecasts from the
   Saudi Umm al-Qura table.
 - Same file C14: meanings checked in "any Gulf country". Now the UAE (4fq).
+- docs/standards/skill-matrix-costing-analyst.md K01: "quote a salon". Now
+  "price". Why: we send no quote.
+- Same file K10: client price as a week times 30 over 7, no word on the told
+  prices. Added: only the two monthly package prices are told. Code:
+  `packages/signup/src/tiers.ts` and `money.ts` still price tiers; "quote
+  check" name. Pack: `frameworks/client-price-and-vat.md` to check.
+- Same file K12: "for the Gulf", "Gulf price ranges". Now UAE. Why: 4fq.
