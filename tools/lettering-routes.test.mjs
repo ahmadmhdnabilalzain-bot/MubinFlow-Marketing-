@@ -9,6 +9,7 @@ import { test } from 'node:test';
 import './lib/logo-tsx.mjs';
 import { drawRoute, makeRoutes } from './lib/logo-routes.mjs';
 import { identityOf } from './lib/logo-kit.mjs';
+import { fitted } from './lib/lettering-route.mjs';
 import { standInRoutes } from './lib/logo-standin-routes.mjs';
 import { standInGuide, standInSymbols } from
   './lib/logo-symbol-sample.mjs';
@@ -86,4 +87,30 @@ test('the Arabic lettering face fits a set of three', async () => {
     }
   }
   assert.ok(fit.length >= 3, `only ${fit}`);
+});
+
+const marked = { mark: 'quarter-split', font: 'inter', layout: 'side',
+  palette: { ground: '#ffffff', ink: '#14233c', primary: '#2a9d8f',
+    secondary: '#888888', accent: '#cccccc' } };
+
+test('5bd: a route without a symbol never sets the name in a font',
+  async () => {
+    const sheet = cafeSheet();
+    assert.throws(() => identityOf(marked, sheet), /not drawn \(5bd\)/);
+    assert.throws(() => drawRoute(marked, sheet.tradeName.en), /5bd/);
+    const got = await fitted(marked, sheet,
+      { letter: symbols().letter });
+    assert.equal(got.ok, true, got.faults?.join());
+    const { wordmark } = identityOf(got.route, sheet);
+    for (const w of Object.values(wordmark)) {
+      assert.ok(w.d && !w.text && !w.font, JSON.stringify(w));
+    }
+    const svg = drawRoute(got.route, sheet.tradeName.en);
+    assert.ok(svg.includes('<path') && !svg.includes('<text'));
+  });
+
+test('5bd: with no lettering wired that road is shut', async () => {
+  const got = await fitted(marked, cafeSheet(), {});
+  assert.equal(got.ok, false);
+  assert.match(got.faults.join(), /never typed/);
 });

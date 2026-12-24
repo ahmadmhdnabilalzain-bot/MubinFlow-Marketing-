@@ -36,9 +36,9 @@ const picked = () => {
 
 test('a pick of a card that was not shown is refused', () => {
   const { file, order } = copy();
-  const bad = cardPickProblems(order, file, { ...PICK, ids: ['card-b-1'] },
+  const bad = cardPickProblems(order, file, { ...PICK, ids: ['card-s-4'] },
     'owner');
-  assert.match(bad.join(' '), /card-b-1 was not shown/);
+  assert.match(bad.join(' '), /card-s-4 was not shown/);
   assert.deepEqual(cardPickProblems(order, file, PICK, 'owner'), []);
   assert.match(cardPickProblems(order, file, { ids: PICK.ids }, 'owner')
     .join(' '), /owner's words/);

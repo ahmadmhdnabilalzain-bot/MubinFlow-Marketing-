@@ -19,7 +19,7 @@ async function spoiled(times) {
   let card = null;
   const bad = [];
   deps.ask = async (q) => {
-    if (!q.card) return real(q);
+    if (!q.card || q.prompting) return real(q);
     card ??= q.card;
     if (q.card !== card || bad.length >= times) return real(q);
     bad.push(q.card);

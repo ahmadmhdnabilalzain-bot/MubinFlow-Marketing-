@@ -55,7 +55,15 @@ seats swapped at the brief's sign-off, no Arabic beside the cards) and
 the lead broke two: showed held drafts, and had code paste screens (4yh).
 Told to him with this handover. Mends: `claude/w-concept-gates`.
 
-Nothing waits on him now. Next from him: his look at the opening.
+10:55Z, NEW AND FIRST: the five concept pictures do not count as seen. An
+agent writes the prompts from the guide, the same five are pictured
+again, and he sees old against new, prompts and pictures (5bq). The pick
+of concept 1 waits; nothing is built from it, no paid call on it.
+2fgbyC builds the prompt step, 2cdbKb runs the five, the lead looks and
+makes the side-by-side page. His client profile had stopped growing:
+2eDzoCX8bQK2RSym5C `claude/w-profile-kept`.
+
+Nothing waits on him now. Next from him: his look at old against new.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
@@ -201,7 +209,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bq. A push of notes alone carries [skip ci].
+- Next ledger number: 5br. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 

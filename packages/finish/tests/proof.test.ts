@@ -88,6 +88,8 @@ describe.skipIf(!hasBlender)("part F: a generated film, finished", () => {
     // The plan is amended without the voice and signed again.
     await storeDoc(r, "generation-plan", 2, "signed-off", signed, CLIENT,
       false, (b: any) => ({ ...planBody(b), total: { total: 2_000_000 },
+        rejected: planBody(b).rejected.map((x) => ({ ...x,
+          covers: x.covers.filter((c) => c !== "voice-one") })),
         assets: planBody(b).assets.filter((a: any) =>
           a.id !== "voice-one") }));
     const files = (await r.attempts.list(CLIENT, PIECE))
