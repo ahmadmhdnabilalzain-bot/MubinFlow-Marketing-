@@ -33,6 +33,9 @@ export {
 export { pathMorph as marketingStudioPathMorph } from './families/path-morph';
 export { family as MARKETING_STUDIO_TEXT_WARP } from './families/text-warp';
 export * as marketingStudioAlpha from './alpha-encode';
+export { makeTitle as marketingStudioTitle,
+  LETTER_STYLES as MARKETING_STUDIO_LETTER_STYLES } from './titles';
+export type { TitleOrder as MarketingStudioTitleOrder } from './titles';
 export { family as MARKETING_STUDIO_STYLISE } from './families/stylise';
 export {
   geoGlobe as marketingStudioGeoGlobe,

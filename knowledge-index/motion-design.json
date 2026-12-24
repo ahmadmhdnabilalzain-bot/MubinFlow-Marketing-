@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ce6f2bceac",
+   "hash":"ecd43f02de",
    "tags":[
    "read","motion","catalogue","piece","ideas","renders","code","moves"
   ],"sections":[
@@ -288,6 +288,20 @@
    [103,2,"Quality gate"],
    [111,2,"Failure modes"],
    [120,2,"Choosing"]
+  ]},
+  {"file":
+   "film-titles.md",
+   "hash":"68ef269bde",
+   "tags":[
+   "cards","film","title","order","arabic","hero","letters","words"
+  ],"sections":[
+   [1,1,"Film titles and cards: the owner's set"],
+   [16,2,"The set and its lengths"],
+   [26,2,"The rules"],
+   [45,2,"Letters"],
+   [60,2,"Marks that borrow American cinema"],
+   [65,2,"Ordering"],
+   [74,2,"Checks"]
   ]},
   {"file":
    "holds-and-ambient-motion.md",
