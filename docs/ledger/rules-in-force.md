@@ -2139,3 +2139,8 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
   three: live 3D, film, or 3D made in advance (replaces the live-only part of
   4in); the speed score of 90 is an aim, not a pass mark, but no page is slow:
   each is optimised as far as it goes and stays inside the...
+- 5bc: every no of his is a block in code, not only a line of text: the request,
+  the tool or the piece is refused before anything is made, sent or shown. All
+  his noes stand in one list, each with its block and a real attempt that was
+  refused; a no without both fails the checks. A no he takes back leaves the
+  list and its block together (5bb).

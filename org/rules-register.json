@@ -29848,6 +29848,28 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5bc",
+   "source": {
+    "ledger": "5bc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"when i say no to something then it should be enforced so ",
+    "no agent can use it\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "One list of his noes, each with its block and a refused ",
+    "attempt; a check fails when either is missing."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
