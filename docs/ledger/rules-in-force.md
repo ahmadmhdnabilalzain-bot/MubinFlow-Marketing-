@@ -350,18 +350,9 @@ replaced is left out. The full entry is in LEDGER.md
   works in every common business file format; an agent makes company profiles
   and media and business kits; reporting and approvals differ by service; we
   take no host access. (Replaced in part by 4ml, 4qt, 4rz.)
-- 4dw: Award-level websites from a short brief (owner, 2026-12-11) | - **Owner's
-  words**: "Our website builder should be easily able to generate any website
-  like these:" (twenty sites: Lando Norris, Igloo Inc., Messenger by abeto,
-  Lusion, Active Theory, Zentry, Apple AirPods Pro, Stripe, Linear, Raycast,
-  Vercel, Shopify Editions, Dropbox Brand Guidelines, Stripe Press, Monument by
-  SERIOUS.BUSINESS, Cartier, Locomotive, Unseen Studio, OFF+BRAND., Rive) "Apart
-  from that, he should have the ability to go even further when it comes to 3d
-  websites and animated content. The client will select the colors and tell us
-  briefly what he wants and the agent will do the whole thing. Payment will be
-  taken in advance once the client shares the inquiry so that can estimate the
-  cost. Integrations with shopify and typical stuff that clients might ask about
-  should be available too"
+- 4dw: Build award-level websites, 3D and animated, from the client's colours
+  and a short brief, with Shopify and the usual integrations; the client pays
+  the full price before work starts. (Replaced in part by 4qs, 4qy.)
 - 4dx: No GSAP; open tools of the same quality (owner, 2026-12-11) | - **Owner's
   words**: "Find an alternative with similar quality i dont mind"
 - 4dy: The client buys and pays for their own hosting and domain. (Replaced in

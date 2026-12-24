@@ -12,9 +12,9 @@
   ]},
   {"file":
    "guidelines.md",
-   "hash":"c294b9142f",
+   "hash":"b2408ca8b5",
    "tags":[
-   "first","page","show","screen","button","phone","every","products"
+   "first","page","show","button","screen","phone","every","products"
   ],"sections":[
    [1,1,"Floor guidelines"],
    [7,2,"Craft, every piece"],
@@ -31,15 +31,15 @@
    [316,2,"food-drink"],
    [339,2,"hardware"],
    [368,2,"health"],
-   [399,2,"home-services"],
-   [417,2,"hotels-hospitality"],
-   [439,2,"industrial"],
-   [459,2,"interiors-architecture"],
-   [479,2,"law"],
-   [508,2,"logistics"],
-   [533,2,"property"],
-   [554,2,"software"],
-   [583,2,"travel-tourism"]
+   [400,2,"home-services"],
+   [418,2,"hotels-hospitality"],
+   [441,2,"industrial"],
+   [461,2,"interiors-architecture"],
+   [481,2,"law"],
+   [511,2,"logistics"],
+   [536,2,"property"],
+   [557,2,"software"],
+   [586,2,"travel-tourism"]
   ]},
   {"file":
    "reference-notes.md",
@@ -78,9 +78,9 @@
   ]},
   {"file":
    "standards-card-page.md",
-   "hash":"4f6ff2e395",
+   "hash":"47bde080dd",
    "tags":[
-   "every","first","phone","picture","action","button","text","page"
+   "every","button","first","phone","picture","action","show","text"
   ],"sections":[
    [1,1,"Standards for a card-page"],
    [109,2,"The creative director's rubric"],
@@ -88,9 +88,9 @@
   ]},
   {"file":
    "standards-concept.md",
-   "hash":"2f38cc8587",
+   "hash":"a541e0d49f",
    "tags":[
-   "every","first","phone","picture","button","text","page","show"
+   "every","button","first","phone","picture","show","text","page"
   ],"sections":[
    [1,1,"Standards for a concept"],
    [118,2,"Reference sites"]
@@ -147,7 +147,7 @@
   ]},
   {"file":
    "standards-page.md",
-   "hash":"c30f0d0e3b",
+   "hash":"37487d1e7f",
    "tags":[
    "every","page","phone","buttons","first","picture","text","action"
   ],"sections":[

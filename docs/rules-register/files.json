@@ -15559,7 +15559,7 @@
   },
   {
    "id": "org/client-arabic/held.json",
-   "rules": 26,
+   "rules": 27,
    "kinds": "all",
    "words": [
     "\"store: group, then key. English only, never Arabic ",
@@ -16677,7 +16677,7 @@
   },
   {
    "id": "org/intake/logo-identity.json",
-   "rules": 4,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
     "\"What must the mark do for the business: win trust, look\", ",
@@ -17758,6 +17758,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/engine/tests/marketing/call-window.test.ts",
     "packages/engine/tests/marketing/review-whatsapp-window.test.ts"
    ]
   },
@@ -21909,6 +21910,23 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-art-arabic-brand-sheet.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// one they asked for (4um); a \"white dialect\" is never ",
+    "one"
+   ],
+   "check": "code",
+   "evidence": [
+    [
+     "packages/contract/tests/marketing-art-arabic-brand-sheet",
+     ".test.ts"
+    ],
+    "packages/contract/tests/no-white-dialect.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-art-budget-allocation.ts",
    "rules": 1,
    "kinds": "all",
@@ -22806,10 +22824,11 @@
   },
   {
    "id": "packages/contract/src/marketing-intake-chat.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Nice to have, never blocking. */"
+    "* logo is never read as the client's material. */ ⏎ /** ",
+    "Nice to have, never blocking. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -26208,8 +26227,7 @@
    "kinds": "all",
    "words": [
     "* writing; it still never passes 07:00 to 21:00. */ ⏎ * ",
-    "TDRA outer limit 07:00 to 21:00 only when the client ",
-    "confirmed the"
+    "and only when the client confirmed it in writing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28277,20 +28295,6 @@
    "evidence": [
     "packages/host-prod/tests/parts.test.ts",
     "packages/host-prod/tests/review-logo-kit-part.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/logo-wiring.ts",
-   "rules": 1,
-   "kinds": "logo-and-identity",
-   "words": [
-    "* maker, given only when visual making is open (4tr): the ",
-    "kit step then"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/order-machines.test.ts",
-    "packages/host-prod/tests/outside-tools-wired.test.ts"
    ]
   },
   {
@@ -32863,43 +32867,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "packages/marketing/src/marketing/services/toolhost-messa",
-    "ge-held.ts"
-   ],
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// sends it: the action worker never carries a message. ⏎ ",
-    "/** Records that a kept send went, so it is never sent ",
-    "again. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/marketing/src/marketing/services/toolhost-message.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// send act once. A send a person must release, or one the ",
-    "flagger ⏎ * not withdrawn. A people port that is off ",
-    "refuses the whole send. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/limits/allowed-cuts.json",
-    [
-     "packages/marketing/tests/marketing/services/failed-read.",
-     "test.ts"
-    ]
    ]
   },
   {
@@ -42665,6 +42632,21 @@
    ]
   },
   {
+   "id": "packages/vectorise/src/master.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// picture means it, no specks. A raw trace is never a ",
+    "master."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/video-fx/src/encode.ts",
    "rules": 1,
    "kinds": "all",
@@ -45995,7 +45977,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 30,
+   "rules": 31,
    "kinds": "all",
    "words": [
     "The calendar was planned once, for the 30-piece month. You ",
@@ -49130,7 +49112,7 @@
   },
   {
    "id": "skills/blender/playbook-3d-routes.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "stone count must be exact, or a tower reveal with sky, sun ",
@@ -60398,11 +60380,12 @@
   },
   {
    "id": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "(LEDGER 4hn): never in the cost or the price. The ",
-    "reporting APIs of Meta, ⏎ (never a line)."
+    "reporting APIs of Meta, ⏎ We never put a client's site on ",
+    "a host and keep no access after delivery"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73497,12 +73480,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Use when one pass must carry 20 to 45 s and many shots ",
-    "with one cast ⏎ it is a plan-block setting in ",
-    "`aspect_ratio`, never prompt words"
+    "Each shot is its own call. One call holds several shots ",
+    "only when the ⏎ use when one pass must carry 20 to 45 s ",
+    "and many shots with one cast"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76950,7 +76933,7 @@
   },
   {
    "id": "skills/graphic-designer/tools.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
@@ -85591,12 +85574,12 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
-    "models are in ⏎ take when one cast and world must hold ",
-    "through it; make separate"
+    "models are in ⏎ call holds several shots only when the ",
+    "shot list plans quick cuts of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85671,12 +85654,12 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "never chopped into chunks. 13 to 30 s with dialogue: one ",
-    "take, ⏎ - Do not judge a prompt from one take; vary and ",
-    "look again. official"
+    "- Do not judge a prompt from one take; vary and look ",
+    "again. official ⏎ - Voice from a reference: do not ",
+    "describe the voice in adjectives, the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88292,9 +88275,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "and the Managing Director or HR with counsel acts. The ",
-    "agent never ⏎ report; do not hand them down. Score each 0 ",
-    "to 1.0 at quarter end; a"
+    "or probation) is advice for a client only. The agent never ",
+    "⏎ report; do not hand them down. Score each 0 to 1.0 at ",
+    "quarter end; a"
    ],
    "check": "review",
    "reasonKey": "guidance",
