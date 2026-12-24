@@ -1,5 +1,9 @@
 # Luxury and premium: maisons, boutiques and premium retail
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
@@ -66,7 +70,7 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
   Fragrance and jewellery are the luxury entries; check by category.
 - Ramadan 2027 is expected from 8 February, Eid Al Fitr 9 or 10 March
   [S195]; Eid Al Adha in May [S6].
-- National Day (2 December) and year-end gifting; Dubai Shopping
+- National Day (2 and 3 December) and year-end gifting; Dubai Shopping
   Festival from December; summer, when residents travel: move spend to
   travel retail, concierge, digital and private events [judgment].
 - Regional shocks move spend: reporting in 2026 describes affluent

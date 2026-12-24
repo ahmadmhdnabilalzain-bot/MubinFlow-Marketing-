@@ -4,7 +4,8 @@
 
 Read before a launch. A promise of replies is not a reply: judges
 found the sets missing, and the crisis line only a draft. Write each
-one, in Arabic and English, and show it for approval before the first
+one, in the languages the client chose (5bf), and show it for
+approval before the first
 post goes live.
 
 ## Sets to write in full

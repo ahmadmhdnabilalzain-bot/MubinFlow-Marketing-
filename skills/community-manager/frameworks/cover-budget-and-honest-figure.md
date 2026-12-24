@@ -110,9 +110,9 @@ the log) counted inside those funded hours.
 
 1. Write "<n> agent(s)" once, from the rounded-up seats in section 6.
 2. The check steps are inside the funded hours; do not add one for them.
-3. Moving the checks to the agents costs more, so it is a separate
-   lever with its own cost line ([price](../uae.md)): it is offered
-   after the headline, never inside it.
+3. Offer no separate lever and quote no price: extra work is a new
+   order, placed and paid first. Comments and DMs are answered by our
+   agents within 15 minutes, any hour.
 4. Never write "X, or X plus one". Done when the report has one number.
 
 Worked case: [Nadra Optics](../examples/cover-hours-nadra-optics.md).
