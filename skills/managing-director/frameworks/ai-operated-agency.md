@@ -36,19 +36,19 @@ that request. Full method: [senior method](senior-method.md), section 4.
 Set by the client's switch; the default is level 1. The levels follow
 the agency's hand-off standard (`docs/standards/hand-offs.md`).
 
-- Level 0: agents draft only; the client releases everything that leaves the
-  agency.
+- Level 0: agents draft only; nothing public, paid or sent to people
+  goes out (while there is no approved plan or the service is paused).
 - Level 1: agents prepare and sign off; the client makes every release.
   Standing releases are allowed for flows and calendars the client
   signed.
 - Level 2: agents act alone inside standing releases, each with limits,
   an owner and an end date.
 
-Rules: new clients start at 0 for 30 days. Regulated sectors (health,
-finance, tax, legal) stay at 0 or 1 for all claims. Move up a
-level only after 60 days with first-time approval of 85% or more and no
-reportable error; drop to level 0 after any published error that
-reaches the public (see accountability below). [judgment]
+Rules: the default is level 1. Regulated sectors (health, finance,
+tax, legal) stay at 1 for all claims. Advise level 2 only after 60 days
+with first-time approval of 85% or more and no reportable error; pause
+the service (level 0) after a published error (see accountability
+below). [judgment]
 
 Never automatic at any level: spend above a limit, a price or contract
 term, a reply to a complaint or to a medical, legal or financial

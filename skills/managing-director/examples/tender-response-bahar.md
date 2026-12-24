@@ -22,7 +22,7 @@ tender can pass on money and still fail on cash.
   owner sets it. The sheet is AED 22,000 per period of cost. For this
   case the owner set AED 110,000 per period, AED 1,320,000 a
   year, 11.0% of media. The incumbent's 6% is AED 720,000 a year.
-- Margin read: sheet cost AED 264,000 a year. A fee at the rule price
+- Margin read: sheet cost AED 264,000 a year. A fee at the owner's price
   of AED 1,320,000 leaves 80%. The incumbent's 6% (720,000) is a rival
   figure, not an input: the agency does not match it and does not build
   a lower fee; it records the gap as evidence.
@@ -42,7 +42,7 @@ Dear Sir or Madam,
 Thank you for tender reference BM-2027-02. May we ask: who scores the
 responses and what sits beneath each scoring weight; whether media
 may sit in accounts owned by Bahar Marinas and be paid direct to the
-platforms; and whether a paid pitch or a method session may replace
+platforms; and whether a paid pitch or a written method note may replace
 the unpaid spec? We make no other approach to Bahar Marinas.
 
 Kind regards, Managing Director
@@ -52,6 +52,7 @@ Kind regards, Managing Director
 Gates: fit pass, authority pass (signer named), risk pass, economics
 pass, concentration pass, float fail. Rule: a fail on float is
 fixable, so bid on conditions: media in client-owned accounts, the
-spec paid or replaced by a session, the fee at the rule price (sheet x
-5, not a share of media). You decide whether to submit and record it; the
-Account Manager attends the oral round.
+spec paid or replaced by a written method note, the fee at the owner's
+price (not cost times a number, not a share of media). You decide whether
+to submit and record it; an oral round is declined in writing (no
+meetings).
