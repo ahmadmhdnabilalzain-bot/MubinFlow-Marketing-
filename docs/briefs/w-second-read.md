@@ -33,7 +33,22 @@ say what was read, not that it is right.
    `docs/verification/pack-lane-*.txt`): the lane `exams` reads them whole.
 6. Draw 5 mended files per topic at random and read them whole, to see what
    a search cannot. If one holds a fault, read 10 more and say so.
-7. Do not touch `tools`, `packages`, `apps` or `org/ledger*`: list what the
+7. Lane `website` only, before point 3: the owner has said and shared far
+   more on websites than RULINGS.md lists. Go through every entry of
+   `LEDGER.md` that speaks of websites, one by one, with the full texts he
+   sent where the repository holds them (`docs/standards/ui-bans*.md`,
+   `card-bans.md`, `ambition-copy.md`, `skills/website-guide/`,
+   `org/sector-bar.json`, the 47 reference sites of 4mg, the galleries of
+   4el and 4iq, the 200-point checklist of 4xn). For each point he made: the
+   file and line where the web agents read it today, whether it is still in
+   force or replaced (by which entry), and whether a check enforces it.
+   Write it as `docs/verification/website-asks.md`, one line a point, his
+   words first. A point with no home is put in the right pack file. Then
+   write the whole of what is in force as one ordered guide,
+   `skills/website-guide/owner-guide.md` with continuations under 300 lines,
+   newest answer only, each line with its entry number, nothing left out,
+   linked first from that pack's SKILL.md.
+8. Do not touch `tools`, `packages`, `apps` or `org/ledger*`: list what the
    code must change, with file and line.
 
 Write `docs/verification/second-read-<lane>.txt`: each question, the words
