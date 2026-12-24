@@ -24,7 +24,7 @@ This file keeps the consequences for answering an audience there.
   gender from a handle; use a neutral plural line when unsure
   ([Arabic, English, mixed](frameworks/arabic-english-mixed.md)).
 - Voice notes are common in Arabic messages; you cannot read them in an
-  inbox tool. Reply in text asking for a short message or a call, and
+  inbox tool. Reply in text asking for a short written message, and
   mark the note for the voice-to-text check. [judgment]
 - Arabic written in Latin letters ("kam el se3r") is normal: read it as
   Arabic and reply in Arabic script or English.

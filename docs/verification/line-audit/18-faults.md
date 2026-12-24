@@ -393,6 +393,11 @@ joined across line breaks and cut short where long.
 
 ## skills/community-manager/library/m11/choosing-channel-and-tool.md
 
+- skills/community-manager/library/m11/choosing-channel-and-tool.md line 8:
+  owned communities and chatbots are not sold. Said: "[platform
+  choice](../j4/platform-choice.md))." Now: "[platform
+  choice](../j4/platform-choice.md)). Advice only for groups, forums and
+  chatbots: we do not sell or run them."
 - skills/community-manager/library/m11/choosing-channel-and-tool.md line 32: we
   do not answer WhatsApp chats. Said: "- WhatsApp Business: fits one to one
   service in Arabic and English where customers already write;" Now: "-
@@ -427,6 +432,10 @@ joined across line breaks and cut short where long.
 
 ## skills/community-manager/playbooks/handle-complaints.md
 
+- skills/community-manager/playbooks/handle-complaints.md line 50: an agent
+  cannot offer a call of ours. Said: "[holding
+  lines](../frameworks/holding-lines.md) and a phone offer;" Now: "[holding
+  lines](../frameworks/holding-lines.md) and the client's phone number;"
 - skills/community-manager/playbooks/handle-complaints.md line 60: nobody of
   ours calls. Said: "- The same person complains twice in a week: level 2 and a
   call." Now: "- The same person complains twice in a week: level 2, handed to
@@ -465,6 +474,14 @@ joined across line breaks and cut short where long.
 - skills/community-manager/playbooks/pass-a-matter-up.md line 111: nobody
   phones. Said: "next duty period. Not a phone call." Now: "next duty period.
   Not an urgent alert."
+
+## skills/community-manager/playbooks/reply-to-reviews.md
+
+- skills/community-manager/playbooks/reply-to-reviews.md line 102: the rule
+  name read as acting on the reviewer's account; gloss added. Said: "3a. A
+  clinic or health review: Strike the reviewer's own account" Now: "3a. A
+  clinic or health review: Strike the reviewer's own account (cross their story
+  out of your reply)"
 
 ## skills/community-manager/playbooks/run-a-comment-crisis.md
 
@@ -535,3 +552,43 @@ joined across line breaks and cut short where long.
 - skills/community-manager/playbooks/write-community-rules.md line 96: urgent
   matters are never phoned. Said: "event have a phone route inside 15 minutes
   at any hour?" Now: "event have an alert route inside 15 minutes at any hour?"
+
+## skills/community-manager/playbooks/write-reply-sets-and-holding-line.md
+
+- skills/community-manager/playbooks/write-reply-sets-and-holding-line.md line
+  18: Founding Day is not a UAE holiday. Said: "National Day, Founding Day):
+  the wording" Now: "National Day): the wording"
+
+## skills/community-manager/templates/community-rules.md
+
+- skills/community-manager/templates/community-rules.md line 26: the client
+  releases, no person of ours. Said: "- Release: <person's name and role>,"
+  Now: "- Release: <client approver's name and role>,"
+- skills/community-manager/templates/community-rules.md line 40: urgent matters
+  are never phoned. Said: "the night phone cover, from" Now: "the night alert
+  cover, from"
+- skills/community-manager/templates/community-rules.md line 49: no person of
+  ours sends. Said: "machine drafts and a person sends," Now: "machine drafts
+  and the client sends,"
+- skills/community-manager/templates/community-rules.md line 70: urgent matters
+  are never phoned. Said: "role, a phone route and a deadline each" Now: "role,
+  an alert route (app and e-mail) and a deadline each"
+
+## skills/community-manager/templates/engagement-log.md
+
+- skills/community-manager/templates/engagement-log.md line 52: nobody phones.
+  Said: "their role, the route (phone, message, inbox)," Now: "their role, the
+  route (app alert, e-mail, message),"
+
+## skills/community-manager/tools.md
+
+- skills/community-manager/tools.md line 22: the agency holds no client admin
+  account. Said: "operation of the connector: block by hand in the app after
+  the client's yes, and log it." Now: "operation of the connector: the client
+  blocks by hand in the app, and you log it."
+
+## skills/community-manager/uae.md
+
+- skills/community-manager/uae.md line 28: an agent cannot take a call. Said:
+  "Reply in text asking for a short message or a call, and" Now: "Reply in text
+  asking for a short written message, and"

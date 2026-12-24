@@ -46,7 +46,8 @@ the voice lines, the reply history of this person.
 - A complaint in Latin-script Arabic (Arabizi), a refund, health or
   money: class first, then language. Reply in Arabic script with the
   approved holding line from
-  [holding lines](../frameworks/holding-lines.md) and a phone offer;
+  [holding lines](../frameworks/holding-lines.md) and the client's phone
+  number;
   the full reply waits for the Arabic Editor
   ([Arabic, English, mixed](../frameworks/arabic-english-mixed.md)).
   Asked who reads the Arabic: "Who reads the Arabic" in the same file.

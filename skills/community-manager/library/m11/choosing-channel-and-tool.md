@@ -5,7 +5,8 @@ Use when a client asks "should we have a group", or a need arrives
 lives. Not for choosing whether a community is the right answer (see
 [purpose and models](../j4/community-purpose-and-models.md)) or the
 platform of an owned community in depth (see
-[platform choice](../j4/platform-choice.md)).
+[platform choice](../j4/platform-choice.md)). Advice only for groups,
+forums and chatbots: we do not sell or run them.
 
 Decision rule: pick the lightest channel that serves the need and that
 the client can staff in its hours. The need decides; the platform the
