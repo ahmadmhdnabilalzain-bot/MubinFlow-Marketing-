@@ -145,27 +145,14 @@ says the new words.
 
 ## docs/ledger/rules-in-force.md (generated: not edited)
 
-The faults sit in `LEDGER.md` or in `tools/build-pool.mjs`. 4uh says a
-replaced entry leaves the ledger. Read whole again, 24 December. The
-earlier findings are marked or gone; these stand. Left side: line and
-entry. Right side: what replaced it, or what must be done.
+Read whole on 24 December: 18 faults. Thirteen are mended by a row in
+`org/ledger-supersedes.json` that names the later entry and says today's
+rule (4ax, 4l, 4m, 4bu, 4dw, 4fo, 4gy, 4hg, 4il, 4na, 4tw, 4vb, 4wf,
+4xe), and 4bh now prints its card (`tools/lib/ledger-digest.mjs`).
+Still open, no later entry or ruling covers them and they have no card:
 
-- l.27 3m, l.98 4aj, l.117 4ax, l.128 4bd, l.130 4bh: a quoted fragment
-  or an opening, not the rule. Code: `tools/build-pool.mjs`.
-- l.38 4l, a platform's own interface first: replaced by 4gn, 4go.
-- l.40 4m, a box for the client's developer keys: clashes with 4gm, 4hn
-  (one Connect button, nothing else asked).
-- l.157 4bu, rivals read through Firecrawl: replaced by 4ds, 4um.
-- l.356 4dw, payment on an estimate: replaced by 4qs, 4qy.
-- l.539 4fo, no partial updates: replaced by 4vx, 4ys, 4zr.
-- l.745 4gy, at most 20 sub-sessions: replaced by 4vd.
-- l.777 4hg, agents run Sonnet but two seats: also replaced by 4lf.
-- l.884 4il, cards for coming-soon products: replaced by 4ya, 5bi.
-- l.1299 4na, a later switch to another model: replaced by 4nb.
-- l.1821 4tw, shared knowledge never copied: replaced by 4tx, 4ut.
-- l.1971 4vb, up to 20 at once: replaced by 4vd.
-- l.2116 4wf, 4K for clients after launch: replaced by 5ay.
-- l.2218 4xe, no creative director verdict: replaced in part by 4xl.
+- 3m, 4bd: only a quoted aside is printed, not a rule.
+- 4aj: an opening of the entry is printed, not a rule.
 
 ## docs/references/website
 

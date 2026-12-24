@@ -280,17 +280,19 @@
   },
   "4hg": {
    "by": [
-    "4ml"
+    "4ml",
+    "4lf"
    ],
    "gone": [
     "times five"
    ],
-   "why": "the cost multiple is cancelled",
+   "why": "no cost multiple; client-facing agents run the top model",
    "stands": [
     "Cost in two parts: the agents' own runs as a fixed average per",
     "package, and generation per piece by the footage generated, plus",
     "GPU, voice, sound and effects. Agents run Sonnet; the managing",
-    "director and the writers of final generation prompts run Opus."
+    "director, the writers of final generation prompts and the",
+    "client-facing agents run Opus."
    ]
   },
   "4ho": {
@@ -915,18 +917,22 @@
   },
   "4tw": {
    "by": [
-    "4un"
+    "4un",
+    "4tx",
+    "4ut"
    ],
    "gone": [
-    "scheduling and campaign management"
+    "scheduling and campaign management",
+    "never copied",
+    "shared section"
    ],
-   "why": "scheduling sits with content",
+   "why": "scheduling sits with content; common knowledge is copied",
    "stands": [
     "The pool's top level is the services of 4rw as 4un splits them.",
-    "Each service section holds everything for that service in the same",
-    "segments: rules and bans, craft, taste, studies and references,",
-    "review bar, order steps. Shared knowledge sits once and is linked,",
-    "never copied."
+    "Each service section holds everything for that service in the",
+    "same segments: rules and bans, craft, taste, studies and",
+    "references, review bar, order steps. Common knowledge is copied",
+    "into every service that needs it."
    ]
   },
   "4ox": {
@@ -1270,6 +1276,171 @@
     "offer three style directions when no sites are named, flag missing",
     "assets, and wait for the client's \"Confirmed\" on the deliverable",
     "list before building."
+   ]
+  },
+  "4ax": {
+   "by": [
+    "4yj"
+   ],
+   "gone": [
+    "websites[^.;]*in the city"
+   ],
+   "why": "website rivals are worldwide",
+   "stands": [
+    "For websites the rivals are the biggest companies worldwide in",
+    "the client's kind of service; for other services study the five",
+    "leaders of the client's field in the city."
+   ]
+  },
+  "4l": {
+   "by": [
+    "4gn",
+    "4go"
+   ],
+   "gone": [
+    "first route"
+   ],
+   "why": "Zernio or a connect tool comes first",
+   "stands": [
+    "A scheduling platform is a route to the platforms wherever the",
+    "product needs one; the connect tool and Meta approval order is",
+    "as 4gn and 4go set it."
+   ]
+  },
+  "4m": {
+   "by": [
+    "4gm",
+    "4hn"
+   ],
+   "gone": "all",
+   "why": "one Connect button; nothing else is asked of a client"
+  },
+  "4bu": {
+   "by": [
+    "4ds",
+    "4um"
+   ],
+   "gone": [
+    "firecrawl"
+   ],
+   "why": "our own reader reads public pages first",
+   "stands": [
+    "Apify is cancelled entirely, not kept as a fallback. Public",
+    "profiles are read our own way first, and through ScrapeCreators",
+    "only if that fails."
+   ]
+  },
+  "4dw": {
+   "by": [
+    "4qs",
+    "4qy"
+   ],
+   "gone": [
+    "estimate"
+   ],
+   "why": "the full price is paid first, from the price list",
+   "stands": [
+    "Build award-level websites, 3D and animated, from the client's",
+    "colours and a short brief, with Shopify and the usual",
+    "integrations; the client pays the full price before work starts."
+   ]
+  },
+  "4fo": {
+   "by": [
+    "4vx",
+    "4ys",
+    "4zr"
+   ],
+   "gone": "all",
+   "why": "the lead reports what runs, ends, is stuck and was spent"
+  },
+  "4gy": {
+   "by": [
+    "4vd"
+   ],
+   "gone": [
+    "20 at once"
+   ],
+   "why": "up to 30 workers",
+   "stands": [
+    "The lead carries on without the owner as agreed, builds the gaps",
+    "found and keeps finding more; the aim is perfection.",
+    "Sub-sessions run Haiku or Sonnet."
+   ]
+  },
+  "4il": {
+   "by": [
+    "4ya",
+    "5bi"
+   ],
+   "gone": [
+    "coming soon"
+   ],
+   "why": "only the three live products are shown",
+   "stands": [
+    "On mubinflow.ae every product shows its description under it;",
+    "Marketing opens its services and sign-up, and the other live",
+    "products open the contact page to book a demo."
+   ]
+  },
+  "4na": {
+   "by": [
+    "4nb"
+   ],
+   "gone": [
+    "neon",
+    "switch creative"
+   ],
+   "why": "Claude models for good",
+   "stands": [
+    "Every seat that reasons, judges or decides is a Claude model;",
+    "pictures are made by the picture models."
+   ]
+  },
+  "4vb": {
+   "by": [
+    "4vd"
+   ],
+   "gone": [
+    "up to 20"
+   ],
+   "why": "up to 30 workers",
+   "stands": [
+    "More sub-sessions, and prompt caching always running, guarded by",
+    "a check that fails when a model call sends no cache boundary or",
+    "a warm repeat reads nothing from the cache; the lead asks open",
+    "business questions at once and runs every independent unit in",
+    "parallel, up to 30."
+   ]
+  },
+  "4wf": {
+   "by": [
+    "5ay"
+   ],
+   "gone": [
+    "after the launch"
+   ],
+   "why": "no 4K until that changes",
+   "stands": [
+    "No client can choose a 4K export; the export question names no",
+    "4K, and an answer asking for 4K gets 1920 wide, said so to the",
+    "client."
+   ]
+  },
+  "4xe": {
+   "by": [
+    "4xl"
+   ],
+   "gone": [
+    "no creative director",
+    "any model"
+   ],
+   "why": "the creative director's review and sign-off run",
+   "stands": [
+    "For our own site (order mubinflow-ae-site) no judge: no floor",
+    "judge against rival sites, no judged score or pass mark. The",
+    "creative director's reviews and sign-off run as usual, then the",
+    "owner has the final word."
    ]
   }
  }
