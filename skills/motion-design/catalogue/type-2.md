@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - kinetic type rows, typewriter by clip: line 15
-- gradient sweep text, odometer digits: line 72
-- blur focus-in, outline draw: line 139
-- marker highlight: line 195
+- gradient sweep text, odometer digits: line 73
+- blur focus-in, outline draw: line 140
+- marker highlight: line 196
 
 ## 56. Kinetic type rows
 
@@ -46,7 +46,8 @@ font-size:72px;font-weight:800;white-space:nowrap;width:max-content}
 ## 57. Typewriter by clip
 
 - Looks: A line is revealed from its start edge in discrete steps.
-- Fits: Terminal, code and status lines; Arabic works because it clips.
+- Fits: Terminal, code and status lines in Latin script; for Arabic
+  reveal word by word from the right.
 - Not for: Long lines; it is slow to read.
 - Near alternative: a fade-in of the whole line. [judgment]
 - Numbers: Duration 1200 to 3200 ms (default 2000); easing steps(n, end).
