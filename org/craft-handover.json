@@ -60,6 +60,7 @@
    ]
   ],
   "picture-judge": [
+   ["MAKER"],
    [
     "skills/media-generation/judging.md",
     "Nano Banana 3 pictures: the review checks"
@@ -192,7 +193,10 @@
   ],
   [
    "muse.?image",
-   [["docs/benchmarks/makers/picture-muse-image-2.md", "Writing"]]
+   [
+    ["docs/benchmarks/makers/picture-muse-image-2.md"],
+    ["docs/benchmarks/makers/picture-muse-image-2-road.md"]
+   ]
   ],
   [
    "nano.?banana",
