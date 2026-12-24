@@ -1395,5 +1395,75 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5cc",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "The folio is modelled in Blender and put beside the picked picture;",
+   "a test refuses an opening shown without that comparison on file."
+  ],
+  "files": [
+   "tools/lib/build-match.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cd",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The concept and the build input carry the four moments of the",
+   "opening; a test refuses a concept or a build that lacks one."
+  ],
+  "files": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5ce",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The app's home is remade, examples of several trades filed; a test",
+   "refuses a screen set of our own whose examples are one trade."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cf",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The first page and its look sheet are filed; the whole app",
+   "is then its own job, started when the owner says so."
+  ],
+  "files": [
+   "docs/briefs/w-marketing-showcase.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cg",
+  "grade": "partial",
+  "unit": "w-marketing-showcase",
+  "plan": [
+   "The first page is checked against each point marked first;",
+   "a check fails when a point is missing without its reason."
+  ],
+  "files": [
+   "docs/standards/app-look.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

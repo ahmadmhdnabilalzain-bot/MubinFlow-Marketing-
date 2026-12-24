@@ -81,9 +81,9 @@ eight cases, Arabic and English.
 
 ## Choosing
 
-- **No layer** (type and photographs): a studio whose work is the
-  photography, or a small budget. The lightest studio pages in the
-  teardown used no 3D engine at all.
+- **No live layer** (type, photographs and a film of the work, 5bb): a
+  studio whose work is the photography, or a small budget. The lightest
+  studio pages in the teardown used no 3D engine at all.
 - **One silent video loop**: a film or motion studio, where the
   loop is the proof. Does not fit when the loop is over 1.5 MB on a
   phone; serve the poster there.

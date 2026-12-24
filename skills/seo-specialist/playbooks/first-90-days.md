@@ -74,8 +74,9 @@ target clusters, crawl errors, review velocity. Do not promise a ranking.
   on day 1 and export, then ask about the daily bulk export to BigQuery (the
   client's billing; needs the owner), which carries all performance data
   except anonymised queries [S14001][S14013].
-- A Domain property needs DNS verification, so ask for DNS access in
-  week 1, not week 3 [S14011].
+- A Domain property needs DNS verification, so ask the client in week 1,
+  not week 3, to add the record at their provider; we take no DNS
+  login (4rz) [S14011].
 - Indexing fixes: "Validate fix" runs up to about two weeks or
   longer, so a fix shipped after day 60 may not be confirmed by day
   90. To speed one up, submit a sitemap of only the affected important

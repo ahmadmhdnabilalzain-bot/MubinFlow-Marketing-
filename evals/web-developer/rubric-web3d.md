@@ -11,8 +11,8 @@ of at least 2.7.
 - 3: reads the brief first and asks the missing items once in one
   list with defaults (words, photos or generated, WhatsApp owner,
   Arabic owner); derives OKLCH tokens from the two colours with both
-  themes and contrast numbers; still-first hero under 1 MB, page under
-  3 MB, scene after poster; one box model reused, baked light, KTX2,
+  themes and contrast numbers; still-first hero under 1 MB, first view
+  under 3 MB, scene after poster; one box model reused, baked light, KTX2,
   Draco or meshopt; native scroll read by the camera; no
   smooth-scroll library and no GSAP; fallbacks (no WebGL, slow phone,
   reduced motion); Arabic passed the automated Arabic checks; WhatsApp

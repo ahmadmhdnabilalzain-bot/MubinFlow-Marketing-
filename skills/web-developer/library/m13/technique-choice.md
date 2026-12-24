@@ -20,7 +20,7 @@ traps from "Traps".
   one of live 3D (rungs 7 and 8), film or 3D made in advance (rung 4),
   picked for the idea and recorded (5bb), with 3 for scroll and a
   designed fallback. A client asking for 3D or "advanced" gets it;
-  never downgrade on taste. Content-heavy, form-heavy or very-low-budget
+  never downgrade on taste. Content-heavy or form-heavy
   work starts at the first rung that meets the brief and climbs only
   for a reason you can write down. Never ask the owner which. [judgment]
   1. Still image or photograph, art-directed:
@@ -72,8 +72,9 @@ traps from "Traps".
 ## Misfits and traps
 
 - Misfit: 3D on a form-heavy or content-heavy page (booking, portal,
-  documentation) or a very-low-budget build; use calm CSS and
-  photography. A clinic or law brand's home page is not this case.
+  documentation); use calm CSS and photography. A clinic or law brand's
+  home page is not this case, and a small budget is not either: it gets
+  film or 3D made in advance (5bb).
 - Trap: choosing the technique before the first-paint budget
   (`../../frameworks/performance-budget.md`). The budget shapes how
   the top rung loads (lazy, poster first); it is a gate, not a

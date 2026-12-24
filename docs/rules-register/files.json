@@ -42673,11 +42673,12 @@
   },
   {
    "id": "packages/video-tools/src/face-hold.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** How many faces one picture shows (the speaker's must ",
-    "show one). */"
+    "show one). */ ⏎ * is paired with a sheet, closest first. A ",
+    "person never seen is not judged"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -67164,7 +67165,7 @@
   },
   {
    "id": "skills/design-foundations/space/grids-and-widths.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "- Do not centre everything: set one strong left (start) ",
@@ -86127,7 +86128,7 @@
   },
   {
    "id": "skills/motion-design/catalogue/scroll-3.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
     "- Reduced motion: Do not follow; native scroll, a still. ",
@@ -106208,12 +106209,12 @@
   },
   {
    "id": "skills/web-developer/frameworks/delivery-pipeline-policy.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
-    "1. A secret never sits in the repository, a front-end ",
-    "bundle, a theme ⏎ or sandbox keys of the vendor, never the ",
-    "live payment, mail or CRM"
+    "people hold the keys and run the pipeline; we never hold ",
+    "them (4rz). ⏎ 1. A secret never sits in the repository, a ",
+    "front-end bundle, a theme"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106432,12 +106433,11 @@
   },
   {
    "id": "skills/web-developer/frameworks/page-patterns-from-teardown.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "- Done when: the bar never covers a focused element (use ⏎ ",
-    "- Tool: the View Transitions API; Swup (MIT) only if a ",
-    "scene must"
+    "page's content are refused (4jb; never list D4)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107374,7 +107374,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/index.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "right-to-left version. Never copy a named site's code, ",
@@ -107560,7 +107560,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/spatial-starter.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "(5bb). Do not start from a blank HTML page, and do ⏎ It ",
@@ -108113,7 +108113,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/fitness-wellness.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "5. Images show people in the rooms, never stock. ⏎ - Never ",
@@ -108343,7 +108343,7 @@
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ only if it shows a large MENU ",
+    "files, never by hand. ⏎ bar only if it shows a large MENU ",
     "label."
    ],
    "check": "review",
@@ -108440,12 +108440,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-law.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ visible close and a plain ",
-    "no-thanks link, and it never covers the headline on"
+    "files, never by hand. ⏎ fields and buttons of at least 44 ",
+    "px, so a visitor can reach the firm by call"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108456,11 +108456,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-logistics.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand."
+    "files, never by hand. ⏎ with a one-line description and a ",
+    "link, sized by weight, never a row of equal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108486,12 +108487,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-software.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
     "files, never by hand. ⏎ - **software-face-jobs** (type): ",
-    "At most three faces appear, each with one job:"
+    "At most two font families appear; a mono face"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -108505,7 +108506,7 @@
     "skills/web-developer/library/floor/guidelines-travel-tou",
     "rism.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -108731,8 +108732,8 @@
    "kinds": "website",
    "words": [
     "sites are our minimum: a page of ours must not judge below ",
-    "them on the named ⏎ 5. Type: at most three faces, each ",
-    "with one job (display, text, mono labels or"
+    "them on the named ⏎ 5. Type: at most two families; mono ",
+    "labels or quotes are one of the two"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110175,9 +110176,8 @@
    "rules": 8,
    "kinds": "website",
    "words": [
-    "mailbox. Never hold a client's domain in an agency account ",
-    "without ⏎ HSTS. Preload only if every subdomain serves ",
-    "HTTPS, with"
+    "mailbox. Never hold a client's domain ⏎ HSTS. Preload only ",
+    "if every subdomain serves HTTPS, with"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111191,7 +111191,7 @@
   },
   {
    "id": "skills/web-library/SKILL.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "Technique only, never copies. Each entry records what an ",

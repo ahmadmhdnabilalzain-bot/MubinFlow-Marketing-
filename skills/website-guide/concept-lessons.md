@@ -24,7 +24,7 @@ as scenery.
 4. Only exact wording was compared; message, headline, layout and
    palette were never compared, so five concepts could be one.
 5. A suite was narrowed to one feature: MubinFlow is a suite whose
-   live and coming products must show on the landing page (4lk).
+   live products must show on the landing page (4lk; live only, 4ya).
 
 ## What is checked at the idea stage
 
