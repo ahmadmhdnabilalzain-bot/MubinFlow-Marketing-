@@ -1266,7 +1266,8 @@
   "5bo": "lead",
   "5bf": "all",
   "5bp": "lead",
-  "5bq": "all"
+  "5bq": "all",
+  "5br": "all"
  },
  "card": {
   "3g": [
@@ -2395,6 +2396,10 @@
   "5bq": [
    "An agent writes every picture prompt from the maker's guide, and",
    "it is reviewed, before the picture is paid. Code never writes it."
+  ],
+  "5br": [
+   "The rule check is an agent reading the whole pool section by",
+   "meaning. One word found by code never drops a draft."
   ]
  },
  "more": {

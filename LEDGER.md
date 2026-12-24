@@ -5187,3 +5187,15 @@ The owner's words are in
   picture is paid. The same five concepts are pictured again; he sees old
   and new prompts and pictures side by side. The pick of 5bp waits until
   he has seen them; nothing is built from it before.
+- **5br** (2026-12-24) Owner, on the rule check that dropped ideas for a
+  word: "It doesn't have to be that sharp. It has to be by meaning. So
+  just because the word live is there, that is not an enough excuse to
+  exclude a full section. So I said I don't want this to go by code
+  straight away. We already splitted the pool as per what you confirmed
+  to me earlier by services ... even if the agent will actually go through
+  whatever is in there as a whole section and read it line by line, it
+  would be better than just excluding stuff from a single word". And:
+  "they have to be fixed permanently". Rule: a draft is held to the rules
+  by an agent that reads the service's whole pool section line by line
+  and judges by meaning; a word found by code is only a note to it, never
+  a reason to drop, and a mend is made for every client, never one case.

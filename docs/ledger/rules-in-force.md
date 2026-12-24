@@ -2704,3 +2704,7 @@ replaced is left out. The full entry is in LEDGER.md
   reviewed, before the picture is paid. The same five concepts are pictured
   again; he sees old and new prompts and pictures side by side. The pick of 5bp
   waits until he has seen them; nothing is built from it before.
+- 5br: a draft is held to the rules by an agent that reads the service's whole
+  pool section line by line and judges by meaning; a word found by code is only
+  a note to it, never a reason to drop, and a mend is made for every client,
+  never one case.
