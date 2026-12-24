@@ -120,6 +120,86 @@ test('fetch checks sha256 and ends the machine either way', async () => {
     } }), /sha256 differs/);
   assert.equal(ended, 2);
 });
+/** A store that answers 404 `misses` times, on a clock that sleeps. */
+function slowStore(misses, error = 'the store answered 404') {
+  const seen = { tries: 0, now: 0, ended: 0 };
+  const d = { store: async () => ({}), stop: async () => { seen.ended++; },
+    clock: () => seen.now, sleep: async (ms) => { seen.now += ms; },
+    fetchKept: async (s, which, out) => {
+      if (++seen.tries <= misses) throw new Error(error);
+      const to = path.join(out, path.basename(which));
+      fs.copyFileSync(path.join(web, 'pictures', 'x',
+        which.replace('clean-pool/kept-', '')), to);
+      return to;
+    } };
+  return { d, seen };
+}
+test('a 404 from a machine just started is asked again', async () => {
+  const { d, seen } = slowStore(3);
+  assert.equal((await fetchSheets('x', 'model', root, d)).length, 2);
+  assert.equal(seen.tries, 5);
+});
+test('a 404 that stays fails loudly after 60 s', async () => {
+  const { d, seen } = slowStore(Infinity);
+  await assert.rejects(fetchSheets('x', 'model', root, d),
+    /answered 404, still after 60 s/);
+  assert.equal(seen.now, 60_000);
+  assert.equal(seen.ended, 1);
+});
+test('any other refusal is not asked again', async () => {
+  const { d, seen } = slowStore(Infinity, 'the store answered 401');
+  await assert.rejects(fetchSheets('x', 'model', root, d), /401$/);
+  assert.equal(seen.tries, 1);
+});
+/** A store whose uploads and read-back answer 404 for a while. */
+function coldUpload(misses) {
+  const seen = { tries: 0, now: 0, ended: 0 };
+  const no = 'the store answered 404';
+  const d = { store: async () => ({}), stop: async () => { seen.ended++; },
+    clock: () => seen.now, sleep: async (ms) => { seen.now += ms; },
+    fetchKept: async () => {},
+    keep: async (s, site, files, lane, inner) => {
+      const cold = ++seen.tries <= misses;
+      const [done, left] = cold ? [files.slice(0, 1), files.slice(1)]
+        : [files, []];
+      await inner.fetchKept(s, 'x/y');
+      return { failed: left.map((file) => ({ file, why: no })),
+        kept: done.map((f) => ({ name: `kept-${path.basename(f)}` })) };
+    } };
+  return { d, seen };
+}
+test('an upload refused with 404 is sent again, in order', async () => {
+  const { d, seen } = coldUpload(1);
+  const names = await keepSheets('x', 'model', root, d);
+  assert.deepEqual(names, ['clean-pool/kept-x-1-visit.webp',
+    'clean-pool/kept-x-2-motion.webp']);
+  assert.equal(seen.tries, 2);
+});
+test('an upload that stays 404 fails loudly after 60 s', async () => {
+  const { d, seen } = coldUpload(Infinity);
+  d.keep = async (s, site, files) => ({ kept: [], failed: files.map(
+    (file) => ({ file, why: 'the store answered 404' })) });
+  await assert.rejects(keepSheets('x', 'model', root, d), /after 60 s/);
+  assert.equal(seen.now, 60_000);
+  assert.equal(seen.ended, 1);
+});
+test('the read-back after an upload also waits out a 404', async () => {
+  const { d } = coldUpload(0);
+  let reads = 0;
+  d.fetchKept = async () => {
+    if (++reads < 3) throw new Error('the store answered 404');
+  };
+  await keepSheets('x', 'model', root, d);
+  assert.equal(reads, 3);
+});
+test('check reads the sheet plan beside the case', () => {
+  const at = path.join(web, 'cases');
+  fs.mkdirSync(at, { recursive: true });
+  fs.writeFileSync(path.join(at, 'x.md'), text());
+  assert.match(check(root).join(), /x\.md: part 3: .*picture 2/);
+  fs.writeFileSync(path.join(at, 'y.md'), text());
+  assert.match(check(root).join(), /y\.md: no sheet plan/);
+});
 test('no picture is tracked by git', () => {
   const ignore = fs.readFileSync(path.join(path.dirname(
     fileURLToPath(import.meta.url)), '..', '.gitignore'), 'utf8');
