@@ -11,7 +11,7 @@ import type { DeskView } from "../../server/chat-desk";
 import type { Typed } from "../../server/job-typed";
 
 const QUIET: DeskView = { version: 0, busy: false, step: null,
-  extras: [] };
+  extras: [], quiet: false };
 
 export function JobScene({ job, card, lang, live = QUIET, typed }: {
   job: string; card: SceneCard; lang: Locale;

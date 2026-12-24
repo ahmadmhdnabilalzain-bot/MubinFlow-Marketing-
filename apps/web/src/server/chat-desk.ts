@@ -147,11 +147,10 @@ async function view(d: DeskDeps, client: string,
   // the record is read only to tell whether a taken message is in it
   const turns = t.said.some((m) => m.state === "taken")
     ? await d.engine.turns(client, service) : [];
-  // an answered question takes its place in the intake's talk
-  const placed = !service.includes(":");
+  // an answered question leaves here for its place in the talk
   const open = pending(t).length > 0;
   const shown = t.said.filter((m) =>
-    (m.state === "aside" && (open || !placed))
+    (m.state === "aside" && open)
     || m.state === "waiting" || (m.state === "taken"
     && !turns.slice(m.base).some((x) => x.from === "client")));
   const extras: Extra[] = [...shown.filter((m) => m.text || m.files)

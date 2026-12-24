@@ -1,6 +1,7 @@
 // The chat desk on this host (LEDGER 5bz): its records, the chats it
 // drives, the small "are you there?" judge, the team's notice and the
 // ticker that keeps talks alive and takes up what a restart left.
+import { withAsides } from "../lib/thread";
 import { randomUUID } from "node:crypto";
 import { marketingKeyedId } from "@payroll/marketing/marketing";
 import { chatStandIn } from "./chat-standin";
@@ -71,4 +72,10 @@ export function startChatDesk(): void {
       console.error(`chat desk: ${String(e)}`));
   }, TICK_MS);
   slot.timer.unref();
+}
+
+/** A chat's turns with what was asked while we worked, in its place. */
+export async function placed<T extends { from: string; text: string }>(
+  client: string, talk: string, turns: T[]): Promise<T[]> {
+  return withAsides(turns, await (await desk()).asides(client, talk));
 }
