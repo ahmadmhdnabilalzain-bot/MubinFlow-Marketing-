@@ -80076,9 +80076,9 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ The price rule (4ml): a price is never cost ",
-    "times a number. You quote"
+    "> never quoted to a client; the owner sets it later. All ",
+    "are paid in full ⏎ The price rule (4ml): a price is never ",
+    "cost times a number. You quote"
    ],
    "check": "review",
    "reasonKey": "guidance",

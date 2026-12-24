@@ -296,5 +296,4 @@ Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).
   quad included; PixiJS for 2D; Babylon.js or PlayCanvas only
   when the client's team already works in them.
 - **Physics**: Rapier for a visitor-driven pile; none for fixed motion.
-- **Trap**: citing "seen on" counts as quality. They show use, not fit.
-  Re-read each licence before a new project.
+- **Trap**: "seen on" shows use, not quality. Re-read each licence.

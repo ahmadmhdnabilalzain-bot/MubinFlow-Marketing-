@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750050
+   "bytes": 14750001
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377994
+   "bytes": 11378063
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257211
+   "bytes": 6257280
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10620817
+   "bytes": 10620886
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697496
+   "bytes": 6697565
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216383
+   "bytes": 11216452
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258175
+   "bytes": 10258244
   },
   "website/order-steps": {
    "files": 61,
@@ -30037,9 +30037,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "e9e4e795135568ef",
+      "d4ffd77b0fb6f65a",
       "craft",
-      10010
+      10056
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -30404,9 +30404,9 @@
      "list-health-and-deliverability.md": [
       "Framework: email and CRM list health, read as a...",
       "Advice only: not a service we sell. We send no...",
-      "a1df6c87ead3d095",
+      "b77d76998c3f4e5e",
       "craft",
-      9024
+      9047
      ],
      "llm-assisted-analysis.md": [
       "Framework: using an AI model inside analysis",
@@ -46601,9 +46601,9 @@
       "repos-w3.md": [
        "Open-source libraries for creative web (W3)",
        "Verified: 2026-12-13. Nothing is vendored. Lice...",
-       "7a3a2334808a0d74",
+       "ff0e12eb74fe795b",
        "studies",
-       9994
+       9945
       ],
       "showroom-and-configurator-choices.md": [
        "Showroom and configurator: choose the render ro...",
