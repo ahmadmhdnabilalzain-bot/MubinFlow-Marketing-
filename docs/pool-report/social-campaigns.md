@@ -20,19 +20,19 @@ measured.
 - Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
 - Logo pictures keep their space; the pack standard is craft, not a rule
 
-Ingest journal: 288 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 3763 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4808 sources, 26601 KB.
+4807 sources, 26598 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
 | craft | 1700 | 10967 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13633 KB |
+| studies | 2705 | 13630 KB |
 | review-bar | 251 | 1248 KB |
 | order-steps | 45 | 301 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 288 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1795 sources (10654 KB) are common to every service and copied into this one;
-2476 (12966 KB) are shared with some services; 537 (2985 KB) are this
+2475 (12963 KB) are shared with some services; 537 (2985 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 404 KB | 103522 |
 | review | 232 KB | 59484 |
 | plan | 195 KB | 49796 |
-| study | 545 KB | 139415 |
+| study | 544 KB | 139379 |
 | all | 189 KB | 48345 |
 
 - make opens: rules, craft, taste

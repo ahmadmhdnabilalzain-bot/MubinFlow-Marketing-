@@ -616,20 +616,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2775,
-   "bytes": 14786107
+   "files": 2774,
+   "bytes": 14783394
   },
   "logo-and-identity/studies": {
-   "files": 2270,
-   "bytes": 11351218
+   "files": 2269,
+   "bytes": 11348505
   },
   "social-content/studies": {
-   "files": 2537,
-   "bytes": 13014810
+   "files": 2536,
+   "bytes": 13012097
   },
   "social-campaigns/studies": {
-   "files": 2706,
-   "bytes": 13959715
+   "files": 2705,
+   "bytes": 13957002
   },
   "website/craft": {
    "files": 1745,
@@ -2418,13 +2418,6 @@
       "989d15b4e7a84521",
       "studies",
       5206
-     ],
-     "sound-elevenlabs.md": [
-      "ElevenLabs: speech, sound effects and music, th...",
-      "Read 2026-12-24 (5aw). Own words only. Sources:...",
-      "1772524216df3110",
-      "studies",
-      2713
      ],
      "video-alibaba.md": [
       "Maker facts: Alibaba video (Wan 3.0, Wan 3.0 Pr...",

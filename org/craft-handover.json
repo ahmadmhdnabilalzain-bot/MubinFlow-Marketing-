@@ -353,7 +353,6 @@
   {
    "why": "sound and voice work: no picture or film prompt",
    "files": [
-    "docs/benchmarks/makers/sound-elevenlabs.md",
     "skills/elevenlabs/prompting-and-audio-tags.md",
     "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md",
     "skills/generation-specialist/frameworks/makers-finish-voice-sync.md",
