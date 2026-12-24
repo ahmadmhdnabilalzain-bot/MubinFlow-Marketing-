@@ -7,6 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, before, test } from 'node:test';
 import { FIXTURES } from './lib/cheap-look/fixtures.mjs';
+import { page } from './lib/cheap-look/fixtures-page.mjs';
 import { CHECKS, readList, tableFaults } from './lib/cheap-look/list.mjs';
 import { launchLook, lookFaults } from './lib/cheap-look/page.mjs';
 
@@ -50,3 +51,12 @@ for (const [id, f] of Object.entries(FIXTURES)) {
     assert.deepEqual(mine(good), []);
   });
 }
+
+test('a price is no capitals run, and a white band is caught', async () => {
+  const price = await faultsOf('price', page(
+    '<p style="text-transform:uppercase">AED 1,300</p>'), 1440);
+  assert.deepEqual(price.filter((x) => x.includes(' C25 at ')), []);
+  const band = await faultsOf('band', page(
+    '<div style="background:#fff;height:200px">Words</div>'), 1440);
+  assert.ok(band.some((x) => x.includes(' C34 at ')), band.join('\n'));
+});

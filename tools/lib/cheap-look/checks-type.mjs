@@ -38,7 +38,9 @@ export function C25(p) {
     if (t.size >= 32 && !caps(t) && t.spacing > t.size * 0.02) {
       return [`wide-tracked headline ${t.el}`];
     }
-    if (caps(t) && t.size < 24 && t.text.length > 8 && t.spacing <= 0) {
+    // A price or a code ("AED 1,300") is not a run of capitals.
+    const letters = t.text.match(/[A-Za-z]/g)?.length ?? 0;
+    if (caps(t) && t.size < 24 && letters > 6 && t.spacing <= 0) {
       return [`untracked capitals ${t.el}`];
     }
     return t.full.length > 100 && t.size < 24 && t.lineHeight < t.size * 1.35
@@ -47,7 +49,9 @@ export function C25(p) {
   return uniq(bad);
 }
 
-const DEFAULT = /^["']?(arial|helvetica|times( new roman)?|roboto|segoe ui|system-ui|-apple-system|verdana|tahoma|courier( new)?|serif|sans-serif|cursive)["']?$/i;
+const DEFAULT = new RegExp('^["\']?(arial|helvetica|times( new roman)?|roboto'
+  + '|segoe ui|system-ui|-apple-system|verdana|tahoma|courier( new)?|serif'
+  + '|sans-serif|cursive)["\']?$', 'i');
 const face = (t) => t.family.split(',')[0].trim();
 export const C26 = (p) => uniq(p.texts.filter((t) => DEFAULT.test(face(t)))
   .map((t) => `${t.el} set in ${face(t)}`));
@@ -59,13 +63,12 @@ export function C27(p) {
     const has = p.faces.filter((f) => f.family.toLowerCase()
       === fam.toLowerCase());
     if (!has.length) return [];
-    const fits = (f) => {
-      const [lo, hi = lo] = String(f.weight).replace('normal', '400')
-        .replace('bold', '700').split(' ').map(Number);
-      return t.weight >= lo - 50 && t.weight <= hi + 50;
-    };
-    const out = has.some(fits) ? [] : [`${t.el} faked weight ${t.weight}`];
-    if (t.italic && !has.some((f) => f.style !== 'normal')) {
+    const top = Math.max(...has.map((f) => Number(String(f.weight)
+      .replace('normal', '400').replace('bold', '700').split(' ').at(-1))));
+    // a browser fakes bold only when the heaviest face is under 600
+    const out = t.synthesis && t.weight >= 600 && top < 600
+      ? [`${t.el} faked weight ${t.weight}`] : [];
+    if (t.italic && t.slant && !has.some((f) => f.style !== 'normal')) {
       out.push(`${t.el} faked italic`);
     }
     return out;
@@ -117,7 +120,8 @@ export function C95(p) {
 }
 
 const arabic = (p) => p.texts.filter((t) => AR.test(t.text));
-const ARFACE = /arabic|naskh|kufi|cairo|tajawal|almarai|readex|amiri|reem|vazir|noto sans ar/i;
+const ARFACE = new RegExp('arabic|naskh|kufi|cairo|tajawal|almarai|readex'
+  + '|amiri|reem|vazir|noto sans ar', 'i');
 
 export function C101(p) {
   return uniq(arabic(p).filter((t) => !t.family.split(',')
@@ -127,8 +131,13 @@ export function C101(p) {
 export const C102 = (p) => arabic(p).filter((t) => t.spacing !== 0)
   .map((t) => t.el);
 
-export const C103 = (p) => arabic(p).filter((t) => t.full.length > 40
-  && t.size < 32 && t.lineHeight < t.size * 1.55).map((t) => t.el);
+const MARKS = /[\u064B-\u0652]/;
+export const C103 = (p) => arabic(p).filter((t) => {
+  if (t.size >= 32) {
+    return t.lineHeight < t.size * (MARKS.test(t.full) ? 1.65 : 1.35) - 0.5;
+  }
+  return t.full.length > 40 && t.lineHeight < t.size * 1.58;
+}).map((t) => t.el);
 
 export function C104(p) {
   const ar = arabic(p);

@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ invented businesses (one no case is near), at ",
-    "most 10 Claude calls,"
+    "(4zr). ⏎ only; never touch its online demo). It still ",
+    "lists parts as example"
    ],
    "check": "review",
    "reasonKey": "guidance",

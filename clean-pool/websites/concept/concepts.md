@@ -1,0 +1,63 @@
+# Thinking: five concepts and what each holds
+
+## T2. Five concepts that are truly different
+
+When: soon after payment (R8). Never before full payment (B48).
+
+1. Write eight one-line ideas from T1's lists, then keep five.
+2. Give each a different answer on all four axes. Fill this table first:
+
+   | Axis | What differs | Example choices |
+   |---|---|---|
+   | Idea | what the visitor learns | proof; process; person; choice |
+   | Story | the order of parts | day; journey; before and after |
+   | Structure | how the page moves | one stage; walk-in; reel; map |
+   | Visual world | light, material, place | dawn yard; workshop; paper |
+
+3. Test each pair: say both in one line each. If two begin the same way,
+   or differ only in colour, font or layout, remake one.
+4. At least one stays close to what their trade shows its visitors, told
+   apart by a detail only this client has; none is a template (B1).
+5. Every concept carries the whole brief (T7).
+6. Advise one and say why in two lines.
+
+Figures: five; four axes; at most two rounds of five (B51).
+Goes wrong: five heroes and no pages; five palettes of one idea; a
+concept that reads as another kind of business (B53).
+Case: the spread of structures: lightship one stage (17-22), montfort one
+journey (13-18), explore-primland a map (21-28), bennos-light documents
+beside a speaker (25-30), kombu one layout per flavour (13-18).
+
+## T3. What each concept holds
+
+Write each concept as this card. An empty line means it is not ready.
+
+1. Name, three words or fewer.
+2. Idea in one sentence (T1).
+3. Story: the parts in order (T4).
+4. Structure and visual world: light, material, ground, one accent.
+5. Depth advised: live 3D, film or 3D made in advance, and why (T6).
+6. The four moments, each with the phone's answer (R9):
+
+   | Moment | Desktop | Phone's answer |
+   |---|---|---|
+   | Arrival | what moves unasked | the same, upright, its own crop |
+   | Pointer | what answers movement | drag or scroll; no tilt sensor |
+   | Hover | what a target does | the same on press, or shown at rest |
+   | Press | what opens or changes | the same, at 44 px or more |
+
+7. First screen as one picture, by Nano Banana 3 with the real logo and
+   screens (R11), with its reason on file (T5).
+8. Words for the first screen: headline of 2-4 words, one line, one action
+   named by what happens ("Book a lesson"), never "Learn more" (B34).
+9. What we still need from the client, asked by name. Until answered, mark
+   each assumption [CLIENT] in the card; never let it pass as fact.
+
+Figures: first content within 2.5 s (R22); no loader holding the action,
+even where a case opens slower (B27). A scene change about 2 s, text in
+under 1 s (`standard/cases-share.md`). Menus and hovers:
+take the nearest case's time.
+Goes wrong: a hover that is the only way to learn something (B29); a
+"pointer" moment on a phone left blank (C100); sound that starts itself.
+Case: arrival springs 13-20; pointer dior-dioriviera 23-28; hover pebble
+19-24; press lightship 17-22.

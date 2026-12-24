@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // The finder and the standard of the clean website pool, held to the cases.
 //   check    the finder, the facts and the figures against the cases
-//   ranges   print the computed block of standard.md
-//   write    put that block into standard.md
+//   ranges   print the computed block of standard/cases-share.md
+//   write    put that block into standard/cases-share.md
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -27,7 +27,8 @@ const read = (root, file) =>
 export function load(root = REPO) {
   const dir = path.join(base(root), 'cases');
   const cases = Object.fromEntries(fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.md')).sort()
+    .filter((f) => f.endsWith('.md') && !['finder.md', 'index.md'].includes(f))
+    .sort()
     .map((f) => [f.slice(0, -3), fs.readFileSync(path.join(dir, f), 'utf8')]));
   if (!Object.keys(cases).length) throw new Error('no cases to check');
   return {
@@ -216,27 +217,30 @@ export function masterProblems(data, standard) {
 
 export function problems(root = REPO) {
   const data = load(root);
-  const finder = read(root, 'finder.md');
-  const standard = read(root, 'standard.md');
+  const finder = read(root, 'cases/finder.md');
+  const standard = read(root, 'standard/cases-share.md');
   const out = [...factProblems(data), ...finderProblems(data, finder),
     ...masterProblems(data, standard)];
   const block = standard.split(START)[1]?.split(END)[0]?.trim();
   if (block !== computed(data)) {
-    out.push('standard.md: the computed block is not what the cases give');
+    out.push('standard/cases-share.md: the computed block is not what '
+      + 'the cases give');
   }
-  if (finder.trimEnd().split('\n').length > 150) out.push('finder.md: long');
+  if (finder.trimEnd().split('\n').length > 150) {
+    out.push('cases/finder.md: long');
+  }
   if (standard.trimEnd().split('\n').length > 100) {
-    out.push('standard.md: long');
+    out.push('standard/cases-share.md: long');
   }
   return out;
 }
 
 export function write(root = REPO) {
-  const file = path.join(base(root), 'standard.md');
+  const file = path.join(base(root), 'standard/cases-share.md');
   const [head, tail] = fs.readFileSync(file, 'utf8').split(START);
   const after = tail?.split(END)[1];
   if (after === undefined) {
-    throw new Error('standard.md has not both computed markers');
+    throw new Error('standard/cases-share.md has not both computed markers');
   }
   fs.writeFileSync(file,
     `${head}${START}\n${computed(load(root))}\n${END}${after}`);

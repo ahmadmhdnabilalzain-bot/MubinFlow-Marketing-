@@ -5,6 +5,7 @@ import { createRequire } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { CHECKS, readList } from './list.mjs';
+import { readMore } from './probe-more.mjs';
 import { initProbe, readLater, readPage } from './probe.mjs';
 
 export const LOOK_WIDTHS = [1440, 1920, 390];
@@ -36,7 +37,8 @@ async function factsAt(browser, url, width) {
     await page.addInitScript(initProbe);
     await page.goto(url, { waitUntil: 'load' });
     await page.evaluate(() => document.fonts.ready.then(() => true));
-    const facts = await page.evaluate(readPage);
+    const facts = { ...await page.evaluate(readPage),
+      ...await page.evaluate(readMore) };
     const before = await page.evaluate(readLater);
     await page.waitForTimeout(1200);
     facts.later = movedBetween(before, await page.evaluate(readLater));

@@ -5418,3 +5418,79 @@ The owner's words are in
   cheap; work that does one of them is stopped, not only advised against;
   a website step without the clean pool opened does not go on; what is
   missing may be brought in from the old pool, held against the cases.
+- **5cp** (2026-12-24) Owner, on the clean website pool: "Did the pool
+  include all the 3D languages that we need, like 3.js and stuff like that?
+  Because these tools are a must ... And I don't know if Blender is part of
+  the website or it's just for the social media content. But these tools you
+  definitely need to include with the guide how to use them properly." And:
+  "the prompt guide, the full guide from Nano Banana need to be included. Of
+  course, Nano Banana 3".
+  Later the same evening: "It's not only just 3.js. Whatever is needed for
+  3D and you think the agent will actually use, then let's get it." And:
+  "make sure their tools, kit, and whatever necessary library that doesn't
+  look cheap and it will help, you can add as well. So whatever that will be
+  needed for the websites, just make sure that it's there, so that ... when
+  you give me the confirmation, you're sure."
+  And: "it's not only the 3D ... It's the animation stuff, animation language
+  that need to be included ... You are hiring a website designer, and what
+  are all the tools that he would need to design the best website in the
+  world? ... make sure that it's there along with his guidelines."
+  Rule: the clean website pool holds a full working guide for live 3D
+  (three.js, shaders), for animation, for Blender and for Nano Banana 3, and
+  one kit of every tool, library and ready material a website needs, each
+  tried here, free for commercial use, not cheap to look at, with how to use
+  it; the seats that make 3D, films and pictures are given theirs before they
+  start.
+  A library that helps may be added (GSAP stays out, 4ep).
+- **5cq** (2026-12-24) Owner: "I don't mind if you open one sub-session,
+  that is Fable 5.2, and you ask it to actually upgrade the existing pool
+  with some stuff to maintain the top quality standards. And once you're done
+  with those, then you're gonna make also another guide that is related to
+  security standards that we need in any website, and the content copywriting
+  skills that make sure that it's humanizer and no AI slope ... let the Fable
+  session look at the knowledge pool and add stuff that would lead into a
+  better output. So maybe he will add more stuff to the blacklist. Maybe he
+  will add more stuff as must be done."
+  Rule: ONE session on Fable 5.2 may raise the clean pool, that job only;
+  every other seat stays on Sonnet 5.6 and Opus 5.6 (5bm). The clean website
+  pool also holds a security guide and a copywriting guide (words that read
+  as a person wrote them), served to the seats that build and that write.
+- **5cr** (2026-12-24) Owner: "On the stuff that are technical, like the
+  loading time, buffer, caching, these stuff that are the standards for
+  high-end. Like, think of websites like Apple, Nike, Microsoft, Stripe ...
+  what settings in terms of the technical data that they will make sure it's
+  there, and the security, you need to consider it as well." And the PDF
+  guide, "which was basically the PDF guide that we will share with the
+  customers of how they can actually host their website on the domain that
+  they have. So whatever it is, Cloudflare, Etisalat, do any company that
+  they have ... we will give them the PDF, and after that they will handle
+  it."
+  Rule: the clean website pool holds the technical standard of the best
+  companies' sites (loading, streaming, caching, security), measured, and
+  checked by code before delivery; and the hosting guide for the client's
+  own company, given as a PDF with every website.
+- **5cs** (2026-12-24) Owner, on the clean pool: "make sure it's a rule ...
+  nothing goes in until it's tested and it's used and it's written in the
+  right way. We don't want to keep on adding stuff, then auditing and finding
+  errors, and the loop keeps on going."
+  Rule: nothing enters the clean pool unless it was tried for real, used by
+  an agent on a job with the result looked at, and read by a second reader;
+  a file without that record, or changed since, fails the check.
+- **5ct** (2026-12-24) Owner: "even the website part of the pool itself is
+  splitted into smaller files that are organized. So that when the agent,
+  let's say he want to check the blacklist, he will go into a specific area
+  ... He wants stuff related to 3D, he will directly go there. This makes
+  things much faster and easier to audit and easier to apply ... So you make
+  sure that nothing is mixed. It's very organized."
+  Rule: the clean pool is one folder a subject, small files of one matter
+  each, with one map at the front; nothing stands in two places; a file that
+  is not on the map, too long or in the wrong folder fails the check.
+- **5cu** (2026-12-24) Owner, asked whether agents may choose the lettering
+  of a client who has no font of their own, in place of Inter for everybody:
+  "The agent picks the best font for the client".
+  Rule: for a client with no font of their own the agent picks the faces
+  that suit that client best, English and Arabic together, files the reason,
+  and uses only faces tried in a real headline whose licence allows it; Inter
+  and IBM Plex Sans Arabic are a choice, never the default (replaces that
+  part of 4sd). A client's own font is kept; two families at most; Arial,
+  Roboto and bare system type stay out.

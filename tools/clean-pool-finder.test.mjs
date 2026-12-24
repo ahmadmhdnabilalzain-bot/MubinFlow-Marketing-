@@ -38,16 +38,18 @@ function pool(t, finder = FINDER, facts = { one: fact, two: fact }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'finder-'));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));
   const dir = path.join(root, 'clean-pool', 'websites');
-  fs.mkdirSync(path.join(dir, 'cases'), { recursive: true });
-  const put = (file, text) => fs.writeFileSync(path.join(dir, file), text);
+  const put = (file, text) => {
+    fs.mkdirSync(path.dirname(path.join(dir, file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, file), text);
+  };
   put('cases/one.md', CASE('about 2 s'));
   put('cases/two.md', CASE('3 to 5 s'));
   put('facts.json', JSON.stringify({ cases: facts, absent: ['sparkle'] }));
   put('times.json', JSON.stringify({ one: { loader: ['Loader'] },
     two: { loader: ['Loader'] } }));
-  put('finder.md', finder);
-  put('standard.md', '');
-  put('standard.md', `${START}\n${computed(load(root))}\n${END}\n`
+  put('cases/finder.md', finder);
+  put('standard/cases-share.md', '');
+  put('standard/cases-share.md', `${START}\n${computed(load(root))}\n${END}\n`
     + '## What makes these good\n1. One idea: one (1-3).\n');
   return { root, put };
 }
@@ -96,5 +98,6 @@ test('a fact with no quote in its case fails', (t) => {
 
 test('long list lines wrap at 80', () => {
   const out = wrap(`- ${'word '.repeat(40)}`);
+  assert.ok(out.split('\n').length > 2);
   assert.ok(out.split('\n').every((l) => l.length <= 80));
 });
