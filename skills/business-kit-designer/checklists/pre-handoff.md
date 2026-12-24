@@ -8,7 +8,7 @@ person who checked it.
 - [ ] The job note holds the average version that was left, the chosen
   direction in one sentence and the two studies it was held against.
 - [ ] Rendered pictures of the cover, one spread and both card faces
-  exist in both scripts; nothing in them copies a studied design.
+  exist in the order's scripts; nothing in them copies a studied design.
 
 ## Facts
 
@@ -24,15 +24,15 @@ person who checked it.
 
 ## Language
 
-- [ ] Both editions exist where text shows; the choice of edition type
-  is recorded.
+- [ ] An edition exists in every language the order chose; the choice of
+  edition type is recorded.
 - [ ] Every Arabic line has passed the Arabic gate (4me).
 - [ ] The `packages/arabic-check` read-back report is saved and passes
   for every Arabic page and card face at actual size.
 - [ ] No Arabic is tracked; no kashida sits in a name or a heading; the
   source text holds no typed tatweel except where the licence does.
 - [ ] Nothing says a person or a native speaker checked the work.
-- [ ] Names are as the licence shows them in both languages.
+- [ ] Names are as the licence shows them in each chosen language.
 - [ ] Digits, dates and direction follow the decisions on the sheet.
 
 ## Files
@@ -44,9 +44,8 @@ person who checked it.
 - [ ] Editable sources open in the target app and keep their styles.
 - [ ] Fonts and licences are in the delivery; every bought picture has a
   licence line.
-- [ ] QR decoded in code and scanned on two phones; vCard opens on both
-  phone families; email signature tested in three apps. A test nobody
-  ran is written "not checked".
+- [ ] QR decoded in code from the rendered proof. A phone, vCard or mail
+  app check nobody ran is written "not checked".
 
 ## Handing over
 

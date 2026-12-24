@@ -54,16 +54,17 @@ get a card.
   green, no lamination and no foil.
 - Front English: name, title, company, phone, email, web, mark. Back
   Arabic: the same fields in Arabic, set natively, mark at the same size,
-  numbers unmirrored. Type 7 pt for contact lines, 6 pt for the licence
-  line.
+  numbers unmirrored. Type 7 pt for English contact lines, 8 pt for Arabic, and
+  no line under 6.5 pt (card bans).
 - Licence line absent from the card: the client chose to show it only on
   the letterhead, and it is `to confirm`, so the slot is blank.
 - QR to the contact page, on the Arabic face only, error correction
-  level Q because uncoated board softens edges; 20 mm; quiet zone four
-  modules; decoded and scanned on two phones from a printed proof.
+  level Q because uncoated board softens edges; at most 14 x 14 mm with
+  a short link; quiet zone four modules; decoded from the rendered
+  proof.
 - vCard 4.0 with the English name as the first `FN` and the Arabic name
   as the second with a `LANGUAGE` parameter, tied by one `ALTID`; also
-  in `NICKNAME`; checked on iOS and Android.
+  in `NICKNAME`; passes a strict reader, phones not checked.
 
 ## The letterhead
 
@@ -83,8 +84,9 @@ from the maker's sheet. The slip is 210 x 99 mm, no signature block.
 ## The email signature
 
 HTML table, 600 px, text for every contact line, hosted logo with alt
-text, an Arabic block in its own table with `dir="rtl"`, 7 KB. Tested in
-Gmail, Outlook and Apple Mail with screenshots; the disclaimer is the
+text, an Arabic block in its own table with `dir="rtl"`, 7 KB. Rendered and
+checked in
+code; the client's mail apps are marked not checked; the disclaimer is the
 client's lawyer's text, placed only after it was supplied.
 
 ## Hand-off note (extract)
@@ -98,5 +100,5 @@ Arabic goes through the Arabic gate (4me).
 
 Contacts matched by the automated second pass; Arabic face read back
 at actual size by `packages/arabic-check`, passed after the role line
-went from 7 pt to 8 pt; QR and vCard tested; styles hold in
+went from 7 pt to 8 pt; QR decoded and vCard read in code; styles hold in
 Word and Google Docs; preflight saved; proof signed by Hessa.

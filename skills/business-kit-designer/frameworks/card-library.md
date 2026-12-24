@@ -42,8 +42,8 @@ M field services, K technology, E eco.
 
 - Stock, finish, size and type minimums are [judgment]: the printer's
   own sheet wins ([spec table](kit-spec-table.md)).
-- Faces: two by default, English on one and Arabic on the other
-  (4tb, ruling 4); one face only when the client asks. An Arabic
+- Faces: two by default (4tb); English and Arabic, one each, where the
+  client chose both (5bf); one face only when the client asks. An Arabic
   face is built right to left from its own grid, and every Arabic
   line goes through the Arabic gate (4me);
   foil, emboss and gloss stay off small Arabic; white ink sits

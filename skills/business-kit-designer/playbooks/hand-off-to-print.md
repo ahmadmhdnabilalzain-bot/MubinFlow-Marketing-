@@ -23,7 +23,8 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
    profile, resolution, fonts, PDF/X flavour, finishes, proofs, file
    transfer, quantity, lead time. Done when each answer is on file.
 2. Build to trim plus bleed. Bleed 3 mm and safe margin 5 mm are what one
-   UAE printer states; the printer's own number wins. Done when marks
+   UAE printer states; the printer's own number wins. A business card
+   keeps 6 mm inside the trim. Done when marks
    show trim and bleed.
 3. Colour: convert in one place with the named profile; brand CMYK values
    are a starting point, never exact. A printer that converts RGB itself
@@ -38,7 +39,10 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
    bare-sheet profile; name the laminated set
    apart from the base set [S40002]; see [print condition
    data sets](../library/f2/print-condition-data-sets.md).
-4. PDF/X flavour: ask for X-1a, X-3 or X-4. X-1a is CMYK only; X-3 and X-4
+4. PDF/X flavour: the one the printer names. When silent, CMYK PDF/X-3
+   from our kit, fonts embedded, 3 mm bleed; with no profile named, PSO
+   Coated v3 on coated, PSO Uncoated v3 on uncoated. X-4 or X-1a only
+   when asked (X-1a needs a tool we do not run). X-3 and X-4
    allow colour management; X-4 allows transparency and layers and needs
    an XMP metadata stream [S5]. The brand kit marks X-3 by Ghostscript,
    which supports X versions 1, 3 and 4 [S3] (its manual also warns that
@@ -108,7 +112,7 @@ A couple of hours per item once the sheet is in hand.
 
 ## Choosing
 
-- Files to the client's chosen printer, X-1a or the flavour named:
+- Files to the client's chosen printer, the flavour named, else X-3:
   every printed item. Misfit: an item whose proof is unsigned, which
   waits (see release before signature).
 - Digital proof only: a short run or a plain one-colour item. Misfit:
