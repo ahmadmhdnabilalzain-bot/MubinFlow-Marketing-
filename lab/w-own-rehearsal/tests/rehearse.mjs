@@ -24,6 +24,9 @@ import { readOrderFile as read, writeOrderFile as write }
 import { websiteOrderPort } from '../../../tools/lib/website-order-port.mjs';
 import { makersFor } from '../../../tools/lib/website-makers.mjs';
 import { stateOf } from '../../../tools/lib/website-state.mjs';
+import { planOf as ideasOf, selectionOf }
+  from '../../../tools/lib/interaction-testkit.mjs';
+import { entries } from '../../../tools/lib/interaction-index.mjs';
 import { motionMaker } from '../../../tools/lib/website-motion-maker.mjs';
 import { approveFilmScript, filmScriptOf }
   from '../../../tools/lib/website-film-script.mjs';
@@ -96,8 +99,18 @@ const design = async (r) => (/^page-/.test(r.unit)
 // no picture drawn by code, backgrounds included: the scene is none
 const noCodeBackground = (a) => ({ ...a,
   text: a.text?.replace(/("scene":\s*)"[^"]+"/g, '$1"none"') });
+// the live-3D planning agents, answering with the true shape
+const INTERACTION = [['intent', 'Before any technique',
+  () => ({ feel: 'measured', do: ['open a system and come back'] })],
+['select', 'Choose by meaning', () => selectionOf(entries())],
+['plan', 'Plan the live 3D', () => ideasOf()],
+['review', 'You did not write', () => ({ score: 95, adjustments: [] })],
+['adjust', 'Apply every adjustment', () => ideasOf()]];
 const ask = stepAsk(async (r) => {
   note('seat', r.unit ?? r.step ?? 'ask');
+  const agent = INTERACTION.find(([, head]) => r.task?.startsWith(head));
+  if (agent) return { text: JSON.stringify(agent[2]()), costUsd: 0,
+    model: r.model };
   if (r.unit !== undefined) return design(r);
   const said = /Choose what this brand website/.test(r.task) ? RICH
     : /plain everyday words/.test(r.task) ? SHOTS : 'A calm picture.';
