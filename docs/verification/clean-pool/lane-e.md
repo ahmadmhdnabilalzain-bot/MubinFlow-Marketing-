@@ -1,30 +1,28 @@
 # Second read, lane E (technology)
 
-Read at 4aec3499ae. Parts 2 to 9 of each case were held against its three
-sheets and its study. No recording was opened and no site was visited.
+Read at 4aec3499ae, then again at 8f10aa2000. Parts 2 to 9 of each case
+were held against its three sheets and its study. No recording was opened
+and no site was visited, so figures newly marked "timed" were not re-timed.
 A statement is one sentence, list item or table row. A figure marked
 "study" was held against the study only, unless a sheet could show it.
 Type sizes were measured on the sheets (a desktop picture is 1000 wide for
 a 1920 screen).
 
-| Case | Statements | Held | Faults | Mended |
-|------|-----------:|-----:|-------:|-------:|
-| anduril | 85 | 82 | 3 | open |
-| autopilot | 88 | 86 | 2 | open |
-| everswap | 84 | 81 | 3 | open |
-| hubtown | 76 | 72 | 4 | open |
-| kpr | 79 | 77 | 2 | open |
-| kriss-ai | 71 | 68 | 3 | open |
-| montfort | 65 | 60 | 5 | open |
-| pebble | 69 | 66 | 3 | open |
-| all | 617 | 592 | 25 | open |
+| Case | Statements | Held | Found | Mended | Open |
+|------|-----------:|-----:|------:|-------:|-----:|
+| anduril | 85 | 84 | 3 | 2 | 1 |
+| autopilot | 88 | 86 | 3 | 1 | 2 |
+| everswap | 84 | 81 | 3 | 0 | 3 |
+| hubtown | 76 | 72 | 4 | 0 | 4 |
+| kpr | 79 | 77 | 2 | 0 | 2 |
+| kriss-ai | 71 | 68 | 3 | 0 | 3 |
+| montfort | 65 | 60 | 5 | 0 | 5 |
+| pebble | 69 | 66 | 3 | 0 | 3 |
+| star-atlas | 74 | 72 | 2 | 0 | 2 |
+| all | 691 | 666 | 28 | 3 | 25 |
 
 ## anduril
-- A1, part 7, "Headline text and header are small." Picture 1: the home
-  headline is large, about 56% of the width, as part 6 says. Right: "The
-  header is small; the home headline is large."
-- A2, part 2, "Every tile on the home page is a moving film". Picture 4 has
-  two drawn posters. Right: "Every product tile ...".
+- A1 and A2: mended at 8f10aa2000.
 - A3, part 9, "Pages that run at 14 frames a second (B28)". Only the
   software page did, while recorded. Right: "The software page ran at 14
   frames a second while recorded (B28)."
@@ -33,9 +31,9 @@ a 1920 screen).
 - P1, part 9, "A loader of about five seconds that holds back the headline
   (B27)." Pictures 1, 13, 31: the promise and name show on the loader.
   Right: "... holds back the action; only the promise and name show (B27)."
-- P2, part 2, "Every change is the same sweep of dots". Picture 7 is a
-  shrink to a card, picture 27 a blur. Right: "Nearly every change of scene
-  in the dark story is the same sweep of dots".
+- P2: mended at 8f10aa2000.
+- P3, part 4, "six questions" (new at 8f10aa2000). Picture 11 reads
+  "Showing 5 out of 20 items". Right: "five questions".
 
 ## everswap
 - E1, part 4, "5.4 to 6.9 s: the name draws as an outline, then fills
@@ -102,3 +100,11 @@ a 1920 screen).
 - PB3, part 9, "A stack of equal feature cards as the answer to every claim
   (B3)." Product pages use a numbered line with alternating pictures. Right:
   "Rows of equal cards and alternating picture-text rows (B3)."
+
+## star-atlas
+- S1, part 2, "every body in space is drawn with coloured dots". Picture 7:
+  the three characters are painted cut-outs, and part 6 gives no line for
+  them. Right: "planets, ships and stations are drawn with coloured dots",
+  and a part 6 line: "Characters: lit cut-outs with a soft floor shadow."
+- S2, part 9, "A landing page of 72 MB (B31)." B31 is a slow page; file
+  size alone is no judge. Right: name a measured wait, or give no number.
