@@ -12,8 +12,8 @@
    {"video": "r.mp4", "t": 114},
    {"video": "r.mp4", "t": 187.2},
    {"video": "r.mp4", "t": 218.4},
-   {"video": "g.png", "t": 0},
-   {"video": "c.png", "t": 0}
+   {"video": "g.png"},
+   {"video": "c.png"}
   ]},
   {"name": "motion", "cols": 4, "width": 497, "stills": [
    {"video": "a.mp4", "t": 2.4},

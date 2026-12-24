@@ -8,7 +8,7 @@ phone wallpaper. NOT SEEN LIVE: the site is offline. This stands on two short
 desktop films and nine pictures, with no sound.
 ## 2. Why it is the standard
 One idea: food is the landscape, and you walk about in it.
-- Rice balls are houses, egg blocks are steps, a parfait is a swing ride.
+- Rice balls are houses, food blocks are steps, parfaits stand as towers.
 - A rice-ball guide with a face tells you where you are and what to find.
 - Every find is answered at once: counter, confetti, then a dish card.
 ## 3. The pictures
@@ -46,19 +46,19 @@ then turns round the land (11 to 14 s).
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Guide bubble closes | OK press | about 0.6 s | shrinks | study |
-| Map sheet rises | compass | about 1 s | wave swells | timed |
-| Land to land ride | Go explore | about 1.3 s | window grows | study |
-| Card shape change | taps | 0.5 to 1 s | stretches | study |
-| Search name types | hotspot | about 1.2 s | letter by letter | study |
-| Confetti | a find | several s | falls, turns | study |
-| Sheet drops | Go explore | about 0.4 s | falls away | study |
+| Guide bubble closes | OK press | about 0.5 s | shrinks | timed |
+| Map sheet rises | compass | about 0.7 s | wave swells | timed |
+| Map cards slide | by itself | about 0.4 s | sideways | timed |
+| Land to land ride | Go explore | about 1.8 s | window grows | timed |
+| Sheet drops | Go explore | about 0.4 s | falls away | timed |
+| Search name types | hotspot | about 0.5 s | letter by letter | timed |
+| Card shape change | taps | 0.4 to 1.4 s | stretches | timed |
+| Confetti | a find | over 5 s | falls, turns | timed |
 Frame rate, load time and finger-to-screen delay: unknown, the site is gone.
 ## 6. Effects, and how each is made
-- **Food as scenery.** Painted flat shapes of rice, egg and sweets stand in
-  a full round view, with a few real 3D objects for what moves (the maker's
-  account). We would make it with real 3D models and painted panoramas in
-  three.js.
+- **Food as scenery.** Painted shapes of rice, egg and sweets stand in a
+  wide view that turns, with things floating in the sky. We would make it
+  with real 3D models and painted panoramas in three.js.
 - **White shapes that stretch.** A white blob squashes, stretches and lands
   as the next card. Layers: dimmed world, shape, card. We would make it as
   prepared animation, never as a drawn scene object.
@@ -76,7 +76,6 @@ Frame rate, load time and finger-to-screen delay: unknown, the site is gone.
 - Material: paper grain on painted food; glossy glow only at night.
 - Colour, by eye: rice street cream and pale blue; sweets candy pink under
   blue; night wine red with yellow lamps; controls one bright blue on white.
-  Entry page lists #2779a7, #49c5b6, #ECD06F.
 - Type: plain geometric sans, small: card titles about 2% of screen height,
   body about 1.3%. Thick cut-letter logo with a white edge.
 - Layout: full window; brand and land top left, counter and chevron top
@@ -84,10 +83,8 @@ Frame rate, load time and finger-to-screen delay: unknown, the site is gone.
 ## 8. Pointer, sound, phone, load
 - Pointer: plain arrow, hand on controls; glowing magnifier spots to press.
 - Sound: a speaker button sits bottom left. What it played is unknown.
-- Phone: one upright title picture only, with the logo, START and a note.
-  The maker says phones were supported. No phone walk was seen.
-- Load: unknown. The maker built the still scenery as one sphere with moving
-  objects on top so that it loaded fast.
+- Phone: not in the pictures; no phone walk was seen.
+- Load: unknown.
 ## 9. Take this, go further, not ours
 Take this:
 - Turn a range of products into places to walk, one land per family: looking

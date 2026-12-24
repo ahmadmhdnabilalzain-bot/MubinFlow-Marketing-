@@ -11,9 +11,9 @@
    {"video": "f4.mp4", "t": 2.8},
    {"video": "f5.mp4", "t": 3.6},
    {"video": "f6.mp4", "t": 5.6},
-   {"video": "st29_1.png", "t": 0},
-   {"video": "st8.png", "t": 0},
-   {"video": "st9.png", "t": 0}
+   {"video": "st29_1.png"},
+   {"video": "st8.png"},
+   {"video": "st9.png"}
   ]},
   {"name": "motion", "cols": 4, "width": 497, "stills": [
    {"video": "f1.mp4", "t": 0.1},
@@ -42,10 +42,10 @@
    {"video": "f4.mp4", "t": 5.4}
   ]},
   {"name": "phone", "cols": 2, "width": 998, "stills": [
-   {"video": "ph01_3.webp", "t": 0},
-   {"video": "ph11_1.webp", "t": 0},
-   {"video": "ph24.webp", "t": 0},
-   {"video": "ph27.webp", "t": 0}
+   {"video": "ph01_3.webp"},
+   {"video": "ph11_1.webp"},
+   {"video": "ph24.webp"},
+   {"video": "ph27.webp"}
   ]}
  ]
 }

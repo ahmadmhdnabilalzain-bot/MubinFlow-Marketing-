@@ -44,19 +44,17 @@ Chapters, scrolling:
 5. Concept: a sentence over leaves turns through water into the entrance.
 6. Map: it zooms out in steps as you scroll; then the finder, list, flat.
 ## 5. Speed of motion
-Film timings from the studio's edit, checked against the films.
+Timings read from the films, which the studio cut.
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | First half wipes | arrival | about 1.3 s | long slow end | timed |
 | Second wipe pair | by itself | about 1.35 s | long slow end | timed |
-| Headline rise | by itself | about 0.4 s | from a hidden line | study |
-| Photo grid drift | by itself | 2/5 width in 7 s | even | study |
-| Text lines | scroll | 0.35 s a line | rise from below | study |
-| Water change | scroll or click | about 1.2 s | swells, calms | study |
-| Edge wipe | by itself | 0.6 to 1.7 s | fast, then slow | study |
-| Map zoom | scroll | about 1 s | pins fade 0.2/0.6 s | study |
-| Pointer ripple | pointer | settles 0.5 s | follows pointer | study |
-Frame rate, load time and hand-to-screen delay: not measured.
+| Headline rise | by itself | about 0.6 s | from a hidden line | timed |
+| Paragraph writes | scroll | about 2 s | line by line | timed |
+| Water change | scroll or click | about 1.2 s | swells, calms | timed |
+| Edge wipe | by itself | 0.6 to 1.6 s | fast, then slow | timed |
+| Map zoom step | scroll | about 1.5 s | pins out, then in | timed |
+Photo grid drift, pointer ripple, frame rate and load time: not timed.
 ## 6. Effects, and how each is made
 - **Opposite wipes.** Each half of the screen is covered by a new photo,
   one from above and one from below, with a long slow finish. Two pictures

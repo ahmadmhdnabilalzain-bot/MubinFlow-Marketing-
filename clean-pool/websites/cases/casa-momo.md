@@ -42,19 +42,13 @@ the recording.
   apartment name rises out of a line, then the button (29-36).
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
-|--------------------|------------|-----------------|----------------|--------|
-| Arrival | load | about 5.4 s | settles | study |
-| Name parts | load | about 0.8 s | eases | study |
-| Film window grows | load | about 0.6 s | round to full | study |
-| Sentence words | scroll | about 0.3 s each| brighten | study |
-| Card page change | click | about 1.5 s | slide, hold | study |
-| Text on new page | arrival | 0.4 to 0.6 s | rises from line| study |
-| Objects in dark | scroll | fade 0.4 s | grow toward you| study |
-| Dark to cream | scroll | about 0.4 s | cross-fade | study |
-| Check availability | by itself | every 2.6 s | pale ring | study |
-| Footer name | by itself | 40 s a loop | steady | study |
-| Phone menu | tap | about 0.6 s | links rise | study |
-Frame rate measured 61 on desktop, 60 on phone.
+|--------------------|------------|------------|----------------|--------|
+| Arrival | load | about 5 s | settles | timed |
+| Name parts | load | about 0.6 s| eases | timed |
+| Film window grows | load | about 0.8 s| round to full | timed |
+| Card page change | click | about 1.4 s| slide, hold | timed |
+| Text on new page | arrival | about 0.4 s| rises from line| timed |
+Scroll-driven moves (words, objects, window) follow the hand: not timed.
 ## 6. Effects, and how each is made
 - **Split word over film.** Two text blocks start side by side, move to
   opposite corners, then a film clipped to a rounded box grows behind them.
@@ -69,8 +63,8 @@ Frame rate measured 61 on desktop, 60 on phone.
   client photos shot cleanly, or real 3D models in three.js, never drawn.
 - **The running name.** The footer name is set far wider than the screen and
   loops without a join.
-- **Chip that follows.** A small "Apartment Details" label grows from the
-  pointer dot over a card and shrinks back on leaving.
+- **Label on a card.** A small "Apartment Details" chip shows on the card
+  under the pointer.
 ## 7. Light, material, colour, type, layout
 - Light: warm window daylight; one grade on every photo.
 - Material: matte, no gloss; rounded tops and soft boxes.
@@ -81,12 +75,12 @@ Frame rate measured 61 on desktop, 60 on phone.
 - Layout: margins about 28 px; statements alternate left and right; cards two
   across with uneven tops and wide dark gaps.
 ## 8. Pointer, sound, phone, load
-- Pointer: small pale dot; Book Now label rolls on hover; text links draw a
-  line. Cards show the chip.
-- Sound: none, and no switch.
+- Pointer: small pale dot; cards show the chip.
+- Sound: no sound switch seen.
 - Phone: film fills the screen with the name split top and bottom; header is
   the name and "Menu"; cards one across (37-42).
-- Load: desktop 4.9 MB in 56 requests; phone 8.1 MB in 58.
+- Load (measured in the study, not seen in pictures): 4.9 MB desktop, 8.1
+  MB phone.
 ## 9. Take this, go further, not ours
 Take this:
 - Put rooms, the person and reviews on one page: trust is built before the

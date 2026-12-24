@@ -3,7 +3,7 @@
 https://explore.ownprimland.com/ is one full-screen 3D map of a mountain
 resort, selling homes and homesites to wealthy second-home buyers. The
 studio named for it is Outpost. At the end the visitor sends an inquiry from
-a form that already knows which house they were looking at. Seen live on 23
+an inquiry button on the map. Seen live on 23
 December 2026; written from our own recordings of it.
 ## 2. Why it is the standard
 One idea: the estate itself is the menu.
@@ -29,33 +29,29 @@ desktop takes.
 | 29-36 | A 225.6 to 233.6 | change: wipe to the house level |
 | 37-40 | phone, 6 to 45 | loader, welcome, swipe and pinch |
 ## 4. What happens, second by second
-- A green screen, a cream leaf in a thin ring, a dot circling it. The map
-  fades up through cloud at about 6 s (12 s or more on the phone).
-- The headline rises letter by letter in about 2 s; "Explore the map" and
-  "Start without audio" follow. About 7 to 9 s before anyone can act.
+- A green screen, a cream leaf in a thin ring, a dot circling it, for about
+  3 s on desktop; the map then fades up through cloud, with a privacy box.
+- The headline rises letter by letter in about 1.5 s, with "Explore the
+  map" and "Start without audio".
 - Press: the words grow and fade, the camera dips, clouds slide apart.
 - Lesson: a moving line hand shows "Drag to move", then "Scroll to zoom",
-  about 3.4 s each. It ends when the visitor drags.
+  one after the other.
 - The map brightens; pins pop one by one; the place bar rises.
 Then the visitor drives. A pin or a list name opens a panel at the right
 and the camera eases to the place. Choosing the residences wipes the screen
-green and opens the house level. A house panel holds photos, plans and
-related houses. "Inquire" stays on every screen.
+green and opens the house level. A house panel holds a picture, text and
+a gallery. "Inquire" stays on every screen.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Loader dot orbit | page load | 2 s a turn | even | study |
-| Headline letters | loader end | 1.8 to 2 s | rise from below | study |
+| Green loader | page load | about 3 s | map fades up | timed |
+| Headline letters | loader end | about 1.5 s | rise from below | timed |
 | Clouds part | Explore | about 1.5 s | eased | timed |
-| Lesson card | by itself | about 3.4 s | fades, 0.6 s gap | study |
-| Pins appear | map live | about 2 s | one by one | study |
-| Camera flight | pin, list | 0.6 to 1.4 s | eases to the place | study |
-| Panel slide | pin, close | 0.4 to 0.6 s | from the right | study |
-| Season spread | square | about 1.4 s | grows from middle | timed |
-| Level wipe | list choice | about 4.5 s | in left, out right | timed |
-| Full photo | expand | 0.35 to 0.4 s | grows from panel | study |
-| Cloud shadows | by itself | about 5 s | steady | study |
-Exact easing curves and finger-to-screen delay were not measured.
+| Season spread | square | about 1.5 s | grows from middle | timed |
+| Camera flight | pin, list | about 0.8 s | eases to the place | timed |
+| Panel slide | pin, close | about 0.4 s | from the right | timed |
+| Level wipe | list choice | about 5 s | in left, out right | timed |
+Lesson, pins, full photo, cloud drift and finger delay: not timed.
 ## 6. Effects, and how each is made
 - **The living map.** A real height model of the estate with thousands of
   trees, roads, golf and a river, seen at a slant under one low sun. We would
@@ -70,24 +66,23 @@ Exact easing curves and finger-to-screen delay were not measured.
   estate blocks to detailed houses with roofs, windows and cars.
 - **Panel beside the live map.** A cream sheet takes about a third; the
   camera moves to keep the chosen house in the open part.
-The maker's code, read from the page, uses three.js.
 ## 7. Light, material, colour, type, layout
 - Light: one warm low sun; long soft shadows give the hills their shape; the
   corners are darkened.
 - Material: matte tree crowns, pale roads, dark blue-green water.
-- Colour (the page's styles): cream #fffbe7 and #fffdf3, forest green
-  #456a4b, orange-brown #a8611a, sage #798d73. Autumn yellow and rust.
-- Type: a serif in spaced capitals for the headline, 52 px on desktop and
-  34 on phone; a serif for panels, body 17 px; a geometric sans for labels.
+- Colour: warm cream panels and buttons, forest green, pale sage; autumn
+  turns the trees yellow and rust.
+- Type: a serif in spaced capitals for the headline, a serif for panels, a
+  geometric sans for labels.
 - Layout: sound mark top left, logo centre, "Inquire" top right, compass low
-  left, place bar low centre, season square low right. Panels take 32%.
+  left, place bar low centre, season square low right. Panels take a third.
 ## 8. Pointer, sound, phone, load
 - Pointer: system arrow and hand; drag pans with a glide; pins open chips.
 - Sound: silent on the welcome; "Explore the map" starts a 20 s loop of birds
   and insects; the wave mark switches it. Judged from levels, not by ear.
 - Phone (sheet 3): the same map upright; a swipe and pinch lesson; panels
-  take the whole screen. The lesson does not end by itself (67 s watched).
-- Load (study): first picture about 0.9 s, 74 requests, about 7.1 MB; about
+  take the whole screen.
+- Load (measured in the study, not seen in pictures): about 7 MB at first,
   28 MB after opening places; 60 frames a second.
 ## 9. Take this, go further, not ours
 Take this:
@@ -99,12 +94,13 @@ Take this:
   details: the buyer never feels lost.
 - One button can show the land in another season: it lets them imagine a
   life there, not a single day.
-- Put "Inquire" on every state and name the house in the form: the wish to
-  ask is strongest while looking at one home.
+- Keep "Inquire" on every state: the wish to ask is strongest while
+  looking at one home.
 Go further: show price and availability on each house pin, and end the phone
-lesson by itself after a few seconds.
+lesson by itself after a few seconds; name the chosen house in the form.
 Not ours:
-- A loader of six to fourteen seconds before anything can be done (B27).
+- A loader of about 3 seconds before anything can be done (B27).
+- A privacy box over the first screen (B32).
 - Sound that starts from "Explore the map", a button not naming sound (B30).
-- A lesson that loops and never yields on phones (B32).
+- A lesson that covers the map until the visitor drags (B32).
 - Label text about 9 to 10 px in places (B11).
