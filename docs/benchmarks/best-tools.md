@@ -146,9 +146,10 @@ exact movement. No Flash, Lite, Mini, Turbo or Draft variant.
 
 ### 3c. Talking head (image to speaking video)
 
-- Pick: a still of the character and a recorded Eleven v4 voice, spoken
-  in Muse Video 2 or Happy Wan. Proof clip first: consonants, ayn,
-  ha, qaf. No separate lip-sync tool is used.
+- Pick: the route in `speech-to-camera.md` (generation-specialist): Arabic,
+  prices and names are voiced in the edit with the mouth closed or out of
+  frame; a Muse Video 2 or Happy Wan clip may follow the voice's pace.
+  Whether a lip-sync tool may touch a finished clip is open for the lead.
 
 ### 3d. Crowd, two to five people, contact
 
@@ -157,7 +158,8 @@ exact movement. No Flash, Lite, Mini, Turbo or Draft variant.
 
 ### 3e. Aerial, drone, time-lapse
 
-- Pick: Muse Video 2 or Happy Wan from an accepted wide still, 1080p.
+- Pick: Muse Video 2 or Happy Wan from an accepted wide still,
+  1080p or 720p.
   Judgment. A real skyline needs reference photographs; never a generated
   Dubai skyline claimed as real.
 

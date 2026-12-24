@@ -274,3 +274,15 @@ Old entry, then the later entry, then what was replaced.
   Banana.
 - docs/benchmarks/best-tools-2.md line 252: picked Sync, Intone and Seedance
   for lip-sync.
+- docs/benchmarks/binghatti-pieces-1.md line 3: said every piece was looked at
+  in full, but carousels say cover viewed; the AI-character notes include
+  people in Emirati dress with no bar (README).
+- docs/benchmarks/binghatti-pieces-2.md line 3: said every piece was looked at
+  in full, but carousels say cover viewed; the AI-character notes include
+  people in Emirati dress with no bar (README).
+- docs/benchmarks/binghatti-pieces-3.md line 3: said every piece was looked at
+  in full, but carousels say cover viewed; the AI-character notes include
+  people in Emirati dress with no bar (README).
+- docs/benchmarks/binghatti-pieces-4.md line 3: said every piece was looked at
+  in full, but carousels say cover viewed; the AI-character notes include
+  people in Emirati dress with no bar (README).

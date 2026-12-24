@@ -1,0 +1,49 @@
+{
+ "topic": "more-line-1",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "lip-sync-tool-on-a-clip",
+   "question": [
+    "May a lip-sync tool move the mouth on a finished clip?"
+   ],
+   "status": "lead",
+   "answer": [
+    "Proposed: no. Video is made only by Muse Video 2 and Happy",
+    "Wan; Arabic lines are voiced in the edit with the mouth closed or",
+    "out of frame."
+   ],
+   "condition": [
+    "4pa names the models that make video; it does not name a",
+    "lip-sync pass. The mascot playbook says: fit lip movement with the",
+    "lip-sync tool on the finished clip."
+   ],
+   "authority": [
+    "LEDGER 4pa; speech-to-camera.md Route A."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/generation-specialist/playbooks",
+     "file": "mascot-held-across-clips.md",
+     "line": 64,
+     "says": [
+      "Fit lip movement with the lip-sync tool."
+     ]
+    },
+    {
+     "dir": "docs/benchmarks",
+     "file": "best-tools-2.md",
+     "line": 50,
+     "says": [
+      "Open for the lead; none picked."
+     ]
+    }
+   ]
+  }
+ ]
+}
