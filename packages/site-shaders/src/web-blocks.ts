@@ -26,5 +26,5 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
     reducedMotion: "A flat ground in the first colour; the content stays.",
     rtl: { supported: true, how: "It is drawn behind the content." },
     fallback: "The mount's own words and pictures on a flat ground.",
-    needs: ["none"] },
+    needs: ["picture"] },
 ];

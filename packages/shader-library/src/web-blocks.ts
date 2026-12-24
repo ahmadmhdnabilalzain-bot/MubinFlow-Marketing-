@@ -56,7 +56,7 @@ const family = (f: string): WebBlockDescriptor => {
       "the pointer is not read.",
     rtl: { supported: true, how: "No text; the picture is direction free." },
     fallback: "A CSS gradient or SVG still of the same palette in the box.",
-    needs: ["none"],
+    needs: [f === "ripples" ? "picture" : "none"],
   };
 };
 

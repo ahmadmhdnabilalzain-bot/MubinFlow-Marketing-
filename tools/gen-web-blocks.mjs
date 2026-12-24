@@ -8,7 +8,8 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
+import { buildJson, buildPages, entry } from './lib/web-blocks-gen.mjs';
+import { UNPLACEABLE } from './lib/web-runtime/registry.mjs';
 import { scanText } from './check-ui-bans.mjs';
 import { segmentText } from './lib/web-pool-summary.mjs';
 import { blockLine, placeable } from './lib/web-assemble.mjs';
@@ -56,8 +57,9 @@ if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href && bare) {
  * pages, from the same scan the assembler's list uses; or null. */
 export function banOf(d) {
   if (DRAWN_BLOCKS[d.id]) return `${DRAWN_BLOCKS[d.id]}; ${WHY}`;
+  if (UNPLACEABLE[d.id]) return UNPLACEABLE[d.id];
   const hit = scanText('index.html', `<div data-mf-block="${d.id}" `
-    + `data-x='${JSON.stringify(d.props)}'>`)[0];
+    + `data-x='${JSON.stringify(entry(d).props)}'>`)[0];
   return hit ? `${hit.why} (${hit.rule}, docs/standards/ui-bans-2.md)` : null;
 }
 

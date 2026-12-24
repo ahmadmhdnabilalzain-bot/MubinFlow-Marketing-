@@ -10,7 +10,6 @@ export const PICTURE = 'marsa-roasters-copper-coffee-bean.png';
 export const BLOCKS = [
   m('text-preset', { text: 'Roasted every Thursday', preset: 'rise-in' },
     'Roasted every Thursday'),
-  m('ui-motion-piece', { id: 'loader-bar' }, '<p>Confirming your seat</p>'),
   m('ui-motion-piece', { id: 'glow-card' }, '<h3>Thursday roast</h3>'
     + '<p>Ethiopia Guji, medium, ships Saturday</p>'),
   m('ui-motion-piece', { id: 'chart-bars' }, '<p>Bags sold this week</p>'

@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { RECIPES } from './lib/texture/recipes.mjs';
 import { MAP_NAMES, generate, encodeMaps, normalOf } from
@@ -16,7 +17,7 @@ import { zipFiles, unzip } from './lib/texture/zip.mjs';
 import { LICENCE } from './lib/texture/pack.mjs';
 import { PALETTE, oklch } from './lib/texture/colour.mjs';
 import { buildTex, renderFrame } from './lib/texture/render.mjs';
-import { parseArgs } from './texture-pack.mjs';
+import { parseArgs, REFUSED } from './texture-pack.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
@@ -264,4 +265,13 @@ test('review-texture: a job count that is no count is refused', () => {
   for (const bad of ['0', 'x', '1.5']) {
     assert.throws(() => parseArgs(['--jobs', bad]), /--jobs/, bad);
   }
+});
+
+test('5bc: no procedural texture pack is made from the command line', () => {
+  const tool = path.join(ROOT, 'tools', 'texture-pack.mjs');
+  const r = spawnSync(process.execPath, [tool, '--out', tmp()],
+    { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /refused: it draws textures in code/);
+  assert.equal(REFUSED.startsWith('texture pack refused'), true);
 });

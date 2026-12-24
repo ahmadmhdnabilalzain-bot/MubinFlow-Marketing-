@@ -102,9 +102,9 @@ describe("the listing's four-cell row", () => {
     await p.close();
     return n;
   };
-  it("draws a cell with an icon for each of four values", async () => {
-    expect(await cells(CELLS_EN)).toEqual([4, 4]);
-    expect(await cells(CELLS_AR, "ar")).toEqual([4, 4]);
+  it("sets four values as cells of words, with no icon (5bd)", async () => {
+    expect(await cells(CELLS_EN)).toEqual([4, 0]);
+    expect(await cells(CELLS_AR, "ar")).toEqual([4, 0]);
   });
   it("keeps prose split by a dot as prose (follow-ups 3a)", async () => {
     const prose = "A bright corner villa with a private garden \u00B7 "
@@ -158,13 +158,12 @@ d("registration and the held rule (4nt)", () => {
         .not.toContain(id);
     }
   });
-  it("has the eight new icons, and the listing uses four", () => {
-    for (const k of ["bed", "bath", "area", "car", "key", "clock", "tag",
-      "web"]) expect(ICONS[k], k).toContain("<svg");
-    const html = pageOf(input({ family: "listing", copy: listCopy("en") }));
-    for (const k of ["bed", "bath", "area", "car"]) {
-      expect(html).toContain(ICONS[k]!);
+  it("draws no icon of an object beside the values (5bd)", () => {
+    for (const k of ["bed", "bath", "area", "car", "key"]) {
+      expect(ICONS[k], k).toBeUndefined();
     }
+    const html = pageOf(input({ family: "listing", copy: listCopy("en") }));
+    expect(html).not.toMatch(/class="cell"><svg/);
   });
   it("draws the badge, the price and both contact chips", () => {
     const html = pageOf(input({ family: "listing", copy: listCopy("en") }));

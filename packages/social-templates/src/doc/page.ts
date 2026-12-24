@@ -11,7 +11,6 @@ import { faceCss } from "./fonts";
 import { groundOf, isDarkGround, paletteOf, toneOf, type Palette }
   from "./palette";
 import { PAGE_CSS } from "./page-css";
-import { threadHtml } from "./thread";
 import { MARGIN, type DocBrand, type FrameDoc, type Line,
   type PictureDoc, type Screen } from "./types";
 
@@ -25,8 +24,6 @@ export interface FrameInput {
   photo?: string | null | undefined;
   business?: string | undefined;
   screens?: Screen[] | undefined;
-  /** Set on a set with a carried line: this frame's place in it. */
-  thread?: { at: number; of: number } | undefined;
   /** 1-based place in a carousel, for the `figure` slot. */
   index?: number | undefined;
 }
@@ -150,7 +147,7 @@ export function docPage(inp: FrameInput): string {
     + `${faceCss(inp.face ?? inp.brand.face ?? "sans")}\n`
     + `:root{--h:${inp.height}px}${PAGE_CSS}</style></head><body style="`
     + `background:${groundOf(p, inp.frame.ground)}">${pictureHtml(inp, p)}`
-    + `${rule}${threadHtml(inp.thread, inp.height, p.accent, ar)}`
+    + rule
     + `${stackHtml(inp, p)}${markHtml(inp, p)}${labelHtml(inp, p)}`
     + "</body></html>";
 }

@@ -12,6 +12,9 @@ edit of shot footage. The routes it competes with are in
 [NLE seats and routes](nle-seats-and-routes.md) and
 [batch from a template](../playbooks/batch-from-a-template.md).
 
+Code sets lettering, real figures and flat grounds; every picture in a
+client's film is real, generated or supplied, never drawn by code (5bc).
+
 ## The tool
 
 - **HyperFrames** (HeyGen): a video is HTML, CSS and seekable animation;

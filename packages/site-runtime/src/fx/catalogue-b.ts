@@ -98,7 +98,7 @@ export const FX_B: WebBlockDescriptor[] = [
     what: "The mount's own words drawn through a shader: a warp under " +
       "the pointer, an ASCII rendering or points that gather.",
     props: obj({
-      mode: pick("warp", ["warp", "ascii", "assemble"], "Which effect"),
+      mode: pick("warp", ["warp", "ascii"], "Which effect"),
       cell: num(8, 4, 24, "ASCII cell in px", "integer"),
       maxPoints: num(3000, 500, 6000, "Most points that gather",
         "integer"),

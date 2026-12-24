@@ -61,7 +61,7 @@ h3 { margin: 2px 0 0; font-size: clamp(24px, 3vw, 40px); font-weight: 400; }
 /* Never-list fixes: grain ground and choreographed entrances.
    Only transform and opacity animate. */
 body::before { content: ""; position: fixed; inset: 0; z-index: 4;
-  pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
+  pointer-events: none; opacity: 0.03; mix-blend-mode: multiply;
   background-image: url("./grain.svg"); }
 html { background: radial-gradient(120% 80% at 20% 0%, #f7e9d4, #ece4d8 55%,
   #dfd3c6); background-attachment: fixed; }

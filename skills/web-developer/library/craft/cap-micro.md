@@ -35,7 +35,7 @@ starter are in its `shots/` folder.
   in the linked sheets. Their feel comes from consistency. We add depth
   and spring only where they carry meaning, and add the calm path.
 - Honest gap: pointer light, press depth, the cursor companion and the
-  canvas are not on either reference; they are our additions.
+  rest of the press states are not on either reference; they are ours.
 
 ## Timing and easing scale
 
@@ -151,15 +151,11 @@ A 44 px ring lerped at 0.2 per frame (`src/cursor.ts`),
 shows the word. Use it only when a word helps ("Open", "Back", "Go").
 Fine pointers only; the native cursor stays; touch gets nothing.
 
-### Live canvas field
+### No canvas field
 
-Use once, as the hero's object when no scene is available: a grid of
-30 px ticks that turn toward the pointer and lengthen and redden within
-220 px (`src/field.ts`). 2D canvas (agent code that draws on one is
-refused; only the unchanged starter file passes), DPR cap 2, drifts when
-idle (so phones, with no pointer, still move), paused off screen.
-Reduced motion draws one settled frame. Text and action never wait for
-it.
+The hero is type and actions on a plain ground, or a real picture or
+film of the client. A field of ticks or lines drawn in code is a
+picture and is refused (5bc).
 
 ### View Transitions
 
@@ -213,7 +209,7 @@ and opacity never use it.
 - View transitions: group duration 0.001 s, old and new cross-fade
   200 ms, so the change is announced without travel.
 - Springs go through `move()`, which sets the end value at once.
-- Entrances drop to opacity; the canvas shows one still frame.
+- Entrances drop to opacity.
 
 ## Phone
 
@@ -221,7 +217,7 @@ Hover light is off for touch; on `pointerdown` the light lands at the
 finger. Hover rules sit inside `@media (hover: hover)` so a tap leaves
 no stuck hover. Targets are 50 px; `touch-action: manipulation`;
 `-webkit-tap-highlight-color: transparent`. Rows stack name over line;
-the canvas shrinks to 300 px and drifts; the header keeps three short
+the header keeps three short
 words. Check every width through `site_check`, never by eye alone.
 
 ## Responsiveness proof
@@ -240,7 +236,7 @@ software rendering but stay inside the limit.
 
 Per-control timing, curves and restraint match the references. Not
 matched: they have brand type, photography and content depth; the
-starter has a serif, a live canvas and real copy but no imagery, so a
+starter has a serif and real copy but no imagery, so a
 tier-1 page would add generated or photographed art. No atlas frames
 exist in the pack, so the comparison here is by measured behaviour only.
 

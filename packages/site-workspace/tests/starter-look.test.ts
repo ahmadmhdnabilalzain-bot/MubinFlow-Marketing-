@@ -46,16 +46,20 @@ function look(name: string, keepStandIn = false): string {
 }
 
 describe("an unchanged starter at the build", () => {
-  it.each(STARTERS)("builds %s", (name) => {
-    expect(look(name)).toBe("");
+  it.each(STARTERS.filter((n) => n !== "cap-gpgpu-starter"))(
+    "builds %s", (name) => {
+      expect(look(name)).toBe("");
+    });
+  it("refuses the particle cloud starter at the seed (5bc)", () => {
+    expect(() => look("cap-gpgpu-starter")).toThrow(/is refused/);
   });
   it.each(["cap-physics-starter", "spatial-starter"])(
     "refuses %s while it holds the stand-in model", (name) => {
       expect(look(name, true)).toMatch(/stand-in\.glb: refused/);
     });
   it("still checks a starter file the agent changed", () => {
-    look("cap-gpgpu-starter");
-    tree.write("src/lib/targets.js",
+    look("cap-camera-starter");
+    tree.write("src/rig/chrome.js",
       "c.getContext('2d').arc(0, 0, 9, 0, 6);\n");
     expect(() => lookBeforeBuild(tree, home)).toThrow(/2D canvas/);
   });

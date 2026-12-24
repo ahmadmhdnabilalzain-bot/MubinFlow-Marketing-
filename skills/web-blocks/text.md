@@ -36,8 +36,7 @@ WebGL; none, a data saver or reduced motion keeps the plain text.
 
 Props (JSON):
 
-- `mode` (string, default `warp`): Which effect. values: warp, ascii,
-  assemble
+- `mode` (string, default `warp`): Which effect. values: warp, ascii
 - `cell` (integer, default `8`): ASCII cell in px. values: 4 to 24
 - `maxPoints` (integer, default `3000`): Most points that gather. values:
   500 to 6000

@@ -48,6 +48,9 @@ export const DRAWN_BLOCKS = {
   'bg-retro': back('a screen, a radar or a grid'),
   'fluid-ink': back('ink in water'),
   electric: back('bolts of light'),
+  'particle-form': 'it draws its letters out of particles',
+  'glow-surfaces': 'it draws a light field and a glare band over a card',
+  'shader-ripples': shader('water'),
 };
 
 const solid = 'it draws a solid object in a shader';
@@ -62,12 +65,18 @@ export const DRAWN_VALUES = {
     glow: 'it draws arches in a shader',
     beams: shader('beams of light'), mesh: shader('a colour mesh'),
     noise: shader('a noise field'), grain: shader('a grain field') } },
+  'nav-fx': { prop: 'mode', values: {
+    gooey: 'it draws liquid blobs behind the menu' } },
+  'text-gl': { prop: 'mode', values: {
+    assemble: 'it draws the words out of points' } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
     DRAWN_CURSORS.map((c) => [c,
       'it draws an object, liquid or a creature in code'])) },
 };
-/** Ripples are light over a real picture only: the mount must hold one. */
-export const OVER_PICTURE = ['shader-ripples'];
+/** Effects over a real picture only: the mount must hold one. */
+export const OVER_PICTURE = ['distort-feedback', 'stylise-picture'];
+/** Cursors that only bend a real picture: the mount must hold one. */
+const LENS_CURSORS = ['liquid-glass', 'liquid-glass-trail', 'shockwave'];
 /** Pieces that hang pictures: without them the shader draws scenery. */
 const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
 
@@ -81,14 +90,10 @@ const propsOf = (m) => {
   try { return plain(JSON.parse(m.propsText || '{}')); } catch { return {}; }
 };
 
-/** A path is a symbol drawn in particles; only words are lettering. */
-const pathFaults = (props) => (String(props.path ?? '').trim()
-  ? [`particle-form: "path" refused, it draws a symbol in code; ${WHY}`]
-  : []);
-
-/** A light effect over nothing draws the scene itself. */
-function underFaults(m, files) {
-  if (!OVER_PICTURE.includes(m.id)) return [];
+/** An effect over nothing draws the picture itself. */
+function underFaults(m, files, props) {
+  if (!OVER_PICTURE.includes(m.id) && !(m.id === 'cursor-piece'
+    && LENS_CURSORS.includes(props.cursor))) return [];
   const own = [...m.inner.matchAll(/<img\b[^>]*\ssrc=["']([^"']+)["']/gi)]
     .some((x) => files.includes(x[1]));
   return own ? [] : [`${m.id}: refused without a real picture under it, `
@@ -128,8 +133,7 @@ export function drawnFaults(mounts, ctx = {}) {
     if (block) return [block];
     const props = propsOf(m);
     return [...valueFaults(m, props), ...layerFaults(m, props),
-      ...ribbonFaults(m, props), ...underFaults(m, ctx.files ?? []),
-      ...(m.id === 'particle-form' ? pathFaults(props) : [])];
+      ...ribbonFaults(m, props), ...underFaults(m, ctx.files ?? [], props)];
   });
 }
 /** Shape classes and solid maths: what builds an object in code. A

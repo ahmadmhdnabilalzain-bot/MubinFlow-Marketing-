@@ -1,5 +1,6 @@
 // A page through Chromium to a picture at the network's exact size, and
 // a check in the page that no text spills out of its box.
+import { assertNothingDrawn } from "./drawn";
 import { chromium, type Browser } from "playwright-core";
 import { findChromium } from "@payroll/marketing-site-look";
 import { pageOf } from "./page";
@@ -118,6 +119,7 @@ export async function launch(): Promise<Browser> {
 /** Renders one slide to `out` (.png or .jpg). */
 export async function renderSlide(inp: SlideInput, out: string,
   browser?: Browser, fam?: FamilyDef): Promise<Rendered> {
+  assertNothingDrawn(inp);
   const { w, h } = MARKETING_SHAPES[inp.shape];
   const b = browser ?? await launch();
   try {

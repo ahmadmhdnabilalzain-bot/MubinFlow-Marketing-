@@ -1543,7 +1543,7 @@
   ]},
   {"file":
    "geometric-pattern.md",
-   "hash":"d64df7d50c",
+   "hash":"02160b1809",
    "tags":[
    "pattern","repeat","star","line","constructing","texture","unit",
    "edges"
@@ -1552,9 +1552,9 @@
    [11,2,"When to use"],
    [24,2,"The families"],
    [38,2,"Construction"],
-   [61,2,"Tiling and repeat"],
-   [73,2,"Choosing"],
-   [87,2,"Texture and grain"]
+   [65,2,"Tiling and repeat"],
+   [77,2,"Choosing"],
+   [91,2,"Texture and grain"]
   ]},
   {"file":
    "grids.md",

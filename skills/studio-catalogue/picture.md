@@ -108,52 +108,6 @@ Worked example (frames 0 to 89):
 }
 ```
 
-## glow
-
-Use for: A soft pool of light drawn on a canvas, screened over the picture:
-warms a corner, lifts a product, or breathes slowly behind type. Also the
-reference for plugging a canvas drawing in as a component.
-Never for: Hiding a weak picture; strong colour that changes the brand
-colours; text legibility (the picture scrim does that).
-Languages: en and ar.
-
-Properties:
-
-- `x` (number, -0.5 to 1.5, default 0.5): Centre across the frame, 0 left to 1
-  right.
-- `y` (number, -0.5 to 1.5, default 0.5): Centre down the frame, 0 top to 1
-  bottom.
-- `radius` (number, 0.05 to 3, default 0.6): Radius as a share of the frame
-  width.
-- `color` (colour #rrggbb, default "#ffb35c"): Light colour.
-- `intensity` (number, 0 to 1, default 0.5): Peak strength, 0 to 1.
-- `breathe` (number, 0 to 0.5, default 0): Slow swell as a share of the
-  strength.
-- `period` (whole number, 20 to 600, default 90): Frames in one breath.
-- `fadeIn` (whole number, 0 to 120, default 0): Frames to fade in; 0 for a
-  cut.
-- `exitFrames` (whole number, 0 to 120, default 0): Frames of fade at the clip
-  end.
-
-Worked example (frames 0 to 89):
-
-```json
-{
-  "id": "example",
-  "component": "glow",
-  "from": 0,
-  "to": 89,
-  "props": {
-    "x": 0.7,
-    "y": 0.3,
-    "radius": 0.6,
-    "color": "#ffb35c",
-    "intensity": 0.5,
-    "fadeIn": 20
-  }
-}
-```
-
 ## mask-reveal
 
 Use for: A shape opens to show the picture: a rounded box, a circle or a slit
@@ -222,6 +176,58 @@ Worked example (frames 0 to 89):
     "originY": 0.5,
     "radius": 56,
     "line": 3
+  }
+}
+```
+
+## split-grid
+
+Use for: Two, three, four or six pictures in a grid that fills the frame,
+revealed tile by tile in reading order; one tile can then expand to the full
+frame. For ranges, before and after, and walls of customer pictures.
+Never for: More than six tiles (nothing is read); five tiles; tiles that need
+different gutters; text over the tiles.
+Languages: en and ar.
+
+Properties:
+
+- `sources` (text, required): Ids of the photographs, images or footage, in
+  tile order, separated by commas: 2, 3, 4 or 6 of them. Each id must be a
+  source of the composition.
+- `reveal` (one of mask | slide | scale, default "mask"): mask: each tile
+  opens from the reading-start side; slide: rises into place; scale: settles
+  from 104 per cent.
+- `reading` (one of ltr | rtl, default "ltr"): Reading direction: mirrors the
+  grid and the order, so the first tile is at the reading start.
+- `gutter` (number, 8 to 24, default 16): Pixels between tiles (the same
+  everywhere).
+- `margin` (number, 0 to 80, default 16): Pixels between the grid and the
+  frame edge.
+- `radius` (number, 0 to 40, default 24): Corner radius in pixels.
+- `tileFrames` (whole number, 6 to 30, default 12): Frames each tile takes to
+  arrive.
+- `stagger` (number, 2 to 4, default 3): Frames between one tile and the next.
+- `expand` (whole number, 0 to 6, default 0): Number of the tile that grows to
+  full frame; 0 for none.
+- `expandAt` (whole number, 0 to 600, default 60): Frame the expansion starts.
+- `expandFrames` (whole number, 6 to 45, default 15): Frames the expansion
+  takes.
+- `background` (colour #rrggbb, default "#101010"): Colour of the gutters.
+
+Worked example (frames 0 to 119):
+
+```json
+{
+  "id": "example",
+  "component": "split-grid",
+  "from": 0,
+  "to": 119,
+  "props": {
+    "sources": "scene,scene,scene,scene",
+    "reveal": "mask",
+    "stagger": 3,
+    "expand": 1,
+    "expandAt": 80
   }
 }
 ```

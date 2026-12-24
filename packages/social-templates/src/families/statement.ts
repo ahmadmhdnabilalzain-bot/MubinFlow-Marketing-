@@ -1,5 +1,5 @@
 // Statement: a conversation. The picture runs full bleed and the
-// headline is said in a speech bubble with a tail; the figure comes back
+// headline sits on a rounded plate; the figure comes back
 // as a small accent reply. Made for clinics and firms that explain.
 import type { FamilyDef } from "../types";
 
@@ -24,12 +24,7 @@ const css = `
 [dir=rtl] .fam-statement .reply{border-radius:48px 48px 48px 12px}
 .fam-statement .bubble{position:relative;margin:0 56px 84px;
   background:var(--g);border-radius:60px;padding:40px 54px}
-.fam-statement .bubble::after{content:"";position:absolute;bottom:-30px;
-  inset-inline-start:120px;width:64px;height:64px;background:var(--g);
-  transform:rotate(45deg);border-radius:0 0 14px 0}
-.fam-statement .bubble h1{color:var(--i);letter-spacing:-.02em;
-  text-decoration:underline wavy var(--a) 6px;text-underline-offset:16px;
-  text-decoration-skip-ink:none}
+.fam-statement .bubble h1{color:var(--i);letter-spacing:-.02em}
 .fam-statement .zoom{position:absolute;top:150px;inset-inline-end:56px;
   width:290px;height:290px;border-radius:50%;border:12px solid #fff;
   background-size:240%;background-position:50% 40%;filter:none;
@@ -81,7 +76,7 @@ data-if="body">{body}</p><span class="btn" data-if="cta">{cta}
 const story = `<div class="s story grain">${photo}${top}${say}</div>`;
 
 export const STATEMENT: FamilyDef = { id: "statement",
-  sector: "professional", look: "full-bleed picture, speech bubble",
+  sector: "professional", look: "full-bleed picture, words on a plate",
   latin: "bricolage", arabic: "kufi", css,
   boxes: { post: { w: 840, lines: 2, max: 96, min: 50 },
     cover: { w: 840, lines: 3, max: 112, min: 56 },

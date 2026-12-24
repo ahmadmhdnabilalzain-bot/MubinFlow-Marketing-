@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e75cf7b119",
+   "hash":"99f1f42450",
    "tags":[
    "planned","read","shot","playbooks","films","frameworks","every",
    "shoot"
@@ -181,7 +181,7 @@
   ]},
   {"file":
    "tharwa-production-plan.md",
-   "hash":"2b53da57ef",
+   "hash":"e837770795",
    "tags":[
    "date","call","books","evidence","filing","square","hessa","layout"
   ],"sections":[
@@ -1099,7 +1099,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"4984d1566e",
+   "hash":"f6f612e088",
    "tags":[
    "plan","line","steps","shot","estimate","attempt","every","route"
   ],"sections":[
@@ -1108,13 +1108,13 @@
    [12,2,"Inputs"],
    [19,2,"Where each craft decision lands"],
    [36,2,"Steps"],
-   [103,2,"Decision points"],
-   [121,2,"Quality gate"],
-   [127,2,"Output"],
-   [132,2,"Failure modes"],
-   [141,2,"Effort"],
-   [146,2,"Traps"],
-   [156,2,"Choosing"]
+   [105,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [129,2,"Output"],
+   [134,2,"Failure modes"],
+   [143,2,"Effort"],
+   [148,2,"Traps"],
+   [158,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

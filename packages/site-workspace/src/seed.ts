@@ -20,6 +20,8 @@ export const DRAWN_FILES: Record<string, RegExp> = {
   "blender-products-starter": /^(blender\/|public\/(models|posters)\/)/,
   "cap-perf-starter": /^public\/poster-\w+\.webp$/,
   "cap-depth-starter": /^public\/art\//,
+  // the whole starter is a cloud of particles drawn in code (5bc)
+  "cap-gpgpu-starter": /./,
 };
 const WHY = "objects are never drawn in code: ask the picture seat for a "
   + "generated picture or film, or use a supplied 3D model";

@@ -280,14 +280,11 @@ steps, by family. Open the file of the family you need.
   numbered image sequence or a video with alpha (a 3D render, a particle pass,
   a product cut-out) or a still, positioned, scaled and blended. Transparent
   pixels show what is behind.
-- [glow](picture.md#glow): A soft pool of light drawn on a canvas, screened
-  over the picture: warms a corner, lifts a product, or breathes slowly behind
-  type. Also the reference for plugging a canvas drawing in as a component.
 - [mask-reveal](picture.md#mask-reveal): A shape opens to show the picture: a
   rounded box, a circle or a slit grows from a point, a line or the
   reading-start edge, and the picture inside settles from a slightly larger
   scale. An optional line traces the edge as it opens.
-- [split-grid](picture-2.md#split-grid): Two, three, four or six pictures in a
+- [split-grid](picture.md#split-grid): Two, three, four or six pictures in a
   grid that fills the frame, revealed tile by tile in reading order; one tile
   can then expand to the full frame. For ranges, before and after, and walls
   of customer pictures.
@@ -428,13 +425,6 @@ steps, by family. Open the file of the family you need.
   of the picture, and can flatten the tones under them: a cel or comic-panel
   look.
 
-### Particles
-
-- [particles](particles.md#particles): Confetti that bursts and falls, dust
-  that drifts and glints, or sparks that fly and die, drawn on one canvas over
-  the picture. Seeded: the same seed is the same frames. The count never
-  passes the cap; clamp keeps every particle inside the safe zone.
-
 ### Filter-built transitions
 
 - [ripple](joins-fx.md#ripple-join): The picture ripples like water seen
@@ -454,12 +444,6 @@ steps, by family. Open the file of the family you need.
   squares, each opening from its own centre: in a wave across the frame, or as
   a checkerboard that fills one colour of squares and then the other. A crisp,
   playful change for retail, tech and product moments.
-
-### Baked 2D physics
-
-- [physics2d](physics2d.md#physics2d): Icons drop from above the frame, land,
-  bounce and stack on the floor of the canvas. The fall is worked out once,
-  frame by frame, and played back, so every render matches.
 
 ### Flow diagram
 

@@ -26,8 +26,8 @@ criteria (LEDGER 4mg).
    or the sign-in the buyer already uses beats a bare button (Voiceflow, Lindy,
    Decagon, Cal.com).
 3. The real product is in the first screen or just under it, with believable
-   sample content, cropped so it still reads on a phone; or a generated picture
-   of the mechanism with real figures set on it (Baseten, Dust).
+   sample content, cropped so it still reads on a phone; or a film of it
+   with real figures only; never drawn in code (5bc).
 4. Proof inside two screens: 12 or more named customer logos, or a count with a
    named quote (name, role, firm), or a third-party rating with its source.
    Later: cases and a review or quote band.
@@ -177,7 +177,7 @@ criteria (LEDGER 4mg).
 - The floor:
   1. A headline of one claim, 5 to 10 words, at 80 px or more.
   2. Two actions: one solid, one outline, both visible without scroll.
-  3. A generated picture of the product mechanism first, real figures on it.
+  3. The real product in the first screen, with its real figures on it.
   4. Customer tiles in the first two screens, square grid, same size.
   5. A mono face for labels so the page reads as technical.
   6. A closing band that repeats both actions.

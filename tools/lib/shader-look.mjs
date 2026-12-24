@@ -63,7 +63,8 @@ const uses = (text, names) => [...names].some((n) =>
 function ownPicture(s) {
   const outs = ['gl_FragColor', 'gl_FragData',
     ...[...s.matchAll(OUT)].map((m) => m[1])];
-  if (!uses(s, outs)) return false;
+  // a line patched into a real material (no main) is not a whole shader
+  if (!/\bvoid\s+main\s*\(/.test(s) || !uses(s, outs)) return false;
   const fed = new Set([...s.matchAll(FN)].filter((m) =>
     SAMPLE.test(bodyOf(s, m.index + m[0].length))).map((m) => m[1]));
   const takes = (expr) => SAMPLE.test(expr) || uses(expr, fed);

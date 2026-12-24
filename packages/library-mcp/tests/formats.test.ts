@@ -7,8 +7,8 @@ describe("export formats follow the shader package", () => {
     const offered = marketingOfferedFormats();
     expect(offered).toContain("html");
     for (const f of ["html", "react", "svelte"] as const) {
-      const r = shaders.marketingExportEffect("grain",
-        ["#101820", "#2d6bff"], { format: f });
+      const r = shaders.marketingExportEffect("tilt",
+        ["#101820", "#2d6bff"], { format: f, atlas: "a.jpg" });
       const real = r.format === f && (f === "html" ? r.html : r.code)
         .length > 0;
       expect(offered.includes(f), f).toBe(real);
@@ -16,9 +16,9 @@ describe("export formats follow the shader package", () => {
   });
   it("returns each format's own text for the same brand colours", () => {
     const col = ["#101820", "#2d6bff", "#ffee2d"];
-    const html = marketingExportAs("html", "beams", col)!;
-    const react = marketingExportAs("react", "beams", col)!;
-    const svelte = marketingExportAs("svelte", "beams", col)!;
+    const html = marketingExportAs("html", "tilt", col)!;
+    const react = marketingExportAs("react", "tilt", col)!;
+    const svelte = marketingExportAs("svelte", "tilt", col)!;
     expect(html).toContain("<script>");
     expect(react).toMatch(/import .*react/i);
     expect(svelte).toContain("<script");

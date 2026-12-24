@@ -11,14 +11,22 @@ import { WorkspaceTree } from "../src/tree";
 
 const SKILL = path.resolve(__dirname, "../../../skills/web-developer");
 const T = path.join(SKILL, "templates");
+// drawn whole, so no seed of it is made: its refusal is tested below
+const CLOUD = "cap-gpgpu-starter";
 const names = existsSync(T) ? readdirSync(T).filter((n) =>
-  n.endsWith("-starter")) : [];
+  n.endsWith("-starter") && n !== CLOUD) : [];
 const dir = mkdtempSync(path.join(tmpdir(), "sw-st-"));
 afterAll(() => rmSync(dir, { recursive: true, force: true }));
 
 describe.skipIf(names.length === 0)("the starters of the packs", () => {
   const src = packSource([{ id: "web-developer", dir: SKILL }]);
-  it.each(Object.keys(DRAWN_FILES))("%s leaves its drawn files", (n) => {
+  it("refuses the particle cloud starter whole (5bc)", () => {
+    const tree = new WorkspaceTree(path.join(dir, "cloud"));
+    expect(() => seed(tree, src,
+      "web-developer/templates/cap-gpgpu-starter")).toThrow(/is refused/);
+  });
+  it.each(Object.keys(DRAWN_FILES).filter((n) => n !== CLOUD))(
+    "%s leaves its drawn files", (n) => {
     const tree = new WorkspaceTree(path.join(dir, `drawn-${n}`));
     const r = seed(tree, src, `web-developer/templates/${n}`);
     expect(r.skipped.length).toBeGreaterThan(0);

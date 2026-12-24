@@ -3,8 +3,6 @@
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import type { Browser } from "playwright-core";
-import { placeOverlay, type OverlaySpec } from "../src/overlay";
-import { overlaySlide } from "../src/overlay-set";
 import { reflowPage, reflowSlide } from "../src/reflow";
 import { renderSlide } from "../src/render";
 import { realNameIn, renderTrend, type TrendInput } from "../src/trend";
@@ -45,12 +43,11 @@ describe("no page is left open when a step throws", () => {
       copy: EN }, out, browser)).rejects.toThrow("boom");
     expect(s.closed).toBe(s.opened);
   });
-  it("overlaySlide (the composing page)", async () => {
+  it("a slide asking for a drawn mark opens no page", async () => {
     const { s, browser } = fake(2);
-    const file = photo(path.dirname(out));
-    await expect(overlaySlide(slide, file, out, [{ layer: "circle",
-      anchor: "top-end" }], browser)).rejects.toThrow("boom");
-    expect(s.closed).toBe(s.opened);
+    const marked = { ...slide, overlay: [{ layer: "circle" }] };
+    await expect(renderSlide(marked, out, browser)).rejects.toThrow(/circle/);
+    expect(s.opened).toBe(0);
   });
 });
 
@@ -67,13 +64,6 @@ describe("the real-name check cannot be switched off", () => {
 });
 
 describe("numbers that are not numbers are refused", () => {
-  const spec = (size: number): OverlaySpec => ({ width: 1080, height: 1350,
-    lang: "en", headline: { x: 120, y: 480, w: 840, h: 280 },
-    ink: "#3A2417", accent: "#B4572B",
-    items: [{ layer: "burst", anchor: "top-end", size }] });
-  it("an overlay size of NaN", () => {
-    expect(() => placeOverlay(spec(Number.NaN))).toThrow(/size/);
-  });
   it("a reflow focus of NaN never reaches the CSS", () => {
     const html = reflowPage({ shape: "4:5", lang: "en", brand: BRAND,
       copy: EN, focus: { x: Number.NaN, y: 0.3 } });

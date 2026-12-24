@@ -24,7 +24,7 @@ export const liveOrders = {
     goals: 'Five Instagram posts over the next two weeks for our winter '
       + 'gifting range of hand-bound journals, brass bookmarks and tea '
       + 'tins. We want the posts to look designed, not just a photo with '
-      + 'a caption: a keepsake photo-card on warm paper for the journals; '
+      + 'a caption: the photograph on warm paper for the journals; '
       + 'one post that tests two headlines against two buttons; one '
       + 'meme-style caption post; one post that also works as a '
       + 'landscape picture for LinkedIn; a little hand-drawn doodle over '
@@ -49,9 +49,8 @@ export const liveOrders = {
     sector: 'gift and stationery shop, Al Karama, Dubai',
     goals: 'Two Instagram posts for our brass bookmarks and tea tins. '
       + 'On the first post we want a halftone print look on the picture '
-      + 'itself, before the words go over it. On the second we want a '
-      + 'little hand-drawn doodle over the finished post: a circle on '
-      + 'the right and a scribble underline below the headline. '
+      + 'itself, before the words go over it. On the second we want the '
+      + 'words plain and large, with nothing drawn over the post. '
       + ART('from warm ochre to deep terracotta')
       + ' The studio applies the print look over that artwork, so the '
       + 'finished first post shows print dots, in whatever colours the '

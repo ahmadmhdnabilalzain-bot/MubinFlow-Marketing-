@@ -189,7 +189,8 @@ export async function assemble(html, ctx) {
   const tag = `<meta http-equiv="Content-Security-Policy"\n content="${
     cspOf(hashes, wasm)}">\n<script src="${file}" defer\n integrity="${
     hash}"></script>`;
-  const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file);
+  const out = assembledFaults(head(done.html, tag), ctx.dir, lim, file,
+    ctx.files ?? []);
   return out.length ? { ok: false, faults: out } : { ok: true,
     html: head(done.html, tag), baked: made.baked, notes,
     blocks: [...new Set([...mounts.map((m) => m.id),
@@ -235,12 +236,17 @@ async function place(html, mounts, rows, ctx) {
   return { html: out, entries: [...entries], shapes, faults };
 }
 
+/** The page's pictures that are files of its folder. */
+const picturesIn = (html, dir) => [...html.matchAll(
+  /<img\b[^>]*\ssrc=["']([^"']+)["']/gi)].map((m) => m[1])
+  .filter((f) => !f.includes('..') && fs.existsSync(path.join(dir, f)));
+
 /** Why an assembled page is not kept: only our script, its hash, size. */
-export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME) {
+export function assembledFaults(html, dir, lim = LIMITS, name = RUNTIME,
+  files = picturesIn(html, dir)) {
   const bad = [];
   // the finished page holds no block that draws a picture from code
-  bad.push(...drawnFaults(parseMounts(html), { dir }).filter((f) =>
-    !f.startsWith('particle-form:')));
+  bad.push(...drawnFaults(parseMounts(html), { dir, files }));
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
     .filter((s) => !/\stype\s*=\s*["']?application\/ld\+json["'\s>]/i
       .test(`${s[1]} `));

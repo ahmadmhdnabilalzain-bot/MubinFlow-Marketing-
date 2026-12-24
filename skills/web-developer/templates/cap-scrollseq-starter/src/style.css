@@ -37,5 +37,5 @@ canvas.stage, video.stage { position: absolute; inset: 0; width: 100%;
 }
 /* Grain over the flat ground: depth without a gradient. */
 .pin::after { content: ""; position: absolute; inset: 0; z-index: 1;
-  pointer-events: none; opacity: .07; mix-blend-mode: multiply;
+  pointer-events: none; opacity: .03; mix-blend-mode: multiply;
   background-image: url(/grain.svg); }

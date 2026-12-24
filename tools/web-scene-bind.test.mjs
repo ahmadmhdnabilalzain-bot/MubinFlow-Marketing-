@@ -10,6 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { assemble } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
+import { stageFaults } from './lib/web-runtime/stage/checks.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wsb-'));
 const mount = (id, props, inner = '<p>Text</p>') =>
@@ -18,6 +19,10 @@ const mount = (id, props, inner = '<p>Text</p>') =>
 const page = (...m) => '<!doctype html>\n<html lang="en" dir="ltr"><head>'
   + `<title>T</title></head><body><h1>Hi</h1>${m.join('\n')}</body></html>`;
 const run = (...m) => assemble(page(...m), { dir: tmp(), files: [] });
+// refused on a page; its own value checks still name each mistake
+const own = async (props, inner = '<p>Text</p>') => (await stageFaults(
+  { id: 'scene-variables' }, props, inner, [], {})).join(' | ');
+const REFUSED = /scene-variables: it cannot be placed on a client page/;
 const say = async (...m) => (await run(...m)).faults?.join(' | ') ?? '';
 const V = [{ name: 'tint', kind: 'colour', colour: '#aa8855' },
   { name: 'glow', kind: 'number', min: 0, max: 2, default: 1 }];
@@ -38,45 +43,44 @@ test('the catalogue offers all eight events and the new variable parts',
       assert.ok(p[k], k);
   });
 
-test('a colour variable and a variant are placeable, a shader drawn by '
-  + 'code is refused beside them', async () => {
+test('page variables are refused, having no shader block to drive, as is '
+  + 'a shader drawn by code', async () => {
   const o = { variants: [{ name: 'night', set: [{ variable: 'tint',
     value: '#112233' }, { variable: 'glow', value: '0.4' }] }],
   variant: 'night' };
-  const r = await run(vars(o));
-  assert.equal(r.ok, true, JSON.stringify(r.faults));
+  assert.match(await say(vars(o)), REFUSED);
   assert.match(await say(mount('shader-aurora', {}, '<p>Hero</p>'),
     vars(o)), /shader-aurora: refused, its shader draws an aurora/);
 });
 
 test('colour, variant, map and source mistakes are refused in words',
   async () => {
-    assert.match(await say(vars({ variants: [{ name: 'a', set: [
-      { variable: 'tint', value: 'red' }] }] })), /needs a colour like/);
-    assert.match(await say(vars({ variants: [{ name: 'a', set: [
-      { variable: 'nope', value: '1' }] }] })), /not a variable/);
-    assert.match(await say(vars({ drives: 'shader-aurora', map: [
-      { variable: 'tint', setting: 'intensity' }] })),
-    /cannot drive intensity/);
-    assert.match(await say(vars({ drives: 'env-scene', map: [{
-      variable: 'glow', setting: 'intensity' }] })), /is not a shader block/);
-    assert.match(await say(vars({ map: [{ variable: 'glow',
-      setting: 'intensity' }] })), /name the shader block/);
-    assert.match(await say(vars({ source: 'clock' })),
+    const own2 = (more) => own({ variables: V, ...more });
+    const one = (variable, value) => ({ variants: [{ name: 'a',
+      set: [{ variable, value }] }] });
+    const map = (variable, setting) => [{ variable, setting }];
+    assert.match(await own2(one('tint', 'red')), /needs a colour like/);
+    assert.match(await own2(one('nope', '1')), /not a variable/);
+    assert.match(await own2({ drives: 'shader-aurora',
+      map: map('tint', 'intensity') }), /cannot drive intensity/);
+    assert.match(await own2({ drives: 'env-scene',
+      map: map('glow', 'intensity') }), /is not a shader block/);
+    assert.match(await own2({ map: map('glow', 'intensity') }),
+      /name the shader block/);
+    assert.match(await own2({ source: 'clock' }),
       /"sourceVariable" must name a number variable/);
-    assert.match(await say(vars({ source: 'clock',
-      sourceVariable: 'tint' })), /must name a number variable/);
+    assert.match(await own2({ source: 'clock', sourceVariable: 'tint' }),
+      /must name a number variable/);
   });
 
 test('audio needs a visible toggle and is refused without one', async () => {
   const props = { source: 'audio', sourceVariable: 'glow' };
-  assert.match(await say(vars(props)), /needs a visible toggle/);
-  const ok = await run(mount('scene-variables', { variables: V, ...props },
-    '<button type="button" data-mf-audio>Sound</button>'));
-  assert.equal(ok.ok, true, JSON.stringify(ok.faults));
-  const bare = await say(mount('scene-variables', { variables: V, ...props },
-    '<button data-mf-audio></button>'));
-  assert.match(bare, /needs a visible toggle/);
+  assert.match(await own({ variables: V, ...props }), /needs a visible toggle/);
+  const bare = '<button data-mf-audio></button>';
+  const worded = '<button type="button" data-mf-audio>Sound</button>';
+  assert.equal(await own({ variables: V, ...props }, worded), '');
+  assert.match(await own({ variables: V, ...props }, bare),
+    /needs a visible toggle/);
 });
 
 test('the new events are placeable', async () => {

@@ -19,8 +19,6 @@ const css = `
   color:var(--as)}
 .fam-menu .rule::before,.fam-menu .rule::after{content:"";flex:1;
   border-top:2px solid currentColor}
-.fam-menu .rule i{width:14px;height:14px;background:currentColor;
-  transform:rotate(45deg)}
 .fam-menu .band{flex:1;width:100%;border:2px solid var(--i);padding:10px;
   min-height:0}
 .fam-menu .band .ph{width:100%;height:100%}
@@ -64,7 +62,7 @@ const css = `
 
 const post = `<div class="s grain"><div class="frame">{brand}
 <span class="k" data-if="kicker">{kicker}</span>
-<div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
+<div class="rule"></div><h1 data-fit>{headline}</h1>
 <div class="band"><div class="ph" style="{bg}"></div><span class="seal"
 data-if="stat">{stat}</span></div>
 <p class="b" data-fit data-if="body">{body}</p>
@@ -73,26 +71,26 @@ data-if="stat">{stat}</span></div>
 const cover = `<div class="s cv"><div class="full" style="{bg}"></div>
 <div class="scrim-b"></div><div class="s" style="background:none;
 padding:56px"><div class="frame">{brand}<span class="k" data-if="kicker">
-{kicker}</span><div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
+{kicker}</span><div class="rule"></div><h1 data-fit>{headline}</h1>
 <span class="k">{icon:swipe}</span></div></div></div>`;
 
 const inner = `<div class="s grain"><div class="frame">
 <span class="num">{n}</span>
-<div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
+<div class="rule"></div><h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p>
 <div class="band"><div class="ph" style="{bg}"></div><span class="seal"
 data-if="stat">{stat}</span></div>
 <span class="k">{pair}</span></div></div>`;
 
 const closing = `<div class="s end grain"><div class="frame">{brand}
-<div class="rule"><i></i></div><span class="k" data-if="kicker">{kicker}
+<div class="rule"></div><span class="k" data-if="kicker">{kicker}
 </span><h1 data-fit>{headline}</h1><p class="b" data-fit data-if="body">
 {body}</p><span class="cta" data-if="cta">{cta}</span>
 <span class="k" data-if="handle">{handle}</span></div></div>`;
 
 const story = `<div class="s grain story"><div class="frame">{brand}
 <span class="k" data-if="kicker">{kicker}</span>
-<div class="rule"><i></i></div><h1 data-fit>{headline}</h1>
+<div class="rule"></div><h1 data-fit>{headline}</h1>
 <div class="band"><div class="ph" style="{bg}"></div><span class="seal"
 data-if="stat">{stat}</span></div>
 <p class="b" data-fit data-if="body">{body}</p>

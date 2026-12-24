@@ -71,9 +71,9 @@ test('a step that names a file the order lacks is refused in words', () => {
   assert.match(x.lottieNoFiles[0], /the order holds no client file/);
   assert.deepEqual(x.makeStill, []);
   assert.deepEqual(x.riveOk, []);
-  assert.deepEqual(x.riveSample, []);
+  assert.match(x.riveSample[0], /stock character is never offered/);
   assert.match(x.riveWrongKind[0], /is a lottie, not a rive/);
-  assert.match(x.riveGhost[0], /rive\.file is one of birb/);
+  assert.match(x.riveGhost[0], /a Rive file the client attached/);
   assert.deepEqual(x.glbOk, []);
   assert.match(x.glbGhost[0], /scene-3d\.file: "ghost"/);
   assert.match(x.glbNoName[0], /name the id of one of the order/);

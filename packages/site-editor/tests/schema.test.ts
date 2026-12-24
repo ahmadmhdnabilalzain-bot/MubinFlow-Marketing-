@@ -13,8 +13,8 @@ const key = (k: string) => /^colour\d+$/.test(k) ? "colour"
   : k === "title" ? "titleText" : k;
 
 describe("schema derivation, every preset", () => {
-  it("covers the three backgrounds and the ten offered effects", () => {
-    expect(MARKETING_EDITOR_PRESETS).toHaveLength(13);
+  it("covers the offered effects, all card effects", () => {
+    expect(MARKETING_EDITOR_PRESETS).toHaveLength(9);
   });
   for (const n of MARKETING_EDITOR_PRESETS) {
     it(`${n}: colours, ranges and defaults agree with the shader`, () => {
@@ -37,13 +37,14 @@ describe("schema derivation, every preset", () => {
     });
   }
   it("marks the preview-only controls as not exported", () => {
-    const s = marketingEditorSchema("beams");
+    const s = marketingEditorSchema("tilt");
     const pv = s.controls.filter((c) => !c.exported).map((c) => c.key);
     expect(pv.sort()).toEqual(["paused", "pointerX", "pointerY", "time"]);
   });
-  it("gives a card effect its picture toggle, a background none", () => {
+  it("gives a card effect its picture, and lists no background", () => {
     expect(marketingEditorSchema("gallery").atlas).toBe("atlas-cobalt.jpg");
-    expect(marketingEditorSchema("grain").atlas).toBeNull();
+    for (const n of ["grain", "mesh", "noise", "beams"])
+      expect(() => marketingEditorSchema(n as never)).toThrow(/drawn in code/);
   });
 });
 
@@ -60,13 +61,14 @@ describe("sections", () => {
         expect(k).toContain(w);
     }
   });
-  it("do not exist for a plain background", () => {
-    expect(() => marketingEditorSchema("mesh", true)).toThrow(/section/);
+  it("do not exist for a drawn background", () => {
+    expect(() => marketingEditorSchema("mesh", true))
+      .toThrow(/drawn in code/);
   });
 });
 
 describe("settings at the edge", () => {
-  const s = marketingEditorSchema("beams");
+  const s = marketingEditorSchema("tilt");
   it("rejects an unknown key, a wrong type and a bad colour", () => {
     expect(() => marketingEditorNormalise(s, { nope: 1 }))
       .toThrow(/unknown setting/);
@@ -83,13 +85,13 @@ describe("settings at the edge", () => {
 
 describe("export goes through marketingExportEffect", () => {
   it("is the same snippet for the same colours and options", () => {
-    const s = marketingEditorSchema("beams");
+    const s = marketingEditorSchema("tilt");
     const set = { colour1: "#112233", scrollRate: 1.25, maxDpr: 1,
       budget: false };
     const v = marketingEditorNormalise(s, set);
-    const want = marketingExportEffect("beams",
+    const want = marketingExportEffect("tilt",
       marketingEditorHexes(s, v), { scrollRate: 1.25, maxDpr: 1,
-        budget: false });
+        budget: false, atlas: s.atlas! });
     expect(marketingEditorExport(s, set).html).toBe(want.html);
     expect(want.html).toContain("1.25");
   });
@@ -98,7 +100,7 @@ describe("export goes through marketingExportEffect", () => {
     expect(marketingEditorExport(s, {}).html).toContain("atlas-cobalt.jpg");
   });
   it("makes a section page with the edited words, escaped", () => {
-    const s = marketingEditorSchema("beams", true);
+    const s = marketingEditorSchema("tilt", true);
     const out = marketingEditorExport(s, { title: "A <b>&</b> B",
       layout: "full" });
     expect(out.kind).toBe("page");

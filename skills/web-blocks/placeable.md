@@ -125,7 +125,8 @@ volume:number=0.6, cues:array=[], chapters:array=[] sound behind a visible
 toggle; the build makes the files. props.cues: [{id, voice: tick|chime|low|rise
 (or src: a sound file of the order), on: click|hover with selector, or
 enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
-scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
+scroll, props.bed: a sound file of the order for the bed. Budget: 6.0 KB gzip.
+RTL: yes.
 - bento-grid: A feature grid of unequal cards: the first is large, the last row
 is always full; one column on a phone, two on a tablet, four on a desktop.
 props: none three or more children, each one card; the first is the large one;
@@ -171,9 +172,9 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 26 slugs in
-skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
-KB gzip. RTL: yes.
+- cursor-piece: A cursor. props: cursor:<one of the 11 slugs in
+skills/web-blocks/enums.md#cursor-piece>="dot-ring", tune:object={}. Budget:
+42.0 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
 cone (tri) light and shadows cast from a depth map. props: <11 props in
 skills/web-blocks/enums.md#depth-relight> the mount holds <img src=(a file of
@@ -210,9 +211,6 @@ skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
 height alt>; expand: children each hold <img alt> and a <figcaption>; panels:
 children are <div class=fx-panel> with a <button> and a <div class=fx-body>.
 Budget: 3.5 KB gzip. RTL: yes.
-- glow-surfaces: A soft spotlight or a glare band that follows the pointer over
-a card; its strength is capped so the text stays legible. props: <5 props in
-skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
 - hero: The opening of a page: the headline, one line of support, the actions,
 and a picture of the order beside them when there is one. Use it once, at the
 very top of the page, to say what the business does and what to do next. props:
@@ -247,12 +245,6 @@ alt="..."> per image layer, one <video src="an order clip"> per video layer, one
 is never drawn in code; a layer may name an effect id (gaussian-blur, bloom...);
 a layer has only id, kind, colour, blend, opacity and effect: no src, its
 picture is the next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
-- live-cursors: Visitors on the same page see each other's pointers as small
-rings that glide; no storage, off until the order turns it on. props:
-on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
-the main content; props.on must be true and a relay must answer at props.relay
-on the site's own host (none is placed for you); only rings, no names. Budget:
-3.0 KB gzip. RTL: yes.
 - mark-3d: Extrudes the client's own flat SVG mark into a 3D model, holes kept,
 and shows it turning on a light rig. props: <4 props in
 skills/web-blocks/enums.md#mark-3d> FALLBACK: the client's mark as <img src="an
@@ -271,9 +263,9 @@ the mount's words as real HTML are drawn from a font atlas made from the brand
 font; props.text must equal them; props.font is an optional .ttf or .otf of the
 order; give the mount a height. Budget: 5.0 KB gzip. RTL: yes.
 - nav-fx: A menu effect on the mount's own <nav>: a dock that swells under the
-pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
-max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
-the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
+pointer, or rows that flow. props: mode:dock|flowing="dock", max:number=1.7,
+radius:number=140, repeat:integer=4, blur:number=9 the mount is the <nav>; its
+<a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
 - open-hours: Says whether the business is open now, by the clock in Dubai, and
 marks today in the client's own table of hours. props: none one element a day
 with data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed),
@@ -286,12 +278,6 @@ skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
 data-face=back; tear: the mount is the card with a stub on its start edge;
 corner: the mount is the sticker whose corner peels; props.flap is a grey or
 brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
-- particle-form: Particles that form a word (lettering only, shaped at build
-time), scatter from the pointer and flow home. props: <8 props in
-skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB gzip. RTL: yes. Rule:
-Place it only when the concept asks for it, and only to form the brand's own
-word or mark (the `word` prop) or the content; particles never fill a section as
-a field (owner ban 4se).
 - path-scrub: A line drawn down the page through its milestones as the visitor
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of
@@ -319,11 +305,6 @@ specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
 "duration":400}] writes --mf-<param> on the mount (a number from "from" to
 "to"); style the mount's children with it, e.g.
 style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
-- scene-variables: Named number, colour and switch variables with variants that
-drive a shader block from a page control, a clock or the microphone. props: <8
-props in skills/web-blocks/enums.md#scene-variables> writes --mf-v-<name> on the
-mount; an <input type=range data-mf-set=<name>> in the mount drives it; use
-var(--mf-v-<name>,<value>). Budget: 1.0 KB gzip. RTL: yes.
 - screen-device: A video on the screen of a 3D device, with a poster where video
 or WebGL is missing. props: <6 props in
 skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
@@ -333,8 +314,6 @@ folder:string="assets/seq", alt:string="Product". Budget: 3.0 KB gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: none. Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
-- shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
-skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.
@@ -381,9 +360,9 @@ text, once. props: duration:integer=900, order:start|random="start" the mount's
 own words settle from scrambled letters. Budget: 2.8 KB gzip. RTL: yes.
 - text-gl: The mount's own words drawn through a shader: a warp under the
 pointer, an ASCII rendering or points that gather. props:
-mode:warp|ascii|assemble="warp", cell:integer=8, maxPoints:integer=3000 the
-mount's own words are drawn through a shader; keep them short. Budget: 5.0 KB
-gzip. RTL: yes.
+mode:warp|ascii="warp", cell:integer=8, maxPoints:integer=3000 the mount's own
+words are drawn through a shader; keep them short. Budget: 5.0 KB gzip. RTL:
+yes.
 - text-glyph: The mount's own words jitter as faint ghost copies and settle, or
 wipe on as a hairline outline and fill. No colour split, no gradient. props:
 mode:split|outline="split", seconds:number=1, shift:integer=3 split: the words'
@@ -437,10 +416,11 @@ FALLBACK: <label><input type="checkbox" checked> client label</label>. Budget:
 - ui-micro-tooltip: A small tooltip control, English and Arabic. props: +micro
 FALLBACK: <button>client words</button><span>client tip</span>. Budget: 3.5 KB
 gzip. RTL: yes.
-- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS.
-props: <5 props in skills/web-blocks/enums.md#ui-motion-piece> FALLBACK:
+- ui-motion-piece: Small motion pieces (the id prop) as plain HTML and CSS. A
+wait shows the shape of what comes with one slow sweep of light, never dots or a
+wheel. props: <5 props in skills/web-blocks/enums.md#ui-motion-piece> FALLBACK:
 <p>client words</p>; glow-card: two lines; chart-bars: <ul><li
-data-value="0-100">client name</li></ul>; orb, thinking, loader-dots and
+data-value="0-100">client name</li></ul>; the loaders, orb, thinking and
 assistant-pill are refused (bans). Budget: 1.0 KB gzip. RTL: yes.
 - video-fx-clip: Bakes a clip with a film move (the preset prop) into an H.264
 MP4 the page plays. props: preset:slit-scan|trace|vhs|motion-blur|crt="vhs",

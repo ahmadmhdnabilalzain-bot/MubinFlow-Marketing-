@@ -1,9 +1,9 @@
 // The design step of a social order (LEDGER 4vy, cap map group
 // social-static): a post the writer asked to have designed is laid by the
 // social-templates families instead of left a plain picture. The maker's
-// spec (family, headline runs, look, overlay, trend, sizes, variants,
-// loop) is drawn here, in order: look on the picture, then the layout,
-// then the overlay, then the other sizes, the variants and the loop.
+// spec (family, headline runs, look, trend, sizes, variants, loop) is
+// drawn here, in order: look on the picture, then the layout, then the
+// other sizes, the variants and the loop. No mark is drawn over it (5bd).
 // `pN.png` is the finished post in the order's main language; with two
 // languages, `pN-ar.png` is the Arabic one.
 import fs from 'node:fs';
@@ -31,29 +31,8 @@ function slideOf(d, lang, brand, family, file, business, proof) {
 
 async function drawMain(t, b, d, lang, ctx, out) {
   const { brand, family, art, business, proof } = ctx;
-  if (d.trend) {
-    const base = { shape: d.shape ?? '4:5', lang, brand, business,
-      caption: d.copy[lang].headline, ...(d.trend.reply?.[lang]
-        ? { reply: d.trend.reply[lang] } : {}),
-    allowNames: d.trend.allowNames };
-    const cells = d.trend.format === 'grid' ? d.trend.labels[lang].map(
-      (label) => ({ label, photo: art })) : undefined;
-    const r = await t.marketingRenderTrend({ ...base, format:
-      d.trend.format, photo: art, ...(cells ? { cells } : {}) }, out, b);
-    return { r, inp: null };
-  }
   const inp = slideOf(d, lang, brand, family, art, business, proof);
-  return { r: await t.marketingRenderSlide(inp, out, b), inp };
-}
-
-async function overlayOn(t, b, d, inp, out) {
-  if (!d.overlay?.length || !inp) return [];
-  const tmp = `${out}.base.png`;
-  fs.renameSync(out, tmp);
-  const r = await t.marketingOverlaySlide(inp, tmp, out, d.overlay, b);
-  fs.rmSync(tmp);
-  return r.placed.map((p) => ({ layer: p.layer, asked: p.anchor,
-    used: p.at, moved: p.moved }));
+  return t.marketingRenderSlide(inp, out, b);
 }
 
 async function sizesOf(t, b, d, lang, ctx, dir, id) {
@@ -123,13 +102,13 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
   business, io = {}, languages = languagesOf() }) {
   const faults = await designFaults(d, { proof, languages });
   if (faults.length) return { ok: false, reasons: faults };
+  if (d.trend) return { ok: false, reasons: ['a trend post has no stock '
+    + 'layout (4tj): the designer lays it out, like every post'] };
   const { t } = await libs();
   const b = await t.marketingLaunch();
   try {
-    const family = d.family ?? d.variants?.families?.[0]
-      ?? (d.trend ? 'trend' : null);
-    if (!family) return { ok: false, reasons: ['a design needs a family '
-      + '(or a trend layout)'] };
+    const family = d.family ?? d.variants?.families?.[0];
+    if (!family) return { ok: false, reasons: ['a design needs a family'] };
     const artFile = path.join(dir, `${id}-art.png`);
     const looked = d.look && !standIn ? await (io.look ?? lookOn)(art,
       d.look) : null;
@@ -143,11 +122,9 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
         : 'not applied') : null };
     for (const lang of languages) {
       const f = path.join(dir, `${id}${fileTag(lang, languages)}.png`);
-      const { r, inp } = await drawMain(t, b, d, lang, ctx, f);
+      const r = await drawMain(t, b, d, lang, ctx, f);
       if (r.overflow.length) return { ok: false, reasons: [`${lang} `
         + `slide: ${r.overflow.join('; ')}`] };
-      const placed = await overlayOn(t, b, d, inp, f);
-      if (lang === languages[0]) rec.overlay = placed;
       files.push(path.basename(f));
       rec.sizes = [...(rec.sizes ?? []), ...await sizesOf(t, b, d, lang,
         ctx, dir, id)];
@@ -164,7 +141,6 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     rec.loop = await loopOf(d, path.join(dir, `${id}.png`), dir, id,
       ctx.brand);
     if (rec.loop) files.push(rec.loop.mp4);
-    if (d.trend) rec.trend = d.trend.format;
     return { ok: true, files, design: rec };
   } catch (e) {
     return { ok: false, reasons: [String(e?.message ?? e)] };

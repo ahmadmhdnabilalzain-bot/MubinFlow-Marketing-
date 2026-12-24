@@ -19,7 +19,7 @@ try {
 
 const PAGE = '<!doctype html><html lang="en" dir="ltr"><head>'
   + '<meta charset="utf-8"><title>T</title></head><body>'
-  + '<div data-mf-block="particle-form" style="min-height:240px">'
+  + '<div data-mf-block="text-gl" style="min-height:240px">'
   + '<p>Words stay readable.</p></div></body></html>';
 
 const serve = (dir) => new Promise((ok) => {

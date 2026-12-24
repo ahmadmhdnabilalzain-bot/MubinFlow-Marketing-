@@ -4,7 +4,7 @@
 // uniform it drives (u_scroll, u_mouse, u_tex). Each control says
 // whether the exported snippet carries it ("exported") or it only
 // shapes the preview.
-import { MARKETING_DEMOS, MARKETING_OFFERED_EFFECTS, PRESET_NAMES,
+import { MARKETING_DEMOS, MARKETING_OFFERED_PRESETS,
   buildPreset, marketingAtlasFile, marketingDrawnReason,
   type MarketingDemoSpec, type PresetName }
   from "@payroll/marketing-site-shaders";
@@ -29,8 +29,8 @@ export type MarketingEditorValue = string | number | boolean;
 export type MarketingEditorSettings = Record<string, MarketingEditorValue>;
 
 const BACKGROUND_HEXES = ["#10151c", "#2b3fff", "#f4f2ee"];
-export const MARKETING_EDITOR_PRESETS: readonly PresetName[] = [
-  ...PRESET_NAMES, ...MARKETING_OFFERED_EFFECTS];
+export const MARKETING_EDITOR_PRESETS: readonly PresetName[] =
+  MARKETING_OFFERED_PRESETS;
 
 const spec = (n: PresetName): MarketingDemoSpec | undefined =>
   MARKETING_DEMOS.find((d) => d.name === n);

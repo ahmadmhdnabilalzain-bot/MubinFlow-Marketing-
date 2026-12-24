@@ -19,6 +19,9 @@ import { RECIPES } from './lib/texture/recipes.mjs';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const LAB = path.join(HERE, '..', 'lab', 'w-texture-pack');
 const WORKER = path.join(HERE, 'lib', 'texture', 'worker.mjs');
+// the recipes stay for their tests; the command line makes no pack
+export const REFUSED = 'texture pack refused: it draws textures in code; '
+  + 'use a generated picture or the client\'s own material (5bc)';
 
 export function parseArgs(argv) {
   const o = { out: path.join(os.tmpdir(), 'mubinflow-texture-pack'),
@@ -89,6 +92,8 @@ async function main() {
     for (const r of RECIPES) console.log(`${r.id}\t${r.family}\t${r.name}`);
     return;
   }
+  // a texture drawn by code is a picture: no pack is made (5bc)
+  if (REFUSED) throw new Error(REFUSED);
   const ids = opts.only ?? all;
   for (const id of ids) if (!all.includes(id)) throw new Error(`no ${id}`);
   const groups = Array.from({ length: Math.min(opts.jobs, ids.length) },

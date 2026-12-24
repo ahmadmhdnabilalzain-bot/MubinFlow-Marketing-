@@ -1,0 +1,148 @@
+# live scripts after the change
+== parity-shader-pointer
+assembled pointer=off: ok=true
+assembled pointer=follow: ok=true
+assembled pointer=hold: ok=true
+390px normal pointer=off: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px normal pointer=follow: {"consoleErrors":0,"leftVsRight":{"differing":567,"of":960,"l1":21845},"restVsLeft":{"differing":282,"of":960,"l1":8839},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px normal pointer=hold: {"consoleErrors":0,"leftVsRight":{"differing":567,"of":960,"l1":21845},"restVsLeft":{"differing":282,"of":960,"l1":8839},"afterLeaveVsRest":{"differing":347,"of":960,"l1":13741}}
+1440px normal pointer=off: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px normal pointer=follow: {"consoleErrors":0,"leftVsRight":{"differing":567,"of":960,"l1":21845},"restVsLeft":{"differing":282,"of":960,"l1":8839},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px normal pointer=hold: {"consoleErrors":0,"leftVsRight":{"differing":567,"of":960,"l1":21845},"restVsLeft":{"differing":282,"of":960,"l1":8839},"afterLeaveVsRest":{"differing":347,"of":960,"l1":13741}}
+390px reduced-motion pointer=off: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px reduced-motion pointer=follow: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px reduced-motion pointer=hold: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=off: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=follow: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+1440px reduced-motion pointer=hold: {"consoleErrors":0,"leftVsRight":{"differing":0,"of":960,"l1":0},"restVsLeft":{"differing":0,"of":960,"l1":0},"afterLeaveVsRest":{"differing":0,"of":960,"l1":0}}
+390px touch tap (hold mode): leans for about 1.6 s, then lets go: {"restVsTapped":{"differing":424,"of":960,"l1":16942},"restAfter3s":{"differing":0,"of":960,"l1":0},"consoleErrors":0}
+== parity-scene-bind
+assembled A: ok=true; blocks: shader-ripples, scene-variables
+assembled AUDIO: ok=true; blocks: scene-variables
+assembled E: ok=true; blocks: scene-events
+390px normal shader+variables: {"consoleErrors":0,"errors":[],"frameBefore":[117,86,47],"frameAfterNight":[26,50,90],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":true,"glowSamples":["0.754106194333988","1.5238362990968874"]}
+390px normal microphone toggle: {"consoleErrors":0,"before":{"pressed":"false","disabled":false},"glow":["0.6","0.4167662377450981","0.2758762254901961"],"pressedAfter":"true"}
+390px normal events: {"consoleErrors":0,"rest":{"mx":50,"st":11.100000000000001,"bp":1,"sc":0},"afterStages":{"mx":50,"st":20,"bp":1,"sc":0},"pointerRight":{"mx":90,"st":20,"bp":1,"sc":90},"pointerLeft":{"mx":10,"st":20,"bp":1,"sc":10}}
+1440px normal shader+variables: {"consoleErrors":0,"errors":[],"frameBefore":[108,75,38],"frameAfterNight":[17,39,81],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":true,"glowSamples":["0.9364184856435724","1.420297504553143"]}
+1440px normal microphone toggle: {"consoleErrors":0,"before":{"pressed":"false","disabled":false},"glow":["0.6","0.34424632352941176","0.26468137254901963"],"pressedAfter":"true"}
+1440px normal events: {"consoleErrors":0,"rest":{"mx":50,"st":5.533333333333331,"bp":5,"sc":0},"afterStages":{"mx":50,"st":20,"bp":5,"sc":0},"pointerRight":{"mx":90,"st":20,"bp":5,"sc":90},"pointerLeft":{"mx":10,"st":20,"bp":5,"sc":10}}
+390px reduced-motion shader+variables: {"consoleErrors":0,"errors":[],"frameBefore":[116,84,45],"frameAfterNight":[37,65,104],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":false,"glowSamples":["0.6","0.6"]}
+390px reduced-motion microphone toggle: {"consoleErrors":0,"before":{"pressed":"false","disabled":true},"glow":["0.6"],"pressedAfter":"false"}
+390px reduced-motion events: {"consoleErrors":0,"rest":{"mx":50,"st":20,"bp":1,"sc":0},"afterStages":{"mx":50,"st":20,"bp":1,"sc":0},"pointerRight":{"mx":50,"st":20,"bp":1,"sc":0},"pointerLeft":{"mx":50,"st":20,"bp":1,"sc":0}}
+1440px reduced-motion shader+variables: {"consoleErrors":0,"errors":[],"frameBefore":[107,74,37],"frameAfterNight":[20,43,85],"colourFramesDiffer":true,"tint":"#1b3a8a","clockMoved":false,"glowSamples":["0.6","0.6"]}
+1440px reduced-motion microphone toggle: {"consoleErrors":0,"before":{"pressed":"false","disabled":true},"glow":["0.6"],"pressedAfter":"false"}
+1440px reduced-motion events: {"consoleErrors":0,"rest":{"mx":50,"st":20,"bp":5,"sc":0},"afterStages":{"mx":50,"st":20,"bp":5,"sc":0},"pointerRight":{"mx":50,"st":20,"bp":5,"sc":0},"pointerLeft":{"mx":50,"st":20,"bp":5,"sc":0}}
+390px touch (ignore rule): a tap does not move mouseMove or scrub: {"mx":50,"sc":0}
+== web-reach-stage
+
+===== stage-a: cloth-layer, depth-relight, blur-lens-effects, distort-effects, distort-feedback
+runtime 73645 bytes, gzip 27198, declared 29500
+
+390 px, normal: console errors 0
+  frames: draws 174, frames that drew 56, in the last second 24; mounted 5/5, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 58 chars, 390x261px, shown true, data {"mfBlock":"cloth-layer","mfAt":"0","mfProps":"{\"cols\":24,\"rows\":16,\"pins\":\"top\",\"gravity\":9,\"slack\":0.1,\"damping\":0.98}","mfState":"mounted","video":null}
+  depth-relight: state mounted, canvases 1, text 60 chars, 390x261px, shown true, data {"mfBlock":"depth-relight","mfAt":"1","mfProps":"{\"light\":\"point\",\"angle\":30,\"colour\":\"#ffeecc\",\"lightX\":0.3,\"lightY\":0.25,\"heightScale\":0.08,\"strength\":0.03,\"focus\":0.5,\"bump\":1,\"reach\":0.2,\"soft\":0.5}","mfState":"mounted","video":null}
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 390x261px, shown true, data {"mfBlock":"blur-lens-effects","mfAt":"2","mfProps":"{\"effect\":\"bloom\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-effects: state mounted, canvases 1, text 62 chars, 390x261px, shown true, data {"mfBlock":"distort-effects","mfAt":"3","mfProps":"{\"effect\":\"distort-swirl\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-feedback: state mounted, canvases 1, text 63 chars, 390x261px, shown true, data {"mfBlock":"distort-feedback","mfAt":"4","mfProps":"{\"decay\":0.9,\"zoom\":1.01,\"rotate\":1.5,\"inject\":0.35,\"colour\":\"#ffffff\",\"radius\":0.05}","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 15, frames that drew 0, in the last second 0; mounted 5/5, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 58 chars, 390x261px, shown true, data {"mfBlock":"cloth-layer","mfAt":"0","mfProps":"{\"cols\":24,\"rows\":16,\"pins\":\"top\",\"gravity\":9,\"slack\":0.1,\"damping\":0.98}","mfState":"mounted","video":null}
+  depth-relight: state mounted, canvases 1, text 60 chars, 390x261px, shown true, data {"mfBlock":"depth-relight","mfAt":"1","mfProps":"{\"light\":\"point\",\"angle\":30,\"colour\":\"#ffeecc\",\"lightX\":0.3,\"lightY\":0.25,\"heightScale\":0.08,\"strength\":0.03,\"focus\":0.5,\"bump\":1,\"reach\":0.2,\"soft\":0.5}","mfState":"mounted","video":null}
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 390x261px, shown true, data {"mfBlock":"blur-lens-effects","mfAt":"2","mfProps":"{\"effect\":\"bloom\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-effects: state mounted, canvases 1, text 62 chars, 390x261px, shown true, data {"mfBlock":"distort-effects","mfAt":"3","mfProps":"{\"effect\":\"distort-swirl\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-feedback: state mounted, canvases 0, text 63 chars, 390x261px, shown true, data {"mfBlock":"distort-feedback","mfAt":"4","mfProps":"{\"decay\":0.9,\"zoom\":1.01,\"rotate\":1.5,\"inject\":0.35,\"colour\":\"#ffffff\",\"radius\":0.05}","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 58 chars, 390x261px, shown true
+  depth-relight: state null, canvases 0, text 60 chars, 390x261px, shown true
+  blur-lens-effects: state null, canvases 0, text 64 chars, 390x261px, shown true
+  distort-effects: state null, canvases 0, text 62 chars, 390x261px, shown true
+  distort-feedback: state null, canvases 0, text 63 chars, 390x261px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 73, frames that drew 22, in the last second 3; mounted 5/5, runtime says reduced=false
+  cloth-layer: state mounted, canvases 1, text 58 chars, 1440x792px, shown true, data {"mfBlock":"cloth-layer","mfAt":"0","mfProps":"{\"cols\":24,\"rows\":16,\"pins\":\"top\",\"gravity\":9,\"slack\":0.1,\"damping\":0.98}","mfState":"mounted","video":null}
+  depth-relight: state mounted, canvases 1, text 60 chars, 1440x792px, shown true, data {"mfBlock":"depth-relight","mfAt":"1","mfProps":"{\"light\":\"point\",\"angle\":30,\"colour\":\"#ffeecc\",\"lightX\":0.3,\"lightY\":0.25,\"heightScale\":0.08,\"strength\":0.03,\"focus\":0.5,\"bump\":1,\"reach\":0.2,\"soft\":0.5}","mfState":"mounted","video":null}
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 1440x792px, shown true, data {"mfBlock":"blur-lens-effects","mfAt":"2","mfProps":"{\"effect\":\"bloom\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-effects: state mounted, canvases 1, text 62 chars, 1440x792px, shown true, data {"mfBlock":"distort-effects","mfAt":"3","mfProps":"{\"effect\":\"distort-swirl\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-feedback: state mounted, canvases 1, text 63 chars, 1440x792px, shown true, data {"mfBlock":"distort-feedback","mfAt":"4","mfProps":"{\"decay\":0.9,\"zoom\":1.01,\"rotate\":1.5,\"inject\":0.35,\"colour\":\"#ffffff\",\"radius\":0.05}","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 15, frames that drew 0, in the last second 0; mounted 5/5, runtime says reduced=true
+  cloth-layer: state mounted, canvases 1, text 58 chars, 1440x792px, shown true, data {"mfBlock":"cloth-layer","mfAt":"0","mfProps":"{\"cols\":24,\"rows\":16,\"pins\":\"top\",\"gravity\":9,\"slack\":0.1,\"damping\":0.98}","mfState":"mounted","video":null}
+  depth-relight: state mounted, canvases 1, text 60 chars, 1440x792px, shown true, data {"mfBlock":"depth-relight","mfAt":"1","mfProps":"{\"light\":\"point\",\"angle\":30,\"colour\":\"#ffeecc\",\"lightX\":0.3,\"lightY\":0.25,\"heightScale\":0.08,\"strength\":0.03,\"focus\":0.5,\"bump\":1,\"reach\":0.2,\"soft\":0.5}","mfState":"mounted","video":null}
+  blur-lens-effects: state mounted, canvases 1, text 64 chars, 1440x792px, shown true, data {"mfBlock":"blur-lens-effects","mfAt":"2","mfProps":"{\"effect\":\"bloom\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-effects: state mounted, canvases 1, text 62 chars, 1440x792px, shown true, data {"mfBlock":"distort-effects","mfAt":"3","mfProps":"{\"effect\":\"distort-swirl\",\"params\":{}}","mfState":"mounted","video":null}
+  distort-feedback: state mounted, canvases 0, text 63 chars, 1440x792px, shown true, data {"mfBlock":"distort-feedback","mfAt":"4","mfProps":"{\"decay\":0.9,\"zoom\":1.01,\"rotate\":1.5,\"inject\":0.35,\"colour\":\"#ffffff\",\"radius\":0.05}","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  cloth-layer: state null, canvases 0, text 58 chars, 1440x792px, shown true
+  depth-relight: state null, canvases 0, text 60 chars, 1440x792px, shown true
+  blur-lens-effects: state null, canvases 0, text 64 chars, 1440x792px, shown true
+  distort-effects: state null, canvases 0, text 62 chars, 1440x792px, shown true
+  distort-feedback: state null, canvases 0, text 63 chars, 1440x792px, shown true
+
+weight (gzip, every file of the build): 112762 bytes (110 KiB) in 3 files
+  index.html: 2450 bytes, gzip 1016
+  mf-runtime.js: 73645 bytes, gzip 27198
+
+===== stage-b: scene-events, scene-variables
+runtime 24698 bytes, gzip 9824, declared 5000
+
+390 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=false
+  scene-events: state mounted, canvases 0, text 63 chars, 390x120px, shown true, data {"mfBlock":"scene-events","mfAt":"0","mfProps":"{\"specs\":[{\"kind\":\"scrollInView\",\"param\":\"amount\",\"from\":0,\"to\":1,\"duration\":400}]}","mfState":"mounted","video":null}
+  scene-variables: state mounted, canvases 0, text 13 chars, 390x120px, shown true, data {"mfBlock":"scene-variables","mfAt":"1","mfProps":"{\"variant\":\"\",\"variants\":[],\"drives\":\"\",\"map\":[],\"source\":\"none\",\"sourceVariable\":\"\",\"period\":8,\"variables\":[{\"name\":\"glow\",\"kind\":\"number\",\"min\":0,\"max\":1,\"default\":0.5}]}","mfState":"mounted","video":null}
+
+390 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=true
+  scene-events: state mounted, canvases 0, text 63 chars, 390x120px, shown true, data {"mfBlock":"scene-events","mfAt":"0","mfProps":"{\"specs\":[{\"kind\":\"scrollInView\",\"param\":\"amount\",\"from\":0,\"to\":1,\"duration\":400}]}","mfState":"mounted","video":null}
+  scene-variables: state mounted, canvases 0, text 13 chars, 390x120px, shown true, data {"mfBlock":"scene-variables","mfAt":"1","mfProps":"{\"variant\":\"\",\"variants\":[],\"drives\":\"\",\"map\":[],\"source\":\"none\",\"sourceVariable\":\"\",\"period\":8,\"variables\":[{\"name\":\"glow\",\"kind\":\"number\",\"min\":0,\"max\":1,\"default\":0.5}]}","mfState":"mounted","video":null}
+
+390 px, no-script: console errors 0
+  scene-events: state null, canvases 0, text 63 chars, 390x120px, shown true
+  scene-variables: state null, canvases 0, text 13 chars, 390x120px, shown true
+
+1440 px, normal: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=false
+  scene-events: state mounted, canvases 0, text 63 chars, 1440x120px, shown true, data {"mfBlock":"scene-events","mfAt":"0","mfProps":"{\"specs\":[{\"kind\":\"scrollInView\",\"param\":\"amount\",\"from\":0,\"to\":1,\"duration\":400}]}","mfState":"mounted","video":null}
+  scene-variables: state mounted, canvases 0, text 13 chars, 1440x120px, shown true, data {"mfBlock":"scene-variables","mfAt":"1","mfProps":"{\"variant\":\"\",\"variants\":[],\"drives\":\"\",\"map\":[],\"source\":\"none\",\"sourceVariable\":\"\",\"period\":8,\"variables\":[{\"name\":\"glow\",\"kind\":\"number\",\"min\":0,\"max\":1,\"default\":0.5}]}","mfState":"mounted","video":null}
+
+1440 px, reduced-motion: console errors 0
+  frames: draws 0, frames that drew 0, in the last second 0; mounted 2/2, runtime says reduced=true
+  scene-events: state mounted, canvases 0, text 63 chars, 1440x120px, shown true, data {"mfBlock":"scene-events","mfAt":"0","mfProps":"{\"specs\":[{\"kind\":\"scrollInView\",\"param\":\"amount\",\"from\":0,\"to\":1,\"duration\":400}]}","mfState":"mounted","video":null}
+  scene-variables: state mounted, canvases 0, text 13 chars, 1440x120px, shown true, data {"mfBlock":"scene-variables","mfAt":"1","mfProps":"{\"variant\":\"\",\"variants\":[],\"drives\":\"\",\"map\":[],\"source\":\"none\",\"sourceVariable\":\"\",\"period\":8,\"variables\":[{\"name\":\"glow\",\"kind\":\"number\",\"min\":0,\"max\":1,\"default\":0.5}]}","mfState":"mounted","video":null}
+
+1440 px, no-script: console errors 0
+  scene-events: state null, canvases 0, text 63 chars, 1440x120px, shown true
+  scene-variables: state null, canvases 0, text 13 chars, 1440x120px, shown true
+
+weight (gzip, every file of the build): 95315 bytes (93 KiB) in 3 files
+  index.html: 1692 bytes, gzip 943
+  mf-runtime.js: 24698 bytes, gzip 9824
+
+===== canvases and page parameters read in the page
+  390px normal cloth-layer: drawn pixels 576/576, change in 700 ms 1785, differs from the plain picture by 147958
+  390px normal depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18023
+  390px normal blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 9404
+  390px normal distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 13143
+  390px normal distort-feedback: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 30818
+  390px reduced cloth-layer: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 147567
+  390px reduced depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18023
+  390px reduced blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 9404
+  390px reduced distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 13143
+  1440px normal cloth-layer: drawn pixels 576/576, change in 700 ms 421, differs from the plain picture by 147958
+  1440px normal depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18132
+  1440px normal blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 2204
+  1440px normal distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 6190
+  1440px normal distort-feedback: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 30819
+  1440px reduced cloth-layer: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 147567
+  1440px reduced depth-relight: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 18132
+  1440px reduced blur-lens-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 2204
+  1440px reduced distort-effects: drawn pixels 576/576, change in 700 ms 0, differs from the plain picture by 6190
+{"reduced":false,"w":390,"amountTop":"0.8020833333333334","amountSeen":"0.8824754901960784","glowBefore":"0.5","glowAfter":"0.9"}
+{"reduced":true,"w":390,"amountTop":"1","amountSeen":"1","glowBefore":"0.5","glowAfter":"0.9"}
+{"reduced":false,"w":1440,"amountTop":"0.8020833333333334","amountSeen":"0.8824754901960784","glowBefore":"0.5","glowAfter":"0.9"}
+{"reduced":true,"w":1440,"amountTop":"1","amountSeen":"1","glowBefore":"0.5","glowAfter":"0.9"}

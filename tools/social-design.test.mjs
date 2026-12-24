@@ -20,12 +20,12 @@ const copy = { en: { headline: 'Fresh **karak** every ==morning==' },
 test('the order cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 
 test('the order reaches the families: a designed post is laid, in '
-  + 'English and Arabic, with the look, overlay, sizes and variants', () => {
+  + 'English and Arabic, with the look, sizes and variants', () => {
   const p = got.full.piece;
   assert.equal(p.design.family, 'poster');
   assert.ok(p.files.includes('p1.png') && p.files.includes('p1-ar.png'));
   assert.equal(p.design.look, 'halftone-generator');
-  assert.equal(p.design.overlay[0].layer, 'circle');
+  assert.equal(p.design.overlay, undefined); // no drawn mark (5bd)
   assert.deepEqual(p.design.sizes.map((s) => `${s.lang}${s.w}x${s.h}`),
     ['en1200x628', 'ar1200x628']);
   assert.equal(p.design.variants.length, 4);
@@ -61,11 +61,10 @@ test('planted: a headline that spills goes back to the writer before '
   assert.equal(got.spill.design, 'poster');
 });
 
-test('the trend layouts are laid: a caption and a reaction grid, in '
-  + 'English and Arabic', () => {
-  assert.deepEqual(got.trend.designs, ['caption', 'grid']);
-  got.trend.files.forEach((f, i) => assert.deepEqual(f.slice(0, 2),
-    [`p${i + 1}.png`, `p${i + 1}-ar.png`]));
+test('a trend post gets no stock layout: a caption and a grid are both '
+  + 'left to the designer', () => {
+  assert.equal(got.trend.why.length, 2);
+  for (const why of got.trend.why) assert.match(why, /no stock layout/);
 });
 
 test('people: one character across the set, one make and one edit '
@@ -84,9 +83,10 @@ test('winners: the earlier posts seed the writer and are filed', () => {
 test('the spec: a good design passes, each fault is named', () => {
   const u = got.unit;
   assert.deepEqual(u.good, []);
-  assert.equal(u.bad.length, 5);
+  assert.equal(u.bad.length, 4);
+  assert.ok(u.bad.some((x) => /overlay: the x is drawn by code/.test(x)));
   assert.match(u.held[0], /held/);
-  assert.match(u.trend.join(), /trend post is its own layout/);
+  assert.match(u.trend.join(), /trend post names no family/);
   assert.doesNotMatch(u.many.join(), /variants; at most/);
   assert.match(u.dress.join(), /dress is one of/);
 });

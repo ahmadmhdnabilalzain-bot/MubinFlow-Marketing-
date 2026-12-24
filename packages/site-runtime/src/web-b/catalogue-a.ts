@@ -90,7 +90,7 @@ export const WEB_B_A: WebBlockDescriptor[] = [
       "and click over an ambient bed.",
     props: obj({
       lang: LANG,
-      bed: str("", "Empty, \"pad\" (a made ambient pad) or a sound file"),
+      bed: str("", "Empty or a sound file of the order"),
       volume: num(0.6, 0, 1, "Master volume"),
       cues: { type: "array", maxItems: 8, default: [],
         description: "Sounds bound to the mount's elements or the scroll",

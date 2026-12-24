@@ -4,26 +4,37 @@ import type { Adapter } from "../core";
 import { behind, FOCUS, INK, styled, buttons, styleOnce, unwrap, wrap }
   from "./dom";
 
-const grid = "display:grid;gap:16px;grid-template-columns:repeat(auto-fit,"
-  + "minmax(min(240px,100%),1fr))";
-const card = `padding:24px;border:1px solid ${INK};border-radius:16px;`
-  + "margin:0";
+// never a row of equal boxes: the first leads, large and boxed; the rest
+// are lighter lines under it, at two different widths
+const row = "display:flex;flex-wrap:wrap;gap:24px";
+const lead = `flex:1 0 100%;box-sizing:border-box;padding:32px;margin:0;`
+  + `border:1px solid ${INK};border-radius:16px`;
+const rest = `box-sizing:border-box;padding:16px 0;margin:0;`
+  + `border-block-start:1px solid ${INK}`;
 
 const P = "[data-mf-prices]";
 export const priceTable: Adapter = styled("prices", "data-mf-prices",
-  `${P} ul{list-style:none;margin:0;padding:0;${grid}}`
-  + `${P} [data-plan]{${card};display:flex;flex-direction:column;gap:8px}`
-  + `${P} h3{margin:0}${P} [data-price]{margin:0;font-size:32px;`
-  + `font-weight:700;line-height:1.3}` + buttons(`${P} [data-plan]>a`)
+  `${P} ul{list-style:none;margin:0;padding:0;${row}}`
+  + `${P} [data-plan]{${rest};flex:3 1 260px;display:flex;`
+  + `flex-direction:column;gap:8px}`
+  + `${P} [data-plan]:nth-child(odd){flex:2 1 200px}`
+  + `${P} [data-plan]:first-child{${lead}}`
+  + `${P} h3{margin:0}${P} [data-price]{margin:0;font-size:24px;`
+  + `font-weight:700;line-height:1.3}`
+  + `${P} [data-plan]:first-child [data-price]{font-size:44px}`
+  + buttons(`${P} [data-plan]>a`)
   + `${P} [data-plan]>a{margin-block-start:auto}`);
 
 const T = "[data-mf-quotes]";
 export const testimonialCards: Adapter = styled("quotes", "data-mf-quotes",
-  `${T}{${grid}}${T}>:is(h2,h3,h4){grid-column:1/-1;margin:0}`
-  + `${T} figure{${card};display:flex;flex-direction:column;`
-  + `justify-content:space-between;gap:16px}${T} blockquote{margin:0;`
-  + `font-size:20px;line-height:1.6}${T} figcaption{font-weight:600}`
-  + `${T} cite{font-style:normal}`);
+  `${T}{${row}}${T}>:is(h2,h3,h4){flex:1 0 100%;margin:0}`
+  + `${T} figure{${rest};flex:3 1 280px;display:flex;`
+  + `flex-direction:column;gap:12px}`
+  + `${T} figure:nth-of-type(odd){flex:2 1 220px}`
+  + `${T} figure:first-of-type{${lead}}`
+  + `${T} blockquote{margin:0;font-size:18px;line-height:1.6}`
+  + `${T} figure:first-of-type blockquote{font-size:28px}`
+  + `${T} figcaption{font-weight:600}${T} cite{font-style:normal}`);
 
 const C = "[data-mf-table]";
 const TABLE = `${C}{overflow-x:auto}${C}:focus-visible{${FOCUS}}`

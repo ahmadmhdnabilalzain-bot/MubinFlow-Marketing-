@@ -35,7 +35,8 @@ describe("server over the MCP protocol", () => {
       arguments: { mood: ["dark"], kinds: ["effect"], limit: 2 } }));
     const id = s.hits[0].id as string;
     const e = json(await c.callTool({ name: "marketing_export_effect",
-      arguments: { id, colours: ["#101820", "#2d6bff"] } }));
+      arguments: { id, colours: ["#101820", "#2d6bff"],
+        atlas: "atlas.jpg" } }));
     expect(e.ok).toBe(true);
     expect(e.format).toBe("html");
   });
@@ -49,7 +50,7 @@ describe("server over the MCP protocol", () => {
   it("rejects input of the wrong shape", async () => {
     const c = await connect();
     const r = await c.callTool({ name: "marketing_export_effect",
-      arguments: { id: "effect/beams", colours: ["#000000"] } })
+      arguments: { id: "effect/tilt", colours: ["#000000"] } })
       .catch((e: unknown) => ({ isError: true, e }));
     expect(r.isError).toBe(true);
   });

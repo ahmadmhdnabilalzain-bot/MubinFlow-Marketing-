@@ -11,17 +11,23 @@ import { createRequire } from 'node:module';
 import { assemble } from '../lib/web-assemble.mjs';
 
 const W = 400, H = 240;
+// a real photograph under the ripples: nothing is drawn in code
+const PIC = 'skills/web-developer/templates/cap-camera-starter'
+  + '/public/models/brass_vase_03'
+  + '/textures/brass_vase_03_diff_1k.jpg';
+const IMG = '<img src="shop.jpg" alt="Brass vase" width="100%">';
 const html = (pointer) => '<!doctype html>\n<html lang="en" dir="ltr"><head>'
   + '<meta charset="utf-8"><meta name="viewport" content="width=device-width'
   + ',initial-scale=1"><title>Pointer</title></head><body style="margin:0">'
-  + '<h1>Marsa Roasters</h1><div data-mf-block="shader-aurora" '
-  + `data-mf-props='${JSON.stringify({ shader: 'curtain-aurora', speed: 0,
-    pointer })}' style="width:${W}px;height:${H}px"><p>Thursday roast</p>`
+  + '<h1>Marsa Roasters</h1><div data-mf-block="shader-ripples" '
+  + `data-mf-props='${JSON.stringify({ shader: 'pond-rings', speed: 0,
+    pointer })}' style="width:${W}px;height:${H}px">${IMG}<p>Thursday roast</p>`
   + '</div></body></html>';
 const built = {};
 for (const mode of ['off', 'follow', 'hold']) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `psp-${mode}-`));
-  const r = await assemble(html(mode), { dir, files: [] });
+  fs.copyFileSync(PIC, path.join(dir, 'shop.jpg'));
+  const r = await assemble(html(mode), { dir, files: ['shop.jpg'] });
   console.log(`assembled pointer=${mode}: ok=${r.ok}`);
   if (!r.ok) { console.log(JSON.stringify(r.faults)); process.exit(1); }
   fs.writeFileSync(path.join(dir, 'index.html'), r.html);

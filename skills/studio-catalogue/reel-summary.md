@@ -56,8 +56,6 @@ refused.
 - overlay: A picture placed over or under the rest: a numbered image
   sequence or a video with alpha (a 3D render, a particle pass, a product
   cut-out) or a still, positioned, scaled and blended. Needs: source.
-- glow: A soft pool of light drawn on a canvas, screened over the picture:
-  warms a corner, lifts a product, or breathes slowly behind type.
 - mask-reveal: A shape opens to show the picture: a rounded box, a circle or
   a slit grows from a point, a line or the reading-start edge, and the picture
   inside settles from a slightly larger scale. Needs: source.
@@ -143,14 +141,6 @@ refused.
 - text-warp: A hero line bent along an arc, a travelling wave, a flag pinned
   where reading starts, or a bulge. Needs: text.
 
-### particles
-- particles: Confetti that bursts and falls, dust that drifts and glints, or
-  sparks that fly and die, drawn on one canvas over the picture.
-
-### physics2d
-- physics2d: Icons drop from above the frame, land, bounce and stack on the
-  floor of the canvas.
-
 ### diagram
 - flow-diagram: The steps of a process as boxes shown one after another,
   each joined to the next by a line that draws and then carries moving dots.
@@ -182,9 +172,8 @@ refused.
 - lottie: { make: loader | tick | word, text, lang }: a light animation
   written from code and laid over the plate; or { file: <id> }: a Lottie the
   client attached to the order, played as it is.
-- rive: { file: birb, inputs: { dance: true } }: a Rive character file
-  played over the plate; inputs by name; `file` may be the id of a Rive file
-  the client attached to the order.
+- rive: { file: <id>, inputs }: a Rive file the client attached to the
+  order, played over the plate; inputs by name. No stock character is offered.
 - alpha: true or "prores": also deliver the motion alone on a clear
   background to lay over the client's own footage: true gives WebM with alpha,
   "prores" gives a ProRes 4444 MOV for an editor.
