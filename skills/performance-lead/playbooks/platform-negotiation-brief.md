@@ -7,8 +7,9 @@ ad-tech or tracking vendor, a marketplace manager or a media owner
 asks for a meeting or a renewal; or you need something only a person
 can obtain by contacting people (credits, a policy appeal, beta
 access, better terms).
-**Who goes.** A person on the agency side: the Account Manager for a
-client meeting, the Managing Director for agency-level terms. You
+**Who goes.** A person on the agency side deals with the rep or vendor
+(the Managing Director for agency-level terms); there is no meeting or
+call with the client, who gets it in writing. You
 cannot attend, call or negotiate; you prepare the brief, the script
 and the follow-up. The client's authorised user places every order
 and signs every term

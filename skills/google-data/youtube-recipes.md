@@ -15,15 +15,17 @@ cannot be concluded. Quota costs are in youtube-quota.md.
 2. Pull the uploads in the window you need: for a 90-day view,
    page the uploads playlist newest first until `publishedAt`
    passes the window, then `videos.list` the ids (3 to 9 units).
-3. Compute on the films, not on the channel total:
+3. Compute on the films, not on the channel total, in a working note
+   only: derived figures never go to a client [S14337]:
    - films published in the window, and per month;
    - median views, 25th and 75th percentile views;
    - median likes per 1,000 views and comments per 1,000 views;
    - share of films above 2x the median ("breakouts");
    - median duration and the views of the shortest third against
      the longest third.
-4. Report with the read date and the count of films used. Under
-   10 films, say the sample is too small for percentiles. [judgment]
+4. Report the raw returned figures with the read date and the count
+   of films used. Under 10 films, say the sample is too small for percentiles.
+   [judgment]
 
 Why medians: one viral film can carry a channel total and a mean
 by itself; the median shows the typical film.

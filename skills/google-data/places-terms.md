@@ -43,8 +43,8 @@ Google's attribution (adapter-today.md). Follow it:
 - Store place IDs and the date read. Nothing else.
 - A client report may show figures for the run with an "as of"
   date and attribution. Whether a dated snapshot kept in a report
-  counts as storing is a question for counsel [judgment]; until a
-  person answers, keep reports as the run's output, not as a
+  counts as storing is a question for counsel [judgment]; until
+  counsel answers, keep reports as the run's output, not as a
   database, and do not rebuild a competitor table from old
   reports.
 - Never hand over a spreadsheet of Places names, addresses and
@@ -91,11 +91,8 @@ generated summary into a client deck as the agent's own finding.
 
 ## Training, ownership and commercial use
 
-The policies page read says nothing about using Places content to
-train or fine-tune a model, and its derived-content and storage
-rules point against it [S7]. Treat training use as not allowed;
-confirm in the Service Specific Terms with counsel; the pages read
-are silent, so name this as a question for counsel.
+Training use is not allowed: the Maps Platform Terms say so (see
+"Read in the Terms themselves" below) [S14335].
 The content stays Google's: the product receives a right to show it
 inside the service it builds, not ownership. Selling Places-derived
 lists to third parties is the "redistribute" case the page lists
