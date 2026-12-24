@@ -16,8 +16,8 @@ must be able to use it.
 
 1. Read `org/settled/README.md`, then `org/settled/ANSWERS.md` whole. The
    README's rulings stand above everything there, also where a line says
-   OWNER or open. Only the three things the README itself lists as open are
-   left alone. For the places in your packs, search the topic files for the
+   OWNER or open. Nothing is left open.
+   For the places in your packs, search the topic files for the
    pack's name; you need not read those files whole.
    We sell: website, logo and brand kit, social content (with its
    scheduling), search and AI search, paid ads with replies. Not sold: email
@@ -48,6 +48,9 @@ must be able to use it.
    its source in your report. Examples and exams that show the old answer
    are mended too. Do not touch `tools`, `packages`, `apps` or
    `org/ledger*`: list what the code must change.
+
+Run validate-pack early: a new line with a figure needs its source tag or
+"[judgment]" in the same paragraph, and a file may not pass 300 lines.
 
 ## Checks and finish
 

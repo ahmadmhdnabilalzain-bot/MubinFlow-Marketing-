@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "> NEVER file a new entry `lead` when it binds client work. ",
-    "⏎ > dialect only when asked (4rh, 4um), Arabic posts and ",
-    "ads only when the"
+    "⏎ > any-site.md must be run over all 53 studies before ",
+    "use);"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16905,8 +16905,24 @@
    ]
   },
   {
+   "id": "org/settled/ANSWERS.md",
+   "rules": 110,
+   "kinds": "all",
+   "words": [
+    "- **How fast may a TikTok budget rise?** At most 20 per ",
+    "cent, not more often ⏎ place named, as a sanity or ",
+    "planning check; never a target or quote. Client"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "org/settled/README.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -16937,7 +16953,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 47,
+   "rules": 63,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17057,7 +17073,7 @@
   },
   {
    "id": "org/settled/uae.json",
-   "rules": 8,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "\"A wider window, never beyond 07:00 to 21:00, only when ",
@@ -17090,7 +17106,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 35,
+   "rules": 40,
    "kinds": "all",
    "words": [
     "\"At most 7 words. A platform's own character field\", ⏎ ",

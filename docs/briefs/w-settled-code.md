@@ -37,6 +37,11 @@ and line is in the topic files.
     tests are not client pieces.
 11. **Judges and ad figures**: best or first with proof, "Learn more" never
     the default button, tired only when cost rises too.
+12. **From the first pack lanes**: site checks also at 390 px and a sideways
+    phone; `toolhost-make.ts` lets the three picture models by kind, layered
+    site pictures stay with Nano Banana 3; the shot tool's width, rate and
+    size limits as in 5ay; no loader holds a page's content; "Email and
+    messaging: coming soon" goes from the app and `org/services.json`.
 
 Not yours: website limits (they wait for the owner), film sizes
 (`claude/w-film-sizes`), frame rate, `org/ledger*` (`claude/
