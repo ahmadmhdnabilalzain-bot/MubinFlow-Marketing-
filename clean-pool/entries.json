@@ -2,40 +2,43 @@
  "rows": [
   {
    "path": "clean-pool/websites/3d/animation.md",
-   "sha256": "b4574f85e2e8d5eb435b8aa06581cf470d7730ac84498e5c2bce3de4b768a4a6",
+   "sha256": "95eeba3252fbdb35060f67ad096698901c565ae91aaea1546c00ab91b6f8ce3c",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [
-    "dc472d6c51c92094b4f0acd2139c538fd0cd7d6ee4189a063e36179364a4fbb5"
+    "dc472d6c51c92094b4f0acd2139c538fd0cd7d6ee4189a063e36179364a4fbb5",
+    "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b"
    ],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/3d/arabic.md",
-   "sha256": "2cca0613dd1582915a0ebea71d057de2549409ec72be5f38c705d6f434d6f125",
+   "sha256": "0c67b579d70360cacc92e4e3255594cbaecec3f55d2181729f23e743839451ed",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b"
+   ],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -46,14 +49,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -64,14 +67,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -96,14 +99,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -128,32 +131,34 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/3d/evening.md",
-   "sha256": "2608fe9d7a51b468162486446476abdb94da456047dece320474863607fce83b",
+   "sha256": "1d367d9f0bc1cc7007bc017b7b1ae8d18bb92ebade6d9060628e494376719328",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b"
+   ],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -164,14 +169,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -196,14 +201,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -214,14 +219,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -232,14 +237,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -250,14 +255,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -276,22 +281,23 @@
   },
   {
    "path": "clean-pool/websites/3d/materials.md",
-   "sha256": "c06987dbf12c716c66d5ed93fa5438c0ef0cb8bd5b34f522df8aa33609caf66c",
+   "sha256": "61a0155ce83a9d8142777649d558e5dc0015b3433a8d84f68b4bc3a04c0cfeef",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [
-    "dc472d6c51c92094b4f0acd2139c538fd0cd7d6ee4189a063e36179364a4fbb5"
+    "dc472d6c51c92094b4f0acd2139c538fd0cd7d6ee4189a063e36179364a4fbb5",
+    "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b"
    ],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -317,14 +323,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -335,14 +341,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -353,32 +359,34 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
    "path": "clean-pool/websites/3d/setup.md",
-   "sha256": "b5007d8047f5e805cc750cb94801152ba2ecb1df47714fbf74a76933b02414ef",
+   "sha256": "e39aad2e2d50176d1524a43c3c220f0775952c92f97ca2e4dce4ef68ec82b0d0",
    "writer": [
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
-   "spent": [],
+   "spent": [
+    "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b"
+   ],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -389,14 +397,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -407,14 +415,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -425,14 +433,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
@@ -443,14 +451,14 @@
    ],
    "tried": {
     "out": "docs/verification/clean-pool/make-3d-live/tried.md",
-    "commit": "5c5d1112ee1e1a0bf6b171a5d2173a9625fae6c5",
+    "commit": "bd3cd27aabd4e6b7cee42feb9a915d16483c93fa",
     "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
    },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "4756ba6209f43e74d6968362d1dcb292adaf83896712fbd8109faa6681618f8b",
+   "runSha": "2c712f401a1c6df9c1495ab064f39c6c7b2992898e5b78e8c5879d2815f86a2d",
    "outSha": ""
   },
   {
