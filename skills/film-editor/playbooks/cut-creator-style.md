@@ -79,8 +79,8 @@ generated (`sound-pass` when it exists).
    frames at the film's rate; a jump cut moves the voice with the picture,
    never the picture alone.
 10. **One call to action, held.** The end holds one action, spoken and
-    written, at least 2 s if it is an end card; a creator-style film that ends on a logo
-    sting reads as an advertisement at the worst moment. [judgment]
+    written, at least 2 s if it is an end card; a creator-style film that ends
+    on a logo sting reads as an advertisement at the worst moment. [judgment]
 
 TikTok itself advises a DIY, not overly polished style, people such as
 creators, employees or customers, and text of 5 to 10 words a second at
@@ -221,7 +221,8 @@ The hook, "Roasted this week, not last year", is 6 words and 32
 characters: its character hold (2.3 s) overruns the first two seconds, so
 the written hook is "Roasted just this week" (4 words, hold 0.3 + 4 x
 0.25 = 1.3 s, 39 frames at 30 fps, and 22 characters / 14 = 1.57 s, 47
-frames, so 47 rules); the spoken line stays whole. The longest still stretch is 66 frames at 30 fps
+frames, so 47 rules); the spoken line stays whole. The longest still
+stretch is 66 frames at 30 fps
 (2.2 s), under the 90-frame limit. One claim ("roasted within five days
 of delivery") is in the log; the filler "honestly, the best coffee" is
 cut, since the log holds no superlative. The label is set on the post

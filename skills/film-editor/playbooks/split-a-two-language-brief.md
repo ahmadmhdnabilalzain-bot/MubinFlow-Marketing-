@@ -54,8 +54,8 @@ arrives in Arabic and another in English.
 8. Send one note to the Director with a recommendation (for example a
    price-free master and a price version ready). Send nothing to either
    stakeholder; the Director and the account manager do.
-9. Every Arabic line is marked `automated check` and goes to the
-   `arabic-editor` and the `gulf-reader` routes.
+9. Every Arabic line is marked `automated check` and goes through the
+   `arabic-editor` and the Arabic gate with an Opus second check (4me).
 
 ## Failure modes
 

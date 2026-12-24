@@ -81,7 +81,8 @@ When a shot needs more than a retime, work in this order: interpolate
 first (where a frame-adding service is connected; the suite does not
 offer it [S19]), then resize, then grade last. The only enlargement is a
 plain resize of 720p to 1080p: no generation upscaler and nothing past
-1080p (5ay). Grading before this means the colourist grades twice. A reframe saves nothing across
+1080p (5ay). Grading before this means the colourist grades twice. A reframe
+saves nothing across
 the delivery matrix when the wide frame is still needed: the wide
 version must be made anyway, so check the matrix before you crop. Grain
 on a merge is one layer over the whole merge, see [generated
@@ -128,7 +129,7 @@ what `ffprobe -count_frames` reported.
 | Drift in cloth, steam, liquid | `setpts` 105 to 125 | no new frames needed |
 | Slow a still-like subject | `framerate` | blend hides itself |
 | Slow a subject with limbs | `minterpolate` mci, `vsbmc=1` | blend ghosts |
-| 24 to 30 for a platform | keep 24 if cinematic, else refuse the take | no repeats |
+| 24 to 30 for a platform | keep 24 if cinematic, else refuse | no repeats |
 | Scene change inside the clip | cut the clip first | all modes tear |
 
 ## Traps

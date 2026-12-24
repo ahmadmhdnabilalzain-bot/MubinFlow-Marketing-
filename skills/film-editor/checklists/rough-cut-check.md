@@ -8,13 +8,14 @@ with its frames.
 1. Frame 0 shows the subject, not a logo, title card or black.
    Evidence: still of frame 0.
 2. Motion begins by frame 6 of the film. Evidence: frames 0, 3 and 6.
-3. Words in the first two seconds are four or fewer and held for their
+3. The hook on screen is 4 to 6 words, landed by 2 s, and held for its
    reading time. Evidence: the titles sheet row and its frames.
 4. The cover candidate reads at 120 pixels wide. Evidence: the shrunk still.
 5. One turn is named, at 60 to 75 per cent of the length (or the reason
    it is elsewhere is written). Evidence: the `structure` field.
-6. The end holds one call to action for at least 24 frames. Evidence:
-   the last frames and the lock list.
+6. The end holds one call to action; an end card holds its reading time
+   plus 1 s, never under 2 s. Evidence: the last frames and the lock
+   list.
 7. The muted test is written, and every claim, number and offer has a
    visible carrier. Evidence: the list from the sound-off test.
 
@@ -46,7 +47,7 @@ with its frames.
 19. Every hold meets [reading time](../frameworks/reading-time.md).
     Evidence: the titles sheet.
 20. Every Arabic line has been drawn in a render and looked at right to
-    left, and is listed for a automated check. Evidence: the render
+    left, and is listed for the Arabic gate. Evidence: the render
     and Open items.
 
 ## Record
