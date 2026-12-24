@@ -69,10 +69,9 @@ says.
   pages), `shader-fabric` (not on client pages), `shader-light` (not on
   client pages), `shader-lines` (not on client pages), `shader-particles`
   (not on client pages), `shader-pattern` (not on client pages),
-  `shader-ripples` (not on client pages), `shader-sky` (not on client
-  pages), `shader-solid` (not on client pages), `shader-vortex` (not on
-  client pages), `shader-water` (not on client pages), `shader-waves` (not
-  on client pages)
+  `shader-ripples`, `shader-sky` (not on client pages), `shader-solid` (not
+  on client pages), `shader-vortex` (not on client pages), `shader-water`
+  (not on client pages), `shader-waves` (not on client pages)
 - [style](style.md): `style-system`
 - [text](text.md): `text-cycle`, `text-gl`, `text-glyph`, `text-marks`,
   `text-swap`

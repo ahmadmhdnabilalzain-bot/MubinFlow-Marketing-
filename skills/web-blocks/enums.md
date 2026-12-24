@@ -232,6 +232,20 @@ takes. A value outside a list is refused.
 - poster:string="/media/screen.png"
 - sway:number=0
 
+## shader-ripples
+
+- shader:pond-rings|rain-glass|heat-shimmer="pond-rings"
+- speed:number=1
+- scale:number=1
+- intensity:number=1
+- maxDpr:number=1.5
+- pointer:off|follow|hold="off"
+- colour1:string="#3a2f6b"
+- colour2:string="#d9822b"
+- look:string="", one of (10): , pond-rings-lagoon, pond-rings-night,
+  pond-rings-rose, rain-glass-night, rain-glass-lagoon, rain-glass-warm,
+  heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
+
 ## site-film
 
 - desk:string="assets/site-desktop.mp4"

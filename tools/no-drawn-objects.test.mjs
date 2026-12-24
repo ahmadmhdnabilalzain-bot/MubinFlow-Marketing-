@@ -9,7 +9,8 @@ import { tsImport } from 'tsx/esm/api';
 import { assemble, placeable } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 import { bundleInputs, runtimeSource } from './lib/web-bundle.mjs';
-import { DRAWN_BLOCKS, DRAWN_VALUES, drawnFaults, shapeHits }
+import { DRAWN_BLOCKS, DRAWN_VALUES, LAND_WORLDS, drawnFaults,
+  shapeHits }
   from './lib/drawn-objects.mjs';
 import { SCENES } from './lib/site-build/design.mjs';
 import { loadPicker } from './lib/pick-catalogues.mjs';
@@ -114,8 +115,12 @@ test('the client\'s own pictures and mark still pass, a drawn world '
   fs.writeFileSync(path.join(dir, 'mark.svg'), '<path d="M0 0L9 9"/>');
   const ok = [{ id: 'fx-piece', propsText: '{"name":"tunnel"}',
     inner: '<img src="a.jpg">' }, { id: 'particle-form', inner: '',
-    propsText: '{"path":"M0 0L9 9"}' }];
-  assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg'] }), []);
+    propsText: '{"word":"Dubai"}' }, { id: 'shader-ripples',
+    inner: '<img src="a.jpg">', propsText: '{}' }];
+  assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg', 'a.jpg'] }),
+    []);
+  // ripples over a picture that is not the order's are over nothing real
+  assert.equal(drawnFaults([ok[2]], { dir, files: [] }).length, 1);
   const land = [{ id: 'env-scene', propsText: '{"family":"dunes"}',
     inner: '' }, { id: 'layer-stack', inner: '', propsText: '{"layers":'
     + '[{"id":"a","kind":"scene","scene":"env-scene"}]}' }];

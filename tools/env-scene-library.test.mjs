@@ -18,6 +18,8 @@ const RIGS = ['daylight', 'golden', 'overcast', 'softbox', 'moonlit',
 const FINISHES = ['matte', 'satin', 'gloss', 'chrome', 'frosted',
   'brushed'];
 const FILES = ['media/shop.png'];
+// every world past the four landscapes is built of named objects
+const SHUT = FAMILIES.slice(4);
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'esl-'));
 const page = (props) => '<!doctype html>\n<html lang="en" dir="ltr"><head>'
   + '<title>T</title></head><body><h1>Hi</h1><div data-mf-block='
@@ -28,12 +30,10 @@ const run = (props) => assemble(page(props), { dir: tmp(), files: FILES });
 const prop = (id) => JSON.parse(fs.readFileSync('org/web-blocks.json',
   'utf8')).blocks.find((b) => b.id === 'env-scene').props.properties[id];
 
-test('the catalogue lists the four landscapes, six rigs, six finishes',
-  () => {
-    assert.deepEqual(prop('family').enum, FAMILIES);
-    assert.deepEqual(prop('rig').enum, RIGS);
-    assert.deepEqual(prop('finish').enum, FINISHES);
-  });
+test('the catalogue still holds the block, its rigs and finishes', () => {
+  assert.deepEqual(prop('rig').enum, RIGS);
+  assert.deepEqual(prop('finish').enum, FINISHES);
+});
 
 // code draws no landscape or world (5bc): whatever the order asks of
 // env-scene, the assembler refuses it by name

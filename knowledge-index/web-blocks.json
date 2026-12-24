@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fdd9eca801",
+   "hash":"e32678bb4d",
    "tags":[
    "page","client","block","props","budget","every","json","kind"
   ],"sections":[
@@ -44,7 +44,7 @@
   ]},
   {"file":
    "enums.md",
-   "hash":"1959958acd",
+   "hash":"e80ef061fa",
    "tags":[
    "string","number","integer","mode","product","boolean","media",
    "colour"
@@ -74,12 +74,13 @@
    [206,2,"post-grade"],
    [214,2,"scene-variables"],
    [226,2,"screen-device"],
-   [235,2,"site-film"],
-   [241,2,"site-utils"],
-   [248,2,"style-system"],
-   [254,2,"text-marks"],
-   [262,2,"text-preset"],
-   [270,2,"ui-motion-piece"]
+   [235,2,"shader-ripples"],
+   [249,2,"site-film"],
+   [255,2,"site-utils"],
+   [262,2,"style-system"],
+   [268,2,"text-marks"],
+   [276,2,"text-preset"],
+   [284,2,"ui-motion-piece"]
   ]},
   {"file":
    "form.md",
@@ -167,7 +168,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"225f2f572d",
+   "hash":"967c71ce64",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -237,10 +238,9 @@
   ]},
   {"file":
    "shaders.md",
-   "hash":"f00074a7c9",
+   "hash":"31d9213731",
    "tags":[
-   "picture","client's","code","film","model","shaders","pages",
-   "background"
+   "picture","client's","code","film","model","shaders","default","pages"
   ],"sections":[
    [1,1,"Web blocks: shaders"],
    [5,2,"scene-variables"],
@@ -252,11 +252,11 @@
    [81,2,"shader-particles"],
    [89,2,"shader-pattern"],
    [97,2,"shader-ripples"],
-   [105,2,"shader-sky"],
-   [113,2,"shader-solid"],
-   [121,2,"shader-vortex"],
-   [129,2,"shader-water"],
-   [137,2,"shader-waves"]
+   [132,2,"shader-sky"],
+   [140,2,"shader-solid"],
+   [148,2,"shader-vortex"],
+   [156,2,"shader-water"],
+   [164,2,"shader-waves"]
   ]},
   {"file":
    "style.md",

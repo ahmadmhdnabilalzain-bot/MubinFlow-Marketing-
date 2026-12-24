@@ -40,6 +40,10 @@ export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid', 'fluid-smoke',
   'ink-fluid', 'cloth'];
 
+/** Shaders that draw a liquid or a solid thing themselves (5bc). */
+export const DRAWN_SHADERS = ['melt-metaballs', 'facet-gem-smoke',
+  'ember-plume', 'swell-layers', 'dune-bands'];
+
 /** Blender templates, by what each may show. The gems and tower ones
  * refuse to build a stone or a tower of their own. */
 export const TEMPLATE_SHOWS = {
