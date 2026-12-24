@@ -14,7 +14,7 @@
   {
    "why": "study and reading notes: reached by retrieval",
    "match": "/library/|/catalogue/|^skills/studio-catalogue/",
-   "count": 1590
+   "count": 1584
   },
   {
    "why": "shapes of a deliverable: reached by retrieval or the step",
@@ -58,7 +58,7 @@
      "specialist|sound-designer|elevenlabs|gemini)/"
     ]
    },
-   "count": 631
+   "count": 629
   },
   {
    "why": "platform, tool, market facts: reached by retrieval",

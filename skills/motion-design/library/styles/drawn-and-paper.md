@@ -13,7 +13,7 @@ Read when the piece should look made by hand or printed.
 - Build: in code, draw the same outline three or four times with small
   seeded jitter and cycle them every two frames; multiply a grain at
   10 to 15 per cent (`grain` in the studio). [S50001][judgment]
-- Timing: 24 fps feel: animate on twos, fast actions on ones, holds on
+- Timing: animate on twos, fast actions on ones, holds on
   threes; a smear is one frame stretched 150 to 300 per cent. [S50001]
 - Faults: jitter from unseeded randomness, so the render differs each
   time; boil on small text until unreadable. [judgment]
@@ -31,7 +31,7 @@ Read when the piece should look made by hand or printed.
 - Build: cutout layers (`cutout-in-scene`) with a white stroke of 2 to
   4 px, `halftone` over photographs only; use only pictures the client
   owns or a licence in the library covers. [S50001][judgment]
-- Timing: hold motion on a 12 fps grid inside a 30 fps file, jitter
+- Timing: step the motion 12 times a second, jitter
   plus or minus 2 px, a paper flip or a hand laying the next piece as
   the join. [S50001]
 - Faults: smooth motion (reads as a slide deck); a cutout with a

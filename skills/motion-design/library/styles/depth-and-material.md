@@ -80,7 +80,7 @@ Read when the piece needs volume, liquid, glass or a miniature world.
 - Build: blur masked to a gradient over the top and bottom thirds;
   `optics` in the studio; keep the sharp band on the subject.
   [judgment]
-- Timing: movers step at 12 to 15 fps inside 30; camera slides slowly.
+- Timing: movers step 12 to 15 times a second; camera slides slowly.
   [judgment]
 - Faults: blur over text; a band that misses the subject. [judgment]
 - Arabic: all lettering sits above the finished blur, never inside it.

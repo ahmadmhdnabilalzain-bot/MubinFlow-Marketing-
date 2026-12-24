@@ -80,6 +80,10 @@ function tied(e: unknown, i: number, clips: Map<string, number>,
   const { clip, plus = 0 } = e.at;
   const from = typeof clip === 'string' ? clips.get(clip) : undefined;
   const w = `soundEvents[${i}]`;
+  const odd = Object.keys(e.at).find((k) => k !== 'clip' && k !== 'plus');
+  if (odd !== undefined) {
+    return { e, fault: `${w}: "at" does not know "${odd}" (clip, plus)` };
+  }
   if (from === undefined) {
     return { e, fault: `${w}: the film has no clip "${String(clip)}"` };
   }

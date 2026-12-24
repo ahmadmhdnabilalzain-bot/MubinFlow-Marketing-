@@ -18,6 +18,12 @@ export type StemLock = Record<string, string>;
 const digest = async (file: string): Promise<string> =>
   createHash("sha256").update(await readFile(file)).digest("hex");
 
+/** A file deleted since it was frozen; any other fault is thrown. */
+const gone = (e: NodeJS.ErrnoException): undefined => {
+  if (e.code !== "ENOENT") throw e;
+  return undefined;
+};
+
 export async function freezeStems(files: StemFiles): Promise<StemLock> {
   const out: StemLock = {};
   for (const [name, file] of Object.entries(files)) {
@@ -29,10 +35,14 @@ export async function freezeStems(files: StemFiles): Promise<StemLock> {
 /** The locked stems that are now missing or differ from the lock. */
 export async function changedStems(lock: StemLock, files: StemFiles):
 Promise<string[]> {
+  if (Object.keys(lock).length === 0) {
+    throw new Error("the lock holds no stem: nothing was checked");
+  }
   const changed: string[] = [];
   for (const [name, hash] of Object.entries(lock)) {
     const file = files[name];
-    if (!file || await digest(file) !== hash) changed.push(name);
+    const now = file && await digest(file).catch(gone);
+    if (now !== hash) changed.push(name);
   }
   return changed;
 }

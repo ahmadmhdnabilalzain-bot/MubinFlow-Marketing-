@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2767,
-   "bytes": 14721649
+   "bytes": 14721725
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11283503
+   "bytes": 11283579
   },
   "social-content/studies": {
    "files": 2529,
-   "bytes": 12948634
+   "bytes": 12948710
   },
   "social-campaigns/studies": {
    "files": 2698,
-   "bytes": 13888208
+   "bytes": 13888284
   },
   "website/craft": {
    "files": 1744,
-   "bytes": 11330417
+   "bytes": 11330702
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6232795
+   "bytes": 6233080
   },
   "social-content/craft": {
    "files": 1615,
-   "bytes": 10579040
+   "bytes": 10579325
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6671902
+   "bytes": 6672187
   },
   "social-campaigns/craft": {
    "files": 1701,
-   "bytes": 11177893
+   "bytes": 11178178
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10218041
+   "bytes": 10218402
   },
   "website/order-steps": {
    "files": 61,
@@ -689,7 +689,7 @@
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4604191
+   "bytes": 4604267
   },
   "social-content/rules": {
    "files": 33,
@@ -25280,9 +25280,9 @@
      "read-a-films-style.md": [
       "Read a film's editing style",
       "Read when a client says \"edit it like this one...",
-      "84a7ed392c484d7c",
+      "28d5359a28dba642",
       "studies",
-      3188
+      3264
      ],
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
@@ -33106,30 +33106,30 @@
       "depth-and-material.md": [
        "Styles: depth, material and light",
        "Read when the piece needs volume, liquid, glass...",
-       "78bc23b94ce0affc",
+       "b3019cd306391a1f",
        "craft",
-       3955
+       3953
       ],
       "drawn-and-paper.md": [
        "Styles: hand-drawn, paper and print",
        "Read when the piece should look made by hand or...",
-       "09b1afdc78008388",
+       "d53261829b9635f3",
        "craft",
-       4223
+       4194
       ],
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
        "Read when the piece needs a named look built fr...",
-       "12d7f6bb894b96bf",
+       "79afbd2c0acf2273",
        "craft",
-       4485
+       4531
       ],
       "index.md": [
        "Which style",
        "Read when a client asks for a different look, o...",
-       "88273cdd6835d2e0",
+       "c5e41d0b5e551a32",
        "craft",
-       2634
+       2862
       ],
       "information.md": [
        "Styles: information",
@@ -33141,9 +33141,9 @@
       "type-and-screen.md": [
        "Styles: type, screens and eras",
        "Read when words, an interface or a period look...",
-       "1f5f73183a747700",
+       "edfc13dc7e0bdaeb",
        "craft",
-       5443
+       5485
       ]
      }
     },

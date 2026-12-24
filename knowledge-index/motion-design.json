@@ -1558,7 +1558,7 @@
  {"dir":"library/styles","files":[
   {"file":
    "depth-and-material.md",
-   "hash":"0ac4e61ca2",
+   "hash":"8f3d35e6d0",
    "tags":[
    "judgment","s50001","blur","arabic","builds","product","faults","fits"
   ],"sections":[
@@ -1571,7 +1571,7 @@
   ]},
   {"file":
    "drawn-and-paper.md",
-   "hash":"d7af804677",
+   "hash":"d08cdc7c59",
    "tags":[
    "judgment","layers","arabic","paper","frames","grain","s50001","build"
   ],"sections":[
@@ -1584,7 +1584,7 @@
   ]},
   {"file":
    "flat-and-line.md",
-   "hash":"71ade8c025",
+   "hash":"b2afdb003d",
    "tags":[
    "judgment","s50001","line","arabic","shape","build","colours","faults"
   ],"sections":[
@@ -1593,18 +1593,19 @@
    [26,2,"Line art, one continuous line"],
    [45,2,"Shape morph"],
    [61,2,"Geometric grid poster"],
-   [78,2,"Pictogram motion"]
+   [79,2,"Pictogram motion"]
   ]},
   {"file":
    "index.md",
-   "hash":"894ddb3ea7",
+   "hash":"e74db13e56",
    "tags":[
    "type","line","screen","type-and-screen","flat","information","paper",
    "depth"
   ],"sections":[
    [1,1,"Which style"],
-   [36,2,"Judging a styled piece"],
-   [45,2,"Where this came from"]
+   [36,2,"Frame rate"],
+   [43,2,"Judging a styled piece"],
+   [52,2,"Where this came from"]
   ]},
   {"file":
    "information.md",
@@ -1619,7 +1620,7 @@
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"c7dac58092",
+   "hash":"afec3b86af",
    "tags":[
    "judgment","s50001","arabic","frames","line","build","fits","faults"
   ],"sections":[

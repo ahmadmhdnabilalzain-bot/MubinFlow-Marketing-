@@ -39,16 +39,22 @@ Run each on a copy of the file, and write the number with its command.
    [S50003][judgment]
 5. Loudness. `ffmpeg -i F -af ebur128=peak=true -f null -`: integrated
    LUFS and true peak. [judgment]
-6. Hits. Peak level every 0.1 s:
-   `ffmpeg -i F -vn -af "asetnsamples=4800,astats=metadata=1:reset=1,`
-   `ametadata=print:key=lavfi.astats.Overall.Peak_level" -f null -`.
+6. Hits. Peak level every 0.1 s, resampled first so the window holds
+   at any rate:
+
+```
+ffmpeg -i F -vn -af "aresample=48000,asetnsamples=4800,\
+astats=metadata=1:reset=1,\
+ametadata=print:key=lavfi.astats.Overall.Peak_level" -f null -
+```
+
    Count a window that jumps 6 dB or more over the one before; note the
    share of cuts with one within 0.1 s. It finds strong accents, not
    soft ones under a bed: say so. [judgment]
 
 ## Read from the film notes
 
-- What frame 1 shows, when the first caption and cut arrive.
+- The opening picture, and the times of the first caption and cut.
 - Caption layer: word, phrase or line; weight, case, colour, entrance,
   timing against speech.
 - Camera moves and what each follows (a punch line, a reveal).

@@ -1676,16 +1676,16 @@
   ]},
   {"file":
    "read-a-films-style.md",
-   "hash":"23cbdb5e17",
+   "hash":"7f3e88424c",
    "tags":[
    "notes","judgment","s50003","film","cuts","editing","ffmpeg","null"
   ],"sections":[
    [1,1,"Read a film's editing style"],
    [8,2,"Rules"],
    [21,2,"Measure by code"],
-   [49,2,"Read from the film notes"],
-   [58,2,"Write the style note"],
-   [66,2,"Check our own edit"]
+   [55,2,"Read from the film notes"],
+   [64,2,"Write the style note"],
+   [72,2,"Check our own edit"]
   ]},
   {"file":
    "review-and-brief-another-editor.md",

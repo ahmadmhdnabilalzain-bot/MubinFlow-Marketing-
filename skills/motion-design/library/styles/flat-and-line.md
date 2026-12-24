@@ -16,8 +16,8 @@ start from, never a copy of a studied piece.
   camera (`camera` family) and one shape that carries each join
   (`shape-wipe`). [S50001][judgment]
 - Timing: overshoot curve cubic-bezier(0.34, 1.56, 0.64, 1); stagger 2
-  to 4 frames at 30 fps; squash and stretch about 10 per cent; one hero
-  moves at a time. [S50001]
+  to 4 frames at 30 fps; squash and stretch about 10 per cent; only the
+  main thing moves. [S50001]
 - Faults: everything bouncing at once; a gradient slipping in; scale
   from zero on the client's logo. [judgment]
 - Arabic: set words as whole lines that pop as one shape; never
@@ -33,7 +33,7 @@ start from, never a copy of a studied piece.
   [S50001]
 - Build: SVG path with dash offset (`write-on` for a word,
   `gfx-stroke` for a shape); plan the whole path first; a camera that
-  follows the pen tip and pulls back to the full drawing. [S50001]
+  tracks the drawing point, then pulls back to the full drawing. [S50001]
 - Timing: draw speed cubic-bezier(0.65, 0, 0.35, 1), slower at
   corners; 2 to 4 px at 1080 wide, round caps; finished segments fall to
   about 35 per cent as the camera leaves. [S50001]
@@ -64,7 +64,8 @@ start from, never a copy of a studied piece.
   confident retailer. Not for: warm hospitality or health. [judgment]
 - Recognised by: circles, triangles and squares on a strict module
   grid, a few primary colours with black on cream, mechanical moves on
-  the beat, a still poster at the end. [S50001]
+  the beat, the poster settles at the end and pushes in
+  from 1.00 to 1.05. [S50001]
 - Build: rectangles and arcs on modules of one size; every move is a
   whole number of modules and lands on a grid line. [S50001]
 - Timing: 120 bpm, one move a beat (15 frames at 30 fps); ease in and

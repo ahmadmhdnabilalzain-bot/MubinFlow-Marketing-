@@ -27,8 +27,8 @@
    "rules": 12,
    "kinds": "all",
    "words": [
-    "> place (send one message, never create again; ids in ",
-    "lead-notes): r23, ⏎ The owner must never repeat himself ",
+    "> WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 ",
+    "dollars at most); ⏎ The owner must never repeat himself ",
     "(4zr). Everything he said and decided"
    ],
    "check": "review",
@@ -84877,7 +84877,7 @@
   },
   {
    "id": "skills/motion-design/library/styles/type-and-screen.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "- Arabic: pop the whole word, never letter by letter; a ",

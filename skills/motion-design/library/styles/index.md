@@ -33,6 +33,13 @@ the idea still comes from the client
 | Data story | [information](information.md) | yearly review |
 | Map explainer | [information](information.md) | delivery |
 
+## Frame rate
+
+A film runs at 24 frames a second in every stage (the owner's film
+guide). Frame counts in the entries are written for 30 a second: keep
+the time in seconds and convert (12 frames is 0.4 s, 10 at 24).
+[judgment]
+
 ## Judging a styled piece
 
 - Score style fidelity on its own line beside motion, type, finish

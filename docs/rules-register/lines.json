@@ -37671,9 +37671,25 @@
    ]
   },
   {
-   "id": "org/actions.json:298",
+   "id": "org/actions.json:307",
    "file": "org/actions.json",
-   "line": 298,
+   "line": 307,
+   "words": [
+    "\"why\": \"grammar is learned, never the words or ",
+    "characters\","
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/actions.json:405",
+   "file": "org/actions.json",
+   "line": 405,
    "words": [
     "\"What a first line must do\","
    ],
@@ -37686,9 +37702,9 @@
    ]
   },
   {
-   "id": "org/actions.json:375",
+   "id": "org/actions.json:482",
    "file": "org/actions.json",
-   "line": 375,
+   "line": 482,
    "words": [
     "\"why\": \"a mark lasts for years and must work small\","
    ],
@@ -37701,9 +37717,9 @@
    ]
   },
   {
-   "id": "org/actions.json:403",
+   "id": "org/actions.json:510",
    "file": "org/actions.json",
-   "line": 403,
+   "line": 510,
    "words": [
     "\"why\": \"a figure must say one thing truly\","
    ],
@@ -37716,9 +37732,9 @@
    ]
   },
   {
-   "id": "org/actions.json:451",
+   "id": "org/actions.json:558",
    "file": "org/actions.json",
-   "line": 451,
+   "line": 558,
    "words": [
     "\"why\": \"a screen in a frame must be real\","
    ],
@@ -37731,9 +37747,9 @@
    ]
   },
   {
-   "id": "org/actions.json:598",
+   "id": "org/actions.json:705",
    "file": "org/actions.json",
-   "line": 598,
+   "line": 705,
    "words": [
     "\"why\": \"a report must say what happened and what next\","
    ],
@@ -37746,9 +37762,9 @@
    ]
   },
   {
-   "id": "org/actions.json:622",
+   "id": "org/actions.json:729",
    "file": "org/actions.json",
-   "line": 622,
+   "line": 729,
    "words": [
     "\"The ownable-idea test (all five must pass)\"]"
    ],
@@ -37761,9 +37777,9 @@
    ]
   },
   {
-   "id": "org/actions.json:730",
+   "id": "org/actions.json:837",
    "file": "org/actions.json",
-   "line": 730,
+   "line": 837,
    "words": [
     "\"What a senior owns, decides and refuses\","
    ],

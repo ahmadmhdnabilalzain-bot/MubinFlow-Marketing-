@@ -89,10 +89,10 @@ Read when words, an interface or a period look lead the piece.
 - Fits: a launch of a device, app or premium service, one claim a
   screen. Not for: a busy menu of offers. [judgment]
 - Recognised by: near black, one product lit from the side, one huge
-  short line or number, long stillness. [S50003]
+  short line or number, a long hold with a slow push. [S50003]
 - Build: `phrase-stack` or `gfx-counter` on a dark ground, one
   `light-sweep` across the product; no particles. [judgment]
-- Timing: a line rises in 12 to 18 frames and holds at least 1.8 s;
+- Timing: a line rises in 12 to 18 frames and stays 1.8 s or more;
   three lines in ten seconds at most. [judgment]
 - Faults: crushed blacks that hide the product on a dim phone; thin
   white type. [judgment]
@@ -109,7 +109,8 @@ Read when words, an interface or a period look lead the piece.
 - Build: `type-in-motion` kinds with rules drawn by `underline`; every
   block starts on a column line. [judgment]
 - Timing: moves of 10 to 14 frames, ease in and out, stagger 3 frames;
-  hold the final poster a second. [judgment]
+  the final poster holds with a slow push
+  from 1.00 to 1.03. [judgment]
 - Faults: centred blocks that ignore the grid; more than two weights.
   [judgment]
 - Arabic: build the grid from the right and check the Arabic face's
