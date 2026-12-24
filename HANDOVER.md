@@ -33,9 +33,9 @@ the day than his morning. He then picks the next subject.
   2hKLrfyvKazbrxJKRR.
 - 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh, c1542f0e9: 17
   findings accepted (raise.md); writes new files now, "compose the frame"
-  and "client photos made good" first. ASKED HIM 23:10Z: may agents pick
-  from a tried list of free faces, not Inter only (4sd)? Until he says yes
-  Inter stays. Studies wanted: a restaurant, an Arabic-first site.
+  and "client photos made good" first. 5cu: the agent picks the client's
+  best font; code still forces Inter (w-site-font-choice mends it).
+  Studies wanted: a restaurant, an Arabic-first site.
 - DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
   green (7ad926191), door-tests.md read and accepted; the live proof on two
   invented businesses, 10 Claude calls, waits for the folders and my word.
@@ -224,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cu. A push of notes alone: [skip ci].
+- Next ledger number: 5cv. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 
