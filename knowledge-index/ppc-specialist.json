@@ -569,7 +569,7 @@
   ]},
   {"file":
    "daleel-build.md",
-   "hash":"21b41f8677",
+   "hash":"1e470afa71",
    "tags":[
    "dhabi","booked","call","search","applicable","arabic","days",
    "english"
@@ -580,12 +580,12 @@
    [52,2,"Ad group or ad set table"],
    [65,2,"Targeting detail"],
    [83,2,"Ads"],
-   [106,2,"Extensions and assets"],
-   [116,2,"Tracking verification"],
-   [125,2,"Policy review"],
-   [129,2,"Launch conditions"],
-   [142,2,"Open items"],
-   [148,2,"Hand-off"]
+   [113,2,"Extensions and assets"],
+   [123,2,"Tracking verification"],
+   [132,2,"Policy review"],
+   [136,2,"Launch conditions"],
+   [149,2,"Open items"],
+   [155,2,"Hand-off"]
   ]},
   {"file":
    "rimal-report.md",

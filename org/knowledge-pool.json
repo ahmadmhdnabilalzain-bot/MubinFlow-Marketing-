@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848569
+   "bytes": 13849041
   },
   "website/craft": {
    "files": 1722,
@@ -896,7 +896,7 @@
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492047
+   "bytes": 4492519
   },
   "social-content/rules": {
    "files": 34,
@@ -35680,9 +35680,9 @@
      "daleel-build.md": [
       "Campaign build (`campaign-build`)",
       "currency AED; time zone Asia/Dubai.",
-      "f060c7e2c9754f86",
+      "aba3a47ae1aa5e02",
       "studies",
-      7551
+      8023
      ],
      "rimal-report.md": [
       "Paid report (`paid-report`)",
