@@ -18812,6 +18812,19 @@
    ]
   },
   {
+   "id": "packages/business-kit/src/print-scan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A page that cannot be drawn is a failed check, never a ",
+    "pass."
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/business-kit/tests/qr-print.test.ts"
+   ]
+  },
+  {
    "id": "packages/business-kit/src/print.ts",
    "rules": 1,
    "kinds": "all",
@@ -18836,7 +18849,7 @@
    "check": "code",
    "evidence": [
     "packages/business-kit/tests/outputs.test.ts",
-    "packages/business-kit/tests/qr.test.ts"
+    "packages/business-kit/tests/qr-print.test.ts"
    ]
   },
   {
@@ -23688,11 +23701,9 @@
     "to load it. */ ⏎ * measured and the frames. The caller is ",
     "the run's, never the input's. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/review-code-films.test.ts"
    ]
   },
   {
@@ -25017,11 +25028,9 @@
     "// to action, timed for 30, 45 or 60 seconds, one idea a ",
     "scene, at most"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-code-films.test.ts"
    ]
   },
   {
@@ -26875,11 +26884,9 @@
     "two kinds ⏎ // and the posts rule are one kind. A gap is ",
     "never counted as met or"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-trend-watch.test.ts"
    ]
   },
   {
@@ -26936,11 +26943,9 @@
     "miss is ⏎ // never rounded up. A rule with too little to ",
     "read is a gap, not a"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/review-trend-watch.test.ts"
    ]
   },
   {
@@ -28697,7 +28702,7 @@
   },
   {
    "id": "packages/host-prod/src/social-ports.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// verified payment event) and the client-brief document, ",
@@ -34351,6 +34356,20 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/prompt-dialect-types.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** What this family alone refuses. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/media-gen/src/prompt-film-check.ts",
    "rules": 1,
    "kinds": "all",
@@ -34531,8 +34550,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/prompt-dialect-nano-banana.test.ts",
-    "packages/media-gen/tests/prompt-dialect.test.ts"
+    "packages/media-gen/tests/prompt-dialect-flux.test.ts",
+    "packages/media-gen/tests/prompt-dialect-muse-image.test.ts"
    ]
   },
   {
@@ -43604,7 +43623,7 @@
   },
   {
    "id": "packages/worker-service/src/ads-words-gate.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// nothing the client said never to say. A reader of ",
@@ -44416,6 +44435,20 @@
    "evidence": [
     "packages/worker-service/tests/review-calcap.test.ts",
     "packages/worker-service/tests/social-calendar.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-caption-gate.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// hashtags, absolute promises, Arabic), the claims and ",
+    "banned phrases ⏎ /** Phrases the client said never to say. ",
+    "*/"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/social-caption-gate.test.ts"
    ]
   },
   {
@@ -107161,8 +107194,8 @@
    "kinds": "website",
    "words": [
     "only; the two references below are never copied. ",
-    "[S39524][S39525] No solid is built ⏎ 10 gave a smooth bead ",
-    "that read as plastic. Never use a sphere, torus"
+    "[S39524][S39525] No ⏎ 10 gave a smooth bead that read as ",
+    "plastic. Never use a sphere, torus"
    ],
    "check": "review",
    "reasonKey": "guidance",

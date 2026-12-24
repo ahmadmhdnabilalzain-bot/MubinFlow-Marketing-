@@ -279,3 +279,8 @@ Agent: community-manager. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: reply-rules.
 Person: client.
+
+## Standing releases
+
+A standing release with no base document is created only by the named person's
+own grant, never by the plan screen.
