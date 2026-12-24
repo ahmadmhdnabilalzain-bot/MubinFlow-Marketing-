@@ -16,8 +16,9 @@ pages on the date above [S12107, S12109 to S12112].
    a stock or price block reads live or is not shown.
 4. Cap variation: three to four block variants per email. More cannot
    be tested or proofed.
-5. Proof every variant: send test emails with each variant using real
-   test contacts, in English and Arabic, in light and dark mode.
+5. Proof every variant: the client's operator sends test emails of each
+   variant to real test contacts, in each language the client chose, in
+   light and dark mode.
 6. Language is a template switch, not a block: Arabic versions are
    whole right-to-left templates (see [email design](email-design.md)).
 7. Log the variant shown per contact so a complaint can be traced.
