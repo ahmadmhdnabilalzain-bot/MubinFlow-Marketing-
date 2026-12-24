@@ -191,10 +191,14 @@
    "instead": [
     "smart"
    ],
-   "gap": [
-    "site-v2 test only; no door for new copy"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/brand-rules.mjs",
+    "fn": "brandFaults"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4kl:"
+   }
   },
   {
    "id": "4zc",
@@ -206,7 +210,8 @@
     "say it outright"
    ],
    "gap": [
-    "no copy refusal"
+    "our signed copy still holds the old headline; the change is read",
+    "over it (client-wording) and no gate refuses it in new copy"
    ],
    "due": "2026-12-28"
   },
@@ -267,10 +272,14 @@
    "instead": [
     "a named sector"
    ],
-   "gap": [
-    "tools/reference-index.test.mjs checks labels; order door not tried"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/reference-index.mjs",
+    "fn": "intakeSectorProblems"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4pg:"
+   }
   },
   {
    "id": "4fq",

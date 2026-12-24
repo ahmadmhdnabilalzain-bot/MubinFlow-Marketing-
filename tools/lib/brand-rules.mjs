@@ -24,6 +24,8 @@ const RULES = [
   ['the customer app is on no app store yet (4zd)',
     new RegExp('(?<!not )\\b(download|get|available)\\b[^.]{0,40}'
       + '\\b(app store|google play)\\b|متجر التطبيقات|جوجل بلاي', 'i')],
+  ['in our own copy say smart, not AI (4kl)',
+    /\bAI\b|\b[Aa]rtificial [Ii]ntelligence\b|الذكاء الاصطناعي/],
   ['MubinFlow - Marketing is used directly, never sold by a demo',
     /MubinFlow - Marketing demo\b|demo of MubinFlow - Marketing\b/i],
 ];

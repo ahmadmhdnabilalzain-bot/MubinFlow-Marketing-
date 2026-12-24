@@ -141,10 +141,14 @@
    "instead": [
     "emailed code"
    ],
-   "gap": [
-    "no refusal attempt"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/client-api/src/schemas.ts",
+    "fn": "TokenBody"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4ft:"
+   }
   },
   {
    "id": "4wb",

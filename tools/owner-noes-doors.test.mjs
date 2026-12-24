@@ -1,0 +1,41 @@
+// The owner's noes, tried at the real door (LEDGER 5bc). No paid call.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { ts } from './lib/owner-noes-kit.mjs';
+import { brandFaults } from './lib/brand-rules.mjs';
+import { intakeSectorProblems } from './lib/reference-index.mjs';
+
+test('no 4kl: our own copy says AI', () => {
+  for (const line of ['AI marketing for your business.',
+    'Powered by artificial intelligence.', 'بالذكاء الاصطناعي']) {
+    assert.match(brandFaults(line).join(), /smart/, line);
+  }
+  assert.deepEqual(brandFaults('Smart marketing for your business.'), []);
+});
+
+test('no 4pg: an order in a general sector', () => {
+  assert.deepEqual(intakeSectorProblems({ sector: 'general',
+    sectorWords: 'we do a bit of everything' }),
+  ['general is not a sector']);
+});
+
+test('no 4ft: a password at sign-in', async () => {
+  const { TokenBody, CodeBody } = await ts(
+    'packages/client-api/src/schemas.ts');
+  const sent = { email: 'a@example.com', password: 'secret' };
+  assert.equal(CodeBody.safeParse(sent).success, false);
+  assert.equal(TokenBody.safeParse({ ...sent, code: '123456' }).success,
+    false);
+  assert.equal(TokenBody.safeParse({ email: sent.email, code: '123456' })
+    .success, true);
+});
+
+test('no 4us: the metered interface before go-live', async () => {
+  const { chooseSession } = await ts(
+    'packages/queue/src/choose-session.ts');
+  const stored = { key: { name: 'model-key', ref: 'r' },
+    secrets: { open: async () => ({ ok: true }) } };
+  const chosen = await chooseSession(stored, {});
+  assert.equal(chosen.mode, 'present');
+  assert.match(chosen.why, /go-live/);
+});

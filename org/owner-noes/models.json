@@ -141,11 +141,14 @@
    "instead": [
     "the session"
    ],
-   "gap": [
-    "enforced by packages/queue metered.test.ts (vitest); no attempt",
-    "wired here yet"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/queue/src/choose-session.ts",
+    "fn": "chooseSession"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-doors.test.mjs",
+    "test": "no 4us:"
+   }
   },
   {
    "id": "4yr",
