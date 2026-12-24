@@ -2,11 +2,17 @@
 // 4kv): the client's OWN yes on record, and the payment on record. Our
 // sign-off is never the client's yes. Anything not found counts as no.
 import { kit } from "./host";
-import { serviceRecords } from "./social-view-node";
+import { loadServer } from "./load";
 
 export type Facts = { approved: boolean; paid: boolean };
 export const NOTHING: Facts = { approved: false, paid: false };
 type Store = Awaited<ReturnType<typeof kit>>["ports"]["store"];
+
+/** The worker service's records, loaded as Node loads them: a static
+ * import pulls the service and its database into the page's bundle. */
+const records = async () => (await loadServer<
+  typeof import("./social-view-node")>("social-view-node.ts"))
+  .serviceRecords();
 
 /** The order is paid: by its sign-up order, or by the social order's
  * own record, which only the verified payment event writes. */
@@ -14,7 +20,7 @@ export async function orderPaid(s: Store, client: string,
   order: string): Promise<boolean> {
   const g = await s.get(client, "signup-order", order);
   if (g.ok && g.record.state === "paid") return true;
-  const f = await serviceRecords()?.get<{ paid?: boolean }>("social-facts",
+  const f = await (await records())?.get<{ paid?: boolean }>("social-facts",
     `${client}/${order}`);
   return f?.paid === true;
 }
@@ -34,7 +40,7 @@ export async function jobFacts(s: Store, client: string, job: string,
  * (approval by silence is not one), and the order paid. */
 export async function piecesFacts(s: Store, client: string, order: string,
   piece?: string): Promise<Facts> {
-  const r = await serviceRecords()?.get<{ pieces: { id: string;
+  const r = await (await records())?.get<{ pieces: { id: string;
     status: string; approvedBy?: string }[] }>("social-order",
     `${client}/${order}`);
   const rows = (r?.pieces ?? []).filter((p) => !piece || p.id === piece);
@@ -84,7 +90,7 @@ Promise<Facts | "own"> {
  * order's record or its verified `paid` event. */
 export async function logoFacts(s: Store, client: string,
   order: string): Promise<Facts> {
-  const r = serviceRecords();
+  const r = await records();
   const rows: { kind: string }[] = [];
   for (const area of ["logo-order-events", "logo-events"]) {
     rows.push(...await r?.get<{ kind: string }[]>(area,
@@ -98,7 +104,7 @@ export async function logoFacts(s: Store, client: string,
 /** An order's package with no website job behind it. */
 export async function packageFacts(s: Store, client: string,
   order: string): Promise<Facts> {
-  const posts = await serviceRecords()?.get("social-order",
+  const posts = await (await records())?.get("social-order",
     `${client}/${order}`);
   return posts ? piecesFacts(s, client, order)
     : logoFacts(s, client, order);
