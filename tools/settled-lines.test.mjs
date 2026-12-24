@@ -23,6 +23,18 @@ const WRONG = {
   'neon-look': 'Give the arcade a neon sign wall.',
   'generated-music': 'Say so and offer lively generated music.',
   'pure-black': 'Never use pure black as a ground.',
+  'third-font': 'Add a third typeface for the prices.',
+  'page-ceiling': 'Keep the page under 4 MB.',
+  neon: 'Give the hero a neon rim around the word.',
+  'care-plan': 'Then sell the maintenance plan after launch.',
+  'taken-access': 'Ask for DNS access in the first week.',
+  'ready-made': 'Install a ready-made theme and swap the logo.',
+  'card-rows': 'Lay the services out as a row of three cards.',
+  'page-snap': 'html{scroll-snap-type: y mandatory}',
+  'language-default': 'Write the captions in English by default.',
+  'campaign-offer': 'We run the WhatsApp campaigns for the launch.',
+  'both-built': 'Build Arabic and English versions of each template.',
+  'package-count': 'We sell 12 posts a month to small shops.',
 };
 
 test('5az: no pack line says otherwise than a settled answer', () => {
@@ -55,9 +67,9 @@ test('5az: the wording of every mended page is caught', () => {
   }
 });
 
-test('4sd: a neon style heading says it is never offered', () => {
+test('4sd: the style once named for neon says we make no neon look', () => {
   const page = fs.readFileSync(path.join(ROOT, 'skills/motion-design/library/'
     + 'styles/type-and-screen.md'), 'utf8');
-  const part = page.split('## Retro neon')[1].split('\n## ')[0];
-  assert.match(part, /neon look is banned/);
+  const part = page.split('## Retro grid')[1].split('\n## ')[0];
+  assert.match(part, /we make no neon look/);
 });

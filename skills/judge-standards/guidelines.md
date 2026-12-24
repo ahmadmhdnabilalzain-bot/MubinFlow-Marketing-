@@ -340,14 +340,14 @@ sector.
 
 - hw-type-signature-voice: Set headlines in one display face at 60 px or more
   and labels, buttons and data in a mono face, so the brand is recognisable
-  with the logo covered.
+  with the logo covered; two families in all.
 - hw-colour-signal-base: Use a near-monochrome base with one signal colour,
   and set any text on a picture over a dark or softened area so it stays
   readable.
 - hw-layout-belief-then-spec: Order the page as the product first, then a
   belief or mission line, then a plain scannable specification or
   product-family band.
-- hw-nav-bar-and-label: A consumer page has a fixed bar of at most six items
+- hw-nav-bar-and-label: A consumer page has a fixed bar of three or four links
   with cart and account icons. A business page may drop the bar only if it
   shows a large MENU label.
 - hw-imagery-product-edge: The product, as a studio render or a photograph in
@@ -494,8 +494,9 @@ sector.
 - law-proof-with-number: Each proof item carries a number a reader can weigh,
   such as years in practice, a case type with a figure or a review count, and
   names its source.
-- law-practice-areas-set: Practice areas appear as a scannable set of six
-  cards or fewer, each with a one-line answer and a link to its page.
+- law-practice-areas-set: Practice areas appear as a scannable set of six or
+  fewer, each with a one-line answer and a link to its page, set as type, not
+  rows of equal cards.
 - law-call-in-header: A phone number or call button sits in the desktop
   header, so the firm can be called without scrolling.
 - law-decline-popup: No pop-up, chat window or banner over the first screen; a
@@ -525,8 +526,9 @@ sector.
   every screen.
 - logi-phone-menu-pinned-action: On the phone the main action, such as a demo
   button, stays visible in the first screen or pinned below the open menu.
-- logi-service-cards: Services appear as six photo cards or fewer in one grid,
-  each with a one-line description and a link.
+- logi-service-cards: Services appear as six or fewer, each a photo with a
+  one-line description and a link, sized by weight, never a row of equal
+  cards.
 - logi-lcp-both-sizes: Largest paint is 2.5 s or less on desktop and on the
   phone size, with layout shift under 0.1, even when the page holds heavy
   photographs or maps.
@@ -566,9 +568,8 @@ sector.
   more named customer logos, or a customer count beside a named quote.
 - software-named-quotes: Each customer quote carries the person's name, role
   and company.
-- software-face-jobs: At most three faces appear, each with one job: display
-  for headlines, a plain face for text, and a mono face only for labels,
-  commands or quotes.
+- software-face-jobs: At most two font families appear; a mono face for
+  labels, commands or quotes is one of the two, never a third.
 - software-accent-not-text: A bright accent that fails 4.5:1 on its ground
   fills shapes and art but never sets small text; text on any accent fill and
   grey text on white also reach 4.5:1.
@@ -587,8 +588,9 @@ sector.
 
 - type-one-custom-sans-jump: Where one sans family is used, it carries every
   level, and the main heads are at least four times the body size.
-- layout-portrait-destination-cards: Destination or trip cards sit in a rail
-  or grid of equal cards, with arrows or a swipe to move along the rail.
+- layout-portrait-destination-cards: Destinations or trips sit in a rail of
+  pictures that differ in size, never a row of equal cards, with arrows or a
+  swipe.
 - layout-rounded-cards-pale-ground: The hero picture is set with rounded
   corners on a pale ground, so the photographs carry the colour.
 

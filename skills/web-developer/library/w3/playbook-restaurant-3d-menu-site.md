@@ -96,9 +96,9 @@ Zahrat Al Khaleej Kitchen, an invented family restaurant in Abu Dhabi,
 - **Booking channel**: WhatsApp link for a family restaurant; a booking
   tool for a venue with tables to manage. A form alone loses visitors
   who are on the phone already. Ask what the venue answers fastest.
-- **Plain list with photographs** (no 3D): a venue without a chef or
-  time to check models, or with a menu that changes weekly. A wrong
-  model sells worse than a photo.
+- **Plain list with photographs and a film** (no live 3D, 5bb): a venue
+  without a chef or time to check models, or with a menu that changes
+  weekly. A wrong model sells worse than a photo.
 - Decide by how often the menu changes and who checks the dish. [judgment]
 
 ## Fits and does not fit

@@ -41,6 +41,7 @@ test('fewer than five survive: two remakes, then a matter for the team '
       calls += 1;
       return { text: JSON.stringify({ cards: Array(4).fill({ idea: 'x',
         firstScreen: 'y', headline: 'z', lead: 'w', look: 'v', motion: 'u',
+        suits: 'film',
         sectorPattern: 't' }) }), costUsd: 0, model: q.model };
     }
     return standInAsk(o)(q);

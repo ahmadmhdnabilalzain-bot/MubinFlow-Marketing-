@@ -8,7 +8,8 @@ import path from 'node:path';
 import { docsDir, readOrder } from './card-record.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { markOf } from './make-util.mjs';
-import { verdictOf } from './make-rules.mjs';
+import { passedReview, scoreOf, verdictOf }
+  from './make-rules.mjs';
 import { directorSignOff } from './visual-flow-make.mjs';
 
 const ART = 'website-concept';
@@ -26,10 +27,11 @@ export async function signConcept({ file, flow }) {
   if ((order.signed ?? []).includes(ART)) return { ok: true };
   const made = unsigned(order);
   const review = textOf(made?.reviewFile);
-  const verdict = verdictOf(review.split('\n---\n\nFiles sent')[0].trim());
-  if (verdict !== 'approved') {
+  const said = review.split('\n---\n\nFiles sent')[0].trim();
+  if (!passedReview(said)) {
     return fail('not-connected', `${ART}: waits for the creative `
-      + `director's approved review (verdict: ${verdict ?? 'none'})`);
+      + `director's approved review (verdict: ${verdictOf(said) ?? 'none'
+      }, score: ${scoreOf(said) ?? 'none'}; 90 or more needed)`);
   }
   const doc = path.resolve(made.files[0]);
   const text = textOf(doc);

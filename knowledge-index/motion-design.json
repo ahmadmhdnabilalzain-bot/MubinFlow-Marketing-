@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a58161bac4",
+   "hash":"996653147d",
    "tags":[
    "scroll","motion","card","word","moves","fades","start","cent"
   ],"sections":[
@@ -1482,7 +1482,7 @@
   ]},
   {"file":
    "scroll-3.md",
-   "hash":"1f595c523d",
+   "hash":"fdee57de7d",
    "tags":[
    "scroll","background","judgment","class","section","motion","reduced",
    "height"
@@ -1613,7 +1613,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a6201874f9",
+   "hash":"13cc6261cf",
    "tags":[
    "type","line","screen","type-and-screen","flat","information","paper",
    "depth"
@@ -1636,19 +1636,18 @@
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"de2fd59bcc",
+   "hash":"2e54284385",
    "tags":[
-   "judgment","s50001","arabic","frames","line","build","fits",
-   "lettering"
+   "judgment","s50001","arabic","frames","grid","line","build","fits"
   ],"sections":[
    [1,1,"Styles: type, screens and eras"],
    [10,2,"Reaction captions"],
    [26,2,"Sticker explainer"],
-   [43,2,"Retro neon"],
-   [64,2,"Pixel art"],
-   [79,2,"Interface overlay"],
-   [96,2,"Dark keynote"],
-   [111,2,"Swiss type grid"]
+   [43,2,"Retro grid"],
+   [61,2,"Pixel art"],
+   [76,2,"Interface overlay"],
+   [93,2,"Dark keynote"],
+   [108,2,"Swiss type grid"]
   ]}
  ]}
 ]}

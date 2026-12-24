@@ -11,6 +11,7 @@ import { creditsOfIntake } from './maker-credit.mjs';
 import { intakeFile } from './need-sources.mjs';
 import { orderLanguages } from './scope-languages.mjs';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { register } from 'tsx/esm/api';
@@ -24,6 +25,7 @@ import { lifecycleOf } from './gen-loop-lifecycle.mjs';
 import { DEFAULT_LIMITS, estimateUsdOf } from './spend-rule.mjs';
 import { byLanguage } from './site-page-text.mjs';
 import { unrepeated } from './rule-binding.mjs';
+import { orderPictures } from './order-pictures.mjs';
 
 register();
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -89,11 +91,16 @@ export async function openMakeHost(file, order) {
   // checks, to prove the host's own gates still judge what it files.
   const gates = new Map();
   const stepGates = (artifact, body) => gates.get(artifact)?.(body) ?? [];
+  // the pictures a tool makes reach the model as pictures
+  const v = await import(pkg('vision/src/index.ts'));
+  const pictures = fs.mkdtempSync(path.join(os.tmpdir(), 'mf-shown-'));
+  const tools = v.withPictures(m.marketingToolHost(ports, flagger,
+    { stepGates, checkFirst: checkFirstOf(process.env),
+      ...orderPictures(path.dirname(path.resolve(file))),
+      signedCredits: signedCreditsOf(order) }), ports.files, pictures);
   return { m, e, host, env, store: env.store, client, job, gates,
-    clock, tools: m.marketingToolHost(ports, flagger, { stepGates,
-      checkFirst: checkFirstOf(process.env),
-      signedCredits: signedCreditsOf(order) }),
-    close: () => host.close() };
+    clock, tools, close: () => { fs.rmSync(pictures,
+      { recursive: true, force: true }); return host.close(); } };
 }
 
 /** A written (stand-in) brief is not a signed intake: it has no
@@ -248,6 +255,8 @@ export async function runStep(w, spec, deps = {}) {
   const session = metered(inner, spec, deps, lc);
   const runner = createRunner({ root, clock: w.clock, ids: w.host.ids,
     session,
+    // a real order, not a test's session: the search must be whole
+    strictSearch: !deps.session,
     limits: deps.limits ?? LIMITS, sink, services: SERVICES,
     ...(spec.shared ? { shared: spec.shared } : {}),
     liftStep: { jobNumber: spec.jobNumber, runsDir: spec.runsDir },

@@ -40,8 +40,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
   const prices = loadPriceTable(o.pricesFile ?? process.env[
-    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "packages", "signup",
-    "texts", "prices.json"));
+    "MARKETING_PRICES_FILE"] ?? path.join(ROOT, "org", "prices.json"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier, texts, now, studyFee, prices,
     briefConfirmed: storeBriefConfirmed(h.ports.store),

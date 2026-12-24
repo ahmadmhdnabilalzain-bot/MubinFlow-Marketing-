@@ -168,28 +168,12 @@ export type MarketingBrandSheet = z.infer<typeof MarketingBrandSheet>;
 /** One choice of a set-up setting, in both languages. */
 type SetupChoice = { value: string; en: string; ar: string };
 
-/** The five settings of the set-up screen (`LEDGER.md` 4bq, 4br):
- * each is a choice the client ticks, never a typed answer. `default`
- * is what holds until a choice is made, and it holds nothing up. */
+/** The settings of the set-up screen (`LEDGER.md` 4bq, 4br): each is
+ * a permission the client ticks, never a typed answer. `default` is
+ * what holds until a choice is made, and it holds nothing up. Offers,
+ * where leads go and the area are business facts: they come from the
+ * open interview, never from a tick (5by). */
 export const MARKETING_SETUP_SETTINGS = [
-  { id: "offers", default: "no",
-    legend: both("offers.legend"),
-    choices: [
-      { value: "yes", ...both("offers.yes") },
-      { value: "no", ...both("offers.no") },
-    ] },
-  { id: "leads", default: "platform",
-    legend: both("leads.legend"),
-    choices: [
-      { value: "whatsapp", ...both("leads.whatsapp") },
-      { value: "platform", ...both("leads.platform") },
-    ] },
-  { id: "focus", default: "uae",
-    legend: both("focus.legend"),
-    choices: [
-      { value: "emirate", ...both("focus.emirate") },
-      { value: "uae", ...both("focus.uae") },
-    ] },
   { id: "messages", default: "client",
     legend: both("messages.legend"),
     choices: [
@@ -207,7 +191,7 @@ export const MARKETING_SETUP_SETTINGS = [
   choices: readonly SetupChoice[];
 }[];
 
-/** The box beside the five (`LEDGER.md` 4bm): unticked by default. */
+/** The box beside them (`LEDGER.md` 4bm): unticked by default. */
 export const MARKETING_CONSIDER_ARABIC = {
   id: "considerArabic",
   ...both("consider"),
@@ -230,13 +214,14 @@ export const MarketingClientSettings = z.strictObject({
   /** The confidence below which the viewer's answer does not clear a
    * question (0 to 1). Unset: the engine's default. */
   viewerFloor: z.number().min(0).max(1).optional(),
-  /** The five set-up choices and the Arabic box (`LEDGER.md` 4bq,
-   * 4br, 4bm). Absent: not chosen yet; the stated default holds. */
-  offers: choiceOf(MARKETING_SETUP_SETTINGS[0]).optional(),
-  leads: choiceOf(MARKETING_SETUP_SETTINGS[1]).optional(),
-  focus: choiceOf(MARKETING_SETUP_SETTINGS[2]).optional(),
-  messages: choiceOf(MARKETING_SETUP_SETTINGS[3]).optional(),
-  comments: choiceOf(MARKETING_SETUP_SETTINGS[4]).optional(),
+  /** The set-up choices and the Arabic box (`LEDGER.md` 4bq, 4br,
+   * 4bm). Absent: not chosen yet; the stated default holds. `offers`,
+   * `leads` and `focus` are read from older records only (5by). */
+  offers: z.enum(["yes", "no"]).optional(),
+  leads: z.enum(["whatsapp", "platform"]).optional(),
+  focus: z.enum(["emirate", "uae"]).optional(),
+  messages: choiceOf(MARKETING_SETUP_SETTINGS[0]).optional(),
+  comments: choiceOf(MARKETING_SETUP_SETTINGS[1]).optional(),
   considerArabic: z.boolean().optional(),
   changedAt: Timestamp,
 });

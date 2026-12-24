@@ -3,7 +3,6 @@
 // one product), UAE only, no compliance claim, no "AI" in page copy. These
 // are the only things checked on a concept's content before it is chosen;
 // build rules (a real screen, the swap test, stock looks) are not.
-import { readinessFaults } from './readiness-mark.mjs';
 import { aiFaults } from './ai-word.mjs';
 import { PRODUCTS } from '../../site-v2/src/content/products.js';
 import { SOURCE } from '../../site-v2/src/content/source.js';
@@ -63,12 +62,6 @@ function comingProblems(c, rec) {
   return out;
 }
 
-/** LEDGER 5bk: no product carries a readiness mark, so no concept gives
- * one; `suite.how` is read for it. */
-const markProblems = (c) => readinessFaults(String(c.suite?.how ?? ''))
-  .map(() => `concept ${c.id}: \`suite.how\` marks a product as live or `
-    + 'coming soon; a named product is ready and carries no mark');
-
 /** The same against the suite as the order's signed client brief records
  * it (LEDGER 4lk, am-11): the live and the not-yet-live products by name
  * and a count of the coming ones, never their names. */
@@ -91,7 +84,7 @@ function recordedSuiteProblems(c, rec) {
         + 'brief and the concept leaves it out');
     }
   }
-  out.push(...comingProblems(c, rec), ...markProblems(c));
+  out.push(...comingProblems(c, rec));
   if (rec.comingCount !== undefined
     && (c.suite?.comingCount ?? list(c.suite?.coming).length)
       !== rec.comingCount) {

@@ -120,7 +120,7 @@ Scroll:
 - `scroll-scrub`: scroll position drives an animation timeline
 - `smooth-scroll`: inertia scrolling, studied only; we keep native scroll
 - `parallax`: layers move at different rates
-- `scroll-snap`: sections lock into place
+- `scroll-snap`: sections settle; never a stepped page (4sh item 103)
 
 Type:
 
@@ -136,7 +136,7 @@ Reveal and transition:
 - `mask-reveal`: a clip or mask uncovers content
 - `page-transition`: a designed move between pages
 - `view-transition`: shared elements morph between states
-- `preloader`: a designed loading screen
+- `preloader`: a loading screen, studied only; nothing covers ours (4jg)
 - `fade-up`: simple staggered entrance
 
 Interaction:

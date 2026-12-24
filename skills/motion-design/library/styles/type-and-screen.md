@@ -40,26 +40,23 @@ colour fields, gradients, wipes and bars of real figures may be code.
 - Arabic: lay the canvas so the path runs right to left and Arabic
   labels sit at the right end of their leader lines. [judgment]
 
-## Retro neon
+## Retro grid
 
-**Study only: a neon look is banned (4sd) and is never offered.** Take the
-timing and the finish; the lettering is lit quietly, with no tube glow.
-
+- Studied as a neon look; we make no neon look (4sd): take its grid, sun
+  and tape stumble in lit, quiet colour, with no tube and no halo.
 - Fits: a gaming lounge, a car wash, a nostalgia night, a fitness
   class. Not for: banking, health or family services. [judgment]
 - Recognised by: a grid running to the horizon, a striped sun, chrome
-  or neon-tube lettering, tape noise and scan lines. [S50001]
+  lettering, tape noise and scan lines. [S50001]
 - Build: a generated or supplied grid and sun, moved by frame number;
-  on the lettering two glows, one
-  tight of about 4 px and one wide of about 30 px; `glitch` and
-  `light-sweep` for the finish. [S50001]
+  lettering stays clean, no glow; `glitch` and `light-sweep` for the
+  finish. [S50001]
 - Timing: one title slam near two thirds of the piece; a tape stumble,
   at most twice, drawn as jitter on new frames at 30 a second, never
   held frames (5ai). [S50001]
-- Faults: flashing above three a second; glow that eats the letters.
+- Faults: flashing above three a second; any glow on the letters.
   [judgment]
-- Arabic: neon-tube stroke along the whole shaped word; keep the chrome
-  fill off thin joins. [judgment]
+- Arabic: keep the chrome fill off thin joins. [judgment]
 
 ## Pixel art
 

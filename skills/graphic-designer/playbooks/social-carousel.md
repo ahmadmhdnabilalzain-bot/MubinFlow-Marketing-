@@ -64,7 +64,7 @@ filter](../frameworks/make-then-filter.md).
    report which edge slide 1 starts on, which way the swipe moves and
    where the dots sit. Done when the note states the
    direction seen, or "direction not checked".
-10. Make the Arabic beside the English, composed and not mirrored
+10. Where both are chosen (5bf), compose the Arabic, never mirrored
    (bilingual playbook). Done when both exist and were looked at
    together.
 11. Reframe the piece to each placement from `platform-specs`: one

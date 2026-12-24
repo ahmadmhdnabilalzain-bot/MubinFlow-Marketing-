@@ -72,6 +72,7 @@
   ],
   "tools/lib/gen-loop-chat.mjs": ["judge:client-message"],
   "tools/lib/card-preview-command.mjs": ["judge:picture-product"],
+  "tools/lib/screen-choice-command.mjs": ["website-guide", "app-screen"],
   "tools/lib/build-match-command.mjs": ["judge:page-layout"],
   "tools/lib/bar-judge.mjs": ["judge:page-layout"],
   "tools/lib/bar-fresh.mjs": ["judge:page-layout"],
@@ -110,8 +111,8 @@
   "document steps: the artifact names the actions": [
    "packages/host-prod/src/build.ts",
    "tools/lib/make-host.mjs",
-   "packages/runner/src/runner.ts"
-  ]
+   "packages/runner/src/runner.ts",
+   "tools/lib/prompt-write.mjs"]
  },
  "byStep": {
   "their calls take the action of their step (org/action-steps.json)": [

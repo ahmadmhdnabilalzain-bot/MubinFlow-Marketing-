@@ -107,6 +107,11 @@ test('blind: letters only, the same sheets of every walk, then every '
   const entry = read(w.file).barCompare[0];
   assert.equal(entry.place, 3);
   assert.equal(entry.points.length, 4);
+  // the next run is the reviewer's (page-review.test.mjs); once their
+  // look has passed, the comparison itself is not asked for again
+  const order = read(w.file);
+  fs.writeFileSync(w.file, JSON.stringify({ ...order, pageReviews: [{
+    record: order.barCompare[0].record, outcome: 'pass' }] }));
   assert.equal((await step(w, judge(2))).note, 'bar-compare: not due');
 });
 

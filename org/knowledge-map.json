@@ -3237,6 +3237,10 @@
    "why": "the bar a finished film is compared with: read by the flow"
   },
   {
+   "match": "org/own-modules.json",
+   "why": "the list of our own page parts: read by the design step"
+  },
+  {
    "match": "org/sector-bar.json",
    "why": "the list of sector references; its guides are pool files (5af)"
   },
@@ -3251,6 +3255,10 @@
   {
    "match": "org/binding-lines.json",
    "why": "a copy of lines of pool files, checked by test"
+  },
+  {
+   "match": "org/step-needs.json",
+   "why": "what each step asks of a tool, read by tools/step-tools.mjs"
   },
   {
    "match": "org/actions.json",
@@ -5213,6 +5221,13 @@
    "match": "docs/standards/quality-bar",
    "services": "all",
    "segment": "rules"
+  },
+  {
+   "match": "docs/standards/app-look",
+   "services": [
+    "website"
+   ],
+   "segment": "studies"
   },
   {
    "match": "docs/standards/app-design",
@@ -12777,6 +12792,11 @@
      "segment": "rules"
     }
    }
+  },
+  {
+   "match": "docs/standards/maker-refusals.md",
+   "services": "all",
+   "segment": "rules"
   },
   {
    "match": "skills/media-generation/references-consistency.md",

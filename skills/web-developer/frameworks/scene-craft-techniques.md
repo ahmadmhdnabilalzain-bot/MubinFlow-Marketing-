@@ -88,7 +88,8 @@ never cleared on a weak graphics card. Our builds do the opposite.
     - Done when: the page reads the JSON and plays with no editor
       code in the bundle.
 11. **Sound only after a gesture.** The browser blocks audio before a
-    tap; a "start" control gates music, and sound is off by default.
+    tap; a control that names sound
+    (not a plain "start") gates music, and sound is off by default.
     - Tool: the Web Audio API (not howler); files in ogg or m4a,
       1.5 MB or less in all.
     - Done when: nothing plays before a tap, a mute control is

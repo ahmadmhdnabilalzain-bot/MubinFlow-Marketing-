@@ -174,8 +174,9 @@ three.js for the shipped site when speed and SEO matter.
 
 ## Choosing
 
-- **No 3D**: a photograph, six stills or a 12-second video says the same.
-  The default test; 3D must let the visitor do what a photo cannot.
+- **No live 3D**: six stills from real models or a 12-second film say the
+  same, and give the depth a brand page needs (5bb). The default test;
+  live 3D must let the visitor do what film cannot.
 - **three.js**: content sites with a few scenes. **React Three Fiber**:
   an app whose state drives the scene. **Babylon.js or PlayCanvas**: a
   game-like walk-through or an editor team. **model-viewer**: one

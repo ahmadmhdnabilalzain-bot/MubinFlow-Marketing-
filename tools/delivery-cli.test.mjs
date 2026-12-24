@@ -33,6 +33,15 @@ const put = (name, v) => {
   return f;
 };
 
+/** Files a page verdict as the reviewer step does: in code. */
+const asReviewer = (file) => {
+  const r = spawnSync(process.execPath, ['--import', 'tsx', '-e', `import('${
+    root}/tools/lib/delivery-dispatch.mjs').then((m) => m.deliveryCommand(
+    'file-visual-floor', ${JSON.stringify(order)}, ${JSON.stringify(file)},
+    {}))`], { cwd: root, encoding: 'utf8' });
+  return r.stdout + r.stderr;
+};
+
 const SIGNED = 'website-copy,website-visuals,website-design,'
   + 'measurement-plan,website-brief,website-motion-choice';
 function buildDoc() {
@@ -110,10 +119,14 @@ test('a failed live check is filed and keeps the launch refused', () => {
     assert.match(run(['floor', order, verdictFile(tmp, `f${v}.json`,
       { kind: 'page', subject: `v${v}`, ours: 8 })]),
     /RECORDED floor page v\d round 1: pass/);
-    assert.match(run(['visual-floor', order, visualVerdictFile(tmp,
-      `w${v}.json`, { kind: 'page', subject: 'C-0001-J001',
-        version: `v${v}`, ours: 9 })]),
-    /RECORDED visual floor page C-0001-J001 v\d: pass/);
+    const whole = visualVerdictFile(tmp, `w${v}.json`, { kind: 'page',
+      subject: 'C-0001-J001', version: `v${v}`, ours: 9 });
+    // no command takes a written page verdict: the reviewer step files it
+    assert.match(run(['visual-floor', order, whole]),
+      /a written one is not taken/);
+    assert.doesNotMatch(run(['file-visual-floor', order, whole]),
+      /FILED visual floor/);
+    assert.match(asReviewer(whole), /FILED visual floor page/);
   }
   assert.match(run(['approve', order, '--version', '1']),
     /RECORDED approval of version 1/);
@@ -127,6 +140,18 @@ test('a failed live check is filed and keeps the launch refused', () => {
   assert.match(out, /NOT LIVE nowhere.invalid/);
   assert.match(out, /RECORDED the live check/);
   assert.match(run(['launch', order]), /OPEN the live check of .* failed/);
+});
+
+test('a rebuild files the next version of the build document', () => {
+  const build = JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).buildDir;
+  const rec = put('rec-again.json', { role: 'web-developer', kind: 'make',
+    buildDir: build, origin: 'https://example.test' });
+  assert.match(run(['build', order, rec, '--doc', buildDoc()]),
+    /FILED the build as .*website-build.*v3/);
+  // the order's record carries the number every later step names it by
+  assert.equal(JSON.parse(fs.readFileSync(order, 'utf8')).records
+    .filter((r) => r.artifact === 'website-build').at(-1).version, 3);
 });
 
 test('the approve command binds to what stands, as the job page does', () => {

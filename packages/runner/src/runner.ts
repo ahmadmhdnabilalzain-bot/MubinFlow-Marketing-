@@ -6,6 +6,7 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { modelReader, type AskModel } from "./sorter";
 import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -15,6 +16,8 @@ import { lifecycleOf } from "../../../tools/lib/gen-loop-lifecycle.mjs";
 import { Budget, costFlag } from "./budget";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
+import { STRICT_STEPS, searchBlock }
+  from "../../../tools/lib/search-gate.mjs";
 import { scopeFor } from "../../../tools/lib/knowledge-meta.mjs";
 import { resolve } from "../../../tools/lib/pool-packs.mjs";
 import { packsInScope } from "./pack-scope";
@@ -40,6 +43,12 @@ export function marketingBatchable(artifact: string, tools: number,
 
 /** What the caller gives the runner. */
 export type RunnerConfig = {
+  /** Set by every host that runs real orders: a making or reviewing
+   * step stops when the knowledge search cannot run in full. */
+  strictSearch?: boolean;
+  /** The model that chooses passages by meaning; a host whose sessions
+   * are real (strictSearch) has one by default. */
+  reader?: AskModel;
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
   /** Client material every agent of the client shares (brand source,
@@ -221,6 +230,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const know = new Knowledge(cfg.root, agent.packs, agent.body,
     orderCache(t.jobNumber ?? t.id));
   know.setScope(scopeOf(services, t));
+  const reader = cfg.reader ?? (cfg.strictSearch ? modelReader()
+    : undefined);
+  if (reader) know.readWith(reader);
   know.setStepContext({ artifact: t.artifact,
     name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
     sector: t.sector ?? "" });
@@ -239,6 +251,15 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const ctl = new AbortController();
   // the first limit to stop a run is the one it is reported as ended by
   let stop: string | undefined;
+  // a real making or reviewing step needs the full search (4vc)
+  if (cfg.strictSearch && STRICT_STEPS.includes(t.step)) {
+    const weak = searchBlock(cfg.root);
+    if (weak) stop = `knowledge search: ${weak}`;
+    know.requireFull((why) => {
+      stop ??= `knowledge search: ${why}`;
+      ctl.abort();
+    });
+  }
   const timer = setTimeout(() => {
     stop ??= `limit: ${cfg.limits.maxSeconds} seconds`;
     ctl.abort();
@@ -254,9 +275,10 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   };
   let end: SessionEnd;
   try {
+    if (stop) throw new Error(stop);
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot,
+      role: t.agent, root: cfg.jobsRoot, ...(reader ? { reader } : {}),
       services: [...(cfg.doorServices ?? services)],
       kind: t.step,
       // a document step opens what its artifact opens (4zn)

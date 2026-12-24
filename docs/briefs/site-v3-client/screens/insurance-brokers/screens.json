@@ -89,5 +89,19 @@
     "shows":
     "The phone view of the same screen, from its heading to a whole card.",
     "label": "Example: demo with fictional data"
-  }
+  },
+ {
+  "id": "view-claim-broker",
+  "file": "view-claim-broker.webp",
+  "title": "Claim",
+  "shows": "One claim at the brokerage: amount, desk and next step.",
+  "label": "Example: demo with fictional data"
+ },
+ {
+  "id": "view-claim-broker-phone",
+  "file": "view-claim-broker-phone.webp",
+  "title": "Claim, on a phone",
+  "shows": "One claim at the brokerage: amount, desk and next step.",
+  "label": "Example: demo with fictional data"
+ }
 ]
