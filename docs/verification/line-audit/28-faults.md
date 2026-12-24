@@ -84,3 +84,23 @@
 - skills/graphic-designer/playbooks/ai-images.md, steps 1 and 4: rested a UAE
   rule on a US copyright report and seeds on another maker's API. Both cites
   removed; the ownership question goes to compliance.
+- skills/gulf-reader/frameworks/attested-usage.md: before launch let the
+  reader's own read decide, and took Gulf sources abroad. Now ungated Arabic
+  shows English (4wa) and sources are UAE ones.
+- skills/gulf-reader/frameworks/emirati-markers.md, worked case: asked for Gulf
+  sources where the same pack counts only UAE ones. Now UAE.
+- skills/gulf-reader/frameworks/words-that-shift-meaning.md, spoken forms:
+  asked a reader to rate an accent, which no model does. Removed.
+- skills/gulf-reader/frameworks/numerals-and-dates.md: example gave last year's
+  Eid date as expected. Now a slot for the date.
+- skills/gulf-reader/frameworks/sensitivities.md: "the another". Fixed.
+- skills/gulf-reader/frameworks/website-culture-and-trust-cues.md: demanded an
+  Arabic page for every English one; the client chooses languages (5bf). Now
+  parity and the level 3 finding apply to chosen languages.
+- skills/gulf-reader/checklists/gulf-read-before-release.md: demanded Arabic
+  whatever was chosen and let the reader panel pass a line. Now chosen
+  Arabic, through the gate with its Opus check (4me, 4mn).
+- skills/gulf-reader/examples/hayyak-double-charge-reply-read.md: held a reply
+  for counsel, a person step we do not have. Now left out, client told.
+- skills/gulf-reader/examples/daleel-reel-read.md: verdict named a pun with no
+  finding, and left a generated Emirati voice to be heard. Both mended.
