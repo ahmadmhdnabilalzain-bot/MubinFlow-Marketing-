@@ -1,7 +1,7 @@
 # advocatesabdullaalawadi: [Lawyer A] and Associates
 
 Study date 2026-12-10. Public data only (ScrapeCreators profile,
-posts and reels pages; Gemini viewer on 16 pieces). Reference
+posts and reels pages; the piece records hold all 33). Reference
 account, not a client. Counts are what a logged-out stranger sees.
 
 ## Account facts
@@ -104,11 +104,11 @@ Agents are the roster ids.
   clip. sound-designer on ElevenLabs. Close: needs the lawyer's
   written consent to a voice; see terms in the elevenlabs pack.
 - Office walk-through reel without a shoot. generation-specialist
-  on Seedance 2.5 from reference photos. Gap: a generated office
+  on Muse Video 2 or Happy Wan from reference photos. Gap: a generated office
   would not be the firm's real office; use only as an illustrated
   scene, labelled, never as proof of the premises.
 - Courtroom or skyline composite backgrounds for carousels.
-  generation-specialist or stock; compositor. Close.
+  generation-specialist (generated, never stock); compositor. Close.
 - Explainer scripts in plain English and Arabic. copywriter,
   arabic-editor. Can today. Legal accuracy needs a lawyer.
 - Regular posting rhythm of three a week. social-media-manager.
@@ -116,8 +116,8 @@ Agents are the roster ids.
 
 ## Real products and venues generation cannot replace
 
-People are judged as AI characters in the section after this one;
-older lines here that call for real people are superseded by it.
+The section after this one reads people as AI characters; a named or
+real person is still shown by their own photograph or footage.
 
 - The founder and partners speaking to camera: their faces and
   voices must be real, filmed or recorded with consent.
@@ -132,12 +132,10 @@ approve claims and wording. No compliance claim is made here.
 
 ## People, judged as AI characters (owner, 4cq)
 
-The founder, partners and staff would be AI characters. The character
-must hold: one stable face and Emirati dress across clips; hands
-still on a desk; a static medium talking-head with natural blinks;
-Arabic and English lip-sync, since the founder story is in Arabic;
-the same office behind them in every clip. Static framing and slow
-pace make this the easiest case in the set. Verdict: Close, no proof
-run. Still needing the client's real material: the logo, the office
-if it is to be shown as real, and consent for any likeness of a real
-partner.
+The founder, partners and staff are real people: they are shown by
+their own photographs or footage, never a generated face. No generated
+person wears Emirati national dress and no generated Emirati-dialect
+voice is used in an advertisement. An invented figure in other dress,
+never presented as staff who is real, may hold a static medium shot.
+Still needing the client's real material: the founder and partner
+footage, the logo, the office if shown as real, and their consent.

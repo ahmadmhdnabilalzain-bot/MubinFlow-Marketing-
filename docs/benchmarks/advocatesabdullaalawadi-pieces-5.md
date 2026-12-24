@@ -155,7 +155,7 @@ Caption line: "Protecting your interests in business agreements starts with"
 - Motion graphics, type: Intro kinetic text ('Protect Your Interests') with
   geometric shapes; outro animated logo reveal.
 - On-screen captions: Centered white and blue-highlighted word-by-word captions
-  ('Hello my name is Ali...').
+  ('Hello my name is [name]...').
 - Music: Upbeat corporate electronic music, moderate tempo, steady background
   beat.
 - Voice-over: Human male, Middle Eastern-accented English, professional and
