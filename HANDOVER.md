@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T09:45Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T09:48Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -72,10 +72,10 @@ Nobody signs or types words he did not say: his own are recorded.
 
 ## Code units
 
-- Pull request 69 is red, by little. Run 51554472378 on b9ca4e72c0: six
-  tool tests, one marketing and one road test. Holders: the CRM row
-  (2epE5), three library lists (composer branch, mended there), two logo
-  tests (2g5Vs), marketing no-silent-cut and road step 12 (2hMbY). Merge
+- Pull request 69 is red, by little. Run 51557887178 on ec9bcfa947 is
+  under way, watched by 2fESNBNYMWT69qiY9d; the one before had six tool
+  tests, one marketing and one road test red. Holders: the CRM row
+  (2epE5), three library lists (composer branch, mended there), marketing no-silent-cut and road step 12 (2hMbY). Merge
   to `main` when green (4bb). [skip ci] while waiting for a run.
 - Joined since 06:00Z: studies and bar; six model guides on their calls;
   title and name lettering; logo symbol, its most cost down from about
@@ -108,8 +108,6 @@ Nobody signs or types words he did not say: his own are recorded.
   - 2g5VszfLxJ3EUazuuA `claude/w-logo-symbol`: the logo brief by its real
     agents and the client's typed yes. NO spend before the lead says so.
   - 2h9zmnfdz25z4Zvc5n `claude/w-film-bed-2`: more moods, ducking.
-  - 2gJfeJ8t6QF4UBnqWV `claude/w-paid-asks`: test takes capped; films by
-    one road.
   - 2epE5YNCzt3FJdsaDp `claude/w-code-service`: what is left of sending.
   - 2dexSmEwVwXGW8Ee7D `claude/w-no-client-password`: dead grant code out,
     two screens in Arabic.
@@ -118,6 +116,8 @@ Nobody signs or types words he did not say: his own are recorded.
   - 2dX9eqQcKC34qcnBsw `claude/w-named-people`: private people's names
     and lists of lacks out of pushed files.
   - 2hMbY9hBqMzr5tA7gg `claude/w-settled-code`: package tests.
+  - 2edPDUG662hAScL7bq `claude/w-review-money`: independent review of
+    everything that pays.
   - Standing by: 2fBo7YJHWbfmeCbJSr (proof per agent, once the owner's
     site order has run).
 - NOT joined on purpose: `claude/w-measured-costs` (our costs; the
