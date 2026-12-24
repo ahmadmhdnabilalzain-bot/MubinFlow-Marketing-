@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-110 commits touched the pool's map, scope, cards or door in the last day:
+111 commits touched the pool's map, scope, cards or door in the last day:
+- Mend pool audit checks 3, 4 and 5
 - Apply the rulings: an aside is no rule; rivals by service
 - Refresh generated files
 - Join languages, dates and the film's own approval; refresh
@@ -18,7 +19,6 @@ measured.
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
 - Mend two links of the packs; a worker refreshes the row of what it edits
-- Record the edited files as ingested; refresh generated files
 
 Ingest journal: 774 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
