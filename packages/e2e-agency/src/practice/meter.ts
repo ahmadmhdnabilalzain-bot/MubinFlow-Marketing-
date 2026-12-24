@@ -6,7 +6,7 @@ import type { ModelSession } from "@payroll/marketing-runner";
 
 /** `limitUsd` for the whole run; `floorUsd` is the least one call is
  * taken to cost, the dearest seen replacing it once higher. */
-export function spendMeter(limitUsd: number, floorUsd = 1) {
+export function spendMeter(limitUsd: number, floorUsd = 0.5) {
   if (!(limitUsd > 0)) {
     throw new Error("a paid run needs its limit in dollars: set "
       + "PRACTICE_LIMIT_USD");
