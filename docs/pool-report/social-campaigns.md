@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-134 commits touched the pool's map, scope, cards or door in the last day:
+135 commits touched the pool's map, scope, cards or door in the last day:
+- Keep new lines within 80 characters
 - Owner terms and one exam quote agree with what is settled
 - Order of rules as its own agent section; commerce page back in the pool
 - One order of rules at every agent's door; 4bq and 4br cards agree with 5by
@@ -19,7 +20,6 @@ measured.
 - Joins: checks settled, whole cards for 5br to 5bw
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
-- Regenerate after the merge
 
 Ingest journal: 872 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.

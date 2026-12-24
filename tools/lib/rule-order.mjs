@@ -5,7 +5,8 @@ import { wrap } from './build-wrap.mjs';
 
 export const RULE_ORDER = [
   'Where rules differ, the higher wins. 1 the owner\'s latest'
-    + ' word (LEDGER.md, newer entry on the same matter); 2 `org/settled/README.md`, then the rest of'
+    + ' word (LEDGER.md, newer entry on the same matter); 2'
+    + ' `org/settled/README.md`, then the rest of'
     + ' `org/settled/`; 3 service rules and `docs/standards/`; 4 the role\'s'
     + ' pack; 5 playbooks, templates; 6 examples, studies, history (they show,'
     + ' never permit). A replaced rule names its successor'
