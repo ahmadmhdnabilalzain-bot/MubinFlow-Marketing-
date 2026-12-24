@@ -1735,9 +1735,10 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-picture-direction.md"
+   "docs/briefs/w-picture-direction.md",
+   "tools/social-chain.test.mjs"
   ],
-  "why": "no code holds generation yet and no reason is asked for"
+  "why": "social content only; other services and the gateway are open"
  },
  {
   "id": "5ck",

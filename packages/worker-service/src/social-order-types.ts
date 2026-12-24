@@ -49,6 +49,8 @@ export type SocialPiece = {
   hashtags?: string[];
   /** The hook of the piece (4xa, month plan). */
   hook?: Caption;
+  /** The order's strategy in plain words, on the first piece (5cm). */
+  why?: Caption;
   /** Why it went on although a check or a buyer still said no; the
    * lead's report carries it (4zd). */
   left?: string[];

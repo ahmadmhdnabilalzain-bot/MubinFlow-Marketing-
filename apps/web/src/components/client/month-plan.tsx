@@ -75,6 +75,11 @@ export function MonthPlan({ month, order, l, at, approve, edit, said }: {
         className="grid gap-2" data-testid="plan-piece">
         <h3 className="app-t-h3">{p.platform}</h3>
         {said?.piece === p.id ? said.node : null}
+        {p.why?.en ? <p dir="ltr" lang="en"
+          className="app-t-small whitespace-pre-line"
+          data-testid="why">{p.why.en}</p> : null}
+        {p.why?.ar ? <p dir="rtl" lang="ar"
+          className="app-t-small whitespace-pre-line">{p.why.ar}</p> : null}
         <p className="app-t-small">{w(l, "at", { day: dayLabel(l, p.day),
           time: p.time ?? "" })}</p>
         {p.hook ? <p dir="auto" className="app-t-body font-medium">

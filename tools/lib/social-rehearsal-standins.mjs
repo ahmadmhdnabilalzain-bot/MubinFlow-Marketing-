@@ -83,7 +83,23 @@ export function standIns() {
     const frames = Number(/of (\d+) frame/.exec(task)?.[1] ?? 1);
     return JSON.stringify(standInDoc(frames));
   };
-  return { log, agents, film: gen, designer,
+  const chain = {
+    strategy: async () => { log.push({ call: 'strategy' });
+      return { objective: 'They book a call', pillars: [{ pillar: 'Proof',
+        purpose: 'they doubt it works', proofSources: ['not known'],
+        formats: ['post'], topics: ['one day'], constraints: ['none'] }],
+      notMaking: [{ item: 'stock scenes', reason: 'fit any firm' }],
+      plain: { en: 'We show one day of your work.' } }; },
+    plan: async ({ slots }) => { log.push({ call: 'plan' });
+      return slots.map((s) => ({ pillar: 'Proof', buyer: 'the owner',
+        change: 'believes it', form: s.form, whyForm: 'shows the step' })); },
+    scenario: async () => { log.push({ call: 'scenario' });
+      return { who: 'the owner', where: 'the office', happens: 'a claim',
+        turn: 'answered', feel: 'relief', next: 'books a call' }; },
+    judge: async () => { log.push({ call: 'chain-judge' });
+      return { follows: true, anyFirm: false, why: '' }; },
+  };
+  return { log, agents, chain, film: gen, designer,
     motion: { refusal: REAL.refusal, render },
     // these play the made work: a piece marked a stand-in is never shown
     pictures: async () => { log.push({ call: 'picture' });

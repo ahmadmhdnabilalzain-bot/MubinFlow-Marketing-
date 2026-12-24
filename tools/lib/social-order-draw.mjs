@@ -1,5 +1,6 @@
 // The pictures of a piece in the social order: who is shown, the cover
 // and the slides, and a changed design laid over what was already paid for.
+import { chainText, readChain } from './piece-chain.mjs';
 import { coverIds, drawCover } from './social-cover.mjs';
 import { falDoor } from './social-people.mjs';
 import { doorsOf, personOf, scenePrompt, sceneSet } from './social-scenes.mjs';
@@ -38,7 +39,10 @@ export function drawingDoors(k) {
       .edit(a) });
   // the cover: who it shows is cast from written fields; a refusal for
   // age rewrites the scene and never stops the order
-  const coverShot = async (c, o, w, words) => {
+  const coverShot = async (c, o, w, words, id) => {
+    // the whole chain goes to the picture's writer, not one line (5cm)
+    const links = k.assertChain && readChain(dir(c, o), id);
+    const above = links ? `\n\n${chainText(links)}` : '';
     const base = isFilm(w) ? null : personOf(w, await whoOf(c, o));
     const mend = mendOf(w, jobDir(jobsRoot, jobOf(o)));
     // a test's own picture maker asks no seat
@@ -49,7 +53,8 @@ export function drawingDoors(k) {
         const who = people && base ? await doors.cast(base, { scene,
           fields: w.design.people }) : null;
         const r = await pictures({ prompt: isFilm(w) ? scene
-          : `${mend.words}${scenePrompt(scene, 0, who)}${words}`, scene,
+          : `${mend.words}${scenePrompt(scene, 0, who)}${words}${above}`,
+        scene,
         ...(who ? { character: who } : {}), refs: mend.refs,
         people: people && !!base, blankScreens: !!words,
         ratio: isFilm(w) ? '9:16' : '4:5', job: jobOf(o),
@@ -72,7 +77,7 @@ export function drawingDoors(k) {
       who: await whoOf(c, o),
       doors: doorsOf(doorOf(o), jobDir(jobsRoot, jobOf(o))),
       doorFor: () => doorOf(o, { blankScreens: true }) }),
-    make: (c, o, w, words = '') => coverShot(c, o, w, words),
+    make: (c, o, w, words = '', id = '') => coverShot(c, o, w, words, id),
     finish: async (c, o, id, w, r) => finishPost({ id, w, r,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,
@@ -82,6 +87,7 @@ export function drawingDoors(k) {
   const asked = (make) => async (c, o, id, w, ...rest) => {
     assertWritten(id, w);
     assertApproved(dir(c, o), id, w);
+    await k.assertChain?.(c, o, id, w);
     return make(c, o, id, w, ...rest);
   };
   const picture = asked(steps.picture);

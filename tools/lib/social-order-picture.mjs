@@ -71,7 +71,7 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
       const r = await paidFor(fileOf('shot', `${w.kind} ${w.picture}${
         w.design?.base ? ` mend ${w.design.base}` : ''}${
         words && ' monitors'}${n ? ` take ${n}` : ''}`),
-      () => make(c, o, w, words));
+      () => make(c, o, w, words, id));
       return { ...r, blank: r.bytes };
     });
     // a cover of the client's own screens is drawn free, never bought
