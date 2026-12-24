@@ -48,8 +48,9 @@ and to use level 4 sparingly.
 ## Self-host or hosted
 
 Self-hosting is free software but needs a server, email delivery,
-backups and updates: needs the owner (cost and a technical owner).
-Hosted plans cost money: needs the owner. UAE: where members' data
+backups and updates: the client provides them (cost and a technical
+owner). We do not host. Hosted plans cost money the client approves. UAE: where
+members' data
 lives is a compliance question; read the
 [compliance pack](../../../compliance/SKILL.md) before choosing.
 Not run here: no forum was installed.

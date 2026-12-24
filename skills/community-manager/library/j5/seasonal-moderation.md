@@ -23,7 +23,7 @@ from "Choosing".
   agree holiday cover and an away message with the date back.
 - National Day (2 and 3 December) and Commemoration Day: patriotic content
   draws strong feeling; moderate national symbols with care and refer
-  anything about the state to a person.
+  anything about the state to the client.
 - Summer: many residents travel; slower hours; scam and fake-offer
   posts rise around travel and school fees [judgment].
 - Back to school, white-collar bonus months, big sales (Friday
@@ -71,7 +71,7 @@ chosen, not drifted into.
 ## Choosing (additional)
 
 - Ramadan: quieter tone, evening cover. Not the usual hours.
-- A national day: refer anything about the state to a person. Not a
+- A national day: refer anything about the state to the client. Not a
   casual reply.
 - A big sale: answer bank first. Not new replies on the day.
 - A final or big match: strictness up for the window. Not all week.

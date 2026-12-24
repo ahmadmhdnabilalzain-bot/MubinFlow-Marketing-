@@ -1,5 +1,7 @@
 # WhatsApp Business: set-up depth
 
+> Advice only: not a service we sell. We do not answer WhatsApp chats.
+
 Use when opening a client's WhatsApp for customers. Policy and costs
 are in [WhatsApp economics](../../frameworks/whatsapp-economics-and-policy.md)
 and [message count](../../frameworks/whatsapp-message-count-design.md);
@@ -41,8 +43,8 @@ Settings read 2026-12-14 [S21100]:
 ## Cloud API
 
 An API number serves several agents and a bot through a provider or
-own build [S8109]. The managing-director agent settles provider
-fees, message fees and a technical owner. Each user message or call
+own build [S8109]. Provider fees, message fees and a technical owner
+are the client's to settle. Each user message or call
 starts a 24-hour window that each new message resets; inside it a
 service message needs no template; outside it only approved
 templates go out [S8110]. Keep
@@ -84,7 +86,7 @@ unblock, `GET` (`limit`, `after`, `before`) to list; synchronous.
   requests); `131021` own number; `131047` no message in 24 hours or
   not a valid user; `100` for a BSUID in `user` or an empty entry.
 - Identify by `user` (phone) or `user_id` (BSUID); phone wins if both.
-- Rule: block after the Account Manager's yes (checklist), save the
+- Rule: block only after the client's yes (checklist), save the
   evidence first, and log the blocked IDs; a blocked person cannot be
   messaged and cannot see the business online.
 
