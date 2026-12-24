@@ -6,14 +6,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { open } from "./knowledge-pool.mjs";
 import { loadMap, plan } from "./pool-map.mjs";
-import { craftPacks, wanted } from "./pool-retrieve.mjs";
+import { craftPacks, NOT_SOLD, wanted } from "./pool-retrieve.mjs";
 import { walk } from "./door-scan.mjs";
 
 const PACK = /^skills\/([^/]+)\//;
 
 /** Files no call is meant to carry, each with why. */
 export const EXEMPT = [[/(^|\/)sources\.md$/,
-  "a list of links: wanted() keeps it from every maker and judge"]];
+  "a list of links: wanted() keeps it from every maker and judge"],
+  [new RegExp(`^(${NOT_SOLD.join("|").replace(/\./g, "\\.")})$`),
+    "about a service we do not sell: wanted() keeps it from every call"],
+  [/^skills\/document-shapes\/SKILL\.md$/,
+    "the index build-shapes writes of its shape files, not a guide"]];
 
 /** Every file a pair's search may draw on. */
 export function searchable(root, rows) {
