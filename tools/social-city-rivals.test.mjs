@@ -23,7 +23,7 @@ function rig(refused, texts = ['We are in Ras Al Khaimah']) {
       if (refused.some((n) => url.includes(`//${n}.`))) {
         throw new Error('robots.txt disallows this page');
       }
-      return { title: url, markdown: 'menu' };
+      return { title: url, markdown: 'menu, Ras Al Khaimah' };
     } };
   return { o, asked, file: () => JSON.parse(fs.readFileSync(
     path.join(dir, 'rivals.json'), 'utf8')) };
@@ -44,6 +44,14 @@ test('fewer than five is said, none is invented', async () => {
   const got = await briefWithRivals(BRIEF, r.o);
   assert.equal(got.rivals.list.length, 2);
   assert.match(got.rivals.note, /only 2 of 5/);
+});
+
+test('a page that does not name the city is no rival there', async () => {
+  const r = rig([]);
+  r.o.read = async () => ({ title: 'Chain', markdown: 'Our Dubai cafes' });
+  const got = await briefWithRivals(BRIEF, r.o);
+  assert.equal(got.rivals.list.length, 0);
+  assert.match(r.file().notOpened[0].why, /does not name Ras Al Khaimah/);
 });
 
 test('no city: asked, and the order goes on as before', async () => {

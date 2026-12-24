@@ -19,7 +19,7 @@ const brief = await briefWithRivals({ business: 'Demo Cafe',
       study: 'stand-in study line' }))),
   read: async (url) => {
     if (url.includes('two')) throw new Error('robots.txt disallows');
-    return { title: url, markdown: 'stand-in page' };
+    return { title: url, markdown: 'stand-in page, Ras Al Khaimah' };
   } });
 console.log(fs.readFileSync(path.join(dir, 'rivals.json'), 'utf8'));
 console.log(JSON.stringify(brief, null, 1));

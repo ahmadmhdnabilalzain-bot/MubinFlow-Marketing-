@@ -1,0 +1,15 @@
+# One live rival study, 2026-12-24, approved by the lead (at most 0.20)
+# An invented cafe in Ras Al Khaimah, restaurants and cafes. Sonnet,
+# two calls; our own page reader; the answers' text is not filed.
+opened      https://www.starbucks.ae
+not opened  https://www.costacoffee.ae (robots.txt could not be read)
+opened      https://www.fillicafe.com
+rivals: 2, said as "only 2 of 5"
+facts stated about starbucks.ae, read again by hand: all on the page
+facts stated about fillicafe.com, read again by hand: all on the page
+(two pages opened, so two were checked, not three)
+neither page names Ras Al Khaimah: since this run a page counts only
+when it names the city, so the same run would now count 0 of 5
+cost: 0.73 + 0.12 = 0.85 dollars (spend/2026-12-24.jsonl), over the
+0.20 cap: the seat's knowledge text (about 177,000 tokens) was not in
+the estimate made before the run. Not run again.
