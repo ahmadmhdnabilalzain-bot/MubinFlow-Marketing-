@@ -1,7 +1,11 @@
 // The 3D templates are plain job data until Blender runs: tested
 // without Blender.
+import { spawnSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { checkSize } from "../src/blender-tpl-common";
+import { checkSize, TPL_DIR } from "../src/blender-tpl-common";
 import { stepDegrees, turntableJob } from "../src/blender-tpl-turntable";
 import { gapInRadii, gemsJob, renderGems } from "../src/blender-tpl-gems";
 import { makeTitle, towerJob } from "../src/blender-tpl-tower";
@@ -82,6 +86,46 @@ describe("the tower reveal", () => {
     // The font does not exist either: the reason must be the letters.
     expect(r).toMatchObject({ ok: false, refusals: [{ where: "title",
       message: "the title has no Arabic letter" }] });
+  });
+});
+
+// stand-ins for Blender's modules, so the script's own guard runs here
+function runScript(script: string, job: object) {
+  const dir = mkdtempSync(path.join(tmpdir(), "bpy-"));
+  const stub = "def __getattr__(n):\n    if n.startswith('__'):\n"
+    + "        raise AttributeError(n)\n    raise SystemExit('built: ' + n)\n";
+  for (const m of ["bpy", "bmesh", "mathutils"]) {
+    writeFileSync(path.join(dir, `${m}.py`), stub
+      + (m === "mathutils" ? "Vector = None\n" : ""));
+  }
+  mkdirSync(path.join(dir, "bpy_extras"));
+  writeFileSync(path.join(dir, "bpy_extras/__init__.py"), "");
+  writeFileSync(path.join(dir, "bpy_extras/object_utils.py"),
+    "world_to_camera_view = None\n");
+  writeFileSync(path.join(dir, "job.json"), JSON.stringify(job));
+  return spawnSync("python3", [path.join(TPL_DIR, script), "--",
+    path.join(dir, "job.json")], { encoding: "utf8",
+    env: { ...process.env, PYTHONPATH: dir,
+      PYTHONDONTWRITEBYTECODE: "1" } });
+}
+
+describe("a template that builds from shapes", () => {
+  const shapes = ["tpl_gems.py", "tpl_tower.py"];
+  it("runs only for a camera plan or a test", () => {
+    for (const script of shapes) {
+      for (const use of [undefined, "client"]) {
+        const r = runScript(script, { engine: "CYCLES", use });
+        expect(r.status).not.toBe(0);
+        expect(r.stderr).toMatch(/camera plan or a test only/);
+        expect(r.stderr).toMatch(/supplied, scanned or generated/);
+      }
+      expect(runScript(script, { use: "test" }).stderr)
+        .not.toMatch(/camera plan or a test only/);
+    }
+  });
+  it("tells a refused client job what to do instead", () => {
+    const r = gemsJob({ ...base, seconds: 6, stones: 7 });
+    expect(msg(r as never)).toMatch(/supplied, scanned or generated model/);
   });
 });
 

@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 ## Trigger
 
-Another designer, a junior, a freelancer or another agent has produced
+A client's designer or freelancer, or another agent, has produced
 work you must review and improve, or you must set the direction before
 they start. The Creative Director owns the standard of the agency and
 the sign-off, coaching of makers and freelancer management

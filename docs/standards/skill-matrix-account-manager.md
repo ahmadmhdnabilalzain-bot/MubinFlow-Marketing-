@@ -78,12 +78,11 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   first, holds the line on rounds, and keeps the client's goodwill.
 - Proof task: take the tharwa request-routing record and answer one request
   that adds a platform after sign-off, and one that cuts a piece.
-- Measured by: engine proposal-change tests; the request-routing template.
+- Measured by: engine proposal tests; the request-routing template.
 - Pass line: added work becomes a new order, paid first; there is no change
   order and no price set or adjusted by hand; fact corrections are free.
 - State: partly built
-- Backed by: packages/engine/src/marketing/proposal-change.ts,
-  packages/engine/tests/marketing/proposal.test.ts,
+- Backed by: packages/engine/tests/marketing/proposal.test.ts,
   skills/account-manager/playbooks/scope-change.md,
   skills/account-manager/templates/request-routing.md
 - Taught in: the order of steps in `scope-change.md`; trades in

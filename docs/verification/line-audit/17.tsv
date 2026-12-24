@@ -22,7 +22,7 @@ skills/colourist/examples/grade-pass-rimal.md	94	b2ce8c023964	2a79ddc986b1	1	Sho
 skills/colourist/examples/grade-pass-sahaab.md	81	e0cd22f1d2da	-	0	Shows a clinic grade pass with no treatment claims.
 skills/colourist/frameworks/arabic-and-bilingual.md	159	80fffea5a9a6	3de7d7a18243	1	Keeps Arabic titles and lamps readable through grade and encode.
 skills/colourist/frameworks/cdl-and-lut-discipline.md	110	ee9b1210f05f	-	0	Decides when a CDL or a LUT carries a grade.
-skills/colourist/frameworks/cinema-and-hdr-finishing.md	106	11e492d85974	-	0	Sets what cinema and HDR finishing need and who owns it.
+skills/colourist/frameworks/cinema-and-hdr-finishing.md	106	11e492d85974	a66055174cb8	1	Sets what cinema and HDR finishing need and who owns it.
 skills/colourist/frameworks/colour-pipeline.md	172	3bf318507cd2	-	0	Sets input, working and output spaces for each source.
 skills/colourist/frameworks/generated-footage-faults.md	102	23668d901e25	-	0	Lists faults of generated footage and the fix for each.
 skills/colourist/frameworks/hdr-and-wide-gamut.md	179	d6fb9098fe35	dcf8755754f4	1	Decides whether HDR is promised and how it is proved.
@@ -117,7 +117,7 @@ skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	1
 skills/community-manager/examples/replies-worked-tharwa.md	104	a5ea3702f8c3	69b72f9e7ff0	1	Shows replies for an advisory firm.
 skills/community-manager/examples/review-strike-dental.md	39	a612e2fbf6bd	-	0	Shows striking the reviewer's account from a reply.
 skills/community-manager/examples/sample-hidden-comments-farha.md	33	9f5962e7461a	-	0	Shows reading a sample of hidden comments.
-skills/community-manager/frameworks/affected-families-script.md	116	f64b4e853f10	f0c24659cfe2	1	Routes families to a staffed line, no news.
+skills/community-manager/frameworks/affected-families-script.md	116	f64b4e853f10	ec4ab48da193	2	Routes families to a staffed line, no news.
 skills/community-manager/frameworks/arabic-english-mixed.md	141	8280eadd075e	e3ab6d4a0763	2	Chooses reply language and form of address.
 skills/community-manager/frameworks/building-a-brand-community.md	148	0413dfc8c852	-	0	Advises on groups; not sold.
 skills/community-manager/frameworks/clinic-review-replies.md	144	2de82623cb3e	6ea6b4425562	1	Gives private review replies for clinics.

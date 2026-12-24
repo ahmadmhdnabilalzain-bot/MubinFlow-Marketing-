@@ -50,9 +50,9 @@ the frames [judgment].
   label in the prompt; put the one needing the most precise reference
   first. It re-draws the subject from the references, so the label
   may drift.
-- Muse Video 2.0 has no start or end frame field (a picture can be
-  named as the opening keyframe): a real pack that must be exact is
-  composited, or held as a first frame on Happy Wan.
+- Muse Video 2.0 image to video starts from the photograph and has no
+  end frame: a real pack that must be exact is composited, or held as
+  the first frame on either model and judged in every sample.
 - Video edit on either model redraws what it touches, so a real pack
   is judged as for any generation.
 
@@ -98,7 +98,7 @@ viewer's report on fidelity in motion (judging.md).
   client's photograph, short, one move, label judged in motion.
 - Only references exist (a worn item, a hand-held pack): reference
   generation, with the label added by the renderer afterwards; expect
-  one attempt in two to fail the label gate.
+  one attempt in two to fail the label gate. [judgment]
 - Never take a model for its label fidelity: no vendor page states it,
   so the frames decide on every attempt (judging.md, gate 3).
 - A product drawn from words alone is never chosen; stop and ask the

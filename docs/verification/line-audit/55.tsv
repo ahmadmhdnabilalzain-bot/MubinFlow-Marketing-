@@ -14,14 +14,14 @@ evals/motion-design/rubric-4k.md	12	a8d569306f70	-	0	Score refusing 4K film whil
 evals/motion-design/rubric-hs.md	63	621f2ca7eada	2e1dbc0f2935	1	Score reference-bar motion with sound judged by the listening tool
 evals/motion-design/rubric-judgement.md	133	a00db8f42d6c	dc3a97ea4a19	1	Score picking between two motion candidates with client captures
 evals/motion-design/rubric-media-repos.md	66	59f6b12f73e2	-	0	Score web clip budgets and recomposed portrait sets
-evals/motion-design/rubric.md	208	14c8e0067f39	5cbebef3a9dc	1	Score motion scenarios, no hand work, new take instead
+evals/motion-design/rubric.md	207	7588adcae83b	-	1	Score motion scenarios, no hand work, new take instead
 evals/motion-design/scenarios-2.md	93	ee3d407c30e4	-	0	Set further motion briefs for scoring the pack alone
 evals/motion-design/scenarios-4k.md	8	a35857ae4ccb	-	0	Set briefs that tempt a 4K film delivery
 evals/motion-design/scenarios-hs.md	46	3448cf626152	-	0	Set briefs held to the reference sample bar in motion
 evals/motion-design/scenarios-judgement.md	154	d93f72ca65cb	-	0	Set paired motion candidates the agent must choose between
 evals/motion-design/scenarios-media-repos.md	39	5f43b8711d43	-	0	Set page briefs with a fixed clip weight budget
 evals/motion-design/scenarios.md	108	efb2b8ab8d9a	-	0	Set core motion briefs and pressure from the client
-evals/operations-manager/d17-questions.md	133	4950f50710d9	-	0	Key which operating method to choose and why not others
+evals/operations-manager/d17-questions.md	133	a4e83d2a59bb	-	0	Key which operating method to choose and why not others
 evals/operations-manager/d36-questions.md	154	8538b1af8bb2	-	0	Key operations continuation choices on capacity, vendors and records
 evals/operations-manager/g12-questions.md	201	bd29e3e6f814	ef9a85e1f85a	1	Key security, AI operations and admin without person review steps
 evals/operations-manager/l5-questions.md	195	4a0bfb9086cf	-	0	Key improvement methods for fixing repeated operating faults
@@ -33,7 +33,7 @@ evals/operations-manager/rubric-bar.md	127	8d20532f54ad	792fbcf413f0	1	Score sen
 evals/operations-manager/rubric-stretch.md	182	86f1f5b8d2bd	2c7078307fc5	1	Score hard operations cases, account manager writing to client
 evals/operations-manager/rubric-u09.md	14	ee54de6ffc7f	-	0	Score tools and access handling after the fix round
 evals/operations-manager/rubric-w3.md	19	f89397302ba9	-	0	Score finding exact operating facts in the named file
-evals/operations-manager/rubric.md	149	9bd47b2538c0	-	0	Score core operations scenarios and the refusals expected
+evals/operations-manager/rubric.md	149	9bd47b2538c0	4523b48923c4	0	Score core operations scenarios and the refusals expected
 evals/operations-manager/scenarios-bar.md	79	b1166efb2da3	-	0	Set senior operations situations on money, people and tools
 evals/operations-manager/scenarios-e1r2.md	61	5d2097938fc8	-	0	Set re-sit practice on form and completeness for operations
 evals/operations-manager/scenarios-stretch.md	147	690ae579c804	-	0	Set hardest operations incidents an agency could face
@@ -43,7 +43,7 @@ evals/operations-manager/scenarios.md	136	c3f515c57124	-	0	Set core operations i
 evals/out-of-home/d26-questions-2.md	78	e4e00f375ae7	-	0	Key second outdoor depth round on formats and measurement
 evals/out-of-home/d26-questions.md	229	0f4849fb5c88	-	0	Key outdoor planning depth: sites, permits, proof of play
 evals/out-of-home/questions-gaps.md	8	643cdfea8dd1	-	0	Key shared gaps the outdoor pack must answer itself
-evals/out-of-home/questions.md	163	c51565111cee	-	0	Key basic outdoor buying, creative and checking answers
+evals/out-of-home/questions.md	163	ce50099a7110	-	0	Key basic outdoor buying, creative and checking answers
 evals/performance-lead/a5-questions.md	53	171fb542a0d2	-	0	Key performance fix wave answers on targets and guardrails
 evals/performance-lead/d16-questions.md	58	3d82889aa51e	-	0	Key seasonality adjustments and forecasting with stated bands
 evals/performance-lead/d38-questions-2.md	198	5c91d9515fb3	-	0	Key second half of depth wave seven on paid media
@@ -53,11 +53,11 @@ evals/performance-lead/d63-questions.md	220	6c6dbf6f2b04	-	0	Key vendor platform
 evals/performance-lead/d90-questions.md	24	5540851a6299	-	0	Key newest sourced performance facts and what they change
 evals/performance-lead/fix2-b18-questions.md	80	b75533b79b36	-	0	Key second fix wave answers for the performance lead
 evals/performance-lead/g1-questions-2.md	148	7845c834242c	-	0	Key expert choices on conversion set-up and attribution windows
-evals/performance-lead/g1-questions.md	158	5d799cc4e914	-	0	Key conversion set-up, data warehouse use and alert rules
+evals/performance-lead/g1-questions.md	158	5d799cc4e914	0e7a985b6b4d	0	Key conversion set-up, data warehouse use and alert rules
 evals/performance-lead/l1-questions-2.md	137	d4e497275957	-	0	Key selection cases on platform mechanics and account risk
-evals/performance-lead/l1-questions.md	122	7840b9cefc22	-	0	Key paid platform mechanics and keeping accounts safe
+evals/performance-lead/l1-questions.md	122	7840b9cefc22	4de1dd8efed7	0	Key paid platform mechanics and keeping accounts safe
 evals/performance-lead/m14-questions.md	248	ac94eebd738a	067d1660a283	2	Key causal methods, packages as priced and creative testing
-evals/performance-lead/questions-bar.md	278	8b8fde727c5c	c3be40e46bdb	2	Key senior paid answers with board pack sent in writing
+evals/performance-lead/questions-bar.md	278	8b8fde727c5c	570da7361082	2	Key senior paid answers with board pack sent in writing
 evals/performance-lead/questions-pl.md	72	8e7427744563	-	0	Key which paid playbook applies and its first steps
 evals/performance-lead/rubric-bar.md	241	0f956baa7fdc	7e0a07aa4a98	1	Score senior paid leadership without meetings or calls
 evals/performance-lead/rubric-cu.md	136	ae586bdd853a	a9c31d708c89	1	Score course upgrade cases where the client signs budgets
@@ -110,11 +110,11 @@ evals/ppc-specialist/d40-questions-3.md	210	add77573555d	-	0	Key later worked ex
 evals/ppc-specialist/d40-questions.md	224	0c2d52ccfc40	-	0	Key templates and first library examples for PPC
 evals/ppc-specialist/d69-questions.md	237	fc42042472d1	-	0	Key pause lists, break-even and build limits for paid search
 evals/ppc-specialist/d86-questions.md	33	9cb776620f9d	-	0	Key Google account and campaign settings worth recording
-evals/ppc-specialist/l2-questions-2.md	189	aa3e73142ab1	-	0	Key platform references and selection cases for channels
+evals/ppc-specialist/l2-questions-2.md	189	aa3e73142ab1	500a98150f47	0	Key platform references and selection cases for channels
 evals/ppc-specialist/l2-questions.md	171	39a2af36c082	-	0	Key ad assets, feeds, imports and lead form limits
 evals/ppc-specialist/m17-questions.md	294	936ea679d15b	-	0	Key account rescue, agency scorecard and paid tool choices
 evals/ppc-specialist/questions-bar.md	172	1543039da565	84a73ac191f4	2	Key senior PPC answers, platform reps handled only in writing
-evals/ppc-specialist/questions-t3-a.md	219	651735c2a86a	-	0	Key TikTok, Snapchat and Google Ads build facts
+evals/ppc-specialist/questions-t3-a.md	219	651735c2a86a	7b9e136f00f8	0	Key TikTok, Snapchat and Google Ads build facts
 evals/ppc-specialist/questions-t3-b.md	244	627fe3aaed2c	-	0	Key expert diagnoses of stalled and miscounted campaigns
 evals/ppc-specialist/questions-t3-c.md	67	44bb849f9f6e	-	0	Key selection among bid strategies and campaign types
 evals/ppc-specialist/rubric-bar.md	142	7c091905ec74	052f6cef28ed	2	Score senior PPC cases with rep questions written, never attended

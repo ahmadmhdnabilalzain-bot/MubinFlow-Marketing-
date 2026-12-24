@@ -1,5 +1,7 @@
 // The stored files a post of one piece takes: for a carousel or a story
 // set every picture in its order, each in one size; else one file.
+import { marketingLanguageCodes } from "@payroll/contract";
+
 type Row = Record<string, any>;
 export type Job = { result?: string };
 
@@ -11,9 +13,11 @@ const pictureOf = (r: Row, i: number) => String(r.fileName
   ?? r.assetId ?? i).toLowerCase().replace(/\.[a-z0-9]+$/, "")
   .replace(/_\d+x\d+/g, "").replace(/_v\d+$/, "");
 
-const otherLanguage = (r: Row, lang: string) => lang !== "both"
-  && new RegExp(`_${lang === "ar" ? "en" : "ar"}(_|\\.|$)`)
-    .test(String(r.fileName ?? "").toLowerCase());
+const otherLanguage = (r: Row, lang: string) => {
+  const tag = /_(ar|en)(?=_|\.|$)/.exec(
+    String(r.fileName ?? "").toLowerCase())?.[1];
+  return !!tag && !marketingLanguageCodes(lang).includes(tag);
+};
 
 const kept = (r: Row, jobs: Job[]) => {
   const hash = String(r.fileHash ?? "").slice(0, 24);

@@ -1,19 +1,20 @@
 {
-  "ledger": ["4ih", "4ir", "4is", "4sv", "4sx"],
+  "ledger": ["4ih", "4ir", "4is", "4sv", "4sx", "5bi"],
   "note": [
     "The owner's eight MubinFlow products.",
     "An order's signed brief wins on live or not yet live;",
     "this file holds the names and the display rule.",
     "Live products show a Live mark, coming ones Coming soon (4qa).",
-    "Names are MubinFlow - <Product> (4sv); Marketing is live (4sx)."
+    "Names are MubinFlow - <Product> (4sv); Marketing is live (4sx)",
+    "and Projects is live (5bi)."
   ],
   "products": [
     { "name": "MubinFlow - Insurance Brokers", "sector": "insurance",
       "state": "live" },
     { "name": "MubinFlow - Marketing", "sector": "marketing",
       "state": "live" },
-    { "name": "MubinFlow - Projects Management", "sector": "projects",
-      "state": "coming" },
+    { "name": "MubinFlow - Projects", "sector": "projects",
+      "state": "live" },
     { "name": "MubinFlow - Legal", "sector": "legal", "state": "coming" },
     { "name": "MubinFlow - F&B", "sector": "fnb", "state": "coming" },
     { "name": "MubinFlow - Event Management", "sector": "events",

@@ -11,6 +11,7 @@
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
+import { FPS } from './social-genfilm-rules.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -57,12 +58,26 @@ const probe = (file) => {
     width: s.width, height: s.height, frames: Number(s.nb_read_frames) };
 };
 
+const rateOf = (file) => {
+  const [num, den] = spawnSync('ffprobe', ['-v', 'error', '-select_streams',
+    'v:0', '-show_entries', 'stream=avg_frame_rate', '-of', 'csv=p=0',
+    file], { encoding: 'utf8' }).stdout.trim().split('/').map(Number);
+  return Math.round((num / den) * 1000) / 1000;
+};
+
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
- * given a silent track, every shot scaled to 1080 x 1920 at 30 fps. */
+ * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
+ * shot under 24 is refused: no frame is repeated to reach the rate. */
 export function joinShots(files, out) {
+  for (const f of files) {
+    const rate = rateOf(f);
+    if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
+      + `${rate} frames a second, under ${FPS}: a frame is never repeated `
+      + 'to reach the rate; make the shot again');
+  }
   const inputs = files.flatMap((f) => ['-i', f]);
   const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
-    + `original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1[v${i}]`
+    + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;
@@ -95,14 +110,16 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
-  end, refs, audio, source, sourceSeconds, size = '720p' }) {
+  end, refs, audio, source, sourceSeconds, size = '720p',
+  model = 'happy_wan' }) {
+  const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
     const u = m.makeUpload(field, label, bytes);
     if (u.ok === false) throw new Error(u.message);
     ups.push(u);
   };
-  if (start) add('start_image_url', 'start', start);
+  if (start) add(muse ? 'image_url' : 'start_image_url', 'start', start);
   if (end) add('end_image_url', 'end', end);
   for (const [i, r] of (refs ?? []).entries()) add(
     'reference_image_urls', `reference-${i + 1}`, r);
@@ -111,9 +128,12 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
-  return m.planFalOp('happy_wan', fn, { prompt, duration: secs,
-    resolution: size, ...(ext ? {} : { aspect_ratio: '9:16' }),
-    audio: true }, { check, uploads: ups,
+  // Muse makes 720p only (a 1080p film enlarges it by a plain resize), has
+  // no sound switch and calls an extension continue-video
+  return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
+    duration: secs, resolution: muse ? '720p' : size,
+    ...(ext ? {} : { aspect_ratio: '9:16' }),
+    ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
 }
 

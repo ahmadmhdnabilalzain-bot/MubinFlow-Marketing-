@@ -295,7 +295,7 @@
   ]},
   {"file":
    "open-motion-libraries.md",
-   "hash":"6dcca14c66",
+   "hash":"551b105c4a",
    "tags":[
    "ideas","scroll","github","animation","easing","native","source",
    "adapted"
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "open-motion-more.md",
-   "hash":"80cb1faa37",
+   "hash":"27050e1087",
    "tags":[
    "github","idea","code","codrops","arabic","licence","source","speed"
   ],"sections":[
@@ -348,9 +348,9 @@
   ]},
   {"file":
    "open-motion-platform.md",
-   "hash":"94d6cb8773",
+   "hash":"2d3db5fa2f",
    "tags":[
-   "ideas","github","arabic","code","licence","source","speed","phone"
+   "ideas","github","arabic","code","licence","source","speed","built"
   ],"sections":[
    [1,1,"Open source: browser-native motion and bilingual builds"],
    [9,3,"Sliding content swap (github.com/bramus/view-transition…"],
@@ -409,9 +409,9 @@
   ]},
   {"file":
    "open-motion-type.md",
-   "hash":"48a6111507",
+   "hash":"f556d51dce",
    "tags":[
-   "letters","idea","codrops","github","word","scroll","source","speed"
+   "letters","idea","codrops","github","word","source","speed","arabic"
   ],"sections":[
    [1,1,"Open source: type in motion"],
    [11,3,"Scroll-scrubbed type (github.com/codrops/OnScrollTypogr…"],
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "webflow-studio.md",
-   "hash":"2e36710c1e",
+   "hash":"82e0298953",
    "tags":[
    "arabic","studios","read","first","joined","likely","phone","webflow"
   ],"sections":[

@@ -9,6 +9,7 @@ import {
   MarketingPlatformId,
 } from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
+import { MarketingLanguageChoice } from "./marketing-order-languages";
 
 /** Where a post stands. */
 export const MarketingPostState = z.enum([
@@ -42,6 +43,8 @@ export const MarketingPost = z.strictObject({
   builtFrom: z.array(MarketingRef).min(1),
   media: z.array(MarketingFileRef),
   words: marketingProse(5000).optional(),
+  /** The language, where the words' script cannot tell it (5bf). */
+  language: MarketingLanguageChoice.optional(),
   dueAt: Timestamp,
   state: MarketingPostState,
   platformPostId: boundedData(200, "id").optional(),

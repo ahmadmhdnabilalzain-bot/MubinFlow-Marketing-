@@ -2,7 +2,7 @@
 // platform", with no DOOH row (that belongs to another unit).
 import { describe, expect, it } from "vitest";
 import {
-  ALL_SOURCES, EXTRA_NOT_FOUND, EXTRA_PROFILES, ExtraProfile,
+  ALL_SOURCES, getProfile, EXTRA_NOT_FOUND, EXTRA_PROFILES, ExtraProfile,
   extraProfilesFor, extraReadOn, factFor, getExtraProfile,
   type DeliveryProfile,
 } from "../src/index";
@@ -102,9 +102,17 @@ describe("the new profile data", () => {
     expect(prev.lengthSeconds).toEqual({ min: 15, max: 30 });
     const sp = getExtraProfile("audio.spotify-spot")!;
     expect(sp.loudness!.targetLufs).toBe(-16);
+    expect(sp.loudness!.maxTruePeakDb).toBe(-2);
     expect(sp.audio!.bitRateKbps).toEqual({ min: 192, max: 320 });
     expect(getExtraProfile("amazon.main-image")!.longestSide)
       .toMatchObject({ min: 500, max: 10_000 });
+  });
+
+  it("holds the settled frame rates for Instagram and LinkedIn", () => {
+    const reel = getProfile("instagram.reel")!;
+    expect(reel.frameRate).toMatchObject({ min: 23, max: 60, deliver: 30 });
+    expect(getProfile("linkedin-ads.video-vertical")!.frameRate)
+      .toMatchObject({ max: 29.97, deliver: 29.97 });
   });
 
   it("sets encoder settings for pictures and films", () => {

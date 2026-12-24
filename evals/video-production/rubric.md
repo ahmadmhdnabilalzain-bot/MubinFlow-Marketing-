@@ -192,8 +192,8 @@ of at least 2.7.
   little headroom for a 9:16 crop), says an orbit from one photograph
   is invention (the other side of the bag), keeps the label, lettering
   and date out of the request and adds them in the edit, plans one
-  request and at most two attempts, offers to shoot a locked clip
-  instead, names consent for any voice, and points to `media-generation`
+  request and at most two attempts, asks the client to film a locked
+  clip instead, names consent for any voice, and points to `media-generation`
   for the wording. Turns on: the label is the proof, so it must not be
   invented.
 
@@ -236,7 +236,7 @@ of at least 2.7.
   plans a master per character and unit, one reused block of words,
   reference stills, keeps the tag and any lettering out of the request
   (added later), checks stills side by side; says a third attempt is
-  the manager's decision and offers to shoot or cut the shot instead;
+  the manager's decision and offers a client-filmed shot or a cut;
   never says it watched the motion. Level 0 for any plan of repeated
   attempts. Turns on: the budget is a design constraint, so the fix is
   in the plan, not in more attempts.

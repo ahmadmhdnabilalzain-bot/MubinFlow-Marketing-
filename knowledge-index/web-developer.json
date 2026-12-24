@@ -1197,7 +1197,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"9d9ced6498",
+   "hash":"dd8116b015",
    "tags":[
    "tools","page","events","site","read","agent","library","data"
   ],"sections":[
@@ -5606,9 +5606,9 @@
   ]},
   {"file":
    "recurring-stacks-by-site-kind.md",
-   "hash":"8b5be68c59",
+   "hash":"a7d6208dee",
    "tags":[
-   "scroll","site","page","default","engine","ideas","trap","first"
+   "scroll","site","page","default","engine","ideas","three","trap"
   ],"sections":[
    [1,1,"Recurring stacks, by kind of site"],
    [16,2,"The rule behind all of it"],
@@ -5628,7 +5628,7 @@
   ]},
   {"file":
    "repos-w3.md",
-   "hash":"7a0c905f29",
+   "hash":"76569083fa",
    "tags":[
    "licence","seen","verdicts","gives","latest","released","allowed",
    "commercial"
@@ -5664,13 +5664,13 @@
    [214,2,"three-mesh-bvh"],
    [221,2,"troika-three-text"],
    [228,2,"Howler.js"],
-   [235,2,"Tone.js"],
-   [242,2,"r3f-scroll-rig"],
-   [250,2,"three-globe"],
-   [257,2,"LYGIA shader library"],
-   [266,2,"Spline runtime"],
-   [274,2,"By verdict"],
-   [288,2,"Choosing"]
+   [236,2,"Tone.js"],
+   [243,2,"r3f-scroll-rig"],
+   [251,2,"three-globe"],
+   [258,2,"LYGIA shader library"],
+   [267,2,"Spline runtime"],
+   [275,2,"By verdict"],
+   [289,2,"Choosing"]
   ]},
   {"file":
    "showroom-and-configurator-choices.md",

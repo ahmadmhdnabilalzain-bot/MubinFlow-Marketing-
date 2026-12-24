@@ -88,9 +88,10 @@ Expected answer: AED 750 per lead (6,000 divided by 8). A qualified lead closing
 File: `library/g1/conversion-setup-by-platform.md`
 
 ### G1-Q12 (core)
-What are Meta's default attribution windows and what do they include?
+Which Meta attribution window do we judge decisions on, and why record it?
 
-Expected answer: 7-day click and 1-day view; view-through is counted, which
+Expected answer: Meta names no default; 7-day click is our house choice to
+judge decisions, recorded per ad set; view-through counted beside it
 inflates results.
 File: `library/g1/attribution-windows-consent.md`
 

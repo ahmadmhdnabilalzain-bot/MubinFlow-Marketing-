@@ -1,0 +1,11 @@
+Live run, 24 December 2026, tools/visual-flow.mjs on a copy of the order.
+
+spend <copy>/order.json --no-cap --by owner --said "no limit"
+  SPEND <copy>/order.json: no cap until the order is finished
+  spend.pictures afterwards: {model: nano_banana_3,
+    order: mubinflow-ae-site}
+
+build <copy>/order.json rec.json   (the build as filed, two products)
+  REFUSED no page was built for MubinFlow - Projects
+  REFUSED ar/contact.html: the form list leaves out MubinFlow - Projects
+  REFUSED en/contact.html: the form list leaves out MubinFlow - Projects

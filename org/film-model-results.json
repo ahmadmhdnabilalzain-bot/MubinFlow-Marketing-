@@ -1,0 +1,23 @@
+{
+ "note": [
+  "Side-by-side results of the two film models (lead, 23 December 2026).",
+  "One entry a comparison. One entry is a hint, not proof. No model is",
+  "fixed to a kind of shot. Add only comparisons that were really run."
+ ],
+ "entries": [
+  {
+   "id": "samurai-close-up",
+   "shot": {"framing": "close-up", "light": "not recorded",
+    "motion": "not recorded", "person": "a samurai", "place":
+    "not recorded"},
+   "models": ["muse_video_2_0", "happy_wan"],
+   "moreReal": "happy_wan",
+   "judge": "the owner",
+   "clips": 1,
+   "real": ["visible pores", "uneven skin colour", "bags under the eyes",
+    "forehead creases", "dull uneven light that matches the weather"],
+   "fake": ["even clean skin", "a tidy beard", "flattering front light",
+    "a face too perfect"]
+  }
+ ]
+}

@@ -18,6 +18,7 @@ import { RuleBreach } from './lib/model-door.mjs';
 import { openMakeHost } from './lib/make-util.mjs';
 import { suiteRecordOf } from './lib/visual-flow-council.mjs';
 import { beforeConcept, ROOT, tempDir } from './lib/cards-test-kit.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
 import { plantBrief } from './lib/brief-fixture.mjs';
 import { pickedCard, cardConcept } from './lib/concept-expand.mjs';
 import { standInReview, standInSession, submission }
@@ -34,7 +35,8 @@ function picked() {
   const dir = path.join(top, 'order');
   fs.cpSync(JOB, dir, { recursive: true });
   const file = path.join(dir, 'order.json');
-  const order = beforeConcept(read(file));
+  // the stored concept and its review are of the two-product order
+  const order = beforeProjects(beforeConcept(read(file)));
   order.ownerPick = cardPickRecord(file, read(path.join(JOB,
     'docs/card-pick.json')), 'owner', '2026-12-21T00:00:00Z');
   fs.writeFileSync(file, JSON.stringify(order));

@@ -1,5 +1,5 @@
 // A built page must not clip its own text (LEDGER 4kg: tested live).
-// The page is opened in Chromium at 360, 390 and 1440 px, left to
+// The page is opened in Chromium at 320, 390 and 1440 px, left to
 // right and right to left; every animation is finished first (a page
 // that slides its headline in is read at its resting place); then each
 // element that holds text must sit inside the window, be whole inside
@@ -9,9 +9,11 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { someWidths }
+  from '../../packages/contract/src/site-widths.mjs';
 import { readText, textFaults } from './site-build/pages/unseen.mjs';
 
-export const WIDTHS = [360, 390, 1440];
+export const WIDTHS = someWidths(320, 390, 1440);
 export const DIRS = ['ltr', 'rtl'];
 
 /** What to measure in the page: the clipped text elements. */

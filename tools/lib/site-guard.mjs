@@ -19,6 +19,7 @@ import { privacyFaults } from './site-privacy.mjs';
 import { screensItem } from './site-proof.mjs';
 import { formFaults } from './site-contact-form.mjs';
 import { legalChangeFaults } from './site-legal-offer.mjs';
+import { slug } from './site-build/pages/slug.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const flat = (t) => String(t).toLowerCase().replace(/\s+/g, ' ');
@@ -39,6 +40,7 @@ export function expectedOf(order) {
     footer: [...footer.matchAll(/"([^"]+)"/g)].map((m) => m[1]),
     bans: list(brief.brandAndAssets?.forbiddenClaims),
     products: list(suiteRecordOf(order)?.live),
+    ownSite: order.ownSite === true,
     goals: list(brief.snapshot?.revenueDrivers) };
 }
 
@@ -75,10 +77,16 @@ const unproved = (body, products) => {
     .map((n) => `site-guard: the screens of ${n} have no proof row`);
 };
 
+/** 5bi: on our own site every live product has a page of its own. */
+const ownPageFaults = (e, pages) => (e.ownSite ? e.products : [])
+  .filter((n) => !pages.some((p) => slug(p) === slug(n)))
+  .map((n) => `site-guard: no page for the product ${n}`);
+
 function briefFaults(body, e) {
   const names = list(body.pages).map((p) => p.name);
   const about = (s) => list(body.pages).find((p) => p.name === s.page);
   return [...missing('page', e.pages, names.join(' | ')),
+    ...ownPageFaults(e, names),
     ...unproved(body, e.products),
     ...e.sections.filter((s) => !flat(JSON.stringify(about(s) ?? ''))
       .includes(flat(s.section))).map((s) => `site-guard: section "${
@@ -103,6 +111,7 @@ const copyPagesFaults = (body, e, skip) => {
   return [...want.filter((p) => !shown.includes(p === 'Home' ? '/'
     : `/${p.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`))
     .map((p) => `site-guard: page "${p}" of the signed brief has no copy`),
+  ...ownPageFaults(e, shown.map((p) => p.slice(1))),
   ...missing('footer line', e.footer, home?.english ?? ''),
   ...missing('product', e.products, JSON.stringify(body)),
   ...e.products.filter((n) => !list(home?.callsToAction).some((c) =>

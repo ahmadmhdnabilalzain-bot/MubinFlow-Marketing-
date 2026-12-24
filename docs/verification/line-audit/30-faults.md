@@ -538,3 +538,46 @@ Each entry: file, line as read, what it said, what it says now, why.
   advance. Why: 4qs.
 - skills/managing-director/playbooks/pricing-and-packaging.md line 38. Said:
   the quotation. Now: the price. Why: we send no quote.
+
+## Final sweep, part two
+
+- skills/managing-director/checklists/proposal-pre-release.md line 37. Said:
+  voice-over artist listed. Now: removed. Why: no voice actor is hired.
+- skills/managing-director/library/l5/culture.md line 76. Said: a written
+  on-call list. Now: no on-call list. Why: agents work at any hour (RULINGS).
+- skills/managing-director/playbooks/rooms-and-representation.md line 37. Said:
+  fallback is a paid diagnostic or meeting. Now: smaller package or written
+  follow-up. Why: no paid diagnostic (4rw); no meetings.
+- skills/managing-director/playbooks/rooms-and-representation.md line 45. Said:
+  price from the cost sheet; speed traded. Now: owner's price; new order. Why:
+  4ml, 4qy.
+- skills/managing-director/templates/proposal.md line 51. Said: English and
+  Arabic by default. Now: the client's chosen languages. Why: 5bf.
+
+## Final sweep, files changed since their rows
+
+- skills/managing-director/frameworks/contract-terms.md line 110. Said: a
+  project SOW ties the fee to dated deliverables. Now: deliverables are dated
+  and the fee is paid in advance. Why: 4qs.
+- skills/managing-director/frameworks/contract-terms.md line 143. Said: a
+  change under AED 10 is absorbed. Now: a new order, never absorbed. Why: 4qr,
+  4qy; choosing-scope-option.md says never absorbed.
+- skills/managing-director/frameworks/contract-terms.md line 160. Said: fees by
+  milestone offered instead of a mutual exit. Now: milestone fees removed. Why:
+  no deposit and no milestones (4qs).
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 85-86.
+  Said: day 30 notice, work held from day 45. Now: work paused in full on day
+  30, as collections-and-disputes.md. Why: two ladders disagreed; the higher
+  standard holds (5bh).
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 112. Said:
+  worked example on net 30 with no note. Now: marked as old terms; a new order
+  is paid in advance. Why: 4qs.
+- skills/managing-director/frameworks/pipeline-and-cash-flow.md line 157. Said:
+  cap exposure per client at one month of fees unpaid. Now: take the full price
+  before work. Why: 4qs.
+- skills/managing-director/playbooks/pricing-and-packaging.md line 3-6. Said:
+  all pricing parked, never quoted, while step 7 quotes two. Now: the two
+  social content packages excepted. Why: 4vf, 4wn.
+- skills/marketing-analyst/frameworks/list-health-and-deliverability.md line 9.
+  Said: the CRM and email specialist sends and fixes. Now: the specialist
+  advises; the client sends. Why: we send no campaign (4uf).

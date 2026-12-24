@@ -50,7 +50,7 @@ function rig(name, writes, fix) {
     motion: { refusal: REAL.refusal, render }, catalogue: 'CATALOGUE',
     describe: async (f) => ({ text: `WRITTEN ${path.basename(f)}` }),
     jobsRoot: path.join(base, 'jobs'), job: `INT-script-${name}`,
-    briefOf: async () => ({ business: 'K', sector: 'cafe',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm', facts: FACTS }) });
   return { seams, log };
 }

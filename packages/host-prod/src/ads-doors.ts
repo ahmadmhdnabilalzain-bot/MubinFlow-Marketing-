@@ -140,8 +140,9 @@ const LANG = { english: "en", "modern-standard-arabic": "ar",
  * form, store page). An instant form's ads are made from words and a
  * stored picture, not from a post: each creative needs the picture's
  * hash kept in `ads-images`; one without is a named hold. */
-function destinationOf(f: MarketingAdsForm, creatives: { id: string;
-  text: { en: string } }[], images: Record<string, string>):
+export function destinationOf(f: MarketingAdsForm, creatives: {
+  id: string; text: { en: string; ar: string } }[],
+  images: Record<string, string>):
 { ok: true; destination?: Record<string, unknown> }
   | { ok: false; why: string } {
   const d = f.destination;
@@ -159,7 +160,8 @@ function destinationOf(f: MarketingAdsForm, creatives: { id: string;
   return { ok: true, destination: { kind: "instant-form",
     pageId: d.pageId, link: d.link, form: { id: d.formId },
     copy: Object.fromEntries(creatives.map((c) => [c.id, {
-      message: c.text.en.slice(0, 500), imageHash: images[c.id]! }])) } };
+      message: [c.text.en, c.text.ar].filter(Boolean).join("\n")
+        .slice(0, 500), imageHash: images[c.id]! }])) } };
 }
 
 /** The start day kept with the order (its period), or undefined for

@@ -150,9 +150,9 @@ owner in plain words, with what closes it.
 
 ### PT13. CGI tower reveal and 3D scene (Blender)
 
-- Make: Render a 15 s, 25 fps, 1080p tower reveal with wireframe, glow and
+- Make: Render a 15 s, 24 fps, 1080p tower reveal with wireframe, glow and
   particles on RunPod L40S, Cycles; one Eevee proof first.
-- Confirmed when: Camera path smooth; 375 frames, no flicker; the reveal
+- Confirmed when: Camera path smooth; 360 frames, no flicker; the reveal
   matches the storyboard; cost within 20 per cent of estimate.
 - Estimate USD 12.20 (USD 12.20 at the API floor rate); running total USD
   179.19.

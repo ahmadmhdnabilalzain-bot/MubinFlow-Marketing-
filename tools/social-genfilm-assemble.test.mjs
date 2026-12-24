@@ -54,14 +54,15 @@ test('beat and captions are asked as true; beat needs a score, captions '
     /captions is true/);
 });
 
-test('a cut moves to the nearest beat: shorter trims, longer holds; '
+test('a cut moves to a beat only by trimming, never by holding a frame; '
   + 'the last shot is no cut', () => {
   const r = planCuts({ shots: [{ id: 'a', seconds: 4 },
     { id: 'b', seconds: 4 }, { id: 'c', seconds: 3 }], beats: BEATS,
   within: 0.3125 });
   assert.equal(r[0].on, 'beat');
   assert.ok(Math.abs(r[0].to - 3.75) < 0.02 && r[0].action === 'trim');
-  assert.ok(r[0].seconds < 4 && r[1].seconds > 3.5);
+  assert.ok(r[0].seconds < 4 && r[1].seconds <= 4 + 1e-9);
+  assert.ok(r.every((x) => x.action !== 'hold' && x.moved <= 0));
   assert.equal(r[2].on, 'end');
   assert.equal(r[2].action, 'none');
 });
@@ -70,7 +71,8 @@ test('a spoken shot is never trimmed and no shot is cut under the '
   + 'least', () => {
   const r = planCuts({ shots: [{ id: 'a', seconds: 4, spoken: true },
     { id: 'b', seconds: 4 }], beats: [3.75, 4.375], within: 0.5 });
-  assert.ok(Math.abs(r[0].to - 4.375) < 0.02, `${r[0].to}`);
+  assert.equal(r[0].to, 4);
+  assert.equal(r[0].action, 'none');
   const short = planCuts({ shots: [{ id: 'a', seconds: 1.6 },
     { id: 'b', seconds: 2 }], beats: [1.0, 3.6], within: 0.7 });
   assert.ok(short[0].seconds >= BEAT.minShot);
@@ -182,7 +184,12 @@ test('real tools: cuts of a real film sit on the beats of a real bed',
     assert.equal(got.error, undefined);
     assert.ok(b.cuts.length >= 3);
     assert.ok(b.cuts.some((c) => c.action !== 'none'), 'nothing moved');
-    assert.ok(b.share >= BEAT.need, `share ${b.share}`);
+    // the cut after the spoken shot cannot be trimmed, and no frame is
+    // held to reach a later beat: it stays, and is counted as a miss
+    assert.equal(b.cuts[0].action, 'none');
+    assert.ok(b.cuts.slice(1).every((c) => c.missMs <= BEAT.limitMs),
+      `share ${b.share}`);
+    assert.equal(b.pass, b.share >= BEAT.need);
     assert.ok(b.foundInFilm >= 2, 'the cuts are found in the film');
     assert.equal(got.probe.width, 1080);
     assert.ok(Math.abs(got.lengthMs / 1000 - got.expectS) < 0.2);

@@ -15,7 +15,8 @@ fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "texts",
   "prices.json"), PRICES);
 
 /** A client with a sign-up order for the content package, its brief. */
-export async function world(opts: { brief?: boolean; pay?: boolean } = {}) {
+export async function world(opts: { brief?: boolean; pay?: boolean;
+  unasked?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb());
@@ -36,8 +37,24 @@ export async function world(opts: { brief?: boolean; pay?: boolean } = {}) {
   // the form's package names the price (4vf): package 1 here
   await s.book.saveOrder({ ...c.order, package: 1 });
   if (opts.brief !== false) await signBrief(h, c.job!);
+  // 5bf: the client's answer to the language question, in the chat
+  if (!opts.unasked) await answerLanguage(h, c.order.id, "English");
   if (opts.pay) await pay(h, s, c.order.id);
   return { h, s, order: c.order.id, job: c.job };
+}
+
+export async function answerLanguage(
+  h: Awaited<ReturnType<typeof host>>, order: string, value: string) {
+  await h.ports.store.transaction(CLIENT, async (tx) => {
+    const at = "2026-12-20T08:00:00Z";
+    const r = await tx.create(CLIENT, "intake-chat", {
+      client: CLIENT, order, service: "organic-social", status: "open",
+      scenario: null, turns: [], benchmarks: [], brief: {},
+      floor: { language: { value, at } }, briefVersion: 0, uploads: [],
+      study: null, ready: false, startedAt: at });
+    if (!r.ok) throw new Error(r.message);
+    return r;
+  });
 }
 
 export async function signBrief(h: Awaited<ReturnType<typeof host>>,

@@ -93,8 +93,8 @@ screen. The designer asks for the approved capture: version 3.2 of the
 store, dated 2026-12-01, a demo account with a fictional name. Capture
 at 1170 x 2532. A banner "Pause any time" is visible on the live
 screen and stays in the crop, because the offer depends on it. The
-design uses full-bleed crop (no frame) with the top 250 px and bottom
-340 px left clear for the story overlays, and one callout on "Skip a
+design uses full-bleed crop (no frame) with the top 14 per cent and
+bottom 35 per cent left clear for the story overlays, and one callout on "Skip a
 delivery" (callouts framework). Check on export day: the live screen
 still says "Skip a delivery"; recorded with date.
 

@@ -1,6 +1,6 @@
 # People who read as photographed
 
-Verified: 2026-12-22
+Verified: 2026-12-23
 
 For any picture or shot with a person in it. The owner's bar: someone
 scrolling takes it for something a person shot. Sources, read on
@@ -31,12 +31,14 @@ and fall-off.
   mid-read. Nobody waits for the camera.
 - A particular person, not a type: age, the build, the shape of the
   nose and brows, a mole or marks, how the hair actually sits today.
+  The brand and the role decide who is cast, what they wear and where.
 - Skin has pores, uneven tone, some shine, a flush, fine lines. Hair
   has loose strands and flyaways against the light.
-- Clothes are worn: creases at the elbow, a pull at the shoulder, a
-  cuff pushed up. No two people dressed alike or in brand colours.
-- The place is used: cables, a cold cup, loose paper, a chair pushed
-  back, marks on the desk. Small disorder, never dirt or wreckage.
+- Documentary choice only: an ordinary person in worn clothes (creases
+  at the elbow, a pull at the shoulder, a cuff pushed up; no two people
+  dressed alike or in brand colours) and a used place (cables, a cold
+  cup, loose paper, a chair pushed back; small disorder, never dirt or
+  wreckage). A branded or cinematic film dresses and casts for its role.
 - One named light source that can be seen or placed, what it does to
   skin, and where it fails: a blown patch, a side left in shade.
 - The frame is taken, not composed: a little off level, subject off
@@ -57,19 +59,18 @@ and fall-off.
 - **Portrait.** 85 mm, one window as the source, the person still but
   not posed, texture kept; a room behind that is theirs.
 
-Choose by the kind of piece. Never one look for everything, inside the
-brand's one grade.
+Choose by the kind of piece. Never one look for everything.
 
 ## Character sheet first
 
-One invented person, four plain views (front, three-quarter, profile,
-full length) on a plain light ground in even
-light, made once; for
-film add a back view and a face close-up. Every picture and shot of that
-person takes the sheet as its reference. A finished scene is never the
-reference: it carries its light, pose and stiffness into the next.
-State in the request that only the face, hair and build come from the
-sheet, and that light, clothes' creases and pose come from the scene.
+One invented person, on a plain light grey ground in even light, made
+once: a large close face at three-quarter, the full front, the full
+back, a profile, and the expressions the part needs. Every picture and
+shot of that person takes the sheet as its reference. A finished scene
+is never the reference: it carries its light, pose and stiffness into
+the next. State in the request that only the face, hair and build come
+from the sheet, and that light, clothes' creases and pose come from the
+scene. The whole preparation: [film-method.md](film-method.md).
 
 ## Tells that mark a picture as made
 

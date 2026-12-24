@@ -25,7 +25,7 @@ const IMG = {
 const VID = {
   kind: "video" as const, formats: ["mp4", "mov"],
   container: ["mp4", "mov"], videoCodec: ["h264", "hevc"],
-  frameRate: { min: 30, max: 60, deliver: 30 },
+  frameRate: { min: 23, max: 60, deliver: 30 },
   bitRateKbps: { max: 25_000, deliver: 8000 },
   video: { progressive: true, chroma420: true, noEditLists: true,
     fastStart: true, closedGop: true },
@@ -34,11 +34,11 @@ const VID = {
   loudness: LOUD,
 };
 const VID_FACTS = {
-  ...F("ig-api", "formats", "container", "videoCodec", "frameRate.max",
+  ...F("ig-api", "formats", "container", "videoCodec", "frameRate.min",
+    "frameRate.max",
     "bitRateKbps.max", "video", "audio.codec", "audio.sampleRateHz.max",
     "audio.channels", "audio.bitRateKbps"),
-  "frameRate.min": { status: "published" as const, src: "ig-reel-help" },
-  "frameRate.deliver": own("recorded rate kept; 30 meets the app minimum"),
+  "frameRate.deliver": own("30 for motion, 24 for a cinematic film"),
   "bitRateKbps.deliver": NO_BITRATE, "audio.sampleRateHz.deliver": NO_AUDIO,
   loudness: LOUD_FACT,
   safeZone: own("Meta publishes these margins for Reels ads (meta-reels); "

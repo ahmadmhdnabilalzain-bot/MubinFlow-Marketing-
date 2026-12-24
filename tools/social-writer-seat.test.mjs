@@ -29,7 +29,7 @@ function rig(writes) {
       return { bytes: standInPng(), standIn: true }; },
     motion: { refusal: async () => [], render: async () => {
       paid.push('render'); return { ok: false, message: 'none' }; } },
-    briefOf: async () => ({ business: 'K', sector: 'cafe',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'cafe',
       goals: 'reach', tone: 'warm' }) });
   const file = path.join(base, 'pieces', 'c', 'o1', 'p1.json');
   return { seams, paid, file,

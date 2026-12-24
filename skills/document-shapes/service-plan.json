@@ -595,7 +595,7 @@
         "properties": {
           "languages": {
             "minItems": 1,
-            "maxItems": 2,
+            "maxItems": 10,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema20"}
           },
@@ -615,7 +615,7 @@
         "required": ["languages", "deliverables", "roundsSold", "exclusions"],
         "additionalProperties": false
       },
-      "__schema20": {"type": "string", "enum": ["ar", "en"]},
+      "__schema20": {"type": "string", "pattern": "^[a-z]{2}$"},
       "__schema21": {
         "type": "object",
         "properties": {

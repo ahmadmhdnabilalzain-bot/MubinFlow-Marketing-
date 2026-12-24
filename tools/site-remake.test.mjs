@@ -14,9 +14,12 @@ import { conceptOf } from './lib/website-makers.mjs';
 import { asksOf, staleFile } from './lib/site-remake.mjs';
 import { revised } from './lib/site-revise.mjs';
 import { measurementPlan } from './lib/site-plan-doc.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const order = () => read('jobs/mubinflow-ae-site/order.json');
+// the V2 brief and its plan are of the two-product order
+const order = () => beforeProjects(
+  read('jobs/mubinflow-ae-site/order.json'));
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
 const changed = (body) => codeChanged('website-brief', factsOf(order()),

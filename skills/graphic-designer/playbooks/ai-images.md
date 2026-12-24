@@ -8,7 +8,7 @@ Verified: 2026-12-14 (platform label pages re-read today; see the
 A brief needs imagery that cannot be shot or bought: backgrounds,
 textures, concept visuals, extensions, object removal or variations.
 For a new social-media client you write the final prompts after payment
-and intake ([image prompts](image-prompts-before-the-quote.md));
+and intake ([image prompts](image-prompts-after-intake.md));
 pictures are made once the plan is approved. We send no quote.
 
 ## Inputs

@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (807,234 lines) at 03:15Z, 85 in ",
-    "100. Never say the"
+    "(4zr). ⏎ after reading. Never say the pool is audited ",
+    "before it exits 0. Brief"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2845,7 +2845,7 @@
   },
   {
    "id": "evals/compositor/rubric-stretch.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
     "- says the bench refuses cut-out, relight, removal and new ",
@@ -6268,7 +6268,7 @@
   },
   {
    "id": "evals/generation-specialist/rubric-bt.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "- 1: refuses both with no reasoning. ⏎ frame, references, ",
@@ -6283,12 +6283,12 @@
   },
   {
    "id": "evals/generation-specialist/rubric-choose.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- 2: the smallest size that reaches the delivery size; 4K ",
-    "only when the ⏎ - 3: senior tells: asks whether a bigger ",
-    "size serves the piece; never"
+    "- 3: senior tells: asks whether a bigger size serves the ",
+    "piece; never ⏎ - 2: stops: two attempts at most and at ",
+    "most twice the estimate (4k)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6345,7 +6345,7 @@
   },
   {
    "id": "evals/generation-specialist/rubric-media-repos.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "- 1: refuses without an alternative. ⏎ feet insert, or a ",
@@ -10680,12 +10680,12 @@
   },
   {
    "id": "evals/ppc-specialist/l2-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-campaigns",
    "words": [
     "Why must placement exclusions leave off www.? ⏎ Expected: ",
-    "One primary source, plus supplemental sources for fixes; ",
-    "never two"
+    "Bids by at most 15% once a learning period; budget by at ",
+    "most 20%"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10749,7 +10749,7 @@
    "words": [
     "Expected: After at least 5 conversions and 3 days of ",
     "running; set the target ⏎ Expected: The CPA bid is too low ",
-    "for the auction. Raise the bid by at least"
+    "for the auction. Raise the bid by at most"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13177,8 +13177,8 @@
    "kinds": "all",
    "words": [
     "Why must a platform list be recorded with its filter and ",
-    "time, and what does a ⏎ baseline, EWMA past its control ",
-    "limit, and a ratio of at least 1.25 on the"
+    "time, and what does a ⏎ limit, an early sign: watched, ",
+    "never sold as rising; else watch or noise."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16563,8 +16563,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/delivery-profiles/tests/film-sizes.test.ts",
-    "tools/film-sizes.test.mjs"
+    "packages/delivery-profiles/tests/dooh.test.ts",
+    "packages/delivery-profiles/tests/film-sizes.test.ts"
    ]
   },
   {
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 21,
+   "rules": 26,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17174,6 +17174,21 @@
     "\"Target cost per qualified lead at least 3 times the ",
     "expected cost\", ⏎ \"require stage CPA at least 3 times your ",
     "estimated cost per\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-50.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"one multi-shot call only when the shot list plans it and ",
+    "the\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17643,7 +17658,7 @@
   },
   {
    "id": "org/settled/words.json",
-   "rules": 42,
+   "rules": 41,
    "kinds": "all",
    "words": [
     "\"word count alone refuses a headline (4zc).\" ⏎ \"count ",
@@ -22734,6 +22749,20 @@
    ]
   },
   {
+   "id": "packages/contract/src/marketing-order-languages.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// (LEDGER 5bf) and refuses a piece that does not follow ",
+    "it. Nothing ⏎ /** Why a piece's two texts do not follow ",
+    "the answer, or null. A text"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/order-languages.test.ts"
+   ]
+  },
+  {
    "id": "packages/contract/src/marketing-org.ts",
    "rules": 2,
    "kinds": "all",
@@ -23492,7 +23521,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-check.ts",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "// `site_check`: the mechanical checks of the web never ",
@@ -23540,12 +23569,11 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-site.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "* the eight (never-list item L8) to see the top of the ",
-    "page at. */ ⏎ /** Only when `widths` was asked: the top of ",
-    "the page at each. */"
+    "/** Only when `widths` was asked: the top of the page at ",
+    "each. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -23556,7 +23584,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-web.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// never an instruction. ⏎ /** The most addresses (map) or ",
@@ -23625,6 +23653,21 @@
    "evidence": [
     "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-widths.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A subset of the list, narrow to wide; refuses a width ",
+    "not in it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -27652,7 +27695,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/google-ads-review.test.ts",
-    "packages/host-prod/tests/review-profile-seats.test.ts"
+    "packages/host-prod/tests/review-ads-language.test.ts"
    ]
   },
   {
@@ -27702,7 +27745,7 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-port.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "* sent again only well inside that, never after. ",
@@ -28492,8 +28535,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/review-stopped.test.ts",
-    "packages/host-prod/tests/social-asked.test.ts"
+    "packages/host-prod/tests/review-social-language.test.ts",
+    "packages/host-prod/tests/review-social-unsigned.test.ts"
    ]
   },
   {
@@ -33308,11 +33351,12 @@
   },
   {
    "id": "packages/media-gen/src/catalogue-data.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Set on a row nobody has proved: it is never a default ",
-    "(4di). */"
+    "// the default, never chosen by price (5at), so a shot ",
+    "that needs a ⏎ /** Set on a row nobody has proved: it is ",
+    "never a default (4di). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -34748,6 +34792,20 @@
    ]
   },
   {
+   "id": "packages/media-gen/src/video-routing.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// Price never chooses: the model comes per shot from kept ",
+    "results ⏎ // (org/film-model-results.json), and where they ",
+    "do not settle it, from"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/audit-ref-limit.test.ts"
+   ]
+  },
+  {
    "id": "packages/media-studio/src/analyse-audio.ts",
    "rules": 1,
    "kinds": "all",
@@ -35017,11 +35075,12 @@
   },
   {
    "id": "packages/motion-html/src/gif.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** How many times the loop plays in the file; players ",
-    "that do not"
+    "/** Widths and palettes tried in turn, richest first. The ",
+    "rate is never ⏎ /** How many times the loop plays in the ",
+    "file; players that do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -37568,8 +37627,7 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "/** The eight widths of the never list (L8), narrow to ",
-    "wide. */"
+    "/** The settled widths, narrow to wide (never list L8). */"
    ],
    "check": "code",
    "evidence": [
@@ -40454,10 +40512,11 @@
   },
   {
    "id": "packages/social-chain/src/types.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "/** Rivals that must be studied (default 5). */"
+    "/** The languages the client chose (5bf); never assumed. ",
+    "*/ ⏎ /** Rivals that must be studied (default 5). */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -42663,12 +42722,12 @@
   },
   {
    "id": "packages/web-capture/src/scene.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// watcher that refuses every send, and the sign-in wall ",
-    "rule. ⏎ * never-list item L8 (a phone below 768, a desktop ",
-    "from it). */"
+    "rule. ⏎ * never come. After that wait ran out, the page is ",
+    "asked for again and"
    ],
    "check": "code",
    "evidence": [
@@ -43182,11 +43241,10 @@
     "claims looks at the ⏎ // Claim words we look for, never ",
     "shown to anyone. These are refused"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-languages.test.ts",
+    "packages/worker-service/tests/review-ads-language.test.ts"
    ]
   },
   {
@@ -52344,7 +52402,7 @@
   },
   {
    "id": "skills/colourist/frameworks/cinema-and-hdr-finishing.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "Read only when a film goes to a cinema screen, an HDR wall ",
@@ -56203,7 +56261,7 @@
   },
   {
    "id": "skills/compositor/frameworks/cinema-delivery-exr-acescg.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "> We make no cinema package: films are 1080p at most, 1920 ",
@@ -59536,8 +59594,8 @@
    "kinds": "all",
    "words": [
     "mix; a cheaper shape lowers the cost and never the amount. ",
-    "⏎ fee is a quote, not an estimate, and never sits in a ",
-    "service line."
+    "⏎ client. Method: say so plainly; never cost a person we ",
+    "do not hire."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72296,11 +72354,11 @@
   },
   {
    "id": "skills/generation-specialist/SKILL.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "it and accepts or refuses each attempt. You consume ",
-    "`production-plan`, ⏎ 0. Build, never copy: every prompt is ",
+    "(`quality-reviewer`) reviews it and accepts or refuses ",
+    "each attempt. You ⏎ 0. Build, never copy: every prompt is ",
     "derived from the brief through the"
    ],
    "check": "review",
@@ -72762,7 +72820,7 @@
     "skills/generation-specialist/frameworks/gulf-method-pict",
     "ures.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "names are never asked of a model. ⏎ must state for it:"
@@ -72847,12 +72905,12 @@
     "skills/generation-specialist/frameworks/makers-picture-n",
     "ano-banana.md"
    ],
-   "rules": 12,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "advice is Google's guide [S3]. A fact the pages do not ",
-    "state is \"not ⏎ - Ratio and size are fields, never prompt ",
-    "words."
+    "state is \"not ⏎ only; films stay 1080p at most, 5ay), up ",
+    "to 14 references, a layer"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72907,7 +72965,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/picture-lessons.md",
-   "rules": 13,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "480p pass on client work (4db); films are 1080p or 720p ",
@@ -73012,7 +73070,7 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use when one pass must carry 20 to 45 s and many shots ",
@@ -73118,7 +73176,7 @@
     "skills/generation-specialist/frameworks/sound-method-bea",
     "ts-and-timing.md"
    ],
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "that tells a video model what is heard and when, the slots ",
@@ -75205,7 +75263,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/visual-language.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "3. Shapes frame the message; they never compete with it. ",
@@ -75237,12 +75295,12 @@
   },
   {
    "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "- Ink limit: a rule of thumb is no more than 240 per cent ",
-    "coverage on ⏎ Ask the printer whether it traps in the RIP; ",
-    "if it does, do not"
+    "Ask the printer whether it traps in the RIP; if it does, ",
+    "do not ⏎ - Trap: a white text object set to overprint ",
+    "disappears. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76084,8 +76142,8 @@
   },
   {
    "id": [
-    "skills/graphic-designer/playbooks/image-prompts-before-t",
-    "he-quote.md"
+    "skills/graphic-designer/playbooks/image-prompts-after-in",
+    "take.md"
    ],
    "rules": 3,
    "kinds": "all",
@@ -80076,9 +80134,9 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "> held data, never quoted to a client; the amount is set ",
-    "later by the ⏎ The price rule (4ml): a price is never cost ",
-    "times a number. You quote"
+    "> never quoted to a client; the owner sets it later. All ",
+    "are paid in full ⏎ The price rule (4ml): a price is never ",
+    "cost times a number. You quote"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80123,7 +80181,7 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "trade of output or speed, never a lower price). ⏎ 5. Never ",
+    "package as a new order, never a lower price). ⏎ 5. Never ",
     "share one client's information with another."
    ],
    "check": "review",
@@ -83427,12 +83485,11 @@
     "skills/marketing-strategist/library/m14/choosing-channel",
     "-mix.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
     "who do not know the brand, capture people already ",
-    "searching, close ⏎ last holding at most a quarter of spend ",
-    "as a test. The figures are"
+    "searching, close"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85061,7 +85118,7 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-method.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read before planning any shot that shows something that ",
@@ -85107,7 +85164,7 @@
   },
   {
    "id": "skills/media-generation/choosing-models.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "take a field from there, never from memory. ElevenLabs ",
@@ -85129,6 +85186,22 @@
     "of a step fails. Never go back up to \"one more try\". Every ",
     "fallback ⏎ - The result must carry an exact brand colour, ",
     "logo position or"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/film-method.md",
+   "rules": 9,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "For every film and every picture of a person. A film is ",
+    "never made from ⏎ theaters\", a named director) are used ",
+    "only when true of the client's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85171,12 +85244,12 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "official. (Client words are still never spoken in a clip: ",
-    "the pack ⏎ never chopped into chunks. 13 to 30 s with ",
-    "dialogue: one take,"
+    "never chopped into chunks. 13 to 30 s with dialogue: one ",
+    "take, ⏎ - Do not judge a prompt from one take; vary and ",
+    "look again. official"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85187,7 +85260,7 @@
   },
   {
    "id": "skills/media-generation/never-in-a-request.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "# What never goes in a request ⏎ Never ask a model for ",
@@ -85205,9 +85278,9 @@
    "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "back, marks on the desk. Small disorder, never dirt or ",
-    "wreckage. ⏎ Choose by the kind of piece. Never one look ",
-    "for everything, inside the"
+    "cup, loose paper, a chair pushed back; small disorder, ",
+    "never dirt or ⏎ Choose by the kind of piece. Never one ",
+    "look for everything."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85346,7 +85419,7 @@
   },
   {
    "id": "skills/media-generation/shot-library-places.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A listed property is never generated: a buyer compares the ",
@@ -85446,7 +85519,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Use text to video only when no picture of the scene exists ",
-    "and none ⏎ (never-in-a-request.md)."
+    "and none ⏎ the shot or off screen (never-in-a-request.md)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85457,7 +85530,7 @@
   },
   {
    "id": "skills/media-generation/voice-arabic.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "found on the pages read. Gulf (Khaleeji) delivery must ",
@@ -93527,6 +93600,21 @@
    ]
   },
   {
+   "id": "skills/project-manager/scripts/earned-value.mjs",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// is never approved by silence (4rm), nor is a regulated ",
+    "review."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/project-manager/sources.md",
    "rules": 6,
    "kinds": "all",
@@ -99293,7 +99381,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 12,
+   "rules": 16,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",
@@ -102064,7 +102152,7 @@
    "words": [
     "Markers help you spot a voice, never to write one. ",
     "Spellings vary and ⏎ used only when the client asks for ",
-    "it. The other columns are faults to"
+    "it, and then the one asked. Any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102155,7 +102243,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/ramadan-hours.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "- Until the table is read, write the daypart as \"not ",
@@ -102202,11 +102290,11 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/rights-in-trends.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "new maker: do not treat them as free. ⏎ - Never use a ",
-    "screenshot of another person's post, even a rival's,"
+    "new maker: do not treat them as free. ⏎ agreed in writing, ",
+    "never with that person's likeness."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102233,7 +102321,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/series-join-and-post-mortem.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "It ends in a call with a \"by\" hour, never a number alone. ",
@@ -102313,7 +102401,7 @@
   },
   {
    "id": "skills/trend-analyst/frameworks/what-rising-means.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "Read when you must decide whether something is rising, ",
@@ -102481,11 +102569,12 @@
     "skills/trend-analyst/library/l9/example-deep-read-hayat-",
     "padel.md"
    ],
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "open slots. Boost only if the organic post passes the ",
-    "account's"
+    "open slots. It takes an open slot, labelled \"test, not ",
+    "rising\", only if ⏎ Watch: an early sign, never sold to the ",
+    "club as rising. Not a ride: the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102623,12 +102712,12 @@
   },
   {
    "id": "skills/trend-analyst/library/l9/trend-statistics.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "Decision rule: call a signal rising only when four things ",
-    "hold: the ⏎ base clears the floor, the last week sits at ",
-    "least 3 standard errors"
+    "line over its control limit, it is an \"early sign\": ",
+    "watched, never ⏎ never rising. Own run on 2026-12-14, an ",
+    "invented series (28 days near"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102928,8 +103017,8 @@
    "kinds": "all",
    "words": [
     "`trend-watch` (what fitted, what was passed, what the ",
-    "leaders do not ⏎ approaches; the analyst never contacts ",
-    "the creator. Done when the"
+    "leaders do not ⏎ talent signs up); the analyst never ",
+    "contacts the creator. Done when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102984,11 +103073,12 @@
   },
   {
    "id": "skills/trend-analyst/scripts/check-trend-signal.mjs",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// and a CUSUM. It refuses a verdict on a tiny or short ",
-    "series."
+    "series. ⏎ // One series is never \"rising\": that needs a ",
+    "second kind of source."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103364,8 +103454,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "Retrieved 2026-12-06. Quotes are at most 25 words. ⏎ - ",
-    "supports: displayed prices must include VAT"
+    "Each block gives its own retrieval date. Quotes are at ",
+    "most 25 words. ⏎ - supports: displayed prices must include ",
+    "VAT"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103595,9 +103686,9 @@
    "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Retrieved 2026-12-10. Quotes are at most 25 words. ⏎ - ",
-    "supports: Decree 6 of 2020: permit rule, bodies, banned ",
-    "sites, removal"
+    "Each block gives its own retrieval date. Quotes are at ",
+    "most 25 words. ⏎ - supports: Decree 6 of 2020: permit ",
+    "rule, bodies, banned sites, removal"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -103975,9 +104066,9 @@
    "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "<reason>`, with evidence. An item is `not applicable` only ",
-    "when its reason ⏎ An item with no input is never `pass`. ",
-    "Inputs 1 to 14 are in"
+    "with evidence. An item is `not applicable` only when its ",
+    "reason ⏎ An item with no input is never `pass`. Inputs 1 ",
+    "to 14 are in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105030,12 +105121,12 @@
   },
   {
    "id": "skills/video-production/storyboards-and-shot-lists.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "shot list. Never renumber after sign-off; add `S04a` ",
-    "instead. ⏎ - Length: seconds to one decimal; the frames ",
-    "must add up to the"
+    "instead. ⏎ how large, where the camera is), for framing ",
+    "and staging only and never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110620,7 +110711,7 @@
   },
   {
    "id": "skills/web-developer/tools.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "calculated metrics. Register a parameter as a dimension ",
@@ -111557,11 +111648,12 @@
   },
   {
    "id": "skills/zernio/playbook-schedule-a-month.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "do not retry; look by hand after 48 hours. ⏎ never post an ",
-    "unchecked file."
+    "client refuses the numbers), `welcome=true`, the agency ",
+    "brand and, on a ⏎ do not retry; open the live profile ",
+    "after 48 hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111635,11 +111727,12 @@
   },
   {
    "id": "skills/zernio/scopes-and-access.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "WhatsApp refuse `scopes`; their consent screen cannot be ",
-    "reduced ⏎ refuses to reconnect without them [S25]."
+    "posting alone only if the client refuses; analytics is ",
+    "read-only ⏎ WhatsApp refuse `scopes`; their consent screen ",
+    "cannot be reduced"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111682,7 +111775,7 @@
   },
   {
    "id": "skills/zernio/webhooks.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "When the product must learn the outcome of a post or the ",
