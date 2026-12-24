@@ -239,11 +239,18 @@
     "self-hosted as WOFF2. `SF Pro` and `SF Arabic` are reached ",
     "only through the system stack (`-apple-system`, ",
     "`system-ui`), never shipped as files. A client brand's own ",
-    "font is kept (4lu)."
+    "font is kept (4lu). REPLACED IN PART by 5cu (24 December ",
+    "2026): \"Always enforce Inter ... and IBM Plex Sans Arabic\" ",
+    "no longer holds for a client's work. The agent picks the ",
+    "faces that suit the client, English and Arabic, and files ",
+    "the reason; a client's own font is kept; two families at ",
+    "most; Inter and IBM Plex Sans Arabic are a choice, never ",
+    "the default. Arial, Roboto and bare system type stay out."
    ],
    "applies": [
     "page",
-    "arabic"
+    "arabic",
+    "flow"
    ],
    "check": "code",
    "gate": [
@@ -621,9 +628,10 @@
     "above; Inter (text cut, or the variable font's optical ",
     "size) for body and labels, because Display is drawn for ",
     "large sizes and reads worse small. Arabic: IBM Plex Sans ",
-    "Arabic. A client brand's own font is kept (4lu). Roboto ",
-    "only when a government client must follow the UAE ",
-    "government design system."
+    "Arabic. (For a client's work, replaced by 5cu: see ",
+    "ui-bans.md section 3.) A client brand's own font is kept ",
+    "(4lu). Roboto only when a government client must follow ",
+    "the UAE government design system."
    ],
    "applies": [
     "page",

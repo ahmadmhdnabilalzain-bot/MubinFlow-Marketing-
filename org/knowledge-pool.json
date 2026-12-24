@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 286213
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,7 +900,7 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264148
+   "bytes": 264612
   },
   "seo-geo/rules": {
    "files": 28,
@@ -908,7 +908,7 @@
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 227967
   },
   "website/review-bar": {
    "files": 284,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241973
+   "bytes": 242437
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205850
+   "bytes": 206314
   },
   "website/taste": {
    "files": 91,
@@ -12166,9 +12166,9 @@
     "ui-bans-2.md": [
      "Banned patterns, part 2: rulings, anti-cheap, a...",
      "Companion to `ui-bans.md` (4sd). Same scope: ev...",
-     "ed61beaf7db7add6",
+     "d47ab872c9aebc12",
      "rules",
-     8628
+     8697
     ],
     "ui-bans-3.md": [
      "The 200 banned patterns (owner, LEDGER 4sh)",
@@ -12187,9 +12187,9 @@
     "ui-bans.md": [
      "Banned UI, UX and visual patterns (owner, LEDGE...",
      "Strict. Every agent that designs, builds, revie...",
-     "034976551e448d68",
+     "610a4ab99725c372",
      "rules",
-     5238
+     5633
     ],
     "video-sheets.md": [
      "Source material: the owner's two video sheets (...",
