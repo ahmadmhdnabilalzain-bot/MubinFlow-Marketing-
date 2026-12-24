@@ -56,6 +56,7 @@ export async function makeFilm({ w, plate, id, dir, mp = REAL, gen,
   const say = await spokenTake({ w, plate, id, dir, gen,
     record: r.more?.record?.dialogue });
   return { file: path.basename(r.film),
+    ...say.held,
     contactSheet: path.basename(r.sheet), lengthMs: r.measures.lengthMs,
     frames: r.measures.framesWritten, width: CANVAS.width,
     height: CANVAS.height, frameTimesMs: r.frames, uses: usesOf(w.motion),
@@ -79,8 +80,11 @@ async function spokenTake({ w, plate, id, dir, gen, record }) {
     error: 'the generated film has no door on this host' } } };
   const got = await gen({ w: { film }, plate, id: `${id}-dialogue`,
     dir });
+  // a take that cannot be made is a hold the client is told of
   if (got.error) return { files: [], record: { ...base,
-    made: { error: got.error } } };
+    made: { error: got.error } }, ...(got.unprepared ? { held: {
+    unprepared: true, error: `the spoken take is not made: ${got.error}` } }
+    : {}) };
   return { files: [got.file], record: { ...base, made: got } };
 }
 
