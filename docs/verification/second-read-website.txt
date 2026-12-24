@@ -105,3 +105,11 @@ FOR THE LEAD
   were not committed: regenerate them after the merge.
 
 TEST RUN
+Targeted only (the full run was stopped; the lead ruled out full suites):
+build-agents, build-notes, landed-web-w1, packs-match-rules,
+validate-pack, website-guide-roles: 126 of 128 pass.
+- packs-match-rules 4rk..4rs: the stale 4rs line above (code to change).
+- "files in the repository are up to date with the data": generated files
+  not committed; regenerate after the merge.
+validate-pack PASS: web-developer, copywriter, website-guide,
+graphic-designer, industry-playbooks, quality-reviewer. Line length ok.
