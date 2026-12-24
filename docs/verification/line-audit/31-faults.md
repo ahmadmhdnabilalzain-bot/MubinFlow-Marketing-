@@ -96,3 +96,25 @@
   counted all five leaders' posts though Leader 3 was not read
 - `skills/marketing-strategist/examples/win-plan-rimal-roastery.md` line 61:
   planned a mail to a list as our work
+- `skills/marketing-strategist/frameworks/brand-and-activation.md` line 103:
+  listed a send to the contact list without saying it is the client's
+- `skills/marketing-strategist/frameworks/content-planning.md` line 147: cut
+  versions with no word on the client's chosen languages
+- `skills/marketing-strategist/frameworks/content-planning.md` line 154: the
+  agent dropped a language version on its own return sum
+- `skills/marketing-strategist/frameworks/content-planning.md` line 163: worked
+  case dropped a language without the client's answer
+- `skills/marketing-strategist/frameworks/creator-programme.md` line 92: implied
+  we have creators of our own; creator work is advice only
+- `skills/marketing-strategist/frameworks/derive-the-plan.md` line 94: "which
+  source supplies the figures" is not the media source of line 55
+- `skills/marketing-strategist/frameworks/emerging-channels.md` line 61: read as
+  our WhatsApp and email pilot; we send to no list
+- `skills/marketing-strategist/frameworks/growth-models.md` line 47: planned a
+  message to customers without saying the client sends it
+- `skills/marketing-strategist/frameworks/gulf-audience-research.md` line 148:
+  did not say who phones; we hold no call with anyone
+- `skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md`
+  line 167: cut from brand search and retargeting now, though both must wait
+- `skills/marketing-strategist/frameworks/incrementality-and-budget-cuts.md`
+  line 245: sent the agent to a platform representative; written questions only
