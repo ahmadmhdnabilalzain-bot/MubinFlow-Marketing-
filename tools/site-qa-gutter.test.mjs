@@ -25,6 +25,9 @@ async function faultsOf(body, width) {
 
 test('the grid’s own margin passes, a skip link off screen too', async () => {
   assert.deepEqual(await faultsOf(GRID + AWAY, 1440), []);
+  // and while a keyboard holds it on the page
+  assert.deepEqual(await faultsOf(`${GRID}<a class="skip" style="position:`
+    + 'absolute;top:16px;left:32px">Skip</a>', 1440), []);
 });
 
 test('beside a grid, a heading at 20 px and a rule from 0 are refused',

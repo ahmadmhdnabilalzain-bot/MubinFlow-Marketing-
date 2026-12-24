@@ -78,9 +78,10 @@ export function readEdges() {
   for (const el of document.body.querySelectorAll('*')) {
     const words = el.tagName === 'HR' || [...el.childNodes].some((n) =>
       n.nodeType === 3 && n.textContent.trim().length > 1);
+    // a skip link waits off the page until a keyboard reaches it
     if (!words || /^(SCRIPT|STYLE|NOSCRIPT|OPTION)$/.test(el.tagName)
-      || !el.checkVisibility({ visibilityProperty: true,
-        opacityProperty: true })) continue;
+      || el.closest('.skip') || !el.checkVisibility({
+        visibilityProperty: true, opacityProperty: true })) continue;
     // the words' own box, not the block's: centred words stand clear
     const box = document.createRange();
     box.selectNodeContents(el);
