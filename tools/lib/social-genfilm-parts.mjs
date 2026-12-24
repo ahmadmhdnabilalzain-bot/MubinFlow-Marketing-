@@ -13,6 +13,7 @@ import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 
 /** One repair after the first ask, and one more. */
 const REPAIRS = 2;
