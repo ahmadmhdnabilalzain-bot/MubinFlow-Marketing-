@@ -466,16 +466,6 @@ joined across line breaks and cut short where long.
   phones. Said: "next duty period. Not a phone call." Now: "next duty period.
   Not an urgent alert."
 
-## skills/community-manager/playbooks/reply-to-reviews.md
-
-- skills/community-manager/playbooks/reply-to-reviews.md line 102: garbled line
-  that read as acting on the reviewer's account. Said: "3a. A clinic or health
-  review: Strike the reviewer's own account ([clinic review
-  replies](../frameworks/clinic-review-replies.md)). No "your visit"," Now:
-  "3a. A clinic or health review: do not repeat the reviewer's own story
-  ([clinic review replies](../frameworks/clinic-review-replies.md)). No "your
-  v..."
-
 ## skills/community-manager/playbooks/run-a-comment-crisis.md
 
 - skills/community-manager/playbooks/run-a-comment-crisis.md line 26: urgent
