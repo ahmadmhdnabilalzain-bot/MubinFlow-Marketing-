@@ -2,9 +2,16 @@
 // use it. The door records what a call carried and cut; the measure
 // says proved only for words of a given file seen in the work.
 import './lib/open-hold-for-tests.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { assemble, recordOf, REPO } from './lib/model-door.mjs';
+import { assemble, packIds, recordOf, REPO }
+  from './lib/model-door.mjs';
+import { packOwners } from './lib/knowledge-pool.mjs';
+import { packOf, SHARED } from './lib/pool-retrieve.mjs';
+import { measure, poolTexts } from './lib/pool-proof.mjs';
+import { RECORD } from './lib/pool-proof-record-files.mjs';
 import { uniqueShingles, usedFiles, verdictOf }
   from './lib/pool-proof-used.mjs';
 import { jobCover } from './lib/pool-proof-jobs.mjs';
@@ -43,4 +50,29 @@ test('the smallest set of jobs covers every agent a job can', () => {
     ['a', 'b', 'c', 'd']);
   assert.deepEqual(got.jobs.map((j) => j.job), ['x', 'z']);
   assert.deepEqual(got.uncovered, ['d']);
+});
+
+test('a seat holds the external packs its agent file lists', () => {
+  const ids = packIds(REPO, 'graphic-designer');
+  assert.ok(ids.includes('external/_bridge'), ids.join());
+  assert.ok(ids.includes('taste'));
+  assert.ok(packOwners(REPO)['external/_bridge']
+    .includes('graphic-designer'));
+  assert.equal(packOf('skills/external/_bridge/SKILL.md'),
+    'external/_bridge');
+  assert.equal(packOf('skills/taste/SKILL.md'), 'taste');
+});
+
+test('every file is in retrieval or a named record', () => {
+  const m = measure(REPO);
+  assert.deepEqual(m.noSeat.filter((f) => !RECORD[f]), []);
+  for (const why of Object.values(RECORD)) assert.ok(why.length > 20);
+});
+
+test('every pack file has a seat that lists its pack', () => {
+  const agents = fs.readdirSync(path.join(REPO, 'agents'));
+  const held = new Set(agents.flatMap((a) => packIds(REPO, a)));
+  const none = [...poolTexts(REPO).keys()].map(packOf)
+    .filter((p) => p && !held.has(p) && !SHARED.includes(p));
+  assert.deepEqual([...new Set(none)], []);
 });

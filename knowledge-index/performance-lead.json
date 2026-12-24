@@ -668,7 +668,7 @@
   ]},
   {"file":
    "incrementality-and-holdouts.md",
-   "hash":"baa654cd58",
+   "hash":"55bfa3b7c6",
    "tags":[
    "read","test","lift","conversion","spends","window","cost","design"
   ],"sections":[

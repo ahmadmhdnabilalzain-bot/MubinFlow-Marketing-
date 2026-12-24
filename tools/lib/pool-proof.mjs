@@ -6,6 +6,7 @@ import path from "node:path";
 import { open, sourcesOf, sha16 } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { packIds } from "./model-door.mjs";
+import { packOf, SHARED } from "./pool-retrieve.mjs";
 import { filesOfCall, runOf, saidOfCall, storedWork, usageCalls, walk }
   from "./pool-proof-records.mjs";
 import { uniqueShingles, usedFiles, verdictOf }
@@ -84,14 +85,26 @@ export function poolTexts(root) {
   }));
 }
 
-/** Files a seat can be served: its own packs', and the carried files of
- * every service's rules and order steps. */
-function servedTo(root, agent, pool) {
-  const packs = new Set(packIds(root, agent));
-  const inline = sourcesOf(root, loadMap(root)).filter((s) => s.inline)
-    .map((s) => s.path);
-  return new Set([...inline.filter((f) => pool.has(f)), ...[...pool.keys()]
-    .filter((f) => packs.has(/^skills\/([\w-]+)\//.exec(f)?.[1]))]);
+/** Files the door can give any seat: carried inline, or in a segment
+ * that retrieval reads (another craft's pack only through its guides). */
+function openTo(root) {
+  const map = loadMap(root);
+  const read = new Set(Object.values(map.retrieve).flat());
+  const rows = sourcesOf(root, map).filter((s) => s.inline
+    || (read.has(s.segment) && s.services.length));
+  return { inline: rows.filter((s) => s.inline).map((s) => s.path),
+    all: new Set(rows.map((s) => s.path)) };
+}
+
+/** The pool files a seat can be served. */
+function servedTo(root, agent, pool, open_) {
+  const own = new Set(packIds(root, agent));
+  const mine = [...pool.keys()].filter((f) => {
+    const pack = packOf(f);
+    if (own.has(pack)) return true;
+    return open_.all.has(f) && (!pack || SHARED.includes(pack));
+  });
+  return new Set([...open_.inline.filter((f) => pool.has(f)), ...mine]);
 }
 
 export function measure(root) {
@@ -100,10 +113,11 @@ export function measure(root) {
   const records = recordsByAgent(root, pool);
   const roster = JSON.parse(fs.readFileSync(path.join(root, "org",
     "org.json"), "utf8")).agents.map((a) => a.id);
+  const reach = openTo(root);
   const everServed = new Set();
   const agents = roster.map((id) => {
     const r = records.get(id) ?? row();
-    const served = servedTo(root, id, pool);
+    const served = servedTo(root, id, pool, reach);
     for (const f of served) everServed.add(f);
     const reached = [...new Set([...r.whole, ...r.part.keys()])];
     const used = usedFiles(reached, r.work.join("\n"), r.told.join("\n"),
@@ -118,6 +132,7 @@ export function measure(root) {
   const got = new Set(agents.flatMap((a) => [...a.whole,
     ...a.part.map(([f]) => f)]));
   return { agents, pool: pool.size, reached: got.size,
-    noSeat: [...pool.keys()].filter((f) => !everServed.has(f)).sort(),
+    noSeat: [...pool.keys()].filter((f) => !everServed.has(f)
+      && !reach.all.has(f)).sort(),
     never: [...pool.keys()].filter((f) => !got.has(f)).sort() };
 }
