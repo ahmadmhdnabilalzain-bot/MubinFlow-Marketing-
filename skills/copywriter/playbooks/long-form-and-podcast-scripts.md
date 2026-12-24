@@ -11,6 +11,8 @@ sponsor placement and clips. Inputs: `creative-brief`, the video
 brief, the voice guide, claims, the host or speaker's last ten
 episodes or posts.
 
+A podcast or long video is not one of the services sold; this is advice.
+
 ## The principle
 
 Audiences shrink with length, so the best material goes early and the
@@ -37,8 +39,8 @@ with its own last ten videos, not with a number.
    teaching, secondary summaries only, so treat it as [judgment].
 5. **One honest sponsor read**, labelled, placed where the speaker's
    own voice is strongest, not in the first minute. A video marked as
-   paid shows viewers a disclosure for 10 seconds at the start
-   [S120]; the read adds the speaker's own words, not a second
+   paid carries the platform's disclosure [S14108]; the read adds the speaker's
+   own words, not a second
    disclosure in a hashtag pile
    ([compliance](../../compliance/SKILL.md)).
 6. **Close** on the next episode or the one action, not a recap.

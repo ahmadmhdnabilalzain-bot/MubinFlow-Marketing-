@@ -17,7 +17,8 @@ standard to cite.
    the primary query; note format (guide, list, calculator), depth and
    what they miss. Done when you can say what your piece adds that
    they lack: first-hand data, a worked example, a dated rule check.
-2. **Interview the expert.** Fifteen minutes with the client's
+2. **Ask the expert in writing** (no calls or meetings): three
+   questions to the client's
    specialist (Hessa at Tharwa, Dr Reem at Sahaab): what do clients get
    wrong, what changed recently, what would you tell a friend. Record
    quotes with permission. Done when you hold three insights not in
@@ -38,7 +39,8 @@ standard to cite.
    named source in the text.
 6. **Title and description**: unique per page, descriptive, no
    stuffing, matching the page's language; Google may rewrite them and
- sets no fixed length [S4].
+ sets no fixed length [S4]; our house limit is a title of 55 to 60
+   characters and a description of 150 to 155.
 7. **Internal links and CTA**: link to the service page named in the
    brief with a descriptive anchor; one CTA that fits the reader's
    stage, usually a guide download or a call booking, never a hard
@@ -94,7 +96,7 @@ stage. Not ranking: the piece adds nothing; add first-hand data.
 
 ## Effort
 
-A 1,500 word article with expert interview: one to one and a half
+A 1,500 word article with the expert's answers: one to one and a half
 days.
 
 ## Methods tied to Google's current guidance (read 2026-12-14)

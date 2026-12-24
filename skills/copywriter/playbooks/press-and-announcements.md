@@ -10,6 +10,8 @@ dates and sources, the claims log, the quotes the client has said
 they stand behind, the media list from the strategist. Placement,
 journalists and sending are not yours.
 
+Press releases are not one of the services sold; this is advice.
+
 ## Studied work
 
 - **Apple, "Apple Reinvents the Phone with iPhone", 9 January 2007.**
@@ -102,7 +104,8 @@ confirms what a release needs.
 4. **Embargo and timing.** Date and time in Gulf time; check against
    Ramadan hours and public holidays ([UAE calendar](../uae.md)).
 5. **Two languages.** English and Arabic releases from the same fact
-   box; the Arabic written, not translated, then read by a native.
+   box; the Arabic written, not translated, then run through the Arabic
+   gate (4me).
 
 ## Decision rules
 1. No release without an approver and approval on file.
