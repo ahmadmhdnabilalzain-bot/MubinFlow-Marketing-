@@ -49,8 +49,9 @@ files). Standards: `frameworks/studio-standards.md`.
    lens and the move for each. Cheaper than a failed generation
    (`tools.md`). Done when each scene that has a move or a crowd has a
    previs frame.
-7. Assign a route to each shot: generate, film, composite. Plan filmed
-   or composited inserts for any face held over 2 s, lettering, the
+7. Assign a route to each shot: generate, film, composite. Plan composited
+   inserts, from the client's own files, for any face held over 2 s, lettering,
+   the
    logo and the product's exact shape [judgment]. Done when no shot
    is left to a model that cannot hold it.
 8. Plan one test shot per shot class before the main run, as a
@@ -89,8 +90,8 @@ files). Standards: `frameworks/studio-standards.md`.
 
 ## Decision points
 
-- A person's face held for the film: film it, or plan a stand-in with
-  consent rows; never a generated likeness of a real person
+- A person's face held for the film: the client's own footage, or an invented
+  person; never a generated likeness of a real person
   (`compliance` pack, `ai-generated-content.md`).
 - The estimate covers 15 shots at two attempts, not 20: 60 s is
   wrong; plan 45 s and let the master be shorter.

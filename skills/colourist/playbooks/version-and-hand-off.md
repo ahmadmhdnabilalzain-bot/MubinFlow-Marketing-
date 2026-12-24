@@ -21,8 +21,8 @@ Project files, CDL and LUT files, the sheet, the `grade-pass`.
    another person could rebuild the grade from the folder.
 4. Write the pass; version it `v<n>` with the date; a changed pass is a
    new version, the old one is marked superseded.
-5. Hand the pass to the Film Editor with the graded master. A quality
-   reviewer reads the pass and the sheet.
+5. Hand the pass to the Film Editor with the graded master. A quality reviewer
+   reads the pass, its code figures and the watching note.
 6. Keep reference frames and the look for the series (a new film of the
    same client starts from them).
 

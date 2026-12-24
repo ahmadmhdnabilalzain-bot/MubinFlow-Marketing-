@@ -105,7 +105,8 @@ failed gate returns the plan; no gate is traded against another.
   first-pass aim 0.9). That is pricing arithmetic (3:1 at 0.9 is four
   takes); paid calls on one step still stop at two (gate 8).
 - A shot that carries a face, lettering, a logo or a product's
-  proportions is a composite or a filmed insert; a model does not
+  proportions is a composite or an insert from the client's own file; a model
+  does not
   hold it (`generation-specialist`, `fault-catalogue.md`).
 - One lens family and one look per film. Two looks need a story
   reason written in the plan (a dream, a memory, a time jump).

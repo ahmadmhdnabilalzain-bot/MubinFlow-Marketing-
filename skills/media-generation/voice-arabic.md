@@ -154,5 +154,5 @@ spoken right (judging.md).
 - A brand name in Latin inside an Arabic sentence without a pause.
 - Accepting an MSA read as Khaleeji.
 - Trusting a keyterm-primed transcript for a name.
-- Expecting the same accent in Arabic from a clone made in English:
-  v4 does not carry it across [S2].
+- Expecting an accent to carry from an English voice into Arabic: v4 does not
+  carry it across [S2].

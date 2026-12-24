@@ -50,8 +50,8 @@ reader will look for it.
    in one line, "Craft lines used:", for example CAM-SZ-1, CAM-SZ-2,
    CAM-MV-1, CAM-LT-1, CAM-CT-2, CAM-CR-1, CAM-CL-3. A reviewer cites
    a line by its id when a shot breaks it.
-4. Choose a route for each part and write the reason. Routes are drawn
-   in code, filmed by a person, generated, supplied by the client. The
+4. Choose a route for each part and write the reason. Routes are drawn in code,
+   generated, or supplied by the client. The
    model for a generated part comes from the `media-generation` pack
    (`choosing-models.md`). Done when no part is left to a model that
    cannot be shown to hold it (lettering, logos, Arabic, a product's

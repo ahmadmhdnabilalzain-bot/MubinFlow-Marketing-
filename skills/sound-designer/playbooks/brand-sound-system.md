@@ -117,9 +117,8 @@ palette, tempo and key, loudness profile, what is never done.
 - A brand that already has a jingle: audit and codify it; do not
   redesign. Does not fit when the jingle fails the mono and phone
   tests: then propose a short logo beside it, not a replacement.
-- Logo from a generated route versus a composer's assignment: use a
-  composer with a written assignment when the logo will live for
-  years; use a generated one for a campaign tag. A generated logo's
+- Logo: a composer with a written assignment, or a licensed piece; never a
+  generated one. A generated logo's
   ownership depends on the plan (see music and licensing).
 - Ramadan: a slower, sparser variant of the same bed, not a new bed.
 

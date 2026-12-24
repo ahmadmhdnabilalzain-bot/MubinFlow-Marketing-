@@ -80,9 +80,9 @@ MarginV=90'" -c:v libx264 -crf 20 -pix_fmt yuv420p -c:a copy \
   burned-ar.mp4
 ```
 
-6. Check each file: probe, loudness unchanged from the cut (audio is
-   copied), grabs at each caption. Done when every language has a
-   grab at its first and last caption.
+6. Check each file: probe, loudness unchanged from the cut (audio is copied),
+   the watching note at each caption (cropped still for Arabic). Done when
+   every language's first and last caption is confirmed.
 
 ## Decision points
 

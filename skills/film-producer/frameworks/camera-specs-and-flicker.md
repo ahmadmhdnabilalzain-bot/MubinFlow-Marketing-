@@ -10,8 +10,9 @@ quality moved to [flicker and TLCI](flicker-and-tlci.md). Sources
 
 1. A frame rate in a plan is a maximum for one recording format, one
    codec and one drive. Write all three beside it, never "120 fps".
-2. Plan as booked: only the licences installed on the hired body
-   count. A rate that needs a licence the hire house has not
+2. Advice to a client's own crew only (we hire and film nothing): only the
+   licences installed on their body count. A rate that needs a licence the hire
+   house has not
    installed is not in the plan. Ask the house, name each licence as
    a hire line, and put its answer on the call sheet.
 3. A drive caps ARRIRAW before the body does (tables below).

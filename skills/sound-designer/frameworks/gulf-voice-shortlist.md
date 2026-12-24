@@ -54,8 +54,8 @@ Open-weight candidate, not offered (no sample or measure exists):
   Licence read in full 2026-12-16 [S40303]: s2.3 allows commercial use
   of the model and its Outputs, s2.6 sets no cap or field-of-use
   limit, s4.4 claims no ownership of Outputs. Duties on us: s14 the
-  user indemnifies AudarAI, s9 the user answers for the law, and
-  cloning is for consented voices only [S40304]. So client advertising
+  user indemnifies AudarAI, s9 the user answers for the law, and its cloning is
+  not used: we clone no real person's voice [S40304]. So client advertising
   is allowed; the weights licence is separate from the repository's
   Apache-2.0. Not cleared: no one has heard it, its shipped reference
   voices are not Emirati by their words, and the run is blocked (see

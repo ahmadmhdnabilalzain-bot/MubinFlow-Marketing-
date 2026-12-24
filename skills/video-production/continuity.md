@@ -66,8 +66,7 @@ One row per shot, one block per scene. Fields:
    breaks and lists them. Done when every scene has "no break found on
    stills" or a list.
 6. **For the edit**: a note on each shot says what may be hidden by a
-   cutaway and what must be reshot; break found in the room is fixed
-   in the room.
+   cutaway and what must be generated again.
 7. What a still cannot show (a wobble, a change in motion speed, a
    sound change) is `viewer-or-check`; the agent never says it
    watched the takes.

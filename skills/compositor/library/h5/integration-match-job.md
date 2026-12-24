@@ -24,7 +24,7 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 6. Haze and black level: lift the element's black by distance
    (visibility from the plate; a dusty day is warmer).
 7. Light: key side, softness and colour; wrap and spill; shadows.
-8. Grain last; play at speed and on a phone.
+8. Grain last; then the watching note.
 
 ## Choosing
 

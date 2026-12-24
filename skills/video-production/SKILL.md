@@ -33,8 +33,8 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
   generated footage and voice, renders, thumbnails, sign-off checks.
 - We sell no shoot: footage comes from the client or is generated. Where
   the client shoots, the person on their side must: film, direct talent,
-  collect consent
-  forms, hold permits, fly drones and give consent for AI likeness.
+  collect consent forms, hold permits and give consent for AI likeness; any
+  filming or drone flight is theirs, not ours.
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.

@@ -74,8 +74,8 @@ and the colour quality scale offered as alternatives; one test found a
 memory-colour based metric tracked viewers' preference best [S7027].
 For cameras the European Broadcasting Union notes that CRI was not
 meant for television; its TLCI scores a light as a camera and display
-would see it [S39]. Rule: judge a light for film by TLCI or by
-shooting a chart under it, not by CRI alone. Start: ask the shooter or
+would see it [S39]. Rule: judge a light for film by TLCI, not by CRI alone.
+Start: ask the shooter or
 venue for the TLCI or a test chart frame of the lamp
 (`../../playbooks/brief-the-shooter.md`). Trap: accepting "CRI 95"
 on a sheet without a chart frame.

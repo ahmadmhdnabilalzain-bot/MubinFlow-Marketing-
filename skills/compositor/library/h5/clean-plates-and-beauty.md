@@ -87,8 +87,8 @@ models below are knowledge of the craft, not our tools.
   work on a copy; separate low frequency (tone) from high frequency
   (texture). Even out tone by a soft blur of the low band; keep
   the high band intact except for spots.
-- Check: play at speed, then at half speed; look for texture that
-  pulses or swims. Compare to the original on a phone.
+- Check: ask the watching note for texture that pulses or swims, and measure
+  against the original.
 - Depart when: the plate has heavy compression. Fix upstream first.
 - Trap: plastic skin, from blurring the texture band. The test: a face
   on a 100% crop must show pores.

@@ -80,8 +80,8 @@ One key rarely fits the inside and the rim of a subject. Split them.
   the delivered resolution otherwise. Turn motion blur on so the edge
   matches the plate; set the shutter to the plate's (see
   `camera-match.md`).
-- Check: play the matte against the plate at half speed. Look for edge
-  chatter (edge moves with no subject move) and for pops at key frames.
+- Check: measure the matte against the plate for edge chatter (edge moves with
+  no subject move) and pops at key frames.
   `frameworks/matte-quality.md` gives the measures.
 - Depart when: a shot has 100 frames and a moving person with loose
   clothes: try the model first (`ai-matting.md`), then fix by hand.

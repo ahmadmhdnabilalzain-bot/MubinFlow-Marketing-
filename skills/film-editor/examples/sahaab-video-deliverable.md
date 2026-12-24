@@ -103,7 +103,7 @@ The covers carry no outcome claim and no face.
 |---|---|---|---|
 | Shots s01 to s05 | video-provider-a | video-model-1 | shots |
 | Voice | voice-provider-a | voice-model-1 | voice-ar |
-| Music bed | music-provider-a | music-model-1 | music-bed |
+| Music bed | licensed track | none | music-bed |
 
 - Disclosure:
 

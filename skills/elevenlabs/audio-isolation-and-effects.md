@@ -20,9 +20,8 @@ audio effects or dubbing Studio (see
   or splits a mix into stems, so do not use it for that [S11]. Music
   stems are a different tool in the app, not read here.
 
-Use it when: a client's own phone recording is the voice source; a
-founder's testimonial was filmed in a café; a voice-clone sample needs
-cleaning before upload [S18][judgment].
+Use it when: a client's own phone recording is the voice source; a founder's
+testimonial was recorded in a café [S18][judgment].
 
 Check after: listen for watery or "underwater" artefacts on consonants,
 for clipped word endings, and for a changed room tone that makes edits
@@ -58,12 +57,12 @@ laughs, accents and emotion [S43].
   minute of audio; USD 0.12 a minute [S43][S11]. Uploads are checked for
   copyrighted music; a match gives a 400 with status
   `copyrighted_material_detected` [S43].
-- Any cloned or designed voice in the library can be the output [S43].
+- A designed or library voice can be the output [S43]; never a clone of a real
+  person.
 - For singing, upload clean vocals without accompaniment; falsetto and
   some dynamics are not captured, so take several takes [S43].
-- Use it to put a real person's performance into a consented voice, or
-  to fix words in a recording. It needs both the performer's and the
-  voice owner's consent (see
+- Never use it to make a performance sound like a real person. It may fix words
+  in the speaker's own recording with their consent (see
   [terms-and-rights.md](terms-and-rights.md)) [S14]. A flat input stays
   flat [judgment]. It is for finished audio, not live conversation [S43].
 
@@ -112,14 +111,12 @@ See [dubbing.md](dubbing.md).
 ## Choosing
 
 - Noisy testimonial, voice is the right one: isolation, then the edit.
-- Right words and timing, wrong voice, both consents held: voice
-  changer at defaults; add `accent_strength` only between close
-  accents (American to British), never to fake Arabic.
+- Right words and timing, wrong voice: voice changer into a designed or library
+  voice at defaults, never into a real person's voice and never to fake Arabic.
 - Singing or a hummed jingle to a brand voice: changer in `singing`
   mode with clean vocals; a second take only for a named cause (the
   vendor suggests several).
 - Phone call, radio or room sound on a generated line: `audio_effects`
   for a quick deliverable; the edit's own filters when the file is mixed.
 - Not suited: isolation to separate music from speech (it keeps
-  speech only), and any use of the changer to imitate a real
-  person without consent.
+  speech only), and any use of the changer to imitate a real person.

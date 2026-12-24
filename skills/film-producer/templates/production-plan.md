@@ -48,8 +48,8 @@ versions](../frameworks/durations-and-versions.md).
 
 ## Routes
 One list item per part of the piece: Part, then its route, then the
-reason. Route is one of drawn in code, filmed by a person, generated,
-supplied by the client. Reason: one sentence that names the shot class,
+reason. Route is one of drawn in code, generated, supplied by the client.
+Reason: one sentence that names the shot class,
 the number of shots and the attempt budget when the route is generated
 ("5 hero shots, 2 calls each, because the product's face must hold").
 

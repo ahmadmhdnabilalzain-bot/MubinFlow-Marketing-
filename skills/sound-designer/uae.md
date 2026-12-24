@@ -95,8 +95,7 @@ source and note the date read before acting.
 - Lobby and mall screens: sound off or very low; captions carry the
   message.
 - Radio and television in the UAE need a broadcaster's written
-  specification and, for generated music, the top plan of the music
-  terms. [S10]
+  specification and take no generated music from us. [S10]
 
 ## Rights in the UAE
 

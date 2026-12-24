@@ -61,7 +61,7 @@ Each entry: what it is; why it works [judgment]; make your own.
    Make: use a comment a real person posted, with their consent or
    with the name hidden; caption the speaker.
 4. **POV, skit, captioned moment.** A staged situation. Works because
-   the viewer sees themselves. Make: write the caption first, act one
+   the viewer sees themselves. Make: write the caption first, generate one
    take, show the product only in the last two seconds.
 5. **Native look-alikes.** Chat, post, search or order-email styles.
    Works because it borrows trusted layouts. Make: build a look of our own in

@@ -48,7 +48,8 @@ test runs on the machine's reader panel.
 1. Match the mean luma and contrast of the two versions first. A
    brighter version wins any preference test, so a result before the
    match says nothing about the look.
-2. Show the pairs to the model reader panel (`reader-panel`) in both
+2. Show pairs of stills we made (never frames of a video) to the model reader
+   panel (`reader-panel`) in both
    orders (A then B, B then A), several runs.
 3. Count the wins and test them by script with a sign test or an
    exact binomial; the method is in

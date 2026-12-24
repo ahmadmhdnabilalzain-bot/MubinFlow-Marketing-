@@ -49,7 +49,8 @@ as handle. a3 is ungraded: the `colourist` is asked for that shot. The
 pour hit at frame 112 followed the old action: the `sound-designer` re-times
 it to a3's action; picture does not move for sound.
 
-All other shots are looked at for lettering, since the intake missed this
+The watching note is asked about lettering in all other shots, since the intake
+missed this
 one. The `arabic-editor` is asked to read any Arabic on screen.
 
 ## 4. Change record

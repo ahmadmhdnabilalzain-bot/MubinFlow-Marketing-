@@ -138,13 +138,13 @@ delivery files are in the `video-editing` pack.
 - Log encoding records a flat image with more range; it must be
   graded back; it is wrong for a clip that goes straight to a phone.
   [S39][judgment]
-- When to choose: ordinary short-form on a phone: the default format,
-  4K, one frame rate. A graded brand film, a green-screen shot or a
+- When to choose: ordinary short-form on a phone: 1080p, one frame rate. A
+  graded brand film, a green-screen shot or a
   product with a critical colour: ProRes or the camera's 10-bit mode
   with a storage plan (a minute can run to gigabytes [S40]).
   [judgment]
 - The agent writes the format into the shot list as `Format: ProRes
-  422 HQ, 4K, 30 fps` only for a known model; otherwise "highest
+  422 HQ, 1080p, 30 fps` only for a known model; otherwise "highest
   quality the phone offers, 10-bit if available". Card or storage size
   and a transfer plan are on the call sheet
   ([preproduction.md](preproduction.md)).
@@ -166,8 +166,8 @@ Window to the left, white wall right, LED ceiling lights off. The
 bag's white label and the dark roasted beans sit in one frame: expose
 for the label's trace of detail, lift the beans' side with a white
 board. Lock focus on the roast date; a 2-second pull from the bag to
-the cup at the end: `Focus: bag, then cup, 2 s`. Format: the phone's
-4K default at 30 fps, one frame rate for the whole day; the brand film
+the cup at the end: `Focus: bag, then cup, 2 s`. Format: 1080p at 30 fps on the
+client's phone, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage
 plan. Done when a still shows the date readable, the label not
 clipped and the cup in focus.
@@ -186,5 +186,5 @@ camera-movement-and-lenses.md and light-numbers.md.
   10-bit file; not for a quick social cut on a phone.
 - Footage that looks wrong: run the "check first" list in the order
   given; not a fix in the edit.
-- Near alternative: shoot at 4K standard profile for a social cut
+- Near alternative: a 1080p standard profile for a social cut
   and grade lightly, when no colourist is involved.

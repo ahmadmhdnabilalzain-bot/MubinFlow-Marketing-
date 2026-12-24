@@ -84,8 +84,8 @@ above prints FAIL lines for width, height and colour space: the file is
 
 ## Quality gate
 
-Every file passes its spec JSON; loudness in tolerance; frame
-grabs at caption and logo times; the matrix has no empty row;
+Every file passes its spec JSON; loudness in tolerance; captions and logo
+confirmed by the watching note; the matrix has no empty row;
 release stays with the client (LEDGER 4a).
 
 ## Output

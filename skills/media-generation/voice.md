@@ -83,7 +83,7 @@ first call: two calls per step.
   settings show it, per the host's parameter list. Pack default:
   change the script before the model.
 - Style: not available on v4 [S2]; leave at 0 elsewhere (default).
-- Clone Strength: professional clones on v4, start at 0% [S2].
+- Clone Strength: not used; we make no voice clones.
 - Seed: optional, best effort, not guaranteed [S9].
 - Output format: the default is `mp3_44100_128`; higher bit rates
   and PCM need higher plans [S9]. The editing step needs a lossless

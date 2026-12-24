@@ -11,7 +11,8 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 
 - A cut-out with alpha: Nano Banana 3 with a transparent background, or
   the compositor's cut-out playbook; check the decoded alpha.
-- Make a voice sound like another: ElevenLabs voice changer v2. Avoid
+- Change a recording into a designed or library voice, never a real person's:
+  ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
 
 ## Refuse or flag

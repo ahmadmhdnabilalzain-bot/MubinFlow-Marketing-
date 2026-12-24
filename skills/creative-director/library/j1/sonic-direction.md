@@ -23,8 +23,8 @@ overrides every level here.
    ([Arabic](../../frameworks/typography-arabic-latin.md) is a separate craft;
    the Arabic editor checks the script).
 3. **Music.** Brief by feeling, tempo (beats per minute), instrument
-   palette and what it must not sound like. Decide the rights route
-   first: commissioned, library or generated; each has a different
+   palette and what it must not sound like. Decide the rights route first:
+   commissioned or licensed; each has a different
    buyout and a different timeline.
 4. **Sound effects and ambience.** Real sounds that sell the place or
    product; leave room under speech.
@@ -90,9 +90,8 @@ the idea" for sound-off social, where the picture and captions carry.
   week-long social run. Nearest alternative: library.
 - **Library track.** Fits fast, cheap, many cuts; not a distinctive
   asset, because another brand can license it.
-- **Generated music.** No client piece carries it before the agency
-  has ElevenLabs' Scale plan (terms read 24 December 2026: Free to Pro
-  are for individual use); film, TV and radio need enterprise terms.
+- **Generated music.** No client piece carries it: the bed is closed for client
+  work.
 - **Client's own voice file.** Fits a real accent; we hire no voice
   actor. **Synthetic voice** (designed
   or library) fits quick variants; no real voice is cloned.

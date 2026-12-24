@@ -81,7 +81,7 @@ vendor's history is not sent.
   for a dialect; no generated voice speaks Emirati dialect in an ad. The
   line passes the Arabic gate before a lock; see [arabic and
   gulf](../../elevenlabs/arabic-and-gulf.md).
-- A voice that resembles a real person needs the consent and rights in
+- No voice may resemble a real person; see
   [terms and rights](../../elevenlabs/terms-and-rights.md); a recitation
   of scripture is never generated (see
   [sacred script](../playbooks/sacred-script-in-frame.md)).

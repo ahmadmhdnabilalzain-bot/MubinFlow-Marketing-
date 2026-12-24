@@ -50,7 +50,8 @@ Type and colour
   white fails often here.
 
 Imagery (see `frameworks/photo.md`)
-- Photograph the craft: hands, grain, stitch, light on metal. Real
+- Show the craft from the client's photographs: hands, grain, stitch, light on
+  metal. Real
   retouching for dust and colour only; never alter the product's
   shape, stitch or proportion.
 - Models and creators: signed likeness release, modest styling that

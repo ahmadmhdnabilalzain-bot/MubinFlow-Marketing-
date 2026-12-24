@@ -113,8 +113,8 @@ every line [judgment]. Decision rule:
   - Latin letters get a rough English table; prefer Rhubarb for English.
   The script `scripts/alignment-cues.mjs` turns the alignment json
   into the cues json; a gap over 0.12 s between letters becomes a rest.
-- Never judge Arabic sync by ear alone: check closed-lip and vowel
-  frames against the cue times; no person or native reader is used.
+- Never judge Arabic sync by ear alone: ask the watching note about closed lips
+  and vowels at the cue times; no person or native reader is used.
 
 ## Shape keys for the face
 

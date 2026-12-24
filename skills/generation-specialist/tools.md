@@ -61,7 +61,8 @@ Pick the tool by the asset and the job:
 - A picture: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal; a film: Muse
   Video 2.0 or Happy Wan; the model comes from [choose the
   model](playbooks/choose-the-model.md).
-- A voice, a sound effect or a music bed: ElevenLabs, tested on the exact
+- A voice or a sound effect: ElevenLabs (music is a licensed track), tested on
+  the exact
   line first.
 - A check of a result (frames, boundaries, transcript, loudness): the
   host's analysis; it reads data, not taste.

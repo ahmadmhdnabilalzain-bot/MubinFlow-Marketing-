@@ -23,7 +23,7 @@ or an element must sit in 3D. Read `clean-plates-and-beauty.md` and
 6. Removal: fill, add grain, check that no truthful mark or safety
    item was taken out.
 7. Beauty: the least that passes; pores stay.
-8. Play at speed, half speed and on a phone.
+8. Read the watching note; measure the patch in code.
 
 ## Choosing
 

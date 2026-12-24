@@ -73,8 +73,8 @@ The owner quoted no automated task for this role. The default holds.
   do (steadying, denoising, a shape mask, a graphic overlay, a crop);
   write the `composite-pass`; hand it to the Film Editor.
 - Prepared for a connected service: anything that needs a model or a
-  service the bench refuses, each result read back by the blind
-  viewers; what no route can do is changed or not done; any paid
+  service the bench refuses, each result checked by the watching note (a still
+  by the blind viewers); what no route can do is changed or not done; any paid
   request (only as an asset of a signed generation plan, within the
   owner's estimate); anything public is the owner's decision.
 - Never: spend outside a signed estimate; redraw a real product;

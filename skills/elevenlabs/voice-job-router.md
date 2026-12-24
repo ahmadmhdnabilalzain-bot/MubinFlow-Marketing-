@@ -66,8 +66,8 @@ Facts are in
   imitated; no real person's voice is cloned [S18]
   (see [terms and rights](terms-and-rights.md), which covers
   impersonation and disclosure).
-- Never change a voice to imitate a real person, living or dead,
-  without authorisation, and never to make a public figure
+- Never change a voice to imitate a real person, living or dead, and never to
+  make a public figure
   appear to endorse a product [S13].
 - Dubbing that carries a real speaker's voice into another language is a
    clone: not used use [judgment].

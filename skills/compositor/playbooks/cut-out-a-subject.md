@@ -17,7 +17,7 @@ destination plate, the framework
 
 1. Choose the matte source, cheapest first:
    - a supplied cut-out or a photograph on a plain sweep (best);
-   - a key from a screen shot for the purpose [S2];
+   - a key from a screen plate generated for the purpose [S2];
    - a model's segmentation, checked (watching note or blind viewers);
    - hand rotoscoping [S4]: knowledge only, no person does it here.
    Done when the source and the reason are written.

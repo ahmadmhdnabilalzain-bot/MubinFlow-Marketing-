@@ -34,8 +34,8 @@ and gates), the sector fields, the permits list and the delivery plan.
 
 ## Worked example (invented firm: Marsa Dental, Dubai)
 
-A clinic open day: three cameras (wide, speaker, detail), a house feed
-plus a backup recorder, a clap at the start and end of every recording,
+A clinic open day, filmed by the client or their supplier: we receive their
+camera files and house feed,
 a same-day 60 s cut and a longer film in a week. An animated 20 s
 explainer is planned by stages with the animatic locked after the
 client's one free round (5ba).

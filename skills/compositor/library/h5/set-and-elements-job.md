@@ -20,8 +20,7 @@ or added elements (haze, particles, smoke, crowd). Read
 4. Build far to near: sky, far set, near set, elements; haze between.
 5. Match each layer's light, black level, grain and defocus
    (`camera-match.md`).
-6. Test the join and the parallax: play the shot, then a still at
-   100% on the join.
+6. Test the join and the parallax by code measure and the watching note.
 7. Add the labels the platform or the law needs
    (`frameworks/content-credentials-handback.md`).
 

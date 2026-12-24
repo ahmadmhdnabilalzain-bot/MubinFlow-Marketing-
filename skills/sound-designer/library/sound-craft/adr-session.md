@@ -115,8 +115,8 @@ add noise over a stretched or clicking join; fix the join first.
 ## Choosing
 
 - Re-record when the performance or words must change; repair when
-  only noise is the fault; a generated replacement voice fits only a
-  voice that has given consent
+  only noise is the fault; a generated replacement voice is a designed or
+  library voice, never a real person's
   ([sound rights](../../frameworks/sound-rights-and-consent.md)).
 - Audio looping fits an emotional scene with a seasoned performer;
   visual looping fits a short line or a presenter new to the booth;

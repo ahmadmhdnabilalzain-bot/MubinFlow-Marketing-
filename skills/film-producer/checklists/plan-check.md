@@ -7,7 +7,7 @@ written in Open items.
 ## Frame
 1. Every piece has an id, a kind and its destinations. Evidence: the
    Piece and Destinations rows.
-2. Every part has a route (generate, film, composite) with the reason.
+2. Every part has a route (generate, client's file, composite) with the reason.
    Evidence: the route rows.
 3. No part is left to a model that cannot hold it (lettering, logos,
    Arabic, a product's face). Evidence: the route reasons.

@@ -3,7 +3,9 @@
 Verified: 2026-12-10
 
 How to brief a track, and how to tell a good one from a cheap one. API
-fields are in [music-api.md](music-api.md).
+fields are in [music-api.md](music-api.md). No generated music goes into
+a client piece: these pages are craft reference and the briefs below are
+for agency tests only.
 
 ## The five answers
 

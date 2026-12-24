@@ -60,9 +60,8 @@ brief; read the result.
 - Voice isolator: removes background noise from audio or video; 1,000
   characters per minute; 500 MB and one hour at most; not tuned for
   music vocals. [S22]
-- Dubbing v2: keeps the background audio; cloning strength 0 to 10,
-  default 7. In one line: higher carries the original accent over and
-  may sound less natural [judgment]; free dubs are watermarked and stay so;
+- Dubbing v2: keeps the background audio; it clones the speaker, so never on a
+  real person's voice; free dubs are watermarked and stay so;
   editing transcripts by API is Enterprise only. [S24] Dubbing needs
   the speaker's consent (see
   [sound rights](frameworks/sound-rights-and-consent.md)).

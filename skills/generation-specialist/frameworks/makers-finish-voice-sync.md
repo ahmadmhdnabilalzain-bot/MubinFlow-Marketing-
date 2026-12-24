@@ -27,8 +27,7 @@ do not state it. Back to
   concurrent_requests`). The output link lasts about an hour.
 - Output is a preview, usually 1080p: download the dubbed audio and lay
   it over the original film.
-- Cloning strength 0 to 10 (app default 7); higher can carry the source
-  accent into the new language.
+- Dubbing that clones the speaker is never used on a real person's voice.
 
 ## ElevenLabs voice changer
 

@@ -52,8 +52,7 @@ move (from the shot's description or by looking).
    is half the distance the thing moves in one frame; measure a moving
    plate object's own blur first, since a phone or a model may not
    use 180. [judgment][S10]
-9. Check at normal speed on a phone-size view: slip shows as
-   swimming.
+9. Ask the watching note for swimming, which is how slip shows.
 
 ## Choosing
 

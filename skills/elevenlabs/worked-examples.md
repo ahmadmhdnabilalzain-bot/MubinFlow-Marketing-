@@ -48,7 +48,7 @@ warm ceramic cup set down on a wooden table" [S6]. USD 0.12.
 Checks: transcript match (Scribe), true peak below -1 dBTP, music 12 to
 18 dB under voice [judgment]; the word timing shows the stress on
 "Ours doesn't" and the final line. Rights: paid plan, Exhibit A allows social
-use; an organisation needs Scale or above for the music [S12][S13].
+use; no generated music goes into a client piece.
 
 ## Example 2: Daleel Home Care, 20-second Arabic ad read (MSA)
 

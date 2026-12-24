@@ -48,8 +48,8 @@ The shot, brand assets with licence lines, the design tokens from
    cover them with correct artwork or change the shot.
 5. Animation numbers come from the motion-design pack; keep to one
    curve family for the piece.
-6. Check legibility on a phone-size view for the full duration of
-   the graphic, not only the first frame.
+6. Check legibility from the code sizes and contrast over the graphic's full
+   duration, and ask the watching note.
 7. Check the graphic with the sound off: it still makes sense.
 
 ## Choosing

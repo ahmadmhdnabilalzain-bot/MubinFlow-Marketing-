@@ -69,8 +69,7 @@ Pick the screen route by what the phone does in the plate:
   the hero shot needs the bevel to catch light.
 - Screen blocked by fingers for long stretches: the matte, not the
   track, is the cost. Budget the matte first.
-- Near alternative: a green or tracking-marker screen on set. Right
-  when the shoot day exists; here it did not.
+- Near alternative: a generated plate on green or with tracking markers.
 
 For the 3D title pick by parallax: a solve needs the camera to move
 with depth in the plate. A pan from a fixed point gives none, so a

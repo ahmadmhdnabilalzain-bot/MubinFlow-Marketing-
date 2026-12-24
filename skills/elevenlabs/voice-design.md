@@ -84,8 +84,8 @@ dialect; leave effect words such as reverb or phone out [S17443].
   can sound robotic; lengthen the description instead.
 - A reference clip of a real person in `reference_audio_base64`: that
   is a clone by another route, with the consent and impersonation
-  rules of [terms and rights](terms-and-rights.md). Use only a clip
-  the agency or the client has recorded consent for.
+  rules of [terms and rights](terms-and-rights.md). Never use a clip of a real
+  person.
 - Judging on the short auto-generated sample: judge on the client's
   longest real line, since a voice can hold at 100 characters and
   wobble at 400.

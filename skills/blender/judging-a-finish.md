@@ -35,8 +35,8 @@ score is the Quality Reviewer's, never the maker's.
    before any render is paid for.
 2. **After the render**, send the piece to the watching step with each
    reference, naming the moments: opening, product moment, end card.
-3. **Ask the five questions** of a viewer agent that did not make
-   it: product reality; light and texture; movement; sound (answered
+3. **Ask the five questions** of the watching step, which did not make it:
+   product reality; light and texture; movement; sound (answered
    by the listening tool and code, not by eye); finish.
    Answers: at the level of the references, below, or not judged. Any
    "below" refuses the piece; any "not judged" holds it.

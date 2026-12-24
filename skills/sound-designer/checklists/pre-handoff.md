@@ -11,8 +11,8 @@ the playbook named.
 - [ ] No clone of a real person's
   voice. No default voice
   of the provider. No trending sound outside a commercial library.
-- [ ] For generated music: the plan row, the eligibility row and the use
-  (online, broadcast) are written next to the licence line.
+- [ ] No generated music in a client piece: the licensed track's licence line
+  is written.
 - [ ] Every generated item names its model, prompt or plan and seed.
 
 ## Voice

@@ -53,8 +53,7 @@ list below and one change, and the cause is recorded as a lesson (4dt, 4eb).
    raise stability by 0.15 steps [judgment].
 4. If the voice drifts from its sample: raise similarity; if it sounds
    strained or metallic after raising it, step back down [S10][judgment].
-5. If a professional clone sounds too close to its flawed training
-   audio (breaths, clicks): set `clone_strength` to 0 first [S2].
+5. We make no voice clones, so `clone_strength` is never set.
 6. No slider ladder: if the corrected take is still wrong, change the
    voice or the model after the named cause, not the sliders.
 
@@ -98,7 +97,7 @@ quality [S14610][S8]. `speed` and `style` are absent on v4.
 - A slow product explainer: shorten sentences and use ellipses; v3 and
   v4 take no break tags, the adapter offers only v4, and `speed` is not
   sent.
-- A cloned founder voice that sounds like its bad recording: set
-  `clone_strength` to 0 before touching anything else.
+- A request for a founder's cloned voice: refuse, and offer a designed or
+  library voice.
 - Not suited: using settings to repair a wrong voice or a wrong model;
   change those and keep the settings at the brief's start values.
