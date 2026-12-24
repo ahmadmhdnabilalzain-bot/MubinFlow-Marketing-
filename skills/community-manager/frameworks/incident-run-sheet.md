@@ -14,7 +14,7 @@ in `community-rules`.
 
 ## Definitions
 
-- **T0**: the minute the first sign reaches you (a call, an alert, a
+- **T0**: the minute the first sign reaches you (a message, an alert, a
   count). Not the minute the event happened. Write it in Gulf time.
 - **Mine**: one named person says "this is mine" for the incident. Until
   a person says it, you keep calling down the list.
@@ -26,9 +26,9 @@ in `community-rules`.
 
 - T0 to +5 (Action: Safe-stop every machine reply (DM auto-reply, keyword bot,
   queued replies); log the time; Owner: you; Done when: none can send)
-- +5 to +10 (Action: Rate the level on the highest fact; phone the Account
-  Manager, then the client's named person; Owner: you; Done when: one has said
-  "mine")
+- +5 to +10 (Action: Rate the level on the highest fact; hand up to the
+  Account Manager marked urgent, send the client's named person an app alert
+  and email; Owner: you; Done when: one has said "mine")
 - +10 (Action: Social Media Manager: hold every scheduled post; PPC
   Specialist: pause paid promotion; Owner: Account Manager or you; Done when:
   both confirm)
@@ -50,17 +50,18 @@ in `community-rules`.
 - every 30 (Action: Re-rate; new facts only get a reply; Owner: you; Done
   when: log entry)
 
-Phone first, then write: a message sits at night; a call and a message
-after it is the pair. If nobody answers in the clock (15 minutes at level
-4), call the second number, then the cover name, then tell the Account
-Manager what you did. Never wait on one phone.
+Nobody phones. The alert and email repeat every 15 minutes until
+answered. If nobody answers in the clock (15 minutes at level 4), alert
+the cover name too and tell the Account Manager what you did. Our replies
+in the thread and the planned posts wait. A person in danger is asked, in
+the public reply, to call the emergency number.
 
 ## The rules that hold the whole sheet
 
 1. **One voice.** One approved line, one poster. No second account, no
    staff reply, no "personal view".
-2. **Facts only from the ledger.** A fact heard on a call is a row once
-   the speaker, the way (phone, message) and the time are written. "Not
+2. **Facts only from the ledger.** A fact heard second-hand is a row once
+   the speaker, the way (message, note) and the time are written. "Not
    confirmed" is a list too: cause, injuries, fault, cost, repair.
 3. **No cause, no fault, no money in public.** Not "no fire" either:
    a denial of a claim nobody confirmed is a cause statement. The
@@ -123,7 +124,7 @@ For each: class, level, action, and the exact public line if any.
 Hold-list, in this order: scheduled posts for the next 24 hours, paid
 promotion on any post that is in the same news cycle, automatic replies,
 reels or stories queued by a tool, newsletter and WhatsApp broadcasts
-queued. Ask each owner by phone; a tool's pause is checked in the tool.
+queued. Ask each owner in the app; a tool's pause is checked in the tool.
 A fares post "to show confidence" is not shown: the audience reads it as
 indifference. Release the hold only on the Account Manager's word.
 
@@ -150,13 +151,13 @@ name and a time; re-rated every 30 minutes; every hold confirmed.
   to the owner again with a time
   ([conflicting orders](incident-conflicting-orders.md)).
 
-Worked sheet: [airline diversion](../examples/incident-run-sheet-rihla.md).
+Worked sheet: [stranded coach](../examples/incident-run-sheet-rihla.md).
 
 ## Advanced method: the drill
 
 Once a quarter run the sheet on an invented incident for 30 minutes,
 with every named person, and time each line (safe-stop, rating,
-phone, hold posts, pause paid, ledger, first line). A line that took
+alert, hold posts, pause paid, ledger, first line). A line that took
 twice its clock is moved or reassigned. A run sheet never drilled is a
 document nobody has read. Keep the drill record with the log.
 

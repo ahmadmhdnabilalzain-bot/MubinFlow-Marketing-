@@ -73,3 +73,95 @@
   sources.md S16; now 2026-12-10.
 - skills/colourist/uae.md, about line 22: "evening shoots" (we book none);
   now "evening footage".
+
+## community-manager
+
+- skills/community-manager/SKILL.md, Escalate section: was said only
+  'escalate urgent'; now adds that nobody phones; alert by app and email.
+  Why: urgent matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/checklists/community-rules-review.md, lines 16 to
+  23: was phone route and a test call; now app alert and email, test alert.
+  Why: urgent matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/checklists/reply-before-sending.md, about line
+  34: was 'a template or a call'; now the client's template or follow-up.
+  Why: we make no calls.
+- skills/community-manager/examples/community-rules-daleel.md, escalation
+  table and matrix: was phone route; now app message (2), app alert and
+  email (3, 4). Why: urgent matters in the comments: nobody phones (settled
+  2026-12-24).
+- skills/community-manager/examples/community-rules-rimal.md, escalation
+  table: was phone route; now app message (2), app alert and email (3, 4).
+  Why: urgent matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/examples/cover-budget-hibr.md, line 35: was 'a
+  phone to the owner'; now an app alert to the owner. Why: urgent matters in
+  the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/examples/cover-hours-nadra-optics.md, urgent
+  route: was manager phoned, second number; now app alert and email,
+  repeated. Why: urgent matters in the comments: nobody phones (settled
+  2026-12-24).
+- skills/community-manager/examples/engagement-log-rimal.md, escalation
+  routes: was 'phone' on urgent rows; now 'app alert'. Why: urgent matters
+  in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/examples/engagement-log-rimal.md, items table and
+  summary: was windows of 60 to 1,440 minutes; escalation times before
+  receipt; now 15 minutes (spam 240), times after receipt, figures
+  recomputed. Why: comments and DMs are answered within 15 minutes.
+- skills/community-manager/examples/engagement-log-sahaab.md, escalation
+  routes: was 'phone' on urgent rows; now 'app alert' or 'app message'. Why:
+  urgent matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/examples/engagement-log-sahaab.md, items table
+  and summary: was windows of 60 to 1,440 minutes; now 15 minutes, figures
+  recomputed. Why: comments and DMs are answered within 15 minutes.
+- skills/community-manager/examples/incident-run-sheet-rihla.md, the sheet:
+  was agent phoned people and made test calls; now app alerts; the client
+  makes its test call. Why: urgent matters in the comments: nobody phones
+  (settled 2026-12-24).
+- skills/community-manager/examples/religion-error-post-nahla.md, step 2:
+  was agents 'phoned'; now hand-up and owner alert. Why: urgent matters in
+  the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/examples/replies-worked-tharwa.md, about line 84:
+  was 'the the' across two lines; now one 'the'. Why: typo.
+- skills/community-manager/frameworks/clinic-review-replies.md, 'The set'
+  heading: was stood empty above another section; now moved above the set.
+  Why: the heading named nothing.
+- skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md,
+  urgent route, tables: was phone route with second number; now app alert
+  and email, repeated. Why: urgent matters in the comments: nobody phones
+  (settled 2026-12-24).
+- skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md,
+  worked case: was 'Hibr Stationery'; now 'Hibr Notebooks', as the example
+  has it. Why: two names for one client.
+- skills/community-manager/frameworks/cover-budget-and-honest-figure.md,
+  sections 4 and 6: was on-call phone route; now alert route. Why: urgent
+  matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/frameworks/escalation-speed.md, levels, failures,
+  drill: was phone and call tree; now app alert and email; alert tree;
+  ruling stated. Why: urgent matters in the comments: nobody phones (settled
+  2026-12-24).
+- skills/community-manager/frameworks/impersonators-and-fraud-accounts.md,
+  step 2: was 'Phone the Account Manager'; now hand up urgent and alert the
+  client. Why: urgent matters in the comments: nobody phones (settled
+  2026-12-24).
+- skills/community-manager/frameworks/incident-run-sheet.md, clock and
+  rules: was phone first, second number; now alerts repeated every 15
+  minutes. Why: urgent matters in the comments: nobody phones (settled
+  2026-12-24).
+- skills/community-manager/frameworks/incident-run-sheet.md, worked sheet
+  link: was 'airline diversion'; now 'stranded coach'. Why: the example is a
+  coach.
+- skills/community-manager/frameworks/intent-classes.md, emergency class:
+  was 'client by phone'; now app alert and email; emergency number. Why:
+  urgent matters in the comments: nobody phones (settled 2026-12-24).
+- skills/community-manager/frameworks/matters-of-law.md, injury and
+  mini-example: was phone; now alert. Why: urgent matters in the comments:
+  nobody phones (settled 2026-12-24).
+- skills/community-manager/frameworks/messaging-outside-the-window.md, two
+  lines: was 'or call', AM 'asked to call'; now the client follows up. Why:
+  we make no calls.
+- skills/community-manager/frameworks/out-of-hours-and-night-cover.md,
+  wake-up route and timings: was phone numbers and calls; now app alerts,
+  repeated every 15 minutes. Why: urgent matters in the comments: nobody
+  phones (settled 2026-12-24).
+- skills/community-manager/frameworks/patient-enquiries-and-privacy.md, step
+  5: was 'by phone'; now app alert and email. Why: urgent matters in the
+  comments: nobody phones (settled 2026-12-24).
