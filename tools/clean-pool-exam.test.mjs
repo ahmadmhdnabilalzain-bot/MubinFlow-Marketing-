@@ -16,7 +16,7 @@ test('every piece has a known group, a source and real C ids', () => {
   for (const p of pieces) {
     assert.ok(p.source, p.id);
     for (const id of [...Object.keys(p.expect), ...(p.doubt ?? [])]) {
-      assert.match(id, /^C([1-9]|[1-9]\d|10\d|11[0-3])$/, `${p.id} ${id}`);
+      assert.match(id, /^C([1-9]|[1-9]\d|10\d|1\d|12\d|130)$/, `${p.id} ${id}`);
     }
     const both = (p.doubt ?? []).filter((id) => id in p.expect);
     assert.deepEqual(both, [], `${p.id}: counted and doubtful`);
