@@ -1,0 +1,43 @@
+W-FILM-METHOD: live free run, 24 December 2026
+
+Command: node --import tsx tools/social-film-live.mjs --free. One film package
+  order for an invented bakery: real writer, real creative and managing
+  director seats, the real film maker. Every paid picture, voice and film door
+  is shut and throws if reached.
+
+What is not the production road: the loop writer's review is held (4ts), so
+  the runner's writer is used and handed the film guides as notes. The run is
+  a package order with a first day, and the script is approved as a client
+  would.
+
+RESULT, as the film maker filed it (p1-prepared.json):
+  the film has no prepared list (beatSheet, story, look, storyboard, cast,
+  clothes, places, props, testTake, shotList)
+
+The writer returned no `prepared` list, so all ten parts are named. Film
+  script as written: 7 beats or shots.
+
+Calls finished, by step: social-repair 20, social-seat 16, social-write 1
+Calls by provider: anthropic 37
+
+The run did not end by itself: after the refusal the order kept the piece and
+  went round seat and repair each tick until the 20-minute limit, so this file
+  is written from the run's folder, not its run.txt. Paid doors: no provider
+  other than the text model appears above.
+
+The call builder for the film actions (forCall and craftFor):
+film-script writer ids [ 'film-script' ] film-method true chars 79925 gaps []
+film-script judge ids [ 'judge:film-script' ] film-method true chars 26895
+  gaps []
+film-shot writer ids [ 'film-shot' ] film-method true chars 44379 gaps []
+film-shot judge ids [ 'judge:film-shot' ] film-method true chars 24500 gaps []
+talking-person writer ids [ 'talking-person' ] film-method true chars 56115
+  gaps []
+talking-person judge ids [ 'judge:talking-person' ] film-method true chars
+  24505 gaps []
+picture-person writer ids [ 'picture-person' ] film-method true chars 42998
+  gaps []
+picture-person judge ids [ 'judge:picture-person' ] film-method true chars
+  24635 gaps []
+film-write film-method true 45964
+film-judge film-method true 25044
