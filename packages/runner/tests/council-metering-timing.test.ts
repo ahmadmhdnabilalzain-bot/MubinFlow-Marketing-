@@ -10,6 +10,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MARKETING_COUNCIL_LIMIT_SECONDS } from "@payroll/contract";
 import type { SessionRequest } from "../src/types";
 import { ROOT } from "./kit";
+import { cleanBlocksFor, useTestPool }
+  from "../../../tools/lib/clean-testkit.mjs";
+
+// the council step is a clean step (LEDGER 5cn): a planted pool
+useTestPool();
 
 const seen: SessionRequest[] = [];
 // every string of a request, its line breaks real again
@@ -20,7 +25,7 @@ vi.mock("../src/sdk-session", () => ({ sdkSession: () => ({
   run: async (r: SessionRequest) => {
     seen.push(r);
     r.emit({ kind: "message",
-      text: `{"ok": true}${barLines(flat(r))}` });
+      text: `{"ok": true}${barLines(flat(r))}${cleanBlocksFor(flat(r))}` });
     return { reason: "finished", turns: 1, costMicros: 20_000,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } }) }));
@@ -33,7 +38,8 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
           .addEventListener("abort", () => no(new Error("aborted"))));
       }
       yield { type: "result", subtype: "success",
-        result: `{"v":1}${barLines(flat(o.options.systemPrompt))}`,
+        result: `{"v":1}${barLines(flat(o.options.systemPrompt))}${
+          cleanBlocksFor(flat(o))}`,
         total_cost_usd: 0.01, modelUsage: { [o.options.model]: {} } };
     })() }));
 
