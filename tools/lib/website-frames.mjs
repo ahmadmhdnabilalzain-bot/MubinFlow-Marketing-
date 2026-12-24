@@ -12,7 +12,8 @@ export const SIZES = {
   desk: { width: 1920, height: 1080, count: 150 },
   // half as wide as tall: the camera stands further off, so the subject
   // is whole from side to side
-  phone: { width: 450, height: 900, count: 60, fit: 2 },
+  // 5 s of film at 24; the scroll set takes every other frame, 60
+  phone: { width: 450, height: 900, count: 120, fit: 2 },
 };
 
 const sharp = createRequire(new URL(
@@ -63,6 +64,10 @@ export async function showsSomething(frames) {
   }
   return false;
 }
+
+/** At most `n` of the frames, evenly: the scroll set's own count. */
+export const thinned = (frames, n) => frames.filter((_, i) =>
+  i % Math.ceil(frames.length / n) === 0);
 
 /** The one tar of both sets, written to `out`. */
 export async function packFrames({ desk, phone, source, out }) {

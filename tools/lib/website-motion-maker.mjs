@@ -17,13 +17,15 @@ import { motionAsk, motionSeat } from './motion-write.mjs';
 import { conceptText, WRITER } from './preview-prompt.mjs';
 import { designRich, folderDigest } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
+import { measureRate } from './frame-measure.mjs';
 import { blenderClean, fileModel } from './motion-model.mjs';
-import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
+import { approvedModels, safeScene, sceneTask }
+  from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { siteFilm } from './website-motion-film.mjs';
 import { checkEdges, framesOf, packFrames, sceneFor, showsSomething,
-  SIZES }
+  SIZES, thinned }
   from './website-frames.mjs';
 
 const kit = () => import(new URL(
@@ -125,22 +127,35 @@ async function allSets(spec, deps, k) {
   await checkEdges(quick);
   const look = at(`${k.id}-quick-look.mp4`);
   fs.copyFileSync(joined(quick, at('quick'), 0.125), look);
+  const from = Date.now();
   const desk = await set('desk');
+  const deskRender = { frames: desk.length,
+    seconds: Math.round((Date.now() - from) / 1000) };
   const phone = await set('phone');
   await checkEdges([...desk, ...phone]);
   const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
-  const source = deps.clientFiles
+  const source = joined(desk, at('desk'), 1 / 24);
+  const upright = joined(phone, at('phone'), 1 / 24);
+  for (const film of [source, upright]) {
+    const v = await measureRate('cinematic', film);
+    if (!v.ok) {
+      return { message: `the made film is outside the frame rate: ${v.faults
+        .join('; ')}` };
+    }
+  }
+  const scene = deps.clientFiles
     ? await upload(deps.clientFiles, k.client, at('desk/scene.json'), 'json')
     : renderedFrom;
-  const packed = await packFrames({ desk, phone, source,
+  const packed = await packFrames({ desk,
+    phone: thinned(phone, 60), source: scene,
     out: at(`${k.id}-site.frames.tar`) });
-  const client = deps.clientFiles && { source,
+  const client = deps.clientFiles && { source: scene,
     tar: await upload(deps.clientFiles, k.client, packed, 'tar') };
   const frameSet = await unpacked(packed, at('seq'), deps.frameShape);
-  return { renderedFrom, frameSet, ...(client ? { clientFiles: client } : {}),
+  return { renderedFrom, deskRender, frameSet,
+    ...(client ? { clientFiles: client } : {}),
     quickLook: path.relative(process.cwd(), look),
-    source: joined(desk, at('desk'), 1 / 24),
-    upright: joined(phone, at('phone'), 1 / 10),
+    source, upright,
     frames: packed };
 }
 
@@ -212,7 +227,8 @@ function record(ctx, made, started, files) {
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom,
-      quickLook: made.quickLook } : {}),
+      quickLook: made.quickLook,
+      deskRender: made.deskRender } : {}),
     ...(made.frameSet ? { frameSet: made.frameSet } : {}),
     ...(made.clientFiles ? { clientFiles: made.clientFiles } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),

@@ -124,7 +124,7 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   // a quick look first, then the desk set and the phone's own camera
   assert.deepEqual(asked.map((x) => [x.canvas.width, x.canvas.height,
     x.camera.views[0].count]), [[1280, 720, 24], [1920, 1080, 150],
-    [450, 900, 60]]);
+    [450, 900, 120]]);
   assert.ok(asked[2].camera.fit > (asked[1].camera.fit ?? 1.25));
   assert.match(rec.quickLook, /quick-look\.mp4$/);
   // the floor only catches the shadow: the ground is one flat colour
