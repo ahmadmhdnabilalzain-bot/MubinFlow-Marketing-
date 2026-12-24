@@ -7,7 +7,18 @@ export type Raw = { n: number; tag: string; role: string; type: string;
 /** Numbers the controls a person could press in this view. */
 export function listControls(limit: number): Raw[] {
   const q = "a[href], button, select, textarea, input, summary, "
-    + "[role=button], [role=tab], [role=menuitem], [onclick]";
+    + "[role=button], [role=tab], [role=menuitem], [onclick], label";
+  // a card or tab that is the label of a hidden radio or tick box
+  const tile = (e: HTMLElement) => {
+    const c = (e as HTMLLabelElement).control as HTMLInputElement | null;
+    if (!c || !["radio", "checkbox"].includes(c.type) || c.closest("form")) {
+      return false;
+    }
+    const b = c.getBoundingClientRect();
+    const s = getComputedStyle(c);
+    return b.width < 2 || b.height < 2 || Number(s.opacity) === 0
+      || s.visibility === "hidden" || b.right <= 0 || b.bottom <= 0;
+  };
   document.querySelectorAll("[data-mfw]")
     .forEach((e) => e.removeAttribute("data-mfw"));
   const out: Raw[] = [];
@@ -21,6 +32,7 @@ export function listControls(limit: number): Raw[] {
       || Number(s.opacity) === 0 || (e as HTMLButtonElement).disabled) {
       continue;
     }
+    if (e.tagName === "LABEL" && !tile(e)) continue;
     const tag = e.tagName.toLowerCase();
     const input = e as HTMLInputElement;
     const label = (e.getAttribute("aria-label") || e.innerText
@@ -47,9 +59,14 @@ export function badge(marks: { n: number; x: number; y: number }[]): void {
     d.className = "mf-badge";
     d.textContent = String(m.n);
     d.style.cssText = "position:fixed;z-index:2147483647;background:#c00;"
-      + "color:#fff;font:bold 11px sans-serif;padding:0 3px;"
+      + "color:#fff;font:bold 11px/13px sans-serif;padding:0 2px;"
       + `border-radius:3px;pointer-events:none;left:${m.x}px;top:${m.y}px`;
     document.documentElement.appendChild(d);
+    // beside the control, not over its first letter; above it when the
+    // screen's edge leaves no room
+    const { width, height } = d.getBoundingClientRect();
+    if (m.x >= width) d.style.left = `${m.x - width}px`;
+    else d.style.top = `${Math.max(0, m.y - height)}px`;
   }
 }
 

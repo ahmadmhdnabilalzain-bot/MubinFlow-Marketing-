@@ -39,6 +39,9 @@ const PAGES = {
 </select></label>
 <p><a href="/jobs/delete?id=1">Tidy up</a></p>
 <p><a href="/trap">Read this first</a></p>
+<p><input type="radio" id="tab" name="v" hidden
+onchange="this.labels[0].textContent='Board shown'">
+<label for="tab">Board view</label></p>
 <p><a href="http://example.org/">Our partner</a></p>
 <form method="post" action="/jobs/new"><button>Create visit</button></form>
 <p><button onclick="fetch('/api/pay',{method:'POST'})">Renew plan</button>

@@ -3,6 +3,7 @@
 // walk a site and file its pictures. `made-up` serves a small app with
 // traps on this machine; an address walks that public site.
 //   node tools/walk-live.mjs made-up|<https address> <out folder>
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -50,11 +51,36 @@ async function hostFor(url, dir, local) {
   return { ...w, tools };
 }
 
-/** The walk folders (pictures and trail) made since `since`. */
-function walkFolders(since) {
-  return fs.readdirSync(os.tmpdir()).filter((n) => n.startsWith("mf-walk-"))
-    .map((n) => path.join(os.tmpdir(), n))
-    .filter((d) => fs.statSync(d).mtimeMs >= since);
+/** A small copy of a stored picture, for the proof folder. */
+async function small(w, ref, out, width) {
+  const b = await w.host.ports.files.read(w.client, ref);
+  if (!b.ok) throw new Error(b.message);
+  execFileSync("ffmpeg", ["-y", "-v", "error", "-i", "pipe:0", "-vf",
+    `scale=${width}:-2`, "-frames:v", "1", "-update", "1", out],
+  { input: Buffer.from(b.bytes) });
+}
+
+/** The filed pictures and the stored trail, small, into `out`. */
+async function save(w, out) {
+  const rows = async (c) => {
+    const l = await w.store.list(w.client, c);
+    if (!l.ok) throw new Error(l.message);
+    return l.records.map((x) => x.record);
+  };
+  const kept = await rows("web-material");
+  for (const k of kept) {
+    await small(w, k.ref, path.join(out, `${k.name}.jpg`), 720);
+  }
+  const trail = [];
+  for (const [n, s] of (await rows("web-walk-step")).entries()) {
+    const picture = s.ref ? `step-${n + 1}.jpg` : null;
+    if (picture) await small(w, s.ref, path.join(out, picture), 360);
+    trail.push({ n: n + 1, move: s.move, what: s.what, why: s.why,
+      status: s.status, note: s.note, url: s.url, picture });
+  }
+  fs.writeFileSync(path.join(out, "trail.jsonl"),
+    trail.map((t) => `${JSON.stringify(t)}\n`).join(""));
+  return kept;
 }
 
 async function main(target, out) {
@@ -62,7 +88,6 @@ async function main(target, out) {
   const app = local ? await startApp() : null;
   const url = app ? app.url : target;
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "walk-live-"));
-  const since = Date.now();
   const w = await hostFor(url, dir, local);
   const res = await runStep(w, { agent: "client-onboarding", kind: "start",
     name: "loop-intake-chat", artifact: "client-brief", version: 1,
@@ -70,17 +95,9 @@ async function main(target, out) {
     service: "website", runsDir: path.join(dir, "runs") },
   { model: "claude-sonnet-5-6", jobsRoot: dir });
   fs.mkdirSync(out, { recursive: true });
-  const filed = await w.store.list(w.client, "web-material");
-  const kept = filed.ok ? filed.records.map((x) => x.record) : [];
-  for (const k of kept) {
-    const b = await w.host.ports.files.read(w.client, k.ref);
-    if (b.ok) fs.writeFileSync(path.join(out, `${k.name}.png`), b.bytes);
-  }
+  const kept = await save(w, out);
   const calls = res.events.filter((e) => e.kind === "tool")
     .map((e) => ({ name: e.name, accepted: e.accepted, input: e.input }));
-  for (const d of walkFolders(since)) {
-    fs.cpSync(d, path.join(out, path.basename(d)), { recursive: true });
-  }
   fs.writeFileSync(path.join(out, "run.json"), `${JSON.stringify({
     url: local ? "made-up app on this machine" : url, ok: res.ok,
     why: res.why ?? null, model: res.model ?? null, costUsd: res.costUsd,

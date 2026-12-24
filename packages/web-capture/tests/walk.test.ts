@@ -50,6 +50,16 @@ describe("walk", () => {
     await walk.close();
   });
 
+  it("presses a tab made of a label over a hidden radio", async () => {
+    const { walk, view } = await open("/jobs");
+    const v = await walk.act(find(view, "Board view"), "the tab");
+    expect(v.status).toBe("ok");
+    expect(v.controls.map((c) => c.label)).toContain("Board shown");
+    // a label of an ordinary field is not a control of its own
+    expect(view.controls.map((c) => c.label)).not.toContain("Show");
+    await walk.close();
+  });
+
   it("refuses every act, outside link and form", async () => {
     const { walk, view } = await open("/jobs");
     for (const label of ["Tidy up", "Our partner", "Create visit"]) {
