@@ -32,5 +32,73 @@
     "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
    }
   ]
+ },
+ "polestar": {
+  "sheets": [
+   {
+    "file": "polestar-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "5dfe0469007a253845121ef0b5bb0bfbf1de8e76d313880798b155a212d249de",
+    "bytes": 376508,
+    "stored": "20261224-202520-b-polestar-1-visit.webp"
+   },
+   {
+    "file": "polestar-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "a2968253f16266372433059e1d8952011c701e1b290bb0ed54c645cde84c7f24",
+    "bytes": 286148,
+    "stored": "20261224-202528-b-polestar-2-motion.webp"
+   },
+   {
+    "file": "polestar-3-phone.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "8cb8d74ab8d2a05924f5a898248fd83765008d0bc2e1fab0bcaac48a6eee1717",
+    "bytes": 313124,
+    "stored": "20261224-202530-b-polestar-3-phone.webp"
+   }
+  ]
+ },
+ "rivian": {
+  "sheets": [
+   {
+    "file": "rivian-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "072695ca3d922fe1fa4872b265ef683492c88c0214bd795e7184bdfcfb28bad5",
+    "bytes": 418298,
+    "stored": "20261224-202755-b-rivian-1-visit.webp"
+   },
+   {
+    "file": "rivian-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "9b791bacd6d2cb0af825d7b0931086e46312b34ccbd5a641793939fd81111d81",
+    "bytes": 341850,
+    "stored": "20261224-202804-b-rivian-2-motion.webp"
+   },
+   {
+    "file": "rivian-3-phone.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "5565e30ae3422f85e583884bf58bab9e4e6f527bcecf8d6e86c1319fa55c299b",
+    "bytes": 279204,
+    "stored": "20261224-202805-b-rivian-3-phone.webp"
+   }
+  ]
  }
 }
