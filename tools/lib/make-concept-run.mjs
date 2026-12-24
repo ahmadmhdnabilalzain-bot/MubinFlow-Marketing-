@@ -186,13 +186,17 @@ async function startOf(w, order, base, kept, extra, bench0, version,
     if (d) from.push({ artifact: a, version: d.record.envelope.version });
   }
   const screens = [...new Set(kept.flatMap((c) => c.screenIds))].join(', ');
+  const lean = sharedOf(order, undefined, false, true);
+  const shared = makerShared(lean, order, kept, extra, bench0,
+    screens || 'none named', distinct0,
+    [directions, elementNote()].filter(Boolean).join('\n'));
+  // the order's own words are never cut; what we add is printed apart
+  const words = lean.length + orderContext(order).length;
+  console.log(`SIZE concept maker: the order's words ${words} characters; `
+    + `our task and gates ${shared.length - words}`);
   return { agent: 'creative-director', kind: 'start', version,
     builtFrom: from, extra: CONCEPT_TODO + makeTodo(ART).slice(1),
-    // the order context follows, so the block repeats none of it
-    shared: makerShared(sharedOf(order, undefined, false, true), order, kept,
-      extra, bench0,
-      screens || 'none named', distinct0,
-      [directions, elementNote()].filter(Boolean).join('\n')) };
+    shared };
 }
 
 /** A refusal's whole reasons, written in full to the run folder; the
