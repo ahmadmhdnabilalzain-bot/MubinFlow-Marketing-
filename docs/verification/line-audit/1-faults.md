@@ -173,3 +173,33 @@ Old entry, then the later entry, then what was replaced.
 - docs/benchmarks/advocatesabdullaalawadi-pieces-5.md line 158: quoted a
   lawyer's first name although the study hides names; now hidden (public
   repository).
+- docs/benchmarks/agency-ops/operating-model-b.md line 16: listed as lacking
+  what the repository has since built (effort record, rounds meter, capacity
+  view, hot list, quarterly review, promise rows, meetings); a dated note now
+  says so.
+- docs/benchmarks/agency-ops/operating-model-b.md line 193: sent an over-limit
+  round to a paid change order; past the free round no further round is taken
+  and nothing buys one (4qr).
+- docs/benchmarks/agency-ops/operating-model-b.md line 199: same: the check
+  expected a change-order route for another round.
+- docs/benchmarks/albanna_advocates.md line 4: said 8 pictures were viewed; the
+  piece records hold all 24.
+- docs/benchmarks/albanna_advocates.md line 16: said one Russian caption and no
+  Chinese; the records show two Russian and one Chinese.
+- docs/benchmarks/albanna_advocates.md line 85: asked for a named editor or
+  review of Russian; no human review is ours (4no, 5bf).
+- docs/benchmarks/albanna_advocates.md line 99: said the AI-character reading
+  replaces the need for real people; a real person is shown by their own
+  photograph.
+- docs/benchmarks/albanna_advocates.md line 113: planned generated faces for
+  named lawyers, some in Emirati dress, and a consent for a look-alike; now
+  real photographs only (RULINGS).
+- docs/benchmarks/albanna_advocates-pieces-1.md line 155: left the start of a
+  lawyer's first name in a quoted caption; now hidden (public repository).
+- docs/benchmarks/albanna_advocates.md line 107: piece records call stock
+  imagery enough; the study now says we generate instead (no stock, README).
+- docs/benchmarks/apple.md line 6: named six record files; there are seven.
+- docs/benchmarks/apple.md line 80: named Seedance 2.5 (not an allowed film
+  model) and planned ElevenLabs music with no plan condition (README).
+- docs/benchmarks/apple.md line 88: planned a creator programme with no mention
+  that none is ordered until talent is registered.
