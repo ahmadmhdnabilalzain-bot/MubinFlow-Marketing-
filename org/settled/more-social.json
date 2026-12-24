@@ -1,0 +1,33 @@
+{
+ "topic": "social",
+ "read": "2026-12-24",
+ "note": [
+  "Clashes found in the social lane with no settled answer. Both sides",
+  "are quoted; nothing was mended."],
+ "sources": {},
+ "settled": [
+  {
+   "question": [
+    "Must an ad or a post that carries an offer or a price be in Arabic?"
+   ],
+   "answer": ["Open. No answer is settled here."],
+   "condition": [
+    "Side 1: 'Social pieces and ads are in English unless the brief asks",
+    "for Arabic (4yz)'.",
+    "Side 2: 'Consumer-protection commentary says Federal Law 15 of 2020",
+    "and Cabinet Decision 66 of 2023 require consumer information,",
+    "including advertising, to be in Arabic ... organic captions are not",
+    "ads, but offers and prices are.'"
+   ],
+   "authority": [
+    "org/settled/README.md (4yz)",
+    "skills/social-media-manager/uae.md section 2, citing S133, a law",
+    "firm's commentary; the official text was not read in this pack"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    ["skills/social-media-manager/uae.md:38-43", "the commentary"]
+   ]
+  }
+ ]
+}

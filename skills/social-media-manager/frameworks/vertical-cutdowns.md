@@ -75,7 +75,8 @@ published story as a caption from your app user's account." Applies
 to all versions [S40400]. Rule: set `caption` on the Story container
 when a caption is wanted; do not treat it as a fault. The `/media`
 reference gives `caption` a maximum of 2200 characters, 30 hashtags
-and 20 @ tags [S39600]. Words that belong to the design are still
+and 20 @ tags [S39600]; an Instagram post takes 5 hashtags at most
+[S156]. Words that belong to the design are still
 burned into the frame inside the safe box. Our publishing route sends
 no Story caption, so do not promise one. Shared API detail: the
 [Instagram specs](../../platform-specs/organic/instagram.md) Story
