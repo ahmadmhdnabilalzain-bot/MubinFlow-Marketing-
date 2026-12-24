@@ -28409,6 +28409,85 @@
    ]
   },
   {
+   "id": "docs/standards/app-look-2.md:31",
+   "file": "docs/standards/app-look-2.md",
+   "line": 31,
+   "words": [
+    "streaming service is taken only if this is not enough, and ",
+    "only with the"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/app-look-2.md:46",
+   "file": "docs/standards/app-look-2.md",
+   "line": 46,
+   "words": [
+    "from the measures in our pool, dated; never a copied ",
+    "screen of a brand."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/app-look-2.md:56",
+   "file": "docs/standards/app-look-2.md",
+   "line": 56,
+   "words": [
+    "Arabic is the written Arabic, never the English mirrored."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/app-look-owner-2.md:13",
+   "file": "docs/standards/app-look-owner-2.md",
+   "line": 13,
+   "words": [
+    "* Shared-Element Lightbox Zoom. Never pop open a black ",
+    "modal out of nowhere."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "docs/standards/app-look-owner-2.md:23",
+   "file": "docs/standards/app-look-owner-2.md",
+   "line": 23,
+   "words": [
+    "* Adaptive Bitrate Streaming (HLS / DASH). Never load raw ",
+    "`.mp4` files for UI"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "docs/standards/app-look-owner.md:14",
    "file": "docs/standards/app-look-owner.md",
    "line": 14,
