@@ -175,3 +175,8 @@ not edited. Faults to mend at source:
   `playbooks/source-and-brief-ugc-creators.md` to check.
 - Same file CM10: cover "until morning", window unstated. Now: 15 minutes at
   any hour. Why: settled comments and DMs.
+- docs/standards/skill-matrix-compositor.md K01, K03: a "senior" and "two
+  compositors" judge, and "a person does it". Now: model readers, and no
+  tool of ours does it. Why: 4er, no person in the loop. Packs:
+  `playbooks/brief-the-desk.md`, `frameworks/who-does-the-work.md` in
+  `skills/compositor/` still hand work to a person: to check.
