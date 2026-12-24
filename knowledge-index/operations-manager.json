@@ -445,14 +445,14 @@
   ]},
   {"file":
    "service-levels-manar.md",
-   "hash":"4803f1f91e",
+   "hash":"8e52542e8b",
    "tags":[
-   "cent","miss","tier","credit","days","hour","level","target"
+   "cent","miss","credit","hour","level","reply","arabic","client"
   ],"sections":[
    [1,1,"Example: service-level sheet for Manar Utilities Company"],
    [8,2,"Sheet (to the Managing Director to sign; the account ma…"],
-   [30,2,"What the sheet will not say, and why"],
-   [39,2,"What we refuse to offer, priced from the log"]
+   [28,2,"What the sheet will not say, and why"],
+   [37,2,"What we refuse to offer, priced from the log"]
   ]},
   {"file":
    "signoff-draw-video.md",

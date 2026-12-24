@@ -9140,7 +9140,7 @@
   },
   {
    "id": "evals/media-generation/questions.md",
-   "rules": 20,
+   "rules": 23,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
@@ -9721,7 +9721,7 @@
   },
   {
    "id": "evals/operations-manager/rubric-stretch.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "is at least 2.7. Level 3 lists what the best would ",

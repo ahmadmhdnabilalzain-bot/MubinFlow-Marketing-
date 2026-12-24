@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676306
+   "bytes": 15676213
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199273
+   "bytes": 11199180
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885465
+   "bytes": 12885372
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847844
+   "bytes": 13847751
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247817
+   "bytes": 11247804
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10522502
+   "bytes": 10522489
   },
   "seo-geo/craft": {
    "files": 945,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166503
+   "bytes": 11166490
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10172518
+   "bytes": 10172505
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433387
+   "bytes": 5433294
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491525
+   "bytes": 4491432
   },
   "social-content/rules": {
    "files": 34,
@@ -32971,9 +32971,9 @@
     "product-fidelity.md": [
      "Product fidelity with generated video and pictures",
      "Verified: 2026-12-14",
-     "27dd102eae6798b1",
+     "64787793a372ea39",
      "craft",
-     5123
+     5110
     ],
     "reference-method.md": [
      "Studying the top five: the reference sheet and...",
@@ -33873,9 +33873,9 @@
      "service-levels-manar.md": [
       "Example: service-level sheet for Manar Utilitie...",
       "Invented client. Fee F per period (no price is...",
-      "7490e846a6dae11d",
+      "294da2d29d65b966",
       "studies",
-      2473
+      2380
      ],
      "signoff-draw-video.md": [
       "Worked example: the sign-off draw (a video line...",

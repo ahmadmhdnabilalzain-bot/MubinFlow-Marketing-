@@ -283,17 +283,17 @@
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"b9e7c374c9",
+   "hash":"f156789a33",
    "tags":[
-   "label","photograph","product","video","frame","pack","reference",
-   "colour"
+   "label","photograph","product","video","pack","reference","colour",
+   "judged"
   ],"sections":[
    [1,1,"Product fidelity with generated video and pictures"],
-   [14,2,"The order of preference"],
-   [28,2,"The label, the logo, the print"],
-   [43,2,"What each listed model does with a reference image"],
-   [63,2,"Pre-flight for a product shot"],
-   [75,2,"Judging a product shot from frames"],
+   [15,2,"The order of preference"],
+   [29,2,"The label, the logo, the print"],
+   [44,2,"What each listed model does with a reference image"],
+   [64,2,"Pre-flight for a product shot"],
+   [76,2,"Judging a product shot in a film"],
    [89,2,"Failure modes"],
    [97,2,"Choosing"]
   ]},
