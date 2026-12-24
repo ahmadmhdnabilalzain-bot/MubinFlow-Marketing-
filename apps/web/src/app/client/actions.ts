@@ -164,14 +164,12 @@ export async function savePeople(f: FormData) {
   back(to, await s.setup.saveSilence({ ...base, hours }));
 }
 
-/** The five choices and the Arabic box, ticked on the set-up screen
+/** The choices and the Arabic box, ticked on the set-up screen
  * (`LEDGER.md` 4br). A choice not ticked stays as it was. */
 export async function saveChoices(f: FormData) {
   const { s, base } = await seatOf();
   const pick = (k: string) => text(f, k) || undefined;
-  const c = { offers: pick("offers"), leads: pick("leads"),
-    focus: pick("focus"), messages: pick("messages"),
-    comments: pick("comments") };
+  const c = { messages: pick("messages"), comments: pick("comments") };
   const set = Object.fromEntries(Object.entries(c)
     .filter(([, v]) => v !== undefined));
   back("/client/setup", await s.setup.saveChoices({ ...base, ...set,

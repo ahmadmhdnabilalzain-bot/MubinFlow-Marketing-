@@ -62,6 +62,12 @@ export type FlowDeps = {
   paymentsOn?: () => boolean;
   /** The owner's price table (4qs, 4qy). Absent: empty. */
   prices?: PriceTable;
+  /** Whether this is a practice client (its profile is a sample):
+   * its orders run through at 0 while no price is set (5ca). */
+  practice?: (client: string) => Promise<boolean>;
+  /** A live order stopped because its price is not set: the host
+   * tells the team (5ca). */
+  unpriced?: (client: string, order: Order) => Promise<void>;
   /** The key of the plan the client last filed, if any. */
   planned?: (client: string) => Promise<string | undefined>;
 };
@@ -86,16 +92,28 @@ export function createFlow(d: FlowDeps) {
    * confirmed, and for its full price from the table (no deposit):
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
-    if (o.service === undefined) return { ok: true, order: o };
+    if (o.service === undefined) return unsetTier(o);
     const wait = await d.readyToPay?.(o.client, o);
     if (typeof wait === "string") return refuse("form-not-filled", wait);
     if (wait) return refuse(wait.code, wait.message);
     const ask = marketingPayAsk(o, {
       briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
       paymentsOn: d.paymentsOn?.() ?? true,
-      prices: d.prices ?? MARKETING_PRICE_TABLE });
+      prices: d.prices ?? MARKETING_PRICE_TABLE,
+      practice: await d.practice?.(o.client) ?? false });
     if (!ask.ok) return ask;
     return { ok: true, order: atJobPrice(o, ask.netFils) };
+  }
+  /** A tier order (no service) is not charged while the owner's table
+   * holds no price at all (5ca). */
+  async function unsetTier(o: Order): Promise<R<{ order: Order }>> {
+    if (o.tier === STUDY || !d.prices
+      || Object.keys(d.prices).length > 0) return { ok: true, order: o };
+    if (await d.practice?.(o.client)) {
+      return { ok: true, order: atJobPrice(o, 0) };
+    }
+    return refuse("no-price",
+      "The price is not set yet. Your order waits at payment.");
   }
   /** With a study fee set, the order that asks for it (once). With
    * none, null: the study starts at sign-up. */
@@ -325,6 +343,8 @@ export function createFlow(d: FlowDeps) {
       if (o.state === "paid") return paidAlready();
       if (o.replacedBy) return replaced();
       const r = await priceOfJob(o);
+      // the pages hide the pay button then, so the team hears from here
+      if (!r.ok && r.code === "no-price") await d.unpriced?.(client, o);
       return r.ok ? { ok: true } : r;
     },
     async pay(client: string, id: string,
@@ -336,9 +356,22 @@ export function createFlow(d: FlowDeps) {
       if (o.state === "paid") return paidAlready();
       if (o.replacedBy) return replaced();
       const priced = await priceOfJob(o);
-      if (!priced.ok) return priced;
+      if (!priced.ok) {
+        if (priced.code === "no-price") await d.unpriced?.(client, o);
+        return priced;
+      }
       const p = priced.order;
       const due = p.grossFils - p.creditFils;
+      // a practice order at 0 opens with no provider called (5ca)
+      if (p.grossFils === 0) {
+        await d.book.amend(client, id, { lines: p.lines,
+          netFils: 0, grossFils: 0, creditFils: 0 });
+        const free = await settleByCredit(client, id);
+        if (!free.ok) return free;
+        await startPaid(d, client, id);
+        return { ok: true, url: urls.success,
+          watchedBy: marketingStepAgent("payment") };
+      }
       // a page that failed or ran out is not handed out again
       const failures = p.notices
         .filter((n) => n.kind === "payment-failed").length;

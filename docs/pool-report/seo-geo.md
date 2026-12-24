@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 299 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -44,7 +44,7 @@ Ingest journal: 299 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10639 KB) are common to every service and copied into this one;
+1792 sources (10640 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279595 | 69899 |
+| stable door prefix (cached) | 279597 | 69899 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

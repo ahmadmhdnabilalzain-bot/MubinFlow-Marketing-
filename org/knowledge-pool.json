@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15665158
+   "bytes": 15665144
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194564
+   "bytes": 11194550
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873423
+   "bytes": 12873409
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837098
+   "bytes": 13837149
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11243686
+   "bytes": 11244078
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122296
+   "bytes": 6122597
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502959
+   "bytes": 10503314
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562922
+   "bytes": 6563158
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148697
+   "bytes": 11149128
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10146428
+   "bytes": 10146794
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430509
+   "bytes": 430511
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233765
+   "bytes": 233767
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378582
+   "bytes": 378644
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148424
+   "bytes": 148426
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308431
+   "bytes": 308433
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259863
+   "bytes": 259865
   },
   "website/rules": {
    "files": 31,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424557
+   "bytes": 5424543
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487819
+   "bytes": 4487805
   },
   "social-content/rules": {
    "files": 32,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520179
+   "bytes": 1520257
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404159
+   "bytes": 1404237
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507586
+   "bytes": 1507664
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450751
+   "bytes": 1450829
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554501
+   "bytes": 1554579
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480393
+   "bytes": 1480471
   },
   "logo-and-identity/rules": {
    "files": 28,
@@ -12242,9 +12242,9 @@
     "SKILL.md": [
      "Account Manager",
      "You are the client's voice inside the agency an...",
-     "53c0c60d31ce1ed5",
+     "4f388c864c1bb471",
      "craft",
-     14422
+     14492
     ],
     "checklists": {
      "asset-verdicts.md": [
@@ -12313,9 +12313,9 @@
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
       "Run it yourself first. Each item passes or fail...",
-      "293d12e233bf3f74",
+      "d7d365b994404812",
       "review-bar",
-      2488
+      2491
      ],
      "signoff-assessment-social.md": [
       "Checklist: sign off an assessment-social",
@@ -12343,9 +12343,9 @@
      "agency-recommendation-rimal.md": [
       "What the agency recommends (`agency-recommendat...",
       "outside, with every part of the agency, and rea...",
-      "c3b5fced0c9e47fe",
+      "11d7cf733cfed1f9",
       "studies",
-      7941
+      7927
      ],
      "client-update-sahaab.md": [
       "Weekly client update and meeting notes (`client...",
@@ -12941,9 +12941,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "0b783dbc5bb1d5be",
+      "8cba84e089d03d69",
       "craft",
-      14953
+      14978
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -13013,9 +13013,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "aafaeb4d94b2d1db",
+      "f026974af065ded6",
       "craft",
-      6259
+      6285
      ],
      "client-update.md": [
       "Template: client-update",
@@ -15351,9 +15351,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -15775,9 +15775,9 @@
      "plain-word-intake.md": [
       "Plain-word intake: clients who are not marketers",
       "Use when the client is a business owner, not a...",
-      "fba9705c2dd7252b",
+      "5409921dd54d4495",
       "craft",
-      5047
+      5174
      ],
      "platform-access-models.md": [
       "Platform access models",
@@ -15824,9 +15824,9 @@
      "scope-and-rounds.md": [
       "Framework: scope, deliverables and revision rounds",
       "Verified: 2026-12-10. Use in the scope check, a...",
-      "6b5b06e815c2a642",
+      "fdd445af0bf12c71",
       "order-steps",
-      9285
+      9287
      ],
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
@@ -17535,9 +17535,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "studies",
-     1973
+     2038
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19621,9 +19621,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -19859,9 +19859,9 @@
      "cost-sheet-checks.md": [
       "Checklist: cost sheet",
       "Each item passes or fails on evidence in the sh...",
-      "3a6883f2799d2144",
+      "1fb4dfe6707b4f34",
       "review-bar",
-      5110
+      5115
      ]
     },
     "examples": {
@@ -20072,10 +20072,10 @@
      ],
      "price-rule.md": [
       "Price rule: no price in the cost pack, no discount",
-      "The two social packages have set prices: AED 5,...",
-      "3779678da43e047e",
+      "Selling prices live in one table, set by the ow...",
+      "d9bb491e4ee77a28",
       "craft",
-      2171
+      2055
      ],
      "rate-card.md": [
       "Rate card",
@@ -25360,9 +25360,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26700,9 +26700,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -29495,9 +29495,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -29877,9 +29877,9 @@
      "liability-and-insurance.md": [
       "Liability limits, indemnities and insurance",
       "Verified: 2026-12-13. Read when a client asks f...",
-      "7170380cc2dc31de",
+      "54b7416c78e41f41",
       "craft",
-      6790
+      6792
      ],
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
@@ -30286,9 +30286,9 @@
      "pricing-and-packaging.md": [
       "Playbook: price and package services",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "85d92f6fd6fe3dce",
+      "85e87cfd2754ec36",
       "craft",
-      10047
+      10045
      ],
      "process-and-tooling.md": [
       "Playbook: improve a process and drive tool adop...",
@@ -33731,9 +33731,9 @@
      "review-recommendation.md": [
       "Checklist: the operations-manager's consult on...",
       "Marks: `[!]` is a line whose failure may block...",
-      "b21c96b81d241bb6",
+      "498e4c089fa8fa7a",
       "review-bar",
-      3076
+      3081
      ],
      "signoff-assessment-website.md": [
       "Checklist: sign off an assessment-website",
@@ -35054,9 +35054,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36363,9 +36363,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37985,9 +37985,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "c9004dbf2f6a6f06",
+     "2cccf20e936c7212",
      "review-bar",
-     2872
+     2937
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38975,9 +38975,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -40161,9 +40161,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "fb84256ee047e49a",
+     "d5f19a098fd4f80d",
      "craft",
-     4694
+     4759
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40190,9 +40190,9 @@
      "briefing-conduct.md": [
       "Briefing: how you behave in the meeting",
       "Verified: 2026-12-20",
-      "5565c04697889843",
+      "d2b428753e05c1bd",
       "order-steps",
-      14856
+      14916
      ],
      "briefing-first-meeting.md": [
       "Briefing: the first meeting, as a coverage map",
@@ -40456,9 +40456,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "f8e173624cacdffd",
+      "449b599fb2bcc210",
       "craft",
-      7678
+      7667
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -41012,9 +41012,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "3163022472dddb7d",
+     "898bb9fb815a1eaa",
      "craft",
-     3411
+     3476
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -47330,9 +47330,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "70357ee11de3da1e",
+     "1fd6557921b6e229",
      "craft",
-     1973
+     2038
     ],
     "playbooks": {
      "assess-client-site.md": [

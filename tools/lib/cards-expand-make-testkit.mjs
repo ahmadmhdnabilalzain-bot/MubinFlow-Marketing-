@@ -47,7 +47,12 @@ async function rehearse(file) {
   const w = await openMakeHost(s.file, order);
   const had = await docOf(w, ART);
   await w.close();
-  const next = (had?.record.envelope.version ?? 0) + 1;
+  const { sealCardLines } = await import('./concept-expand.mjs');
+  const { refiled } = await import('./seal-version.mjs');
+  // a filed text that would change takes a version before the maker
+  const taken = had && refiled((b) => sealCardLines(order, b), had,
+    path.join(path.dirname(s.file), 'docs', `${ART}.json`)) ? 2 : 1;
+  const next = (had?.record.envelope.version ?? 0) + taken;
   await makeDispatch('make', s.file, ART, { 'job-number': JOB_NUMBER,
     'jobs-root': s.jobs }, { ...deps, ask: stand.standInReview(concept.id),
     captureProbe: async () => [], ensure: async () => {},

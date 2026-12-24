@@ -23186,7 +23186,7 @@
   },
   {
    "id": "packages/contract/src/marketing-product-client.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* letters: a brand is not translated, never ",
@@ -37454,6 +37454,21 @@
    ]
   },
   {
+   "id": "packages/signup/src/prices.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Whether an order's figures may stand on a page: never ",
+    "a 0, and no"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/signup/src/replace.ts",
    "rules": 1,
    "kinds": "all",
@@ -44985,7 +45000,7 @@
   },
   {
    "id": "skills/account-manager/SKILL.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "- \"you decide\", \"I don't know\", \"do the photos again\", ",
@@ -46143,7 +46158,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 31,
+   "rules": 32,
    "kinds": "all",
    "words": [
     "The calendar was planned once, for the 30-piece month. You ",
@@ -51149,9 +51164,9 @@
    "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52004,7 +52019,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "LEDGER 4fy). Do not use to skip a number the work cannot ",
@@ -52101,7 +52116,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/scope-and-rounds.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "when. Legal wording and terms are never yours; only the ",
@@ -55371,9 +55386,9 @@
    "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59604,9 +59619,9 @@
    "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71018,9 +71033,9 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73785,9 +73800,9 @@
    "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79204,9 +79219,9 @@
    "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89738,9 +89753,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92337,9 +92352,9 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95348,9 +95363,9 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97359,9 +97374,9 @@
    "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99608,9 +99623,9 @@
    "rules": 11,
    "kinds": "social-content",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99669,7 +99684,7 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/briefing-conduct.md",
-   "rules": 46,
+   "rules": 47,
    "kinds": "social-content",
    "words": [
     "opinion and you give it when it helps him decide. You ",
@@ -101357,8 +101372,8 @@
    "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "invention and is never made. ⏎ 8,000 a month; never quote ",
-    "or hint at any other price (4ro, 4qq). We charge"
+    "invention and is never made. ⏎ they pay, never a figure, a ",
+    "0 or \"free\" (5ca, 4ro, 4qq). We charge no VAT"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110186,9 +110201,9 @@
    "rules": 5,
    "kinds": "website",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "they pay, never a figure, a 0 or \"free\" (5ca, 4ro, 4qq). ",
+    "We charge no VAT ⏎ silence approves a piece, never for a ",
+    "regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",

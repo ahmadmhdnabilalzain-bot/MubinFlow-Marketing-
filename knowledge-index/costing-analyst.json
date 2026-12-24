@@ -118,7 +118,7 @@
  {"dir":"checklists","files":[
   {"file":
    "cost-sheet-checks.md",
-   "hash":"3ba5deebc0",
+   "hash":"8a53411417",
    "tags":[
    "lines","price","every","cost","date","sheet","client","read"
   ],"sections":[
@@ -560,16 +560,16 @@
   ]},
   {"file":
    "price-rule.md",
-   "hash":"26b6a9a38f",
+   "hash":"5296f2343c",
    "tags":[
    "price","cost","owner","discount","pricing","pack","sets","asked"
   ],"sections":[
    [1,1,"Price rule: no price in the cost pack, no discount"],
    [8,2,"The only prices told (4ro, 4vf)"],
-   [17,2,"What this pack does"],
-   [28,2,"No discount (owner, LEDGER 4bh, 4ml)"],
-   [35,2,"After a price exists"],
-   [43,2,"Choosing"]
+   [16,2,"What this pack does"],
+   [27,2,"No discount (owner, LEDGER 4bh, 4ml)"],
+   [34,2,"After a price exists"],
+   [42,2,"Choosing"]
   ]},
   {"file":
    "rate-card.md",
