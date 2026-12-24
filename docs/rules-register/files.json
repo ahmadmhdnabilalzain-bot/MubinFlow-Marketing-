@@ -76878,12 +76878,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/social-carousel.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "follow the language: do not assert that an Arabic ",
-    "account's ⏎ piece, cropped or extended, never a new idea ",
-    "per platform. Done"
+    "account's ⏎ 10. Where both are chosen (5bf), compose the ",
+    "Arabic, never mirrored"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97838,11 +97838,12 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/site-order-seo-brief.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
     "Late SEO means rework: titles that do not fit, a scene ",
-    "with no text, one"
+    "with no text, one ⏎ recommendation. A comparison page ",
+    "names categories, never another company"
    ],
    "check": "review",
    "reasonKey": "guidance",

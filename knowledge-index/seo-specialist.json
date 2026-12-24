@@ -2059,7 +2059,7 @@
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"24d8f2a187",
+   "hash":"1164eb0466",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
@@ -2362,15 +2362,15 @@
   ]},
   {"file":
    "site-order-seo-brief.md",
-   "hash":"0022768659",
+   "hash":"3d0aa68cf8",
    "tags":[
    "page","language","arabic","frameworks","plan","sitemap","launch",
-   "rule"
+   "order"
   ],"sections":[
    [1,1,"Playbook: the SEO brief for a new website order"],
    [12,2,"1. Join before design is final"],
    [18,2,"2. Page and keyword plan"],
-   [30,2,"3. URL plan, both languages"],
+   [30,2,"3. URL plan, each chosen language (5bf)"],
    [53,2,"4. Templates per page type"],
    [76,2,"5. Indexing plan"],
    [89,2,"6. Performance and rendering asks"],

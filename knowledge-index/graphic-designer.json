@@ -2305,9 +2305,9 @@
   ]},
   {"file":
    "build-a-modular-kit.md",
-   "hash":"37943ec1e2",
+   "hash":"76d04c6107",
    "tags":[
-   "master","test","copy","campaign","done","lock","arabic","field"
+   "master","test","copy","campaign","done","lock","field","arabic"
   ],"sections":[
    [1,1,"Playbook: build a modular kit"],
    [5,2,"Trigger"],
@@ -2461,9 +2461,9 @@
   ]},
   {"file":
    "piece-with-pages.md",
-   "hash":"cde78d0558",
+   "hash":"876e95fea1",
    "tags":[
-   "cover","spread","done","pages","chart","device","arabic","edition"
+   "cover","spread","done","pages","chart","device","edition","every"
   ],"sections":[
    [1,1,"Playbook: a piece with pages"],
    [5,2,"Trigger"],
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"59a53e7803",
+   "hash":"c31fbb3d28",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
@@ -2676,9 +2676,9 @@
   ]},
   {"file":
    "template-system.md",
-   "hash":"aa25485d89",
+   "hash":"e7569b7efd",
    "tags":[
-   "fields","master","copy","files","templates","owner","template","work"
+   "fields","master","copy","files","template","owner","templates","work"
   ],"sections":[
    [1,1,"Playbook: brand template system"],
    [5,2,"Trigger"],
@@ -2729,9 +2729,9 @@
   ]},
   {"file":
    "web-visuals.md",
-   "hash":"7fb9f7c7fa",
+   "hash":"ebf969f3e4",
    "tags":[
-   "hero","page","image","mobile","text","visuals","arabic","both"
+   "hero","page","image","mobile","text","visuals","arabic","button"
   ],"sections":[
    [1,1,"Playbook: landing page and web visuals"],
    [6,2,"Trigger"],

@@ -455,9 +455,9 @@
  {"dir":"examples","files":[
   {"file":
    "assessment-social-sahaab.md",
-   "hash":"9b5ac35ee7",
+   "hash":"f4caf12b74",
    "tags":[
-   "posts","read","bookings","arabic","profile","counts","evidence",
+   "posts","read","bookings","profile","arabic","counts","evidence",
    "grade"
   ],"sections":[
    [1,1,"Social assessment (assessment-social)"],
