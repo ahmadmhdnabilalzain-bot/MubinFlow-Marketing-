@@ -10,6 +10,10 @@ import {
 } from './lib/usage.mjs';
 import { paidJobsDir } from './lib/paid-jobs.mjs';
 import { readSpend } from './lib/spend.mjs';
+import { AUDIT_OPEN } from './lib/audit-hold.mjs';
+import { config } from './lib/pre-make.mjs';
+// the audit hold (5cm) opened in code: a stand-in is paid
+const OPEN = { ...config(), [AUDIT_OPEN]: true };
 
 const URL_ = 'https://api.runpod.ai/v2/e/run';
 const post = { method: 'POST',
@@ -20,7 +24,8 @@ async function call(answer) {
   writeCap(dir, 100);
   const real = globalThis.fetch;
   globalThis.fetch = answer;
-  const as = (fn) => withUsage({ job: 'INT-failed', step: 'render', dir },
+  const as = (fn) => withUsage({ job: 'INT-failed', step: 'render', dir,
+    premake: OPEN },
     fn);
   try {
     await as(() => gatedFetch(URL_, post)).catch(() => undefined);

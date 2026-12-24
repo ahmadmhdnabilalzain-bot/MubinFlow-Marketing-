@@ -22,7 +22,7 @@ import { buildSystem } from './media-review.mjs';
 import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
-import { directs } from './lib/picture-direction.mjs';
+import { directs } from './lib/picture-direction-check.mjs';
 import { pathToFileURL } from 'node:url';
 
 // what these calls make or judge, for the guides (4zn)

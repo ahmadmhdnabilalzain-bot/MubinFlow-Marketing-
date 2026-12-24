@@ -4,18 +4,28 @@
 // from studies that were opened whole. Structure and provenance only:
 // whether the idea is good is judged by an agent reading it (5br).
 import crypto from 'node:crypto';
-import { entries } from './interaction-index.mjs';
+import fs from 'node:fs';
+import path from 'node:path';
 import { barRoot } from './sector-bar.mjs';
 
 export const ASPECTS = ['light', 'lens', 'distance', 'moment', 'colour',
   'leftOut'];
 export const OPENED = [2, 4];
 /** The kinds of maker call that buy a picture. */
+/** The studies' one rule for a stand-in seat (studies-choice.mjs): a test
+ * that passes its own `ask` and no `direct` asks no director. */
+export const directs = (d) => !d.ask || Boolean(d.direct);
+
 export const PICTURE_KINDS = new Set(['picture', 'picture-edit']);
 
-export const studies = (root = barRoot()) => new Map(entries(root)
-  .filter((e) => e.kind === 'study')
-  .map((e) => [e.id.replace(/^study:/, ''), e.body]));
+// read from the files themselves: the gateway loads this, so it may not
+// import the whole study index (which reaches back to the gate rules)
+const STUDIES = 'skills/taste/library/websites';
+export const studies = (root = barRoot()) => new Map(fs.readdirSync(
+  path.join(root, STUDIES))
+  .filter((f) => f.endsWith('.md') && f !== 'index.md').sort()
+  .map((f) => [f.slice(0, -3), fs.readFileSync(path.join(root, STUDIES, f),
+    'utf8').trim()]));
 
 export const studySha = (body) => crypto.createHash('sha256')
   .update(body).digest('hex');

@@ -18,6 +18,10 @@ import { DIRECTOR_CALLS, standDirection }
   from './lib/picture-direction-testkit.mjs';
 import { approvedScript, standInCalls }
   from './lib/prompt-record-testkit.mjs';
+import { AUDIT_OPEN } from './lib/audit-hold.mjs';
+import { config } from './lib/pre-make.mjs';
+// the audit hold (5cm) opened in code: a stand-in is paid
+const OPEN = { ...config(), [AUDIT_OPEN]: true };
 
 const NANO = 'google/nano-banana-3';
 const PROMPT = 'A tin of dates on a linen cloth in soft window light.';
@@ -165,7 +169,7 @@ test('the scan catches a new file that pays a maker itself', () => {
 
 test('the gateway refuses, before it pays, what has no record', async () => {
   const root = tmp();
-  const ctx = { job: 'INT-door-test', step: 'gen',
+  const ctx = { job: 'INT-door-test', step: 'gen', premake: OPEN,
     role: 'generation-specialist',
     service: 'logo-and-identity', root, checklist: guidelinesOf().files,
     planId: 'plan-1' };

@@ -5,7 +5,7 @@
 // the takes and the moves taken. The writer is handed all of it with the
 // opened studies; the gateway refuses a picture without it.
 import fs from 'node:fs';
-import { ASPECTS, directionShapeFaults, studies, studySha }
+import { ASPECTS, directionShapeFaults, directs, studies, studySha }
   from './picture-direction-check.mjs';
 import { gated, openFaults, openTask, ownStudies, studyList }
   from './studies-choice.mjs';
@@ -20,9 +20,7 @@ const pictureNames = () => new Set(JSON.parse(fs.readFileSync(new URL(
 /** Whether this maker makes pictures, by the models' own table. */
 export const isPictureMaker = (maker) => pictureNames().has(maker);
 
-/** The studies' one rule for a stand-in seat (studies-choice.mjs): a test
- * that passes its own `ask` and no `direct` asks no director. */
-export const directs = (d) => !d.ask || Boolean(d.direct);
+export { directs };
 const SYSTEM = 'You are the creative director of a UAE marketing agency. '
   + 'You direct one picture before anyone writes a prompt for it. You '
   + 'learn from studies by principle only: never copy a scene, a text or '

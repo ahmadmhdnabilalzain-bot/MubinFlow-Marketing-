@@ -5,7 +5,7 @@ import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { enlarge } from './people-size.mjs';
 import { renderPeople, SIZES } from './people-render.mjs';
-import { directs } from './picture-direction.mjs';
+import { directs } from './picture-direction-check.mjs';
 
 /** The seat's call, metered under the job. */
 export const seatOf = (job, d) => meteredAsk(job, d.ask);

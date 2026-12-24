@@ -16,6 +16,10 @@ import { locked } from "./lib/gen-loop-lock.mjs";
 import { config, fakeModel, job } from "./lib/gen-loop-testkit.mjs";
 import { neverAccepted } from "./lib/usage-watch.mjs";
 import { jobDir, readUsage, withUsage, writeCap } from "./lib/usage.mjs";
+import { AUDIT_OPEN } from './lib/audit-hold.mjs';
+import { config as gates } from './lib/pre-make.mjs';
+// the audit hold (5cm) opened in code: a stand-in is paid
+const OPEN = { ...gates(), [AUDIT_OPEN]: true };
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), "tries-"));
 const seat = fakeModel({ review: (c) => JSON.stringify({ adjustments: [],
@@ -74,7 +78,8 @@ test("through the real gate: a vendor's 422 is not counted", async () => {
   try {
     const shelf = { dir: temp(), take: true };
     await assert.rejects(() => withUsage({ job: "INT-try", root,
-      step: "t", role: "media-generation", service: "social-content",
+      step: "t", role: "media-generation", premake: OPEN,
+      service: "social-content",
       checklist: guidelinesOf().files },
     () => run(shelf, () => falCall(MESH, { input_image_url: "u" }))),
     /422 no such input/);

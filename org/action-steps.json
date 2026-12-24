@@ -333,6 +333,10 @@
    "does": "call",
    "artefact": "picture",
    "actions": ["picture-person", "picture-place", "picture-product"]},
+  "direction": {"does": "make", "artefact": "direction",
+    "actions": ["picture-person", "picture-place", "picture-product"]},
+  "takes-judge": {"does": "judge",
+    "actions": ["picture-person", "picture-place", "picture-product"]},
   "social-people-read": {"does": "judge", "actions": ["picture-person"]},
   "social-people-rewrite": {
    "does": "make",
@@ -395,6 +399,7 @@
   ["^concept-(create|edit)", "concept-new"],
   ["^concept-(fresh|bench)", "concept-judge"],
   ["^social-picture-", "social-picture"],
+  ["-direction$", "direction"],
   ["^social-arabic-", "arabic-headlines"],
   ["^social-people-rewrite$", "social-people-rewrite"],
   ["^social-people-", "social-people-read"],

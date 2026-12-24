@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { seoPlanFaults } from "./seo-plan-rules.mjs";
+import { AUDIT_OPEN } from "./audit-hold.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
@@ -51,7 +52,9 @@ export const injectGate = (cfg) => { injected = cfg; };
 /** The config the gate reads now: a test's injected one, or the file. */
 export const current = (root = ROOT) => injected ?? config(root);
 export const openGate = () => ({ ...config(), visualMaking: { paused:
-  false }, requiredGuidelines: [] });
+  false }, requiredGuidelines: [], [AUDIT_OPEN]: true });
+/** The gate a test injected, or null (the audit hold reads it). */
+export const injectedGate = () => injected;
 
 const RULES = [
   function pause(plan, cfg, o) {

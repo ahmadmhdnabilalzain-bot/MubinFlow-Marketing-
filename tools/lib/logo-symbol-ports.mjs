@@ -5,7 +5,7 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
-import { directs } from './picture-direction.mjs';
+import { directs } from './picture-direction-check.mjs';
 import './logo-tsx.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
