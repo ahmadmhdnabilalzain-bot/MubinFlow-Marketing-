@@ -78,7 +78,7 @@ quoting either [S5816]. [unverified]
 - Counted rounds: 1 social, 2 website or logo; more by new order.
 - IP assignment on creation: assignment on payment in full.
 - Audit rights: written questionnaire yearly; report on controls.
-- Retention of 5 to 10%: decline; offer milestone invoicing.
+- Retention of 5 to 10%: decline; payment is in full in advance.
 - Most-favoured pricing: decline; the price is the owner's fixed price for each
   package.
 
@@ -96,7 +96,7 @@ first [S1]. The agency's policy:
 - No unpaid strategy, creative route or audit (see [pitch
   qualification](pitch-qualification.md)).
 - A paid pitch is priced as the owner's fixed price line and paid in advance.
-- A written credentials and method note is free; it uses past work with
+- A written credentials and method note uses past work with
   consent, never client-specific thinking. We hold no sessions.
 - A tender that requires free creative work: answer the compliance
   items, decline the free creative, say the reason in one
@@ -105,7 +105,8 @@ first [S1]. The agency's policy:
   assignment follows [IP and AI output](ip-and-ai-output-rights.md).
 
 When to depart: never for a session; we hold none. A written answer to
-a won account's question is free; anything designed is paid. Trap: the
+a won account's question is part of the account; anything designed is paid.
+Trap: the
 "small" unpaid audit that becomes the strategy; the owner's fixed price line for
 it is issued before it starts.
 

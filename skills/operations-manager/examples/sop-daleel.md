@@ -82,8 +82,8 @@ dispatch spreadsheet (read-only), the capacity log.
 ## Decision points
 
 - Capacity Red is the stop rule of the `ppc-specialist` for this client.
-- Heat-wave peak (April to September): expect Amber by 11:00; ask
-  Mariam for a morning status at 08:30 daily.
+- Heat-wave peak (April to September): expect Amber by 11:00; read
+  Mariam's own morning status if one is sent; ask nothing.
 - Two or more Red days in a week: escalate to the Managing Director
   and the account manager; the fix is capacity (a subcontract
   technician) or a price change, not more stopping.

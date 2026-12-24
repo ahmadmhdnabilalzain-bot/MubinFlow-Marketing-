@@ -93,7 +93,7 @@ date until announced. Arm the launch instead of dating it:
 ## Summer
 
 - Many clients and staff travel in July and August, and decision-makers
-  are away [judgment]. Ask for leave dates in May and book approvals
+  are away [judgment]. Take leave dates from the record and plan approvals
   before them.
 - Demand for some clients peaks in this period (Daleel's
   air-conditioning work, April to September, with technician capacity

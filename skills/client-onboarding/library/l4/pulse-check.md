@@ -24,4 +24,10 @@ Map: signals from "Signals"; reading from "Reading".
   and tell the account manager. See [risk flags](
   ../../frameworks/risk-flags.md).
 
+## Choosing
+
+- Every client: the same signals, asked of no one.
+- Regulated client: also check that each release has its own yes.
+- Trap: reading silence as contentment.
+
 Sources: none read for this topic; scores and days are [judgment].

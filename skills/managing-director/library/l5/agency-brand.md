@@ -57,7 +57,7 @@ Expertise-led selling: publish what you know to the people who buy.
 - One useful piece a month in the niche: a UAE benchmark you can
   support, a checklist, a worked example with permission.
 - Talks and panels, once a quarter, at events of your niche.
-- Referral rule: ask three clients in a written update, offer a
+- Referral rule: note referrals clients offer on their own, offer a
   written thank-you only if the rules of that client's own contract
   and ethics allow it; never pay for a review. Gifts and
   intermediaries follow

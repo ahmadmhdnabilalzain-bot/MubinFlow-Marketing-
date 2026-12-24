@@ -51,7 +51,7 @@ playbook covers the build phases between.
 
 ## UAT: how to run it
 
-- Entry: staging complete, internal test passed, test accounts ready.
+- Entry: staging complete, internal test passed, our own test data ready.
 - Cases: 15 to 30 written steps for the main journeys: find the page,
   read in each chosen language, fill the form, pay or book, receive the
   confirmation, reach the thank-you page where the tag fires. Each

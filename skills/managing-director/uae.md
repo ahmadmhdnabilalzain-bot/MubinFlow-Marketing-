@@ -72,8 +72,8 @@ are in [compliance](../compliance/SKILL.md).
 
 - Late payment: the Commercial Transactions Law provides delay
   interest on certain sums unless the parties agree otherwise, and bars
-  compound interest [S37]. State your own rate in the contract and ask
-  counsel to check it.
+  compound interest [S37]. We charge no late interest: payment is in full
+  in advance.
 - In a 2026 credit-insurer survey, about two in five UAE B2B invoices
   were settled late [S14]. Cheques: bounced-cheque enforcement changed
   from 2 January 2022 [S13].

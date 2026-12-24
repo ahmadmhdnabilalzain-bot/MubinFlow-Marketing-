@@ -74,8 +74,8 @@ steps add weeks (see [UAE angle](../uae.md)).
   late [S14]. Plan for late payment on some client invoices.
 - Bounced cheques: since 2 January 2022 a cheque without funds is no
   longer a crime on that ground alone and a bounced cheque can be
-  enforced as an executive instrument [S13]. Take bank transfer first;
-  if a client pays by cheque, bank it the day it is dated.
+  enforced as an executive instrument [S13]. Clients pay through the
+  payment service, in full before work starts.
 
 ## Chase ladder
 

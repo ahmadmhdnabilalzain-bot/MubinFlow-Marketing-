@@ -113,7 +113,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8f68cab31a",
+   "hash":"eaeebac6cb",
    "tags":[
    "working","plan","approvals","client","friday","dates","days",
    "weekend"
@@ -248,17 +248,17 @@
   ]},
   {"file":
    "maisan-incident.md",
-   "hash":"0e074233be",
+   "hash":"aec71ac323",
    "tags":[
-   "orders","account","hour","manager","client's","page","post","push"
+   "orders","client's","hour","manager","account","page","post","push"
   ],"sections":[
    [1,1,"Maisan Appliances: a wrong free-delivery threshold (inv…"]
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"8b1705cb64",
+   "hash":"22ade3f983",
    "tags":[
-   "client","maktab","guide","live","pages","approval","events","owner"
+   "client","maktab","guide","pages","approval","events","live","owner"
   ],"sections":[
    [1,1,"Website launch: go-live sign-off and client approval (w…"],
    [10,2,"Go-live"],
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "documentation-standards.md",
-   "hash":"77fb164927",
+   "hash":"61d3627682",
    "tags":[
    "version","dates","change","decision","client","tracker","commitments",
    "document"
@@ -430,9 +430,9 @@
    [45,2,"Logs to maintain"],
    [54,2,"Dashboard"],
    [61,2,"Failure modes"],
-   [73,2,"Worked mini-example"],
-   [82,2,"Choosing"],
-   [95,2,"Traps"]
+   [74,2,"Worked mini-example"],
+   [83,2,"Choosing"],
+   [96,2,"Traps"]
   ]},
   {"file":
    "estimate-at-completion.md",
@@ -682,10 +682,10 @@
   ]},
   {"file":
    "g10-closure-noor.md",
-   "hash":"359fe5f28e",
+   "hash":"13ee5670aa",
    "tags":[
-   "orders","dates","supplier","change","manager","acceptance","access",
-   "apartments"
+   "orders","dates","supplier","change","manager","paid","acceptance",
+   "access"
   ],"sections":[
    [1,1,"Example: closure note, Noor Hotel Apartments"],
    [8,2,"Acceptance"],
@@ -721,7 +721,7 @@
   ]},
   {"file":
    "g10-website-sahaab.md",
-   "hash":"8c7a0c42f7",
+   "hash":"a797615587",
    "tags":[
    "page","form","checks","open","against","arabic","phone","cases"
   ],"sections":[
@@ -771,7 +771,7 @@
   ]},
   {"file":
    "procurement.md",
-   "hash":"72206d941f",
+   "hash":"ad72c27127",
    "tags":[
    "supplier","dates","orders","price","rules","client","risk","three"
   ],"sections":[
@@ -870,7 +870,7 @@
   ]},
   {"file":
    "website-delivery.md",
-   "hash":"d7dff117df",
+   "hash":"88174e1f8e",
    "tags":[
    "tested","page","staging","client","forms","live","signed","site"
   ],"sections":[

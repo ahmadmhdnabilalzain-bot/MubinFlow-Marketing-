@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3e3ec38f1d",
+   "hash":"0490da404a",
    "tags":[
    "frameworks","playbook","agency","read","client","proposals",
    "checklist","price"
@@ -35,7 +35,7 @@
   ]},
   {"file":
    "g3-index.md",
-   "hash":"edc18a7bd2",
+   "hash":"bacc2c88a1",
    "tags":[
    "frameworks","negotiation","contracts","costing","price","agency's",
    "buyers","checked"
@@ -203,10 +203,10 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"5ea3b483c8",
+   "hash":"e620f08d75",
    "tags":[
-   "access","dates","pitfalls","proposal","settings","tools","used",
-   "account"
+   "access","pitfalls","proposal","settings","tools","used","account",
+   "client"
   ],"sections":[
    [1,1,"Tools the Managing Director operates"],
    [8,2,"Finance and invoicing"],
@@ -218,7 +218,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"163554bc37",
+   "hash":"211b908435",
    "tags":[
    "dubai","licence","work","compliance","agency","client","confirm",
    "days"
@@ -441,7 +441,7 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"2e56398016",
+   "hash":"6a4e1c55c3",
    "tags":[
    "client","managing-director","daleel","days","delivery","margin",
    "months","sahaab"
@@ -494,9 +494,9 @@
   ]},
   {"file":
    "ai-agency-pricing.md",
-   "hash":"72efeaf3da",
+   "hash":"3fe6bd173a",
    "tags":[
-   "price","cost","sheet","package","client","never","pricing","period"
+   "price","cost","sheet","package","client","never","pricing","pieces"
   ],"sections":[
    [1,1,"Pricing an agency run by agents"],
    [16,2,"1. Sort services by repeatability and measurability"],
@@ -545,7 +545,7 @@
   ]},
   {"file":
    "arabic-and-uae-leadership.md",
-   "hash":"7910e637b3",
+   "hash":"6310924924",
    "tags":[
    "arabic","attested-usage","check","work","english","meetings","client",
    "client's"
@@ -597,9 +597,9 @@
   ]},
   {"file":
    "collections-and-disputes.md",
-   "hash":"af0270a9cc",
+   "hash":"aac3d9f831",
    "tags":[
-   "s5804","work","court","clause","days","interest","orders","payment"
+   "s5804","work","court","order","clause","interest","payment","claim"
   ],"sections":[
    [1,1,"Collections, the legal route and dispute resolution"],
    [14,2,"Chase ladder"],
@@ -622,16 +622,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"20ce8581d8",
+   "hash":"1bdfe82130",
    "tags":[
    "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
-   [17,2,"What the 2026 civil law changes for drafting"],
-   [57,2,"Structure"],
-   [93,2,"Choosing a contract structure for a brief"],
-   [121,2,"New orders"],
-   [153,2,"Termination and handover"]
+   [18,2,"What the 2026 civil law changes for drafting"],
+   [58,2,"Structure"],
+   [94,2,"Choosing a contract structure for a brief"],
+   [122,2,"New orders"],
+   [154,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -742,7 +742,7 @@
   ]},
   {"file":
    "negotiation.md",
-   "hash":"2ecf47e316",
+   "hash":"2c8279ecd4",
    "tags":[
    "price","package","terms","fixed","agency","client","sheet","fits"
   ],"sections":[
@@ -756,7 +756,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"b879f154a9",
+   "hash":"d42ae303e9",
    "tags":[
    "cash","client","months","days","date","forecasting","weight","agency"
   ],"sections":[
@@ -774,25 +774,25 @@
   ]},
   {"file":
    "pitch-qualification.md",
-   "hash":"0117f72d67",
+   "hash":"80e37d9474",
    "tags":[
-   "pitch","hours","chance","clients","fail","capacity","decline","loss"
+   "pitch","hours","chance","fail","clients","decline","capacity","loss"
   ],"sections":[
    [1,1,"Pitch qualification"],
    [8,2,"Why"],
    [14,2,"The eight gates"],
-   [46,2,"Break-even chance when a pitch risks a client"],
-   [66,2,"Many pitches under one capacity limit"],
-   [107,2,"Reshape instead of decline"],
-   [115,2,"No free strategy"],
-   [135,2,"The decline note"],
-   [142,2,"Worked mini-example"],
-   [149,2,"Failure modes"],
-   [159,2,"Choosing"]
+   [45,2,"Break-even chance when a pitch risks a client"],
+   [65,2,"Many pitches under one capacity limit"],
+   [106,2,"Reshape instead of decline"],
+   [114,2,"No free strategy"],
+   [134,2,"The decline note"],
+   [141,2,"Worked mini-example"],
+   [148,2,"Failure modes"],
+   [158,2,"Choosing"]
   ]},
   {"file":
    "presenting-and-pitching.md",
-   "hash":"029ab8f962",
+   "hash":"8804f4a563",
    "tags":[
    "price","room","signer","first","meetings","minute","questions",
    "minutes"
@@ -843,9 +843,9 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"20063137f8",
+   "hash":"f10bb5ca47",
    "tags":[
-   "buyer","certificate","free","decline","supplier","first","paid",
+   "buyer","certificate","decline","supplier","first","free","paid",
    "pitch"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
@@ -853,7 +853,7 @@
    [49,2,"ICV"],
    [71,2,"Buyer terms against the agency's"],
    [90,2,"Spec-work policy"],
-   [112,2,"Choosing the response to a request for free work"]
+   [113,2,"Choosing the response to a request for free work"]
   ]},
   {"file":
    "proposal-and-sow-anatomy.md",
@@ -976,10 +976,10 @@
  {"dir":"library/g12","files":[
   {"file":
    "banking-and-credit.md",
-   "hash":"169055a583",
+   "hash":"a5e97bc609",
    "tags":[
-   "client","card","media","accounts","credit","platforms","banking",
-   "starting"
+   "client","media","accounts","card","credit","platforms","banking",
+   "payments"
   ],"sections":[
    [1,1,"Banking, card acceptance and media credit"],
    [11,2,"Accounts"],
@@ -1030,7 +1030,7 @@
   ]},
   {"file":
    "continuity-and-security.md",
-   "hash":"da14428429",
+   "hash":"5801ce21a4",
    "tags":[
    "client","cover","agency","data","claim","director","operations",
    "judgment"
@@ -1038,9 +1038,9 @@
    [1,1,"Continuity, security posture and insurance (managing di…"],
    [11,2,"What the managing director decides"],
    [28,2,"Security baseline the MD signs"],
-   [39,2,"Incident notification route"],
-   [51,2,"Insurance"],
-   [72,2,"Choosing"]
+   [40,2,"Incident notification route"],
+   [52,2,"Insurance"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "g12-example-cash.md",
@@ -1092,7 +1092,7 @@
  {"dir":"library/l5","files":[
   {"file":
    "agency-brand.md",
-   "hash":"ef0ae033fb",
+   "hash":"d6f1e42620",
    "tags":[
    "method","case","client","award","work","niche","pages","reviews"
   ],"sections":[
@@ -1185,7 +1185,7 @@
   ]},
   {"file":
    "scenarios.md",
-   "hash":"4cb1beb3ef",
+   "hash":"98c83cd5b7",
    "tags":[
    "cases","model","months","agency","cash","cost","trigger","client"
   ],"sections":[
@@ -1278,12 +1278,12 @@
   ]},
   {"file":
    "m4-example-licence.md",
-   "hash":"08617acc2c",
+   "hash":"1b7e82939f",
    "tags":[
    "true","kind","name","service","clients","docuseal","plan","plane"
   ],"sections":[
    [1,1,"Example: Noor Digital reads six licences"],
-   [27,2,"What the managing director does with it"]
+   [28,2,"What the managing director does with it"]
   ]},
   {"file":
    "stack-choice.md",
@@ -1362,9 +1362,9 @@
   ]},
   {"file":
    "escalation-handling.md",
-   "hash":"e34d163e96",
+   "hash":"b2ad6b85a9",
    "tags":[
-   "client","hours","client's","money","done","post","same","account"
+   "client","hours","money","client's","done","post","same","account"
   ],"sections":[
    [1,1,"Playbook: handle an escalation"],
    [20,2,"When to step in, and when not"],
@@ -1372,21 +1372,21 @@
    [57,2,"Remedies by class"],
    [73,2,"Public incident sequence"],
    [80,3,"Who speaks"],
-   [93,3,"The first hour"],
-   [112,3,"Next 48 hours"],
-   [124,3,"A cultural error in a sensitive season"],
-   [152,3,"An agent's wrong offer, live"],
-   [162,3,"A wrong offer sent to a prospect"],
-   [180,3,"Worked: two cases"],
-   [207,3,"Release level and the 30-day look-back"],
-   [221,3,"Evidence rules"],
-   [231,3,"Money rule"],
-   [238,3,"Press line"],
-   [243,2,"Decision rights"],
-   [251,2,"Quality gate"],
-   [256,2,"Failure modes"],
-   [263,2,"Effort"],
-   [267,2,"Choosing"]
+   [94,3,"The first hour"],
+   [113,3,"Next 48 hours"],
+   [125,3,"A cultural error in a sensitive season"],
+   [153,3,"An agent's wrong offer, live"],
+   [163,3,"A wrong offer sent to a prospect"],
+   [181,3,"Worked: two cases"],
+   [208,3,"Release level and the 30-day look-back"],
+   [222,3,"Evidence rules"],
+   [232,3,"Money rule"],
+   [239,3,"Press line"],
+   [244,2,"Decision rights"],
+   [252,2,"Quality gate"],
+   [257,2,"Failure modes"],
+   [264,2,"Effort"],
+   [268,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",

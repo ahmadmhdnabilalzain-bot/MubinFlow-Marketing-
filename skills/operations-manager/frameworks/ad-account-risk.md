@@ -32,7 +32,8 @@ platform's current policy page before any appeal. Content rules live in the
 1. Warm up new accounts: start at a low daily budget and raise in
    steps over the first week [judgment]. Done when the log shows the
    steps.
-2. Keep two admins on every client asset (see business-continuity);
+2. The client keeps two admins of their own on every asset (see
+   business-continuity);
    a review request needs an admin [S23][S25].
 3. Use named logins with two-factor; avoid logins from many
    locations. Access from the UAE and from the agency's remote staff

@@ -40,8 +40,7 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
    [resources and capacity](../playbooks/resources-and-capacity.md).
 
 Rule: two fails, or one fail on gates 3, 6 or 7, means decline or
-reshape. Three doubts mean ask the client three questions in writing
-before deciding. [judgment]
+reshape. Three doubts mean decline or reshape from what is on record. [judgment]
 
 ## Break-even chance when a pitch risks a client
 

@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674989
+   "bytes": 15675187
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198165
+   "bytes": 11198363
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884489
+   "bytes": 12884687
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846724
+   "bytes": 13846922
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246830
+   "bytes": 11246937
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127750
+   "bytes": 6127818
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10521217
+   "bytes": 10521285
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568789
+   "bytes": 6568857
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11165010
+   "bytes": 11165099
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10171398
+   "bytes": 10171466
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430765
+   "bytes": 430726
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432423
+   "bytes": 5432621
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490344
+   "bytes": 4490542
   },
   "social-content/rules": {
    "files": 34,
@@ -15588,9 +15588,9 @@
     "SKILL.md": [
      "Client Intake and Onboarding",
      "First agent in the pipeline. You turn the clien...",
-     "ee46a16c1a96dc15",
+     "3a423d19656ff7a6",
      "craft",
-     13599
+     13574
     ],
     "checklists": {
      "onboarding-metrics.md": [
@@ -16046,9 +16046,9 @@
       "pulse-check.md": [
        "Pulse check at day 14 and day 45",
        "Use to catch dissatisfaction early. Extends",
-       "95c73277c67895a5",
+       "f354720bb072f620",
        "studies",
-       913
+       1084
       ],
       "sector-budget-norms.md": [
        "Budget realism by sector and minimum viable spend",
@@ -29669,9 +29669,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "6ddbb6f9f9905fee",
+     "94c118d3ee1cc6fc",
      "order-steps",
-     14766
+     14727
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29784,9 +29784,9 @@
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
       "agents, with the fixture clients as accounts)",
-      "7b9b638de6d049ac",
+      "edf9d2d2942f913c",
       "studies",
-      4493
+      4492
      ],
      "tender-response-bahar.md": [
       "Example: a tender answered (fictional)",
@@ -29807,9 +29807,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "035b23e004892873",
+      "a1256c38d4f27d8b",
       "craft",
-      11479
+      11455
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",
@@ -29828,9 +29828,9 @@
      "arabic-and-uae-leadership.md": [
       "Leading in Arabic in the UAE",
       "Verified: 2026-12-10",
-      "bf0407215738ca95",
+      "a8ba73181e5248b4",
       "craft",
-      5678
+      5653
      ],
      "client-ai-policy-template.md": [
       "Client-facing AI policy (template)",
@@ -29849,9 +29849,9 @@
      "collections-and-disputes.md": [
       "Collections, the legal route and dispute resolu...",
       "Verified: 2026-12-13. Read when an invoice is l...",
-      "47326478d1fc2141",
+      "3042a8aa51265553",
       "craft",
-      7010
+      7009
      ],
      "consult-answer.md": [
       "Answering a consult in 600 characters",
@@ -29863,9 +29863,9 @@
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
       "Verified: 2026-12-13. Read when drafting or rev...",
-      "29d5378132861242",
+      "fb6ab3fad00b7def",
       "craft",
-      9666
+      9684
      ],
      "data-and-confidentiality.md": [
       "Data protection terms, confidentiality and rest...",
@@ -29919,30 +29919,30 @@
      "negotiation.md": [
       "Negotiation craft for an agency with a fixed pr...",
       "Verified: 2026-12-13. Read before any written t...",
-      "8f08106449a4d4fe",
+      "7e2e03a446e1b592",
       "craft",
-      7224
+      7189
      ],
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
       "Verified: 2026-12-06",
-      "f84a6af807c87e52",
+      "cc9a2fe54720b5e8",
       "craft",
-      7970
+      7956
      ],
      "pitch-qualification.md": [
       "Pitch qualification",
       "Use before spending any strategy time on an enq...",
-      "1a7bcdd6ef710750",
+      "e1bf87d75531e4e0",
       "craft",
-      8201
+      8185
      ],
      "presenting-and-pitching.md": [
       "Presenting and pitching in person",
       "Advice only: we hold no meetings or calls; clie...",
-      "61ca7d4e218b86a2",
+      "8fdddc309dd7dba0",
       "craft",
-      4711
+      4722
      ],
      "pricing-models.md": [
       "Pricing models",
@@ -29961,9 +29961,9 @@
      "procurement-and-spec-work.md": [
       "Procurement forms, vendor onboarding and the sp...",
       "Verified: 2026-12-13. Read when a large UAE buy...",
-      "0a1c81f51825bd09",
+      "5e2805c63f836658",
       "craft",
-      6503
+      6510
      ],
      "proposal-and-sow-anatomy.md": [
       "Proposal and scope-of-work anatomy",
@@ -30025,18 +30025,18 @@
     "g3-index.md": [
      "G3 index: contracts, negotiation and the legal...",
      "Verified: 2026-12-13.",
-     "d180f675970b0ddc",
+     "958a9491397a307f",
      "craft",
-     2267
+     2302
     ],
     "library": {
      "g12": {
       "banking-and-credit.md": [
        "Banking, card acceptance and media credit",
        "Verified: 2026-12-14",
-       "833033f69ccf44bd",
+       "150e04dfa573f84d",
        "studies",
-       3524
+       3516
       ],
       "cash-model.md": [
        "13-week cash model",
@@ -30062,9 +30062,9 @@
       "continuity-and-security.md": [
        "Continuity, security posture and insurance (man...",
        "Verified: 2026-12-14",
-       "1c5f4fc462ac0958",
+       "2ddd14fd358e83e0",
        "studies",
-       4112
+       4130
       ],
       "g12-example-cash.md": [
        "Example: a 13-week cash view for Bayt Studio",
@@ -30099,9 +30099,9 @@
       "agency-brand.md": [
        "The agency's own brand, proof and case studies",
        "Verified: 2026-12-14",
-       "12da63907965a6c9",
+       "0092cfdde7f3039f",
        "studies",
-       3951
+       3955
       ],
       "annual-plan.md": [
        "Annual and quarterly agency plan",
@@ -30148,9 +30148,9 @@
       "scenarios.md": [
        "Scenario planning and stress tests for the agency",
        "Verified: 2026-12-14",
-       "07f869800edcd9ff",
+       "a659d8f9ad3ebf3e",
        "studies",
-       3783
+       3798
       ],
       "strategy-test.md": [
        "Testing the agency's own strategy, and build, p...",
@@ -30199,9 +30199,9 @@
       "m4-example-licence.md": [
        "Example: Noor Digital reads six licences",
        "Verified: 2026-12-14",
-       "bf754ff1305865c9",
+       "bbb3e335030d5d21",
        "studies",
-       1912
+       1945
       ],
       "stack-choice.md": [
        "Choosing the open-source stack by agency need",
@@ -30244,9 +30244,9 @@
      "escalation-handling.md": [
       "Playbook: handle an escalation",
       "Verified: 2026-12-14 against [S15500] (blameles...",
-      "be5b23303f3f31c5",
+      "3c2dfcf14fd12749",
       "craft",
-      13609
+      13731
      ],
      "inherited-account-and-billing.md": [
       "Playbook: take over an account, and move its ad...",
@@ -30387,16 +30387,16 @@
     "tools.md": [
      "Tools the Managing Director operates",
      "Use when choosing, configuring or auditing the...",
-     "ad0543cad382c743",
+     "6a8027c155c8f399",
      "craft",
-     3052
+     3037
     ],
     "uae.md": [
      "UAE angle for the Managing Director",
      "Verified: 2026-12-06",
-     "0ceaa71f72b6b97d",
+     "b2dd95f6d1c7c550",
      "craft",
-     6494
+     6488
     ]
    },
    "marketing-analyst": {
@@ -33866,9 +33866,9 @@
      "resource-confirmation-sahaab.md": [
       "Resources confirmed for a client (`resource-con...",
       "Average of weeks 1 to 4. A dash in an agent's a...",
-      "89fc6d333eb17d8e",
+      "fb737d28e42a18e4",
       "studies",
-      4057
+      4060
      ],
      "service-levels-manar.md": [
       "Example: service-level sheet for Manar Utilitie...",
@@ -33887,9 +33887,9 @@
      "sop-daleel.md": [
       "Standard operating procedure (`sop`)",
       "Daleel's capacity is limited by technicians. Ma...",
-      "3344fa65cd7a90c7",
+      "41a70fc5ed430fa1",
       "studies",
-      6131
+      6145
      ],
      "usage-report-nakhla.md": [
       "Usage report: what a job's paid calls cost (`us...",
@@ -33903,23 +33903,23 @@
      "access-management.md": [
       "Access management",
       "Verified: 2026-12-06",
-      "fb80c3d1fa03c0b0",
+      "5e0b5156154e5422",
       "craft",
-      7752
+      7797
      ],
      "ad-account-risk.md": [
       "Ad account and page risk",
       "Verified: 2026-12-06",
-      "3f542cc96dfdaef3",
+      "9c8474914237c25f",
       "craft",
-      4595
+      4616
      ],
      "agency-financials.md": [
       "Agency financials: P&L, margin, realisation, fo...",
       "Verified: 2026-12-10",
-      "9877d5e25585a7a5",
+      "bf1b68ccb1548675",
       "craft",
-      14526
+      14509
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -33945,9 +33945,9 @@
      "business-continuity.md": [
       "Business continuity",
       "Verified: 2026-12-06",
-      "685e6743b0c74584",
+      "cb4eeec82d137e49",
       "craft",
-      3827
+      3843
      ],
      "client-assurance.md": [
       "Client assurance: answering a buyer's security...",
@@ -33966,9 +33966,9 @@
      "corporate-admin-calendar.md": [
       "UAE corporate administration calendar",
       "Verified: 2026-12-10",
-      "b5982e8cde402f7d",
+      "e45cde8cce7f33fb",
       "craft",
-      7157
+      7158
      ],
      "flow-metrics.md": [
       "Flow metrics",
@@ -36792,16 +36792,16 @@
      "maisan-incident.md": [
       "Maisan Appliances: a wrong free-delivery thresh...",
       "Tuesday 23 March 2027, 11:18. Arabic Meta ad se...",
-      "e461821ce73d15c7",
+      "20fd8cdfc2c5c92d",
       "studies",
-      2301
+      2297
      ],
      "maktab-website-launch.md": [
       "Website launch: go-live sign-off and client app...",
       "and English pages.",
-      "c31e8456b3ac0dff",
+      "c4e30a12f3e70912",
       "studies",
-      1764
+      1759
      ],
      "meeting-notes-rimal.md": [
       "Meeting notes (`meeting-notes`)",
@@ -36871,9 +36871,9 @@
      "documentation-standards.md": [
       "Documentation standards",
       "Use when you create, rename, version or archive...",
-      "f7a13075e645222a",
+      "92a968727c1b21e8",
       "craft",
-      3895
+      3919
      ],
      "estimate-at-completion.md": [
       "Estimate at completion: a range, and is it beli...",
@@ -36993,9 +36993,9 @@
       "g10-closure-noor.md": [
        "Example: closure note, Noor Hotel Apartments",
        "Verified: 2026-12-13",
-       "28bba4ce26628f50",
+       "868b77b1433b6550",
        "studies",
-       1707
+       1671
       ],
       "g10-event-rimal.md": [
        "Example: Rimal tasting event, delivery extract",
@@ -37014,9 +37014,9 @@
       "g10-website-sahaab.md": [
        "Example: Sahaab clinic site, UAT cases and live...",
        "Verified: 2026-12-13",
-       "f571b177a565d734",
+       "d9bbbd1c223d56dc",
        "studies",
-       2097
+       2084
       ],
       "index.md": [
        "Planning toolkit and delivery types: files (uni...",
@@ -37042,9 +37042,9 @@
       "procurement.md": [
        "Procurement: quotes, orders, milestones and neg...",
        "Verified: 2026-12-13",
-       "a293107e3212987c",
+       "7934b9343692521c",
        "studies",
-       5221
+       5224
       ],
       "production-coordination.md": [
        "Production coordination: shoots, call sheets an...",
@@ -37091,9 +37091,9 @@
       "website-delivery.md": [
        "Website and app delivery",
        "Verified: 2026-12-13",
-       "0aaf886440884f49",
+       "b397ec05e1475507",
        "studies",
-       5341
+       5345
       ]
      },
      "m4": {
@@ -37402,9 +37402,9 @@
     "uae.md": [
      "The UAE in the schedule",
      "Verified: 2026-12-06",
-     "23a08f253723c7e1",
+     "d6548edfa8da837a",
      "craft",
-     8921
+     8927
     ]
    },
    "quality-reviewer": {

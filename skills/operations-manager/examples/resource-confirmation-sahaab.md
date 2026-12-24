@@ -68,18 +68,18 @@ Access owners:
 
 | Asset | Owner | Second admin |
 |---|---|---|
-| Instagram | Faisal, operations manager (client) | `account-manager` |
-| Business Profile | Faisal, operations manager (client) | `account-manager` |
-| Google Ads | Faisal, operations manager (client) | `account-manager` |
+| Instagram | Faisal, operations manager (client) | client's own second |
+| Business Profile | Faisal, operations manager (client) | client's own second |
+| Google Ads | Faisal, operations manager (client) | client's own second |
 | folder | `operations-manager` | `account-manager` |
 
 Access grants:
 
 | Asset | Person or agent | Holder | Role | Granted | Expiry |
 |---|---|---|---|---|---|
-| Instagram | `social-media-manager` | agent | editor | 2026-12-21 | - |
-| Business Profile | `social-media-manager` | agent | manager | 2026-12-21 | - |
-| Google Ads | `ppc-specialist` | agent | standard | 2026-12-21 | - |
+| Instagram | `social-media-manager` | agent | editor | 2026-12-21 | end |
+| Profile | `social-media-manager` | agent | manager | 2026-12-21 | end |
+| Google Ads | `ppc-specialist` | agent | standard | 2026-12-21 | end |
 
 ## Start date
 

@@ -36,7 +36,7 @@ manager and the lead doctor.
 
 Form received at the front desk; tag seen in the tool's real-time
 view; redirects tested from a list of nine; sitemap live; staging
-still blocked. Speed read after 28 days of real visits against the
+still blocked. Speed read before handover against the
 2.5 s and 200 ms targets at the 75th percentile [S6509]; none on day one.
 
 ## Rollback

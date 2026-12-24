@@ -36,9 +36,9 @@ invite or a shared login.
   everyone with access [S22].
 - Google Ads: levels run email-only, billing, read-only, standard,
   admin [S25]. Only Admin changes user access, product links and
-  advertiser verification [S25]. Give agency staff Standard; the
-  client keeps Admin plus one agency Admin approved by the Managing
-  Director.
+  advertiser verification [S25]. The client presses
+  Connect; only where none exists is Standard or less asked by hand, never
+  Admin, and it is removed when the order ends.
 - Google Business Profile: one primary owner, owners, managers [S26].
   The client stays primary owner; the agency is manager unless the
   client asks otherwise. A new owner or manager cannot remove others
@@ -153,8 +153,8 @@ review of it.
 What the platform asks of an owner with no admin left (documents,
 waiting time) is not set out in a page this pack has read:
 [unverified]. Take it from the platform's own help page that day and
-tell the client's owner to expect delay. By the end of the week, list
-every client asset with one admin only, and add a second.
+tell the client's owner to expect delay. By the end of the week, tell each
+client whose asset has one admin only to add a second of their own.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

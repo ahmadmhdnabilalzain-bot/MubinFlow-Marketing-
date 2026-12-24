@@ -29,7 +29,8 @@ advice; the agency's counsel and broker confirm duties and cover.
 
 A baseline short enough to be done: named owner for each system;
 multi-factor sign-in on email, ad accounts, banking, code and
-password manager; a password manager with shared vaults per client;
+password manager; a password manager for our own accounts only (no client
+passwords);
 disk encryption on every device; patching within a set time; backups
 tested; access removed on the day someone leaves; clients' data kept
 only as long as the contract says. Personal data duties come from

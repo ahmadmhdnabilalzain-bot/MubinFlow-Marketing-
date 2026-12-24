@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"ef4437658d",
+   "hash":"4ebd9d287c",
    "tags":[
    "frameworks","read","playbooks","access","client","brief","client's",
    "examples"
   ],"sections":[
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
-   [35,2,"Two checks before you write"],
-   [47,2,"Task words, then file"],
-   [75,2,"Operating principles"],
-   [98,2,"Definition of done"],
-   [105,2,"Acting alone"],
-   [126,2,"Escalate"],
-   [135,2,"Router"]
+   [34,2,"Two checks before you write"],
+   [46,2,"Task words, then file"],
+   [74,2,"Operating principles"],
+   [97,2,"Definition of done"],
+   [104,2,"Acting alone"],
+   [125,2,"Escalate"],
+   [134,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -1120,13 +1120,14 @@
   ]},
   {"file":
    "pulse-check.md",
-   "hash":"2dedf586c0",
+   "hash":"a9a2cde227",
    "tags":[
-   "read","signals","client","days","sign","access","record","reports"
+   "read","client","signals","days","sign","access","check","record"
   ],"sections":[
    [1,1,"Pulse check at day 14 and day 45"],
    [12,2,"Signals"],
-   [19,2,"Reading"]
+   [19,2,"Reading"],
+   [27,2,"Choosing"]
   ]},
   {"file":
    "sector-budget-norms.md",

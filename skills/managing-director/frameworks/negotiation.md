@@ -69,7 +69,7 @@ Rule: nothing is conceded alone. Every move is "if you ..., then we
   cancellation, an uncapped liability, exclusivity for free, work
   before the advance, accounts held in the agency's name.
 - **Asked in return**: a longer term, a named single approver, a larger
-  package, earlier payment of the next month, a testimonial, a
+  package, a testimonial, a
   referral, a case-study right, a data-access date.
 - **Log** each exchange in four columns: ask, our trade, their trade,
   status. A log stops the same ask returning in week three.

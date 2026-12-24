@@ -31,8 +31,8 @@ so each is compared on the day.
 - Rule: compare the fee as a total: percentage per charge, fixed fee,
   settlement time, chargeback fee, monthly fee, reserve held back,
   and currency conversion on foreign cards.
-- Starting point: for invoices above AED 10,000 prefer bank transfer;
-  cards suit small packages, where the fee is a few per cent.
+- Every client payment goes through the payment service, so its
+  confirmation is on record; its fee is a cost of the sale.
   [judgment]
 - Depart: card links make sense for a client that insists on paying
   by card; the card fee is our cost, never added to the price.

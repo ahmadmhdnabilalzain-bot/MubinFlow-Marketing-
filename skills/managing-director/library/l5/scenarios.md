@@ -24,7 +24,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
 3. A model or tool price rise of 40 percent from month 2 (also
    covers a vendor switch; see
    [AI agency pricing](../../frameworks/ai-agency-pricing.md)).
-4. Clients pay 60 days late across the book.
+4. The payment service holds or delays payouts across the book.
 5. A platform change that cuts a service's value (a channel's
    reach drops, an ad format closes). Use the platform's own notice
    as the trigger.
@@ -51,7 +51,7 @@ floor: cash must stay above 1.5 months of fixed cost and model cost
    overdraft the owner has opened" [judgment].
 6. Decide the early warning: a monthly line in the
    [agency scorecard](../../templates/agency-scorecard.md) showing
-   top-client share and receivables over 45 days.
+   top-client share and unconfirmed payments.
 7. Revisit twice a year, and when a trigger fires.
 
 ## Reading results

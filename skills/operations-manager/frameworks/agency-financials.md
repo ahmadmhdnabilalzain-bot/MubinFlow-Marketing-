@@ -114,7 +114,7 @@ Operations never re-prices; it reports the gap with the method.
    [utilisation](utilisation-queues.md). Done when the agency lines
    equal the sum of the client lines plus overhead.
 5. **Concentration and cash.** Share of fees from the largest client
-   and the largest three; invoices older than the payment term; days
+   and the largest three; orders still unpaid; days
    to collect. Done when any client above one fifth of fees, or any
    invoice more than 30 days past term, is named with an owner [judgment].
    Late payment goes to the account manager and the Managing Director,

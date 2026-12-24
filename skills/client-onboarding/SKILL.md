@@ -29,8 +29,7 @@ document. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a proposal may name one only
 as an upsell, marked as such, from the services we sell (website, logo and brand
 kit, social content, SEO and GEO, paid ads with replies). What blocks work
-is settled in the interview while it is open; after it closes, assume it
-from the record and label it.
+is settled in the open interview; after it, assume from the record, labelled.
 
 ## Two checks before you write
 

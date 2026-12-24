@@ -38,7 +38,7 @@ December year-end and a quarterly VAT period ending 31 March.
 - Tax invoices: issued within 14 days of the supply, with the required
   contents [S34]; check the month's invoices against the list.
 - Access review (see [access review](../checklists/access-review.md)).
-- Chase invoices older than the payment term (account manager).
+- Check unpaid orders: no work starts on them (account manager).
 
 ### Registrations to hold
 

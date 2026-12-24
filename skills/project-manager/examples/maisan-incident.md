@@ -35,6 +35,6 @@ or an apology; honouring free delivery on the 29 orders (29 x AED 35 =
 AED 1,015 of delivery cost) is the client's call; the agency posts
 nothing and phones no customer. Restart: corrected copy through the gate,
 every Arabic threshold in the account matched to the offer sheet,
-Account Manager's go. Review within 5 working days, no blame: cause is a
+the client's yes. Review within 5 working days, no blame: cause is a
 gate gap (threshold not matched to the sheet); new check, numbers read
 twice by two automated readers.

@@ -3,9 +3,9 @@
 Verified: 2026-12-13. Read when an invoice is late, a client disputes
 quality or scope, a contract needs a forum clause, or a buyer's paper
 names a court or an arbitration centre. Payment in advance is final
-(4qr), so most months need none of this; it matters for new orders
-not yet paid, inherited accounts, pass-through lines and large buyers on
-terms. Facts about the agency's cash are in [pipeline and cash flow](
+(4qr), so most months need none of this; it matters for inherited
+accounts and pass-through lines. An order not yet paid starts no work. Facts
+about the agency's cash are in [pipeline and cash flow](
 pipeline-and-cash-flow.md).
 
 Map: "Chase ladder" for the first 30 days; "Delay interest"; "The
@@ -22,7 +22,7 @@ same message what it will do the day the money arrives.
 - Day 14: written notice of suspension of the unpaid item; delay
   interest is stated from here.
 - Day 21: formal demand letter (see below), copy to the named approver.
-- Day 30: work on the account paused in full; client accounts stay
+- Day 30: the unpaid order stays unstarted; client accounts stay
   theirs.
 - Day 45: evidence file complete; legal route chosen (below).
 
@@ -131,8 +131,8 @@ Fit the claim and the counterpart; do not copy the other side's paper.
 
 Why not the others goes in one line in the deal memo.
 
-Worked case: Hadiqa Organics (fictional) owes AED 33,000 for an unpaid
-new order, 40 days late. The agency sends the day-21 demand with five
+Worked case: Hadiqa Organics (fictional) has an unpaid new order of AED
+33,000: no work has started on it. The agency sends the day-21 demand with five
 days to pay, pauses work on day 30, and on day 45 files for a payment
 order with the SOW, the request-routing approval email and the invoice.
 No instalments are offered and the sum is not reduced; the message

@@ -4,7 +4,7 @@ Verified: 2026-12-13
 
 Read when work needs a supplier (a venue, a printer, a media owner, a
 paid tool; new spend by the agency needs the owner), or a
-price is being negotiated with a supplier or a client. Booking steps
+price is being negotiated with a supplier. Booking steps
 are in [supplier booking](../../playbooks/supplier-booking.md); this
 file is the buying method, the order and the payment shape.
 
@@ -105,8 +105,8 @@ Prepare before writing:
 4. A limit you will not pass, set before talking.
 
 Rules: trade, do not give. A concession is always paid by one in
-return: a longer usage term for a lower fee; a firm date for a larger
-deposit. Put every agreed point in writing the same day.
+return: a longer usage term for a lower supplier fee; a firm date for a
+better supplier rate. Put every agreed point in writing the same day.
 
 Trap: negotiating price only. Rights and dates are cheaper to trade
 than money.

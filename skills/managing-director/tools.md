@@ -12,10 +12,10 @@ vendor's page before relying on one.
 - Settings that matter: invoice numbering unique and sequential; the
   client's name and licence on every invoice, no tax line (4ru); AED
   as base currency; invoice fields as in [UAE angle](uae.md);
-  separate ledger lines for fees and pass-through; automatic reminders
-  on the chase ladder dates in [collections and disputes](
+  separate ledger lines for fees and pass-through; reminders for orders
+  awaiting payment, as in [collections and disputes](
   frameworks/collections-and-disputes.md).
-- Reports: ageing (30, 45, 60 days), revenue by client, margin by
+- Reports: unpaid orders, revenue by client, margin by
   client, cash forecast 6 weeks.
 - API: most tools can export invoices, payments and contacts; use read
   access for the scorecard, never let an agent post payments.

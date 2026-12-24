@@ -79,7 +79,7 @@ Form, in order:
    title of the sender.
 
 Rules: address the most senior person first; one request per
-paragraph; no price beyond the two content packages; no
+paragraph; no price figure; no
 claim of work the agency does not have; no discussion of any
 payment to a third party in the letter beyond the neutral line in
 [anti-bribery](anti-bribery-and-intermediaries.md). Send a plain

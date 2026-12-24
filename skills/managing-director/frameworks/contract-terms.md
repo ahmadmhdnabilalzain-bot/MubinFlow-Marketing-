@@ -5,8 +5,9 @@ agreement (MSA), a statement of work (SOW), a new order, an exit or a
 handover. The agency's standing rules bind every option here: payment in
 advance is final, one free round per social piece and two on a website
 or logo, fixed term and no auto-renewal
-(4qr); price is the owner's fixed price and no discount (4ml); nothing goes
-to the owner (4gi). Where a rule below would breach one of those, the
+(4qr); price is the owner's fixed price and no discount (4ml); only money given
+back, a sum waived or law reaches the owner (4gi). Where a rule below would
+breach one of those, the
 standing rule wins and the clause is redrafted, never dropped silently.
 
 Map: for the structure of the paper, read "Structure" and "Choosing a
@@ -106,7 +107,7 @@ alternatives do not fit.
   content, reporting, community work. Fits: predictable load. Misfit:
   uncertain scope; a package with uncounted work becomes a free-for-all.
 - **Project SOW with milestones**: build work with an end (website,
-  campaign, film). Fits: fee tied to dated deliverables, new orders
+  campaign, film). Fits: dated deliverables, paid in full in advance, new orders
   clean. Misfit: ongoing management.
 - **Framework agreement with call-off orders**: a large buyer with a
   procurement team that wants a rate schedule and orders as needed. The
@@ -157,7 +158,7 @@ and no refund of work in progress (4qr). That shapes every clause:
 
 - **No termination for convenience** by either side. A mutual exit is
   still a cancellation right, so decline it in one sentence and offer
-  the nearest alternative: a shorter fixed term, fees by milestone, or
+  the nearest alternative: a shorter fixed term, or
   renewal as a new agreement.
 - **Termination for material breach** only after written notice and a
   cure period of 10 working days `[judgment]`. Non-payment of an advance
@@ -172,8 +173,8 @@ and no refund of work in progress (4qr). That shapes every clause:
   clause survive the end.
 - **Handover on expiry**: within 5 working days, the client receives
   final files in the agreed formats, account ownership transfers (ad,
-  analytics, social, domain: the client owns them from day one), a
-  credentials list moved to the client's own password manager, a
+  analytics, social, domain: the client owns them from day one), our
+  connections ended (we hold no client password), a
   one-page status of live work. Nothing is held back for a dispute
   about fees: the client's accounts are never hostage, and the agency
   never accepts accounts it would have to hold in its name.

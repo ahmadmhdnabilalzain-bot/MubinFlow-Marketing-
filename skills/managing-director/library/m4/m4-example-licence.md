@@ -2,7 +2,8 @@
 
 Verified: 2026-12-14
 
-Invented agency: Noor Digital, Dubai, nine people. It wants to offer
+Advice only: we sell no hosting. Invented agency: Noor Digital, Dubai, nine
+people. It wants to offer
 clients a hosted booking-and-reminder service built on a workflow tool,
 modify its project tool, and put its own logo on a signature tool. The
 managing director fills the plan and runs

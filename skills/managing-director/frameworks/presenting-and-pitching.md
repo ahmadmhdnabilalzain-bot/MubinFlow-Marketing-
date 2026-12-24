@@ -38,7 +38,7 @@ proposal-and-sow-anatomy.md).
 ## Price script
 
 Anchor to value, then fee, then what it excludes: "The goal is worth
-about AED X a month to you. The fee for this scope is AED Y, media of
+about AED X a month to you. The price is shown before anything is paid, media of
 AED Z is paid by you directly to the platform, and it starts when
 access is in place." Pause. Do not fill the silence.
 

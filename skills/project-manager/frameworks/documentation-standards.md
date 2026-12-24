@@ -66,7 +66,8 @@ cut it.
   two days. Regenerate.
 - Loose agreements: a client "yes" outside the app with no record.
   Ask for it in writing the same day; silence approves only a social
-  post (48 hours), never a website, logo, brief or payment.
+  post (48 hours), never a regulated client's, a website, logo, brief or
+  payment.
 - Sensitive files in open folders: access lists and credentials never
   go into the plan or the tracker text.
 

@@ -51,7 +51,7 @@ Largest share 27%; above the 25% cap: Daleel Home Care.
 | Client | Health | Reason | Next action |
 |---|---|---|---|
 | Daleel Home Care | R | 27% share; hours over plan | new sheet, cut scope |
-| Rimal Roastery | A | rework past the two rounds | new orders, paid first |
+| Rimal Roastery | A | rework past the one round | new orders, paid first |
 | Sahaab Skin Clinic | A | late invoice; claims review | write to the signer |
 | Tharwa Advisory | G | on plan | none |
 | Fifth client | G | on plan | none |

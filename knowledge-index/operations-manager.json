@@ -430,10 +430,10 @@
   ]},
   {"file":
    "resource-confirmation-sahaab.md",
-   "hash":"9f0f04d084",
+   "hash":"780b839150",
    "tags":[
-   "month","client","account-manager","director","project-manager",
-   "tools","agent","hours"
+   "month","client","director","project-manager","second","tools","agent",
+   "hours"
   ],"sections":[
    [1,1,"Resources confirmed for a client (resource-confirmation)"],
    [10,2,"People"],
@@ -468,7 +468,7 @@
   ]},
   {"file":
    "sop-daleel.md",
-   "hash":"606dbc554a",
+   "hash":"33f38c87d2",
    "tags":[
    "budgets","capacity","campaigns","stop","change","done","hours",
    "steps"
@@ -514,9 +514,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "access-management.md",
-   "hash":"64e277878b",
+   "hash":"38bebb4230",
    "tags":[
-   "access","admins","accounts","client","owner","assets","person",
+   "access","accounts","admins","client","owner","assets","person",
    "tokens"
   ],"sections":[
    [1,1,"Access management"],
@@ -530,20 +530,20 @@
   ]},
   {"file":
    "ad-account-risk.md",
-   "hash":"9e78b0aaa8",
+   "hash":"9eda28baf5",
    "tags":[
    "account","appeal","client","review","done","page","payment","through"
   ],"sections":[
    [1,1,"Ad account and page risk"],
    [10,2,"What triggers action"],
    [30,2,"Prevention"],
-   [49,2,"If an account is restricted or suspended"],
-   [78,2,"Detection and monitoring"],
-   [87,2,"When the standard move is wrong"]
+   [50,2,"If an account is restricted or suspended"],
+   [79,2,"Detection and monitoring"],
+   [88,2,"When the standard move is wrong"]
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"35d15b4091",
+   "hash":"47999832fc",
    "tags":[
    "margin","hours","cost","client","fees","monthly","cent","delivery"
   ],"sections":[
@@ -618,10 +618,10 @@
   ]},
   {"file":
    "business-continuity.md",
-   "hash":"ea81b3f155",
+   "hash":"032a572839",
    "tags":[
-   "admins","client","recovery","owner","asset","account","backup",
-   "manager"
+   "admin","client","recovery","owner","asset","account","backup",
+   "client's"
   ],"sections":[
    [1,1,"Business continuity"],
    [16,2,"Terms"],
@@ -662,7 +662,7 @@
   ]},
   {"file":
    "corporate-admin-calendar.md",
-   "hash":"a34dc84ccc",
+   "hash":"74e1a80e12",
    "tags":[
    "date","accountant","calendar","monthly","corporate","january",
    "agency","days"

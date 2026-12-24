@@ -50,8 +50,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 
 - Scheduling is inside the social content package, with no price of
   its own (4ul). Ads management is separate and quoted nowhere yet
-  (4un); ad spend is the client's own, never on our invoice. Only the
-  two content packages have a told price; all other prices are held
+  (4un); ad spend is the client's own, never on our invoice. No price is
+  set yet for any service (5ca); all prices are held
   until real cost is measured (4vf).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages (4hi, 4wn): 16 pieces a period (4 posts,
@@ -74,8 +74,8 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   released at the client's release level, with one free
   round on a social piece (5ba), two on a website or logo (4qr).
   A changed brief after approval is a new sheet.
-- Unused pieces lapse at period end; a carry-over of one period is the
-  most to offer. [judgment]
+- Unused pieces lapse at period end; nothing is carried over
+  or credited. [judgment]
 
 ## 2b. When a brief gives other costs
 

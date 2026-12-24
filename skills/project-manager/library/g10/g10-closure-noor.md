@@ -21,7 +21,7 @@ on 1 August is noted.
 ## Final account
 
 - Fee AED 96,000 paid in full up front (invented); extra work as new
-  orders, AED 8,500; total fee AED 104,500.
+  orders, each paid first.
 - Client-paid items, listed with receipts, AED 12,300.
 - Supplier orders AED 31,200; invoices reconciled to orders; one
   supplier invoice AED 1,500 above its order: held, the supplier asked
@@ -38,8 +38,8 @@ the client's marketing manager.
 
 ## Access and lessons
 
-Platform seats of two departed client staff revoked on 2027-09-12 and
-recorded. Lessons entered: three (approval delegate missing in week
+The client removed two departed staff's seats on 2027-09-12. Lessons entered:
+three (approval delegate missing in week
 nine; permit started late; supplier order issued after a verbal
 go-ahead), each with a figure and a playbook it changes.
 

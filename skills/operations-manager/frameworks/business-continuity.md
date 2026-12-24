@@ -25,7 +25,7 @@ for Banks". Exact clauses (review interval, change steps):
 ## Asset classes and targets [judgment]
 
 - Client ad accounts, pages, analytics: not backed up by the agency
-  (the client owns them); protect by second admins and exports.
+  (the client owns them); protect by the client's own second admin and exports.
   Weekly export of campaign structure and monthly of reports.
   RTO: day 1 to regain admin; RPO one week.
 - Agency work files (briefs, assets, drafts): daily backup, RPO 24
