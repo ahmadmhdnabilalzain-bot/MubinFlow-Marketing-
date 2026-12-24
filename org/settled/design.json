@@ -346,6 +346,15 @@
 "line": 17,
 "says": "The concept list holds 8 to 12 lines; three were built.",
 "becomes": "Five were built (4hm)."
+},
+{
+"file": "skills/document-shapes/logo-routes.json",
+"line": 599,
+"says": "The document shape accepts two routes.",
+"becomes": [
+"Five (owner 4hm); raise the minimum or say when fewer is",
+"allowed."
+]
 }
 ]
 },
