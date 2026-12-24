@@ -54,11 +54,10 @@ export function inOrderJob(o, ports) {
 
 /** The `parts` port of one order's film. `o`:
  * { job, jobsRoot, dir, ask? }. */
-export function partsPorts(o) {
+export function partsPorts(o, judges = filmJudges(o)) {
   const own = { job: o.job, dir: o.dir, ratio: '9:16', d: { ask: o.ask },
     model: pictureModel('cast', SIZE) };
   const seat = seatOf(o.job, own.d);
-  const judges = filmJudges(o);
   return inOrderJob(o, {
     price: PRICE.picture,
     async write(task) {
@@ -92,12 +91,17 @@ export function partsPorts(o) {
       const seen = [];
       for (const t of takes) seen.push({ model: t.model,
         seen: await judges.watch(t.file) });
+      const names = JSON.stringify(takes.map((t) => t.model));
       const r = await judges.ask({ step: 'judge',
         task: `${forCall({ declared: ['film-prepare'] }).block}\n\nJudge the `
           + 'test take against the cast sheet and place in the pictures: '
           + 'face, light and acting. A viewer wrote what each model\'s take '
           + `shows: ${JSON.stringify(seen)}. The shot: ${JSON.stringify(shot)}.`
           + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
-          + `${JSON.stringify(takes.map((t) => t.model))}} only.`, files:
-          refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) }); return
-          json(r.text); }, scene: (a) => scene(seat, a), }); }
+          + `${names}} only.`,
+        files: refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) });
+      return json(r.text);
+    },
+    scene: (a) => scene(seat, a),
+  });
+}

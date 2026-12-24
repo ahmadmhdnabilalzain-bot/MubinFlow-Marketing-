@@ -10,7 +10,8 @@ import { header } from './lib/genfilm-prepared-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { RECORD } from './lib/social-genfilm-models.mjs';
 import { readMade, madeFile } from './lib/social-genfilm-prepared.mjs';
-import { inOrderJob } from './lib/social-genfilm-parts-ports.mjs';
+import { inOrderJob, partsPorts }
+  from './lib/social-genfilm-parts-ports.mjs';
 import { usageContext } from './lib/usage.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'rfp-'));
@@ -125,3 +126,15 @@ test('lead candidates that passed are kept over a hold', async () => {
   assert.equal(again.of('picture').filter((l) => l.arg.kind === 'cast'
     && !l.arg.refs?.length).length, 1);
 });
+
+test('the real verdict door answers with what the judge said',
+  async () => {
+    const said = { pass: true, judged: 'the face holds',
+      moreReal: 'happy_wan' };
+    const ports = partsPorts({ job: 'C-0001-J001', jobsRoot: tmp(),
+      dir: tmp() }, { watch: async () => 'a man at a table',
+      ask: async () => ({ text: JSON.stringify(said) }) });
+    const got = await ports.verdict({ takes: [{ model: 'happy_wan',
+      file: 'x.mp4' }], refs: [Buffer.from('p')], shot: {} });
+    assert.deepEqual(got, said);
+  });
