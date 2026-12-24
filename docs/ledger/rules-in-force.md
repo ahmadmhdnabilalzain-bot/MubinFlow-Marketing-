@@ -2716,3 +2716,6 @@ replaced is left out. The full entry is in LEDGER.md
 - 5bt: the opening of mubinflow.ae is live 3D, its light made in advance, with a
   lighter version for weak phones; the owner tries it on an ordinary laptop and
   phone before the rest of the site is built.
+- 5bu: after the client's pick no step asks or waits for the client's ideas;
+  every choice still open is made by a named agent, from the brief, the pick and
+  the pool, with its reason on record; the depth of 5bb is chosen with the pick.

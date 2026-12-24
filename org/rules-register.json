@@ -30269,6 +30269,37 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5bu",
+   "source": {
+    "ledger": "5bu",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I was the one who told you about the 3D. Customers will ",
+    "not be chatting with you that far because at that part ",
+    "already you would have taken the payments from them, and ",
+    "then the agents will continue the rest of the process till ",
+    "they deliver the website ... they have collected all the ",
+    "information they want, they showed the concept, the client ",
+    "selected. So after that, it's purely the agents working ",
+    "with each other. So definitely, this has to be thought of ",
+    "and programmed properly with the right ste"
+   ],
+   "applies": [
+    "3D",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The depth is chosen with the pick; a test fails on a step ",
+    "after the pick that asks the client; blind runs prove the ",
+    "plan alone."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

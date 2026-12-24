@@ -1269,7 +1269,8 @@
   "5bq": "all",
   "5br": "all",
   "5bs": "all",
-  "5bt": "lead"
+  "5bt": "lead",
+  "5bu": "all"
  },
  "card": {
   "3g": [
@@ -2406,6 +2407,10 @@
   "5bs": [
    "A product's screen must show a stranger what it does, never a bare",
    "crop; a site concept names what the visitor does and what moves."
+  ],
+  "5bu": [
+   "After the client's pick never ask or wait for their ideas: decide",
+   "from the brief, the pick and the pool, and record the reason."
   ]
  },
  "more": {

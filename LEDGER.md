@@ -5219,3 +5219,14 @@ The owner's words are in
   opening of mubinflow.ae is live 3D, its light made in advance, with a
   lighter version for weak phones; the owner tries it on an ordinary
   laptop and phone before the rest of the site is built.
+- **5bu** (2026-12-24) Owner: "I was the one who told you about the 3D.
+  Customers will not be chatting with you that far because at that part
+  already you would have taken the payments from them, and then the agents
+  will continue the rest of the process till they deliver the website ...
+  they have collected all the information they want, they showed the
+  concept, the client selected. So after that, it's purely the agents
+  working with each other. So definitely, this has to be thought of and
+  programmed properly with the right steps." Rule: after the client's
+  pick no step asks or waits for the client's ideas; every choice still
+  open is made by a named agent, from the brief, the pick and the pool,
+  with its reason on record; the depth of 5bb is chosen with the pick.

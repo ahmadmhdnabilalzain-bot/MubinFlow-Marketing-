@@ -1339,5 +1339,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bu",
+  "grade": "partial",
+  "unit": "w-live-3d-step",
+  "plan": [
+   "The depth is chosen with the pick; a test fails on a step after",
+   "the pick that asks the client; blind runs prove the plan alone."
+  ],
+  "files": [
+   "tools/lib/card-path.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

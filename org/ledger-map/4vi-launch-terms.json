@@ -1603,5 +1603,14 @@
    "docs/briefs/w-site-3d.md"
   ],
   "why": "the opening is being built on its own branch"
+ },
+ {
+  "id": "5bu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/card-path.mjs"
+  ],
+  "why": "the planning step and the unaided run are being built"
  }
 ]

@@ -118,6 +118,10 @@ fixed guides plus at most 12 passages picked by words, and his own
 concept's text brings none on 3D. Four additions sent to 2dA6N: choice
 by meaning, tool by job, a scene of its own, a playable trial first.
 
+11:50Z: LEDGER 5bu: after the client's pick the agents finish alone.
+2dA6N proves its step with blind runs (his walk-in idea taken out);
+2en9p lists every place where the run from pick to site needed a person.
+
 ## Where each step stands (sessions: prefix session_013JoX)
 
 1. AUDIT. DONE at 11:01Z: `node tools/line-audit.mjs status` exits 0 on
@@ -261,7 +265,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5bu. A push of notes alone carries [skip ci].
+- Next ledger number: 5bv. A push of notes alone carries [skip ci].
 
 ## Services and keys (they do not move with the account)
 
