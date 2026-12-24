@@ -40,6 +40,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-build-maker.mjs', call: 'build maker',
     needle: 'orderContext(ctx.order)' },
+  { file: 'tools/lib/website-motion-maker.mjs', call: '3D scene writer',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/site-seat.mjs', call: 'website document writers',
     needle: 'sharedTask(ctx, spec)' },
   { file: 'tools/lib/gen-loop-chat.mjs', call: 'chat review (4ty)',

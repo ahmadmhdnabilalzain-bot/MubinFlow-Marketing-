@@ -1,6 +1,10 @@
 # Muse Video 2.0: what the maker says and what is only reported
 
-Verified: 2026-12-21
+Verified: 2026-12-24
+
+Meta's present prompting page holds where it and the older cookbook
+disagree. Writers are handed one text, the whole guide
+(docs/benchmarks/makers/video-muse.md); this page is for reading.
 
 Read before writing or judging any Muse Video 2.0 request. Facts are
 marked: `official` means Meta's own prompting guide or announcement
@@ -35,10 +39,11 @@ Our own words throughout; no text is copied.
 
 - About 10 s is the sweet spot for quality and following the prompt.
   official
-- Up to about 12 s: one take. 13 to 29 s without dialogue: one take,
-  never chopped into chunks. 13 to 30 s with dialogue: one take,
-  review, repair the second half if needed. Over 30 s: a 20 to 30 s
-  opening, then 8 to 10 s extensions. official
+- Up to about 12 s: one take. 13 to 20 s: one take too, but with
+  dialogue several clips are safer. Over 20 s: split, each part
+  continuing the last. official
+- A film is built from short shots cut in the edit (our film method);
+  these figures bound one request, not the film.
 - A long single take suits one continuous action with few beats. With
   many beats it drops shots, adds cuts and reorders events. official
 - At 20 s or more a jump cut can appear; ask "one continuous shot, no

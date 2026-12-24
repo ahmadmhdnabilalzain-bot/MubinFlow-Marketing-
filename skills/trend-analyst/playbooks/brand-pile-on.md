@@ -6,7 +6,7 @@ The morning scan, or any read, finds the client's name, tagline,
 product or advert at the centre of a fast-spreading format that is
 mocking or accusing it. The client is the subject, not a trend. Output:
 a `HOLD` alert inside the hour, the read table, the read schedule and
-the stand-down figure. This is the hold-and-phone route of the
+the stand-down figure. This is the hold route of the
 [sensitivity screen](../frameworks/sensitivity-screen.md), applied to a
 brand, with figures.
 

@@ -8,12 +8,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
-import { PRICE, PAIR_TAKE_USD, SECOND } from './social-genfilm-price.mjs';
-import { FRAMINGS } from './social-genfilm-models.mjs';
+import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
 import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
 import { countCall } from './social-genfilm-calls.mjs';
 import { directorFaults } from './social-genfilm-director.mjs';
+import { FRAMINGS } from './social-genfilm-models.mjs';
 
 /** One repair after the first ask, and one more. */
 const REPAIRS = 2;

@@ -14,7 +14,7 @@ export function make(ext: string, args: string[]): string {
 }
 
 export const video = (size: string, rate: number, secs: number) =>
-  ["-f", "lavfi", "-i", `testsrc=size=${size}:rate=${rate}:`
+  ["-f", "lavfi", "-i", `testsrc2=size=${size}:rate=${rate}:`
     + `duration=${secs}`];
 export const tone = (secs: number, hz = 48000) =>
   ["-f", "lavfi", "-i", `sine=frequency=440:sample_rate=${hz}:`

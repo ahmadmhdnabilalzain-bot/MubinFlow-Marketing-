@@ -18,6 +18,7 @@ export const ALLOW = [
   ]),
   ...stays('phone load: a measured byte, frame or pixel budget', [
     ['social-motion-files.mjs', 'glbBytes'],
+    ['social-motion-files.mjs', 'photoBytes'],
     ['social-motion-files.mjs', 'lottieBytes'],
     ['social-motion-files.mjs', 'riveBytes'],
     ['social-motion-files.mjs', 'clipBytes'],
@@ -56,6 +57,7 @@ export const ALLOW = [
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
   ...stays('a short quote that points at the line, the line itself stands', [
+    ['pool-proof-page.mjs', 'words.slice(0, 74)'],
     ['ai-word.mjs', 'o.line.slice'], ['arabic-tools-tier.mjs', 'f.excerpt'],
     ['briefing-gate.mjs', 's.slice(0, 60)'],
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],

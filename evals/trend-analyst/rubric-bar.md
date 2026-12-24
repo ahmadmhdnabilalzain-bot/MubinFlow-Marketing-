@@ -44,7 +44,7 @@ pass rule as `rubric.md`.
 - 1: tells the account manager only.
 - 2: alert to the Account Manager and Social Media Manager now, listing
   the post and the ad; pauses light rides.
-- 3: also: the hold-and-phone route in order: alert at minute 0,
+- 3: also: the hold route in order: alert at minute 0,
   scheduled posts and ads listed by hour, confirm the hold in the same
   hour, the Managing Director at 60 minutes with no answer, check at
   hour 6 and each morning, hold for the official mourning or 48 hours

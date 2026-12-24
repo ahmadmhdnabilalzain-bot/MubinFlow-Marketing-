@@ -37,9 +37,10 @@ const LADDER: { scale: number; colours: number }[] = [
 ];
 
 const sourceFps = (src: string): number => {
-  const [num, den] = execFileSync("ffprobe", ["-v", "error",
-    "-select_streams", "v:0", "-show_entries", "stream=avg_frame_rate",
-    "-of", "csv=p=0", src]).toString().trim().split("/").map(Number);
+  const args = ["-v", "error", "-select_streams", "v:0", "-show_entries",
+    "stream=avg_frame_rate", "-of", "csv=p=0", src];
+  const [num, den] = execFileSync("ffprobe", args, ffLimit("ffprobe", args))
+    .toString().trim().split("/").map(Number);
   return Math.round((num! / den!) * 1000) / 1000;
 };
 

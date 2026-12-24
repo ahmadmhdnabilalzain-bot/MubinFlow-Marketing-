@@ -101,13 +101,6 @@
    ],
    ["MAKER"],
    [
-    "skills/media-generation/muse-prompting.md",
-    "Writing the prompt",
-    "Sound",
-    "People, props and continuity",
-    "Realism habits"
-   ],
-   [
     "skills/media-generation/photographed-people.md",
     "Kinds of picture",
     "Character sheet first"
@@ -186,8 +179,7 @@
   ]
  },
 "notFor": {
-  "skills/media-generation/muse-prompting.md": "happy|wan"
- },
+   },
  "makers": [
   [
    "flux.?3",
@@ -291,6 +283,10 @@
  },
  "defaultModel": {"picture": "nano_banana_3", "film": "muse_video_2_0"},
  "notRead": [
+  {
+   "why": "replaced by the maker's whole guide (5aw): one text",
+   "files": ["skills/media-generation/muse-prompting.md"]
+  },
   {
    "why": "replaced by the maker's whole guide (5aw); Wan 3.0 is not allowed",
    "files": [

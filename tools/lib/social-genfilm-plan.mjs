@@ -24,9 +24,9 @@ import { extendFaults, sourceSeconds }
 // size is checked where the prompt is built (media-gen).
 export const LIMITS = { totalSeconds: 60, minShot: 2, maxShot: 8 };
 const LANGS = ['en', 'ar'];
-/** A dubbed spoken shot is at least what the re-timing model takes
- * (media-gen relipLimits().min, kept equal by a test). */
-export const DUB_MIN = 4;
+/** Why `dub` is refused (org/settled/README.md, lip movement). */
+export const DUB_REFUSED = '`dub` is refused: no tool moves a mouth on '
+  + 'a finished clip; make the other language as its own film';
 
 /** Added to the speaker's picture prompt: the face measure and the
  * voice binding both need exactly one face in the reference. */
@@ -79,8 +79,7 @@ function shotFaults(s, i, lang) {
  * Free: nothing is sent, nothing is read. */
 export function filmRefusal(film) {
   if (!film || typeof film !== 'object' || !Array.isArray(film.shots)) {
-    return ['`film` is { speaker?, shots: [{ scene, seconds, line? }], '
-      + 'dub? }'];
+    return ['`film` is { speaker?, shots: [{ scene, seconds, line? }] }'];
   }
   const long = overLong(film, 'film');
   if (long.length) return long;
@@ -101,11 +100,7 @@ export function filmRefusal(film) {
     ...refsFaults(film), ...extendFaults(film)];
   out.push(...takesFaults(film), ...scoreFaults(film),
     ...assemblyFaults(film));
-  const set = film.dub !== undefined;
-  if (set && !LANGS.includes(film.dub)) out.push('dub is "en" or "ar"');
-  if (set && LANGS.includes(film.dub) && film.dub === lang) out.push(
-    'dub is another language than the speaker\'s voice');
-  if (set && !spoken) out.push('only a spoken shot can be dubbed');
+  if (film.dub !== undefined) out.push(DUB_REFUSED);
   const plan = out.length ? null : planShots(film);
   if (plan && plan.total > LIMITS.totalSeconds) out.push('the film is '
     + `${plan.total} s at the longest; ${LIMITS.totalSeconds} s is the `

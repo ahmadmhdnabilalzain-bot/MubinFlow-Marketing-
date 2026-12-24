@@ -1,10 +1,10 @@
-# Questions: trend-analyst, the quote flow (14 Dec)
+# Questions: trend-analyst, the order flow (14 Dec)
 
 Factual questions an agent must answer from the pack.
 
 ### Q1
 How often is the stored top five of a category refreshed, and who signs?
-Monthly, or at once when a quote meets an entry older than 45 days; the
+Monthly, or at once when an order meets an entry older than 45 days; the
 marketing-strategist is the one reviewer and signer. File:
 `playbooks/refresh-category-rivals.md`.
 

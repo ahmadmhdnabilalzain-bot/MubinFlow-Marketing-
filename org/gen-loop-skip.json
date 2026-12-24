@@ -189,8 +189,7 @@
   {
    "why": "typed fal operations: the loop's render port (a test guards)",
    "files": [
-    "packages/media-gen/src/dialogue-shot.ts",
-    "packages/media-gen/src/dub-relip.ts"
+    "packages/media-gen/src/dialogue-shot.ts"
    ]
   },
   {
@@ -201,6 +200,12 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "builds the symbol's picture request; sends nothing",
+   "files": [
+    "tools/lib/logo-symbol.mjs"
+   ]
+  },
   {
    "why": "reads a client's comments or files; a read",
    "files": [

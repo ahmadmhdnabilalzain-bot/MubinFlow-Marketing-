@@ -37,7 +37,7 @@ References it is judged beside: ui.shadcn.com, radix-ui.com,
 
 ## Reference sites
 
-7 references are judged beside a ui-component, in 1 sectors (software). Read
+7 references are judged beside a ui-component, in 1 sector (software). Read
 only your job's sector in the [reference notes](reference-notes.md), and for
 video the owner films; every reference there is studied, never a favourite
 few.

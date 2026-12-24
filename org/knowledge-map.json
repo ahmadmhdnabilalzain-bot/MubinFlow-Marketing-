@@ -3073,54 +3073,6 @@
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-in-approved-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-one-off-campaign`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `go-live-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `send-above-release-gate`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `restart-sends-or-flows`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
-   "item": "#### `use-new-segment-for-send`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
    "item": "#### `upload-audience-or-outcomes-to-ad-platform`",
    "services": [
     "social-campaigns"
@@ -3272,7 +3224,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `released-content-calendar`",
    "services": [
     "social-content"
@@ -3280,15 +3232,7 @@
    "why": "social-media-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `approved-message-flow`",
-   "services": [
-    "social-campaigns"
-   ],
-   "why": "crm-email-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `reply-rules`",
    "services": [
     "social-campaigns"
@@ -3296,7 +3240,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `budget-and-bid-limits`",
    "services": [
     "seo-geo",
@@ -3305,7 +3249,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `budget-move-limits`",
    "services": [
     "social-campaigns"
@@ -3313,7 +3257,7 @@
    "why": "performance-lead's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `released-paid-plan`",
    "services": [
     "seo-geo",

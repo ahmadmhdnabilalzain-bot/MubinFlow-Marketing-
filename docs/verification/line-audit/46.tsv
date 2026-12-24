@@ -86,12 +86,12 @@ skills/web-developer/library/tools/install-allowlist.md	64	dfed3e3aeefe	-	0	Limi
 skills/web-developer/library/tools/media-make.md	92	ccf03ba603e4	2ba9a94a77c2	1	Calls make for planned art, two attempts at most
 skills/web-developer/library/tools/media-render.md	85	9ff10a7e0bd0	-	0	Renders 3D stills, drafts, finals and GLB models
 skills/web-developer/library/tools/shot-source.md	130	d591297fef87	-	0	Writes the 3D shot JSON the renderer accepts
-skills/web-developer/library/tools/site-check.md	100	c8d046b3e9e0	-	0	Runs mechanical page checks at widths with pictures
-skills/web-developer/library/tools/site-look.md	65	29cef73eacc7	-	0	Looks at one page and reports measured facts
+skills/web-developer/library/tools/site-check.md	98	c114366d665a	-	0	run mechanical page checks and read their evidence
+skills/web-developer/library/tools/site-look.md	65	960e80ef6168	-	0	look at one allowed page with measured facts
 skills/web-developer/library/tools/site-speed.md	45	86831231c0ea	-	0	Reads lab and field speed of a live page
 skills/web-developer/library/tools/site-survey.md	43	26dd9b308022	-	0	Reads what intake already saw of a client site
 skills/web-developer/library/tools/site-workspace.md	110	c12e17bc8bfd	-	0	Writes, installs, builds and previews the site
-skills/web-developer/library/tools/web-capture.md	51	2b8c683b47b9	-	0	Captures allowed pages at phone and desktop sizes
+skills/web-developer/library/tools/web-capture.md	51	f1c3689be8f4	-	0	capture pictures of allowed pages at chosen widths
 skills/web-developer/library/tools/web-read.md	53	ec649bc35a13	-	0	Reads public pages as text, maps or crawls them
 skills/web-developer/library/w3/first-frame-and-gates.md	254	55125c3ee0fb	-	0	Makes the first screen a usable poster before scenes
 skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md	159	aa6aec702339	0e94449feee2	2	Keeps words in HTML for both languages above canvas
@@ -118,7 +118,7 @@ skills/web-developer/library/w2/index.md	28	af7bbe98350e	-	0	Points to each moti
 skills/web-developer/library/w2/open-twins.md	169	c915787dbf76	378db9874991	1	Builds pinned and sideways stories with Motion and sticky
 skills/web-developer/library/w2/page-transitions.md	187	84ee5538fee4	c8f0927db18f	1	Climbs the page transition ladder, keeping scenes alive
 skills/web-developer/library/w2/playbook-case-study.md	133	98e2096868aa	c9d5787b0575	1	Builds a portfolio whose card grows into the next page
-skills/web-developer/library/w2/playbook-story-scroll.md	155	f2ff3a5f6235	d78821e6abd0	1	Builds a beat-by-beat launch story, static layout first
+skills/web-developer/library/w2/playbook-story-scroll.md	157	c7db07bbc436	-	0	build a story scroll landing page layer by layer
 skills/web-developer/library/w2/repos-w2.md	134	2b9f77a69af6	d3b046762b9a	2	Judges motion libraries by licence and upkeep
 skills/web-developer/library/w2/rive-lottie.md	191	8bee2c77314f	6ba05f99de8c	2	Chooses and mounts Lottie or Rive by weight and state
 skills/web-developer/library/w2/scroll-recipes.md	164	3915336b505d	d412cbc273f5	1	Turns stacked panels into sideways rows and reveal waves

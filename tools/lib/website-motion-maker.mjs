@@ -9,6 +9,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { orderContext } from './order-context.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { motionAsk } from './motion-write.mjs';
@@ -77,7 +78,8 @@ async function rendered(ctx, deps, k) {
       + `${MODEL_PATH}: invented shapes are code-drawn (4tn, 5bc)` };
   }
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    task: sceneTask(k.concept, models), files: [] });
+    task: `${sceneTask(k.concept, models)}\n\n${orderContext(ctx.order)}`,
+    files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
   const spec = safeScene(told, models);

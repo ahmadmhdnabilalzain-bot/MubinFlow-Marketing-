@@ -923,11 +923,13 @@ the person named for the class makes the release.
   - standing release: `approved-message-flow` covers it, owned by
     `crm-email-specialist`
   - where a person releases: client
+  - not in the product: do not request it
 - `send-one-off-campaign`: Send a one-off campaign: email, WhatsApp or SMS
   (sent-to-people)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
   - where a person releases: client
+  - not in the product: do not request it
 - `go-live-flow`: Take a flow live (live-change)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
@@ -955,10 +957,9 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Standing releases you may work inside
 
-- `approved-message-flow`: Approved message flow
-  - based on `lifecycle-map`; from level 1
-  - it must state: audience, trigger, hours, frequency cap, stop rules, owner,
-    end date
+None.
+
+Not in the product, so never request them: `approved-message-flow`.
 
 ### Artifacts you review or sign
 

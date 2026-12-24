@@ -39,3 +39,19 @@ describe("a clip that would repeat frames", () => {
     expect(why({}, 60)).toBe("");
   });
 });
+
+describe("a freeze", () => {
+  const read = (clip: object) => readTimeline({
+    canvas: { width: 1080, height: 1920, fps: 30 },
+    sources: [{ id: "s1", path: "/a.mp4" }],
+    tracks: [{ id: "v", kind: "video",
+      items: [{ id: "c1", source: "s1", in: 1, out: 2, ...clip }] }] });
+  it("is refused as padding and passes as a named effect", () => {
+    expect(JSON.stringify(read({ hold: 2 }))).toMatch(/never padding/);
+    expect(read({ hold: 2, effect: "freeze on the smile" }).ok)
+      .toBe(true);
+  });
+  it("is not offered as the remedy for too few frames", () => {
+    expect(why({}, 24)).not.toMatch(/freeze|hold/);
+  });
+});
