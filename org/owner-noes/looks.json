@@ -245,11 +245,14 @@
    "instead": [
     "optimise"
    ],
-   "gap": [
-    "speed checks belong to the site unit"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-site-rules"
+   "block": {
+    "file": "tools/lib/site-optimise.mjs",
+    "fn": "optimiseSite"
+   },
+   "attempt": {
+    "file": "tools/site-optimise.test.mjs",
+    "test": "each step left out is a fault"
+   }
   },
   {
    "id": "5bd-lettering",
