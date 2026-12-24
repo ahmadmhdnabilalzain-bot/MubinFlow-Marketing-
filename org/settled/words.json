@@ -923,6 +923,68 @@
           "line": 35,
           "says": "when brand voice calls",
           "becomes": "When the client asked"
+        },
+        {
+          "file": [
+            "skills/copywriter/library/g2/behavioural-levers.md"
+          ],
+          "line": 60,
+          "says": "write in the reader's own dialect",
+          "becomes": "formal MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 26,
+          "says": "Gulf vocabulary and rhythm as middle path",
+          "becomes": "formal MSA"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/verbal-hooks-retention.md"
+          ],
+          "line": 204,
+          "says": "question hook in spoken white register",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/sector-hospitality.md"
+          ],
+          "line": 73,
+          "says": "Gulf warmth for social",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/sector-government.md"
+          ],
+          "line": 80,
+          "says": "Gulf warmth for social",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/copywriter/frameworks/sector-real-estate.md"
+          ],
+          "line": 103,
+          "says": "Gulf warmth in social and WhatsApp",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/copywriter/examples/noura-micro-business.md"
+          ],
+          "line": 49,
+          "says": "example uses Gulf warm unasked",
+          "becomes": "state the client asked, or MSA"
+        },
+        {
+          "file": [
+            "skills/copywriter/examples/noura-micro-business.md"
+          ],
+          "line": 78,
+          "says": "example flyer in Gulf",
+          "becomes": "state the client asked, or MSA"
         }
       ]
     },
@@ -1241,6 +1303,12 @@
           "line": 41,
           "says": "no fixed length",
           "becomes": "add the house limit"
+        },
+        {
+          "file": "skills/copywriter/library/l8/site-copy.md",
+          "line": 56,
+          "says": "no length limit",
+          "becomes": "say the house limit is 55-60"
         }
       ]
     },
