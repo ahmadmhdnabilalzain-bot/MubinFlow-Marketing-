@@ -1,5 +1,9 @@
 # S3 round two: the look of the 3D renderer
 
+Since ruled: these were trials. Code draws lettering only (5bd), so no
+object or app screen modelled by script here goes into a piece; website
+3D uses real models and app screens are the client's own capture.
+
 Unit S2b. The first round (`s3-three-d.md`) proved the engines: a shot is
 data, Rapier moves it, Blender (Cycles) and Three.js draw it. Its frames
 read as rendered and not yet as designed. This round is about the look.
