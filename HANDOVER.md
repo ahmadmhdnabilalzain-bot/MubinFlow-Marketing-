@@ -32,7 +32,7 @@ his yes; he sees the opening first (5ad). No question is open with him.
    pool is audited before it exits 0. Brief `docs/briefs/w-line-audit.md`;
    57 units in `docs/briefs/attachments/line-audit/`; branch
    `claude/w-line-N` (45 came on `claude/w-line-44`).
-   - Joined (43): 1 to 3, 5 to 18, 20 to 29, 31, 32, 34, 35, 37 to 42,
+   - Joined (41): 1 to 3, 5 to 18, 20 to 29, 31, 32, 34, 35, 37 to 42,
      44, 45, 51, 52. Unit 42 lacks its 54 website rows until the studies
      are joined. The service second read is joined too.
    - Running, unit and session (prefix session_013JoX):
