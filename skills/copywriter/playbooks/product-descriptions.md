@@ -12,7 +12,8 @@ voice guide, the platform's field limits.
 
 1. **Collect the facts.** From the data: name, size, weight, material
    or origin, ingredients, care, compatibility, warranty, delivery
-   conditions. Never claim certification or approval. Missing facts are listed for the
+   conditions. Never claim certification or
+   approval. Missing facts are listed for the
    client, never invented. Done when each product has a fact block.
 2. **Find the reader's question.** For each product, the top three
    questions from reviews, chats and returns reasons. Returns are a
