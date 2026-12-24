@@ -166,7 +166,7 @@ function bonusOf(f, own, kind) {
     + (DIRS[kind]?.test(f.path) ? 6 : 0);
 }
 
-function ownedPacks(root, role) {
+export function ownedPacks(root, role) {
   const owners = loadPool(root).owners ?? {};
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }

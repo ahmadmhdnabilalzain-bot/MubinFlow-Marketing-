@@ -6,9 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
-- The owner lifts the review hold for his own site (5bl)
+134 commits touched the pool's map, scope, cards or door in the last day:
+- Audit reads 0 left; brief confirmed (5bo); handover [skip ci]
+- Handover, lead notes, chat record; composer joined [skip ci]
 - Refreshed files
+- Account manager on Sonnet 5.6; only the 5.6 pair (5bm, 5bn)
+- The owner lifts the review hold for his own site (5bl)
 - Bound guides by step, and cut the design and social design seats
 - The owner approves his site's brief, with one word off (5bk)
 - Send the concept step its own rules, once, under a cap
@@ -16,9 +19,6 @@ measured.
 - Leave the line audit's registry out of the pool, with a reason
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
-- Six bare approvals and asides print no rule; check it
-- Delete the client-send path (4uf): we send no campaigns, hold no lists
-- Regenerate after removing the password run
 
 Ingest journal: 534 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
