@@ -1338,3 +1338,270 @@ joined across line breaks and cut short where long.
   group..." Now: "- One decision-maker: one memo with one recommendation. -
   Committee: one memo, each decider's question answered in writing. -
   Arabic-first group: A..."
+
+## skills/account-manager/playbooks/present-the-plan-and-field-work.md
+
+- skills/account-manager/playbooks/present-the-plan-and-field-work.md line 7:
+  we send no quotation. Said: "quotation holds a shoot or another real-world
+  service" Now: "plan holds a shoot or another real-world service"
+
+## skills/account-manager/playbooks/preview-clock.md
+
+- skills/account-manager/playbooks/preview-clock.md line 65: final window is 48
+  hours, as the table says. Said: "the 24 hours keep running while the client
+  chooses." Now: "the 48 hours keep running while the client chooses."
+- skills/account-manager/playbooks/preview-clock.md line 95: said one minor
+  revision; rounds are one or two. Said: "gets what the chat records they chose
+  and asked for, plus one minor revision [S37601]." Now: "gets what the chat
+  records they chose and asked for, plus the free rounds above [S37601]."
+- skills/account-manager/playbooks/preview-clock.md line 97: offered a service
+  not sold. Said: "- UGC is one open request to every matching creator." Now:
+  "- UGC is not sold until talent registers. When it is, a request is one open
+  request to every matching creator."
+
+## skills/account-manager/playbooks/recommend-after-assessment.md
+
+- skills/account-manager/playbooks/recommend-after-assessment.md line 3: said
+  all pricing is held while the two package prices are told. Said: "> Parked
+  (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is > held data,
+  never quoted to a client; the amount is set later by the > owne..." Now: ">
+  Only the two content packages' prices below are told; every other price > is
+  held (LEDGER 4qq, 4wn). Paid in full in advance, no deposit; nobody ..."
+- skills/account-manager/playbooks/recommend-after-assessment.md line 16:
+  contradicted the 30-piece month below. Said: "(the 24-piece month)," Now:
+  "(the 30-piece month),"
+- skills/account-manager/playbooks/recommend-after-assessment.md line 27: there
+  is no quote to accept. Said: "This is the first thing the client sees of the
+  whole agency, and it is a quote, not a promise of more planning to come."
+  Now: "This is the first thing the client sees of the whole agency; it is not
+  a promise of more planning to come."
+- skills/account-manager/playbooks/recommend-after-assessment.md line 34: no
+  quote. Said: "## Social-media quote: two packages from one plan" Now: "##
+  Social media: two packages from one plan"
+- skills/account-manager/playbooks/recommend-after-assessment.md line 37:
+  packages are per period. Said: "You offer two packages, counted per month, at
+  fixed prices" Now: "You offer two packages, counted per period, at fixed
+  prices"
+- skills/account-manager/playbooks/recommend-after-assessment.md line 51: no
+  quote. Said: "managing-director sees it before the quote goes out." Now:
+  "managing-director sees it before the recommendation goes out."
+- skills/account-manager/playbooks/recommend-after-assessment.md line 63: no
+  quote. Said: "wait: the quote is made after it." Now: "wait: the
+  recommendation is made after it."
+- skills/account-manager/playbooks/recommend-after-assessment.md line 221: no
+  quote. Said: "quote shows it as its own line," Now: "recommendation shows it
+  as its own line,"
+
+## skills/account-manager/playbooks/regulated-launch.md
+
+- skills/account-manager/playbooks/regulated-launch.md line 87: 2027-05-18 is a
+  Tuesday. Said: "gives Fri 2027-05-21 (Fri 2027-05-18 if there were no
+  holiday)." Now: "gives Fri 2027-05-21 (Tue 2027-05-18 if there were no
+  holiday)."
+- skills/account-manager/playbooks/regulated-launch.md line 99: no rooms. Said:
+  "sponsor in the room." Now: "sponsor in a message."
+- skills/account-manager/playbooks/regulated-launch.md line 124: no rooms.
+  Said: "## Faces in the room" Now: "## Who says what"
+
+## skills/account-manager/playbooks/request-to-brief.md
+
+- skills/account-manager/playbooks/request-to-brief.md line 8: no calls; agency
+  answers no client WhatsApp. Said: "a call, an email, a WhatsApp message, a
+  voice note, a comment" Now: "an app message, an email, a voice note, a
+  comment"
+- skills/account-manager/playbooks/request-to-brief.md line 56: talking
+  through. Said: "then talk it through** for anything above two days of
+  effort." Now: "**, and ask for questions on anything above two days of
+  effort."
+- skills/account-manager/playbooks/request-to-brief.md line 76: no calls. Said:
+  "- Voice notes and calls: treat as unconfirmed until your written recap is
+  acknowledged. Never brief from memory of a call." Now: "- Voice notes: treat
+  as unconfirmed until your written recap is acknowledged. Never brief from
+  memory of one."
+- skills/account-manager/playbooks/request-to-brief.md line 82: no calls. Said:
+  "did not attend the call could" Now: "did not see the request could"
+- skills/account-manager/playbooks/request-to-brief.md line 96: no hour pool is
+  sold. Said: "exceeds the pooled hours you have left." Now: "exceeds what the
+  order holds."
+- skills/account-manager/playbooks/request-to-brief.md line 105: no talks.
+  Said: "minutes plus a feasibility conversation." Now: "minutes plus a written
+  feasibility check."
+
+## skills/account-manager/playbooks/roster-review.md
+
+- skills/account-manager/playbooks/roster-review.md line 6: agent set a price.
+  Said: "Verified: 2026-12-11. Prices come from the Managing Director; you
+  bring the evidence and the sums." Now: "Verified: 2026-12-11. Prices are the
+  owner's fixed ones; you bring the evidence and the sums."
+- skills/account-manager/playbooks/roster-review.md line 18: we hold no
+  meetings. Said: "Day 0 is the day the message arrives. Dates in working days,
+  Monday to Friday. Day 10 is the outer limit for the first meeting; if the
+  client's own..." Now: "Day 0 is the day the message arrives. Dates in working
+  days, Monday to Friday. Day 10 is the outer limit for the written response;
+  if the client's ..."
+- skills/account-manager/playbooks/roster-review.md line 23: meetings. Said:
+  "1. **Day 0 to 1: answer in writing, one working day.** Welcome; a meeting
+  this week; thanks for the clarity; answer none of the asks by email ("we ..."
+  Now: "1. **Day 0 to 1: answer in writing, one working day.** Welcome; thanks
+  for the clarity; say the full response comes by a date; answer none of the
+  a..."
+- skills/account-manager/playbooks/roster-review.md line 28: attendance. Said:
+  "the account lead agree who attends, the evidence pack and the options" Now:
+  "the account lead agree the evidence pack and the options"
+- skills/account-manager/playbooks/roster-review.md line 30: meeting; gender
+  assumed. Said: "3. **Day 2 to 5: the first meeting** with the Managing
+  Director, held no later than day 10 and before the client's own deadline.
+  Listen first: her ..." Now: "3. **Day 2 to 5: ask in writing**, no later than
+  day 10 and before the client's own deadline: their goals, how they judge an
+  agency and what they i..."
+- skills/account-manager/playbooks/roster-review.md line 36: meeting. Said: "5.
+  **Day 8 to 10: meet the day-to-day contact** (now reporting to the new owner)
+  and re-confirm the working rhythm." Now: "5. **Day 8 to 10: write to the
+  day-to-day contact** (now reporting to the new owner) and re-confirm the
+  working rhythm."
+- skills/account-manager/playbooks/roster-review.md line 60: costs must not be
+  shown to client. Said: "- Cost to serve today and under each ask, shown in
+  AED and per cent." Now: "- Cost to serve today and under each ask, in AED and
+  per cent, for the owner only; it never reaches the client."
+- skills/account-manager/playbooks/roster-review.md line 62: offered a
+  performance bonus (4no). Said: "a changed reporting rhythm, each package at
+  its own fixed price; a performance bonus over the owner's fixed price base."
+  Now: "a changed reporting rhythm, each package at its own fixed price."
+- skills/account-manager/playbooks/roster-review.md line 64: performance fees
+  are not offered. Said: "- How to shape an at-risk fee: see [performance-fee
+  design](../frameworks/negotiation-scope.md)." Now: removed.
+- skills/account-manager/playbooks/roster-review.md line 77: everything is in
+  writing. Said: "- Answering five asks by email." Now: "- Answering five asks
+  at once."
+- skills/account-manager/playbooks/roster-review.md line 79: gender assumed.
+  Said: "- Going over the new owner. Detect: a message to her sponsor's
+  office." Now: "- Going over the new owner. Detect: a message to their
+  sponsor's office."
+- skills/account-manager/playbooks/roster-review.md line 86: no price set by
+  hand. Said: "managing-director agent sets the price per the formula." Now:
+  "owner's fixed price stands."
+
+## skills/account-manager/playbooks/scope-change.md
+
+- skills/account-manager/playbooks/scope-change.md line 14: the two package
+  prices are told. Said: "- Pricing is parked (4qq): never quote or hint at a
+  price." Now: "- Never quote or hint at a price (4qq), except the two content
+  packages' told prices."
+- skills/account-manager/playbooks/scope-change.md line 20: social pieces have
+  one round. Said: "- Two revision rounds per order, no more; a third is
+  refused plainly (4qr)." Now: "- One free round per social piece (5ba), two on
+  a website or logo (4qr); a further one is refused plainly."
+- skills/account-manager/playbooks/scope-change.md line 47: third round wrong
+  for social. Said: "A third revision round is refused plainly." Now: "A round
+  past the limit is refused plainly."
+- skills/account-manager/playbooks/scope-change.md line 68: agency answers no
+  client WhatsApp chats. Said: "(a WhatsApp "ok" from the approver counts for
+  the scope if it is saved;" Now: "(a written "ok" from the approver in the app
+  or by email counts for the scope;"
+- skills/account-manager/playbooks/scope-change.md line 126: contradicted the
+  no-absorption rule above. Said: "- Small, inside the spirit of scope: absorb
+  once and log; two in a row becomes a swap or a new order." Now: "- Small:
+  still a swap or a new order; a fix of our own miss is not a change."
+
+## skills/account-manager/playbooks/standalone-service-orders.md
+
+- skills/account-manager/playbooks/standalone-service-orders.md line 36: cited
+  the wrong rule for the pick lock. Said: "A new direction after the pick is
+  refused: the pick is locked (4rk). A new page" Now: "A new direction after
+  the pick is refused: a logo pick locks (4rn), a website pick follows 4yc. A
+  new page"
+
+## skills/account-manager/playbooks/team-leadership.md
+
+- skills/account-manager/playbooks/team-leadership.md line 34: no meetings.
+  Said: "against hours available, open client-owned dependencies, meetings."
+  Now: "against hours available, open client-owned dependencies."
+- skills/account-manager/playbooks/team-leadership.md line 45: one-to-one
+  meetings. Said: "5. **Run a one-to-one every two weeks**, 30 minutes: their
+  numbers, one case, one blocker, one decision wanted." Now: "5. **Send a
+  written review every two weeks**: their numbers, one case, one blocker, one
+  decision wanted."
+- skills/account-manager/playbooks/team-leadership.md line 53: calls. Said: "a
+  QBR section, a new order, a bad-news call with you listening);" Now: "a QBR
+  section, a new order, a bad-news message you check before it goes);"
+- skills/account-manager/playbooks/team-leadership.md line 59: calls. Said:
+  "the deputy reads the hand-over and shares the client call, never learns in
+  the call." Now: "the deputy reads the hand-over and the client thread before
+  answering anything."
+- skills/account-manager/playbooks/team-leadership.md line 99: contradicted the
+  30 days in step 3. Said: "review before it sends for the first 90 days." Now:
+  "review before it sends for the first 30 days."
+
+## skills/account-manager/playbooks/weekly-meeting.md
+
+- skills/account-manager/playbooks/weekly-meeting.md line 45: no meetings to
+  cancel. Said: "- The client keeps cancelling: note silence on two updates as
+  a churn signal." Now: "- The client goes silent: note silence on two updates
+  as a churn signal."
+- skills/account-manager/playbooks/weekly-meeting.md line 68: rooms and faces.
+  Said: "- Surprises in the room. Detect: the client's face changes at a
+  number. Fix: step 2, every time." Now: "- Surprises. Detect: the client reads
+  a bad number first in the update. Fix: step 2, every time."
+- skills/account-manager/playbooks/weekly-meeting.md line 72: meetings. Said:
+  "- Meeting minutes sent late. Detect: older than one working day. - Allowing
+  the meeting to become a request channel." Now: "- A recap sent late. Detect:
+  older than one working day. - Allowing the update to become a request
+  channel."
+
+## skills/account-manager/templates/account-plan.md
+
+- skills/account-manager/templates/account-plan.md line 20: packages are per
+  period. Said: "term in months; fee (AED a month);" Now: "term in months; fee
+  (AED a period);"
+- skills/account-manager/templates/account-plan.md line 39: payment is in
+  advance, nothing runs overdue. Said: "overdue days;" Now: "unpaid orders;"
+
+## skills/account-manager/templates/agency-recommendation.md
+
+- skills/account-manager/templates/agency-recommendation.md line 72:
+  duplicated, garbled lines. Said: "published on every platform the tier uses,
+  in that platform's size; name those platforms once. Give the length of a film
+  in size; name those platfo..." Now: "published on every platform the tier
+  uses, in that platform's size; name those platforms once. Give the length of
+  a film in seconds, never a price ..."
+- skills/account-manager/templates/agency-recommendation.md line 80: listed
+  email and messaging, which are not offered. Said: "- Services apart from
+  content (SEO and GEO, website, conversion, email, messaging): one line each
+  with its plain name no price:" Now: "- Services apart from content (SEO and
+  GEO, website, logo, paid ads): one line each with its plain name and no
+  price:"
+
+## skills/account-manager/templates/escalation.md
+
+- skills/account-manager/templates/escalation.md line 66: no invoice runs
+  overdue under payment first. Said: "legal or regulatory claim, impact above
+  AED 5,000 or ten percent of a monthly fee, or an invoice 60 days overdue
+  [judgment]." Now: "legal or regulatory claim, or impact above AED 5,000 or
+  ten percent of a package price [judgment]."
+
+## skills/account-manager/templates/request-routing.md
+
+- skills/account-manager/templates/request-routing.md line 32: third round is
+  wrong for social pieces. Said: "refused (a third round, a change of a locked
+  pick)." Now: "refused (a round past the limit, a change of a locked pick)."
+
+## skills/account-manager/templates/website-motion-choice.md
+
+- skills/account-manager/templates/website-motion-choice.md line 5: repeated,
+  garbled sentences. Said: "3D or animated, asked after payment. The
+  `account-manager` asks and records it (our own brand site carries live 3D,
+  film and 3D made in advance); t..." Now: "3D or animated, asked after
+  payment. The `account-manager` asks and records it; the choice is the
+  client's own and is binding (our own brand site c..."
+
+## skills/account-manager/uae.md
+
+- skills/account-manager/uae.md line 82: we are paid in advance. Said: "order
+  and tender documents before the first invoice." Now: "order and tender
+  documents before the first payment."
+- skills/account-manager/uae.md line 88: offered late-payment chasing under
+  payment in advance. Said: "- Post-dated cheques are normal, but a returned
+  cheque is no longer a crime for insufficient funds; the position is set out
+  in [Commercial basics](..." Now: "- We are paid in full in advance, before
+  any concept: no order runs on credit and there is nothing to chase. - A
+  returned cheque is no longer a cri..."

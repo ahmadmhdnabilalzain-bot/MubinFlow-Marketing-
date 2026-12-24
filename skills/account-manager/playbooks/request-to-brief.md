@@ -5,8 +5,8 @@ visit with a client below as a written message in the client's app or email.
 
 ## Trigger
 
-A client asks for something new in any channel: a call, an email, a WhatsApp
-message, a voice note, a comment on a deliverable. Also when a new
+A client asks for something new in any channel: an app message, an email, a
+voice note, a comment on a deliverable. Also when a new
 `client-brief` exists and work must start. Quote the standard a brief must meet
 in [Brief standard](../checklists/brief-standard.md).
 
@@ -53,7 +53,7 @@ before you brief: it holds voice, proof and off-limits for every agent.
    date you can quote exists with their name on it.
 7. **Write the `work-request`** ([template](../templates/work-request.md)). Done
    when the brief standard passes.
-8. **Brief the team in the project tool, then talk it through** for anything
+8. **Brief the team in the project tool, **, and ask for questions on anything
    above two days of effort. Done when each recipient has acknowledged the brief
    and named any blocker.
 9. **Prepare the confirmation to the client** for release: in two lines: what we
@@ -73,13 +73,13 @@ before you brief: it holds voice, proof and off-limits for every agent.
   ask whether the strategy or the request should change.
 - Two contacts at the client ask for opposite things: stop, do not choose, and
   ask the economic buyer's delegate to decide in writing.
-- Voice notes and calls: treat as unconfirmed until your written recap is
-  acknowledged. Never brief from memory of a call.
+- Voice notes: treat as unconfirmed until your written recap is
+  acknowledged. Never brief from memory of one.
 
 ## Quality gate
 
 The brief passes [Brief standard](../checklists/brief-standard.md) and a
-specialist who did not attend the call could start from it alone.
+specialist who did not see the request could start from it alone.
 
 ## Output
 
@@ -93,7 +93,7 @@ client, which the client releases (release level, LEDGER 4a).
   consultations from men 30 to 45"). Detect: the team asks "what is it for?".
   Fix: restore the purpose line.
 - Hidden scope creep: the request is framed as "small". Detect: the effort
-  estimate exceeds the pooled hours you have left. Fix: step 3.
+  estimate exceeds what the order holds. Fix: step 3.
 - Briefing a contact who cannot approve. Detect: the first draft is rejected by
   someone not on the thread. Fix: stakeholder map.
 - Assumptions left unstated. Detect: a revision starts with "that is not what I
@@ -102,7 +102,7 @@ client, which the client releases (release level, LEDGER 4a).
 ## Effort
 
 Small request: 20 to 30 minutes plus waiting. Campaign or strategy change: 90
-minutes plus a feasibility conversation.
+minutes plus a written feasibility check.
 
 ## Choosing
 
