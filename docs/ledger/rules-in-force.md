@@ -2790,3 +2790,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   it must change in them, the strategy line, scenario and script it comes from,
   why this picture and not the others weighed. A piece whose reason would fit
   any business of the trade is refused.
+- 5cn: a new clean pool stands beside the old one, `clean-pool/`, written fresh
+  from what was seen and from his words, one subject at a time, websites first:
+  a report for each case with its pictures, motion speeds and effects, the few
+  top rules, and the blacklist. The next subject starts when he has heard that
+  websites are done. No new reading of the old pool starts.

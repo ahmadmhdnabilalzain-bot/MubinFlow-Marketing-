@@ -5387,3 +5387,19 @@ The owner's words are in
   is for, what it must change in them, the strategy line, scenario and
   script it comes from, why this picture and not the others weighed. A piece
   whose reason would fit any business of the trade is refused.
+- **5cn** (2026-12-24) Owner: "we will create another knowledge pool that's
+  clean, totally clean. And what we will do in it is literally just picking
+  the top most important stuff and the definitely no guidelines that the
+  avoid list, basically the blacklist that the agents need to avoid. So what
+  you're gonna do now, you will start with the website knowledge. That
+  website knowledge, you will start with the 52 cases that I gave you." And:
+  "it should be organized in a way that the agent will access it, understand
+  what is it, check the visuals, understand the standard that is there, the
+  speed of motion, the effects, what happened, and then we will have that
+  reference for website plus the blacklist. Create that, and once you're
+  done and confirmed, let me know. We will do them one by one." Rule: a new
+  clean pool stands beside the old one, `clean-pool/`, written fresh from
+  what was seen and from his words, one subject at a time, websites first:
+  a report for each case with its pictures, motion speeds and effects, the
+  few top rules, and the blacklist. The next subject starts when he has
+  heard that websites are done. No new reading of the old pool starts.

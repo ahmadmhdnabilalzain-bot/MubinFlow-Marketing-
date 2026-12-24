@@ -1509,6 +1509,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cn",
+  "grade": "partial",
+  "unit": "w-clean-pool-cases",
+  "plan": [
+   "A report with pictures for each website case, the top rules and the",
+   "blacklist; then the website seats read only these."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-cases.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cm",
   "grade": "partial",
   "unit": "w-picture-direction",

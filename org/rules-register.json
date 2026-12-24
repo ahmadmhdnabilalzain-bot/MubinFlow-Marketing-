@@ -30742,6 +30742,37 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5cn",
+   "source": {
+    "ledger": "5cn",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"we will create another knowledge pool that's clean, ",
+    "totally clean. And what we will do in it is literally just ",
+    "picking the top most important stuff and the definitely no ",
+    "guidelines that the avoid list, basically the blacklist ",
+    "that the agents need to avoid. So what you're gonna do ",
+    "now, you will start with the website knowledge. That ",
+    "website knowledge, you will start with the 52 cases that I ",
+    "gave you.\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A report with pictures for each website case, the top ",
+    "rules and the blacklist; then the website seats read only ",
+    "these."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
