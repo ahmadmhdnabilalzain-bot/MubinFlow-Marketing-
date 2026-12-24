@@ -2,7 +2,7 @@
 // from ffmpeg silencedetect on the dialogue stem; a cue is {id, start,
 // words}. Speech rate and lead-in are [judgment] starting points: set them
 // from the voice you will really use, by timing one recorded line.
-const DEFAULTS = { wordsPerSecond: 2.6, leadIn: 0.3, tail: 0.2 };
+const DEFAULTS = { wordsPerSecond: 2.5, leadIn: 0.3, tail: 0.2 };
 
 export function cueSeconds(words, o = DEFAULTS) {
   if (!(words > 0)) throw new Error("words must be positive");
