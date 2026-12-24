@@ -175,7 +175,8 @@ export async function marketingProfileRemember(port: MarketingDossierPort
   if (!port || !said.length) return;
   const mine = marketingDossierOwnWords({ ...st, research: true });
   const source = { kind: "chat" as const,
-    ref: `the ${st.service} intake chat` };
+    ref: `the ${st.service} intake chat`,
+    seat: "client-onboarding" as const };
   await port.keep(st.client, said.map((s) => s.trim())
     .filter((s) => s && mine(s))
     .map((say) => ({ area: "answer" as const, say, source })));
@@ -188,7 +189,8 @@ prior?: MarketingIntakeChatState): Promise<string | undefined> {
   const d = await port.read(st.client);
   const product = marketingChatProduct(st, d);
   const from = { kind: "chat" as const,
-    ref: `the ${st.service} intake chat` };
+    ref: `the ${st.service} intake chat`,
+    seat: "client-onboarding" as const };
   const of = (s: MarketingIntakeChatState) =>
     marketingDossierOfIntake(s, from);
   // only what the client says in this turn may bring a removed line back
@@ -197,7 +199,12 @@ prior?: MarketingIntakeChatState): Promise<string | undefined> {
   const facts = of(st).map((f) => prior && f.key && st.floor[f.key]
     && !before.has(`${f.area}|${f.say}`) ? { ...f, stated: true } : f);
   const many = d.products.length > 1 || st.product !== undefined;
-  await port.keep(st.client, facts.map((f) => many && product
-    && PER_PRODUCT.includes(f.area) ? { ...f, product } : f));
+  // a product they name that the profile does not is one they added
+  const added = st.product && !d.products.some((p) =>
+    marketingProductKey(p) === marketingProductKey(st.product!))
+    ? [{ area: "product" as const, product: st.product,
+      say: `Their product: ${st.product}.`, source: from }] : [];
+  await port.keep(st.client, [...added, ...facts.map((f) => many && product
+    && PER_PRODUCT.includes(f.area) ? { ...f, product } : f)]);
   return product;
 }

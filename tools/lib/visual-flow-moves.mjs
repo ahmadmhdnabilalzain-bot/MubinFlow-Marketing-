@@ -9,9 +9,11 @@ import { MOTIONS, motionChoiceProblems } from './order-wiring.mjs';
 import { pickProblems } from './step-loop.mjs';
 import { pickedIdOf } from './concept-set.mjs';
 import { keepShown } from './option-keep.mjs';
+import { keepOrderFile } from './order-profile.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
-const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2)
+const write = (p, v) => fs.writeFileSync(p, JSON.stringify(
+  keepOrderFile(p, v), null, 2)
   + '\n');
 
 /** The moment of a pick or choice: its own date, else now. */

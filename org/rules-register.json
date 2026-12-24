@@ -28951,7 +28951,9 @@
    "check": "code",
    "evidence": [
     "tools/client-profile.test.mjs",
-    "packages/host-prod/tests/client-profile.test.ts"
+    "tools/client-profile-order.test.mjs",
+    "packages/host-prod/tests/client-profile.test.ts",
+    "packages/host-prod/tests/profile-kept.test.ts"
    ],
    "kinds": "all"
   },
