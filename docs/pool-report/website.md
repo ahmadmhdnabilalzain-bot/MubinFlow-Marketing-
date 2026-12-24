@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Regenerate after the merge
 - Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 4117 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4118 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
