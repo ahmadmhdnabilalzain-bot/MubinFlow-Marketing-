@@ -23,7 +23,7 @@ claims record.
 - **Creator collaboration** (advice only until talent signs up):
   a creator, a brief and a format that the
   creator's audience can adopt and remake.
-- **Standing lane**: a format a person has released in advance with
+- **Standing lane**: a format the client has released in advance with
   limits, an owner and an end date
   ([speed and timing](../frameworks/speed-and-timing.md)).
 - **Moment owned**: a date the brand marks each year, in its voice.
@@ -77,7 +77,8 @@ hours a week than the later figure, the rhythm is fortnightly.
 ## Decision points
 
 - The format needs a person on camera who is not the client's own:
-  a creator or a presenter route; say who and with what permit.
+  a creator or presenter route, the client's to arrange (advice
+  only); say who and with what permit.
 - Paid support: the sound or music must be cleared for paid use.
 - A regulated client: the format cannot imply an outcome.
 - The same space is taken this month: wait or change the angle.
@@ -94,7 +95,7 @@ hours a week than the later figure, the rhythm is fortnightly.
 
 Rimal Roastery. The leaders post pour-over and gear reviews; none
 posts the roast-to-door five-day story or Arabic brewing in plain
-Gulf speech (counts: 0 of 40 posts read for each). Owned format:
+Arabic speech (counts: 0 of 40 posts read for each). Owned format:
 "Day 5", a weekly 20-second reel following one batch from roast to
 door, in Arabic and English, shot by Omar's team (12 hours for
 episode 1, 5.5 after, one a week). Search interest in the Arabic

@@ -37,7 +37,7 @@ dates, each in Gulf time, from the saved rows and reads, never memory:
 
 1. **First seen** by the agency (the row's first-seen date).
 2. **Row written** and **released** (the `by` hour and the hour the
-   person released).
+   client released).
 3. **Stage at release**: re-run the placing steps of
    [trend life](../frameworks/trend-life.md) on the reads saved nearest
    to the release date: accounts in the last 14 days, a leader used it,

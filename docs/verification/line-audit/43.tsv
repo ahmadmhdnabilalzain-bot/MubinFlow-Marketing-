@@ -60,14 +60,14 @@ skills/trend-analyst/playbooks/read-ad-library.md	121	27ecbf422cc5	1c0d10befd46	
 skills/trend-analyst/playbooks/read-named-accounts.md	67	9f5b5142c0f0	f9abf88e4881	1	Reads leaders' posts into counts and what they do not do.
 skills/trend-analyst/playbooks/read-search-interest.md	101	596a4740c58a	-	0	Builds term groups and reads search ratios with time zones.
 skills/trend-analyst/playbooks/refresh-category-rivals.md	82	4e197dcdd991	0700d0830480	1	Keeps each category's five reference accounts fresh and signed.
-skills/trend-analyst/playbooks/replay-a-query.md	46	9b5ea796651b	-	0	Replays a draft X query before it becomes an alert.
-skills/trend-analyst/playbooks/review-ride-retention.md	131	6776e33f772a	-	0	Reads a ride's retention and writes the monthly ride page.
-skills/trend-analyst/playbooks/review-rides.md	80	39cb4d9ea110	-	0	Dates and classes each ride to find the slow link.
-skills/trend-analyst/playbooks/ride-a-trend.md	72	4a57aadf1c04	-	0	Turns a ride call into a pack with a release hour.
-skills/trend-analyst/playbooks/set-a-trend.md	119	531ca706630f	725157f449f4	1	Proposes an owned format with sizing, test and stop rule.
+skills/trend-analyst/playbooks/replay-a-query.md	46	9b5ea796651b	1bffa18d7b12	1	Replays a draft X query before it becomes an alert.
+skills/trend-analyst/playbooks/review-ride-retention.md	131	6776e33f772a	a61bd33f4790	1	Reads a ride's retention and writes the monthly ride page.
+skills/trend-analyst/playbooks/review-rides.md	80	39cb4d9ea110	3d62f10a5319	1	Dates and classes each ride to find the slow link.
+skills/trend-analyst/playbooks/ride-a-trend.md	72	4a57aadf1c04	65845aca0952	1	Turns a ride call into a pack with a release hour.
+skills/trend-analyst/playbooks/set-a-trend.md	119	531ca706630f	e50fd7c3734c	2	Proposes an owned format with sizing, test and stop rule.
 skills/trend-analyst/playbooks/vet-a-sound.md	70	ef2900e62ef3	-	0	Marks a sound cleared, not cleared or not known.
-skills/trend-analyst/playbooks/weekly-trend-watch.md	88	df7e1c6e2d7a	-	0	Produces the weekly trend watch from reads, rules and screens.
-skills/trend-analyst/playbooks/when-not-to-follow.md	69	b0343435cd91	-	0	Lists what to refuse and record under passed.
+skills/trend-analyst/playbooks/weekly-trend-watch.md	88	df7e1c6e2d7a	4c6739ccef64	1	Produces the weekly trend watch from reads, rules and screens.
+skills/trend-analyst/playbooks/when-not-to-follow.md	69	b0343435cd91	edca81e794f1	1	Lists what to refuse and record under passed.
 skills/trend-analyst/templates/trend-watch.md	77	aba2004a005c	-	0	Fixes the fields of the weekly trend watch.
 skills/trend-analyst/tools.md	154	91afb37de64c	3be59b3236e9	1	Gives each tool's use, limits and what stays unread.
 skills/trend-analyst/uae.md	114	eb64f9b83483	-	0	States UAE audience, calendar and permit points; declines other countries.
