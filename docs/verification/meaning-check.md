@@ -18,19 +18,26 @@ site, seo-geo and ad-word gates).
 
 | service | moved | to move | mixed | fact | card |
 | --- | --- | --- | --- | --- | --- |
-| website | 2 | 24 | 15 | 7 | 3 |
-| logo-and-identity | 2 | 9 | 3 | 3 | 0 |
-| social-content | 3 | 13 | 15 | 6 | 0 |
-| social-campaigns | 2 | 8 | 15 | 4 | 0 |
-| seo-geo | 1 | 8 | 4 | 3 | 0 |
-| ugc-photo-video | 2 | 11 | 6 | 5 | 0 |
+| website | 1 | 24 | 15 | 7 | 3 |
+| logo-and-identity | 1 | 9 | 3 | 3 | 0 |
+| social-content | 2 | 13 | 15 | 6 | 0 |
+| social-campaigns | 1 | 8 | 15 | 4 | 0 |
+| seo-geo | 0 | 8 | 4 | 3 | 0 |
+| ugc-photo-video | 1 | 11 | 6 | 5 | 0 |
 
-Rows in all: 80. W website, L logo, SC social content,
+Rows in all: 79. W website, L logo, SC social content,
 CA campaigns, SG seo-geo, U ugc, photo and video.
+
+`word-notes.mjs` also notes a later product and the word "live".
+
+## Open: a rule that fights the owner's words
+
+`concept-facts.mjs` still asks a Live mark on every live product (4qa);
+5bk says no product carries a readiness mark. Not changed here: the
+lead decides, with its tests (`tools/live-mark.test.mjs`).
 
 ## moved: a note to the reader
 
-- [W SC CA L SG U] word-notes.mjs: a later product, readiness "live" (noted)
 - [W] gate-rules-concept live-only gate: coming-soon words
 - [SC U] social-genfilm-look: filler, booster, screen and label words
 - [SC CA] social-piece-faults: stand-in objects and meaning words
