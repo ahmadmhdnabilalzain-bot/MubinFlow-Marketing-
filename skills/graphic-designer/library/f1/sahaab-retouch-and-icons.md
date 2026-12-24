@@ -44,7 +44,8 @@ photographs also count as claims about the doctors.
   inside the centre 264 px (66 dp at 4x) [S18704]; the script printed
   that figure.
 - Favicon: an SVG of the mark alone plus a 32 px PNG; at 16 px the
-  mark loses its fine leaf lines, so a simplified version is drawn.
+  mark loses its fine leaf lines, so the logo designer supplies a
+  simplified version.
 - Not the full logo lock-up: it becomes a smear at 16 px and its
   Arabic line cannot be read.
 - Style: outline, 1.25 px stroke on 24 px, same cap and corner as the
@@ -62,7 +63,7 @@ photographs also count as claims about the doctors.
 ## Open items
 
 - Dr Reem approves the three portraits and the page text.
-- Signed releases for the doctors (`../frameworks/photo-release.md`).
+- Signed releases for the doctors (`../../frameworks/photo-release.md`).
 - The regulator's approval line follows the fixture's rule for
   healthcare advertising.
 

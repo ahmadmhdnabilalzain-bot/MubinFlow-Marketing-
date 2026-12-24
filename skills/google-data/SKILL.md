@@ -9,7 +9,7 @@ description: >-
   prices and free caps, quotas, error recovery, storage and attribution
   terms, how to read the answers, UAE recipes, and what the product's
   Google adapter does and does not call. Load before planning, running
-  or interpreting any Google data pull, or quoting its cost.
+  or interpreting any Google data pull, or estimating its cost.
 ---
 
 # Google data

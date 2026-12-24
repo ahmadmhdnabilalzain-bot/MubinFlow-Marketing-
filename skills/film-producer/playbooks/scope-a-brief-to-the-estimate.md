@@ -57,19 +57,18 @@ the voice rule in `media-generation` (`voice.md`: one script, one step).
    the rows that make new media; give each as a share of the budget.
    (c) Show which rows the client's "just editing" covers and which it
    does not, and what remains after the new media. (d) Label every
-   figure "at the client's rates"; the agency price still follows 4ch
-   and is quoted separately. Done when every row has a price, both
-   shares and the remainder are written, and each is labelled.
-   Worked case, Hayat Family Clinic, Abu Dhabi (fictional): budget
-   AED 30,000; the client's rates are 1,500 per edit minute, 2,400 per
-   new shot, 800 per voice read. Rows: hero film 90 s cut from supplied
-   footage, 1.5 min = 2,250; 30 s cut-down, 0.5 min = 750; two 15 s
-   cut-downs, 0.5 min = 750; six new waiting-room shots = 14,400; four
-   new voice reads (two lines, two languages) = 3,200. Editing is
-   3,750 (12.5% of the budget); new media is 17,600 (58.7%); together
-   21,350 (71.2%), at the client's rates. Left: 8,650 (28.8%). "Just
-   editing" covers the 3,750 only; the 17,600 is new pictures and
-   voices. The sector document held from intake stands, and the reply
+   figure "at the client's rates"; the agency price is the catalogue's
+   fixed price, never worked from these rates, and no quote is sent. Done when
+   every row has a price, both shares and the remainder are written, and each
+   is labelled. Worked case, Hayat Family Clinic, Abu Dhabi (fictional): budget
+   AED 30,000; the client's rates are 1,500 per edit minute, 2,400 per new
+   shot, 800 per voice read. Rows: hero film 60 s cut from supplied footage, 1
+   min = 1,500; 30 s cut-down, 0.5 min = 750; two 15 s cut-downs, 0.5 min =
+   750; six new waiting-room shots = 14,400; four new voice reads (two lines,
+   two languages) = 3,200. Editing is 3,000 (10.0% of the budget); new media is
+   17,600 (58.7%); together 20,600 (68.7%), at the client's rates. Left: 9,400
+   (31.3%). "Just editing" covers the 3,000 only; the 17,600 is new pictures
+   and voices. The sector document held from intake stands, and the reply
    claims nothing is cleared.
 
 ## Decision points

@@ -14,7 +14,7 @@ Use when a brand makes stickers for WhatsApp or other messengers,
 custom emoji for a community, GIF reactions or branded reaction
 assets. Social posts are in `playbooks/social-carousel.md`; community
 use is the community manager's; consent and brand tone are in
-`../compliance/SKILL.md`.
+`../../../compliance/SKILL.md`.
 
 ## Specification
 
@@ -26,7 +26,7 @@ WhatsApp sticker packs [S5115]:
 - Stickers show on white, black, coloured and patterned chat
   backgrounds, so an edge must survive all of them.
 Other messengers have their own limits; read the platform's page on
-the day and add it to `../platform-specs/SKILL.md` (not verified here).
+the day and add it to `../../../platform-specs/SKILL.md` (not verified here).
 
 ## Design
 
@@ -44,7 +44,7 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
    speaks (formal Arabic; a dialect only when the client asks).
 6. Religious phrases (a blessing, "mashallah") are used with care;
    never on a sticker that could be sent as mockery or in a sale
-   context [judgment] (`../uae-market/SKILL.md`).
+   context [judgment] (`../../../uae-market/SKILL.md`).
 7. Faces and likeness: only people with a written release
    (`photo-release.md`).
 8. Export with transparency: WebP; check on the sizes and plain chat

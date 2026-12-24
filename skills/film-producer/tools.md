@@ -89,8 +89,9 @@ records what a plan must know of each tool so a shot row is possible.
 
 ## A shoot
 
-A booked shoot is real-world work. It is priced from the shooter's own
-price lines, never from the cost sheet (4gc, 4fz).
+No shoot can be ordered yet: not until enough talent is registered
+(4so). The working below is for that day. A booked shoot is priced from the
+shooter's own price lines, never from the cost sheet (4gc, 4fz).
 
 1. Take the shooter's own price lines for the request: session length,
    per item, extras, travel, an added hour. Add them. Done when every
@@ -154,10 +155,10 @@ shoot.
 - **Generate** fits scenery, mood, product-free moments and a shot the
   model's length range holds; **film** fits a real person, a real
   product label, lettering or a place that must be true.
-- **A model by length and ratio** (a 3 to 30 s range against 4, 6 or 8 s
-  and 16:9 or 9:16 only, from the snapshot of 2026-12-10) fits a plan
-  that has read the snapshot this week; a model named from memory is
-  rejected because the list changes.
+- **A model by length and need** (Muse Video 2.0, 4 to 30 s at 720p;
+  Happy Wan, 2 to 45 s, 1080p, start or end frame; snapshot of
+  2026-12-10) fits a plan that has read the snapshot this week; a model named
+  from memory is rejected because the list changes.
 - **A scope 2.39:1 frame cut from 16:9** fits a plan that has priced the
   loss of pixels (74 per cent kept) and set the safe area in the row.
 - **Greybox previs in Blender** fits layout and lens; a look reference
