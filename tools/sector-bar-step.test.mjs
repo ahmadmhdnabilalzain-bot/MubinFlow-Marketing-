@@ -213,3 +213,13 @@ test('recordings are cut into walks by name; the store is read by the '
   assert.deepEqual(sameCounts([{ main: ['a', 'b'] }, { main: ['c'] }]),
     { main: 1 });
 });
+
+test('a build changed after it passed is compared again', async () => {
+  const w = world();
+  assert.deepEqual(await step(w, judge(2)), { ok: true });
+  put(path.join(w.dir, 'build', 'index.html'), '<!doctype html><p>2</p>');
+  assert.match(barCompareProblems(read(w.file), 1, w.file).join(),
+    /changed since/);
+  assert.deepEqual(await step(w, judge(2)), { ok: true });
+  assert.equal(read(w.file).barCompare.length, 2);
+});

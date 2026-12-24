@@ -1,0 +1,15 @@
+Review of the website studies reaching the website step (w-review-studies)
+Subject: claude/w-study-inject-collect 2b4d9dce8. Run 24 December 2026.
+
+Mended, each with a test seen failing first:
+1. The line under the study block now says the owner's rules, the client's
+   brief and the order's facts stand above a study, and that what a study
+   marks as their choice is not ours (tools/lib/sector-bar-wins.mjs).
+2. A build whose files changed after it passed the comparison is now
+   compared again when bar-compare runs (sector-bar-compare.mjs,
+   sector-bar-step.mjs).
+
+Proof: node --test tools/sector-bar*.test.mjs (scripted seats)
+# tests 38
+# pass 38
+# fail 0

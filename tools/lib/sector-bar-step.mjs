@@ -126,13 +126,15 @@ async function sendBack(ctx, entry) {
 export async function barCompareStep(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
-  if (!barDue(order)) return { ok: true, note: `${BAR}: not due` };
+  if (!barDue(order, file)) return { ok: true, note: `${BAR}: not due` };
   const bar = barFor(order);
   if (!bar.ok) return wait(bar.why);
   const why = blocked(order, deps);
   if (why) return wait(why);
   const stamp = buildRecordOf(order).stamp;
-  const have = list(order.barCompare).findLast((e) => e.record === stamp);
+  const sha = buildOf(order, file).sha256;
+  const have = list(order.barCompare).findLast((e) => e.record === stamp
+    && e.build?.sha256 === sha);
   if (have) return sendBack(ctx, have);
   if (tries(order, 'compare', stamp) >= COMPARES) {
     return failed(`the build could not be compared in ${COMPARES} tries`);

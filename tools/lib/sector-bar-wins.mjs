@@ -9,8 +9,10 @@ import { barRoot } from './sector-bar.mjs';
 import { passageBlock } from './pool-retrieve.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
-export const WINS = 'This study wins: where anything else you are given '
-  + 'differs from it, follow the study.';
+export const WINS = 'This study wins over a pool passage or guide on how '
+  + 'a website looks, moves or is built. It never wins over the owner\'s '
+  + 'rules, the client\'s brief or the order\'s own facts, and what it '
+  + 'marks as their choice is not ours.';
 
 function rangeOf(lines) {
   const m = /^\s*(\d+)(?:\s*-\s*(\d+))?\s*$/.exec(String(lines ?? ''));

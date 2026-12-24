@@ -145,11 +145,13 @@ export function barCompareProblems(order, version, orderFile) {
   return out;
 }
 
-/** True while the newest build has no comparison that lets it through. */
-export function barDue(order) {
+/** True while the newest build has no comparison that lets it through.
+ * With the order's file, also when the build's files changed since. */
+export function barDue(order, orderFile) {
   const build = buildRecordOf(order);
   if (!build) return false;
   const last = list(order.barCompare).findLast((e) =>
     e.record === build.stamp);
-  return !last || last.weaker;
+  return !last || last.weaker || Boolean(orderFile
+    && buildOf(order, orderFile)?.sha256 !== last.build?.sha256);
 }

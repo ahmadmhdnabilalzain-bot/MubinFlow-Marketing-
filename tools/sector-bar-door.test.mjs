@@ -173,3 +173,11 @@ test('a call of no order needs no bar; the block is taken off', () => {
   assert.deepEqual(takeBar(a), { 'any-1': 'said plainly here' });
   assert.equal(a.text, 'body');
 });
+
+test('the study never wins over the owner, the brief or their choice',
+  () => {
+    const got = barFirst({ passages: [] }, 'BAR', []);
+    assert.match(got.passageBlock, /never wins over the owner's rules/);
+    assert.match(got.passageBlock, /the client's brief/);
+    assert.match(got.passageBlock, /their choice is not ours/);
+  });
