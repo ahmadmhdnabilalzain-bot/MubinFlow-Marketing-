@@ -42,7 +42,7 @@ Desktop main walk:
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Envelope wobble | loading | 0.6 s a loop | looping | timed |
-| Planet grows | page load | 0.5 s | settles | timed |
+| Planet grows | page load | about 2 s | still growing | timed |
 | Letters tumble in | page load | 1 s | one by one | timed |
 | Begin button lands | page load | 0.7 s | a bounce | timed |
 | Button tumbles | a press | 0.8 s | falls away | timed |

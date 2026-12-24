@@ -28,8 +28,9 @@ second of its recording.
 | 31-36 | phone, 0 to 56 | story, card, lobby, world view, quiz |
 ## 4. What happens, second by second
 Desktop main walk:
-- 0 to 24 s: flat blue, "It's 2050..." fading in line by line; the loader is
-  a toothed badge that becomes "skip introduction".
+- 0 to about 23 s: flat blue, "It's 2050..." fading in line by line; the
+  loader is a toothed badge that becomes "skip introduction". A cookie box
+  sits over this first screen.
 - 25 to 40 s: the title waits; clouds drift, small sparks float.
 - 41 to 44 s: the camera tips into the clouds, then down on a city island
   seen past a fox, a cow and a dog. Three cards flip up; choose one.
@@ -105,6 +106,7 @@ Take this:
 Go further: end with a direct action (give, sign up) as a big button, not a
 small line of text.
 Not ours:
+- A cookie box over the first screen (B32).
 - A story and loader that must be sat through or skipped (B27).
 - Sound that plays although the visitor chose none (B30).
 - A bare white "Not Found" page for a wrong address.

@@ -68,7 +68,8 @@ easing curves were not measured.
   in a clear round, flat birds flapping past. Model ship and birds, move the
   water gently, tie patch size, bird number and camera distance to the sum.
 - **Ring handle.** A dashed ring around the globe with a round knob; drag it
-  and a dim sheet follows. A circle path in the 3D scene and a pointer drag.
+  and a lighter ground follows from the left. A circle path in the 3D scene
+  and a pointer drag.
 - **Opening film.** Four short shots of sea and net, cut hard, in order: the
   sea first, then what is in it. Prepared film, made or shot by us.
 - **Panels that keep the place.** White sheets slide from the side while the
@@ -83,10 +84,11 @@ Objects are real models or film, never shapes drawn by code.
 - Type: a flared display serif for headlines, figures and names, a geometric
   sans for text. Headline 35 px, figure 64, body 14 on 24; ship name 95
   in its panel and about 55 on the globe.
-- Layout: text on the left third, globe bleeding off two edges; later number,
-  globe and note in thirds with much dark space.
+- Layout: text on the left third, globe leaving by three edges; later
+  number, globe and note in thirds with much dark space.
 ## 8. Pointer, sound, phone, load
-- Pointer: a hand over globe and slider; buttons fill from where you enter.
+- Pointer: a hand over globe and slider; the entry button fills from the
+  pointer; round buttons grow and turn white.
 - Sound: one bed under the film only, started by the press; no switch.
 - Phone (sheet 3): globe on top, words below; full-screen white panels; the
   slider works the same. 60 frames a second.

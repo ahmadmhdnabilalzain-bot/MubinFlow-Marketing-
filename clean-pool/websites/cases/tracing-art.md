@@ -41,11 +41,11 @@ Desktop recording, from the first frame:
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Wordmark, ribbon, burst | page load | about 6 s | one after another | timed |
+| Wordmark, ribbon, burst | page load | about 4 s | one after another | timed |
 | Ribbon waving | by itself | about 1.5 s | smooth wave | timed |
 | Burst into headline | by itself | about 2 s | spreads, fades in | timed |
 | Sentence change | scroll | about 1 s | cross-fade | timed |
-| Dive into the paint | scroll | about 5 s | follows the scroll | timed |
+| Dive into the paint | scroll | about 8 s of scroll | follows | timed |
 | Rings regroup to disc | scroll | about 2 s | specks glide | timed |
 | Closing word changes | by itself | every 2 s | fade | timed |
 | About panel unrolls | a press | 0.8 s | from the button | timed |

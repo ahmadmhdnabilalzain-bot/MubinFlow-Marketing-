@@ -44,7 +44,7 @@ First walk for the arrival, then the steady walk:
 |------------|------------|----------|----------------|--------|
 | Ring, sweep, desk | page load | about 5 s | one after another | timed |
 | Desk fades to dark | scroll | about 2 s of walk | follows scroll | timed |
-| Coaster turning | scroll | holds when still | eases, no bounce | timed |
+| Coaster turning | scroll | holds when still | eases, no bounce | seen |
 | Packet tears away | scroll | about 2 s of walk | halves fly out | timed |
 | Film card wipe | scroll | about 1.1 s of walk | sideways | timed |
 | Screen glow | by itself | 2 s a cycle | steady | study |
@@ -83,7 +83,8 @@ Objects are real models or made pictures, never shapes drawn by code.
 - Pointer: links roll their letters and the page dims; the hand glows.
 - Sound: none while browsing; the founder film has sound.
 - Phone (sheet 3): same order; the coaster fills the width; menu slides in.
-- Load: 16.2 MB desktop, 10.3 MB phone; ready about 7 s; 60 frames a second.
+- Load: 16.2 MB desktop, 10.3 MB phone; ready about 7 s on desktop, 3 to 4 s
+  on the phone; 60 frames a second.
 ## 9. Take this, go further, not ours
 Take this:
 - Carry one hero thing through the story: people remember it.
