@@ -113,6 +113,10 @@ export function monthRig(o: Kit) {
       sha256: "a".repeat(64) }) };
   let t = T0;
   const rec = sending(memoryRecords(), o.sender);
+  if (o.regulated) {
+    ports.law = { read: async () => ({ verdict: "fine" }),
+      road: async () => "" };
+  }
   const e = { records: rec, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { socialOrders: ports } as JobPorts,
     host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
