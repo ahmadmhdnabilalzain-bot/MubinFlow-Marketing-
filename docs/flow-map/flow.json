@@ -1652,6 +1652,7 @@
           "fn": "promptFaults",
           "found": true,
           "calledBy": [
+            "tools/lib/card-prompt-write.mjs",
             "tools/lib/pre-make.mjs",
             "tools/lib/preview-run.mjs",
             "tools/lib/rules-prompt-words.mjs"
@@ -7469,7 +7470,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 4,
-        "frameworks": 26,
+        "frameworks": 27,
         "playbooks": 16,
         "named": {
           "count": 1,

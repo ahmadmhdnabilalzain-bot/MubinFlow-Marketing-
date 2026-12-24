@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9db82bce93",
+   "hash":"2120375668",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -605,6 +605,20 @@
    [35,2,"Failure modes"],
    [41,2,"Choosing"],
    [47,2,"Traps"]
+  ]},
+  {"file":
+   "needs-method.md",
+   "hash":"7461e2fe57",
+   "tags":[
+   "needs","work","file","never","show","business","agent","answers"
+  ],"sections":[
+   [1,1,"What this order needs: the method"],
+   [8,2,"1. Work backwards to the needs"],
+   [33,2,"2. Look before you ask"],
+   [39,2,"3. Ask the fewest, most telling questions"],
+   [50,2,"4. React"],
+   [66,2,"5. Real material"],
+   [84,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
