@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { move } from "../../app/team/queue/actions";
 import {
-  ACTS, ago, kindWords, STATES, WORDS,
+  ACTS, ago, dealingWords, kindWords, STATES, WORDS,
 } from "../../lib/team-words";
 import { say, type Lang } from "../../owner/model";
 import type { QueueItem } from "../../server/team/queue";
@@ -55,9 +55,13 @@ export function Item({ i, me, lang, from, open, children }: {
   return <Card data-testid="queue-item" data-state={i.state}>
     <div className="flex flex-wrap items-start justify-between gap-3">
       <h2 className="app-t-h3 min-w-0">{kindWords(i.kind, lang)}</h2>
-      <Status tone={TONE[i.state]}>{say(STATES[i.state]!, lang)}
-        {i.takenBy && i.state === "taken"
-          ? <bdi className="ms-1">{i.takenBy.name}</bdi> : null}</Status>
+      <Status tone={TONE[i.state]}>
+        {(i.state === "taken" && i.takenBy
+          && dealingWords(i.takenBy, lang)) || <>
+          {say(STATES[i.state]!, lang)}
+          {i.takenBy && i.state === "taken"
+            ? <bdi className="ms-1">{i.takenBy.name}</bdi> : null}</>}
+      </Status>
     </div>
     <Facts i={i} lang={lang} />
     {i.reasons.length ? <div className="mt-3">

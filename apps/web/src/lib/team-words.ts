@@ -74,11 +74,24 @@ export const KINDS: Record<string, L> = {
 export const kindWords = (kind: string, lang: Lang): string =>
   KINDS[kind]?.[lang] ?? kind;
 
+const DEALING: Record<string, L> = {
+  "account-manager": l("Being dealt with by the account manager since",
+    "يتولاه مدير الحساب منذ"),
+  "managing-director": l("Being dealt with by the managing director since",
+    "يتولاه المدير العام منذ"),
+};
+/** Who has a matter, when a senior seat has it: the seat by name and
+ * since when. Null for a person, whose own name is shown. */
+export const dealingWords = (by: { id: string; at: string }, lang: Lang):
+  string | null => DEALING[by.id]
+  ? `${DEALING[by.id]![lang]} ${by.at.slice(0, 16).replace("T", " ")}`
+  : null;
+
 export const WORDS = {
   title: l("Team queue", "قائمة الفريق"),
-  lead: l("What is waiting for one of us, the longest first.",
-    "ما ينتظر أحدنا، الأقدم أولاً."),
-  open: l("Waiting", "بانتظارنا"), closed: l("Closed", "مغلقة"),
+  lead: l("What is open, the longest first. A senior seat takes each up.",
+    "ما هو مفتوح، الأقدم أولاً. ويتولى كل بند مسؤول أول."),
+  open: l("Open", "مفتوحة"), closed: l("Closed", "مغلقة"),
   client: l("Client", "العميل"), all: l("All clients", "كل العملاء"),
   apply: l("Show", "عرض"), order: l("Order", "الطلب"),
   piece: l("Piece", "القطعة"), recorded: l("What was recorded",
