@@ -61,9 +61,9 @@ What they share:
    what the company is so the headline can be about the customer.
    Example shape: "Business software, built in the UAE". Done when
    it contains a noun a buyer would search for.
-2. **Headline** (aim for 2 to 4 words, one idea; 8 or more fails
-   review; words the client or owner approved stand as they are): what the
-   company makes
+2. **Headline** (aim for 2 to 4 words, one idea; past that the reviewer
+   asks for a shorter one, and no count alone refuses it, 4zc; words the
+   client or owner approved stand as they are): what the company makes
    possible, for whom. Concrete verb, a business noun, no slogan
    grammar. Done when a stranger can state back what the company
    does and for whom without reading anything else.
@@ -181,7 +181,7 @@ six are coming. Product names are invented.
 - **Status lines**: "two live", "coming soon", "beta" in the
   headline. Put status in a small tag on each product card.
 - **Language claims**: "Arabic first", "bilingual" as the headline.
-  Offer both languages; do not announce it. Proof line only.
+  Name the client's chosen languages (5bf) in the proof line only.
 - **Inside jokes and slogans** only the team understands.
 - **One-word headlines** ("Approved.", "Quiet.") unless the noun is
   the product's own name. A single word fits a product page, not a
@@ -218,8 +218,9 @@ A headline passes only if all hold:
 ## Output
 
 A first-screen set per concept: eyebrow, headline, lead, two
-buttons, proof line, in English, and Arabic written separately by the
-Arabic editor (see [Arabic](arabic-copy-and-transcreation.md)).
+buttons, proof line, in each language the client chose (5bf); Arabic is
+written separately by the Arabic Editor (see
+[Arabic](arabic-copy-and-transcreation.md)).
 Filed in the copy deck of the [website copy run](website-order-copy-run.md).
 
 ## Failure modes

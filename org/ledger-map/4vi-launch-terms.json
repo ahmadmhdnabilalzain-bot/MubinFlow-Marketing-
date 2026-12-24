@@ -1476,5 +1476,33 @@
    "tools/line-audit.test.mjs"
   ],
   "why": "the check refuses a missing row; the reading is under way"
+ },
+ {
+  "id": "5bh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/settled/README.md",
+   "tools/line-audit.mjs"
+  ],
+  "why": "the tie rule is filed; the audit and the later steps are under way"
+ },
+ {
+  "id": "5bi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/site-v3-client/projects.md"
+  ],
+  "why": "the product is written down; the signed brief is not amended yet"
+ },
+ {
+  "id": "5bj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "the brief carries the limits; the order's go is not recorded yet"
  }
 ]

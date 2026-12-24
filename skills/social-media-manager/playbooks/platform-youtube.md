@@ -83,8 +83,8 @@ own videos of the same length. [S153]
 
 1. Choose the role: search library (long-form, evergreen) or short-form
    discovery (Shorts). Done when written in the strategy.
-2. Write the title with the viewer's search phrase in Arabic or
-   English as the audience searches it; a thumbnail with one idea and
+2. Write the title with the viewer's search phrase, in the order's
+   language the audience searches in; a thumbnail with one idea and
    readable text at phone size. Done when both are signed off.
 3. Set the disclosures in YouTube Studio: paid promotion label for any
    sponsorship [S44]; "AI use" for realistic generated or altered
@@ -138,7 +138,7 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
   titles show in the player and the transcript. [S12002]
 - Live as two products. Plan the 16:9 stream for the room and a
   9:16 layout for the feed; pick one hero framing that survives a
-  centre crop, or pay for the second stream key. [S12005]
+  centre crop, or use the second stream key. [S12005]
 - Shorts counting. Report "views" and "engaged views" apart: the
   first counts every start or replay, the second is the old rule. [S12000]
 

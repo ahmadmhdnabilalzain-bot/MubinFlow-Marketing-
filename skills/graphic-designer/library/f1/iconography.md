@@ -15,6 +15,10 @@ brand marks that sit in app stores and browser tabs. The logo itself is
 the `logo-designer`'s; its small-size versions are
 `playbooks/logo-identity.md`; screens and hit sizes are `small-screen.md`.
 
+Code draws only the small one-colour menu icons. An illustrated icon set
+or pictogram art is made by the picture models; the grid and checks below
+apply to both.
+
 ## Building a set
 
 1. Fix the grid: a square artboard (24 px is the common UI size),

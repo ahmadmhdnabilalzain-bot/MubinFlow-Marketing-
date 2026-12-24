@@ -9,8 +9,8 @@
     "May a person of ours meet or call a platform or vendor rep?"
    ],
    "answer": [
-    "Open. The playbook no longer has a client meeting; its steps for",
-    "meeting a rep are left as they were."
+    "No: questions to a rep go in writing",
+    "(org/settled/README.md)."
    ],
    "condition": [
     "The settled ruling names meetings, calls and reviews with the",

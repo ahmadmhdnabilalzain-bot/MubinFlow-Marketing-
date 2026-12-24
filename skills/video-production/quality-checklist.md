@@ -51,7 +51,8 @@ client. Each item passes or fails on evidence; write the evidence
 
 - [ ] Music: track, source, licence and scope recorded; cleared for
       the account type and paid use (music-and-sound.md).
-- [ ] Fonts, stock, templates and logos licensed for commercial use.
+- [ ] Fonts, templates and logos licensed for commercial use; no stock or
+      library photographs.
 - [ ] Consent forms signed by every identifiable person; guardian
       signatures for minors.
 - [ ] Location permission and film permit reference in the shoot row's

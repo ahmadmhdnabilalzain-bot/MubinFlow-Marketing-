@@ -34,8 +34,8 @@ File: `prices-and-quotas.md`
 What does 4K cost a second and what is the senior rule on 1080p and 4K?
 
 Expected answer: About USD 0.209 a second (17,376 tokens a second). They are
-upscaled and cost 1.5 and 3 times 720p, so render 720p and upscale in the edit
-unless a test shows the upscale is better.
+upscaled and cost 1.5 and 3 times 720p. No client film is made on them: film
+is Muse Video 2.0 or Happy Wan, never 4K, no generation upscaler (4pa, 5ay).
 File: `prices-and-quotas.md`
 
 ### Q6

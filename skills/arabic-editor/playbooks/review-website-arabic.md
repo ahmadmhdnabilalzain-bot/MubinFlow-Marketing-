@@ -38,7 +38,7 @@ Tests, run line by line:
 1. **Marker test.** No dialect marker from the
    [registers](../frameworks/registers.md) table (`أبي`, `وايد`, `الحين`, `شو`,
    the `بـ` future). Also colloquial words the table lacks, judged by the
-   newspaper test: `شي`, `نسوي`, `يلا`, `أحسن`, `زباين`, `الشغلات`. A marker is
+   newspaper test: `شي`, `نسوي`, `يلا`, `زباين`, `الشغلات`. A marker is
    a finding, whatever the English says.
 2. **Over-ornate test.** A line that sounds like an old text or an exam, with
    rare words and stacked clauses, fails as surely as a dialect line. The

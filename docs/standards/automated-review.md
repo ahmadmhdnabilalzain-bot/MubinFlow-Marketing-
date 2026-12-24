@@ -61,6 +61,9 @@ Verified: 2026-12-11
   Any `failed` or `unsure` goes back to the writer: at most 2
   rewrite rounds, then the piece is refused with the findings.
 - An answer that does not parse is a failed reading, retried once.
+- The panel is an extra read; alone it passes nothing. Arabic is
+  served only after the Arabic gate with its Opus second check
+  (4me, 4mn).
 - The readers are models. Say so; see the honesty rule.
 
 ### Risk classes avoided

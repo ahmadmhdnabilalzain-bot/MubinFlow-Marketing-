@@ -49,8 +49,8 @@ exists, placement limits, and the Arabic gate (4me).
    reuse last year's Eid text without checking dates.
 10. **Arabic gate**: finish the [Arabic review
     checklist](../checklists/arabic-review.md) and the Arabic gate (4me).
-    Done when each item is signed or marked "not reviewed", with the risk
-    stated.
+    Done when each item passes; a line with no passing record is never
+    shown.
 11. **Re-sync**: if English changes after the Arabic is done, update the
     Arabic and re-review. Done when both versions carry the same
     version number.
@@ -92,8 +92,8 @@ order of work:
 4. Send the line to the Arabic gate (4me); its second check is Claude
    Opus (4mn).
 
-If a step cannot run in the time, say which, write the risk line, ship
-the plainer line. Never write that a person checked it.
+If a step cannot run in the time, say which; a line with no passing
+record is not shown. Never write that a person checked it.
 
 ## When checks disagree
 

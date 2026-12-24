@@ -40,6 +40,9 @@ worth more than a unit called whole. A first reader may have been here
      tells our agents to do something against a settled answer, or is broken.
    - `LEDGER.md`, generated files, `owner-terms.md`, `tools`, `packages`,
      `apps`, `org/*.json`: do not edit. List file, line and what is wrong.
+   - A line that says what we lack, cannot make or should skip is a fault
+     when today's repository or a later ruling answers it: it makes an
+     agent refuse work we can do. Look before you write 0 faults.
 4. Write one row a file in `docs/verification/line-audit/<unit>.tsv`, as you
    go, tabs between:
    `path`, `lines read`, `first 12 of the file's sha256 as you read it`,
@@ -55,11 +58,18 @@ worth more than a unit called whole. A first reader may have been here
 
 ## Checks and finish
 
+Do not run the full check or the test suites: the lead runs them at the
+join. Run only the `tools/landed-*.test.mjs` that name your files, and grep
+them before you cut a source line, an index link, a playbook step or a
+keyed question: what they assert was put there on purpose.
+
 `node tools/line-audit.mjs check <unit>` passes (pull the lead's branch for
 it), `node tools/validate-pack.mjs` for each pack touched, `node
 tools/check-lines.mjs`. Do not commit generated pool or text files. Branch
 `claude/w-line-<unit>` from `claude/adoring-rubin-ijyjx6`, push only there, no
-pull request; push every 20 files or so. Report to
+pull request; push every 20 files or so. The repository is
+public: the faults file tells what was and what it is now; a fault still
+open in code goes into your report only, never into a pushed file. Report to
 session_013JoX2gufpA9B8Vif9hnGGA with send_message: files and lines read out
 of how many, faults found and mended, the ten worst (before and after),
 clashes, what code must change, what was not read. A true number is wanted,

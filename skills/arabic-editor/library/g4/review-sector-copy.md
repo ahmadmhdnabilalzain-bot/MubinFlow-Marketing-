@@ -51,9 +51,9 @@ it for a sector piece.
    verbs of obligation, the defined terms, agreement with the English.
    Done when the Arabic and English match clause by clause.
 7. **Choose and record.** Where a term has more than one acceptable
-   form, record the form chosen, the others rejected and why, in the
-   sheet's why-not field. Done when no term stands with a bare
-   "preferred".
+   form, record the form chosen in the sheet's Names and terms, and each
+   rejected form under Words not used with its Reason and Use instead.
+   Done when no term stands with a bare "preferred".
 8. **Send claims on.** A finding that is a claim question goes to the
    client's compliance reader, medical director or adviser through the
    account manager, with the English and the concern. Done when each
@@ -83,7 +83,7 @@ The piece does not leave the editor until all are true:
 ## Output
 
 The review in the pack's severity levels, with the scan output, a
-source line for each sector term, the why-not record and the list of
+source line for each sector term, the rejected forms and why, and the list of
 claims sent on. Example: [sector copy reviews](sector-copy-reviews.md).
 
 ## Failure modes

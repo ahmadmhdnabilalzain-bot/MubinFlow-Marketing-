@@ -19,13 +19,14 @@ leaves the desk. One landing page only: use
 
 - The `creative-brief`, the sitemap or `landing-page-spec`, the
   [message house](../library/g2/message-house.md), the claims log,
-  the `keyword-map`, and the languages: English and Arabic always, plus
-  any other the order asks for (marked "not Arabic-checked").
+  the `keyword-map`, and the languages the client chose when asked
+  (LEDGER 5bf); one beyond English and Arabic is marked "not
+  Arabic-checked" (4rk). Below, "Arabic" steps run only if chosen.
 - The client's business read, per
   [know the business](../../industry-playbooks/know-the-business.md).
   No page is written before it exists.
-- The Arabic brand sheet, if one is signed off. If not, the Arabic
-  pages wait for it; do not write Arabic against a guess.
+- For Arabic pages, the Arabic brand sheet, if one is signed off. If
+  not, they wait for it; do not write Arabic against a guess.
 
 ## Order of writing
 
@@ -52,17 +53,18 @@ leaves the desk. One landing page only: use
 6. **Search elements** for every page: title, description, first
    heading, URL words, alt text, link text. Hand them as a table;
    the web developer builds the tags (same file).
-7. **Arabic as its own pages**, never a mirror of the English
+7. **Arabic as its own pages** where Arabic was chosen (5bf), never a
+   mirror of the English
    ([transcreation](../frameworks/localisation-transcreation.md),
    [Arabic copy](arabic-copy-and-transcreation.md)). The register is
-   Modern Standard Arabic as a newspaper writes it: no dialect, no
-   accent (ledger 4ke). Dialect is a client's social media decision
-   and stays out of the site. Done when each Arabic page stands alone
-   and carries the same claims and figures as its English page.
-8. **Reconcile figures and claims** across every page and both
-   languages (step 9a of [landing page copy](landing-page-copy.md)).
+   Modern Standard Arabic as a newspaper writes it (4ke), unless the
+   client asked for a dialect (4rh, 5bf); a social media voice is no
+   such request. Done when each Arabic page stands alone and carries the
+   same claims and figures as the other languages' pages.
+8. **Reconcile figures and claims** across every page and every
+   language (step 9a of [landing page copy](landing-page-copy.md)).
 9. **Self-check**, then the [AI-tells](../../taste/ai-tells.md) pass on
-   both languages, then submit.
+   each language, then submit.
 
 ## The copy deck format
 
@@ -70,7 +72,7 @@ The deck is what the web developer and the reviewers receive. One row
 per string, in a table or a list the developer can load, with:
 
 - a key (`home.hero.title`), the page, and the block it sits in;
-- the English and the Arabic text, each its own field;
+- the text in each chosen language, each its own field;
 - the character count of each, and whether it may wrap or be cut;
 - the state for system strings (default, error, empty, success);
 - for each link or button: its purpose and its destination page;
@@ -86,7 +88,8 @@ source ([UX writing](../frameworks/ux-writing-and-content-design.md)).
 - **Arabic editor**: every Arabic string, after you, before release
   ([Arabic review](../checklists/arabic-review.md)). The editor reviews; you
   apply the fix.
-- **Gulf reader**: a cultural read of the finished pages (images,
+- **Gulf reader** (only when the site holds Arabic): a cultural read of
+  the finished pages (images,
   trust cues, tone for a UAE business reader). It does not read for
   dialect on a site.
 - **SEO specialist**: the search-elements table and the term map.
@@ -99,10 +102,10 @@ source ([UX writing](../frameworks/ux-writing-and-content-design.md)).
 ## Done when
 
 The page table is complete; every page has its strings in the deck in
-both languages; the CTA label list is clean; every reachable state has
+each chosen language; the CTA label list is clean; every reachable state has
 words; the search table is filled; figures reconcile; the claims log
 holds every claim with proof; the AI-tells pass is recorded; the
-Arabic editor and gulf reader have returned their reads; the
+Arabic editor and gulf reader (where Arabic) have returned their reads; the
 pre-handoff checklist passes: [pre-handoff](../checklists/pre-handoff.md).
 
 ## Traps
@@ -111,8 +114,8 @@ pre-handoff checklist passes: [pre-handoff](../checklists/pre-handoff.md).
 - A card or menu label that promises more than its page says.
 - Search elements left to the developer, so titles read as filenames.
 - A form with labels and no error, empty or confirmation words.
-- Dialect, slang or an accent sneaking into Arabic site copy because
-  the social media voice was loved.
+- Dialect, slang or an accent the client did not ask for, sneaking
+  into Arabic site copy because the social media voice was loved.
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

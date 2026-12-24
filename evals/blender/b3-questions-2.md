@@ -56,8 +56,8 @@ Depth: expert
 Pick the lip sync route for a 6 second English mascot line and for a 25 second
 Arabic hero line.
 Expected answer: English short line: Rhubarb with pocketSphinx. Arabic hero
-line: alignment cues with the letter table, edited and checked by a native
-reader; Rhubarb phonetic is only the generic route.
+line: alignment cues with the letter table, edited and checked against the
+cue times; no native reader; Rhubarb phonetic is only the generic route.
 File: `library/characters/character-lipsync.md`
 
 ### Q-B3-49

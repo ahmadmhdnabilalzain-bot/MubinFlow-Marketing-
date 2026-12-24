@@ -41,7 +41,9 @@ aim; booking through Instagram or WhatsApp, so the right link goes on
 each ad; the reply sheet for comments and DMs: which details may be
 confirmed, such as the location. WhatsApp stays out. It makes no
 organic posts.
-Logo and brand kit: what stays of the current brand.
+Logo and brand kit: what stays of the current brand. Scheduling is part
+of social content. The former all in one and all in one plus full rework
+bundles are not sold: ask the banks of the services ordered.
 Email and CRM (advice only: not a service we sell): ask nothing; if the
 client raises it, say we do not run email.
 Web and CRO: where visitors leave (if known); form length; booking

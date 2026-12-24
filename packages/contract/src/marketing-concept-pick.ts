@@ -31,7 +31,7 @@ export const MarketingConceptPick = z.strictObject({
    * on the concept starts at once. */
   firstAt: Timestamp,
   lockedAt: Timestamp,
-  /** How many times it was changed inside the five minutes. */
+  /** How many times the pick was changed. */
   changes: z.number().int().min(0),
   /** When this pick was made (the first, or the last change). */
   at: Timestamp,

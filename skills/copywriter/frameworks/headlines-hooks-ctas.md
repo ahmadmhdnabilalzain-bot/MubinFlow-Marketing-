@@ -119,8 +119,8 @@ on a description to finish the claim.
 
 ## Worked mini-example
 
-Daleel Home Care search ad, stage 4: weak "Professional AC Service in
-Abu Dhabi". Stronger "AC Repair Abu Dhabi: Same-Day Visit" with the
+Daleel Home Care search ad, stage 4: weak "AC Service in Abu Dhabi".
+Stronger "Same-Day AC Visit: Call by 2pm" (30 characters) with the
 description "Technician calls first. 2-hour arrival window. Book in 60
 seconds on WhatsApp." The second names the mechanism the reviews
 praised and the single action.

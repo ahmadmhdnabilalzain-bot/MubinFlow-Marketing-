@@ -138,9 +138,10 @@ one of: stated | observed | assumed.
 - Approval route for content: who, in what order.
 - Media source per piece: one line for each piece the plan holds:
   the piece, then exactly one source (the client's own, made by smart tools from
-  the client's material; we sell no shoots), the reason in one plain
-  line, and for the client's own, quality and right to use checked
-  (passed, failed or "Not known:").
+  the client's material, or a shoot), the reason in one plain line, and
+  for the client's own, quality and right to use checked (passed, failed
+  or "Not known:"). We sell no shoots: never choose one. A reshoot is
+  never in the two revision rounds.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).

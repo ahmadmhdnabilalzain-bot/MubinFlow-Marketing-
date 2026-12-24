@@ -24,8 +24,10 @@ Ask them of every asset that shows a person or a place. A "no" or an
    official page gives for city settings, "respectful but not
    mandatory" [S4002]; covered sleeves too is the safe default for a
    mass audience [judgment].
-2. **National dress, if shown**: a man's kandura with a ghutra held by
-   an agal, or a woman's abaya with a sheyla, is drawn correctly. The
+2. **National dress, if shown**: on a generated person it is refused
+   outright (kandura, ghutra and agal, Emirati abaya and shayla). On the
+   client's own Emirati people, a man's kandura with a ghutra held by an
+   agal, or a woman's abaya with a sheyla, is right. The
    tells to look at [judgment; unverified against a page]: the agal
    is a black double cord that sits on top of the ghutra at the
    crown, not behind or under it; the ghutra covers the head evenly
@@ -33,7 +35,8 @@ Ask them of every asset that shows a person or a place. A "no" or an
    ankle-length robe, its collar closed or with a short tassel; the
    sheyla covers the hair without gaps and does not slip. A model
    often gets these wrong, and a wrong garment is worse than none.
-   Refuse a wrong garment; do not accept "close". Where the brand
+   Refuse a wrong garment in a retouched or composited frame; do not
+   accept "close". Where the brand
    sheet does not describe the dress, the client's contact confirms
    it, as their own choice, because the regional variants are many;
    failing that, leave national dress out.

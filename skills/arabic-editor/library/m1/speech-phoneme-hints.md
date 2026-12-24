@@ -6,9 +6,10 @@ Read when a script will be spoken by a text-to-speech engine and a
 word, a name or a brand can be read more than one way. The voice-script
 playbook holds the review; the diacritics framework holds when marks
 help. This file gives the ladder from a cheap fix to a phoneme tag, the
-markup the standards and one vendor define, and the traps. The agent
-cannot hear audio: it checks by transcript, as the generated-speech
-playbook says.
+markup the standards and one vendor define, and the traps. The editor
+cannot hear audio itself: it checks the transcript, as the
+generated-speech playbook says; code and the listening tool check the
+sound, never a person.
 
 ## Map
 
@@ -98,8 +99,9 @@ Confirm each through the Arabic gate (4me); the pack's Gulf reader checks fit.
 4. Record the hint, the engine and the date in the term base.
 
 Trap: treating a clean transcript as proof of a good accent. Recognition
-accepts readings a listener would reject; the Arabic gate (4me) decides
-accent ([voice script review](../../playbooks/review-voice-script.md)).
+accepts readings a listener would reject, so it never confirms accent;
+leave that to the listening tool, or use standard Arabic
+([voice script review](../../playbooks/review-voice-script.md)).
 
 ## Choosing: which rung
 
@@ -112,5 +114,5 @@ accent ([voice script review](../../playbooks/review-voice-script.md)).
 - A whole script in dialect: choose a dialect voice, not hints. Why
   not hints: they cannot change a voice's dialect.
 
-Fits: scripts for video, voice-over, IVR. Does not fit: live or
+Fits: scripts for video and voice-over. Does not fit: live or
 interactive speech where no tag can be added.

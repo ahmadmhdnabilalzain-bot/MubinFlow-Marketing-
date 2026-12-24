@@ -28,7 +28,8 @@ points. [judgment]
   what the viewer expected: a reveal, a scale change, a payoff.
 - **End**, the product, the offer or the action held still enough to read;
   one call to action, never two. An end card holds the reading time of
-  everything on it plus 1 s, never under 2 s.
+  everything on it plus 1 s, never under 2 s; a price or terms card takes
+  the longer sum in [reading time](reading-time.md).
 
 A 6-second film drops development and turn: hook, payoff, brand.
 A 45-second film adds one more turn and one reset at each third.

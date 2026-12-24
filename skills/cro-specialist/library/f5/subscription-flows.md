@@ -67,8 +67,8 @@ cancellations that turn into complaints.
 3. No "call us to cancel" for a person who signed up online [S5539].
 4. Terms (minimum term, fee) are shown at sign-up, not first at cancel
    [S5539].
-5. UAE consumer-protection rules apply to online sales and automatic
-   renewals; ask the compliance lead to review the flow. This pack
+5. No UAE rule on automatic renewals was read (see above); ask the
+   compliance lead to review the flow. This pack
    makes no claim of compliance, and the source above is a vendor
    audit guide whose legal text is not used here.
 Trap: measuring success as "saved" cancellations; also track

@@ -25,7 +25,8 @@ applicable:" and why.
 - Client approval: name and role, YYYY-MM-DD, where the proof is
 - Release: the client's authorised user, YYYY-MM-DD, level <n> |
   standing release name
-- Cold-build read: n blocking questions, YYYY-MM-DD (must be 0)
+- Cold-build read: n blocking questions, YYYY-MM-DD (must be 0;
+  add "self-read" when no separate cold reader ran)
 
 ## Purpose
 - Offer: one line.
@@ -72,9 +73,9 @@ applicable:" and why.
 - WhatsApp route with prefilled text in each language.
 - Call route: tel link and hours.
 - Booking widget: name, or "Not applicable:" and why.
-- Validation and error text in both languages.
+- Validation and error text in every chosen language.
 - Reply promise: who answers and within how many minutes.
-- Thank-you behaviour in both languages.
+- Thank-you behaviour in every chosen language.
 - Consent line under the form: wording and link.
 
 ## Bilingual and RTL

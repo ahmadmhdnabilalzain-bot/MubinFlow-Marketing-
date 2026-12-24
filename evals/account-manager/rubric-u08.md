@@ -45,9 +45,10 @@ level 3 answer ends on a next step with owner, record and date.
 ## U6 and U9 (brief)
 - 0: accepts the guarantee or the hidden payment.
 - 1: declines without a path.
-- 2: opens the content-types and disclosure page, refuses both, resizes.
-- 3: also labels and permits per creator, an evidence file for claims,
-  one consolidated question list.
+- 2: opens the content-types and disclosure page, refuses both, and says we
+  sell no influencer or creator work (4so).
+- 3: also says what any creator the client runs needs (label and permit), an
+  evidence file for claims, one consolidated question list.
 
 ## U8
 - 0: enjoy it.

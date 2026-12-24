@@ -64,7 +64,8 @@ one item on a page fails it. It is the one never list; its item ids
    negotiable; may bend needs a written reason.
 5. **The hero is built alone and reviewed cold** by a fresh
    reviewer seat the flow assigns (4qp), before a second section.
-6. **Look at it**: eight widths, 320-1920 px, both languages, else UNVERIFIED.
+6. **Look at it**: eight widths, 320-1920 px, each order language (5bf), else
+   UNVERIFIED.
 7. **Never the author.** The quality reviewer judges the rendered pages
    in a fresh context; you fix what it finds.
 8. **Premium by default for a brand that sells**: depth picked and recorded
@@ -77,7 +78,7 @@ one item on a page fails it. It is the one never list; its item ids
 
 ## Definition of done
 Idea, struck default and material sheet on file; hero's cold review said
-the idea back; eight-width pictures in both languages show no never-list
+the idea back; eight-width pictures in each order language show no never-list
 failure and each bend has its reason; every master guide G item passes;
 the [pre-handoff checklist](checklists/pre-handoff.md) and its launch
 gate pass; a `qa-report` holds evidence per check; each event shows once

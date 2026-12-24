@@ -47,7 +47,7 @@
   ]},
   {"file":
    "budgets-and-roles.md",
-   "hash":"b1c3ae9ece",
+   "hash":"2e4becf5a8",
    "tags":[
    "tiers","agent","shoots","film","brief","client's","edit","effort"
   ],"sections":[
@@ -61,7 +61,7 @@
   ]},
   {"file":
    "camera-movement-and-lenses.md",
-   "hash":"dac5d96858",
+   "hash":"b7554a2278",
    "tags":[
    "frame","phone","rate","seconds","judgment","camera","lens","main"
   ],"sections":[
@@ -71,16 +71,16 @@
    [59,2,"Focal length, distance and what it does"],
    [86,2,"Stabilisation"],
    [101,2,"Frame rate and shutter"],
-   [156,2,"What a phone can and cannot do"],
-   [181,2,"The UAE's practical problems"],
-   [197,2,"Failure modes and what to check first"],
-   [208,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
-   [221,2,"Numbers for lenses and depth of field (computed 2026-12…"],
-   [259,2,"Choosing"]
+   [157,2,"What a phone can and cannot do"],
+   [182,2,"The UAE's practical problems"],
+   [198,2,"Failure modes and what to check first"],
+   [209,2,"Worked mini-example (Rimal Roastery, 15 second Reel)"],
+   [222,2,"Numbers for lenses and depth of field (computed 2026-12…"],
+   [260,2,"Choosing"]
   ]},
   {"file":
    "captions.md",
-   "hash":"ea6fbc0dd9",
+   "hash":"4c34add3c4",
    "tags":[
    "lines","arabic","captions","language","text","second","characters",
    "file"
@@ -90,14 +90,14 @@
    [19,2,"Which to use"],
    [36,2,"Workflow"],
    [60,2,"Streaming delivery limits (dated table, read 2026-12-13)"],
-   [88,2,"Speaker labels and sound descriptions"],
-   [124,2,"Arabic and English together"],
-   [145,2,"Tools"],
-   [153,2,"Failure modes"]
+   [89,2,"Speaker labels and sound descriptions"],
+   [125,2,"Arabic and English together"],
+   [146,2,"Tools"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"f47df8531f",
+   "hash":"c760f9d30a",
    "tags":[
    "focus","light","judgment","frame","aperture",
    "camera-movement-and-lens","phone","shutter"
@@ -114,7 +114,7 @@
   ]},
   {"file":
    "capture-sound-and-voice.md",
-   "hash":"59981496b3",
+   "hash":"cad506b1f4",
    "tags":[
    "room","voice","microphone","records","words","levels","mouth","sound"
   ],"sections":[
@@ -147,7 +147,7 @@
   ]},
   {"file":
    "decision-frameworks.md",
-   "hash":"2de4e28581",
+   "hash":"354a9cb141",
    "tags":[
    "hook","second","first","beats","viewer","problem","questions",
    "length"
@@ -199,7 +199,7 @@
   ]},
   {"file":
    "format-methods-campaigns.md",
-   "hash":"befd44567e",
+   "hash":"8241abf10f",
    "tags":[
    "agent","person","products","steps","list","colour","still","claims"
   ],"sections":[
@@ -232,18 +232,18 @@
   ]},
   {"file":
    "formats-and-trends.md",
-   "hash":"ac063b619d",
+   "hash":"d047f3b616",
    "tags":[
    "trends","formats","good","date","sectors","weeks","check","judgment"
   ],"sections":[
    [1,1,"Formats and trends"],
    [14,2,"Formats in use and what each is good for"],
-   [59,3,"Techniques that work across formats"],
-   [81,2,"How to watch trends each month (public places)"],
-   [154,2,"The test: does a trend fit this brand and sector in the…"],
-   [188,2,"When to leave a trend alone"],
-   [207,2,"How long advice stays fresh"],
-   [224,2,"Worked mini-example (fictional: Rimal Roastery, monthly…"]
+   [61,3,"Techniques that work across formats"],
+   [83,2,"How to watch trends each month (public places)"],
+   [156,2,"The test: does a trend fit this brand and sector in the…"],
+   [190,2,"When to leave a trend alone"],
+   [209,2,"How long advice stays fresh"],
+   [226,2,"Worked mini-example (fictional: Rimal Roastery, monthly…"]
   ]},
   {"file":
    "framing-composition.md",
@@ -312,7 +312,7 @@
   ]},
   {"file":
    "music-and-sound.md",
-   "hash":"3565391cf3",
+   "hash":"6405421a48",
    "tags":[
    "music","licence","sound","track","library","audio","cleared","video"
   ],"sections":[
@@ -321,11 +321,11 @@
    [39,2,"Decision rules"],
    [55,2,"Generated music and our targets"],
    [62,2,"Voice-over"],
-   [74,2,"Mixing"],
-   [79,2,"Live audio"],
-   [84,2,"Why bother with sound"],
-   [90,2,"Failure modes"],
-   [102,2,"Choosing"]
+   [73,2,"Mixing"],
+   [78,2,"Live audio"],
+   [83,2,"Why bother with sound"],
+   [89,2,"Failure modes"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "performance-creative.md",
@@ -350,9 +350,9 @@
   ]},
   {"file":
    "performance-rights-and-screens.md",
-   "hash":"2f2b3e4eba",
+   "hash":"696d121b7b",
    "tags":[
-   "posts","creator","code","arabic","read","creator's","brand","concept"
+   "posts","creator","code","arabic","read","creator's","brand","check"
   ],"sections":[
    [1,1,"Authorisation, Arabic-first variants and screens"],
    [12,2,"Promoting a creator's post: the two routes"],
@@ -384,7 +384,7 @@
   ]},
   {"file":
    "phone-shooting.md",
-   "hash":"19dde41866",
+   "hash":"7ba4700176",
    "tags":[
    "judgment","phone","edit","films","focus","person","subject","camera"
   ],"sections":[
@@ -469,23 +469,23 @@
   ]},
   {"file":
    "programmatic-video.md",
-   "hash":"4d13fa2360",
+   "hash":"dc83a08531",
    "tags":[
    "render","check","video","client","files","template","arabic","data"
   ],"sections":[
    [1,1,"Programmatic video"],
    [8,2,"What can be automated end to end"],
    [17,2,"Tooling options"],
-   [36,2,"Pipeline"],
-   [57,2,"Publishing by API"],
-   [71,2,"Decision rules"],
-   [81,2,"Worked example (fictional: Rimal Roastery)"],
-   [90,2,"Failure modes"],
-   [99,2,"Choosing"]
+   [37,2,"Pipeline"],
+   [58,2,"Publishing by API"],
+   [72,2,"Decision rules"],
+   [82,2,"Worked example (fictional: Rimal Roastery)"],
+   [91,2,"Failure modes"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "quality-checklist.md",
-   "hash":"03b8807f15",
+   "hash":"9d29a52ce6",
    "tags":[
    "file","client","checked","approval","captions","claims","fails",
    "line"
@@ -496,10 +496,10 @@
    [28,2,"C. Text and captions"],
    [38,2,"D. Claims and compliance"],
    [50,2,"E. Rights and consent"],
-   [64,2,"F. AI and disclosure"],
-   [72,2,"G. Publishing"],
-   [85,2,"Result"],
-   [92,2,"Choosing"]
+   [65,2,"F. AI and disclosure"],
+   [73,2,"G. Publishing"],
+   [86,2,"Result"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "repurposing.md",
@@ -728,7 +728,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"68d45e23e6",
+   "hash":"cb39ceed40",
    "tags":[
    "video","light","second","choice","shoot","options","senior",
    "situation"

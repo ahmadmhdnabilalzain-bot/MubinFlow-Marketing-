@@ -62,7 +62,7 @@ figure without the form.
 - Banner sizes, file weights and approval times: the talabat site
   blocked automated reads on 2026-12-10 [unverified]. Ask the talabat
   ads or agency partnership contact for the creative sheet and the
-  Arabic rules, and record the date here [judgment].
+  Arabic rules, and record the date in the order's notes [judgment].
 
 ## Careem Ads [S100]
 
@@ -91,7 +91,7 @@ figure without the form.
 ## Advanced methods
 1. **Request-list discipline.** For talabat and Careem, send a standard
    list: placements, sizes, weights, lengths, Arabic rules, approval
-   time, reporting fields; log the reply date in this file.
+   time, reporting fields; log the reply date in the order's notes.
 2. **Creative reuse map.** Build one 1000 x 400 app banner and one 1600
    x 700 desktop banner for noon; keep both free of the yellow-marked
    zones.

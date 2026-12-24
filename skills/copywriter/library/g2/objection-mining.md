@@ -2,8 +2,9 @@
 
 Verified: 2026-12-13
 
-Read before writing an FAQ, a landing page's middle, a sales email or
-a WhatsApp reply script. An objection is a reason the buyer has not yet
+Read before writing an FAQ, a landing page's middle or a reply script.
+We plan and send no email or WhatsApp campaign (4uf). An objection is a reason
+the buyer has not yet
 said yes. Mine the real ones; do not invent a list of "common
 questions".
 

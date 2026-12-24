@@ -135,8 +135,8 @@ the agency cannot stand behind.
 Worked (fictional juice maker): the core is social package 1, AED
 5,000 a period. The whole list adds search work and paid ads
 management, whose prices are not told yet: show them as "later", with
-no figure. With a budget of AED 12,000 a period: core plus AED 3,000
-of media is AED 8,000 a period, 24,000 over three periods, AED 4,000 a
+no figure. With a budget of AED 12,000 a period: core plus AED 2,500
+of media is AED 7,500 a period, 22,500 over three periods, AED 4,500 a
 period left. No VAT is charged (4io). Method: the owner's fixed price;
 add media; compare with the budget period by period.
 

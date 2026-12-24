@@ -51,8 +51,9 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
 - **Inverted hull.** Decision rule: pick it for a bendy character. Starting
   point: Solidify with Flip Normals on [S755]. Depart when: thin parts and
   sharp corners. Trap: Flip Normals off puts the shell inside [S755].
-- **No twos.** Drawn and toon characters move at 30 to 60 new frames a
-  second (5ai); never hold a pose for two frames to halve the render.
+
+No twos, for any method: drawn and toon characters move at 30 to 60 new
+frames a second (5ai); never hold a pose for two frames to halve the render.
 
 ## Choose the technique
 

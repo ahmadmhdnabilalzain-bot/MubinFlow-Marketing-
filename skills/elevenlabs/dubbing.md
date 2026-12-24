@@ -50,8 +50,8 @@ price); this file says what to ask and what it costs.
 90+ languages; v2 accepts a region tag only where a dialect is listed. Arabic
 has one dialect tag, `ar-EG`; English `en-AU`, `en-CA`, `en-GB`, `en-US`; Hindi
 `hi` and Urdu `ur` are listed [S44]. No Gulf dialect tag exists: Arabic dubbing
-is `ar` or `ar-EG`, and the attested-usage voice step decides whether it suits a
-UAE audience [S44][judgment].
+is `ar` (`ar-EG` only if the client asks for Egyptian), and the attested-usage
+voice step decides whether it suits a UAE audience [S44][judgment].
 
 ## Limits and behaviour
 

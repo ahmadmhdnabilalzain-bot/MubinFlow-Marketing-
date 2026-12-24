@@ -3,8 +3,8 @@
 Verified: 2026-12-10
 
 We hold no meeting or call with a client: a client review is a written
-report in the app and by email. The in-room parts below are for the
-owner's own meetings only.
+report in the app and by email. The in-room parts below serve only
+meetings the owner holds.
 
 **Route, stated plainly.** The Operations Agent cannot attend a meeting,
 speak, read a room or answer a question live. A person presents: the

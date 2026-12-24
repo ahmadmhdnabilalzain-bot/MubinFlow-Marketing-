@@ -71,7 +71,7 @@ and sends it to the client's inbox and sign-up email.
 - Goal: "We understood you want [number] by [date], starting from
   [baseline]. Is that right, and is anything missing?"
 - Scope: "Here is what we deliver each month, in the languages you chose.
-  Each social piece has one free round of changes; a website or logo has
+  Each social piece has 1 round of changes at no charge; a website or logo has
   two. There is no further round. Is that how you read it?"
 - Approver: "Who says yes to a post? A social post you do not answer is
   approved after 48 hours, with a reminder at 24. A regulated piece waits

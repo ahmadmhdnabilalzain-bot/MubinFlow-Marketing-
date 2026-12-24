@@ -49,10 +49,10 @@ clinic's calm, a luxury brand's skin). Otherwise stylise: a
 stylised character survives a mid-budget render, a photoreal one
 that is nearly right looks wrong [judgment].
 
-- No real person's likeness, ever (4fq); a "digital double" of a
-  client's owner needs that person's written consent and the
-  managing-director agent's ruling under the standing rules, never a
-  worker's call.
+- No "digital double": a real or named person is shown by their own
+  photograph or footage, never a modelled or generated face.
+- An invented person is never presented as Emirati, nor dressed in
+  Emirati national dress, and is never shown as real staff.
 - Depart to stylised when the character speaks in the film: lip
   sync errors are far more visible on a real face.
 
@@ -129,9 +129,9 @@ that is nearly right looks wrong [judgment].
 The formula and prices are in
 [render-engines-and-cost.md](../../render-engines-and-cost.md). Example, not
 a measurement: a 1080p closeup with Random Walk (Skin) and 150,000
-hair strands at 60 seconds a frame, 10 seconds at 24 fps (240
-frames): 14,400 seconds, 4 hours, USD 4.36 on an L40S at USD 1.09 an
-hour, about AED 16; with the 20 per cent allowance USD 5.23, about AED 19
+hair strands at 60 seconds a frame, 10 seconds at 30 fps (300
+frames): 18,000 seconds, 5 hours, USD 5.45 on an L40S at USD 1.09 an
+hour, about AED 20; with the 20 per cent allowance USD 6.54, about AED 24
 [judgment]. A mid shot at 25
 seconds a frame costs under half. Time three frames; do not trust
 this example.
@@ -141,7 +141,7 @@ this example.
 - Render a PNG or EXR sequence; grade skin tones in the Blender
   view transform (see
   [colour-ocio-aces.md](../../colour-ocio-aces.md)), then encode:
-  `ffmpeg -framerate 24 -i %05d.png -c:v libx264 -crf 16
+  `ffmpeg -framerate 30 -i %05d.png -c:v libx264 -crf 16
   -pix_fmt yuv420p out.mp4`.
 - Add film grain at the end with FFmpeg `noise=alls=6:allf=t`
   (strength 0 to 100, flag `t` makes the pattern change each frame
