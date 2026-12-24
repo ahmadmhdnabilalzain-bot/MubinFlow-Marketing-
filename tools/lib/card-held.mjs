@@ -12,7 +12,8 @@ const NO_ANSWER = /reader gave no answer/;
 /** The parts a held record refused: 'ranker', 'reader' or a writer's
  * call as its tag and round ('p', 's2'). */
 export function refusedParts(rec) {
-  const dropped = [...rec.gateDropped, ...rec.readerDropped];
+  const dropped = [...rec.gateDropped, ...rec.readerDropped,
+    ...rec.judgeDropped ?? []];
   if (rec.drafted - dropped.length >= SHOW) return ['ranker'];
   if (rec.readerDropped.some((x) => x.faults.some((f) => NO_ANSWER
     .test(f)))) return ['reader'];

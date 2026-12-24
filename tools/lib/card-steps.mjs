@@ -8,7 +8,7 @@ import path from 'node:path';
 import { journaled } from './call-journal.mjs';
 import { runCards } from './cards-run.mjs';
 import { parseCards } from './concept-cards.mjs';
-import { parseScores, rankSystem } from './concept-select.mjs';
+import { parseScores, rankSystem, samePairs } from './concept-select.mjs';
 import { FRESH_SYSTEM, freshAnswers } from './fresh-eyes.mjs';
 import { afreshAsk, askedAfresh } from './card-held.mjs';
 import { cardPicturesStep } from './card-pictures.mjs';
@@ -35,7 +35,8 @@ function readable(q, text) {
   try {
     if (q.system === FRESH_SYSTEM) return Boolean(freshAnswers(text));
     if (q.system === rankSystem) {
-      return Object.keys(parseScores(text)).length > 0;
+      const n = Object.keys(parseScores(text)).length;
+      return n > 0 && Boolean(samePairs(text, n));
     }
     return Boolean(parseCards(text));
   } catch { return false; }

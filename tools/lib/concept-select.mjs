@@ -5,6 +5,7 @@
 // caller drafts once more, then holds with the reasons. The network
 // (`ask`) is passed in. The reader's task and verdict are the 4xt
 // ones of fresh-eyes.mjs, unchanged.
+import fs from 'node:fs';
 import { fillCard, slotTable } from './concept-slots.mjs';
 import {
   FRESH_SYSTEM, freshAnswers, freshFaults, freshTask,
@@ -15,6 +16,9 @@ import { withUsage } from './usage.mjs';
 export const STEP_SELECT = 'concept-select';
 export const KEEP = 6;
 export const SHOW = 5;
+/** The one pass mark, out of 100 (LEDGER 4uc). */
+export const PASS = JSON.parse(fs.readFileSync(new URL(
+  '../../org/cd-rubric.json', import.meta.url), 'utf8')).pass;
 /** The rubric: five criteria, each scored 1 to 5 (the order of the
  * owner's list: 4xt, hero, 4xr and 4xs, 4rf, buildable). */
 export const RUBRIC = [
@@ -58,7 +62,10 @@ export function rankTask(cards, t, sheetText) {
   return `${sheetText}\n\n## The cards\n${rows.join('\n\n')}\n\nScore `
     + `each card 1 to 5 on: ${RUBRIC.map(([k, w]) => `${k} (${w})`)
       .join('; ')}. Answer JSON only: {"scores": {"<letter>": {${
-      RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "one line"}}}`;
+      RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "one line"}}, `
+    + '"pairs": [{"a": "A", "b": "B", "same": false, "why": "..."}]}. '
+    + '"pairs" holds every pair of cards once: "same" is true when both '
+    + 'put the same subject in the same arrangement on the first screen.';
 }
 
 /** The scores out of the ranker's text: letter to { ...rubric, why }. */
@@ -67,6 +74,26 @@ export function parseScores(text) {
   try { return JSON.parse(m ? m[0] : text).scores ?? {}; } catch {
     throw new Error('the ranker did not answer in JSON');
   }
+}
+
+/** The judge's answer for every pair of `n` cards: the pairs it calls
+ * the same, each [i, j]. A pair left out is no answer. */
+export function samePairs(text, n) {
+  const m = /\{[\s\S]*\}/.exec(String(text));
+  const rows = JSON.parse(m ? m[0] : text).pairs;
+  const at = (l) => String(l ?? '').charCodeAt(0) - 65;
+  const seen = new Map((Array.isArray(rows) ? rows : [])
+    .filter((r) => typeof r?.same === 'boolean')
+    .map((r) => [[at(r.a), at(r.b)].sort((x, y) => x - y).join(), r]));
+  const out = [];
+  for (let j = 1; j < n; j += 1) {
+    for (let i = 0; i < j; i += 1) {
+      const r = seen.get(`${i},${j}`);
+      if (!r) throw new Error('the judge did not answer for every pair');
+      if (r.same) out.push([i, j, String(r.why ?? '')]);
+    }
+  }
+  return out;
 }
 
 /** A score counts only when every criterion is 1 to 5. */
@@ -109,15 +136,48 @@ export async function readFresh(order, cards, d) {
     costUsd: r.costUsd ?? 0 };
 }
 
-/** The blind ranking by the creative director's seat; the top `KEEP`.
- * { kept: [{ card, total, scores }], costUsd }. */
-export async function rankCards(order, cards, sheetText, d) {
+/** Why the judged cards are not all shown: below the pass mark, or the
+ * same picture as a better one. `ranked` is best first. */
+function sift(ranked, blind, same, prior) {
+  const twin = new Map();
+  for (const [i, j, why] of same) {
+    twin.set(`${blind[i].id} ${blind[j].id}`, why);
+    twin.set(`${blind[j].id} ${blind[i].id}`, why);
+  }
+  const kept = [];
+  const below = [];
+  // cards already passed keep their place ahead of new ones
+  const order = [...ranked].sort((a, b) => prior.has(b.card.id)
+    - prior.has(a.card.id) || b.total - a.total);
+  for (const x of order) {
+    const mark = x.total * 100 / (RUBRIC.length * 5);
+    const other = kept.find((k) => twin.has(`${k.card.id} ${x.card.id}`));
+    const faults = mark < PASS ? [`scored ${mark} of 100, below ${PASS} (4uc)`
+      + `: ${x.scores?.why ?? 'not scored'}`]
+      : other ? [`the same subject in the same arrangement as ${
+        other.card.id} (4rf): ${twin.get(`${other.card.id} ${x.card.id}`)}`]
+        : [];
+    if (faults.length) below.push({ id: x.card.id, faults });
+    else kept.push(x);
+  }
+  return { kept: kept.sort((a, b) => b.total - a.total), below };
+}
+
+/** The blind ranking by the creative director's seat; of those at the
+ * pass mark, no two the same, the top `KEEP`. `prior`: id to the score a
+ * card already passed with. { kept: [{ card, total, scores }], below:
+ * [{ id, faults }], costUsd }. */
+export async function rankCards(order, cards, sheetText, d,
+  prior = new Map()) {
   const t = slotTable(order);
   const blind = shuffled(cards, order.orderId ?? order.client ?? 'cards');
   const r = await call(d, 'creative-director', STEP_SELECT, { model: d.models
     .cd, system: rankSystem, task: rankTask(blind, t, sheetText) });
-  const ranked = rankedOf(blind, parseScores(r.text));
+  const ranked = rankedOf(blind, parseScores(r.text)).map((x) => ({ ...x,
+    ...prior.get(x.card.id) }));
   // an unscored card was not chosen by anyone: it is never kept
-  return { kept: ranked.filter((x) => scored(x.scores)).slice(0, KEEP),
+  const got = sift(ranked.filter((x) => scored(x.scores)), blind,
+    samePairs(r.text, blind.length), prior);
+  return { kept: got.kept.slice(0, KEEP), below: got.below,
     costUsd: r.costUsd ?? 0 };
 }

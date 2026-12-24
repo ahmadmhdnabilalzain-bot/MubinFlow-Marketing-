@@ -10,6 +10,8 @@ import { gateFindings } from './gate-rules.mjs';
 import { conceptSheet, SHEET_MAX_BYTES } from './concept-sheet.mjs';
 import { estimateSeatTokens } from './seat-cost.mjs';
 import { warnOver } from './size-warn.mjs';
+import { ARABIC_FIELDS, CARRIES, EXTRA, hasArabic, STUDIES,
+} from './card-text-rules.mjs';
 
 /** The spend step of the writers (its own line on the job's usage). */
 export const STEP_CARDS = 'concept-cards';
@@ -38,11 +40,24 @@ export const writerSystem = (seat) => 'You are a senior art director '
   + `nothing else. Your lens: ${seat.lens}. Be specific and fresh, `
   + 'never generic. Answer JSON only.';
 
+/** What is asked beside the seven fields (5af, 5ag, 5bb, 4qg). */
+const beside = (arabic) => 'reaches: how it reaches the reference sites of '
+  + 'its sector; studyLines: the lines of the study notes '
+  + `(${STUDIES}) it used, word for word, parted by ||; phone: what the `
+  + `phone does; carries: one of ${CARRIES.join(', ')}.${arabic
+    ? ' headlineAr, leadAr: the headline and lead in Arabic.' : ''}`;
+
+/** A seat's cards that were turned away, with why: written again. */
+const remade = (turned) => (turned?.length ? '\n\n## Turned away, with the '
+  + `reasons; write new cards that answer them\n${turned.map((x) => `- "${
+    x.headline}": ${x.faults.join('; ')}`).join('\n')}` : '');
+
 /** The task of one writer: the sheet, the lens and the answer shape. */
-export const writerTask = (sheet, seat) => `${sheet}\n\n## Your lens: `
-  + `${seat.lens}\n${seat.angle}\n\nAnswer JSON only: {"cards": [ ${
-    PER_WRITER} objects, each with exactly the keys ${FIELDS.join(', ')}, `
-  + 'every value a string ]}';
+export const writerTask = (sheet, seat, { arabic, turned } = {}) =>
+  `${sheet}\n\n## Your lens: ${seat.lens}\n${seat.angle}${remade(turned)}`
+  + `\n\nAnswer JSON only: {"cards": [ ${PER_WRITER} objects, each with `
+  + `exactly the keys ${[...FIELDS, ...EXTRA, ...(arabic ? ARABIC_FIELDS
+    : [])].join(', ')}, every value a string ]}. ${beside(arabic)}`;
 
 /** The four cards out of a writer's text, or a thrown reason. */
 export function parseCards(text) {
@@ -60,7 +75,9 @@ export function parseCards(text) {
     const bad = FIELDS.filter((f) => typeof c?.[f] !== 'string'
       || !c[f].trim());
     if (bad.length > 0) throw new Error(`a card lacks ${bad.join(', ')}`);
-    return Object.fromEntries(FIELDS.map((f) => [f, c[f].trim()]));
+    // the gates, not the parser, drop a card that lacks one of these
+    return Object.fromEntries([...FIELDS, ...EXTRA, ...ARABIC_FIELDS]
+      .filter((f) => typeof c[f] === 'string').map((f) => [f, c[f].trim()]));
   });
 }
 
@@ -68,9 +85,9 @@ export function parseCards(text) {
 export const draftTokens = (sheet, seat) => estimateSeatTokens(
   writerSystem(seat), writerTask(sheet, seat));
 
-async function writeOne(seat, sheet, round, d) {
+async function writeOne(seat, sheet, round, d, extra) {
   const call = () => d.ask({ model: seat.model, system: writerSystem(seat),
-    task: writerTask(sheet, seat) });
+    task: writerTask(sheet, seat, extra) });
   let costUsd = 0;
   try {
     const r = await withUsage({ job: d.job, step: STEP_CARDS,
@@ -90,11 +107,15 @@ async function writeOne(seat, sheet, round, d) {
 /** One round of drafting: the sheet (a warning past 8 KB, 4yi), the three
  * writers at once. { sheet, seats: [{ lens, model, cards, costUsd,
  * error? }], cards }. `d`: { ask, models, job, jobsRoot }. */
-export async function draftCards(order, d, round = 1) {
+export async function draftCards(order, d, round = 1, turned) {
   const sheet = conceptSheet(order);
   warnOver('the concept sheet', sheet.bytes, SHEET_MAX_BYTES);
-  const seats = await Promise.all(seatsOf(d.models).map((s) => writeOne(
-    s, sheet.text, round, d)));
+  const arabic = hasArabic(order);
+  // a later round asks only the seats that lost cards, with the reasons
+  const seats = await Promise.all(seatsOf(d.models)
+    .filter((s) => !turned || turned.some((x) => x.lens === s.lens))
+    .map((s) => writeOne(s, sheet.text, round, d, { arabic,
+      turned: turned?.filter((x) => x.lens === s.lens) })));
   return { sheet, seats, cards: seats.flatMap((s) => s.cards) };
 }
 

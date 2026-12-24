@@ -23,6 +23,10 @@ const Kept = z.strictObject({
     id: MarketingStepId, lens: boundedText(1, 40, "id"), idea: Words,
     firstScreen: Words, headline: text(1, 200), lead: Words, look: Words,
     motion: Words, sectorPattern: Words,
+    /** Beside the seven fields (LEDGER 4qg, 5af, 5ag, 5bb). */
+    reaches: Words.optional(), studyLines: Words.optional(),
+    phone: Words.optional(), carries: Words.optional(),
+    headlineAr: text(1, 200).optional(), leadAr: Words.optional(),
   }),
 });
 
@@ -35,6 +39,8 @@ export const MarketingConceptCardsBody = z.strictObject({
   drafted: z.number().int().min(0),
   gateDropped: Dropped,
   readerDropped: Dropped,
+  /** Below the pass mark or the same as another (4uc, 4rf); internal. */
+  judgeDropped: Dropped.optional(),
   costUsd: Money,
   sheetBytes: z.number().int().min(0),
   status: z.enum(["ready", "held"]),
