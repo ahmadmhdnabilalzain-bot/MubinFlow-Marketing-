@@ -1,6 +1,7 @@
 // No piece without its chain (LEDGER 5cm): each planted missing link is
 // refused before a picture or film is paid for; a good chain passes. The
 // judge is a stand-in here: these prove the block, not its reading.
+import { directDoor } from './lib/social-genfilm-mend.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -114,4 +115,13 @@ test('changed words are judged again at the picture door', async () => {
   await assert.rejects(k.assertChain('c', 'o', 'p1',
     { ...piece, picture: 'a table and a worker' }),
   /refused before any picture or film/);
+});
+
+test('the film director reads the whole chain, not the words', async () => {
+  const seen = [];
+  const ask = async ({ task }) => (seen.push(task),
+    { text: '{"why":"ok"}' });
+  await directDoor({ ask, model: 'm', chain: 'STRATEGY: x' })({ shot: 1,
+    scene: 's', model: 'a', faults: ['f'], models: ['a', 'b'] });
+  assert.ok(seen[0].startsWith('STRATEGY: x\n\nYou direct'));
 });
