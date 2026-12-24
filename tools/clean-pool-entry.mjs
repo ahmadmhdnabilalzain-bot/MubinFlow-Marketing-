@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The register of the clean pool (5cs).
 //   check [--draft]     fails on any file that may not be in the pool
-//   add [file...] --writer S [--tried P] [--used P --looker WHO]
+//   add [file...] --writer S [--tried P | --from COMMIT:PATH]
+//       [--used P --looker WHO]
 //       [--read S --mended TEXT]   with no file: carry moved rows
 //   status              how many are tried, used, read and served
 // --draft lists records not yet made and passes. It is for the time
@@ -13,7 +14,7 @@ import { add, faults, gaps, REPO, status }
 
 const text = { type: 'string' };
 const OPTIONS = { draft: { type: 'boolean' }, writer: text, tried: text,
-  used: text, looker: text, read: text, mended: text };
+  used: text, looker: text, read: text, mended: text, from: text };
 
 function check(draft) {
   const found = faults(REPO, { draft });

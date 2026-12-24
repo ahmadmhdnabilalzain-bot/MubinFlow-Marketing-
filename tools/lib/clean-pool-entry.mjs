@@ -7,6 +7,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { carriedRecord, carryFault } from './clean-pool-carry.mjs';
 import { claimProblems, sizeProblems } from './clean-pool-pages.mjs';
 import { originFault, standing } from './clean-pool-proof.mjs';
 import { problems as finderProblems } from '../clean-pool-finder.mjs';
@@ -88,7 +89,8 @@ function recordFaults(root, row) {
   if (row.used) found.push(...usedFaults(root, row));
   if (!row.writer?.length) found.push('no writer named');
   if (selfRead(row)) found.push('the writer is its own reader');
-  return found;
+  const carried = row.from ? carryFault(root, row.path, row) : '';
+  return carried ? [...found, carried] : found;
 }
 
 const missing = (row) => [!row.tried && 'tried', !row.used && 'used',
@@ -197,7 +199,8 @@ function spentProofs(old, now) {
 }
 
 function fresh(root, row) {
-  const given = [['tried', row.tried?.out], ['used', row.used?.out]];
+  const given = [['tried', row.from ? '' : row.tried?.out],
+    ['used', row.used?.out]];
   for (const [kind, rel] of given) {
     if (rel && row.spent.includes(shaOf(root, rel))) {
       throw new Error(`${row.path}: ${kind} proof is for older text`);
@@ -225,6 +228,14 @@ function named(root, records) {
   return records;
 }
 
+/** What this call gives the row: the flags, or a tried page's record. */
+function records(root, flags) {
+  const made = named(root, given(flags));
+  if (!flags.from) return made.tried ? { ...made, from: undefined } : made;
+  if (flags.tried) throw new Error('give --from or --tried, not both');
+  return { ...made, ...carriedRecord(root, flags.from) };
+}
+
 function makeRow(root, rel, old, flags) {
   const now = shaOf(root, rel);
   const same = old?.sha256 === now;
@@ -232,9 +243,12 @@ function makeRow(root, rel, old, flags) {
     throw new Error(`${rel}: name the writer (--writer)`);
   }
   const row = { path: rel, sha256: now, writer: [], tried: null, used: null,
-    read: null, ...same && old, ...named(root, given(flags)),
+    read: null, ...same && old, ...records(root, flags),
     ...old?.was && { was: old.was }, spent: spentProofs(old, now),
     date: new Date().toISOString().slice(0, 10) };
+  if (row.tried && !proofFault(root, row.tried.out)) {
+    row.runSha = shaOf(root, row.tried.out);
+  }
   const bad = recordFaults(root, row);
   if (bad.length) throw new Error(`${rel}: ${bad.join('; ')}`);
   fresh(root, row);

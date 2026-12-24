@@ -7,13 +7,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/blacklist/3d.md",
@@ -147,13 +155,21 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/websites-run6.md",
+    "commit": "da21f3367411686b3f844a7c8fd420b511e2ed8c",
+    "session": "session_013JoX2h6vEg2TPHVr8PMwfr"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "a6294be7b04004341c66603e9673a030108b5dd48228e05e469b9536cb525318",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/blacklist.md"
+   }
   },
   {
    "path": "clean-pool/websites/blacklist/movement.md",
@@ -203,13 +219,21 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/websites-run6.md",
+    "commit": "da21f3367411686b3f844a7c8fd420b511e2ed8c",
+    "session": "session_013JoX2h6vEg2TPHVr8PMwfr"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "a6294be7b04004341c66603e9673a030108b5dd48228e05e469b9536cb525318",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/blacklist.md"
+   }
   },
   {
    "path": "clean-pool/websites/blacklist/speed.md",
@@ -217,13 +241,21 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/websites-run6.md",
+    "commit": "da21f3367411686b3f844a7c8fd420b511e2ed8c",
+    "session": "session_013JoX2h6vEg2TPHVr8PMwfr"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "a6294be7b04004341c66603e9673a030108b5dd48228e05e469b9536cb525318",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/blacklist.md"
+   }
   },
   {
    "path": "clean-pool/websites/blacklist/surface.md",
@@ -245,13 +277,21 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/websites-run6.md",
+    "commit": "da21f3367411686b3f844a7c8fd420b511e2ed8c",
+    "session": "session_013JoX2h6vEg2TPHVr8PMwfr"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "a6294be7b04004341c66603e9673a030108b5dd48228e05e469b9536cb525318",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/blacklist.md"
+   }
   },
   {
    "path": "clean-pool/websites/blacklist/type.md",
@@ -316,13 +356,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/base.md",
@@ -331,13 +379,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/clip-mask.md",
@@ -346,13 +402,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/enquire.md",
@@ -361,13 +425,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/film.md",
@@ -376,13 +448,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/index.md",
@@ -392,13 +472,21 @@
     "session_013JoX2cvSqbjkouBDFxWoxZ",
     "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/phone.md",
@@ -407,13 +495,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/reduced-motion.md",
@@ -422,13 +518,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/scroll-scene.md",
@@ -453,13 +557,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/type.md",
@@ -468,13 +580,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/build/walk-in.md",
@@ -483,13 +603,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/cases/anduril.md",
@@ -748,7 +876,7 @@
   },
   {
    "path": "clean-pool/websites/cases/finder.md",
-   "sha256": "6becb5f8b20ce14e053ea20ceab43bd1053fcd04cf842de23e0ff2c5d16dc24d",
+   "sha256": "d2bc106fa126e40b8b630515eb3c7a8b68b12c000e35e89ca12146c9745e4e36",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2frjvC9Vsj5nDnysax"
@@ -1431,13 +1559,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/concepts.md",
@@ -1447,13 +1583,21 @@
     "session_013JoX2cvSqbjkouBDFxWoxZ",
     "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/grid-and-tools.md",
@@ -1462,13 +1606,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/idea.md",
@@ -1477,13 +1629,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/index.md",
@@ -1507,13 +1667,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/missing.md",
@@ -1522,13 +1690,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/no-case.md",
@@ -1537,13 +1713,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/pictures.md",
@@ -1552,17 +1736,25 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-concepts.md",
+    "commit": "129a50994f7aa5945acfbeffc66cc69511f36cff",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "c89fde88e535841cf88a12b5cd3e85f34774cfb4f286b4a8c52a320762d54803",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-think.md"
+   }
   },
   {
    "path": "clean-pool/websites/concept/story.md",
-   "sha256": "a74634165e5b2baf3674005d0ea7c9758d965973b913cda472a4c6d60a0dcac1",
+   "sha256": "cf36f5d95314d13a14919eaa4f1d338e8ebc778ebda1d8968311a3c73f1af149",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ",
@@ -1640,13 +1832,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/motion/by-hand.md",
@@ -1655,13 +1855,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/motion/camera.md",
@@ -1670,13 +1878,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/motion/index.md",
@@ -1685,13 +1901,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/motion/pointer.md",
@@ -1700,13 +1924,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/motion/words.md",
@@ -1715,13 +1947,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-move.md"
+   }
   },
   {
    "path": "clean-pool/websites/pictures.json",
@@ -2523,13 +2763,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/how-to-sources.md",
+    "commit": "0a962b29298a613a4fd9209d745df17935c5f12a",
+    "session": "session_013JoX2cvSqbjkouBDFxWoxZ"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "4c3fce3e401cd95da83e20b521593fb94be94ddf0959029f02d220343cb2a38b",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/how-to-build.md"
+   }
   },
   {
    "path": "clean-pool/websites/standard/cases-share.md",
@@ -2555,13 +2803,21 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/websites-run6.md",
+    "commit": "da21f3367411686b3f844a7c8fd420b511e2ed8c",
+    "session": "session_013JoX2h6vEg2TPHVr8PMwfr"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
-   "outSha": ""
+   "runSha": "a6294be7b04004341c66603e9673a030108b5dd48228e05e469b9536cb525318",
+   "outSha": "",
+   "from": {
+    "commit": "867732e091bf3ef1f39e5237bed859048c0a24f9",
+    "path": "clean-pool/websites/rules.md"
+   }
   },
   {
    "path": "clean-pool/websites/times.json",
