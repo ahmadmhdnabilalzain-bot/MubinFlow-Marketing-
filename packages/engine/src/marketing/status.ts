@@ -1,3 +1,6 @@
+import {
+  marketingDraftJudge, marketingScoredPass,
+} from "./draft-judge";
 import { marketingPassRefusal } from "@payroll/contract";
 import {
   MARKETING_ARABIC_REVIEWER,
@@ -60,10 +63,14 @@ function submit(c: Ctx, m: Move<"submit">): Out {
 
 function review(c: Ctx, m: Move<"review">): Out {
   const reviewers: readonly string[] = c.entry.reviewers;
-  if (c.env.status !== "in-review") return wrongStatus(c, "be reviewed");
+  const judge = marketingDraftJudge(c.env.artifact, c.env.author);
+  if (c.env.status !== "in-review"
+    && !(c.env.status === "draft" && judge !== null)) {
+    return wrongStatus(c, "be reviewed");
+  }
   const mine = editorWrote(c);
   if (mine) return mine;
-  if (!reviewers.includes(m.by)) {
+  if (!reviewers.includes(m.by) && m.by !== judge) {
     return no("not-reviewer", `${m.by} does not review this document.`);
   }
   if (c.env.reviews.some((r) => r.by === m.by)) {
@@ -102,10 +109,10 @@ function reviewsProblem(c: Ctx): Out | null {
     + "on this version, so it cannot be signed off.") : null;
 }
 
-/** Where the row names no reviewer the signer's pass is the only one,
- * so it is the one the rubric scores. */
+/** Nothing passes unscored: with no scored review of this version, and
+ * after two returns, the signing seat's pass carries the scores. */
 function unscored(c: Ctx, m: Move<"sign-off">): Out | null {
-  if (c.entry.reviewers.length > 0) return null;
+  if (!marketingSignerOnly(c.env) && marketingScoredPass(c.env)) return null;
   const why = marketingPassRefusal(c.env.artifact, m.scores);
   return why ? no("rubric-scores", why) : null;
 }

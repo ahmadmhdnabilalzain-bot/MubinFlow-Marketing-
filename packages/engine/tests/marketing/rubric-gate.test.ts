@@ -45,6 +45,15 @@ describe("a client-facing pass is scored by its rubric", () => {
       { ...pass, scores: full("client-brief") }, facts(e));
     expect(scored.ok && scored.envelope.status).toBe("signed-off");
   });
+  it("asks the senior pass after two returns for scores too", () => {
+    const e = MARKETING_ARTIFACTS.find((a) => a.id === "client-brief")!;
+    const env = envelope(e, { status: "in-review", returns: 2,
+      reviews: [{ by: "quality-reviewer", verdict: "agree", date: TODAY,
+        scores: full("client-brief") }] });
+    const r = marketingApplyMove(env, { kind: "sign-off", date: TODAY,
+      by: e.signOff as MarketingAgentId }, facts(e));
+    expect(!r.ok && r.code).toBe("rubric-scores");
+  });
   it("lets proof be left out of a website, and asks nothing inside", () => {
     expect(marketingPassRefusal("website-build", full("website-build")
       .filter((s) => s.line !== "proof"))).toBeNull();

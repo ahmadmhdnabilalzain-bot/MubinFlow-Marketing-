@@ -1,6 +1,7 @@
 // What is true of a client now, read from the Store and the Clock:
 // the level and why, the scope, the conditions, the documents that
 // exist. The engine judges these; nothing here is a rule.
+import { marketingScoredPass } from "@payroll/engine/marketing";
 import {
   MARKETING_ROUTES,
   MarketingPlatform,
@@ -107,6 +108,7 @@ function haveOf(d: Doc): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    passed: marketingScoredPass(e),
     ...(e.returns === undefined ? {} : { returns: e.returns }),
     carriesArabic: marketingCarriesArabic(JSON.stringify(d.body)),
     approved: e.approval !== undefined,

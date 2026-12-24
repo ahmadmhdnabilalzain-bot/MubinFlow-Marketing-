@@ -86,6 +86,7 @@ const Doc = z.object({
   period: MarketingPeriod.optional(),
   key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   reviewedBy: z.array(MarketingAgentId).optional(),
+  passed: z.boolean().optional(),
   approved: z.boolean().optional(),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   carriesArabic: z.boolean().optional(),

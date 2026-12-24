@@ -14,7 +14,7 @@ import {
   CLIENT, PERIOD, askAsClient, getDoc, m2aRig, runFor, said, storeDoc,
   submission, walkAll,
 } from "./m2a-kit";
-import { marks } from "./m2a-marks";
+import { judgedUpdate, marks } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   code: string; output?: any };
@@ -27,7 +27,7 @@ describe("round 2, 1: a request is tied to the run's step", () => {
   it("refuses to show a draft from a run for another document",
     async () => {
       const r = await m2aRig();
-      await storeDoc(r, "client-update", 1, "draft");
+      await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
       const { host } = await runFor(r, "account-manager", "start",
         "account-plan");
       expect(said(ASK(await host.call("release_request", SHOW))))
@@ -80,7 +80,7 @@ describe("round 2, 2: the document must be the caller's and ready", () => {
 describe("round 2, 3: one action for one thing asked", () => {
   it("stores one action and one inbox item for two runs", async () => {
     const r = await m2aRig();
-    await storeDoc(r, "client-update", 1, "draft");
+    await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
     const one = await runFor(r, "account-manager", "show",
       "client-update");
     const two = await runFor(r, "account-manager", "start",

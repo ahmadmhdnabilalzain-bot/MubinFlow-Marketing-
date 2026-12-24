@@ -28,6 +28,11 @@ function cdLines(kind: string): MarketingRubricLine[] {
   }));
 }
 
+/** Whether a client or the public sees the artifact. */
+export const marketingClientFacing = (artifact: string,
+  rubrics: MarketingRubricData = DATA) =>
+  rubrics.clientFacing.includes(artifact);
+
 /** The rubric of an artifact; [] where no rubric names it. */
 export function marketingRubricOf(artifact: string,
   rubrics: MarketingRubricData = DATA): MarketingRubricLine[] {

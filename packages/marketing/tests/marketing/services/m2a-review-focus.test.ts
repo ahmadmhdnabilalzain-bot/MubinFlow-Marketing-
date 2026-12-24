@@ -7,7 +7,7 @@ import {
   CLIENT, m2aRig, runFor, said, scriptOf, storeDoc,
   submission, walkAll,
 } from "./m2a-kit";
-import { marks } from "./m2a-marks";
+import { judgedUpdate, marks } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   code: string; output?: any };
@@ -130,7 +130,8 @@ describe("review focus: a document that carries Arabic", () => {
     const s = await runFor(r, signer, "sign-off", "brand-guidelines");
     expect(ASK(await s.host.call("signoff_decide", { client: CLIENT,
       ref: { artifact: "brand-guidelines", version: 1 }, kind: "sign-off",
-      decision: "pass", openItems: [] })).ok).toBe(true);
+      decision: "pass", openItems: [], scores: marks("brand-guidelines"),
+    })).ok).toBe(true);
   });
   it("is decided by the words, never by a flag the author sets",
     async () => {
@@ -164,7 +165,7 @@ describe("attack: the same thing asked twenty times at once", () => {
         artifact: "marketing-strategy", version: 1 }, verdict: "agree",
         scores: marks("marketing-strategy") })));
     expect(revs.filter((x) => x.ok).length).toBe(1);
-    await storeDoc(r, "client-update", 1, "draft");
+    await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
     const up = await runFor(r, "account-manager", "show", "client-update");
     const acts = await Promise.all(Array.from({ length: 20 }, () =>
       up.host.call("release_request", { client: CLIENT,

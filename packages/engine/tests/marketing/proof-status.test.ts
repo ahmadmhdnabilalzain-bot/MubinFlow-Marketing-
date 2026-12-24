@@ -1,3 +1,6 @@
+import {
+  marketingDraftJudge, marketingScoredPass,
+} from "../../src/marketing/draft-judge";
 import { marketingLifecycleRow } from "../../src/marketing/common";
 import { afterAll, describe, expect, it } from "vitest";
 import fc from "fast-check";
@@ -12,7 +15,7 @@ import {
   approvalOf, DAY0, entries, envelope, releasable, releaserOf, TODAY,
 } from "./helpers";
 import type { Entry } from "./helpers";
-import { marks } from "./marks";
+import { judged, marks } from "./marks";
 
 const AGENTS = MarketingAgentId.options;
 const DATES = ["2026-11-30", DAY0, "2026-12-02", "2026-12-05", "2026-12-09"];
@@ -27,18 +30,24 @@ function moveArb(e: Entry): fc.Arbitrary<MarketingMove> {
   const exact = (id: string | null) =>
     id === null ? null : fc.constant(id as MarketingAgentId);
   const date = fc.constantFrom(...DATES);
-  const reviewer = e.reviewers.length > 0
-    ? fc.constantFrom(...(e.reviewers as readonly MarketingAgentId[]))
-    : null;
+  const judge = marketingDraftJudge(e.id, e.producer);
+  const asked = [...e.reviewers, ...(judge === null ? [] : [judge])];
+  const reviewer = asked.length > 0
+    ? fc.constantFrom(...(asked as MarketingAgentId[])) : null;
+  // Sometimes unscored: such a pass must be refused.
+  const scores = fc.oneof({ weight: 6, arbitrary: fc.constant(marks(e.id)) },
+    { weight: 1, arbitrary: fc.constant(undefined) });
   return fc.oneof(
     who(exact(e.producer)).map((by) =>
       ({ kind: "submit", by }) as MarketingMove),
     fc.record({ kind: fc.constant("review" as const),
-      by: who(reviewer), date,
-      verdict: fc.constantFrom("agree" as const, "change" as const,
-        "object" as const) }),
+      by: who(reviewer), date, scores,
+      // Mostly agreement, so the walks still get as far as release.
+      verdict: fc.oneof({ weight: 6, arbitrary: fc.constant("agree" as const) },
+        { weight: 1, arbitrary: fc.constantFrom("change" as const,
+          "object" as const) }) }),
     fc.record({ kind: fc.constant("sign-off" as const),
-      by: who(exact(e.signOff)), date }),
+      by: who(exact(e.signOff)), date, scores }),
     fc.record({ kind: fc.constant("return" as const),
       by: who(exact(e.signOff)), date }),
     fc.record({ kind: fc.constant("return" as const),
@@ -131,9 +140,12 @@ describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
     expect(released > 0).toBe(byMove);
   });
   it("never reaches released without every gate, and stays valid", () => {
+    // Half the walks start with the judge's pass, so release is in reach.
+    const start = fc.boolean().map((scored) => envelope(e, scored
+      ? { reviews: judged(e.id, e.producer) } : {}));
     fc.assert(fc.property(factsArb(e), fc.array(moveArb(e), { maxLength: 14 }),
-      (facts, moves) => {
-        let env = envelope(e);
+      start, (facts, moves, first) => {
+        let env = first;
         for (const m of moves) {
           const r = marketingApplyMove(env, m, facts);
           if (!r.ok) continue;
@@ -150,6 +162,9 @@ describe.each(entries.map((e) => [e.id, e] as const))("%s", (_id, e) => {
 function gatesHold(e: Entry, f: MarketingMoveFacts,
   env: ReturnType<typeof envelope>) {
   if (e.signOff !== null) expect(env.signOff?.by).toBe(e.signOff);
+  if (marketingDraftJudge(e.id, e.producer) !== null) {
+    expect(marketingScoredPass(env)).toBe(true);
+  }
   if (e.approval !== null && f.major) {
     expect(env.approval?.by).toBe(e.approval.by);
   }
@@ -177,6 +192,11 @@ describe("the walk to release", () => {
       }
       moves.push({ kind: "sign-off", by: e.signOff, date: D,
           scores: marks(e.id) });
+    }
+    const scorer = marketingDraftJudge(e.id, e.producer);
+    if (scorer !== null) {
+      moves.push({ kind: "review", by: scorer, verdict: "agree", date: D,
+        scores: marks(e.id) });
     }
     if (e.approval !== null && major) {
       moves.push({ kind: "approve", by: e.approval.by, date: D });

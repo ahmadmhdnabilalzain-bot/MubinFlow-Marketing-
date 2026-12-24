@@ -1,6 +1,7 @@
 // What waits for a signed-in person: documents the engine says the
 // client must act on, stored actions that still need a person's
 // release, and tasks an agent could not finish.
+import { marketingScoredPass } from "@payroll/engine/marketing";
 import type {
   MarketingAction, MarketingRelease, MarketingStoredDocument,
 } from "@payroll/contract";
@@ -45,6 +46,7 @@ function haveOf(d: MarketingStoredDocument): MarketingHaveDoc {
     ...(d.period === undefined ? {} : { period: d.period }),
     ...(d.key === undefined ? {} : { key: d.key }),
     reviewedBy: e.reviews.map((r) => r.by),
+    passed: marketingScoredPass(e),
     ...(e.returns === undefined ? {} : { returns: e.returns }),
     ...(marketingProvisionalOf(d).length === 0 ? {}
       : { provisional: marketingProvisionalOf(d) }),

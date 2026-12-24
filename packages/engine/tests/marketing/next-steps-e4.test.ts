@@ -121,7 +121,8 @@ describe("a report shown to the client is released by being shown", () => {
   it.each(show.map((e) => [e.id, marketingShowerOf(e)]))(
     "%s: its shower shows it once signed off", (id, producer) => {
       const e = entryOf(id as MarketingArtifactId)!;
-      const have = e.signOff === null ? docOf(id!) : signed(id!);
+      const have = e.signOff === null
+        ? { ...docOf(id!), passed: true } : signed(id!);
       const s = stepsOf([have]).filter((x) => x.artifact === id);
       expect(s).toEqual([{ kind: "show", artifact: id, version: 1,
         period: PERIOD, by: producer }]);

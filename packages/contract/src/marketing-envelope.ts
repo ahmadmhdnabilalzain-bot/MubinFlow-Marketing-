@@ -1,5 +1,6 @@
 import { MarketingRubricScores } from "./marketing-rubric";
 import { z } from "zod";
+import { marketingDraftJudge } from "./marketing-draft-judge";
 import { IsoDate, text } from "./primitives";
 import { MarketingOwner, MarketingRef } from "./marketing-fields";
 import { MARKETING_ARABIC_REVIEWERS } from "./marketing-product-review";
@@ -183,7 +184,8 @@ function checkRest(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
         fail(ctx, ["reviews", i, "by"],
           `${r.by} does not review a document it wrote`);
       }
-    } else if (!reviewers.includes(r.by)) {
+    } else if (!reviewers.includes(r.by)
+      && r.by !== marketingDraftJudge(e.id, env.author)) {
       fail(ctx, ["reviews", i, "by"], `${r.by} is not a reviewer of ${e.id}`);
     }
   });

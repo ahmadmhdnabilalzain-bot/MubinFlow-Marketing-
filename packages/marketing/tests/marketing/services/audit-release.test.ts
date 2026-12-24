@@ -5,6 +5,7 @@ import { marketingToolHost } from "../../../src/marketing";
 import {
   CLIENT, m2aRig, runFor, storeDoc, getDoc,
 } from "./m2a-kit";
+import { judgedUpdate } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   output?: any };
@@ -16,7 +17,7 @@ const OWNER = { kind: "user" as const, userId: "u-owner-1",
 
 async function rig(flagged: () => Promise<unknown>) {
   const r = await m2aRig();
-  await storeDoc(r, "client-update", 1, "draft");
+  await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
   const tools = marketingToolHost(r.ports,
     { flagAction: flagged } as never, {});
   const { host } = await runFor({ ...r, tools }, "account-manager", "show",

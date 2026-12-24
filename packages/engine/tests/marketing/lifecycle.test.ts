@@ -51,7 +51,7 @@ describe("next step of a document", () => {
   it("a no-signer draft shown to the client is shown by its producer", () => {
     const e = entries.find((x) => x.signOff === null && x.inProduct
       && marketingLifecycleRow(x.id)?.releasedBy === "show")!;
-    expect(next(doc(e))).toEqual([
+    expect(next(doc(e, { passed: true }))).toEqual([
       { kind: "show", artifact: e.id, version: 1, by: e.producer }]);
   });
   it("a document outside the product has no steps", () => {

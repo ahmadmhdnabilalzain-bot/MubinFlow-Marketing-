@@ -11,7 +11,7 @@ import {
   plain, reviewed, signer, unlessStanding, unreleasable, usedAsIs,
   withApprover,
 } from "./helpers";
-import { marks } from "./marks";
+import { marks, judged } from "./marks";
 import type { Entry } from "./helpers";
 import { recordOf } from "./outward-kit";
 
@@ -81,7 +81,8 @@ describe("invalid moves", () => {
 describe("dates against every earlier step", () => {
   const e = withApprover();
   const f = { major: true };
-  const review = { by: e.reviewers[0], verdict: "agree", date: D2 };
+  const review = { by: e.reviewers[0], verdict: "agree", date: D2,
+    scores: marks(e.id) };
   it("a sign-off is not before a review", () => {
     const m = { kind: "sign-off", by: signer(e), date: D1 };
     const keep = { requiredReviewers: [] };
@@ -126,10 +127,12 @@ describe("dates against every earlier step", () => {
   it("a release is not before the client approval it carries", () => {
     const n = entries.find((x) => x.signOff === null
       && approvalOf(x.id) === "always")!;
+    const ok = { reviews: judged(n.id, n.producer) };
     expect(code(run(n, "draft", rel({ date: D1,
-      clientApproval: { ...ca, date: D2 } })))).toBe("date-too-early");
+      clientApproval: { ...ca, date: D2 } }), {}, ok)))
+      .toBe("date-too-early");
     expect(code(run(n, "draft", rel({ date: D2,
-      clientApproval: { ...ca, date: D2 } })))).toBe("ok");
+      clientApproval: { ...ca, date: D2 } }), {}, ok))).toBe("ok");
   });
 });
 

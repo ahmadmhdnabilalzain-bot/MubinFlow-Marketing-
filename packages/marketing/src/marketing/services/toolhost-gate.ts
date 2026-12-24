@@ -2,6 +2,9 @@
 // built from a document: that this step calls for it, and that the
 // document is the caller's to send and ready to be sent.
 import {
+  marketingDraftJudge, marketingScoredPass,
+} from "@payroll/engine/marketing";
+import {
   MARKETING_ACTION_CLASSES, type MarketingActionClassId,
   type MarketingStoredDocument,
 } from "@payroll/contract";
@@ -46,7 +49,9 @@ export function marketingDocumentReady(env: MarketingToolEnv,
       "the document is not yours to send");
   }
   const draftOk = e.status === "draft" && entry.signOff === null
-    && entry.producer === agent;
+    && entry.producer === agent
+    && (marketingDraftJudge(e.artifact, e.author) === null
+      || marketingScoredPass(e));
   if (e.status !== "signed-off" && e.status !== "released" && !draftOk) {
     return marketingToolNo("not-ready", `a ${e.status} document is not `
       + "ready to be sent");

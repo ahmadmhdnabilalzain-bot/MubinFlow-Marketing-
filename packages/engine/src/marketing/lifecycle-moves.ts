@@ -1,3 +1,4 @@
+import { marketingDraftJudge } from "./draft-judge";
 import { marketingShowerOf } from "./shower";
 import {
   MARKETING_ACTION_CLASSES,
@@ -71,6 +72,8 @@ export type MarketingMoveDoc = {
   key?: string | undefined;
   reviewedBy?: readonly string[] | undefined;
   approved?: boolean | undefined;
+  /** A seat other than the maker passed this version by score. */
+  passed?: boolean | undefined;
   /** The row's own reviewers asked for on this document. */
   requiredReviewers?: readonly string[] | undefined;
   /** True when this document carries Arabic. */
@@ -172,10 +175,22 @@ export function marketingMovesOf(d: D, f: F): MarketingStep[] {
   }
 }
 
+/** The judge's scored review comes before anything else a signer-less
+ * client document takes; after a verdict it waits for a new version. */
+function scoreSteps(d: D, e: Entry): Out | null {
+  const judge = marketingDraftJudge(d.artifact, e.producer);
+  const open = d.status === "draft" || d.status === "in-review";
+  if (judge === null || !open || d.passed === true) return null;
+  return (d.reviewedBy ?? []).includes(judge) ? []
+    : [step(d, "review", judge)];
+}
+
 function movesOf(d: D, f: F): MarketingStep[] {
   const e = marketingCatalogueEntry(d.artifact);
   const r = marketingLifecycleRow(d.artifact);
   if (!e || !r) return [];
+  const waits = scoreSteps(d, e);
+  if (waits) return waits;
   switch (d.status) {
     case "draft":
     case "changes-requested":

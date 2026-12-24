@@ -1,3 +1,4 @@
+import { marketingDraftJudge } from "../../src/marketing/draft-judge";
 import { marketingShowerOf } from "../../src/marketing/shower";
 import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
@@ -87,7 +88,14 @@ function review(c: Ctx, doc: Doc): Doc {
 function signed(c: Ctx, doc: Doc): Doc {
   const e = catalogue(doc.envelope.artifact);
   const id = doc.envelope.artifact;
-  if (!e || e.signOff === null) return doc;
+  if (!e) return doc;
+  const judge = marketingDraftJudge(id, doc.envelope.author);
+  if (judge !== null) {
+    return move(c, doc, { kind: "review", by: judge, verdict: "agree",
+      date: at(c), scores: marks(id),
+      note: "Department position: agreed." });
+  }
+  if (e.signOff === null) return doc;
   let d = move(c, doc, { kind: "submit", by: e.producer });
   assertSubmit(d, "for-review");
   d = review(c, d);
