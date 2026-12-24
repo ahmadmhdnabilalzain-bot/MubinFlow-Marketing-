@@ -146,7 +146,24 @@ export function marketingArabicRecordProblems(
 }
 
 /** True when the record passes for this text. */
+
 export const marketingArabicRecordPasses = (
   raw: unknown, lines: readonly MarketingArabicLine[],
 ): boolean => marketingArabicRecordProblems(raw, lines).length === 0;
+
+/** Whether a record still covers the lines shown now: it passes for its
+ * own lines and each shown line is one of them, unchanged. A line taken
+ * out since the run unapproves nothing; an edit or an addition does. */
+export function marketingArabicRecordCovers(
+  raw: unknown, lines: readonly MarketingArabicLine[],
+): boolean {
+  const own = (unwrap(raw) as { lines?: MarketingArabicLine[] } | null
+    | undefined)?.lines;
+  if (!own || lines.length === 0) return false;
+  const key = (l: MarketingArabicLine) =>
+    JSON.stringify([l.id, l.ar, l.en ?? null]);
+  const approved = new Set(own.map(key));
+  return lines.every((l) => approved.has(key(l)))
+    && marketingArabicRecordPasses(raw, own);
+}
 export type { MarketingArabicLine } from "./types";
