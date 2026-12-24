@@ -108,6 +108,9 @@ Decision rule for a new client name, slogan or logo:
 
 ## 4. Stock images, templates and fonts
 
+We use no stock photographs. These rules apply to material a client
+supplies, and to templates and fonts.
+
 - A stock licence is a contract, so read the licence type. Royalty
   free does not mean free for every use [judgment].
 - Editorial-only images cannot appear in adverts. A licence that

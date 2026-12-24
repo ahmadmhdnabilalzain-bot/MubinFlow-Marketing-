@@ -2,6 +2,8 @@ Verified: 2026-12-14
 
 # Marketing SMS: sender IDs, opt-out and the sending window
 
+Advice only: not a service we sell.
+
 Read before registering a sender ID, scheduling a promotional text or
 answering "why did our SMS not deliver". Calls, the DNCR and the other
 channels are in [electronic marketing](electronic-marketing.md); this

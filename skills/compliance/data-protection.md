@@ -137,8 +137,8 @@ guidance sets a maximum of two months, extendable by one. [S26]
 
 Operational rule: a "stop" in any wording or channel (a WhatsApp
 "no more", a call to the dispatcher) is an objection. Log it and
-suppress across email, SMS, WhatsApp and audiences within one working
-day [judgment]. ADGM says no magic words are needed. [S26]
+suppress across email, SMS, WhatsApp and audiences at once, never later
+than 24 hours [judgment]. ADGM says no magic words are needed. [S26]
 
 ## 5. Cross-border transfer (PDPL Arts 22 and 23)
 
