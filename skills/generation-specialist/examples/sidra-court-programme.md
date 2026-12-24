@@ -1,9 +1,5 @@
 # Example: a bulk programme (invented client)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Sidra Motors, a new three-brand showroom in Abu Dhabi, 6 weeks,
 reserve USD 9,000.00. Every figure is invented; the code gives the real
 estimate of each asset.
@@ -28,9 +24,9 @@ stills exceed the 300 on the list. Ask which is true; plan the 408. With
 
 300 stills at 1 minute, 108 clips and aerials at 3 minutes: 624 minutes,
 10.4 hours; with the redo about 12.5 hours. This is the real cost. The
-unused reserve is better spent on a showroom photographer, a 3D model
-from the fit-out contractor's files or reviewer time (said to the
-Creative Director).
+unused reserve stays unspent; ask the client for showroom photographs
+and the fit-out contractor's 3D model files (said to the Creative
+Director).
 
 ## Waves
 

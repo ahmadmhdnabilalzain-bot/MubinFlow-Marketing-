@@ -280,3 +280,35 @@ wrong in each goes to the lead in the report.
 - skills/web-developer/frameworks/award-techniques.md
   lines 43, 241, 261, 272: mended to the owner's rules; see page-
   reading/reading-1.md.
+
+## Page reading reading-1, the second half
+
+- skills/video-editing/pace-review.md
+  lines 4, 109, 126, 130, 135: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/performance-failures.md
+  lines 5, 10, 18, 22, 30, 39, 45, 53, 59, 64, 66, 70, 88, 91: mended to the
+  owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/reframe-and-beat-cuts.md
+  lines 3, 11, 18, 34, 41, 63, 65: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/storytelling.md
+  lines 3, 8, 14, 24, 91: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/structure.md
+  lines 3, 8, 20, 38, 50, 56, 59, 62, 79, 89, 91: mended to the owner's rules;
+  see page-reading/reading-1.md.
+- skills/video-editing/variants-and-sound-off.md
+  lines 3, 11, 20, 32: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-production/framing-composition.md
+  lines 3, 20, 23, 72, 76, 106, 110, 114, 125, 128, 133, 137, 141, 143, 149,
+  153, 164, 168, 172, 175, 195, 209, 234, 252, 257, 266, 280, 294, 299: mended
+  to the owner's rules; see page-reading/reading-1.md.
+- skills/video-production/light.md
+  lines 3, 51, 78, 84, 87, 99, 105, 112, 114, 120, 135, 138, 151, 153, 160,
+  164, 186, 203, 207, 223, 240, 243, 253, 258: mended to the owner's rules;
+  see page-reading/reading-1.md.
+- skills/video-production/structure.md
+  lines 3, 90, 104: mended to the owner's rules; see page-
+  reading/reading-1.md.

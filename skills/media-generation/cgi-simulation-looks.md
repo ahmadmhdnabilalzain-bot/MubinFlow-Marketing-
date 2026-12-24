@@ -2,15 +2,11 @@
 
 Verified: 2026-12-21
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a shot needs something that flows, billows, falls or
 sparkles. Rules carry ids (S1, S2 ...). The finishing engine runs no
-simulation: these looks come from film models (image to video), from
-plates joined in the edit, or from the studio's own code layers for
-web and motion graphics. The gaps are listed in cgi-vfx-review-bar.md.
+simulation: these looks come from film models (image to video), or from
+plates joined in the edit. Code draws none of them (5bc). The gaps are listed in
+cgi-vfx-review-bar.md.
 
 ## The shared truth of simulations
 
@@ -112,7 +108,7 @@ down and they look big and heavy.
 25. **S25. Happy Wan caution.** The maker's page names liquid and dust
     particles as a source of flicker. Keep the shot short, ask for fewer
     particles, or take the particles from a separate plate made by
-    another route (code layer or an overlay plate in the edit).
+    another route (an overlay plate in the edit).
 26. **S26. Sparks and confetti.** Short bursts of one to two seconds;
     they have a clear start and an end. Never held across a cut.
 
@@ -122,12 +118,12 @@ down and they look big and heavy.
   real still; Notes: Check label (P24).
 - **Steam, smoke**. First route: One plate, screened over; Notes: Light must
   match.
-- **Particles around a product**. First route: Code layer or overlay plate;
+- **Particles around a product**. First route: Overlay plate;
   Notes: A few, soft.
 - **Fabric on a stand**. First route: Image to video from a still of the
   fabric; Notes: One gentle breeze.
-- **Liquid on a web page or story**. First route: Studio code layer (shaders
-  and liquify); Notes: Reduced-motion still.
+- **Liquid on a web page or story**. First route: A short looped film from a
+  still; Notes: Reduced-motion still.
 - **Distant haze, depth**. First route: Composited gradient; Notes: Subtle.
 
 ## Prompt patterns
@@ -159,21 +155,21 @@ frame".
 
 ## Common faults and the fix
 
-- **Liquid looks like plastic**. What a reviewer sees: Smooth tube, no
+- **Liquid looks like plastic**. Sign: Smooth tube, no
   breakup; Fix: Ask for thin edges, droplets (S3).
-- **Too fast, too small**. What a reviewer sees: Splash looks like spray; Fix:
+- **Too fast, too small**. Sign: Splash looks like spray; Fix:
   Slow motion, tighter frame (S2).
-- **Flicker in particles**. What a reviewer sees: Brightness jumps frame to
-  frame; Fix: Fewer, softer, or a separate plate (S25).
-- **Steam on iced drink**. What a reviewer sees: Wrong physics; Fix: Remove;
+- **Flicker in particles**. Sign: the watching note or the figures report
+  brightness jumps; Fix: Fewer, softer, or a separate plate (S25).
+- **Steam on iced drink**. Sign: Wrong physics; Fix: Remove;
   use condensation (S9).
-- **Smoke too sharp**. What a reviewer sees: Hard cloud edges; Fix: Soft
+- **Smoke too sharp**. Sign: Hard cloud edges; Fix: Soft
   edges, low contrast (S13).
-- **Cloth melts a print**. What a reviewer sees: Pattern warps; Fix: Plain
+- **Cloth melts a print**. Sign: Pattern warps; Fix: Plain
   cloth plus composited print (S19).
-- **Particles in a line**. What a reviewer sees: One straight path; Fix:
+- **Particles in a line**. Sign: One straight path; Fix:
   Wander plus one drift (S23).
-- **Everything at once**. What a reviewer sees: Pour and steam and petals;
+- **Everything at once**. Sign: Pour and steam and petals;
   Fix: One effect (M6).
 
 ## Checks a reviewer applies
@@ -182,11 +178,11 @@ frame".
   neighbouring frames, apart from planned moves (frame difference
   of the region; a spike marks flicker).
 - **S28.** The effect has a start, a middle and an end inside the shot
-  (sampled frames).
+  (Gemini watching note).
 - **S29.** Direction of gravity, wind and light agrees with the plate
-  (frames, the viewer's report where given).
+  (Gemini watching note).
 - **S30.** Contact is visible: ripples, shadow, displaced surface
-  (frames).
+  (Gemini watching note).
 - **S31.** Product pixels are unchanged beside the effect (P23 to P24).
 - **S32.** Where the brief says reduced motion for the web, a still
   exists (motion-design: reduced-motion-and-lottie-weight.md).

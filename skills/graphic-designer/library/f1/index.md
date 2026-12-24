@@ -1,8 +1,5 @@
 # Unit F1 library: image craft, layout craft, tools without Adobe
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Each file gives rules, starting points, when to depart, traps and a
 Choosing part: which brief it fits and which it does not. They are ideas
 for a brief, not defaults. The script `../../scripts/asset-spec-check.mjs`
@@ -12,7 +9,7 @@ checks share images, stickers, icons and email weight.
 
 - [retouching](retouching.md): read for retouching, frequency separation, dodge
   and burn, compositing, grading a set.
-- [photo-direction](photo-direction.md): read for briefing a shoot, light, lens,
+- [photo-direction](photo-direction.md): read for picture briefs, light, lens,
   choosing from a contact sheet.
 - [illustration](illustration.md): read for choosing a style, commissioning,
   building flat vector art.

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A film of several generated shots in which the same person, product or
@@ -25,9 +21,10 @@ lens, grade), the shot list by entity with each shot's start still and
 
 1. Take in the sheet before the first shot. Done when you can say, for
    each entity, its first accepted appearance and where it returns.
-2. Build a continuity strip: a contact sheet with, for each cut, the
-   last frame of the shot before and the first frame of the shot
-   after, side by side, grouped by entity. Done when every returning
+2. Build a continuity strip: a written table with, for each cut, what
+   the Gemini watching note says of the end of the shot before and the
+   start of the shot after, side by side, grouped by entity. Done when every
+   returning
    entity has a strip.
 3. Check each cut on the strip, in this order:
    - Identity: six face markers, hands, dress colour, against the
@@ -55,9 +52,10 @@ lens, grade), the shot list by entity with each shot's start still and
    frame, so a duplicated or blurred join frame never shows.
 8. Reset points: where the generation plan restarts from a fresh still
    after two or three chained shots, put a scene change, a cutaway or a
-   title there if the story allows; check the join at phone size.
-9. Check the film by entity, not by order: play every shot of one
-   character in a row, then every shot of the product. Drift shows in
+   title there if the story allows; check the join in the Gemini
+   watching note.
+9. Check the film by entity, not by order: give Gemini every shot of one
+   character in a row to watch, then every shot of the product. Drift shows in
    a row when it hides in the story. Done when each entity plays
    as one person, one pack, one place.
 10. Pass the cut to the `colourist` with the sheet's skin and product
@@ -69,11 +67,11 @@ lens, grade), the shot list by entity with each shot's start still and
 ## Three scales and the worksheets
 
 Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 34, 45, 60,
-68 to 73). Review each cut at three scales and log the scale: frame by
-frame (defects, usable edges), at scene speed (geography, timing,
-performance), and the whole film (is each scene getting the right
-attention). Then screen the actual export from the start, with the
-timecode notes kept apart.
+68 to 73). Review each cut at three scales by the Gemini watching note and
+log the scale: the join (defects, usable edges), the scene (geography,
+timing, performance), and the whole film (is each scene getting the
+right attention). Then have Gemini watch the actual export from the
+start, with the timecode notes kept apart.
 
 Worksheets (fields):
 - Continuity review: shot A, shot B, eyeline, screen direction, wardrobe,

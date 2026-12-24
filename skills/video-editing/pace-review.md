@@ -1,11 +1,6 @@
 # Pace review of a rough cut
 
 Verified: 2026-12-21 (tool run on rendered test films; the timing
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 trials are adopted from the idea source S17818)
 
 Read when a cut feels slow, before locking picture, and when two cuts
@@ -106,8 +101,8 @@ frames a second; convert through seconds, never through frames. [S17818]
 - Accent inside a read: resolve blur or colour in 6 to 14 frames
   (0.1 to 0.23 s). Check the next word gets a clean turn.
 - Hand-over to another form: a precise cut, or 8 to 22 frames
-  (0.13 to 0.37 s) around the shared edge. Check the most hidden frame
-  is intended.
+  (0.13 to 0.37 s) around the shared edge. Check in the watching note that the
+  most hidden moment is intended.
 - Echo in the periphery: start a second motion as the first becomes
   clear. Check it guides the next glance rather than stealing this one.
 
@@ -123,17 +118,18 @@ and that a moving element does not cross the line while it is read
 
 ## Failure modes
 
-- The tool says quiet where a pan runs: the pan is a drift; look.
+- The tool says quiet where a pan runs: the pan is a drift; read the watching
+  note.
 - It says busy where flicker or grain at full strength runs: lower
   the noise first, then run again.
 - A low-contrast scene never passes 16 of 255: the tool undercounts;
-  trust the frames and say so in the note.
+  trust the watching note and say so in the note.
 - Flashing: inspect any repeated high-contrast reversals at once; the
   measure is an aid, never a target.
 
 Check first when results are bad: that the proxy has the delivery frame
-rate and the tail you meant, then the three frames at each end of the
-flagged run.
+rate and the tail you meant, then the watching note and code figures at
+each end of the flagged run.
 
 Related: [rhythm-by-format.md](rhythm-by-format.md),
 [export-review.md](export-review.md), [final-check.md](final-check.md).

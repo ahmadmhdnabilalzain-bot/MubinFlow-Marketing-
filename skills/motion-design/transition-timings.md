@@ -1,11 +1,6 @@
 # Transition timings by job
 
 Verified: 2026-12-21 (timings adopted from the idea source S17818 and
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 checked against the pace and export tools on test films)
 
 Read when a join between two pictures must connect them, not hide the
@@ -72,15 +67,16 @@ spot. [S17818]
 - **Passing pictures** (variety under one thought). Send real examples
   on two paths at different depths past a protected read, one every 5
   to 12 frames (0.08 to 0.2 s); one path speeds up while the other
-  brakes. Interrupt the flow on the choice. Draw far to near and check
-  the smallest gap between moving shapes on every frame of a crossing.
+  brakes. Interrupt the flow on the choice. Draw far to near and measure
+  in code the smallest gap between moving shapes on every frame of a
+  crossing.
   [S17818]
 - **Contact light** (a small event travels). Charge a real contour in 3
   to 5 frames (0.05 to 0.08 s), start the response at contact, and let
   the light fall off over 10 to 18 frames (0.17 to 0.3 s) while the
   response goes on. Give the first active state its own exposure so the
-  light cannot hide it. Fade the emitter completely and compare the
-  last frame with the clean interface. [S17818]
+  light cannot hide it. Fade the emitter completely and compare in code
+  the last frame with the clean interface. [S17818]
 
 ## Decide
 
@@ -89,8 +85,9 @@ spot. [S17818]
 2. Pick the join whose protected element is the one the viewer needs:
    a detail (grid cut), a place to read (opening gap, focus resolve),
    a set of values (bands), or a material (ink carry).
-3. Test the hardest join at full speed and at phone width, then with
-   the cleverest effect removed. Done when the version with the effect
+3. Test the hardest join with the Gemini watching note on a full-speed,
+   phone-width render, then with the cleverest effect removed. Done when the
+   version with the effect
    makes the product easier to remember, or the effect is cut.
 4. Run the render through [measuring-a-render.md](measuring-a-render.md)
    and the pace review; a join that reads as a pop or a dead stop is
@@ -123,5 +120,5 @@ direction are in [method-arabic-and-gulf.md](method-arabic-and-gulf.md).
 - The line is unreadable at the join: shorten the sentence or give it
   a fixed place.
 
-Check first when a join feels wrong: the frame at the most hidden point,
-then the first frame where the new detail reads.
+Check first when a join feels wrong: the watching note and code figures
+at the most hidden point, then where the new detail first reads.

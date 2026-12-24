@@ -1,11 +1,6 @@
 # Reviewing a delivered file
 
 Verified: 2026-12-21 (tool run on rendered test files; BT.709 and
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 upload settings re-read: S12, S20)
 
 Read before a rendered film goes to sign-off, and after any re-encode.
@@ -53,8 +48,9 @@ container alone. [judgment]
    partial, read the missing tags with another tool and say so.
 2. Render the full film. Run the full command. Done when the exit code
    is 0 or every error has a fix written beside it.
-3. Open each `inspect` entry at its frame: a flat frame run, a
-   one-frame flash, a long still run. Done when each is explained
+3. Check each `inspect` entry in the Gemini watching note at its time:
+   a flat frame run, a one-frame flash, a long still run. Done when each is
+   explained
    (a title card, a fade, a held mark) or fixed.
 4. Run `audio-check` on the strongest transition with the music,
    then alone. Done when the effect still lands with the music back. [S17818]
@@ -73,7 +69,8 @@ container alone. [judgment]
   thumbnail. Start on picture. A run at the end is a fade or a card.
 - **Local flash**: a patch at least four pixels square on the 96 by 54
   preview that shows in one frame and is gone in the next. It is a
-  stray layer, a late sparkle or a cut error. Open the frame.
+  stray layer, a late sparkle or a cut error. Check the watching note at that
+  time.
 - **Still runs**: frames that barely change (see
   [pace-review.md](pace-review.md) for the longer view).
 - **Silent or unmeasurable audio**: under -57 LUFS integrated, or no
@@ -87,13 +84,15 @@ container alone. [judgment]
 ## Failure modes
 
 - A file passes every tag and still looks wrong: the grade was made in
-  another range. Compare a frame against the source in the same viewer.
+  another range. Compare the code colour readings of the export and the source
+  at the
+  same time.
 - The tool cannot read the headers (an older FFmpeg build): `coverage`
   says `Partial`. Treat the colour check as not done.
 - Two video tracks: the header read is skipped; the file is not a web
   master. Export one track.
 - A short film has too few samples for the still-run cue; read its
-  sampled frames.
+  watching note.
 
 Check first when results are bad: that the file is the export, not the
 source, and that the frame rate and length asked for are the brief's.

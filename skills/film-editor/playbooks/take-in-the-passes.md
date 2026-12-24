@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The `rough-cut` is signed. The `colourist`, the `sound-designer` and,
@@ -35,13 +31,14 @@ effects, music, mix with the target and the measure, stems);
 3. Length and sync: total frames equal the locked length. The stems
    start at frame 0 and end at the last frame. A pass that moved any
    picture is rejected with the frames that moved.
-4. Joins after the grade: look at the last and first frame at each join
-   again; the grade must not make a match cut miss. Done when each join
+4. Joins after the grade: have Gemini watch each join again; the grade must not
+   make a match cut miss. Done when each join
    has a line. A mismatch goes back to the `colourist` with the shot
    ids and the frame pair, not fixed by you.
-5. Composite shots: look at each at full size, before and after; the
-   shot's length and place are unchanged; the edges, shadow and grain
-   look like their neighbours. Done when each has a line.
+5. Composite shots: have Gemini watch each, before and after, and note
+   whether the edges, shadow and grain match their neighbours; code
+   checks that the shot's length and place are unchanged. Done when each has a
+   line.
 6. Sound: listen cannot be done by you; read the measure in the
    `sound-pass`: loudness and true peak against the platform's target
    (see the loudness file of the [video-editing](../../video-editing/SKILL.md)
@@ -53,8 +50,8 @@ effects, music, mix with the target and the measure, stems);
 7. Put drafts together: `edit_render` mode `draft` for checking; the
    final comes from the finishing engine, not the draft engine
    [S19][S12]. Done when a draft with all three passes exists.
-8. Look at the first 48 frames, the turn and the end again with the
-   passes on. A pass that spoils the hook is a change request to that
+8. Have Gemini watch the first 48 frames, the turn and the end again
+   with the passes on. A pass that spoils the hook is a change request to that
    pass's maker.
 9. Record the result per pass: accepted, accepted with notes, or
    returned with the reason in frames. Done when the three have a line.
@@ -72,7 +69,7 @@ effects, music, mix with the target and the measure, stems);
 ## Quality gate
 
 All three versions match; length equals the lock; each join and each
-composite shot looked at; the loudness measured twice.
+composite shot in the watching note; the loudness measured twice.
 
 ## Output
 
@@ -81,7 +78,7 @@ The conformed timeline and drafts, the pass log for the
 
 ## Failure modes
 
-- Accepting a pass on its own sheet only: look at the film.
+- Accepting a pass on its own sheet only: have Gemini watch the film.
 - Grade applied twice (once in the file, once by the CDL).
 - Sound longer than the picture by a few frames: the tail is clipped by a
   platform.

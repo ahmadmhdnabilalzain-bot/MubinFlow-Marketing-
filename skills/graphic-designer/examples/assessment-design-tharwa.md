@@ -1,8 +1,5 @@
 # Design assessment (`assessment-design`)
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
 
 - Client: Tharwa Advisory (fictional)
@@ -121,13 +118,13 @@ Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
   - effort: medium
   - needs: the original logo file from the owner
   - can start: needs-client
-- O4: Replace the handshake and the four portraits with one portrait
-  set, shot in one place; keep the existing photos until then.
+- O4: Replace the handshake and the four portraits with one matching
+  portrait set that the client supplies; keep the existing photos until
+  then.
   - because: F5, F7
   - effect: the site looks like a particular firm with named people
   - effort: large
-  - needs: a half-day with the partners and their own photographer;
-    we cannot yet order a shoot
+  - needs: matching portrait files of the partners from the client
   - can start: needs-client
 
 ## Not assessed
@@ -160,7 +157,7 @@ Fictional client, made-up pages: Tharwa Advisory, `tharwaadvisory.example`.
 | Item | Owner | Due |
 |---|---|---|
 | Send the original logo file | Hessa | 2027-02-24 |
-| Choose a portrait session date | Arjun | 2027-03-03 |
+| Send matching portrait files | Arjun | 2027-03-03 |
 
 ## Hand-off
 

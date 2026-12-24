@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Load this file when the brief is a hotel, restaurant, attraction,
 menu or room imagery.
 
@@ -49,8 +46,9 @@ Type and colour
   prices never in script.
 
 Imagery and photography (see `frameworks/photo.md`)
-- Food: shot at the real plate size, in the room's light, with steam
-  and gloss left; do not add garnish or portions the kitchen does
+- Food: the client's file or the generated picture shows the real plate
+  size, in the room's light, with steam and gloss left; do not add garnish or
+  portions the kitchen does
   not serve (a guest who receives less than the picture complains
   and may report it).
 - Rooms: wide but honest; the bed, the view and the bathroom as
@@ -110,11 +108,11 @@ date read before acting.
 
 ## Hand-offs
 
-- Creative Director: outlet identities and photography brief.
+- Creative Director: outlet identities and picture brief.
 - Copywriter: menu and room copy; see copywriter
   `frameworks/sector-hospitality.md`.
-- `video-production`: shot list, styling and lighting notes for the
-  client's own photographer (we cannot yet order a shoot).
+- `video-production`: the list of files to ask the client for, and
+  styling and lighting notes for generated shots.
 - `compliance`: alcohol, claims, consent.
 - Social Media and Web Developer: crops, alt text, booking buttons.
 
@@ -128,8 +126,8 @@ date read before acting.
   video the guest must wait for.
 - A night-only venue: show it at the hour it sells. Not daylight
   shots of the empty room.
-- Near alternative: a short video tour; it costs a shoot and file
-  weight on UAE mobile networks.
+- Near alternative: a short video tour; it needs the client's footage
+  and costs file weight on UAE mobile networks.
 
 ## Traps
 

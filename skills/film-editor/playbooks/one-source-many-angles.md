@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The film has few shots, or one long generated clip, and needs the
@@ -28,9 +24,10 @@ angles and must join as one place.
    the first is no longer fresh in the viewer's eye (at least 36 frames
    between).
 5. Angles from several clips of one place: choose the shared element
-   (the cup, the hand, the light) and cut on it; look at the light
-   direction and the colour balance of each with `edit_look`
-   [S19]. Done when each pair matches or is marked for the `colourist`.
+   (the cup, the hand, the light) and cut on it; take the light
+   direction from the Gemini watching note and the colour balance of
+   each from `edit_look` [S19]. Done when each pair matches or is marked for the
+   `colourist`.
 6. Multi-camera alignment: where real footage from several cameras is
    supplied (a client's film), align by sound with the suite's
    `align` (the clap's onset; confidence above about 5 is a clear match

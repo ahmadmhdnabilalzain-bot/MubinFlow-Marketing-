@@ -279,3 +279,13 @@ Line numbers are those of the text as read.
   banner or lower third: hand it to `motion-design` (see Motion templates
   above).". Why: no templates; no hired editors; films only Muse Video 2 /
   Happy Wan.
+
+## Page reading reading-1, the second half
+
+- skills/graphic-designer/playbooks/deliver-and-check-a-video.md
+  lines 5, 58, 88: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/graphic-designer/playbooks/plan-a-media-piece.md
+  lines 5, 55: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/graphic-designer/playbooks/scope-and-estimate-design.md
+  lines 3, 90, 231, 241: mended to the owner's rules; see page-
+  reading/reading-1.md.

@@ -1,13 +1,10 @@
 # Scopes and transforms
  Read when matching a pair of shots from readings, converting log or HDR
 footage, setting legal range, or fixing banding and shadow noise. The order of
-work and tolerances are in colour-correction.md. Inputs: frames, scope readings
-(input 7), file data with colour tags (input 6). Looking at moving picture on a
+work and tolerances are in colour-correction.md. Inputs: code measures and the
+watching note (input 2), scope readings (input 7), file data with colour tags
+(input 6). Looking at moving picture on a
 calibrated screen is `viewer-or-check`. Numbers are starting points. [judgment]
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
 
 ## Matching a pair from readings: procedure
 
@@ -26,9 +23,8 @@ Take shot A (the hero) and shot B. Read each at the same subject area.
    and the skin line; then match saturation so the distances differ by
    under 5 per cent.
 4. **Re-read both** after the three moves; a move in one step shifts
-   another. Done when all readings agree and a flip of the two frames
-   shows no visible jump (looking at the still frames; motion is
-   `viewer-or-check`).
+   another. Done when all readings agree; whether
+   a visible jump remains is `viewer-or-check`.
 
 Worked pair: A face 62 per cent, B face 50 per cent. Raise B's gain
 by 1.24 (62 / 50), check blacks, then B's parade shows red +5 per cent;

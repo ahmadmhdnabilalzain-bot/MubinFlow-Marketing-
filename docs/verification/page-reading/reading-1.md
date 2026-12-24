@@ -1167,3 +1167,29 @@ no fault found. Pages not listed are not signed.
   of ours; a supplier's refusal for money stops the job (4xx, lead).
 - anti-patterns-2: no permission for equal cards (lead, D5).
 - anti-patterns: "crafted WebGL" only over a real picture or model (5bd).
+
+## The second half of the picture and film pages
+
+Method: each of the 87 pages was rewritten line by line from reader
+proposals judged by this unit, the override line at the top was
+removed, and fresh readers read the changed pages again. Two faults
+were planted in each round; all four were found.
+
+Changed: sentences that had a Claude seat read frames cut from a video,
+planned a shoot or filming day, or asked for 4K now name the Gemini
+watching note, code measures, the client's own files or generation.
+Cropped stills of on-screen Arabic captions and stills we made stay.
+The second round also mended drawn particles, stock plates, a price in
+a pitch, a spend hold on a third attempt and person hand-offs.
+
+Left for the lead (not about video frames, shoots or 4K):
+
+- motion flat-and-line style page and sample-patterns: flat vector
+  recipes and code-drawn figures against "code draws lettering only".
+- happy-wan recipe joins clips on first and last frame; the AI
+  characters playbook says never start on the last frame.
+- after-a-refusal: "one remake, two rewrites" beside the two-attempt
+  limit.
+- drive-the-edit-suite: whether "the person" is only the client's.
+- the invented worked example of the court programme shows a price
+  table and review minutes.

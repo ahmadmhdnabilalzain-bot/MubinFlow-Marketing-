@@ -2,15 +2,11 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when deciding who draws what in a motion piece, or when a render
 shows a fault and you must find the layer that caused it. Spine:
 [method.md](method.md). The route ladder is in
 [code-or-generation.md](code-or-generation.md) and the diagnosis of
-frames in [faults-and-diagnosis.md](faults-and-diagnosis.md); this file
+faults in [faults-and-diagnosis.md](faults-and-diagnosis.md); this file
 adds the per-element decision and the trace from a fault back through
 the five layers (intent, beats, spec, grammar, dialect).
 
@@ -33,7 +29,7 @@ for each one. The test is "exact or natural".
 - App screen: the **client's own capture** or recording.
 - Lettering and bars of real figures: **code**; repeatable at every size.
 - Shapes, patterns, light: **generation** or a supplied file; code
-  draws no picture; its particles only move over a real one.
+  draws no picture and no particles.
 - Product as sold: the **client's photo or file**, shown as it is.
 - Hands, faces, cloth, crowds: **footage**, or generation; never code.
 - Paper, ink or stop-motion look: **generation**, then check; the
@@ -45,10 +41,10 @@ reviewed alone before the stack.
 
 ## The tracing procedure
 
-When a fault is seen in a frame or a series:
+When the watching note or a measure reports a fault:
 
 1. **Name the fault by its evidence**, with the input that shows it
-   (a sampled frame, a difference score, a luminance series).
+   (a watching note line, a difference score, a luminance series).
 2. **Ask the layers in this order, from the last back**: dialect,
    grammar, spec, beats, intent. The first layer whose answer is
    "this was never decided" is the cause.
@@ -98,8 +94,8 @@ Each row: fault, where seen, likely cause layer, fix.
   white frame).
 - Layer: **spec**. The join had no overlap and no first-frame rule.
 - Fix: the first frame is a designed frame, not a ramp from nothing;
-  overlap joins by 2 frames; inspect every join frame in the
-  sampled series.
+  overlap joins by 2 frames; measure every join frame by code and
+  read the watching note at each join.
 
 ### Ghost trails behind a product
 - Seen: M13, "minor ghosting artifacts on stylised motion trails".
@@ -133,7 +129,8 @@ Each row: fault, where seen, likely cause layer, fix.
   stop ([principles-as-numbers.md](principles-as-numbers.md)).
 
 ### Judder, strobing, a fringe, a slipping track
-- Diagnosed from frames in [faults-and-diagnosis.md](faults-and-diagnosis.md).
+- Diagnosed from measures and notes in
+  [faults-and-diagnosis.md](faults-and-diagnosis.md).
 - Layers: judder and strobing are **spec** (step too large for the
   frame rate); a fringe is **grammar** (a key made at the wrong
   settings); slip is **spec** (a track taken too early).
@@ -144,7 +141,7 @@ The sample rows cover template clips and presets. They do not cover:
 right-to-left type, long pieces, a piece with a client's own marks, or
 a piece over a minute. A method that claims no fault there would be
 claiming what nothing here shows. For those, rely on the pack's own
-checks and a blind model viewer
+checks and the Gemini watching note
 ([measuring-a-render.md](measuring-a-render.md)).
 
 ## When to redo one beat

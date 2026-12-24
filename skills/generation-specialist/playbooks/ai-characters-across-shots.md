@@ -2,14 +2,10 @@
 
 Verified: 2026-12-10 (film study added)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 Any person appears in a film, a picture set or a creator-style piece.
-Every person the agency makes is an generated character; the client has
+Every person the agency makes is a generated character; the client has
 accepted this (LEDGER 4cq). The job is to make the same character return
 in every shot, version and language.
 
@@ -29,8 +25,9 @@ dress, setting), the Emirates frame
   clips](mascot-held-across-clips.md)).
 - Change the shot: a view that fails the six markers; do not repair the
   face by prompt.
-Near alternative: a real actor with consent; fits a face that must be a
-specific person, and brings the consent rows.
+Near alternative: a real person's photographs, supplied by the client with
+consent; fits a face that must be a specific person, and brings the consent
+rows.
 
 ## Steps
 
@@ -53,14 +50,14 @@ specific person, and brings the consent rows.
 4a. Stress test before the first scene is queued: angles (front,
    three-quarter, profile), shot sizes (wide, medium, close), each
    scene's light, and a two-shot with each co-star. Done when each
-   frame passes the six markers, and the Creative Director has signed
+   test still passes the six markers, and the Creative Director has signed
    it. Where a view fails, change the shot (step 9).
 4. Hold light and lens across a scene: a face changes with the lens and
    the light; a different lens, hour or colour of light reads as a
    different person. Done when each shot of a scene states the same
    hour and a lens in the same family.
-5. Test drift on every accepted shot at the first, middle and last
-   frame against the anchor: the six markers, the hands (count and
+5. Test drift on every accepted shot against the anchor, from the watching
+   note and the code figures: the six markers, the hands (count and
    shape), the dress and its colour. Done when the check is written in
    the accept row. A drifted shot is regenerated from the anchor, not
    patched.
@@ -105,15 +102,15 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
    by the maker's claim.
 4. Shots start from the approved still of that scene; no shot is made from
    text alone.
-5. Drift at every cut, not only at the end: first, middle and last
-   frame of each shot, and the first frame of the next. A drifted shot
+5. Drift at every cut, not only at the end: read the watching note and
+   code figures for each shot and across the cut into the next. A drifted shot
    goes back to the still; a swap of the face from reference pictures
    is allowed on a finished clip only if the rest of the shot is
    accepted.
 6. A character that returns after many shots or a long gap: compare
    it with its first accepted appearance, not with the previous shot.
-7. Two characters in one shot: one sheet and one name each; watch
-   blending (one average face), swapping (dress), duplication
+7. Two characters in one shot: one sheet and one name each; check the
+   watching note for blending (one average face), swapping (dress), duplication
    (a sheet copied as two people) and scale drift; split the shot if
    one appears.
 

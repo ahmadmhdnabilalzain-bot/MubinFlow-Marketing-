@@ -1,12 +1,9 @@
 # Choosing takes
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when logging footage, picking between takes or judging coverage.
 Output: a selects log ([artifacts-picture.md](artifacts-picture.md)).
-Inputs: transcript, frames, clipping and silence data
+Inputs: transcript, code measures and the watching note, clipping and
+silence data
 ([inputs.md](inputs.md)).
 
 ## Rule order
@@ -53,13 +50,13 @@ Judge from the inputs. Each line names its input.
 - No false start in the first 0.5 second and no trailing word after the
   final beat (transcript timing).
 - Eyes visible and in focus on the main speaker at the key line
-  (sampled frames at that time).
+  (the watching note at that time).
 - No clipping run longer than 3 consecutive samples at full scale on
   the voice (clipping detection). [judgment]
 - Silence gaps between phrases are under 1.2 seconds unless the pause
   is the point (silence detection). [judgment]
 - Same wardrobe, light and set across takes that will be joined
-  (frames at the join).
+  (the watching note at the join).
 - Number, price, date, name and phone read correctly; check each
   against the brief before any other grading.
 

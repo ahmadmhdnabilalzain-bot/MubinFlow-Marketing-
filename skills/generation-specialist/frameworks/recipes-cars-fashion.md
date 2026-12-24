@@ -2,13 +2,6 @@
 
 Verified: 2026-12-06
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Use when the subject is a car or a garment or accessory. These
 two subjects punish a model's weakest habits: exact shape and fine
 print. In each, the real thing is the product, so the first question
@@ -64,7 +57,8 @@ Nothing here is a prompt to reuse. Build each piece through the
 - Wheels, grille, lamps and body lines equal the client's photograph.
 - No lettering anywhere: badge areas read as the client's own image.
 - No plate, or a blank plate.
-- The car keeps its colour in every frame; one car only.
+- The car keeps its colour from start to end (watching note and code);
+  one car only.
 
 ## Fashion
 
@@ -83,7 +77,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 
 - Walking toward camera at speed (feet, legs).
 - Fine jewellery, watch dials, embroidery and Arabic calligraphy
-  embroidery: composite or photograph.
+  embroidery: composite the client's photograph.
 - Hands adjusting a cuff or a hijab pin.
 - A real model's or influencer's face without consent (see [people and
   consent](../playbooks/people-and-consent.md)).
@@ -106,7 +100,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 ### Accept rows
 
 - Garment cut, length, sleeve, neckline and colour equal the reference.
-- Pattern or embroidery is plausible and consistent between frames.
+- Pattern or embroidery is plausible and consistent throughout.
 - Dress is modest and as specified for the audience; nothing unintended
   shows.
 - Hands: not visible, or five clear fingers.
@@ -120,9 +114,9 @@ date read before acting.
 Pick the route by what must be exact:
 
 - A car with a specific badge, wheel or livery: composite the real
-  photograph onto a generated scene, or shoot; a model changes small
+  photograph onto a generated scene; a model changes small
   shapes and print.
-- A garment with a pattern, print or label: photograph the garment;
+- A garment with a pattern, print or label: use the client's photograph;
   generate only the setting or the motion around it.
 - A fashion mood film with no exact garment: generate, with a style
   lock.

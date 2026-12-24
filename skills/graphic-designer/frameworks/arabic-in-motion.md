@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 Use it when Arabic text moves: titles, kinetic type, animated banners,
@@ -81,11 +77,12 @@ signs [S20]. Rules:
 ## Marks, dots and numerals in motion
 
 - Dots and vowel marks lag when a tool animates them as separate
-  glyphs. Keep marks with their base; check frame by frame at
-  0.5 seconds.
+  glyphs. Keep marks with their base; check cropped stills of the
+  caption every 0.5 seconds.
 - Numerals: European digits inside an Arabic line keep their own
   left-to-right order; a counter animation may reverse them. Check
-  that the digits read in the right order at each frame.
+  that the digits read in the right order in each cropped still of the
+  caption.
 - Mixed lines (brand name in Latin inside Arabic): set direction by
   the paragraph, not by hand-inserted spaces.
 
@@ -103,8 +100,9 @@ the first real job.
    - a mixed line: Arabic with a Latin brand and European digits.
 2. Animate each string: fade in, slide, per-word stagger, and a mask
    wipe.
-3. Check on frame 1, the midpoint and the last frame: all letters
-   joined, no isolated forms inside a word, marks on the right base,
+3. Check cropped stills of the text at frame 1, the midpoint and the
+   last frame: all letters joined, no isolated forms inside a word, marks on the
+   right base,
    the digit order intact, the line direction right to left.
 4. Pass line: every string passes every check at every size. One
    failed join in a test word fails the tool for that effect.
@@ -140,7 +138,8 @@ font's tables, then whether the text was shaped before it was split.
 - Kinetic type with per-letter effects: render the shaped line to
   shapes first, then animate the shapes. Near alternative: a video
   render from a tool that shapes correctly; it costs editability.
-- Burned-in captions: a shaping-correct tool and a check at full size.
+- Burned-in captions: a shaping-correct tool and a check of a cropped
+  still of the caption at full size.
   Not an effects plug-in that has not been tested with Arabic.
 - Lottie or CSS: test the real string in the target player. Not a
   Latin test word.

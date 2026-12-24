@@ -1,15 +1,12 @@
 # B-roll and archive footage
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when covering narration or an interview with other footage, or
 reusing archive material. Cutaway craft is in cutting-craft.md;
 shot coverage is in choosing-takes.md; licences and consent are homes in
 video-production (`ugc-and-rights.md`, `permits-and-consent.md`) and the
-[compliance](../compliance/SKILL.md) pack. Inputs: transcript (1), frames
-(2), scopes (7), the library's tags. Numbers are starting points.
+[compliance](../compliance/SKILL.md) pack. Inputs: transcript (1), code
+measures and the watching note (2), scopes (7), the library's tags. Numbers are
+starting points.
 [judgment]
 
 ## Choosing B-roll that illustrates the words accurately
@@ -19,8 +16,9 @@ Procedure; done when every cutaway has a row in the cutaway log.
    place, quantity, time and action each line states ("we roast in Al Quoz
    on Mondays": a roaster, the place, a Monday).
 2. **Find footage that shows exactly that.** The client's own footage, or
-   a generated shot; no stock footage. Check each candidate frame (input 2)
-   against the line: is the subject the one named, in the place named, in the
+   a generated shot; no stock footage. Check each candidate's watching note
+   (input 2) against the line: is the subject the one named, in the place named,
+   in the
    quantity named?
 3. **Reject contradictions.** A cutaway that shows something other than the
    words claim (another city's skyline for "our Dubai kitchen", ten staff for "a

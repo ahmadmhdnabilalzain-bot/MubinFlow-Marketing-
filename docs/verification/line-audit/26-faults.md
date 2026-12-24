@@ -387,3 +387,71 @@
 
 - `skills/film-editor/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading reading-1, the second half
+
+- skills/film-editor/playbooks/cut-an-action-sequence.md
+  lines 5, 31, 53, 77: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/cut-creator-style.md
+  lines 3, 74, 100, 113, 206: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/cut-for-continuity.md
+  lines 5, 28, 58, 72: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/drive-the-edit-suite.md
+  lines 5, 11, 16, 22, 27, 48, 56, 71: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/fine-cut-and-lock.md
+  lines 5, 20, 23, 33: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/fix-a-live-film.md
+  lines 5, 30: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-editor/playbooks/hide-generated-faults.md
+  lines 5, 20, 34: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-editor/playbooks/one-source-many-angles.md
+  lines 5, 31: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-editor/playbooks/review-claims-and-samples.md
+  lines 5, 12, 72, 86: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/sacred-script-in-frame.md
+  lines 5, 24, 42, 58, 71: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/take-in-from-generation.md
+  lines 5, 20, 37, 62, 69, 79: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/take-in-the-assets.md
+  lines 5, 27, 34, 82: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-editor/playbooks/take-in-the-passes.md
+  lines 5, 38, 42, 56, 75, 84: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/frameworks/camera-and-lens-language.md
+  lines 3, 124, 141, 173, 184, 196, 209, 213, 217, 224, 227, 237, 244: mended
+  to the owner's rules; see page-reading/reading-1.md.
+- skills/film-producer/frameworks/light-design.md
+  lines 3, 7, 58, 62, 78, 81, 89, 141, 153, 168, 173, 177, 184, 195, 198:
+  mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-producer/library/m10/clearance-log.md
+  lines 4, 39, 42, 72: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/library/m10/hybrid-plan.md
+  lines 1, 3, 6, 8, 19, 24, 27, 32, 42, 46, 49, 55, 61, 66, 68: mended to the
+  owner's rules; see page-reading/reading-1.md.
+- skills/film-producer/library/m10/index.md
+  lines 5, 10, 23, 50, 53: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/library/money-development/concept-pitch-and-test.md
+  lines 4, 15, 18, 25, 32, 56: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/library/money-development/series-bible.md
+  lines 4, 27, 31, 46, 54, 65, 82: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/library/money-development/treatment.md
+  lines 4, 31: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-producer/playbooks/design-coverage.md
+  lines 5, 49, 97, 146, 154, 169, 172: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md
+  lines 5, 74, 81, 95, 115, 174: mended to the owner's rules; see page-
+  reading/reading-1.md.

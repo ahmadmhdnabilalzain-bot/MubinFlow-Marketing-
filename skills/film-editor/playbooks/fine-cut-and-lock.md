@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The assembly stands and the rhythm is set; before the `rough-cut`
@@ -17,10 +13,11 @@ cut, fine cut, then the signed rough cut, which is the lock
 
 ## Steps
 
-1. Sweep the cut at full size, frame by frame at each join, with the
-   contact sheet from `edit_render` mode `stills` [S19]. Done when each
+1. Sweep each join of the cut with the Gemini watching note and the code
+   figures. Done when each
    join has a line: kind, frames, what it hides.
-2. Roll each cut to its best frame: on an action, a word, a beat. Rolling
+2. Roll each cut to its best frame, found from the watching note and the
+   code figures: on an action, a word, a beat. Rolling
    keeps every later position. Done when every cut is decided or
    marked "keep".
 3. Trim the head of each shot to the first frame after the settle and
@@ -30,8 +27,8 @@ cut, fine cut, then the signed rough cut, which is the lock
 4. Check speed and holds ([speed and time](../frameworks/speed-and-time.md)):
    each change has a percentage and a reason. Done when none is
    unnamed.
-5. Check the first 48 frames and the last 36 as the viewer would: frame
-   0 as a cover, the hook muted, the end held. Done when each passes the
+5. Check the first 48 frames and the last 36 by the Gemini watching note:
+   frame 0 as a cover, the hook muted, the end held. Done when each passes the
    [rough-cut check](../checklists/rough-cut-check.md).
 6. Check the length: within 12 frames of the plan's `seconds`. Done
    when the sum of shot lengths matches `lengthSeconds`.

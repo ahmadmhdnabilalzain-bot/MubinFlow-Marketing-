@@ -1,17 +1,14 @@
 # Storytelling judgement
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when deciding what to cut, and when emotion and clarity pull
-apart. The agent uses frames, transcript and measurement; where it
+apart. The agent uses the watching note, transcript and measurement; where it
 cannot feel a moment it says `viewer-or-check` and gives the
 reason to look.
 
 ## Finding the story in raw footage
 
-1. Read the whole transcript before looking at any picture. Mark:
+1. Read the whole transcript before reading the watching note on the
+   picture. Mark:
    the sentence that surprised you, the sentence that was specific
    (a number, a name, a place), the sentence that was emotional (a
    change in pace, a laugh, a pause longer than 1.5 s).
@@ -21,7 +18,8 @@ reason to look.
 3. Find the change: something is different at the end than at the
    start for the person or the viewer. If no change exists, the piece
    is a demonstration; shorten it.
-4. Check the frames at the marked lines for an image that proves it.
+4. Check the watching note at the marked lines for an image that proves
+   it.
    A line with a matching image is a keeper; a line with none needs
    a cut-away or goes.
 5. Write the story sentence (structure.md). Done when every kept
@@ -88,7 +86,7 @@ is the emotion; trimming made the line sound rehearsed.
 ## Failure modes
 
 - Cutting for length only: the video shortens and the point goes too.
-- Keeping the clip because it was hard to shoot.
+- Keeping the clip because it was hard to get.
 - Editing to the music: the story follows the song.
 - Using emotion cues (slow motion, swelling music) to sell a claim
   that is weak.

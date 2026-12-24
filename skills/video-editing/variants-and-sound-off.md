@@ -1,14 +1,10 @@
 # Sound-off editing and test variants
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when editing a piece that must work with the sound off, or making
 hook and opening variants of one cut for a test. Caption wording and
 files are a home in video-production `captions.md`; test design and
 statistics are in [measurement](../measurement/SKILL.md). Inputs:
-transcript (1), frames (2), the title sheet and caption file, shot
+transcript (1), the watching note (2), the title sheet and caption file, shot
 boundaries (3). Numbers are starting points. [judgment]
 
 ## Editing for a phone with the sound off
@@ -17,8 +13,9 @@ A viewer may have the sound off, so the piece must carry its message
 without it. Captions alone do not do that: the picture, the titles and the
 order of beats must carry it. Procedure; done when every step has its
 evidence.
-Who "the muted viewer" is: the written watching note where a watch was
-allowed, never a person and never frames read by a Claude agent (4ox).
+Who "the muted viewer" is: the picture and text part of the written
+watching note, with nothing taken from the sound, never a person and never
+frames read by a Claude agent (4ox).
 The note names the times and the item it covers (inputs.md).
 1. **List what the sound carries.** From the transcript, list every claim,
    number, name, price, offer and call to action. Done when the list is
@@ -29,7 +26,8 @@ The note names the times and the item it covers (inputs.md).
    of the list (a string comparison: input 1 against the title sheet and
    captions). Missing items are `fail`.
 3. **First value in picture.** The first 2 seconds hold the subject and a
-   readable hook as text or action (frames 0, 1 and 2 s, input 2). A hook
+   readable hook as text or action (watching note and code figures at 0, 1 and 2
+   s). A hook
    that exists only as speech fails the muted viewer. Timing figures for
    hooks are in `structure.md` of video-production.
 4. **No beat that depends on sound alone.** A joke, a sting, an effect or

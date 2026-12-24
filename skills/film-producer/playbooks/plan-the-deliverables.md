@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 ## Trigger
 
 A campaign or a piece is to appear in more than one place, length,
@@ -56,9 +53,8 @@ Limits: `platform-specs`, delivery ceilings.
 11. Decide the master's size and the protected area for the tall crop
     before any cut-down, in the plan, not as an open question. Done
     when the master's pixels and the protected area's box are numbers.
-12. Write the price basis of each row (which rule: the owner's fixed price,
-    shoot
-    + 20%, pass-through) and a source tag on every figure ([S..] or
+12. Write the price basis of each row (which rule: the owner's fixed price
+    or pass-through) and a source tag on every figure ([S..] or
     [judgment]); no "to confirm". Done when no row says "to confirm"
     and no figure lacks a tag.
 13. An in-store screen takes a level set on the screen, never a

@@ -1,12 +1,9 @@
 # Cutting craft
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when choosing a cut, a dissolve, a J or L cut, or joining
 interview answers. Inputs: shot boundaries, cut difference scores
-(input 10), frames at each cut, transcript times. The agent decides and
+(input 10), the watching note at each cut, transcript times. The agent decides
+and
 writes the cut as numbers; how a cut feels is `viewer-or-check`.
 Every number is a starting point. [judgment]
 
@@ -14,12 +11,13 @@ Every number is a starting point. [judgment]
 
 - **Cut on action**: cut during a movement, 2 to 4 frames after it
   starts, so the motion carries the eye across. Direction of movement
-  is read from the frames either side of the cut; whether speed and
+  is read from the watching note at the cut; whether speed and
   rhythm match is `viewer-or-check`.
 - **Match cut**: the next shot repeats a shape, a position or a motion
   from the last (the pour, then the cup at the same screen position).
   Place the shared element at the same coordinates in both frames
-  (within 5 per cent of frame width); check with the frames.
+  (within 5 per cent of frame width); check with a code measure or the
+  watching note.
 - **Axis and eyelines**: keep the camera on one side of the line
   between two speakers, so each keeps the same screen side. Crossing
   needs a neutral shot between. A speaker looking left in one shot
@@ -83,6 +81,6 @@ Every number is a starting point. [judgment]
 - Cutting to the music while the speech suffers: speech decides.
 - A dissolve in the middle of a sentence.
 - Match cuts that match in the transcript but not on screen: check
-  frames.
+  the watching note.
 - Overusing effects: more than one visible effect per 10 seconds in an
   advert reads as noise.

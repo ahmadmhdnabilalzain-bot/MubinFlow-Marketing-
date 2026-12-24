@@ -1,8 +1,5 @@
 # Playbook: scope, estimate and phase design work
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 > Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
 > held data, never quoted to a client; the amount is set later by the
 > owner, paid in full in advance with no deposit, and nobody sets or
@@ -87,8 +84,8 @@ reviewers.
   phase that fits.
 - If the brief changes after approval: new estimate, new date, in
   writing (`present-and-defend-design.md`, brief change).
-- Do not promise a date that depends on a printer, a photographer or a
-  regulator's approval without their confirmed lead time.
+- Do not promise a date that depends on a printer, a client file or a
+  regulator's approval without a confirmed lead time.
 - A fixed number of rounds, not "until happy".
 - Track actual hours against the plan; the gap sets next quarter's
   numbers.
@@ -228,8 +225,8 @@ always short, the unit time is wrong; if all slip, the review time is.
 
 - A known job: estimate from similar past jobs and the pack's phases.
   Not from the deadline.
-- A request to halve the fee: cut scope, not hours per task. The
-  agency's rate is not lowered (see LEDGER on price).
+- A request to halve the fee: the price does not change (see
+  above); hours per task are not cut.
 - An unclear brief: estimate the discovery phase only.
 - A tight deadline: name what is cut or what runs in parallel. Not a
   hidden overtime plan.
@@ -238,4 +235,4 @@ always short, the unit time is wrong; if all slip, the review time is.
 ## Traps
 
 - Forgetting Arabic checks, resizes and review rounds.
-- Estimating the shoot or media money; it belongs to the host.
+- Estimating the generation or media money; it belongs to the host.

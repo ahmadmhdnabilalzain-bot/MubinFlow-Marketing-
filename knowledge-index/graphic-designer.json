@@ -341,20 +341,20 @@
   ]},
   {"file":
    "assessment-design-tharwa.md",
-   "hash":"2cfdbcf53d",
+   "hash":"e30523370f",
    "tags":[
-   "page","read","gold","text","weight","evidence","grade","logo"
+   "pages","read","gold","text","weight","evidence","grade","file"
   ],"sections":[
    [1,1,"Design assessment (assessment-design)"],
-   [15,2,"Looked at"],
-   [44,2,"Coverage"],
-   [52,2,"Findings"],
-   [98,2,"Opportunities"],
-   [133,2,"Not assessed"],
-   [145,2,"Do not"],
-   [152,2,"Top three"],
-   [158,2,"Open items"],
-   [165,2,"Hand-off"]
+   [12,2,"Looked at"],
+   [41,2,"Coverage"],
+   [49,2,"Findings"],
+   [95,2,"Opportunities"],
+   [130,2,"Not assessed"],
+   [142,2,"Do not"],
+   [149,2,"Top three"],
+   [155,2,"Open items"],
+   [162,2,"Hand-off"]
   ]},
   {"file":
    "brochure-24-page.md",
@@ -522,23 +522,23 @@
   ]},
   {"file":
    "arabic-in-motion.md",
-   "hash":"89d74f09ae",
+   "hash":"1177cef556",
    "tags":[
-   "word","arabic","letters","tool","line","animated","join","shaping"
+   "word","letters","arabic","tool","line","animated","join","shaping"
   ],"sections":[
    [1,1,"Arabic in motion"],
-   [9,2,"When to use"],
-   [17,2,"Why Arabic breaks in animation"],
-   [26,2,"Safe and unsafe animation units"],
-   [46,2,"Settings to check in the tool"],
-   [65,2,"Kashida and stretch in motion"],
-   [81,2,"Marks, dots and numerals in motion"],
-   [92,2,"The tool test (run once per tool and version)"],
-   [114,2,"Worked mini-example"],
-   [124,2,"Failure modes"],
-   [131,2,"If results are bad, check first"],
-   [136,2,"Choosing"],
-   [149,2,"Traps"]
+   [5,2,"When to use"],
+   [13,2,"Why Arabic breaks in animation"],
+   [22,2,"Safe and unsafe animation units"],
+   [42,2,"Settings to check in the tool"],
+   [61,2,"Kashida and stretch in motion"],
+   [77,2,"Marks, dots and numerals in motion"],
+   [89,2,"The tool test (run once per tool and version)"],
+   [112,2,"Worked mini-example"],
+   [122,2,"Failure modes"],
+   [129,2,"If results are bad, check first"],
+   [134,2,"Choosing"],
+   [148,2,"Traps"]
   ]},
   {"file":
    "arabic-lettering-systems.md",
@@ -659,22 +659,22 @@
   ]},
   {"file":
    "covers-thumbnails.md",
-   "hash":"ba69ef1d50",
+   "hash":"fb2d7f7220",
    "tags":[
-   "covers","title","thumbnails","video","text","frame","sizes","face"
+   "covers","title","thumbnails","text","video","sizes","face","test"
   ],"sections":[
    [1,1,"Covers and thumbnails as design"],
-   [11,2,"When to use"],
-   [20,2,"What the cover must do"],
-   [31,2,"The frame that earns the tap"],
-   [55,2,"Text in the cover"],
-   [70,2,"Faces and product"],
-   [83,2,"Variants for a test"],
-   [97,2,"Worked mini-example"],
-   [109,2,"Failure modes"],
-   [117,2,"If results are bad, check first"],
-   [123,2,"Choosing"],
-   [136,2,"Traps"]
+   [7,2,"When to use"],
+   [17,2,"What the cover must do"],
+   [28,2,"The frame that earns the tap"],
+   [52,2,"Text in the cover"],
+   [67,2,"Faces and product"],
+   [80,2,"Variants for a test"],
+   [94,2,"Worked mini-example"],
+   [106,2,"Failure modes"],
+   [114,2,"If results are bad, check first"],
+   [120,2,"Choosing"],
+   [133,2,"Traps"]
   ]},
   {"file":
    "cro-aware-layout.md",
@@ -1147,20 +1147,20 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"9b069c4889",
+   "hash":"3de26f5680",
    "tags":[
-   "menu","room","guest","outlets","arabic","family","bookings","dates"
+   "menu","room","guest","outlets","arabic","family","needs","bookings"
   ],"sections":[
    [1,1,"Hospitality: the designer's craft"],
-   [11,2,"What the client buys"],
-   [20,2,"What great work looks like here"],
-   [35,2,"The craft rules for this pack's discipline"],
-   [81,2,"Arabic and audience"],
-   [91,2,"What goes wrong"],
-   [100,2,"Rules to check"],
-   [111,2,"Hand-offs"],
-   [121,2,"Choosing"],
-   [134,2,"Traps"]
+   [8,2,"What the client buys"],
+   [17,2,"What great work looks like here"],
+   [32,2,"The craft rules for this pack's discipline"],
+   [79,2,"Arabic and audience"],
+   [89,2,"What goes wrong"],
+   [98,2,"Rules to check"],
+   [109,2,"Hand-offs"],
+   [119,2,"Choosing"],
+   [132,2,"Traps"]
   ]},
   {"file":
    "sector-luxury.md",
@@ -1622,15 +1622,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"6d3059201d",
+   "hash":"39ae5d6493",
    "tags":[
    "read","email","stickers","brief","craft","grids","icons","image"
   ],"sections":[
    [1,1,"Unit F1 library: image craft, layout craft, tools witho…"],
-   [11,2,"Image craft"],
-   [26,2,"Layout craft"],
-   [43,2,"Tools without Adobe"],
-   [57,2,"Playbooks and examples"]
+   [8,2,"Image craft"],
+   [23,2,"Layout craft"],
+   [40,2,"Tools without Adobe"],
+   [54,2,"Playbooks and examples"]
   ]},
   {"file":
    "layout-craft.md",
@@ -2323,21 +2323,21 @@
   ]},
   {"file":
    "deliver-and-check-a-video.md",
-   "hash":"6427789088",
+   "hash":"fc2feb8272",
    "tags":[
-   "check","files","inputs","item","pack","video","arabic","caption"
+   "check","files","inputs","item","pack","arabic","captions","cost"
   ],"sections":[
    [1,1,"Playbook: deliver and check a video"],
-   [9,2,"Trigger"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [54,2,"Decision points"],
-   [64,2,"Quality gate"],
-   [70,2,"Output"],
-   [74,2,"Failure modes"],
-   [81,2,"Effort"],
-   [85,2,"Choosing"],
-   [97,2,"Traps"]
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [17,2,"Steps"],
+   [50,2,"Decision points"],
+   [60,2,"Quality gate"],
+   [66,2,"Output"],
+   [70,2,"Failure modes"],
+   [77,2,"Effort"],
+   [81,2,"Choosing"],
+   [94,2,"Traps"]
   ]},
   {"file":
    "export-handoff.md",
@@ -2477,22 +2477,22 @@
   ]},
   {"file":
    "plan-a-media-piece.md",
-   "hash":"0551d0a9af",
+   "hash":"8f6243669c",
    "tags":[
    "plan","review","check","still","production-plan","arabic","done",
    "film-producer"
   ],"sections":[
    [1,1,"Playbook: review a media plan for a still piece"],
-   [12,2,"Trigger"],
-   [17,2,"Inputs"],
-   [22,2,"Steps"],
-   [30,2,"Decision points"],
-   [34,2,"Quality gate"],
-   [38,2,"Output"],
-   [42,2,"Failure modes"],
-   [46,2,"Effort"],
-   [50,2,"Choosing"],
-   [61,2,"Traps"]
+   [9,2,"Trigger"],
+   [14,2,"Inputs"],
+   [19,2,"Steps"],
+   [27,2,"Decision points"],
+   [31,2,"Quality gate"],
+   [35,2,"Output"],
+   [39,2,"Failure modes"],
+   [43,2,"Effort"],
+   [47,2,"Choosing"],
+   [58,2,"Traps"]
   ]},
   {"file":
    "prepare-print-files.md",
@@ -2579,25 +2579,25 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"08f8981a5b",
+   "hash":"ac7f0a9cef",
    "tags":[
    "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and phase design work"],
-   [13,2,"Trigger"],
-   [22,2,"Inputs"],
-   [28,2,"Method"],
-   [83,2,"Decisions and rules"],
-   [96,2,"Effort levels for the agent"],
-   [101,2,"Reconcile with the table"],
-   [111,2,"Scope floor"],
-   [131,2,"Output"],
-   [137,2,"Worked example (Rimal Roastery Ramadan set)"],
-   [171,2,"Worked example: a hard cap (Sidr Honey, invented)"],
-   [213,2,"Failure modes"],
-   [222,2,"If results are bad, check first"],
-   [227,2,"Choosing"],
-   [238,2,"Traps"]
+   [10,2,"Trigger"],
+   [19,2,"Inputs"],
+   [25,2,"Method"],
+   [80,2,"Decisions and rules"],
+   [93,2,"Effort levels for the agent"],
+   [98,2,"Reconcile with the table"],
+   [108,2,"Scope floor"],
+   [128,2,"Output"],
+   [134,2,"Worked example (Rimal Roastery Ramadan set)"],
+   [168,2,"Worked example: a hard cap (Sidr Honey, invented)"],
+   [210,2,"Failure modes"],
+   [219,2,"If results are bad, check first"],
+   [224,2,"Choosing"],
+   [235,2,"Traps"]
   ]},
   {"file":
    "self-check.md",

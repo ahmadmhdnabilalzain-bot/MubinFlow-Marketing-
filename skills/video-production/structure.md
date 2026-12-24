@@ -1,8 +1,5 @@
 # Short-form structure: hook, hold, pay-off
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read when writing a hook, planning pacing, or diagnosing a video from
 its retention curve. Sizes and lengths:
 [platform-specs](../platform-specs/SKILL.md).
@@ -87,7 +84,7 @@ Decision table (thresholds are [judgment], tune per account):
 - Drop at one point mid-video: that beat is slow or off-promise. Cut
   or move it earlier.
 - Spike at one point: viewers rewatch it. Either it is the best
-  moment (move it into the hook) or it is unclear (re-shoot it).
+  moment (move it into the hook) or it is unclear (regenerate or cut around it).
 - Flat curve then a cliff at the end: the pay-off arrived too early
   or the video ran past it. Cut after the call to action.
 - High retention, low action: the call to action is weak or the
@@ -101,7 +98,7 @@ metrics from [measurement](../measurement/SKILL.md).
 
 ## Worked mini-example (fictional: Rimal Roastery)
 
-Idea: a 25-second Reel on a pour-over. Hook text: "Why your filter
+Idea: a 30-second Reel on a pour-over. Hook text: "Why your filter
 coffee tastes flat." Hook speech: "You grind too early." Hold: three
 shots (fresh grind, wrong grind, right grind) at about 3 seconds
 each, each with a one-line caption. Pay-off: the bloom in the right

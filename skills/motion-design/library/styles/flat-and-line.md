@@ -1,9 +1,5 @@
 # Styles: flat, line and geometry
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when the piece needs a named look built from shapes and lines.
 [Which style](index.md) says which to pick. Each entry is a recipe to
 start from, never a copy of a studied piece.
@@ -61,7 +57,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
   same start corner; morph A to circle, circle to B. [S50001]
 - Timing: 8 to 12 frames each half; cubic-bezier(0.7, 0, 0.3, 1) with
   3 frames of rest at both ends; 10 to 15 per cent squash. [S50001]
-- Faults: knots at the midpoint; check a still of every midpoint.
+- Faults: knots at the midpoint; check every midpoint in the Gemini watching
+  note.
   [S50001]
 - Arabic: do not morph letters or words; morph the shape beside them
   and cut the word in. [judgment]

@@ -1,9 +1,6 @@
 # Storage budget and paid-partnership disclosure
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
-Read to size drives and the offload for a shoot, to write the
+Read to size drives and the offload for client files, to write the
 checksum record (ascmhl), and to plan how a paid post or video
 carries its disclosure, paid or AI-made. Sources [S34200] to [S34205],
 [S38806] are in [sources](../sources.md), read 2026-12-14.
@@ -17,21 +14,19 @@ Rules first:
    included, are in the `ffmpeg` pack, `encoding-prores-and-masters.md`,
    its ProRes table; never write one from memory.
 2. GB per hour = Mbit/s x 3600 / 8000. Gigabytes are 1000 MB.
-3. Rolling time, not clock time: a shoot day rolls a fraction of its
-   hours. Take the fraction from the stripboard
-   ([stripboard](../library/money-development/stripboard-and-call-sheet.md)).
+3. Footage time, not clock time: count the hours of footage in the
+   client's files.
 4. Multiply by three copies (offload rule in
    [offload](../library/money-development/set-safety-and-offload.md))
-   and add headroom for retakes. [judgment: 25%]
-5. Card size: the camera's drive sizes are 1 TB and 2 TB Codex
-   Compact Drives [S34200]; the drive also caps ARRIRAW fps
-   ([camera specs](../frameworks/camera-specs-and-flicker.md)).
+   and add headroom for regenerations. [judgment: 25%]
+5. Drive size: take a drive that holds one full copy with the
+   headroom.
 
-Worked case (arithmetic only: 100 Mbit/s is an example, not a camera
-rate): 100 x 3600 / 8000 = 45 GB per rolling hour. Three rolling
-hours: 135 GB. Three copies: 405 GB. Plus 25%: about 506 GB, so one
-1 TB drive covers the day's camera copy and the other copies sit on
-the offload disks. Done when the plan states rate, rolling hours,
+Worked case (arithmetic only: 100 Mbit/s is an example, not a file's
+rate): 100 x 3600 / 8000 = 45 GB per hour of footage. Three hours:
+135 GB. Three copies: 405 GB. Plus 25%: about 506 GB, so one
+1 TB drive covers the working copy and the other copies sit on
+the offload disks. Done when the plan states rate, footage hours,
 copies, headroom and the drive count.
 
 Check a delivered file: its reported bitrate against its flavour's
@@ -74,8 +69,8 @@ exits 0. The page lists create, diff, and parts of flatten and info as
 implemented (status dated 2022-09); `verify` is in the debug tool; do not
 plan renames or chain-file checks on it [S38806].
 
-Worked case: a card copied to drive A and B. 1. On the card:
-`ascmhl create -v -h xxh128 /card`. 2. After each copy: `ascmhl create
+Worked case: a client's files copied to drive A and B. 1. On the source:
+`ascmhl create -v -h xxh128 /incoming`. 2. After each copy: `ascmhl create
 -v /driveA/card`; a mismatch prints "hash mismatch for A.mov" and
 exits 11. 3. Hand the folder with its `ascmhl` folder to the editor;
 they run `ascmhl diff`. Done when every copy shows a clean generation.
@@ -108,7 +103,7 @@ and TikTok a setting adds a label.
    An undisclosed post may leave the For You feed; the poster has 24
    hours to answer a notice [S36601]. Projects run through TikTok One
    switch the setting on automatically [S36602].
-4. Applicable law is the creator's and the partners' own: a platform
+4. UAE law applies, and a platform
    label does not replace it [S34205]. UAE advertiser rules:
    the `compliance` pack, `advertiser-and-creator-permits.md`.
    No claim of regulator acceptance is made.
@@ -129,23 +124,24 @@ is in the `compliance` pack,
 Do not write a platform's threshold into a plan: read those two files.
 
 What the plan records for each deliverable row, so the label can be
-decided: route (generate, film, composite); what is synthetic (picture,
+decided: route (generate, client file, composite); what is synthetic (picture,
 voice, face of a real or invented person, text); what is only graded
 or edited; and the label setting the platform file gives.
 
 Examples (a plan row, then the entry; yes or no is for the label file
 to decide, the row only supplies the facts):
-1. Colour grade, denoise and background removal on a filmed
-   product shot: route film; synthetic: none; edited only. Row says
+1. Colour grade, denoise and background removal on a client's
+   product shot: route client file; synthetic: none; edited only. Row says
    "edit only, no AI label inputs".
 2. A generated voice reads the Arabic script: synthetic voice, no real
    person named. Row flags "synthetic voice" for the label check.
 3. A generated presenter's face that looks like a real person: row
    flags "photoreal synthetic face"; the likeness rule in
    `compliance` applies first (a real person needs written consent).
-4. A filmed presenter with text, logo and price added in post: edit
+4. A client-supplied presenter film with text, logo and price added in post:
+   edit
    only; the added text is not synthetic media. Row says so.
-5. A generated landscape plate with a filmed product composited in:
+5. A generated landscape plate with the client's product composited in:
    row flags "synthetic scenery, composite"; no person involved.
 Done when every deliverable row has a "synthetic elements" cell and a
 "label setting" cell, never blank.

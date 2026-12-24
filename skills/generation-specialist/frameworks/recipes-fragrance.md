@@ -2,9 +2,6 @@
 
 Verified: 2026-12-11
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Built on [composite or generate](../playbooks/composite-or-generate.md)
 and [photo request](../playbooks/photo-request-and-clock.md). The bottle
 is the real product to the pixel; the generator makes what moves around
@@ -29,7 +26,8 @@ it. Prompts are built through the [prompt method](prompt-method.md).
    then Video Deflicker before the grade, one change at a time.
 3. Slow motion is a word the model reads loosely; ask for "slow, heavy
    flow" and slow it in the edit.
-4. Accept rows: stream unbroken first to last frame, no flicker on the
+4. Accept rows: stream unbroken from start to end (watching note), no flicker on
+   the
    surface, colour matches the reference swatch, no bottle, no label.
 
 ## Smoke
@@ -47,9 +45,10 @@ it. Prompts are built through the [prompt method](prompt-method.md).
 
 1. Macro of liquid, glass or a surface is generated: "extreme close-up of
    a droplet sliding down curved glass, shallow focus". The cap, label
-   and metal parts in macro are photographed or rendered, not generated.
-2. A macro of a real part (the cap's thread, the label's ink) needs a
-   macro photograph. If none, the shot is cut.
+   and metal parts in macro come from the client's photographs or renders,
+   not generated.
+2. A macro of a real part (the cap's thread, the label's ink) needs the
+   client's macro photograph. If none, the shot is cut.
 3. Accept rows: depth of field consistent, no extra reflections of
    an invented room, scale believable.
 
@@ -69,11 +68,12 @@ the visible cap.
 
 Pick by what moves:
 
-- The bottle: always the real product, photographed; never generated.
+- The bottle: always the real product, from the client's photographs; never
+  generated.
 - Liquid, smoke, petals, light: generate behind or around the
   composited bottle, then composite (`playbooks/composite-or-generate.md`).
-- A macro of the glass or label: shoot, or composite a real macro.
-- The turn (rotation): turntable photographs or a 3D scan; a model
+- A macro of the glass or label: composite the client's real macro.
+- The turn (rotation): the client's turntable photographs or 3D scan; a model
   warps the label.
 - Near alternative: generate the full shot including the bottle. Right
   for a mood test, never for delivery.

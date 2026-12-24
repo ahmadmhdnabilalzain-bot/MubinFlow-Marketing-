@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A shot has a fault from the [catalogue](../frameworks/generated-faults.md)
@@ -17,8 +13,8 @@ one. The question is: cut it, hide it, show it on purpose, or return it.
 1. Name the fault by the catalogue and give the frames in and out. Done
    when it has a name and a frame range.
 2. Measure how long and how bad: does it appear in every attempt? At
-   speed or only frame by frame? On a phone-size render? Look at a
-   draft at phone size, and at speed, before deciding. Done when you can
+   speed or only in the code figures? Have Gemini watch a phone-size
+   draft before deciding. Done when you can
    say whether it shows.
 3. If it is outside your window, there is no fault in the film. Narrow
    the window (the in or out) and stop.
@@ -31,9 +27,8 @@ one. The question is: cut it, hide it, show it on purpose, or return it.
    e. Cover with a real title or graphic that is meant to be there.
    f. Cover with a J-cut so the eye follows sound to the next shot.
    g. Swap in the shot's other attempt, if it has none of the fault.
-5. Re-look after each try with `edit_try`, which returns the before and
-   after sheet and the measures [S19]. Done when you have seen the
-   result at speed.
+5. Check after each try with `edit_try`, which returns the measures [S19],
+   and have Gemini watch the result. Done when you have read its note.
 6. If none works, decide: return the shot or accept it. Return it when
    the fault is in the first 36 frames, is in all attempts, is on a hand
    or a face that is the story, or touches a claim. Otherwise

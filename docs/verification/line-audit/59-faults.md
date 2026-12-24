@@ -319,3 +319,9 @@
   line 312; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+## Page reading reading-1, the second half
+
+- skills/motion-design/film-titles.md
+  lines 3, 33, 42, 88, 91: mended to the owner's rules; see page-
+  reading/reading-1.md.

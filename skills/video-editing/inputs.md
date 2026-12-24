@@ -1,15 +1,11 @@
 # Inputs the agent needs
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read first. An agent cannot hear a file or watch it move. Every
 judgement rests on data someone or something supplied. Done when each
 decision you are about to make has its input in hand or a written
 "not checked" line.
 
-## What a frame gives and does not give
+## What the watching note gives and does not give
 
 No agent looks at frames cut from a video (4ox). Framing, exposure,
 focus and text are read from the Gemini watching note and code figures.
@@ -104,7 +100,9 @@ or `not checked`.
     It can speak to: motion and stutter, flicker, sync of lips and
     sound, whether a cut feels broken, how a line is delivered, whether
     a name is said clearly, the mood and energy of music, and whether
-    text can be read in motion. Its limits: it can be wrong; its timing
+    text can be read in motion. Arabic delivery, names and on-screen text
+    are never passed on it (reader panel and `arabic-check`). Its limits: it can
+    be wrong; its timing
     is approximate; it is not a measurement, so it never overrides
     inputs 1 to 13.
 
@@ -112,7 +110,8 @@ or `not checked`.
 
 - Choosing takes: 1, 11, 2, 5. How a line sounds is `viewer-or-check`.
 - Structure and paper edit: 1, 3.
-- Rhythm: 3, 11, 1; frames (2) for what each shot shows.
+- Rhythm: 3, 11, 1; the watching note (2) for what each shot
+  shows.
 - Cutting craft: 3, 10, 2; the feel of a cut is `viewer-or-check`.
 - Dialogue clean-up: 4, 5, 1, 6. Whether it sounds natural afterwards
   is `viewer-or-check`.
@@ -132,8 +131,8 @@ or `not checked`.
   `machine, unchecked`. Never choose between takes by guesswork; a take choice
   made on machine text is provisional until the viewer's report or `audio-check`
   has listened.
-- No frames: do not describe the picture. Write `viewer-or-check`
-  with the timecodes to look at.
+- No watching note: do not describe the picture. Write
+  `viewer-or-check` with the timecodes to check.
 - No loudness data: state no loudness. Give the measurement setting
   (a loudness filter in a code-driven renderer such as FFmpeg [S24])
   and mark the mix `unmeasured`.
@@ -155,8 +154,7 @@ or `not checked`.
   Arabic check and reader panel), and a paid broadcast spot (speech-
   to-text read-back against the script, loudness measured). A claim's
   sense goes through the creative director.
-- Otherwise `viewer-or-check`: listening on laptop speakers, a phone
-  speaker and earphones; moving picture; taste once numbers pass
+- Otherwise `viewer-or-check`: moving picture; taste once numbers pass
   (whether a laugh lands, whether a pause is too long). The agent
   proposes; the viewer's report confirms when sure, else a measured check.
 - Colour: a viewer does not see a calibrated screen either, so absolute

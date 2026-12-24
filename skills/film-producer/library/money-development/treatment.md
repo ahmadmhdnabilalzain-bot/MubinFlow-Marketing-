@@ -1,10 +1,6 @@
 # The treatment: form, method and the alternatives rejected
 
 Verified: 2026-12-14. T03, T77. A treatment is the written film before
-
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 it is made: the client reads it and says yes. Screenplay layout can
 be written in Fountain plain text, an open format whose rule is "make
 it look like a screenplay" [S7301]. The form below is the template.
@@ -28,7 +24,7 @@ spent. Not for a bumper or a cut-down of an approved film.
 5. **Look and sound.** Three lines each: light, lens, colour,
    music, voice. Detail goes in the look book (`look-book.md`).
 6. **People and places.** Who appears, where, what must be real.
-7. **Route.** Generate, shoot or hybrid, and why; see
+7. **Route.** Generate, client footage or hybrid, and why; see
    `video-production/worked-decisions.md`.
 8. **Risks and what the client must supply.**
 9. **Next step and date.** What the client approves and by when.

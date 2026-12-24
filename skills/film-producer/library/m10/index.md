@@ -2,12 +2,9 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Sources: [sources](../../sources.md). Each method states a rule, a starting
 point, when to depart, the trap and a "Choosing" part (4gx). UAE only;
-no foreign figure is used. The money, shoot and development files of
+no foreign figure is used. The money and development files of
 the earlier unit are in [money-development](../money-development/index.md).
 
 ## Methods
@@ -20,7 +17,7 @@ the earlier unit are in [money-development](../money-development/index.md).
 - [Chain of title](chain-of-title.md): the links from brief to delivery.
 - [Sector plans](sector-plans.md): property, food, retail, auto, health.
 - [Event and documentary plan](event-and-documentary-plan.md):
-  multi-camera and live.
+  client-supplied multi-camera and live footage.
 - [Animation planning](animation-planning.md): stages, gates, tools.
 - [UAE rates and drones today](uae-rates-and-drones-today.md): what
   could not be read.
@@ -47,8 +44,8 @@ Paid tools: none used.
 
 ## Choosing
 
-- **A shoot with a drone, a street or a crowd**: the UAE rates and drones
+- **Client footage with a drone, a street or a crowd**: the UAE rates and drones
   file, then the permit method; no figure is quoted from it.
 - **A cinema delivery**: DCP delivery. **A cast voice**: voice casting.
-- **A mixed generated and filmed film**: hybrid plan, then the clearance
+- **A mixed generated and client-footage film**: hybrid plan, then the clearance
   log and chain of title.

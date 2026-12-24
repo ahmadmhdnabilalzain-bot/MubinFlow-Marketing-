@@ -2,15 +2,11 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 QC notes or a client say any of: "fully generated" (for the press
-release, a caption, a pitch); a shot was repaired with a real photograph
-or a stock plate; a reviewer watched a handful of clips and wants a
+release, a caption, a pitch); a shot was repaired with the client's photograph;
+a review of a handful of clips leads to a wish for a
 hard limit for every shot ("no clip holds past four seconds"). The
 faults themselves are in [generated faults](../frameworks/generated-faults.md);
 labels and disclosure records are in `compliance`
@@ -69,7 +65,7 @@ the release until the Creative Director signs the wording.
 
 ## Part B: a limit written from a small sample
 
-1. Count what the reviewer saw: clips, and how many of the faults were
+1. Count what the review covered: clips, and how many of the faults were
    of the same kind. Six clips with one fault each is six events, not a
    rule about all clips. Done when sample size and events are written.
 2. Say what the sample can and cannot show. With fewer than 10 events
@@ -83,8 +79,8 @@ the release until the Creative Director signs the wording.
    choice. Group the clips by those four and look for the pattern, not
    for a number of seconds.
 4. Write the limit as a trigger for a check, not as a ban. "Any shot
-   over N seconds is checked frame by frame at the joins and every sixth
-   frame for the faults it shows" costs an hour; "no shot over N" can
+   over N seconds goes to Gemini watching, with the joins and the faults
+   to look for named" costs an hour; "no shot over N" can
    cost a better shot. N comes from the faults catalogue and the
    model's own clip length, not from the sample.
 5. Test the limit on a fresh sample before it becomes a rule: ten new

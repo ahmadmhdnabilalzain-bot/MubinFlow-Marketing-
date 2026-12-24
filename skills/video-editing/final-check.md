@@ -1,11 +1,6 @@
 # The final check
 
 Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
@@ -31,7 +26,7 @@ starting points [judgment] unless a source is cited.
    21, 25, 32.
 3. **Needs the viewer's report or a measured check** (ears, moving
    picture, `viewer-or-check`): 29, the sync of 25, the final file in
-   24, and any such item above. The viewer is `viewer-frames`, an
+   24, and any such item above. The viewer is `viewer-frames`, a
    written watching note, never a person; no one is asked to
    watch or listen. Always `automated check` (OCR read-back
    and shaping by `arabic-check`, the three readers of `reader-panel`):
@@ -51,8 +46,9 @@ never delivered.
 ## Picture and cut
 
 1. **Jump cuts**: input 10 shows low difference between frames either
-   side of a cut and input 1 shows the same speaker; the frames show
-   under 15 per cent change in framing or angle. Allowed only where the
+   side of a cut and input 1 shows the same speaker; the watching note
+   or a code measure shows under 15 per cent change in framing or angle. Allowed
+   only where the
    format uses them on purpose. Evidence: timecodes. [judgment]
 2. **Flash frames**: any shot under N frames (input 10, N 3 by default
    [judgment]). Evidence: the count and the timecodes.
@@ -68,8 +64,8 @@ never delivered.
    Evidence: timecodes and the declared hold. [judgment]
 4. **Pace**: no stretch with no change longer than the format allows
    (rhythm-by-format.md). Evidence: input 3 and 11 against the table.
-5. **Continuity**: wardrobe, props, light, set across a scene (frames
-   at joins). `viewer-or-check` where doubtful.
+5. **Continuity**: wardrobe, props, light, set across a scene (the
+   watching note at joins). `viewer-or-check` where doubtful.
 6. **Safe zones**: titles inside the destination's safe zone (platform-
    specs); broadcast graphics inside 5 per cent (action 3.5 per cent).
    [S7][S17656]
@@ -105,8 +101,8 @@ never delivered.
 
 15. **Shot match**: luma within 3 per cent, white balance within 150 K,
     saturation within 5 per cent between shots of one scene (input 7,
-    colour-correction.md). [judgment] A visible jump when flipping two
-    frames is `viewer-or-check`.
+    colour-correction.md). [judgment] A visible jump between two
+    shots is `viewer-or-check`.
 16. **Skin**: average hue within about 10 degrees of the skin line
     (input 7); no one grey or orange. [judgment]
 17. **Tags** on the export match the sheet (input 6); BT.709 for SDR.
@@ -122,8 +118,9 @@ never delivered.
     panel (`automated check`).
 20. **Names and roles** match the client's list; holds meet the
     reading-time formula (rhythm-by-format.md).
-21. **Direction**: Arabic rows `rtl` in the title sheet; the frames show
-    the text present and where; whether the letters join and read
+21. **Direction**: Arabic rows `rtl` in the title sheet; the watching note
+    and a cropped still of the caption show the text present and where; whether
+    the letters join and read
     correctly is `automated check` (`arabic-check`, then `reader-panel`).
 22. **Legal lines**: the lines the compliance pack requires are on
     screen for the time needed, and no claim exceeds the approved copy;
@@ -155,15 +152,17 @@ never delivered.
 31. **The product is shown as it is.** Colour: the product's sampled
     colour (input 7) against its reference (the brand's hex values or the
     reference frame) within 5 degrees of hue and 10 per cent saturation;
-    features, interface labels and figures: the text on screen and in
-    frames (inputs 2, 1) compared as strings with the product facts in
+    features, interface labels and figures: the text on screen, from the
+    watching note and transcript (inputs 2, 1), compared as strings with the
+    product facts in
     the brief. Evidence: reference frame ids, the hue and saturation
     difference, the strings compared.
-32. **Nothing private or confidential is on screen.** Frames of screens,
-    documents, notices and faces (input 2) are listed with what each shows;
+32. **Nothing private or confidential is on screen.** Screens,
+    documents, notices and faces named in the watching note (input 2) are
+    listed with what each shows;
     each identifiable face has a consent id on the delivery sheet (item
-    23); small text in a frame is read by `viewer-or-check`. Evidence:
-    frame ids and what is visible, with consent ids.
+    23); small text is read by `viewer-or-check`. Evidence:
+    timecodes and what is visible, with consent ids.
 33. **The claims in words and on screen match the claims log of the
     copy.** Every claim in the transcript (input 1), the title sheet and
     the captions is compared as strings with the claims log (the
@@ -175,7 +174,8 @@ never delivered.
     (rhythm-by-format.md). Evidence: the sum written element by element
     with in and out timecodes against the piece length, and the frame ids
     at each in and out. A missing title sheet timing: `not checked`.
-    Never carried by voice alone. Read by `viewer-frames` on the frames.
+    Never carried by voice alone. Read from the watching note and the code
+    figures.
 
 ## Which items apply to which kind of piece
 
@@ -233,7 +233,8 @@ or a measured check. Record the answer and its basis in the check report.
 3. Does every shot earn its place? Input 3 against the roles in the
    selects log: every shot has a `use`; a shot with none is listed.
 4. Does the content deliver what the opening promises? The opening
-   words and frames (inputs 1, 2) against the later content; an automated
+   words and the watching note on the opening (inputs 1, 2) against the later
+   content; an automated
    check confirms the promise was kept.
 5. Is the product or service represented honestly? Item 31, and item 33
    for the claims.
@@ -243,8 +244,8 @@ or a measured check. Record the answer and its basis in the check report.
    The viewer's report (input 14); `viewer-or-check`.
 8. Would it still work on an ordinary mobile device? Items 7, 14 and 29,
    inputs 6 and 12; `viewer-or-check` for the phone itself.
-9. Is the call to action obvious and achievable? Input 1 and the frames
-   for its text, hold and place; that the link, offer or number works is
+9. Is the call to action obvious and achievable? Input 1 and the watching
+   note for its text, hold and place; that the link, offer or number works is
    checked by the link and number test in the delivery sheet.
 10. Would the company be comfortable having this publicly associated with
     its name? Held for the creative director agent and the client's own
@@ -258,7 +259,7 @@ Any answer that is not a clear yes returns the cut with notes
   "Looks fine" is not evidence.
 - Count `not checked` items in the report summary; a report with none
   and none of inputs 8 to 14 is suspect.
-- A fail states the fix and the owner (agent or person).
+- A fail states the fix and the owner (agent or client).
 - Items that need ears or moving picture (`viewer-or-check`, defined in
   inputs.md) are
   confirmed by the viewer's report (input 14) when one is given and sure;

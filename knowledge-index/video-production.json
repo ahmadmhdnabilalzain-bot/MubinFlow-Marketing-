@@ -247,27 +247,27 @@
   ]},
   {"file":
    "framing-composition.md",
-   "hash":"425683f79d",
+   "hash":"9f96e272a3",
    "tags":[
-   "frame","person","shot","subject","judgment","wide","phone","close"
+   "frame","shot","subject","judgment","wide","person","close","close-up"
   ],"sections":[
    [1,1,"Cinematography: framing and composition"],
-   [20,2,"What the agent does and what a person does"],
-   [29,2,"Shot sizes and what each is for"],
-   [58,2,"Headroom, lead room, eyelines"],
-   [86,2,"Thirds, and when to break them"],
-   [103,2,"Depth, layers, leading lines"],
-   [119,2,"Vertical, horizontal, and framing once for two shapes"],
-   [153,2,"Cuts, screen direction and shooting for the edit"],
-   [181,2,"Arabic and right-to-left"],
-   [199,2,"Subject recipes: the two or three compositions that work"],
-   [201,3,"Product"],
-   [214,3,"Food"],
-   [226,3,"Interior"],
-   [237,3,"People (staff, founder, customer with consent)"],
-   [250,2,"Common faults and fixes"],
-   [270,2,"Worked mini-example (fictional: Rimal Roastery, 20 seco…"],
-   [283,2,"Choosing"]
+   [17,2,"What the agent does"],
+   [26,2,"Shot sizes and what each is for"],
+   [55,2,"Headroom, lead room, eyelines"],
+   [83,2,"Thirds, and when to break them"],
+   [100,2,"Depth, layers, leading lines"],
+   [116,2,"Vertical, horizontal, and framing once for two shapes"],
+   [150,2,"Cuts, screen direction and planning for the edit"],
+   [178,2,"Arabic and right-to-left"],
+   [196,2,"Subject recipes: the two or three compositions that work"],
+   [198,3,"Product"],
+   [211,3,"Food"],
+   [223,3,"Interior"],
+   [234,3,"People (staff, founder, customer with consent)"],
+   [247,2,"Common faults and fixes"],
+   [268,2,"Worked mini-example (fictional: Rimal Roastery, 20 seco…"],
+   [281,2,"Choosing"]
   ]},
   {"file":
    "light-numbers.md",
@@ -280,22 +280,22 @@
   ]},
   {"file":
    "light.md",
-   "hash":"cf42386eb2",
+   "hash":"233a80c277",
    "tags":[
-   "light","face","white","lamp","window","side","judgment","phone"
+   "light","face","judgment","side","colour","lamp","white","window"
   ],"sections":[
    [1,1,"Cinematography: light"],
-   [17,2,"The four properties of light, in plain terms"],
-   [45,2,"Three-point light and the small-business version"],
-   [73,2,"Exposure for the skin tones of the region"],
-   [107,2,"Mixed light"],
-   [123,2,"Reflective products and glass"],
-   [147,2,"Night, interiors and the UAE's light"],
-   [182,2,"What to ask a client to do with a phone and a window"],
-   [201,2,"Failure modes and what to check first"],
-   [214,2,"More tools a senior reaches for"],
-   [236,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
-   [248,2,"Choosing"]
+   [13,2,"The four properties of light, in plain terms"],
+   [41,2,"Three-point light and the small-business version"],
+   [64,2,"Exposure for the skin tones of the region"],
+   [95,2,"Mixed light"],
+   [111,2,"Reflective products and glass"],
+   [133,2,"Night, interiors and the UAE's light"],
+   [161,2,"What to ask a client for"],
+   [174,2,"Failure modes and what to check first"],
+   [188,2,"More tools a senior reaches for"],
+   [209,2,"Worked mini-example (Sahaab Skin Clinic, a 25 second cl…"],
+   [221,2,"Choosing"]
   ]},
   {"file":
    "live.md",
@@ -680,19 +680,19 @@
   ]},
   {"file":
    "structure.md",
-   "hash":"41749756e0",
+   "hash":"39f5444371",
    "tags":[
    "hook","second","first","action","line","video","pay-off","beats"
   ],"sections":[
    [1,1,"Short-form structure: hook, hold, pay-off"],
-   [15,2,"The hook window"],
-   [25,2,"The three beats"],
-   [40,2,"Hook types to choose from"],
-   [58,2,"Rules the agent applies"],
-   [75,2,"Reading a retention curve"],
-   [102,2,"Worked mini-example (fictional: Rimal Roastery)"],
-   [113,2,"Failure modes"],
-   [125,2,"Choosing"]
+   [12,2,"The hook window"],
+   [22,2,"The three beats"],
+   [37,2,"Hook types to choose from"],
+   [55,2,"Rules the agent applies"],
+   [72,2,"Reading a retention curve"],
+   [99,2,"Worked mini-example (fictional: Rimal Roastery)"],
+   [110,2,"Failure modes"],
+   [122,2,"Choosing"]
   ]},
   {"file":
    "talking-head.md",

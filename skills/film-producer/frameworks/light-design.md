@@ -1,10 +1,7 @@
 # Light design
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read to set the key-to-fill ratio, colour temperature, contrast and
-mood of a scene, to plan the light of a filmed shot, and to word light
+mood of a scene, to read the light of a client-supplied shot, and to word light
 for a video model. Lens and movement:
 [camera-and-lens-language.md](camera-and-lens-language.md). Format and
 exposure: [format-and-look.md](format-and-look.md).
@@ -55,11 +52,11 @@ temperature; mixing sources of different temperature shifts colour.
   removes.
 - Dawn and dusk "golden hour" shifts from 3,500 to 5,000 K; it lasts
   about 30 minutes at the UAE's latitude (computed below), and the light
-  is lower and quicker than at higher latitudes. [judgment]
+  passes quicker than at higher latitudes. [judgment]
 
 Rule: one colour on the face. Warm or cool on the world around it is
 a mood, but a warm lamp against a cool window on one face is a flaw.
-Pick a balance, then gel or choose sources to match. [judgment]
+Pick a balance and name sources that match it. [judgment]
 
 Mood by temperature, when the brief does not say:
 - Intimate, domestic, hospitality: 2,700 to 3,200 K key.
@@ -75,10 +72,10 @@ Mood by temperature, when the brief does not say:
   face rather than raise the whole frame. [judgment]
 - Dynamic range: modern cinema cameras hold about 14 stops;
   a phone about 10 to 12 and clips earlier. A window in shot in a dim
-  room is 5 or more stops brighter than the face: add light inside or
-  flag the window. [S-p1-5][judgment]
+  room is 5 or more stops brighter than the face: ask for light inside or
+  a dimmer window. [S-p1-5][judgment]
 - Contrast of the look is set in the grade; the light sets the
-  ratio. Shoot for the highlights, and lift shadows in the grade.
+  ratio. Protect the highlights, and lift shadows in the grade.
 
 ## Scene patterns (each a worked default)
 
@@ -86,11 +83,11 @@ Mood by temperature, when the brief does not say:
   white card to keep 3:1; back light a warm lamp for depth.
 - Interior night, a lamp: 2,700 K motivated practical, 4:1; a cool
   6,000 K moonlight through the window as a rim.
-- Exterior day in the UAE: the sun at midday is top and hard; shoot
-  from 6:00 to 9:00 or from 16:00 to 18:00, or use a 4 x 4 m
-  diffusion over the subject. Open shade is the cheap fix. [judgment]
-- Night exterior, city: practicals and reflections; a wet or watered
-  ground doubles the light. A sprinkled road is cheap.
+- Exterior day in the UAE: the sun at midday is top and hard; write a
+  sun from 6:00 to 9:00 or from 16:00 to 18:00, or diffused light on
+  the subject. Open shade is the simple fix. [judgment]
+- Night exterior, city: practicals and reflections; a wet
+  ground doubles the light. Write it into the prompt.
 - Product on white (cyclorama): a large soft top key, two white
   cards for edge, a flag to carve the black reflection of metal. For
   glass, back light the edges, not the face. [judgment]
@@ -138,7 +135,8 @@ sets where light sits in a prompt. Write:
 
 ## What to check first when the light is wrong
 
-1. Two colours on a face: find the second source and gel or kill it.
+1. Two colours on a face: find the second source, remove it from the prompt and
+   regenerate.
 2. Flat faces: key too frontal; move it 30 to 45 degrees.
 3. Skin lost in shadow on a deep skin tone: more light on the face, not a
    brighter room.
@@ -150,8 +148,8 @@ Method: the NOAA general solar-position formulae [S12720] for 25.2 N,
 55.27 E, UTC+4, run as a short script on one day a season. Sun height
 is the angle above the horizon; the figures are to the nearest degree
 and the minute, and are a plan, not a forecast. A site elsewhere in the
-UAE shifts the times by minutes; the call sheet takes the day's own
-sunrise and sunset from the authority.
+UAE shifts the times by minutes; a dated scene takes the
+day's own sunrise and sunset from the authority.
 
 Day: noon height, rise, set, height at 10:00 and 16:00, last-light
 minutes (sun between 6 degrees and the horizon).
@@ -165,24 +163,24 @@ minutes (sun between 6 degrees and the horizon).
 Reading it:
 
 - In June the sun is almost overhead at noon (88 degrees): faces get
-  eye-socket shadow and a top-lit look. Shoot before 08:00 or after
-  17:00, or flag with diffusion.
+  eye-socket shadow and a top-lit look. Write a sun before 08:00 or
+  after 17:00, or diffused light.
 - A winter day is the kind one: 41 to 44 degrees at noon, and 10:00 is
   already 31 degrees, a workable side light from 09:30 to 15:00.
 - The low warm light (6 degrees to the horizon) lasts about 26 to 30
-  minutes, not an hour: plan one set-up and two takes, not a scene.
+  minutes, not an hour: write it for one short shot, not a scene.
 - A shadow's length is height divided by the tangent of the sun's
   height: at 31 degrees a 1.8 m person casts about 3 m; at 88 degrees,
   about 6 cm.
-- Weather (dust, haze) and the call sheet's own times override this
-  table; check the authority's sunrise and sunset for the shoot date.
+- The authority's own times override this table; check its sunrise
+  and sunset for the scene's date.
 
 ## Traps
 
 - Planning "golden hour" as an hour of light; it is half of that.
 - Matching a morning shot to an afternoon one: sun height differs
-  and the shadows disagree; shoot a scene in one window.
-- Gelling a face for one colour and letting a window add a second.
+  and the shadows disagree; keep a scene to one time of day.
+- Setting a face to one colour and letting a window add a second.
 - Exposing for a bright window and losing the face.
 
 ## Choosing
@@ -192,10 +190,10 @@ Reading it:
 - **Hard side light at 8:1** fits a luxury close-up or a story of
   weight. It does not fit a friendly or family brand.
 - **Winter midday sun** fits an outdoor scene with a fixed date in
-  December to February. Summer midday does not fit a face: move the
-  call or diffuse.
+  December to February. Summer midday does not fit a face: change the
+  hour or ask for diffused light.
 - **One source per shot in a model** fits every generated shot; two
-  sources fit only a filmed or composite shot.
+  sources fit only a client-supplied or composite shot.
 
 ## Sources used in this file
 

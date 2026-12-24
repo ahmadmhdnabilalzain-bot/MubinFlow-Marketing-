@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A piece planned in a signed-off `production-plan` has been made and
@@ -55,9 +51,9 @@ report among them; the claims log of the `copy-deliverable`. Template:
 
 - A fail you cannot fix inside the plan: stop and tell the
   `creative-director`; do not add a paid step.
-- The viewer's report is unsure of an item: re-run it with
-  `packages/viewer-frames` and the reader panel; still unsure, hold it
-  and tell the `creative-director`.
+- The viewer's report is unsure of an item: re-run the Gemini watching
+  note and the code figures; still unsure, hold it and tell the
+  `creative-director`.
 - A measurement and the viewer disagree: the measurement wins and the
   disagreement is written in the row.
 
@@ -85,9 +81,10 @@ Two hours for one piece with three destinations.
 ## Choosing
 
 - A short ad or cover video: check the first frame, the captions and
-  the end card at phone size. Not only on a monitor.
-- A video with claims: read the claims log against what is on screen
-  and said.
+  the end card in the Gemini watching note and the code figures, and
+  cropped stills of Arabic captions at phone size.
+- A video with claims: read the claims log against what the Gemini
+  watching note reports on screen and said.
 - A video with Arabic captions: the Arabic gate (4me) and a player test.
 - A late fix: re-export and recheck the whole file, not only the
   frame changed.

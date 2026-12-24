@@ -2,33 +2,33 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"83d1e1f4db",
+   "hash":"08494b4660",
    "tags":[
-   "reads","check","editing","input","sheet","sound","arabic","cutting"
+   "read","check","editing","input","sheet","sound","cutting","files"
   ],"sections":[
    [14,1,"Video editing"],
-   [31,2,"What the agent makes and what it cannot do"],
-   [63,2,"Operating principles"],
-   [81,2,"Definition of done"],
-   [89,2,"Acting alone"],
-   [105,2,"Router"]
+   [27,2,"What the agent makes and what it cannot do"],
+   [60,2,"Operating principles"],
+   [78,2,"Definition of done"],
+   [86,2,"Acting alone"],
+   [102,2,"Router"]
   ]},
   {"file":
    "arabic-titles.md",
-   "hash":"e1e1c3fb1f",
+   "hash":"264ced2384",
    "tags":[
-   "arabic","line","wording","latin","reads","text","check","files"
+   "arabic","line","wording","latin","text","check","read","files"
   ],"sections":[
    [1,1,"Arabic and bilingual titles"],
-   [17,2,"What the text standards say"],
-   [29,2,"Rules for Arabic titles"],
-   [62,2,"Mixed Arabic and Latin lines"],
-   [78,2,"Bilingual titles: one frame or two files"],
-   [126,2,"Example"],
-   [139,2,"Checks for the machine Arabic check and the reader pane…"],
-   [147,2,"Failure modes"],
-   [155,2,"Shaping, run here (2026-12-14)"],
-   [177,2,"Choosing"]
+   [14,2,"What the text standards say"],
+   [26,2,"Rules for Arabic titles"],
+   [59,2,"Mixed Arabic and Latin lines"],
+   [75,2,"Bilingual titles: one frame or two files"],
+   [123,2,"Example"],
+   [136,2,"Checks for the machine Arabic check and the reader pane…"],
+   [144,2,"Failure modes"],
+   [152,2,"Shaping, run here (2026-12-14)"],
+   [174,2,"Choosing"]
   ]},
   {"file":
    "artifacts-look-and-titles.md",
@@ -70,33 +70,33 @@
   ]},
   {"file":
    "broll-and-archive.md",
-   "hash":"a5bd212610",
+   "hash":"00dcc736a3",
    "tags":[
-   "shot","cutaway","footage","archive","reads","words","place","shows"
+   "shot","cutaway","footage","archive","words","place","shows","client"
   ],"sections":[
    [1,1,"B-roll and archive footage"],
-   [15,2,"Choosing B-roll that illustrates the words accurately"],
-   [35,2,"Unrelated or repeated footage"],
-   [48,2,"Matching action, light, colour and movement for cutaways"],
-   [67,2,"A searchable library"],
-   [82,2,"Archive footage in its right context"],
-   [96,2,"Failure modes"]
+   [12,2,"Choosing B-roll that illustrates the words accurately"],
+   [33,2,"Unrelated or repeated footage"],
+   [46,2,"Matching action, light, colour and movement for cutaways"],
+   [65,2,"A searchable library"],
+   [80,2,"Archive footage in its right context"],
+   [94,2,"Failure modes"]
   ]},
   {"file":
    "choosing-takes.md",
-   "hash":"99aea21e3c",
+   "hash":"2341b3b84a",
    "tags":[
    "takes","judgment","line","clipping","words","flaws","inputs",
    "performance"
   ],"sections":[
    [1,1,"Choosing takes"],
-   [12,2,"Rule order"],
-   [33,2,"Performance against technical flaws"],
-   [48,2,"What makes a take usable"],
-   [66,2,"Coverage"],
-   [82,2,"Worked case"],
-   [92,2,"Failure modes"],
-   [101,2,"Choosing"]
+   [9,2,"Rule order"],
+   [30,2,"Performance against technical flaws"],
+   [45,2,"What makes a take usable"],
+   [63,2,"Coverage"],
+   [79,2,"Worked case"],
+   [89,2,"Failure modes"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "colour-correction.md",
@@ -133,19 +133,19 @@
   ]},
   {"file":
    "colour-scopes-and-transforms.md",
-   "hash":"b324a0ffd1",
+   "hash":"62146a005a",
    "tags":[
    "cent","read","clip","colour","keep","range","brightness","skin"
   ],"sections":[
    [1,1,"Scopes and transforms"],
-   [12,2,"Matching a pair from readings: procedure"],
-   [38,2,"Camera log to display"],
-   [51,2,"HDR phone clips in a standard timeline"],
-   [63,2,"Legal range and gamut for broadcast"],
-   [75,2,"8-bit, 10-bit, banding and shadow noise"],
-   [87,2,"Failure modes"],
-   [94,2,"Tone mapping and range, read from the vendor (2026-12-1…"],
-   [120,2,"Choosing"]
+   [9,2,"Matching a pair from readings: procedure"],
+   [34,2,"Camera log to display"],
+   [47,2,"HDR phone clips in a standard timeline"],
+   [59,2,"Legal range and gamut for broadcast"],
+   [71,2,"8-bit, 10-bit, banding and shadow noise"],
+   [83,2,"Failure modes"],
+   [90,2,"Tone mapping and range, read from the vendor (2026-12-1…"],
+   [116,2,"Choosing"]
   ]},
   {"file":
    "colour-theory.md",
@@ -198,16 +198,17 @@
   ]},
   {"file":
    "cutting-craft.md",
-   "hash":"ebc8379d87",
+   "hash":"855c321801",
    "tags":[
-   "frames","shot","sound","inputs","joining","reads","answers","change"
+   "frames","shot","sound","inputs","joining","answers","change",
+   "cutting"
   ],"sections":[
    [1,1,"Cutting craft"],
-   [13,2,"Choose the cut"],
-   [43,2,"J-cuts and L-cuts"],
-   [55,2,"Interview joins"],
-   [73,2,"Detecting problems with the inputs"],
-   [81,2,"Failure modes"]
+   [10,2,"Choose the cut"],
+   [41,2,"J-cuts and L-cuts"],
+   [53,2,"Interview joins"],
+   [71,2,"Detecting problems with the inputs"],
+   [79,2,"Failure modes"]
   ]},
   {"file":
    "daw-control-names.md",
@@ -313,17 +314,17 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"e94ef514bf",
+   "hash":"67a91e278d",
    "tags":[
-   "frame","file","reads","check","tool","done","colour","film"
+   "file","frame","read","check","tool","colour","done","film"
   ],"sections":[
    [1,1,"Reviewing a delivered file"],
-   [21,2,"The command"],
-   [34,2,"What --web asks for"],
-   [49,2,"Steps"],
-   [64,2,"Reading the report"],
-   [87,2,"Failure modes"],
-   [101,2,"UAE"]
+   [16,2,"The command"],
+   [29,2,"What --web asks for"],
+   [44,2,"Steps"],
+   [60,2,"Reading the report"],
+   [84,2,"Failure modes"],
+   [100,2,"UAE"]
   ]},
   {"file":
    "feedback-notes.md",
@@ -343,43 +344,43 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"e906bd6952",
+   "hash":"12b98089d7",
    "tags":[
-   "input","item","check","frames","frame","viewer-or-check","every",
-   "evidence"
+   "input","item","check","frame","viewer-or-check","every","evidence",
+   "frames"
   ],"sections":[
    [1,1,"The final check"],
-   [23,2,"Order by cost"],
-   [44,2,"Review copy"],
-   [51,2,"Picture and cut"],
-   [78,2,"Sound"],
-   [104,2,"Colour"],
-   [118,2,"Text and legal"],
-   [146,2,"Delivery"],
-   [153,2,"Release safeguards"],
+   [18,2,"Order by cost"],
+   [39,2,"Review copy"],
+   [46,2,"Picture and cut"],
+   [74,2,"Sound"],
+   [100,2,"Colour"],
+   [114,2,"Text and legal"],
+   [143,2,"Delivery"],
+   [150,2,"Release safeguards"],
    [180,2,"Which items apply to which kind of piece"],
    [220,2,"The final review"],
-   [255,2,"Evidence rules"],
-   [273,2,"Failure modes"],
-   [280,2,"Choosing"]
+   [256,2,"Evidence rules"],
+   [274,2,"Failure modes"],
+   [281,2,"Choosing"]
   ]},
   {"file":
    "inputs.md",
-   "hash":"23143a4e10",
+   "hash":"8761e6466d",
    "tags":[
-   "checked","inputs","rate","loudness","report","frame","measured",
+   "checked","inputs","rate","loudness","report","measured","frame",
    "viewer-or-check"
   ],"sections":[
    [1,1,"Inputs the agent needs"],
-   [12,2,"What a frame gives and does not give"],
-   [25,2,"The confirmation rule"],
-   [49,2,"The fourteen inputs"],
-   [111,2,"Which decision needs which"],
-   [129,2,"When an input is missing"],
-   [152,2,"What the machine checks"],
-   [166,2,"Failure modes"],
-   [175,2,"Reading technical data with ffprobe, run here (2026-12-…"],
-   [191,2,"Choosing"]
+   [8,2,"What the watching note gives and does not give"],
+   [21,2,"The confirmation rule"],
+   [45,2,"The fourteen inputs"],
+   [107,2,"Which decision needs which"],
+   [126,2,"When an input is missing"],
+   [149,2,"What the machine checks"],
+   [163,2,"Failure modes"],
+   [172,2,"Reading technical data with ffprobe, run here (2026-12-…"],
+   [188,2,"Choosing"]
   ]},
   {"file":
    "long-form.md",
@@ -537,18 +538,18 @@
   ]},
   {"file":
    "pace-review.md",
-   "hash":"06a6e1ddc8",
+   "hash":"dd3e32c1f2",
    "tags":[
-   "reads","quiet","seconds","frames","frame","note","change","check"
+   "read","quiet","note","seconds","change","check","tool","films"
   ],"sections":[
    [1,1,"Pace review of a rough cut"],
-   [21,2,"The measure"],
-   [42,2,"Steps"],
-   [59,2,"Reading a flagged passage"],
-   [77,2,"Plan the busy and the quiet together"],
-   [96,2,"Three clocks"],
-   [114,2,"UAE: two languages in one cut"],
-   [124,2,"Failure modes"]
+   [16,2,"The measure"],
+   [37,2,"Steps"],
+   [54,2,"Reading a flagged passage"],
+   [72,2,"Plan the busy and the quiet together"],
+   [91,2,"Three clocks"],
+   [109,2,"UAE: two languages in one cut"],
+   [119,2,"Failure modes"]
   ]},
   {"file":
    "performance-action.md",
@@ -591,16 +592,16 @@
   ]},
   {"file":
    "performance-failures.md",
-   "hash":"469e4c9025",
+   "hash":"dc31d38eab",
    "tags":[
-   "checks","frame","frames","shot","faces","names","person","signs"
+   "checks","note","watching","shot","faces","names","person","move"
   ],"sections":[
    [1,1,"Performance failure signs: the review checks for genera…"],
-   [16,2,"Faces"],
-   [37,2,"Bodies and hands"],
-   [62,2,"Props, cloth and world"],
-   [75,2,"Cultural and policy checks (UAE)"],
-   [86,2,"How to score"]
+   [12,2,"Faces"],
+   [41,2,"Bodies and hands"],
+   [77,2,"Props, cloth and world"],
+   [95,2,"Cultural and policy checks (UAE)"],
+   [106,2,"How to score"]
   ]},
   {"file":
    "performance-prompts.md",
@@ -643,15 +644,15 @@
   ]},
   {"file":
    "reframe-and-beat-cuts.md",
-   "hash":"bf05da8a89",
+   "hash":"46df6d07a0",
    "tags":[
-   "cropped","beat","subject","reads","frame","order","cutting","file"
+   "crops","beat","subject","read","order","cutting","files","seconds"
   ],"sections":[
    [1,1,"Reframing a master edit and cutting on the beat"],
-   [16,2,"Reframe: the subject decides the crop"],
-   [38,2,"What fails and how to see it"],
-   [48,2,"Beats: cut where the music lands"],
-   [63,2,"Hand-off to a human editor"]
+   [9,2,"Reframe: the subject decides the crop"],
+   [33,2,"What fails and how to see it"],
+   [43,2,"Beats: cut where the music lands"],
+   [58,2,"Hand-off to a human editor"]
   ]},
   {"file":
    "rhythm-by-format.md",
@@ -815,34 +816,34 @@
   ]},
   {"file":
    "storytelling.md",
-   "hash":"07301345f0",
+   "hash":"54c0ed6ba2",
    "tags":[
    "line","emotion","keep","sentence","change","pause","story","claim"
   ],"sections":[
    [1,1,"Storytelling judgement"],
-   [12,2,"Finding the story in raw footage"],
-   [30,2,"What to cut and why"],
-   [44,2,"Emotion against clarity"],
-   [59,2,"Worked before-and-after cases"],
-   [79,2,"Judgement checks"],
-   [88,2,"Failure modes"],
-   [96,2,"Choosing"]
+   [8,2,"Finding the story in raw footage"],
+   [28,2,"What to cut and why"],
+   [42,2,"Emotion against clarity"],
+   [57,2,"Worked before-and-after cases"],
+   [77,2,"Judgement checks"],
+   [86,2,"Failure modes"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "structure.md",
-   "hash":"63ded1cb8d",
+   "hash":"60d9cc9efd",
    "tags":[
    "order","line","claim","judgment","script","selects","sentence",
    "words"
   ],"sections":[
    [1,1,"Structure"],
-   [11,2,"Build from selects"],
-   [28,2,"Openings"],
-   [40,2,"Endings"],
-   [50,2,"When the script did not survive the shoot"],
-   [67,2,"Order choices that change the meaning"],
-   [77,2,"Failure modes"],
-   [85,2,"Choosing"]
+   [8,2,"Build from selects"],
+   [25,2,"Openings"],
+   [37,2,"Endings"],
+   [47,2,"When the footage does not follow the script"],
+   [65,2,"Order choices that change the meaning"],
+   [75,2,"Failure modes"],
+   [83,2,"Choosing"]
   ]},
   {"file":
    "sync-and-multicam.md",
@@ -891,14 +892,14 @@
   ]},
   {"file":
    "variants-and-sound-off.md",
-   "hash":"0232adac13",
+   "hash":"09c9333d8a",
    "tags":[
-   "variants","reads","hook","caption","test","text","times","never"
+   "variants","read","hook","test","text","times","caption","never"
   ],"sections":[
    [1,1,"Sound-off editing and test variants"],
-   [14,2,"Editing for a phone with the sound off"],
-   [68,2,"Hook and opening variants for a test"],
-   [106,2,"Choosing"]
+   [10,2,"Editing for a phone with the sound off"],
+   [65,2,"Hook and opening variants for a test"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "worked-decisions-2.md",

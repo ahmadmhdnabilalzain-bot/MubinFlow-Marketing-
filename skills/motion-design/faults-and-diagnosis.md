@@ -1,8 +1,4 @@
-# Faults and their diagnosis from frames and scores
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+# Faults and their diagnosis from notes and scores
 
 Read when a render looks wrong, or a check has failed. Each fault
 gives the symptom in the data, the cause to test first, and the
@@ -77,7 +73,7 @@ input it could touch. Thresholds are starting points. [judgment]
   darkens edges) and whether the despill ran.
 - Change: set the alpha mode; despill; shrink the matte 0.5 to 1 px
   and feather 0.5 to 1.5 px; add light wrap 5 to 15 per cent; if hair
-  fails, the shot is re-lit or cut
+  fails, the shot is regenerated or cut
   ([keying-and-roto.md](keying-and-roto.md)).
 
 ## A track that slips
@@ -88,8 +84,8 @@ input it could touch. Thresholds are starting points. [judgment]
 - Check first: was the track smoothed, and was a perspective surface
   tracked with a single point?
 - Change: re-track with planar or four points; unsmooth a lock-on
-  track; split the shot at an occlusion; cut or re-light the bad
-  frames ([tracking-and-repair.md](tracking-and-repair.md)).
+  track; split the shot at an occlusion; cut or regenerate the
+  bad shot ([tracking-and-repair.md](tracking-and-repair.md)).
 
 ## Flicker and non-determinism
 
@@ -119,7 +115,7 @@ the share of the frame changed. Looking at it is `viewer-or-check`.
   Change: 10-bit or float working depth, 0.5 to 1 per cent noise
   ([compositing-basics.md](compositing-basics.md)).
 - Softness: a raster scaled up. Change: re-render the source at the
-  final size or larger, or draw it as vector.
+  final size or larger, or ask for the client's vector file.
 - Shimmer: hairlines of 1 px or under on a moving element crawl
   between frames. Change: widen to 2 px or add blur of 0.5 px, or add
   motion blur.
@@ -130,7 +126,7 @@ the share of the frame changed. Looking at it is `viewer-or-check`.
   mismatch (hand-off states the mode).
 - Black box instead of alpha: format with no alpha
   ([transparency-and-delivery.md](transparency-and-delivery.md)).
-- Text over text in a dissolve: sampled frame at the join; exit the
+- Text over text in a dissolve: the watching note at the join; exit the
   first before the dissolve.
 - A flash in a transition: luminance series; reduce the brightness
   step below 10 per cent of the maximum or lower the count [S22].
@@ -141,8 +137,9 @@ the share of the frame changed. Looking at it is `viewer-or-check`.
 ## Order of diagnosis
 
 1. File data against the spec. 2. Difference series. 3. Luminance
-series. 4. Bursts at the flagged events. 5. Crops at 100 per cent.
-6. Blind model viewer. Write each fault as: id, frames, input, measured, spec,
+series. 4. Code measures on bursts at the flagged events.
+5. The Gemini watching note. Write each fault as: id, frames, input, measured,
+   spec,
 cause, exact change ([feedback-notes.md](feedback-notes.md)).
 
 ## Failure modes of diagnosing
@@ -150,7 +147,7 @@ cause, exact change ([feedback-notes.md](feedback-notes.md)).
 - Fixing the symptom in the render when the cause is the spec
   (a tool that clamps differently).
 - Re-rendering without a changed variable: the same fault returns.
-- Declaring a fault from one frame of a burst.
+- Declaring a fault from one frame's figure in a burst.
 
 ## Choosing
 
@@ -163,8 +160,8 @@ cause, exact change ([feedback-notes.md](feedback-notes.md)).
   re-check goes to the creative director agent with the measured data;
   nothing goes to the owner.
 - Which check first: file data (frame count, rate, size), then the
-  difference series, then frames looked at, then a viewer panel for
-  what a number cannot judge.
+  difference series, then the Gemini watching note for what a number
+  cannot judge.
 
 Traps: changing two things per cycle; fixing the frame that was
 sampled and not the one beside it; a threshold from this file applied

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to pick three ideas from eight, to pick the piece to finish,
 to choose what to show, and to review someone else's motion. The
 unit of judgement is a pair: two candidates for the same brief,
@@ -13,8 +9,9 @@ side by side. A pair gives a reason; a score alone gives a number.
 The scored sheet for a single piece is
 [scoring-sheet.md](scoring-sheet.md) and comes afterwards.
 
-An agent judges from the idea sentence, the plan and sampled
-frames. Say which of these the verdict rests on; never claim to
+An agent judges from the idea sentence, the plan and, for a render,
+the Gemini watching note and code figures. Say which of these the verdict rests
+on; never claim to
 have watched the piece.
 
 Fits: picking three ideas from eight, picking the piece to finish, choosing
@@ -68,8 +65,8 @@ Three sentences, in this order:
 - which is stronger and the question that decided it;
 - what the weaker one does better, if anything, and whether it
   can be carried into the stronger;
-- what was not seen (motion between sampled frames, sound) and is
-  therefore not judged.
+- what the watching note and code figures did not cover (motion,
+  sound) and is therefore not judged.
 
 "B is more dynamic" is not a verdict. "A, on question 1: its lead
 is the latch closing, which only this lock does; B's rising cards
@@ -80,7 +77,7 @@ into A. Smoothness not judged." is.
 
 **A coffee subscription, 9:16, six seconds.** A: three lines of
 type rise in turn over a drifting brown gradient, logo scales in.
-B: one cup, filmed from above, fills; the price sits fixed under
+B: one cup, seen from above, fills; the price sits fixed under
 it from the first frame; cut to the end card. B, on question 1
 and again on 3. A is the named default and its price arrives at
 second four.

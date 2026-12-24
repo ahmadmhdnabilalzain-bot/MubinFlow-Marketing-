@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A scene in which someone speaks to another person or to the camera, or
@@ -71,14 +67,15 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
    Done when each line names its voice, language and track.
 7. Run the risk screen from [design coverage](design-coverage.md) on each
    row. A close face with speech scores at least 3: change the shape
-   (step 2), film it, or plan both attempts with a named fallback per
+   (step 2), use the client's footage, or plan both attempts with a named
+   fallback per
    [takes and attempt budget](../frameworks/takes-and-attempt-budget.md).
 
 ## Action: steps
 
 1. Write the action as cause, effect and reaction: a thing is done, the
    thing happens, someone or something responds. Each is a shot. A
-   chase, a fight or a launch is built from these, not shot as one take
+   chase, a fight or a launch is built from these, not made as one take
    [judgment].
 2. Fix screen direction before the first shot. A mover leaving frame
    right enters the next shot from frame left, and the line is set by the
@@ -92,8 +89,8 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
      either side (camera and motion
      words:
      `../../generation-specialist/frameworks/camera-and-motion-words.md`).
-   - A stunt, a crowd contact or a vehicle at speed: film or composite;
-     never a model.
+   - A stunt, a crowd contact or a vehicle at speed: client footage or
+     composite; never a model.
 4. Put the camera where it helps the cut: a low angle adds power to a
    step, a long lens compresses a run, a handheld wide adds energy to a
    place but wobbles a close face
@@ -112,8 +109,8 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
   generation is for an invented speaker or a short extension the person
   agreed to. Consent is a rights row in the plan.
 - **The brief insists on a handshake, a pour, a hug:** these are contact
-  shots. Make them a stills sequence, film them, or show the moment before
-  and after.
+  shots. Make them a stills sequence, use the client's footage, or show the
+  moment before and after.
 - **Standard coverage is wrong** when the format is a 9:16 short: skip the
   master, open on a medium close, and let one over-the-shoulder carry
   the place.
@@ -171,7 +168,8 @@ attempt risk: master 1 point, insert 0, over-the-shoulder rows 2 each.
   mouth** fits an invented speaker or a short extension they agreed to.
 - **Each language its own track** fits any bilingual dialogue; the longer
   language sets the shot length.
-- **A stills sequence, a filmed take, or the moment before and after**
+- **A stills sequence, a client-supplied take, or the moment before and
+  after**
   fits a contact shot; a single generated contact shot fits none.
 - **Skip the master, open on a medium close** fits a 9:16 short; a master
   fits a 16:9 scene that needs the place.

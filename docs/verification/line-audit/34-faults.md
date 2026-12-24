@@ -537,3 +537,18 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+## Page reading reading-1, the second half
+
+- skills/motion-design/tool-canvas-frameworks.md
+  lines 3, 250, 278, 286: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/tracking-and-repair.md
+  lines 5, 13, 19, 21, 37, 70, 80, 88, 97, 110, 145, 154: mended to the
+  owner's rules; see page-reading/reading-1.md.
+- skills/motion-design/transition-timings.md
+  lines 4, 75, 82, 92, 126: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/two-candidates.md
+  lines 5, 16, 71, 83: mended to the owner's rules; see page-
+  reading/reading-1.md.

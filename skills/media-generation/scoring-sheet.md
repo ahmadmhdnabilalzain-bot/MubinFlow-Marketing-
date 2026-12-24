@@ -1,9 +1,5 @@
 # Scoring sheet for a generated result
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Score one result, one to ten, per line, with written anchors at 2, 5
 and 8. Score only a line whose input exists: a line with no input is
 "not scored", never a guess. Scores support the verdict in judging.md;
@@ -15,7 +11,8 @@ reason.
 
 ## 1. Fidelity to the brief
 
-Input: the brief and the frames or file measures.
+Input: the brief and the still, or for a film the Gemini watching note
+and file measures.
 - 2: the subject, action or setting is wrong; a required element is
   missing; the length or shape is wrong.
 - 5: the main elements are present; one is off (wrong action speed,
@@ -25,47 +22,49 @@ Input: the brief and the frames or file measures.
 
 ## 2. The product's truth
 
-Input: the reference and sampled frames; the viewer's report for
-motion.
+Input: the reference and the still; for a film, the viewer's report
+(Gemini watching note) and code figures.
 - 2: the product's shape, colour family or print differs visibly
-  from the reference in any sample.
-- 5: shape and colour match; print or label is soft or shifts in
-  one sample.
-- 8: shape, colour and print match in first, middle and last samples
+  from the reference at any point.
+- 5: shape and colour match; print or label is soft or shifts
+  once.
+- 8: shape, colour and print match from start to end
   and the viewer is sure the product stays true while it moves. When
   the plate-and-composite route is used, the product is the client's
   file: score "not scored" and note it.
 
 ## 3. Composition and clean space
 
-Input: frames; the brief's clean-space instruction.
-- 2: the reserved area is occupied in several samples, or the
+Input: the still, or the watching note and code figures for a film;
+the brief's clean-space instruction.
+- 2: the reserved area is occupied for much of the piece, or the
   subject is cut off.
-- 5: the area is clear in most samples; the subject is placed
+- 5: the area is clear for most of the piece; the subject is placed
   acceptably.
-- 8: the area is clear in every sample and the subject sits where the
+- 8: the area is clear throughout and the subject sits where the
   renderer's layout expects.
 
 ## 4. Light and style
 
-Input: frames; the style sentence and the series' earlier pieces.
+Input: the still, or the watching note for a film; the style sentence
+and the series' earlier pieces.
 - 2: light or style contradicts the brief or the series.
 - 5: acceptable and consistent in direction; the grade will need
   matching in the edit.
 - 8: light direction and quality match the brief and the earlier
   pieces; shadows fall where the overlay's will.
 
-## 5. Motion (viewer or person)
+## 5. Motion (viewer)
 
-Input: difference scores; the viewer's report or the reader panel. Stills:
-not scored.
+Input: difference scores; the viewer's report (Gemini watching note).
+Stills: not scored.
 - 2: visible jumps or objects appearing; or the viewer reports
   flicker or breaking physics.
 - 5: no jumps; the viewer is unsure about smoothness, so the piece
   is held for machine check.
 - 8: no jumps and the viewer is sure of smooth, natural motion.
 
-## 6. Sound or voice (viewer or person)
+## 6. Sound or voice (viewer or reader panel)
 
 Input: measured true peak and clipping, the timed transcript, the
 viewer's report or the reader panel. No audio: not scored.
@@ -79,7 +78,8 @@ viewer's report or the reader panel. No audio: not scored.
 
 ## 7. Fitness for the renderer's overlay
 
-Input: frames; the overlay's size and place from the template.
+Input: the still, or the watching note and code figures for a film;
+the overlay's size and place from the template.
 - 2: the plate moves or changes under the overlay's area; or a
   camera move would slide a static cut-out.
 - 5: the area is static and clear; the plate needs a crop to fit.
@@ -90,36 +90,37 @@ Input: frames; the overlay's size and place from the template.
 
 Input: technical data, difference scores, measures.
 - 2: wrong size, ratio or length; heavy artefacts or compression
-  blocks in samples; clipping.
+  blocks; clipping.
 - 5: correct size and ratio; minor artefacts that the edit hides.
 - 8: correct size, ratio, length and frame rate for the master
-  (model-parameters.md, sizes); clean samples; no clipping.
+  (model-parameters.md, sizes); no artefacts; no clipping.
 
 ## 9. Stability across the whole length
 
-Input: difference scores at full frame rate; sampled frames across
-the length; the viewer's report. Stills: not scored.
+Input: difference scores at full frame rate; the viewer's report
+(Gemini watching note). Stills: not scored.
 - 2: an object morphs or vanishes, edges warp or ghost, or the
-  background changes between samples.
-- 5: stable in the samples; the scores show no jump; the viewer is
-  unsure about the stretches between samples, so the piece is held.
-- 8: stable in every sample, no jump in the scores, and the viewer is
+  background changes.
+- 5: the scores show no jump; the viewer is unsure about some
+  stretches, so the piece is held.
+- 8: no jump in the scores, and the viewer is
   sure that geometry, perspective and reflections hold for the full
   length.
 
 ## 10. Camera, artefacts and watermarks
 
-Input: sampled frames, shot boundaries, technical data.
+Input: the Gemini watching note (or the still), shot boundaries,
+technical data.
 - 2: camera movement that was not asked for, a visible watermark,
   subtitle or generation artefact.
-- 5: framing as asked; a faint artefact in one sample that editing
+- 5: framing as asked; one faint, brief artefact that editing
   can cover.
 - 8: framing as asked throughout, no watermark, subtitle or artefact
-  in any sample (samples are not proof of the frames between: say so).
+  reported (a watching note is not proof of every frame: say so).
 
 ## 11. Continuity and fit to the cut
 
-Input: the continuity sheet, first and last samples of this and the
+Input: the continuity sheet, the Gemini watching note on this and the
 neighbouring shots, technical data.
 - 2: clothing, props, environment or positions disagree with the
   neighbouring shots, or the shot's ends cannot cut to them.
@@ -129,8 +130,9 @@ neighbouring shots, technical data.
 
 ## 12. Craft against the references
 
-Input: the side-by-side of matching frames and sound with the named
-reference pieces, made by the viewer or the reader panel.
+Input: the viewer's comparison (Gemini watches our file and the named
+reference pieces and writes notes on both); two stills are compared
+directly.
 - 2: it would look out of place beside the references: flat light,
   no depth, weightless movement, hollow sound.
 - 5: close in framing and light but behind in depth, movement, grain

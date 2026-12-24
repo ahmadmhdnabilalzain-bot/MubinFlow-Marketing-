@@ -1,9 +1,5 @@
 # Film titles and cards: the owner's set
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a film needs its studio mark, cards between scenes, screen
 overlays, hero title or closing card. This is the owner's method
 (23 December 2026). The numbers below are held by the code in
@@ -30,7 +26,7 @@ animated page type.
 ## The rules
 
 - The hero title is real type made solid in Blender: exact letters,
-  bevel, camera push, light sweep, dust, on a transparent ground.
+  bevel, camera push, light sweep, on a transparent ground.
 - Small words, cards, lower thirds and credits are made by code, never
   by a picture or film model.
 - A title is never still: 1.00 to 1.05 over the piece.
@@ -39,7 +35,8 @@ animated page type.
 - Words stay on screen at least 1.5 s plus 0.3 s a word. A default
   length grows to fit; a shorter ordered length is refused.
 - The studio mark's monogram is letters only: code draws no emblem.
-- Sparks, smoke and flares sit both behind and in front of the title.
+- Sparks, smoke and flares come from a generated plate, never from code,
+  and sit behind and in front of the title.
 - Fast arrivals carry the blur of a 180-degree shutter.
 - 24 frames a second for a cinematic film; 30 to 60 for all other
   movement. Order the titles at the film's own rate (`fps`).
@@ -85,7 +82,9 @@ film with
 
 ## Checks
 
-- Watch each piece over the film it is for, not over black.
-- The words are the ordered words: read them on the last frame.
+- Get the Gemini watching note on each piece over the film it is for,
+  not over black.
+- The words are the ordered words: compare the on-screen text in the
+  watching note with the order.
 - Arabic reads right to left with its letters joined; the Arabic editor
-  judges it.
+  judges it on a cropped still of the words.

@@ -207,3 +207,30 @@ One entry a fault. Line numbers are those before the mend.
   outdoor, radio and press are advice only.
 - `skills/uae-media-buying/dooh-proof-of-play.md`: said "clause with no note";
   now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+
+## Page reading reading-1, the second half
+
+- skills/video-editing/SKILL.md
+  lines 16, 21, 43, 75, 101: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/arabic-titles.md
+  lines 3, 11: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/broll-and-archive.md
+  lines 3, 11, 22: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/choosing-takes.md
+  lines 3, 9, 56, 62: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/colour-scopes-and-transforms.md
+  lines 4, 8, 29: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/cutting-craft.md
+  lines 3, 9, 17, 22, 86: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/export-review.md
+  lines 4, 56, 76, 90, 96: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/final-check.md
+  lines 4, 34, 54, 71, 108, 125, 158, 162, 165, 178, 236, 246, 261: mended to
+  the owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/inputs.md
+  lines 3, 12, 107, 115, 135, 158: mended to the owner's rules; see page-
+  reading/reading-1.md.

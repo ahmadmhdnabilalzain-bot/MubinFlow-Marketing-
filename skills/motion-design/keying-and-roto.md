@@ -2,32 +2,26 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a subject must be separated from its background: a green or
 blue screen, a plain wall, or any shot with no screen at all. The
 agent cannot sit at a desk and pull a hard key; this file says what
 it specifies, what it measures and what the system does instead.
 
-**No shoot is sold.** "Reshoot" here means asking the client for a new
-take of their own footage, or generating the shot.
+**No shoot is sold.** Where a shot cannot be used, ask the client for
+another file, or generate the shot.
 
 ## What each party does
 
 - **The agent specifies**: the key type, the plate requirements, the
   matte quality targets, the edge treatment values, the despill
-  method, the background plate and its light, the shots to repair or
-  reshoot. It writes the checks.
-- **The agent checks**: matte measures and edge strips from sampled
-  frames and the computed series; the result on the new background.
+  method, the background plate and its light, the shots to repair,
+  regenerate or ask the client to replace. It writes the checks.
+- **The agent checks**: matte measures and edge strips that code takes
+  from the frames and the computed series; the watching note on the result
+  on the new background.
 - **The system does not do**: a difficult key (fine hair, motion
   blur, glass, smoke, a screen with a shadow fold) by hand, or hand
-  rotoscoping. It re-lights, cuts the shot or generates a clean plate.
+  rotoscoping. It cuts the shot or generates a clean plate.
   It never claims a hard key is done from a tool's default setting.
   Mark `held for machine check` and say which frames.
 
@@ -37,13 +31,14 @@ A chroma key removes a chosen background colour; green and blue are
 used because they sit far from skin tones [S38]. Choose:
 
 - Green when the subject has no green: the green channel has carried the
-  strongest signal and so the cleanest key [S38]; clothing and props are
-  checked so none duplicates the screen colour.
+  strongest signal and so the cleanest key [S38]; no clothing or prop in the
+  shot may duplicate the screen colour.
 - Blue when the subject wears or holds green, or for a dark scene
   with blue spill that suits the look.
 - No screen at all when the idea can use a plain wall and a roto.
 
-Plate requirements the agent checks in sampled frames and file data:
+Plate requirements, checked by code measures, file data and the watching
+note:
 
 1. Screen luminance is even: sampled patches within plus or minus 10
    per cent of each other. [judgment]
@@ -97,8 +92,8 @@ All starting values. [judgment]
 A segmentation tool can cut a subject from a plain background without a
 screen. It is acceptable for medium shots with clean edges and short
 lengths. It struggles with hair, motion blur, thin objects, and
-similar colours. Check the same edge and flicker measures, and a blind
-model viewer checks hair and hands. Offline tools of the product may be used
+similar colours. Check the same edge and flicker measures, and the Gemini
+watching note checks hair and hands. Offline tools of the product may be used
 when they exist; do not buy a paid generation call for it (see
 [code-or-generation.md](code-or-generation.md)).
 
@@ -121,30 +116,26 @@ hand rotoscoper follows (the system does not use it):
 The agent's part is to size the job: list the shots, frame counts and
 parts. By hand a 5-second one-person shot is about 2 to 4 hours, more
 for hands and hair [judgment], and no one in the agency does it: cut
-the shot, re-light it or generate a clean plate. Check any matte with
+the shot or generate a clean plate. Check any matte with
 the measures above.
 
 ## When to push back
 
-- Fine hair in a moving 4:2:0 shot with an uneven screen: reshoot or
-  change the background to a plain wall.
+- Fine hair in a moving 4:2:0 shot with an uneven screen: ask the client for
+  another file, or generate the shot on a plain wall.
 - A transparent or reflective subject (a glass of water, a kettle):
-  a clean key is not realistic; shoot on black with a screen
+  a clean key is not realistic; generate it on black for a screen
   blend, or on the final background.
 - A shot that needs a hand matte: say so, offer a simpler idea.
 
 ## Checks
 
-From code measures and the watching note (first, middle, last of each key
-shot, plus the
-hardest frame):
+From code measures and the watching note on each key shot:
 
 1. The measures above.
-2. The result on the final background at 100 per cent zoom crop of the
-   edge.
+2. The edge measures on the result over the final background.
 3. Matte flicker series over the shot.
-4. A blind model viewer checks hair, hands and any fringe at 200 per
-   cent zoom
+4. The watching note reports on hair, hands and any fringe
    (`held for machine check`, frames listed).
 
 ## Failure modes
@@ -172,12 +163,13 @@ clears; every step up eats edge detail and hair. [judgment]
   green product or a night scene. Pick by the subject's colours.
 - Automatic subject separation: fits a quick plate with a clear
   subject and soft needs (a social cut). Does not fit hair against
-  a busy ground, fine hands or a client's hero shot; cut it, ask for
-  a new take or generate a clean plate.
+  a busy ground, fine hands or a client's hero shot; cut it, ask the
+  client for another file or generate a clean plate.
 - Hand roto: not done here. For a shot with no screen and a long
   hold, cut it short, or choose a still cut-out with a parallax move.
 - Pushing back: if a plate cannot key cleanly, say so in the report
-  and offer a reshoot, a still cut-out or a different framing.
+  and offer to use another file from the client, a generated shot, a still
+  cut-out or a different framing.
 
 Traps: despill skipped (a green edge on hair); a feather applied before
 the core is solid; a key tested only on a light ground; a hard
