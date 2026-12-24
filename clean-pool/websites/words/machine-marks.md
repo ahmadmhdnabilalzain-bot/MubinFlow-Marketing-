@@ -6,9 +6,9 @@ fact, never a swapped word. No detector score is used.
 
 | Mark | Weak line | Mended (facts given by the client) |
 |---|---|---|
-| empty importance | "A testament to our passion" | "We grind spice on Mondays" |
-| stock words | "Elevate your space seamlessly" | "Curtains measured and hung in one visit" |
-| not X but Y | "Not just a gym, a lifestyle" | "Weights, a ladies' hour at ten" |
+| empty importance | "A testament to our passion" | "We grind spice Mondays" |
+| stock words | "Elevate your space" | "Curtains hung in one visit" |
+| not X but Y | "Not just a gym" | "Weights; ladies' hour at ten" |
 | three of everything | "Fast, reliable, affordable" | "We answer before noon" |
 | list of noes | "No queues. No fuss. No stress." | "Order by 8, collect at 9" |
 | grand verb | "Our clinic boasts two chairs" | "The clinic has two chairs" |

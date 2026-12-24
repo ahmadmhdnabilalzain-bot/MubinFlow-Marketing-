@@ -2,7 +2,8 @@
 
 For the seat that writes a client's site. Read `../standard/rules.md`,
 `../blacklist/words.md`, `../blacklist/arabic.md` and
-`../concept/idea.md` first: a no there stands. We write every word (R19); the client gives facts and taste.
+`../concept/idea.md` first: a no there stands. We write every word
+(R19); the client gives facts and taste.
 
 | I need ... | File |
 |---|---|

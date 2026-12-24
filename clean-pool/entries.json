@@ -1812,10 +1812,9 @@
   },
   {
    "path": "clean-pool/websites/MAP.md",
-   "sha256": "f3ef8f9982a77a55e87806ed4644a9a7de584b6b46dfbb87bc2d3abe07b2cb92",
+   "sha256": "001501a9bc56125c2c151d9ad2a4d63d2aea970bccb7210006c710b843d32d9e",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2frjvC9Vsj5nDnysax"
+    "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
    "tried": null,
    "used": null,
@@ -2834,17 +2833,291 @@
    "outSha": ""
   },
   {
-   "path": "clean-pool/websites/words/.gitkeep",
-   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "path": "clean-pool/websites/words/arabic.md",
+   "sha256": "ee0eac91984f43dba4a7582134996d43fd44074e3f2ab96853b351a80d85755a",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
+    "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": null,
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
    "used": null,
    "read": null,
    "spent": [],
    "date": "2026-12-24",
-   "runSha": "",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/beside-pictures.md",
+   "sha256": "e1f41cc5deccb115ad57bd828efb720d6c8d86432b95da7a5ae8028d31b18891",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/buttons-forms.md",
+   "sha256": "d3c3d1120ab62a76a97076b8f588209ace5dc473274a69c556198dd6557f41b2",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/case-words.md",
+   "sha256": "e50818ecc384bfc99b810e2cbb5902e1663db2779ec8412ea2a320b265f5e0b3",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/first-screen.md",
+   "sha256": "6e908ba7d0a93f43f5946a8b2ff1e1336b2eb43535a2a7d7ff837d9343d261a4",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/index.md",
+   "sha256": "02bf9dbcdd78c590e5d5fe4d51e4a6889a71288a12e7debb82a05845e57c4f88",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/length.md",
+   "sha256": "2f7f8bad4fdf509514b0a54c1795b0fe8f01be6d6a92fec6245c24eeae5af671",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/machine-marks-arabic.md",
+   "sha256": "2e0e1fa4259c936bc6e8ce32048d8882a8fb85ff4d8db25b5fdfb0eab892aa49",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/machine-marks.md",
+   "sha256": "6ba4e11fa7ba595979cdbf2f9386352a71bc6e5847ec425857eeb788f1ec0ea6",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/one-thing.md",
+   "sha256": "deb6884f773e580e07a81969d595c5c3f17a3839b946cf4b77313776ec38c48e",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/product-pages.md",
+   "sha256": "3e4365d6eab70836500cd107ba38868f7fc5cac8c45dc5d0b09aca95d08584dc",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/sections.md",
+   "sha256": "4e6bde78d7e0bff14cf4c178cc97b65f2df4e07cb5df0624b71eff31790580a8",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/small-print.md",
+   "sha256": "8ad194ee4551c5cebd2ddb1edf52706c687206751acbc43f4a05809263a77330",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/voice.md",
+   "sha256": "c2d102b4018ca7b56eca8e32c0b9c3dece81b692981a542b48a168704e80d312",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/worked-1.md",
+   "sha256": "0a00b29fdebb476ba8b2a7c84021bd4c6c9f26265eb53b26c5c9c5b2e9da2086",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
+   "outSha": ""
+  },
+  {
+   "path": "clean-pool/websites/words/worked-2.md",
+   "sha256": "7fc86bbf46c3d71a83fa445767b2a19ead0c84b89c94acfca9b9033e94cd3742",
+   "writer": [
+    "session_013JoX2eb935Cr4Z9qFP4P54"
+   ],
+   "tried": {
+    "out": "docs/verification/clean-pool/make-words-sources.md",
+    "commit": "c84ff38c7f4b6a3f8a7af441ae9acc7d6dc44b90",
+    "session": "session_013JoX2eb935Cr4Z9qFP4P54"
+   },
+   "used": null,
+   "read": null,
+   "spent": [],
+   "date": "2026-12-24",
+   "runSha": "5b21652a9dfb77925afc2eab2aec1c9b1ca66f02b1f30f6433cc485b29e6a73c",
    "outSha": ""
   }
  ]
