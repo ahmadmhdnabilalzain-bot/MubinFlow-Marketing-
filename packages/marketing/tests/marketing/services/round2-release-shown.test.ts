@@ -9,6 +9,7 @@ import { MarketingOperatorSettings } from "@payroll/contract";
 import {
   CLIENT, getDoc, m2aRig, runFor, storeDoc,
 } from "./m2a-kit";
+import { judgedUpdate } from "./m2a-marks";
 
 const UPDATE = { client: CLIENT, action: "send-client-update",
   summary: "Here is the update", ref: { artifact: "client-update",
@@ -19,7 +20,8 @@ const OWNER = { kind: "user" as const, userId: "u-owner-1",
 describe("a held update released by the operator", () => {
   it("shows the client the document", async () => {
     const r = await m2aRig();
-    await storeDoc(r, "client-update", 1, "draft", {}, CLIENT, false,
+    await storeDoc(r, "client-update", 1, "draft", judgedUpdate(), CLIENT,
+      false,
       (b: unknown) => JSON.parse(JSON.stringify(b)
         .replace(/[\u0600-\u06FF]/g, "a")));
     const tools = marketingToolHost(r.ports, { flagAction: async () =>

@@ -1,3 +1,4 @@
+import { marketingDraftJudge } from "../../src/marketing/draft-judge";
 import { marketingShowerOf } from "../../src/marketing/shower";
 import { marketingCanStart } from "../../src/marketing/gates";
 import { marketingNextSteps } from "../../src/marketing/lifecycle";
@@ -13,6 +14,7 @@ import type { Doc, Item, Settings } from "./walkthrough-kit";
 import {
   applyOrStop, clientWords, factsOf, moveOfStep, needsApproval, releaseMove,
 } from "./walkthrough-steps";
+import { marks } from "./marks";
 
 const PAID = { order: "walk-client",
   orders: [{ id: "walk-client", paid: true }] };
@@ -72,11 +74,12 @@ function review(c: Ctx, doc: Doc): Doc {
   let d = doc;
   if (c.s.alter?.outsiderReview === d.envelope.artifact) {
     d = move(c, d, { kind: "review", by: outsiderOf(d.envelope.artifact),
-      verdict: "agree", date: at(c),
+      verdict: "agree", date: at(c), scores: marks(d.envelope.artifact),
       note: "Department position: agreed." });
   }
   for (const by of e?.reviewers ?? []) {
     d = move(c, d, { kind: "review", by, verdict: "agree", date: at(c),
+      scores: marks(d.envelope.artifact),
       note: "Department position: agreed." });
   }
   return d;
@@ -85,12 +88,20 @@ function review(c: Ctx, doc: Doc): Doc {
 function signed(c: Ctx, doc: Doc): Doc {
   const e = catalogue(doc.envelope.artifact);
   const id = doc.envelope.artifact;
-  if (!e || e.signOff === null) return doc;
+  if (!e) return doc;
+  const judge = marketingDraftJudge(id, doc.envelope.author);
+  if (judge !== null) {
+    return move(c, doc, { kind: "review", by: judge, verdict: "agree",
+      date: at(c), scores: marks(id),
+      note: "Department position: agreed." });
+  }
+  if (e.signOff === null) return doc;
   let d = move(c, doc, { kind: "submit", by: e.producer });
   assertSubmit(d, "for-review");
   d = review(c, d);
   if (c.s.alter?.skipSignOff !== id) {
-    d = move(c, d, { kind: "sign-off", by: e.signOff, date: at(c) });
+    d = move(c, d, { kind: "sign-off", by: e.signOff, date: at(c),
+      scores: marks(id) });
   }
   if (e.approval && needsApproval(e, c.s.major)) {
     d = move(c, d, { kind: "approve", by: e.approval.by, date: at(c) });

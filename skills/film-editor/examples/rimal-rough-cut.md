@@ -26,9 +26,17 @@
   width.
 - s05: asset rim_c0171_a05, in 8, out 83. A hand lifts the cup, medium. Cut on
   the lift, 3 frames in.
-- s06: asset rim_c0171_a06, in 20, out 65. The turn: the kitchen window opens
+- s08: asset rim_c0171_a08, in 8, out 83. The cup carried to the table,
+  medium.
+- s09: asset rim_c0171_a09, in 12, out 87. The first sip, mouth out of
+  frame, the hand and the cup only.
+- s10: asset rim_c0171_a10, in 10, out 85. The cup set down by the open
+  drip bag and the box edge.
+- s11: asset rim_c0171_a11, in 16, out 76. Steam again, the light now
+  higher; it sets up the turn.
+- s06: asset rim_c0171_a06, in 20, out 80. The turn: the kitchen window opens
   up wide behind the cup. The scale change from macro to wide is the reveal.
-- s07: asset rim_c0171_a07, in 6, out 78. Real box on the counter, composited
+- s07: asset rim_c0171_a07, in 6, out 66. Real box on the counter, composited
   by the compositor from the product reference; the generated counter ends at
   frame 78 before the steam loops. Hold 48 frames at the end.
 
@@ -45,11 +53,12 @@
 - Beats:
   - Frames 0 to 105: hook and proposition, s01 and s02, voice phrase 1.
   - Frames 105 to 240: proof, s03 and s04, the pour and its sound.
-  - Frames 240 to 315: s05, the cup lifted; the music drops at 309.
-  - Frames 315 to 432: the turn at 315 (s06), then the end.
+  - Frames 240 to 315: s05, the cup lifted.
+  - Frames 315 to 600: the morning, s08 to s11; the music drops at 594.
+  - Frames 600 to 720: the turn at 600 (s06), then the end.
   The turn is the scale change from the macro of the drops to the wide
   kitchen, paying off the question the hook asks: what is the morning?
-- End: frames 384 to 432 (2 s) hold the real box and the line "اطلبها اليوم"
+- End: frames 672 to 720 (2 s) hold the real box and the line "اطلبها اليوم"
   ("order it today"), one call to action.
 - Against the leaders: the five leaders of the field open on a person
   or a logo; this film opens on the steam and the cup and keeps people
@@ -58,34 +67,35 @@
   morning, order it"; the price is not spoken so no number is lost.
 
 ## Length
-- Seconds: 18.0 (432 frames).
-- Plan: 18.0 in the production plan; difference 0.
+- Seconds: 30.0 (720 frames).
+- Plan: 30.0 in the production plan; difference 0.
 
 ## Rhythm
-- Shot lengths: average 61.7 frames, longest 90 (s03), shortest 45 (s01,
-  s04, s06).
-- Changes: 5.6 per 10 seconds (6 cuts and 4 title changes in 18
+- Shot lengths: average 65.5 frames, longest 90 (s03), shortest 45 (s01,
+  s04).
+- Changes: 4.7 per 10 seconds (10 cuts and 4 title changes in 30
   seconds); the longest stretch with no change is 90 frames, s03, which
   carries a speed of 120 per cent.
-- Words: 14 spoken in 18 seconds (0.8 a second); 10 read, none under its
+- Words: 22 spoken in 30 seconds (0.7 a second); 10 read, none under its
   hold.
-- Grid: 96 beats a minute, a beat every 15 frames; all six cuts (frames
-  45, 105, 195, 240, 315, 360) are on the beat; the tear in s02 starts 3
-  frames before its cut, and the cut stays where the picture puts it.
-- Sound places: a drop of 6 frames before frame 315; a hit on the
+- Grid: 96 beats a minute, a beat every 15 frames; all ten cuts (frames
+  45, 105, 195, 240, 315, 390, 465, 540, 600, 660) are on the beat;
+  the tear in s02 starts 3 frames before its cut, and the cut stays where
+  the picture puts it.
+- Sound places: a drop of 6 frames before frame 600; a hit on the
   tear at frame 50 of the film; room tone for 4 frames at each join under
   the voice.
 
 ## Timeline
 - Reference: rim_c0171_timeline_v1.json (the suite's form), with
   rim_c0171_v1.otio and rim_c0171_v1.edl written from it.
-- Lock list: rim_c0171_lock_v1.csv, 7 rows, in frames.
+- Lock list: rim_c0171_lock_v1.csv, 11 rows, in frames.
 - Words on screen: rim_c0171_titles_v1.csv, 3 lines: the hook (frames 12
   to 45, hold 33 against a needed 29), the proof line
   "محمّصة قبل أيام، لا أشهر" ("roasted days ago,
   not months", frames 120 to 168, hold 48 against a needed 44: 5 words
   1.8 s = 43.2, so 44; 22 characters 1.57 s = 37.7, so 38) and the
-  call to action (frames 384 to 432).
+  call to action (frames 672 to 720).
 
 ## Draft
 - Reference: rim_c0171_review_v1.mp4 (burned timecode, never delivered);
@@ -109,5 +119,5 @@ Not applicable: nothing is open that the cut cannot hold.
 |---|---|---|
 | `colourist` | Grade per shot; match s03 to s04 | 2027-03-08 |
 | `sound-designer` | Mix to the grid and places | 2027-03-08 |
-| `compositor` | Real box in s07, frames 6 to 78 | 2027-03-08 |
+| `compositor` | Real box in s07, frames 6 to 66 | 2027-03-08 |
 | `quality-reviewer` | Look at the draft and fault notes | 2027-03-05 |

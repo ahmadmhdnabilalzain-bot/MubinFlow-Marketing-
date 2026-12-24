@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675537
+   "bytes": 15676051
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199558
+   "bytes": 11199567
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885770
+   "bytes": 12886245
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848152
+   "bytes": 13848627
   },
   "website/craft": {
    "files": 1720,
-   "bytes": 11240051
+   "bytes": 11240353
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -852,7 +852,7 @@
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571496
+   "bytes": 6571779
   },
   "social-campaigns/craft": {
    "files": 1691,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431299
+   "bytes": 431300
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379484
+   "bytes": 379485
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,11 +880,11 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309190
+   "bytes": 309191
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260622
+   "bytes": 260623
   },
   "website/rules": {
    "files": 33,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433719
+   "bytes": 5434194
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491775
+   "bytes": 4491823
   },
   "social-content/rules": {
    "files": 34,
@@ -18901,9 +18901,9 @@
      "daleel-video-script.md": [
       "Copy deliverable (`copy-deliverable`)",
       "director signs off after review",
-      "91a81a56712c500f",
+      "f9408eefdfdecfb9",
       "studies",
-      9899
+      9905
      ],
      "fragrance-test-rule.md": [
       "Worked example: the rule for the next read (inv...",
@@ -19966,9 +19966,9 @@
      "variance-split-no-coverage.md": [
       "Variance note: Falaj Bikes, one month, an old s...",
       "Client: Falaj Bikes (fictional). Sheet card rea...",
-      "7ed09e47d415ce81",
+      "658f8fb6f5e6fa29",
       "studies",
-      3402
+      3405
      ]
     },
     "frameworks": {
@@ -24915,16 +24915,16 @@
      "rimal-rough-cut.md": [
       "Rough cut (`rough-cut`)",
       "(signed off, assets accepted), `copy-deliverabl...",
-      "eecaf155c13eba53",
+      "449e9eeb8f9808e7",
       "studies",
-      5282
+      5740
      ],
      "rimal-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
       "off), `copy-deliverable` v1, `arabic-brand-shee...",
-      "69a7521852c0279c",
+      "a04713b56d146703",
       "studies",
-      7191
+      7199
      ],
      "sahaab-video-deliverable.md": [
       "Video deliverable (`video-deliverable`)",
@@ -25522,9 +25522,9 @@
      "hand-over-to-a-person.md": [
       "Playbook: hand over to a person in an editing a...",
       "Verified: 2026-12-14",
-      "d17565c148eabb99",
+      "b46fac855c81c8cd",
       "order-steps",
-      6427
+      6428
      ],
      "hide-generated-faults.md": [
       "Playbook: hide or expose a fault",
@@ -25705,7 +25705,7 @@
      "tharwa-production-plan.md": [
       "Production plan (`production-plan`)",
       "off), `brand-guidelines` v1",
-      "ec9b56b17ccaef66",
+      "a85ccaea82efe60f",
       "studies",
       4750
      ]
@@ -38429,10 +38429,10 @@
      ],
      "rimal-change-set.md": [
       "On-page and technical changes to implement (`se...",
-      "themselves; we never hold a password.",
-      "9a4122a90fe71539",
+      "platform and their yes for this set; we never h...",
+      "e69b3748ea3441d7",
       "studies",
-      4832
+      4871
      ],
      "sahaab-keyword-map.md": [
       "Keyword clusters mapped to pages (`keyword-map`)",
@@ -39286,17 +39286,17 @@
      "seo-change-set.md": [
       "Template: seo-change-set",
       "Artifact `seo-change-set`: on-page and technica...",
-      "3bfe129321e370de",
+      "c2466391e81d7d38",
       "craft",
-      4201
+      4291
      ]
     },
     "tools.md": [
      "Tools the SEO specialist operates",
      "Verified: 2026-12-14. Quotas and plans change;...",
-     "b3c0e0d786bc59e6",
+     "8b40266a30628a6f",
      "craft",
-     13107
+     13300
     ],
     "uae.md": [
      "SEO in the UAE",
@@ -47555,9 +47555,9 @@
      "technical-seo-changes.md": [
       "Playbook: apply a seo-change-set",
       "Verified: 2026-12-06",
-      "3826e3464c121960",
+      "dd4633ab8f0451f0",
       "craft",
-      6787
+      6999
      ],
      "tracking-implementation.md": [
       "Playbook: tracking implementation",

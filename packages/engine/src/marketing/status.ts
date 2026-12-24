@@ -1,4 +1,8 @@
 import {
+  marketingDraftJudge, marketingScoredPass,
+} from "./draft-judge";
+import { marketingPassRefusal } from "@payroll/contract";
+import {
   MARKETING_ARABIC_REVIEWER,
   MarketingAgentId,
   marketingSeatsAbove,
@@ -59,10 +63,14 @@ function submit(c: Ctx, m: Move<"submit">): Out {
 
 function review(c: Ctx, m: Move<"review">): Out {
   const reviewers: readonly string[] = c.entry.reviewers;
-  if (c.env.status !== "in-review") return wrongStatus(c, "be reviewed");
+  const judge = marketingDraftJudge(c.env.artifact, c.env.author);
+  if (c.env.status !== "in-review"
+    && !(c.env.status === "draft" && judge !== null)) {
+    return wrongStatus(c, "be reviewed");
+  }
   const mine = editorWrote(c);
   if (mine) return mine;
-  if (!reviewers.includes(m.by)) {
+  if (!reviewers.includes(m.by) && m.by !== judge) {
     return no("not-reviewer", `${m.by} does not review this document.`);
   }
   if (c.env.reviews.some((r) => r.by === m.by)) {
@@ -101,8 +109,17 @@ function reviewsProblem(c: Ctx): Out | null {
     + "on this version, so it cannot be signed off.") : null;
 }
 
+/** Nothing passes unscored: with no scored review of this version, and
+ * after two returns, the signing seat's pass carries the scores. */
+function unscored(c: Ctx, m: Move<"sign-off">): Out | null {
+  if (!marketingSignerOnly(c.env) && marketingScoredPass(c.env)) return null;
+  const why = marketingPassRefusal(c.env.artifact, m.scores);
+  return why ? no("rubric-scores", why) : null;
+}
+
 function signOff(c: Ctx, m: Move<"sign-off">): Out {
-  const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c);
+  const bad = decider(c, m.by) ?? badDate(c, m.date) ?? reviewsProblem(c)
+    ?? unscored(c, m);
   if (bad) return bad;
   const kept = marketingSignPoints(c.env, m.by, m.recorded ?? []);
   if ("missing" in kept) {
@@ -111,7 +128,8 @@ function signOff(c: Ctx, m: Move<"sign-off">): Out {
   }
   return done(c.env, {
     status: "signed-off",
-    signOff: { by: m.by, date: m.date },
+    signOff: { by: m.by, date: m.date,
+      ...(m.scores === undefined ? {} : { scores: m.scores }) },
     ...(c.env.ledger === undefined ? {} : { ledger: kept.ledger }),
   });
 }

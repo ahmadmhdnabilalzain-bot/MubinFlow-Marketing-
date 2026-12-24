@@ -57,6 +57,7 @@ export async function marketingToolReview(env: MarketingToolEnv,
     by: env.run.agent, date: now.date,
     ...(i.verdict === undefined ? {} : { verdict: i.verdict }),
     ...(i.note === undefined ? {} : { note: i.note }),
+    ...(i.scores === undefined ? {} : { scores: i.scores }),
     ...(i.points === undefined ? {} : { points: i.points }),
     ...(i.closes === undefined ? {} : { closes: i.closes }),
     ...(i.touches === undefined ? {} : { touches: i.touches }) });
@@ -89,6 +90,7 @@ export async function marketingToolDecide(env: MarketingToolEnv,
       items: i.openItems.map((o) => o.item) }
     : i.kind === "sign-off"
       ? { kind: "sign-off" as const, by, date: now.date,
+        ...(i.scores === undefined ? {} : { scores: i.scores }),
         recorded: i.openItems.flatMap((o) => o.point ?? []) }
       : { kind: "approve" as const, by, date: now.date };
   const r = await marketingMoveStored(env, i.ref, move,

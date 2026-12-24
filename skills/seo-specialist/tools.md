@@ -110,7 +110,9 @@ the thresholds in the
 [monitoring playbook](playbooks/monitoring-report.md). Every change to a live
 site is prepared for the client's release (release level, LEDGER 4a), or applied
 under a standing release: the agent specifies, the web-developer implements, the
-change-set review passes.
+change-set review passes. We never hold a client's password; a change set is
+handed over as a ready package, or applied only where the client gave access
+by their platform's own grant and pressed yes for that very set.
 
 ## Limits this pack owns
 

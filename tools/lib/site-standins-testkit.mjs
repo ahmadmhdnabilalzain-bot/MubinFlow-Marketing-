@@ -194,7 +194,9 @@ export function reviewingSession(client, now, log) {
       'website-copy': ['arabic-editor', 'gulf-reader'] }[artifact]?.[nth] ?? '';
     const closes = openIds(now, agent).map((point) =>
       ({ point, how: 'fixed' }));
+    const { marks } = await import('./make-testkit.mjs');
     await call(r, 'review_record', { client, ref, verdict: 'agree',
+      scores: await marks(artifact),
       ...(closes.length ? { closes } : {}) });
     r.emit({ kind: 'message', text: 'Reviewed.' });
     return END;

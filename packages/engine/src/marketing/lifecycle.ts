@@ -59,6 +59,8 @@ export type MarketingNextCode = (typeof MARKETING_NEXT_CODES)[number];
 export type MarketingHaveDoc = MarketingHave & {
   reviewedBy?: readonly MarketingAgentId[];
   approved?: boolean;
+  /** A seat other than the maker passed this version by score. */
+  passed?: boolean;
   /** The row's own reviewers asked for on this document; it replaces the
    * facts' list, which is only a default. */
   requiredReviewers?: readonly MarketingAgentId[];
@@ -86,6 +88,7 @@ const Doc = z.object({
   period: MarketingPeriod.optional(),
   key: z.string().min(1).max(MARKETING_RUNAWAY_ITEMS).optional(),
   reviewedBy: z.array(MarketingAgentId).optional(),
+  passed: z.boolean().optional(),
   approved: z.boolean().optional(),
   requiredReviewers: z.array(MarketingAgentId).optional(),
   carriesArabic: z.boolean().optional(),

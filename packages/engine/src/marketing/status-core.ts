@@ -26,6 +26,7 @@ export const MARKETING_STATUS_CODES = [
   "point-duplicate",
   "ground-refused",
   "verdict-mismatch",
+  "rubric-scores",
   "no-approver",
   "not-major",
   "already-approved",

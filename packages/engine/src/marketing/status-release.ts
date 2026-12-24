@@ -1,3 +1,6 @@
+import {
+  marketingDraftJudge, marketingScoredPass,
+} from "./draft-judge";
 import { marketingShowerOf } from "./shower";
 import {
   MARKETING_ACTION_CLASSES,
@@ -155,6 +158,20 @@ function releaser(c: Ctx, m: Release): Out | null {
     + "product accepts (client, agent or show).");
 }
 
+/** A signer-less client document leaves draft only on a scored pass. */
+function unpassed(c: Ctx): Out | null {
+  const judge = marketingDraftJudge(c.env.artifact, c.env.author);
+  if (judge === null) return null;
+  if (!marketingScoredPass(c.env)) {
+    return no("rubric-scores", `${c.env.artifact} waits for a scored pass by `
+      + `${judge}.`);
+  }
+  const left = c.required.filter((r) => r !== c.env.author
+    && !c.env.reviews.some((v) => v.by === r && v.verdict === "agree"));
+  return left.length === 0 ? null : no("reviews-missing",
+    `${c.env.artifact} waits for a review by ${left.join(" and ")}.`);
+}
+
 function gate(c: Ctx, m: Release): Out | null {
   if (!c.row.release) {
     return no("not-releasable", "This kind of document is never released.");
@@ -167,6 +184,8 @@ function gate(c: Ctx, m: Release): Out | null {
     return no("released-by-show", "This document is released by being "
       + "shown, not by a person.");
   }
+  const waits = fromDraft ? unpassed(c) : null;
+  if (waits) return waits;
   const by = releaser(c, m);
   if (by) return by;
   if (m.level === 0 && m.standingRelease !== undefined) {
@@ -240,6 +259,8 @@ function show(c: Ctx, m: Show): Out {
   if (c.env.status !== "signed-off" && !fromDraft) {
     return wrongStatus(c, "be shown");
   }
+  const waits = fromDraft ? unpassed(c) : null;
+  if (waits) return waits;
   if (marketingApprovalRequired(c.entry, c.facts.major) && !c.env.approval) {
     return no("approval-missing", "The approval is not there.");
   }

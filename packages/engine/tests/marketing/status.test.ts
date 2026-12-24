@@ -9,6 +9,7 @@ import {
 } from "./helpers";
 import type { Entry } from "./helpers";
 import { recordOf } from "./outward-kit";
+import { marks, judged } from "./marks";
 
 const D1 = "2026-12-02";
 const D2 = "2026-12-03";
@@ -18,7 +19,7 @@ const rel = (o: object = {}): MarketingMove => ({
 const sub = (e: Entry): MarketingMove =>
   ({ kind: "submit", by: agent(e.producer) });
 const sign = (e: Entry, date = D1): MarketingMove =>
-  ({ kind: "sign-off", by: signer(e), date });
+  ({ kind: "sign-off", by: signer(e), date, scores: marks(e.id) });
 const run = (e: Entry, status: string, move: MarketingMove, f = {},
   patch: object = {}) =>
   marketingApplyMove(envelope(e, { status, ...patch }),
@@ -58,7 +59,8 @@ describe("submit", () => {
 describe("review", () => {
   const e = reviewed();
   const move = (by: string = e.reviewers[0]!): MarketingMove =>
-    ({ kind: "review", by: agent(by), verdict: "agree", date: D1 });
+    ({ kind: "review", by: agent(by), verdict: "agree", date: D1,
+      scores: marks(e.id) });
   it("records a review by a catalogue reviewer", () => {
     const r = run(e, "in-review", move());
     expect(r.ok && r.envelope.reviews).toHaveLength(1);
@@ -175,7 +177,8 @@ describe("release", () => {
     const n = entries.find((x) => x.signOff === null && x.id === "proposal"
       && approvalOf(x.id) === "always")!;
     const own = { name: "F", role: "R", date: DAY0, proof: "P" };
-    expect(code(run(n, "draft", rel({ clientApproval: own })))).toBe("ok");
+    expect(code(run(n, "draft", rel({ clientApproval: own }), {},
+      { reviews: judged(n.id, n.producer) }))).toBe("ok");
   });
   it("refuses a draft that has a signer, and a released one", () => {
     const e = plain();
@@ -222,21 +225,24 @@ describe("release of a document with no signer the client approves", () => {
   const e = entries.find((x) => x.signOff === null
     && approvalOf(x.id) === "always")!;
   const ca = { name: "Faisal", role: "Owner", date: D1, proof: "Email" };
+  const ok = { reviews: judged(e.id, e.producer) };
   it("carries the client approval and ends released with both", () => {
-    const r = run(e, "draft", rel({ clientApproval: ca }));
+    const r = run(e, "draft", rel({ clientApproval: ca }), {}, ok);
     expect(r.ok && r.envelope.status).toBe("released");
     expect(r.ok && r.envelope.clientApproval).toEqual(ca);
     expect(r.ok && r.envelope.release?.by).toBe("Layla");
   });
   it("is refused without the client's name, role, date and proof", () => {
-    expect(code(run(e, "draft", rel()))).toBe("client-approval-not-given");
+    expect(code(run(e, "draft", rel(), {}, ok)))
+      .toBe("client-approval-not-given");
   });
   it("dates the carried approval like any other step", () => {
     const early = { ...ca, date: "2026-11-30" };
     const late = { ...ca, date: "2027-01-01" };
-    expect(code(run(e, "draft", rel({ clientApproval: early }))))
+    expect(code(run(e, "draft", rel({ clientApproval: early }),
+      {}, ok)))
       .toBe("date-too-early");
-    expect(code(run(e, "draft", rel({ clientApproval: late }))))
+    expect(code(run(e, "draft", rel({ clientApproval: late }), {}, ok)))
       .toBe("date-in-future");
   });
   it("is refused for a document that takes none", () => {

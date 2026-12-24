@@ -8,6 +8,7 @@ import {
   DAY0, TODAY, entries, envelope, facts, otherThan, plain, signer,
 } from "./helpers";
 import type { Entry } from "./helpers";
+import { judged } from "./marks";
 
 const shown = (e: Entry) => marketingLifecycleRow(e.id)?.releasedBy
   === "show";
@@ -37,7 +38,8 @@ describe("the show move", () => {
       date: TODAY, level: 1 });
   });
   it("releases a draft with no signer", () => {
-    const r = apply(noSigner, envelope(noSigner), show(noSigner));
+    const r = apply(noSigner, envelope(noSigner,
+      { reviews: judged(noSigner.id, noSigner.producer) }), show(noSigner));
     expect(r.ok && r.envelope.status).toBe("released");
   });
   it.each(["draft", "in-review", "changes-requested", "released",

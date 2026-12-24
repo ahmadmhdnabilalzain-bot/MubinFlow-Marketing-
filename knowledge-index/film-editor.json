@@ -299,24 +299,24 @@
   ]},
   {"file":
    "rimal-rough-cut.md",
-   "hash":"0450fb6a52",
+   "hash":"da7efa00c1",
    "tags":[
-   "frames","c0171","frame","assets","hold","seconds","opens","draft"
+   "frames","c0171","frame","assets","hold","open","seconds","steam"
   ],"sections":[
    [1,1,"Rough cut (rough-cut)"],
    [12,2,"Shots"],
-   [35,2,"Structure"],
-   [60,2,"Length"],
-   [64,2,"Rhythm"],
-   [79,2,"Timeline"],
-   [90,2,"Draft"],
-   [95,2,"Open issues"],
-   [98,2,"Open items"],
-   [106,2,"Hand-off"]
+   [43,2,"Structure"],
+   [69,2,"Length"],
+   [73,2,"Rhythm"],
+   [89,2,"Timeline"],
+   [100,2,"Draft"],
+   [105,2,"Open issues"],
+   [108,2,"Open items"],
+   [116,2,"Hand-off"]
   ]},
   {"file":
    "rimal-video-deliverable.md",
-   "hash":"60f2c3ca35",
+   "hash":"10f3148198",
    "tags":[
    "item","frame","frames","line","evidence","input","arabic","c0171"
   ],"sections":[
@@ -1605,7 +1605,7 @@
   ]},
   {"file":
    "hand-over-to-a-person.md",
-   "hash":"dc8f14dd0c",
+   "hash":"0bec106363",
    "tags":[
    "file","person","locked","list","returns","version","frame","media"
   ],"sections":[

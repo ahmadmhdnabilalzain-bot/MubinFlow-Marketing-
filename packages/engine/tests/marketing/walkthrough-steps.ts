@@ -8,6 +8,7 @@ import type { MarketingStep } from "../../src/marketing/lifecycle";
 import type { MarketingAgentId } from "@payroll/contract";
 import { WalkRefusal } from "./walkthrough-kit";
 import type { Doc } from "./walkthrough-kit";
+import { marks } from "./marks";
 
 export const PERSON = "Walk Person";
 
@@ -46,8 +47,10 @@ export function moveOfStep(
   switch (s.kind) {
     case "submit": return { kind: "submit", by };
     case "review": return { kind: "review", by, verdict: "agree", date,
+      scores: marks(s.artifact),
       note: "Department position: agreed." };
-    case "sign-off": return { kind: "sign-off", by, date };
+    case "sign-off": return { kind: "sign-off", by, date,
+      scores: marks(s.artifact) };
     case "approve": return { kind: "approve", by, date };
     case "return": return { kind: "return", by, date };
     case "client-approve": return { kind: "client-approve",

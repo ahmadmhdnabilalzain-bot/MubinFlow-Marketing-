@@ -6,6 +6,7 @@ import {
   getDoc,
 } from "./m2a-kit";
 import { fx, uid } from "../kit";
+import { judgedUpdate } from "./m2a-marks";
 
 const ASK = (a: unknown) => a as { ok: boolean; message: string;
   code: string; output?: any };
@@ -15,7 +16,7 @@ const UPDATE = { client: CLIENT, action: "send-client-update",
     version: 1 } };
 
 async function update(r: Rig) {
-  await storeDoc(r, "client-update", 1, "draft");
+  await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
   return runFor(r, "account-manager", "show", "client-update");
 }
 
@@ -55,7 +56,7 @@ describe("tool host: release_request", () => {
   it("refuses a class the agent does not own, and stores nothing",
     async () => {
       const r = await m2aRig();
-      await storeDoc(r, "client-update", 1, "draft");
+      await storeDoc(r, "client-update", 1, "draft", judgedUpdate());
       const { host } = await runFor(r, "copywriter", "start",
         "client-update");
       const a = ASK(await host.call("release_request", UPDATE));

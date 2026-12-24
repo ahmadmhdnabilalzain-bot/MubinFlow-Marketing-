@@ -86,7 +86,7 @@ named `.prproj` that the suite did not make.
 
 Rimal Roastery's agency of record asks for the 18 s master (432 frames,
 24 fps) in Final Cut to cut a 6 s version for a retail screen. You send
-FCPXML 1.10 written from `rim_c0171_timeline_v2`, seven shots all marked
+FCPXML 1.10 written from `rim_c0171_timeline_v2`, eleven shots all marked
 locked except s04 (open: the person may trim up to 8 frames from its
 tail), the media list with seven checksums, a draft with burned timecode,
 stills at the six joins and the Arabic caption file. The note says masks

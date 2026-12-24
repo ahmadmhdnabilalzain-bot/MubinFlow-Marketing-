@@ -286,7 +286,7 @@
   ]},
   {"file":
    "variance-split-no-coverage.md",
-   "hash":"feb06dfaf4",
+   "hash":"f558bf87ca",
    "tags":[
    "film","sheet","plan","basis","claude","rate","class","lines"
   ],"sections":[
@@ -294,7 +294,7 @@
    [10,2,"1. The sheet and the month"],
    [20,2,"2. Restated, twice (USD)"],
    [27,2,"3. Actual (USD)"],
-   [35,2,"4. Split (A - S = 45.78, +25.4%; flag level exceeded)"],
+   [35,2,"4. Split (A - S = 67.25, +33.9%; flag level exceeded)"],
    [51,2,"5. Flags: line, cause, owner"],
    [61,2,"6. New sheet (7 films, USD)"],
    [68,2,"7. Declined"]

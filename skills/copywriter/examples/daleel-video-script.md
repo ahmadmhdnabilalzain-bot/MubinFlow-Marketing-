@@ -39,7 +39,7 @@
 
 ### dal_c0422_vid_9x16_en_v1
 - Asset id: `dal_c0422_vid_9x16_en_v1`, V1, the control.
-- Placement: vertical 9x16 video, 25 seconds, platform safe zones in
+- Placement: vertical 9x16 video, 32 seconds, platform safe zones in
   `platform-specs`; subtitles on; no more than six words per card.
 - Language: en voice-over, Arabic captions.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
@@ -48,15 +48,15 @@
   - 0 to 3: hand on cold air from a vent; resident smiles. VO: "Cold
     air in the living room, and nobody waiting by the door." Text:
     "Cold again."
-  - 3 to 9: phone buzzes, "Technician Ahmed is on the way". VO:
+  - 3 to 11: phone buzzes, "Technician Ahmed is on the way". VO:
     "Here's how: the technician calls before he comes." Text: "We call
     first."
-  - 9 to 17: door opens, shoe covers, quick unit check. VO: "He
+  - 11 to 21: door opens, shoe covers, quick unit check. VO: "He
     arrives in a two-hour window, not 'sometime today'." Text:
     "2-hour window"
-  - 17 to 22: technician shows the quote on his phone. VO: "You agree
+  - 21 to 28: technician shows the quote on his phone. VO: "You agree
     the price before any work starts." Text: "Price agreed first"
-  - 22 to 25: end card, WhatsApp logo. VO: "Book on WhatsApp. It takes a
+  - 28 to 32: end card, WhatsApp logo. VO: "Book on WhatsApp. It takes a
     minute." Text: "Book on WhatsApp"
   The voice-over runs about 45 words, about 18 seconds at 2.5 words a
   second with pauses for the picture [judgment]; the generated read
@@ -103,14 +103,14 @@
 - Language: en voice-over, Arabic captions.
 - Arabic check: every Arabic line goes through the Arabic gate (4me).
 - Headline: on-screen hook card "Waiting all day?"
-- Body: beats from 9 seconds are identical to V1 so the retention
+- Body: beats from 11 seconds are identical to V1 so the retention
   curves compare fairly; beat 1 and the voice of beat 2 differ:
   - 0 to 3: person checks the clock by the front door, a warm room
     behind them. VO: "Waited all day for the AC man?" Text: "Waiting
     all day?"
-  - 3 to 9: phone buzzes. VO: "Not with us. The technician calls
+  - 3 to 11: phone buzzes. VO: "Not with us. The technician calls
     before he comes." Text: "We call first."
-  - 9 to 25: as V1 from 9 seconds.
+  - 11 to 32: as V1 from 11 seconds.
 - Arabic register, digits and route: Not applicable: English.
 - Call to action: "Book on WhatsApp".
 - Form text: Not applicable: a video has no form.

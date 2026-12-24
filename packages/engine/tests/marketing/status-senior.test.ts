@@ -6,12 +6,14 @@ import {
 import type { MarketingMove } from "../../src/marketing/status";
 import { envelope, facts, find, signer } from "./helpers";
 import type { Entry } from "./helpers";
+import { marks } from "./marks";
 
 const D1 = "2026-12-02";
 const e: Entry = find((x) => x.signOff === "creative-director"
   && x.reviewers.length === 0 && x.approval === null);
 const sign = (by: string): MarketingMove =>
-  ({ kind: "sign-off", by: by as never, date: D1 });
+  ({ kind: "sign-off", by: by as never, date: D1,
+    scores: marks(e.id) });
 const at = (returns: number) => envelope(e, { status: "in-review", returns });
 const run = (returns: number, by: string) =>
   marketingApplyMove(at(returns), sign(by), facts(e, {}));
