@@ -8288,7 +8288,7 @@
       "validation": "PASS",
       "rules": {
         "checklists": 13,
-        "frameworks": 27,
+        "frameworks": 28,
         "playbooks": 21,
         "named": {
           "count": 0,

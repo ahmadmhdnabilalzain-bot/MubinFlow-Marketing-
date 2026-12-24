@@ -19,12 +19,12 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 4473 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4474 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5016 sources, 28743 KB.
+5017 sources, 28748 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -32,7 +32,7 @@ Ingest journal: 4473 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | craft | 1723 | 10982 KB |
 | taste | 91 | 276 KB |
 | studies | 2826 | 15300 KB |
-| review-bar | 283 | 1485 KB |
+| review-bar | 284 | 1490 KB |
 | order-steps | 61 | 420 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,7 +44,7 @@ Ingest journal: 4473 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1793 sources (10641 KB) are common to every service and copied into this one;
+1794 sources (10646 KB) are common to every service and copied into this one;
 2412 (12639 KB) are shared with some services; 811 (5462 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | step | size | tokens (about) |
 | --- | --- | --- |
 | make | 474 KB | 121365 |
-| review | 300 KB | 76849 |
+| review | 300 KB | 76882 |
 | plan | 260 KB | 66630 |
 | study | 621 KB | 158867 |
 | all | 253 KB | 64713 |

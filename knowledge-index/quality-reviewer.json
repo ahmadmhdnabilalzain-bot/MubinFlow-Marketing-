@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d11dec20ac",
+   "hash":"9d2c4d23b5",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film",
    "checklists","read"
@@ -992,6 +992,29 @@
    [104,2,"Failure modes"],
    [114,2,"Checked 2026-12-14"],
    [122,2,"Choosing"]
+  ]},
+  {"file":
+   "rubric-by-deliverable.md",
+   "hash":"69aff69109",
+   "tags":[
+   "client","colour","voice","answer","arabic","brand","brief","checked"
+  ],"sections":[
+   [1,1,"Rubric by deliverable"],
+   [7,2,"website"],
+   [15,2,"social-piece"],
+   [21,2,"film"],
+   [31,2,"logo"],
+   [40,2,"brand-deck"],
+   [49,2,"business-kit"],
+   [58,2,"pictures"],
+   [67,2,"copy"],
+   [76,2,"proposal"],
+   [86,2,"plan"],
+   [99,2,"audit"],
+   [111,2,"change-set"],
+   [119,2,"report"],
+   [131,2,"reply"],
+   [139,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",

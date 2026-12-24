@@ -2,7 +2,8 @@
 
 One row per file mended. Test names: order = `tools/rule-order.test.mjs`,
 depth = `tools/examples-rules.test.mjs`, linked =
-`tools/pool-linked.test.mjs`.
+`tools/pool-linked.test.mjs`,
+rubric = `tools/deliverable-rubrics.test.mjs`.
 
 | File | Rule | It said | It says now | Test |
 |---|---|---|---|---|
@@ -34,6 +35,7 @@ depth = `tools/examples-rules.test.mjs`, linked =
 | 6 short film examples | 4wi | no reason | ad or teaser | depth |
 | 7 costing and scope pages | 5ba | silent | method only | none |
 | `org/settled/README.md` screen | 4br, 5by | holds offers | talk | order |
+| `org/deliverable-rubrics.json` | own rubric | 4 kinds | all 100 | rubric |
 | `nakhla-reel-beats-field.md` | 4wi | 24 s | 36 s | depth |
 | `budget-trend-bahar.md` | 4wi | 20 s | 30 s | depth |
 | `video-brief-sahaab.md` | 4wi | 24 s | 36 s | depth |
