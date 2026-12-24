@@ -8,6 +8,10 @@ terrain, coast and water; roads. Buildings are in
 city-buildings-procedural.md; the tools named here are judged in
 repos-and-add-ons.md.
 
+Client pieces: no city or landscape built by script is used as a picture
+(5bc). Use a generated film or picture, or a supplied or scanned model.
+What follows is for tests and camera plans only.
+
 ## 1. Real map or invented city
 
 - **Decision rule**: invent the city unless the brief needs a place

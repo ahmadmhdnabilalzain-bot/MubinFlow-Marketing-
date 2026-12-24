@@ -140,18 +140,18 @@
   ]},
   {"file":
    "b4-playbook-liquid.md",
-   "hash":"91fc92b6fc",
+   "hash":"269ad4bdcc",
    "tags":[
-   "liquid","bake","pour","domain","splash","steam","divisions","glass"
+   "liquid","bake","pour","splash","steam","domain","divisions","glass"
   ],"sections":[
    [1,1,"Playbook: liquid, steam and splash shot"],
-   [14,2,"Trigger"],
-   [19,2,"Steps"],
-   [38,2,"FFmpeg finish"],
-   [48,2,"Quality gate"],
-   [57,2,"Worked example (invented business)"],
-   [82,2,"Failure modes"],
-   [91,2,"Choosing"]
+   [18,2,"Trigger"],
+   [23,2,"Steps"],
+   [42,2,"FFmpeg finish"],
+   [52,2,"Quality gate"],
+   [61,2,"Worked example (invented business)"],
+   [86,2,"Failure modes"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "b4-playbook-logo.md",
@@ -321,20 +321,20 @@
   ]},
   {"file":
    "city-streets-blocks-terrain.md",
-   "hash":"3c9c643c7e",
+   "hash":"8712e5be66",
    "tags":[
-   "judgment","buildings","city","height","roads","districts","fits",
+   "judgment","city","buildings","height","roads","districts","fits",
    "invented"
   ],"sections":[
    [1,1,"Streets, blocks, districts, terrain and water"],
-   [11,2,"1. Real map or invented city"],
-   [26,2,"2. OpenStreetMap data"],
-   [69,2,"3. An invented street network"],
-   [97,2,"4. Terrain"],
-   [118,2,"5. Water"],
-   [136,2,"6. Roads"],
-   [149,2,"Which approach fits"],
-   [164,2,"Quality gate"]
+   [15,2,"1. Real map or invented city"],
+   [30,2,"2. OpenStreetMap data"],
+   [73,2,"3. An invented street network"],
+   [101,2,"4. Terrain"],
+   [122,2,"5. Water"],
+   [140,2,"6. Roads"],
+   [153,2,"Which approach fits"],
+   [168,2,"Quality gate"]
   ]},
   {"file":
    "city-traffic-and-crowds.md",

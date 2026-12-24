@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1720,
-   "bytes": 11225441
+   "bytes": 11225835
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10504041
+   "bytes": 10504435
   },
   "seo-geo/craft": {
    "files": 945,
@@ -856,11 +856,11 @@
   },
   "social-campaigns/craft": {
    "files": 1691,
-   "bytes": 11146506
+   "bytes": 11146900
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10150793
+   "bytes": 10151187
   },
   "website/order-steps": {
    "files": 61,
@@ -14097,9 +14097,9 @@
     "b4-playbook-liquid.md": [
      "Playbook: liquid, steam and splash shot",
      "Verified: 2026-12-14 (read in full; fluid domai...",
-     "e27f74a86d2e4a11",
+     "9b6fa666fed53717",
      "craft",
-     4977
+     5176
     ],
     "b4-playbook-logo.md": [
      "Playbook: logo sting and 3D type",
@@ -14174,9 +14174,9 @@
     "city-streets-blocks-terrain.md": [
      "Streets, blocks, districts, terrain and water",
      "Verified: 2026-12-13 (bpy 5.3.1; OpenStreetMap...",
-     "2ce9dff9da0baeaf",
+     "d4aee48775c3ac20",
      "craft",
-     8484
+     8679
     ],
     "city-traffic-and-crowds.md": [
      "Traffic, crowds and what not to simulate",

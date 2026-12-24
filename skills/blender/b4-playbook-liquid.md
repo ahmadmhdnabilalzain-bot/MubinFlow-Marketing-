@@ -11,6 +11,10 @@ which is AED 7.5 at 3.6725, so "about AED 8" rounds up.
 Read for: a pour, a splash or steam over a drink or product, from
 brief to FFmpeg finish. Methods: `b4-liquids-and-sims.md`.
 
+Client pieces: no liquid, steam or splash is simulated or drawn in code
+(5bc). Use a generated film or picture, or the client's own footage. The
+simulation below is for study and camera tests only.
+
 ## Trigger
 
 A liquid hero (coffee, water, syrup, juice), a vessel or product, a
