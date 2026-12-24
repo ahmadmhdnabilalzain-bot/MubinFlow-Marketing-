@@ -13,7 +13,8 @@
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
 management, landing pages, booking-link lead handling. Start date: 2025-09-01.
 Term:
-12 months. Fee: AED 14,500 per period. Media budget: AED 18,000 a month. Renewal
+12 months. Fee: F per period (none set, 5ca). Media budget: AED 18,000 a
+month. Renewal
 date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
 The client says: "We want the phone to ring and the dispatcher not to drown."
 
@@ -44,7 +45,7 @@ relationship. Churn signal: single thread, noted 2026-04-20.
 
 ## Commercial position
 
-Invoiced AED 116,000 (8 months at AED 14,500); paid AED 116,000; overdue days
+Invoiced 8 periods at F; all paid; overdue days
 0. Hours worked 6 percent over the cost sheet. Extra hours: 9 a month (Urdu
 page tweaks), to go to a new order, paid first. Pending
 new orders: none.

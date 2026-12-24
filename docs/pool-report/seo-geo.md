@@ -19,19 +19,19 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 335 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12691 KB.
+2103 sources, 12690 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 206 KB |
 | craft | 944 | 6409 KB |
 | taste | 41 | 131 KB |
-| studies | 814 | 4383 KB |
+| studies | 814 | 4382 KB |
 | review-bar | 256 | 1417 KB |
 | order-steps | 21 | 145 KB |
 
@@ -44,7 +44,7 @@ Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10640 KB) are common to every service and copied into this one;
+1793 sources (10639 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 303 KB | 77474 |
 | review | 218 KB | 55832 |
 | plan | 182 KB | 46482 |
-| study | 287 KB | 73436 |
+| study | 287 KB | 73435 |
 | all | 179 KB | 45796 |
 
 - make opens: rules, craft, taste

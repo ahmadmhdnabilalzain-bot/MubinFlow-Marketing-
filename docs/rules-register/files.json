@@ -123,8 +123,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "one calendar planned for 30, never planned again; the ",
-    "price is fixed, not worked"
+    "one calendar planned for 30, never planned again; no price ",
+    "is worked"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79654,8 +79654,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "per period (invented: the owner sets it, never cost times ",
-    "a number);"
+    "yet (5ca): call it P a period (the owner sets it, never ",
+    "cost times a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80583,7 +80583,7 @@
   },
   {
    "id": "skills/managing-director/playbooks/escalation-handling.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "activity under its stop rule and tells you at once; you do ",
@@ -87566,8 +87566,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "above Sadaf's AED 30,000 limit. We do not split it into ",
-    "two orders to"
+    "above Sadaf's AED 30,000 limit we do not split it into two ",
+    "orders to"
    ],
    "check": "review",
    "reasonKey": "guidance",
