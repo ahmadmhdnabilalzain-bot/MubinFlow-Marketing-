@@ -101,7 +101,7 @@ design or assets.
   [DOM-to-GL](cap-domgl.md), [Physics](cap-physics.md),
   [Micro](cap-micro.md), [Imagery](cap-imagery.md).
 - To match it, our agent needs: a set of 20 to 30 consistent
-  vector animal portraits (made by a picture model, kept as pictures);
+  animal portraits (made by a picture model, kept as pictures);
   a crowd layout that thins on phones; hover and tap response with a
   touch fallback; a calm foreground card; frame-rate and weight checks.
 - Grade: weekend, if the portrait set can be generated and cleaned; the

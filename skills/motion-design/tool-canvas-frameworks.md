@@ -1,9 +1,5 @@
 # Revideo and Motion Canvas: generator-style canvas scenes
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a piece is written as a sequence of awaited animations on a
 2D scene graph (Revideo 0.11.0, Motion Canvas 3.17.2, both MIT), or
 when a quick draft is wanted. For Arabic lettering or alpha-heavy
@@ -247,11 +243,8 @@ two-line Arabic block aligns to the wrong edge [S65].
 - **Anti-aliasing and supersampling.** Both draw on a 2D canvas. A plain
   canvas drew a 2 px diagonal line with 48 intermediate levels at 1x and
   114 when drawn at 2x and downscaled (soft against crisp at 4x zoom).
-  Motion Canvas: `"resolutionScale": 2` in `src/project.meta` gave
-  2160 x 3840 frames, but the render ran past 2.5 minutes (55 s at 1x)
-  and I did not wait for it to finish: not completed [S65]. Revideo: set
-  the project size to 2160 x 3840 and scale the scene; not run. Such
-  frames are a render step: downscale to 1080 x 1920 to deliver.
+  Do not render video frames above 1080p: keep
+  `resolutionScale` at 1 and the project size at 1080 x 1920.
 - **Colour management.** Both wrote `yuv420p` with no colour tags
   (Revideo's default exporter wrote full-range `yuvj420p`). Re-encode
   with the BT.709 conversion and tags of the FFmpeg file.
@@ -275,15 +268,15 @@ two-line Arabic block aligns to the wrong edge [S65].
 ## Checks on the output
 
 Frame count (180 or 181: the end frame may be included), size, rate,
-audio length against video length, frames at the fade-ins (Arabic
-uncut), and two renders compared by checksum.
+audio length against video length, a cropped still of each Arabic
+caption at its fade-in (uncut), and two renders compared by checksum.
 
 ## Choosing
 
 - Revideo or Motion Canvas: both are MIT generator-style canvas tools.
   Revideo (a Motion Canvas fork) fits a render pipeline with variables
   and server-side export; Motion Canvas fits an editor-assisted draft
-  where the author watches the scene while writing it. If the piece
+  rendered from its editor. If the piece
   carries Arabic lettering or alpha, use HyperFrames
   instead, or apply the padding rule above.
 - Canvas framework or HTML page: the framework when the story reads

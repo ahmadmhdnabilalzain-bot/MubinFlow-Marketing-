@@ -1,6 +1,6 @@
-// The gateway and the owner's spend rule (LEDGER 4qb, am-31, am-32):
-// a no-cap rule lifts the cap test, a half-written one does not, and
-// the free `capRefusal` answers what the gateway would.
+// The gateway and spend figures (LEDGER 4ys, am-32): no figure stops a
+// call, a spend past one is flagged, and the free `capRefusal` and
+// `spendNote` answer what the gateway would.
 import './lib/gate-testkit.mjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -8,7 +8,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
-  capRefusal, gatedFetch, readUsage, UsageRefusal, withUsage, writeCap,
+  capRefusal, gatedFetch, readUsage, withUsage, writeCap,
+  readFlags, spendNote,
 } from "./lib/usage.mjs";
 
 const FAL = "https://queue.fal.run/google/nano-banana-3/edit";
@@ -46,39 +47,43 @@ test("am-31: a no-cap spend rule lets a fal call through with no "
   assert.equal(lines[0].job, "INT-spend");
 });
 
-test("am-31: no rule, or a rule missing by or said, does not lift the "
-  + "cap test", async () => {
-  await assert.rejects(as(undefined, call), UsageRefusal);
+test("4ys: with no rule, or half a rule, and no cap file the call "
+  + "goes and is counted", async () => {
+  await as(undefined, call);
   for (const bad of [{ ...rule, by: "" }, { ...rule, said: " " },
     { ...rule, by: undefined }, { ...rule, until: "never" }]) {
-    await assert.rejects(as(bad, call), /holds no cap/);
+    await as(bad, call);
   }
-  assert.equal(sent, 0);
-  assert.equal(readUsage(dir).length, 0);
+  assert.equal(sent, 5);
+  assert.equal(readUsage(dir).length, 5);
+  assert.equal(readFlags(dir).length, 0);
 });
 
-test("am-31: a numeric spend cap acts as the cap without a cap.json, "
-  + "and a cap.json wins", async () => {
-  await assert.rejects(as({ ...rule, cap: 0.01 }, call), /cap is USD/);
+test("am-31: a numeric spend figure is flagged against without a "
+  + "cap.json, and a cap.json wins", async () => {
+  await as({ ...rule, cap: 0.01 }, call);
+  assert.equal(readFlags(dir).length, 1);
   await as({ ...rule, cap: 50 }, call);
-  assert.equal(sent, 1);
+  assert.equal(readFlags(dir).length, 1);
   writeCap(dir, 0.01);
-  await assert.rejects(as({ ...rule, cap: 50 }, call), /cap is USD 0.01/);
-  await assert.rejects(as(rule, call), /cap is USD 0.01/);
+  await as({ ...rule, cap: 50 }, call);
+  assert.match(readFlags(dir).at(-1).why, /figure is USD 0.01/);
+  assert.equal(sent, 3);
 });
 
 test("am-32: capRefusal says what the gateway would, sends nothing "
   + "and writes no line", () => {
   const ctx = (spend) => ({ job: "INT-spend", step: "step", root, spend });
-  assert.match(capRefusal(ctx(undefined), "fal"), /holds no cap/);
+  assert.equal(capRefusal(ctx(undefined), "fal"), null);
   assert.equal(capRefusal(ctx(rule), "fal"), null);
   assert.match(capRefusal({ ...ctx(rule), root: undefined, job: "C-0001-J001"
   }, "fal"), /no job folder|folder not found/);
   assert.match(capRefusal({ ...ctx(rule), job: undefined }, "fal"),
     /needs a job number/);
   writeCap(dir, 0.5);
-  assert.match(capRefusal(ctx(rule), "fal", 1), /cap is USD 0.5000/);
-  assert.equal(capRefusal(ctx(rule), "fal", 0.1), null);
+  assert.match(spendNote(ctx(rule), "fal", 1), /figure is USD 0.5000/);
+  assert.equal(capRefusal(ctx(rule), "fal", 1), null);
+  assert.equal(spendNote(ctx(rule), "fal", 0.1), null);
   assert.equal(sent, 0);
   assert.equal(readUsage(dir).length, 0);
 });

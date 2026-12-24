@@ -28,7 +28,8 @@ This file holds no never items of its own.
    family, at most one contrasting accent. Sets: MORAL, Apple Siri.
 5. Type has a signature touch: serif italic, mono dates, hand
    stroke or oversized wordmark. Sets: MORAL, Endless Tools, Fabric.
-6. Arabic set in a real Arabic face, not a fallback, at matching
+6. Where Arabic is chosen, it is set in a real Arabic face, not a fallback, at
+   matching
    scale and weight. Sets: none of the showcases; our own edge.
 
 ## Scroll story, no voids
@@ -48,8 +49,8 @@ This file holds no never items of its own.
     Stripe Press.
 11. Proof is specific, dated and true: counts, named outcomes,
     dates. Never invent a client, count, result or testimonial; a
-    new business proves itself with real specifics instead (fixed
-    prices, what is delivered, real product screens, the licence
+    new business proves itself with real specifics instead (what is
+    delivered, real product screens, the licence
     line). Sets: Fabric.
 12. No placeholder, lorem text, empty frame or broken image in any
     frame. Sets: Apple Siri.
@@ -77,7 +78,8 @@ This file holds no never items of its own.
 18. Phone first screen keeps the same real visual and action as
     desktop, with no cut-off text and no sideways scroll.
     Sets: Apple Siri.
-19. Arabic version mirrors layout (right to left), keeps the same
+19. Where Arabic is chosen, the Arabic version mirrors layout (right to left),
+    keeps the same
     sections and proof, and shows no Latin fallback type.
     Sets: our own edge; showcases are English only.
 

@@ -532,3 +532,37 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+## Page reading reading-1, the second half
+
+- skills/motion-design/craft-plates-by-model.md
+  lines 3, 190, 194: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/faults-and-diagnosis.md
+  lines 1, 80, 91, 122, 133, 144, 153, 166: mended to the owner's rules; see
+  page-reading/reading-1.md.
+- skills/motion-design/interface-animation.md
+  lines 3, 35, 37, 127, 132, 141, 159: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/keying-and-roto.md
+  lines 5, 17, 24, 30, 40, 46, 100, 124, 129, 132, 138, 143, 146, 175, 180:
+  mended to the owner's rules; see page-reading/reading-1.md.
+- skills/motion-design/library/styles/flat-and-line.md
+  lines 3, 64: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/motion-design/method-routes-and-faults.md
+  lines 5, 13, 36, 48, 51, 101, 136, 147: mended to the owner's rules; see
+  page-reading/reading-1.md.
+- skills/motion-design/method-type.md
+  lines 5, 137, 167, 191: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/motion-html-templates.md
+  lines 5, 92, 125, 142, 150, 153: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/motion-judgement.md
+  lines 3, 170: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/motion-design/sample-patterns.md
+  lines 5, 41, 124: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/motion-design/scoring-sheet.md
+  lines 5, 81, 98, 107, 115, 119, 149, 157, 171, 184: mended to the owner's
+  rules; see page-reading/reading-1.md.

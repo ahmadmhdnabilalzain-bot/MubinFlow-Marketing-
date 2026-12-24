@@ -1,9 +1,5 @@
 # The shots a top-five film is built from: food, beauty, fashion
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 All wording and thresholds here are craft practice [judgment]; no page
 states them. No brand's work is copied: the shots are studied for
 craft, and each request is written fresh from the client's pictures.
@@ -23,31 +19,31 @@ three to five seconds.
    look, very shallow depth of field, side light from the left with a
    soft edge, steam rising slowly, fixed camera, fine film grain.
    Goes wrong: steam turns to smoke or blobs; the cup rim warps.
-   Judge: frames across the length, difference scores for flicker;
-   steam smoothness: viewer or reader panel.
+   Judge: difference scores for flicker; the Gemini watching note for
+   the cup and steam smoothness.
 2. The pour or the reveal. Ask: medium close-up, a slow pour into a
    cup, the stream thin and continuous, backlight giving a rim of
    light on the liquid, camera locked, 120-fps feel slowed.
    Goes wrong: liquid breaks, splashes with no source, level jumps.
    It is the weakest family shot (choosing-models.md): prefer a held
    photograph with steam, or a cut from the pour to the cup.
-   Judge: viewer or reader panel for physics; samples for level continuity.
+   Judge: the Gemini watching note for physics and level continuity.
 3. Hands and people. Ask: a hand placing the cup on a table, side
    view, the hand relaxed and still before and after. Goes wrong:
    fingers fuse or multiply. Check finger count and
    contact; hide the hands only after failed takes.
-   Judge: finger count in samples; hero shots: viewer or reader panel.
+   Judge: finger count and contact from the Gemini watching note.
 4. The place. Ask: wide shot of a counter at morning light, eye level,
    locked camera, shallow depth with warm practical lights soft in
    the background. Goes wrong: invented signage, melting edges.
-   Judge: frames for text and geometry; a real place needs the real
-   photograph (route-decision.md).
+   Judge: the watching note for text and geometry; a real place needs
+   the real photograph (route-decision.md).
 5. Texture detail. Ask: macro of crema, flaky crust or condensation
    on glass, top-down, soft overcast light, almost no movement.
-   Goes wrong: repeated patterns, plastic sheen. Judge: samples.
+   Goes wrong: repeated patterns, plastic sheen. Judge: watching note.
 6. The pack shot. The client's photograph, composited or held still
-   while light or steam moves (product-fidelity.md). Judge: label and
-   shape in every frame.
+   while light or steam moves (product-fidelity.md). Judge: the watching
+   note and code figures for label and shape throughout.
 
 ## Beauty (skincare, fragrance, cosmetics)
 
@@ -59,7 +55,7 @@ three to five seconds.
 2. The pour or the reveal. Ask: the cap lifting, or a drop forming
    and falling once, backlit, locked camera, very slow.
    Goes wrong: the bottle shape morphs, the cap fuses.
-   Judge: shape in every sample (product gate).
+   Judge: shape throughout, from the watching note (product gate).
 3. Hands and people. Ask: a hand touching the product, only wrist and
    fingers in frame, still. A face is a likeness and a model weakness:
    backs, profiles, partial crops, with consent on file.
@@ -79,8 +75,8 @@ three to five seconds.
 1. The garment in use. Ask: medium shot, fabric moving in a light
    breeze, backlit, slow motion feel, 50 mm, a plain studio wall.
    Goes wrong: the pattern shifts, seams and buttons morph.
-   Judge: pattern and colour against the reference; stability across
-   the length (scoring-sheet.md, line 9).
+   Judge: the watching note for pattern and colour against the
+   reference and stability across the length (scoring-sheet.md, line 9).
 2. The reveal. Ask: a locked frame, a garment or accessory enters the
    frame from the right, one move. Goes wrong: extra items appear.
 3. Hands and people. Ask: from the shoulders down, a walking step,
@@ -104,6 +100,6 @@ three to five seconds.
   real product; the steam is the part a model does well.
 - Beauty with a texture claim: the client's own photograph of the texture;
   a generated texture is a claim the product may not meet.
-- Fashion on a body: a likeness and a fit claim; the client's own
-  shoot, not a generated model.
+- Fashion on a body: a likeness and a fit claim; photographs or footage
+  the client supplies, not a generated model.
 - When two shots tell the same idea: the one with fewer moving parts.

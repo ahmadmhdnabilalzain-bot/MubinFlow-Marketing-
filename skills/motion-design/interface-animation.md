@@ -1,9 +1,5 @@
 # Interface and app walkthrough animation
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when animating a walkthrough of an app, a site or a dashboard:
 the cursor, taps, typing, scrolling, zooms and the moves between
 screens. Device frames and screen replacement are in
@@ -32,11 +28,12 @@ production `software-demos.md`).
    keys, tokens, passwords, session addresses, card and account
    numbers, national identity numbers, phone numbers, email addresses,
    addresses and real faces in avatars. Remove it at the source:
-   recapture with demo data (in a film, never rebuild). A blur or box laid
+   ask the client for a new capture with demo data (in a film, never
+   rebuild). A blur or box laid
    over a secret in a render is only acceptable when the flattened
-   file contains no readable pixels there, which the agent verifies on
-   sampled frames; a blind model viewer checks every frame of a capture that
-   once held live data (`held for machine check`). A secret that survives
+   file contains no readable pixels there, which code measures on
+   the frames; the watching note checks the whole of a capture that once
+   held live data (`held for machine check`). A secret that survives
    in any frame fails the piece whatever else is right.
 4. **Stay true to the product.** A rebuilt screen has the same
    layout, labels, order, icons and colours as the live one. It may
@@ -124,13 +121,11 @@ out in 6. Never on top of the element being demonstrated.
 
 ## Checks
 
-From code measures and the watching note (one at every state, plus first and
-last), and
-the spec:
+From code measures, the watching note and the spec:
 
 1. Every label equals the parity list.
-2. No secret or personal string (the agent reads the text it can see
-   in each sampled frame; a blind model viewer checks the capture).
+2. No secret or personal string (the watching note writes out the text
+   it reads at every state of the capture).
 3. Click point within 6 px of the target centre at each click frame.
 4. Hold on every state at least its reading time.
 5. Zoom factor times crop width at most the source width.
@@ -138,7 +133,8 @@ the spec:
 
 ## Worked mini-example
 
-Tharwa Advisory portal, 16:9, 30 fps, rebuilt. Demo company "Sample
+Tharwa Advisory portal, 16:9, 30 fps, rebuilt (a web page, not a film). Demo
+company "Sample
 Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
 (1480, 820) to the Submit button at (760, 540): distance 772 px, so 12
 + 26 = 38, capped at 36 frames, arc offset 10 per cent. Hover 6, press 6, ripple
@@ -156,7 +152,8 @@ Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
 ## Choosing
 
 - Capture or rebuild: capture for one hero moment that proves the real
-  product; rebuild for anything zoomed over 1.5 times, any piece that
+  product; outside a film, rebuild for anything zoomed over 1.5 times, any piece
+  that
   will exist in several languages, and any screen whose live data
   cannot be made safe. Mixed pieces rebuild everything but the hero.
 - Cursor or finger: a cursor for a desktop product and a dashboard; a

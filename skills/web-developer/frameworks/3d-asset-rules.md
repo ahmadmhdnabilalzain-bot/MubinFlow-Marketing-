@@ -51,8 +51,8 @@ Verified: 2026-12-14
    is killed by the browser.
 9. **Licence on every asset.** Model, texture, environment and font
    have their origin and licence written in the hand-off. A CC0
-   pack is used only after the owner allows it. Client-made or
-   team-made assets carry no such question. [judgment]
+   pack may be used freely when its licence file is kept with it. Client-made or
+   team-made assets need no licence file. [judgment]
 
 10. **UVs for the web.** Every baked map sits on its own non-overlapping
     UV layout (shared islands for tiled materials only); islands keep

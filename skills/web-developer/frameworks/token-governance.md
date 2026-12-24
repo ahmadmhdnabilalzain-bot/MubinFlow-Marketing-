@@ -69,7 +69,7 @@ written in the hand-over notes and matches the file.
 ## Failure modes
 
 - Two copies of the list, one in the design tool and one in code,
-  edited on different days. Catch: the weekly comparison.
+  edited on different days. Catch: the comparison before each handover.
 - A reference screenshot replaced to make a failing run pass. Catch:
   references change only with a version number.
 - A brand value "fixed" for contrast by changing hue. Catch: only
@@ -82,7 +82,8 @@ written in the hand-over notes and matches the file.
   type scale, spacing); light (one reader) for component-level values.
 - **Automated drift check, or a periodic audit**: automated on any site
   with more than one editor; a quarterly audit for a single-editor
-  site. Does not fit: a one-page site with no design file, where the
+  site (our own; a client's is theirs, 4rz). Does not fit: a one-page site with
+  no design file, where the
   CSS is the system.
 - **Version bump rule**: major when a token is removed or renamed,
   minor when one is added, patch when a value is corrected. Record

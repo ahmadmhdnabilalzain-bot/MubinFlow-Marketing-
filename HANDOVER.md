@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T17:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T18:16Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -9,9 +9,8 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 
 ## FREEZE (24 Dec, 16:20Z)
 
-The lead's own pushes cancelled most GitHub runs, so faults piled up. Until
-PR 69 is green and merged only mends of the main check are joined. Then the
-waiting branches join a few at a time, each run whole first.
+Until PR 69 is green and merged only mends of the main check are joined;
+then the waiting branches a few at a time, each run whole first.
 
 ## THE ORDER IN FORCE (5bh)
 
@@ -29,7 +28,7 @@ only, no film, no other model. All its reviews are open (5bl). Nothing
 goes live before his yes; he sees the opening first (5ad). Claude is
 Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cj)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ck)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -49,11 +48,8 @@ Sonnet 5.6 and Opus 5.6 only (5bm), account manager Sonnet (5bn).
 - Every selling price is 0 = not set yet; no figure, zero or "free" is
   ever stated (5ca). He names prices when the builds give real costs.
 - A product is shown by its strongest screen, examples from several
-  trades, never food alone (5ce). The app's whole look is remade later as
-  its own job (5cf); his two lists are its standard, whole in
-  `docs/standards/app-look-owner.md` and `-2.md`, as rules in
-  `app-look.md` and `app-look-2.md` (5cg, 5ch).
-
+  trades, never food alone (5ce). The app's look is remade later (5cf) by his
+  two lists: `docs/standards/app-look-owner.md`, `-2.md` (5cg, 5ch).
 - Screenshots of our apps are always English, on Arabic pages too (5ci).
   All three apps work in English and Arabic; English leads (5cj). But
   the Brokers code still parks Arabic: told to him twice; settle before
@@ -65,19 +61,21 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE. The nine reading lists (4,400 pages) are read, every
-   planted fault found. FINISHED with second read and stamps, waiting to
-   join: 1 227a9bb12 (2cYTFCscbr2E4ucPRM), 3 5c6ee03f2
-   (2eoUgwybSwkZRiLFGD), 5 1daec5103 (2fQLRa32M8JVuQtsTd), 6 df80f98c6
-   (2gs5YUAmDoho8sovVo), 7 30a633edc (2cbixMsK2Wgc8wdqtT). In second read:
-   2 d87559b2b, 4 ce5b721bd (2h7WxHfPn12mqUa2tE), 8 (2gGrFAmGhzRRxm4o16),
-   9 (2gjGjSDmQxdtjThhAn). STILL TO DO, found 17:09Z: 659 picture, film and
-   3D pages were mended by group only: judged one by one now by readings
-   5, 7, 4 (docs/verification/page-reading/visuals-659.md, parts A, B, C);
-   174 pages carry only an override line at the top: rewritten by
-   readings 6 and 1; 2gM1nS9LG5xqCTht5z then codes "no film from words
-   alone"; about 450 service pages: 2dakwh5asjG3Mb2v2x and
-   reading 3. 921 files had no valid stamp at 16:50Z on this branch.
+1. AUDIT, NOT DONE. All nine lists (4,400 pages) are read, every planted
+   fault found. Finished with second read, waiting to join: 1 c1d99b6b8,
+   3 5c6ee03f2, 4 eb623f325, 5 5d02cd7d1, 6 f7b317ff3, 7 30a633edc. In
+   second read: 2 (2eWRmhNfkH7PPhfbQG), 8 de8522b6b (2gGrFAmGhzRRxm4o16),
+   9 (2gjGjSDmQxdtjThhAn). The 174 override pages are rewritten. The "659"
+   were flagged LINES, all judged (a wrong figure given to him, corrected
+   17:47Z). Service pages: all 833 and 133 read.
+   STAMPS, 17:47Z: 921 files have no valid one here; joining every open
+   branch leaves 602: 407 free now (page-reading/left-407.md: A to 4, B to
+   5, C to 6, D to 7), 193 after their branches join, 2 deleted pages.
+   PROOF, 18:08Z: 60 approved pages drawn by lot, read afresh: 20 HAD A
+   REAL FAULT. The 11 missed kinds (page-reading/missed-kinds.md on
+   claude/w-reading-7) are hunted through all packs: part 1 reading 7,
+   2: 6, 3: 3, 4: 9, 5: 2. Then a new lot of 100; accepted at 3 faults or
+   fewer, else a whole second reading. Of the 407, parts C and D are done.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
@@ -90,10 +88,11 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
    - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 94,
      Marketing 93, Projects 98 (90 needed), 22.54 dollars spent. They
      join the site with the walk-in build; three small notes stay open.
-   - 2fSHW2wf5vguEizvWB `w-walk-in` 98af2a5a8: unfolds, walks, lands,
-     phone larger. Not equal to the pick yet: Projects plate (one Nano
-     Banana picture, 3 tries, 1.50 dollars), hinges let in, notch, satin
-     metal, edge light, floor. Trial folder exists, not sent to him.
+   - 2fSHW2wf5vguEizvWB `w-walk-in` 63a97771b: close to the pick. Left:
+     Projects plate by Nano Banana (tool judged beside the pick; then
+     2cdbKbznsfPMquDmZo runs it, 3 tries, 1.50 dollars), light too round,
+     bare frames in the walk, weight. Trial not sent to him.
+     The walk breaks half way and the phone is poor: nine mends sent 18:06Z.
    - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: HE REJECTED ALL ITS
      PICTURES (5ck). Page kept, pictures out, no new one until
      `w-picture-direction` (idea, studies, judge) stands.
@@ -104,43 +103,44 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 
 ## Other sessions
 
-- INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients`: a reply went from
-  336,000 to 53,000 tokens (1.38 to 0.10 dollars); four worst
-  practice clients scored 71, 52, 48, 46 (90 needed), 23 to 46 turns, 29
-  dollars over a limit of 25: paid runs stopped. Four mends for all
-  clients and a hard spend stop are in (837f6f7a0). Next: working days
-  shown before payment (none set = cannot be paid), then ONE paid talk
-  (mina, 5 dollars); the other three only if it reaches 90.
+- INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients` 11f599429: mina
+  scored 46, 33, 46 (90 needed). Being split: one agent only talks (one
+  page of rules), a silent one keeps records; one blind pair on mina next.
 - CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` 097f4b1e1: proved in a
-  browser with real agents from hello to the approved list; resend for
-  files and the server kill left. NOT joined.
+  browser with real agents from hello to the approved list. Resend and server
+  kill proved with stand-ins; web suite running. NOT joined.
 - WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website` joined, every road
   closed; now 48 hours' silence for social only (4ry), ads, paid by order.
-- NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`: first
-  list closed (c2f595635); web blocks, starters, leftovers and the social
-  design kit (scribble, arrow, burst, mirror) not started at 17:08Z.
-- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` b02b4b7ed;
-  now a rival study in the social order, which had none, and the city.
+- EVERY PICTURE DIRECTED (5ck): 2gsfX1rT8jXLYNxqnp `w-picture-direction`:
+  none of ten picture roads gave the writer a studied example; idea,
+  studies and judge go in front of all. His 21 films are NOT studied in
+  the pool: ASKED 17:22Z whether Flash may study ATELIER, 2 dollars at
+  most. No answer yet: nothing is watched.
+- NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`
+  b450873b0: backgrounds and social drawings out; now the 16 stock social
+  layouts out of the pool, web blocks, starters.
+- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator`: true cost
+  shown before each paid call (NO spend stop: 4ui, 4ys); local rivals by
+  Google search.
 - AD WORDS READ BY MEANING: 2gQmW6yyiYjLi8YcB7 `w-meaning-check`
-  5744bd365, six points left.
-- RUBRICS: 2h15W48oRRzPv1Gu9j `w-rule-order` joined; the review step must
-  now score by them.
-- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`; the web app must run the
-  same watch as the practice chats. UPLOADS AND RED LIST:
+  99c2822e4: five of six points done, suites being compared.
+- RUBRICS: 2h15W48oRRzPv1Gu9j `w-rule-order`: a score per line, 90 or
+  back; five client documents still leave without a scored pass, on it.
+- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today` 9f5cf1e3c: the web
+  app runs the same watch as the practice chats. UPLOADS AND RED LIST:
   2fcmHqKT2ComYMwMTz `w-red-tools-2` joined; now the tools shards.
-- Closed: hunt-content, prompt-door, real-material, opened-sources (62
-  source entries stay marked unverified).
 
 ## Code
 
 - Pull request 69 is red: 14 of 32 parts on 40472db232. red-tools-2
-  (2fcmHqKT2ComYMwMTz) sends one head about 17:40Z with hunt-website
-  35e814b03 (front-walk 15 of 15); website-launch is with 2dA6. Then one
-  full run without a push in between; merge when green (4bb).
+  (2fcmHqKT2ComYMwMTz) 90a648360 runs all parts; its test edits are read and
+  accepted by the lead (18:15Z). Browser files (signup, journeys, Arabic
+  screens): 2ciitCvbN4zt2nGcSD d4ccf3097. website-launch: 2dA6 24c7b206c.
+  Then one full run without a push in between; merge when green (4bb).
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - OPEN: adsListen, adsCommerce joined nowhere; a film's music.
-- Never join `claude/w-measured-costs` (public repository).
+- Never join `claude/w-measured-costs`. 62 source entries stay unverified.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 

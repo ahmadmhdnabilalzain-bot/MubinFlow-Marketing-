@@ -1,8 +1,5 @@
 # Camera and lens language
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read to choose sensor size, focal length, lens family, aperture and
 camera movement for a shot, and to turn the choice into words a video
 model obeys. Light: [light-design.md](light-design.md). Size and angle:
@@ -121,7 +118,7 @@ A family is chosen once for the film; change it only for a reason
   product work that needs crisp edges. [judgment]
 - Probe, macro and tilt-shift: texture close-ups (grain of leather,
   steam on a cup); a tilt-shift gives miniature depth. Always a
-  composite or filmed route; models do not hold them reliably.
+  composite or client-supplied route; models do not hold them reliably.
   [judgment]
 
 Choose by brief: heritage or craft brand: Cooke-type or vintage;
@@ -138,7 +135,7 @@ One move per shot. Done when the reason is writeable in four words.
 - Dolly or track: the camera travels with the subject; speed matches
   the subject's. A push-in from wide to medium takes 3 to 5 seconds.
 - Crane or drone: reveal and scale. A 6 to 10 second rise; a drone
-  needs a permit in the UAE (see uae.md).
+  file the client supplies needs a UAE flight permit (see uae.md).
 - Rack focus: a shift of attention; one change in a shot, 0.5 to 1.5
   seconds. Needs a lens with a long focus throw. [judgment]
 - Whip pan and crash zoom: effect moves; once in a film, never in
@@ -170,8 +167,8 @@ the order of a prompt. This file gives the translation.
 - Sensor and format: "35 mm film look", "large-format look"; these
   steer grain and softness only; they do not change the real frame.
 - Routes: a rack focus, a handheld run, a whip pan and a full orbit
-  smear in most families. Plan these as a composite, or a filmed shot,
-  or cut them in the edit (generation-specialist `playbooks/
+  smear in most families. Plan these as a composite, or a client-supplied
+  shot, or cut them in the edit (generation-specialist `playbooks/
   composite-or-generate.md`). [judgment]
 
 ## When the standard move is wrong
@@ -181,7 +178,8 @@ the order of a prompt. This file gives the translation.
 - A long lens for a small room: no distance exists. Use 25 to 32 mm
   and place the subject, or build the room as a plate.
 - Shallow focus for a product with a label: the label softens.
-  Stop down to T4 or deeper, or shoot a focus stack.
+  Ask for deep focus with the label sharp, or use the client's pack
+  photograph.
 
 ## What to check first when a shot looks wrong
 
@@ -193,8 +191,7 @@ the order of a prompt. This file gives the translation.
 ## Camera settings, read from the maker today (2026-12-14) [S12710]
 
 ARRI's own pages for the two cameras this file names. A producer
-writes these into the camera brief; the rental house confirms its
-own body and firmware.
+uses these to word a look or to read a file the client supplies.
 
 - ALEXA 35: Super 35 sensor, 4608 x 3164 photosites, 27.99 x 19.22 mm,
   6.075 um pitch; 0.75 to 120 fps depending on format; 17 stops of
@@ -206,27 +203,26 @@ own body and firmware.
   degrees; ARRIRAW or ProRes 4444 XQ, 4444, 422 HQ. Its S35 modes
   (3.4K 3:2, 3.2K 16:9, 2.8K) crop the sensor; a lens made for S35 may
   vignette on the LF open gate.
-- Read-out rule: choose the recording mode for the delivery frame
-  first (16:9, 2.39:1, 1:1), then the lens whose image circle covers
-  it. A 2.39:1 mode on the LF is 4448 x 1856, so the crop is already
+- Read-out rule: check that a supplied file's recording mode suits
+  the delivery frame (16:9, 2.39:1, 1:1). A 2.39:1 mode on the LF is 4448 x
+  1856, so the crop is already
   in the sensor, not in the edit.
-- Base EI 800 is where noise and range are balanced; going to EI 3200
-  buys about two stops of light and costs shadow detail. Rate
-  the shot in the dark by what the client will accept, then test.
+- Base EI 800 is where noise and range are balanced; EI 3200
+  costs shadow detail, so expect that in a dark supplied file.
   [judgment]
-- A phone or mirrorless body is a different brief: check its own
-  page for sensor size, rolling shutter and log profile before
-  quoting a look.
+- A file from a phone or mirrorless body is a different case: check
+  its maker's page for sensor size, rolling shutter and log profile
+  before matching a look.
 
 ## Traps
 
 - Quoting a focal length across sensors without the field of view.
-- Choosing a lens family after the camera is booked: the rental list
+- Choosing a lens family after the first shot is generated: that shot
   then decides the look. Fix the family in the look book first.
 - Writing "35 mm" in a prompt and expecting a measurement.
-- Open gate on a vertical film: the frame is thrown away at export;
-  pick the mode that frames 9:16 when held on its side.
-- Anamorphic booked for a social-only job.
+- A wide frame for a vertical film: the sides are thrown away at
+  export; generate 9:16, or ask the client for a 9:16 file.
+- Anamorphic chosen for a social-only job.
 
 ## Choosing
 
@@ -234,15 +230,14 @@ own body and firmware.
   and people films that need warm skin. Not a product that needs
   hard edges at every corner: use a modern spherical set.
 - **Large format with a modern spherical set** fits a luxury or
-  landscape hero where depth falls off gently. Not a small room or
-  a tight budget: the lens set and the media cost more, and the depth
-  is too thin for a moving subject.
+  landscape hero where depth falls off gently. Not a small room: the
+  depth is too thin for a moving subject.
 - **Anamorphic** fits a cinema or wide-screen brief for 2.39:1. Not a
   9:16 post, as the squeeze and flare are lost in the crop.
 - **Vintage** fits period and nostalgia. Not a regulated or
   precision product: the soft corners read as a fault.
-- **Generated look only** fits a brief with no shoot day; it fits no
-  brief that promises a real place.
+- **Generated look only** fits a brief with no client footage; it fits
+  no brief that promises a real place.
 
 ## Sources used in this file
 

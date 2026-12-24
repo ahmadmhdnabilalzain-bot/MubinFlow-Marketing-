@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A brief has a fight, a crash, a chase or a collapse: something large
@@ -28,8 +24,9 @@ platform length.
 1. Name the driver: action, by
    [one cut-point rule](../frameworks/cut-point-rule.md). If a track
    with beats leads, use that playbook and stop here.
-2. Write each shot's head and tail in one line: what is on screen in its
-   first and last 12 frames, where the carried element sits, which side
+2. Write each shot's head and tail in one line from the Gemini watching
+   note: what is on screen in its first and last 12 frames, where the carried
+   element sits, which side
    the two parties are on. Done when 2 lines a shot exist.
 3. Mark the cut type for each join, from this list only: on action; in
    dust or another element; on a sound hit; on scale; during a swing. A
@@ -50,8 +47,9 @@ platform length.
 7. Check the line: the two parties keep their sides across every cut,
    unless a shot says it crosses. Done when each join has "left" or
    "right" written for each party.
-8. Check the carried element in the last 12 frames of each outgoing shot
-   and the first 12 of the next. Done when none is missing; if one is
+8. Check in the Gemini watching note that the carried element is in the
+   last 12 frames of each outgoing shot and the first 12 of the next. Done when
+   none is missing; if one is
    missing, trim the head or tail inside the window, or ask for a shot
    with [clean frames and shot request](clean-frames-and-shot-request.md).
 9. Write the end: the last figure leaves, the frame is held about 1 s, the
@@ -74,7 +72,8 @@ platform length.
 ## Quality gate
 
 Every join has a type; no two joined shots have the same size; the party
-sides are written; the carried element is in both frames of each join;
+sides are written; the watching note reports the carried element on both sides
+of each join;
 each hit has a frame offset; the end holds an empty frame of 12 frames
 or more.
 

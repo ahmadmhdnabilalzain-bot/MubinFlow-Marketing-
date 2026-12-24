@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a piece could be made from the product's own motion
 templates in `packages/motion-html`, before choosing between a
 template and a piece built for the job, and when a template render
@@ -89,8 +85,9 @@ for a paragraph; wrong over a face.
 never the lead (pattern 2): it enters after the person has begun
 to speak, sits inside the platform's safe zone
 ([platform-specs](../platform-specs/SKILL.md)) and leaves before
-the cut. Judge it on the longest real name and on an Arabic name,
-and on its tenth appearance in a series.
+the cut. Test it with the longest real name and with an Arabic name,
+by code measures and the watching note, and plan for its tenth appearance
+in a series.
 
 **Captions.** The words as spoken, timed to speech; timing and
 line rules are in [video-editing](../video-editing/SKILL.md).
@@ -122,7 +119,7 @@ a reason to bend the template. Report it instead.
 
 A 16:9 strap sits low and wide; in 9:16 the same strap must clear
 the platform's interface and usually stacks; in 1:1 it shortens.
-Check each ratio on its own frames
+Check each ratio on its own render, by code measures and the watching note
 ([vertical-composition.md](vertical-composition.md)). A passing
 16:9 render says nothing about the 9:16 one.
 
@@ -139,19 +136,20 @@ evidence first ([measuring-a-render.md](measuring-a-render.md)):
    same frames. If it does not, something reads a clock or an
    unseeded random ([in-code.md](in-code.md)), and no other
    finding can be trusted.
-3. **The settled frame.** Sample the frame where each element has
-   come to rest. Everything is inside the safe zone, the longest
-   text fits, the mark is untouched, and the accent appears once.
+3. **The settled state.** Code measures the frame where each element
+   has come to rest and the watching note reports on it: everything is
+   inside the safe zone, the longest text fits, the mark is untouched,
+   and the accent appears once.
 4. **Arabic.** Read the Arabic back from the settled frame with
    the product's Arabic check: joined letters, right-to-left
    order, digits and Latin names in place. A font that fell back
    shows here first; the font file must ship with the piece
    [S52].
-5. **Frames in motion.** Sample the middle of each move: one
+5. **Motion.** The watching note reports on each move: one
    lead, nothing clipped, no element crossing a face or the
    mark.
-6. **What frames cannot settle.** Smoothness and feel are marked
-   `viewer-or-check`, never asserted from stills.
+6. **What measures cannot settle.** Smoothness and feel come from the
+   watching note, marked `viewer-or-check`, never asserted from figures.
 
 What a pass means: the render is what was specified. It does not
 mean the piece is good. Whether it should exist, and whether it

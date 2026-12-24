@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read with [take in the assets](take-in-the-assets.md). That playbook is
 the intake; this one says what the generation side hands over, what you
 check before the first cut, and how a fault goes back. Source: the
@@ -17,8 +13,8 @@ playbook, step 6 (read-only; this pack copies no rule from it).
 1. The clip file at the delivery size, with the model, the settings and
    the attempt number (1 or 2) from the generation plan.
 2. The accept rows signed by the `quality-reviewer`: frame 0 and the
-   last frame checked against the master where the clip is an edit or a
-   reframe of one.
+   last frame checked against the master, by code and the Gemini
+   watching note, where the clip is an edit or a reframe of one.
 3. The spend note: tool, model, reason, and "sample" or "batch".
 4. The retention date. Generated files are kept seven days after the
    request, then deleted; the host stores only the accepted assets, so
@@ -34,8 +30,9 @@ named.
 
 ## What you check before cutting
 
-1. Frame 0 and the last frame, at full size, against the master where
-   the clip is an edit or a reframe. A difference is a fault, not a
+1. Frame 0 and the last frame against the master, by the code figures
+   and the Gemini watching note, where the clip is an edit or a reframe. A
+   difference is a fault, not a
    style. [judgment]
 2. Motion promised, motion delivered. If the brief promises motion,
    never swap in a still with a slow zoom to cover a weak clip. Tell
@@ -59,14 +56,14 @@ named.
    Cut first when a cut can hide it.
 2. A return is one message to the Creative Director, never straight to
    the maker or the generation specialist. It names: the clip id and
-   attempt, the fault, the frame range, a still of frame 0 and of the
-   first bad frame, what the edit tried, and the plan's attempts left.
+   attempt, the fault, the frame range, the watching note's line on the
+   fault, what the edit tried, and the plan's attempts left.
 3. The generation side asks again at the chosen model and the delivery
    size. No cheaper trial, no step down. A return spends one of the
    asset's 1 or 2 attempts and money already reserved.
 4. A moderated or failed request is not charged; do not plan on it.
 5. When the attempt count is spent, the Director decides: cover with a
-   cut, drop the shot, or take more money to the managing director.
+   cut or drop the shot.
 6. Log the return under the same shot. The old entry stays.
 
 ## Quality gate
@@ -76,7 +73,8 @@ six counts are answered; every return carries frame numbers.
 
 ## Failure modes
 
-- Trusting the reviewer's accept and skipping frame 0 and the last frame.
+- Trusting the reviewer's accept and skipping the check of frame 0 and
+  the last frame by code and watching note.
 - Returning a shot you could have cut around.
 - Asking the maker's tool directly for a retake.
 - Losing a clip because the host deleted it after seven days.

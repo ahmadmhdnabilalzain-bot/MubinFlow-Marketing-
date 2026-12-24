@@ -2,24 +2,20 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when something must stay attached to a moving feature, a shaky
 shot must be steadied, a thing must be removed from a shot, or a
 camera artefact must be repaired. Hand work (difficult tracks,
 cloning through a moving camera) is not done; the agent specifies,
-checks, and cuts the shot or re-shoots where tracking fails.
+checks, and cuts the shot or regenerates it where tracking fails.
 
 Fits: something that must stay attached to a moving feature, a shaky shot to
 steady, a thing to remove from a shot, or a camera artefact to repair.
 
 Not for: hand work such as difficult tracks or cloning through a moving
-camera; the agent specifies, checks, and cuts or re-shoots instead.
+camera; the agent specifies, checks, and cuts or regenerates instead.
 
-**No shoot is sold.** "Reshoot" here means asking the client for a new
-take of their own footage, or generating the shot.
+**No shoot is sold.** Where a shot cannot be repaired, regenerate it, cut
+around it, or ask the client for another file of their own.
 
 ## Choose the tracker
 
@@ -34,8 +30,9 @@ take of their own footage, or generating the shot.
 
 Tracker input: a feature with strong contrast and stable shape, a
 search area wider than the largest per-frame move (1.5 times it), a
-template that fits within the feature. Look at the confidence per
-frame, and stop and review any frame under the tool's threshold.
+template that fits within the feature. Read the confidence per
+frame in the tool's figures, and treat any frame under the tool's
+threshold as a loss (below).
 
 ## What goes wrong, and the number to check
 
@@ -67,7 +64,8 @@ unnatural where the original panned.
    shake of 60 px on a frame 1080 pixels
    wide needs 11 per cent; over 12 per cent the
    picture softens and graphics placed afterwards may shift. [judgment]
-   Reject footage that needs more; reshoot with a stabiliser.
+   Reject footage that needs more; regenerate the shot, cut around it, or
+   ask the client for a steadier file.
 4. Stabilise before adding graphics, never after.
 5. Warp-based stabilisers in desktop tools also repair parallax and
    can warp edges; such behaviour is `[unverified]` here, and a blind
@@ -77,16 +75,17 @@ unnatural where the original panned.
 
 A sensor that reads its picture line by line exposes lines at slightly
 different times, so moving subjects or a moving camera give skew (a
-lean) and wobble (the jello effect on vibration) [S39]. Diagnose from
-frames: a vertical edge (a door frame) that leans while the camera pans
+lean) and wobble (the jello effect on vibration) [S39]. Diagnose from the
+Gemini watching note and code measures: a vertical edge (a door frame) that
+leans while the camera pans
 and straightens when it stops; edges that wave in handheld telephoto
 shots. Measure the lean of a vertical edge in degrees across the pan:
 more than 1 degree is visible. [judgment] Repair needs the sensor's
 readout time or an estimate by the tool; set the tool's rolling-
 shutter correction before stabilising, not after. A heavy repair
 leaves its own wobble: say so and run the corner and wobble measures (`automated
-check`). Prevention is cheaper: a locked camera, a slower pan, a
-gimbal.
+check`). Prevention is cheaper: ask for a locked camera or a slow pan
+in the generation prompt.
 
 ## Clean plates and object removal
 
@@ -94,7 +93,8 @@ A **clean plate** is a version of the shot without the unwanted thing.
 Climb this ladder from the cheapest:
 
 1. **Reframe or crop** it out (check the output size).
-2. **Reshoot** a clean plate: same camera, same light, 5 to 10 seconds.
+2. **Ask the client** for a clean plate they already hold (same camera,
+   same light, 5 to 10 seconds).
 3. **Patch from other frames** on a locked shot: take the clean
    background from a frame where the object was elsewhere and
    place it by the track.
@@ -107,8 +107,8 @@ Climb this ladder from the cheapest:
 Checks on the patched area from the frame-difference series: on a
 locked shot the patch region's frame-to-frame difference matches its
 neighbour's within 1 percentage point (a boiling patch has more);
-a still frame of the patch at 100 per cent shows no repeated texture
-tile. Grain on the patch matches the plate (compositing basics).
+the Gemini watching note reports no repeated texture tile in the
+patch. Grain on the patch matches the plate (compositing basics).
 
 ## Rules for logos and people
 
@@ -142,7 +142,7 @@ is clear; the agent flags it.
   screen or a sign. Pick the cheapest that holds for the whole shot.
 - Track a shot against reframe the shot: fits a short, clear track.
   When the feature leaves frame, blurs or is covered, cut the shot
-  shorter or re-shoot.
+  shorter or regenerate it.
 - Stabilise lightly (smooth the move, keep some drift): fits a
   hand-held shot you want to feel real. Heavy stabilise crops 5 to
   10 per cent of the frame and warps the edges; allow for the crop
@@ -151,7 +151,7 @@ is clear; the agent flags it.
   a locked camera; painting fits a short or static shot. A moving
   camera with a moving subject: say it needs hand work and decline.
 - Rolling shutter repair: fits a fast pan on a phone; check the result
-  at full size.
+  with the watching note and code measures.
 
 Traps: a track that slips in the last 10 frames; removing a logo or a
 person without the right to; trusting a track judged only at quarter

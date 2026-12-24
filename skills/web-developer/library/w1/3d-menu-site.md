@@ -7,7 +7,7 @@ the budget covers a model for each dish (or for the hero dishes).
 prices in AED, allergen notes; photographs of each dish from several
 sides; the ordering route (WhatsApp, delivery app link, booking); the
 brand file; the languages.
-**Output**: a live menu page with the quality gate below passed, a
+**Output**: a menu page in the zip with the quality gate below passed, a
 build file, and the sizes and timings printed in the build log.
 
 Methods are in [R3F patterns](3d-r3f-patterns.md),
@@ -104,7 +104,7 @@ with eight signature dishes and a WhatsApp order line. Prices in AED.
 Brief decisions: models for four dishes (a whole grilled hammour on
 rice, a layered umm ali pudding, a dates and luqaimat platter, a
 camel-milk coffee set) and flat cards for harees, machboos and two soups
-(`هريس`, `مچبوس`: harees, machboos). Engine: three.js through R3F, since
+(`هريس`, `مجبوس`: harees, machboos). Engine: three.js through R3F, since
 the page keeps a basket count and the Arabic and English text in React
 state. Budgets: 18,000 triangles and 1 MB per model after meshopt;
 textures at 1024, ETC1S colour, UASTC packed.

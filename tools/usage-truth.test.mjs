@@ -9,8 +9,8 @@ import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import {
-  gatedFetch, readUsage, readUsageRaw, spentUsd, UsageRefusal, withUsage,
-  writeCap,
+  gatedFetch, readUsage, readUsageRaw, spentUsd, UsageRefusal,
+  withUsage, writeCap, readFlags,
 } from "./lib/usage.mjs";
 
 const NEON = "https://mf-gemini-relay.mubinflow.workers.dev/"
@@ -105,25 +105,25 @@ test("a 524 and a 5xx are held at the full likely cost", async () => {
   }
 });
 
-test("a call whose worst case passes the cap is refused unsent",
+test("4ys: a call whose worst case passes the figure goes, flagged",
   async () => {
     writeCap(dir, 0.2);
     let sent = 0;
     globalThis.fetch = async () => { sent++; return answer({})(); };
     // 100 tokens in, 14 000 out: expected ~0.03, worst 0.21
-    await assert.rejects(call(14_000), UsageRefusal);
-    assert.equal(sent, 0);
-    await call(10_000);
+    await call(14_000);
     assert.equal(sent, 1);
+    assert.match(readFlags(dir)[0].why, /may cost up to/);
   });
 
 test("a call with no output limit is held at the model's ceiling",
   async () => {
     writeCap(dir, 0.5);
     globalThis.fetch = answer({});
-    const bare = withUsage({ job: "INT-truth", step: "s",
+    await withUsage({ job: "INT-truth", step: "s",
       role: "ai-visibility", root }, () =>
       gatedFetch(NEON, { method: "POST", body: JSON.stringify({
         contents: [{ parts: [{ text: "hi" }] }] }) }));
-    await assert.rejects(bare, /may cost up to/);
+    assert.match(readFlags(dir)[0].why, /may cost up to/);
   });
+

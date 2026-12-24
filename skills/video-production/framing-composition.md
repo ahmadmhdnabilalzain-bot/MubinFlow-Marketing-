@@ -1,8 +1,5 @@
 # Cinematography: framing and composition
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read when planning what is in the frame: shot sizes, where the
 subject sits, how to frame for vertical and horizontal, and how to
 frame a product, food, an interior or a person. The agent writes the
@@ -17,14 +14,14 @@ Verified: 2026-12-06. Craft in this file is judgement taught by working
 cinematographers; every rule below is [judgment] unless a source tag
 says otherwise. Only phone facts carry a source.
 
-## What the agent does and what a person does
+## What the agent does
 
 - Agent: names the size, angle, subject position and what must stay
-  clear of the frame edges, for every shot. It can look at one still
-  from the shoot and say which fault in the last section it shows.
-- Person: holds the phone, checks the frame on screen, moves their
-  feet. Never ask a person to "make it cinematic"; give one size, one
-  height, one distance.
+  clear of the frame edges, for every shot. It can look at one still we
+  generated, or read the watching note on a film, and say which fault in
+  the last section it shows.
+- Prompt: never write "make it cinematic"; give one size, one height,
+  one distance.
 
 ## Shot sizes and what each is for
 
@@ -69,12 +66,12 @@ only. [judgment]
 - Eyeline: for a person who speaks to the viewer, the lens is the
   eyeline. For an interview, a person looks just beside the lens at
   the interviewer. Done when the viewer never sees the eyes flick
-  down to a script; put the script on or at the lens (see
+  down to a script; name the lens as the eyeline in the prompt (see
   [talking-head.md](talking-head.md)).
 - Camera height: at eye level for trust and equality; slightly below
   for authority or a hero product; above for smallness or an overview
-  of a table of food. Do not shoot a face from below the chin on a
-  phone held at the chest; hold at eye level or raise the phone.
+  of a table of food. Do not frame a face from below the chin; ask
+  for eye level.
   [judgment]
 - Two people in one frame: keep the eyeline of both on the same side
   of the lens across cuts (the 180 degree line, not to be confused
@@ -103,16 +100,16 @@ third and give it room to look into.
 ## Depth, layers, leading lines
 
 - Three layers: a foreground element (out of focus or a shape at the
-  edge), the subject, and a background that does not compete. A phone
-  shows depth by distance, so put the subject a step away from the
-  wall. [judgment]
+  edge), the subject, and a background that does not compete. Depth reads
+  by distance, so place the subject a step away from the wall. [judgment]
 - A cluttered background costs more than any other fault on a phone;
-  move the subject before moving the camera. Done when nothing in
+  regenerate with a plain one, or ask the client for another
+  file. Done when nothing in
   the background touches the subject's head or looks like it grows
   from their shoulders.
 - Leading lines (a counter edge, a corridor, a road) point at the
-  subject. Use verticals and edges only if they are straight: tilt
-  the phone less, and keep the phone level or lines lean.
+  subject. Use verticals and edges only if they are straight: keep
+  the camera level or lines lean.
 - Frames within frames (a door, a window, a shelf) hold attention on
   a person in a busy space.
 
@@ -122,35 +119,35 @@ Sizes, ratios and safe zones for each placement (9:16, 4:5, 1:1,
 16:9) are in [platform-specs](../platform-specs/SKILL.md); this file
 decides only how to frame.
 
-- Decide the main shape before the shoot and write it in the shot
+- Decide the main shape before generating and write it in the shot
   list. Phones favour vertical; websites, presentations and long
   video favour horizontal. [judgment]
-- Shoot the vertical master first if most views are on phones; keep
+- Make the vertical master first if most views are on phones; keep
   everything that matters inside the platform's safe zone. [judgment]
 - Framing once for two shapes: a 9:16 crop of a 16:9 frame keeps
   about 32 per cent of the picture (its width is 9/16 of the frame
   height, against the full 16/9 width), so the subject must sit in the
-  centre third and the action must stay inside it. Shoot wide, 4K
-  where available, subject centred, and mark the centre third on the
-  screen. State "frame once, deliver both shapes" in the brief.
+  centre third and the action must stay inside it. Generate or ask
+  for a wide file at up to 1080p, subject centred in the middle
+  third. State "frame once, deliver both shapes" in the brief.
   [judgment]
-- A vertical clip shot for 9:16 and cropped to 16:9 keeps a thin
-  strip of the picture; do not plan it. Shoot the shape you deliver,
-  or two clips.
+- A vertical clip made for 9:16 and cropped to 16:9 keeps a thin
+  strip of the picture; do not plan it. Generate the shape you
+  deliver, or two clips.
 - Never letterbox a horizontal master into a vertical edit: reframe or
-  reshoot ([video-editing](../video-editing/SKILL.md) owns the
+  regenerate ([video-editing](../video-editing/SKILL.md) owns the
   reframe).
-- A person who shoots horizontal on a phone for a vertical output
-  keeps only about 32 per cent of the pixels; tell them to rotate the
-  phone.
+- A horizontal client file used for a vertical output keeps only about
+  32 per cent of the pixels; ask for a vertical file or generate the
+  shot.
 - Copy space for a banner: when the clip also feeds a wide web banner,
   put the subject to one side of the 16:9 frame (a third) and leave
   the other side clear of faces and detail for the headline;
-  for 9:16 keep the subject centred. Tell the person which version
+  for 9:16 keep the subject centred. State which version
   leads, and mark "copy side: left (or right)" in the shot row.
   [judgment]
 
-## Cuts, screen direction and shooting for the edit
+## Cuts, screen direction and planning for the edit
 
 - Screen direction: if a subject leaves frame right, the next shot
   has it entering from the left. Moving the other way reads as turning
@@ -161,20 +158,20 @@ decides only how to frame.
   screen direction. Cross only with a neutral shot between.
   [judgment]
 - Matching action: cut on the movement (a hand reaches in the wide, the
-  hand arrives in the close). Shoot the action twice, from each size,
-  so the position of the hand matches. [judgment]
+  hand arrives in the close). Generate both sizes from the same
+  action line, so the position of the hand matches. [judgment]
 - Parallax and foreground: a move past a foreground object (a plant,
   a door frame, a bottle) shows depth better than a move across a flat
-  wall; with a phone, slide the phone a hand's breadth past a near
+  wall; in a prompt, ask for a short slide past a near
   object. [judgment]
 - Lens compression on faces: a longer lens from further back
   flattens and slims the face; a wide lens close enlarges the nose
-  and forehead. For people use the 2x camera from about 1.5 metres
+  and forehead. For people ask for a longer lens from about 1.5 metres
   ([camera-movement-and-lenses.md](camera-movement-and-lenses.md)).
   [judgment]
-- Shoot for the edit: hold each shot three seconds before and after
-  the action, shoot a wide, a medium and a close of every beat, and a
-  cutaway; leave the end of each take clean. Handles and coverage:
+- Plan for the edit: give each shot spare time before and after the
+  action, plan a wide, a medium and a close of every beat, and a
+  cutaway; end each shot clean. Handles and coverage:
   [storyboards-and-shot-lists.md](storyboards-and-shot-lists.md).
   [judgment]
 
@@ -192,8 +189,8 @@ decides only how to frame.
 - Modesty and settings: frame people, especially women in home
   settings and Ramadan scenes, to the level the person agreed in the
   consent form ([permits-and-consent.md](permits-and-consent.md)).
-  Do not frame a close-up the person did not approve. Shoot food and
-  drink scenes in Ramadan daylight hours away from public view
+  Do not frame a close-up the person did not approve. Show no food or
+  drink in public view in a Ramadan daylight scene
   ([preproduction.md](preproduction.md)).
 
 ## Subject recipes: the two or three compositions that work
@@ -206,8 +203,8 @@ decides only how to frame.
 2. In-hand, medium close-up: a hand holds it at the angle of use.
    Why: scale and touch, proof that it fits a life.
 3. Detail insert: the texture, the closure, the label, with a
-   shallow field (phone portrait mode on, or the phone close with the
-   background far). Why: quality is felt in the detail.
+   shallow field (subject close, background far and
+   soft). Why: quality is felt in the detail.
 
 Fault: a wide shot of a shelf. The product is a few pixels.
 
@@ -231,8 +228,8 @@ no clean sleeve or with a visible watch on a brand that avoids it.
    background. Why: tells the lifestyle without showing mess.
 3. Walk-through reveal: see movement notes; start at the door.
 
-Fault: tilted phone, ceiling-heavy frames, an unmade scene,
-a mirror that shows the camera person.
+Fault: tilted camera, ceiling-heavy frames, an unmade scene,
+a mirror that shows a camera or an unplanned person.
 
 ### People (staff, founder, customer with consent)
 
@@ -249,23 +246,24 @@ Fault: a face too close on a wide lens, a person in front of a window
 
 ## Common faults and fixes
 
-- Subject too small: move closer, do not zoom (digital zoom loses
-  detail). Done when the subject fills at least a third of the frame
+- Subject too small: regenerate closer, or ask for another file; a
+  heavy crop loses
+  detail. Done when the subject fills at least a third of the frame
   height in a close shot.
 - Cut-off at joints: do not crop a person at the wrist, knee or neck;
   crop between joints. [judgment]
-- Tilted horizon or leaning verticals: turn on the grid in the camera
-  settings and align a door frame to a line.
-- Busy background: move the person, close a door, change the angle so
-  a plain wall sits behind.
+- Tilted horizon or leaning verticals: straighten in the edit, or
+  regenerate with a level camera.
+- Busy background: regenerate so a plain wall sits behind, or ask for
+  another file.
 - Dead centre on every shot: put one in three on an off-centre
   composition.
 - Text in the interface zone: check with the safe zones in
   [platform-specs](../platform-specs/SKILL.md).
 - Mixed shapes: one clip in 16:9 inside a 9:16 edit with black bars
-  looks broken; shoot the right shape.
-- Mirror, glass and chrome showing the camera person or a reflection
-  of a logo: change angle or add a black card.
+  looks broken; make or ask for the right shape.
+- Mirror, glass and chrome showing a camera, a person or a reflection
+  of a logo: regenerate at another angle, or cut around it.
 
 ## Worked mini-example (fictional: Rimal Roastery, 20 second Reel)
 
@@ -277,8 +275,8 @@ alternate close, medium, insert, close. Done when no two neighbouring
 shots share a size and every shot has room for a caption below the
 subject.
 
-First check if footage disappoints: the subject size in the first
-frame, the background behind the head, then the horizon.
+First check if footage disappoints, from the watching note: the subject
+size at the opening, the background behind the head, then the horizon.
 
 ## Choosing
 
@@ -291,10 +289,10 @@ are in camera-movement-and-lenses.md.
 - A product that is the story: a close shot with the label side to
   camera, then one wide for place; not only close-ups, which give the
   edit nothing to cut on.
-- One shoot for a Reel and a website: frame once for both shapes, with
+- One film for a Reel and a website: frame once for both shapes, with
   the subject in the middle third; not a vertical crop of a wide that
   was framed for the edges.
 - Arabic on screen: read the frame right to left and mirror the lead
   room; not the English layout with swapped text.
-- Near alternative: shoot the vertical natively with a safe 16:9
+- Near alternative: make the vertical natively with a safe 16:9
   plan, when the brief is mostly social.

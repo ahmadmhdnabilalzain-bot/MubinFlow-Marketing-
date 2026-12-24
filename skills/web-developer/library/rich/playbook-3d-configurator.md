@@ -79,9 +79,11 @@ scene rung, a beacon and a launch record.
 All must hold; write the evidence beside each:
 
 - No scene byte before the poster paints (throttled trace).
-- Poster rung: LCP 2.5 s or less at the 75th percentile in the field;
+- Poster rung: LCP 2.5 s or less in our test runs on the phone profile (field
+  data is
+  the client's, 4rz);
   layout shift 0.1 or less; every option, price and link in HTML.
-- Scene rung: INP 200 ms or less at the 75th percentile; median frame
+- Scene rung: INP 200 ms or less in our test runs; median frame
   time under 33 ms on the emulated target phone, labelled so; no
   `webglcontextlost` in a ten-minute session; draw calls, triangles
   and texture MB inside the tier row.
@@ -91,10 +93,9 @@ All must hold; write the evidence beside each:
   easing; the screen reader line reads "not run".
 - Raw HTML of each URL names the product, the price from, the city and
   the call to action; JSON-LD parses and matches the page.
-- Both languages pass the same list.
+- Each chosen language passes the same list.
 
-A gate that fails twice moves the scene to a later release; the form
-and poster launch.
+A gate that fails twice makes the scene cheaper; the depth stays (5bb).
 
 ## Worked example (invented business)
 
@@ -115,9 +116,10 @@ Invented figures throughout; replace with the client's.
   mid tier; the 1.5 MB loop in the in-app browser of a paid social
   ad; the poster plus the HTML chooser for reduced motion and data
   saver.
-- Beacon after launch: share of visits per rung, p75 INP per rung,
-  context-loss count. If the first read shows the scene rung on a
-  minority of visits, the finding to the client is who saw the loop
+- Beacon (the client reads it after delivery, 4rz): share of visits per rung,
+  p75 INP per rung,
+  context-loss count. The guide tells the client that if the scene rung is on a
+  minority of visits, the question is who saw the loop
   (for example, paid social in-app visits), and the ad creative should
   show the loop. No figures are given; any would be invented.
 

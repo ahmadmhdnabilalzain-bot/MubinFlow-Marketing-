@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 Words: "keeps failing", "how many more tries", "stop".
@@ -15,7 +11,7 @@ request fails or is moderated. You hold, at most, one more attempt.
 
 ## Inputs
 
-The refusal with its rows, the result and its analysis (frames, shot
+The refusal with its rows, the result and its analysis (watching note, shot
 boundaries, measured sound, transcript, the viewer's report), the asset
 row, the [fault catalogue](../frameworks/fault-catalogue.md). The existing
 rules for the second attempt:
@@ -24,9 +20,9 @@ rules for the second attempt:
 ## Steps
 
 1. Read the refusal row by row and name each fault in the catalogue's words.
-   Done when each refused row has a fault name and a place (a frame, a time
-   range, a region). If a row is unclear, ask the reviewer for the frame; do
-   not guess.
+   Done when each refused row has a fault name and a place (a still, a time
+   range, a region). If a row is unclear, ask the reviewer for the time and
+   the watching note's line; do not guess.
 2. Find the cause class: the prompt (an ambiguity, two arcs), the reference
    (poor, conflicting, unrolled), the settings (wrong ratio, audio on, too
    long), the shot (a risk point the design missed) or the model (it cannot

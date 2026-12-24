@@ -14,6 +14,7 @@ import {
 } from './lib/step-loop.mjs';
 import {
   gatedFetch, lastRefusal, readUsage, UsageRefusal, withUsage, writeCap,
+  readFlags,
 } from './lib/usage.mjs';
 import { makePreview, readMark } from './lib/watermark.mjs';
 
@@ -236,7 +237,7 @@ const GEM = 'https://mf-gemini-relay.mubinflow.workers.dev/'
 const ASK = { method: 'POST', body: JSON.stringify({ contents: [{ parts: [
   { text: 'hello' }] }], generationConfig: { maxOutputTokens: 2000 } }) };
 
-test('4la: no job, no call; failed call recorded; cap holds', async () => {
+test('4la: no job, no call; failed call recorded; spend flagged', async () => {
   const real = globalThis.fetch;
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'u10-'));
   const dir = path.join(root, 'internal', 'INT-u10');
@@ -258,8 +259,9 @@ test('4la: no job, no call; failed call recorded; cap holds', async () => {
     assert.equal(l.outcome, 'error');
     assert.equal(l.costUsd, 'unknown');
     writeCap(dir, 0.0001);
-    await assert.rejects(as(() => gatedFetch(GEM, ASK)), /cap is USD/);
-    assert.equal(sent, 1);
+    await as(() => gatedFetch(GEM, ASK));
+    assert.equal(sent, 2);
+    assert.match(readFlags(dir).at(-1).why, /figure is USD/);
   } finally { globalThis.fetch = real; }
   const op = json('org/artifacts.json').artifacts.find((x) =>
     x.id === 'usage-report');

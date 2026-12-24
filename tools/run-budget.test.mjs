@@ -1,7 +1,7 @@
 process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // A live run's own budget (set by its caller, MF_RUN_BUDGET_USD or
-// `budgetUsd`) is kept by the gateway for the other vendors: a call that
-// would cross it is refused before it starts. It never refuses a Claude
+// `budgetUsd`) is watched by the gateway for the other vendors: a call that
+// would cross it is flagged and still runs (4ys). It never flags a Claude
 // call (LEDGER 4ui): a Claude call is logged, with its expected and
 // actual cost, and a call over its expectation is flagged.
 import { test } from 'node:test';
@@ -9,7 +9,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { gatedCommand, withUsage, writeCap } from './lib/usage.mjs';
+import {
+  gatedCommand, withUsage, writeCap, readFlags,
+} from './lib/usage.mjs';
 import { isUncapped } from './lib/claude-uncapped.mjs';
 
 function world(provider = 'anthropic') {
@@ -41,24 +43,20 @@ test('4ui: Claude is never capped, and a budget set refuses no Claude '
   assert.equal(calls.length, 8);
 });
 
-test('planted: several calls and a running total: a Gemini call that '
-  + 'would cross the budget is refused before it starts', async () => {
+const flags = () => readFlags(path.join(process.env.MF_JOBS_ROOT,
+  'internal', 'INT-run-budget'));
+
+test('planted: several calls and a running total: a Gemini call past the '
+  + 'budget runs and is flagged', async () => {
   const { call, calls } = world('google');
   const ctx = { budgetUsd: 0.5 };
   await call(ctx, 0.15, 0.2);
   await call(ctx, 0.15, 0.2);
-  // 0.4 spent + 0.15 estimated = 0.55 > 0.5: refused, never run
-  await assert.rejects(() => call(ctx, 0.15, 0.2),
-    /usage refused: .*run's budget is USD 0.5000/);
-  assert.deepEqual(calls, [1, 2]);
-  // a smaller call that fits is still allowed: 0.4 + 0.09 <= 0.5
-  await call(ctx, 0.09, 0.09);
-  assert.equal(calls.length, 3);
-  const lines = fs.readFileSync(path.join(process.env.MF_JOBS_ROOT,
-    'internal/INT-run-budget/usage.jsonl'), 'utf8').trim().split('\n')
-    .map((l) => JSON.parse(l)).filter((l) => l.outcome === 'ok');
-  const total = lines.reduce((a, l) => a + l.costUsd, 0);
-  assert.ok(total <= 0.5 + 1e-9, `spent ${total}`);
+  assert.equal(flags().length, 0);
+  // 0.4 spent + 0.15 estimated = 0.55 > 0.5: runs, and is flagged
+  await call(ctx, 0.15, 0.2);
+  assert.deepEqual(calls, [1, 2, 3]);
+  assert.match(flags()[0].why, /run's budget is USD 0.5000/);
 });
 
 test('the budget can come from the environment, for every other vendor',
@@ -67,8 +65,9 @@ test('the budget can come from the environment, for every other vendor',
     process.env.MF_RUN_BUDGET_USD = '0.3';
     try {
       await call({}, 0.15, 0.2);
-      await assert.rejects(() => call({}, 0.15, 0.2), /run's budget/);
-      assert.equal(calls.length, 1);
+      await call({}, 0.15, 0.2);
+      assert.equal(calls.length, 2);
+      assert.match(flags()[0].why, /run's budget/);
     } finally { delete process.env.MF_RUN_BUDGET_USD; }
   });
 

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 An asset of kind `film-from-still`. The plan names the accepted still in
@@ -51,11 +47,11 @@ anatomy](../frameworks/prompt-method.md); words:
    first fails read the
    [fault catalogue](../frameworks/fault-catalogue.md) before a second
    take. Every render counts.
-7. Write accept rows: the first frame equals the still; the product's shape
-   and label unchanged at the last frame; only the named things move; the
+7. Write accept rows: the film opens on the still; the product's shape
+   and label unchanged to the end; only the named things move; the
    ending state reached; sound as asked (see [accept
-   rows](../frameworks/accept-rows.md)). Done when each row is checkable on
-   the frames and the sound.
+   rows](../frameworks/accept-rows.md)). Done when each row is checkable from
+   the watching note and the code figures.
 
 ## Choosing
 

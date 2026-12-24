@@ -2,10 +2,6 @@
 
 Verified: 2026-12-23
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 The maker's whole guide is `docs/benchmarks/makers/video-happy-wan.md`
 and `-road.md`; they win over this recipe.
 
@@ -90,8 +86,8 @@ Layer 5, the Happy Wan dialect, supplies: `duration` up to 45 s; 1080p; ratio in
 `aspect_ratio`, not in words;
 audio on; up to 50 image references. Nothing else differs.
 
-Layer 6: a one-shot proof first; check each shot's first and last
-frame against the design block; redo one shot, not the sequence.
+Layer 6: a one-shot proof first; check each shot's watching note
+against the design block; redo one shot, not the sequence.
 Changing the product, the room or the length changes the spec only.
 
 ## Reference route for a stitched 45 s (read 2026-12-11)
@@ -126,7 +122,7 @@ Changing the product, the room or the length changes the spec only.
   references [S31].
 - Beyond 45 s, or when one shot fails, extend from the accepted clip
   rather than stitching from a last frame.
-- After each join compare the first and last frame against the
+- After each join check the watching note and code figures against the
   accepted still and repeat the cast's references; identity falls away
   past about 30 s [judgment]. Whether extend keeps a face is unproven:
   test two shots at delivery settings first (4db).
@@ -147,5 +143,6 @@ Pick the route by length and cast:
 
 ## Decision rule
 
-If one face must stay identical for 30 s or more, test the first
-and last 10 frames of a pass before the rest is paid.
+If one face must stay identical for 30 s or more, test one
+pass, and read its watching note and code figures from start to end,
+before the rest is paid.

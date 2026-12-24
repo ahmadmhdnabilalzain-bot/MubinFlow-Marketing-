@@ -41,7 +41,8 @@ ledger, the QA report with the gate below.
 5. **Add the stage.** One canvas, `makeStage`, dish buttons that call
    `show`, the poster behind it, the pause when off-screen, the pixel
    ratio governor. Done when 30 swaps leave one geometry alive.
-6. **Mirror it.** Arabic first or equal: the dish rail, the stage side,
+6. **Mirror it.** Where Arabic is chosen, it is equal: the dish rail, the stage
+   side,
    the labels as HTML. Done when the Arabic menu is rendered, read back
    and passes the Arabic gate.
 7. **Gate.** Every line below passes on the phone profile, or the
@@ -55,7 +56,7 @@ ledger, the QA report with the gate below.
 - LCP 2.5 s or less and layout shift 0.1 or less on the phone profile
   [S1]; first scene frame marked and reported.
 - Reduced motion: no auto-turn; the dish is still and selectable.
-- Menu, price and allergen text identical in both languages and in the
+- Menu, price and allergen text identical in each chosen language and in the
   HTML; the allergen text is the venue's own wording.
 - No layer covers the reserve button; no pop-up before the second page.
 - The canvas is `aria-hidden`; the dish list is operable by keyboard.

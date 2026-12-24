@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 ## Trigger
 
 Any scene of a `production-plan` with more than one shot, before its shot
@@ -46,7 +43,8 @@ in `generation-specialist` (playbook `design-a-shot`).
    check: two shots of one subject differ by at least 30 degrees of
    camera position or by two sizes [S-p1-10][judgment].
 7. Run the risk screen on every row and act on its sum. A row scoring 3 or
-   more changes route (film, composite or stills sequence) before it is
+   more changes route (client footage, composite or stills sequence) before it
+   is
    priced. Done when every row has a route and a risk sum.
 8. Add one cutaway per scene, only where a shot above scores 2 or more: a
    close insert, an environment or a hand-free object the editor can cut
@@ -94,9 +92,7 @@ believe in 3 seconds, fewer for a place the viewer should enter.
   lens language](../frameworks/camera-and-lens-language.md)); cut it into
   two with a cut on action. The standard move (one long take for
   prestige) is wrong when the shot scores 2 or more.
-- **Master first?** On a filmed shoot, shoot the master first and keep it
-  rolling so every closer can be checked against it [judgment]. On the
-  generated route there is no master: write the geography sheet (step 5)
+- **Master first?** Write the geography sheet (step 5)
   and make the wide first as the reference for the closer ones.
 - **Vertical frame:** plan for 9:16 first when the destination is Reels,
   Shorts or TikTok: close and medium close shots carry; a wide of people
@@ -143,16 +139,16 @@ roast (4 s), cool and grind (4 s), pour (4 s), cup and steam (4 s),
 end card (3 s). Pattern: process. Geography: the camera stays
 screen-left of the bench; the roaster is on frame right; the beans move
 left to right. Rows: bean macro (close, locked), drum (medium, slow
-push), grinder (close, locked), pour (medium, hands at rest, filmed by
-a person because hands pouring score 2 or more), cup (close, locked, steam
+push), grinder (close, locked), pour (medium, from the
+client's footage because hands pouring score 2 or more), cup (close, locked,
+steam
 generated and laid over). Sizes alternate close, medium, close, medium,
 close. One cutaway: the steam plate protects the cup shot. Pace: 6 cuts
 in 22 seconds is 16 per minute, inside the short-form range.
 
 ## Effort
 
-20 to 40 minutes for a scene of 5 shots; an hour with a client in the
-room.
+20 to 40 minutes for a scene of 5 shots.
 
 ## Traps
 
@@ -166,9 +162,9 @@ room.
 
 - **A master and coverage** fits dialogue; **designed single shots** fit
   a product or action film where the edit is planned; the first costs
-  more shoot time, the second more planning.
+  more attempts, the second more planning.
 - **One extra cutaway per scene** fits any film with a possible cut-down;
   none fits a one-take film.
-- **Cover for every version** (16:9, 9:16, 1:1) fits a shoot that serves
-  several platforms; **shoot 9:16 only** fits a social-only film.
+- **Cover for every version** (16:9, 9:16, 1:1) fits a film that serves
+  several platforms; **9:16 only** fits a social-only film.
 - **Match the pattern to the brief**, not to habit: see the patterns above.

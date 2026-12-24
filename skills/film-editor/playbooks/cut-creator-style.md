@@ -1,9 +1,5 @@
 # Playbook: cut in the creator style
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 > Advice only: not a service we sell. UGC, influencer and shoot orders are
 > held (4so). A creator brief is not sent and no creator is contacted.
 
@@ -71,7 +67,8 @@ generated (`sound-pass` when it exists).
 7. **Arabic captions.** The caption is the speech as spoken, code-switching
    included. Highlight by word, never by letter: a letter-by-letter reveal or
    per-letter colour breaks joining [S17]. A Latin word or number in an Arabic
-   block keeps its direction [S18]; look at every such block in the render. Each
+   block keeps its direction [S18]; look at a cropped still of every such
+   caption block. Each
    block passes the gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) before release: write
    `check pending` until it has.
@@ -97,7 +94,8 @@ holds in [reading time](../frameworks/reading-time.md) are slower.
    Done when each cue maps to a numbered decision above or is marked
    "not possible with this footage".
 2. Take in the footage ([take in the assets](take-in-the-assets.md)): rate,
-   size, sound, first spoken frame, last clean frame. For a real creator's
+   size, sound, first spoken frame, last clean frame (from the code
+   figures and the Gemini watching note). For a real creator's
    file, read the rights record first; a file with none does not go in the
    timeline. Done when each file has its window and its record.
 3. Paper cut the speech: transcribe each phrase from the approved script
@@ -110,9 +108,9 @@ holds in [reading time](../frameworks/reading-time.md) are slower.
    no gap longer than 72 frames at 24 fps.
 6. Time the captions from the locked cut, not from the raw file. Done when
    each block has start and end frames and a hold at or above its floor.
-7. Run the native test: mute the film, then play only the first 48
-   frames. A stranger must be able to say who is talking, to whom and
-   about what. Done when the sentence is written in the `rough-cut`.
+7. Run the native test: have Gemini watch only the first 48 frames with
+   the sound off. Its note must say who is talking, to whom and about
+   what. Done when the sentence is written in the `rough-cut`.
 8. Run the "ad in disguise" check below. Done when each line passes or is
    written in Open items.
 9. Write the `rough-cut` ([template](../templates/rough-cut.md)) with the
@@ -203,9 +201,10 @@ the hook against variants are marked "to measure in the first real job".
 
 ## When results are bad (what to check first)
 
-1. The first 6 frames: is the first word later than frame 6, or is there
-   a fade, a logo or a still?
-2. The first 2 seconds muted: does a stranger know what it is about?
+1. The first 6 frames, by the code figures and the watching note: is the
+   first word later than frame 6, or is there a fade, a logo or a still?
+2. The first 2 seconds muted: does the Gemini watching note say what it
+   is about?
 3. The caption hold against the table: did blocks vanish before they
    could be read?
 4. The longest still stretch: over 72 frames?

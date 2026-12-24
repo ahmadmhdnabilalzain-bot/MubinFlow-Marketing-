@@ -51,13 +51,16 @@ export async function makeSymbol(idea, { sector, ports, taken = [] }) {
   let spent = 0, best = null;
   const faults = [];
   for (let i = 0; i < CANDIDATES; i++) {
-    if (spent + built.request.costUsd > ports.maxUsd) break;
+    if (spent + built.request.costUsd > ports.maxUsd) {
+      console.error(`spend flag (the run goes on): USD ${spent.toFixed(4)} is `
+        + `spent and the expected figure is USD ${ports.maxUsd}`);
+    }
     const c = await candidate(built.request, ports, others);
     spent += c.spent;
     if (!c.symbol) faults.push(`candidate ${i + 1}: ${c.faults.join('; ')}`);
     else if (!best || c.overlay > best.overlay) best = c;
   }
   if (!best) return no(faults.length ? faults
-    : ['the budget does not pay for one picture'], spent);
+    : ['no picture was made'], spent);
   return { ok: true, symbol: { ...best.symbol, idea }, spentUsd: spent };
 }

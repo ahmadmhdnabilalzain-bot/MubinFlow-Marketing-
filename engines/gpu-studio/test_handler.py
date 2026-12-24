@@ -10,30 +10,17 @@ import blender_job
 import handler
 
 
-class FakeImage:
-    def save(self, buf, fmt, **kw):
-        buf.write(b"\x89PNG" + b"0" * 10)
-
-
 class Dispatch(unittest.TestCase):
     def test_refusal_is_an_error_not_a_crash(self):
-        r = handler.handle({"kind": "image", "prompt": ""},
+        r = handler.handle({"kind": "blender", "script": "/etc/x.py"},
                            ready=lambda: None)
         self.assertIn("refused", r["error"])
-
-    def test_image_result_carries_provenance(self):
-        def img(job):
-            self.assertEqual(job["steps"], 9)
-            return {"ok": True, "model": "m", "licence": "apache-2.0"}
-        r = handler.handle({"kind": "image", "prompt": "x"},
-                           image=img, ready=lambda: None)
-        self.assertEqual(r["licence"], "apache-2.0")
 
     def test_worker_errors_come_back_as_text(self):
         def boom(job):
             raise RuntimeError("no gpu")
-        r = handler.handle({"kind": "image", "prompt": "x"},
-                           image=boom, ready=lambda: None)
+        r = handler.handle({"kind": "blender", "script": "a.py"},
+                           blender=boom, ready=lambda: None)
         self.assertEqual(r["error"], "RuntimeError: no gpu")
 
     def test_missing_volume_is_said_plainly(self):
@@ -45,7 +32,7 @@ class Dispatch(unittest.TestCase):
             with self.assertRaises(RuntimeError) as c:
                 handler.check_ready(d)
             self.assertIn("not set up", str(c.exception))
-            r = handler.handle({"kind": "image", "prompt": "x"},
+            r = handler.handle({"kind": "blender", "script": "a.py"},
                                ready=lambda: handler.check_ready(d))
             self.assertIn("not set up", r["error"])
             self.assertFalse((Path(d) / "READY").exists())
@@ -66,11 +53,6 @@ class Dispatch(unittest.TestCase):
             r = handler.run_setup(d, run=lambda *a, **k: 1 / 0,
                                   allowed=True)
             self.assertTrue(r["already"])
-
-    def test_revision_is_pinned_in_setup_sh(self):
-        from studio_jobs import REVISION
-        text = (Path(__file__).parent / "setup.sh").read_text()
-        self.assertIn(f'REVISION="{REVISION}"', text)
 
 
 FILM_JOB = {"kind": "site-film", "site_b64": "dGFy", "width": 1280,
@@ -241,7 +223,7 @@ class TheKitIsInTheRepo(unittest.TestCase):
     def test_the_gpu_scripts_and_recipes_are_committed(self):
         here = Path(__file__).resolve().parent
         root = here.parents[1]
-        for f in ("setup.sh", "zimage.py", "blender_job.py", "handler.py",
+        for f in ("setup.sh", "blender_job.py", "handler.py",
                   "studio_jobs.py", "Dockerfile"):
             self.assertTrue((here / f).is_file(), f)
         for r in ("media-make.md", "media-render.md"):

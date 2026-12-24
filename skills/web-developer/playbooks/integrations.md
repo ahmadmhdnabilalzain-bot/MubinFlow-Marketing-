@@ -66,7 +66,8 @@ Part two: [gateways, messaging and the rest](integrations-more.md).
    Never ask for product write, customer read or orders unless the
    feature needs it. Confirm names in the live scope list at build
    time, since they change by version. [unverified for exact names]
-3. **Pin the API version** and move it each quarter. Shopify ships a
+3. **Pin the API version**; the guide tells the client to move it each
+   quarter (4rz). Shopify ships a
    version on the first day of each quarter at 5pm UTC; a stable
    version is supported at least 12 months. On 2026-12-14 the table
    shows 2026-10 latest stable, 2027-01 a release candidate, and

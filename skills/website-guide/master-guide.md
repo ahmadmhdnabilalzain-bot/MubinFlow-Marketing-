@@ -87,7 +87,9 @@ How you check, with your own tools only:
   token's chroma is 0.8 to 0.9 of its light twin.
 
 ### G8. Palette size
-- Do: one primary brand colour, at most one secondary accent, and 5 to
+- Do: one primary brand colour, at most one secondary accent (a client's own
+  brand keeps its
+  colours), and 5 to
   7 neutral shades used on the pages (the ramp may hold more steps).
 - Check: count the distinct colour tokens the page reads: 1 brand, at
   most 1 accent, 5 to 7 neutrals, plus status tokens.

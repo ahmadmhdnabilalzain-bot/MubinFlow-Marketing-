@@ -64,8 +64,7 @@ Contracts and deadlines are the operations-manager's and the owner's.
    order.
 7. **Find the bottlenecks** (below) and the date by which each must be
    cleared.
-8. **Present three options** if the budget is tight (A: landing page;
-   B: five-page site; C: full site) with what each leaves out.
+8. **One order of full scope** (4ho): no cut-down options or tiers.
 
 ## A sizing scale, in hours, a senior starts from
 

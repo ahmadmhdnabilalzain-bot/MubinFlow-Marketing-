@@ -188,3 +188,41 @@ Line numbers are those of the text as read.
 
 - `skills/web-developer/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading reading-1
+
+- skills/web-developer/library/w3/playbook-3d-launch-or-story-site.md
+  lines 33, 55, 89: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/library/w3/playbook-restaurant-3d-menu-site.md
+  lines 44, 58: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/w3/playbook-studio-showcase-site.md
+  lines 20, 31: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/core-web-vitals.md
+  lines 100: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/first-screen-category-leader.md
+  lines 59, 93: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/integrations-more.md
+  lines 128: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/integrations.md
+  lines 69: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/monitor-and-maintain.md
+  lines 82, 95, 97, 137, 185: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/playbooks/no-code-and-cms-builds.md
+  lines 123: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/present-design-decisions.md
+  lines 32: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/scope-and-estimate.md
+  lines 67: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/site-builders.md
+  lines 117: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/tracking-implementation.md
+  lines 70: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/playbooks/vendor-control-slow-interaction.md
+  lines 59: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/sources.md
+  lines 7788, 7807: removed two source entries for a model we do not use
+  (4zm).
+- skills/web-developer/templates/landing-page-build.md
+  lines 40: mended to the owner's rules; see page-reading/reading-1.md.

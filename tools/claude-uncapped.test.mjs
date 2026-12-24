@@ -14,7 +14,7 @@ import {
 } from './lib/claude-uncapped.mjs';
 import { capProblem } from './lib/council-gate.mjs';
 import {
-  gatedCommand, heldUsd, readUsage, withUsage, writeCap,
+  gatedCommand, heldUsd, readUsage, withUsage, writeCap, readFlags,
 } from './lib/usage.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -55,14 +55,15 @@ test('a Claude call runs in a job that holds no cap at all', async () => {
   await as(() => gatedCommand(claude, async () => ({ costUsd: 1 })));
 });
 
-test('a Google call is still refused past the cap, Claude spend apart',
+test('a Google call past the figure is flagged, Claude spend apart',
   async () => {
     const { dir, as } = rig();
     await as(() => gatedCommand(claude, async () => ({ costUsd: 9 })));
     assert.equal(heldUsd(readUsage(dir)), 0);
     await as(() => gatedCommand(gemini, async () => ({ costUsd: 0.7 })));
-    await assert.rejects(as(() => gatedCommand(gemini,
-      async () => ({ costUsd: 0.1 }))), /cap is USD 1/);
+    assert.equal(readFlags(dir).length, 0);
+    await as(() => gatedCommand(gemini, async () => ({ costUsd: 0.1 })));
+    assert.match(readFlags(dir).at(-1).why, /figure is USD 1/);
   });
 
 test('a council of Claude seats alone is not refused for a cap', () => {

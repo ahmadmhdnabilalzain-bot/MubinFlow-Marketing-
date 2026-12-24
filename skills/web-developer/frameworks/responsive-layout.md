@@ -185,7 +185,7 @@ applies rules to its children. [S12312] Rules:
 ## Worked example: Sahaab Skin Clinic
 
 Booking page, phone first: offer and WhatsApp button on screen one at
-390 by 844; form of 3 fields below; doctors as a swipe row with the
-first card half visible; two breakpoints, 768 and 1200. The 1.9 MB
+390 by 844; form of 3 fields below; doctors as a list with the lead
+doctor shown larger; two breakpoints, 768 and 1200. The 1.9 MB
 hero is replaced by a 90 KB AVIF crop per breakpoint; the layout
 shift of 0.18 falls because every image has a reserved ratio.

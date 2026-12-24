@@ -5,9 +5,9 @@ a button that reacts, or an interactive graphic, and someone has
 exported a Lottie file or a Rive file, or asks which to use.
 
 Decision rule: Lottie for one-way vector motion that plays and ends
-or loops (a success tick, an empty-cart steam, a logo sting). Rive for
+or loops (a success tick, lettering). Rive for
 anything with states and inputs (a button with hover, press and
-loading; a mascot that follows the pointer; a configurator dial).
+loading; a configurator dial).
 Video for real footage and for anything over about 250 KB of Lottie.
 [judgment]
 

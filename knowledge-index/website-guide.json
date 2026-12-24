@@ -13,7 +13,7 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"cb42599d23",
+   "hash":"84563417ce",
    "tags":[
    "rules","checked","instead","motion","copy","page","scroll","arabic"
   ],"sections":[
@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"42fccf2ab1",
+   "hash":"600dcdc57c",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -152,7 +152,7 @@
   ]},
   {"file":
    "master-guide.md",
-   "hash":"e72e6db38a",
+   "hash":"cd1dba3a24",
    "tags":[
    "check","text","token","colour","every","fail","read","accent"
   ],"sections":[
@@ -166,40 +166,40 @@
    [71,3,"G6. Semantic colours only for feedback"],
    [83,3,"G7. Saturation and harmony"],
    [89,3,"G8. Palette size"],
-   [95,3,"G9. OKLCH in the CSS"],
-   [103,3,"G10. 3D light over flat fills"],
-   [112,2,"Spacing"],
-   [114,3,"G11. The spacing scale, in rem"],
-   [122,3,"G12. Proximity"],
-   [129,3,"G13. Fluid spacing and gutters"],
-   [136,3,"G14. Buttons"],
-   [142,3,"G15. Paragraph measure"],
-   [148,3,"G16. Negative space"],
-   [154,3,"G17. Gap over margins; optical alignment"],
-   [161,2,"Typography"],
-   [163,3,"G18. Extreme scale contrast"],
-   [180,3,"G19. Tight display tracking"],
-   [186,3,"G20. Kinetic split-text reveals"],
-   [199,3,"G21. At most two typefaces"]
+   [97,3,"G9. OKLCH in the CSS"],
+   [105,3,"G10. 3D light over flat fills"],
+   [114,2,"Spacing"],
+   [116,3,"G11. The spacing scale, in rem"],
+   [124,3,"G12. Proximity"],
+   [131,3,"G13. Fluid spacing and gutters"],
+   [138,3,"G14. Buttons"],
+   [144,3,"G15. Paragraph measure"],
+   [150,3,"G16. Negative space"],
+   [156,3,"G17. Gap over margins; optical alignment"],
+   [163,2,"Typography"],
+   [165,3,"G18. Extreme scale contrast"],
+   [182,3,"G19. Tight display tracking"],
+   [188,3,"G20. Kinetic split-text reveals"],
+   [201,3,"G21. At most two typefaces"]
   ]},
   {"file":
    "minimum-bar.md",
-   "hash":"accae2aa94",
+   "hash":"a10a39f1c9",
    "tags":[
    "sets","site","first","item","screen","apple","fail","real"
   ],"sections":[
    [1,1,"Minimum bar: beat the showcases"],
    [14,2,"First screen"],
    [25,2,"Type"],
-   [34,2,"Scroll story, no voids"],
-   [44,2,"Real product or work shown"],
-   [57,2,"3D, light and material"],
-   [67,2,"Micro-interactions"],
-   [75,2,"Phone and Arabic parity"],
-   [84,2,"Speed"],
-   [93,2,"Rich media (5bb): one of three, and fast"],
-   [115,2,"Scoring rule"],
-   [126,2,"Gates in code"]
+   [35,2,"Scroll story, no voids"],
+   [45,2,"Real product or work shown"],
+   [58,2,"3D, light and material"],
+   [68,2,"Micro-interactions"],
+   [76,2,"Phone and Arabic parity"],
+   [86,2,"Speed"],
+   [95,2,"Rich media (5bb): one of three, and fast"],
+   [117,2,"Scoring rule"],
+   [128,2,"Gates in code"]
   ]},
   {"file":
    "owner-guide-2.md",
@@ -231,10 +231,9 @@
   ]},
   {"file":
    "premium-brand-site.md",
-   "hash":"7514383a92",
+   "hash":"9f9490f32b",
    "tags":[
-   "scene","never","scroll","motion","section","skills","type",
-   "web-developer"
+   "scene","never","scroll","arabic","chosen","motion","section","skills"
   ],"sections":[
    [1,1,"Premium brand site checklist"],
    [10,2,"Concept"],
@@ -242,7 +241,7 @@
    [29,2,"Scroll choreography"],
    [39,2,"The type system"],
    [45,2,"Composition, section by section"],
-   [52,2,"Arabic hero, designed in RTL"],
+   [52,2,"Arabic hero, designed in RTL (only where Arabic is chos…"],
    [60,2,"Video capture for review"],
    [66,2,"Performance gates"]
   ]},

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-21
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when the sold thing is the star of a shot made or helped by
 effects: a bottle, a watch, a ring, a handbag, a phone, a cake, a
 pack. Rules carry ids (P1, P2 ...). Method and route choice:
@@ -132,43 +128,45 @@ must stay exact.
 
 ## Common faults and the fix
 
-- **Label drifts or melts**. What a reviewer sees: Text differs frame to
-  frame; Fix: M3: composite the real cut-out over the move.
-- **Product changes shape**. What a reviewer sees: Outline differs between
-  first and last frame; Fix: Shorter shot, locked camera, or M1.
-- **Reflection wrong**. What a reviewer sees: Window shape missing from the
+- **Label drifts or melts**. Sign: the watching note or the figures report
+  changing text; Fix: M3: composite the real cut-out over the move.
+- **Product changes shape**. Sign: the watching note or the figures report
+  an outline change; Fix: Shorter shot, locked camera, or M1.
+- **Reflection wrong**. Sign: Window shape missing from the
   ground; Fix: Re-light in words (P10, P16).
-- **Floating, no weight**. What a reviewer sees: No shadow, edges crisp on a
+- **Floating, no weight**. Sign: No shadow, edges crisp on a
   soft ground; Fix: Add contact and soft shadow (P17).
-- **Gold looks yellow**. What a reviewer sees: Flat colour, no gradient; Fix:
+- **Gold looks yellow**. Sign: Flat colour, no gradient; Fix:
   Dark ground, two soft strips (P12).
-- **Plastic look**. What a reviewer sees: Perfect surface, no wear; Fix: One
+- **Plastic look**. Sign: Perfect surface, no wear; Fix: One
   imperfection (P15).
-- **Too many effects**. What a reviewer sees: Drops, petals, glow together;
+- **Too many effects**. Sign: Drops, petals, glow together;
   Fix: One effect per shot (M6).
-- **Edge halo**. What a reviewer sees: Bright or dark fringe round cut-out;
+- **Edge halo**. Sign: Bright or dark fringe round cut-out;
   Fix: Matte choke and colour spill fix (compositing-basics.md).
-- **Wrong scale**. What a reviewer sees: Cannot tell size; Fix: Scale cue
+- **Wrong scale**. Sign: Cannot tell size; Fix: Scale cue
   (P18).
 
 ## Checks a reviewer applies
 
-Each names its input. First frame and last frame are the pair for
-product checks.
+Each names its input. For a film, the input is the Gemini watching
+note and the code figures; a still is checked as itself.
 
-- **P23.** Product outline in first and last frames: same silhouette,
-  same proportion (frames; difference score of the outline region).
-- **P24.** Label and engraving legible and unchanged in first, middle
-  and last frames (frames, read against the client picture).
+- **P23.** Product outline from start to end: same silhouette, same
+  proportion (watching note; code difference score of the outline
+  region).
+- **P24.** Label and engraving legible and unchanged throughout
+  (watching note on a film; a still is read against the client
+  picture).
 - **P25.** A contact shadow exists on any product that stands or
-  floats over a surface (frames).
+  floats over a surface (watching note on a film; the still itself).
 - **P26.** No flicker or pop: the frame difference does not spike
   between neighbouring frames (motion checks: pops, dead stops,
   stepping).
-- **P27.** Space for the title is empty in every frame the title
-  will show (frames).
+- **P27.** Space for the title is empty for as long as the title
+  will show (watching note and code figures; the still itself).
 - **P28.** Grain, softness and colour of product and background match
-  (frames, the viewer's report where given).
+  (watching note and code figures; the still itself).
 
 ## Sources
 

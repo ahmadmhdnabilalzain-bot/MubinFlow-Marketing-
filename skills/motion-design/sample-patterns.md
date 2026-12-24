@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Use when a piece is animated (a cartoon, an illustration, paper or ink,
 2D, 3D) or is motion graphics (type, callouts, collage, product motion,
 logo build), whether it is made in code or asked of a film model, and you
@@ -38,8 +34,8 @@ habits of good animation and motion graphics too:
    silence is used as a beat.
 
 The viewer model marked the anchor 6 of 10, the same as a typical clip,
-so its mark cannot set the bar. Use the checks below and a blind model viewer
-looking at frames [S81][judgment].
+so its mark cannot set the bar. Use the checks below and the Gemini watching
+note [S81][judgment].
 
 ## Quality bar
 
@@ -121,7 +117,7 @@ product-motion templates) [S81][S82]:
    the model, words, marks, numbers and callouts by code.
 3. Time the sound with the picture before the render; leave one beat of
    silence on purpose.
-4. Check the first and last frame of each beat against the design block;
+4. Check each beat against the design block in the Gemini watching note;
    check every word; have the listening tool hear the sound alone.
 5. Redo one beat, not the whole piece.
 

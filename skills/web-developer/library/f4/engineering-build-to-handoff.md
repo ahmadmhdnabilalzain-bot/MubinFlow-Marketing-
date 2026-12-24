@@ -78,8 +78,10 @@ write them into the workflow file and report what was not run.
    ([PWA](pwa-and-offline.md)). Done when each has its
    own gate passed.
 9. **QA and rehearse the rollback.** Run
-   [pre-launch QA](../../playbooks/pre-launch-qa.md) on staging; rehearse the
-   rollback ([staging and rollback](../../frameworks/staging-and-rollback.md)).
+   [pre-launch QA](../../playbooks/pre-launch-qa.md) on our staging; rehearse
+   the
+   rollback (the guide carries the steps to the client, 4rz) ([staging and
+   rollback](../../frameworks/staging-and-rollback.md)).
    Done when the rollback time is measured.
 10. **Hand in.** Write the engineering note, the hand-over notes and
     the monitoring list. Our own site goes live on the owner's yes; a client
@@ -130,7 +132,7 @@ Done when every item holds:
   duplicates.
 - Row-level security or an equivalent is proven by a cross-user test.
 - The note names why this stack and why not the near ones.
-- Arabic and English paths both pass.
+- The path in each chosen language passes.
 - Rollback measured; alert recipients named.
 
 ## Failure modes

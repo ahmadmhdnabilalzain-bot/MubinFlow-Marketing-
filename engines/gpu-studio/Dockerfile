@@ -1,8 +1,8 @@
 # GPU studio worker for Runpod Serverless.
 # Build from the repository root:
 #   docker build -f engines/gpu-studio/Dockerfile -t <registry>/gpu-studio:1 .
-# Weights and Blender are NOT in the image: they live on the network
-# volume mounted at /runpod-volume and are installed there once.
+# Blender is NOT in the image: it lives on the network volume mounted
+# at /runpod-volume and is installed there once.
 FROM runpod/pytorch:1.0.2-cu1281-torch280-ubuntu2404
 
 ENV DEBIAN_FRONTEND=noninteractive PYTHONUNBUFFERED=1 \
@@ -21,7 +21,7 @@ RUN apt-get update -qq && apt-get install -y -qq --no-install-recommends \
 # uninstall; newer runpod releases need a newer one, so install it
 # over the Debian copy first.
 RUN pip install --no-cache-dir --ignore-installed cryptography
-RUN pip install --no-cache-dir "runpod>=1.7" "diffusers>=0.43" \
+RUN pip install --no-cache-dir "runpod>=1.7" \
       transformers accelerate safetensors sentencepiece \
       "huggingface_hub>=0.30" pillow
 
@@ -41,7 +41,7 @@ RUN pip install --no-cache-dir -r /opt/rerank/rerank-requirements.txt \
     && python3 /opt/rerank/rerank.py --prefetch
 
 WORKDIR /app
-COPY engines/gpu-studio/studio_jobs.py engines/gpu-studio/zimage.py \
+COPY engines/gpu-studio/studio_jobs.py \
      engines/gpu-studio/blender_job.py engines/gpu-studio/handler.py \
      engines/gpu-studio/site_film.py engines/gpu-studio/site_tar.py \
      engines/gpu-studio/egress.py \

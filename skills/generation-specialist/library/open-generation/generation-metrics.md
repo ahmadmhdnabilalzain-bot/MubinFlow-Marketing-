@@ -1,12 +1,8 @@
 # Generation metrics: flicker, identity, drift, seeds, reproducibility
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a generated clip or set must be accepted on a number as well as
-on the eye, or when a redo must reproduce an earlier result. The eye pass
-comes first and a clean number never raises a level
+on the watching note, or when a redo must reproduce an earlier result. The
+watching note comes first and a clean number never raises a level
 ([audit the first attempt](../../playbooks/audit-first-attempt.md)).
 Verified: 2026-12-14. Tags: [S#] source; [judgment] pack rule; [run here]
 executed on this host (FFmpeg 6.1.1, Node 22, Python 3.11); [not run].
@@ -47,8 +43,8 @@ consistency" among its separate quality dimensions [judgment]; that suite
 needs a GPU and is [not run].
 
 Trap: a generated clip with camera motion or a real light change moves
-mean luma; the index is a screen, not a verdict. Check the frames at the
-worst spot. Trap: `signalstats` reads the whole frame; a flicker in a small
+mean luma; the index is a screen, not a verdict. Read the watching note for
+the worst spot. Trap: `signalstats` reads the whole frame; a flicker in a small
 region needs a crop first.
 
 ## 2. Photosensitivity on generated video
@@ -70,7 +66,8 @@ are often non-commercial. Starting points [judgment]: report the minimum over
 the
 set, not the mean, because one drifted frame spoils a film; set the pass
 line from three real accepted pictures of the same product, not from a
-number in a paper. Always pair it with an eye check of logo, label and text.
+number in a paper. Always pair it with a check of logo, label and text: the
+watching note for a clip, a look at the still for a picture we made.
 Trap: the embedding passes a face that looks like the person but is not
 the person; likeness approval is a consent matter
 ([people and consent](../../playbooks/people-and-consent.md)).
@@ -84,8 +81,9 @@ a blur of sigma 1 gives SSIM 0.93; a hue shift of 40 degrees alone gives
 registers); a blur of sigma 3 plus the hue shift gives 0.72 and PSNR 17.8 dB.
 Read the frame series (`stats_file`), not the mean: where the line falls is
 where the model lost the source. Starting point [judgment]: structure-keep
-jobs (a graded look over a real shoot) want SSIM at or above 0.9 on the
-luma plane; a full restyle expects lower and is judged by eye. A colour
+jobs (a graded look over client footage) want SSIM at or above 0.9 on the
+luma plane; a full restyle expects lower and is judged from the watching note. A
+colour
 shift is intended in a restyle, so read Y alone for structure and compare
 colour separately
 ([match a re-encoded delivery](../../playbooks/match-reencoded-delivery.md)).

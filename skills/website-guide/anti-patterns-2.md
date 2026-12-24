@@ -62,7 +62,7 @@ Item ids are quoted in reports.
 ### C2. Brand copy that is not real
 - Rule: no filler, labels standing for words, or generic "Your brand".
 - Why: owner ruling 4iz; copy is the page; generic copy fits no one.
-- Instead: real copy in the brand's voice, in both languages.
+- Instead: real copy in the brand's voice, in each chosen language.
 - Checked: mechanical: placeholder; by eye: the swap test on the lines.
 
 ### C3. A fact, figure, review, logo or person not supplied
@@ -114,7 +114,7 @@ Item ids are quoted in reports.
 ### T3. A form or button that does nothing
 - Rule: no thank-you with no lead behind it; no dead button.
 - Why: a lost lead is worse than no form.
-- Instead: a test lead arrives, in both languages, before hand-off.
+- Instead: a test lead arrives, in each chosen language, before hand-off.
 - Checked: submit a test lead and see it arrive.
 
 ### T4. A consent choice that is not even-handed
@@ -161,8 +161,8 @@ scroll that moves through it, and massive editorial type over it.
 
 ### D4. Rounded rectangular cards as the content unit
 - Rule: no rounded cards as the way a page holds its content. Glass
-  data cards in the owner's preview style (4qj) and cards that show the
-  same facts in the same order (judge floor) are allowed.
+  data cards in the owner's preview style (4qj) are allowed; a row of
+  three or more equal cards never is (anti-patterns D5).
 - Why: cards flatten every idea to the same box.
 - Instead: type on the canvas, depth, scale shifts, spatial sections.
 - Checked: by eye: three or more rounded boxes carrying a section.

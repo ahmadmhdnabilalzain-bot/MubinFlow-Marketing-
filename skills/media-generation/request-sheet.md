@@ -2,13 +2,9 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
-its own attempt blocks. The sheet lets the operator see what was
+its own attempt blocks. The sheet records what was
 asked, what came back and why a second attempt was or was not made.
 
 ## Header (fixed before the first call)
@@ -102,8 +98,8 @@ request_text: The steam above the cup rises slowly in a steady
   picture. Fixed light. Keep it subtitle-free. Do not generate a
   logo. Do not generate a watermark.
 expected: steam moves, nothing else changes, 5 s 9:16, camera locked
-evidence: frames 1, 3, 5 match the plate; no boundaries; 5.0 s,
-  9:16, 1080p, no audio; no subtitles in samples; no jump in the
+evidence: watching note: matches the plate, no subtitles; code: no
+  boundaries; 5.0 s, 9:16, 1080p, no audio; no jump in the
   difference scores.
 viewer: smooth steam motion: yes, sure (or "no report")
 to_confirm: smoothness, if no sure viewer report
@@ -115,7 +111,7 @@ verdict: accept once smoothness is confirmed; editing lays the real
 
 ```text
 step: S2  attempt: 2  idempotency_key: P-014-S2-a2
-cause: a second cup appeared at frame 4 (samples).
+cause: a second cup appeared (watching note).
 changed: the request now adds "one cup only" and nothing else.
   Everything else identical: model, tier, duration, plate.
 why: the first request left the number of cups open.

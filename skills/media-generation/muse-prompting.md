@@ -2,10 +2,6 @@
 
 Verified: 2026-12-24
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Meta's present prompting page holds where it and the older cookbook
 disagree. Writers are handed one text, the whole guide
 (docs/benchmarks/makers/video-muse.md); this page is for reading.
@@ -52,10 +48,11 @@ Our own words throughout; no text is copied.
 - A long single take suits one continuous action with few beats. With
   many beats it drops shots, adds cuts and reorders events. official
 - At 20 s or more a jump cut can appear; ask "one continuous shot, no
-  cuts" and check. official
+  cuts" and check the Gemini watching note and code figures. official
 - A quick-cut piece at about 1.5 s a shot: about 16 shots or fewer in
   a request; denser ones omit subjects. official
-- Do not judge a prompt from one take; vary and look again. official
+- Do not judge a prompt from one take; vary and read the watching note
+  again. official
   Extra takes are a cost: use them for motion transfer and for
   repairing the end of a long clip.
 
@@ -80,7 +77,8 @@ Our own words throughout; no text is copied.
   close-ups of the same face at the expressions needed. official
 - Pictures outweigh contradicting text, and a conflicting keyframe can
   override a sheet: repair the pictures first. official
-- With 3 or more people check each; above about 12 people faces and
+- With 3 or more people, check each in the
+  watching note; above about 12 people faces and
   accessories change; about 15 or more can lose or double a person.
   Keep about 10 or fewer distinct references when detail matters. official
 - Give each person a position and an action, or they stand in a row.
@@ -99,8 +97,9 @@ let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
 to read. Always give a made and checked first frame; redo a weak one before the
-clip, since its faults spread. Look at two
-frames a second for hands, faces and product before keeping a take.
+clip, since its faults spread. Read the
+Gemini watching note on hands, faces and product before keeping a
+take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).
 
@@ -126,6 +125,7 @@ product (compliance pack).
 Failure signs for people and movement are in
 [performance-failures.md](../video-editing/performance-failures.md).
 From the maker: late breakdowns, reversed endings, garbled text, extra
-cuts and a missing line are what to look for in the second half of a
-long take. Unwanted jump cut: "one continuous shot, no cuts", or
+cuts and a missing line are what to check in the watching note for the
+second half of a long take.
+ Unwanted jump cut: "one continuous shot, no cuts", or
 shorter clips. official

@@ -88,8 +88,6 @@ export const PIC_KEPT = {
     'licence of a model not to be used',
   'skills/graphic-designer/library/d78/vendor-reads.md':
     'platform labelling of generated pixels (a reading, not a route)',
-  'skills/web-developer/library/craft/gpu-studio.md':
-    'a source tag naming a model card',
 };
 export function pictureRouteFaults(text, file = '') {
   if (file.endsWith('sources.md') || PIC_KEPT[file]) return [];

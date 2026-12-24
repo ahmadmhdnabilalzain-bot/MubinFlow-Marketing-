@@ -2,10 +2,6 @@
 
 Verified: 2026-12-21
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when a plan must ask models for footage that grades well, and
 state the look the grade will give. The colourist's own numbers (looks
 by sector, skin range, generated-footage faults) are in
@@ -43,7 +39,7 @@ Rules of the lines (ids CAM-CL):
   and contrast; scale to one size and grade them together [S31].
 - CAM-CL-7. Order: correct, match shots, then look, then the final
   tidy (grain, soft glow) last; never the other way round.
-- CAM-CL-8. Check on a phone in daylight and in a dark room: both are
+- CAM-CL-8. Grade for a phone in daylight and in a dark room: both are
   where the audience is.
 
 ## Looks by brief type (UAE, fictional clients)
@@ -83,19 +79,19 @@ name the look in plain words ("warm, soft, amber highlights") [S3].
 
 ## Matching shots, step by step
 
-1. Pick three reference frames: a face, a product or place, a dark
+1. Pick three reference shots: a face, a product or place, a dark
    shot.
 2. Correct each (white, exposure, contrast) so a neutral grey reads
    neutral.
-3. Match each shot to the first by eye and by the scopes (average
+3. Match each shot to the first by the code's scope figures (average
    luma and the skin sample on the line).
 4. Apply the one look to the whole film.
 5. Check brand colours and skin against their tolerances.
-6. View on a phone; then deliver.
+6. Read the Gemini watching note on the graded film; then deliver.
 
 ## Checks a reviewer can apply
 
-1. Do all shots belong to one look at a glance?
+1. Does the watching note find all shots in one look?
 2. Are brand colours inside tolerance of the swatch?
 3. Is skin on its line and the same in neighbouring shots?
 4. Are blacks and whites not clipped; any banding in skies?

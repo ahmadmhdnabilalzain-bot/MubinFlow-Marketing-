@@ -1,11 +1,8 @@
 # Structure
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when building a narrative from selects, writing a paper edit, or
-rescuing a script that did not survive the shoot. Output: a paper edit
+rescuing a script that the supplied footage does not
+follow. Output: a paper edit
 ([artifacts-picture.md](artifacts-picture.md)).
 
 ## Build from selects
@@ -17,7 +14,7 @@ rescuing a script that did not survive the shoot. Output: a paper edit
    for most marketing work. [judgment]
 3. Assign one A select per beat; B selects only where an A does not
    exist. Done when every beat has a select or a named gap.
-4. Order for the viewer's questions, not for the order of filming: the
+4. Order for the viewer's questions, not for the order of the source files: the
    viewer asks "what is this", then "why should I care", then "is it
    true", then "what do I do". [judgment]
 5. Set a planned duration per beat from rhythm-by-format.md and sum
@@ -35,7 +32,7 @@ rescuing a script that did not survive the shoot. Output: a paper edit
 - If the best line sits at second 40, move it to the front as a
   teaser and keep it in place, or cut to it directly; say which.
 - A cold open with no words is allowed only where the picture alone
-  holds attention for 2 seconds; check the frames.
+  holds attention for 2 seconds; check the watching note.
 
 ## Endings
 
@@ -47,19 +44,20 @@ rescuing a script that did not survive the shoot. Output: a paper edit
 - A weak ending is almost always a missing line: look in the rejects
   for a better last sentence before adding music or effects.
 
-## When the script did not survive the shoot
+## When the footage does not follow the script
 
 Signs: the speaker paraphrased, lines were skipped, the order changed,
 or a line cannot be used (unsupported claim, wrong number).
 
 1. Transcribe what exists and mark which script lines were captured
-   word for word, paraphrased, or not shot.
+   word for word, paraphrased, or missing.
 2. Rewrite the story sentence from what was actually said.
 3. Build the paper edit from the transcript, not the script. Done when
-   no beat depends on a line that was not shot.
+   no beat depends on a line that is not in the files.
 4. Fill each gap in this order: a different select, a cut-away with
    existing words, an on-screen text line, a voice-over line recorded
-   by the client's talent, a re-shoot. Costs rise down the list
+   by the client's talent, another file from the client or a generated
+   shot. Costs rise down the list
    (problem-solving.md).
 5. Send the rewritten words to the copywriter and the client for
    approval before the picture is cut.
@@ -76,7 +74,7 @@ or a line cannot be used (unsupported claim, wrong number).
 
 ## Failure modes
 
-- Chronological editing: the film follows the day of the shoot. Fix
+- Chronological editing: the film follows the order of the source files. Fix
   by rewriting the story sentence first.
 - Two stories in one cut: if the sentence needs "and also", split into
   two videos (repurposing.md in video-production).
@@ -86,10 +84,10 @@ or a line cannot be used (unsupported claim, wrong number).
 
 Craft practice [judgment]; confirm against the brief.
 
-- A script that survived the shoot: build from selects in script order,
+- A script that the footage follows: build from selects in script order,
   then cut.
-- A script that did not survive: re-order by the story sentence (the
-  storytelling file), not by the shoot order.
+- A script that the footage does not follow: re-order by the story
+  sentence (the storytelling file), not by the file order.
 - An opening: the strongest image or claim in 2 seconds for social; a
   slower open only where the brand's tone and the platform allow.
 - An ending: the call to action on the last frame for adverts; a held

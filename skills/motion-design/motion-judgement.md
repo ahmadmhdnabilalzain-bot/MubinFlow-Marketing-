@@ -1,9 +1,5 @@
 # Motion judgement: the few rules, each with its reason
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read before any idea is written and again when a piece feels wrong
 and no number explains it. This file is how to decide; the numbers
 that carry a decision out live in
@@ -167,9 +163,9 @@ are usually its symptoms.
 5. Only now the numbers: durations, curves, step sizes
    ([faults-and-diagnosis.md](faults-and-diagnosis.md)).
 
-An agent cannot watch a render. Feel is argued from the plan and
-from sampled frames, and what frames cannot settle is marked
-`viewer-or-check` ([measuring-a-render.md](measuring-a-render.md)).
+An agent does not watch a render. Feel is argued from the plan, the
+Gemini watching note and the code figures, and what they cannot settle
+is marked `viewer-or-check` ([measuring-a-render.md](measuring-a-render.md)).
 
 ## Choosing
 

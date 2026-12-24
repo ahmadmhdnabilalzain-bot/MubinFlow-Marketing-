@@ -6,7 +6,7 @@
 // keeps to robots.txt. No paid service beyond the seat that studies.
 import fs from 'node:fs';
 import path from 'node:path';
-import { notOwn } from './own-site.mjs';
+import { notOwn } from './rival-own-page.mjs';
 import { pickRivals } from './rivals.mjs';
 import { studySystem } from './study-door.mjs';
 

@@ -483,3 +483,61 @@ One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading reading-1, the second half
+
+- skills/generation-specialist/examples/sidra-court-programme.md
+  lines 3, 31: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/frameworks/accept-rows.md
+  lines 5, 17, 22, 34, 52, 68, 74, 117, 125: mended to the owner's rules; see
+  page-reading/reading-1.md.
+- skills/generation-specialist/frameworks/craft-colour-and-looks.md
+  lines 5, 46, 86, 90, 94, 98: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/frameworks/recipe-happy-wan.md
+  lines 5, 93, 129, 150: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/frameworks/recipes-cars-fashion.md
+  lines 5, 67, 86, 109, 123, 125: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/frameworks/recipes-fragrance.md
+  lines 5, 32, 50, 72, 75: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/library/open-generation/generation-metrics.md
+  lines 3, 8, 50, 73, 87: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/playbooks/after-a-refusal.md
+  lines 5, 18, 27: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/ai-characters-across-shots.md
+  lines 5, 12, 32, 56, 62, 108, 115: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/generation-specialist/playbooks/film-from-a-still.md
+  lines 5, 54, 57: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/generation-specialist/playbooks/references-and-consistency.md
+  lines 5, 48, 58, 134, 141, 151: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/media-generation/cgi-product-shots.md
+  lines 5, 135, 141, 143, 145, 147, 149, 151, 156, 159, 164, 168, 171: mended
+  to the owner's rules; see page-reading/reading-1.md.
+- skills/media-generation/cgi-simulation-looks.md
+  lines 5, 11, 115, 125, 129, 162, 164, 166, 170, 172, 174, 176, 185, 187,
+  189: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/media-generation/muse-prompting.md
+  lines 5, 55, 58, 83, 102, 129: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/media-generation/product-fidelity.md
+  lines 5, 22, 45, 59, 75, 77, 81, 83, 87, 102, 107: mended to the owner's
+  rules; see page-reading/reading-1.md.
+- skills/media-generation/request-sheet.md
+  lines 5, 11, 105, 118: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/media-generation/scoring-sheet.md
+  lines 3, 18, 28, 31, 41, 44, 46, 51, 58, 60, 68, 82, 93, 96, 100, 103, 112,
+  115, 118, 122, 132: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/media-generation/shot-library-places.md
+  lines 3, 23, 44, 50, 64, 77, 79, 82: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/media-generation/shot-library-products.md
+  lines 3, 26, 34, 39, 43, 47, 49, 62, 82, 107: mended to the owner's rules;
+  see page-reading/reading-1.md.

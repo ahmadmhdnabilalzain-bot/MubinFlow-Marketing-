@@ -36,7 +36,7 @@ async function makeOnce(c: Ctx, spec: PieceSpec): Promise<PieceResult> {
 /** Makes the piece the sheet was costed for. When the beat gate refuses
  * delivery and gives fixes, the piece is made again with them given to
  * the makers (LEDGER 4oi), up to `refs.makes` makes; the ledger runs on
- * through them, so the sheet's caps bind the whole. Never throws: a
+ * through them, so the sheet counts the whole. Never throws: a
  * stop is a result with its stage, its reason and what to fix. */
 export async function makePiece(spec: PieceSpec, costSheet: PieceCost,
   refs: Refs, seams: Seams): Promise<PieceResult> {

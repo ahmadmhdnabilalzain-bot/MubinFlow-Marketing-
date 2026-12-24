@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A signed, released film is running (paid, organic or both) and someone
@@ -27,8 +23,8 @@ Read [change after lock](change-after-lock.md) and the
    file its shape, length, language, where the shot sits (frames) and
    whether it contains the fault. Include the covers and the stills made
    from the shot. Files that do not contain the shot are listed as clear.
-4. Look at every other shot in the film for the same fault, because the
-   intake missed this one. Name what you looked at.
+4. Have Gemini watch every other shot in the film for the same fault,
+   because the intake missed this one. Name the shots it watched.
 5. Choose the fix. Cheapest first: a same-length swap with an accepted
    attempt that has the fault-free window (change class A); then a
    re-time; then a new version. Refuse an attempt whose window shows the

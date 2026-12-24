@@ -254,3 +254,61 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+
+## Page reading reading-1
+
+- skills/web-developer/examples/clinic-landing-page-build.md
+  lines 17: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/examples/zahra-website-build.md
+  lines 16: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/3d-asset-rules.md
+  lines 54: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-a.md
+  lines 27: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-b.md
+  lines 41, 64, 75, 116: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/web-developer/frameworks/award-teardown-c.md
+  lines 63: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/award-techniques.md
+  lines 83: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/frameworks/brand-and-art-direction.md
+  lines 156: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/web-developer/frameworks/award-techniques.md
+  lines 43, 241, 261, 272: mended to the owner's rules; see page-
+  reading/reading-1.md.
+
+## Page reading reading-1, the second half
+
+- skills/video-editing/pace-review.md
+  lines 4, 109, 126, 130, 135: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/performance-failures.md
+  lines 5, 10, 18, 22, 30, 39, 45, 53, 59, 64, 66, 70, 88, 91: mended to the
+  owner's rules; see page-reading/reading-1.md.
+- skills/video-editing/reframe-and-beat-cuts.md
+  lines 3, 11, 18, 34, 41, 63, 65: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/storytelling.md
+  lines 3, 8, 14, 24, 91: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-editing/structure.md
+  lines 3, 8, 20, 38, 50, 56, 59, 62, 79, 89, 91: mended to the owner's rules;
+  see page-reading/reading-1.md.
+- skills/video-editing/variants-and-sound-off.md
+  lines 3, 11, 20, 32: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/video-production/framing-composition.md
+  lines 3, 20, 23, 72, 76, 106, 110, 114, 125, 128, 133, 137, 141, 143, 149,
+  153, 164, 168, 172, 175, 195, 209, 234, 252, 257, 266, 280, 294, 299: mended
+  to the owner's rules; see page-reading/reading-1.md.
+- skills/video-production/light.md
+  lines 3, 51, 78, 84, 87, 99, 105, 112, 114, 120, 135, 138, 151, 153, 160,
+  164, 186, 203, 207, 223, 240, 243, 253, 258: mended to the owner's rules;
+  see page-reading/reading-1.md.
+- skills/video-production/structure.md
+  lines 3, 90, 104: mended to the owner's rules; see page-
+  reading/reading-1.md.

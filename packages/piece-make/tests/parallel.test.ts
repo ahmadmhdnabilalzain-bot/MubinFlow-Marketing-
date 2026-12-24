@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { Ledger, SpendStop, liveTakes, makePiece } from "../src";
+import { Ledger, liveTakes, makePiece } from "../src";
 import { Pool, together } from "../src/par";
 import { encodeLimit } from "../src/ff";
 import { REEL, SHORT, refs, seams, sheetOf, work } from "./kit";
@@ -62,7 +62,9 @@ describe("calls of one piece side by side", () => {
     const l = new Ledger(sheet.lines);
     const half = Math.floor(line.aedMicros * 0.6);
     const free = l.reserve(line.key, half);
-    expect(() => l.reserve(line.key, half)).toThrow(SpendStop);
+    const second = l.reserve(line.key, half);
+    expect(l.flags).toHaveLength(1);
+    second();
     free();
     expect(() => l.reserve(line.key, half)).not.toThrow();
   });

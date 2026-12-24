@@ -1,9 +1,5 @@
 # Worked decisions
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Ten decisions in the form a senior media director makes them: the
 situation as the agent holds it, the options, the senior choice and
 why, and what a junior would have done. All clients are fictional.
@@ -38,17 +34,18 @@ misspelt Arabic.
 
 Situation: a dealer wants a video of a specific used car; the photos
 are 640 by 480, dim and blurred.
-Options: generate the car; generate a "similar" car; ask for a new
-photo shoot; a slideshow of the usable photos.
+Options: generate the car; generate a "similar" car; ask the client
+for better photos; a slideshow of the usable photos.
 Senior: do not generate. A buyer compares the film with the real
 car, so a generated car is a claim problem, and the photos fail the
-reference check. Ask the client for a shoot; offer a template
+reference check. Ask the client for better photos; offer a template
 slideshow from the usable photos.
 Junior: generates a car and labels it AI.
 
 ## 4. First result: one wrong thing, one change
 
-Situation: the clip's first result shows a second cup at frame 4;
+Situation: the watching note on the clip's first result reports a
+second cup;
 everything else matches; the request did not fix the number of cups.
 Options: rewrite the whole prompt; change the model; add one clause.
 Senior: add "one cup only", keep all else, new key, attempt 2. One
@@ -57,7 +54,8 @@ Junior: rewrites everything and cannot tell which change worked.
 
 ## 5. A model failure, not a wording failure
 
-Situation: three sampled frames of a pour show liquid breaking up;
+Situation: the Gemini watching note on a pour reports liquid breaking
+up;
 the wording already follows the model's guide.
 Options: reword; shorten the clip; change the model.
 Senior: this is physics, a known weakness (choosing-models.md). If a

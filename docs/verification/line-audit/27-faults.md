@@ -352,3 +352,24 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+## Page reading reading-1, the second half
+
+- skills/film-producer/playbooks/plan-the-deliverables.md
+  lines 5, 59: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/film-producer/playbooks/storage-and-disclosure.md
+  lines 3, 20, 25, 77, 111, 132, 138, 146, 148: mended to the owner's rules;
+  see page-reading/reading-1.md.
+- skills/graphic-designer/examples/assessment-design-tharwa.md
+  lines 3, 124, 129, 163: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/graphic-designer/frameworks/arabic-in-motion.md
+  lines 5, 84, 88, 106, 143: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/graphic-designer/frameworks/covers-thumbnails.md
+  lines 5, 18, 43: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/graphic-designer/frameworks/sector-hospitality.md
+  lines 5, 52, 113, 116, 131: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/graphic-designer/library/f1/index.md
+  lines 3, 15: mended to the owner's rules; see page-reading/reading-1.md.

@@ -114,7 +114,7 @@ Each block is "what you can rely on", then "what to check".
   developer team and a hosting budget. It is not a first choice for
   a small UAE merchant. [judgment]
 - Check: who hosts it, who patches it, which version, and what the
-  yearly cost is. Ask the operations-manager for agency figures.
+  yearly cost is. Take the figure from the provider's own page, with its date.
 
 ### BigCommerce
 - API quota is shared by every app on the store and refreshes every

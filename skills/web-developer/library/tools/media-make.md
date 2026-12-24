@@ -75,7 +75,7 @@ cost are the operator's: never write them in a client's document.
 - `other-client`: `client` is not the task's. Next: fix `client`.
 - `not-your-task`: not your piece, not a landing build, or not `make`. Next:
   stop; report.
-- `plan-refused`: no plan, asset not in plan, money or attempt rule,
+- `plan-refused`: no plan, asset not in plan, attempt rule,
   first-attempt prompt changed. Next: read the words; ask for an amended plan;
   never split an ask.
 - `redo-refused`: no earlier attempt, attempt stands, no cause or fix. Next:
@@ -88,5 +88,9 @@ cost are the operator's: never write them in a client's document.
 - `store-failed`, `internal`, `facts-unreadable`: the host failed. Next: try
   once with the same key; else report.
 
-A refusal names plan, money, attempt or route: report it and stop.
+A refusal names plan, attempt or route: report it and stop.
+There is no spending cap of ours. When the supplier refuses for lack
+of money, the job stops at once, nothing is retried and the lead is
+alarmed.
+
 Never fill a slot with a stand-in.

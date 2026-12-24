@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 **This sheet scores motion work only. It is not a score of the piece.**
 A finished piece is judged against reference pieces from the five leading
 companies of the client's field by blind model viewers that did not make it
@@ -78,7 +74,7 @@ Input: the specification.
 
 ## 2. Hierarchy and choreography
 
-Input: the beat sheet and the spec; for a render, bursts.
+Input: the beat sheet and the spec; for a render, the watching note.
 - 2: several things lead at once; no ranks; stagger wrong way round.
 - 5: one lead per beat in most beats; a support competes in one.
 - 8: every beat has a lead, supports and ground; groups defined;
@@ -95,7 +91,8 @@ Input: the spec; for a render, the burst progress curve.
 
 ## 4. Legibility and reading time
 
-Input: stills, the transcript, the spec.
+Input: the watching note, code figures, cropped stills of Arabic
+captions, the transcript, the spec.
 - 2: text moves while read; holds under reading time; contrast under
   3 to 1.
 - 5: holds meet reading time on most text; one contrast under 4.5.
@@ -104,7 +101,8 @@ Input: stills, the transcript, the spec.
 
 ## 5. Brand and guardrails
 
-Input: the brand sheet, frames, the final logo frame.
+Input: the brand sheet, colour and logo values measured by code, the
+watching note.
 - 2: palette off; logo recoloured or distorted; wrong font.
 - 5: palette and type right; one guardrail unchecked.
 - 8: hex values sampled and equal; logo end frame within 1 per cent
@@ -112,11 +110,12 @@ Input: the brand sheet, frames, the final logo frame.
 
 ## 6. Composite and edge craft
 
-Input: edge strips, matte measures, track error.
+Input: matte measures, track error, the watching note.
 - 2: visible halos or slipping tracks in the samples.
 - 5: edges clean in the samples; one measure just outside its limit.
 - 8: all measures inside limits at every sampled frame; light and grain
-  matched; a blind model viewer has passed the hard frames. Not scored when
+  matched; the watching note reports no fault at the hard moments. Not scored
+  when
   there is no composite.
 
 ## 7. Truth: data, screens, product
@@ -146,7 +145,8 @@ Input: the spec, the motion budget from the series.
 
 ## 10. Platform and accessibility
 
-Input: stills against safe zones, luminance series, the spec.
+Input: element positions measured by code against safe zones,
+luminance series, the spec.
 - 2: elements in the interface zone; flashes unmeasured.
 - 5: safe zones met; luminance not run.
 - 8: safe zones met with overshoot added; flashes counted; reduced
@@ -154,7 +154,7 @@ Input: stills against safe zones, luminance series, the spec.
 
 ## 11. Composition and richness
 
-Input: sampled frames, the luminance histogram (input 7), the
+Input: the watching note, the luminance histogram (input 7), the
 empty-band shares ([vertical-composition.md](vertical-composition.md),
 [depth-and-richness.md](depth-and-richness.md)).
 - 2: the lower half of the frames is empty; the hero is under 5 per cent
@@ -168,8 +168,9 @@ empty-band shares ([vertical-composition.md](vertical-composition.md),
 
 ## 12. First frame, product and end card
 
-Input: frame 0, the first 60 frames, the last card, the spec's
-arithmetic ([product-and-hook-frame.md](product-and-hook-frame.md),
+Input: the watching note and code figures on frame 0, the first 60
+frames and the last card, the spec's arithmetic
+([product-and-hook-frame.md](product-and-hook-frame.md),
 [end-cards.md](end-cards.md)).
 - 2: frame 0 abstract or blank; the product never shown; the end card
   holds fewer frames than its reading arithmetic and shrinks type to fit.
@@ -181,21 +182,7 @@ arithmetic ([product-and-hook-frame.md](product-and-hook-frame.md),
   70 per cent of the width; the card meets its arithmetic with the
   options applied in order.
 
-## Reading the contact sheet
-
-`contactSheet` in `packages/video-tools` (`contact-sheet.ts`) writes
-one PNG of 36 frames, 6 by 6, evenly spaced from the first frame to the
-last, with the time under each, and for every cut a strip of four
-frames: the two before it and the two after it. A clip under 36 frames
-is refused.
-
-- Read the sheet left to right, top to bottom: the story order, the
-  first frame (cover test), the last (end card) and any cell that is
-  empty, cut off or off-brand. Cells are 6 to 20 frames apart, so a
-  sheet shows layout and pacing and never smoothness.
-- Read a join strip as two pairs. Frames 1 and 2 should differ only by
-  motion; frames 2 and 3 are the cut; frames 3 and 4 should differ only
-  by motion. A hard change inside a pair is a pop or a second cut.
+## Reading the measures
 - The three measures of `measuring-a-render.md` feed lines 3 and 8:
   a pop or a dead stop caps line 3 at 5, stepping caps line 8 at 5,
   and a measure `held for machine check` keeps its line provisional.

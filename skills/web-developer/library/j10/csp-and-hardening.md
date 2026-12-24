@@ -139,8 +139,9 @@ third-party tags, or to find what a change broke:
 ## Quality gate
 
 - `csp-check.mjs` passes on the enforced policy; warnings are explained.
-- On a retrofit with third-party tags, a report-only week is on record
-  and its reports are triaged; a build of ours has none, it is enforced.
+- On our own site's retrofit with third-party tags, a report-only week is
+  on record and triaged (a client runs theirs, 4rz); a build of ours has none,
+  it is enforced.
 - Every third-party script is in the list with an owner.
 - Audit threshold set in CI; the last run is attached.
 - The handover states what the host would not allow.

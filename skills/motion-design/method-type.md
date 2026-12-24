@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when words are animated, in a hook, a quote, a figure, a spoken
 line shown word by word, or a title over footage. This file gives the
 reasoning; the recipes, sizes and Arabic rules stay where they are:
@@ -134,7 +130,7 @@ the picture or the joins, and few were in the words themselves. So:
 1. Ask the model for a clear area: a plain wall, sky, a dark floor
    plane, held for the length of the line. Say where, in words.
 2. Place text after, in the clear area, from the client's font.
-3. Check contrast on three sampled frames, start, middle, end, over
+3. Code measures contrast on three frames, start, middle, end, over
    the picture, not over a flat box.
 4. If the picture moves under the text, the text sits in a fixed
    position on screen, not in the picture's space, unless a track is
@@ -164,7 +160,8 @@ dated 2026-12-10, rows M07, M10, M13, M15, M16):
 - **A flash to a blank white frame before the reveal (M13).** Likely
   cause: a join between two layers left a frame with neither.
   Fix: overlap the outgoing and incoming layers by 2 frames
-  ([transitions.md](transitions.md)) and inspect every join frame.
+  ([transitions.md](transitions.md)) and check every join frame by code and in
+  the watching note.
 - **A scrolling loop with a seam at card borders (M16).** Likely cause:
   the period of the loop was not a whole number of card widths. Fix: set
   the loop length to a whole count of cards plus gaps, and check the
@@ -188,7 +185,7 @@ Run in this order; each names its input.
 2. Each line's rest frame and reading hold (input: the spec).
 3. Displacement per frame of moving type under the limit
    ([principles-as-numbers.md](principles-as-numbers.md)).
-4. Contrast on start, middle, end frames (input: sampled frames).
+4. Contrast on start, middle, end frames (input: code measures).
 5. No line inside the platform's unsafe zones (input: platform-specs).
 6. Arabic rows: `automated check`, always.
 

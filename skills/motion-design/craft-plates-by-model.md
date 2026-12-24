@@ -1,9 +1,5 @@
 # Plates and elements by model
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when writing the picture request or film clip prompt for a
 background plate, backdrop, looping steam or texture clip, transparent
 element or logo reveal clip, made by Muse Video 2.0, Happy Wan or Nano
@@ -187,9 +183,10 @@ particles or liquid: they come from the model or from footage.
 ## Checks on a plate before it goes in
 
 1. No letters, numbers or logos anywhere, including on signs and
-   packaging (look at every 10th frame).
-2. The clean zone is empty and calm in every frame, not just the first.
+   packaging (watching note for a film; look at a generated still).
+2. The watching note reports the clean zone empty and calm throughout,
+   not just at the start.
 3. Camera movement under type is locked-off or 5 per cent of the frame
    over the whole shot.
-4. The last frame is usable as a poster.
+4. The watching note says the film ends on a picture usable as a poster.
 5. Loop plates: the first and last frame differ by 2 per cent or less.

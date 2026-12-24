@@ -1,47 +1,26 @@
 """Job validation tests. No GPU, no network."""
 import base64
 import unittest
+from pathlib import Path
 
-from studio_jobs import JobError, round16, validate
-
-
-def img(**o):
-    return {"kind": "image", "prompt": "a loaf on oak", **o}
+from studio_jobs import JobError, validate
 
 
-class ImageJobs(unittest.TestCase):
-    def test_defaults(self):
-        j = validate(img())
-        self.assertEqual((j["width"], j["height"]), (1024, 1024))
-        self.assertEqual((j["steps"], j["seed"]), (9, 0))
+class NoPictureJob(unittest.TestCase):
+    """LEDGER 4zm: the worker makes no pictures. They come only from
+    the three picture models, never from a model on this volume."""
 
-    def test_sizes_round_to_sixteen(self):
-        j = validate(img(width=1000, height=1081))
-        self.assertEqual((j["width"], j["height"]), (1008, 1088))
-        self.assertEqual(round16(256), 256)
-
-    def test_size_range(self):
-        for bad in (100, 4096, "1024", True, 1024.5):
-            with self.assertRaises(JobError):
-                validate(img(width=bad))
-
-    def test_prompt(self):
-        for bad in ("", "   ", None, 7, "x" * 4001):
-            with self.assertRaises(JobError):
-                validate(img(prompt=bad))
-
-    def test_seed_and_steps(self):
+    def test_an_image_job_is_refused(self):
         with self.assertRaises(JobError):
-            validate(img(seed=-1))
-        with self.assertRaises(JobError):
-            validate(img(seed=2**32))
-        with self.assertRaises(JobError):
-            validate(img(steps=0))
-        self.assertEqual(validate(img(seed=2**32 - 1))["seed"], 2**32 - 1)
+            validate({"kind": "image", "prompt": "a loaf on oak"})
 
-    def test_unknown_field(self):
-        with self.assertRaises(JobError):
-            validate(img(guidance=5))
+    def test_no_picture_model_is_installed(self):
+        here = Path(__file__).resolve().parent
+        for name in ("setup.sh", "Dockerfile", "handler.py",
+                     "studio_jobs.py"):
+            text = (here / name).read_text().lower()
+            for word in ("z-image", "zimage", "diffusers"):
+                self.assertNotIn(word, text, name)
 
 
 def blend(**o):
@@ -205,10 +184,9 @@ class SiteFilmJobs(unittest.TestCase):
 
 class TheKitServesEveryKind(unittest.TestCase):
     """LEDGER 4jd: the committed job client takes each kind of job the
-    agent's recipes use (picture, Blender, site film)."""
+    agent's recipes use (Blender, site film)."""
 
     def test_each_kind_the_kit_names_is_accepted(self):
-        self.assertEqual(validate(img())["kind"], "image")
         blender = validate({"kind": "blender", "script": "scene.py"})
         self.assertEqual(blender["kind"], "blender")
         with self.assertRaises(JobError):

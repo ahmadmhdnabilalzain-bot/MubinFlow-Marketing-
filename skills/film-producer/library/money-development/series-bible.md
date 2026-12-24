@@ -1,10 +1,6 @@
 # The series bible: episodes, cast, cadence and continuity
 
 Verified: 2026-12-14. T09. For a branded series, a recurring social
-
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 format or a multi-episode film. Cadence and platform lengths are in
 `../../frameworks/durations-and-versions.md`.
 
@@ -24,13 +20,13 @@ than three pieces. Not for a single film with versions.
    `talent-and-buyout-terms.md`. For a generated character: the
    reference images, the voice file and the licence.
 4. **World.** The places, props, time of year, and a map of what
-   is shot where.
+   happens where.
 5. **Look and sound.** Link the look book; add the music and
    the sound logo.
 6. **Episode grid.** A table: number, title, one-line story,
-   location, cast, shoot block, release date.
-7. **Cadence.** Release days, and the lead time from shoot to
-   air; see `schedule-and-float.md`.
+   location, cast, production block, release date.
+7. **Cadence.** Release days, and the lead time from production
+   to air; see `schedule-and-float.md`.
 8. **Continuity.** Dress, hair, props and set state per episode;
    see `video-production/continuity.md`.
 9. **Voice and rules.** What the characters say and do not say;
@@ -43,16 +39,16 @@ than three pieces. Not for a single film with versions.
    (`concept-pitch-and-test.md`).
 2. Fix the format first; everything else depends on length.
 3. Build the grid for the first block (three to six episodes) and
-   shoot them together; shooting by location is cheaper than by
-   order [judgment].
+   generate them together; working by location keeps references
+   consistent [judgment].
 4. Make a continuity sheet for each recurring person and place.
 5. Plan a release buffer of at least two finished episodes ahead.
 6. After each episode, update the bible with what changed.
 
 ## Rules
 
-1. **Block rule.** Shoot in blocks and plan the cast days for the
-   block; see `stripboard-and-call-sheet.md`.
+1. **Block rule.** Produce in blocks, with each block's cast and place
+   references fixed first.
 2. **Buffer rule.** Never release the last finished episode; the
    buffer is the series' float.
 3. **Cast rule.** A recurring person has a term that outlasts the
@@ -62,8 +58,8 @@ than three pieces. Not for a single film with versions.
 
 ## Trap
 
-An episode grid with no shoot blocks: every episode becomes its own
-shoot and the cost doubles.
+An episode grid with no production blocks: every episode becomes its own
+production run and the cost doubles.
 
 ## Choosing
 
@@ -79,7 +75,7 @@ shoot and the cost doubles.
 ## Worked example (invented)
 
 Daleel Home Care: six 40 s episodes, one house, one technician and
-two families. Two shoot days, three episodes per day; a buffer of two
+two families. Two production blocks, three episodes each; a buffer of two
 episodes before the first release; release on Sundays.
 
 ## Not run

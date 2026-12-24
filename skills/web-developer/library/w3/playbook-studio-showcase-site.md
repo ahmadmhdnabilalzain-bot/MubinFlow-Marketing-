@@ -17,7 +17,7 @@ the teardown (`docs/benchmarks/web-award-sites/studios.md`).
 **Trigger**: a studio, agency, architect, photographer or maker needs a
 site that shows their work and wins trust; or the agency's own site.
 **Inputs**: five to twelve real cases with results, the positioning
-sentence, team, the contact action, Arabic and English copy, the
+sentence, team, the contact action, copy in the chosen languages, the
 client's brand files.
 **Output**: the site in the `landing-page-build`, the case pages as
 HTML, the QA report with the gate.
@@ -28,7 +28,8 @@ HTML, the QA report with the gate.
    visitor must do (call, brief, book a meeting; the agency's own site
    offers no call or meeting). Done when the home
    page's first screen says both.
-2. **Choose the layer**: none, one video, one canvas, or a world (rule
+2. **Choose the layer**: one video, one canvas or a world (every brand site
+   carries a depth, 5bb; rule
    in the method). The lightest studio pages in the teardown used no
    3D engine at all. Done when the choice and its weight are on file.
 3. **Plan cases as pages**: each case has its own URL and heading, one

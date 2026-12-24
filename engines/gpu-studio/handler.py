@@ -1,18 +1,17 @@
 """Runpod Serverless handler for the GPU studio.
 
-Job input: see studio_jobs.py. Results travel as JSON, so a picture
+Job input: see studio_jobs.py. Results travel as JSON, so a file
 comes back as base64. Limits (Runpod docs, serverless/workers/
 handler-functions, "Payload limits"): 10 MB for /run, 20 MB for
 /runsync, results kept 30 minutes for /run. The handler keeps its
 answer under RESULT_LIMIT and otherwise uploads to a caller's
 `put_urls` or refuses in words.
 
-A `site-film` job (site_film.py) needs no weights: it runs Chromium
+A `site-film` job (site_film.py) needs no volume: it runs Chromium
 from the image.
 
-Weights and Blender are read from the network volume at STUDIO_ROOT
-(/runpod-volume). READY names the model revision; setup.sh installs what a
-volume without it lacks.
+Blender is read from the network volume at STUDIO_ROOT
+(/runpod-volume). setup.sh installs it and writes READY.
 """
 import base64
 import concurrent.futures
@@ -28,8 +27,7 @@ from pathlib import Path
 
 import blender_job
 import site_film
-from studio_jobs import (JobError, LICENCE, MODEL, REVISION,
-                         validate)
+from studio_jobs import JobError, validate
 
 ROOT = Path(os.environ.get("STUDIO_ROOT", "/runpod-volume"))
 HERE = Path(__file__).resolve().parent
@@ -41,18 +39,9 @@ UA = "mf-gpu-studio/1"
 BLENDER_BIN = ROOT / "blender" / "blender"
 
 
-# a READY that names no revision was written for this one
-FIRST_REVISION = "f332072aa78be7aecdf3ee76d5c247082da564a6"
-
-
 def is_ready(root):
-    """The volume holds the revision this image asks for."""
-    mark = root / "READY"
-    if not mark.exists():
-        return False
-    words = mark.read_text().split()
-    named = words[0] if words and len(words[0]) == 40 else FIRST_REVISION
-    return named == REVISION
+    """setup.sh writes READY once Blender is on the volume."""
+    return (root / "READY").exists()
 
 
 def check_ready(root=None):
@@ -62,13 +51,13 @@ def check_ready(root=None):
     if not root.is_dir():
         raise RuntimeError(f"the network volume is not mounted at {root}")
     if not is_ready(root):
-        raise RuntimeError("the studio volume is not set up (Blender and "
-                           "the model are missing): the operator runs a "
-                           'job {"kind": "setup"} once')
+        raise RuntimeError("the studio volume is not set up (Blender is "
+                           "missing): the operator runs a job "
+                           '{"kind": "setup"} once')
 
 
 def run_setup(root=None, run=subprocess.run, allowed=None):
-    """Install Blender and the weights on the volume, once. Only when
+    """Install Blender on the volume, once. Only when
     the endpoint's STUDIO_ALLOW_SETUP is 1: the operator's step."""
     allowed = os.environ.get("STUDIO_ALLOW_SETUP") == "1" \
         if allowed is None else allowed
@@ -127,18 +116,6 @@ def _put(url, data):
         return r.status
 
 
-def run_image(job, gen=None, put=None):
-    import zimage
-    gen = gen or (lambda j: zimage.generate(j, str(ROOT / "hf")))
-    image, seconds = gen(job)
-    fmt, data = zimage.encode(image, RESULT_LIMIT * 3 // 4)
-    return {"ok": True, "kind": "image", "format": fmt,
-            "data_b64": _b64(data), "model": MODEL, "licence": LICENCE,
-            "seed": job["seed"], "width": job["width"],
-            "height": job["height"], "steps": job["steps"],
-            "seconds": round(seconds, 2)}
-
-
 def _entry(name, kind, data, puts, put):
     if name in puts:
         put(puts[name], data)
@@ -181,7 +158,7 @@ def _off_loop(fn, *args):
         return pool.submit(fn, *args).result()
 
 
-def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
+def handle(raw, blender=run_blender, ready=check_ready,
            setup=run_setup, film=site_film.run_film):
     """Validate, check ready, run. Errors come back as {"error": ...}.
     A film needs Chromium only, so it skips the volume check."""
@@ -192,7 +169,7 @@ def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
         if job["kind"] == "site-film":
             return _off_loop(film, job)
         ready()
-        return image(job) if job["kind"] == "image" else blender(job)
+        return blender(job)
     except (JobError, site_film.FilmRefused) as e:
         return {"error": f"refused: {e}"}
     except Exception as e:  # the worker must answer, never crash

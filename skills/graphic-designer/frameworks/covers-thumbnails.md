@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14 (YouTube thumbnail and title page re-read
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 [S19715]).
 
 ## When to use
@@ -15,7 +11,8 @@ or article: a video thumbnail, a reel cover, a carousel cover, a
 podcast or article card. Frame one of an ad is the first-frame rule in
 the small-screen framework; this file covers the still a viewer sees
 before pressing play. Sizes and the grid crop of profile feeds are in
-`platform-specs`. Choosing the frame in the edit is `video-editing`.
+`platform-specs`. The cover still is generated or supplied by
+the client; no agent picks it from the video's frames.
 
 ## What the cover must do
 
@@ -40,8 +37,8 @@ reason to stop is sent back.
    the title card.
 2. Choose the stopping device (small-screen framework): a face with a
    clear emotion, a number, a before-state, a contrast break. Pick one.
-3. Choose the frame from the footage with the Editor: sharp, eyes
-   open, mid-expression, subject at least a third of the frame
+3. Generate the cover still, or use a picture the client supplies:
+   sharp, eyes open, mid-expression, subject at least a third of the frame
    [judgment]. Motion blur or half-closed eyes fail.
 4. Match the audience: YouTube suggests thumbnails for existing
    subscribers can use familiar features, while thumbnails for casual

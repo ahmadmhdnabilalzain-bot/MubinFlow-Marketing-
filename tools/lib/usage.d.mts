@@ -106,3 +106,7 @@ export function gatedReader(spec: { model: string; system: string;
   prompt: string }, send: (system: string, prompt: string) =>
   Promise<{ text: string; costUsd: number; units?: Record<string, number> }>):
   Promise<string>;
+export function spendNote(ctx: Record<string, unknown>, provider: string,
+  nextUsd?: number): string | null;
+export function readFlags(dir: string): { at: string; job: string;
+  step: string; why: string }[];

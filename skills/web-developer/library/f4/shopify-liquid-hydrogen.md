@@ -126,7 +126,8 @@ Storefront API"; the choice from "Choosing".
 ## Quality gate
 
 Done when Theme Check passes with no errors; every string is in a locale file in
-both languages; sections cap their blocks; the work was done on a duplicate
+each chosen language; sections cap their blocks; the work was done on a
+duplicate
 theme and previewed at [every width of the
 list](../../playbooks/eight-widths.md) (320, 390, 768, 1024, 1440, 1920 px and a
 phone held sideways); and the rollback theme is named in the hand-over.

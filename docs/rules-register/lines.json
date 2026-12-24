@@ -39764,95 +39764,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:25723",
+   "id": "org/knowledge-pool.json:26714",
    "file": "org/knowledge-pool.json",
-   "line": 25723,
+   "line": 26714,
    "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:25765",
-   "file": "org/knowledge-pool.json",
-   "line": 25765,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:25831",
-   "file": "org/knowledge-pool.json",
-   "line": 25831,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:26095",
-   "file": "org/knowledge-pool.json",
-   "line": 26095,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:27252",
-   "file": "org/knowledge-pool.json",
-   "line": 27252,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:27795",
-   "file": "org/knowledge-pool.json",
-   "line": 27795,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:28208",
-   "file": "org/knowledge-pool.json",
-   "line": 28208,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
+    "\"Read when a generated clip or set must be accep...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40412,7 +40328,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44753,
    "words": [
-    "\"We never shoot or reshoot: where this page says...\","
+    "\"Read when one master edit must leave as 9:16, 4...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40422,25 +40338,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44951",
+   "id": "org/knowledge-pool.json:44823",
    "file": "org/knowledge-pool.json",
-   "line": 44951,
+   "line": 44823,
    "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:44965",
-   "file": "org/knowledge-pool.json",
-   "line": 44965,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
+    "\"Read when editing a piece that must work with t...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40455,20 +40357,6 @@
    "line": 45063,
    "words": [
     "\"Read when the agent must write a script and the...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:45098",
-   "file": "org/knowledge-pool.json",
-   "line": 45098,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",

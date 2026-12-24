@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10 (film study added)
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A real product must stay true, a character must be the same in several
@@ -45,8 +41,10 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
    - The product's label must read: composite it after ([composite or
      generate](composite-or-generate.md)).
 6. Check each accepted asset against the anchor before the next is made
-   (shape, colour, label, face, dress). Done when the reviewer's accept row
-   names the anchor and passes.
+   (shape, colour, label, face, dress). For a film,
+   this check is read from the Gemini watching note and the code
+   figures. Done when the reviewer's accept row names the anchor and
+   passes.
 7. Cap the reference load: 1 to 8 subjects in images and 5 to 10 seconds of
    subject video are the stable range; beyond it stability falls [judgment].
 
@@ -55,7 +53,7 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
 - Drift appears at the third shot: the anchor is the cause, not the
   prompt. Re-anchor from the last accepted still instead of extending the
   extension; extend once or twice, then start afresh from an accepted
-  frame [judgment].
+  still [judgment].
 - A series where each picture is edited from the last: small changes
   (a prop, a colour) may chain; a new room or pose is edited from the
   anchor, not from the previous picture, because each pass can shift
@@ -131,16 +129,16 @@ fewest that cover the shot.
    names the previous shot in `after`.
 2. Where both ends are known (the still the shot must reach), use first
    and last frame and let the model bridge them; check the middle, which
-   is where the bridge fails.
+   is where the bridge fails, in the Gemini watching note.
 3. Extension continues from the previous clip's final second; use it for
    a longer establishing shot, not for action.
 4. Chain two or three shots, then reset from a fresh approved still;
    the small errors add up, and the last frame carries them.
 5. Start each scene from its own storyboard still, so a scene change
    resets the chain without a visible jump.
-6. Always take the last frame at full size and check it before it
-   becomes a start: blur, a changed hand or a shifted label starts the
-   next shot wrong.
+6. Before the last frame becomes a start, read the Gemini watching note
+   and the code figures for the clip's ending: blur, a changed hand or
+   a shifted label starts the next shot wrong.
 
 ### Canonical references and accepted continuity
 
@@ -148,8 +146,9 @@ Two kinds, never mixed up: canonical references (the sheet, the reference
 views, the client's picture) hold what never changes; the accepted last
 frame of the previous shot holds only where the next shot opens (pose,
 light, position). A chained shot is written from what the accepted shot
-really ended on, not from what the plan expected; record the observed
-ending in the row. For a hard change, name one carrier that stays fixed
+really ended on, not from what the plan expected; record the ending
+the Gemini watching note reports in the row. For a hard change, name one carrier
+that stays fixed
 (a logo, a light source) and bridge it in two steps cut together.
 
 ### Light, lens and grade

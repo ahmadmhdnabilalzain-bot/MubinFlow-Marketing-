@@ -14,7 +14,6 @@ import {
   floorCheckerCeilings, marketingFloorCheckerCeilingUsd, type FloorCall,
   type FloorPrices,
 } from "./floor-guide-guard";
-import { MARKETING_FLOOR_LIMITS } from "./floor-guide-limits";
 import { floorBatches, floorPartsDir } from "./floor-guide-parts";
 import {
   floorGeneralPrompt, floorHasArabic, floorPromptKey, floorSectorsPrompt,
@@ -25,7 +24,6 @@ import {
   marketingReadFloorStudy, MARKETING_FLOOR_DIR,
   type MarketingFloorStudy,
 } from "./floor-guide-study";
-import { marketingUncapped } from "./claude-uncapped";
 import type { MarketingCouncilMember } from "./council-types";
 
 /** A request holds 20 MB at most; far less is asked. */
@@ -110,7 +108,7 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
   }
   const worstUsd = floorWorstCaseUsd(plan, i.prices, saved,
     floorCheckerCeilings(study));
-  if (i.live) problems.push(...liveProblems(i, worstUsd));
+  // 4ys: no money figure stops a live run; the worst case is printed
   for (const dir of [i.partsDir, i.outDir, path.join(i.root,
     i.floorDir ?? MARKETING_FLOOR_DIR)]) {
     if (dir !== undefined) {
@@ -123,28 +121,6 @@ export function marketingFloorPreflight(i: FloorPreflightIn):
     inputsHash: floorInputsHash(
     study, floorPlan(study), { writer: i.writer.model,
       checker: i.checker.model }) };
-}
-
-/** What only a live run needs: a cap that covers the worst case of all
- * that is left to do. */
-function liveProblems(i: FloorPreflightIn, worstUsd: number): string[] {
-  const out: string[] = [];
-  // LEDGER 4nd: no cap applies to Claude seats; the worst case and the
-  // spend are still printed by the tool, for information
-  if ([i.writer, i.checker].every((m) => marketingUncapped(m.vendor))) {
-    return out;
-  }
-  if (i.cap === null) out.push("the job has no cap (order-file/cap.json)");
-  else if (i.cap.spentUsd + worstUsd > i.cap.capUsd) {
-    out.push(`the cap USD ${i.cap.capUsd} does not cover the worst case: `
-      + `USD ${usd(i.cap.spentUsd)} spent and up to USD `
-      + `${usd(worstUsd)} more (the writer's and the checker's planned `
-      + `calls at their ceilings, every round back used, and the run's `
-      + `failure budget of `
-      + `${MARKETING_FLOOR_LIMITS.failureBudget} spent on the dearest `
-      + "call again)");
-  }
-  return out;
 }
 
 export type FloorReceipt = { inputsHash: string; at: string;

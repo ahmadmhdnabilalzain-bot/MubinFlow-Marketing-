@@ -137,3 +137,24 @@ Line numbers are those of the text as read.
 - `skills/zernio/playbook-schedule-a-month.md`:
   Safe-stop resumed on the managing director go; a restart is the client
   release. Now says so.
+
+## Page reading reading-1
+
+- skills/website-guide/anti-patterns-2.md
+  lines 65, 117: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/website-guide/anti-patterns.md
+  lines 81, 138: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/website-guide/master-guide.md
+  lines 90: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/website-guide/minimum-bar.md
+  lines 31, 51, 80: mended to the owner's rules; see page-
+  reading/reading-1.md.
+- skills/website-guide/premium-brand-site.md
+  lines 52, 61: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/website-guide/anti-patterns-2.md
+  lines 164: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/website-guide/anti-patterns.md
+  lines 148: mended to the owner's rules; see page-reading/reading-1.md.

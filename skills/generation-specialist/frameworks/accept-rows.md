@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Use when writing `accept` for an asset. A row is a promise the maker makes
 before the attempt and the `quality-reviewer` tests after it. At least three
 per asset; the reviewer can refuse only against a row or a brief line, so a
@@ -14,14 +10,15 @@ missing row is a fault of the plan, not of the reviewer [judgment].
 ## What makes a row good
 
 1. One thing looked at, one pass condition: "the label equals the client's
-   photograph at 0 seconds and at the last frame" passes or fails.
-2. It names its evidence: a frame, a time range, the transcript, the
+   photograph from start to end, per the watching note" passes or fails.
+2. It names its evidence: a still we made, a time range in the watching note,
+   the transcript, the
    measured loudness, the client's photo, the brand sheet.
 3. It could fail: a row that no result could fail ("good quality") is
    noise.
-4. It is in the reviewer's reach: what a model reader can see or hear, or
-   what the host's analysis gives (frames, shot boundaries, transcript,
-   loudness).
+4. It is in the reviewer's reach: what the Gemini watching note states for a
+   film, what a reader sees in a still we made, or what code measures (shot
+   boundaries, transcript, loudness).
    What no measure can show is confirmed by the client (see
    `media-generation`).
 5. It covers the brief's line, the faults of this subject, and the cultural
@@ -31,8 +28,8 @@ missing row is a fault of the plan, not of the reviewer [judgment].
 
 - **The brief:** the shot shows what the plan said: the action, the count of
   people, the setting, the ending state.
-- **Truth:** the product equals the reference (shape, colour, label at the
-  first and last frame); the place is the place; the person is the consented
+- **Truth:** the product equals the reference (shape, colour, label from
+  start to end); the place is the place; the person is the consented
   one or the invented one, the same in each shot.
 - **Faults:** the catalogue's entries that the shot risked: hands, text,
   drift, duplication, physics, sound.
@@ -49,7 +46,8 @@ Picture (the tin on a stone counter):
 - One cup only, handle to the right, no steam; light from the left.
 
 Film from a still (a push-in on the tin):
-- Frame 0 equals the accepted still; the tin is unchanged at the last frame.
+- The film opens on the accepted still and the tin is unchanged to the end
+  (watching note and code figures).
 - The only movements: the camera's slow push-in and steam; nothing else.
 - Ends held for at least 0.5 second on the stated composition; no text.
 
@@ -65,15 +63,15 @@ Voice:
 
 Speech to camera:
 - The transcript of the clip equals the script; lips close on b, p, m.
-- The face at the first and last second is the same person.
+- The watching note finds the same person from the first second to the last.
 - Dress as specified; no second voice; no on-screen text.
 
 ## Standing rows for a shot that goes into a live cut
 
 Add to every generated shot placed beside live footage:
-- A blind model viewer looks at the shot in the cut at full speed, beside its
-  neighbours (the agent cannot watch motion): same light direction,
-  grain and speed; owner the Film Editor.
+- The Gemini watching note on the cut finds the shot matches its neighbours,
+  with the code figures: same light direction, grain and speed; owner the
+  Film Editor.
 - Audio-off test: the shot still reads with the sound muted; and its
   sound, if any, is replaced by the Sound Designer's ambience.
 
@@ -114,16 +112,17 @@ generate](../playbooks/composite-or-generate.md)); one attempt left unused.
 
 Pick the kind of row by what can be checked and by whom:
 
-- A thing a frame shows (label, colour, count): a frame-evidence row,
-  with the time stamp. Cheapest and most reliable.
+- A thing seen on screen (label, colour, count): a watching-note row, with the
+  time stamp (for a still we made, the still itself). Cheapest and most
+  reliable.
 - Sound, loudness, a transcript: a measured row from the host's
   analysis; name the number.
 - Culture, dress, a claim: a cultural-fit row, owned by the plan and
   not left to the reviewer's taste.
 - Feel, "looks premium": not a row. Rewrite it as a visible condition
   or leave it to the client's confirmation.
-- A shot going into a live cut: add the standing rows (edge frames,
-  match to neighbours).
+- A shot going into a live cut: add the standing rows (match to
+  neighbours, audio off).
 - Near alternative: one row per brief line. Right for short pieces;
   for a long film, group rows per shot, or the review never ends.
 

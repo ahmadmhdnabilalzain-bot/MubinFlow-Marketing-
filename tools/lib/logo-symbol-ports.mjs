@@ -159,7 +159,8 @@ export const letterPort = (ctx) => async (
 
 async function falRun({ job, dir, maxUsd, op, planId, files }) {
   const { writeCap, gatedHttp } = await import('./usage.mjs');
-  writeCap(dir, maxUsd);
+  // a client's order has no figure (4ys); our test runs give one
+  if (Number.isFinite(maxUsd)) writeCap(dir, maxUsd);
   const m = await import(src('media-gen/src/index.ts'));
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},

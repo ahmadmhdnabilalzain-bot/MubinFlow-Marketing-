@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The `generation-plan` is signed off and its assets have been accepted
@@ -24,15 +20,15 @@ reviewer's notes; `video-brief`, `creative-brief`, `copy-deliverable`;
 1. Read the plan against the generation plan. For each shot of the
    production plan find its asset row, its kind, its `after` and its
    `accept` rows. Done when every shot has an asset or a named gap.
-2. Look at every asset with `edit_look`: size, rate, length, sound,
-   shot changes, measures per shot, a contact sheet [S19]. Done when each
+2. Measure every asset with `edit_look`: size, rate, length, sound,
+   shot changes, measures per shot [S19]. Done when each
    asset has a row in your log: id, size, fps, seconds, sharpness,
    exposure, balance.
 3. Check the match to the plan: size and rate as `settings` said, length at
    least the planned seconds plus 24 frames of handle. A clip shorter than
    its plan is a risk; write it. Done when each mismatch is a line.
-4. Watch each asset whole, at full size, once at speed and once frame by
-   frame at the start, the middle and the end. Write the fault-free
+4. Have Gemini watch each asset whole and write its watching note, with
+   the start, the middle and the end called out. Write the fault-free
    window in frames: first good frame, last good frame, and any fault
    inside with its frame ([faults](../frameworks/generated-faults.md)).
    A fault shows before its first plain frame: end the window 2 to 4
@@ -79,7 +75,7 @@ windows, in plan order. No client-facing document yet.
 
 ## Failure modes
 
-- Cutting from the thumbnail: faults show at full size only.
+- Cutting without the watching note: faults do not show in a thumbnail.
 - Reading seconds from the plan instead of the file: files differ.
 - Mixing frame rates and letting the conform choose silently.
 - Starting before the assets are accepted: the cut moves under you.

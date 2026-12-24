@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -35962,8 +35962,24 @@
    "kinds": "all",
    "words": [
     "/** Makes the piece the sheet was costed for. When the ",
-    "beat gate refuses ⏎ * through them, so the sheet's caps ",
-    "bind the whole. Never throws: a"
+    "beat gate refuses ⏎ * through them, so the sheet counts ",
+    "the whole. Never throws: a"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/piece-make/src/ledger.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "// the total is flagged, never stopped (4ys). A call for a ",
+    "line the ⏎ /** Refuses a line the sheet lacks; flags a ",
+    "spend past the sheet. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71513,9 +71529,8 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "each source has measures and a sheet. Do not cut blind. ⏎ ",
-    "delivery. A draft is marked `draft: true` and is never ",
-    "delivered"
+    "watching note. Do not cut blind. ⏎ delivery. A draft is ",
+    "marked `draft: true` and is never delivered"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71669,7 +71684,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/sacred-script-in-frame.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "Replace, never blur. A blur or a crop still shows a holy ",
@@ -71733,7 +71748,7 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-the-assets.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "never raised by repeated or blended frames: it is refused ",
@@ -71752,9 +71767,9 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "again; the grade must not make a match cut miss. Done when ",
-    "each join ⏎ - A pass is late and the film must go: deliver ",
-    "without it only if the"
+    "4. Joins after the grade: have Gemini watch each join ",
+    "again; the grade must not ⏎ - A pass is late and the film ",
+    "must go: deliver without it only if the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71969,12 +71984,12 @@
   },
   {
    "id": "skills/film-producer/frameworks/camera-and-lens-language.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ 1. Fix what the shot must mean (see ",
-    "angle-and-meaning)."
+    "1. Fix what the shot must mean (see angle-and-meaning). ⏎ ",
+    "Rule: pick aperture for how much of the subject must be ",
+    "sharp, then"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72065,12 +72080,11 @@
   },
   {
    "id": "skills/film-producer/frameworks/light-design.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - Ratios by number do not work; ratios by ",
-    "words do (\"a single soft key"
+    "- Ratios by number do not work; ratios by words do (\"a ",
+    "single soft key"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72174,27 +72188,12 @@
   },
   {
    "id": "skills/film-producer/library/m10/hybrid-plan.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Reverse the order (generate first) only ",
-    "when no generated shot has to"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-producer/library/m10/index.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for"
+    "Reverse the order (generate first) only when no generated ",
+    "shot has to ⏎ that must be exact; does not fit a regulated ",
+    "claim."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72305,12 +72304,12 @@
     "skills/film-producer/library/money-development/concept-p",
     "itch-and-test.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Pitch two or three ideas, never ten. Say ",
-    "which one you recommend"
+    "Pitch two or three ideas, never ten. Say which one you ",
+    "recommend ⏎ differences; do not read a 3% gap from twenty ",
+    "people."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72427,12 +72426,12 @@
   },
   {
    "id": "skills/film-producer/library/money-development/series-bible.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Use when the same people, place, look or ",
-    "voice must come back in more"
+    "Use when the same people, place, look or voice must come ",
+    "back in more ⏎ they want, what they never do, and their ",
+    "usage term; see"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72498,12 +72497,11 @@
   },
   {
    "id": "skills/film-producer/library/money-development/treatment.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ 6. **People and places.** Who appears, ",
-    "where, what must be real."
+    "6. **People and places.** Who appears, where, what must be ",
+    "real. ⏎ 8. **Risks and what the client must supply.**"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72584,12 +72582,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/design-coverage.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ 1. Write the scene's job in one line: ",
-    "what the viewer must know or feel"
+    "1. Write the scene's job in one line: what the viewer must ",
+    "know or feel ⏎ check: two shots of one subject differ by ",
+    "at least 30 degrees of"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72666,12 +72664,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/plan-the-deliverables.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ language or shape, and the plan must say ",
-    "every file before a paid call"
+    "language or shape, and the plan must say every file before ",
+    "a paid call ⏎ rule) and write the size asked beside it, as ",
+    "a pointer, never a copied"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72751,12 +72749,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/storage-and-disclosure.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ its ProRes table; never write one from ",
-    "memory."
+    "its ProRes table; never write one from memory. ⏎ ",
+    "implemented (status dated 2022-09); `verify` is in the ",
+    "debug tool; do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73830,12 +73828,11 @@
     "skills/generation-specialist/frameworks/recipes-cars-fas",
     "hion.md"
    ],
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ field; an invented side or view is never ",
-    "in the spec."
+    "field; an invented side or view is never in the spec. ⏎ ",
+    "the layer, never reword and retry."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73865,12 +73862,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipes-fragrance.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ choose; never ask the model to place ",
-    "smoke around a bottle."
+    "choose; never ask the model to place smoke around a ",
+    "bottle. ⏎ - The bottle: always the real product, from the ",
+    "client's photographs; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74014,8 +74011,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Read when a generated clip or set must be accepted on a ",
-    "number as well as ⏎ on the eye, or when a redo must ",
-    "reproduce an earlier result. The eye pass"
+    "number as well as ⏎ on the watching note, or when a redo ",
+    "must reproduce an earlier result. The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74061,7 +74058,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/after-a-refusal.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "The `quality-reviewer` refuses an attempt against its ",
@@ -75204,12 +75201,11 @@
   },
   {
    "id": "skills/graphic-designer/examples/assessment-design-tharwa.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - F5: The pictures do not belong to one ",
-    "family."
+    "- F5: The pictures do not belong to one family. ⏎ ## Do ",
+    "not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75414,8 +75410,8 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "## What the cover must do ⏎ open, mid-expression, subject ",
-    "at least a third of the frame"
+    "## What the cover must do ⏎ sharp, eyes open, ",
+    "mid-expression, subject at least a third of the frame"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75817,11 +75813,11 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/sector-hospitality.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ prices never in script."
+    "prices never in script. ⏎ size, in the room's light, with ",
+    "steam and gloss left; do not add garnish or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76216,21 +76212,6 @@
     "asset. Also when a client sends photographs that must be ",
     "corrected. ⏎ explain) and the sizes it must fill. Done ",
     "when each size has a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/library/f1/index.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76984,9 +76965,9 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - A row that needs a route you cannot ",
-    "judge: say so; do not guess."
+    "- A row that needs a route you cannot judge: say so; do ",
+    "not guess. ⏎ - A plan naming a shoot: object; we never ",
+    "shoot. Ask the client for"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77061,12 +77042,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/scope-and-estimate-design.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ > held data, never quoted to a client; ",
-    "the amount is set later by the"
+    "> held data, never quoted to a client; the amount is set ",
+    "later by the ⏎ path. Done when the plan states who must ",
+    "deliver what by when."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86009,7 +85990,7 @@
    "words": [
     "6. Never let the film model invent a speaking voice. A ",
     "line said on ⏎ - Do not judge a prompt from one take; vary ",
-    "and look again. official"
+    "and read the watching note"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86839,7 +86820,7 @@
   },
   {
    "id": "skills/motion-design/film-titles.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "- Small words, cards, lower thirds and credits are made by ",
@@ -86906,9 +86887,9 @@
    "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "recapture with demo data (in a film, never rebuild). A ",
-    "blur or box laid ⏎ 5. **Speed.** Do not cut out waiting if ",
-    "the piece is about speed. A"
+    "ask the client for a new capture with demo data (in a ",
+    "film, never ⏎ 5. **Speed.** Do not cut out waiting if the ",
+    "piece is about speed. A"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86919,12 +86900,12 @@
   },
   {
    "id": "skills/motion-design/keying-and-roto.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Read when a subject must be separated ",
-    "from its background: a green or"
+    "Read when a subject must be separated from its background: ",
+    "a green or ⏎ It never claims a hard key is done from a ",
+    "tool's default setting."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87344,7 +87325,7 @@
   },
   {
    "id": "skills/motion-design/scoring-sheet.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "it never says the piece is good, and the maker's scores ",
@@ -87422,7 +87403,7 @@
   },
   {
    "id": "skills/motion-design/tool-canvas-frameworks.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
     "- `outFile` must match the exporter format. Without an ",
@@ -87614,9 +87595,8 @@
    "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "frames. Say which of these the verdict rests on; never ",
-    "claim to ⏎ Only when the six are level does finish decide: ",
-    "step sizes,"
+    "on; never claim to ⏎ Only when the six are level does ",
+    "finish decide: step sizes,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104871,7 +104851,7 @@
   },
   {
    "id": "skills/video-editing/inputs.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "step itself, with the timecode, never in a footnote. Two ",
@@ -105128,8 +105108,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "`viewer-or-check`. Never write a sign as clear without a ",
-    "frame or a ⏎ - Doll stare: locked on the lens, never ",
-    "blinks. Check: frames at 1 s steps. Fix:"
+    "note or a ⏎ - Doll stare: locked on the lens, never ",
+    "blinks. Check: the watching note on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105171,12 +105151,12 @@
   },
   {
    "id": "skills/video-editing/reframe-and-beat-cuts.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Read when one master edit must leave as ",
-    "9:16, 4:5 and 1:1, when cuts"
+    "Read when one master edit must leave as 9:16, 4:5 and 1:1, ",
+    "when cuts ⏎ must sit on the music, or when the client's ",
+    "own editor will open the edit. The"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105596,12 +105576,12 @@
   },
   {
    "id": "skills/video-production/framing-composition.md",
-   "rules": 18,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ - Agent: names the size, angle, subject ",
-    "position and what must stay"
+    "- Agent: names the size, angle, subject position and what ",
+    "must stay ⏎ - Prompt: never write \"make it cinematic\"; ",
+    "give one size, one height,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105628,12 +105608,12 @@
   },
   {
    "id": "skills/video-production/light.md",
-   "rules": 6,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ rule: one colour per frame. Never mix a ",
-    "warm lamp with a cool"
+    "rule: one colour per frame. Never mix a warm lamp with a ",
+    "cool ⏎ and use a white card for the darker. Do not light ",
+    "both equally by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105929,12 +105909,12 @@
   },
   {
    "id": "skills/video-production/structure.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ anything else; the text on screen and the ",
-    "spoken line must not be"
+    "anything else; the text on screen and the spoken line must ",
+    "not be ⏎ - Frame one must show the subject, not a logo, a ",
+    "fade or a title"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107406,7 +107386,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
@@ -107596,12 +107576,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-layoutsys.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "only; the two references below are never copied. ",
-    "[S39524][S39525] No ⏎ 10 gave a smooth bead that read as ",
-    "plastic. Never use a sphere, torus"
+    "[S39524][S39525] No ⏎ logo and no lettering of ours: never ",
+    "build the letter from a font's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107990,11 +107970,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/study-set-3d.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "read the grade rule there first. Technique only; never ",
-    "copy a"
+    "copy a ⏎ (never a locked wheel) with keyboard and ",
+    "reduced-motion paths, a poster"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109634,7 +109615,7 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-make.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "signed generation plan names. You do not write the plan, ",
@@ -110033,9 +110014,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "reference site, and is never copied into a build. ⏎ nav ",
-    "that hides on scroll down and shows on scroll up. Do not ",
-    "use it to"
+    "reference site, and is never copied into a build. ⏎ (4dx); ",
+    "open twin: a scroll listener. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110618,7 +110598,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/first-screen-category-leader.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "stand (4zc), the largest type on the page, at most three ",
@@ -112059,7 +112039,7 @@
   },
   {
    "id": "skills/website-guide/anti-patterns-2.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "# The web never list (part 2: Motion, Copy, Tech, 2D SaaS ",

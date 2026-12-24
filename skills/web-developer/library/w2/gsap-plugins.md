@@ -149,8 +149,8 @@ export function drag(el, area) {
 
 Measured: a drag that ended far outside a 600 by 400 area left the box
 inside it (right edge at 602 against the area's 602, bottom inside),
-after the inertia settled. Use for a draggable gallery or a sticker
-board; depart to native `overflow-x: auto` with scroll snap for a
+after the inertia settled. We add none of it (4dx); open twin: native
+`overflow-x: auto` with scroll snap for a
 plain carousel, which is keyboard-accessible for free. Trap: a
 draggable element with no keyboard alternative.
 
@@ -173,8 +173,8 @@ export function intent(onNext, onPrev) {
 ```
 
 Measured: one 200 px wheel down fired `onDown` once and one wheel up
-fired `onUp` once (tolerance 40, `preventDefault` false). Use it for a
-nav that hides on scroll down and shows on scroll up. Do not use it to
+fired `onUp` once (tolerance 40, `preventDefault` false). We add none of it
+(4dx); open twin: a scroll listener. Never
 take over the wheel for full-page section jumps: that is scroll-
 jacking, and the pack's rule is never. [judgment]
 
@@ -206,7 +206,8 @@ target ([smooth scroll](smooth-scroll.md)).
 CustomEase turns a cubic-bezier string or an SVG path into a named ease.
 Run: `'0.22, 1, 0.36, 1'` (the pack's strong ease-out) sampled 0.40 at
 10%, 0.96 at 50% and 1 at the end; a hand-drawn curve that overshoots
-sampled 1.04 at 30%. Use it to share one curve between GSAP and CSS.
+sampled 1.04 at 30%. We add none of it (4dx); open twin: a `cubic-bezier` token
+in CSS.
 (The CustomEase docs page did not load for this unit; the behaviour is
 from the run.)
 

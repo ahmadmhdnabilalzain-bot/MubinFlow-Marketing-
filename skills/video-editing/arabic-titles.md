@@ -1,14 +1,11 @@
 # Arabic and bilingual titles
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read when any title holds Arabic, or Arabic and Latin on one line or
 one screen. Caption wording and subtitle files are in video-production
 captions.md. Output: rows of the title sheet
 ([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). An agent
-can look at a frame to see that text is present and where, but cannot
+can look at a cropped still of an on-screen Arabic caption to see that
+text is present, but cannot
 judge whether Arabic is shaped correctly: the machine Arabic check
 (the check runs on your text; steps in
 `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)

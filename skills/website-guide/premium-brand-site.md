@@ -49,7 +49,7 @@ read first and bind every item below; this file holds no never items.
 - [ ] Proof sits beside the promise; the action keeps one seat.
 - [ ] One accent colour with one job; materials from the client.
 
-## Arabic hero, designed in RTL
+## Arabic hero, designed in RTL (only where Arabic is chosen)
 - [ ] The Arabic hero is composed right to left from the start: the
       scene, the type and the action move to suit, not mirrored.
 - [ ] Arabic type chosen for the hero, never a fallback; no letter
@@ -58,8 +58,8 @@ read first and bind every item below; this file holds no never items.
 - [ ] Scene text and numerals right; phone numbers stay readable.
 
 ## Video capture for review
-- [ ] A screen capture of the scroll on phone and desktop, both
-      languages, with motion on and with reduced motion
+- [ ] A screen capture of the scroll on phone and desktop, each
+      chosen language, with motion on and with reduced motion
       (`web_capture` with `video`).
 - [ ] The quality reviewer judges the capture in a fresh context.
 

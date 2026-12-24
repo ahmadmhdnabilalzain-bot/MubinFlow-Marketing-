@@ -13,12 +13,8 @@ description: >-
 
 # Video editing
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Used by the social media manager, graphic designer, creative director
-and copywriter. Shoots, hooks and scripts:
+and copywriter. Hooks and scripts:
 [video-production](../video-production/SKILL.md). Platform sizes, safe
 zones, limits and delivery ceilings:
 [platform-specs](../platform-specs/SKILL.md); this pack restates none.
@@ -40,8 +36,9 @@ given and never reports a check it had no means to make.
   viewer's report (input 14) when one is given and sure, otherwise by a
   measured check, written `viewer-or-check` at the step. Arabic lettering and a
   paid broadcast script are machine-checked (`automated check`).
-- Fourteen inputs feed its decisions: timed transcript, frames, shot
-  boundaries, loudness, clipping and silence, file data, scopes, mono
+- Fourteen inputs feed its decisions: timed transcript, code measures
+  and the watching note, shot boundaries, loudness, clipping and silence, file
+  data, scopes, mono
   loudness, sound-to-picture offset, cut difference scores, speech rate
   and pauses, stem levels, per-frame luminance, the viewer's report.
   [inputs.md](inputs.md)
@@ -72,7 +69,7 @@ given and never reports a check it had no means to make.
 6. Set Arabic and bilingual titles right-to-left; the machine Arabic check and
   reader panel confirm the lettering.
 7. When footage is short or flawed, take the cheapest fix that keeps
-   the claim true; say when it must be re-shot.
+   the claim true; say when it must be regenerated or asked of the client.
 8. Never write a check as passed without evidence; write
    `not checked: <missing input>`.
 9. Render nothing above a destination's ceiling.
@@ -98,7 +95,7 @@ LEDGER 4a).
   and scheduling a signed-off video within its limits.
 - Prepared for the client's release: every finished export, anything
   boosted or paid, anything for a regulated-sector client.
-- Never: report a check that no measurement or frame supported,
+- Never: report a check that no measurement or watching note supported,
   state that a video is compliant, cleared or certified, or add music
   or footage whose licence or consent is not on file.
 

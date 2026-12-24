@@ -40,10 +40,11 @@ Pick the lightest option that carries the idea. [judgment]
   when reduced motion shows the end state.
 - **Try it on a surface.** Canvas 2D or an R3F plane with a texture.
   Done when the tool works with one finger.
-- **Particles or light over a picture.** three.js points and one
-  fragment shader over a real picture, never forming it. Done when the
-  test phone holds 30 frames a second or better
-  (33 ms a frame), or the fallback shows.
+- **Particles or light over a picture.** Only particles that come out of
+  a real picture or model (5bd), never as decoration and never forming
+  it (three.js points and one fragment shader). Done when the test phone
+  holds 30 frames a second or better (33 ms a frame), or the fallback
+  shows.
 
 ## 3. Offline render, light delivery
 
@@ -80,7 +81,8 @@ Pick the lightest option that carries the idea. [judgment]
 - Timeline and stagger: Motion sequences or anime.js 4.
 - Scroll scrub and pin: CSS scroll timelines, `position: sticky`.
 - Smooth scroll: not used (native). Text split: our splitter.
-- Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
+- Lettering path draw and morph (5bd): anime.js 4, or CSS
+  `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
 - Moving artwork: film-model loops (5bd); dotLottie and Rive only for
   lettering and menu icons. [S212]
@@ -237,7 +239,7 @@ Generation work is the generation-specialist's; you judge and ask.
      reject; ask for a regeneration with the same prompt, a fixed
      seed where the tool allows it, and less motion.
    - A fault under 1 s outside a hero beat: trim or cut around it.
-   - Two failed regenerations: ask the generation-specialist for a
+   - A refused second attempt: ask the generation-specialist for a
      render from the 3D model instead.
 4. **Send the defect note, not a verdict**: the table of faults, the
    frames, the accepted range, and what the next take must do.
@@ -257,8 +259,8 @@ Generation work is the generation-specialist's; you judge and ask.
 A scene is an island: the page is whole without it, and it mounts
 only when it is wanted. Steps, in order. [judgment]
 
-1. Work on a duplicate of the live theme, never the live one; the
-   preview link is the test link.
+1. Work on a theme copy in our own development store, never on the
+   client's store; the files and the set-up guide go in the zip (4rz).
 2. Add a section file for the hero. It holds live text, the poster
    `<img>` (the LCP element, not lazy) and an empty wrapper with the
    model path in a data attribute from a section setting.
@@ -268,9 +270,9 @@ only when it is wanted. Steps, in order. [judgment]
    `Save-Data`, `prefers-reduced-motion` off, a phone tier that passes
    the memory test, and not an in-app browser. Only then does
    `import()` fetch the scene code and the model.
-4. Host the model and textures where the store serves files with
-   long cache headers (the theme assets or the store's files), as one
-   compressed model (aim 1.5 MB).
+4. Ship the model and textures as theme assets, as one compressed model
+   (aim 1.5 MB); the guide tells the client where the store serves them
+   with long cache headers.
 5. On any failed gate, or an error, leave the poster and the stack of
    stills; never show a spinner over the hero.
 6. Unmount on leave; dispose geometry and textures.

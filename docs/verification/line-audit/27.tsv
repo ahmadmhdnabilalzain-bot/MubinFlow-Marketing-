@@ -1,11 +1,11 @@
 skills/film-producer/playbooks/plan-a-hero-film.md	154	8ae5661ade40	104e09ad1ee2	1	Plan a flagship film: spine, look, shots, versions, launch date.
 skills/film-producer/playbooks/plan-a-multi-shot-action-film.md	105	e24072eace96	-	0	Lay out nine-shot action films so the editor can cut.
-skills/film-producer/playbooks/plan-the-deliverables.md	134	c89bd42d6483	-	0	List every file, length, language and shape before paid calls.
+skills/film-producer/playbooks/plan-the-deliverables.md	137	6f4e055c5e0d	b3a2f1440557	2	List every file, length, language and shape before paid calls.
 skills/film-producer/playbooks/previs-and-storyboard.md	172	2dd64bfaa655	-	0	Prove costly sequences with free boards, animatic or blockout first.
 skills/film-producer/playbooks/qc-time-and-technical-rejection.md	200	bffd5da0e24d	a185acad13f9	2	Time the QC window and recover from a technical rejection.
 skills/film-producer/playbooks/review-gates.md	111	26cb7aec2fce	20a41a6b8880	2	Place client gates before spend and review generated attempts.
 skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md	130	eb402672b723	74b2daf2d7d6	2	Count steps, not files, against the estimate for big briefs.
-skills/film-producer/playbooks/storage-and-disclosure.md	148	d5e5f944b2e2	-	0	Size storage, checksum copies, plan paid and AI disclosure rows.
+skills/film-producer/playbooks/storage-and-disclosure.md	151	365671a10aee	031b78a0f207	9	Size storage, checksum copies, plan paid and AI disclosure rows.
 skills/film-producer/playbooks/write-the-production-plan.md	169	04981422541c	6a73670ed9e6	1	Write and self-check the plan before any paid call.
 skills/film-producer/sources.md	583	dcf0694b256f	c6d9c548a471	0	Holds the dated sources behind the producer's figures.
 skills/film-producer/templates/production-plan.md	140	0b11b3cccc16	dbff45da5c91	1	Gives the production plan its fixed fields and tables.
@@ -54,7 +54,7 @@ skills/graphic-designer/SKILL.md	250	167602615c3d	264c979b7af2	3	route a design 
 skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
-skills/graphic-designer/examples/assessment-design-tharwa.md	167	87d54d2a18ba	e897153778d9	1	write a graded design assessment of a client site
+skills/graphic-designer/examples/assessment-design-tharwa.md	171	5c022aec5cb8	f09f71238464	4	write a graded design assessment of a client site
 skills/graphic-designer/examples/brochure-24-page.md	25	e7e475520c90	-	0	set up a bilingual stapled or glued brochure
 skills/graphic-designer/examples/daleel-banners.md	144	30025f8c03d4	2690345ee11b	1	deliver animated bilingual display banners with rights table
 skills/graphic-designer/examples/fujairah-dive-leads.md	25	14a6eb5c03ce	-	0	reconcile platform leads against the first-party log
@@ -67,14 +67,14 @@ skills/graphic-designer/examples/tea-tin-barcode.md	25	c07e0b323c18	-	0	hold a f
 skills/graphic-designer/examples/tharwa-data-post.md	133	1330a57d97cf	34efea6f7bf5	4	make one figure carry a LinkedIn data post
 skills/graphic-designer/f1-index.md	46	dbf80ab48a03	-	0	find the image, layout and free-tool craft files
 skills/graphic-designer/frameworks/accessibility.md	100	804df7289d6b	-	0	write alt text and limit motion and flashing
-skills/graphic-designer/frameworks/arabic-in-motion.md	150	d7b8caf231b3	-	0	animate Arabic by word and test each tool
+skills/graphic-designer/frameworks/arabic-in-motion.md	154	225506e6668b	a7a28c7034ef	5	animate Arabic by word and test each tool
 skills/graphic-designer/frameworks/arabic-lettering-systems.md	191	876ad5d886e5	2342449f2088	1	choose a route and build an Arabic wordmark
 skills/graphic-designer/frameworks/arabic-type.md	255	47b335305b3b	-	0	set Arabic faces, numerals and mixed lines correctly
 skills/graphic-designer/frameworks/brand-presence.md	140	b1eb62a41d6e	4a905e936ef5	1	choose how loudly the brand shows per placement
 skills/graphic-designer/frameworks/callouts-comparisons.md	128	41954dd1e4d9	-	0	label features and compare two options fairly
 skills/graphic-designer/frameworks/colour.md	150	775e12060a08	-	0	measure contrast and fix a failing colour pair
 skills/graphic-designer/frameworks/consent-and-disclosure-design.md	148	59af81f20608	c7dbf002a53a	1	draw consent banners and disclosure labels honestly
-skills/graphic-designer/frameworks/covers-thumbnails.md	136	77b82cc7ce0c	-	0	design a cover that earns a truthful tap
+skills/graphic-designer/frameworks/covers-thumbnails.md	141	d7fbab2b4e4b	32d755982a48	3	design a cover that earns a truthful tap
 skills/graphic-designer/frameworks/cro-aware-layout.md	139	2bb826eff2e8	-	0	lay out one-action pages and read evidence first
 skills/graphic-designer/frameworks/cutouts-and-masters.md	164	52c5967ca606	9fbadad1b101	3	cut subjects out and derive sizes from masters
 skills/graphic-designer/frameworks/data-charts.md	103	14fe93672299	-	0	pick a chart form and run Arabic time rightward
@@ -100,7 +100,7 @@ skills/graphic-designer/frameworks/responsive-layout.md	150	38f1e8f7731b	e675750
 skills/graphic-designer/frameworks/screens-at-distance.md	156	11065de21851	264832cec853	3	size slides and signage by distance and dwell
 skills/graphic-designer/frameworks/sector-fmcg.md	134	54fb98a6a9e9	eb9c99558239	1	design packs and retail banners that shoppers recognise
 skills/graphic-designer/frameworks/sector-government.md	145	f97d368eec02	10f35a2284e1	1	apply an entity identity manual without altering it
-skills/graphic-designer/frameworks/sector-hospitality.md	135	c15dd1e1fe49	656f6f83619e	1	sell a stay with honest scenes and menus
+skills/graphic-designer/frameworks/sector-hospitality.md	139	81df551a7b65	7dda35f0c02e	5	sell a stay with honest scenes and menus
 skills/graphic-designer/frameworks/sector-luxury.md	131	f165819151a2	eb0d5a47a8d7	1	keep luxury layouts restrained and gifting-ready
 skills/graphic-designer/frameworks/small-screen.md	100	42f485c9a7ff	-	0	compose for a phone and test at 360 px
 skills/graphic-designer/frameworks/stock-look.md	70	4932436562b2	-	0	reject images any rival could run unchanged
@@ -130,7 +130,7 @@ skills/graphic-designer/library/f1/grids.md	112	f5200cdfc6f7	-	0	choose print or
 skills/graphic-designer/library/f1/iconography.md	88	1905efff3ece	28cd597996c9	0	build a consistent icon set and app icons
 skills/graphic-designer/library/f1/illustration.md	89	bc2aec8a67df	e09344768423	1	choose an illustration style and brief it
 skills/graphic-designer/library/f1/image-craft.md	120	b6b4191a834d	fee8ca066852	2	take a picture from job line to hand-in
-skills/graphic-designer/library/f1/index.md	69	d9287d773796	-	0	choose the image, layout or tool file to read
+skills/graphic-designer/library/f1/index.md	72	1fab9aa9edff	13dbb1867230	2	choose the image, layout or tool file to read
 skills/graphic-designer/library/f1/layout-craft.md	111	49c5ff39e58f	14d40ffd1f2e	1	take multi-page layouts from grid to hand-in
 skills/graphic-designer/library/f1/long-documents.md	94	23544a9df0e6	-	0	set styles, masters and binding for long documents
 skills/graphic-designer/library/f1/marjan-pattern-and-mockup.md	80	16b7623a7ad3	65718b8dc907	1	follow a gift box pattern and mockup case

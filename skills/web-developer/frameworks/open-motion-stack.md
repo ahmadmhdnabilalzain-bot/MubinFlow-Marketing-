@@ -45,8 +45,8 @@ Verified: 2026-12-11; Baseline lines re-read 2026-12-14
    functions used; it is the default for React and plain pages.
    [S212]
 4. **anime.js 4**: timelines, staggers, SVG path draw and morph,
-   scroll observers, with no React need. Pick it for SVG-heavy story
-   sections. [S212]
+   scroll observers, with no React need. Pick it for lettering and small icon
+   motion (5bd). [S212]
 5. **Native scroll**: the page keeps its own scroll and a scene reads
    the position (4sh item 103). No smooth-scroll library is used; see
    [smooth scroll](../library/w2/smooth-scroll.md). [judgment]
@@ -100,7 +100,7 @@ stills each with its words. No GSAP anywhere.
 - **Native scroll**: always; a scene that follows scroll reads the
   position and never takes it over.
 - **Rive, Lottie or dotLottie, or CSS**: CSS for a spinner or hover;
-  dotLottie for a flat designed loop; Rive when the artwork reacts to
+  dotLottie for lettering or a menu icon (5bd); Rive when the artwork reacts to
   state.
 - **Trap**: adding a library for one effect that CSS covers. Count the
   kilobytes and the licence line before the install.

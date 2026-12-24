@@ -38,7 +38,7 @@ Verified: 2026-12-11
 - Idea: a full identity (design and brand) built with the site, so the
   motion language matches the logo. [S233]
 - Stack read: Firebase, Webpack, GSAP, SVG. [S233]
-- Open build: SVG morphs with anime.js 4 or Motion; one easing curve
+- Open build: lettering morphs with anime.js 4 or Motion (5bd); one easing curve
   and one duration scale in the tokens so every move feels related.
   [judgment]
 
@@ -61,8 +61,8 @@ Verified: 2026-12-11
 - Idea: plain graphics and animation show the product doing the hard
   task, one step at a time, to sell it. [S233]
 - Stack read: Hugo, Vite, TypeScript, Tailwind, GSAP, Lottie. [S233]
-- Open build: a static site (Astro or Hugo), Lottie for the product
-  demo loops, CSS scroll scenes for the steps. [judgment]
+- Open build: a static site (Astro or Hugo), short screen captures of the real
+  product for the demo loops (5bv), CSS scroll scenes for the steps. [judgment]
 - Lesson: the animation is the demo; it must match the product
   screens exactly, so it is reviewed against them.
 
@@ -72,7 +72,7 @@ Verified: 2026-12-11
 - Idea: the animation is the cornerstone; it promises a smooth path
   into music for a new artist. [S233]
 - Stack read: React, MobX, GSAP, Firebase, Lottie. [S233]
-- Open build: Lottie loops tied to scroll position with Motion; each
+- Open build: film-model loops tied to scroll position with Motion (5bd); each
   loop under 100 KB; the plan chooser is real HTML. [judgment]
 - Sound: a music product may offer a preview, started by a tap only.
 
@@ -113,8 +113,8 @@ Verified: 2026-12-11
   kind (tile shop, science product, tool) matches an entry; the nine
   here lean to product and tool pages, so a service or clinic brief
   gets less from them.
-- **Which route for the effect**: flat motion with Lottie or dotLottie
-  or a short loop when the idea is a diagram; a 3D scene only when the
+- **Which route for the effect**: a short film loop (5bd) when the idea is a
+  diagram; a 3D scene only when the
   visitor changes the object (try-it-on-a-floor, configurators);
   otherwise a loop is lighter. [judgment]
 - **Carry no smooth-scroll hijack over**, on a product or a story page:

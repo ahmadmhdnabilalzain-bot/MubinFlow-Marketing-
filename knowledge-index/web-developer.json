@@ -42,7 +42,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b810624325",
+   "hash":"c48fdb39bc",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -958,240 +958,238 @@
    [7760,2,"S39652"],
    [7770,2,"S39653"],
    [7779,2,"S39654"],
-   [7788,2,"S39655"],
-   [7798,2,"S39656"],
-   [7807,2,"S39657"],
-   [7816,2,"S39340"],
-   [7826,2,"S39341"],
-   [7836,2,"S39342"],
-   [7845,2,"S39343"],
-   [7855,2,"S39658"],
-   [7864,2,"S41101"],
-   [7873,2,"S41102"],
-   [7882,2,"S41103"],
-   [7891,2,"S41104"],
-   [7899,2,"S41105"],
-   [7908,2,"S41106"],
-   [7917,2,"S41107"],
-   [7926,2,"S41108"],
-   [7935,2,"S41109"],
-   [7943,2,"S41110"],
-   [7952,2,"S41111"],
-   [7961,2,"S41112"],
-   [7970,2,"S41113"],
-   [7979,2,"S41114"],
-   [7987,2,"S41115"],
-   [7996,2,"S41116"],
-   [8005,2,"S41117"],
-   [8014,2,"S41118"],
-   [8023,2,"S41119"],
-   [8032,2,"S41120"],
-   [8040,2,"S41121"],
-   [8049,2,"S41122"],
-   [8059,2,"S41123"],
-   [8070,2,"S41124"],
-   [8079,2,"S41125"],
-   [8088,2,"S41126"],
-   [8097,2,"S41127"],
-   [8106,2,"S41128"],
-   [8115,2,"S41129"],
-   [8124,2,"S41130"],
-   [8134,2,"S41131"],
-   [8144,2,"S41132"],
-   [8153,2,"S41133"],
-   [8163,2,"S41134"],
-   [8172,2,"S41142"],
-   [8182,2,"S41143"],
-   [8191,2,"S41144"],
-   [8199,2,"S45100"],
-   [8208,2,"S45400"],
-   [8219,2,"S45401"],
-   [8228,2,"S45700"],
-   [8238,2,"S45701"],
-   [8247,2,"S45702"],
-   [8255,2,"S45703"],
-   [8263,2,"S45704"],
-   [8272,2,"S45705"],
-   [8280,2,"S45706"],
-   [8289,2,"S45707"],
-   [8298,2,"S45708"],
-   [8306,2,"S45709"],
-   [8315,2,"S45710"],
-   [8324,2,"S45711"],
-   [8332,2,"S45712"],
-   [8341,2,"S45713"],
-   [8349,2,"S45714"],
-   [8357,2,"S45715"],
-   [8366,2,"S45716"],
-   [8374,2,"S45800"],
-   [8383,2,"S45900"],
-   [8393,2,"S45901"],
-   [8403,2,"S45902"],
-   [8413,2,"S45903"],
-   [8423,2,"S45904"],
-   [8432,2,"S45905"],
-   [8442,2,"S45907"],
-   [8451,2,"S45908"],
-   [8460,2,"S45909"],
-   [8468,2,"S45600"],
-   [8477,2,"S45601"],
-   [8486,2,"S45602"],
-   [8495,2,"S45603"],
-   [8504,2,"S45605"],
-   [8513,2,"S45606"],
-   [8522,2,"S45607"],
-   [8531,2,"S45608"],
-   [8540,2,"S45609"],
-   [8549,2,"S45610"],
-   [8557,2,"S45611"],
-   [8566,2,"S45612"],
-   [8575,2,"S45613"],
-   [8584,2,"S45614"],
-   [8593,2,"S45615"],
-   [8602,2,"S45616"],
-   [8611,2,"S45617"],
-   [8620,2,"S45618"],
-   [8629,2,"S45619"],
-   [8637,2,"S45620"],
-   [8646,2,"S45621"],
-   [8655,2,"S45622"],
-   [8663,2,"S45623"],
-   [8672,2,"S45624"],
-   [8681,2,"S45625"],
-   [8690,2,"S45626"],
-   [8699,2,"S45627"],
-   [8708,2,"S45628"],
-   [8717,2,"S45629"],
-   [8726,2,"S45630"],
-   [8735,2,"S45500"],
-   [8745,2,"S45501"],
-   [8756,2,"S45502"],
-   [8766,2,"S45503"],
-   [8776,2,"S45504"],
-   [8785,2,"S45505"],
-   [8795,2,"S45506"],
-   [8804,2,"S45507"],
-   [8813,2,"S45508"],
-   [8823,2,"S45509"],
-   [8832,2,"S45510"],
-   [8842,2,"S45511"],
-   [8852,2,"S45512"],
-   [8862,2,"S45513"],
-   [8872,2,"S45514"],
-   [8882,2,"S45515"],
-   [8892,2,"S45516"],
-   [8901,2,"S45517"],
-   [8911,2,"S45518"],
-   [8921,2,"S45519"],
-   [8930,2,"S45520"],
-   [8940,2,"S45521"],
-   [8949,2,"S46100"],
-   [8959,2,"S46101"],
-   [8968,2,"S46102"],
-   [8978,2,"S46103"],
-   [8987,2,"S46104"],
-   [8997,2,"S46105"],
-   [9007,2,"S46107"],
-   [9020,2,"S46108"],
-   [9030,2,"S46109"],
-   [9039,2,"S46110"],
-   [9048,2,"S46111"],
-   [9058,2,"S46122"],
-   [9067,2,"S46123"],
-   [9076,2,"S46124"],
-   [9085,2,"S46125"],
-   [9094,2,"S46126"],
-   [9103,2,"S46127"],
-   [9112,2,"S46128"],
-   [9121,2,"S46129"],
-   [9130,2,"S46130"],
-   [9139,2,"S46131"],
-   [9148,2,"S46132"],
-   [9157,2,"S46133"],
-   [9166,2,"S46134"],
-   [9175,2,"S46135"],
-   [9184,2,"S46136"],
-   [9193,2,"S46137"],
-   [9202,2,"S46138"],
-   [9211,2,"S46139"],
-   [9220,2,"S46140"],
-   [9229,2,"S46141"],
-   [9238,2,"S46142"],
-   [9247,2,"S47301"],
-   [9258,2,"S47302"],
-   [9269,2,"S47303"],
-   [9280,2,"S47304"],
-   [9291,2,"S47305"],
-   [9302,2,"S47306"],
-   [9313,2,"S47307"],
-   [9324,2,"S47308"],
-   [9335,2,"S47309"],
-   [9346,2,"S47310"],
-   [9357,2,"S47311"],
-   [9368,2,"S47312"],
-   [9379,2,"S47313"],
-   [9390,2,"S47314"],
-   [9401,2,"S47315"],
-   [9412,2,"S47316"],
-   [9422,2,"S47317"],
-   [9433,2,"S47318"],
-   [9444,2,"S47319"],
-   [9455,2,"S47320"],
-   [9466,2,"S47321"],
-   [9477,2,"S47322"],
-   [9488,2,"S47323"],
-   [9499,2,"S47324"],
-   [9510,2,"S47325"],
-   [9521,2,"S47326"],
-   [9532,2,"S47327"],
-   [9542,2,"S47328"],
-   [9552,2,"S47329"],
-   [9562,2,"S47330"],
-   [9573,2,"S47331"],
-   [9584,2,"S47332"],
-   [9595,2,"S47333"],
-   [9605,2,"S47334"],
-   [9616,2,"S47335"],
-   [9627,2,"S47336"],
-   [9637,2,"S47337"],
-   [9647,2,"S47338"],
-   [9657,2,"S47339"],
-   [9667,2,"S47340"],
-   [9678,2,"S47341"],
-   [9688,2,"S47342"],
-   [9698,2,"S47343"],
-   [9708,2,"S47344"],
-   [9718,2,"S47345"],
-   [9728,2,"S47346"],
-   [9738,2,"S47347"],
-   [9748,2,"S47348"],
-   [9759,2,"S47349"],
-   [9769,2,"S47350"],
-   [9779,2,"S47351"],
-   [9788,2,"S47352"],
-   [9797,2,"S47353"],
-   [9806,2,"S47354"],
-   [9815,2,"S47355"],
-   [9824,2,"S47356"],
-   [9833,2,"S47357"],
-   [9842,2,"S47358"],
-   [9851,2,"S47359"],
-   [9860,2,"S47360"],
-   [9869,2,"S47361"],
-   [9878,2,"S47362"],
-   [9887,2,"S47363"],
-   [9896,2,"S47364"],
-   [9905,2,"S47365"],
-   [9914,2,"S47366"],
-   [9923,2,"S47367"],
-   [9932,2,"S47368"],
-   [9941,2,"S47369"],
-   [9950,2,"S47370"],
-   [9959,2,"S47371"],
-   [9968,2,"S17630"],
-   [9977,2,"S17631"],
-   [9986,2,"S17632"],
-   [9995,2,"S17635"]
+   [7788,2,"S39656"],
+   [7797,2,"S39340"],
+   [7807,2,"S39341"],
+   [7817,2,"S39342"],
+   [7826,2,"S39343"],
+   [7836,2,"S39658"],
+   [7845,2,"S41101"],
+   [7854,2,"S41102"],
+   [7863,2,"S41103"],
+   [7872,2,"S41104"],
+   [7880,2,"S41105"],
+   [7889,2,"S41106"],
+   [7898,2,"S41107"],
+   [7907,2,"S41108"],
+   [7916,2,"S41109"],
+   [7924,2,"S41110"],
+   [7933,2,"S41111"],
+   [7942,2,"S41112"],
+   [7951,2,"S41113"],
+   [7960,2,"S41114"],
+   [7968,2,"S41115"],
+   [7977,2,"S41116"],
+   [7986,2,"S41117"],
+   [7995,2,"S41118"],
+   [8004,2,"S41119"],
+   [8013,2,"S41120"],
+   [8021,2,"S41121"],
+   [8030,2,"S41122"],
+   [8040,2,"S41123"],
+   [8051,2,"S41124"],
+   [8060,2,"S41125"],
+   [8069,2,"S41126"],
+   [8078,2,"S41127"],
+   [8087,2,"S41128"],
+   [8096,2,"S41129"],
+   [8105,2,"S41130"],
+   [8115,2,"S41131"],
+   [8125,2,"S41132"],
+   [8134,2,"S41133"],
+   [8144,2,"S41134"],
+   [8153,2,"S41142"],
+   [8163,2,"S41143"],
+   [8172,2,"S41144"],
+   [8180,2,"S45100"],
+   [8189,2,"S45400"],
+   [8200,2,"S45401"],
+   [8209,2,"S45700"],
+   [8219,2,"S45701"],
+   [8228,2,"S45702"],
+   [8236,2,"S45703"],
+   [8244,2,"S45704"],
+   [8253,2,"S45705"],
+   [8261,2,"S45706"],
+   [8270,2,"S45707"],
+   [8279,2,"S45708"],
+   [8287,2,"S45709"],
+   [8296,2,"S45710"],
+   [8305,2,"S45711"],
+   [8313,2,"S45712"],
+   [8322,2,"S45713"],
+   [8330,2,"S45714"],
+   [8338,2,"S45715"],
+   [8347,2,"S45716"],
+   [8355,2,"S45800"],
+   [8364,2,"S45900"],
+   [8374,2,"S45901"],
+   [8384,2,"S45902"],
+   [8394,2,"S45903"],
+   [8404,2,"S45904"],
+   [8413,2,"S45905"],
+   [8423,2,"S45907"],
+   [8432,2,"S45908"],
+   [8441,2,"S45909"],
+   [8449,2,"S45600"],
+   [8458,2,"S45601"],
+   [8467,2,"S45602"],
+   [8476,2,"S45603"],
+   [8485,2,"S45605"],
+   [8494,2,"S45606"],
+   [8503,2,"S45607"],
+   [8512,2,"S45608"],
+   [8521,2,"S45609"],
+   [8530,2,"S45610"],
+   [8538,2,"S45611"],
+   [8547,2,"S45612"],
+   [8556,2,"S45613"],
+   [8565,2,"S45614"],
+   [8574,2,"S45615"],
+   [8583,2,"S45616"],
+   [8592,2,"S45617"],
+   [8601,2,"S45618"],
+   [8610,2,"S45619"],
+   [8618,2,"S45620"],
+   [8627,2,"S45621"],
+   [8636,2,"S45622"],
+   [8644,2,"S45623"],
+   [8653,2,"S45624"],
+   [8662,2,"S45625"],
+   [8671,2,"S45626"],
+   [8680,2,"S45627"],
+   [8689,2,"S45628"],
+   [8698,2,"S45629"],
+   [8707,2,"S45630"],
+   [8716,2,"S45500"],
+   [8726,2,"S45501"],
+   [8737,2,"S45502"],
+   [8747,2,"S45503"],
+   [8757,2,"S45504"],
+   [8766,2,"S45505"],
+   [8776,2,"S45506"],
+   [8785,2,"S45507"],
+   [8794,2,"S45508"],
+   [8804,2,"S45509"],
+   [8813,2,"S45510"],
+   [8823,2,"S45511"],
+   [8833,2,"S45512"],
+   [8843,2,"S45513"],
+   [8853,2,"S45514"],
+   [8863,2,"S45515"],
+   [8873,2,"S45516"],
+   [8882,2,"S45517"],
+   [8892,2,"S45518"],
+   [8902,2,"S45519"],
+   [8911,2,"S45520"],
+   [8921,2,"S45521"],
+   [8930,2,"S46100"],
+   [8940,2,"S46101"],
+   [8949,2,"S46102"],
+   [8959,2,"S46103"],
+   [8968,2,"S46104"],
+   [8978,2,"S46105"],
+   [8988,2,"S46107"],
+   [9001,2,"S46108"],
+   [9011,2,"S46109"],
+   [9020,2,"S46110"],
+   [9029,2,"S46111"],
+   [9039,2,"S46122"],
+   [9048,2,"S46123"],
+   [9057,2,"S46124"],
+   [9066,2,"S46125"],
+   [9075,2,"S46126"],
+   [9084,2,"S46127"],
+   [9093,2,"S46128"],
+   [9102,2,"S46129"],
+   [9111,2,"S46130"],
+   [9120,2,"S46131"],
+   [9129,2,"S46132"],
+   [9138,2,"S46133"],
+   [9147,2,"S46134"],
+   [9156,2,"S46135"],
+   [9165,2,"S46136"],
+   [9174,2,"S46137"],
+   [9183,2,"S46138"],
+   [9192,2,"S46139"],
+   [9201,2,"S46140"],
+   [9210,2,"S46141"],
+   [9219,2,"S46142"],
+   [9228,2,"S47301"],
+   [9239,2,"S47302"],
+   [9250,2,"S47303"],
+   [9261,2,"S47304"],
+   [9272,2,"S47305"],
+   [9283,2,"S47306"],
+   [9294,2,"S47307"],
+   [9305,2,"S47308"],
+   [9316,2,"S47309"],
+   [9327,2,"S47310"],
+   [9338,2,"S47311"],
+   [9349,2,"S47312"],
+   [9360,2,"S47313"],
+   [9371,2,"S47314"],
+   [9382,2,"S47315"],
+   [9393,2,"S47316"],
+   [9403,2,"S47317"],
+   [9414,2,"S47318"],
+   [9425,2,"S47319"],
+   [9436,2,"S47320"],
+   [9447,2,"S47321"],
+   [9458,2,"S47322"],
+   [9469,2,"S47323"],
+   [9480,2,"S47324"],
+   [9491,2,"S47325"],
+   [9502,2,"S47326"],
+   [9513,2,"S47327"],
+   [9523,2,"S47328"],
+   [9533,2,"S47329"],
+   [9543,2,"S47330"],
+   [9554,2,"S47331"],
+   [9565,2,"S47332"],
+   [9576,2,"S47333"],
+   [9586,2,"S47334"],
+   [9597,2,"S47335"],
+   [9608,2,"S47336"],
+   [9618,2,"S47337"],
+   [9628,2,"S47338"],
+   [9638,2,"S47339"],
+   [9648,2,"S47340"],
+   [9659,2,"S47341"],
+   [9669,2,"S47342"],
+   [9679,2,"S47343"],
+   [9689,2,"S47344"],
+   [9699,2,"S47345"],
+   [9709,2,"S47346"],
+   [9719,2,"S47347"],
+   [9729,2,"S47348"],
+   [9740,2,"S47349"],
+   [9750,2,"S47350"],
+   [9760,2,"S47351"],
+   [9769,2,"S47352"],
+   [9778,2,"S47353"],
+   [9787,2,"S47354"],
+   [9796,2,"S47355"],
+   [9805,2,"S47356"],
+   [9814,2,"S47357"],
+   [9823,2,"S47358"],
+   [9832,2,"S47359"],
+   [9841,2,"S47360"],
+   [9850,2,"S47361"],
+   [9859,2,"S47362"],
+   [9868,2,"S47363"],
+   [9877,2,"S47364"],
+   [9886,2,"S47365"],
+   [9895,2,"S47366"],
+   [9904,2,"S47367"],
+   [9913,2,"S47368"],
+   [9922,2,"S47369"],
+   [9931,2,"S47370"],
+   [9940,2,"S47371"],
+   [9949,2,"S17630"],
+   [9958,2,"S17631"],
+   [9967,2,"S17632"],
+   [9976,2,"S17635"]
   ]},
   {"file":
    "tools.md",
@@ -1419,26 +1417,26 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"eb44447fd1",
+   "hash":"498056db5f",
    "tags":[
-   "page","laser","analytics","clinic","event","form","once","checks"
+   "page","analytics","clinic","event","laser","form","once","checks"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
-   [24,2,"Inputs used"],
-   [31,2,"Stack and reason"],
-   [40,2,"Performance"],
-   [53,2,"Accessibility and language"],
-   [61,2,"Form and leads"],
-   [78,2,"Tracking"],
-   [95,2,"Experiment hooks"],
-   [99,2,"Search basics"],
-   [107,2,"Restore point and rollback"],
-   [113,2,"Maintenance"],
-   [123,2,"Grade"],
-   [132,2,"Review loop"],
-   [136,2,"Open items"],
-   [142,2,"Hand-off"]
+   [25,2,"Inputs used"],
+   [32,2,"Stack and reason"],
+   [41,2,"Performance"],
+   [54,2,"Accessibility and language"],
+   [62,2,"Form and leads"],
+   [79,2,"Tracking"],
+   [96,2,"Experiment hooks"],
+   [100,2,"Search basics"],
+   [108,2,"Restore point and rollback"],
+   [114,2,"Maintenance"],
+   [124,2,"Grade"],
+   [133,2,"Review loop"],
+   [137,2,"Open items"],
+   [143,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
@@ -1509,26 +1507,26 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"39e7408c31",
+   "hash":"2b8816ca48",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
-   [29,2,"Build and tests"],
-   [42,2,"Tracking"],
-   [53,2,"Findings of the last round"],
-   [65,2,"What is left"],
-   [69,2,"Open items"],
-   [75,2,"Hand-off"]
+   [30,2,"Build and tests"],
+   [43,2,"Tracking"],
+   [54,2,"Findings of the last round"],
+   [66,2,"What is left"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "3d-asset-rules.md",
-   "hash":"887b0a4d91",
+   "hash":"714b1f0856",
    "tags":[
-   "model","judgment","scene","colour","draco","file","lighting",
+   "model","judgment","file","scene","colour","draco","lighting",
    "textures"
   ],"sections":[
    [1,1,"3D asset rules for a live page"],
@@ -1623,7 +1621,7 @@
   ]},
   {"file":
    "award-teardown-a.md",
-   "hash":"4b750e463d",
+   "hash":"984d161f2b",
    "tags":[
    "s233","read","build","idea","stack","sites","claims","level"
   ],"sections":[
@@ -1642,7 +1640,7 @@
   ]},
   {"file":
    "award-teardown-b.md",
-   "hash":"013ec7bd97",
+   "hash":"e15d72ef35",
    "tags":[
    "s233","product","pages","read","sites","claims","idea","awards"
   ],"sections":[
@@ -1660,7 +1658,7 @@
   ]},
   {"file":
    "award-teardown-c.md",
-   "hash":"ba5adbf4a8",
+   "hash":"61394e9636",
    "tags":[
    "pages","loaded","seen","scroll","list","sites","canvas","idea"
   ],"sections":[
@@ -1678,31 +1676,31 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"3a59f7801b",
+   "hash":"9b58688900",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
    [1,1,"Award-level techniques, with open tools and a test of d…"],
    [12,2,"1. The idea comes first"],
    [24,2,"2. Ways to use 3D, lightest first"],
-   [48,2,"3. Offline render, light delivery"],
-   [57,2,"4. Motion"],
-   [78,2,"4a. Open tools for the effects the sites use"],
-   [89,2,"5. Loading and performance"],
-   [110,2,"6. Type and layout"],
-   [120,2,"7. Interaction details"],
-   [128,2,"8. Sound"],
-   [137,2,"9. The phone version"],
-   [146,2,"10. What an Arabic version needs"],
-   [164,2,"11. Access and fallbacks"],
-   [174,2,"12. The beat table for a scroll film"],
-   [220,2,"13. Triage of a faulty generated clip"],
-   [255,2,"14. A lazy WebGL island in a Shopify theme"],
-   [281,2,"Choosing"]
+   [49,2,"3. Offline render, light delivery"],
+   [58,2,"4. Motion"],
+   [79,2,"4a. Open tools for the effects the sites use"],
+   [91,2,"5. Loading and performance"],
+   [112,2,"6. Type and layout"],
+   [122,2,"7. Interaction details"],
+   [130,2,"8. Sound"],
+   [139,2,"9. The phone version"],
+   [148,2,"10. What an Arabic version needs"],
+   [166,2,"11. Access and fallbacks"],
+   [176,2,"12. The beat table for a scroll film"],
+   [222,2,"13. Triage of a faulty generated clip"],
+   [257,2,"14. A lazy WebGL island in a Shopify theme"],
+   [283,2,"Choosing"]
   ]},
   {"file":
    "brand-and-art-direction.md",
-   "hash":"0b90341375",
+   "hash":"b2028483ef",
    "tags":[
    "brand","icons","page","rules","type","briefing","colour","guidelines"
   ],"sections":[
@@ -1717,7 +1715,7 @@
    [133,2,"How this agent gets the result"],
    [142,2,"Failure modes"],
    [151,2,"Worked example: Tharwa Advisory"],
-   [160,2,"Choosing"]
+   [161,2,"Choosing"]
   ]},
   {"file":
    "brand-design-references.md",
@@ -2001,7 +1999,7 @@
   ]},
   {"file":
    "motion-design.md",
-   "hash":"b88905cb70",
+   "hash":"a4b7375efd",
    "tags":[
    "motion","animation","page","judgment","never","transitions","scroll",
    "state"
@@ -2049,9 +2047,9 @@
   ]},
   {"file":
    "open-motion-stack.md",
-   "hash":"cf63d40caa",
+   "hash":"f1795210af",
    "tags":[
-   "scroll","page","s212","react","motion","scene","sections","animated"
+   "scroll","page","s212","motion","react","scene","animated","licence"
   ],"sections":[
    [1,1,"The open motion stack: which tool, when"],
    [10,2,"Pinned versions (read from the npm registry on 2026-12-…"],
@@ -2132,7 +2130,7 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"f030d45357",
+   "hash":"8c71e53506",
    "tags":[
    "phone","judgment","container","layout","page","queries","content",
    "size"
@@ -2295,7 +2293,7 @@
   ]},
   {"file":
    "token-governance.md",
-   "hash":"26f3526b4f",
+   "hash":"dbd500cc85",
    "tags":[
    "token","file","design","change","pages","value","review","versions"
   ],"sections":[
@@ -2535,18 +2533,18 @@
   ]},
   {"file":
    "3d-gltf-assets.md",
-   "hash":"f6d3ef1361",
+   "hash":"12ee0a177e",
    "tags":[
-   "model","const","gltf","licence","assets","haven","load","poly"
+   "model","licence","const","gltf","assets","file","haven","load"
   ],"sections":[
    [1,1,"Open glTF assets: load, normalise, record the licence"],
    [5,2,"Technique"],
    [12,2,"Who uses it"],
    [17,2,"Minimal code"],
    [36,2,"Settings that matter"],
-   [49,2,"Failure it prevents"],
-   [54,2,"Phone version"],
-   [59,2,"Sources"]
+   [50,2,"Failure it prevents"],
+   [55,2,"Phone version"],
+   [60,2,"Sources"]
   ]},
   {"file":
    "3d-materials.md",
@@ -2708,7 +2706,7 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"17adf47063",
+   "hash":"a11fcd5a72",
    "tags":[
    "picture","plan","file","model","layers","page","sound","generated"
   ],"sections":[
@@ -2716,13 +2714,13 @@
    [15,2,"The rule"],
    [27,2,"Choose the route"],
    [50,2,"Pictures, loops and textures: mediamake"],
-   [102,2,"Modelled 3D: supplied models only"],
-   [115,2,"Sound"],
-   [130,2,"Bring each file into the site: siteworkspace act import"],
-   [154,2,"Check list before the art counts"],
-   [165,2,"Failure it prevents"],
-   [174,2,"Phone version"],
-   [181,2,"Layered art from one picture (read 21 Dec 2026)"]
+   [105,2,"Modelled 3D: supplied models only"],
+   [118,2,"Sound"],
+   [133,2,"Bring each file into the site: siteworkspace act import"],
+   [157,2,"Check list before the art counts"],
+   [168,2,"Failure it prevents"],
+   [177,2,"Phone version"],
+   [184,2,"Layered art from one picture (read 21 Dec 2026)"]
   ]},
   {"file":
    "cap-a11y.md",
@@ -2941,22 +2939,22 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"610a087cda",
+   "hash":"c64f391636",
    "tags":[
-   "lines","letter","glass","light","width","fonts","cursor","keep"
+   "letter","line","glass","light","width","keep","first","fragments"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
    [12,2,"What it is"],
-   [21,2,"The letter from a real outline (the client's own mark o…"],
-   [37,2,"Glass and light"],
-   [58,2,"Spring tilt"],
-   [65,2,"Backdrop"],
-   [72,2,"The type"],
-   [101,2,"Scroll flight"],
-   [120,2,"Bar and cursor"],
-   [130,2,"Intro (1.8 s, one clock)"],
-   [139,2,"Phone and reduced motion"],
-   [155,2,"Pitfalls hit"]
+   [21,2,"The letter: a real model or the approved logo"],
+   [30,2,"Glass and light"],
+   [51,2,"Spring tilt"],
+   [58,2,"Backdrop"],
+   [65,2,"The type"],
+   [94,2,"Scroll flight"],
+   [113,2,"Bar"],
+   [122,2,"Intro (1.8 s, one clock)"],
+   [131,2,"Phone and reduced motion"],
+   [147,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",
@@ -3146,7 +3144,7 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"f5d02736a3",
+   "hash":"8430b6471f",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
@@ -3370,24 +3368,24 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"61fe17143f",
+   "hash":"7d10b607c8",
    "tags":[
    "sound","shader","nearest","scroll","recipe","audio","authored",
-   "agent"
+   "scene"
   ],"sections":[
    [1,1,"Study set: shader, 3D, sound and engine sites"],
    [18,3,"Stripe (https://stripe.com)"],
    [43,3,"Max Milkin (https://www.maxmilkin.com)"],
    [67,3,"Igloo Inc (https://igloo.inc)"],
    [94,3,"Scale & Form (https://scfo.de)"],
-   [118,3,"Connected Earth (https://www.connected.earth)"],
-   [141,3,"Active Theory (https://activetheory.net)"],
-   [163,3,"Bruno Simon (https://bruno-simon.com)"],
-   [188,3,"Trionn (https://trionn.com)"]
+   [120,3,"Connected Earth (https://www.connected.earth)"],
+   [143,3,"Active Theory (https://activetheory.net)"],
+   [165,3,"Bruno Simon (https://bruno-simon.com)"],
+   [190,3,"Trionn (https://trionn.com)"]
   ]},
   {"file":
    "study-set-art.md",
-   "hash":"c05a9a6fad",
+   "hash":"8ddd175134",
    "tags":[
    "loops","page","checks","nearest","video","hero","canvas","generated"
   ],"sections":[
@@ -3546,19 +3544,19 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"cf2da4d5e2",
+   "hash":"d1f0be4626",
    "tags":[
-   "build","tests","done","note","list","brief","client","data"
+   "build","tests","done","note","list","brief","client","step"
   ],"sections":[
    [1,1,"Playbook: engineering build, brief to hand-in"],
    [18,2,"Steps"],
-   [88,2,"Decision points"],
-   [102,2,"Engineering note (format)"],
-   [116,2,"Component rules"],
-   [123,2,"Quality gate"],
-   [136,2,"Failure modes"],
-   [145,2,"Effort"],
-   [155,2,"Choosing"]
+   [90,2,"Decision points"],
+   [104,2,"Engineering note (format)"],
+   [118,2,"Component rules"],
+   [125,2,"Quality gate"],
+   [138,2,"Failure modes"],
+   [147,2,"Effort"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "file-upload.md",
@@ -3622,7 +3620,7 @@
   ]},
   {"file":
    "pwa-and-offline.md",
-   "hash":"6f5a9c0c3f",
+   "hash":"c86db55338",
    "tags":[
    "workers","pages","caching","offline","cache","service","site",
    "install"
@@ -3704,7 +3702,7 @@
   ]},
   {"file":
    "shopify-liquid-hydrogen.md",
-   "hash":"abab7a7984",
+   "hash":"02d52b8933",
    "tags":[
    "theme","sections","blocks","trap","liquid","shopify","hydrogen",
    "checks"
@@ -4384,7 +4382,7 @@
   ]},
   {"file":
    "csp-and-hardening.md",
-   "hash":"359293bfd7",
+   "hash":"fccf6b0992",
    "tags":[
    "script","policy","header","hosts","nonce","none","pages","site"
   ],"sections":[
@@ -4486,16 +4484,16 @@
   ]},
   {"file":
    "web-quality-to-handoff.md",
-   "hash":"ac0c28eba8",
+   "hash":"7f79a9693a",
    "tags":[
-   "headers","site","secrets","step","table","award","caching","host"
+   "headers","site","secrets","step","table","award","build","caching"
   ],"sections":[
    [1,1,"Web quality depth, brief to hand-in"],
    [9,2,"Steps"],
    [29,2,"Quality gate"],
-   [37,2,"Engineering note"],
-   [43,2,"Misfit"],
-   [48,2,"Choosing"]
+   [38,2,"Engineering note"],
+   [44,2,"Misfit"],
+   [49,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/legal","files":[
@@ -4742,21 +4740,21 @@
   ]},
   {"file":
    "playbook-3d-configurator.md",
-   "hash":"3136daaeb5",
+   "hash":"9a9c30a74c",
    "tags":[
-   "scene","model","rung","poster","price","site","client","configurator"
+   "scene","model","rung","client","price","site","configurator","done"
   ],"sections":[
    [1,1,"Playbook: a 3D configurator site, brief to launch"],
    [29,2,"Steps"],
    [77,2,"Quality gate"],
-   [99,2,"Worked example (invented business)"],
-   [124,2,"Choosing"],
-   [140,2,"Fits and does not fit"],
-   [148,2,"Failure modes"]
+   [100,2,"Worked example (invented business)"],
+   [126,2,"Choosing"],
+   [142,2,"Fits and does not fit"],
+   [150,2,"Failure modes"]
   ]},
   {"file":
    "playbook-3d-menu.md",
-   "hash":"86c993eba7",
+   "hash":"b2ce2766ed",
    "tags":[
    "dish","menu","scene","rung","allergens","link","page","photograph"
   ],"sections":[
@@ -4847,7 +4845,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"1950c800b7",
+   "hash":"c465b690cc",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[
@@ -5057,7 +5055,7 @@
   ]},
   {"file":
    "3d-menu-site.md",
-   "hash":"539f49df6e",
+   "hash":"9bc286fe64",
    "tags":[
    "dish","model","menu","ordering","first","page","budget","list"
   ],"sections":[
@@ -5237,16 +5235,16 @@
   ]},
   {"file":
    "gsap-plugins.md",
-   "hash":"31c51ddacd",
+   "hash":"8009c280bb",
    "tags":[
-   "gsap","path","scroll","import","draws","plugins","draggable","twins"
+   "gsap","path","scroll","import","twins","draws","plugins","open"
   ],"sections":[
    [1,1,"GSAP plugins, with open twins"],
    [25,2,"What each plugin adds"],
    [38,2,"Draw, ride and morph"],
    [131,2,"Drag, intent and scroll-to"],
-   [224,2,"Fits and does not fit"],
-   [234,2,"Failure modes"]
+   [225,2,"Fits and does not fit"],
+   [235,2,"Failure modes"]
   ]},
   {"file":
    "index.md",
@@ -5289,9 +5287,9 @@
   ]},
   {"file":
    "playbook-case-study.md",
-   "hash":"077562d3f8",
+   "hash":"a2e2b9c0c8",
    "tags":[
-   "page","transitions","link","element","next","case","done","shared"
+   "page","transitions","link","element","case","next","done","shared"
   ],"sections":[
    [1,1,"Playbook: a portfolio or case-study site with page tran…"],
    [24,2,"1. Choose the rung"],
@@ -5346,7 +5344,7 @@
   ]},
   {"file":
    "rive-lottie.md",
-   "hash":"68f7f8af3a",
+   "hash":"af194a6394",
    "tags":[
    "rive","lottie","file","wasm","build","animated","loop","motion"
   ],"sections":[
@@ -5515,31 +5513,31 @@
   ]},
   {"file":
    "playbook-3d-launch-or-story-site.md",
-   "hash":"5c3d895904",
+   "hash":"2ae355b217",
    "tags":[
    "idea","scene","screens","object","poster","action","gate","done"
   ],"sections":[
    [1,1,"Playbook: a 3D launch or story site (one object, or one…"],
    [23,2,"Steps"],
    [44,2,"Quality gate"],
-   [58,2,"Worked example (fictional business)"],
-   [79,2,"Failure modes"],
-   [85,2,"Choosing"],
-   [103,2,"Fits and does not fit"]
+   [59,2,"Worked example (fictional business)"],
+   [80,2,"Failure modes"],
+   [86,2,"Choosing"],
+   [105,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"ba46195c61",
+   "hash":"3ec252f0b6",
    "tags":[
-   "dishes","booking","first","model","menu","gate","done","hero"
+   "dishes","booking","model","first","menu","gate","done","hero"
   ],"sections":[
    [1,1,"Playbook: a restaurant site with a menu that turns and …"],
    [24,2,"Steps"],
-   [50,2,"Quality gate"],
-   [63,2,"Worked example (fictional venue)"],
-   [82,2,"Failure modes"],
-   [88,2,"Choosing"],
-   [105,2,"Fits and does not fit"]
+   [51,2,"Quality gate"],
+   [64,2,"Worked example (fictional venue)"],
+   [83,2,"Failure modes"],
+   [89,2,"Choosing"],
+   [106,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-showroom-configurator-site.md",
@@ -5558,17 +5556,17 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"ed38ce2431",
+   "hash":"925ed4442b",
    "tags":[
    "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
    [1,1,"Playbook: a studio or portfolio showcase site"],
    [25,2,"Steps"],
-   [47,2,"Quality gate"],
-   [60,2,"Worked example (fictional business)"],
-   [77,2,"Failure modes"],
-   [83,2,"Choosing"],
-   [100,2,"Fits and does not fit"]
+   [48,2,"Quality gate"],
+   [61,2,"Worked example (fictional business)"],
+   [78,2,"Failure modes"],
+   [84,2,"Choosing"],
+   [101,2,"Fits and does not fit"]
   ]},
   {"file":
    "playbook-tech-product-page.md",
@@ -5775,7 +5773,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"931e1361d2",
+   "hash":"f80190a228",
    "tags":[
    "first","load","field","pages","delay","part","byte","time"
   ],"sections":[
@@ -5840,7 +5838,7 @@
   ]},
   {"file":
    "first-screen-category-leader.md",
-   "hash":"0ed1ca15ab",
+   "hash":"b8518bd3a7",
    "tags":[
    "products","screen","headline","live","buttons","first","hero","lines"
   ],"sections":[
@@ -5914,9 +5912,9 @@
   ]},
   {"file":
    "integrations-more.md",
-   "hash":"3ec73579b0",
+   "hash":"e2a2b76e45",
    "tags":[
-   "client","test","pages","client's","account","consented","chat","live"
+   "client","test","pages","client's","consented","account","chat","live"
   ],"sections":[
    [1,1,"Playbook: gateways, pay later, WhatsApp, booking, CRM, …"],
    [13,2,"Payment gateway: the client's own UAE provider"],
@@ -5935,17 +5933,17 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"1b90553761",
+   "hash":"0a56531022",
    "tags":[
-   "read","clients","checkout","shopify","carts","judgment","needs",
+   "clients","read","checkout","shopify","carts","judgment","needs",
    "never"
   ],"sections":[
    [1,1,"Playbook: integrations clients ask for (Shopify first)"],
    [16,2,"Rules for every integration"],
    [34,2,"Shopify: three routes"],
    [56,2,"Shopify: set-up"],
-   [107,2,"Failure modes"],
-   [116,2,"Choosing"]
+   [108,2,"Failure modes"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "iterate-from-data.md",
@@ -5988,7 +5986,7 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"f50ccd4578",
+   "hash":"6ee474e864",
    "tags":[
    "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
@@ -5997,17 +5995,17 @@
    [47,2,"Weekly routine (30 minutes per site)"],
    [59,2,"Post-launch review (output format)"],
    [70,2,"Choosing"],
-   [82,2,"Incident procedure"],
-   [96,2,"The first 90 minutes: an incident clock"],
+   [82,2,"Incident procedure (our own site)"],
+   [95,2,"Hand-over sheet: the client's first 90 minutes"],
    [142,2,"Sale-day comms plan"],
    [158,2,"Isolate a duplicate Purchase event"],
-   [179,2,"Decision points"],
-   [190,2,"Failure modes"],
-   [196,2,"Effort"]
+   [182,2,"Decision points"],
+   [194,2,"Failure modes"],
+   [200,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
-   "hash":"abd86ea6d1",
+   "hash":"384def02af",
    "tags":[
    "pages","plan","editor","site","theme","building","limits","code"
   ],"sections":[
@@ -6049,7 +6047,7 @@
   ]},
   {"file":
    "present-design-decisions.md",
-   "hash":"da346b7449",
+   "hash":"2da1a0ee89",
    "tags":[
    "decisions","page","client","show","recommendation","record","design",
    "first"
@@ -6079,22 +6077,22 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"b499fc072b",
+   "hash":"c58ed4a446",
    "tags":[
-   "hours","page","work","client","price","content","order","base"
+   "hours","page","work","client","order","price","content","scope"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
    [45,2,"Steps"],
-   [70,2,"A sizing scale, in hours, a senior starts from"],
-   [87,2,"A flagship build calendar with a gate day"],
-   [124,2,"Contingency base and price against cost"],
-   [150,2,"The usual bottlenecks"],
-   [164,2,"Prioritise features (MVP vs later)"],
-   [170,2,"Extra work a client asks for"],
-   [179,2,"How this agent gets the result"],
-   [185,2,"Choosing"],
-   [201,2,"Failure modes"],
-   [208,2,"Worked example: Rimal Roastery"]
+   [69,2,"A sizing scale, in hours, a senior starts from"],
+   [86,2,"A flagship build calendar with a gate day"],
+   [123,2,"Contingency base and price against cost"],
+   [149,2,"The usual bottlenecks"],
+   [163,2,"Prioritise features (MVP vs later)"],
+   [169,2,"Extra work a client asks for"],
+   [178,2,"How this agent gets the result"],
+   [184,2,"Choosing"],
+   [200,2,"Failure modes"],
+   [207,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",
@@ -6129,7 +6127,7 @@
   ]},
   {"file":
    "site-builders.md",
-   "hash":"52dd1bef07",
+   "hash":"706001c94f",
    "tags":[
    "plan","pages","code","read","site","custom","platforms","limits"
   ],"sections":[
@@ -6182,7 +6180,7 @@
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"d2965fa445",
+   "hash":"b4d6a80b4f",
    "tags":[
    "events","page","names","consent","click","test","done","parameters"
   ],"sections":[
@@ -6230,9 +6228,9 @@
   ]},
   {"file":
    "vendor-control-slow-interaction.md",
-   "hash":"da17c69499",
+   "hash":"ad75190b24",
    "tags":[
-   "field","script","page","recordings","demo","number","budget","cart"
+   "field","script","page","recordings","client","demo","number","budget"
   ],"sections":[
    [1,1,"Playbook: a slow tap caused by a vendor's control"],
    [15,2,"Diagnose"],
@@ -6313,13 +6311,13 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"02c974ac17",
+   "hash":"6c5480eac5",
    "tags":[
    "yyyy-mm-dd","name","client","event","page","known","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [146,2,"Choosing"]
+   [147,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",

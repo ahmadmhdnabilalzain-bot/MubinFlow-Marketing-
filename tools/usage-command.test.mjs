@@ -7,7 +7,8 @@ import os from "node:os";
 import path from "node:path";
 import { beforeEach, test } from "node:test";
 import {
-  gatedCommand, readUsage, readUsageRaw, UsageRefusal, withUsage, writeCap,
+  gatedCommand, readFlags, readUsage, readUsageRaw, UsageRefusal,
+  withUsage, writeCap,
 } from "./lib/usage.mjs";
 import { ANSWERS } from "./lib/answer-keep.mjs";
 import { aliasOf, parse } from "./claude-seat.mjs";
@@ -36,7 +37,7 @@ test("a call is recorded with its model and the cost reported", async () => {
   assert.equal(l.outcome, "ok");
 });
 
-test("a call that would pass the cap is not run", async () => {
+test("4ys: a call past the figure runs and is flagged", async () => {
   let ran = false;
   // Google keeps its cap; Claude has none while the build runs (4nd)
   const two = () => gatedCommand({ ...spec, provider: "google",
@@ -46,8 +47,10 @@ test("a call that would pass the cap is not run", async () => {
   });
   await as(two);
   ran = false;
-  await assert.rejects(as(two), UsageRefusal);
-  assert.equal(ran, false);
+  assert.equal(readFlags(dir).length, 0);
+  await as(two);
+  assert.equal(ran, true);
+  assert.match(readFlags(dir)[0].why, /figure is USD 1/);
 });
 
 test("a failed call is held at its full likely cost; the error stays",

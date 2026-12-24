@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 Calligraphy, a holy name, a verse or a prayer shape appears in a shot
@@ -21,8 +17,10 @@ shot out, or take the script out of the shot.
 ## Steps
 
 1. Treat the report as a cultural fault of the first class. Tell the
-   Director the class and cost before changing anything. Ask the
-   `arabic-editor` to read the lettering in the frames named; ask
+   Director the class and cost before changing anything. Have the Gemini
+   watching
+   note write out the lettering at the times named and ask the
+   `arabic-editor` to judge that text; ask
    `compliance` how the brand's own rules apply
    (the `creative-director` pack's cultural sensitivity framework holds
    the general line: verses and divine names are not used on product,
@@ -39,8 +37,9 @@ shot out, or take the script out of the shot.
    the wall, the client's own artwork is set by the `compositor`, read by
    the `arabic-editor`, and the client's authorised user approves it in
    writing. Never say it is correct, approved or sanctioned.
-4. Look at the other shots for lettering that might be script. Look at
-   the covers and the stills made from the film.
+4. Have the Gemini watching note name any other shot with lettering that might
+   be script, and take each out: generated lettering is never kept (code
+   draws the lettering we ship, 5bc).
 5. Say plainly what was done and what was measured. An automated check
    finds text-like shapes; no person has read the shot unless the
    `arabic-editor`'s route reports it as read.
@@ -55,7 +54,7 @@ shot out, or take the script out of the shot.
 
 ## Effort
 
-20 minutes to look and class; the rest as the fix.
+20 minutes to check and class; the rest as the fix.
 
 ## Choosing
 
@@ -68,5 +67,7 @@ shot out, or take the script out of the shot.
   lettering on the wall; new generated calligraphy is never chosen.
 - **Say what was done and measured**, never that it is correct, approved
   or sanctioned.
-- **Look at covers and stills too**: script survives in a frame the
+- **Check lettering on covers and stills too**, in the watching note and on
+  stills we made: script
+  survives in a frame the
   platform picks.

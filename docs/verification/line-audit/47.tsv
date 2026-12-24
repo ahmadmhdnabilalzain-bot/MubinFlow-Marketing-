@@ -1,65 +1,65 @@
 skills/web-developer/library/w3/idea-patterns-from-the-best.md	108	2a67d267e74c	-	0	Matches one idea pattern and cost tier to each client
 skills/web-developer/library/w3/index.md	62	94dfa5d22e8f	-	0	Routes rich-site briefs to teardown methods and playbooks
-skills/web-developer/library/w3/playbook-3d-launch-or-story-site.md	107	2cb5339a0bec	bb100f82487f	1	Builds poster first, then stages one launch scene
-skills/web-developer/library/w3/playbook-restaurant-3d-menu-site.md	109	df2636d966c7	-	0	Keeps booking first and turns only hero dishes
-skills/web-developer/library/w3/playbook-showroom-configurator-site.md	116	39ef766bcc90	3fdc798b49d4	2	Picks render route from option count, prices on server
-skills/web-developer/library/w3/playbook-studio-showcase-site.md	104	6e44ea78087a	-	0	Builds studio cases as crawlable pages with one layer
-skills/web-developer/library/w3/playbook-tech-product-page.md	112	b3c1df1f1567	349057d8d69d	1	Makes the real interface the hero of a product page
+skills/web-developer/library/w3/playbook-3d-launch-or-story-site.md	108	0e339958793b	237e95f35cbd	3	Builds poster first, then stages one launch scene
+skills/web-developer/library/w3/playbook-restaurant-3d-menu-site.md	110	49be5c1e7336	80dcbed3aa67	2	Keeps booking first and turns only hero dishes
+skills/web-developer/library/w3/playbook-showroom-configurator-site.md	118	3d9d72206757	-	0	Picks render route from option count, prices on server
+skills/web-developer/library/w3/playbook-studio-showcase-site.md	105	8398eb5637f0	63e28ca2336f	2	Builds studio cases as crawlable pages with one layer
+skills/web-developer/library/w3/playbook-tech-product-page.md	114	32872bcd5309	-	0	Makes the real interface the hero of a product page
 skills/web-developer/library/w3/probe-a-site.md	164	5fb2daee5d34	-	0	Reads a named reference site fairly, never copying it
-skills/web-developer/library/w3/recurring-stacks-by-site-kind.md	184	693ddcabcfd5	-	2	Defaults a stack for each kind of site
+skills/web-developer/library/w3/recurring-stacks-by-site-kind.md	186	805e43897c35	-	0	Defaults a stack for each kind of site
 skills/web-developer/library/w3/repos-w3.md	299	ff0e12eb74fe	9c8a35ab0981	3	Records licence verdicts for creative web libraries
 skills/web-developer/library/w3/showroom-and-configurator-choices.md	154	4408f1c9159f	d46e1582e9cd	1	Chooses image set, live scene or hybrid for configurators
-skills/web-developer/library/w3/weight-ledger-from-teardowns.md	133	2dd1f53115ac	cf9d1c4abe1a	1	Budgets staged page weight and measures bytes by kind
+skills/web-developer/library/w3/weight-ledger-from-teardowns.md	135	d6d295699442	-	0	Budgets staged page weight and measures bytes by kind
 skills/web-developer/owner-terms.md	38	70357ee11de3	-	1	Answers refund, revision and discount pushes with owner terms
-skills/web-developer/playbooks/assess-client-site.md	181	646b5a526021	-	0	Judges a new client's site from outside with graded findings
+skills/web-developer/playbooks/assess-client-site.md	182	89b6f051fe76	-	0	Judges a new client's site from outside with graded findings
 skills/web-developer/playbooks/automated-ux-checks.md	128	418ca1b566c4	0b4df237efb3	2	Runs five read-only checks and reports regressions
-skills/web-developer/playbooks/bilingual-rtl-pages.md	201	a4346fb5b04e	-	0	build bilingual right-to-left pages with correct Arabic type
+skills/web-developer/playbooks/bilingual-rtl-pages.md	201	67bfe61c651c	-	0	build bilingual right-to-left pages with correct Arabic type
 skills/web-developer/playbooks/brief-to-build.md	271	b37af09a32a3	449673388296	1	turn a short brief into a finished, reviewed site
-skills/web-developer/playbooks/core-web-vitals.md	254	0dbad5c02ada	91bab4205b3d	1	Fixes the weakest vital by its largest share
+skills/web-developer/playbooks/core-web-vitals.md	256	8b238a84d71e	9db02a4b7b4a	1	Fixes the weakest vital by its largest share
 skills/web-developer/playbooks/design-to-dev-handoff.md	105	bb1ddb621e32	-	0	Writes a testable handoff pack and reviews the build
 skills/web-developer/playbooks/domains-dns-hosting.md	129	83b183266515	cef6be14d4e7	1	Guides DNS, mail records, certificates and hosting changes
 skills/web-developer/playbooks/eight-widths.md	153	89356c45e74c	-	0	render and look at every listed width before hand-on
-skills/web-developer/playbooks/first-screen-category-leader.md	128	65e95562c797	-	0	design a software company's first screen around real screens
-skills/web-developer/playbooks/forms-crm-whatsapp.md	151	8816fdc410ce	addc13b3168b	1	Sends leads server side with source fields and checks
-skills/web-developer/playbooks/handover-notes.md	75	e0dd0022d03a	be30791d81a2	1	Writes one page of notes client staff can follow
-skills/web-developer/playbooks/hero-first.md	156	c06f935014df	-	0	Builds the hero alone and waits for cold review
+skills/web-developer/playbooks/first-screen-category-leader.md	130	784a9cd79212	55d0a1038f24	2	design a software company's first screen around real screens
+skills/web-developer/playbooks/forms-crm-whatsapp.md	153	a744d1b629fa	-	0	Sends leads server side with source fields and checks
+skills/web-developer/playbooks/handover-notes.md	73	dcb5b526cef0	-	0	Writes one page of notes client staff can follow
+skills/web-developer/playbooks/hero-first.md	156	a5631deb0f56	-	0	Builds the hero alone and waits for cold review
 skills/web-developer/playbooks/host-and-domain-setup.md	97	5804e509c973	bac5b4e5de1d	1	Guides the client to go live on their own accounts
-skills/web-developer/playbooks/integrations-more.md	211	a46762501bb2	-	0	Wires client-owned payment, chat, booking and CRM accounts
-skills/web-developer/playbooks/integrations.md	132	7af9634b9ba5	-	0	Sets up Shopify routes with client keys and test mode
-skills/web-developer/playbooks/iterate-from-data.md	116	0b285d811df3	-	0	Finds the located drop and fixes or tests it
-skills/web-developer/playbooks/landing-page-build.md	124	ef9e866fa901	-	0	Builds a signed landing spec through staging to QA
+skills/web-developer/playbooks/integrations-more.md	212	e4806f5d3b03	b8a4f6413546	1	Wires client-owned payment, chat, booking and CRM accounts
+skills/web-developer/playbooks/integrations.md	132	c35e93c37a70	dba4d370d3e8	1	Sets up Shopify routes with client keys and test mode
+skills/web-developer/playbooks/iterate-from-data.md	118	0708f96fb90d	-	0	Finds the located drop and fixes or tests it
+skills/web-developer/playbooks/landing-page-build.md	126	a8ee9283b733	-	0	Builds a signed landing spec through staging to QA
 skills/web-developer/playbooks/measure-in-sandbox.md	49	4589fdb29820	-	0	Takes lab speed figures and computes contrast ratios
-skills/web-developer/playbooks/monitor-and-maintain.md	193	6d3374e429a7	83eacdb5271c	2	Watches live sites and runs the incident clock
-skills/web-developer/playbooks/no-code-and-cms-builds.md	126	49c8a9376b53	-	0	Maps design tokens into client CMS platforms
-skills/web-developer/playbooks/no-dead-ends.md	95	09fb4996b06c	ee91356d5b38	3	Keeps a paid job moving with a second route
-skills/web-developer/playbooks/pre-launch-qa.md	152	7aba120172b5	2feefc73d223	2	Runs the release checks with evidence before sign-off
-skills/web-developer/playbooks/present-design-decisions.md	107	c5241cd9f5ba	-	0	Writes one-page decision notes with evidence and options
-skills/web-developer/playbooks/redesign-diagnostic.md	99	71ec65e6529e	-	0	Decides redesign, repair or leave from measured tests
-skills/web-developer/playbooks/scope-and-estimate.md	213	f904ebfb0859	cd083115ee69	1	scope a site in hours ranges without any price
+skills/web-developer/playbooks/monitor-and-maintain.md	200	4fe92a973ac9	195d9c3f90a5	5	Watches live sites and runs the incident clock
+skills/web-developer/playbooks/no-code-and-cms-builds.md	126	22cdd60f424a	0bf3c2159655	1	Maps design tokens into client CMS platforms
+skills/web-developer/playbooks/no-dead-ends.md	98	8d6cbdf6999f	-	0	Keeps a paid job moving with a second route
+skills/web-developer/playbooks/pre-launch-qa.md	154	a7fe43c0b4ae	-	0	Runs the release checks with evidence before sign-off
+skills/web-developer/playbooks/present-design-decisions.md	107	610d8fe93d62	8acd1ce334d0	1	Writes one-page decision notes with evidence and options
+skills/web-developer/playbooks/redesign-diagnostic.md	99	a3e5500ef9e9	-	0	Decides redesign, repair or leave from measured tests
+skills/web-developer/playbooks/scope-and-estimate.md	216	0988728b18be	cfe728d73a4b	1	scope a site in hours ranges without any price
 skills/web-developer/playbooks/shopify-store-setup.md	167	f02485300782	-	0	Sets up AED Shopify stores with themes and markets
 skills/web-developer/playbooks/site-audit-fix-list.md	72	33a966a98cd0	-	0	Turns audit findings into a grouped, ranked fix list
-skills/web-developer/playbooks/site-builders.md	207	ba27103bbebd	-	0	Records builder platform limits before promising anything
-skills/web-developer/playbooks/site-migration-cutover.md	148	561816e1682d	ec5c16f230fa	2	Runs a timed cutover with rollback and monitoring
-skills/web-developer/playbooks/technical-seo-changes.md	138	658897b5ee25	94cc48fe2f8b	2	Applies an SEO change set in typed staged batches
-skills/web-developer/playbooks/tracking-implementation.md	162	594e833b100f	4b73eb2871b1	1	Implements consented events and proves each fires once
+skills/web-developer/playbooks/site-builders.md	207	46fc8ef0c716	a43141fb0701	1	Records builder platform limits before promising anything
+skills/web-developer/playbooks/site-migration-cutover.md	157	244a56c5ad40	-	0	Runs a timed cutover with rollback and monitoring
+skills/web-developer/playbooks/technical-seo-changes.md	140	3826e3464c12	-	0	Applies an SEO change set in typed staged batches
+skills/web-developer/playbooks/tracking-implementation.md	164	2911fded040b	9be3c3e23457	1	Implements consented events and proves each fires once
 skills/web-developer/playbooks/user-research-and-usability.md	120	b302c52f35d2	-	0	Runs blind model visitor tasks and reports findings
 skills/web-developer/playbooks/ux-architecture.md	140	90700338cf4e	-	0	Builds sitemap, flows and wireframes before visuals
-skills/web-developer/playbooks/vendor-control-slow-interaction.md	88	26e02d2332ba	-	0	Proves a vendor script slows taps and fixes lightly
+skills/web-developer/playbooks/vendor-control-slow-interaction.md	88	d7dd2c90c84c	345b2ec67db0	1	Proves a vendor script slows taps and fixes lightly
 skills/web-developer/playbooks/vet-app-or-plugin.md	83	32e07d032259	-	0	Vets apps and plugins before anything is installed
 skills/web-developer/playbooks/whatsapp-lead-handoff.md	105	63615e52a58c	be5132a11a8f	1	Separates WhatsApp clicks, opt-ins and CRM lead fields
-skills/web-developer/playbooks/woocommerce-setup.md	105	def1b446591b	-	0	Builds a UAE WooCommerce shop and tests checkout
+skills/web-developer/playbooks/woocommerce-setup.md	106	20134f0e6f8e	-	0	Builds a UAE WooCommerce shop and tests checkout
 skills/web-developer/playbooks/wordpress-build-maintain.md	124	2267005072b2	e369fdca2707	2	Builds and updates hardened WordPress sites with staging
 skills/web-developer/repos-w4.md	160	0a0b75f5b19d	541c350ccbfb	1	Picks licence-read libraries for speed and scene work
-skills/web-developer/tools.md	282	d047e59f466b	-	0	pick the outside and agency tools with limits
-skills/web-developer/uae.md	201	22cd3192a935	a3bb470b7c94	2	Applies UAE time, phones, tax, hosting and privacy
+skills/web-developer/tools.md	290	5e50753343d2	-	0	pick the outside and agency tools with limits
+skills/web-developer/uae.md	201	75de8078acbb	-	0	Applies UAE time, phones, tax, hosting and privacy
 skills/web-developer/w2-index.md	79	2cb881c62c69	7c59a32fbe50	1	Routes a motion job to the right W2 file
 skills/web-developer/w4-index.md	56	73a6fd49e26f	-	0	Routes fast rich-site work to method files
 skills/web-developer/templates/assessment-website.md	78	1ea08225943c	-	0	Records an outside look at the client's site
-skills/web-developer/templates/landing-page-build.md	147	ec6e1488d4c3	f61b24b1f046	1	Records a tracked landing page build for release
-skills/web-developer/templates/qa-report.md	156	787d0923c616	-	0	Records pre-launch results with evidence beside each line
+skills/web-developer/templates/landing-page-build.md	154	ebdd0d4c27c2	3f7f9659db9e	1	Records a tracked landing page build for release
+skills/web-developer/templates/qa-report.md	156	3d1adfe8f089	-	0	Records pre-launch results with evidence beside each line
 skills/web-developer/templates/website-build.md	79	814966d59a0a	-	0	Records one round of a whole-site build
 skills/web-developer/templates/website-motion.md	67	3bd99572ea3c	-	0	Records motion concepts chosen by the creative director
-skills/web-developer/templates/blender-products-starter/LICENCE.md	10	e80419347ad5	-	0	States licences for the Blender product starter assets
+skills/web-developer/templates/blender-products-starter/LICENCE.md	11	7545d371fbe2	-	0	States licences for the Blender product starter assets
 skills/web-developer/templates/blender-products-starter/README.md	15	3c1c7e20b46c	-	0	Seeds a three-product viewer with supplied models
 skills/web-developer/templates/cap-aiux-starter/LICENCE.md	6	f6bcc6c6ee41	-	0	States assets and licences of the conversation starter
 skills/web-developer/templates/cap-aiux-starter/README.md	30	af7d2e87aa1a	-	0	Seeds an editorial conversation page with sample replies
@@ -85,7 +85,7 @@ skills/web-developer/templates/imagery-starter/LICENCE.md	6	f80ba63ccf27	-	0	Sta
 skills/web-developer/templates/imagery-starter/README.md	17	462aa50a6ac0	-	0	seed the imagery starter and grade generated photographs
 skills/web-developer/templates/imagery-starter/assets/generated/README.md	5	95d9cfbe99d6	-	0	Holds finished photographs out of git
 skills/web-developer/templates/kinetic-starter/LICENCE.md	9	b6f0e28664cf	-	0	States Fraunces and Roboto Flex font licences
-skills/web-developer/templates/kinetic-starter/README.md	41	5b9840cdc424	-	0	seed the kinetic type starter with client content
+skills/web-developer/templates/kinetic-starter/README.md	45	b7cd2360ec03	-	0	seed the kinetic type starter with client content
 skills/web-developer/templates/micro-starter/LICENCE.md	19	4a6ae2daa4f6	-	0	States that micro-starter assets are original work
 skills/web-developer/templates/micro-starter/README.md	45	cc1175fb69a0	-	0	seed the microinteraction starter and wire its form
 skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	f2a7eef3a676	1	Starts every visual WebGL build from modules
@@ -97,4 +97,4 @@ skills/web-library/design-md.md	49	77df8966b6b3	-	0	Builds from the brand's gene
 skills/web-library/open-3d-drei.md	272	c2b5012dd2ad	31d58952252b	1	Studies drei glass, shadows, scroll and view blocks
 skills/web-library/open-3d-drei-2.md	248	ac0bea92bcf5	e9553cfb4eaf	1	Studies drei splats, masks, performance and instance blocks
 skills/web-library/open-3d-drei-3.md	36	0642a6fc38c0	ad291c5eb38c	1	Studies drei compressed textures and camera shake
-skills/web-developer/sources.md	10002	3f1f6c7fe4cd	-	0	Lets the builder trace each cited ID to its page and tier.
+skills/web-developer/sources.md	10002	3f1f6c7fe4cd	c2a448e48969	2	Lets the builder trace each cited ID to its page and tier.

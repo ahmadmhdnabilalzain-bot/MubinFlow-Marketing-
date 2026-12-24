@@ -9,9 +9,8 @@ import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
 import { fileStandIn, standInCalls } from "./lib/prompt-record-testkit.mjs";
 import { priceRow, rowModel } from "./lib/usage-meter.mjs";
-import {
-  gatedFetch, readUsage, readUsageRaw, withUsage, writeCap,
-} from "./lib/usage.mjs";
+import { gatedFetch, readFlags, readUsage, readUsageRaw, withUsage,
+  writeCap } from "./lib/usage.mjs";
 
 const BASE = "https://mf-google-relay.mubinflow.workers.dev/"
   + "generativelanguage.googleapis.com/v1beta/";
@@ -132,9 +131,11 @@ test("polling and cancelling an interaction stay free", async () => {
   assert.equal(lines().length, 0);
 });
 
-test("the cap holds a create against its estimate", async () => {
-  writeCap(dir, 0.01);
-  globalThis.fetch = answer({ id: "i1" });
-  await assert.rejects(create(), /cap/i);
-  assert.equal(hits, 0);
-});
+test("4ys: a create past the job's figure is flagged, not stopped",
+  async () => {
+    writeCap(dir, 0.01);
+    globalThis.fetch = answer({ id: "i1" });
+    await create();
+    assert.match(readFlags(dir)[0].why, /figure is USD 0.0100/);
+    assert.equal(lines().length, 1);
+  });
