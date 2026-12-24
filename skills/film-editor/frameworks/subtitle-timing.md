@@ -30,7 +30,8 @@ change logged 2025-07-04 [S35460], and its general requirements
   words it "20 frames (or 4/5 sec)": the two differ by under a frame;
   design to 20 frames and 5/6 s. At other rates take 5/6 s rounded up
   (25 fps: 21 frames; 30 fps: 25). [judgment]
-- Maximum hold 7 seconds, two lines at most [S4].
+- Maximum hold 7 seconds (5 on an upright film [judgment]), two lines at
+  most [S4].
 - Keep the 20-frame floor for one or two words; give longer lines
   more by extending the out-time.
 - Gap between two lines: 2 frames at every frame rate. At 24 fps a gap

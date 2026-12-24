@@ -9,33 +9,31 @@ daypart, length and flight; the creative director's idea and the brief
 say what the spot is for. Inputs: `creative-brief`, `creative-direction`,
 the plan, the claims the client approved, the voice guide.
 
-Radio is heard once, in passing, often in a car, never re-read. Write
+Advice only: not a service we sell. Radio is heard
+once, in passing, often in a car, never re-read. Write
 for the ear. Buying, rate cards and audience measurement are not yours;
 ask the strategist and name no listening figure that you were not given.
 
 ## Facts that shape the copy
 
-- A thirty-second spot holds about 75 spoken words in English, a
-  fifteen-second spot about half [S84]. Treat 75 as the ceiling and write
-  to about 65 for :30 and 33 for :15, so there are pauses, sound and the
-  legal line [judgment].
+- A thirty-second spot holds about 75 spoken words in English, a fifteen-second
+  spot about half [S84]. Treat 75 as the ceiling and write to about 65 for :30
+  and 33 for :15, so there are pauses, sound and the legal line [judgment].
 - The first words of a spot are heard least clearly, and a message
   needs repeating to register [S84]. Put the brand in after the first
   two or three seconds, and say it at least twice in :30 and once plus
   the end tag in :15 [judgment].
-- UAE stations are bought by language. The station lists name English
-  music and talk stations (for example Virgin Radio Dubai, Dubai 92, Dubai
-  Eye), Arabic stations (for example Al Khaleejiya, Emarat FM, Abu Dhabi
-  FM) and stations for other communities (for example Radio Mirchi and
-  Suno 102.4) [S85][S86]. Which language each station serves, and its
-  audience, comes from the plan [judgment]; stations and formats
-  change, so confirm every one before writing.
-- Languages differ in how many syllables a word carries and how fast
-  they are spoken, so a word count that fits one language fails in
-  another. A study of seven languages found that information density
-  and speech rate trade off against each other. [S89] The abstract does
-  not name Arabic, so the Arabic word budget below is a working figure
-  to measure on the first job. [judgment]
+- UAE stations are bought by language. The station lists name English music and
+  talk stations (for example Virgin Radio Dubai, Dubai 92, Dubai Eye), Arabic
+  stations (for example Al Khaleejiya, Emarat FM, Abu Dhabi FM) and stations
+  for other communities (for example Radio Mirchi and Suno 102.4) [S85][S86].
+  Which language each station serves, and its audience, comes from the plan
+  [judgment]; stations and formats change, so confirm every one before writing.
+- Languages differ in how many syllables a word carries and how fast they are
+  spoken, so a word count that fits one language fails in another. A study of
+  seven languages found that information density and speech rate trade off
+  against each other. [S89] The abstract does not name Arabic, so the Arabic
+  word budget below is a working figure to measure on the first job. [judgment]
 - Broadcasters need a written specification and clear the spot before
   airing; ask each station for its lead time [judgment]. The sound
   designer holds the audio specifications (`sound-designer` pack, its
@@ -44,9 +42,8 @@ ask the strategist and name no listening figure that you were not given.
 
 ## Steps
 
-1. **Pin the spot.** Station language, length, flight, the one action.
-   Done when the line "after hearing this, the listener will ..." has
-   one verb.
+1. **Pin the spot.** Station language, length, flight, the one action. Done
+   when the line "after hearing this, the listener will ..." has one verb.
 2. **Run the radio test on the idea.** If the idea needs a picture, it
    is not a radio idea; take a different angle from the master idea
    (the creative director's `single-minded-proposition` test asks for a
@@ -55,7 +52,9 @@ ask the strategist and name no listening figure that you were not given.
    scene of two voices, never an announcer and a scene stacked. Two
    voices only if the dialogue is the idea. Done when you can name who
    is speaking and why the listener believes them.
-4. **Set the word budget** from the table, then write inside it.
+4. **Set the word budget** from the table, then write inside it. Plan
+   Arabic at about 2 words a second (110 to 130 a minute), then time the
+   real take. Arabic is formal MSA unless the client asked for a dialect.
 5. **Write the spot in beats**: attention (2 to 3 seconds, a sound or
    a line that is not the brand), idea, proof or reason, the brand
    again, the action, the tag. Put the essential line after the first
@@ -99,8 +98,8 @@ ask the strategist and name no listening figure that you were not given.
 11a. **Read the flight for the period.** A flight that touches Ramadan or
     Eid: read daypart and tone for the first days in the
     [seasonal playbook](seasonal-copy.md) and write the changed hours into
-    the notes. The notes name the automated Arabic check run and label
-    the Arabic unreviewed. Done when the notes carry all three.
+    the notes. The notes name the Arabic gate record (4me). Done when
+    the notes carry all three.
 12. **Send the script** in the broadcast layout: spot length, flight
     dates, the voices as labelled parts, sound cues in brackets, the
     tag last; English in capitals with wide line spacing so the
@@ -110,7 +109,7 @@ ask the strategist and name no listening figure that you were not given.
 
 ## Word budgets
 
-| Spot | English words | Arabic words (MSA or Gulf) |
+| Spot | English words | Arabic words |
 |---|---|---|
 | :30 | about 65 (ceiling 75) | unproven: 52 from one untimed example |
 | :15 | about 33 | unproven: 26 from one untimed example |
@@ -193,11 +192,11 @@ Arabic, :30, 52 words (untimed):
 
 ```
 SFX: جرس الباب، ثانية ونصف.
-الفني: صباح الخير. أنا سَعيد من دليل. اتصلت قبل عشر دقائق، وأنا الحين
+الفني: صباح الخير. أنا سَعيد من دليل. اتصلت قبل عشر دقائق، وأنا الآن
   عند الباب، ومعي أغطية الأحذية.
 المذيع: دليل للصيانة المنزلية. إذا تعطّل المكيّف، يصلك فنّي باسمه،
   وموعد وصول خلال ساعة، واتصال قبل أن يطرق الباب.
-الفني: وين المكيّف؟
+الفني: أين المكيّف؟
 المذيع: دليل. تكييف وسباكة وكهرباء ونظافة، في أبوظبي والعين. راسلونا
   على واتساب: دليل. دليل للصيانة المنزلية.
 ```
@@ -208,7 +207,7 @@ Care; if your AC breaks you get a technician with a name, an arrival
 time within an hour and a call before he knocks. The technician: where
 is the unit? The announcer lists the services, the two cities and the
 WhatsApp action. The Arabic is shorter in words and written for the
-ear; the technician speaks Gulf Arabic, the announcer standard Arabic.
+ear; both speak standard Arabic, as no dialect was asked.
 
 :15 cut, 33 words (English): `TECHNICIAN: Good morning. Saeed, from
 Daleel. I called ten minutes ago, and I'm at your door. ANNOUNCER:
@@ -229,7 +228,8 @@ For a spot meant to stand with the best audio work:
    [judgment].
 3. **Restraint.** The last line could only be this client's; no
    lecture, no statistic read aloud.
-4. **Talent brief**: age, accent (Emirati or Gulf), pace in words a
+4. **Talent brief**: age, accent (a dialect only if the client asked),
+   pace in words a
    second, the emotion to hold back, what not to do (no shouting, no
    pleading). Use a trained actor and say so in the credits sheet.
 5. **Timing sheet**: each line's seconds, the pauses, the sound, the

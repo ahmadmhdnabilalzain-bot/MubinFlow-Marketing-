@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"98addcc8be",
+   "hash":"da7e0efccc",
    "tags":[
    "reads","public","credits","call","data","endpoint","paid","posts"
   ],"sections":[
@@ -78,7 +78,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"a2afe1090b",
+   "hash":"887a196083",
    "tags":[
    "retry","instagram","empty","once","posts","record","costs","page"
   ],"sections":[
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "facebook.md",
-   "hash":"be886d464d",
+   "hash":"0350cb9d57",
    "tags":[
    "posts","pages","facebook","reels","comments","count","groups",
    "profile"
@@ -100,10 +100,10 @@
    [1,1,"Facebook"],
    [8,2,"Endpoints"],
    [50,2,"Cost model for a page study"],
-   [61,2,"Counting rules"],
-   [73,2,"Failure modes"],
-   [87,2,"Craft"],
-   [102,2,"Choosing"]
+   [60,2,"Counting rules"],
+   [72,2,"Failure modes"],
+   [86,2,"Craft"],
+   [101,2,"Choosing"]
   ]},
   {"file":
    "how-the-api-works.md",
@@ -204,7 +204,7 @@
   ]},
   {"file":
    "recipes-community.md",
-   "hash":"c2fc86b8ae",
+   "hash":"25d878d994",
    "tags":[
    "comments","posts","reads","reply","recipe","arabic","question",
    "client"
@@ -216,15 +216,15 @@
    [52,2,"Recipe 3: sentiment, honestly"],
    [63,2,"Recipe 4: crisis watch"],
    [73,2,"Recipe 5: creator comment health"],
-   [81,2,"Handling people's data"],
-   [91,2,"Traps"],
-   [103,2,"Choosing"]
+   [82,2,"Handling people's data"],
+   [92,2,"Traps"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "recipes-competitors.md",
-   "hash":"3932484275",
+   "hash":"9c7ad3b0f8",
    "tags":[
-   "posts","recipe","plays","rival","followers","last","median","output"
+   "posts","recipe","plays","rival","followers","last","median","credits"
   ],"sections":[
    [1,1,"Competitor recipes"],
    [8,2,"Recipe 1: one-page rival snapshot (about 3 credits)"],
@@ -334,7 +334,7 @@
   ]},
   {"file":
    "tiktok.md",
-   "hash":"63f64e604b",
+   "hash":"c4c85ec78d",
    "tags":[
    "videos","count","posted","comment","region","profile","credit","page"
   ],"sections":[
@@ -349,20 +349,20 @@
   ]},
   {"file":
    "uae-use.md",
-   "hash":"7716230d22",
+   "hash":"4f4359875b",
    "tags":[
-   "read","arabic","region","library","time","country","meta","name"
+   "read","arabic","region","library","name","time","country","meta"
   ],"sections":[
    [1,1,"UAE and Gulf use"],
    [5,2,"Handles, scripts and languages"],
    [17,2,"Regions and parameters"],
    [27,2,"What the public sources cover for the UAE"],
    [38,2,"Calendar"],
-   [51,2,"Sector cautions"],
-   [66,2,"Platforms"],
-   [74,2,"Money and time"],
-   [81,2,"Choosing"],
-   [98,2,"Traps"]
+   [52,2,"Sector cautions"],
+   [67,2,"Platforms"],
+   [75,2,"Money and time"],
+   [82,2,"Choosing"],
+   [99,2,"Traps"]
   ]},
   {"file":
    "x-twitter.md",

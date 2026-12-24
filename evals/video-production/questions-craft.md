@@ -87,7 +87,7 @@ What word budget fits a 15 second and a 30 second video, and how does
 Arabic differ?
 
 Expected answer: About 30 to 35 words in 15 seconds and 60 to 70 in 30
-seconds in English; Arabic is slower, 110 to 150 words a minute.
+seconds in English; Arabic is slower, 110 to 130 words a minute.
 [judgment]
 File: `decision-frameworks.md`
 

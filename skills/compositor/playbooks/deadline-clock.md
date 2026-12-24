@@ -5,7 +5,7 @@ Verified: 2026-12-11
 ## When to use
 
 A fixed air time, a launch hour or a prayer-time event, and a pass
-with several shots and few desk hours: "36 hours to iftar". It turns
+with several shots and few working hours: "36 hours to iftar". It turns
 the least-work ladder into a clock with a reserve. Read after [open
 the job](open-the-job.md) and [when not to composite](
 when-not-to-composite.md).
@@ -15,7 +15,7 @@ when-not-to-composite.md).
 1. Convert air time to hours from now. Write it as a number: 36.
 2. Fix the last steps first: checks, the measures and the encodes of
    both cuts take 8 hours (hours 24 to 32 of 36), then 4 hours spare.
-3. Between them, place the returns of desk work and new generations.
+3. Between them, place the returns of jobs and new generations.
 
 For 36 hours [judgment: a starting value, move it with its reason]:
 
@@ -23,12 +23,12 @@ For 36 hours [judgment: a starting value, move it with its reason]:
 |----------------|------|
 | 0 to 2 | decisions: triage, rungs, the reply to the owner |
 | 2 to 8 | new generations ordered and returned by hour 8 |
-| 8 to 24 | desk work; every return in by hour 24 |
+| 8 to 24 | composite jobs; every return in by hour 24 |
 | 24 to 32 | checks, measures, both cuts encoded |
 | 32 to 36 | spare: 4 hours, never planned into |
 
 Rules: a shot that needs a new plate is ordered by hour 2 so it can
-return by hour 8; a desk task that waits on a new plate starts after
+return by hour 8; a job that waits on a new plate starts after
 it; the third return of one shot stops the line and the Creative
 Director decides (replace, drop or move the cut through the Film
 Editor).
@@ -56,7 +56,7 @@ Creative Director for a plate.
   item with the assumption flagged (a greeting such as Ramadan Kareem
   is an assumption, never a silent guess).
 - A noon window wanted as night: the bench refuses relight. Order a
-  new lamp-lit plate first. Failing that, a desk window and light
+  new lamp-lit plate first. Failing that, a window and light
   change takes 4 to 6 hours: plan the middle, 5.0, as the one figure
   every worked clock uses. A grade by the Colourist alone is not
   enough: it cannot move the light in the room.
@@ -65,7 +65,7 @@ Creative Director for a plate.
 
 ## Step 3: the hours table and the reserve
 
-List every shot's hours as a number inside the desk hours, add the
+List every shot's hours as a number inside the hours, add the
 measures and the pass (0.5 h), and keep at least 1.5 hours in
 reserve. If the table adds to the total with no reserve, drop a
 shot's rung (a lower one) or ask for more hours; never plan to the

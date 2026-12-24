@@ -1,5 +1,8 @@
 # Nuke scripting and After Effects expressions: read a hand-off, check it
 
+> Advice only: not a service we sell.
+> Nuke and After Effects are not ours; kept to read a file we get.
+
 Verified: 2026-12-14
 
 When you need X, read from the line of Y:

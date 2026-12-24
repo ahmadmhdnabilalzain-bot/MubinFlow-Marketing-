@@ -54,8 +54,8 @@ and a long headline about growth.
 
 ## Lessons for our agent
 
-- For hospitality and interiors, direct or generate one
-  editorial scene with a person, not an empty room.
+- For hospitality and interiors, generate (or use the client's
+  own) editorial scene with a person, not an empty room.
 - Use crops of hands and materials as pacing between sections.
 - Keep cover titles to three or four words.
 

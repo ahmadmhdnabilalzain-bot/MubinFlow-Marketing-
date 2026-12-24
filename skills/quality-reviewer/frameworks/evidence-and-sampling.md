@@ -60,13 +60,13 @@ doubtful units and read the 2 by 2 counts beside kappa [judgment].
 A cell with fewer than 5 units is a prompt to look at the units, not
 a result.
 
-## Sampling a film's frames
+## Sampling a film
 
-A film is sampled at its first frame, each cut, the product moment,
-and the last frame at least; for 15 to 30 seconds that is 8 to 14
-frames [judgment]. A viewer sampling at one frame a second skips what
-lasts less than a second [S11]: look at the frames around each cut
-and each jump in the difference scores.
+Ask the note about the first frame, each cut, the product moment and
+the last frame at least [judgment]; you cut no frames (4ox). A viewer
+sampling at one frame a second skips what lasts less than a second
+[S11]: ask for a higher rate around each cut and each jump in the
+difference scores.
 
 ## What a number is for
 

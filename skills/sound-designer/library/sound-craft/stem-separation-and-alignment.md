@@ -90,11 +90,11 @@ a separated vocal from a commercial song to a client as "ours".
 - Demucs fits a quick clean-up, a remix with rights, or a karaoke bed;
   it does not fit a hero mix or a track you may not use.
 - Silence detection fits cuts and rough timing; a forced aligner fits
-  lip-sync and word-level subtitles; a person fits the final timing of
-  a hero line.
+  lip-sync and word-level subtitles; the listening tool checks the final
+  timing of a hero line.
 - Whisper fits a draft transcript for a Latin-script language and a
-  first pass in Arabic to be signed; a human transcript fits any
-  published caption.
+  first pass in Arabic to be signed; any published caption is checked
+  against the signed script.
 
 ## Worked example, invented
 
@@ -113,8 +113,9 @@ track and wants a voice-over to sit on it with the drums kept.
 Hand in: the rights line, the model and version, the command, the sum
 residual, the stem levels, and for timing the threshold and the
 resulting times. Gate: the rights allow the edit; stems summed and
-measured; no vocal stem sent as a final mix; a transcript signed by a
-reader before publication.
+measured; no vocal stem sent as a final mix; a transcript checked
+against the signed script (Arabic through the Arabic gate) before
+publication.
 
 Sources: [S6905][S6923][S6924][S6925][S6930].
 

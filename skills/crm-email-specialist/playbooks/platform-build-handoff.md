@@ -1,5 +1,7 @@
 # Playbook: from the build sheet to the client's platform
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-10
 
 Trigger: a signed `lifecycle-map` or `email-campaign` must be built in
@@ -13,21 +15,18 @@ go-live checklists.
 ## What the agent can and cannot reach
 
 - It can read artifacts, search and read public pages, look at the
-  client's own site with `site_look`, and send a signed campaign to
-  named customers with `message_send` (consent read per customer, one
-  send per key; a one-off send waits for the client's release).
+  client's own site with `site_look`, and it sends no campaign for a
+  client (email and WhatsApp campaigns are not sold, 4uf).
 - It has no connector to a CRM or email platform and no DM tool. It
   does not log in. "Build in draft inside the client's platform" in
   the pack's rules means: where the app gives a seat or a connector at
-  the client's switch level, otherwise a measured check does it from the spec.
-- So the build sheet reaches the platform by the operator's hands. Three
-  routes, in order of preference:
+  the client's switch level, otherwise the client's operator does it from
+  the spec.
+- So the build sheet reaches the platform by the operator's hands. Two
+  routes, in order of preference (no person of ours takes one):
   1. The client's own operator, working from the spec, with the agent
      answering questions and reading evidence.
-  2. An agency-side operator (the account manager's team or a
-     contractor) in a seat the client grants, named on the
-     `access-checklist`.
-  3. A platform partner, for Braze and MoEngage, under the client's
+  2. A platform partner, for Braze and MoEngage, under the client's
      contract.
 - Credentials never pass through the agent or a chat. Seats are named,
   have multi-factor sign-in, and are removed the day the work ends.

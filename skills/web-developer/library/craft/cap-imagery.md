@@ -52,10 +52,11 @@ lens and film, mood, then exclusions.
 - Camera named: "35 mm, shallow depth of field, fine film grain,
   natural colour". Real lens words beat adjectives like stunning.
 - Material detail: grain, dust, wear, oil sheen, weave.
-- Exclusions in the same sentence: no people, no text, no logos, no
-  signage, no hands, no watermark.
-- Use images only as photographs of things, textures and places. Never
-  as people, customers, product proof or interface.
+- Exclusions in the same sentence: no text, no logos, no signage, no
+  watermark; for a still life also no people and no hands.
+- Generated people are invented adults, never shown as real staff, a
+  customer or a patient; no generated picture is product proof or
+  interface.
 - Palette-aware: ask for a restrained range (sand, ink navy, one
   warm accent) so the grade has little to fight.
 
@@ -74,14 +75,16 @@ shoot. Fields:
   mm for objects) and one depth of field.
 - **Light**: one direction, one hour of day, one softness.
 - **Grade**: the look row from `looks.js`, black and white points,
-  the one accent colour; no pure black or white.
+  the one accent colour; no pure white.
 - **Texture**: the grain amount and the surface words (plaster, teak,
   linen) that recur.
 - **Ground**: the backdrop or surface, one per set.
-- **Casting**: this pack generates things, textures and places, never
-  people ([prompts](#prompts-for-photoreal-editorial-images)). If a
-  slot needs a person, it is a supplied real photograph with written
-  permission; dress and setting follow
+- **Casting**: a named or real person, and a real product, come from
+  the client's own photograph, with written permission for a person;
+  others may be generated as invented adults, never in kandura, ghutra
+  or agal or presented as Emirati
+  ([prompts](#prompts-for-photoreal-editorial-images)). Dress and
+  setting follow
   [UAE tone and imagery](../../../uae-market/tone-imagery.md) and
   [Arabic and UAE models](../../../blender/arabic-and-uae.md).
 - **Crop language**: the frames used (wide band, tight detail,

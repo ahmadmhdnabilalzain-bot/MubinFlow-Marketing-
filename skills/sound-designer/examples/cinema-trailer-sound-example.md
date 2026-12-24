@@ -1,6 +1,7 @@
 # Cinema trailer example: Najm Pictures, "The Glass Meridian"
 
-Fictional client and film. Read for a worked cinema job. The numbers
+Advice only: not a service we sell. Fictional client and film. Read for a
+worked cinema job. The numbers
 are working figures of the pack.
 
 Locked cut: 24 fps, 2,880 frames (2:00), 90 bpm so a beat is 16

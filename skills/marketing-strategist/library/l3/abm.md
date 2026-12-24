@@ -1,5 +1,7 @@
 # Account-based marketing and sales alignment
 
+Advice only: not a service we sell.
+
 Use when a B2B client sells high-value deals to a list of firms that
 can be named. Not for a client whose buyers cannot be listed (read
 [B2B differences](../../frameworks/b2b-differences.md) first).

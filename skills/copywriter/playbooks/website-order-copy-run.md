@@ -19,12 +19,13 @@ leaves the desk. One landing page only: use
 
 - The `creative-brief`, the sitemap or `landing-page-spec`, the
   [message house](../library/g2/message-house.md), the claims log,
-  the `keyword-map`, and which languages ship.
+  the `keyword-map`, and the languages the client chose when asked
+  (LEDGER 5bf); a third language is marked "not Arabic-checked".
 - The client's business read, per
   [know the business](../../industry-playbooks/know-the-business.md).
   No page is written before it exists.
-- The Arabic brand sheet, if one is signed off. If not, the Arabic
-  pages wait for it; do not write Arabic against a guess.
+- For Arabic pages, the Arabic brand sheet, if one is signed off. If
+  not, they wait for it; do not write Arabic against a guess.
 
 ## Order of writing
 

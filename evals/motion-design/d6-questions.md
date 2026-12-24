@@ -56,7 +56,7 @@ the empty-band test instead.
 File: `vertical-composition.md`
 
 ### Q10 (selection)
-A regulated brand's end card needs a 1.5 s hold. Ambient move?
+A regulated brand's end card needs a 2 s hold. Ambient move?
 Expected answer: Slow push-in of 2 to 3 per cent only, restraint level 1.
 File: `holds-and-ambient-motion.md`
 

@@ -7,9 +7,9 @@ filters and the home page. Thresholds here are judgment unless tagged.
 
 ## Navigation and collections
 
-1. Name top-level categories in the words shoppers type, in both
-   languages. Pull the words from search-console queries and on-site
-   search logs, not from internal product codes.
+1. Name top-level categories in the words shoppers type, in each
+   language the client chose. Pull the words from search-console queries and
+   on-site search logs, not from internal product codes.
 2. Keep the main menu to 5 to 7 items; put gifting, new and sale in
    as collections only when they hold stock all year. [judgment]
 3. Build each collection page as a landing page: an intro of two or
@@ -24,9 +24,9 @@ filters and the home page. Thresholds here are judgment unless tagged.
 
 - Treat zero-result searches as a weekly report: each one is either a
   synonym to add, a product to stock or a content gap.
-- Support Arabic and English queries, common transliterations and
-  misspellings ("qahwa", "kahwa", "قهوة"). Test 20 real queries in
-  each language before launch.
+- Support queries in each language the client chose, common
+  transliterations and misspellings ("qahwa", "kahwa", "قهوة"). Test
+  20 real queries in each language before launch.
 - Show suggestions with images and prices after two or three
   characters; mobile shoppers rarely scroll long result lists.
 
@@ -59,9 +59,10 @@ filters and the home page. Thresholds here are judgment unless tagged.
 1. **Search log audit.** Rank the last 90 days of on-site queries by
    volume and by zero-result rate; the top 20 zero-result queries
    become synonyms, products or pages.
-2. **Tree test.** Before changing the menu, ask 15 people to find five
-   products from the menu labels alone; a success rate under 80 per
-   cent means rename.
+2. **Tree test.** Before changing the menu, render the labels and read
+   them back by machine against five target products. A test with real
+   people is the client's own step; under 80 per cent success there
+   means rename. [judgment]
 3. **Collection scoring.** Rank collections by revenue per visit; merge
    or remove the bottom quartile after redirecting its URL.
 4. **Faceted URL policy.** Index only filter pages with search demand

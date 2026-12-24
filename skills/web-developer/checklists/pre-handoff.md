@@ -43,7 +43,8 @@ passes or fails on evidence; link the evidence in the `qa-report`.
 - [ ] Automated scan clean for the six common failure types.
 - [ ] Whole page usable by keyboard; focus visible and not hidden.
 - [ ] Contrast 4.5:1 text, 3:1 large text and controls.
-- [ ] Targets at least 44 by 44 CSS px, 8 px apart; labels visible.
+- [ ] On a phone everything tapped is at least 44 by 44 CSS px; a
+      desktop-only control at least 24 by 24; 8 px apart; labels shown.
 - [ ] Every item that moves by itself over five seconds beside other
       content has a keyboard-reachable pause, stop or hide control
       (WCAG 2.2.2; [pre-launch QA](../playbooks/pre-launch-qa.md) step 7).
@@ -95,20 +96,24 @@ risk written in the `qa-report`. Never name a person as an owner.
 
 ## Launch gate (nothing goes live until every line passes)
 - [ ] Staging was approved in writing by the client's owner, with a
-      link, phone and desktop screenshots in both languages.
-- [ ] Speed on a throttled mobile profile is inside the budgets
-      (hero under 1 MB, page under 3 MB, 3D loaded after the poster).
+      link, phone and desktop screenshots in each order language.
+- [ ] Speed on a throttled mobile profile is inside the budgets. First
+      view only: hero under 1 MB, first load under 3 MB; the rich scene
+      or film loads after under its own written budget. Plain booking,
+      enquiry and buying pages keep the landing and store budgets.
 - [ ] Every link, form, redirect and image works; forms reach the
       inbox or CRM; test payments pass in test mode, one per method.
 - [ ] Mail test shows SPF, DKIM and DMARC pass; the DNS export from
-      before the change is saved and every non-web record is intact.
+      before the client's change is saved and every non-web record is
+      intact.
 - [ ] SSL valid, HTTP redirects to HTTPS, no mixed content.
 - [ ] Arabic and right-to-left pass on a phone; each Arabic line in a
       scene passed `packages/arabic-check` and the Arabic gate (4me)
       (`packages/reader-panel`): checked by automated readers.
 - [ ] Fallbacks shown: no WebGL, slow phone, reduced motion.
 - [ ] No registrar ownership, contact, transfer or authorisation-code
-      setting was touched; each DNS change had the owner's approval.
+      setting was touched; the client made each DNS change from the
+      values we gave, and we checked the result (we never edit DNS).
 
 ## Right first time (before any paid media request)
 - [ ] The spec is complete and confirmed: brief, colours, words,
@@ -134,7 +139,8 @@ line to the build notes. [judgment]
 
 ## Release
 - [ ] Restore point taken; rollback steps and time written.
-- [ ] Release slot proposed to the person who releases; smoke test steps listed.
+- [ ] Release slot proposed to the client, who releases; smoke test
+      steps listed.
 - [ ] Hand-over notes followed once from the top and attached.
 - [ ] `qa-report` complete with evidence for each line.
 

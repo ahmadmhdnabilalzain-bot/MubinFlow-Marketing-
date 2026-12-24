@@ -31,7 +31,9 @@ line.
   quarter-tone phrasing, ornaments and Arabic vowel quality are not
   controls it offers ([UAE angle](../../uae.md); see
   [music craft](../../../elevenlabs/music-craft.md)). A person sings a hero
-  hook; a generated vocal is a sketch.
+  hook; a generated vocal is a sketch and goes in no client piece before
+  the Scale plan is in place
+  ([music and licensing](../../frameworks/music-and-licensing.md)).
 - A group chant is a texture of timing, not volume. Eight to twelve
   stacked takes of one voice, each moved by a few milliseconds, sound
   like a small crowd; the crowd is built from timing and spread, not from
@@ -48,7 +50,7 @@ line.
 2. Put the stress on the beat, the brand word on a long note.
 3. Replace clusters (many consonants together) with open vowels where
    the meaning allows; the Arabic editor signs the change.
-4. Read it aloud to a metronome before it is sent.
+4. Count it against a click at the set tempo before it is sent.
 
 ## Method 2: measure the pitch of a returned take
 
@@ -102,9 +104,8 @@ so the chant carries no flag shout and no emblem in the picture.
 - Ten takes from one singer, offsets 5 to 30 ms, 60% width, crowd
   7 dB under the lead; pitch check shows the chant within 15 cents of
   the tonic after a +5 cent tracker deduction.
-- Rights line: lyric written by the client, composition by the
-  agency's composer under a written work-for-hire; singer's release on
-  file.
+- Rights line: lyric written by the client, composition licensed in
+  writing from its composer; singer's release on file.
 
 ## Hand-in check and gate
 

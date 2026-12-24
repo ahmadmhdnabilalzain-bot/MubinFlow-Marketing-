@@ -84,8 +84,8 @@ does not show behaviour.
 - Behaviour on the page: needs a recording or heat tool installed.
 - Form results and field errors: needs the form tool's reports.
 - Real-user speed: needs the field report.
-- Why people choose or leave: needs five conversations or a short
-  survey; the client must agree who is asked.
+- Why people choose or leave: needs the client's own call notes and
+  chats, or a short survey the client runs; the agency asks no one.
 
 ## Coverage: the whole site
 
@@ -115,8 +115,8 @@ bookings or sales in a fixed time, or to refund fees if it is missed:
 2. Send it to the performance-lead and the account manager; people
    sign agreements, not agents.
 3. Propose a clause that can be kept: dated deliverables (counting
-   fixed by day 14, the page fixes by day 30, one 45-minute review
-   call each quarter); a written baseline of enquiries by source; a
+   fixed by day 14, the page fixes by day 30, one written review
+   each quarter); a written baseline of enquiries by source; a
    quarterly review of enquiries against that baseline with the
    method stated; and "no multiple or result is promised".
 4. Say plainly what the ceiling is (for a small site, traffic) and

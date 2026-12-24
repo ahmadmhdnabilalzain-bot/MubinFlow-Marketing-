@@ -1591,6 +1591,10 @@
    ]
   },
   "host-backup": {
+   "changed": [
+    "The list of files changed. Read it again, ",
+    "then confirm."
+   ],
    "title": [
     "Publishing is waiting for your backup"
    ],
@@ -1644,6 +1648,40 @@
   "commerce-owner": {
    "pageTitle": [
     "Bookings and orders"
+   ]
+  },
+  "host-access": {
+   "waits-unmatched": [
+    "Your website was not published and nothing on your site ",
+    "was changed. An earlier release of ours there does not ",
+    "match our record. Our team has been told. You can also ",
+    "use the zip and its guide."
+   ],
+   "waits-restored": [
+    "Publishing stopped because a file on your host was not ",
+    "saved whole. We have since put your file back as it was. ",
+    "Our team has been told."
+   ],
+   "waits-locked": [
+    "Nothing on your site was changed. Publishing is locked ",
+    "in your Netlify site. Unlock it there to let us publish ",
+    "or go back. Our team has been told."
+   ],
+   "waits-domains-not-assigned": [
+    "Your website was not published. Vercel has stopped ",
+    "putting new releases on your domain by itself, as happens ",
+    "after a rollback there. Promote a release in your Vercel ",
+    "project to turn it on again. Our team has been told."
+   ],
+   "waits-too-far": [
+    "Nothing on your site was changed. Your Vercel plan can ",
+    "only go back to the release just before the live one, ",
+    "and the one asked for is older. Our team has been told."
+   ],
+   "pushes-paused": [
+    "Since we went back, Vercel no longer puts your own new ",
+    "releases on your domain by itself. Promote a release in ",
+    "your Vercel project to turn that on again."
    ]
   },
   "ads-mend": {

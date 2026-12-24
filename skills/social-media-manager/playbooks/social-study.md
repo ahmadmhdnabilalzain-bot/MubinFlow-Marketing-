@@ -30,6 +30,9 @@ public read of accounts and its video reader, the sizing.
 3. Cite the entry and the studied post ids; re-read a rival post only
    where the client's gap needs it. Write the client's gap against
    the five, not a new rival search.
+   When the client is the agency itself, also read Altara
+   (https://altarasocial.ae), the direct rival the owner named on 23
+   December 2026: public facts only, and no rival is named on a page.
 
 ## Download the last 30 posts of each account
 

@@ -55,7 +55,7 @@ Score each test 0 or 1 and write the evidence line.
    serves this group, funds this craft)? Evidence: a fact, not a
    claim.
 2. Invited: would a member of the group, shown the piece cold, say
-   "that is ours" or "that is for us"? Test with three people.
+   "that is ours" or "that is for us"? Test with the model readers.
 3. Specific: does the piece name a place, person, dish or craft
    that exists? Mood words fail.
 4. Reversible: if the group objects, can the brand stop, apologise

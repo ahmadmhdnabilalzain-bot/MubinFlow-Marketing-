@@ -2,7 +2,7 @@
 
 ## When to use
 
-Use when selecting photos (shot, stock or client supplied) and when
+Use when selecting photos (client supplied or generated) and when
 editing them. Shoots are covered by `video-production`; this file is
 about what you accept, crop and change.
 

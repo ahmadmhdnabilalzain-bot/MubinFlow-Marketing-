@@ -179,7 +179,7 @@
   ]},
   {"file":
    "budget-trend-bahar.md",
-   "hash":"6d7c9c2efe",
+   "hash":"10376253d4",
    "tags":[
    "leaf","posts","account","creator","arabic","bahar","english",
    "episodes"
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"2906e36e5c",
+   "hash":"9bad214adb",
    "tags":[
    "read","slot","ramadan","none","posts","rising","arabic","days"
   ],"sections":[
@@ -264,19 +264,19 @@
   ]},
   {"file":
    "dialect-checklist.md",
-   "hash":"5cd2ee13fa",
+   "hash":"d375dab6e8",
    "tags":[
-   "gulf","form","read","term","editor","arabic","audience","egyptian"
+   "gulf","form","arabic","read","term","editor","emirati","dialect"
   ],"sections":[
    [1,1,"Dialect checklist"],
    [8,2,"What the sources say"],
    [18,2,"Common markers [judgment]"],
-   [39,2,"The checklist"],
-   [72,2,"The reader panel for a doubtful phrase"],
-   [81,2,"Worked example"],
-   [93,2,"A worked spelling list for one term"],
-   [117,2,"Failure modes"],
-   [124,2,"Choosing"]
+   [41,2,"The checklist"],
+   [76,2,"The reader panel for a doubtful phrase"],
+   [85,2,"Worked example"],
+   [98,2,"A worked spelling list for one term"],
+   [122,2,"Failure modes"],
+   [129,2,"Choosing"]
   ]},
   {"file":
    "fit-and-risk.md",
@@ -404,7 +404,7 @@
   ]},
   {"file":
    "rights-in-trends.md",
-   "hash":"f3a2e62047",
+   "hash":"d434de51e1",
    "tags":[
    "sound","permit","read","library","person","post","business","cleared"
   ],"sections":[
@@ -422,7 +422,7 @@
   ]},
   {"file":
    "sensitivity-screen.md",
-   "hash":"9c759cee6d",
+   "hash":"f023b3c4c2",
    "tags":[
    "read","stop","post","reader","clears","hour","person","screen"
   ],"sections":[
@@ -564,7 +564,7 @@
   ]},
   {"file":
    "cultural-codes.md",
-   "hash":"f85d9e6de1",
+   "hash":"0bfe53c400",
    "tags":[
    "codes","brand","group","read","test","majlis","arabic","fail"
   ],"sections":[
@@ -591,19 +591,19 @@
   ]},
   {"file":
    "example-culture-map-nakhla-bakehouse.md",
-   "hash":"fc1077b77c",
+   "hash":"8df34077c0",
    "tags":[
-   "arabic","emirati","groups","test","customer","instagram","invented",
-   "january"
+   "arabic","emirati","groups","test","instagram","invented","january",
+   "neighbourhood"
   ],"sections":[
    [1,1,"Example: culture map for Nakhla Bakehouse (invented)"],
    [9,2,"Question"],
    [14,2,"Groups"],
-   [24,2,"Language and life stage"],
-   [30,2,"Codes"],
-   [39,2,"Calendar strip"],
-   [47,2,"Trends"],
-   [55,2,"Gate result"]
+   [25,2,"Language and life stage"],
+   [31,2,"Codes"],
+   [40,2,"Calendar strip"],
+   [48,2,"Trends"],
+   [57,2,"Gate result"]
   ]},
   {"file":
    "generations.md",
@@ -621,9 +621,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"0d63dbe47d",
+   "hash":"198eb8e113",
    "tags":[
-   "read","claim","culture","generations","skill","date","event",
+   "read","claim","culture","generations","check","date","event",
    "example"
   ],"sections":[
    [1,1,"UAE culture map: index (unit G11, trend-analyst)"],
@@ -633,9 +633,9 @@
   ]},
   {"file":
    "playbook-uae-culture-map.md",
-   "hash":"4fef9d8c73",
+   "hash":"443dd020b4",
    "tags":[
-   "claims","question","codes","every","groups","hours","date",
+   "question","claims","codes","every","groups","hours","date",
    "generation"
   ],"sections":[
    [1,1,"Playbook: build a UAE culture map for a client"],
@@ -677,25 +677,25 @@
   ]},
   {"file":
    "creator-trend-partnership.md",
-   "hash":"f03f334862",
+   "hash":"fb36fc5c81",
    "tags":[
    "creator","trend","brief","rule","brand","permit","account","posts"
   ],"sections":[
    [1,1,"Playbook: partner with a creator on a trend"],
-   [14,2,"Inputs"],
-   [20,2,"Steps"],
-   [48,2,"Decision points"],
-   [56,2,"Starting point and departure"],
-   [63,2,"Hand-in"],
-   [69,2,"Quality gate"],
-   [76,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [16,2,"Inputs"],
+   [22,2,"Steps"],
+   [50,2,"Decision points"],
+   [58,2,"Starting point and departure"],
+   [65,2,"Hand-in"],
+   [71,2,"Quality gate"],
+   [78,2,"Failure modes"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "data-storytelling-and-sheets.md",
-   "hash":"b74b189982",
+   "hash":"13aac6914f",
    "tags":[
-   "lines","chart","sheet","script","trends","series","times","label"
+   "lines","chart","sheet","trends","series","times","check","label"
   ],"sections":[
    [1,1,"Data storytelling and spreadsheet analysis for trends"],
    [13,2,"Chart rules for trend lines"],
@@ -734,21 +734,21 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e98c56111f",
+   "hash":"488e526c99",
    "tags":[
-   "trend","read","playbook","index","method","skill","activation",
-   "analysis"
+   "trend","read","playbook","index","method","activation","analysis",
+   "club"
   ],"sections":[
    [1,1,"Trend detection, activation and analysis: index (unit L…"],
    [7,2,"Detection (T2)"],
    [19,2,"Activation (T3)"],
-   [29,2,"Analysis methods (T4)"],
-   [36,2,"Playbook and example"],
-   [43,2,"Script"]
+   [30,2,"Analysis methods (T4)"],
+   [37,2,"Playbook and example"],
+   [44,2,"Script"]
   ]},
   {"file":
    "meme-anatomy.md",
-   "hash":"1d1388b85d",
+   "hash":"9d5a62a4f7",
    "tags":[
    "meme","brand","post","remix","turn","slot","brand's","first"
   ],"sections":[
@@ -772,7 +772,7 @@
   ]},
   {"file":
    "playbook-deep-read-a-trend.md",
-   "hash":"9529768ccd",
+   "hash":"5bdb1b3464",
    "tags":[
    "minutes","read","lead","line","skip","verdict","why-not","event"
   ],"sections":[
@@ -841,19 +841,19 @@
   ]},
   {"file":
    "trend-formats-and-paid.md",
-   "hash":"e0cce00bdc",
+   "hash":"cb2c1d8379",
    "tags":[
    "post","trend","fits","boost","page","search","misfit","needs"
   ],"sections":[
    [1,1,"Trend formats by platform, paid boost and search capture"],
    [13,2,"Format by platform"],
    [40,2,"Paid boost rules"],
-   [69,2,"Search capture"],
-   [92,2,"Choosing"]
+   [70,2,"Search capture"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "trend-statistics.md",
-   "hash":"36651bdab8",
+   "hash":"ded58b370f",
    "tags":[
    "baseline","rules","read","days","lambda","points","ratio","trend"
   ],"sections":[
@@ -922,7 +922,7 @@
   ]},
   {"file":
    "budget-and-measure-a-trend.md",
-   "hash":"6dc2f0f262",
+   "hash":"98c3d9536d",
    "tags":[
    "hours","post","accounts","weeks","reserve","client","lines","read"
   ],"sections":[
@@ -930,11 +930,11 @@
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [16,2,"Part 1: the money"],
-   [50,2,"Part 2: measure your own trend"],
-   [77,2,"Failure modes"],
-   [85,2,"Effort"],
-   [91,2,"Traps"],
-   [97,2,"Choosing"]
+   [51,2,"Part 2: measure your own trend"],
+   [78,2,"Failure modes"],
+   [86,2,"Effort"],
+   [92,2,"Traps"],
+   [98,2,"Choosing"]
   ]},
   {"file":
    "calendar-slots.md",
@@ -1006,9 +1006,9 @@
   ]},
   {"file":
    "moments-next-30-days.md",
-   "hash":"5fdc0bf755",
+   "hash":"5761192e9b",
    "tags":[
-   "date","moments","page","announced","calendars","window","days",
+   "date","announced","moments","page","calendars","window","days",
    "holiday"
   ],"sections":[
    [1,1,"Playbook: the Emirates' next 30 days"],
@@ -1019,8 +1019,8 @@
    [41,2,"Failure modes"],
    [47,2,"Effort"],
    [51,2,"UAE official holiday list, read 2026-12-14 [S12905]"],
-   [64,2,"Method notes"],
-   [79,2,"Choosing"]
+   [66,2,"Method notes"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "new-client-baseline.md",
@@ -1057,7 +1057,7 @@
   ]},
   {"file":
    "read-ad-library.md",
-   "hash":"469c0e8bd4",
+   "hash":"999579de4c",
    "tags":[
    "rivals","page","library","format","read","date","done","branded"
   ],"sections":[
@@ -1076,7 +1076,7 @@
   ]},
   {"file":
    "read-named-accounts.md",
-   "hash":"96150f00d4",
+   "hash":"a19f9b293b",
    "tags":[
    "read","accounts","post","kind","leaders","client","done","five"
   ],"sections":[
@@ -1187,22 +1187,22 @@
   ]},
   {"file":
    "set-a-trend.md",
-   "hash":"8eefa33888",
+   "hash":"141042af35",
    "tags":[
-   "hours","format","creator","weeks","done","client","collaboration",
-   "fits"
+   "hours","format","creator","weeks","done","client","client's",
+   "collaboration"
   ],"sections":[
    [1,1,"Playbook: set a trend, not only follow one"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [17,2,"What can be set"],
-   [30,2,"Steps"],
-   [58,2,"Sizing table for an owned format [judgment]"],
-   [76,2,"Decision points"],
-   [84,2,"Failure modes"],
-   [92,2,"Worked example"],
-   [106,2,"Traps"],
-   [112,2,"Choosing"]
+   [31,2,"Steps"],
+   [59,2,"Sizing table for an owned format [judgment]"],
+   [77,2,"Decision points"],
+   [85,2,"Failure modes"],
+   [93,2,"Worked example"],
+   [107,2,"Traps"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "vet-a-sound.md",
@@ -1222,7 +1222,7 @@
   ]},
   {"file":
    "weekly-trend-watch.md",
-   "hash":"8b4c9f263f",
+   "hash":"c9e68d38e3",
    "tags":[
    "done","frameworks","weekly","client","read","slots","account","every"
   ],"sections":[

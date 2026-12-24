@@ -1,5 +1,7 @@
 # Brand sound system
 
+**Advice only: not a service we sell.**
+
 Read when a brand needs a sonic identity: a sonic logo, a signature
 palette of sounds, a voice rule, and rules for how they are used in
 every film and audio spot.
@@ -21,8 +23,9 @@ palette, tempo and key, loudness profile, what is never done.
 2. Audit the sound already used: count the voices, beds and
    stings across the last five films. Done when the table shows
    what repeats and what drifts.
-3. Set the voice rule: gender, age, register (Gulf or standard
-   Arabic, the English accent), warmth, pace in words a second, and
+3. Set the voice rule: gender, age, register (formal Arabic, or the
+   dialect the client asked for; the English accent), warmth, pace in words a
+   second, and
    the one thing the voice never does. See
    [cast a brand voice](cast-a-brand-voice.md).
 4. Design the sonic logo: 1 to 3 seconds, one to three notes or
@@ -99,9 +102,9 @@ palette, tempo and key, loudness profile, what is never done.
   the same pitch as the app tap.
 - Gate or public announcement: the 1 s mnemonic, then speech; the
   shortest form; never a version that masks the first word.
-- Each row records its measured loudness; none is "heard" without
-  a person: tests of recall, noise, phone and cabin are run by
-  people and marked `not run` until then.
+- Each row records its measured loudness. Phone and noise are checked
+  by code and the listening tool; recall and cabin tests are not run
+  and are marked `not run`.
 
 ## Choosing
 

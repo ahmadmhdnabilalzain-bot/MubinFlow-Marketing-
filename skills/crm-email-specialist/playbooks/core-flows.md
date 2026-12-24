@@ -1,5 +1,7 @@
 # Playbook: core e-commerce flows
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: a store with orders and a list, or a map that lists welcome,
@@ -16,14 +18,15 @@ fulfilled, delivered), approved copy, consent state.
    days: now, day 2, day 4, day 7. Email 1 delivers the promise made at
    sign-up (code, guide); 2 tells the brand story and best seller; 3
    answers objections (delivery, freshness, returns); 4 adds the offer.
-   Done when a purchaser exits at once. Benchmarks show welcome series
-   outperform other automations; one vendor report gives 2.11 per cent
-   conversion [S25].
+   Done when a purchaser exits at once. One vendor report (Omnisend,
+   27,000+ ecommerce brands, 2025 data, not UAE) gives 2.11 per cent
+   welcome conversion [S25]: a sanity check, never a target.
 2. Abandoned basket (trigger: checkout started, no order within 1
    hour). Two or three messages: 1 hour, 24 hours, 72 hours; the last may
-   carry an incentive. Cart abandonment averages about 70 per cent across
-   studies [S48], and a vendor benchmark reports 6.0 per cent click rate
-   [S49]. Done when exit on order is tested and no discount shows in
+   carry an incentive. Baymard's average of 50 studies (2006 to 2025,
+   not UAE) puts cart abandonment near 70 per cent [S48]; Klaviyo's 2026
+   report (110,000+ of its customers, not UAE) gives a 6 per cent click
+   rate [S49]. Sanity checks only. Done when exit is tested, no discount in
    message 1.
 3. Browse abandonment (trigger: product viewed twice, no basket) for
    known contacts only: one message at 4 to 6 hours. Cap at 1 a week.
@@ -60,9 +63,9 @@ For free-to-paid or plan upgrades triggered by usage, use the
   support learning.
 - Subscription customers: separate post-purchase path; exclude from
   win-back until cancellation.
-- Flows beat campaigns per recipient: one vendor reports flows making up
-  about 5 per cent of sends but about 41 per cent of email revenue
-  [S50]; use it to justify flow work first, as a vendor figure.
+- Flows beat campaigns per recipient: Klaviyo's 2026 page (183,000+ of
+  its customers, not UAE) reports 5.3 per cent of sends and 41 per cent of
+  email revenue [S50]; a reason to build flows first, never a target.
 
 ## Quality gate
 

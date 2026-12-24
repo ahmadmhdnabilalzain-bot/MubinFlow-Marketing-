@@ -17,7 +17,7 @@ pack; this file is the timing.
   words 1.5 s (36 frames).
 - A text with a number, a price or a date adds 12 frames.
 - Floor: no line is on screen for less than 20 frames at 24 fps (5/6 of
-  a second, the shortest subtitle Netflix allows [S4]); a one-word title
+  a second, the shortest subtitle Netflix allows [S4]); a one-word line
   still holds 20.
 - Check the characters too: hold at least the line's characters (spaces
   included) divided by 14 a second. Take the longest of the word hold,
@@ -27,6 +27,13 @@ pack; this file is the timing.
 - If a mandatory line (price, claim, legal) cannot hold its time,
   shorten the line, move it to the caption, or lengthen the end. Never
   shorten the hold.
+- A title or end card holds at least 1.5 s plus 0.3 s a word. An end card
+  holds the reading time of everything on it plus 1 s, never under 2 s. A
+  film's hero title holds 3.5 s and its studio mark 3 s.
+- An end card with a price or terms takes the longer sum instead: counted
+  characters / 17, plus 2 s to recognise it, plus 2 s for the price or
+  terms ([words on screen](
+  ../../quality-reviewer/frameworks/words-on-screen-and-captions.md)).
 
 ## Subtitle limits for longer lines
 
@@ -45,7 +52,10 @@ vertical film is read on a phone, so keep to:
 
 - one or two lines; 24 to 28 characters a line for Arabic and 28 to 32
   for English;
-- a reading speed of 14 characters a second or less; [judgment]
+- a reading speed of 14 characters a second as the aim and 17 as the
+  limit on a phone film; a streaming or broadcast file takes its own table
+  (Netflix 20 adult, Prime 17). A subtitle stays at most 5 s upright, 7 s
+  wide. [judgment]
 - line breaks at phrases, never between a word and its particle or a
   name and its title. Arabic breaks stay with the right-to-left order [S17].
 
@@ -104,8 +114,9 @@ release.
 - 42 characters a line, two lines at most, adult speed up to 20
   characters a second and children's up to 17 [S12701].
 - An event is on screen for 5/6 of a second at least and 7 seconds at
-  most [S12702]. Read 14 characters a second on a phone [judgment]; the
-  television limit is a ceiling, not the target.
+  most [S12702] (5 s at most upright). On a phone aim at 14 characters a
+  second and never pass 17 [judgment]; the television limit is a ceiling,
+  not the target.
 - Arabic line length is not given by the English guide; 24 to 28 here is
   the pack's own rule [judgment].
 

@@ -1,8 +1,10 @@
 # Playbook: write the monthly client report
 
 ## Trigger
-Working day three to five of the month (as the plan says), after the
-month's lagged outcomes have mostly landed.
+Content package: once per period, 48 hours after the period ends,
+compared with the period before the start. Ads management: a written
+report each month beside the live dashboard. Lagged outcomes still open
+are marked provisional.
 
 ## Inputs
 Four weekly `performance-report`s, the month's clean table, `paid-report`,
@@ -137,7 +139,8 @@ Half a day per client per month once weekly work is in place.
 4. **Name the unknown.** Every unexplained move is a line "not known,
    next check on <date>", never a story.
 5. **Arabic summary** is written from the English facts by a writer,
-   then read by a native reader; numbers are checked once in each
+   then run through the automated Arabic gate (no person); numbers are
+   checked once in each
    language ([digits and bidi](../../uae-market/digits-and-bidi.md)).
 
 ## Traps

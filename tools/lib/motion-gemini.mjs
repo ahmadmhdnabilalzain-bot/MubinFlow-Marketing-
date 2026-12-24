@@ -11,6 +11,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { geminiRefusal } from './gemini-role.mjs';
 import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
+import { assertSeen, UnseenPiece } from './seen-piece.mjs';
 import { withUsage } from './usage.mjs';
 import { measureVideo } from './motion-measure.mjs';
 import { voiceOf } from './motion-voice.mjs';
@@ -155,7 +156,11 @@ async function ask(bytes, mime, prompt, usage) {
       { method: 'POST', headers: { 'content-type': 'application/json',
         'user-agent': 'mubinflow-marketing-review/1' },
       body: bodyOf(bytes, mime, prompt) });
-    return answered(res);
+    const out = await answered(res);
+    if (out.tokensIn === undefined) {
+      throw new UnseenPiece('the answer states no input token count');
+    }
+    return out;
   });
 }
 
@@ -193,7 +198,7 @@ export async function answered(res) {
       + `${j.usageMetadata?.thoughtsTokenCount ?? 0} of them thinking)`);
   }
   return { answer: parseAnswer(text), model: j.modelVersion
-    ?? MOTION_MODEL };
+    ?? MOTION_MODEL, tokensIn: j.usageMetadata?.promptTokenCount };
 }
 
 /** The note of a video: the figures from `measured` (code), the rest
@@ -225,8 +230,9 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
   const refused = [];
   for (let n = 1; n <= REDOS + 1; n++) {
     let r;
+    const prompt = promptFor(facts, problems, part);
     try {
-      r = await asked(sent, mime, promptFor(facts, problems, part), usage);
+      r = await asked(sent, mime, prompt, usage);
     } catch (e) {
       if (e instanceof OutputCut) {
         problems = [`${e.message}; write every field in fewer words`];
@@ -240,6 +246,8 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
       refused.push(problems);
       continue;
     }
+    assertSeen({ tokensIn: r.tokensIn, promptChars: prompt.length,
+      piece: { kind: 'video', durationS: facts.durationS } });
     problems = noteProblems(assemble({ answer: r.answer, measured: facts,
       sha256: '', model: r.model, date: '' }));
     if (problems.length === 0) return { r, asks: n, refused };

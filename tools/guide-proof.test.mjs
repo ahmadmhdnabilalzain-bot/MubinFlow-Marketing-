@@ -47,7 +47,7 @@ function request(out) {
       action: 'lifts a tray of bread from the oven', seconds: 8 }] });
   out.push(`== builder fields ${JSON.stringify(built.fields)}`);
   const op = planFalOp(model, 'text-to-video', { prompt: built.prompt,
-    duration: 8, resolution: '480p', aspect_ratio: '9:16', audio: true },
+    duration: 8, resolution: '720p', aspect_ratio: '9:16', audio: true },
   { check: { notes: [], sections: [] }, uploads: [] });
   out.push(`== fal plan ${JSON.stringify(op, (k, v) =>
     k === 'prompt' ? `${String(v).slice(0, 60)}...` : v)}`);

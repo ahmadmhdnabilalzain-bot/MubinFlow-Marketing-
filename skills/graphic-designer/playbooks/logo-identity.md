@@ -39,9 +39,10 @@ if any, `creative-brief`, usage list (where the logo appears).
    print profile and, for every colour, the nearest Pantone reference
    labelled "confirm on the swatch book"; measure contrast of each
    pair (colour framework).
-7. Arabic lockup: design the Arabic wordmark in the same pass, not a
-   Latin mark with Arabic text added (Arabic typography and bilingual
-   playbooks). Arabic marks read right to left; decide lockup
+7. Arabic lockup: only when the client has an Arabic name (a Latin
+   brand name stays in Latin letters): design the Arabic wordmark in
+   the same pass, not a Latin mark with Arabic text added (Arabic typography
+   and bilingual playbooks). Arabic marks read right to left; decide lockup
    stacking and alignment.
 8. Misuse list: stretching, recolouring, effects, busy backgrounds,
    cropping; show each as a spec, not a picture.
@@ -78,10 +79,11 @@ does not export by hand. The decision holds:
 - **The type** for Latin and Arabic, from fonts whose licence allows
   logo use, outlining and delivery.
 
-No image model touches a logo, not even as sketch input (4r, 4k,
-4qg); the rule is in `skills/logo-designer/SKILL.md`.
-The package has no step that traces a bitmap: a logo supplied as a
-bitmap is redrawn as shapes on a grid.
+A new symbol is designed by one of our picture models from a written
+idea, one colour first and without letters, then made a clean vector
+master and checked against the picture; the letters are code. No image
+model draws letters, Arabic or a client's existing logo. A client's logo
+supplied as a bitmap is redrawn as shapes on a grid.
 
 ## What the package refuses
 
@@ -108,7 +110,7 @@ reasons, and the fix is made in the decision, not in the files.
 - Gradient logos: provide a flat version at the same time.
 - Wordmark vs symbol: if the name is longer than about 14 characters,
   provide a compact symbol for small spaces.
-- Generated marks: none (4r, 4k, 4qg).
+- Generated marks: the symbol only, never letters or a raw trace.
 
 ## Quality gate
 
@@ -133,7 +135,8 @@ Creative Director in rounds.
 ## Choosing
 
 - New brand, no mark: build from the idea sentence in vector on a grid,
-  Arabic wordmark in the same pass. Not a Latin mark with Arabic
+  Arabic wordmark in the same pass, only for the client's own Arabic
+  name. Not a Latin mark with Arabic
   typed beside it.
 - Existing poor file: rebuild the mark in vector from the client's
   best artwork. Near alternative: auto-trace, only for a rough mark; it

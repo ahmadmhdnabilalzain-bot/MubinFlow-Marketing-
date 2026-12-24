@@ -2,6 +2,9 @@
 
 ## When to use it
 
+**Advice only: shoots, talent and creators are not a service we sell.**
+Use this to advise a client who books them.
+
 Use it when a job needs a person or a company outside the agency's own
 makers: a director or DOP, a motion or 3D studio, a photographer, an
 illustrator, a type designer, a voice actor, on-camera talent, a

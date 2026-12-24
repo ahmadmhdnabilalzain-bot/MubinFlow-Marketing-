@@ -45,8 +45,8 @@ the scope as written, [pitch qualification](
    the four figures sit side by side.
 6. **Handle spec work.** Refuse unpaid creative routes. Offer in order:
    (a) a method and credentials session, free, with no ideas shown;
-   (b) a paid pitch, priced at the owner's fixed price and paid in advance;
-   (c) a paid diagnostic. Ideas stay the agency's until paid. Done
+   (b) a paid pitch, priced at the owner's fixed price and paid in advance.
+   No paid diagnostic is sold. Ideas stay the agency's until paid. Done
    when the reply says so in one sentence (see Paid-pitch terms below).
 7. **Write the clarification letter.** One letter to procurement, in
    writing, before the question deadline: signer and decision maker,

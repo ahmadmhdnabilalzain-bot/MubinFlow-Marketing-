@@ -23,15 +23,15 @@ claim or a rule leaves the edit.
 2. A film is "fully generated" only if every picture, every sound and
    every on-screen element in every delivered version came from the
    generator and nothing real was composited into it. One composite
-   real photograph, one licensed stock plate or one filmed insert ends
+   real photograph, one real filmed plate or one filmed insert ends
    the claim for the whole film, whatever its share of the running time.
    [judgment]
 3. Name what is true instead, in the order of what is largest: "made
-   with generated footage, finished with licensed stock and a
+   with generated footage, finished with the client's footage and a
    photograph" for the worked case below. The copywriter words it, the
    Creative Director and compliance confirm, the client releases; the
    editor does not.
-4. Check the pieces that make the claim wrong: the stock clip's licence
+4. Check the pieces that make the claim wrong: the filmed clip's rights
    row (use, territory, dates, media) covers the release the claim is
    in; the real photograph's rights and, for an identifiable person,
    consent. Done when each non-generated element has a licence row. Ask
@@ -57,10 +57,10 @@ claim or a rule leaves the edit.
    claim cannot be checked later.
 
 Worked case: tourism film, 14 shots (fictional). Shot 7's hand fixed
-with a composited real photograph; shot 12 a licensed stock skyline. The
+with a composited real photograph; shot 12 the client's filmed skyline. The
 client wants "fully generated" in the release. Answer: 12 shots are
-clean generations, 1 composite, 1 stock; the claim is false. Offer the
-true line, ask for the stock licence row to confirm press use, and hold
+clean generations, 1 composite, 1 filmed; the claim is false. Offer the
+true line, ask for the filmed plate's rights row, and hold
 the release until the Creative Director signs the wording.
 
 ## Part B: a limit written from a small sample
@@ -122,9 +122,9 @@ Part A an hour with the shot list; Part B an hour for the first sample.
 
 - **"Fully generated"** fits only a film in which every picture, sound
   and element in every version came from the generator; one real photo,
-  one stock plate or one filmed insert ends the claim, whatever its share.
+  one real plate or one filmed insert ends the claim, whatever its share.
 - **A truthful line** (the largest first, e.g. made with generated
-  footage, finished with licensed stock) fits any mixed film; the
+  footage, finished with the client's own) fits any mixed film; the
   `copywriter` words it, the Director and `compliance` confirm and the
   client releases.
 - **A rate from a few clips** is a sample, labelled with its size;

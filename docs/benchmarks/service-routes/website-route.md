@@ -1,5 +1,12 @@
 # Route: website, sold alone
 
+Note (2026-12-24): dated study. Pictures come only from Nano Banana 3,
+Flux 3.1 or Muse Image 2 through fal. There is no change order: extra work
+is a new order, paid first. Only the two social package prices are shown
+to a client. Gemini no longer checks Arabic (4mn). We never sell or host a
+site: the client gets a zip and set-up guides, and adds DNS records; the
+host access and go-live flow is not built as written.
+
 Read `overview.md` first. Facts read 2026-12-11 from the files named.
 
 ## 1. People

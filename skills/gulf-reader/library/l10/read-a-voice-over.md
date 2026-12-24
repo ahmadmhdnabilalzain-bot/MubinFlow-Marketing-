@@ -48,7 +48,9 @@ the report limits; never say a voice "sounds right".
    for word; no line that adds a claim the voice did not make. Check
    the two numbers a platform sets: Netflix's Arabic guide gives 42
    characters a line and up to 20 characters a second for adult
-   programmes, 17 for children's [S9900]. Count spaces in as a safe
+   programmes, 17 for children's [S9900]; those are streaming figures,
+   and a phone-first social film is at most 17 a second, aim at 14. Count spaces
+   in as a safe
    start [judgment]. Done when each subtitle has a count or "no time
    codes: not checked".
 6. **Read hashtags and handles in the script** by
@@ -58,7 +60,7 @@ the report limits; never say a voice "sounds right".
    a finding when the brief names a lead language), and any name that
    changes spelling between lines. Letter joining and OCR belong to
    the machine Arabic check; ask for it and say it is not yours.
-8. **Run the audio read-back request.** The transcript of the
+8. **Ask for the audio read-back.** The transcript of the
    generated audio must match the script; every name and number the
    voice changes is a finding. No audio: write "script only".
 9. **Return the verdict** by [mark findings](

@@ -16,8 +16,8 @@ city-render-cost.md.
 
 - **Decision rule**: write the shot as a table before any path:
   start point, end point, height, speed in metres per second, look
-  target, duration. A 15 s shot at 25 frames a second is 375
-  frames. [judgment]
+  target, duration. A 15 s shot at 30 frames a second is 450
+  frames (24, so 360, only for a cinematic film). [judgment]
 - **Default for an aerial reveal**: start low over water (30 to 60
   m), climb to 150 to 300 m while moving toward the skyline at 20 to
   40 m/s, tilt down slightly as the towers rise, hold the last 2 s
@@ -25,10 +25,10 @@ city-render-cost.md.
 - **Depart when**: the brief is a street-level or drone-in-street
   shot; then speed falls to 6 to 12 m/s and the level of detail
   rules change (city-buildings-procedural.md).
-- **Trap**: a speed chosen by feel from the viewport. A camera at 80
-  m/s over a 2 km skyline crosses it in 25 s; a viewer reads that as
-  a crawl, one at 8 m/s over towers as a stall. State the figure and
-  judge by the playblast, noting that the agent cannot see it.
+- **Trap**: a speed chosen by feel from the viewport. A
+  camera at 80 m/s crosses a 2 km skyline in 25 s, at 8 m/s in 250 s.
+  State the figure and judge by the playblast, noting that the agent
+  cannot see it.
 
 ## 2. Camera paths
 
@@ -49,7 +49,7 @@ city-render-cost.md.
   drone aerial is smoother. [judgment]
 - **Trap**: a path built in the viewport at a different scale from the
   scene. Test the path in metres by reading the camera's location at
-  frames 1, 100 and 375 in the job log.
+  frames 1, 100 and 450 in the job log.
 
 ## 3. Lens and scale
 

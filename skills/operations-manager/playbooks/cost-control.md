@@ -35,7 +35,7 @@ the agency.
 4. Apply levers in order: remove waste (retry loops, duplicate runs);
    use cheaper models for simple steps; cache repeated prompt prefix;
    batch non-urgent work at the batch discount [S13]; trim context;
-   only then reduce scope or price.
+   only then reduce scope. Nobody changes a price by hand.
 5. Subscriptions: seats unused in 60 days, duplicate tools, annual vs
    monthly, renewals (see
    [tool governance](tool-governance.md)).
@@ -62,8 +62,8 @@ model that fails more often is dearer per accepted item.
 ## Decision points
 
 - Margin below target on a client: first check scope creep; then
-  workflow waste; then price at renewal; the Managing
-  Director decides.
+  workflow waste; then tell the Managing Director. The owner alone sets
+  prices.
 - A saving that cuts quality: reject unless first-pass yield holds.
 - Currency: provider prices are in US dollars; convert at the
   month's rate and note it [judgment].

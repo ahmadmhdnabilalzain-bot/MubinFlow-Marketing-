@@ -13,7 +13,7 @@ for anything beyond the rules below.
 1. Say the takeaway as a sentence first; the chart proves it. If one
    number can carry it, print the number and drop the chart.
 2. Four parts or fewer in a corner: one stacked bar with direct
-   labels, not a pie. More than five: sorted bars [judgment].
+   labels, not a pie. Five or more: sorted bars [judgment].
 3. Bars start at zero; direct labels; at most three colours: one
    highlight, one neutral, the ground [judgment].
 4. Print sizes at A4: labels 7 pt or more, source line 6 pt or more
@@ -50,8 +50,8 @@ read right to left; the numbers keep their order.
 - Print the number and drop the chart: one figure carries the point.
   Misfit: a comparison of several figures.
 - One stacked bar with direct labels: four parts or fewer in a corner.
-  Misfit: more than five parts, which take sorted bars.
-- Sorted bars from zero: more than five categories. Misfit: a part of
+  Misfit: five parts or more, which take sorted bars.
+- Sorted bars from zero: five categories or more. Misfit: a part of
   a whole that must sum to 100.
 - Time axis right to left in the Arabic edition: a timeline. Misfit: a
   map, a clock or plain values, which do not mirror.

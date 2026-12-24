@@ -1,5 +1,9 @@
 # Retail and online stores
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-06. Worked case: Rimal Roastery (fictional), a
 direct-to-consumer coffee roaster in Al Quoz, Dubai.
 

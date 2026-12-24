@@ -47,7 +47,9 @@ confirms [judgment].
 3. Normalise: one size, rate, SAR, pixel format and colour tag for
    all clips, with one scale and one rate conversion per clip
    (scaling-and-aspect.md, frame-rate-conversion.md). Generated
-   clips are often 24 fps or odd sizes; pick the job rate once.
+   clips are often 24 fps or odd sizes; pick the job rate once, and
+   reach it only by true in-between frames: else refuse the take.
+   Enlarge 720p to 1080p by plain resize only [judgment].
 4. Join with the concat filter with each branch normalised; add short
    dissolves only where the edit calls for them (joining-concat.md,
    transitions-xfade-acrossfade.md).

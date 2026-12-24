@@ -29,7 +29,7 @@ The `rough-cut` is signed and the `production-plan` declares
 4. For each shot, look at its first, middle and last frame and the
    hardest frame (hands, edge, fast move). Record frame numbers.
 5. Route each task with the who-does-the-work framework: bench,
-   person or service. Done when every task has a route and a reason.
+   service or change of shot. Done when every task has a route and a reason.
 6. Price the paid tasks. A task that needs a model is an `effects`
    asset; check the signed generation plan has the row and its
    estimate. No row: that task is an open issue for the Creative

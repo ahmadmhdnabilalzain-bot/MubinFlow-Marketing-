@@ -78,8 +78,8 @@ pass was made by a model, label a sample and say how it was drawn.
    hour band. Label all of a small stratum; draw at random, with the
    seed written down, from a large one. Aim for 30 or more labelled per
    stratum.
-3. Labels: channel, outcome, and "unknown". Two people label 10 to 20%
-   of the sample; write the share where they agreed, then the rule that
+3. Labels: channel, outcome, and "unknown". Two independent passes label 10 to
+   20% of the sample; write the share where they agreed, then the rule that
    settles each kind of disagreement.
 4. Worked case (invented): 300 chats. Coded Instagram 90 and coded site
    60: verify 20 each. Uncoded in hours 90 and uncoded after hours 60:

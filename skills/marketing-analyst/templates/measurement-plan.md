@@ -81,7 +81,8 @@ event names, UTM values and tolerances live in the shared
   the sector needs it (agent id or named role), or "Not applicable:".
 
 ## Reporting rhythm
-- Weekly and monthly reports, alert rules, recipients (agent ids).
+- Internal weekly read, client report (content: 48 hours after each
+  period; ads: monthly), alert rules, recipients (agent ids).
 
 ## Build list
 | Task | Owner | Due (YYYY-MM-DD) | Verified by | How verified |

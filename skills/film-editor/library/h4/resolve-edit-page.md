@@ -86,8 +86,8 @@ them in the hand-over notes.
   Composer differ); it sits in Master Settings and in the Load AAF or
   XML dialogs, and it too is fixed once the pool holds media.
 - Mixed frame sizes follow the Image Scaling setting; Super Scale
-  (Studio only) makes 2x, 3x or 4x more pixels, which then need
-  optimising or caching to stay light.
+  (Studio only) makes 2x, 3x or 4x more pixels. It is not used on a film
+  of ours: no generation upscaler and nothing past 1080p (5ay).
 - Sizing: zoom no more than 10 to 20 percent over native, or it softens.
 - Proxy and optimised media: resolution is Original, Half, Quarter,
   Eighth, Sixteenth or automatic; format is uncompressed, ProRes or

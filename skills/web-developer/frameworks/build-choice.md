@@ -108,9 +108,8 @@ justified; ask the SEO specialist for the migration plan first. See
 | Shopify | Medium | Plan, apps, theme | App cost creep |
 | WooCommerce | Higher | WordPress upkeep plus extensions | You own security |
 
-Read the table as "option: build, upkeep, risk". Ask the
-operations-manager for the agency's current prices; do not quote
-figures from here.
+Read the table as "option: build, upkeep, risk". Quote no figure: every
+price is held except the two social content packages (4ro, 4vf).
 
 ## Shopify or WooCommerce
 
@@ -136,6 +135,9 @@ vitals on throttled mobile. Reject when the page exceeds 2x the
 budget. Do not install two builders. [judgment]
 
 ## Hosting for the choice
+
+We never host or sell hosting (4rz): the account is the client's own;
+we give the zip and the set-up guide.
 
 - Static: a CDN host with atomic deploys and instant rollback; two
   such hosts document it. [S148][S149]

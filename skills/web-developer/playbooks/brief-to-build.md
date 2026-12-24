@@ -121,8 +121,8 @@ creative-director when the site is sold with a brand. Keep the other
 two: one is the second route if the first fails in the hero.
 
 Also pick the level yourself, from the brief's signals: a brand or
-sales brief starts at the top of the scene ladder (WebGL scene,
-scroll choreography, designed fallback);
+sales brief has depth (live 3D, film or 3D made in advance, picked for
+the idea and recorded);
 [premium brand sites](../frameworks/premium-brand-sites.md). Never
 ask the owner to choose it (`LEDGER.md` 4ik, 4in).
 
@@ -171,18 +171,19 @@ one exists; risks with a mitigation. Claims that need the client's
 proof are listed apart and stay off the page until supplied. A fact
 without a source is an assumption.
 
-Build on staging, closed to search and behind a password, a section at a time.
-Each new section is cut from the same materials and has one job; a section with
-no job is cut, not decorated. Words in both languages come from the copywriter,
-and every Arabic line is read by the automated readers (OCR read-back, glyph
-shaping, the Arabic gate (4me)). Media is asked for on one sheet (purpose,
-section, source and licence, deadline, fallback); models follow the [3D asset
+Build on staging, closed to search and behind a password, a section at a
+time. Each new section is cut from the same materials and has one job; a
+section with no job is cut, not decorated. Words in the client's
+languages (5bf) come from the copywriter, and every Arabic line is read
+by the automated readers (OCR read-back, glyph shaping, the Arabic gate
+(4me)). Media is asked for on one sheet (purpose, section, source and
+licence, deadline, fallback); models follow the [3D asset
 rules](../frameworks/3d-asset-rules.md). Platform choice: [build
 choice](../frameworks/build-choice.md).
 
 ## 8. Render and look at eight widths
 
-Every page, both languages:
+Every page, in every language of the order (5bf):
 [eight widths](eight-widths.md). Looking is the step; a passing scan
 is not a look.
 
@@ -198,7 +199,7 @@ client.
 
 ## 10. Show, release, hand over
 
-Show staging: link, phone and desktop pictures in both languages,
+Show staging: link, phone and desktop pictures in each language,
 what changes when it goes live, how it rolls back. The client's
 owner approves go-live; the client releases (release level, LEDGER 4a); then
 [host and domain set-up](host-and-domain-setup.md) and

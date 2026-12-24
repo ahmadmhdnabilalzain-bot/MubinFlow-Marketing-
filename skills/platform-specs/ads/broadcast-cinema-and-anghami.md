@@ -11,9 +11,8 @@ what to ask for.
 The PDFs were read today through a text extract. The UAE cinema rate
 card (2023) still states one DCP for each location, picture 1998 x 1080
 and sound in Dolby Stereo at a maximum of 82 dB, and a raw file as a
-high-resolution .mov at 1998 x 1080. The UK cinema contractor sheet
-(2026) still fails a spot whose Leq(m) exceeds 82 dB measured to ISO
-21727. EBU R 128 (November 2023) states Target Level -23.0 LUFS, a
+high-resolution .mov at 1998 x 1080. EBU R 128 (November 2023) states Target
+Level -23.0 LUFS, a
 deviation of up to 1.0 LU only where the target is not practical (for
 example live programmes), and 0.2 LU for measurement error in QC.
 The rate card's age (2023) is unchanged, so confirm it with the sales
@@ -49,13 +48,12 @@ house.
   standard [S121]. Scope (2.39:1) material sits at 2048 x 858
   inside 2K; ask the sales house which one the circuit wants
   [unverified].
-- The 82 dB figure is a measured room level in Leq(m), the same
-  basis a UK cinema contractor publishes (Leq(m) over 82 dB
-  fails; measured to ISO 21727) [S125]. It is not LUFS. A spot
-  mixed to a broadcast LUFS target can still read hot in the
-  room. Ask the sales house which meter it uses and mix to its
-  number; where it has none, mix and check with a Leq(m)
-  meter [judgment].
+- The rate card does not say how the 82 dB is measured. Cinema room
+  level is commonly measured as Leq(m) (ISO 21727), not LUFS; that
+  basis comes from a contractor outside the UAE and is not a UAE
+  rule [S125]. A spot mixed to a broadcast LUFS target can still read
+  hot in the room. Ask the sales house which meter it uses and mix to
+  its number [judgment].
 - A DCP is made by a cinema mastering house from a ProRes or
   uncompressed file; the agency supplies the file and the house
   returns the DCP for each circuit. Encrypted packages need a

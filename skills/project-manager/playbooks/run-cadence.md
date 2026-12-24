@@ -45,9 +45,9 @@ you do not. Weekly planning starts from it too.
    then send it to the Account Manager and Operations Manager by
    12:00 Monday. For a client-facing version the Account Manager edits;
    you do not write to the client. Before it goes:
-   1. Silence on a preview: a preview unanswered 48 hours (final: 24)
-      counts as approved from that hour, goes out as it stands and is
-      credited in earned value (ledger 4ft). Say the hour sent and the
+   1. Silence on a preview: a preview unanswered 48 hours, final ones
+      too, counts as approved from that hour, goes out as it stands and
+      is credited in earned value (ledger 4ry). Say the hour sent and the
       hour counted. A regulated review is not a preview.
    2. Use the rule written into the acceptance schedule as the board
       figure ([earned value](../frameworks/progress-and-earned-value.md)).
@@ -83,7 +83,7 @@ and next date; next three milestones and open decisions are shown.
 ## Hand-in check
 
 - Is the board figure the rule agreed in the acceptance schedule?
-- Is every unanswered preview past hour 48 (final 24) credited, with
+- Is every unanswered preview past hour 48 credited, with
   its hours sent and counted? Is no regulated review credited by
   silence?
 - Are all ten earned-value figures present, colours from the forecast?

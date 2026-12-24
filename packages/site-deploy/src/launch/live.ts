@@ -8,6 +8,7 @@ import { backUp, type BackupRecord } from "../backup";
 import { withAccount, type DeployOptions, type HostRef }
   from "../credential";
 import { goLive, type PreLaunch } from "../golive";
+import type { BackupConfirm } from "../host-backup";
 import { fingerprintOf, inboxPrint } from "../release";
 import { account, bindForm, ensureDomain, ensureProject, restoreWorker,
   workerUrl, workerVersion } from "./account";
@@ -16,6 +17,9 @@ import { domainSteps, sameDomain } from "./domain";
 import { namesOf, senderOf, SENDING } from "./names";
 import { forPages } from "./pages-worker";
 import { evidenceOf, needsOf } from "./evidence";
+import { settlePages } from "./settle-pages";
+import { theirsLive } from "./over";
+import { NOT_OURS, stillServes } from "./still";
 import { putForm, stop, type LaunchState, type Site, type Tools }
   from "./state";
 
@@ -30,12 +34,14 @@ export type LiveInput = { site: Site; tools: Tools; stamp: string;
     inbox?: string | null | undefined } | undefined;
   /** How the build passed the flow's own gates. */
   gates: string;
-  state: LaunchState; save(s: LaunchState): void };
+  state: LaunchState; save(s: LaunchState): void;
+  /** What people have confirmed of this host's own backup. */
+  confirms?: BackupConfirm[] | undefined };
 export type Live = Answer<{ url: string; already: boolean }>;
 export type Stopped = Refusal & { steps?: string[] };
 
-/** A build put back twice is not switched in again for this long. */
-const HOLD_MS = 6 * 3_600_000;
+/** After this many failed launches of one build it waits for a person. */
+const MOST = 3;
 
 type Made = { files: ReturnType<typeof forPages>; fingerprint: string;
   host: string; names: ReturnType<typeof namesOf> };
@@ -62,10 +68,9 @@ function free(i: LiveInput, fingerprint: string, host: string | undefined):
     !== fingerprintOf(i.site.files, i.site.config)) return stop(
     "staging-not-proved", "this build has not passed staging");
   const f = i.state.failed;
-  if (f && f.fingerprint === fingerprint && f.n >= 2
-    && i.tools.now() - f.at < HOLD_MS) return stop("rolled-back",
-    `this build was put back ${f.n} times: it is held for 6 hours`,
-    "triage");
+  if (f && f.fingerprint === fingerprint && f.n >= MOST) return stop(
+    "held", `this build failed to launch ${f.n} times: it waits for one of `
+    + "our team", "triage");
   const needs = needsOf(i.site.files);
   if (needs.length) return stop("not-connected",
     `the site still lacks: ${needs.join("; ")}`, "client");
@@ -153,12 +158,22 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   if (!kept.ok) return { answer: kept as Refusal };
   const { backup, record } = kept as unknown as
     { backup: Backup; record: BackupRecord };
-  if (i.state.live) backup.liveRef = i.state.live.deployId;
+  // a release of ours whose answer was lost is not what to go back to
+  if (i.state.pages && backup.liveMark === i.state.pages.mark) {
+    backup.seenRef = backup.liveRef ?? "";
+    backup.liveRef = i.state.pages.before;
+  }
+  // one mark until a release is recorded: after two stops, the release
+  // of ours that is up is still known as ours
+  backup.mark = i.state.pages?.mark ?? i.tools.random();
+  i.state.pages = { mark: backup.mark, before: backup.liveRef ?? "" };
+  i.save(i.state);
   const answer = await goLive(i.options, { host, files: m.files, backup,
     record, release: { classId: "publish-page-or-site-change",
       by: "client-owner", at: i.approved!.at,
       planHash: fingerprintOf(m.files, i.site.config, i.inbox) },
     config: i.site.config, inbox: i.inbox ?? null,
+    hostBackups: i.confirms ?? [], attempt: m.fingerprint,
     preLaunch: evidenceOf(i.site.files, i.state.staging!, i.gates,
       i.site.config !== null) as PreLaunch,
     stagingProved: true, now: i.tools.now(),
@@ -169,9 +184,10 @@ async function switchOver(i: LiveInput, m: Made, formServer?: string) {
   return { answer, backup };
 }
 
-/** Reads the live address; on a fault the old version comes back. */
+/** Reads the live address; on a fault the old version comes back.
+ * `left`: it did not come back. */
 async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
-  backup: Backup): Promise<string[]> {
+  backup: Backup): Promise<{ bad: string[]; left?: boolean }> {
   const read = { base: `https://${m.host}`, files: i.site.files };
   const form = formOf(i.site.config);
   let bad: string[];
@@ -180,7 +196,7 @@ async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
       ...(form ? await formChecks(i.options.http, read, form,
         i.tools.random(), i.state.prepared?.mark) : [])];
   } catch { bad = [`${read.base} did not answer`]; }
-  if (!bad.length) return [];
+  if (!bad.length) return { bad };
   const back = await withAccount(i.options, hostRef(i, m.names.project),
     async (_http, a) => {
       await a.rollback({ backup, deployed: { id: deployId, created: [],
@@ -188,8 +204,12 @@ async function proveOrRestore(i: LiveInput, m: Made, deployId: string,
       return {};
     });
   await unprepare(i, m);
-  return back.ok ? bad : [...bad,
-    `the old version was not restored: ${back.message}`];
+  if (back.ok) {
+    delete i.state.pages;
+    delete i.state.asked;
+  }
+  return back.ok ? { bad } : { left: true, bad: [...bad,
+    `the old version was not restored: ${back.message}`] };
 }
 
 async function record(i: LiveInput, m: Made, deployId: string) {
@@ -207,13 +227,26 @@ async function record(i: LiveInput, m: Made, deployId: string) {
     action: formOf(i.site.config)?.action,
     at: new Date(i.tools.now()).toISOString() };
   delete i.state.prepared;
+  delete i.state.pages;
+  delete i.state.asked;
   delete i.state.rolledBack;
   i.save(i.state);
 }
 
 export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
+  const settled = await settlePages({ ...i, job: i.site.job });
+  if (!settled.ok) return settled;
   if (i.state.live?.fingerprint === fingerprint) {
+    const read = await stillServes(i.options,
+      hostRef(i, namesOf(i.site.job, "live").project),
+      i.state.live.deployId);
+    if (!read.ok) return read;
+    if (!read.yes) {
+      theirsLive(i.state, fingerprint, i.tools.now(), NOT_OURS);
+      i.save(i.state);
+      return stop("theirs-live", NOT_OURS, "triage");
+    }
     // the same files and settings, a later build number: done for it too
     if (i.state.live.stamp !== i.stamp) {
       i.state.live = { ...i.state.live, stamp: i.stamp };
@@ -233,19 +266,28 @@ export async function goLiveSite(i: LiveInput): Promise<Live | Stopped> {
   if (waits) return { ...stop("domain-waiting",
     `the domain ${m.host} does not point at the site yet`, "client"),
   steps: waits };
+  // what the next run settles first, if this one stops after the deploy
+  i.state.asked = { fingerprint, stamp: i.stamp, url: `https://${m.host}`,
+    at: new Date(i.tools.now()).toISOString() };
+  i.save(i.state);
   const { answer, backup } = await switchOver(i, m, formServer);
   if (!answer.ok) {
+    // unless ours may still be up, there is nothing left to settle
+    if (!["not-restored", "no-earlier-version"].includes(answer.code)) {
+      delete i.state.asked;
+    }
     await unprepare(i, m);
     return answer;
   }
   const { deployId } = answer as unknown as { deployId: string };
-  const bad = await proveOrRestore(i, m, deployId, backup!);
+  const { bad, left } = await proveOrRestore(i, m, deployId, backup!);
   if (bad.length) {
     const was = i.state.failed?.fingerprint === fingerprint
       ? i.state.failed.n : 0;
     i.state.failed = { fingerprint, n: was + 1, at: i.tools.now() };
     i.save(i.state);
-    return stop("rolled-back", bad.join("; "), "triage");
+    return stop(left ? "not-restored" : "rolled-back", bad.join("; "),
+      "triage");
   }
   await record(i, m, deployId);
   return ok({ url: `https://${m.host}`, already: false });

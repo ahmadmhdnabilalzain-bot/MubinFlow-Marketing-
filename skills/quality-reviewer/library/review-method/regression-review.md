@@ -35,7 +35,7 @@ and what the diff says changed. They differ more often than they agree.
      changed pixels, and a side-by-side at 100 per cent of the changed
      region.
    - Film: a shot list diff (cuts added, removed, moved, retimed), then
-     frame stats on changed shots only, then a full watch of the changed
+     frame stats on changed shots only, then a viewer run on the changed
      shots plus the cut before and after each.
    - Page: the build id, the changed templates, a visual regression run on
      the pages that use them ([web QA](../measured-qc/web-qa.md)).
@@ -54,7 +54,7 @@ A change reaches further than its place. Ask, for each change, what it
 touches [S7503]:
 
 - Same place, same words in another asset: a corrected price in the hero
-  is also in the story, the banner, the video end card and the email.
+  is also in the story, the banner and the video end card.
 - Same component: a font or colour token changed once changes every use.
 - Same time: a cut moved shifts the sound, the caption timing and the
   end-card timing after it.

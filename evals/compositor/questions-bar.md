@@ -5,10 +5,10 @@ Answer from the pack alone. Each shows the expected answer and file.
 ### Q1
 Who does a hard roto of a hand and steam, and what does the agent write?
 
-Expected: a person at a desk; the agent writes the brief (frames, spec,
-alpha, accept test, hours) and marks the shot held for machine check.
+Expected: no person: a connected matte service read by the blind viewers,
+else change the shot; the row carries frames, spec, alpha and accept test.
 
-File: playbooks/brief-the-desk.md
+File: frameworks/who-does-the-work.md
 
 ### Q2
 What is the accept test for a returned matte?
@@ -47,8 +47,8 @@ File: playbooks/brief-enlarge-and-repair.md
 ### Q6
 Who repairs a hero or real person's face?
 
-Expected: a desk or service route only, with a reference frame,
-identity held, consent on file; the blind viewers read it twice.
+Expected: no repair: a new take or the client's own footage, identity
+held, consent on file; the blind viewers read it.
 
 File: playbooks/brief-enlarge-and-repair.md
 
@@ -136,7 +136,7 @@ turntable. What does the agent do, and what does it refuse?
 
 Expected: the picture route needs the real height in metres; the model
 is a stand-in and is never shown as the exact jar; one whole turn over
-seconds times fps frames, so the loop seam matches; 4K only if asked.
+seconds times fps frames, so the loop seam matches; 1080p at most.
 With no model and no picture the job is refused.
 
 File: playbooks/turntable-and-3d-jobs.md

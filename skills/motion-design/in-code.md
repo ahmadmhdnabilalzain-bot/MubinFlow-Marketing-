@@ -3,7 +3,8 @@
 Read when the piece is rendered by a code renderer: a frame number or a
 time goes in, a picture comes out, and FFmpeg encodes. The tool is
 chosen in [toolbox.md](toolbox.md); this file carries the pack's ideas
-out in Remotion's terms and holds the determinism rules that every
+out in Remotion's terms (Remotion is not used; the ideas carry over to
+HyperFrames) and holds the determinism rules that every
 tool shares. Each tool's proved skeleton, commands and failures are in
 its own file ([HyperFrames](tool-hyperframes.md),
 [Remotion](tool-remotion.md),

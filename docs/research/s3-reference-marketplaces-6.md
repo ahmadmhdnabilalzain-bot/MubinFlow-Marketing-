@@ -39,7 +39,7 @@ company. "In the frames obtained" applies to every line.
 ## 2. The ways the product interface is shown, ranked by how often
 
 - **No product at all (NO), 15 of 36.** Footage or stills of people, rooms,
-  hands, parts; lettering; a logo. Takes licensed or generated footage with
+  hands, parts; lettering; a logo. Takes generated or client footage with
   grade and a designed lettering layer; no interface work.
 - **Interface rebuilt as clean graphics (RB), 8 of 36.** One component per shot
   (a button, a card, an input), large, with plain real-looking text, one accent

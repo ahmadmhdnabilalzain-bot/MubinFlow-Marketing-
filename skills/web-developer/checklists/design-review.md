@@ -89,7 +89,7 @@ the page unscored, so build to them:
       measurement beside it. This file carries no copy of the items.
 - [ ] The reviewer opened the closest atlas reference at the same
       viewport and judged the work beside it (I3).
-- [ ] Eight-width pictures in both languages: zero sideways scroll,
+- [ ] Eight-width pictures in each order language: zero sideways scroll,
       no clipped text, headline and action in the first paint with
       the scene and film blocked ([eight widths](
       ../playbooks/eight-widths.md)).

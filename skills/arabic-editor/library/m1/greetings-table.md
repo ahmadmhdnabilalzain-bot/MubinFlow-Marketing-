@@ -1,7 +1,8 @@
 # Greetings and replies: the table an editor checks
 
 Verified: 2026-12-14
- Read when a reply, a template or a script opens or closes with a greeting, a
+
+Read when a reply, a template or a script opens or closes with a greeting, a
 thank-you or a blessing, and the editor must check that the reply answers the
 greeting it received. Which phrase fits a brand is settled by the sheet and the
 Arabic gate (4me); this file gives the pairs, the hour
@@ -47,9 +48,11 @@ before the brand uses it.
 | `مبروك` | `الله يبارك فيك` | any |
 
 Starting point: the pair above, unless the sheet lists the brand's
-own. Depart when the sender used a form not in the table: reply in
-kind only if the form passes the attested sample, else answer in the
-plain Gulf-neutral register of the sheet. Trap: `شكرا` is answered
+own. The Gulf pairs are used only where the client asked for Gulf;
+otherwise answer in the MSA pair. Depart when the sender used a form
+not in the table: reply in kind only if the client asked for that
+dialect and the form passes the attested sample, else answer in Modern
+Standard Arabic. Trap: `شكرا` is answered
 with `عفوا` as a reflex, even when the customer thanked the brand for
 a service the brand has not yet delivered; answer the content.
 

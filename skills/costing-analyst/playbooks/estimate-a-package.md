@@ -34,8 +34,9 @@ durations, periods); the client's plan of post types if one exists; the
    is shorter than a period or crosses periods. Done when the share
    names its basis and each line its kind and period count.
 7. Total and convert ([formula](../frameworks/method-and-formula.md)),
-   then show the owner's fixed price, the margin and the half-price
-   flag. Done when the sheet shows USD, AED, the price and the margin.
+   then, for one of the two social packages only, show its told price
+   and the margin ([price rule](../frameworks/price-rule.md)). Done
+   when the sheet shows USD, AED and the price or "price held".
 8. List the apart lines at cost. Done when each is quoted or "none".
    A piece whose media is a shoot or a real-world service follows the
    [field-work card](../frameworks/field-work-card.md); done when each
@@ -49,19 +50,19 @@ durations, periods); the client's plan of post types if one exists; the
   **All in one plus full rework** = all in one plus logo and brand
   identity (a full rebrand).
 - Cost each service on its own sheet at its own formula
-  ([service lines](../frameworks/service-route-lines.md)); each
-  service's price is its own fixed price; the bundle price is the sum
-  of those prices. No bundle discount (LEDGER 4cl, 4ml).
-- **Campaigns are ads management** (LEDGER 4un, 4uo): the price is not
-  set, it is quoted, with the daily replies, never worked from the
-  campaigns service's cost lines (profile audit, build, launch, optimise,
-  report). Those lines are our cost, shown with the margin.
+  ([service lines](../frameworks/service-route-lines.md)); only the
+  social packages have a told price, every other one is held (4ro).
+  No bundle discount (LEDGER 4cl, 4ml).
+- **Campaigns are ads management** (LEDGER 4un, 4uo): one service with
+  the daily replies; its price is held until cost is measured (4ro),
+  never worked from its cost lines (profile audit, build, launch,
+  optimise, report).
 - Ad spend is the client's own money on its own ad account and never
   appears on the agency's invoice. Other pass-throughs stay at cost,
   outside the sum ([apart](../frameworks/pass-through-lines.md)).
 - A client who wants less is sold fewer services, never a lower
-  price. Done when the bundle sheet lists each service, its
-  price, and the sum, and the sum equals the parts.
+  price. Done when the bundle sheet lists each service and its cost,
+  and the sum equals the parts.
 
 ## Decision points
 - The plan was chosen by the agent, not the client: cost that plan;

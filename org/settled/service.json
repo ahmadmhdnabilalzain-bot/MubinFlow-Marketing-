@@ -1,0 +1,822 @@
+{
+ "topic": "service",
+ "placeFields": ["file", "lines", "says", "becomes"],
+ "settled": [
+  {
+   "id": "S01",
+   "question": "How many rounds of revision does an order carry?",
+   "answer": [
+    "Two on a website or a logo, no third. One free round on each social",
+    "piece."
+   ],
+   "condition": [
+    "The one-round lines of social and content services stand; logo and",
+    "website lines go to two. Fact corrections are not a round (4rl)."
+   ],
+   "authority": "LEDGER.md 4qr; 5ba for social pieces",
+   "date": "2026-12-24",
+   "places": [
+    [
+     "org/services.json",
+     [314, 374, 433, 455, 478, 501],
+     "rounds 1 on logo, website, profile, content, UGC, scheduling",
+     "2"
+    ],
+    [
+     "packages/contract/src/marketing-product.ts",
+     [303, 351, 400, 411, 427, 443],
+     "rounds: 1 on the same routes",
+     "rounds: 2"
+    ],
+    [
+     "packages/contract/tests/marketing-routes.test.ts",
+     [21],
+     "test: the logo route sells one revision round",
+     "asserts two"
+    ],
+    [
+     "packages/contract/src/marketing-art-service-plan.ts",
+     [46],
+     "roundsSold must equal 1",
+     "2"
+    ],
+    [
+     "packages/contract/src/marketing-product-service-order.ts",
+     [38],
+     "roundsSold must equal 1",
+     "2"
+    ],
+    [
+     "packages/marketing/src/marketing/services/billing-order.ts",
+     [87],
+     "writes roundsSold 1",
+     "the shared constant, 2"
+    ],
+    [
+     "packages/contract/src/marketing-art-service-update.ts",
+     [46],
+     "used and left must make one",
+     "they make two"
+    ],
+    [
+     "skills/document-shapes/service-plan.json",
+     [607],
+     "roundsSold const 1",
+     "const 2 (regenerate from the schema)"
+    ],
+    [
+     "skills/project-manager/templates/service-plan.md",
+     [26],
+     "Rounds sold: 1 (two rounds of feedback)",
+     "Rounds sold: 2"
+    ],
+    [
+     "skills/project-manager/examples/tamar-service-plan.md",
+     [19, 22],
+     "Rounds sold: 1; more is a new order",
+     "Rounds sold: 2"
+    ],
+    [
+     "skills/managing-director/frameworks/procurement-and-spec-work.md",
+     [78],
+     "one round included; more by new order",
+     "two rounds; no third"
+    ],
+    [
+     "skills/project-manager/playbooks/change-control.md",
+     [72, 73],
+     "the second revision round on one asset is a new order",
+     "two rounds are included"
+    ],
+    [
+     "skills/costing-analyst/SKILL.md",
+     [41],
+     "an extra revision round is a new order, paid first",
+     "no third round"
+    ]
+   ]
+  },
+  {
+   "id": "S02",
+   "question": "Is there a change window after a website concept is picked?",
+   "answer": [
+    "No change window and no time limit. The concepts stay on the client's",
+    "page for the day and after; the build starts when one is picked."
+   ],
+   "condition": "Website orders (4yc replaces 4rn there).",
+   "authority": "LEDGER.md 4yc",
+   "date": "2026-12-21",
+   "places": [
+    [
+     "tools/lib/build-role.mjs",
+     [280, 326],
+     "a pick locks after a 5-minute change window (4rn)",
+     "state 4yc; regenerate the 13 owner-terms.md files"
+    ],
+    [
+     "skills/logo-designer/owner-terms.md",
+     [27, 28],
+     "generated copy of the same line (13 packs)",
+     "regenerated"
+    ],
+    [
+     "skills/account-manager/frameworks/inside-an-order.md",
+     [33, 35],
+     "change the pick for 5 minutes, then locked",
+     "4yc"
+    ],
+    [
+     "skills/account-manager/playbooks/feedback-rounds.md",
+     [71],
+     "pick locked 5 minutes after it",
+     "4yc"
+    ],
+    [
+     "packages/contract/src/marketing-concept-pick.ts",
+     [34],
+     "comment: changes inside the five minutes",
+     "comment removed"
+    ],
+    [
+     "packages/marketing/src/marketing/services/concept-chat.ts",
+     [39],
+     "comment: the five minutes have locked",
+     "comment says picked"
+    ]
+   ]
+  },
+  {
+   "id": "S03",
+   "question": [
+    "How long has the client to answer a preview, and how many rounds",
+    "follow?"
+   ],
+   "answer": [
+    "Silence on a social post approves after 48 hours, with a reminder at",
+    "24; one free round of changes (5ba); the client signs in."
+   ],
+   "condition": [
+    "Regulated client: no approval by silence; the client's own yes.",
+    "Website: never by silence (4rm, 4rg)."
+   ],
+   "authority": "LEDGER.md 4ry; org/packages.json approval.social",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/account-manager/playbooks/preview-clock.md",
+     [16, 18],
+     "final answer 24 hours; second preview is final, no second round",
+     "48 hours each time; two rounds"
+    ],
+    [
+     "skills/account-manager/playbooks/preview-clock.md",
+     [49],
+     "48 hours first, 24 hours final",
+     "48 hours each"
+    ],
+    [
+     "skills/account-manager/playbooks/preview-clock.md",
+     [22],
+     "regulated piece waits for a person's release",
+     "waits for the client's own approval"
+    ],
+    [
+     "skills/social-media-manager/playbooks/scheduling-service.md",
+     [59, 77],
+     "a regulated client's month a person releases",
+     "say the person is the client"
+    ],
+    [
+     "packages/contract/src/marketing-product-client.ts",
+     [227],
+     "comment: window absent means 24",
+     "absent means 48"
+    ],
+    [
+     "skills/project-manager/playbooks/scope-and-acceptance.md",
+     [70],
+     "final preview: 24 hours",
+     "48 hours each time"
+    ],
+    [
+     "skills/client-onboarding/playbooks/kickoff-meeting.md",
+     [94],
+     "script: if we hear nothing, nothing goes out",
+     "48-hour rule; regulated needs the client's yes"
+    ],
+    [
+     "skills/project-manager/playbooks/consolidate-feedback.md",
+     [96, 97],
+     "a final preview approves after 24 hours (4ft)",
+     "48 hours (4ry)"
+    ],
+    [
+     "packages/engine/src/marketing/silence.ts",
+     [26, 33],
+     "a client may lengthen the window up to 30 days, or never",
+     "lead to confirm against 4ry's 48 hours"
+    ]
+   ]
+  },
+  {
+   "id": "S04",
+   "question": "How long for other approvals, and who chases?",
+   "answer": [
+    "One reminder every 24 hours to the sign-up email; no calls; a",
+    "social piece approves by silence after 48 hours."
+   ],
+   "condition": [
+    "Steps before and after payment. Client silent about a month: the",
+    "case closes (4rg, job.ts)."
+   ],
+   "authority": "LEDGER.md 4rg, 4ry, 4qp",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/account-manager/frameworks/approvals-trail.md",
+     [13, 16, 19],
+     "1 to 5 working days; day 2 reminder, day 4 call, day 6 escalate",
+     "24-hour email reminders; no call"
+    ],
+    [
+     "skills/account-manager/playbooks/feedback-rounds.md",
+     [58],
+     "day 2 message, day 4 call",
+     "24-hour email reminders"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [41],
+     "feedback within 3 working days",
+     "the preview clock of S03"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [74, 75],
+     "a reminder, a call and an escalation",
+     "email reminders only"
+    ],
+    [
+     "skills/project-manager/playbooks/client-input-chasing.md",
+     [22, 31, 37],
+     "2 working days; day 2 call or WhatsApp; date moves after 5 days",
+     "client orders: 24-hour email reminders, no call"
+    ],
+    [
+     "skills/operations-manager/playbooks/client-service-levels.md",
+     [61, 65],
+     "approval in 2 working days; day 2 reminder, day 3 sponsor",
+     "client orders: S04"
+    ]
+   ]
+  },
+  {
+   "id": "S05",
+   "question": "What do the two social packages hold?",
+   "answer": [
+    "Per month: AED 5,000 is 16 pieces (4 static, 4 carousel, 4",
+    "motion, 4 cinematic); AED 8,000 is 30 (6 static, 8 carousel, 16",
+    "videos, default 8 and 8)."
+   ],
+   "condition": "Social content and scheduling only.",
+   "authority": "LEDGER.md 4wn; org/packages.json",
+   "date": "2026-12-21",
+   "places": [
+    [
+     "skills/social-media-manager/playbooks/monthly-calendar.md",
+     [6, 79, 83, 88, 89],
+     "4 or 7 pieces a week; period of four weeks",
+     "16 or 30 a month"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [19],
+     "4 or 7 pieces a week",
+     "16 or 30 a month"
+    ],
+    [
+     "skills/zernio/pricing-and-cost.md",
+     [4],
+     "AED 5,000 (4 a week), AED 8,000 (7 a week)",
+     "16 and 30 a month"
+    ]
+   ]
+  },
+  {
+   "id": "S06",
+   "question": "May an agent state a price?",
+   "answer": [
+    "Only the two social package prices, shown last on the order.",
+    "Every other price is held until real cost is measured."
+   ],
+   "condition": "Ads is quoted nowhere yet. See owner question O1.",
+   "authority": "LEDGER.md 4vf (lifts 4ro for packages only)",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "tools/lib/build-role.mjs",
+     [245, 311],
+     "never quote or hint at a price",
+     "add: except the two packages"
+    ],
+    [
+     "skills/copywriter/owner-terms.md",
+     [17],
+     "generated copy of the same line (13 packs)",
+     "regenerated"
+    ],
+    [
+     "skills/client-onboarding/frameworks/plain-word-intake.md",
+     [3],
+     "banner: any price below is never quoted, yet quotes two below",
+     "banner excepts the two packages"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [87, 88],
+     "pricing is parked: never quote or hint",
+     "except the two packages"
+    ],
+    [
+     "skills/account-manager/templates/agency-recommendation.md",
+     [85, 86, 88, 91],
+     "quotes SEO 1,500, scheduling 800, ads 3,000, logo, website",
+     "no price but the two packages, until O1"
+    ],
+    [
+     "skills/account-manager/playbooks/recommend-after-assessment.md",
+     [145, 146],
+     "same fixed prices quoted to clients",
+     "as above"
+    ],
+    [
+     "skills/account-manager/examples/agency-recommendation-rimal.md",
+     [137, 138, 140, 143],
+     "same prices shown",
+     "as above"
+    ],
+    [
+     "skills/managing-director/playbooks/pricing-and-packaging.md",
+     [19],
+     "quote 4hj, 4ho, 4hq prices; banner says never",
+     "only the two packages, until O1"
+    ]
+   ]
+  },
+  {
+   "id": "S07",
+   "question": "Is scheduling a separate service with its own price?",
+   "answer": "No. It is inside the content package.",
+   "condition": "Ads management stays separate (4un).",
+   "authority": "LEDGER.md 4ul",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/account-manager/templates/agency-recommendation.md",
+     [86],
+     "scheduling 800 a period, on its own line",
+     "line removed"
+    ],
+    [
+     "skills/account-manager/examples/agency-recommendation-rimal.md",
+     [137],
+     "scheduling 800 a period",
+     "line removed"
+    ],
+    [
+     "skills/managing-director/playbooks/pricing-and-packaging.md",
+     [88, 89],
+     "scheduling its own service; content is a zip, not posted",
+     "one content and scheduling service"
+    ]
+   ]
+  },
+  {
+   "id": "S08",
+   "question": "Do we sell or include hosting?",
+   "answer": "No. We never sell or host; we guide the client to host.",
+   "condition": "Also no domain sales (4rz).",
+   "authority": "LEDGER.md 4qt, 4rz",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "org/prices.json",
+     [57],
+     "a hosting item, AED 500 a year",
+     "item removed"
+    ],
+    [
+     "packages/engine/src/marketing/proposal-price.ts",
+     [24],
+     "fixed price hosting: 500",
+     "entry removed"
+    ]
+   ]
+  },
+  {
+   "id": "S09",
+   "question": "What if a client asks for more than the order holds?",
+   "answer": [
+    "No change order and no price set or adjusted by hand. New pages",
+    "and languages are accepted in the order; other extra work is a",
+    "new order the client places and pays first."
+   ],
+   "condition": "Fact corrections are free.",
+   "authority": "LEDGER.md 4qy, 4rk, 4rl",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/account-manager/frameworks/approvals-trail.md",
+     [59, 60],
+     "log a change request with its price and date",
+     "apply S09; no price"
+    ],
+    [
+     "skills/account-manager/playbooks/feedback-rounds.md",
+     [49, 50],
+     "before a third round, state the owner's fixed price",
+     "refuse; no price exists"
+    ],
+    [
+     "skills/account-manager/SKILL.md",
+     [101, 102],
+     "change or top-up screen carries a price the client accepts",
+     "no change or top-up screen"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [109, 110, 140, 141],
+     "new order from price list, and also: there are no new orders",
+     "one rule: S09"
+    ],
+    [
+     "skills/film-producer/tools.md",
+     [80, 81],
+     "variant is a new order priced by the owner",
+     "no price set by hand"
+    ],
+    [
+     "packages/contract/src/marketing-product-adjust.ts",
+     [106, 110, 123],
+     "awaiting-quote, quoted, price set by a person",
+     "states removed"
+    ],
+    [
+     "apps/web/src/messages/en.json",
+     [178, 182, 940],
+     "Waiting for your price; Set the price; Pay it and it starts",
+     "strings removed"
+    ],
+    [
+     "skills/project-manager/playbooks/scope-and-acceptance.md",
+     [84],
+     "out of baseline: size in days and AED, give options",
+     "apply S09"
+    ],
+    [
+     "skills/account-manager/playbooks/feedback-rounds.md",
+     [150],
+     "beyond the rounds: new order at the cost sheet price",
+     "no third round, no price"
+    ],
+    [
+     "packages/contract/src/marketing-product.ts",
+     [603, 626],
+     [
+      "screens: approve a change to price or dates; top-up charges a",
+      "card"
+     ],
+     "no change order, no top-up"
+    ]
+   ]
+  },
+  {
+   "id": "S10",
+   "question": "Are there meetings, calls or reviews with the client?",
+   "answer": [
+    "No meeting, call or human review. Written updates in the",
+    "client's app and email."
+   ],
+   "condition": [
+    "Ads: live dashboard and monthly written report (4wz). Cadence",
+    "for other services per S11."
+   ],
+   "authority": "LEDGER.md 4wd, 4wz, 4qp",
+   "date": "2026-12-21",
+   "places": [
+    [
+     "skills/account-manager/frameworks/communication-cadence.md",
+     [13, 15, 16, 31, 62],
+     "30-minute meeting, walk-through, quarterly review, phone",
+     "written updates only"
+    ],
+    [
+     "skills/account-manager/playbooks/weekly-meeting.md",
+     [28, 33, 50, 55],
+     "says no meeting, then agenda, timekeeping, monthly call",
+     "written update only"
+    ],
+    [
+     "skills/account-manager/playbooks/monthly-report.md",
+     [50, 54, 97],
+     "pre-wire by phone; 20-minute walk-through",
+     "written report only"
+    ],
+    [
+     "skills/client-onboarding/playbooks/kickoff-meeting.md",
+     [7, 8],
+     "a live call is offered to the client",
+     "note in the inbox only"
+    ],
+    [
+     "skills/project-manager/playbooks/consolidate-feedback.md",
+     [82],
+     "hold a short call with the decider",
+     "written question"
+    ]
+   ]
+  },
+  {
+   "id": "S11",
+   "question": "How often is the client sent a report, and when?",
+   "answer": [
+    "Content package: once per period, 48 hours after it ends,",
+    "compared with the period before the start."
+   ],
+   "condition": [
+    "Ads management: written monthly report and live dashboard (4wz).",
+    "An internal weekly read is allowed if not sent."
+   ],
+   "authority": "org/packages.json report; LEDGER.md 4nr, 4wk",
+   "date": "2026-12-21",
+   "places": [
+    [
+     "skills/social-media-manager/playbooks/weekly-report.md",
+     [5],
+     "every Monday, a social-report prepared for release to the client",
+     "internal weekly; client report per period"
+    ],
+    [
+     "skills/social-media-manager/SKILL.md",
+     [97],
+     "shows the client the weekly report",
+     "per period"
+    ],
+    [
+     "skills/account-manager/playbooks/monthly-report.md",
+     [6, 7],
+     "monthly report within five working days of month end",
+     "per period, 48 hours after"
+    ]
+   ]
+  },
+  {
+   "id": "S12",
+   "question": "Who releases work before it goes live?",
+   "answer": [
+    "No person of ours. Agent sign-off or code does it; only the",
+    "client approves its own steps and spend."
+   ],
+   "condition": "Ad spend: the client's signed-in approval (packages.json).",
+   "authority": "LEDGER.md 4qp, 4er; org/approvals.json",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/ppc-specialist/SKILL.md",
+     [82],
+     "launch prepared for a person's release",
+     "client approval of the budget, then agent"
+    ],
+    [
+     "skills/ppc-specialist/frameworks/guardrails.md",
+     [41, 51],
+     "billing and safe stops wait for a person's release",
+     "as above"
+    ],
+    [
+     "skills/project-manager/templates/website-launch.md",
+     [4, 24],
+     "only a named person releases it",
+     "client approval, then code"
+    ],
+    [
+     "skills/web-developer/playbooks/pre-launch-qa.md",
+     [6],
+     "a person's release",
+     "as above"
+    ],
+    [
+     "skills/client-onboarding/frameworks/scope-and-rounds.md",
+     [71],
+     "a person releases the piece",
+     "the client approves"
+    ],
+    [
+     "skills/account-manager/playbooks/feedback-rounds.md",
+     [126, 127],
+     "the reply is prepared for release by a person",
+     "agent sends"
+    ]
+   ]
+  },
+  {
+   "id": "S13",
+   "question": "How fast are comments and DMs answered (ads service)?",
+   "answer": "Within 15 minutes, any hour, from the client's reply sheet.",
+   "condition": [
+    "Meta channels, not WhatsApp. A platform's 24-hour window still",
+    "applies to late messages."
+   ],
+   "authority": "LEDGER.md 4hr, 4uo; connect-meta dm-ops.ts",
+   "date": "2026-12-14",
+   "places": [
+    [
+     "skills/community-manager/frameworks/response-windows.md",
+     [23, 25, 27],
+     "complaint 60 minutes or 4 hours; price question 2 hours",
+     "first reply 15 minutes; longer times are for the fix"
+    ]
+   ]
+  },
+  {
+   "id": "S14",
+   "question": "Which languages is a social piece made in?",
+   "answer": "The languages the client chose for the order (5bf).",
+   "condition": "The same for every service (5bf).",
+   "authority": "LEDGER.md 4yz",
+   "date": "2026-12-22",
+   "places": [
+    [
+     "skills/client-onboarding/frameworks/plain-word-intake.md",
+     [73],
+     "each piece is made in Arabic and English",
+     "English; Arabic if your brief asks"
+    ]
+   ]
+  },
+  {
+   "id": "S15",
+   "question": "Is a deposit taken?",
+   "answer": "No. Full price before work starts.",
+   "condition": [
+    "A supplier or talent deposit the agency pays on is a different",
+    "matter; say so where it is meant."
+   ],
+   "authority": "LEDGER.md 4qs",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/film-producer/library/money-development/playbook-quote-a-shoot.md",
+     [30, 42],
+     "terms: deposit and kill fee for each person",
+     "no client deposit; name the supplier"
+    ],
+    [
+     ["skills/film-producer/library/money-development",
+      "talent-and-buyout-terms.md"],
+     [57, 62],
+     "take a deposit on signing the estimate",
+     "no client deposit"
+    ]
+   ]
+  },
+  {
+   "id": "S16",
+   "question": "When does the client pay, and what waits for it?",
+   "answer": [
+    "Full price once the intake is complete, before any concept. No",
+    "quote to accept first; access and onboarding follow payment."
+   ],
+   "condition": "Every service sold through an order.",
+   "authority": "LEDGER.md 4re, 4qs, 4rp",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/client-onboarding/SKILL.md",
+     [25, 121],
+     [
+      "access and onboarding follow acceptance of a quote; start after",
+      "terms are accepted and plan approved"
+     ],
+     "they follow payment"
+    ],
+    [
+     "skills/account-manager/playbooks/recommend-after-assessment.md",
+     [23, 30],
+     "a quote the client accepts before generation",
+     "payment on the order page"
+    ],
+    [
+     "skills/client-onboarding/playbooks/contract-scope-handoff.md",
+     [8, 24],
+     "card charged only when the client approves the plan",
+     "paid in full once intake is complete"
+    ],
+    [
+     "skills/account-manager/frameworks/commercial-basics.md",
+     [32, 33, 35],
+     "invoiced on the first working day; 15 to 30 day terms; deposit",
+     "paid in advance on the order; no terms"
+    ],
+    [
+     "skills/managing-director/playbooks/pricing-and-packaging.md",
+     [57, 58],
+     "50% at start for projects; milestones",
+     "full price in advance"
+    ],
+    [
+     "skills/managing-director/frameworks/proposal-and-sow-anatomy.md",
+     [100, 136],
+     "fall-back: net 30",
+     "no credit terms on orders"
+    ],
+    [
+     "skills/account-manager/frameworks/negotiation-scope.md",
+     [38, 153],
+     "deposit or instalment plan for late terms",
+     "neither"
+    ],
+    [
+     "skills/project-manager/frameworks/budget-and-commercials.md",
+     [69, 72],
+     "billing milestones; a person raises the invoice",
+     "orders: paid in full up front, by the provider"
+    ],
+    [
+     "packages/contract/src/marketing-product.ts",
+     [512, 642],
+     [
+      "screens: choose a package to approve the plan; approve plan and",
+      "price, pay before work"
+     ],
+     "pay once intake is complete, before any concept"
+    ],
+    [
+     "packages/contract/src/marketing-policy.ts",
+     [897, 909],
+     [
+      "a person sends proposals, discounts; invoice chase ladder to day",
+      "15"
+     ],
+     "no discounts, no chase: paid in advance; no person"
+    ]
+   ]
+  },
+  {
+   "id": "S17",
+   "question": "Do we send campaign or bulk email, or WhatsApp marketing?",
+   "answer": "No, for anyone. Only the order's own service mail.",
+   "condition": "Knowledge may stay for advice if marked not offered.",
+   "authority": "LEDGER.md 4uf, 4ho",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/crm-email-specialist/SKILL.md",
+     [4, 126],
+     "describes sending campaigns and WhatsApp flows, with no limit",
+     "say not offered"
+    ],
+    [
+     "skills/crm-email-specialist/playbooks/email-campaign.md",
+     [3],
+     "not offered for now (4hq)",
+     "cite 4uf: none for anyone"
+    ]
+   ]
+  },
+  {
+   "id": "S18",
+   "question": "Is VAT shown on a price?",
+   "answer": "No VAT is charged and no tax line is shown.",
+   "condition": "Supplier and permit costs may carry their own VAT.",
+   "authority": "LEDGER.md 4io, 4ru",
+   "date": "2026-12-20",
+   "places": [
+    [
+     "skills/managing-director/playbooks/pricing-and-packaging.md",
+     [196, 197],
+     "quality gate: VAT on its own line",
+     "no VAT line"
+    ]
+   ]
+  }
+ ],
+ "ownerQuestions": [
+  {
+   "id": "O1",
+   "question": ["May an agent quote the prices for search, logo, website",
+    "and ads?"],
+   "quoted": [
+    "4ho: 'monthly prices, AED, before VAT like the packages'",
+    "4hq: paid ads 'one service at AED 3,000 a month'",
+    "4ro: 'will do it once all services pass and i get the",
+    "exact cost of each (all API's used)'",
+    "4vf: 'for the prices 5,000 and 8,000 are fine'"
+   ],
+   "recommendation": [
+    "Newest holds: quote only the two packages; hold every other",
+    "price until its cost is measured."
+   ]
+  }
+ ]
+}

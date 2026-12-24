@@ -81,7 +81,7 @@ legal action.
 The media law requires every advertiser to mark all advertising
 material with something that explicitly and clearly shows it is
 advertising [S5920] (art. 20). The English text was read; the Arabic
-words the law uses were not [unverified]. The practice: `إعلان` or
+words the law uses were not. The practice (our judgement): `إعلان` or
 `مادة إعلانية` at the start of the caption or on the first frame, in
 the same size as the body text, never hidden after a hashtag block
 [judgment]. A paid partnership tool's own label is added to it, not
@@ -132,7 +132,7 @@ Record the choice and why not the others.
 
 ## Worked mini-example
 
-Raseef Retail (invented) email: `إنذار أخير! عرضنا ينتهي قريبًا حتى
+Raseef Retail (invented) post: `إنذار أخير! عرضنا ينتهي قريبًا حتى
 نفاد الكمية، الأسعار للتوضيح فقط.` Findings: `إنذار` on a sale is the
 wrong act (level 4); `قريبًا` gives no date (level 3); `الأسعار للتوضيح
 فقط` weakens the price rule (level 2). Fix: `تنبيه: يستمر العرض حتى

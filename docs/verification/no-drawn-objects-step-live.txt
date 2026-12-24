@@ -1,0 +1,37 @@
+No drawn objects: step 6 live run, 2026-12-23 (real vite build, real
+renderer; planted faults on the same starter).
+
+1. Real built workspace (kinetic-starter)
+ look before build: passes
+ vite build made: assets fonts grain.svg index.html
+ with a client picture imported and shown:
+  look: passes
+2. Planted on copies of the same kind of workspace
+ drawn cup in a script: REFUSED src/cup.js: refused, it builds a solid with 
+CylinderGeometry; no object is drawn in code: use a picture, film or model 
+file with a record
+ inline SVG in the page: REFUSED index.html: refused, it draws inline SVG 
+that is not one of our icons or the logo file; no object is drawn in code: 
+use a picture, film or model file with a record
+ starter file edited to draw: REFUSED src/main.js: refused, it draws on a 
+2D canvas; no object is drawn in code: use a picture, film or model file 
+with a record
+3. Starters that build a solid, unchanged
+ cap-camera-starter: REFUSED src/lib/floor.js: refused, it builds a solid 
+with CircleGeometry; no object is drawn in code: use a picture, film or 
+model file with a record
+ hero-glass-starter: REFUSED src/Fragments.jsx: refused, it loads 
+"three/addons/geometries/ConvexGeometry.js", a library that is not listed; 
+no object is drawn in code: use a picture, film or model f
+4. Film road, real renderer (one still each)
+ write-on, its own word: still made, 20076 bytes
+ write-on, forged outline: REFUSED composition refused: clip "c" 
+(write-on): property "outline": the outline reaches outside its width, 
+ascent and descent; it was shaped at a different size than they say
+ stroke of a drawn cup: REFUSED composition refused: clip "c" (gfx-stroke): 
+gfx-stroke: refused, a free outline is a drawing; use its fixed shapes, 
+type, the logo or a chart; objects are never drawn in 
+ stroke underline: still made, 11509 bytes
+ write-on "Cup" given the outline of another word: REFUSED clip "c" 
+(write-on): the outline is not the shaping of its own text (vector-kit, 200 
+units); objects are never drawn in code: ask the picture seat for

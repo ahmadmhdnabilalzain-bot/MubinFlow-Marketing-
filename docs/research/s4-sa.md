@@ -1,5 +1,8 @@
 # S4 scout SA: publishing, results, replies and adverts
 
+Since ruled: the product publishes through Zernio only (4ws). The other
+schedulers here are not used and no plan here is to be bought.
+
 Read on 2026-12-06. Part SA of
 `docs/briefs/s4-scouts-stronger-than-any-agency.md`.
 Port: `packages/marketing/src/marketing/ports/connector.ts`.

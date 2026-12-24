@@ -34,7 +34,9 @@ its variants.
    letter height per 3 m of reading distance, 1.5 times that for a
    moving viewer [judgment]; the imperial road-sign rules in [S78] are not
    used: height in mm = distance in m x 8.33, x 12.5
-   for a moving viewer. Show the range, choose the larger for a name
+   for a moving viewer. Show the range, Arabic about 20 per cent larger
+   (roadside billboards: about
+   3 mm of cap height per metre at least). Choose the larger for a name
    that must be read, and mark the choice as judgment. Done when the
    letter size is a number with its rule.
 3. Fit. A letter height must fit the panel, the template's keep-clear
@@ -87,7 +89,7 @@ its variants.
 
 - Maker has no table: use the named rule and say so.
 - Budget fails for the full set: reduce the package, not the legibility.
-- Date already past: tell the owner and offer the client choices: a
+- Date already past: tell the Creative Director and offer the client choices: a
   phased fleet, a lighter package, a later date.
 
 ## Quality gate

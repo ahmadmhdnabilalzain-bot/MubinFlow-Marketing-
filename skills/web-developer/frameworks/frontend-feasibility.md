@@ -83,8 +83,9 @@ break is a reason to change the route, never to say no. Tools:
    form-heavy or very-low-budget work: CSS and View Transitions,
    then a video loop, then Motion, then a scene. [judgment]
 3. **Weight budgets** (starting numbers, measured in the build):
-   hero under 1 MB (poster plus first paint assets); whole page under
-   3 MB on first load; 3D code, models and textures deferred until
+   hero under 1 MB (poster plus first paint assets); first load under
+   3 MB (no fixed ceiling on the whole page); 3D code, models and
+   textures deferred until
    after first paint and after the poster shows. A 3D page writes its
    own second budget in the build file; the 100 KB script line in
    [performance budget](performance-budget.md) holds for the page

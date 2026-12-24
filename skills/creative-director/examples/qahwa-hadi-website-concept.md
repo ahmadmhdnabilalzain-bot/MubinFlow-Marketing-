@@ -104,7 +104,7 @@ One set was turned down; the new five differ from it.
 ## Tone and Arabic
 
 - Tone: warm, exact, unhurried; say the roast date, never "the best".
-- Arabic note: Modern Standard Arabic, no dialect, written by the
+- Arabic note: Modern Standard Arabic (no dialect asked), written by the
   copywriter and checked by the arabic-editor; Arabic is the first view
   for Arabic browsers; layouts mirror, numbers stay Western.
 - Never: superlatives without a fact, health claims, discount shouting.
@@ -116,8 +116,8 @@ One set was turned down; the new five differ from it.
   comes from `website-concept-pictures`, and Blender only where the
   client's own bag must keep its exact shape.
 - Fallback: Not applicable: no 3D on the page.
-- Weight limit: Home stays under 1.5 MB on first load, pictures
-  included.
+- Weight: before the first words and picture show, under 1.5 MB, the
+  concept's own budget.
 
 ## Concept review
 

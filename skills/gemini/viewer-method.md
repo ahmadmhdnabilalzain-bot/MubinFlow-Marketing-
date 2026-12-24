@@ -30,10 +30,8 @@ rest is method, marked `[judgment]`.
   low confidence.
 - Confidence is not calibrated by the platform. Treat it as an ordering,
   not a probability, until a small set of films with known answers has
-  been scored [judgment]. For calibrated yes/no or score answers the
-  platform offers `gemini-decision-1` on the Decisions API; its
-  fitness for film is not documented in the pages read, so measure it
-  before use [S2][S16].
+  been scored [judgment]. Gemini judges nothing (4nb): no
+  decision model is used for yes, no or score answers.
 
 ## Two viewers
 

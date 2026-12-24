@@ -105,8 +105,8 @@ January 2027.
 
 ## Reshape instead of decline
 
-- No budget certainty: sell a paid diagnostic (two to four weeks, fixed
-  fee, creditable against a first package within 60 days).
+- No budget certainty: offer one smaller order at the owner's price,
+  paid first. No paid diagnostic is sold.
 - Wrong fit: refer to a trusted partner and keep the relationship.
 - Price-only tender: bid only if the work is a repeat of an existing
   workflow with known hours.
@@ -143,7 +143,7 @@ open. Never criticise the client's brief. A worked note is in
 Fictional enquiry: a clinic wants 95 consultations a month on AED 8,000
 of media. Cost-per-result ceiling AED 260 means 95 results need AED
 24,700 of media. Gate 2 fails by a factor of three. Reshape: offer a
-four-week paid diagnostic and a phased target of 30 consultations first.
+smaller first order and a phased target of 30 consultations first.
 
 ## Failure modes
 

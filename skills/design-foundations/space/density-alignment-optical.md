@@ -74,8 +74,9 @@ until the ink centres. Depart when the label can wrap.
   equal in height [judgment]; the same for the play triangle, shifted
   toward its point by about one-eighth of its width.
 - Icon beside text: 1 to 2 px lower than the cap-centre for Latin.
-- Thin icon strokes (1 px) look lighter than 400 body: use 1.5 to 2 px
-  strokes at 24 px.
+- Screen icon strokes are 1 to 1.25 px (1.25 px at 16 px and below);
+  where they look light beside 400 body, enlarge the icon, not the line.
+  [judgment]
 - A button's text colour on a saturated fill: test at 4.5:1 [S11].
 - Round numbers are not always equal: a 16 px icon in a 44 px box is
   fine; a 14 px icon in a 40 px box needs 13 px each side, not 14.

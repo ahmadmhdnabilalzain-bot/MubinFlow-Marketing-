@@ -1,5 +1,7 @@
 # Playbook: the flagship launch send on a new platform
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-11
 
 Trigger: a sale or launch with a fixed date, a list of 100,000 or

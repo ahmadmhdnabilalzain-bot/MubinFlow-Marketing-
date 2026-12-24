@@ -9,6 +9,10 @@ it; building a full 3D scene is a specialist's, and an artist's tool
 project is handed over for that. The product's truth is the first
 rule: the 3D object matches the real product.
 
+**Code draws lettering only**: build 3D lettering in code, never a
+product or object. Use the camera and light rules below to judge a filmed
+or generated shot of a product, or for 3D type.
+
 ## The product comes first
 
 A 3D product render is one route among others for showing a product.

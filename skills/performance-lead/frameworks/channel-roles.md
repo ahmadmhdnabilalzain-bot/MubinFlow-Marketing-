@@ -60,7 +60,8 @@ language is the targeting choice, and an as-run log plus a unique number
 or code is the evidence
 ([audio and radio](../../uae-media-buying/SKILL.md)).
 
-Creators and influencers: creation, with a code or link that lets a
+Creators and influencers (advice only until talent signs up; we do not
+sell them): creation, with a code or link that lets a
 small part be counted as closing. Count codes and links as a floor, not
 the total [judgment]. Craft and disclosure rules are in
 the Social Media Manager pack and
@@ -78,8 +79,8 @@ creation otherwise ([app marketing](../../app-marketing/SKILL.md)).
 - Brand-building budget with no click evidence (outdoor, radio, TV): a
   fixed-price step the client can wait for, with a geo or time-based
   test and a floor on capture spend that can absorb the lift.
-- Creators: a floor from codes and links, plus brand search lift; never
-  fund on follower counts.
+- Creators (advice only, not sold yet): a floor from codes and links,
+  plus brand search lift; never fund on follower counts.
 - Small account: two channels only, one capture and one creation, and a
   written rule for when to add a third.
 

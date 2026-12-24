@@ -1,5 +1,8 @@
 # UAE crew day rates, permits and who pays
 
+> Advice only: not a service we sell (no shoot, drone, talent, UGC
+> or creator order until enough talent is registered; 4wc).
+
 Verified: 2026-12-13
 
 ## When to use, and when not

@@ -112,8 +112,9 @@ Query and sentiment testing for listening tools are in the
 
 - Meta inbox for Instagram and Facebook; automation via the Messaging
   API with the window rules. [S55][S56]
-- WhatsApp Business app or Platform: template rules and pricing per
-  delivered message. [S74][S75]
+- WhatsApp is the client's own to answer; the agency sends no
+  template or campaign there. Its rules, to advise only: templates
+  are priced per delivered message. [S74][S75]
 - YouTube Studio comment filters; TikTok comment manager for ads. [S45]
   [S91]
 - X: automation limited to opted-in replies. [S36]
@@ -170,7 +171,7 @@ equivalent, the agent says "not available" and writes the spec.
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
 - Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: twelve looks a task at the client's pages and six at a rival's
+- Limits: 120 looks a task at the client's pages and 30 at a rival's
   own website, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor

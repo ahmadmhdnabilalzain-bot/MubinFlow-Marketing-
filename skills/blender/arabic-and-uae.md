@@ -38,7 +38,9 @@ the Arabic editor's job.
    layers over the film with alpha over).
 4. Every on-screen Arabic frame is checked by automated readers: OCR
    read-back, the shaping check and the three-reader panel (the quality
-   bar holds the area `not scored` until all pass).
+   bar holds the area `not scored` until all pass), then the Arabic gate
+   records it with an Opus second check (4me, 4mn). The panel alone passes
+   nothing; no step waits for a person.
 5. Write the text, a gloss and the font file id in the job note.
 
 Arabic that must have depth (extruded or beveled) is the one exception:
@@ -96,8 +98,9 @@ them in the destination's safe zone (platform-specs).
 
 ## Quality gate
 
-Every Arabic frame is a layer made outside Blender and reviewed by a
-person; the job note lists the text, gloss and font id.
+Every Arabic frame is a layer made outside Blender and passed by the
+Arabic gate with its Opus second check (4me, 4mn); no step waits for a
+person. The job note lists the text, gloss and font id.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

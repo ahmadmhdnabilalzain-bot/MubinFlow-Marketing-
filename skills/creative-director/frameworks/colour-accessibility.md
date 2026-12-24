@@ -16,7 +16,7 @@ colours: [accessibility evaluation](accessibility-evaluation.md).
 
 1. **Core colour(s):** one or two brand colours that carry
    recognition. Done when each has HEX, RGB, CMYK and a Pantone
-   reference.
+   reference. A new logo or card uses two colours at most.
 2. **Neutrals:** a light, a dark and two greys, for text and surfaces.
 3. **Accent:** one colour for calls to action; used rarely so it
    stays loud.

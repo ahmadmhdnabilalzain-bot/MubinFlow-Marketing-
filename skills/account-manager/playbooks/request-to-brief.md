@@ -1,5 +1,8 @@
 # Playbook: turn a client request into an internal brief
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 A client asks for something new in any channel: a call, an email, a WhatsApp

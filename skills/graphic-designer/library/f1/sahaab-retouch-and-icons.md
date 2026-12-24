@@ -47,7 +47,7 @@ photographs also count as claims about the doctors.
   mark loses its fine leaf lines, so a simplified version is drawn.
 - Not the full logo lock-up: it becomes a smear at 16 px and its
   Arabic line cannot be read.
-- Style: outline, 2 px stroke on 24 px, same cap and corner as the
+- Style: outline, 1.25 px stroke on 24 px, same cap and corner as the
   clinic's service icons; the booking icon is a calendar with a small
   check.
 

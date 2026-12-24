@@ -1,5 +1,9 @@
 # Government and semi-government: federal, emirate and entity work
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-10. No fixture client sits here; the case is invented
 and labelled fictional. Creative judgement lives in the creative-director,
 copywriter and graphic-designer files named `frameworks/sector-government.md`.
@@ -91,7 +95,7 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 
 - Flag Day, 3 November (2026: Tuesday); the flag is raised at 11am,
   not a day off [S196]. It opens a national season that runs to Eid Al
-  Etihad on 2 December, which is a public holiday [S196 via search,
+  Etihad on 2 and 3 December, public holidays [S196 via search,
   confirm on u.ae].
 - Commemoration Day, end of November: date not confirmed in sources
   read [unverified]; fetch each year from the calendar in

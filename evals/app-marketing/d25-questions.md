@@ -95,7 +95,7 @@ File: apple-ads.md
 A small-budget new app: which ad structure first, and which placement not?
 
 Expected: Search results with exact brand plus about five category terms. Not
-  the Today tab, a premium placement not bought by cost per tap.
+  the Today tab, a premium placement.
 
 File: apple-ads.md
 
@@ -103,8 +103,9 @@ File: apple-ads.md
 What could not be confirmed about Apple Ads in the UAE on 14 Dec 2026, and
 what to do?
 
-Expected: The country availability and ad format help pages returned page not
-  found; confirm in the Apple Ads account before budget.
+Expected: The UAE is listed as an Apple Ads country; whether it is in the
+  product page placement's 90 storefronts is not stated, so confirm in the
+  Apple Ads account before that budget.
 
 File: apple-ads.md
 
@@ -118,7 +119,7 @@ Expected: Up to 70 custom product pages; PPO tests up to three treatments,
 File: product-page-variants.md
 
 ### Q14 (selection)
-An Eid email audience and a general audience: custom page or test?
+An Eid link audience and a general audience: custom page or test?
 
 Expected: Custom product page (different audience by link). A test is for the
   same audience.

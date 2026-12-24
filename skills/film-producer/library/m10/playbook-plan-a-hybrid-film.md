@@ -1,5 +1,7 @@
 # Playbook: plan a hybrid film, brief to cleared delivery
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. Topics T26, T53, T65, T68, T73. Methods are ideas,
 not standards (4gx).
 
@@ -43,12 +45,12 @@ title and the delivery matrix.
 A 45 s film for a new tower. SHOOT: the sales gallery, a model flat, the
 agent. GEN: the skyline at dusk, labelled as an impression. COMP: the
 tower on a real skyline photo. Voice: a Gulf Arabic actor, buy-out for
-UAE, social and cinema, 12 months. Cinema: a 24 fps DCP, 2K Flat.
+UAE, social and cinema, 12 months. Cinema: 1080p 24 fps, no DCP.
 Clearance: two logos on a neighbouring site replaced.
 
 Failure modes: generating the skyline before the shoot's light is
 captured; releasing with an open logo row; a voice buy-out that omits
-cinema; a DCP made at 25 fps.
+cinema; a DCP package (we make none).
 
 ## Choosing
 

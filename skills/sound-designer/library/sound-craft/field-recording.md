@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+Advice only: we sell no shoot, and no agent offers a recording session.
+Use it to check sound a client supplies.
+
 Read when a film needs a sound that no library gives honestly (a
 dhow engine, a souq at closing, a date-palm in wind, a showroom door)
 and a person with a recorder can capture it, or when the agency wants

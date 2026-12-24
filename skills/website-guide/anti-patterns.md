@@ -28,9 +28,11 @@ How each item is checked:
 
 ### L2. Cookie-cutter hero
 - Rule: no centred headline, subline, two buttons over a static image.
-  The first screen follows the owner's shape (4qj): headline of at most
-  7 words, a lead of 20 to 35 words, two buttons, a proof line, over a
-  lit or live object that belongs to this client.
+  The first screen follows the owner's shape (4qj): a headline aiming at
+  2 to 4 words (a line the client or owner approved stands word for
+  word), a lead of 20 to 35 words, one primary button and at most one
+  quieter second, a proof line, over a lit or live object that belongs
+  to this client.
 - Why: it says nothing about this client and is read as a template.
 - Instead: the real object or product, lit or live.
 - Checked: by eye: swap the logo; if the hero still works, it fails.
@@ -51,6 +53,8 @@ How each item is checked:
 
 ### L5. Stacked flat colour-block bands
 - Rule: no bands of flat colour full of rounded rectangles in a stack.
+  One full-screen colour field as a chapter, with real imagery or motion
+  on it, is allowed.
 - Why: owner ruling 4iz; it reads as a slide deck, not a site.
 - Instead: one canvas with depth, grain and light; sections as scenes.
 - Checked: by eye: three bands of flat fill with rounded boxes fail.
@@ -136,7 +140,8 @@ How each item is checked:
 
 ### I1. Hand-drawn placeholder art
 - Rule: no CSS or SVG blobs, arches, suns, waves, star patterns,
-  primitive shapes as the subject, or label-only tiles.
+  primitive shapes as the subject, or label-only tiles. A modelled, lit,
+  low-poly world made as one style is allowed.
 - Why: owner ruling 4iy: scored 1 out of 10; flat clip-art is no image.
 - Instead: generated photography, Blender render, crafted WebGL, a
   real product interface, or strong type.
@@ -144,7 +149,8 @@ How each item is checked:
   image or text); by eye: every visual named with its source.
 
 ### I2. Generic stock visuals
-- Rule: no cheesy stock photos, overused 3D blobs or glossy orbs.
+- Rule: no stock or free-library photograph, no overused 3D blobs or
+  glossy orbs.
 - Why: buyers read it as a page nobody cared about.
 - Instead: product screens, modelled objects, art-directed images.
 - Checked: by eye: reverse image search finds the same picture fails.

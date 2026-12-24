@@ -1,5 +1,8 @@
 # Hybrid shoot, third-party quotes and fees
 
+> Advice only for the shoot: not a service we sell until talent
+> registers (4wc). Generated film is sold.
+
 Use when a package holds live footage a production house shoots and
 film the agency generates, cut together. A shoot the agency arranges
 through its own shooters is priced on the

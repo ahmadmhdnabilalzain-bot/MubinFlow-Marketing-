@@ -26,7 +26,7 @@ Use when you write a build, a pre-launch check or a crisis rule.
 - An install, app or booking line starts on the day the app, page or
   booking route is live, not before. Money before the store page, the
   feature or the venue is open buys complaints.
-- Before launch run reach, brand search and creator ads only; move
+- Before launch run reach and brand search only; move
   to conversion lines once tracking passes and the product is live.
 - Every flight row names the creative that runs; none starts before
   that creative is approved and ready ([flowchart](

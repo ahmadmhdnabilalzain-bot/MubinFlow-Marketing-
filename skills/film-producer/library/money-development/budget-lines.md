@@ -1,5 +1,7 @@
 # Budget lines: the full cost report for a shoot or a film
 
+Advice only: not a service we sell (until talent signs up).
+
 Verified: 2026-12-14. T16. No UAE price table is held here; every
 amount comes from a written UAE quote. Costing of shoots and licences
 in more depth is in the `costing-analyst` pack (library/g5, "Budget

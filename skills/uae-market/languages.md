@@ -28,13 +28,24 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   the wording is not final and no text was found, so no ad rule
   rests on it [unverified].
 - Arabic is the official language by Article 7 of the Constitution
-  [S14207]. Planning consequence: build Arabic into every public
-  asset now, since that is both the baseline above and the likely
-  direction; re-read when a text is published.
+  [S14207]. Planning consequence: advise the client to carry
+  Arabic on public assets, since that is both the baseline above and
+  the likely direction (social pieces follow the brief); re-read when a text is
+  published.
+
+## When Arabic is made (owner rules)
+
+- Websites: English and Arabic, always.
+- Social pieces: English unless the client's brief asks for Arabic.
+  Whether an ad must carry both is not yet decided by the owner.
+- Written Arabic is formal unless the client asks for a dialect; a
+  voiceover uses the dialect asked for, never a generated Emirati
+  voice. The rules below choose language where Arabic is made.
 
 ## Rules [judgment]
 
-- Write for the audience group, not for "the UAE":
+- Write for the audience group, not for "the UAE" (within the rules
+  above):
   - Emirati and Arab residents: Arabic first, English alongside.
   - Mixed expatriate audiences: English first, Arabic available.
   - South Asian communities: English plus the community language on
@@ -87,7 +98,8 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - Separate Arabic and English files: fits video and stories; one
   stacked bilingual asset fits static print and signs.
 - Rule: pick the language of the buyer at home, then the legal
-  baseline, then the budget; never drop Arabic to save cost.
+  baseline, within the owner rules above; never drop Arabic from a
+  website or a brief that asks for it to save cost.
 
 Run the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`) before publishing Arabic.

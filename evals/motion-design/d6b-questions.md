@@ -45,8 +45,8 @@ File: `code-or-generation.md`
 
 ### Q8 (expert)
 State the decision order for a shot.
-Expected answer: Code if exact; footage if real; a model if it must turn;
-generation only for what nobody sees closely.
+Expected answer: Code only for lettering and real figures; footage if real; a
+model if it must turn; generation only for what nobody sees closely.
 File: `code-or-generation.md`
 
 ### Q9 (expert)
@@ -85,7 +85,7 @@ File: `keying-and-roto.md`
 
 ### Q15 (selection)
 A subject wears green against a green screen. Route?
-Expected answer: Rotoscope or push back for a reshoot; do not key.
+Expected answer: Rotoscope or ask the client for a new take; do not key.
 File: `keying-and-roto.md`
 
 ### Q16 (selection)

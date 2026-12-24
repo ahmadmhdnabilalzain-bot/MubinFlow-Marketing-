@@ -44,7 +44,7 @@ none.
 Delivery date: 2026-10-27. Review date: 2026-10-28. Live date: 2026-11-01.
 Hours: 14. Media budget: AED 35,000 a month. Assets supplied: none yet. Assets
 missing: roast dates and tasting notes, brought by Omar, operations and
-fulfilment, on 2026-10-22; the roaster's filming slot, brought by Layla,
+fulfilment, on 2026-10-22; footage of the roaster, brought by Layla,
 founder, on 2026-10-23. Client approver: Layla, founder; delegate: Omar,
 operations and fulfilment. Regulated reviews: Not applicable: no regulated
 claim.
@@ -60,9 +60,9 @@ claim.
 
 | Item | Owner | Due |
 |---|---|---|
-| Ask Layla: date, target, filming slot | `account-manager` | 2026-10-22 |
+| Ask Layla: date, target, footage | `account-manager` | 2026-10-22 |
 | Confirm date for two reels | `social-media-manager` | 2026-10-22 |
-| Price the challenge and influencers | `account-manager` | 2026-10-23 |
+| Decline challenge, influencers | `account-manager` | 2026-10-23 |
 | Roast dates and tasting notes | Omar, operations and fulfilment | 2026-10-22 |
 
 ## Hand-off

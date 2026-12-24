@@ -26,8 +26,8 @@ record for music.
    breath against the brief; tone and warmth from `voice-tone`.
 4. **Voice in Arabic**: the language, dialect (Gulf or standard) and
    the pronunciation of names are as the brand sheet says; where the
-   sheet is silent, an Arabic name's pronunciation and dialect are a
-   person's item.
+   sheet is silent, ask the client how an Arabic name is said, then
+   run the speech check (`audio-check`).
 5. **Effects**: each effect sits where the plan puts it, is the kind
    asked, has no stray words, starts and ends clean. A bed with no
    layers where the plan lists layers is `LAYER-MISSING`.
@@ -109,7 +109,7 @@ track or a music bed. Use for any request with "call to prayer" or
 Worked (invented): a brand film for an Abu Dhabi dates grower, "Liwa
 Gold", 45 s, has a generated call to prayer under a dawn shot of the
 grove at 00:03 to 00:11. Step 1: held, because the generator made the
-words and no person on the team can check them. Step 2: no licence is
+words and no check can confirm a generated recitation. Step 2: no licence is
 on file and release is Thursday. Default route: removal. Step 3:
 film editor lifts the audio from the dawn shot; sound designer
 re-mixes a wind and bird bed. The hold blocks the read-back and the

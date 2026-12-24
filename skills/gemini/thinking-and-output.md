@@ -78,7 +78,7 @@ These are the values the code should send.
 6. Read `usage` (`total_input_tokens`, `total_output_tokens`,
    `total_thought_tokens`) and record cost "by usage", with the table
    estimate beside it. Flag a gap above 20 percent [S17].
-9. Long transcripts: split by 30 minutes. If one answer must exceed
+7. Long transcripts: split by 30 minutes. If one answer must exceed
    65,536 tokens, use `background: true` with a higher cap; this is
    not for ordinary viewing.
 
@@ -99,9 +99,9 @@ Re-read 2026-12-14 [S17411]: Neon and Hydrogen default to `high`;
 Carbon defaults to `medium`; `xhigh` is for hard multi-step work and
 can exhaust `max_output_tokens` on simple tasks.
 
-- A caption or short copy task: `minimal` or `low`.
-- Checking a script against a brief: `medium`.
-- A hard multi-step analysis where `high` fell short: `xhigh`, with
-  a generous output cap.
+- A single-fact check of a film (a price, a phone number): `low`.
+- A whole-film viewing: `medium`.
+- A second, stricter viewing or a disputed answer: `high`; never
+  `xhigh`, and never leave the level unset.
 - To cut cost: lower the level, not `max_output_tokens`; a small cap
   truncates and still bills.

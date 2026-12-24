@@ -189,7 +189,7 @@ Templates (one per kind of review) and examples:
   [design](templates/review-design-deliverable.md),
   [film](templates/review-finished-film.md),
   [disclosure](templates/disclosure-record.md).
-- Examples: [Rimal logo](examples/rimal-logo-critique.md) (two routes,
+- Examples: [Rimal logo](examples/rimal-logo-critique.md) (two of five routes,
   a move, a reroute), [Rimal plan](examples/rimal-plan-review.md)
   (returned), [Jazeel plan](examples/jazeel-plan-review.md) (likeness
   stop, hand, claim with no row),

@@ -41,8 +41,9 @@ media, font, fetch for models) and a phone column.
   transfer in [performance budget](../../frameworks/performance-budget.md).
 - **Stage 1, the scene**: loaded after idle, before the first
   interaction. Default: 5 MB or less on desktop and 3 MB or less on a
-  phone; the asset rules allow a 1.5 MB model and 4 MB of textures, so
-  textures are shared or trimmed to fit. [judgment]
+  phone; the asset rules start from a 1.5 MB model and 4 MB of textures,
+  so textures are shared or trimmed to fit. These are starting budgets,
+  not a whole-page ceiling. [judgment]
 - **Stage 2, later scenes**: each loads when the visitor is one screen
   away, and each fits the stage-1 limit. Done when no scene is fetched
   before it can be seen.

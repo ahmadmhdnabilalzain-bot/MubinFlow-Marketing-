@@ -178,7 +178,7 @@ const trouble = (o: Chosen): string[] => [
     + "marketing_library_status lists exportFormats."];
 
 const EXAMPLES = ["What calm hero backgrounds does the library have? "
-  + "Show me three before you pick one.", "Export the orb effect as "
+  + "Show me three before you pick one.", "Export the beams effect as "
   + "React in our brand colours #101820, #2d6bff and #ffee2d.",
 "Write a DESIGN.md for our brand identity and keep it in the repo."];
 

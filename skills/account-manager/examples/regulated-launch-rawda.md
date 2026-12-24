@@ -78,7 +78,7 @@ in writing by Wed 2027-05-05 whether creative can be swapped later.
 Decision first: keep Thursday for the approved assets; release claims
 in waves. Option 1: waves, media phased as above. Option 2: move the
 launch past the Eid days. Prices through the Managing Director. If no
-reply by Fri 2027-05-07 10:00 we call at 11:00; the booking stays.
+reply by Fri 2027-05-07 10:00 we write a reminder at 11:00; the booking stays.
 
 ## Escalation note
 

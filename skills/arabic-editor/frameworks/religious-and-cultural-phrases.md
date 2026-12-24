@@ -16,14 +16,15 @@ Arabic gate (4me); the agent never settles one alone.
   عساكم من عوّاده (may you see many more) after عيدكم مبارك, and
   تقبل الله طاعتكم (may God accept your worship). The Emirati forms
   suit an Emirati voice only (see the registers framework). [judgment]
-- **National Day** (2 December): كل عام والإمارات بخير, or عيد الاتحاد,
+- **National Day** (2 and 3 December): كل عام والإمارات بخير, or عيد الاتحاد,
   the name used for the day; both fit a brand that marks it. Whether a
   brand may mark it, and with what imagery, is the sheet's and the
   client's call, and the official wording for the year is read from
   the client or the government's announcement. [judgment]
 - **Everyday blessings** inside a line (إن شاء الله, ما شاء الله) fit
   customer-facing voices that speak Gulf, such as a greeting or a
-  thank-you in a WhatsApp reply; they do not fit a dated, priced or
+  thank-you in a comment or message reply
+  when the client asked for Gulf; they do not fit a dated, priced or
   guaranteed line, a claim or a terms line (item 6 below).
   Spell them as three words each. [judgment]
 - **Thanks and welcome** (حياك الله, أهلاً بك, شكراً لثقتك) fit
@@ -103,8 +104,9 @@ finding. The sheet's calendar line gives who confirms.
 
 - Hospitality, family, generosity and respect are strong frames;
   boasting and direct comparison land weakly. [judgment]
-- National symbols, dress and the Emirati dialect for a non-Emirati
-  persona need the current rule checked (see the registers framework).
+- Emirati dress and the Emirati dialect are for Emirati citizens only
+  (see the registers framework). National symbols follow the sector
+  pack's rules.
 - Images belong to the designer, but a caption that describes an
   image of worship, dress or a national symbol is read here.
 
@@ -154,7 +156,7 @@ Trap: a sacred phrase scheduled for a date the moon has not set.
   only. Why not an improved one: the sheet is the approval.
 - A line with a price, date, guarantee or debt: no blessing. Why not
   a blessing for warmth: it reads as pressure or a promise.
-- A Gulf voice in a WhatsApp reply: a blessing in the greeting is
+- A Gulf voice in a reply, when asked for: a blessing in the greeting is
   natural. Why not in the terms line: it is a claim there.
 - An occasion with a moving date: schedule from the announcement. Why
   not an advance Hijri date: it may be a day out.

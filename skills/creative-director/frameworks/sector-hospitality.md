@@ -91,7 +91,8 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 - "From AED x" with no dates, taxes or fees stated; see compliance.
 - Family and nightlife creative served to the same audience.
 - Over-edited food that does not match the plate; detect by a
-  reviewer ordering the dish.
+  check against the client's photo of
+  the dish.
 - Discounting that wrecks rate integrity in peak weeks.
 
 ## Rules to check
@@ -113,7 +114,8 @@ date read before acting.
   offer copy.
 - graphic-designer `frameworks/sector-hospitality.md`: menus
   and room imagery.
-- video-production: food and room shoots; fasting-hour crew briefing.
+- video-production: food and room films from the client's own photos;
+  no shoot of ours.
 - compliance: alcohol, price and permit checks.
 - ppc-specialist and social-media-manager: booking-path campaigns.
 

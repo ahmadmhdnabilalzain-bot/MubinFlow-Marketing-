@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+**Advice only: not a service we sell.** Influencers and UGC are not sold
+until talent signs up; nothing sends an agent to offer this.
+
 ## Trigger
 
 The strategy or the content calendar names creator content, or a client

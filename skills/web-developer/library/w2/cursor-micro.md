@@ -33,7 +33,7 @@ stuck hover after a tap. [S615]
 @media (hover: hover) and (pointer: fine) {
   .btn:hover { background-color: var(--hover); }
 }
-.btn:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.btn:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: background-color 160ms; }
   .btn:active { transform: none; }
@@ -71,43 +71,57 @@ visible (do not hide it): a custom cursor that replaces the real one
 loses the text caret and the pointer hand.
 
 ```js
-import { gsap } from 'gsap';
-
 const fine = matchMedia('(hover: hover) and (pointer: fine)');
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+function follow(el, seconds) {
+  let x = 0, y = 0, tx = 0, ty = 0, last = null;
+  const tick = (now) => {
+    const k = seconds && !calm.matches
+      ? 1 - Math.exp(-(now - last) / (seconds * 250)) : 1;
+    last = now;
+    x += (tx - x) * k;
+    y += (ty - y) * k;
+    const done = Math.abs(tx - x) + Math.abs(ty - y) < 0.1;
+    if (done) { x = tx; y = ty; }
+    el.style.translate = `${x}px ${y}px`;
+    if (done) last = null;
+    else requestAnimationFrame(tick);
+  };
+  return (nx, ny) => {
+    tx = nx;
+    ty = ny;
+    if (last === null) {
+      last = performance.now();
+      requestAnimationFrame(tick);
+    }
+  };
+}
+
 if (fine.matches) {
-  const dot = document.querySelector('.cursor');
-  const x = gsap.quickTo(dot, 'x', { duration: calm.matches ? 0 : 0.35,
-    ease: 'power3' });
-  const y = gsap.quickTo(dot, 'y', { duration: calm.matches ? 0 : 0.35,
-    ease: 'power3' });
-  addEventListener('pointermove', (e) => {
-    x(e.clientX);
-    y(e.clientY);
-  }, { passive: true });
+  const dot = follow(document.querySelector('.cursor'), 0.35);
+  addEventListener('pointermove', (e) => dot(e.clientX, e.clientY),
+    { passive: true });
   document.querySelectorAll('[data-magnet]').forEach((b) => {
-    const mx = gsap.quickTo(b, 'x', { duration: 0.4, ease: 'power3' });
-    const my = gsap.quickTo(b, 'y', { duration: 0.4, ease: 'power3' });
+    const pull = follow(b, 0.4);
     b.addEventListener('pointermove', (e) => {
+      if (calm.matches) return;
       const r = b.getBoundingClientRect();
-      mx((e.clientX - (r.left + r.width / 2)) * 0.3);
-      my((e.clientY - (r.top + r.height / 2)) * 0.3);
+      const now = b.style.translate.split(' ').map(parseFloat);
+      const cx = r.left + r.width / 2 - (now[0] || 0);
+      const cy = r.top + r.height / 2 - (now[1] || 0);
+      pull((e.clientX - cx) * 0.3, (e.clientY - cy) * 0.3);
     });
-    b.addEventListener('pointerleave', () => {
-      mx(0);
-      my(0);
-    });
+    b.addEventListener('pointerleave', () => pull(0, 0));
   });
 }
 ```
 
-(`gsap.quickTo` makes a reusable setter that is cheaper than a tween
-per event; the open version writes `translate` from a
-`requestAnimationFrame` loop.)
+(Run again on 2026-12-24 in Chromium, without GSAP; the figures below
+were read from that run.)
 
-Measured: after moving the mouse to (600, 400) the dot's transform was
-`matrix(1, 0, 0, 1, 600, 400)`. A pointer at (380, 230) over a 120 by
+Measured: after moving the mouse to (600, 400) the dot's `translate` was
+`600px 400px`. A pointer at (380, 230) over a 120 by
 50 button centred at (360, 225) pulled the button by 6 and 1.5 px (0.3
 of the 20 and 5 px offsets); on leave it returned to 0, 0. A
 touch-emulated context did not match the fine-pointer query, so no

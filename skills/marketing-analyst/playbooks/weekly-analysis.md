@@ -46,7 +46,8 @@ state-change dates.
 8. **Rank recommendations** by expected AED impact over effort, with
    confidence. Done when each has an owner role and a date.
 9. **State caveats and next week's watch list.**
-10. **Hand off** to the Performance Lead and the Account Manager.
+10. **Hand off** to the Performance Lead and the Account Manager. It is
+    an internal read: it is not sent to the client.
 
 ## Decision points
 - **Budget cut.** Write the notice: what stops, from when, and what

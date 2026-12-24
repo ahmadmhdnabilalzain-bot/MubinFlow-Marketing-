@@ -1,5 +1,9 @@
 # Broadcaster and radio spec intake
 
+**Advice only for a station or TV master: not a service we sell** (we make
+no broadcast master; if a station asks, its own sheet rules). The Spotify,
+Anghami and venue-screen rows also apply to our ads and films.
+
 Verified: 2026-12-10
 
 Read before any master for a UAE radio station, a television
@@ -80,7 +84,7 @@ so as an assumption. [judgment]
 
 ## Worked example
 
-Daleel Home Care: a 30-second Emirati Arabic radio spot, Spotify and
+Daleel Home Care: a 30-second formal Arabic (MSA) radio spot, Spotify and
 Anghami. Sheet: station asks for WAV 48 kHz, 24-bit, stereo, -23 LUFS
 integrated, peak -1 dBTP, traffic code DH-30-AR, clearance lead
 time 5 working days (as told by the buyer, written back). Masters:
@@ -119,8 +123,9 @@ of repeats is the refresh cadence.
    3, 2, 3) and pans and tracking shots judder. Done when each shot
    with a pan, a track or a scroll is listed as at risk.
 3. Offer, in order: the venue sets the controller to a multiple of the
-   delivery rate; or deliver at a rate that divides the refresh rate;
-   or accept the judder and say where. Done when one is chosen in
+   delivery rate; or, for a film at 30 to 60 fps, deliver at a rate that
+   divides the refresh rate (a 24 fps cinematic film stays 24); or
+   accept the judder and say where. Done when one is chosen in
    writing.
 4. A venue master is its own row: one master per destination, never a
    conversion of another master. Stems are rate-independent, but the
@@ -133,14 +138,15 @@ of repeats is the refresh cadence.
 
 Worked example (invented): a Dubai mall wall refreshes at 60 Hz and
 its controller accepts 24, 25, 30 and 60 fps. The online cut of the
-film is 25 fps. `refresh-cadence.mjs 60 25` prints: 2.4 refreshes per
-frame, not whole; repeat pattern 2, 2, 3, 2, 3. The slow push-in at
-0:11 to 0:14 will judder. `60 30` prints 2 per frame, whole. Choice:
-ask the venue for 30 fps and re-render the venue master from the
-edit at 30 fps with the grid and cue frames re-derived; the running
-time is unchanged. The rejected alternative, playing the 25 fps cut
-at 24 fps: `60 24 25` prints x0.9600, pitch -70.7 cents, tempo
-x0.9600: the 30 s film runs 31.3 s and the voice is audibly low.
+film is 24 fps. `refresh-cadence.mjs 60 24` prints: 2.5 refreshes per
+frame, not whole; repeat pattern 2, 3. The slow push-in at 0:11 to
+0:14 will judder. `60 30` prints 2 per frame, whole. Choice: ask the
+venue for a controller setting that is a multiple of 24 (such as 48 or
+72 Hz), or accept the judder and name the shot: a 24 fps cinematic
+film is not re-timed or filled with repeated frames. The rejected
+alternative, playing the 24 fps cut at 25: `60 25 24` prints x1.0417,
+pitch 70.7 cents, tempo x1.0417: the 30 s film runs 28.8 s and the
+voice is audibly high.
 
 ## Failure modes
 

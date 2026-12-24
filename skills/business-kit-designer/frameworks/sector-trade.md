@@ -54,8 +54,8 @@ Fictional food importer: three product groups (dry goods, tinned,
 frozen), two warehouses, customer types hotels and caterers, no brand
 logos because no permissions yet. Page 5 is a three-block range spread;
 page 6 holds customer types and a supply-years figure with its source;
-page 9 shows the licence line as `to confirm`. The price route is a
-WhatsApp number marked confirmed.
+page 9 leaves the licence line blank, `to confirm` on the sheet. The
+price route is a WhatsApp number marked confirmed.
 
 ## When the standard move is wrong
 

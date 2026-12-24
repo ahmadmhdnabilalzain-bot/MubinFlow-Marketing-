@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e5437b322",
+   "hash":"94353a2b7b",
    "tags":[
-   "reads","sound","voice","frameworks","music","playbook","film",
+   "reads","sound","voice","music","playbook","frameworks","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Designer and Mixer"],
@@ -17,19 +17,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"457287da45",
+   "hash":"9569b2bbab",
    "tags":[
-   "rounds","hours","client","never","revisions","work","director",
-   "owner"
+   "rounds","client","hours","never","work","director","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for sound work"],
    [13,2,"The terms"],
-   [39,2,"For sound"],
-   [57,2,"Worked case (invented)"]
+   [40,2,"For sound"],
+   [58,2,"Worked case (invented)"]
   ]},
   {"file":
    "sources.md",
-   "hash":"87d4167e42",
+   "hash":"2e204dfa37",
    "tags":[
    "support","tier","https","published","publisher","retrieved","title",
    "audio"
@@ -147,46 +146,47 @@
    [1086,2,"S40302"],
    [1098,2,"S40303"],
    [1115,2,"S40304"],
-   [1129,2,"S40305"]
+   [1129,2,"S40305"],
+   [1141,2,"S50002"]
   ]},
   {"file":
    "tools.md",
-   "hash":"4f1290c632",
+   "hash":"22985b7f7b",
    "tags":[
-   "models","sound","voice","audio","music","plan","eleven","elevenlabs"
+   "model","sound","plan","voice","audio","music","elevenlabs","read"
   ],"sections":[
    [1,1,"Tools"],
    [10,2,"ElevenLabs speech (text to speech)"],
-   [32,2,"ElevenLabs sound effects"],
-   [42,2,"ElevenLabs music"],
-   [56,2,"ElevenLabs isolation, voice changer and dubbing"],
-   [74,2,"The sound engine (packages/studio/src/sound)"],
-   [85,2,"The edit suite (packages/edit)"],
-   [98,2,"What to run to check"],
-   [105,2,"filmfinish (the host's finishing tool)"]
+   [33,2,"ElevenLabs sound effects"],
+   [43,2,"ElevenLabs music"],
+   [58,2,"ElevenLabs isolation, voice changer and dubbing"],
+   [76,2,"The sound engine (packages/studio/src/sound)"],
+   [87,2,"The edit suite (packages/edit)"],
+   [100,2,"What to run to check"],
+   [107,2,"filmfinish (the host's finishing tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"8a3e7220d3",
+   "hash":"754a78a22c",
    "tags":[
-   "sound","arabic","music","cents","client","film","voice","lines"
+   "sound","arabic","client","music","cents","voice","film","lines"
   ],"sections":[
    [1,1,"The UAE angle"],
    [10,2,"Arabic is the first voice, not the dub"],
-   [28,2,"Names, numbers and phrases"],
-   [43,2,"Maqam and recitation in a sound identity"],
-   [72,2,"Calendar and tone"],
-   [87,2,"Where the sound is heard"],
-   [98,2,"Rights in the UAE"],
-   [110,2,"What the intake must cover"]
+   [29,2,"Names, numbers and phrases"],
+   [44,2,"Maqam and recitation in a sound identity"],
+   [73,2,"Calendar and tone"],
+   [88,2,"Where the sound is heard"],
+   [99,2,"Rights in the UAE"],
+   [111,2,"What the intake must cover"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"e00d9ad270",
+   "hash":"84d300a137",
    "tags":[
-   "every","line","voice","item","music","name","stems","written"
+   "every","line","voice","check","music","name","stems","written"
   ],"sections":[
    [1,1,"Pre-hand-off check"],
    [7,2,"Rights and sources"],
@@ -210,42 +210,42 @@
   ]},
   {"file":
    "sound-craft-review-bar.md",
-   "hash":"92cb4c2ed1",
+   "hash":"d94f19de73",
    "tags":[
    "fail","measured","check","sound","heard","accent","piece","never"
   ],"sections":[
    [1,1,"Sound craft review bar for short ads"],
-   [11,2,"The twelve checks"],
-   [38,2,"Verdicts"],
-   [48,2,"Fix map (check to fix)"],
-   [69,2,"Common failures that reach a reviewer"],
-   [80,2,"Using the list"]
+   [12,2,"The twelve checks"],
+   [39,2,"Verdicts"],
+   [49,2,"Fix map (check to fix)"],
+   [70,2,"Common failures that reach a reviewer"],
+   [81,2,"Using the list"]
   ]},
   {"file":
    "voice-session-brief.md",
-   "hash":"9db066382c",
+   "hash":"7e1450cc7e",
    "tags":[
-   "room","name","phone","records","take","agent","booth","line"
+   "recording","room","name","phone","take","agent","booth","line"
   ],"sections":[
-   [1,1,"Voice session brief (booth or phone shoot)"]
+   [1,1,"Voice session brief (booth or phone recording)"]
   ]}
  ]},
  {"dir":"examples","files":[
   {"file":
    "cinema-trailer-sound-example.md",
-   "hash":"2ede86fe63",
+   "hash":"79ca9f870e",
    "tags":[
    "frames","room","masters","beat","declined","film","motif","music"
   ],"sections":[
    [1,1,"Cinema trailer example: Najm Pictures, \"The Glass Merid…"],
-   [11,2,"Acts (frames from 0, grid on 16)"],
-   [27,2,"Cue lines (a sample)"],
-   [35,2,"Wishes ruled"],
-   [44,2,"Masters and stems"]
+   [12,2,"Acts (frames from 0, grid on 16)"],
+   [28,2,"Cue lines (a sample)"],
+   [36,2,"Wishes ruled"],
+   [45,2,"Masters and stems"]
   ]},
   {"file":
    "live-failure-incident-example.md",
-   "hash":"e355cf93d1",
+   "hash":"ee6f8330c2",
    "tags":[
    "agent","voice","licence","measured","client","dbtp","friday",
    "organic"
@@ -254,7 +254,7 @@
    [18,2,"Placement table (09:55)"],
    [26,2,"The arithmetic (10:20)"],
    [37,2,"Work to Friday 12:00 (owners)"],
-   [53,2,"Decisions handed over"]
+   [54,2,"Decisions handed over"]
   ]},
   {"file":
    "peak-ledger-showroom.md",
@@ -275,33 +275,33 @@
   ]},
   {"file":
    "sound-pass-daleel-arabic.md",
-   "hash":"9d5aa7e107",
+   "hash":"d3817aa195",
    "tags":[
-   "voice","music","assets","frame","lufs","right","c0207","check"
+   "voice","music","assets","frame","lufs","right","arabic","c0207"
   ],"sections":[
    [1,1,"Sound pass (sound-pass)"],
    [11,2,"Voice"],
    [42,2,"Effects"],
    [62,2,"Music"],
    [69,2,"Mix"],
-   [93,2,"Stems"],
-   [107,2,"Open items"],
-   [114,2,"Hand-off"]
+   [90,2,"Stems"],
+   [104,2,"Open items"],
+   [111,2,"Hand-off"]
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"7a738d959d",
+   "hash":"791bba7184",
    "tags":[
-   "voice","frame","right","frames","assets","music","lufs","c0142"
+   "voice","frame","frames","right","assets","lufs","music","c0142"
   ],"sections":[
    [1,1,"Sound pass (sound-pass)"],
    [11,2,"Voice"],
    [39,2,"Effects"],
    [63,2,"Music"],
-   [81,2,"Mix"],
-   [102,2,"Stems"],
-   [118,2,"Open items"],
-   [126,2,"Hand-off"]
+   [78,2,"Mix"],
+   [99,2,"Stems"],
+   [115,2,"Open items"],
+   [123,2,"Hand-off"]
   ]},
   {"file":
    "worked-decisions.md",
@@ -321,7 +321,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-mix-recipes-and-ducking.md",
-   "hash":"abfa8bfd18",
+   "hash":"90493d35e5",
    "tags":[
    "voice","ducking","speech","lines","effects","loudness","levels",
    "phone"
@@ -337,7 +337,7 @@
   ]},
   {"file":
    "beat-grid-and-sync.md",
-   "hash":"d968e9070b",
+   "hash":"491bd08cf2",
    "tags":[
    "beat","frame","frames","grid","track","tempo","early","file"
   ],"sections":[
@@ -365,32 +365,32 @@
   ]},
   {"file":
    "daw-and-tool-map.md",
-   "hash":"8c6ec8f838",
+   "hash":"a1ed0edab8",
    "tags":[
    "tool","stems","agent","check","person","return","sessions","repair"
   ],"sections":[
    [1,1,"DAW and tool map"],
    [11,2,"The map (tool: the senior's job; how this agent gets it)"],
-   [43,2,"What the agent does itself"],
-   [50,2,"When to hand over, and the line to write"],
-   [82,2,"Checking the returned session"],
-   [91,2,"Choosing"],
-   [105,2,"Failure modes"]
+   [44,2,"What the agent does itself"],
+   [51,2,"When to hand over, and the line to write"],
+   [83,2,"Checking the returned session"],
+   [92,2,"Choosing"],
+   [106,2,"Failure modes"]
   ]},
   {"file":
    "effects-vocabulary.md",
-   "hash":"9ca7bca325",
+   "hash":"671d9f32c5",
    "tags":[
    "sound","effects","brand","packs","layer","voice","whoosh","every"
   ],"sections":[
    [1,1,"Effects vocabulary"],
    [9,2,"Effect families"],
    [21,2,"The engine's seven cues"],
-   [33,2,"Meanings and brand packs"],
-   [93,2,"Generated effects (ElevenLabs)"],
-   [110,2,"Layering and slots"],
-   [118,2,"Choosing"],
-   [130,2,"When an effect is wrong"]
+   [34,2,"Meanings and brand packs"],
+   [94,2,"Generated effects (ElevenLabs)"],
+   [111,2,"Layering and slots"],
+   [119,2,"Choosing"],
+   [131,2,"When an effect is wrong"]
   ]},
   {"file":
    "foley-and-spot-kits-uae.md",
@@ -412,23 +412,23 @@
   ]},
   {"file":
    "generated-audio-faults.md",
-   "hash":"2cfa150f4a",
+   "hash":"11bad9c4dc",
    "tags":[
-   "cure","voice","line","take","first","music","check","faults"
+   "cure","voice","line","take","first","music","check","name"
   ],"sections":[
    [1,1,"Generated audio faults"],
    [11,2,"Speech"],
-   [46,2,"Effects"],
-   [59,2,"Music"],
-   [72,2,"The take check"],
-   [101,2,"Choosing"],
-   [114,2,"What to check first when a result is bad"]
+   [45,2,"Effects"],
+   [58,2,"Music"],
+   [71,2,"The take check"],
+   [100,2,"Choosing"],
+   [113,2,"What to check first when a result is bad"]
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
-   "hash":"85f3ed9c8c",
+   "hash":"8fe59dc6f6",
    "tags":[
-   "arabic","voice","read","line","gulf","judgment","name","words"
+   "voice","arabic","read","gulf","line","judgment","name","words"
   ],"sections":[
    [1,1,"Gulf and standard Arabic in a voice"],
    [10,2,"The registers"],
@@ -440,17 +440,17 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"e993f9bba0",
+   "hash":"05a0e39aee",
    "tags":[
-   "voice","notice","list","emirati","gulf","test","arabic","verified"
+   "voice","notice","emirati","listed","gulf","arabic","test","verified"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
-   [10,2,"How the list was made"],
-   [21,2,"Candidates by job (read 2026-12-10)"],
-   [68,2,"Rules for using the list"],
-   [89,2,"Re-reading the list (monthly, or before each casting)"],
-   [98,2,"Choosing"],
-   [113,2,"Worked example"]
+   [12,2,"How the list was made"],
+   [23,2,"Candidates by job (read 2026-12-10)"],
+   [70,2,"Rules for using the list"],
+   [91,2,"Re-reading the list (monthly, or before each casting)"],
+   [100,2,"Choosing"],
+   [116,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -467,44 +467,44 @@
   ]},
   {"file":
    "levels-ducking-and-bands.md",
-   "hash":"8c034bd516",
+   "hash":"f17080570f",
    "tags":[
-   "voice","loudness","speech","music","levels","ducking","file","line"
+   "voice","loudness","music","speech","levels","ducking","file","line"
   ],"sections":[
    [1,1,"Levels, ducking and bands"],
    [10,2,"Reference order"],
    [18,2,"Gaps against the voice (short-term loudness)"],
-   [27,2,"Sum before duck"],
-   [45,2,"The duck in this engine"],
-   [58,2,"Generated voice: what changes"],
-   [70,2,"Music: carve and fit"],
-   [77,2,"Targets and the export"],
-   [91,2,"Loudness range and mono fold-down"],
-   [106,2,"Which gap applies"],
-   [116,2,"When asked for louder"],
-   [125,2,"Loudness by destination, read 2026-12-14"],
-   [162,2,"Choosing"],
-   [177,2,"Failure modes"]
+   [28,2,"Sum before duck"],
+   [46,2,"The duck in this engine"],
+   [59,2,"Generated voice: what changes"],
+   [71,2,"Music: carve and fit"],
+   [78,2,"Targets and the export"],
+   [92,2,"Loudness range and mono fold-down"],
+   [107,2,"Which gap applies"],
+   [117,2,"When asked for louder"],
+   [126,2,"Loudness by destination, read 2026-12-14"],
+   [163,2,"Choosing"],
+   [178,2,"Failure modes"]
   ]},
   {"file":
    "music-and-licensing.md",
-   "hash":"135d4ff762",
+   "hash":"8fa921a8c3",
    "tags":[
    "music","plan","track","licence","client","generated","library",
-   "rights"
+   "holds"
   ],"sections":[
    [1,1,"Music and licensing"],
    [10,2,"The routes"],
    [25,2,"Generated music: what the pages say"],
    [43,2,"Generated music: what the terms allow"],
-   [84,2,"Licence tier for a spot that airs"],
-   [96,2,"Choosing"]
+   [88,2,"Licence tier for a spot that airs"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"73520b8adf",
+   "hash":"9dcca590cb",
    "tags":[
-   "beat","tempo","frame","last","first","frames","music","whole"
+   "beat","tempo","frame","last","music","first","frames","whole"
   ],"sections":[
    [1,1,"Music beds and cutting to the beat"],
    [12,2,"Pick the tempo before the track"],
@@ -513,8 +513,8 @@
    [68,2,"Fitting a bed to a new length"],
    [85,2,"UAE taste and timing [judgment]"],
    [102,2,"Checks a reviewer can apply"],
-   [112,2,"Choosing"],
-   [121,2,"Failure modes"]
+   [113,2,"Choosing"],
+   [123,2,"Failure modes"]
   ]},
   {"file":
    "pace-and-breath.md",
@@ -546,7 +546,7 @@
   ]},
   {"file":
    "platform-loudness-and-sound-off.md",
-   "hash":"71cfe8eba8",
+   "hash":"ad092aac77",
    "tags":[
    "loudness","sound","file","peak","delivery","hold","first","levels"
   ],"sections":[
@@ -577,17 +577,17 @@
   ]},
   {"file":
    "sound-prompt-patterns-by-model.md",
-   "hash":"2d100d53aa",
+   "hash":"7652b19c1c",
    "tags":[
-   "sound","prompt","door","instrumental","shot","event","music","file"
+   "sound","prompt","door","instrumental","music","shot","event","file"
   ],"sections":[
    [1,1,"Sound prompt patterns by model"],
    [11,2,"The effect door (text to sound effect)"],
    [40,2,"The music door (text to music)"],
-   [67,2,"The picture models (Muse Video 2.0, Happy Wan)"],
-   [92,2,"The sound steps of the product"],
-   [105,2,"Choosing"],
-   [113,2,"Failure modes"]
+   [70,2,"The picture models (Muse Video 2.0, Happy Wan)"],
+   [95,2,"The sound steps of the product"],
+   [108,2,"Choosing"],
+   [116,2,"Failure modes"]
   ]},
   {"file":
    "sound-rights-and-consent.md",
@@ -626,42 +626,42 @@
   ]},
   {"file":
    "speech-models-and-settings.md",
-   "hash":"6768ae9e41",
+   "hash":"87665ba642",
    "tags":[
-   "eleven","models","line","pages","read","text","voice","numbers"
+   "eleven","line","models","text","pages","read","settings","voice"
   ],"sections":[
    [1,1,"Speech models and settings"],
    [12,2,"The models, as the pages stand"],
    [43,2,"Choosing"],
-   [64,2,"Settings"],
-   [85,2,"Direction inside the text"],
-   [103,2,"Open-weight candidate (not ElevenLabs)"],
-   [114,2,"Mini-example"]
+   [63,2,"Settings"],
+   [84,2,"Direction inside the text"],
+   [102,2,"Open-weight candidate (not ElevenLabs, not offered)"],
+   [113,2,"Mini-example"]
   ]},
   {"file":
    "trailer-and-theatrical-sound.md",
-   "hash":"0af9a4ec6a",
+   "hash":"b5fb3c4d33",
    "tags":[
-   "sound","frames","trailer","cinema","room","master","voice","frame"
+   "sound","frames","cinema","trailer","room","master","voice","frame"
   ],"sections":[
    [1,1,"Trailer and theatrical sound"],
-   [14,2,"The room, not the meter"],
-   [32,2,"The loudness ceiling for a trailer"],
-   [55,2,"Acts and what each carries"],
-   [83,2,"The hit and dropout palette"],
-   [109,2,"An original low brass or tone"],
-   [128,2,"Voice: the late narrator and the cast voice"],
-   [142,2,"Clips that carry their own sound"],
-   [154,2,"Lines out of sync"],
-   [162,2,"Languages and subtitles"],
-   [168,2,"Stems and formats for cinema"],
-   [190,2,"The online master is another fit"],
-   [201,2,"Choosing"],
-   [213,2,"Failure modes"]
+   [16,2,"The room, not the meter"],
+   [34,2,"The loudness ceiling for a trailer"],
+   [57,2,"Acts and what each carries"],
+   [85,2,"The hit and dropout palette"],
+   [111,2,"An original low brass or tone"],
+   [130,2,"Voice: the late narrator and the cast voice"],
+   [144,2,"Clips that carry their own sound"],
+   [156,2,"Lines out of sync"],
+   [164,2,"Languages and subtitles"],
+   [170,2,"Stems and formats for cinema"],
+   [192,2,"The online master is another fit"],
+   [203,2,"Choosing"],
+   [215,2,"Failure modes"]
   ]},
   {"file":
    "voice-led-timing.md",
-   "hash":"ffd74ea001",
+   "hash":"b7737960c8",
    "tags":[
    "lines","scene","voice","film","picture","starting","captions","clip"
   ],"sections":[
@@ -689,25 +689,25 @@
   ]},
   {"file":
    "audio-description.md",
-   "hash":"d3ae28c1b1",
+   "hash":"8be488251c",
    "tags":[
    "description","voice","lines","fitting","words","film","audio","track"
   ],"sections":[
    [1,1,"Audio description: writing, fitting, voicing and mixing…"],
-   [20,2,"What was run, and what was not"],
-   [34,2,"1. What it is, and the three forms"],
-   [60,2,"2. Writing the description"],
-   [88,2,"3. Fitting to the gaps"],
-   [116,2,"4. Voicing and mixing"],
-   [145,2,"Choosing"],
-   [166,2,"Worked example, invented"],
-   [179,2,"Hand-in and gate"]
+   [21,2,"What was run, and what was not"],
+   [35,2,"1. What it is, and the three forms"],
+   [61,2,"2. Writing the description"],
+   [90,2,"3. Fitting to the gaps"],
+   [118,2,"4. Voicing and mixing"],
+   [147,2,"Choosing"],
+   [168,2,"Worked example, invented"],
+   [181,2,"Hand-in and gate"]
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"79648832f4",
+   "hash":"b67ecd0c58",
    "tags":[
-   "captions","sound","sign","film","speech","level","ffmpeg","hear"
+   "captions","sound","sign","film","level","speech","ffmpeg","language"
   ],"sections":[
    [1,1,"Access for viewers who cannot hear well: captions, cues…"],
    [9,2,"What was run, and what was not"],
@@ -715,7 +715,7 @@
    [30,2,"2. The sound designer's rules for captions"],
    [45,2,"3. Clarity: a mix that more people can follow"],
    [64,2,"4. Sign language"],
-   [76,2,"5. Choosing"]
+   [75,2,"5. Choosing"]
   ]},
   {"file":
    "index.md",
@@ -743,7 +743,7 @@
   ]},
   {"file":
    "playbook-described-video.md",
-   "hash":"4f1a70c152",
+   "hash":"d451c812c0",
    "tags":[
    "description","done","file","film","captions","version","cues","plain"
   ],"sections":[
@@ -757,7 +757,7 @@
  {"dir":"library/sound-craft","files":[
   {"file":
    "adr-session.md",
-   "hash":"2c767c6b98",
+   "hash":"8020e8d03a",
    "tags":[
    "line","room","takes","fits","record","booth","floor","judgment"
   ],"sections":[
@@ -768,13 +768,13 @@
    [69,2,"Method: measure the offset, then fit"],
    [93,2,"Match the noise floor"],
    [100,2,"UAE conditions"],
-   [113,2,"Choosing"],
-   [127,2,"Worked example, invented"],
-   [140,2,"Hand-in check and gate"]
+   [114,2,"Choosing"],
+   [128,2,"Worked example, invented"],
+   [141,2,"Hand-in check and gate"]
   ]},
   {"file":
    "atmos-binaural-and-downmix.md",
-   "hash":"3ba0afbd77",
+   "hash":"a499d53dfb",
    "tags":[
    "stereo","fold","objects","binaural","atmos","channels","surround",
    "dialogue"
@@ -804,18 +804,18 @@
   ]},
   {"file":
    "chant-and-singing.md",
-   "hash":"3e56021119",
+   "hash":"e0fae90f25",
    "tags":[
    "voice","chant","cents","line","crowd","pitch","takes","check"
   ],"sections":[
    [1,1,"Chant, singing and sung hooks"],
    [21,2,"What a top practitioner holds"],
-   [44,2,"Method 1: write the line for the voice"],
-   [53,2,"Method 2: measure the pitch of a returned take"],
-   [71,2,"Method 3: build a group chant"],
-   [81,2,"Choosing"],
-   [92,2,"Worked example, invented"],
-   [109,2,"Hand-in check and gate"]
+   [46,2,"Method 1: write the line for the voice"],
+   [55,2,"Method 2: measure the pitch of a returned take"],
+   [73,2,"Method 3: build a group chant"],
+   [83,2,"Choosing"],
+   [94,2,"Worked example, invented"],
+   [110,2,"Hand-in check and gate"]
   ]},
   {"file":
    "cinema-calibration.md",
@@ -835,7 +835,7 @@
   ]},
   {"file":
    "daw-handover-reference.md",
-   "hash":"e8a026830d",
+   "hash":"e965d73414",
    "tags":[
    "tool","read","sheet","stem","workstation","file","frame","open"
   ],"sections":[
@@ -849,7 +849,7 @@
   ]},
   {"file":
    "dialogue-premix.md",
-   "hash":"0993595f63",
+   "hash":"92b8aa0fde",
    "tags":[
    "lines","loudness","room","gain","voice","fits","clip","judgment"
   ],"sections":[
@@ -863,22 +863,22 @@
   ]},
   {"file":
    "field-recording.md",
-   "hash":"f3eb5fb094",
+   "hash":"fdfd0372de",
    "tags":[
-   "recording","files","sound","recorder","checks","floor","judgment",
+   "recording","sound","files","check","recorder","floor","judgment",
    "line"
   ],"sections":[
    [1,1,"Field recording: ambiences, spot effects and a sound li…"],
-   [21,2,"What a top practitioner holds"],
-   [43,2,"Method: the recording brief"],
-   [55,2,"Method: check what comes back"],
-   [75,2,"Choosing"],
-   [87,2,"Worked example, invented"],
-   [101,2,"Hand-in check and gate"]
+   [24,2,"What a top practitioner holds"],
+   [46,2,"Method: the recording brief"],
+   [58,2,"Method: check what comes back"],
+   [78,2,"Choosing"],
+   [90,2,"Worked example, invented"],
+   [104,2,"Hand-in check and gate"]
   ]},
   {"file":
    "file-metadata.md",
-   "hash":"388ea14399",
+   "hash":"fc5e996f2b",
    "tags":[
    "time","loudness","file","reference","chunk","bext","fields","ixml"
   ],"sections":[
@@ -892,7 +892,7 @@
   ]},
   {"file":
    "hearing-masking-and-phase.md",
-   "hash":"9cb4a121a1",
+   "hash":"813c7c2286",
    "tags":[
    "voice","bands","music","sound","mono","level","aligned","different"
   ],"sections":[
@@ -920,7 +920,7 @@
   ]},
   {"file":
    "mastering-chain.md",
-   "hash":"8094df5e06",
+   "hash":"66e1e8bc14",
    "tags":[
    "peak","loudness","dbtp","true","lufs","ceiling","fits","limiter"
   ],"sections":[
@@ -930,11 +930,11 @@
    [57,2,"Runs here"],
    [80,2,"Choosing"],
    [95,2,"Worked example, invented"],
-   [110,2,"Hand-in and gate"]
+   [111,2,"Hand-in and gate"]
   ]},
   {"file":
    "mix-space-and-buses.md",
-   "hash":"1be33d510a",
+   "hash":"503e6f3249",
    "tags":[
    "tail","send","judgment","line","voice","fits","room","reverb"
   ],"sections":[
@@ -950,18 +950,17 @@
   ]},
   {"file":
    "music-sources.md",
-   "hash":"b54df6a37f",
+   "hash":"ddff075e69",
    "tags":[
-   "licence","credits","free","track","author","page","recording",
-   "client"
+   "licence","credits","free","track","author","library","page","client"
   ],"sections":[
    [1,1,"Music and sound sources: what each licence allows an ag…"],
    [15,2,"What a top practitioner holds"],
    [29,2,"The sources read"],
    [55,2,"Method: the per-track licence check"],
    [76,2,"Choosing"],
-   [89,2,"Worked example, invented"],
-   [101,2,"Hand-in and gate"]
+   [91,2,"Worked example, invented"],
+   [103,2,"Hand-in and gate"]
   ]},
   {"file":
    "plugin-chains.md",
@@ -983,21 +982,21 @@
   ]},
   {"file":
    "podcast-and-audiobook-chain.md",
-   "hash":"a0c10195cb",
+   "hash":"085f2cb7e9",
    "tags":[
    "mono","lufs","stereo","loudness","show","kbps","voice","dbtp"
   ],"sections":[
    [1,1,"Podcast and audiobook chain: record, clean, level, enco…"],
-   [21,2,"What a top practitioner holds"],
-   [46,2,"Steps"],
-   [68,2,"Run here: the chain on a voice with PLR 16.2 dB"],
-   [77,2,"Choosing"],
-   [90,2,"Worked example, invented"],
-   [103,2,"Hand-in check and gate"]
+   [23,2,"What a top practitioner holds"],
+   [48,2,"Steps"],
+   [70,2,"Run here: the chain on a voice with PLR 16.2 dB"],
+   [79,2,"Choosing"],
+   [92,2,"Worked example, invented"],
+   [105,2,"Hand-in check and gate"]
   ]},
   {"file":
    "spectral-repair-and-restoration.md",
-   "hash":"bc2d066295",
+   "hash":"efcc5c47d5",
    "tags":[
    "repair","speech","floor","lines","fits","clicks","order","whistle"
   ],"sections":[
@@ -1011,9 +1010,9 @@
   ]},
   {"file":
    "stem-separation-and-alignment.md",
-   "hash":"72d5cf77c7",
+   "hash":"80db12d643",
    "tags":[
-   "stem","voice","model","time","vocals","fits","word","demucs"
+   "stem","voice","check","model","time","vocals","word","arabic"
   ],"sections":[
    [1,1,"Stem separation, forced alignment and open speech recog…"],
    [14,2,"What a top practitioner holds"],
@@ -1026,24 +1025,24 @@
   ]},
   {"file":
    "synthesis-and-sample-sources.md",
-   "hash":"ba1dc98800",
+   "hash":"0a5c5d9039",
    "tags":[
-   "sound","fits","open","centroid","peak","phone","code","error"
+   "sound","fits","open","peak","tool","centroid","code","error"
   ],"sections":[
    [1,1,"Synthesis, open synths and sample sources"],
    [13,2,"What a top practitioner holds"],
    [28,2,"Method: write a sound as code"],
-   [50,2,"Open synths and languages (what each is, as read)"],
-   [70,2,"Sample sources"],
-   [77,2,"Choosing"],
-   [90,2,"Worked example, invented"],
-   [102,2,"Hand-in and gate"]
+   [51,2,"Open synths and languages (what each is, as read)"],
+   [71,2,"Sample sources"],
+   [78,2,"Choosing"],
+   [91,2,"Worked example, invented"],
+   [103,2,"Hand-in and gate"]
   ]},
   {"file":
    "uae-rights-tariffs.md",
-   "hash":"8e91f08935",
+   "hash":"59377204d7",
    "tags":[
-   "music","venue","line","s6910","tariff","fitness","range","licence"
+   "music","venue","line","s6910","tariff","range","fitness","licence"
   ],"sections":[
    [1,1,"UAE music rights: who is paid for what, and the publish…"],
    [13,2,"Status at the date above"],
@@ -1052,48 +1051,48 @@
    [63,2,"Who pays, by brief"],
    [76,2,"How a sound designer prices the line"],
    [87,2,"Choosing"],
-   [98,2,"Worked example, invented"],
-   [110,2,"Hand-in and gate"]
+   [99,2,"Worked example, invented"],
+   [111,2,"Hand-in and gate"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "brand-sound-system.md",
-   "hash":"688769c0c5",
+   "hash":"7d364cbba3",
    "tags":[
    "sound","logo","brand","never","film","voice","sheet","record"
   ],"sections":[
    [1,1,"Brand sound system"],
-   [15,2,"Steps"],
-   [64,2,"The mnemonic in numbers"],
-   [83,2,"Touchpoint table (length, level, the one thing not to d…"],
-   [106,2,"Choosing"],
-   [123,2,"Decision points"],
-   [135,2,"Quality gate"],
-   [143,2,"Failure modes"]
+   [17,2,"Steps"],
+   [67,2,"The mnemonic in numbers"],
+   [86,2,"Touchpoint table (length, level, the one thing not to d…"],
+   [109,2,"Choosing"],
+   [126,2,"Decision points"],
+   [138,2,"Quality gate"],
+   [146,2,"Failure modes"]
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"b97ded30a4",
+   "hash":"5970ca5814",
    "tags":[
-   "venue","master","rate","refresh","station","sheet","spec","written"
+   "master","venue","rate","station","refresh","sheet","spec","written"
   ],"sections":[
    [1,1,"Broadcaster and radio spec intake"],
-   [16,2,"Who asks whom"],
-   [23,2,"The sheet: what the written spec must cover"],
-   [51,2,"What is known (sources read 2026-12-10)"],
-   [72,2,"Masters"],
-   [81,2,"Worked example"],
-   [91,2,"Choosing"],
-   [108,2,"Refresh cadence on a venue screen"],
-   [145,2,"Failure modes"],
-   [156,2,"Hand-in check"]
+   [20,2,"Who asks whom"],
+   [27,2,"The sheet: what the written spec must cover"],
+   [55,2,"What is known (sources read 2026-12-10)"],
+   [76,2,"Masters"],
+   [85,2,"Worked example"],
+   [95,2,"Choosing"],
+   [112,2,"Refresh cadence on a venue screen"],
+   [151,2,"Failure modes"],
+   [162,2,"Hand-in check"]
   ]},
   {"file":
    "cast-a-brand-voice.md",
-   "hash":"654c116b94",
+   "hash":"6162c12ff1",
    "tags":[
-   "voice","line","done","library","person","rights","consent","recorded"
+   "voice","line","done","library","person","rights","arabic","consent"
   ],"sections":[
    [1,1,"Cast a brand voice"],
    [16,2,"Steps"],
@@ -1104,34 +1103,34 @@
   ]},
   {"file":
    "cinema-trailer-sound.md",
-   "hash":"1461120183",
+   "hash":"df0d35a64d",
    "tags":[
-   "frame","sheet","stage","masters","rooms","booking","cinema","online"
+   "frame","master","sheet","stage","cinema","rooms","booking","online"
   ],"sections":[
    [1,1,"Cinema trailer sound"],
-   [20,2,"Steps"],
-   [54,2,"Run sheet for an 8-hour stage day"],
-   [72,2,"Decision points"],
-   [83,2,"Choosing"],
-   [98,2,"Failure modes"]
+   [22,2,"Steps"],
+   [56,2,"Run sheet for an 8-hour stage day"],
+   [74,2,"Decision points"],
+   [85,2,"Choosing"],
+   [100,2,"Failure modes"]
   ]},
   {"file":
    "client-feedback-repair.md",
-   "hash":"048abc2ed2",
+   "hash":"e7fc457b59",
    "tags":[
    "voice","note","client","date","music","reply","versions","class"
   ],"sections":[
    [1,1,"Client feedback repair"],
    [18,2,"The five steps"],
-   [44,2,"Worked date calculation (fixture)"],
-   [64,2,"Words for the person in the room"],
-   [73,2,"Two days before air"],
-   [82,2,"Classify every point"],
-   [132,2,"Choosing"],
-   [148,2,"Escalate"],
-   [154,2,"Worked example"],
-   [163,2,"Failure modes"],
-   [172,2,"Hand-in check"]
+   [45,2,"Worked date calculation (fixture)"],
+   [65,2,"Words for the person in the room"],
+   [74,2,"Two days before air"],
+   [83,2,"Classify every point"],
+   [134,2,"Choosing"],
+   [150,2,"Escalate"],
+   [156,2,"Worked example"],
+   [165,2,"Failure modes"],
+   [174,2,"Hand-in check"]
   ]},
   {"file":
    "direct-a-voice-take.md",
@@ -1148,22 +1147,22 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"ba3ce76c75",
+   "hash":"79b75c7ea7",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
    [1,1,"Dub an Arabic film"],
    [16,2,"Steps"],
-   [72,2,"Choosing"],
-   [90,2,"Who signs"],
-   [104,2,"Sign-off chain for a dubbed film"],
-   [131,2,"Decision points"],
-   [149,2,"Quality gate"],
-   [157,2,"Failure modes"]
+   [73,2,"Choosing"],
+   [91,2,"Who signs"],
+   [105,2,"Sign-off chain for a dubbed film"],
+   [132,2,"Decision points"],
+   [150,2,"Quality gate"],
+   [158,2,"Failure modes"]
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"754f05253f",
+   "hash":"42703540de",
    "tags":[
    "frame","sound","effects","joins","done","first","blurred","contact"
   ],"sections":[
@@ -1234,7 +1233,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"84afa1c0c6",
+   "hash":"ea71595528",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[
@@ -1252,17 +1251,17 @@
   ]},
   {"file":
    "mix-the-piece.md",
-   "hash":"0addb77bf0",
+   "hash":"301a776d73",
    "tags":[
-   "loudness","voice","music","speech","line","stems","destination",
-   "level"
+   "loudness","voice","speech","music","stems","destination","level",
+   "line"
   ],"sections":[
    [1,1,"Mix the piece"],
    [12,2,"Steps"],
    [32,2,"Decision points"],
    [42,2,"When the piece is sound alone, or has wide dynamics"],
    [60,2,"Choosing"],
-   [78,2,"Failure modes"]
+   [77,2,"Failure modes"]
   ]},
   {"file":
    "music-clearance-request.md",
@@ -1282,57 +1281,57 @@
   ]},
   {"file":
    "music-for-the-piece.md",
-   "hash":"b34c30350c",
+   "hash":"f635a86ff2",
    "tags":[
-   "track","music","voice","client","done","length","right","tempo"
+   "track","music","voice","client","plan","done","film","length"
   ],"sections":[
    [1,1,"Music for the piece"],
-   [14,2,"Steps"],
-   [36,2,"Decision points"],
-   [48,2,"Choosing"],
-   [63,2,"Quality gate"],
-   [68,2,"Failure modes"]
+   [19,2,"Steps"],
+   [42,2,"Decision points"],
+   [54,2,"Choosing"],
+   [69,2,"Quality gate"],
+   [74,2,"Failure modes"]
   ]},
   {"file":
    "native-listener-test.md",
-   "hash":"e0d76a593f",
+   "hash":"a3960dc63c",
    "tags":[
    "word","arabic","transcript","lines","voice","scribe","accent","name"
   ],"sections":[
    [1,1,"Automated listening check"],
-   [21,2,"Who judges"],
-   [39,2,"Test lines (every time)"],
-   [48,2,"The sheet (floor: every row passes or says \"not verifie…"],
-   [63,2,"Decide"],
-   [79,2,"Cost and time"],
-   [85,2,"Choosing"],
-   [98,2,"Failure modes"]
+   [22,2,"Who judges"],
+   [40,2,"Test lines (every time)"],
+   [49,2,"The sheet (floor: every row passes or says \"not verifie…"],
+   [64,2,"Decide"],
+   [80,2,"Cost and time"],
+   [86,2,"Choosing"],
+   [99,2,"Failure modes"]
   ]},
   {"file":
    "prompts-before-quote.md",
-   "hash":"294f22f52a",
+   "hash":"b99482cd32",
    "tags":[
-   "piece","prompts","voice","music","line","done","write","cast"
+   "music","piece","voice","prompts","plan","line","done","cast"
   ],"sections":[
-   [1,1,"Voice and music prompts, before the quote"],
-   [20,2,"Steps"],
-   [48,2,"Decision points"],
-   [54,2,"Failure modes"],
-   [62,2,"Effort"],
-   [66,2,"Choosing"]
+   [1,1,"Voice and music prompts, written after payment"],
+   [21,2,"Steps"],
+   [49,2,"Decision points"],
+   [55,2,"Failure modes"],
+   [63,2,"Effort"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "radio-and-audio-spot.md",
-   "hash":"d7742e71d1",
+   "hash":"5e646e6bb2",
    "tags":[
-   "voice","spot","read","loud","station","words","master","radio"
+   "voice","spot","read","station","master","loud","radio","words"
   ],"sections":[
    [1,1,"Radio and audio spot"],
    [14,2,"Steps"],
-   [69,2,"Decision points"],
-   [84,2,"Choosing"],
-   [103,2,"Quality gate"],
-   [112,2,"Failure modes"]
+   [70,2,"Decision points"],
+   [87,2,"Choosing"],
+   [106,2,"Quality gate"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "repair-dialogue.md",
@@ -1353,9 +1352,10 @@
   ]},
   {"file":
    "sound-off-and-silence.md",
-   "hash":"3176a4fafc",
+   "hash":"9511aa21ed",
    "tags":[
-   "silence","captions","film","sound","muted","check","control","done"
+   "silence","sound","muted","captions","film","done","visible",
+   "autoplay"
   ],"sections":[
    [1,1,"Sound off and silence"],
    [10,2,"Steps"],
@@ -1365,15 +1365,15 @@
   ]},
   {"file":
    "spoken-arabic.md",
-   "hash":"5719d6b611",
+   "hash":"3259b256cc",
    "tags":[
-   "arabic","line","voice","gulf","read","film","register","formal"
+   "arabic","voice","dialect","line","read","film","register","words"
   ],"sections":[
    [1,1,"Spoken Arabic"],
    [12,2,"Steps"],
-   [38,2,"Decision points"],
-   [48,2,"Choosing"],
-   [67,2,"Failure modes"]
+   [37,2,"Decision points"],
+   [49,2,"Choosing"],
+   [64,2,"Failure modes"]
   ]},
   {"file":
    "stems-and-hand-off.md",
@@ -1390,16 +1390,31 @@
    [57,2,"Failure modes"]
   ]},
   {"file":
-   "trending-sound-request.md",
-   "hash":"924343f8ed",
+   "tie-sound-to-picture.md",
+   "hash":"db042e2af8",
    "tags":[
-   "sound","track","library","cleared","rhythm","trending","voice","date"
+   "s50002","sound","approved","versions","event","music","clips",
+   "judgment"
+  ],"sections":[
+   [1,1,"Tie sound to picture and keep approved music"],
+   [9,2,"Choosing"],
+   [15,2,"Tie each effect to a named event"],
+   [28,2,"Freeze what is approved"],
+   [37,2,"Compare versions at equal loudness"],
+   [43,2,"Report"]
+  ]},
+  {"file":
+   "trending-sound-request.md",
+   "hash":"d4b1b4637a",
+   "tags":[
+   "sound","track","library","cleared","rhythm","trending","voice",
+   "client"
   ],"sections":[
    [1,1,"A trending sound"],
    [10,2,"Steps"],
-   [29,2,"Decision points"],
-   [37,2,"Choosing"],
-   [50,2,"Failure modes"]
+   [31,2,"Decision points"],
+   [39,2,"Choosing"],
+   [53,2,"Failure modes"]
   ]},
   {"file":
    "work-to-the-beat-grid.md",

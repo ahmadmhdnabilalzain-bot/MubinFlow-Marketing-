@@ -41,8 +41,8 @@ Rules:
    semicolons. Empty ones are still separated: with no secondary
    surname and no generation the value ends `;;` after the suffix.
    Never write the five-component form of RFC 6350 for new cards.
-   Test on the client's phone family and write the result on the
-   sheet [judgment].
+   The client tests on its own phones; we write the result, or
+   "not checked", on the sheet [judgment].
 2. Where 9554 adds a secondary surname or generation, also write the
    value in the old family or suffix component; a reader that knows
    the new component then ignores the old one when equal [S34401].
@@ -121,7 +121,9 @@ Default TEL type is `voice` [S34402].
    landmark, direction [S34401]. Write the combined value in the
    street component too, so an old reader still shows it; a new
    reader ignores the street component when a new one is set
-   [S34401]. Done when an old and a new reader both show the address.
+   [S34401]. Done when the
+   street component holds the combined line; the client checks its own
+   readers.
 8. A printed address label beside `ADR`: the `LABEL` parameter,
    registered for ADR by RFC 9554 [S34401]; the `LABEL` property of
    vCard 3.0 is gone [S34402].
@@ -161,8 +163,8 @@ a name with the article, see the sorting section of the playbook.
   value per name form and the same value on `FN` and `N` of that form.
 - Many older readers expect vCard 3.0 [judgment]. A 4.0 file with
   9554 components may show only the street line; that is why the
-  combined value stays in the street component [S34401]. Test on a
-  phone family and write the result on the sheet [judgment].
+  combined value stays in the street component [S34401]. The client
+  tests; write the result, or "not checked", on the sheet [judgment].
 - The registry changes: re-read it before a new job type; the date
   above is the last update seen.
 
@@ -174,5 +176,5 @@ as a second `ORG` with `LANGUAGE=ar`, `ALTID=1`. `TEL;VALUE=uri;
 TYPE="work,voice,main-number":tel:+97140000000`. `ADR;TYPE=work;
 LABEL="Tower, 12th floor":;;Tower, Street 1;Dubai;;;United Arab
 Emirates;;;12;;Street 1;Tower;;;Area;;`. The street component keeps
-the combined line for old readers. Both phone families open the file;
-the sheet notes that one reader showed only the street line.
+the combined line for old readers. The client opened the file on its
+phones; the sheet notes that one reader showed only the street line.

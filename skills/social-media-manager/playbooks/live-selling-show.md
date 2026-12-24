@@ -1,5 +1,8 @@
 # Playbook: a live selling show, sold on the client's own checkout
 
+Advice only: not a service we sell. The client hosts and runs the
+show; we send no crew or creator (4so) and answer no WhatsApp orders.
+
 ## Trigger
 
 A client wants to sell on camera: a launch, a stock clearance, an

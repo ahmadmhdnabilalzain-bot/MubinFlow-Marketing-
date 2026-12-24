@@ -10,7 +10,7 @@ address, time read, role that read it, SHA-256 of the page text, expiry
 (date + 30 days) ([keep the card honest](
 ../playbooks/refresh-rate-card.md)).
 Owner rules: best model for the kind of step (4db); platform delivery
-size, never 4K without a written brief (4dc).
+size; films 1080p or 720p only, never 4K (5ay).
 
 ## Claude (Anthropic API)
 - Claude Sonnet 5.6, per million tokens: input USD 2, output USD 10,
@@ -41,8 +41,8 @@ Sheets cost each kind on the dearer of the allowed models.
   0.113 [S35494], kept in the examples below; 1K 0.0336, 2K 0.0504,
   8K 0.3402 at that list.
 - Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
-- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). 4K is never
-  priced without the client's brief. Failed and moderated requests
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc). A 4K film is
+  never priced. Failed and moderated requests
   are not charged. Seconds billed are seconds generated: takes and
   the first-pass allowance are counted before the rate is applied
   ([coverage](coverage-and-film-seconds.md)).
@@ -81,9 +81,11 @@ Sheets cost each kind on the dearer of the allowed models.
 - DataForSEO Google SERP from USD 0.0006 a SERP, AI Mode included;
   the AI Overview add-on not read `[unverified]` [S35497].
 - Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
-- Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
+- Resend (unused: order mail goes through the owner's Microsoft
+  mailbox) Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
   10,000 outbound messages a month included, then USD 1 per 10,000
-  [S23]; WhatsApp UAE per message, 1 Oct 2026: marketing 0.0576,
+  [S23]; WhatsApp UAE per message in USD list rates,
+  1 Oct 2026: marketing 0.0576,
   utility 0.0157, authentication 0.0157, service 0.0157 [S35499]:
   reference only, WhatsApp marketing is not offered (LEDGER 4ho).
 - Cloudflare Pro USD 20 a month annual, 25 monthly, 2026-12-14 [S35500].

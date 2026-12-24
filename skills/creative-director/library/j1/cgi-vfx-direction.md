@@ -52,8 +52,9 @@ usual [judgment]); a change to an earlier signed stage is a new quote.
 
 ## Starting points
 
-- Product turntable, 10 seconds at 25 fps = 250 frames; at 6 minutes a
-  frame on one machine that is 25 machine-hours [judgment].
+- Product turntable, 10 seconds at 30 fps = 300 frames; at 6 minutes a
+  frame on one machine that is 30 machine-hours [judgment]. Films top
+  out at 1080p.
 - A product render passes when edges are clean, reflections show a
   believable environment, and logo and label type are sharp at
   100 per cent.
@@ -80,7 +81,8 @@ frame.
 ## Choosing
 
 - **Full CG.** Fits impossible products, exploded views, repeated
-  variants; not a hand-held human moment. Nearest alternative: shoot.
+  variants; not a hand-held human moment. Nearest alternative: the
+  client's own footage.
 - **Live action plus VFX.** Fits real people in a place with one
   addition (a sign, a skyline, a creature); not a total world swap.
 - **Product CG on a real plate.** Fits packshot control with a real

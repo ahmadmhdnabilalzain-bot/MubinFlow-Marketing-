@@ -138,7 +138,7 @@ the share of the frame changed. Looking at it is `viewer-or-check`.
 
 1. File data against the spec. 2. Difference series. 3. Luminance
 series. 4. Bursts at the flagged events. 5. Crops at 100 per cent.
-6. Person. Write each fault as: id, frames, input, measured, spec,
+6. Blind model viewer. Write each fault as: id, frames, input, measured, spec,
 cause, exact change ([feedback-notes.md](feedback-notes.md)).
 
 ## Failure modes of diagnosing

@@ -42,7 +42,7 @@ of at least 2.5.
 - 3 senior tells: returns the line: feminine "احجزي" with a verb that
   states a condition ("تعاني") on an audience that includes men; the
   personal-attributes risk on Meta; separate text per placement
-  (msa or white dialect on Search, warmer chat start); counts against
+  (formal MSA unless the client asked for a dialect); counts against
   30 and 90; sends each asset with label, English, count and pairings
   to the arabic-editor; adds negatives in every spelling (hamza, taa
   marbuta, alif maqsura, with and without the article); reads the

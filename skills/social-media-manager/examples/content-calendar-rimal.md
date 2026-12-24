@@ -22,9 +22,12 @@
   14% of cash-on-delivery orders are refused at the door, so action
   posts push prepaid checkout; 34% of customers reorder within 90
   days, so the subscription post targets existing buyers first.
-- Platforms and cadence: Instagram, 4 feed posts a week plus daily
-  stories, reels 19:30 and carousels 12:30, moving to 21:30 and 20:30
-  from 8 Feb [judgment]; TikTok, 3 videos a week at 19:30; WhatsApp
+- Package: 16 pieces (the rows below are an extract); each piece goes
+  to every ticked platform.
+- Platforms and cadence: Instagram and TikTok, the same 4 pieces a
+  week, plus daily Instagram stories; reels 19:30 and carousels 12:30, moving
+  to 21:30 and 20:30
+  from 8 Feb [judgment]; WhatsApp
   Channel, 1 post a week at 12:30. Gulf Standard Time.
 - Pillar mix target: brewing craft 45%, the roastery 30%,
   subscription and gifting 25%.
@@ -37,8 +40,8 @@
   - Eid gifting plan, from 22 Feb, post: gifting is the action pillar.
   - Eid al-Fitr, 9 or 10 March (estimate), adapt: next month's
     calendar carries it; moon sighting decides. [S126][S127]
-- Capacity: designer 14 assets, copywriter 20 captions; 4 shoot days
-  with Layla on 2027-02-02, 2027-02-09, 2027-02-16 and 2027-02-23.
+- Capacity: designer 14 assets, copywriter 20 captions; Layla films
+  her own clips on 2027-02-02, 2027-02-09, 2027-02-16 and 2027-02-23.
 - Standing release limits: posts as listed, no price or delivery
   claim beyond the shop sheet; owner `social-media-manager`; ends
   2027-02-28.
@@ -87,8 +90,8 @@
   - Not run: `discount-first` (10% off the first bag) lost in
     November, three posts below the link-tap median with full
     watch-through; no row opens on a discount.
-- Singles: 003, a dated stock-up before the month changes; 004, a
-  TikTok test of a longer cut, judged apart from the series.
+- Singles: 003, a dated stock-up before the month changes; 004, a test
+  of a longer cut, judged apart from the series.
 
 ## Post slots
 
@@ -97,7 +100,7 @@
 | rim_202702_001 | 2027-02-01 12:30 | instagram |
 | rim_202702_002 | 2027-02-02 19:30 | instagram |
 | rim_202702_003 | 2027-02-03 12:30 | instagram |
-| rim_202702_004 | 2027-02-04 19:30 | tiktok |
+| rim_202702_004 | 2027-02-04 19:30 | instagram, tiktok |
 | rim_202702_005 | 2027-02-06 12:30 | instagram |
 | rim_202702_006 | 2027-02-08 21:30 | instagram |
 | rim_202702_007 | 2027-02-10 20:30 | instagram |
@@ -236,4 +239,4 @@ in each language of the post; no post promises reach.
 |---|---|---|
 | `copywriter` | Captions for rows 001 to 007 | 2027-01-20 |
 | `graphic-designer` | Carousels and story frames, 14 assets | 2027-01-28 |
-| `project-manager` | Dates for the plan: shoots, designs | 2027-01-20 |
+| `project-manager` | Dates for the plan: client filming, designs | 2027-01-20 |

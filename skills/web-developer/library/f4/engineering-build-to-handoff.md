@@ -77,8 +77,9 @@ model data and edges from step 3; build from step 5; the gate from
    rollback ([staging and rollback](../../frameworks/staging-and-rollback.md)).
    Done when the rollback time is measured.
 10. **Hand in.** Write the engineering note, the hand-over notes and
-    the monitoring list. Going live is a release by a person; you
-    prepare it.
+    the monitoring list. Going live is released by agent sign-off or a
+    code gate, never by a person of ours; the client approves its own
+    steps.
 
 ## Decision points
 

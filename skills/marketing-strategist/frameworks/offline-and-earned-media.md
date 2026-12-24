@@ -1,5 +1,7 @@
 # Offline and earned media: out-of-home, radio, press
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-10. Authority pages and rate cards could not be opened in this
 build; permit and price facts are `[unverified]` or `[judgment]`. Planning only:
 the strategist decides when, where and how it is measured. The client buys and

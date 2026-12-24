@@ -41,8 +41,10 @@ delivery capacity at minus 2, brief customer service at minus 1.
 
 ## Ramadan and Eid
 
-- Buying shifts to the evening and late night; schedule ads and
-  messages after iftar and until suhoor. [judgment]
+- Buying shifts to the evening and late night; schedule ads and social
+  posts after iftar and until suhoor. A client's own SMS or WhatsApp
+  promotions stay 09:00 to 18:00 unless it confirms a wider window in
+  writing. [judgment]
 - Eid al-Fitr is forecast for Tuesday 9 or Wednesday 10 March 2027,
   depending on the length of Ramadan and the moon sighting; see the
   moving calendar in [uae-market](../uae-market/SKILL.md). [S18] Plan
@@ -61,17 +63,20 @@ delivery capacity at minus 2, brief customer service at minus 1.
   Thursday 4 March; last safe order Wednesday 3 March at 2 pm. Roast to
   door is at most 4 days. Show the date on the product page and in the
   cart.
-- Messages: warm, no hard-sell tone; Arabic creative first.
-- Rimal Roastery: shift email and ad bids to 9 pm to 1 am; launch an
+- Messages: warm, no hard-sell tone. Ads, social and websites are in
+  the language or languages the client chose.
+- Rimal Roastery: shift ad bids to 9 pm to 1 am; launch an
   Eid gift box; subscribers get a pause option for travel.
 
 ## November sales
 
 1. Decide the discount depth from the break-even table in
    [pricing and promotions](pricing-promotions.md).
-2. Pre-announce to the list for early access; hold the sitewide offer.
+2. The client may pre-announce to its own list (we send nothing);
+   hold the sitewide offer.
 3. Raise customer-service staffing and shipping promises.
-4. Keep a post-sale plan: reorder reminders to new buyers.
+4. Keep a post-sale plan: any reorder reminder to new buyers is the
+   client's own send.
 
 ## Dubai shopping festivals and summer
 
@@ -105,7 +110,7 @@ date read before acting.
    growth; check packing, carrier pickups and customer service
    against it, and set a stop-sell threshold.
 3. **Creative waves.** Teaser, launch, last call, post-event thanks;
-   each wave with its own Arabic and English copy.
+   each wave with its own copy, in the client's chosen languages.
 4. **Debrief metric set.** Orders, contribution, new customers,
    return and service rate, stock-outs by day; store in a template
    for next year.

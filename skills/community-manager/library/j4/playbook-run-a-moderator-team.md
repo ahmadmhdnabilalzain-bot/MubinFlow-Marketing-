@@ -1,5 +1,7 @@
 # Playbook: set up and run a moderator team
 
+> Advice only: not a service we sell. Do not offer it.
+
 Verified: 2026-12-14
 
 Brief to hand-in. The input is a community above what one person can

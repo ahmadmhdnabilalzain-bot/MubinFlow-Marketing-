@@ -17,7 +17,9 @@ outdoor media and permits are in the out-of-home pack.
    seven words or fewer [S110].
 2. Letter height from distance. Sign-industry rule of thumb: 1 inch of
    letter height per 30 feet of legibility distance [S114]. In metric,
-   25.4 mm per 9.144 m is 2.78 mm of cap height per metre.
+   25.4 mm per 9.144 m is 2.78 mm of cap height per metre. This
+   is for billboards (about 3 mm); shop, site and vehicle signs take
+   25 mm per 3 m.
    - 150 m: 150 x 2.78 = 417 mm.
    - 180 m: 180 x 2.78 = 500 mm, so capitals of about 50 cm.
    - Arabic has finer joins and dots: add 20 per cent, so 600 mm

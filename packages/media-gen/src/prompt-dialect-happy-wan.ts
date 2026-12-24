@@ -27,6 +27,10 @@ function faults(s: FilmSpec, cs: Canon[]): Issue[] {
 export const happyWan: FilmDialect = {
   ...sheetB("happy-wan", (n) => `SHOT ${n} `, faults),
   unverified: false,
-  fields: (s) => ({ aspect_ratio: s.aspect, duration: s.seconds,
+  // an edit follows its source's shape and length, an extend its shape
+  fields: (s) => ({
+    ...(s.mode === "edit" || s.mode === "extend"
+      ? {} : { aspect_ratio: s.aspect }),
+    ...(s.mode === "edit" ? {} : { duration: s.seconds }),
     audio: s.sound.mode === "set" }),
 };

@@ -20,16 +20,17 @@ Time. Thresholds below are starting points [judgment].
 ## Starting windows
 
 - emergency: 15 minutes, any hour (phone route to the client contact).
-- complaint: first reply 60 minutes in duty hours, 4 hours out of
-  hours with a holding line; a date or a fix inside 24 hours.
-- buying intent: 60 minutes in duty hours for a service that loses the
-  customer to a rival; 4 hours for a considered purchase.
-- price or fact question: 2 hours in duty hours.
-- praise and mentions: 24 hours.
-- spam and abuse: 4 hours; sooner on a paid post, where the comment
-  sits under an advert people are paying to see.
-- law, medical, money: public line 60 minutes; hand-up 4 hours; the
+- every comment and DM on a channel we answer (ads management
+  service): first reply 15 minutes, any hour, from the client's reply
+  sheet. The longer times below are for the fix, not the reply.
+- complaint: first reply 15 minutes; a date or a fix inside 24 hours.
+- buying intent, price or fact question, praise: first reply 15
+  minutes.
+- spam and abuse: hide by rule within 15 minutes.
+- law, medical, money: public line 15 minutes; hand-up 4 hours; the
   person's answer is theirs to time.
+- WhatsApp is not answered by us: we send the person to the client's
+  WhatsApp or booking link.
 
 ## What "first response" means
 

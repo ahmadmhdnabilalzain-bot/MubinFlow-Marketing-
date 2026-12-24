@@ -30,7 +30,8 @@ client or its lawyer, the mail apps the client uses.
    Where the client has no host, say so and give a small inline-safe
    option; hosted images can be blocked until the reader allows them.
    Done when the signature reads fully with images off.
-3. Arabic block in its own table with `dir="rtl"` and the Arabic font
+3. Where the client chose Arabic, its block in its own table with `dir="rtl"`
+   and the Arabic font
    stack; the Latin block keeps `ltr`. Done when each block renders in
    its direction in all three apps below. Use the wrapper and the
    client table in [support tables](
@@ -62,12 +63,12 @@ client or its lawyer, the mail apps the client uses.
    client`.
 7. No tracking pixels and no tracked links: every link goes to its
    plain address. Done when the links are checked as plain.
-8. Test in Gmail, Outlook and Apple Mail; send a test to the client's own
-   test address, never to their customers. Done when a screenshot of each
-   is on file.
+8. Render the HTML and check the layout in code; we send no test mail.
+   Ask the client to send one to their own address in the apps they
+   use and report. Done when the render is on file and each app is
+   marked seen by the client or "not checked in that app".
 9. Deliver the HTML file with an install guide per mail app. Done when
-   the client has pasted it once with you watching, or the guide is
-   confirmed readable.
+   the guide is delivered; the client confirms the paste in the app.
 
 ## Decision points
 

@@ -14,15 +14,11 @@ Each step has its own audience, its own ad and its own exit:
    Exit: a video view of a set length, a profile or Page visit, a site
    visit [judgment].
 2. Proof: people who engaged or visited. Creative: a demo, a review, a
-   comparison or a creator clip. Window 30 days.
+   comparison. Window 30 days.
 3. Offer: product, service or booking-page visitors, and cart or form
    abandoners. Creative: the offer with a true deadline, price shown,
    what is included. Window 7 to 14 days for abandoners.
-4. Follow-up outside the ad: email or WhatsApp with consent on record, a
-   welcome note then a short sequence ([CRM and email
-   pack](../../crm-email-specialist/SKILL.md)). Counts only for people who
-   gave consent ([UAE angle](../uae.md)).
-5. Retain: buyers move to a separate upsell or repeat set; they leave
+4. Retain: buyers move to a separate upsell or repeat set; they leave
    every acquisition set at once.
 
 Rules [judgment]:

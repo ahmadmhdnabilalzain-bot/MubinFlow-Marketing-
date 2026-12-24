@@ -16,7 +16,7 @@
   ]},
   {"file":
    "adapter-today.md",
-   "hash":"64e10fdb9e",
+   "hash":"5f17a22cc1",
    "tags":[
    "read","call","page","refuses","address","category","google","list"
   ],"sections":[
@@ -210,10 +210,10 @@
   ]},
   {"file":
    "places-terms.md",
-   "hash":"1bca8229e9",
+   "hash":"03e46f9703",
    "tags":[
-   "places","content","reviews","terms","google","allows","attributing",
-   "client"
+   "places","content","terms","reviews","google","allows","maps",
+   "attributing"
   ],"sections":[
    [1,1,"Places terms: storing, showing and attributing"],
    [6,2,"Use this when"],
@@ -223,10 +223,10 @@
    [70,2,"Photos and reviews"],
    [84,2,"AI-powered summaries"],
    [92,2,"Training, ownership and commercial use"],
-   [104,2,"Failure modes"],
-   [111,2,"Read in the Terms themselves, 2026-12-14"],
-   [138,2,"Choosing"],
-   [150,2,"More traps"]
+   [101,2,"Failure modes"],
+   [108,2,"Read in the Terms themselves, 2026-12-14"],
+   [135,2,"Choosing"],
+   [147,2,"More traps"]
   ]},
   {"file":
    "places-text-search.md",
@@ -249,7 +249,7 @@
   ]},
   {"file":
    "places-types.md",
-   "hash":"3634913fe1",
+   "hash":"4945d8d94f",
    "tags":[
    "types","restaurant","table","places","primary","shopping","filter",
    "food"
@@ -387,20 +387,20 @@
   ]},
   {"file":
    "youtube-recipes.md",
-   "hash":"609e899251",
+   "hash":"e2e065b529",
    "tags":[
-   "films","view","channel","median","public","read","window","comments"
+   "films","view","channel","median","public","read","window","figures"
   ],"sections":[
    [1,1,"YouTube recipes: benchmarking a channel or a field"],
    [5,2,"Use this when"],
    [11,2,"1. One-channel snapshot"],
-   [31,2,"2. Compare a field of competitors"],
-   [45,2,"3. Cadence and consistency"],
-   [53,2,"4. Format and language mix"],
-   [64,2,"5. Reading a film that spiked"],
-   [73,2,"6. What the public API cannot tell you"],
-   [82,2,"7. The client's own channel"],
-   [88,2,"Failure modes"]
+   [33,2,"2. Compare a field of competitors"],
+   [47,2,"3. Cadence and consistency"],
+   [55,2,"4. Format and language mix"],
+   [66,2,"5. Reading a film that spiked"],
+   [75,2,"6. What the public API cannot tell you"],
+   [84,2,"7. The client's own channel"],
+   [90,2,"Failure modes"]
   ]},
   {"file":
    "youtube-search-comments.md",

@@ -23,9 +23,11 @@ licence rules from the client, platform labelling rules.
    shown as real customers, doctors or staff; evidence images
    (results, before and after); news-like scenes. Done when the use is
    recorded as background, texture, concept or edit.
-2. The tool is fixed: every generated picture is Nano Banana 3
-   through fal (owner, 4pc, 4ud, 4qi); the generation specialist runs
-   it. No other picture maker is used. No Arabic and no logo in any
+2. The tools are fixed: every generated picture is made through fal
+   with Nano Banana 3, Flux 3.1 or Muse Image 2, chosen by kind of
+   picture (Nano Banana 3 where parts are lifted out) (owner, 4pc,
+   4ud, 4qi); the generation specialist runs it. No other picture
+   maker is used. No Arabic and no logo in any
    image prompt (4qg, 4r).
 3. Write the prompt as a spec: subject, setting, composition and crop
    (leave a quiet area for text), lens and light, palette in colour
@@ -126,8 +128,9 @@ date read before acting.
 
 - Background, texture or concept image: generate, with the log. Not a
   logo, a real person shown as a customer, or an evidence picture.
-- The tool: Nano Banana 3 through fal, always; read its terms first.
-  Not a habit from the last job.
+- The tool: Nano Banana 3, Flux 3.1 or Muse Image 2 through fal,
+  chosen by kind of picture; read its terms first. Not a habit from
+  the last job.
 - Brand-consistent set: one reference image or style code and a
   pinned version. Not a fresh prompt each time.
 - A flawed picture: the repair route (crop, inpaint, rebuild,

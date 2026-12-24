@@ -52,7 +52,7 @@ spec (see [specify the print job](../f2/specify-the-print-job.md)).
 - Each governed fact has a named owner and a written confirmation.
 - No price in a technical tender volume; no unchecked claim; no
   claim of compliance or certification anywhere.
-- Both languages complete, tested at the longest real text.
+- Each chosen language complete, tested at the longest real text.
 
 ## Choosing
 
@@ -76,8 +76,9 @@ checked at `ppi`. Gate passed; the hand-in note lists the numbers.
 
 - Contrast: body text 4.5:1 or more, large text 3:1 [S7905]; the
   computed value is not rounded, so 4.499:1 fails [S7905].
-- Line length: 45 to 90 characters [S7908]; the 85 mm column at
-  9.5 pt in the catalogue example is checked with `cpl`.
+- Line length: 45 to 75 characters in print [judgment] (Butterick
+  allows to 90 [S7908]); the 85 mm column at 9.5 pt in the catalogue
+  example is checked with `cpl`.
 - Page count: a saddle-stitched book is a multiple of four, covers
   included [S17203]; the 32-page example is one.
 - Trap: a report whose page count grows by two after sign-off; the

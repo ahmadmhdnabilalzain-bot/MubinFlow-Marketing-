@@ -20,8 +20,8 @@ from "Account screens"; the choice from "Choosing".
   login is the most common source of account takeover in small
   builds. [judgment]
 - Build your own only when the three conditions hold: no platform
-  login fits, the client accepts the on-call duty, and a person who
-  has built one reviews it.
+  login fits, the client accepts the on-call duty, and an independent
+  security review by a second agent passes it.
 
 ## Passwords
 

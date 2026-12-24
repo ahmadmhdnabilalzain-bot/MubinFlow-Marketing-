@@ -7,6 +7,8 @@
 // capture's own measures, never from the model. Code compares (the
 // contract), so the verdict is the same whoever reads it. Everything
 // paid or live is a port: the capture and the judge are given in.
+import { EYE_QUESTION }
+  from "../../../../../tools/lib/eye-question.mjs";
 import {
   marketingFloorReskinAsk, marketingFloorReskins,
 } from "./floor-reskin";
@@ -148,7 +150,8 @@ export function marketingFloorTask(order: Entry[], kind: string,
     .map((f) => blindName(i, f)).join(", ")}`;
   const form = MARKETING_FLOOR_JUDGED.map((c) => `\"${c}\": n or null`)
     .join(", ");
-  return [`Four ${kind === "page" ? "web pages" : "landing-page pictures"}`
+  return [EYE_QUESTION,
+    `Four ${kind === "page" ? "web pages" : "landing-page pictures"}`
     + ", unlabelled; you are not told whose any is. Files by letter:",
   ...order.map(names), "Score each from 0 to 10 on these points, using "
     + `the words: ${MARKETING_FLOOR_JUDGED.join(", ")}. ${POINTS}Judge `

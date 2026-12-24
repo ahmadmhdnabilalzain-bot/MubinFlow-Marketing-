@@ -135,8 +135,8 @@ languages and check, with the machine Arabic check for the Arabic row:
    measured margin ([type-led-pieces.md](type-led-pieces.md)).
 4. Digits and currency in the client's order.
 5. Nothing in an unsafe zone ([platform-specs](../platform-specs/SKILL.md)).
-6. The piece read once aloud against the picture, in Arabic, by a
-   person: do the words land when the voice says them?
+6. An agent checks the Arabic sound: each word's time on the voice track
+   against the frame it appears; do they match?
 
 ## Failure modes
 

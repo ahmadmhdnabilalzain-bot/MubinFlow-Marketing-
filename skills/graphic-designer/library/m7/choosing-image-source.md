@@ -20,12 +20,13 @@ Ask what the picture must prove.
    photography. An invention cannot prove a real clinic or a real tin.
 2. Explain a process or an idea that has no photo: illustration or
    diagram.
-3. Mood or a scene that cannot be shot in budget: a Nano Banana 3
-   picture, finished by hand, with the brand's own product placed in
-   as a true photo.
+3. Mood or a scene with no real photograph: a generated picture
+   (one of the three fal models), finished by hand, with the brand's own
+   product placed in as a true photo.
 4. Name, number or offer is the content: type-led, no picture.
 
-Starting point: real people and products photographed, everything
+Starting point: real people and products from the client's own
+photographs, everything
 else free to choose. When to depart: the client's sector rules forbid
 it (a clinic's before and after; a food claim) and the compliance
 pack decides first.
@@ -36,7 +37,7 @@ pack decides first.
   buyer sees a different tin. Place the true photo into the scene.
 - AI for a person who is "the clinic's doctor": invented people read
   as the client's staff. Never.
-- Photography for a concept (trust, speed): a stock cliché; an
+- Photography for a concept (trust, speed): a cliché; an
   illustration or type holds it better.
 - Illustration for proof of quality: it asserts nothing about the
   real thing.
@@ -49,8 +50,8 @@ pack decides first.
   is held for now (4so).
 - Illustration: days per piece; reusable as a set; the style is the
   asset.
-- AI: minutes to generate, hours to finish; Nano Banana 3 through fal
-  only (4ud); read its terms for the tier in use.
+- AI: minutes to generate, hours to finish; Nano Banana 3, Flux 3.1
+  or Muse Image 2 through fal only (4ud); read its terms for the tier in use.
 - Type: the cheapest, and the hardest to do well.
 
 ## Test before you commit

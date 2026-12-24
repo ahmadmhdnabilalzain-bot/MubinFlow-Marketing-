@@ -4,9 +4,9 @@ Verified: 2026-12-06.
 
 Trigger: the client has confirmed the brief on the intake screen and
 accepted the terms of service on the terms screen. The product has no
-e-signed contract and no deposit: the terms screen records who
-accepted and when, and the card is charged for a period only when the
-client approves the plan. This playbook checks that scope, approver
+e-signed contract and no deposit: the full price is paid once the intake
+is complete, before any concept, and the terms screen records who accepted
+and when. This playbook checks that scope, approver
 and terms are on record before work starts. It never drafts, alters
 or interprets legal terms; wording, price and terms belong to the
 account manager and counsel.
@@ -16,9 +16,9 @@ when); the brief draft; the budgets set at set-up.
 
 ## What "start work" means
 
-- Before the terms are accepted: read the intake and draft the brief
+- Before payment and accepted terms: read the intake and draft the brief
   only. Ask for no access.
-- After the terms are accepted, before the plan is approved: take
+- After payment, before the plan is approved: take
   access through the link screen, read data, take the baseline. Change
   nothing in a client's account, publish nothing, spend nothing.
 - After the client approves the plan on the plan screen: the plan's
@@ -69,7 +69,7 @@ the document does not state reads "not stated"; never fill a gap with
 | Row | Proposal | Brief | Accepted terms |
 |---|---|---|---|
 | Service | "social media support" | not stated | not stated |
-| Posts a month | not stated | 8 | 12 |
+| Posts a month | not stated | 16 | 30 |
 | Languages | not stated | not stated | English only |
 | Rounds | not stated | not stated | not stated |
 

@@ -12,7 +12,8 @@ Verified: 2026-12-14; additions sourced 2026-12-16
 
 ## The widths
 
-320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px. [judgment]
+320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px, and 390, which
+the release check also runs. [judgment]
 The same eight are used by the page checks in `packages/site-judge`,
 so a finding here and a finding there name the same picture.
 
@@ -36,7 +37,7 @@ The eight are where you look, not where you switch.
 
 ## Steps
 
-1. **Render.** Full-page pictures at each width, English and Arabic,
+1. **Render.** Full-page pictures at each width, each order language,
    with fonts loaded and consent already answered, plus the first
    screen alone at each width. Use `site-judge slop` (it renders the
    eight widths unless `--no-widths`) where it is available; otherwise the
@@ -110,7 +111,7 @@ The eight are where you look, not where you switch.
 
 ## Choosing
 
-- **Eight widths, both languages** (this playbook): any page a client
+- **Eight widths, every order language** (this playbook): any page a client
   pays to promote, a configurator, a scroll story, a rebuilt home page.
   Does not fit an internal page nobody reaches from search or ads.
 - **Three widths (375, 768, 1280)**: a small change to a handed-on page
@@ -129,7 +130,7 @@ The eight are where you look, not where you switch.
 ## Quality gate
 
 Two full sets of pictures exist (before and after fixes), zero
-overflow at every width in both languages, and each first screen
+overflow at every width in every order language (5bf), and each first screen
 still says the idea. Anything not looked at is written UNVERIFIED in
 the `qa-report`, never passed.
 
@@ -149,5 +150,5 @@ the `qa-report`, never passed.
 
 ## Effort
 
-Twenty to forty minutes per page for both languages, including one
+Twenty to forty minutes per page for two languages, including one
 round of fixes. [judgment]

@@ -34,7 +34,7 @@ sheet and dieline, quantity from the client's quote.
    when a half-scale proof reads from the stated distance.
 5. Flyer or one-pager: one message, one action, one contact. Done when
    the action is a phone, a WhatsApp number or a QR, confirmed.
-6. Set both editions per the
+6. Set each chosen language's edition per the
    [bilingual playbook](set-the-bilingual-editions.md); back-to-back
    binding needs the printer's check on the spine. Done when the choice
    is recorded.
@@ -59,7 +59,7 @@ sheet and dieline, quantity from the client's quote.
 ## Quality gate
 
 Printer's sheet followed; dieline from the maker; text outside the cover
-zones; both languages complete; licence lines for every picture.
+zones; the chosen languages complete; licence lines for every picture.
 
 ## Output
 
@@ -81,8 +81,8 @@ a folder or roll-up: one day each beyond the shared layout.
 
 - One-page capability sheet: a cold enquiry answered in one view.
   Misfit: a meeting that needs the story, which takes a brochure.
-- Saddle-stitched 8 pages: a short brochure. Misfit: 48 or more
-  pages, which is perfect bound with spine width from the printer.
+- Saddle-stitched 8 pages: a short brochure. Misfit: over 48
+  pages, which takes the binding the printer's sheet confirms.
 - Folder with pocket: a tender or a client meeting. Misfit: a mailing,
   where weight and cost count.
 - Roll-up: an event stand. Misfit: a long-term sign; use a board.

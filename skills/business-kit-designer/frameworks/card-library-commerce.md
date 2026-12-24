@@ -26,11 +26,12 @@ readable (S12).
 - Seen: V1 elegant raised foil accents.
 
 ### R2 Packaging-insert square
-- Layout: square card, mark centred, a thank-you line, one handle.
+- Layout: square card, mark centred, one handle; no thank-you or
+  mood line.
 - Type and colour: one sans; two flat colours.
 - Stock and finish: 350 gsm soft-touch.
 - Says: part of the parcel. Not for: handing out at events.
-- Arabic: the thank-you line in both languages, stacked.
+- Arabic: a printed thank-you goes on the parcel insert, not the card.
 - Print: square size; check parcel fit before ordering.
 - Seen: V1 modern square layouts.
 
@@ -69,7 +70,7 @@ readable (S12).
 - Stock and finish: matt; no gloss over the code.
 - Says: easy to order. Not for: no live menu page.
 - Arabic: prompt in both languages.
-- Print: QR 20 mm up; scan test on two phones.
+- Print: QR at most 14 x 14 mm on a card; decode the proof in code.
 - Seen: V1 uncluttered QR code.
 
 ### F3 Kraft and a green accent
@@ -82,11 +83,12 @@ readable (S12).
 - Seen: V1 kraft stock menu cards.
 
 ### F4 Recipe or menu-taster back
-- Layout: back carries one dish line, front the name and address.
+- Layout: back carries one drawn or photographed dish (the client's),
+  front the name and address; no dish line on the card.
 - Type and colour: warm dark text on cream.
 - Stock and finish: uncoated 350 gsm.
 - Says: a taste of the kitchen. Not for: a changing menu.
-- Arabic: dish name in the Arabic the kitchen uses; confirm it.
+- Arabic: the card stays name and contacts in the chosen languages.
 - Print: contact text at 6.5 to 8.5 pt; cream stock lowers
   contrast, so darken ink.
 - Seen: V1 restaurants idea set.
@@ -150,7 +152,7 @@ readable (S12).
 ## Fitness and coaching
 
 ### G1 Strong mark, bold colour
-- Layout: large logo, one line, contacts on the back.
+- Layout: large logo, contacts on the back.
 - Type and colour: heavy sans; high-energy colour.
 - Stock and finish: 350 gsm matt, durable coating.
 - Says: power. Not for: restorative practice.
@@ -168,7 +170,7 @@ readable (S12).
 - Seen: V1 custom equipment silhouettes.
 
 ### G3 Soft palette for restorative work
-- Layout: pale face, wide margins, one line.
+- Layout: pale face, wide margins, name only.
 - Type and colour: light sans; sage or sand.
 - Stock and finish: textured natural stock.
 - Says: gentle. Not for: boot-camp brands.

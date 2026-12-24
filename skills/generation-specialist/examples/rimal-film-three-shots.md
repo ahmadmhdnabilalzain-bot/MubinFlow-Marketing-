@@ -81,7 +81,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - promptData:
   - Create a vertical photograph of a woman seen from behind, standing at
     a tall window at dusk, holding a small finjan cup in both hands.
-    She wears a plain closed black abaya and a plain black shayla. The
+    She wears a plain long-sleeved dark dress and a plain headscarf. The
     room is a modern living room with a low table; the city lights are
     soft and out of focus. Soft side light, shallow depth of field,
     natural colour, editorial style. Her face is not visible.

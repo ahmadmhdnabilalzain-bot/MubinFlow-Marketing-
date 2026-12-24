@@ -31,8 +31,8 @@ both languages, with the scene on top, is ahead of the field.
 ```html
 <html lang="ar" dir="rtl">
 <head>
-  <link rel="alternate" hreflang="ar-AE" href="https://example.ae/ar/">
-  <link rel="alternate" hreflang="en-AE" href="https://example.ae/en/">
+  <link rel="alternate" hreflang="ar" href="https://example.ae/ar/">
+  <link rel="alternate" hreflang="en" href="https://example.ae/en/">
   <link rel="alternate" hreflang="x-default" href="https://example.ae/en/">
 </head>
 <body>
@@ -48,7 +48,9 @@ both languages, with the scene on top, is ahead of the field.
 </html>
 ```
 
-(The `example.ae` addresses are placeholders, and `x-default` points to
+(Write `ar` and `en`; a region (`ar-AE`, `en-AE`) only where the page
+copy is written for the UAE alone. The `example.ae` addresses are placeholders,
+and `x-default` points to
 English only because the example is English-first; the rule for an
 Arabic-first site is in the bilingual playbook, step 8.) Each language
 version lists itself and all others, and `x-default` covers unmatched

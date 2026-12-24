@@ -1,5 +1,9 @@
 # Stage 3 scout, media providers: contents
 
+Since ruled: not used as a list of choices. Remotion is not used; films
+are Muse Video 2 or Happy Wan; pictures are Nano Banana 3, Flux 3.1 and
+Muse Image 2 via fal.
+
 Scout report for `docs/briefs/s3-scouts-3.md`. No recommendation, no
 ranking. Every fact carries a tag: `verified` = read on the page named
 on 2026-12-06; `reported` = secondary source; `not found: <where>`.

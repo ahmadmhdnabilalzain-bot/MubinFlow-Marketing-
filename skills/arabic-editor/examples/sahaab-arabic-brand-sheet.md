@@ -26,15 +26,16 @@ All names are fictional.
 - Channel: Instagram posts and stories.
 - Register: msa.
 - Where and why: Women aged 24 to 45 in Dubai follow the clinic for
-  advice in short lines; light Gulf vocabulary keeps it warm while the
-  medical terms stay in standard Arabic.
+  advice in short lines; short, warm Modern Standard lines keep it
+  close while the medical terms stay exact.
 - Sample line: بشرتك تستحق استشارة صحيحة قبل أي علاج (Your skin
   deserves the right consultation before any treatment).
 
-- Channel: WhatsApp bookings.
+- Channel: Direct-message replies.
 - Register: msa.
 - Where and why: Bookings arrive in short Gulf phrases and in English;
-  the reply matches the language and register the patient used.
+  the reply is Modern Standard Arabic or English, in the language the
+  patient used.
 - Sample line: يسعدنا حجز موعدك، هل يناسبك الأربعاء؟ (We are glad to
   book your appointment; does Wednesday suit you?).
 
@@ -161,6 +162,5 @@ All names are fictional.
 | `graphic-designer` | Set names, digits, marks as written | 2026-12-11 |
 | `social-media-manager` | Use register, tag and handle rules | 2026-12-11 |
 | `creative-director` | Hold the sheet as the Arabic rule | 2026-12-11 |
-| `crm-email-specialist` | Subject lines and address form | 2026-12-14 |
 | `ppc-specialist` | Ad text and prices as written | 2026-12-14 |
 | `account-manager` | Chase the clinic for the names | 2026-12-14 |

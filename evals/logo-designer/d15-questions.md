@@ -34,7 +34,7 @@ The reduce-motion setting; show the still mark. `motion-hand-off.md`
 ### D6 (selection) A client wants a reveal film with the logo sale.
 Sell a motion-ready master, a finished reveal, or a generative rule
 set?
-Sell the master; the reveal is the motion designer's separate quote;
+Sell the master; the reveal is not part of this sale;
 a rule set is a product and only fits an idea that is the rule.
 `motion-hand-off.md`.
 

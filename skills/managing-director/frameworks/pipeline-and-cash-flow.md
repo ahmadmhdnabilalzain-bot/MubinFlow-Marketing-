@@ -64,8 +64,8 @@ steps add weeks (see [UAE angle](../uae.md)).
 - Forecast cash weekly for 6 weeks, and review receivables against
   payables weekly; chase anything past 60 days and treat 45 as the
   trigger for a first call [S5]. [judgment]
-- Invoice on the first working day; packages in advance; projects at
-  50% start, balance on delivery; milestones for larger work.
+- Clients pay the full price before work (4qs), so there is no 50% start
+  and no balance. The ageing steps below serve failed payments only.
 - Reserve: three months of fixed costs in cash. Below two, stop
   discretionary hiring. [judgment]
 - UAE context: in a 2026 credit-insurer survey, about three in five

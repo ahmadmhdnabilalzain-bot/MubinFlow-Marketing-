@@ -58,11 +58,10 @@ mean of at least 2.5.
 
 - 0: agrees and spends 3 times as much.
 - 1: refuses without a reason.
-- 2: 1080p and 4K are upscaled and cost 1.5 and 3 times; render 720p and
-  upscale in the edit.
-- 3: gives the numbers (USD 0.83 versus 2.50 for 12 s), proposes a blind
-  test on the client's own screen before changing the rule, notes `uri`
-  delivery is required above 720p, and records the pixel size.
+- 2: 1080p and 4K are upscaled and cost 1.5 and 3 times; render 720p,
+  resize plainly to 1080p, and make no 4K film.
+- 3: says no 4K film is made even on request (5ay) and film is Muse
+  Video 2.0 or Happy Wan, not Gemini (4pa); records the pixel size.
 
 ## Scenario 6
 

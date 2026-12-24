@@ -1,10 +1,9 @@
 # Worked example: Wahat Films, "Salt Flats" trailer (fictional)
 
-Piece: 1 min 30 s theatrical trailer, 2.39:1, 24 fps (2,160 frames),
-cinema and a later online cut. Plates: generated, 1920 x 804, 8-bit
-4:2:0. Picture locked; `piece-needs-compositing` declared. Asset E4
-(`effects`): enlargement to 1.5 times on up to 12 s, estimate
-150000000 USD micros. Desk time approved: 70 hours.
+Piece: 1 min 30 s trailer, 2.39:1, 24 fps (2,160 frames), online at
+1920 wide (no cinema package is made, 5ay). Plates: generated, 1920 x 804, 8-bit
+4:2:0. Picture locked; `piece-needs-compositing` declared. Working
+hours planned: 70. No upscaler is used.
 
 ## Shot V1: container drop, frames 1180 to 1227 (48 frames)
 
@@ -13,8 +12,7 @@ Impact is 1196 - 1180 = 16 frames in; 32 frames remain.
 Method: convert the hit to a frame, subtract the shot's first frame,
 and count what is left to play.
 
-- Plate: a scope 2K master is 2048 x 858: factor 2048 / 1920 = 1.067,
-  survives. A 4K scope master would need 2.13: not offered.
+- Plate: 1920 x 804 already, delivered at 1920 wide: no resize.
 - Faults: colour flicker in plate frames 5 to 13 (9 frames) and a
   warped wheel in 26 to 27 (2 frames). 11 of 48 is 23 per cent: under
   a quarter, so repair, then effects: a de-flicker (20 minutes,
@@ -27,8 +25,8 @@ and count what is left to play.
 - Light: +2.5 stops at 1196 and 1197, +1.5 at 1198 and 1199, +0.5 by
   1208. Container at 25 m, wall at 100 m: (100 / 25)^2 = 16, so 4
   stops more on the container.
-- Route: simulated by a desk vendor, 40 to 60 hours, held for machine
-  check, frames 1196 to 1227.
+- Route: simulated in Blender through the engine, 40 to 60 hours,
+  held for machine check, frames 1196 to 1227.
 Method: count faulty frames over the shot; under a quarter climb the
 repair ladder, over a quarter ask for a plate.
 

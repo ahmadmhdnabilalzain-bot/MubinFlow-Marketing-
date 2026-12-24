@@ -21,7 +21,8 @@ firm may use, sources, and the reviewer who owns accuracy.
 1. Get consent first, in writing, for the name, logo, quote and every
    figure. No consent, no publication; an anonymous version says what
    was changed to hide the customer.
-2. Interview for the story: situation, the trigger that made them act,
+2. Ask in writing (we hold no calls) for the story: situation, the trigger that
+   made them act,
    the options they weighed, why they chose this firm, what went wrong,
    what changed, what is next. Done when there is a obstacle in the
    story; a case with none reads as an advertisement.
@@ -33,7 +34,7 @@ firm may use, sources, and the reviewer who owns accuracy.
    the situation, the choice, the work, the result, the quote, the next
    step. Done when the first 40 words hold customer, result and period.
 5. Use the customer's words in quotes, unpolished; cut, never invent.
-6. Write the Arabic as its own text if the customer sells in Arabic.
+6. If Arabic is asked for, write it as its own text.
 7. Send the draft to the customer for fact approval before release.
 
 ## White paper: steps

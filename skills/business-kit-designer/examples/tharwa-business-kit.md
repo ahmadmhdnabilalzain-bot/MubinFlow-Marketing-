@@ -25,7 +25,7 @@ shows both.
 ## Proofs
 
 - Business card: pass. Contacts matched to the data sheet; the Arabic
-  face read back at actual size; QR scanned on two phones.
+  face read back at actual size; QR decoded from the rendered proof.
 - Letterhead: pass. Styles hold in Word; fonts embedded; preflight saved.
 - Envelope: pending. The window position waits for the printer's sheet.
 - Compliment slip: pending. Waits for the envelope.

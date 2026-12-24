@@ -67,7 +67,7 @@ why. Do not change a design on a heatmap alone. [judgment]
 - **Recording rule (the one rule; others point here).** On any page
   with health, payment or identity fields, never record: no session
   recording, and no heatmap that captures field content. Use
-  tester-run sessions with consent, funnel data and the form's own
+  blind model runs on test data, funnel data and the form's own
   error counts instead. On every other page, record with all inputs
   masked by default and unmask nothing. The 20-session sample applies
   only to pages that pass this rule.
@@ -112,4 +112,5 @@ spaces, test again in Arabic; follow with two weeks of data.
   behaviour tools to explain it, and only with privacy rules in place.
 - **How long**: at least two weeks, one business cycle, before a win.
 - **Does not fit**: a page with too few visits to read a change; use
-  user testing instead ([user research](user-research-and-usability.md)).
+  blind model runs and the client's enquiry log instead, recruiting no
+  real people ([user research](user-research-and-usability.md)).

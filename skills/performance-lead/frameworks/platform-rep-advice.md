@@ -148,7 +148,7 @@ cheap; blind rejection is not.
 ## More traps
 
 - Taking the optimisation score as a goal.
-- Agreeing in the meeting; reply in writing with your conditions.
+- Agreeing on the spot; reply in writing with your conditions.
 - Letting the rep contact the client directly about budget.
 
 ## Failure modes

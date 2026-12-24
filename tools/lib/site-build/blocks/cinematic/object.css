@@ -7,8 +7,6 @@ justify-items:center}
 color-mix(in srgb,var(--accent) 35%,transparent),transparent)}
 .blk-object .bk-solid{max-width:66rem;
 transform:rotateX(16deg)}
-.blk-object .bk-ghost{display:none}
-.blk-object .bk-edge{display:none}
 .blk-object .bk-facts{text-align:center}
 @supports(animation-timeline:view()){
 @media(prefers-reduced-motion:no-preference){

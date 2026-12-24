@@ -1,5 +1,8 @@
 # Playbook: proposal, RFP and tender support
 
+Advice only: not a service we sell (we sell fixed services, with no proposals
+or tenders).
+
 Verified: 2026-12-10 (UAE tender facts marked [unverified] were not
 read at source).
 

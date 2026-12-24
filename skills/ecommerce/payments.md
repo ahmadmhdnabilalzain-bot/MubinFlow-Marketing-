@@ -33,7 +33,7 @@ Tabby's merchant page still says four interest-free payments or up to
 12 months, paid upfront, and quotes +33 per cent basket size and +18
 per cent conversion as its own claims; Tamara's says up to 24 payments
 and payment upfront. Shopify's UAE rates are unchanged. No gateway
-rate card was published on a page read today.
+rate card was published on a page read that day.
 
 ## Pay later: use and limits
 

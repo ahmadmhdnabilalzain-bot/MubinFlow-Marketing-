@@ -100,8 +100,8 @@ regulator governs [S67].
 - Before-and-after: the standard's conditions include the same
   individual, same conditions, no editing software, a no-guarantee
   statement and the risks in the same size type [S67]. Dubai's
-  regulator also reportedly told aesthetic clinics in August 2026 that
- edited images can bring disciplinary action [S68]. Agency working
+  Our judgement: assume edited images can bring disciplinary action (a
+  press report of such a warning, [S68], is not confirmed by us). Agency working
   rule for Sahaab [judgment]: before-and-after images are not used in
   paid media; organic use only when Dr Reem has signed off and the
   conditions in `healthcare-advertising.md` of the compliance pack
@@ -129,9 +129,8 @@ regulator governs [S67].
 1. **Superlatives**: replace with facts. "Abu Dhabi's highest-rated AC
    service" needs the ranking source, date and scope; otherwise "4.6
    from 540 Google reviews, Abu Dhabi, read on [date]".
-2. **Comparisons**: name no competitor without a like-for-like check
-   on file; prefer comparing with the alternative approach ("instead of
-   waiting all day").
+2. **Comparisons**: never name a rival; compare with the category or
+   the alternative approach ("instead of waiting all day"), with proof.
 3. **Guarantees**: say exactly what is guaranteed, for how long, how to
    claim, and what is excluded.
 4. **"Free"**: only if nothing is payable on the stated terms.

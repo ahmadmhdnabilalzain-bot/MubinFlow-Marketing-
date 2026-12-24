@@ -38,6 +38,8 @@ export const LIMITS: Record<Family, Limit> = {
     refs: { image: 20, video: 5, audio: 5, all: 30 } },
   "happy-wan": { softWords: 450, hardChars: 6000, basis: "ours",
     seconds: { min: 2, max: 45 },
+    // fal's list for text, image and reference (road page, 2026-12-23)
+    aspects: ["16:9", "9:16", "4:3", "3:4", "1:1", "21:9", "adaptive"],
     refs: { image: 50, video: 10, audio: 10, all: 70 } },
   "nano-banana": { softWords: 200, hardChars: 4000, basis: "ours",
     refs: { image: 14, video: 0, audio: 0, all: 14 } },

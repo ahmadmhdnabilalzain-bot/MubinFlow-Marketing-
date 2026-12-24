@@ -35,10 +35,10 @@ One page per language, not a translation of the other.
 
 ## Test
 
-Give six strangers ten lines, five on voice and five from a rival, and
-ask which sound like one person. At least five of six should group the
-brand lines together. Trap: a guide of adjectives ("friendly,
-professional") that any brand could sign.
+The client gives six strangers ten lines, five on voice and five from a rival,
+then asks which sound like one person. At least five of six should group the
+brand lines together. Trap: a guide of adjectives ("friendly, professional")
+that any brand could sign.
 
 ## Choosing
 

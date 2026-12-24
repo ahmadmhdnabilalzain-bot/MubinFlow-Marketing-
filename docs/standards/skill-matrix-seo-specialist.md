@@ -3,7 +3,7 @@
 Version 3, 2026-12-11 (round 58: a Taught in field per row, rows 20 to 24
 for taught work with no tool, Backed by and gaps read against the code
 now in `packages/site-audit`; no state changed, since no run was made.
-Version 2: audit 49, `docs/assessment/audit-49/web.md`).
+Version 2: audit 49; its file is not in the repository).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 shape is the one in `skill-matrix-web.md`; read its "How to read it".
@@ -104,8 +104,8 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
   searched, with volumes labelled as estimates.
 - Proof task: build the map for a fixture service business in the UAE with 40
   terms and a page for each cluster.
-- Measured by: the keyword map record test; the Arabic gate (4me)'s intent
-  check against live results pages.
+- Measured by: the keyword map record test; an automated reader's intent
+  check against live results pages; the Arabic gate (4me) for Arabic.
 - Pass line: every term has one intent and one target page; no two pages target
   one term; 0 volumes shown without a source and a date.
 - Taught in: `playbooks/keyword-research.md`, `frameworks/search-intent-
@@ -362,7 +362,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 
 ### S16. Links, digital PR and link risk
 
-- Mastery: earns links worth having in the Gulf, and finds and handles links
+- Mastery: earns links worth having in the UAE, and finds and handles links
   that could harm.
 - Proof task: audit a fixture link profile and write a pitch list.
 - Measured by: a backlink data source (not connected).
@@ -381,7 +381,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 - Mastery: shows where rivals win a search and what it would take to close it.
 - Proof task: compare a fixture site with three rivals on 30 terms.
 - Measured by: a rank and visibility source (not connected); an automated
-  Arabic gate (4me).
+  reader.
 - Pass line: every gap names the term, the rival page and the action; no figure
   without a source and a date.
 - Taught in: `playbooks/competitive-gap-analysis.md`, `assess-from-outside.md`
@@ -488,7 +488,7 @@ Built: 2 rows. Partly built: 13. Not built: 9. Rows: 24.
 ### S24. Digital PR and data studies
 
 - Mastery: plans a data study from the client's own data and pitches it,
-  with every send prepared for a person's release.
+  with every send prepared for the client's release; it sends nothing.
 - Proof task: plan a study from a fixture dataset and write the pitch list.
 - Measured by: the answer key against the playbook's gates.
 - Pass line: the finding is in the first two lines; the data is aggregated;

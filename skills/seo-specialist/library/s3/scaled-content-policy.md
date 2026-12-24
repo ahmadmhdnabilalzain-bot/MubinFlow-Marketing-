@@ -12,7 +12,7 @@ Verified: 2026-12-14.
 Decision rule: judge a batch by what each page gives a reader that no
 other page on the web or on the site gives, not by the tool used;
 release a batch only if every page passes the same test and a sample
-passes a human read.
+passes a second read.
 
 Map: the text from "What the policy says"; the test from "Batch test";
 release from "Release"; clean-up from "If a set is already live";
@@ -67,14 +67,15 @@ not ship [judgment].
    source or the client; a model can invent them. [S10201]
 6. Provenance: the page says who wrote or checked it where trust
    matters (health, money, law, safety).
-7. Language: Arabic written by a person or edited by the Arabic editor
-   as original text, not a machine pass of the English page; a bulk
+7. Language: Arabic written as original text and passed through the
+   Arabic gate (4me), not a machine pass of the English page; a bulk
    translation without added value is a named example. [S10200]
 8. Index fit: pages with nothing yet (no stock, no data) are `noindex`
    or absent until they have something.
 
-Run the sample read: 10 per cent of the batch, at least 8 pages, by a
-person who did not make them. Two weak pages in the sample means the
+Run the sample read: 10 per cent of the batch, at least 8 pages, by
+automated readers that did not make them; no person of ours is waited
+for. Two weak pages in the sample means the
 batch is fixed first.
 
 ## Release
@@ -127,7 +128,7 @@ treated by a spam or core update; see
   item and its data; index those with inventory ([pagination and
   URLs](../l6/pagination-and-urls.md)).
 - Translating 500 English posts into Arabic: do not run a bulk pass;
-  translate the 40 that earn, with an editor; the rest stay
+  write the 40 that earn in native Arabic; the rest stay
   English-only and are not indexed in Arabic.
 - A client who asks "will Google penalise AI?": the policy judges the
   value and the purpose; show the batch test.

@@ -22,8 +22,8 @@ real method. Model names, versions and prices in them are vendors' dated
 claims and are not used here. The owner's rule (`LEDGER.md` 4db) is that
 we never use cheap models, so the cheap-to-expensive model ladder in the
 compilation is not taken; the model choice is in `choose-the-model`.
-Films are made at the platform's delivery size, with no 4K unless the
-client's brief asks in writing (`LEDGER.md` 4dc).
+Films are made and delivered in 1080p or 720p only, with no 4K
+(`LEDGER.md` 4vz, 5ay).
 
 ## What we took, with where it came from
 
@@ -100,7 +100,7 @@ characters, consent rows for any real likeness, disclosure through
   173 to 208, published 28 Nov 2024. A survey with data to mid-2024.
 
 Not taken, by rule: low-cost tools and tiers (`LEDGER.md` 4db), 4K
-export defaults (4dc), and the superseded models.
+export defaults (5ay), and the superseded models.
 
 What was taken:
 

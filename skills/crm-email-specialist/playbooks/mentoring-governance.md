@@ -1,8 +1,10 @@
 # Playbook: mentoring, training and governance
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-10
 
-Trigger: a new junior joins the owned-channel team; a client's staff
+Trigger: a junior joins a client's owned-channel team; a client's staff
 will run sends or flows; a near-miss or incident shows a gap in habit;
 a client asks "who is allowed to do what".
 
@@ -12,9 +14,10 @@ the client's side.
 
 What the agent can and cannot do: it writes the plan, the materials,
 the exercises, the answer keys and the review notes, and it marks
-trainees' written work against the checklists. A person delivers any
-live session and sits beside a trainee. The agent says so in the plan
-and names the person. For hiring and a person's performance review,
+trainees' written work against the checklists. The client's own
+person delivers any live session and sits beside a trainee; no person
+of ours runs meetings or sessions. The agent says so in the plan and
+names the client's person. For hiring and a person's performance review,
 the client owns the decision; the agent supplies the
 criteria and evidence.
 
@@ -109,9 +112,9 @@ cent monthly discount is a pricing decision, not a send (capacity is
 Mailchimp flow, the pause button and the unsubscribe record, with a
 sandbox list of 20 staff addresses; an exercise with five seeded
 faults in a reminder sheet; a one-page Arabic and English rule sheet.
-Governance: Mariam drafts, Khalid releases; the account manager
+Governance: Mariam drafts, Khalid releases; Khalid
 reviews the first four sends; access review every quarter; change log
-in a shared sheet. The agency's person delivers the sessions; the
+in a shared sheet. The client's own person delivers the sessions; the
 agent supplies the material and marks the exercise.
 
 ## Quality gate

@@ -93,7 +93,7 @@
 - Title and description: title tag "Laser Hair Removal in Jumeirah, Dubai
   | Sahaab Skin Clinic"; meta description "Laser hair removal in
   Jumeirah, planned by a doctor. Book a consultation to have your skin
-  assessed and the plan and price explained first."
+  assessed, with the plan and price explained before you decide." (153)
 - Variant: `sah_c0305`; control; single version.
 
 ### sah_c0305_doc_ar_v1

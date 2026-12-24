@@ -65,9 +65,9 @@ the rule is:
   only with the same person, same conditions, no editing software,
   a no-guarantee statement, the risks in the same size type and
   written consent [S67]. It conditions the picture; it does not make
-  one proof of an effect. The regulator reportedly warned clinics
-  of action over edited images (The National, 3 September 2026,
-  not re-read) [S68].
+  one proof of an effect. Our judgement: assume edited images can
+  bring action (a press report of a warning, [S68], is not confirmed
+  by us).
 - Meta's health and wellness policy (23 July 2026) restricts
   before-and-after and outcome claims in ads [S13]; TikTok's
   misleading-content policy (November 2026) lists before-and-after

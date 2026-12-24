@@ -94,9 +94,9 @@ the client said, including "I will check".
   compliance.
 - Who approves the work for the client, and how they like to be
   reached.
-- Domain and hosting: what exists, who holds the login, what is still
-  to buy. Never ask for a password; use each platform's sharing
-  screen.
+- Domain and hosting: what exists and who holds them. We never host
+  and never sell domains: say what the client must buy and connect.
+  Never ask for a password; use each platform's sharing screen.
 - Anything the client says they will check: keep it as open.
 
 ## Uploads

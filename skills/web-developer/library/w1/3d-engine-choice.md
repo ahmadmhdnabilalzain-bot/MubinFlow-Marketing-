@@ -157,8 +157,9 @@ Spline exports code for vanilla JavaScript, three.js, React, Next.js and R3F;
 animations and events are enabled only in the vanilla and React exports, and
 it draws with WebGPU first and falls back to WebGL. [S518] Its runtime package
 carries no licence field and no licence file, so the agency treats it as
-unlicensed code: use it only where the owner has accepted that, and never as
-the default. [S529] [judgment] No-code hosts can carry real 3D: one write-up
+unlicensed code: prototypes only until the managing-director agent
+settles it, as [repos](repos-w1.md) says. [S529] [judgment] No-code hosts can
+carry real 3D: one write-up
 builds a Webflow page around a three.js terrain scene, with Blender models
 exported as glTF with Draco, GSAP animation and object storage for the files.
 [S523] A Spline scene is a good prototype to show a client; rebuild it in

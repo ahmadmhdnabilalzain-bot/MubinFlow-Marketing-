@@ -2,9 +2,8 @@
 
 Trigger: the terms are accepted and the scope and approver are
 checked (see [terms and scope check](contract-scope-handoff.md)).
-The product has no meeting step and no deposit step; a live kick-off,
-when the account manager holds one, is prepared by the
-[kick-off playbook](kickoff-meeting.md). The
+The product has no meeting step and no deposit step; the written kick-off
+note is prepared by the [kick-off playbook](kickoff-meeting.md). The
 client's first sitting is the set-up screen, and this playbook is the
 guide to it. Inputs: `proposal` when one exists, the client brief
 draft, the access checklist. Output: Parts A, B and D of the
@@ -36,14 +35,12 @@ client's release or sent through the account manager.
    make this a success by day 90", "what would worry you"), answered
    by reply or on the screen. Done when the client has them at least
    two working days before the set-up date.
-4. Day 3 and day 6: a reminder with the access status table (the
-   reminder message of the signed flow). Done when blockers have
-   names. On day 7 the account manager is told by inbox item.
-5. Messaging channel: WhatsApp is common for UAE contacts. Business
-   messages outside a 24-hour customer window must use approved
-   templates, and only users who opted in may be messaged [S44]. Ask
-   for opt-in and the preferred channel in the welcome. Done when the
-   preference is recorded.
+4. Every 24 hours while something is open: one reminder with the access
+   status table to the sign-up email (the reminder message of the signed
+   flow). Done when blockers have names. On day 7 the account manager is
+   told by inbox item.
+5. Channel: the product inbox and the sign-up email. No calls and no
+   WhatsApp messages from us.
 
 ## The set-up walk-through (Part B of the pack)
 
@@ -57,8 +54,8 @@ each step with the time it takes and what it ends with.
    and others budget. Ends with a figure and a cap for each.
 4. Link: press Connect for each platform the client ticked, say yes
    on the platform's own page and pick the assets. Ends with each
-   connected or blocked, with a reason. Skipped for the content
-   package.
+   connected or blocked, with a reason. A content package client
+   connects too, for posting and read-only numbers.
 5. Set-up, access: confirm each connected item on the checklist. Ends
    with each row connected, dated or blocked.
 6. Set-up, brand sheet: confirm the client's brand sheet. Ends with
@@ -88,9 +85,8 @@ sees both first, and the elder is never contacted by the agent.
    assumptions as assumptions and says that nothing starts until the
    named approver has said yes.
 
-Done when both pieces are drafted, the English gloss is complete,
-the contact is asked once whether the elder prefers the message by
-voice note or text, and the Arabic is checked by the Arabic-editor
+Done when both pieces are drafted, the English gloss is complete, the
+contact has both to pass on, and the Arabic is checked by the Arabic-editor
 pack's reader rather than by the agent alone.
 
 ## Relationship norms

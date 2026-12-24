@@ -1,4 +1,4 @@
-== call: draft, 45499 characters
+== call: draft, 45714 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
@@ -13,7 +13,7 @@ craft pages: skills/generation-specialist/frameworks/prompt-method.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
 whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
-== call: review, 38948 characters
+== call: review, 39029 characters
 craft pages: docs/benchmarks/makers/video-happy-wan.md
   docs/benchmarks/makers/video-happy-wan-road.md
   docs/benchmarks/makers/video-happy-wan-owner.md
@@ -24,7 +24,7 @@ craft pages: docs/benchmarks/makers/video-happy-wan.md
 whole docs/benchmarks/makers/video-happy-wan.md: yes
 whole docs/benchmarks/makers/video-happy-wan-road.md: yes
 whole docs/benchmarks/makers/video-happy-wan-owner.md: yes
-== call: adjust, 45601 characters
+== call: adjust, 45816 characters
 craft pages: skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
@@ -59,4 +59,4 @@ Our words, not theirs. `official` = the maker's or fal's page says it;
 - Official: each shot: who is there and where, facing and gaze, what
   they hold; the action in cause order wi
 == builder fields {"aspect_ratio":"9:16","duration":8,"audio":true}
-== fal plan {"endpoint":"alibaba/happy-wan/text-to-video","model":"happy_wan","fn":"text-to-video","body":{"prompt":"Medium shot. Camera: slow push-in. A baker in a plain white ...","duration":8,"resolution":"480p","aspect_ratio":"9:16","audio":true},"cost":400000,"uploads":[]}
+== fal plan {"endpoint":"alibaba/happy-wan/text-to-video","model":"happy_wan","fn":"text-to-video","body":{"prompt":"Medium shot. Camera: slow push-in. A baker in a plain white ...","duration":8,"resolution":"720p","aspect_ratio":"9:16","audio":true},"cost":800000,"uploads":[]}

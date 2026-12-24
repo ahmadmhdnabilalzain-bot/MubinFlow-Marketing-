@@ -1,5 +1,8 @@
 # Playbook: manage account health, retention and growth
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 ## Trigger
 
 Monthly (health score), quarterly (business review and `account-plan` refresh),

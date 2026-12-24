@@ -4,8 +4,9 @@ Verified: 2026-12-13
 
 ## When to use, and when not
 
-Use when a design or film uses a stock photo, vector, video or a
-typeface the agency did not make. Do not use for open-licence
+Use when a design or film uses a typeface the agency did not make, or
+stock material the client supplies (we use no stock photograph or
+video of our own). Do not use for open-licence
 fonts the pack's design files already name, or for generated
 images ([media generation](../../../media-generation/SKILL.md)).
 

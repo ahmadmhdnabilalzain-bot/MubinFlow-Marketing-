@@ -82,7 +82,7 @@ direction, not as a number [unverified].
   days of the client's own data [judgment]:
   - Working hours: first reply from the client's own team within 5
     minutes by WhatsApp or call; ceiling 15 minutes.
-  - Out of hours: an automatic WhatsApp acknowledgement within 1 minute
+  - Out of hours: the client's own automatic WhatsApp note within 1 minute
     naming the exact listing, room, car or slot the person asked
     about, and the time the client's team will reply (next morning, by 10:00).
   - Prayer, Friday and Ramadan hours move the rota, not the target;

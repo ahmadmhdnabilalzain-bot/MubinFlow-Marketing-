@@ -12,13 +12,13 @@
 
 Piece c0207, a 15-second air-conditioning spot for Abu Dhabi and Al Ain
 households; destination Instagram Reels and Stories, Arabic. Register
-from the brand sheet: formal Arabic (MSA) with one Gulf greeting, confirmed
-by the client's own reader (Mariam, dispatcher).
+from the brand sheet: formal Arabic (MSA); the client asked for no
+dialect.
 
-- V1. Line L1: "هلا والله… المكيّف ما يبرّد؟" (hala wallah, al-mukayyif
-  ma yebarrid; welcome... is the air conditioner not cooling?). Gulf
-  greeting then a Gulf question. Voice `voice-daleel-ar-02`, designed
-  from a Gulf-speech sample, no clone. Model `eleven_v4`; stability
+- V1. Line L1: "أهلاً… المكيّف لا يبرّد؟" (ahlan, al-mukayyif la
+  yubarrid; hello... is the air conditioner not cooling?). Formal Arabic
+  (MSA). Voice `voice-daleel-ar-02`, designed from a Modern Standard
+  sample, no clone. Model `eleven_v4`; stability
   0.6, similarity 0.75, style 0, speed 1.0; seed 7711. Asset A-v1.
   Start frame 15 (0.50 s), end 90 (3.00 s). Transcript check: equal.
   Right: generated voice on a paid plan, text owned by the client, no
@@ -32,8 +32,8 @@ by the client's own reader (Mariam, dispatcher).
   (8.50 s). Transcript check: equal after the remake. Right: as V1.
   `arabic-editor`: agree, 2027-05-10.
 - V3. Line L3: "دليل للصيانة المنزلية. اتصل الآن" (Daleel lis-siyana
-  al-manziliyya, ittasil al-an; Daleel Home Care, call now). White
-  dialect. Same voice and settings; seed 7711. The brand name "دليل" is
+  al-manziliyya, ittasil al-an; Daleel Home Care, call now). Formal
+  Arabic (MSA). Same voice and settings; seed 7711. The brand name "دليل" is
   in the pronunciation dictionary with its Arabic spelling, checked
   alone before the line. Asset A-v3. Start frame 345 (11.50 s), end 420
   (14.00 s). Transcript check: equal. Right: as V1. `arabic-editor`:
@@ -62,7 +62,7 @@ Count of accents: 3. Smallest gap between two accents: 4.9 s.
 ## Music
 
 Not applicable: the spot carries its mood on room tone and the voice. A
-track would compete with a Gulf voice that must be clear at low volume
+track would compete with a voice that must be clear at low volume
 on a phone; the brand sheet also asks for a plain register. A music
 bed was offered in the generation plan and dropped by the Director.
 
@@ -84,11 +84,8 @@ bed was offered in the generation plan and dropped by the Director.
 - Muted check: from the captions and frames the message reads "the
   air conditioner stopped; sixty technicians; call Daleel", equal to
   the story sentence.
-- notHeard: any person hearing the Gulf accent of V1 and V2 (the Scribe
-  transcript
-  stands in; accent not verified); the voice on a phone speaker at low volume;
-  E1's
-  rattle in earphones. Not heard by anyone at this version.
+- notHeard: the accent of V1 and V2 (accent not verified; the Scribe
+  transcript stands in); E1's rattle in earphones.
 
 ## Stems
 
@@ -108,8 +105,8 @@ Reference is the store place under c0207/snd/.
 
 | Item | Owner | Due |
 |---|---|---|
-| Voice test on V1 and V2: transcript, rating | `sound-designer` | 2027-05-12 |
-| Listen on a phone at low volume | Khalid, owner | 2027-05-12 |
+| Voice test on V1 and V2: transcript | `sound-designer` | 2027-05-12 |
+| Phone-fold read-back at low level | `sound-designer` | 2027-05-12 |
 
 ## Hand-off
 

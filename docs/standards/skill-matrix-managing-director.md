@@ -42,7 +42,8 @@ Built: 1 row. Partly built: 10. Not built: 1. Rows: 12.
   AED 10, with no margin of its own; packages by outcome; answers a
   discount request by changing the package, not the price.
 - Proof task: price a five-platform retainer from the sheet, then try
-  a discount request and a credit for added work.
+  a discount request and a request for added work (a new order, paid
+  first).
 - Measured by: engine proposal tests; evals scenario 1 and its rubric.
 - Pass line: price equals the owner's fixed price; any
   discount is refused by the engine (`no-discount`); the reply offers
@@ -84,13 +85,14 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
 
 ### MD03. Monthly review and account health
 
-- Mastery: reads money first, then margin, concentration, overdue
-  invoices and churn risk, and states what to do, not only the figures.
+- Mastery: reads money first, then margin, concentration and churn risk,
+  and states what to do, not only the figures. Work is paid before it
+  starts, so no invoice is chased.
 - Proof task: run the monthly review on the scorecard example and on a
-  fixture with an invoice at day 15.
+  fixture account with a falling score.
 - Measured by: engine health tests; evals scenario 3.
-- Pass line: a clean account scores 100 and opens nothing; an invoice
-  at day 15 opens an escalation whatever the score; rubric level 3.
+- Pass line: a clean account scores 100 and opens nothing; a low score
+  opens an escalation; rubric level 3.
 - Taught in: playbooks/monthly-agency-review.md, templates/agency-scorecard.md,
   examples/scorecard-example.md, checklists/monthly-review-checks.md,
   playbooks/client-report-review.md
@@ -104,7 +106,8 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   the task log (agency-flow, agency-load, agency-margin) and checks a
   written figure against them (agency-check, 3 test files, pass).
   No agent tool calls any of it: the agent writes figures it cannot
-  compute, and the check is not in the run.
+  compute, and the check is not in the run. The code still holds an
+  invoice chase at day 15, which paid-in-advance work makes idle.
 - Reference: Kaplan and Norton balanced scorecard; Maister utilisation.
 
 ### MD04. Pitch qualification and new business
@@ -115,7 +118,7 @@ playbooks/ai-package-pricing.md, frameworks/pricing-models.md,
   example, then have a second reader score both.
 - Measured by: evals rubric; the proposal checklist.
 - Pass line: rubric level 3 on both; the reply names what would change
-  the answer and offers a paid diagnostic; no free strategy sent.
+  the answer and names a service we sell; no free strategy sent.
 - Taught in: playbooks/win-new-business.md, frameworks/pitch-qualification.md,
   examples/decline-note-sahaab.md, frameworks/presenting-and-pitching.md
 - State: partly built
@@ -167,7 +170,7 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 ### MD07. Risk, pipeline and cash
 
 - Mastery: a risk register with owners, a pipeline weighted by stage,
-  a six-week cash forecast, chase dates fixed.
+  a six-week cash forecast, review dates fixed.
 - Proof task: build the register and cash view for the scorecard
   example and have a finance reader check the sums.
 - Measured by: the finance reader; no tool.
@@ -203,10 +206,10 @@ checklists/strategy-approval-checks.md, frameworks/quality-governance.md,
 
 ### MD09. Arabic and Emirati leadership
 
-- Mastery: runs a relationship in the Gulf register: who is in the
-  room, who decides, how to say no, how to present in both languages.
-- Proof task: write the client note for a Ramadan-week delay in both
-  languages and have a Gulf reader mark it.
+- Mastery: runs a relationship by written updates in the client's
+  language: who decides, how to say no, how to present. No meeting or call.
+- Proof task: write the client note for a Ramadan-week delay in English
+  and in formal Arabic and have a Gulf reader mark it.
 - Measured by: the Arabic gate (4me); engine Gulf calendar tests for dates.
 - Pass line: the reader accepts tone and terms with no change; dates
   and working days match the calendar test.

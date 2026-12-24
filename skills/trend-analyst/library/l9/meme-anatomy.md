@@ -62,7 +62,8 @@ uses a meme about a faith, a ruler or a tragedy.
   answer for serious brands.
 - Make an own-format meme: fits a client with a repeatable in-joke
   (a cafe's queue); does not fit a new brand with no followers.
-  Near alternative: a creator's own take (creator-trend-partnership).
+  Near alternative: a creator's own take (advice only;
+  see creator-trend-partnership).
 - Skip: fits any meme in saturation, irony or residue.
 - Rights check first: any meme that is a film or music clip; use
   rights-in-trends before the brief.

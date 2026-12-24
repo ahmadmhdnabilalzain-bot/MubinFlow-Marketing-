@@ -92,7 +92,7 @@ result.
     football highlight clips cut at the moment a ball looks like
     something else, then a self-check reminder. Seen: figures in
     section 2 are agency-reported. Learn: humour wins attention for a
-    grave subject; a person must check any health claim.
+    grave subject; every health claim must be checked.
     [S23]
    Basis: search result only.
 13. Toyota "Journey into Herstory" (cars, August 2024). Hook: streets

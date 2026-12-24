@@ -26,9 +26,9 @@ exists, `content-pillars`, the open calendar slots.
 3. Pick at most three ideas for the next two weeks; write each as a
    brief line with the hook, the format and the pillar. Done when each
    names the comments behind it.
-4. Close the loop: answer the people who asked, in a comment under the
-   new post ("you asked, here is the answer") where the response matrix
-   allows; this builds a two-way pattern the audience sees.
+4. Close the loop: answer the people who asked in the new post's caption
+   ("you asked, here is the answer"); comment replies belong to the ads
+   management service (4uo); this builds a two-way pattern the audience sees.
 5. Route non-content findings: a product or price issue goes to the
    Account Manager with the count; a regulated claim question goes
    to the client's expert; a crisis pattern goes to the crisis steps.
