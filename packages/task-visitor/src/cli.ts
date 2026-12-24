@@ -54,7 +54,7 @@ async function main() {
     session: doorSession(sdkSession(
       process.env["MARKETING_RUNNER_CLAUDE"]), { estimateUsd: 0.2,
       actions: ACTIONS }),
-    model: flag("--model") ?? "sonnet", out,
+    model: flag("--model") ?? "claude-sonnet-5-6", out,
     task: { words, goal: g, ...(flag("--start")
       ? { startPath: flag("--start")! } : {}) },
     ...(isUrl ? { url: target } : { dir: path.resolve(target) }),

@@ -8,6 +8,9 @@
 // generation loop (4ty; held while the review is held, 4ts); `'direct'`
 // is the sanctioned proof path (tools/fal-proof.mjs) and sends the
 // shot's own prompt. Run under tsx.
+import { compareBarDoor } from './film-bar-door.mjs';
+import { titlePorts } from './social-genfilm-title-ports.mjs';
+import { REEL } from './social-genfilm-shape.mjs';
 import { distinctFrames, measureRate } from './frame-measure.mjs';
 import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
@@ -70,7 +73,7 @@ const frameAt = (file, at, out) => ffmpeg(['-ss', String(at - 1 / FPS),
 /** The ffmpeg door: shots joined on the vertical canvas, a silent shot
  * given a silent track, every shot scaled to 1080 x 1920 at 24 fps. A
  * shot under 24 is refused: no frame is repeated to reach the rate. */
-export function joinShots(files, out) {
+export function joinShots(files, out, { width: w, height: h } = REEL) {
   for (const f of files) {
     const rate = rateOf(f);
     if (!(rate >= FPS - 0.05)) throw new Error(`${path.basename(f)} has `
@@ -78,8 +81,8 @@ export function joinShots(files, out) {
       + 'to reach the rate; make the shot again');
   }
   const inputs = files.flatMap((f) => ['-i', f]);
-  const parts = files.map((_f, i) => `[${i}:v]scale=1080:1920:force_`
-    + `original_aspect_ratio=increase,crop=1080:1920,fps=${FPS},setsar=1[v${i}]`
+  const parts = files.map((_f, i) => `[${i}:v]scale=${w}:${h}:force_`
+    + `original_aspect_ratio=increase,crop=${w}:${h},fps=${FPS},setsar=1[v${i}]`
     + `;[${i}:a]aresample=44100,aformat=channel_layouts=stereo[a${i}]`);
   const cat = files.map((_f, i) => `[v${i}][a${i}]`).join('')
     + `concat=n=${files.length}:v=1:a=1[v][a]`;
@@ -107,13 +110,17 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
   '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
 { encoding: 'utf8' }).stdout.trim() * 1;
 
+/** The words every plate prompt holds (given to its writer). */
+const PLATE = 'Editorial photograph, natural light, no text, no letters, '
+  + 'no logos, no people\'s faces.';
+
 /** The fal operation of one shot, planned and priced, nothing sent:
  * the start frame, the end frame, the tagged pictures and the voice go
  * in as uploads and are checked against the endpoint's schema (`m` is
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   end, refs, audio, source, sourceSeconds, size = '720p',
-  model = 'happy_wan', video }) {
+  model = 'happy_wan', video, ratio = '9:16' }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -137,7 +144,7 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   // no sound switch and calls an extension continue-video
   return m.planFalOp(model, muse && ext ? 'continue-video' : fn, { prompt,
     duration: secs, resolution: muse ? '720p' : size,
-    ...(ext ? {} : { aspect_ratio: '9:16' }),
+    ...(ext ? {} : { aspect_ratio: ratio }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
     ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
       ? { facts: { inputSeconds: secs } } : {}) });
@@ -190,32 +197,36 @@ export async function genFilmPorts(o) {
   };
   return {
     parts: partsPorts(o),
-    animatic: (shots, out) => vt.animatic(shots, out,
-      { width: 540, height: 960 }),
+    ...titlePorts(),
+    animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
+      { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),
     lastFrame: (f, out) => vt.lastFrame(f, out),
     frameAt: async (f, at, out) => frameAt(f, at, out),
-    join: async (files, out) => joinShots(files.map(withSound), out),
+    join: async (files, out, s) => joinShots(files.map(withSound), out, s),
     probe: async (f) => probe(f),
     rate: (f, holds) => measureRate('cinematic', f, holds),
     distinct: (f, until) => distinctFrames(f, until),
     looksReal: looksRealDoor(filmJudges(o)),
+    compareBar: compareBarDoor(filmJudges(o)),
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
-      const op = planned(m.planFalEndpoint(NB3, { prompt: `${prompt} `
-        + 'Editorial photograph, natural light, no text, no letters, no '
-        + 'logos, no people\'s faces.', aspect_ratio: ratio,
-      resolution: '2K', num_images: 1, output_format: 'png' },
-      { check, uploads: [] }));
-      const got = await send('social-film-plate', op);
-      return { bytes: Buffer.from(got.files[0]), standIn: false,
-        costUsd: got.cost / 1e6 };
+      const made = await loop('picture', prompt, async (text) => {
+        const op = planned(m.planFalEndpoint(NB3, { prompt: text,
+          aspect_ratio: ratio, resolution: '2K', num_images: 1,
+          output_format: 'png' }, { check, uploads: [] }));
+        const got = await send('social-film-plate', op);
+        const bytes = Buffer.from(got.files[0]);
+        return { content: bytes, bytes, files: [{ name: 'plate.png',
+          bytes }], note: 'the plate', costUsd: got.cost / 1e6 };
+      }, { model: 'nano_banana_3', fixed: [PLATE] });
+      return { bytes: made.bytes, standIn: false, costUsd: made.costUsd };
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
-    portrait: ({ look }) => metered('social-film-speaker', () =>
-      judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
+    portrait: ({ look, shape }) => metered('social-film-speaker', () =>
+      judgedPortrait({ look, shape, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
     /** The voice seat casts one voice from the live list (free reads),
      * for the character in the prepared list, and says why. */
@@ -256,13 +267,14 @@ export async function genFilmPorts(o) {
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
     async shot(a) {
+      const filmModel = a.model ?? 'happy_wan';
       return loop('film', a.prompt, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: filmModel });
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */
@@ -273,7 +285,7 @@ export async function genFilmPorts(o) {
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the clip made again', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: a.mode === 'restyle' ? 'muse_video_2_0' : 'happy_wan' });
     },
     /** The retry ladder (takes-ladder): the next step for a shot's
      * takes; the ceiling per shot is one dollar of takes. */
@@ -300,7 +312,7 @@ export async function genFilmPorts(o) {
       let spent = 0;
       const made = async (text) => {
         const sheet = { sheet: 1, kind: 'music', instrumental: true,
-          prompt: `${text} Instrumental only, no voice.` };
+          prompt: text };
         const got = await metered('social-film-score', () => elevenMusic
           .generate({ ...ctx(), key }, req, sheet));
         if (got.ok === false) throw new Error(got.message);
@@ -311,7 +323,8 @@ export async function genFilmPorts(o) {
       // the music producer's seat writes the prompt, the maker's guide
       // before it and before its judge (5aw)
       const bed = await loop('sound', prompt, made, {
-        model: MUSIC_MODELS[0], actions: ['music-sound'] });
+        model: MUSIC_MODELS[0], actions: ['music-sound'],
+        fixed: ['Instrumental only, no voice.'] });
       return { bytes: bed.bytes, costUsd: spent };
     } })),
     /** The completed scene read through the media-gen film lint (free,

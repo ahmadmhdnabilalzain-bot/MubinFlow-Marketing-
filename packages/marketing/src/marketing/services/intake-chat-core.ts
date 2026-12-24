@@ -42,13 +42,22 @@ import type {
   MarketingIntakeAgentInput, MarketingIntakeChatDeps,
 } from "./intake-chat-types";
 import { marketingKeepRecord } from "./survey-keep";
+import {
+  MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
+  type MarketingWatchVerdict,
+} from "./intake-chat-watch";
+import { marketingHeldLine } from "./intake-held-line";
 
 type State = MarketingIntakeChatState;
 type Turn = Awaited<ReturnType<MarketingIntakeChatDeps["agent"]>>;
 /** What one try of the loop holds, and what the gates say to do next:
  * try again, give up the loop, refuse for the facts, or go on. */
 type Run = { was: State; cur: State; notice: string | undefined;
-  sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[] };
+  sa: MarketingSocialAnswers | undefined; wrong: number; bad: string[];
+  /** Replies the watch has refused in this turn of the client. */
+  refused: number;
+  /** The watch, already reading beside the final review. */
+  reading?: Promise<MarketingWatchVerdict | Error> | undefined };
 type Go = "again" | "stop" | "refuse" | "on";
 
 /** What the agent last said: every part of a long reply. */
@@ -216,10 +225,42 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     return keep(product ? { ...next, product } : next, base);
   }
 
+  const ask = (r: Run, t: Turn, st: State) => d.watch!.read(
+    marketingWatchInput(st, t.say, r.refused > 0)).catch(asError);
+
+  /** The watch's reading of a reply that passed every other gate. */
+  async function watched(r: Run, t: Turn): Promise<Go | "safe"> {
+    if (!d.watch) return "on";
+    // read beside the review, on the guess that it says yes
+    const v = await (r.reading && r.cur.ready ? r.reading
+      : ask(r, t, r.cur));
+    if (v instanceof Error) {
+      r.notice = `the watcher failed: ${v.message}`; return "stop";
+    }
+    if (v.ok && !v.lost) return "on";
+    r.cur = { ...r.cur, ready: false };
+    r.notice = v.lost ? v.reason
+      : `your reply was not sent: ${v.reason}. Answer again.`;
+    return v.lost || ++r.refused > 1 ? "safe" : "again";
+  }
+
+  /** The honest line instead of the reply; kept and told. */
+  async function safely(r: Run, at: string, base: State | null) {
+    const why = r.notice ?? "";
+    const st = await marketingSafeRoad(d.watch!, r.cur,
+      why.replace(/^your reply was not sent: |\. Answer again\.$/g, ""), at);
+    return keep(st, base);
+  }
+
   /** No turn passed: the record is held, not ready, with the notice. */
   async function hold(r: Run, base: State | null) {
+    const at = await stamp(d.ports);
+    const last = r.cur.turns.at(-1);
+    const line = at && last?.from === "client" ? marketingWordTurns(
+      "agent" as const, marketingHeldLine(last.text), at) : [];
     const held = { ...r.cur, ready: false, notice: (r.notice
-      ?? "the agent gave no turn").slice(0, 1200) };
+      ?? "the agent gave no turn").slice(0, 1200),
+    turns: [...r.cur.turns, ...line] };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
   }
@@ -233,7 +274,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const st1 = now ? await marketingPrefillFromProfile(d.profile, st0, now)
       : st0;
     const r: Run = { was: st0, cur: st1, notice: st0.notice, sa: sw, wrong: 0,
-      bad: [] };
+      bad: [], refused: 0 };
     const files = marketingTurnFiles(st0);
     const known = await marketingProfileShown(d.profile, st1);
     for (let n = 0; n < (d.tries ?? 4); n++) {
@@ -247,7 +288,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         r.notice = `the agent failed: ${t.message}`.slice(0, 400);
         break;
       }
-      const go = await gates(r, t, at, files);
+      const passed = await gates(r, t, at, files);
+      const go = passed === "on" ? await watched(r, t) : passed;
+      if (go === "safe") return safely(r, at, base);
       if (go === "refuse") return refuseFacts(r.cur, r.bad, base);
       if (go === "stop") break;
       if (go === "on") return close(r, t, at, sw, base, secret);
@@ -261,6 +304,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const f = faults(r, t, files);
     if (f !== "on") return f;
     const k = await taken(r, t, at);
+    r.reading = k === "review" && d.watch
+      ? ask(r, t, { ...r.cur, ready: true }) : undefined;
     return k === "review" ? checked(r, at) : k;
   }
 
@@ -268,6 +313,9 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function open(client: string) {
     const held = await load(client);
     if (!held.ok) return marketingRefuse("no-chat", "no chat is open");
+    if (held.record.safeRoad) {
+      return marketingRefuse("safe-road", MARKETING_SAFE_ROAD);
+    }
     if (held.record.status !== "open") {
       return marketingRefuse("closed", "the client has confirmed");
     }

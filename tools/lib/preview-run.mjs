@@ -23,8 +23,9 @@ import {
 import { isLength, leftOut, trimPrompt } from './preview-trim.mjs';
 import { previewFactsOf } from './preview-facts.mjs';
 import { ownerFixOf, ownerJudges } from './judge-by.mjs';
-import { makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
+import { ENDPOINT, makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
+import { guidesText, secondReading } from './prompt-write.mjs';
 import { screensOf } from './preview-screens.mjs';
 
 /** A refused prompt gets one rewrite; a judge's fail, two remakes. */
@@ -82,14 +83,29 @@ function held(prompt, c, i) {
       leftOut: leftOut(prompt, cut) };
 }
 
-/** One prompt, written and held; a refusal is written again once with
- * its faults. { prompt } or { faults }; each call's cost is spent. */
+/** The held draft, read a second time against the maker's pages (4ty);
+ * only the words that pass are filed for payment (5bq). */
+async function reviewed(c, i, d, k, draft) {
+  const got = await secondReading({ maker: ENDPOINT, prompt: draft.prompt,
+    writerCallId: draft.callId, brief: draft.task, system: i.system,
+    ask: (q) => d.ask({ model: i.model, ...q }),
+    hold: (p) => held(p, c, i).faults });
+  spend(i, k, got.costUsd);
+  if (got.prompt) {
+    k.log.push(`--- after the second reading ---\n${got.prompt}\n`);
+  }
+  return got;
+}
+
+/** One prompt, written, held and read again; a refusal is written again
+ * once with its faults. { prompt } or { faults }; each cost is spent. */
 async function writePrompt(c, i, d, k) {
   let fix = k.fix;
   for (let n = 0; n <= REVISIONS.gate; n++) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
-    const r = await d.ask({ model: i.model, system: i.system, task });
+    const r = await d.ask({ model: i.model, system: i.system,
+      task: `${guidesText(ENDPOINT)}\n\n${task}` });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
     k.calls.writer += 1;
@@ -97,9 +113,11 @@ async function writePrompt(c, i, d, k) {
     k.log.push(`=== round ${k.round}, attempt ${n + 1} ===\n${h.prompt}\n${
       h.cut ? `(cut by code from ${h.cut[0]} to ${h.cut[1]} characters)\n`
         : ''}`);
-    if (h.faults.length === 0) return { prompt: h.prompt };
-    fix = [...k.fix, ...h.faults];
-    k.faults = h.faults;
+    const got = h.faults.length ? h : await reviewed(c, i, d, k,
+      { prompt: h.prompt, callId: r.callId, task });
+    if (!got.faults?.length) return { prompt: got.prompt };
+    fix = [...k.fix, ...got.faults];
+    k.faults = got.faults;
   }
   return { faults: k.faults };
 }

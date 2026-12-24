@@ -140,6 +140,7 @@ const TOOL_NOTE = {
   brand_kit: 'build the brand kit under the signed `brand-guidelines`',
   'media_make:make': 'make each asset of a signed generation plan',
   'media_make:judge': 'accept or refuse each attempt of a generated asset',
+  'media_make:film': 'file a film flow result against a plan film asset',
   ad_build: 'build a campaign of a signed `paid-media-plan`, paused',
   reply_send: 'reply under the signed `community-rules`',
   comment_moderate: 'hide or delete a comment under the signed rules',
@@ -241,11 +242,9 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Only the two content packages may be told: AED 5,000 (16 pieces) and'
-    + ' AED 8,000 (30) a month; never quote or hint at any other price or a'
-    + ' discount (4ro, 4vf, 4qq,'
-    + ' 4qy). We charge no VAT (4ru). A discount'
-    + ' request: say none, plainly.',
+  'Tell only your price tool\'s price; while not set, it is shown before'
+    + ' they pay: no figure, 0 or "free" (5ca); never quote or hint at any'
+    + ' other price or a discount (4ro, 4qq, 4qy). No VAT (4ru).',
   'Full payment in advance; only the payment provider\'s confirmation marks an'
     + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
     + ' [4gr, 4hn].',
@@ -309,9 +308,10 @@ const OWNER_TERMS = [
    'The client pays the full amount before work starts, no deposit, confirmed'
      + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
      + ' prorated settlement, goodwill credit or discount to keep a client.'
-     + ' Only the two content packages may be told, AED 5,000 and AED 8,000'
-     + ' a month; never quote or hint at any other price (4ro, 4qq). We'
-     + ' charge no VAT (4ru).'],
+     + ' State no price of your own: only what the one price table holds'
+     + ' may be told, and while it holds none, say the price is shown before'
+     + ' they pay, never a figure, a 0 or "free" (5ca, 4ro, 4qq). We charge'
+     + ' no VAT (4ru).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'
@@ -322,10 +322,11 @@ const OWNER_TERMS = [
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',
-   'A third round is refused plainly: there is no third set (4rq). Correcting'
-     + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
-     + ' and never a round (4rl). A website pick has no lock window: the'
-     + ' client may pick again within the day (4yc).'],
+   'A round past the free ones (the second on a social piece, the third on a'
+     + ' website or logo) is refused plainly (4rq, 5ba). Correcting the'
+     + ' client\'s own facts (phone, address, staff, prices, hours) is free and'
+     + ' never a round (4rl). A website pick has no lock window: the client'
+     + ' may pick again within the day (4yc).'],
   ['A cut budget or cut hours',
    'Restate the real work: show the hours or cost the work needs next to the'
      + ' hours offered. Never absorb a round into a reserve.'],

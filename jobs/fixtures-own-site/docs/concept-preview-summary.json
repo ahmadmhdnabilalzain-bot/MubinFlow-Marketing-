@@ -1,0 +1,15 @@
+{
+  "outcome": "awaiting owner",
+  "passed": 0,
+  "awaitingOwner": 5,
+  "total": 5,
+  "calls": {
+    "writer": 5,
+    "image": 5,
+    "judge": 0
+  },
+  "costUsd": 0.7612,
+  "estimateUsd": 1.8884,
+  "hardStopUsd": 5.6651,
+  "held": []
+}

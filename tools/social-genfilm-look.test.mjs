@@ -2,6 +2,7 @@
 // checked and completed with a camera move, a lens and the light before
 // any call is paid for; a hollow word is refused in words. Fake doors;
 // nothing is sent.
+import { wordNotes } from './lib/word-notes.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -46,18 +47,18 @@ test('what the writer already named is kept, never overwritten', () => {
   assert.match(lookOf('Close-up of the crumb').text, /85 mm lens/);
   assert.match(lookOf('The wide room at dawn').text, /24 mm lens/);
 });
-test('a hollow word is refused in words, free', () => {
+test('a hollow word is a note to the reader, not a refusal (5br)', () => {
   const found = bannedIn('A Cinematic, epic loaf; 4K; the words on a '
     + 'sign').map((b) => b.word);
   assert.deepEqual(found.sort(), ['4k', 'cinematic', 'epic',
     'the words']);
-  assert.match(lookRefusal('beautiful loaves')[0], /"beautiful".*genre/);
+  assert.deepEqual(lookRefusal('beautiful loaves'), []);
+  assert.ok(wordNotes('beautiful loaves', ['social-content'])
+    .some((n) => n.word === 'beautiful' && /filler/.test(n.why)));
   assert.deepEqual(lookRefusal('A tray of loaves in window light'), []);
   const bad = (f) => filmRefusal(f).join(' | ');
-  assert.match(bad({ shots: [{ scene: 'A cinematic tray', seconds: 3 }] }),
-    /shot 1: the scene holds "cinematic"/);
-  assert.match(bad({ shots: [{ scene: 'Loaves, subtitles below',
-    seconds: 3 }] }), /"subtitles"/);
+  assert.equal(bad({ shots: [{ scene: 'A cinematic tray',
+    seconds: 3 }] }), '');
   assert.deepEqual(filmRefusal(SPOKEN), []);
 });
 test('words that only look like a banned word are not refused', () => {

@@ -44,12 +44,9 @@ export const PLANTS = {
   "no-record": goodAnswer,
 };
 
-const IDS = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
-  haiku: "claude-haiku-5-5" };
-
 function fakeClaude(textOf) {
   return (_cmd, args) => {
-    const model = IDS[args[args.indexOf("--model") + 1]];
+    const model = args[args.indexOf("--model") + 1];
     const p = new EventEmitter();
     p.stdout = new PassThrough(); p.stderr = new PassThrough();
     let got = "";

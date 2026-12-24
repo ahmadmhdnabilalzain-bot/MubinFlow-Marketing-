@@ -51,7 +51,7 @@ async function replay(input, said) {
   await withSectorBar(() => ORDER, () => withUsage({ job: 'INT-test',
     step: 'assessment-website', role: 'web-developer', service: 'website',
     root }, () => doorSession(inner, { estimateUsd: 0.1 }).run({ system: 's',
-    first: 'f', model: 'claude-opus-5-5', tools: [], native: [],
+    first: 'f', model: 'claude-opus-5-6', tools: [], native: [],
     limits: {}, signal: new AbortController().signal,
     dispatch: async () => ({ answer: 'ok' }), emit: () => {} })));
   return readUsage(dir).at(-1).pool.worked;

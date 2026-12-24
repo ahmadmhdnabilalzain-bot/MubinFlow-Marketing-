@@ -175,7 +175,12 @@ export function stagedChatRules(
     + "Never write a \"Still to settle\" section: the system lists what "
     + "is unanswered. "
     + "When the client will check something, record it in the brief "
-    + "with who checks it and by when.", ""].filter((x) => x !== "")
+    + "with who checks it and by when.",
+    "Ask open questions that let the client talk and build on the answer; "
+    + "a yes-or-no only to confirm. Asked the price, answer at once: no "
+    + "price is set yet and they see it before paying anything; never a "
+    + "figure, a 0 or \"free\". Then carry on. A sign-in in the way: ask "
+    + "for screenshots, saying which and why.", ""].filter((x) => x !== "")
     .join("\n");
 }
 

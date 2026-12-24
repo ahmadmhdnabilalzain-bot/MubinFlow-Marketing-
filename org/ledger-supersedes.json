@@ -73,7 +73,8 @@
    ],
    "gone": [
     "only for Nano Banana 3",
-    "there is no other picture model"
+    "there is no other picture model",
+    "pictures are made only by Nano Banana 3"
    ],
    "why": "pictures may be Nano Banana 3, Flux 3.1 or Muse Image 2"
   },
@@ -90,13 +91,16 @@
   },
   "4uk": {
    "by": [
-    "4wn"
+    "4wn",
+    "5ca"
    ],
    "gone": [
     "pieces a week",
-    "a week \\(1 static"
+    "a week \\(1 static",
+    "AED 5,000",
+    "AED 8,000"
    ],
-   "why": "packages are 16 and 30 pieces a month"
+   "why": "packages are 16 and 30 pieces a month; no price is set yet"
   },
   "4bq": {
    "by": [
@@ -857,12 +861,18 @@
   },
   "4ph": {
    "by": [
-    "4pi"
+    "4pi",
+    "5by"
    ],
    "gone": [
-    "one of the 22"
+    "one of the 22",
+    "Ask the business sector first"
    ],
-   "why": "the sector list is open"
+   "why": "the sector list is open; no set first question",
+   "stands": [
+    "The order carries the business sector, in the client's own words; no",
+    "order moves on without it, and every later step reads it there."
+   ]
   },
   "4pl": {
    "by": [
@@ -1293,19 +1303,21 @@
   "4pj": {
    "by": [
     "4um",
-    "4vk"
+    "4vk",
+    "5by"
    ],
    "gone": [
     "\\bTRN\\b",
-    "asks set questions"
+    "asks set questions",
+    "order questions in stages"
    ],
-   "why": "questions follow the business; no TRN",
+   "why": "an open conversation, no set stages; no TRN",
    "stands": [
-    "Each service's order chat asks in stages, adding what the business",
-    "needs. Show permit numbers as given, never as a compliance claim;",
-    "offer three style directions when no sites are named, flag missing",
-    "assets, and wait for the client's \"Confirmed\" on the deliverable",
-    "list before building."
+    "Each service's order chat is an open talk led by the agent, asking",
+    "what this business needs. Show permit numbers as given, never as a",
+    "compliance claim; offer three style directions when no sites are",
+    "named, flag missing assets, and wait for the client's \"Confirmed\" on",
+    "the deliverable list before building."
    ]
   },
   "4ax": {
@@ -1563,6 +1575,39 @@
    ],
    "gone": "all",
    "why": "the hold is lifted; 4sm carries the condition"
+  },
+  "4lz": {
+   "by": [
+    "5by"
+   ],
+   "gone": [
+    "Ask first whether the client has a website"
+   ],
+   "why": "an open conversation has no set first question",
+   "stands": [
+    "Settle whether the client has a website, by looking or asking, before",
+    "any requirement is written."
+   ]
+  },
+  "4vf": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
+  },
+  "4wn": {
+   "by": [
+    "5ca"
+   ],
+   "gone": [
+    "AED 5,000",
+    "AED 8,000"
+   ],
+   "why": "no price is set until the builds are done"
   }
  },
  "noRule": {

@@ -40,7 +40,7 @@ test('a claim is checked against what was sent and written', () => {
 });
 
 test('the door records the checked claims, never the words', async () => {
-  const spec = { provider: 'anthropic', model: 'claude-opus-5-5',
+  const spec = { provider: 'anthropic', model: 'claude-opus-5-6',
     units: { tokensIn: 10, tokensOut: 5 } };
   const dir = path.join(root, 'internal', 'INT-test');
   fs.mkdirSync(dir, { recursive: true });

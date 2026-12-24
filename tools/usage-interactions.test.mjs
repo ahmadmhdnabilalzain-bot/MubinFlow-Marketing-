@@ -7,6 +7,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, test } from "node:test";
+import { fileStandIn } from "./lib/prompt-record-testkit.mjs";
 import { priceRow, rowModel } from "./lib/usage-meter.mjs";
 import {
   gatedFetch, readUsage, readUsageRaw, withUsage, writeCap,
@@ -35,6 +36,10 @@ beforeEach(() => {
   dir = path.join(root, "internal", "INT-ix");
   fs.mkdirSync(dir, { recursive: true });
   writeCap(dir, 2);
+  // the two prompts these calls send, as the writer's records hold them
+  for (const words of ["x".repeat(400), "a still life"]) {
+    fileStandIn(words, "gemini-nano-banana-3");
+  }
 });
 afterEach(() => { globalThis.fetch = real; });
 

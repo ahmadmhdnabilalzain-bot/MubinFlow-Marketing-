@@ -1,8 +1,8 @@
 # Plain-word intake: clients who are not marketers
 
-> Prices (4ro, 4vf): tell only the two content packages below. Every other
-> price is held. Payment is in full in advance, no deposit; nobody sets or
-> adjusts a price by hand.
+> Prices (5ca): no price is set yet. State no figure, no 0 and never
+> "free", the two content packages included. Asked, say at once that the
+> price is shown before anything is paid. Payment is in full in advance.
 
 Use when the client is a business owner, not a marketer (most are,
 LEDGER 4fy). Do not use to skip a number the work cannot start
@@ -62,9 +62,11 @@ The packages are not offered at intake. For a social-media client the
 two packages are shown last on the order, after the study (the account
 manager's recommendation). If the client asks at intake, name them in
 plain words: package 1, 16 pieces a month (4 static posts, 4
-carousels, 4 motion reels and 4 cinematic reels), AED 5,000; package
+carousels, 4 motion reels and 4 cinematic reels); package
 2, 30 pieces a month (6 static posts, 8 carousels and 16 videos, 8
-motion and 8 cinematic unless he picks otherwise), AED 8,000; both
+motion and 8 cinematic unless he picks otherwise). For a price, give
+only what your price tool gives; while it says not set, say the price is
+shown before they pay, never a figure, a 0 or "free". Both are
 billed monthly and paid in full in advance, no VAT is charged. Every
 piece is also shared as a story. The ads management service is a
 separate service with its own form; its price is not told.

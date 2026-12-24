@@ -48,7 +48,7 @@ for (const [lang, other] of [['ar', 'en'], ['en', 'ar']]) {
 test("5bf: replay, the owner's order plans as before, both languages",
   () => {
     const order = JSON.parse(fs.readFileSync(
-      new URL('../jobs/mubinflow-ae-site/order.json', import.meta.url)));
+      new URL('../jobs/fixtures-own-site/order.json', import.meta.url)));
     const plan = sitePlanOf(docOf(order, 'website-brief'),
       docOf(order, 'website-copy'));
     assert.deepEqual(plan.faults, []);

@@ -68,6 +68,10 @@ export function wholeOfferFaults(c, suite, features = {}) {
       top[0][0]}); it must present the whole offer (4xr)`);
   }
   for (const s of sentences(`${head}\n${story}`)) {
+    // a sentence with features of two products speaks of the family
+    if (Object.values(features).filter((p) => hits(s, p) > 0).length > 1
+      || new RegExp(`\\beach work in\\b|\\bsector by sector\\b`, 'i')
+        .test(s)) continue;
     for (const [p, pats] of Object.entries(features)) {
       if (hits(s, pats) === 0) continue;
       if (CLAIM.test(s) && named(s, [p]).length === 0) {

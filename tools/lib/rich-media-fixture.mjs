@@ -15,6 +15,8 @@ export function addLive3d(orderFile, site) {
     role: 'web-designer', richMedia: LIVE_RICH });
   fs.writeFileSync(orderFile, JSON.stringify(order));
   fs.writeFileSync(path.join(site, 'js', 'scene.js'),
-    "document.querySelector('canvas')?.getContext('webgl2');\n");
+    "document.querySelector('canvas')?.getContext('webgl2');\n"
+    + "loader.load('product.glb');\n");
+  fs.writeFileSync(path.join(site, 'product.glb'), 'a supplied model');
   writePlan(order, site);
 }

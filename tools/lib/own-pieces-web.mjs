@@ -15,12 +15,14 @@ export const BLOCK_SHOWS = {
     + 'webcam-grid blur-lens-effects distort-effects distort-feedback '
     + 'clip-reveal clip-scrub path-scrub scroll-hscroll scroll-pin '
     + 'fx-piece atmos-hero hero feature-story testimonials'),
-  ...all('light, colour, sky, land, fluid or particles', 'bg-liquid '
-    + 'bg-retro env-scene fluid-ink electric glow-surfaces post-grade '
+  ...all('light, colour or particles; a picture under it where it moves',
+    'bg-retro electric glow-surfaces post-grade '
     + 'scene-events scene-sequence scene-variables particle-form '
     + 'shader-author-loop shader-extra shader-fabric shader-light '
     + 'shader-lines shader-particles shader-pattern shader-ripples '
-    + 'shader-sky shader-solid shader-vortex shader-water shader-waves'),
+    + 'shader-vortex shader-waves'),
+  ...all('refused: it draws a liquid, a scene or a solid thing',
+    'bg-liquid env-scene fluid-ink shader-sky shader-solid shader-water'),
   ...all('type, layout and interface', 'bento-grid compare-table '
     + 'contact-bar contact-location cursor-piece faq keys-scroll '
     + 'live-cursors marquee micro-tactile msdf-text nav-fx open-hours '
@@ -36,8 +38,8 @@ export const BLOCK_SHOWS = {
 /** Cursors that stay: type, dots, lines and light. */
 export const KEPT_CURSORS = ('aero-arrow custom-pointer bit-arrow ghost '
   + 'silky swirl stardust pixel-trail dot-trail text-flag click-burst '
-  + 'shockwave flashlight particle-web rope squish cloth fluid-smoke '
-  + 'ink-fluid ascii-field magnet-lines dot-grid-warp crosshair dot-ring '
+  + 'shockwave flashlight particle-web rope squish cloth ascii-field '
+  + 'magnet-lines dot-grid-warp crosshair dot-ring '
   + 'figma magnetic liquid-glass liquid-glass-trail variable-type')
   .split(' ');
 
@@ -51,10 +53,11 @@ export const STARTER_SHOWS = {
     + 'domgl-starter kinetic-starter micro-starter'),
 };
 
-/** Environment worlds a page may place; the rest are in the drawn
- * values and refused. */
-export const WORLD_SHOWS = all('sky, water and land', 'sky coast dunes '
-  + 'terrain');
+/** Environment worlds: every one is a scene drawn in code, so none is
+ * placed (5bc). */
+export const WORLD_SHOWS = all('refused: a scene drawn in code', 'sky coast '
+  + 'dunes terrain interior abstract skyline studio arcade oasis creek fort '
+  + 'gallery');
 
 /** Effect names by what each may show; the drawn ones are refused. */
 export const EFFECT_SHOWS = {

@@ -1,0 +1,42 @@
+{
+ "name": "about-founder-2",
+ "keep": false,
+ "why": "It names the brand alone, which this site never does: name the founder and the company only, or say \"our products\".",
+ "from": {
+  "en": "## Our founder\n\nAhmad Alzain founded QuotesDone Technologies, the Dubai company that MubinFlow belongs to, and he leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in systems engineering, technical sales and procurement in the UAE and the wider region.",
+  "ar": "## مؤسس الشركة\n\nأحمد الزين هو مؤسس QuotesDone Technologies، وهي الشركة التي يتبع لها MubinFlow ومقرها دبي، ويتولى قيادة منتجاتها. وهو حاصل على بكالوريوس الهندسة في الإلكترونيات والاتصالات، وأمضى قرابة عشر سنوات في هندسة الأنظمة والمبيعات التقنية والمشتريات في دولة الإمارات والمنطقة الأوسع."
+ },
+ "words": [
+  35,
+  70
+ ],
+ "facts": {
+  "founder": "Ahmad Alzain",
+  "founderInArabic": "أحمد الزين",
+  "title": "Founder, QuotesDone Technologies",
+  "published": "Ahmad Alzain founded QuotesDone Technologies and leads its products. He holds a B.Eng in Electronics and Communication and spent close to a decade in the UAE and the wider Middle East in systems engineering, technical sales and procurement."
+ },
+ "must": {
+  "en": [
+   "Ahmad Alzain",
+   "founded QuotesDone Technologies"
+  ],
+  "ar": [
+   "أحمد الزين",
+   "QuotesDone Technologies"
+  ]
+ },
+ "never": [
+  "DJ",
+  "music",
+  "established",
+  "since",
+  "award",
+  "leading",
+  "expert",
+  "موسيق"
+ ],
+ "by": "MubinFlow owner",
+ "said": "A short founder passage on the About page, from the facts on the company page (23 December 2026)",
+ "brand": "MubinFlow"
+}

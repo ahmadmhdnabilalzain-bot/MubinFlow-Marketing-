@@ -10,9 +10,9 @@ import { CLIENT, freshDb, host } from "./kit";
 
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "sp-")),
   "prices.json");
-// the owner's own file: the two content packages (LEDGER 4vf)
-fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "texts",
-  "prices.json"), PRICES);
+// frozen test prices for the two content packages (4vf, 5ca)
+fs.copyFileSync(path.join(__dirname, "..", "..", "signup", "tests",
+  "fixtures", "prices.json"), PRICES);
 
 /** A client with a sign-up order for the content package, its brief. */
 export async function world(opts: { brief?: boolean; pay?: boolean;

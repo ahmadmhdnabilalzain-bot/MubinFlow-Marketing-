@@ -71,6 +71,8 @@ const W: Record<string, Record<L, string>> = {
     ar: T("arabic-dialect") },
   send: { en: "Save", ar: T("save") },
   price: { en: "Your price", ar: T("your-price") },
+  priceLater: { en: "The price is shown before you pay.",
+    ar: T("price-later") },
   month: { en: "a month, paid in advance", ar: T("a-month-paid-in-advance") },
   pay: { en: "Pay now", ar: T("pay-now") },
   payWait: { en: "You can pay once your brief is confirmed.",
@@ -186,15 +188,15 @@ export default async function SocialStart({ searchParams }:
         <CardHeader title={w("done")} hint={w("doneBody")} />
         {cost(picked) ? <p className="mt-3" data-testid="price">
           {w("price")}: <b dir="ltr">{cost(picked)}</b> {w("month")}</p>
-          : null}
-        {cost(picked) ? payable ? <form action={startPayment}
+          : <p className="mt-3" data-testid="price-later">
+            {w("priceLater")}</p>}
+        {payable ? <form action={startPayment}
           className="mt-3" data-testid="pay">
           <input type="hidden" name="client" value={seat.client ?? ""} />
           <input type="hidden" name="order" value={order} />
           <Button type="submit" size="lg" block>{w("pay")}</Button></form>
-          : <p className="app-t-small mt-2" data-testid="pay-wait">
-            {w("payWait")}</p>
-            : null}
+          : cost(picked) ? <p className="app-t-small mt-2"
+            data-testid="pay-wait">{w("payWait")}</p> : null}
         <Button asChild variant="secondary" className="mt-3">
           <Link data-testid="chat-link"
             href="/client/chat?service=social-content">
@@ -251,7 +253,8 @@ export default async function SocialStart({ searchParams }:
             {PACKAGES.map(([k, n]) => <p key={k} id={`price-${k}`}
               data-picked={String(picked) === k ? "1" : undefined}>
               {n[lang]}: <b dir="ltr">{cost(Number(k))}</b>{" "}
-              {w("month")}</p>)}</div> : null}
+              {w("month")}</p>)}</div>
+            : <p data-testid="price-later">{w("priceLater")}</p>}
           {offer ? <fieldset className="grid gap-2"
             data-testid="first-day-field">
             <legend className="app-t-h3">{fd("")}</legend>

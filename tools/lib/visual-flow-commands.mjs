@@ -6,6 +6,8 @@ import { nextStep } from './brand-source.mjs';
 import { deliveryCommand } from './delivery-dispatch.mjs';
 import { holdProblems } from './order-holds.mjs';
 import { readText } from './read-text.mjs';
+import { profileRefusals } from './order-profile.mjs';
+import { refuse } from './make-util.mjs';
 
 /** A command's module is loaded when the command is run: the owner's
  * signing waits for what signing needs and nothing else (the whole tool
@@ -21,6 +23,8 @@ const barCompareCommand = from('./sector-bar-command.mjs',
 const cardsPreviewCommand = from('./card-preview-command.mjs',
   'cardsPreviewCommand');
 const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
+const screenChoiceCommand = from('./screen-choice-command.mjs',
+  'screenChoiceCommand');
 const cardsExpandCommand = from('./cards-expand-command.mjs',
   'cardsExpandCommand');
 const clientCommand = from('./client-flow-commands.mjs', 'clientCommand');
@@ -95,6 +99,8 @@ const COMMANDS = {
     { read: flow.read }),
   'cards-preview': ({ file, opts, flow }) => cardsPreviewCommand(file, opts,
     { read: flow.read }),
+  'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
+    { read: flow.read }),
   'cards-expand': ({ file, opts, flow }) => {
     const { step: _s, build: _b, ...deps } = flow;
     return cardsExpandCommand(file, opts, deps);
@@ -129,9 +135,16 @@ const COMMANDS = {
     opts),
 };
 
+const PAID = new Set(['make', 'council', 'cards', 'cards-expand']);
+
 export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
+  }
+  // 4zq: no paid step while the profile lacks what the order holds
+  if (PAID.has(cmd)) {
+    const lacks = profileRefusals(flow.read(file));
+    if (lacks.length > 0) return refuse(lacks);
   }
   await COMMANDS[cmd]({ cmd, file, rec, opts, flow });
 }

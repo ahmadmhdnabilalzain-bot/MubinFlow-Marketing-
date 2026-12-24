@@ -21,7 +21,7 @@ describe("a Claude council seat sitting as a Gemini agent (4mn, 4mu)", () => {
         "../src/council-member");
       let n = 0;
       const m = marketingClaudeCouncilMember({ id: "claude-sonnet",
-        agent: "creative-director", model: "claude-sonnet-5-5",
+        agent: "creative-director", model: "claude-sonnet-5-6",
         root: ROOT, client: "demo-bakery", clock,
         ids: () => `00000000-0000-4000-8000-${(n += 1).toString(16)
           .padStart(12, "0")}`,
@@ -31,7 +31,7 @@ describe("a Claude council seat sitting as a Gemini agent (4mn, 4mu)", () => {
         signal: new AbortController().signal } as never);
       expect(a.text).toContain("ok");
       expect(seen.length).toBeGreaterThan(0);
-      expect(seen.every((r) => r.model === "claude-sonnet-5-5")).toBe(true);
+      expect(seen.every((r) => r.model === "claude-sonnet-5-6")).toBe(true);
       expect(gemini).not.toHaveBeenCalled();
     });
 });

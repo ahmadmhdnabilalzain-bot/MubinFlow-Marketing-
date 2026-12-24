@@ -4,6 +4,9 @@
 // them. A value of a secret is never in it. `parseConfig` checks it;
 // `buildHost` (build.ts) turns it into the host.
 import { z } from "zod";
+
+/** The models the app may run on: the agents' own pair. */
+const PAIR = ["claude-sonnet-5-6", "claude-opus-5-6"] as const;
 import { WorkspaceConfigSchema } from "./workspace-config";
 
 /** The seven platform connectors, by the name of their package. */
@@ -85,8 +88,8 @@ export const HostConfigSchema = z.strictObject({
   vendors: z.strictObject({
     /** The agents' model: the metered interface when its key opens. */
     model: Vendor.extend({ tier: z.enum(["start", "build", "scale"])
-      .default("start"), name: z.string().default("claude-fable-5-2") })
-      .default({ on: false, tier: "start", name: "claude-fable-5-2" }),
+      .default("start"), name: z.enum(PAIR).default("claude-sonnet-5-6") })
+      .default({ on: false, tier: "start", name: "claude-sonnet-5-6" }),
     media: z.strictObject({ google: Vendor.optional(),
       fal: Vendor.optional(),
       /** `musicPlanInPlace`: the plan covers client music. */
@@ -119,7 +122,7 @@ export const HostConfigSchema = z.strictObject({
       agencyAccountIds: z.array(z.string().min(1)).default([]) })
       .default({ on: false, live: false, agencyAccountIds: [] }),
   }).default({ model: { on: false, tier: "start",
-    name: "claude-fable-5-2" }, media: {},
+    name: "claude-sonnet-5-6" }, media: {},
   publicProvider: { on: false }, google: { on: false },
   stripe: { on: false },
   zernio: { on: false, live: false, agencyAccountIds: [] } }),
