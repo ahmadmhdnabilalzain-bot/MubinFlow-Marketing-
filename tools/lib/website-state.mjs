@@ -43,8 +43,7 @@ export function stateOf(order, floorReady = true) {
   // the brief is confirmed
   if (CONCEPT_STEPS.includes(flow) && paymentOwed(order)) {
     step = askProblems(order).length === 0 ? 'payment' : 'brief-confirm';
-    const seq = sequenceOf(order);
-    return { step, ahead: seq.slice(seq.indexOf(step) + 1) };
+    return { step, ahead: aheadOf(order, step) };
   }
   const picked = list(order.picks).length > 0;
   const pictured = list(order.records).some((r) =>
