@@ -20,6 +20,8 @@ const ROUNDS = "Two rounds of changes are included, no more.";
 
 const OF: Partial<Record<MarketingIntakeService, string[]>> = {
   "organic-social": [
+    "A month is one of two packages, 16 pieces or 30 pieces: still "
+      + "pictures, carousels and short videos.",
     "After payment the client gets the month plan and every video "
       + "script, with 2 UAE working days to approve or edit them; a "
       + "script not answered by then counts as approved.",

@@ -1,0 +1,111 @@
+{
+  "label": "mina-1",
+  "at": "2026-12-24T17:43:47.952Z",
+  "model": "claude-sonnet-5-6",
+  "watched": false,
+  "fingerprint": "ae3b4458d5efdd42",
+  "seconds": 206,
+  "total": {
+    "calls": 17,
+    "inputTokens": 68,
+    "outputTokens": 28284,
+    "cachedTokens": 248110,
+    "costMicros": 1094454,
+    "ms": 74050
+  },
+  "results": [
+    {
+      "clientId": "mina-stitch-boat-upholstery-ajman",
+      "service": "organic-social",
+      "kept": true,
+      "ending": "left",
+      "score": 33,
+      "guesses": [
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        },
+        {
+          "matters": true
+        }
+      ]
+    }
+  ]
+}

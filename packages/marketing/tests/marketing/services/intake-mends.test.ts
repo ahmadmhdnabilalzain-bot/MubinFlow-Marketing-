@@ -2,6 +2,7 @@
 // watch: agreeing to a term the service does not keep, using a claim
 // from a client's file without asking, a read-back that leaves a fact
 // out, and a delivery date the owner never set.
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   marketingClaimsProblems, marketingDateFault, marketingReadBackMissing,
@@ -19,6 +20,15 @@ describe("a term is never agreed before it is checked", () => {
     expect(t).toMatch(/not answered.*approved/i);
     expect(t).toMatch(/2 UAE working days/);
     expect(t).toMatch(/5 UAE working days after payment/);
+  });
+  it("says what a social month holds, as the packages are filed", () => {
+    const held = JSON.parse(readFileSync(new URL(
+      "../../../../../org/packages.json", import.meta.url), "utf8")) as
+      { packages: { piecesPerMonth: number }[] };
+    const t = marketingServiceTerms("organic-social").join(" ");
+    for (const p of held.packages) {
+      expect(t).toContain(`${p.piecesPerMonth} pieces`);
+    }
   });
   it("gives the watch the terms of the service", () => {
     const i = marketingWatchInput({ service: "organic-social", turns: [],

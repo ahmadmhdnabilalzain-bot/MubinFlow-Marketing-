@@ -116,11 +116,22 @@ describe("the rules", () => {
   });
   it("keeps the talk short", () => {
     const rules = stagedChatRules("website");
-    expect(rules).toMatch(/related things together, at most three/);
+    expect(rules).toMatch(/at most two closely tied questions/);
     expect(rules).toMatch(/read.*files.*site.*before you ask/i);
     expect(rules).toMatch(/after payment.*not asked now/i);
     expect(rules).not.toContain("one thing asked");
   });
+
+  it("puts the business before admin and does not press a stuck client",
+    () => {
+      for (const s of ["website", "organic-social", "paid-social"]) {
+        const rules = stagedChatRules(s as never);
+        expect(rules).toMatch(/a term only when asked/);
+        expect(rules).toMatch(/name, number, handle.*come after/);
+        expect(rules).toMatch(/Never ask again/);
+        expect(rules).toMatch(/ask nothing else in that message/);
+      }
+    });
 
   it("tells the agent the service's terms and asks for claims", () => {
     expect(stagedSetData(st("organic-social")).terms.join(" "))
