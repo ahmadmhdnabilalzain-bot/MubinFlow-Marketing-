@@ -5403,3 +5403,18 @@ The owner's words are in
   a report for each case with its pictures, motion speeds and effects, the
   few top rules, and the blacklist. The next subject starts when he has
   heard that websites are done. No new reading of the old pool starts.
+- **5co** (2026-12-24) Owner, on the clean website pool: he waits for the
+  confirmation "that it's organized, it's done properly, and in all cases
+  there is no way the agent will not use it", "and the merge that is clean".
+  "if there are missing stuff that you wanna build from our old pool, you
+  can inject, so that the agent doesn't have the excuse of like, I don't
+  know what to do in this case." The creative director "must be able to
+  actually draft proper concepts, I believe, no matter what the case is".
+  And: "make sure that the band list includes every type of visual thing
+  that will reflect poor design or cheap design. So that the agent, no
+  matter what, he will not touch it, and you will make sure that it is
+  really forbidden. It's not just text, he reads it. So it's like a rule."
+  Rule: the website blacklist names every visual thing that looks poor or
+  cheap; work that does one of them is stopped, not only advised against;
+  a website step without the clean pool opened does not go on; what is
+  missing may be brought in from the old pool, held against the cases.
