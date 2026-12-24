@@ -92,7 +92,7 @@ export async function runEye(pieces, review, out, give, budget = Infinity) {
     if (spent >= budget) throw new Error(`budget reached: ${spent} usd`);
     const r = await review(await give(p), p);
     spent += r.costUsd;
-    if (!r.lines) throw new Error(`${p.id}: ${r.faults.join('; ')}`);
+    if (!r.lines && !r.whole) throw new Error(`${p.id}: ${r.faults.join('; ')}`);
     const named = [...r.broken.map((b) => b.id),
       ...r.whole?.below ? ['WHOLE'] : []];
     fs.writeFileSync(out, `${JSON.stringify({ ...read(), [p.id]: named },
