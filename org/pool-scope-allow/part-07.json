@@ -6,7 +6,13 @@
       "text": [
         "Comment and DM replies belong to the ads man"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "says which service owns the replies or the schedule; no how-to"
     },
     {
@@ -16,7 +22,7 @@
         "step, and no row claims compliance or certif",
         "- Mastery: comments and DMs on the ads servi"
       ],
-      "services": [],
+      "services": ["social-content"],
       "reason": "says which service owns the replies or the schedule; no how-to"
     },
     {
@@ -25,7 +31,13 @@
       "text": [
         "| Comment and DM replies | MSA | A warm gree"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "one row of the register table; no reply work taught"
     },
     {
@@ -35,7 +47,14 @@
         "pieces a month, each also a story, scheduled",
         "runs the campaigns and answers comments and"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "social-content",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "the scope definition of the two social services (4un)"
     },
     {
@@ -44,7 +63,13 @@
       "text": [
         "(website, logo and brand kit, social content"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "the list of services we sell"
     },
     {
@@ -53,7 +78,13 @@
       "text": [
         "carry more buying and engagement, so schedul"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "says which service owns the replies or the schedule; no how-to"
     },
     {
@@ -62,7 +93,7 @@
       "text": [
         "comments and DMs on Meta channels only, from"
       ],
-      "services": [],
+      "services": ["website"],
       "reason": "says which service owns the replies or the schedule; no how-to"
     },
     {
@@ -71,7 +102,7 @@
       "text": [
         "- Buying shifts to the evening and late nigh"
       ],
-      "services": [],
+      "services": ["website"],
       "reason": "one timing note for Ramadan; no how-to taught"
     },
     {
@@ -80,7 +111,13 @@
       "text": [
         "- Scheduling is inside the social content pa"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "what the package holds, for pricing"
     },
     {
@@ -89,7 +126,13 @@
       "text": [
         "logo and brand kit; social content (its sche"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "the list of services we sell"
     },
     {
@@ -98,7 +141,13 @@
       "text": [
         "written alert to the client (app and email),"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "a stop rule in a crisis"
     },
     {
@@ -107,7 +156,7 @@
       "text": [
         "Windows: the ads management service answers"
       ],
-      "services": [],
+      "services": ["social-content"],
       "reason": "says which service owns the replies or the schedule; no how-to"
     },
     {
@@ -116,7 +165,7 @@
       "text": [
         "replies. [S55] A private reply to a comment"
       ],
-      "services": [],
+      "services": ["social-content"],
       "reason": "a platform messaging limit, stated as fact"
     },
     {
@@ -125,7 +174,13 @@
       "text": [
         "Read when scheduling posts, calls, launches"
       ],
-      "services": [],
+      "services": [
+        "logo-and-identity",
+        "seo-geo",
+        "social-campaigns",
+        "ugc-photo-video",
+        "website"
+      ],
       "reason": "says when to read the file"
     }
   ]
