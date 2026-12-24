@@ -3,6 +3,7 @@
 // difference, a drama or a boast goes back; a buyer reads the whole
 // piece before a picture is paid for.
 import { rankHits } from './lib/social-claims.mjs';
+import './lib/own-site-fixture.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

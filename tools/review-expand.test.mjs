@@ -27,7 +27,7 @@ import { standInReview, standInSession, submission }
 import { makeDispatch } from './lib/visual-flow-make.mjs';
 import { needsOf, refusals } from './visual-flow.mjs';
 
-const JOB = path.join(ROOT, 'jobs/mubinflow-ae-site');
+const JOB = path.join(ROOT, 'jobs/fixtures-own-site');
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 const M = 'MubinFlow - Marketing';
 

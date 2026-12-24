@@ -2,6 +2,7 @@
 // the output of the real build step for the stand-in order. The build
 // test runs once the site build is in the repo; the checker's own tests
 // run now.
+import './lib/own-site-fixture.mjs';
 import test from 'node:test';
 import { execFileSync } from 'node:child_process';
 import assert from 'node:assert/strict';
