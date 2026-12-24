@@ -124,6 +124,15 @@ export const submits = (input) => session(async (r) => {
   r.emit({ kind: 'message', text: 'Submitted for review.' });
 });
 
+/** The full score sheet a stand-in gives: every rubric line. */
+export async function marks(artifact) {
+  // loaded when a session runs: the kit itself stays plain Node
+  const { marketingRubricOf } = await import(
+    '../../packages/contract/src/marketing-rubric.ts');
+  return marketingRubricOf(artifact)
+    .map((l) => ({ line: l.line, score: 9 }));
+}
+
 /** A signer's session: reads the document to the end of every part
  * the host asks for, then passes (or returns) it. */
 export function signs(client, artifact, decision = 'pass', version = 1,
@@ -149,6 +158,7 @@ export function signs(client, artifact, decision = 'pass', version = 1,
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
+      scores: await marks(artifact),
       decision, openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))
