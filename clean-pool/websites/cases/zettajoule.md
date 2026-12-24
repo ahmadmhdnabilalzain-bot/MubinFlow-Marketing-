@@ -76,8 +76,8 @@ not re-timed. Easing curves were not measured.
   bar blue #618ad1, pale sheet #f1f5f9, dark sheet #1b1b1b.
 - Type: one light grotesque; hero words very large and thin on two lines,
   links small, tracked labels. An EN | JP switch sits in the header.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  hero capitals 190 px (13.2 percent of screen height), body 24 px (1.7).
+- Measured sizes, in page pixels at 1920 wide:
+  hero capitals 143 px (13.2 percent of screen height), body 18 px (1.7).
 - Layout: wide margins, small label left and statement right, square
   pictures, portraits four to a row.
 ## 8. Pointer, sound, phone, load

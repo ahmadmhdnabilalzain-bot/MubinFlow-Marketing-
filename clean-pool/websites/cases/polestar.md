@@ -94,9 +94,9 @@ not re-timed. Easing curves were not measured.
   #d2bd8e on contest pages; red only in lamps, yellow belts in the cabin,
   orange on arrows and chosen choices.
 - Type: one tight grotesque, regular weight; footnotes hard to read.
-- Measured on full-size frames of 2560 x 1440 (halve for 1280 x 720):
-  large row headline capitals 107 px (7.4 percent of screen height),
-  offer body capitals 16 px (1.1 percent).
+- Measured sizes, in page pixels at 1920 wide:
+  large row headline capitals 80 px (7.4 percent of screen height),
+  offer body capitals 12 px (1.1 percent).
 - Layout: one strict left margin, huge empty grounds, small words beside a
   large car, thin rules under rows; contest pages use a label column left.
 ## 8. Pointer, sound, phone, load
