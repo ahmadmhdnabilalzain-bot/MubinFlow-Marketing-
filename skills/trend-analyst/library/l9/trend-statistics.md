@@ -56,7 +56,7 @@ gives the verdict, z, ratio, EWMA, limit and CUSUM. Own
 run on 2026-12-14, an invented series (28 days near 40, then 48 to
 66): rising, z 31, ratio 1.44. A last week of 44 to 47: watch, ratio
 1.12, which the ratio rule stopped from reading "rising". A series
-of 21 points or a base under 5: refused.
+under 21 points or a base under 5: refused.
 
 ## Cross-platform triangulation
 

@@ -49,7 +49,7 @@ the daypart. Write "from the table, read on <date>" beside each hour.
 Worked example (invented figures, to show the working). Table read for
 a week of the plan: Fajr 05:20, Maghrib 18:15. Pre-dawn 03:50 to
 05:20; pre-iftar 16:45 to 18:15; post-iftar 19:15 to 21:15; late night
-21:15 to 01:00. Two weeks later Maghrib is 18:07: the post-iftar window
+21:15 to 01:00. Two weeks later Maghrib is 18:23: the post-iftar window
 slides by eight minutes, so a post fixed at 19:15 is released at
 19:15 only when the table says so: store the offset (M+60), not the
 clock hour.

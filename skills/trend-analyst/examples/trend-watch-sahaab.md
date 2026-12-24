@@ -8,7 +8,7 @@
 - Reviews: `marketing-strategist`: change, 2027-01-10
 - Sign-off: `account-manager`, 2027-01-11
 
-A week before Ramadan, for a regulated clinic: most of the work is
+Four weeks before Ramadan, for a regulated clinic: most of the work is
 saying no. All figures are invented. Follows the
 [template](../templates/trend-watch.md).
 
