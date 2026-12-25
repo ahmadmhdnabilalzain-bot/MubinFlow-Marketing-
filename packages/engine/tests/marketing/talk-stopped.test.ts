@@ -15,7 +15,7 @@ const must = (m: MarketingTalkMove) => {
 };
 
 function ruledAgainst(): MarketingTalk {
-  let t: MarketingTalk = { ...marketingTalkOpen({ id: "t1", client: "c",
+  let t: MarketingTalk = { ...marketingTalkOpen({ id: "t1", client: "demo-co",
     channel: "consult", opener: "account-manager",
     to: "copywriter", question: "Is this line true?" }, AT),
   ruler: "managing-director" };
@@ -38,7 +38,7 @@ describe("a ruling that stops the work", () => {
     expect(s.turns!.at(-1)).toMatchObject({ by: "copywriter",
       kind: "event" });
     const { group: _g, ...rec } = s as MarketingTalk & { group?: string };
-    expect(MarketingConsult.safeParse(rec).success).toBe(true);
+    expect(MarketingConsult.safeParse(rec).error?.issues).toBeUndefined();
   });
 
   it("stops once, and nothing is acted after it", () => {
