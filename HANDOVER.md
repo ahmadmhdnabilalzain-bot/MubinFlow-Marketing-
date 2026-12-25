@@ -43,12 +43,13 @@ JOIN: 2f4mwkwaPS2J9Z1aG4 `w-join-23-loops` 45a4f07c; run 51805423496 on
 (P counts, R reads); names out of here; briefs deleted; PR 69; proof.
 TELL HIM: call costs; comments have no reply door; old faults. HE DECIDES:
 ad pictures; HubSpot, Zoho; shop payment; "we check our delivery".
-HIS ORDERS POINT BY POINT: docs/owner-orders.md (5ds), marks by the lead only.
+HIS ORDERS: docs/owner-orders.md (5ds), marks by the lead only; his live page
+is artifact 111b8251-6945-4726-8244-1d9fb790db1c, renewed every 30 minutes.
 NEW, 5dq 5dr 5ds: first chat (brief w-intake-study): list 2ezDMnL8xJ6wTHvFRw
 `w-intake-list`, browser 2cubj9sbXTYXePY6LW `w-intake-browser`, cold reader
 2ea827aggcuDG88VCF; no limit ends a talk 2fnRiF7RtmfAjEJtiw `w-no-limits`;
 old ways 2g3XogYceJ7Gevey7p `w-old-ways`; file map 2ghZ3bdpHXz6ykAPau
-`w-file-map` (brief w-whole-read). Accounts are connected AFTER payment.
+`w-file-map` (w-whole-read); talk content (w-talk-content) L 2cfnmfnfSwqDsyZ7KA.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
@@ -65,9 +66,8 @@ old ways 2g3XogYceJ7Gevey7p `w-old-ways`; file map 2ghZ3bdpHXz6ykAPau
 - RAISE (Fable) 2eidjGs1rxH3kY7Ezh, DOOR 2gGuUdgGoSbJAAd6Tj, BLOCK
   2fXQKsK8mej718dWpP, EXAM 2h8mbnDrnYyNx9sKv6: paused.
 - Rules 5cu to 5cy: LEDGER.md; font 2fcmHqKT2ComYMwMTz.
-- ASKED HIM, open: Nano Banana 3 test pictures under 5 dollars (5cs).
-Then the look of the apps, then the website (5cl). NO PICTURE, FILM OR 3D
-IS MADE meanwhile (5cm). Claude: Sonnet and Opus 5.6 only (5bm).
+Asked, open: Nano Banana 3 test pictures (5cs). Then apps, website (5cl). NO
+PICTURE, FILM OR 3D IS MADE meanwhile (5cm). Sonnet and Opus 5.6 only (5bm).
 
 ## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5cy)
 

@@ -5774,7 +5774,9 @@ The owner's words are in
   any question from what I said in the ledger, and you give me something
   opposite, that's a disaster"; that a conversation stopped "because there
   was a limit on the conversation ... While you know that I already briefed
-  you that this should not happen ... that's not acceptable at all".
+  you that this should not happen ... that's not acceptable at all". Then:
+  "show me the checklist of the all the stuff i mentioned so far since we
+  started the 4 tasks. and i need a live update to it every 30 mins".
   Rule: every order of the owner is written point by point in
   `docs/owner-orders.md` the moment it comes. A point is confirmed only when
   the lead has seen it in the code, run its test, searched for anything
