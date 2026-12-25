@@ -21,19 +21,19 @@ measured.
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
 
-Ingest journal: 1072 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 1091 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4388 sources, 24242 KB.
+4390 sources, 24247 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 212 KB |
-| craft | 1499 | 9625 KB |
+| craft | 1499 | 9624 KB |
 | taste | 77 | 230 KB |
-| studies | 2466 | 12448 KB |
+| studies | 2468 | 12454 KB |
 | review-bar | 278 | 1458 KB |
 | order-steps | 39 | 269 KB |
 
@@ -46,8 +46,8 @@ Ingest journal: 1072 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1644 sources (9838 KB) are common to every service and copied into this one;
-2410 (12585 KB) are shared with some services; 334 (1827 KB) are this
+1646 sources (9844 KB) are common to every service and copied into this one;
+2410 (12584 KB) are shared with some services; 334 (1827 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (113 KB)
@@ -70,7 +70,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 375 KB | 96114 |
 | review | 231 KB | 59202 |
 | plan | 190 KB | 48589 |
-| study | 507 KB | 129671 |
+| study | 507 KB | 129743 |
 | all | 185 KB | 47343 |
 
 - make opens: rules, craft, taste

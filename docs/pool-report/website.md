@@ -20,19 +20,19 @@ token is counted as four characters unless a line says it was measured.
 - Cut unsold services from the protocol and standards [skip ci]
 - Prune ingest and baseline records of files that are gone [skip ci]
 
-Ingest journal: 6542 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6566 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4687 sources, 26900 KB.
+4689 sources, 26905 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 269 KB |
-| craft | 1600 | 10087 KB |
+| craft | 1600 | 10086 KB |
 | taste | 91 | 276 KB |
-| studies | 2635 | 14450 KB |
+| studies | 2637 | 14457 KB |
 | review-bar | 275 | 1434 KB |
 | order-steps | 54 | 384 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 6542 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1644 sources (9838 KB) are common to every service and copied into this one;
-2350 (12286 KB) are shared with some services; 693 (4776 KB) are this
+1646 sources (9844 KB) are common to every service and copied into this one;
+2350 (12285 KB) are shared with some services; 693 (4776 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (113 KB)
@@ -69,7 +69,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 | make | 447 KB | 114360 |
 | review | 288 KB | 73804 |
 | plan | 249 KB | 63616 |
-| study | 582 KB | 149053 |
+| study | 583 KB | 149126 |
 | all | 242 KB | 61941 |
 
 - make opens: rules, craft, taste
