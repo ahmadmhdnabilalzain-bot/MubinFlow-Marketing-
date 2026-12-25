@@ -3,6 +3,7 @@
 import { expect } from "vitest";
 import { marketingScreenOf } from "@payroll/engine/marketing";
 import { marketingFixture } from "@payroll/marketing/marketing";
+import { completeList } from "../../signup/tests/list-kit";
 import { decide } from "./decide";
 import { standInFloor } from "./floor-stand";
 import type { Road } from "./road";
@@ -152,6 +153,13 @@ export async function payOrder(r: Road) {
     { start: r.period.slice(0, 10), days: 30 });
   if (!c.ok) throw new Error(`${c.code}: ${c.message}`);
   const o = c.order;
+  // the client has answered every line of the services it buys (5dp):
+  // the order's own, and those each plan approval asks for, content and
+  // the boosting budget
+  for (const service of new Set([...o.orderedServices ?? [],
+    "organic-social", "paid-social"])) {
+    await completeList(w.h.ports.store, r.client, o.id, service);
+  }
   const p: any = await s.flow.pay(r.client, o.id, {
     success: "https://x.test/ok", cancel: "https://x.test/no" });
   expect(p.ok, JSON.stringify(p)).toBe(true);

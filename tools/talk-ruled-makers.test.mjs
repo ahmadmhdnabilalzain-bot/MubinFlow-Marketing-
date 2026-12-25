@@ -70,8 +70,9 @@ function command(record, colleague) {
   const dir = tmp();
   const doc = path.join(dir, 'copy.md');
   fs.writeFileSync(doc, 'The first document.');
-  let order = { signed: [], approvals: [], records: [{ artifact:
-    'website-copy', kind: 'make', files: [doc], ...record }] };
+  let order = { jobNumber: 'J1', signed: [], approvals: [],
+    records: [{ artifact: 'website-copy', kind: 'make', files: [doc],
+      ...record }] };
   const log = [];
   const run = (subject = 'website-copy') => approveCommand(
     path.join(dir, 'order.json'), subject, {}, { ask: seats(log, colleague),

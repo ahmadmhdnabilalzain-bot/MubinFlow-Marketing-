@@ -62,8 +62,7 @@ export function googlePlan(s: GadsSession, form: MarketingAdsForm,
   if (account.timeZone !== GULF) return { ok: false, why: TIME_ZONE,
     mend: "timezone" };
   // a search ad sends people to the website: it makes no followers
-  // and installs no app
-  if (form.goal === "followers" || form.goal === "installs") return {
+  if (form.goal === "followers") return {
     ok: false, mend: "goal", why: `a search ad cannot be made for the `
       + `goal "${form.goal}"` };
   const w = words;

@@ -4,6 +4,7 @@
 // for three rounds, the manager above both rules whether the drop stands.
 import { FRESH_SYSTEM } from './fresh-eyes.mjs';
 import { dataOf } from './talk-say.mjs';
+import { askerCheck, checked } from './talk-seat.mjs';
 import { doorSeats } from './talk-seats.mjs';
 import { HAVE_ASK, haveOf, settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -21,7 +22,8 @@ const SEATS = {
 const AGREE_ASK = 'Answer one JSON object: {"agrees": true or false, '
   + `"words": "your own words"}. ${holds('approval', 'change')}`;
 const RULING = ' stands true: the drop stands and the cards stay out; '
-  + 'stands false: they go back among the candidates.';
+  + 'stands false: they go back among the candidates, and that return is '
+  + 'the act.';
 const TAKEN_BACK = 'The drop is taken back: the cards go back among the '
   + 'candidates.';
 
@@ -79,7 +81,14 @@ function talkOn(d, { id, dropper, writer, mine }, talks) {
       return { settled: reply.confirmed, words: reply.words };
     },
     rule: seats.rule, have: seats.have,
-    act: () => ({ event: TAKEN_BACK }) });
+    // the drop does not stand: the writer is told, and the cards come back
+    act: checked(Object.assign(async (order) => ({ event: TAKEN_BACK,
+      words: (await say(writer.role, own, answerAsk('The manager ruled that '
+        + `the drop does not stand: ${order}`, drops),
+      (t) => agreeOf(t) !== null)).text }), { counted: true, free: true }),
+    (t, said) => askerCheck(t, async (task) => (await say(dropper,
+      SEATS[dropper](d.models), task, (x) => String(x).trim())).text,
+    { work: { back: drops }, said })) });
 }
 
 /** True where the drop was taken back: ruled not to stand, or given up

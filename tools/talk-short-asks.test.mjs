@@ -19,19 +19,30 @@ const SHORT = new RegExp([
 const said = (text) => text.replace(/^\s*(\/\/|\/\*\*|\*).*$/gm, '')
   .replace(/['`]\s*\+\s*['`]/g, '');
 
-test('no ask in tools/lib wants a short message', () => {
+const wantsShort = (text) => SHORT.test(said(text));
+const libAsks = () => {
   const dir = new URL('./lib/', import.meta.url);
-  const found = fs.readdirSync(dir)
-    .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'))
-    .filter((f) => SHORT.test(said(fs.readFileSync(new URL(f, dir),
-      'utf8'))));
-  assert.deepEqual(found, []);
+  const files = fs.readdirSync(dir)
+    .filter((f) => f.endsWith('.mjs') && !f.endsWith('testkit.mjs'));
+  assert.ok(files.length > 500, `${files.length} seen`);
+  return files.filter((f) =>
+    wantsShort(fs.readFileSync(new URL(f, dir), 'utf8')));
+};
+
+test('no ask in tools/lib wants a short message', () => {
+  for (const ask of ["'Answer in a few ' + 'lines.'", 'Answer in one line.',
+    '"words": "one line"', 'Also say in one sentence why.']) {
+    assert.ok(wantsShort(ask), ask);
+  }
+  assert.deepEqual(libAsks(), []);
 });
 
 test('holds() gives every point of the kind, from the one file', () => {
+  const change = pointsOf('change');
+  assert.ok(pointsOf('approval').length && change.length);
   for (const p of pointsOf('approval')) {
     assert.ok(holds('approval').includes(p.holds), p.id);
   }
   const both = holds('approval', 'change');
-  for (const p of pointsOf('change')) assert.ok(both.includes(p.holds));
+  for (const p of change) assert.ok(both.includes(p.holds));
 });

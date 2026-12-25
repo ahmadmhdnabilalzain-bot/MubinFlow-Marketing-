@@ -45,7 +45,7 @@ export const barRecord = (dir, id) => readKept(path.join(dir,
  * the bar. Returns { file, aspects }, { remake: true } where the makers
  * changed something to assemble, or throws where the film is held.
  * `shots` are the made shots, for the makers to work on. */
-export async function comparedWithBar({ out, id, dir, d, shots = [],
+export async function comparedWithBar({ out, id, dir, d, job, shots = [],
   bar = readBar() }) {
   if (!d.compareBar) throw held('this host has no watch to compare with');
   const got = await d.compareBar(out, bar.aspects.map((a) => ({ id: a.id,
@@ -58,8 +58,8 @@ export async function comparedWithBar({ out, id, dir, d, shots = [],
   const save = () => keepJson(path.join(dir, name), record);
   save();
   const fault = () => barFault(record, out, bar);
-  const said = await barTalk({ record, out, dir, id, bar, d, save, shots, fault,
-    held, changed: false });
+  const said = await barTalk({ record, out, dir, id, job, bar, d, save,
+    shots, fault, held, changed: false });
   if (said.hold) throw said.hold;
   return said.remake ? { remake: true }
     : { file: name, aspects: record.aspects };

@@ -69,7 +69,8 @@ function orderWith(needs) {
     return { ...made(need, producer[need]), files: [f] };
   });
   const file = path.join(dir, 'order.json');
-  fs.writeFileSync(file, JSON.stringify({ services: ['website'], records }));
+  fs.writeFileSync(file, JSON.stringify({ jobNumber: 'J1',
+    services: ['website'], records }));
   return file;
 }
 

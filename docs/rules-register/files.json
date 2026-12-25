@@ -21724,8 +21724,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "* never entries held here. */ ⏎ * that carry no money or ",
-    "status. An adapter must also refuse any"
+    "/** A group of people to reach. Never from a customer ",
+    "list: we build ⏎ * that carry no money or status. An ",
+    "adapter must also refuse any"
    ],
    "check": "code",
    "evidence": [
@@ -42563,7 +42564,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/ads-bid.test.ts",
-    "packages/worker-service/tests/ads-commerce.test.ts"
+    "packages/worker-service/tests/ads-cap-talk.test.ts"
    ]
   },
   {
@@ -43133,6 +43134,21 @@
    "evidence": [
     "packages/worker-service/tests/card-steps-words.test.ts",
     "packages/worker-service/tests/no-days-promised.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/order-stuck.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* that fails never holds up the order: the next pass tries ",
+    "again. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

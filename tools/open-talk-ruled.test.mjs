@@ -16,7 +16,8 @@ test('an open talk\'s ruling carries the brief, the client\'s words and '
     if (c.task.includes('You are above both')) {
       return ruled('Keep it under forty.', true);
     }
-    if (c.task.includes('was ruled on')) return had('I have it.');
+    // both sides are asked to confirm: a talk left unconfirmed holds
+    if (c.task.includes('you do not refuse it')) return had('I have it.');
     if (c.agent === 'web-developer') return 'Forty characters.';
     // never settled until the manager has ruled
     return w.seen.some((x) => x.task.includes('You are above both'))

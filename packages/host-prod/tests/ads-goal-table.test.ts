@@ -20,7 +20,7 @@ const FOLLOW: Platform[] = ["meta", "tiktok", "snapchat", "linkedin", "x"];
 /** The platforms that can run each goal; every other pair is refused. */
 const CAN: Record<Goal, Platform[]> = {
   enquiries: ["meta", "google"], bookings: ["meta", "google"],
-  sales: ["google"], installs: [],
+  sales: ["google"],
   followers: FOLLOW, visits: [...FOLLOW, "reddit", "google", "youtube"],
   // YouTube bids for clicks only, so it is not sold for awareness
   awareness: [...FOLLOW, "reddit", "google"] };
@@ -98,9 +98,8 @@ describe("goal by platform", () => {
     const r = parseMarketingAdsForm(fields("sales", ["tiktok", "meta"]));
     expect(r).toMatchObject({ ok: false, why: expect.stringContaining(
       "TikTok, Facebook and Instagram cannot run ads for Sales") });
-    expect(parseMarketingAdsForm(fields("installs", ["google"])))
-      .toMatchObject({ ok: false, why: expect.stringContaining(
-        "no platform can run ads for App installs yet") });
+    expect(parseMarketingAdsForm(fields("installs" as never, ["google"])).ok)
+      .toBe(false);
   });
 
   it("takes no money for a saved pair that cannot run", async () => {

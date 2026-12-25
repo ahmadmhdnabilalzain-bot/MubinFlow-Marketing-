@@ -288,7 +288,7 @@ export type MarketingTermsAcceptance =
 export const MARKETING_ACCESS_LINES = [
   "pages-and-profiles", "advertising-accounts", "analytics-and-tags",
   "search-console", "website-and-domain", "store-and-product-feed",
-  "customer-list-and-email", "crm-and-messaging", "brand-files",
+  "crm-and-messaging", "brand-files",
 ] as const;
 export type MarketingAccessLine = (typeof MARKETING_ACCESS_LINES)[number];
 
@@ -303,7 +303,6 @@ export const MARKETING_SETUP_ITEMS: readonly {
   { line: "search-console", ...both("item.search-console") },
   { line: "website-and-domain", ...both("item.website-and-domain") },
   { line: "store-and-product-feed", ...both("item.store-and-product-feed") },
-  { line: "customer-list-and-email", ...both("item.customer-list-and-email") },
   { line: "crm-and-messaging", ...both("item.crm-and-messaging") },
   { line: "brand-files", ...both("item.brand-files") },
 ];

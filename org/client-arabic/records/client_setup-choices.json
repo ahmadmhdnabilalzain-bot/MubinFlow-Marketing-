@@ -117,11 +117,6 @@
    "en": "Store and product feed"
   },
   {
-   "id": "client.setup-choices.item.customer-list-and-email",
-   "ar": "قائمة العملاء والبريد الإلكتروني",
-   "en": "Customer list and email"
-  },
-  {
    "id": "client.setup-choices.item.crm-and-messaging",
    "ar": "أنظمة إدارة العملاء (CRM) ومنصات المراسلة",
    "en": "CRM and messaging platforms"

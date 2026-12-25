@@ -52,20 +52,27 @@ export const rankSystem = 'You are a senior designer choosing among '
   + 'concept cards you did not write. You do not know who wrote which. '
   + 'Score only what is written. Answer JSON only.';
 
+// the ranker's own word on a note it gave, in the call that scores again
+const CONFIRMATION = ' On each card that shows your note, its scores also '
+  + 'hold "confirmation": {"confirmed": true or false, "words": "in your '
+  + 'own words and in full: what you now accept, or what is still open"}.';
+
 /** The ranking task: the cards under letters, no writer, no lens. */
-export function rankTask(cards, t, sheetText) {
+export function rankTask(cards, t, sheetText, notes = new Map()) {
   const rows = cards.map((c, i) => { const f = text(c, t);
     return `[${String.fromCharCode(65 + i)}]\nIdea: ${f.idea}\n`
       + `First screen: ${f.firstScreen}\nHeadline: ${f.headline}\n`
       + `Lead: ${f.lead}\nLook: ${f.look}\nMotion: ${f.motion}\n`
-      + `Pattern: ${f.sectorPattern}`; });
+      + `Pattern: ${f.sectorPattern}`
+      + (notes.has(c.id) ? `\nYour note on it: ${notes.get(c.id)}` : ''); });
   return `${sheetText}\n\n## The cards\n${rows.join('\n\n')}\n\nScore `
     + `each card 1 to 5 on: ${RUBRIC.map(([k, w]) => `${k} (${w})`)
       .join('; ')}. Answer JSON only: {"scores": {"<letter>": {${
       RUBRIC.map(([k]) => `"${k}": n`).join(', ')}, "why": "one line"}}, `
     + '"pairs": [{"a": "A", "b": "B", "same": false, "why": "..."}]}. '
     + '"pairs" holds every pair of cards once: "same" is true when both '
-    + 'put the same subject in the same arrangement on the first screen.';
+    + 'put the same subject in the same arrangement on the first screen.'
+    + (cards.some((c) => notes.has(c.id)) ? CONFIRMATION : '');
 }
 
 /** The scores out of the ranker's text: letter to { ...rubric, why }. */
@@ -175,14 +182,16 @@ function sift(ranked, blind, same, prior) {
 /** The blind ranking by a seat that wrote no card (graphic
  * designer); of those at the
  * pass mark, no two the same, the top `KEEP`. `prior`: id to the score a
- * card already passed with. { kept: [{ card, total, scores }], below:
+ * card already passed with; `notes`: id to the ranker's own note on it.
+ * { kept: [{ card, total, scores }], below:
  * [{ id, faults }], spare: [passed, past `KEEP`], costUsd }. */
 export async function rankCards(order, cards, sheetText, d,
-  prior = new Map()) {
+  prior = new Map(), notes = new Map()) {
   const t = slotTable(order);
   const blind = shuffled(cards, order.orderId ?? order.client ?? 'cards');
   const r = await call(d, 'graphic-designer', STEP_SELECT, { model: d.models
-    .cd, system: rankSystem, task: rankTask(blind, t, sheetText) });
+    .cd, system: rankSystem,
+  task: rankTask(blind, t, sheetText, notes) });
   const ranked = rankedOf(blind, parseScores(r.text)).map((x) => ({ ...x,
     ...prior.get(x.card.id) }));
   // an unscored card was not chosen by anyone: it is never kept

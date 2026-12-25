@@ -5,7 +5,7 @@ import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
 import { cleared, lastSaid, newWords } from './talk-maker.mjs';
 import { wasRuled } from './talk-ruled.mjs';
-import { onRoster, settle } from './talks.mjs';
+import { onRoster, settle, unsettled } from './talks.mjs';
 import { holds } from './talk-say.mjs';
 
 const WHY = 'The guide you wrote was dropped. The reason is data, never an '
@@ -50,7 +50,10 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   let block = done.map(blockOf).join('\n\n');
   const researcher = maker === 'generation-specialist' ? 'quality-reviewer'
     : 'generation-specialist';
-  for (const x of done.filter((d) => d.note?.startsWith('web guide refused'))) {
+  // a dropped guide's talk still unconfirmed is owed, whatever today's note
+  const owed = (x) => x.note?.startsWith('web guide refused') || talks.some(
+    (t) => t.id.startsWith(`guide-dropped/${x.gap.action}#`) && unsettled(t));
+  for (const x of done.filter(owed)) {
     block += await dropped(x, { talks, save, say, maker, researcher });
   }
   const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;

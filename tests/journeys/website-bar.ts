@@ -54,6 +54,13 @@ const answer = (order: () => string) => async (q: { step: string;
     return { ...base, text: JSON.stringify({ sign: true, why: "" }) };
   }
   if (q.step === "rubric") return { ...base, text: rubric() };
+  // a seat's turn on a build talk carries no files: it confirms, and
+  // says what it confirms
+  if (q.step === "talk") {
+    return { ...base, text: JSON.stringify({ settled: true,
+      words: "Seen on the built pages: the layout holds on the phone and "
+        + "the desktop, and nothing the comparison faulted is left." }) };
+  }
   const labelOf = (name: string) => name.split("-")[1]!;
   const ours = labelOf(q.files.find((f) => f.bytes.toString()
     .startsWith("ours"))!.name);

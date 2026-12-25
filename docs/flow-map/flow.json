@@ -826,7 +826,7 @@
               "file": "packages/signup/src/pay-ask.ts",
               "fn": "marketingPayAsk",
               "test": "packages/signup/tests/pay-first.test.ts",
-              "says": "refuses while the brief is not confirmed",
+              "says": "refuses while the list is short",
               "label": "packages/signup/src/pay-ask.ts marketingPayAsk",
               "problems": []
             }
@@ -2588,6 +2588,7 @@
           "fn": "doneProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"
@@ -3131,6 +3132,7 @@
           "fn": "doneProblems",
           "found": true,
           "calledBy": [
+            "tools/lib/talk-silent-testkit.mjs",
             "tools/lib/visual-flow-records.mjs",
             "tools/retrieval-live.mjs",
             "tools/visual-flow.mjs"

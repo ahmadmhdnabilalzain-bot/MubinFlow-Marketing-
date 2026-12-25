@@ -1,5 +1,5 @@
-// Leads, sales, click-to-WhatsApp, click-to-Messenger and app
-// installs, against a scripted Meta. Every build is paused; every
+// Leads, sales, click-to-WhatsApp and click-to-Messenger,
+// against a scripted Meta. Every build is paused; every
 // missing field is refused before any request.
 import { describe, expect, it } from "vitest";
 import { ads, CLIENT, CR1, CR2, ready, spec } from "./adskit";
@@ -22,9 +22,6 @@ const wa = (over: object = {}) => ({ kind: "whatsapp", pageId: PAGE,
   phone: "971501234567", copy, ...over });
 const ms = (over: object = {}) => ({ kind: "messenger", pageId: PAGE,
   copy, ...over });
-const app = (over: object = {}) => ({ kind: "app", appId: "5544332211",
-  store: "google", storeUrl: "https://play.google.com/store/apps/"
-    + "details?id=ae.example", ...over });
 /** Settings are JSON, so a field set to `undefined` is left out. */
 const clean = (v: unknown) => v === undefined ? v
   : JSON.parse(JSON.stringify(v));
@@ -180,44 +177,6 @@ describe("click-to-WhatsApp and click-to-Messenger", () => {
     ["a lead destination", lead()],
   ])("refuses %s", async (_n, d) => {
     const { a, f } = await run(9, make("messages", d));
-    expect(a).toMatchObject({ ok: false, code: "invalid-input" });
-    expect(f).toHaveLength(0);
-  });
-});
-
-describe("app installs", () => {
-  it("promotes the app and its store page, on mobile Android",
-    async () => {
-      const { a, f } = await run(10, make("app-installs", app()));
-      expect(a.ok).toBe(true);
-      expect(edge(f, "/campaigns")[0]!.form.get("objective")).toBe(
-        "OUTCOME_APP_PROMOTION");
-      const s = edge(f, "/adsets")[0]!.form;
-      expect([s.get("optimization_goal"), s.get("billing_event"),
-        s.has("destination_type")]).toEqual(["APP_INSTALLS",
-        "IMPRESSIONS", false]);
-      expect(json(s.get("promoted_object"))).toEqual({ application_id:
-        "5544332211", object_store_url: expect.stringContaining(
-          "play.google.com") });
-      expect(json(s.get("targeting"))).toMatchObject({ device_platforms:
-        ["mobile"], user_os: ["Android"], geo_locations:
-        { countries: ["AE"] } });
-    });
-  it("an App Store app targets iOS", async () => {
-    const { f } = await run(11, make("app-installs", app({ store: "apple",
-      storeUrl: "https://apps.apple.com/ae/app/example/id123" })));
-    expect(json(edge(f, "/adsets")[0]!.form.get("targeting")).user_os)
-      .toEqual(["iOS"]);
-  });
-  it.each([
-    ["no app id", app({ appId: undefined })],
-    ["no store address", app({ storeUrl: undefined })],
-    ["an App Store address for Google Play", app({
-      storeUrl: "https://apps.apple.com/ae/app/x/id1" })],
-    ["a goal outside the list", app()],
-  ])("refuses %s", async (n, d) => {
-    const { a, f } = await run(12, make("app-installs", d,
-      n.startsWith("a goal") ? { optimizationGoal: "REACH" } : {}));
     expect(a).toMatchObject({ ok: false, code: "invalid-input" });
     expect(f).toHaveLength(0);
   });

@@ -25,9 +25,11 @@ function no(prompt) {
   }
   return '{"settled":false,"words":"What of the buyer?"}';
 }
-/** The refusal a door throws: its talk, and whose no holds it. */
+/** What a door throws: its talk, and who still asks after the manager's
+ * answer. The throw is what keeps the work from being taken on. */
 const held = (talk, who, to) => ({ message: `talk ${talk}: ${who} with `
-  + `${to} is answered, not confirmed (${who} refused: I do not have it.)` });
+  + `${to} is answered, not confirmed (${who} still asks: `
+  + 'I do not have it.)' });
 const SCENE = 'An invented man at his desk in a warm office, calm light.';
 const say = async (_role, _step, task) => no(task);
 const engine = await (await import('./lib/talks.mjs')).talkRules();
@@ -134,6 +136,6 @@ test('a film that passes the bar is held while its talk is open',
     barSay: say };
     fs.writeFileSync(path.join(dir, 'x-bar.json'), JSON.stringify({ talks: [
       gone('film-bar', 'creative-director', 'film-editor')] }));
-    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d }),
-      /film held against the bar: talk .* not confirmed/);
+    await assert.rejects(comparedWithBar({ out, id: 'x', dir, d, job: 'J-9' }),
+      /film held against the bar: (talk .*|the ruling is )not confirmed/i);
   });

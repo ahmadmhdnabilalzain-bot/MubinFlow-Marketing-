@@ -163,8 +163,8 @@ async function decided(card, k, d) {
     ?? await attempt(card, k, d, paid, []);
   if (!first) throw stop(['both paid pictures are spent and none was kept']);
   if (first.faults.length) {
-    const talk = await talkCard(card, k, paid, d, () =>
-      attempt(card, k, d, paid, first.faults));
+    const talk = await talkCard(card, k, paid, d, (more = []) =>
+      attempt(card, k, d, paid, [...first.faults, ...more]));
     k.ruled = talk.state === 'confirmed';
   }
   const shown = best(paid);

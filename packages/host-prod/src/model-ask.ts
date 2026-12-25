@@ -122,7 +122,7 @@ export async function decideOf(env: Env, o: AskOpts &
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({ job,
     step: role, role, root, service: o.service }, () => c.claudeAsk({
-    // the cap goes into the campaign as built (talk-work.json)
-    work: "campaign-build", model: seatModel(role), system, task,
+    // the cap is what the lead confirms on that channel
+    channel: "click-cap", model: seatModel(role), system, task,
     actions: DECISIONS[o.decision] }))).text;
 }

@@ -6,6 +6,7 @@ import {
   addDays, gulfDate, makePlan, replanned, tell, type AdsRun,
 } from "./ads-core";
 import { setBids } from "./ads-bid";
+import { confirmCaps } from "./ads-cap-talk";
 import * as say from "./ads-order-texts";
 import { type AdsPlan, type AdsPlatform, type AdsTotals } from "./ads-ports";
 import { want } from "./ads-switch";
@@ -76,6 +77,7 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
   const old = r.s.plan;
   if (!old) {
     await setBids(r, made);
+    await confirmCaps(r, made);
     r.s.plan = made; r.s.planNo = no; return "next";
   }
   if (shape(old) === shape(made)) return "next";
@@ -87,6 +89,7 @@ export async function plan(r: AdsRun): Promise<AdsGo> {
     no + 1);
   // before anything of the old plan is put aside
   await setBids(r, next);
+  await confirmCaps(r, next);
   const same = (x: AdsPlatform) => {
     const a = old.platforms.find((p) => p.platform === x);
     const b = next.platforms.find((p) => p.platform === x);

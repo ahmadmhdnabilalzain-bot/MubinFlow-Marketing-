@@ -25,7 +25,7 @@ function bench(good, seats = {}) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'remake-'));
   const log = [];
   const said = [];
-  const d = { ...fakePorts(log),
+  const d = { ...fakePorts(log), job: 'INT-remake',
     join: async (files, out) => fs.writeFileSync(out, files.map((f) =>
       `${path.basename(f)}=${fs.readFileSync(f)}`).join('|')),
     shot: async (a) => {
