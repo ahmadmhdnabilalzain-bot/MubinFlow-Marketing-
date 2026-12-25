@@ -45,7 +45,8 @@ export async function confirmEdits(ctx, f, changes, check) {
   const ids = new Set(rows.map((r) => r.id).filter(Boolean));
   // every talk is opened first, so one call reads them all
   for (const { c, id } of rows) {
-    if (!id) continue;
+    // a talk already under way is taken up below, with its own seats
+    if (!id || talks.some((t) => t.id === id)) continue;
     await settle(talks, { id, channel: 'site-legal', opener: OPENER,
       answerer: ANSWERER, event: 'opener',
       about: `Proposed edit of the ${c.page} legal text. Filed: ${c.from}`,
