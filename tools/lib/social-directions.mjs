@@ -52,7 +52,9 @@ export function parseDirections(text) {
  * is not three different directions. */
 export async function makeDirections({ ask, model, brief, say, talks = [],
   save, order, beside, dir }) {
-  // the three wait beside the talks until the campaign is taken on
+  // the three wait beside the talks, for this brief alone, until the
+  // campaign is taken on
+  const key = JSON.stringify(brief);
   const file = beside?.('direction') ?? waitingAt();
   // the talk on file comes before new directions: only its word is asked
   const owed = () => unfinished({ talks, save, order, matter:
@@ -72,7 +74,8 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       }
     }
   };
-  const had = file.get();
+  const had = file.get()?.key === key ? file.get().got : undefined;
+  const keep = (g) => file.put({ key, got: g });
   // a late yes goes on with the same three, unless the ruling is against
   const last = talks.findLast((t) => t.id.startsWith('direction/campaign#'));
   if (had && closed === 'closed' && last.stands !== false) {
@@ -80,7 +83,7 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
     return had;
   }
   let got = had ?? await three('');
-  file.put(got);
+  keep(got);
   // a talk left held files its row on the run that leaves it
   try {
     const talk = await received(talks, {
@@ -89,7 +92,7 @@ export async function makeDirections({ ask, model, brief, say, talks = [],
       material: () => JSON.stringify(got),
       redo: async (q) => {
         got = await three(`\nThe writer asks: ${q}`);
-        file.put(got);
+        keep(got);
       } });
     const [open] = talkProblems([talk]);
     if (open) throw new Error(`the campaign is not taken on: ${open}`);

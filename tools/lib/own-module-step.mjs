@@ -11,7 +11,7 @@ import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
   talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
-import { closedOn, modulesWaiting, owedModules, putBack }
+import { bound, closedOn, modulesWaiting, owedModules, putBack }
   from './module-waiting.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
@@ -154,6 +154,7 @@ const onModule = (run, box, faults, save) => onNewWork(() => box.now.js,
       && !await checked(run, t, box.now, order, save)) {
       throw new Error(t.turns.at(-1).text);
     }
+    box.read = box.now.code;
     return words;
   }, { free: true });
 
@@ -165,6 +166,7 @@ async function moduleTalk(run, first, kept) {
   const look = async () => {
     const seen = await reviewFaults(ctx, deps, box.now, models);
     faults = seen.faults.map((f) => `interaction: ${f}`);
+    box.read = box.now.code;
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: !faults.length, words: seen.reply };
   };
@@ -183,13 +185,15 @@ async function moduleTalk(run, first, kept) {
         event: 'The module was written again and passes the page check.' };
     },
     up };
-  try {
-    return { talk: await judgeTalk(kept.talks, spec), made: box.now };
-  } catch (e) {
-    const talk = latestTalk(kept.talks, spec.base);
-    if (!e.faults) return held(talk, box, e);
-    return spent(run, kept, { base: spec.base, up, box, why: e.message });
-  }
+  return bound(kept, spec.base, () => box.read, async () => {
+    try {
+      return { talk: await judgeTalk(kept.talks, spec), made: box.now };
+    } catch (e) {
+      const talk = latestTalk(kept.talks, spec.base);
+      if (!e.faults) return held(talk, box, e);
+      return spent(run, kept, { base: spec.base, up, box, why: e.message });
+    }
+  });
 }
 
 /** A ruled module that was not met stays held; any other stop is thrown. */
@@ -203,6 +207,7 @@ function held(talk, box, e) {
 async function spent(run, kept, { base, up, box, why }) {
   inject(run.file, box.now.id, box.now.js);
   const { id } = latestTalk(kept.talks, base);
+  box.read = box.now.code; // the manager rules on this version
   try {
     const talk = await raiseNow(kept.talks, id, { save: kept.save,
       up: { ...up, material: () => box.now.js },
@@ -219,7 +224,7 @@ async function reviewedAll(run, made) {
   const passed = [];
   for (const first of made) {
     const had = closedOn(kept.talks,
-      `${run.ctx.jobNumber}/module/${first.id}`);
+      `${run.ctx.jobNumber}/module/${first.id}`, first.code);
     if (had?.dropped) return droppedBy(run, first);
     if (had) {
       passed.push(first);
