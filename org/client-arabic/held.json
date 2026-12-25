@@ -781,9 +781,6 @@
     "We did not hear from you, so we are using the idea we recommended: ",
     "{idea}"
    ],
-   "lines.answer": [
-    "{answer}"
-   ],
    "lines.comment-noted": [
     "We have your note. Your post is unchanged: approve it, or tell us ",
     "what to change."

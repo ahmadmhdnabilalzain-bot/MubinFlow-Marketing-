@@ -8,4 +8,9 @@ describe("which lines a journey counts as held", () => {
   it("is not every sentence", () => {
     expect(isHeldLine("A sentence no held file has.")).toBe(false);
   });
+  // "{day} at {time}" is held: it must not take any sentence with "at"
+  it("is not a sentence that only shares a short word", () => {
+    expect(isHeldLine("Your post goes out at noon.")).toBe(false);
+    expect(isHeldLine("Page through the results below.")).toBe(false);
+  });
 });

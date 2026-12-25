@@ -18,8 +18,9 @@ const HELD: RegExp[] = Object.values((JSON.parse(fs.readFileSync(
     "../../org/client-arabic/held.json"), "utf8")) as { lines:
   Record<string, Record<string, string[]>> }).lines).flatMap((g) =>
   Object.values(g).map((parts) => parts.join(""))
-    // a line that is only a slot would match every sentence
-    .filter((line) => line.replace(/\{\w+\}/g, "").trim() !== "")
+    // a line that is mostly slots would match sentences it is not
+    .filter((line) => !/\{\w+\}/.test(line)
+      || (line.replace(/\{\w+\}/g, "").match(/\p{L}/gu)?.length ?? 0) >= 8)
     .map((line) => new RegExp(`^${line
       .replace(/[.*+?^$()|[\]\\]/g, "\\$&")
       .replace(/\{\w+\}/g, ".+?")}$`)));
