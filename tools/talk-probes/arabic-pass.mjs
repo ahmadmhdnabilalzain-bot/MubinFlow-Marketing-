@@ -31,7 +31,8 @@ function world(said) {
       return JSON.stringify({ lines: [{ id: LINE, ar: AR }] });
     }
     if (spec.step.startsWith('arabic-talk-')) {
-      return JSON.stringify({ words: 'I have it: the button stays short.' });
+      return JSON.stringify(
+        { confirmed: true, words: 'I have it: the button stays short.' });
     }
     return plain(spec);
   };

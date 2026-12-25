@@ -19,10 +19,11 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
  * in USD, and the service its generations are filed under. */
 export type AskOpts = { job?: string; capEnv?: string;
   service: string };
-/** A reader judges and names no service of its own (a read). */
-/** `channel`: the talk the reading belongs to (talk-channels.json). */
 type Metered = Omit<AskOpts, "service">;
-export type ReadOpts = Metered & { channel: string };
+/** A reader judges (a read). `channel`: the talk the reading belongs
+ * to (talk-channels.json). `service`: whose pool the door opens, where
+ * the job's folder holds no order to read it from. */
+export type ReadOpts = Metered & { channel: string; service?: string };
 
 type Usage = { withUsage: Function;
   jobDir: (r: string, j: string) => string | null;
@@ -89,6 +90,7 @@ Promise<Ask | null> {
   if (!m) return null;
   const { u, c, root, job } = m;
   return async ({ role, system, task }) => (await u.withUsage({
-    job, step: role, role, root }, () => c.claudeAsk({
+    job, step: role, role, root,
+    service: o.service }, () => c.claudeAsk({
     channel: o.channel, model: "claude-sonnet-5-6", system, task }))).text;
 }

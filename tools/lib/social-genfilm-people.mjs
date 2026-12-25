@@ -77,13 +77,14 @@ export async function shotsLookMade(made, d, keep) {
   for (const [i, s] of made.entries()) {
     if (s.absorbed || d.refusals?.passed(s.file)) continue;
     const v = await d.looksReal(s.file, s.seconds);
-    await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
+    const ruled = await d.talk?.heard({ key: `film ${s.id}`, verdict: v,
       bytes: fs.readFileSync(s.file) });
     if (v.believed) { ok.push(s); continue; }
     const also = s.holdsSource && made[i - 1] ? [made[i - 1], s] : [s];
     no.push(...also.map((x) => ({ id: x.id, scene: x.scene,
       why: v.change ?? '' })));
-    why.push(`shot ${s.id} looks made: ${v.change ?? ''}`);
+    why.push(`shot ${s.id} looks made: ${v.change ?? ''}${
+      ruled ? `; ruled: ${ruled}` : ''}`);
   }
   // `keep(shot, why)` says which refused takes stay paid for
   const kept = keep ? no.map((x) => ({ ...x, keep: keep(x, x.why) })) : no;

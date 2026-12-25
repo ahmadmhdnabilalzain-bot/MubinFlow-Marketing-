@@ -55,13 +55,13 @@ export async function takeEdit(job, before, after, file, tools) {
   const talk = await settle(file.talks, {
     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
     opener: OPENER, answerer: EDITOR, save: file.save,
-    // the director's five as they wrote them, and the editor's changes
-    about: JSON.stringify((before ?? after).map(shown)),
-    answer: JSON.stringify(edited),
+    about: `the editor changed concept ${edited.map((e) => e.concept)
+      .join(', ')}`,
+    handed: 'The concepts were edited as shown.',
     read: readingOf(tools.say, before, () => dirs),
     again: async (words) => {
       dirs = await tools.redo(words);
-      return JSON.stringify(editedOf(before, dirs));
+      return { event: 'The concepts were edited again.' };
     }, ...upSeats(tools.say, RULE) });
   const no = wasRuled(talk) && /^\s*REJECT/i.test(talk.turns
     .findLast((x) => x.kind === 'ruling').text);

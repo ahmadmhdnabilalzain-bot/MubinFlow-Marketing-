@@ -69,6 +69,13 @@ async function talks(h: Awaited<ReturnType<typeof world>>) {
   return l.records.map((r) => r.record);
 }
 
+/** There are talks, and each one is confirmed. */
+async function allConfirmed(h: Parameters<typeof talks>[0]) {
+  const states = (await talks(h)).map((t) => t.state);
+  expect(states.length).toBeGreaterThan(0);
+  expect(states).toEqual(states.map(() => "confirmed"));
+}
+
 describe("the host's gate when the panel never agrees", () => {
   it("has the manager above both rule, and both confirm", async () => {
     const h = await world();
@@ -94,7 +101,7 @@ describe("the host's gate when the panel never agrees", () => {
     const cut = (await talks(h)).filter((t) => t.state !== "confirmed");
     expect(cut.length).toBeGreaterThan(0);
     await run(h, s);
-    expect((await talks(h)).every((t) => t.state === "confirmed")).toBe(true);
+    await allConfirmed(h);
     expect(said.filter((x) => x === "creative-director")).toHaveLength(3);
     await h.close();
   });
@@ -109,8 +116,7 @@ describe("the host's gate when the panel never agrees", () => {
       expect(await hold()).toContain("not delivered");
       clock.add(31 * 60_000);
       await gateTalksStep(h).run();
-      expect((await talks(h)).every((t) => t.state === "confirmed"))
-        .toBe(true);
+      await allConfirmed(h);
       expect(await hold()).toBeNull();
       await h.close();
     });

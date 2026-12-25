@@ -8,8 +8,8 @@ import { writeOrderFile } from './hand-edit.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { stampTalk } from './media-talk.mjs';
 import { composeStep } from './picture-composed.mjs';
-import { agentSeat, doorSeats, madeAnswer, settleSoFar, talkFor,
-  talksUnder, versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar,
+  talkFor, talksUnder } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
@@ -38,34 +38,22 @@ const door = ({ step, jobNumber, deps }, order) => ({ agent, ...q }) =>
 /** After a reading of `version`: opens the talk on a refusal, and moves it
  * with the director's verdict once a new version has answered. Resolves
  * with the talk, or nothing where nothing was ever refused. */
-export async function reviewTalk(ctx, { version, ok, points, text }) {
+export async function reviewTalk(ctx, { version, ok, points }) {
   const { file, step, made } = ctx;
   const store = onOrder(file);
   const { id, open } = talkFor(store.talks, talkId(step), version);
   if (ok && !open) return null;
-  const said = `${versionTag(version)} ${ok ? text : points.join('; ')}`;
-  const ask = door(ctx, readOrder(file));
+  const said = points.join('; ');
+  const drawn = made.files?.[0] && path.basename(made.files[0]);
+  const seats = doorSeats(door(ctx, readOrder(file)), RULING);
   return settleSoFar(store.talks, { id,
     channel: 'picture-judge', opener: SIGNER, answerer: made.role,
-    about: said, save: store.save,
-    read: async () => ({ settled: ok, words: said }),
-    again: madeAnswer(version, async (faults) => (await wordOf(ask,
-      'picture-judge', made.role, changedAsk(faults))).text),
-    ...doorSeats(ask, RULING) });
+    about: open ? undefined : said, fact: filedAs(version, drawn),
+    save: store.save,
+    read: async (t) => (ok && !said ? seats.reread(t)
+      : { settled: ok, words: said }),
+    again: laterAnswer(version, drawn), ...seats });
 }
-
-/** One seat's own answer to `task`. */
-async function wordOf(ask, channel, agent, task) {
-  const { model, system } = await agentSeat(agent);
-  return ask({ channel, agent, model, system, task });
-}
-
-const changedAsk = (faults) => `The creative director faulted your picture: ${
-  faults}\nEvent: you have made a new version. Answer in one line what you `
-  + 'changed.';
-
-const heldAsk = (words) => `The creative director holds: ${words}\nEvent: `
-  + 'the step is composed without the picture. Answer in a few lines.';
 
 const COMPOSED_ASK = (points) => 'You asked for changes to a picture:\n'
   + `${points}\nThe picture is not used: the step is now composed without `
@@ -81,14 +69,19 @@ export async function composedTalk(ctx) {
   const had = talksUnder(store.talks, talkId(step)).at(-1);
   if (!had || had.state === 'confirmed') return had;
   const ask = door(ctx, readOrder(file));
-  const say = (agent, task) => wordOf(ask, had.channel, agent, task);
+  const say = async (agent, task) => {
+    const { model, system } = await agentSeat(agent);
+    return (await ask({ channel: had.channel, agent, model, system, task }))
+      .text;
+  };
   return settle(store.talks, { id: had.id, channel: had.channel,
     opener: had.asker, answerer: had.to, about: had.question,
     save: store.save,
-    read: async (t) => jsonOf((await say(SIGNER,
-      COMPOSED_ASK(t.question))).text,
-    'the director\'s word on the composition'),
-    again: async (words) => (await say(made.role, heldAsk(words))).text,
+    read: async (t) => jsonOf(await say(SIGNER, COMPOSED_ASK(t.question)),
+      'the director\'s word on the composition'),
+    again: async (words) => say(made.role, `The creative director holds: ${
+      words}\nEvent: the step is composed without the picture. Answer in a `
+      + 'few lines.'),
     ...doorSeats(ask, RULING) });
 }
 

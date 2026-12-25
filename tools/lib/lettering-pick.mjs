@@ -4,7 +4,8 @@
 import { FACES, draw, options } from './lettering-draw.mjs';
 import { letteringFaults } from './lettering-craft.mjs';
 import { ROUNDS } from './logo-rounds.mjs';
-import { judgeTalk, latestTalk, ruledStop } from './judge-talk.mjs';
+import { judgeTalk, latestTalk, ruledStop, TriesSpent }
+  from './judge-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
 const TRIES = ROUNDS.lettering;
@@ -26,7 +27,7 @@ const jsonOf = (text) => {
   catch { return null; }
 };
 
-class NoDrawing extends Error {}
+class NoDrawing extends TriesSpent {}
 
 /** The designer's next drawing that passes the craft gate, or null when
  * its tries are spent. `run` holds the name, the offer and the notes. */
@@ -58,8 +59,9 @@ async function judged(run, { judge, talks, save, up }) {
   const base = `lettering/${face}/${name}`;
   let now = null;
   const next = async () => {
-    now = await drawing(run);
-    if (!now) throw new NoDrawing();
+    const made = await drawing(run);
+    if (!made) throw new NoDrawing();
+    now = made;
   };
   const look = async () => {
     const verdict = await judge({ name, svg: now.made.svg,
@@ -73,7 +75,8 @@ async function judged(run, { judge, talks, save, up }) {
   if (latestTalk(talks, base)?.state !== 'open') await next();
   const talk = await judgeTalk(talks, { base, channel: 'lettering-judge',
     opener: 'creative-director', answerer: 'graphic-designer',
-    about: `the name "${name}" drawn as lettering`, answer: 'the drawing',
+    about: `the name "${name}" drawn as lettering`,
+    handed: 'The lettering is drawn.',
     look, remake: next, up, save });
   return { talk, now };
 }

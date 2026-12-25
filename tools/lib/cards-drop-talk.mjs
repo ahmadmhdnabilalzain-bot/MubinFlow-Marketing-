@@ -47,7 +47,7 @@ export async function answerDrops(lists, round, d, writerOf, talks) {
         id: `${d.job}/drops-${round}-${lens}-${dropper}`,
         channel: 'cards-drop', opener: dropper, answerer: writer.role,
         about: JSON.stringify(drops.map((x) => x.said)),
-        facts: mine.flatMap((x) => x.faults).join('; '),
+        fact: mine.flatMap((x) => x.faults).join('; '),
         again: async (held) => (await say(writer.role, { model: writer.model,
           system: writer.system }, answerAsk(held, drops))).text,
         read: async (t, answer) => ({ settled: true, words: (await say(

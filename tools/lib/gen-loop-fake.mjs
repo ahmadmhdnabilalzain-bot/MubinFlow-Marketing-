@@ -7,6 +7,7 @@ import { standInBar } from "./sector-bar-standin.mjs";
 import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
+import { had } from './had-testkit.mjs';
 
 /** The words a task says the prompt must hold, as a writer that does as
  * told appends them to what it wrote. */
@@ -54,7 +55,7 @@ const ANSWER = {
   checked: [] })),
   confirm: () => CONFIRMED,
   rule: () => "Keep the adjusted line.",
-  have: () => "I have the ruling.",
+  have: () => had('I have the ruling.'),
   adjust: () => JSON.stringify({ outcomes: [{ index: 0, status:
     "applied" }, { index: 1, status: "refused", reason: "the brand is "
     + "already named in the brief (quality-bar)" }],

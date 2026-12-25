@@ -16,7 +16,7 @@ import { loopConfig, LoopRefusal, loopModels, reviewHeld }
   from './gen-loop-config.mjs';
 import { claimGeneration } from './generation-lift.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
-import { judgeTalk, latestTalk, ruledStop, upSeats }
+import { judgeTalk, ruledStop, upSeats }
   from './judge-talk.mjs';
 import { talkProblems } from './talks.mjs';
 import { intakeOf, orderContext } from './order-context.mjs';
@@ -157,12 +157,25 @@ const talkSeats = (ask) => {
       review: true, actions: ['judge:opening-interaction'] }));
 };
 
+/** The talk this plan belongs to: the last one while it is open (a changed
+ * concept carries it on, never drops it) or still speaks of this plan; a
+ * new concept's plan gets a talk of its own. */
+function planTalk(talks, root, { key, same }) {
+  const last = talks.findLast((t) => t.id === root
+    || t.id.startsWith(`${root}#`) || t.id.startsWith(`${root}/`));
+  if (!last) return { base: root };
+  const open = last.state !== 'confirmed';
+  const base = open || same ? last.id.split('#')[0] : `${root}/${key}`;
+  return { base, done: !open && same ? last : null };
+}
+
 /** The quality reviewer's talk with the director: scored until 90, and
  * after three rounds ruled by the manager above both. */
-async function reviewed(ask, ctx, c, plan, record, keep) {
+async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
   const faults = (p) => P.planFaults(p, { open: c.got.rows.map((r) => r.id),
     own: c.own });
-  const base = `${ctx.jobNumber}/interaction-score`;
+  const { base, done } = planTalk(record.talks,
+    `${ctx.jobNumber}/interaction-score`, which);
   let now = record.plan ??= plan;
   const look = async () => {
     const text = await ask(`review-${record.reviews.length + 1}`, {
@@ -172,9 +185,10 @@ async function reviewed(ask, ctx, c, plan, record, keep) {
         JSON.stringify(now))}${noted(now)}` });
     const score = Number(jsonOf(text, 'the review').score);
     const { adjustments } = parseReview(text, []);
-    record.reviews.push({ score, adjustments });
-    return { settled: score >= P.PASS, words: `scored ${score}: ${
-      adjustments.map((a) => a.what).join('; ') || 'no point'}` };
+    const review = { score, adjustments, reply: text.trim() };
+    record.reviews.push(review);
+    // the talk holds the reviewer's own reply, never a line of ours
+    return { settled: score >= P.PASS, words: review.reply };
   };
   const remake = async () => {
     const { adjustments } = record.reviews.at(-1);
@@ -183,14 +197,18 @@ async function reviewed(ask, ctx, c, plan, record, keep) {
         'opening-interaction', 'live-3d-scene'], task: `${P.ADJUST_TASK}\n\n${
         data('the plan', JSON.stringify(now))}\n\n${data('the adjustments',
         JSON.stringify(adjustments))}\n\n${planTask(c)}` }, faults);
+    // the line is for the talk, not part of the plan
+    const { answer, ...revised } = now;
+    now = revised;
     record.plan = now;
+    return String(answer ?? '').trim();
   };
-  let talk = latestTalk(record.talks, base);
-  if (talk?.state !== 'confirmed') {
+  let talk = done;
+  if (!talk) {
     talk = await judgeTalk(record.talks, { base, channel:
       'interaction-score', opener: 'quality-reviewer',
     answerer: 'creative-director', about: `the plan held to ${P.PASS}`,
-    answer: 'the plan as written', look, remake, up: talkSeats(ask),
+    atOpen: 'The plan is written.', look, remake, up: talkSeats(ask),
     save: keep });
   }
   if (ruledStop(talk)) {
@@ -208,7 +226,7 @@ const mayReview = (cfg, ctx, deps) => !reviewHeld(cfg)
 const fail = (code, message) => ({ ok: false, code,
   message: `website-interaction: ${message}` });
 
-async function steps(ctx, deps, concept, file, record) {
+async function steps(ctx, deps, concept, file, record, which) {
   const cfg = deps.loop ?? loopConfig();
   const ask = caller(ctx, deps, record);
   const run = { ...ctx, models: loopModels(cfg) };
@@ -222,7 +240,8 @@ async function steps(ctx, deps, concept, file, record) {
     return fail('not-connected', 'review held (4ts): the plan is not final');
   }
   const keep = () => file({ status: 'talking' });
-  const final = await reviewed(ask, run, c, plan, record, keep);
+  const final = await reviewed(ask, run, c, plan, record,
+    { keep, ...which });
   const open = talkProblems(record.talks);
   if (open.length) return fail('failed', open.join('; '));
   record.used = final.used;
@@ -246,9 +265,13 @@ export async function interactionStep(ctx, deps = {}) {
   }
   if (!deps.live) return fail('not-connected', 'dry; live is off');
   // a talk a stopped run left is taken up, with its reviews and plan
-  const kept = same && had.record.talks?.length ? had.record : {};
-  const record = { calls: [], reviews: kept.reviews ?? [],
-    talks: kept.talks ?? [], plan: kept.plan };
+  const talks = had?.record?.talks ?? [];
+  const kept = same ? had.record : {};
+  // an open talk is carried on with what the reviewer last said
+  const open = talkProblems(talks).length > 0;
+  const record = { calls: [],
+    reviews: (open ? had.record.reviews : kept.reviews) ?? [],
+    talks, plan: kept.plan };
   const file = (more) => {
     fs.mkdirSync(path.dirname(at), { recursive: true });
     writeAtomic(at, `${JSON.stringify({ key, ...more, record }, null, 1)}\n`);
@@ -256,7 +279,7 @@ export async function interactionStep(ctx, deps = {}) {
   try {
     // the door opens the sector guide only for a call that names the order
     return await withOrderFile(ctx.file, () => steps(ctx, deps, concept,
-      file, record));
+      file, record, { key, same }));
   } catch (e) {
     file({ status: 'refused', why: e.message });
     return fail('failed', e.message);

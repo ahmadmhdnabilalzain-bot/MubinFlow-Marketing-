@@ -2,6 +2,7 @@
 // picture, the writer makes it again, the reader confirms. Stand-ins.
 import 'tsx';
 import { counted } from './calls.mjs';
+import { had } from '../lib/had-testkit.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -35,7 +36,7 @@ async function run(ok, dies = false) {
     if (q.task.startsWith(TALK_FORM.rule)) {
       return { text: '{"stands":false,"words":"held"}' };
     }
-    if (q.task.startsWith(TALK_FORM.have)) return { text: 'I have it.' };
+    if (q.task.startsWith(TALK_FORM.have)) return { text: had('I have it.') };
     if (q.task.startsWith(FORM.confirm)) {
       return { text: '{"settled":false,"words":"it is still wrong"}' };
     }

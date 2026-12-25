@@ -11,6 +11,7 @@ import { aspectsAsked } from '../lib/cd-judge.mjs';
 import { pageReviewDue, pageReviewStep } from '../lib/page-review.mjs';
 import { pageTalkProblems } from '../lib/page-review-talk.mjs';
 import { POINTS } from '../lib/page-review-verdict.mjs';
+import { had } from '../lib/had-testkit.mjs';
 
 const rubric = JSON.stringify({ scores: Object.fromEntries(
   aspectsAsked('page', []).map((a) => [a, 9])), critique: Object.fromEntries(
@@ -48,7 +49,7 @@ function world() {
       return { text: rubric, costUsd: 0, model: 'judge-probe' };
     }
     if (q.step === 'rule') return { text: 'Mend the first screen.' };
-    if (q.step === 'have') return { text: 'I have it and act on it.' };
+    if (q.step === 'have') return { text: had('I have it and act on it.') };
     const letters = /websites, ([A-Z, ]+), each/.exec(q.task)[1].split(', ');
     const own = q.files.find((f) => f.bytes.toString() === 'ours')
       .name.split('-')[1];

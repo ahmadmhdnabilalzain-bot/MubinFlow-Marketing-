@@ -184,7 +184,7 @@ const order = { approvals: [{ kind: 'approval', artifact:
   businessRead: { file: 'b.md', version: 1, writtenBy: 'strategist',
     signedBy: 'creative-director' } };
 const rec = (o) => ({ artifact: 'website-concept', role: 'creative-director',
-  kind: 'make', orderFileVersion: 1, points: [], ...o });
+  kind: 'make', orderFileVersion: 1, points: [], talks: [], ...o });
 const judged = (r, doc) => refusals(order, rec(r), doc, [],
   'creative-director').filter((p) => /judgement/.test(p));
 

@@ -134,3 +134,17 @@ talk cro-specialist -> copywriter [confirmed]
 talk graphic-designer -> copywriter [confirmed]
 held after: nothing
 ```
+
+## A run that ends without its move
+
+The real orchestrator, the agents played by a script
+(`talk-unclosed.test.ts`, output of the run):
+
+```
+never closes: 3 runs; talk answered; task blocked; told 1 [social-media-
+  manager-with-copywriter]
+closes on turn 2: 2 runs; talk confirmed; told 0
+crash between: 3 turns, one of them died; told 1
+talk-task opener: 3 turns; told 1
+escalation task: run 2 times by the walk; its talk answered "Take the first."
+```

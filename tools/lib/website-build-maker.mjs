@@ -50,6 +50,7 @@ import { inBuild } from './site-build/swap.mjs';
 import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
+import { closedTrial } from './interaction-trial.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
 import { lookFor } from './studies-choice.mjs';
 import { openingReceipt } from './opening-receipt.mjs';
@@ -379,6 +380,7 @@ export function buildMaker(deps = {}) {
       if (said.held) return held(said, file);
       cost += said.costUsd;
     }
+    bad = await closedTrial(opening.trial, bad, ROUNDS);
     if (bad.length > 0) {
       fs.rmSync(file, { force: true });
       return { ok: false, code: 'failed', message: 'website-build: the '
@@ -433,7 +435,8 @@ export function buildMaker(deps = {}) {
         runtimeGzip: built.runtime.gzip, hash: built.runtime.hash } } : {}),
       files: [path.relative(process.cwd(), path.join(final, 'index.html'))],
       findings: 0,
-      points: [], talks: [], returns: 0, decidedBy: null, done: true,
+      points: [], returns: 0,
+      talks: opening.trial?.talks?.() ?? [], decidedBy: null, done: true,
       started: uae(started), finished: uae(Date.now()),
       costUsd: cost,
       orderFileVersion: ctx.order.orderVersion ?? 1 }],

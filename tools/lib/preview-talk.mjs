@@ -5,8 +5,9 @@
 // and after three rounds the manager above both rules.
 import { createHash } from 'node:crypto';
 import path from 'node:path';
-import { agentSeat, doorSeats, madeAnswer, settleSoFar, talkFor, talksAt,
-  talksUnder, versionTag, wasRuled } from './talk-seats.mjs';
+import { agentSeat, doorSeats, filedAs, laterAnswer, settleSoFar, talkFor,
+  talksAt,
+  talksUnder, wasRuled } from './talk-seats.mjs';
 import { settle } from './talks.mjs';
 
 const JUDGE = 'creative-director';
@@ -34,8 +35,10 @@ export function previewTalk({ dir, job, concept, ask }) {
     return door({ channel: 'picture-judge', agent: MAKER, model, system,
       task: spentAsk(refused) });
   };
+  // a ruling stops the pictures: there is nothing for the writer to do
   const spec = (id, about) => ({ id, channel: 'picture-judge',
-    opener: JUDGE, answerer: MAKER, about, save: store.save, ...seats });
+    opener: JUDGE, answerer: MAKER, about, save: store.save, act: null,
+    ...seats });
   return {
     /** The judge's verdict on one picture: `judged`, its own answers;
      * `plain`: why it fell. `prompt`: the writer's words for it. */
@@ -44,11 +47,11 @@ export function previewTalk({ dir, job, concept, ask }) {
         .digest('hex')}`;
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
-      const said = `${versionTag(version)} ${passed ? judged
-        : plain.join('; ')}`;
-      return rulingOf(await settleSoFar(store.talks, { ...spec(id, said),
+      const said = passed ? judged : plain.join('; ');
+      return rulingOf(await settleSoFar(store.talks, {
+        ...spec(id, open ? undefined : said), fact: filedAs(version),
         read: async () => ({ settled: passed, words: said }),
-        again: madeAnswer(version, () => prompt) }));
+        again: laterAnswer(version, undefined, prompt) }));
     },
     /** No more pictures will be made: the writer says so, the judge is
      * not content, and after three rounds the manager above both rules. */

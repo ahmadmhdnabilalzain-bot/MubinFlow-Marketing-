@@ -114,11 +114,14 @@ async function reading({ ctx, f, body, kept, first }, t) {
   return { settled: a.settled, words: a.words };
 }
 
-const words = async (ctx, f, role, move, task) => (await seatRepaired(ctx,
+const FORMS = { rule: ' Answer one JSON object {"words"}.', have: '' };
+
+/** A seat's whole answer to one move of the talk; it must give words. */
+const answered = (ctx, f, role, move, task) => seatRepaired(ctx,
   { role, step: `arabic-talk-${move}-${role}`, facts: f, task,
-    system: `${talkSystem(role, move)} Answer one JSON object {"words"}.` },
+    system: `${talkSystem(role, move)}${FORMS[move]}` },
   (a) => (String(a.words ?? '').trim() ? []
-    : [{ field: 'words', fault: 'is empty' }]))).words;
+    : [{ field: 'words', fault: 'is empty' }]));
 
 function talkOf(run) {
   const { ctx, f, kept, save, first: lines } = run;
@@ -128,12 +131,12 @@ function talkOf(run) {
     answer: JSON.stringify(lines), save, read: (t) => reading(run, t),
     again: (_open, t) => mend(run, t),
     rule: async (t) => {
-      const said = await words(ctx, f, t.ruler, 'rule',
+      const { words: said } = await answered(ctx, f, t.ruler, 'rule',
         JSON.stringify({ turns: t.turns, open: kept.open }));
       await mend(run, t, `The ruling, which you follow: ${said}`);
       return said;
     },
-    have: (who, t) => words(ctx, f, who, 'have',
+    have: (who, t) => answered(ctx, f, who, 'have',
       `--- the ruling ---\n${t.answer}`) };
 }
 

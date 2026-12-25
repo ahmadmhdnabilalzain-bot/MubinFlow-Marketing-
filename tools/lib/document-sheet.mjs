@@ -136,7 +136,7 @@ async function oneChunk(ask, name, chunk, doc, kind, about, held, id) {
     held.wrote = held.sheet.map((f) => f.say);
     await held.save?.();
   }
-  const sheet = await sheetTalk(held, id, { ask, keep,
+  const sheet = await sheetTalk(held, id, name, { ask, keep,
     check: async (now) => {
       const got = await call(SEATS.checker, CHECKER, shown(now));
       leftOut.push(...got.leftOut ?? []);

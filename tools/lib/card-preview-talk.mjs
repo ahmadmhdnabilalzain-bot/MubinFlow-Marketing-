@@ -6,12 +6,12 @@
 import path from 'node:path';
 import { agentSeat, doorSeats, talksAt } from './talk-seats.mjs';
 import { dataOf, FORM, verdictOf } from './talk-say.mjs';
+import { ruleOf } from './talks.mjs';
 import { settle } from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 const MAKER = 'generation-specialist';
-const RULE = ' Answer one JSON object: {"stands":true|false,"words":"your '
-  + 'decision"}. "stands": the better of the two pictures is used; false: '
+const RULE = ' "stands": the better of the two pictures is used; false: '
   + 'the card is held. No third picture is bought.';
 
 const facts = (paid) => paid.pictures.map((p, n) => `picture ${n + 1}: ${
@@ -45,7 +45,7 @@ export function talkCard(card, k, paid, d, remake) {
   return settle(store.talks, { id: `${k.job}/card-preview-${card.id}`,
     channel: 'card-preview', opener: READER, answerer: MAKER,
     save: store.save, about: first.said,
-    facts: `held to the records: ${first.faults.join('; ')}`,
+    fact: `held to the records: ${first.faults.join('; ')}`, act: null,
     again: async (words) => {
       fresh = await remake();
       if (fresh) return fresh.prompt;
@@ -61,12 +61,12 @@ export function talkCard(card, k, paid, d, remake) {
         `${FORM.confirm}\n${dataOf({ answer })}`)).text);
     }, have: seats.have,
     rule: async (t) => {
-      const ruled = verdictOf(await seats.rule(t));
-      if (typeof ruled.stands !== 'boolean') {
-        throw new Error('talk: the ruling did not say stands or not');
+      const reply = await seats.rule(t);
+      const ruled = ruleOf(reply);
+      if (ruled) {
+        paid.verdict = ruled;
+        paid.save();
       }
-      paid.verdict = ruled;
-      paid.save();
-      return ruled.words;
+      return reply;
     } });
 }

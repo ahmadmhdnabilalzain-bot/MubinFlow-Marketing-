@@ -15,8 +15,7 @@ export const JUDGE = 'creative-director';
  * maker who applies the director's directions. */
 export const makerOf = (directorLed) => (directorLed
   ? 'graphic-designer' : 'copywriter');
-const RULE = ' Answer one JSON object: {"stands":true|false,"words":"your '
-  + 'decision"}. "stands": the narrowing stands; false: it is lifted.';
+const RULE = ' "stands": the narrowing stands; false: it is lifted.';
 
 const answerAsk = (held, concepts) => `The blind judge holds: ${held}\n`
   + 'Event: the concepts below are to be narrowed. Answer the judge in a '
@@ -44,17 +43,11 @@ export async function answerBar({ job, directorLed }, dirs, narrow, v,
   const talk = await settle(file.talks, {
     id: `${job}/concept-bar:${tag}`, channel: 'concept-bar',
     opener: JUDGE, answerer: maker, save: file.save, about: held,
-    facts: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
+    act: null, fact: `concepts ${narrow.join(', ')} ranked below the fresh set's best`,
     again: async (words) => (await say(maker,
       answerAsk(words, concepts))).text,
     read: async (t, answer) => verdictOf((await say(JUDGE,
       `${TALK_FORM.confirm}\n${dataOf({ concepts, answer })}`)).text),
     ...upSeats(async (who, task) => (await say(who, task)).text, RULE) });
-  if (!wasRuled(talk)) return [];
-  const ruled = verdictOf(talk.turns.findLast((x) => x.kind === 'ruling')
-    .text);
-  if (typeof ruled.stands !== 'boolean') {
-    throw new Error('talk: the ruling did not say stands or not');
-  }
-  return ruled.stands ? narrow : [];
+  return wasRuled(talk) && talk.stands ? narrow : [];
 }
