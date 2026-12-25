@@ -1750,6 +1750,69 @@
   "why": "the technical and hosting pages are being written"
  },
  {
+  "id": "5db",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the order of work; the lead's own conduct"
+ },
+ {
+  "id": "5dc",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the lead's own conduct when it answers"
+ },
+ {
+  "id": "5dd",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "LEDGER.md"
+  ],
+  "why": "deleted on 25 December; nothing is left to follow"
+ },
+ {
+  "id": "5de",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-org-23.md"
+  ],
+  "why": "being built; the test comes with it"
+ },
+ {
+  "id": "5dh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/runtime.json"
+  ],
+  "why": "on its worker's branch with the test; joins with the 23 agents"
+ },
+ {
+  "id": "5dg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talks.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
+  "id": "5df",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-closed-loop.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
   "id": "5da",
   "class": "rule",
   "grade": "partial",
