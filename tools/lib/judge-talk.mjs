@@ -87,9 +87,8 @@ export async function judgeTalk(talks, { base, look, remake, up, ...spec }) {
     return AGAIN;
   };
   const whole = { ...spec, ...up, id, read: look, again };
-  try { await settle(talks, whole); } catch (e) {
+  try { return await settle(talks, whole); } catch (e) {
     if (!(e instanceof TriesSpent)) throw e;
-    await settle(talks, { ...whole, spent: true });
+    return settle(talks, { ...whole, spent: true });
   }
-  return talks.find((t) => t.id === id);
 }
