@@ -7,6 +7,7 @@ import { TALK_FORM } from './gen-loop-talk.mjs';
 import { settle, talkRules } from './talks.mjs';
 
 export { talksAt } from './talks.mjs';
+import { wasRuled } from './talk-ruled.mjs';
 
 /** The answer is not there yet: the talk stays open and on file. */
 export class TalkWaits extends Error {}
@@ -53,8 +54,7 @@ export async function settleSoFar(talks, spec) {
 
 export const talkConfirmed = (talks, id) => talks
   .find((t) => t.id === id && t.state === 'confirmed');
-export const wasRuled = (t) => (t?.turns ?? [])
-  .some((x) => x.kind === 'ruling');
+export { wasRuled };
 
 /** The model and instructions of an agent's own seat. */
 export async function agentSeat(agent) {

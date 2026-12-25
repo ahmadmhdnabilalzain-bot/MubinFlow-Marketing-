@@ -2,6 +2,7 @@
 // rehearsal, USD 0; LEDGER 4sm): a maker session that submits the
 // picked concept filled out as a maker would, and a review that
 // approves. They prove the wiring and the gates, not the writing.
+import { answered } from './make-testkit.mjs';
 import { cardPickOf } from './card-pick.mjs';
 import { barFor } from './sector-bar.mjs';
 import { reviewOf } from './make-concept.mjs';
@@ -73,9 +74,11 @@ export function standInBody(order, concept, brand) {
  * the submit gate demands, then submits that exact document. */
 export const standInSession = (doc) => ({ async run(r) {
   const made = doc();
-  const seen = (await r.dispatch('artifact_check', made)).text;
+  // the hand-in's own words on what it used, as the engine asks
+  const dispatch = answered(r);
+  const seen = (await dispatch('artifact_check', made)).text;
   r.emit({ kind: 'message', text: seen });
-  const out = (await r.dispatch('artifact_submit', made)).text;
+  const out = (await dispatch('artifact_submit', made)).text;
   r.emit({ kind: 'message', text: /"ok":\s*true/.test(out)
     ? 'Submitted for review.' : out });
   return END;

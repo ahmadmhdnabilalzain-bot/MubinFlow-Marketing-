@@ -11,6 +11,7 @@
 //                       { event: 'fact' } where it only handed work over
 //   rule(talk)          the manager above both, after three rounds
 //   have(who, talk)     each side, shown the ruling, confirms having it
+//   spent               the caller's tries are spent: the ruling is due now
 // Every turn is on file as it happens: written whole to a file beside and
 // renamed over (`keepJson`), read back by `readKept`, so a run that dies
 // goes on from the last turn. `work()`, where given, is filed with the
@@ -31,8 +32,11 @@ export const onRoster = (id) => JSON.parse(fs.readFileSync(ORG, 'utf8'))
   .agents.some((a) => a.id === id);
 
 let loaded;
-export const talkRules = () => (loaded ??= import(
-  '../../packages/engine/src/marketing/talks.ts'));
+export const talkRules = () => (loaded ??= Promise.all([
+  import('../../packages/engine/src/marketing/talks.ts'),
+  import('../../packages/engine/src/marketing/talk-verdict.ts'),
+]).then(([rules, verdict]) => ({ ...rules,
+  marketingTalkForced: verdict.marketingTalkForced })));
 
 /** A move not made yet. */
 export const LATER = null;
@@ -152,6 +156,11 @@ export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
   const r = await talkRules();
   const i = await opened(r, talks, spec, at);
+  // the caller has no try left: the manager rules now
+  if (spec.spent && !talks[i].ruler && talks[i].state !== 'confirmed') {
+    talks[i] = r.marketingTalkForced(talks[i]);
+    await kept(talks, i, spec);
+  }
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
     if (m === LATER) break;

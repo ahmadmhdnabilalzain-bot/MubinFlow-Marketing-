@@ -1,6 +1,7 @@
 // Cases of tools/social-return.test.mjs, run under tsx: a post the
 // creative director returns, through the real seams and the real
 // drawing, with stand-in writer, seat and designer (no paid call).
+import { standInTalk } from './social-talk-standin.mjs';
 import './ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,7 +26,8 @@ function rig(order) {
     repair: async (_b, p) => ({ ...p, ...log.change, design: {
       copy: { en: { headline: 'Warm bread by three' } } } }),
     revise: async (_b, p) => p };
-  const seams = socialSeams({ agents, base, platform: 'instagram',
+  const seams = socialSeams({ talkAsk: standInTalk, agents, base,
+    platform: 'instagram',
     jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
     pictures: async () => { log.pictures++;
       return { bytes: standInPng(512), standIn: false }; },

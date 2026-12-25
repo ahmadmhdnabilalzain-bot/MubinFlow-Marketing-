@@ -3,27 +3,30 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { callers, shadowed, unended } from './lib/second-read-wiring.mjs';
 
 const LIB = new URL('./lib/', import.meta.url);
-const WIRED = /secondRead:\s*(\(ask\)\s*=>\s*)?askSenior/;
+const lib = () => fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs'))
+  .map((f) => [f, fs.readFileSync(new URL(f, LIB), 'utf8')]);
 
 test('5dg: every caller of the fresh read can end its talk', () => {
-  const callers = fs.readdirSync(LIB).filter((f) => f.endsWith('.mjs'))
-    .map((f) => [f, fs.readFileSync(new URL(f, LIB), 'utf8')])
-    .filter(([, text]) => WIRED.test(text));
-  assert.ok(callers.length >= 3, `${callers.length} callers found`);
-  assert.deepEqual(callers.filter(([, text]) => !/talkAsk:/.test(text))
-    .map(([f]) => f), []);
+  const files = lib();
+  const found = callers(files).length;
+  assert.ok(found >= 3, `${found} callers found`);
+  assert.deepEqual(unended(files), []);
 });
 
-// the returned piece's talk is asked as `(talk, text)`: a local of the
-// imported name would hand it the `(task, channel)` seat instead
+test('5dg: planted: a caller with no seat to end it is named', () => {
+  assert.deepEqual(unended([['bad.mjs', 'x({ secondRead: askSenior });'],
+    ['good.mjs', 'x({ secondRead: askSenior, talkAsk: seat });']]),
+  ['bad.mjs']);
+});
+
+// the returned piece's talk is asked as `(talk, text)`
 test('5dg: the seat a fresh read\'s talk is asked by is not shadowed',
   () => {
-    const text = fs.readFileSync(new URL('social-order-wiring.mjs', LIB),
-      'utf8');
-    const name = /talkAsk:\s*(\w+)/.exec(text)[1];
-    assert.match(text, new RegExp(
-      `import \\{[^}]*\\b${name}\\b[^}]*\\} from './approval-seats\\.mjs'`));
-    assert.doesNotMatch(text, new RegExp(`^\\s*${name} = `, 'm'));
+    assert.equal(shadowed(fs.readFileSync(
+      new URL('social-order-wiring.mjs', LIB), 'utf8')), '');
+    assert.notEqual(shadowed('import { talkSeat } from \'./a.mjs\';\n'
+      + 'talkSeat = 1; secondRead: askSenior, talkAsk: talkSeat'), '');
   });

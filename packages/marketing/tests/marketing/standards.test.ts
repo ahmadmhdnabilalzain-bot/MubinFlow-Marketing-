@@ -15,7 +15,8 @@ const enc = new TextEncoder();
 const files = (who: string) => ({ files: [
   { name: "page.png", bytes: enc.encode(who) }] });
 const no = { yes: false, reason: "a different composition" };
-const ANSWER = { A: { type: 8, colour: 7, layout: 8, navigation: 8,
+const ANSWER = { words: "A reads clearest of the three.",
+  A: { type: 8, colour: 7, layout: 8, navigation: 8,
   imagery: 7, motion: 7, interaction: 7, clarity: 9, phone: 8,
   originality: 6 },
 B: { type: 8, colour: 8, layout: 8, navigation: 7, imagery: 9, motion: 5,
