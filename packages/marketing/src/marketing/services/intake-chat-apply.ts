@@ -44,6 +44,8 @@ const tooLong = (what: string, max: number) =>
 export type MarketingIntakeAgentTurn = {
   /** What the client reads: a question, a summary, anything. */
   say: string;
+  /** To the reviewer, while its points are open: what was changed. */
+  words?: string | undefined;
   /** Answers the client gave, each against its field in the service's
    * question set (contact, sector, site ...). */
   floor?: { field: string; value: string }[] | undefined;
