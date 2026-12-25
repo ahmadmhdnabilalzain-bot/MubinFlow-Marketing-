@@ -164,7 +164,7 @@ export function standInMakers(r: ServiceRecords,
           bin = Object.fromEntries(k.files.map((f) => [`logo/${f.path}`,
             Buffer.from(f.bytes).toString("base64")]));
         } catch (e) { return fail(`the kit was refused: ${
-          (e as Error).message.slice(0, 600)}`); }
+          (e as Error).message}`); }
         delete text["logo/logo.txt"];
       }
       await keepWork(r, c, o, { ...rest, kit: text,

@@ -162,7 +162,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
   async function refuseFacts(cur: State, bad: string[],
     base: State | null) {
     const held = { ...cur, ready: false, notice: bad.join("; ")
-      .slice(0, 1200) };
+ };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("reply-out-of-step", "the reply does not "
       + "match the files of the record") : failed(w);
@@ -289,7 +289,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const line = at && last?.from === "client" ? marketingWordTurns(
       "agent" as const, marketingHeldLine(last.text), at) : [];
     const held = { ...r.cur, ready: false, notice: (r.notice
-      ?? "the agent gave no turn").slice(0, 1200),
+      ?? "the agent gave no turn"),
     turns: [...r.cur.turns, ...line] };
     const w = await save(held, base);
     return w.ok ? marketingRefuse("agent-refused", held.notice) : failed(w);
@@ -320,7 +320,7 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
       d.step?.("studying");
       const t = await d.agent(input).catch(asError);
       if (t instanceof Error) {
-        r.notice = `the agent failed: ${t.message}`.slice(0, 400);
+        r.notice = `the agent failed: ${t.message}`;
         break;
       }
       const passed = await gates(r, t, at, files);

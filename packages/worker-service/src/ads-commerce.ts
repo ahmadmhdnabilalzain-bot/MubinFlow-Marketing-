@@ -111,7 +111,7 @@ export function screen(products: ShopProduct[]) {
     const why = whyLeft(p);
     if (why) left.push({ id: p.id, why });
     else items.push({ id: p.id, handle: p.handle,
-      title: p.title.trim().slice(0, 150), picture: p.image!.url });
+      title: p.title.trim(), picture: p.image!.url });
   }
   return { items, left };
 }
@@ -157,7 +157,7 @@ async function buildRow(d: CommerceDeps, client: string,
   if (!cp) { rec.held[row.platform] = "no room or no account for it";
     return false; }
   const a = await d.door.build(client, order, cp);
-  if (!a.ok) { rec.held[row.platform] = a.why.slice(0, 200); return true; }
+  if (!a.ok) { rec.held[row.platform] = a.why; return true; }
   if (a.status !== "paused" || a.totalAed > cp.totalAed
     || a.dailyAed > cp.dailyAed) throw new Error(`the ${row.platform} `
     + "catalogue was not built paused within its share");
@@ -249,7 +249,7 @@ async function one(e: JobEnv, d: CommerceDeps, client: string,
   catch (x) {
     out = await recordOf(e, key, plan);
     out.failures += 1;
-    out.held.error = String((x as Error).message).slice(0, 200);
+    out.held.error = String((x as Error).message);
   }
   if (out.failures >= MAX_TRIES) await stop(e, client, order, out, at);
   await e.records.put(CATALOGUES, key, out);

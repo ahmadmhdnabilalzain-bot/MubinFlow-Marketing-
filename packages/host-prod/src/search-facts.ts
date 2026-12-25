@@ -69,7 +69,7 @@ Promise<ConsoleFacts> {
       startDate: p.start, endDate: to, rowLimit: 1 });
     const row = r?.ok ? r.report?.rows?.[0] : undefined;
     if (!r?.ok) return { state: "failed", why: String(r?.message
-      ?? "not read").slice(0, 200) };
+      ?? "not read") };
     if (!row) return { state: "read", from: p.start, to, clicks: 0,
       impressions: 0 };
     return { state: "read", from: p.start, to, clicks: row.clicks,
@@ -77,7 +77,7 @@ Promise<ConsoleFacts> {
       ...(typeof row.position === "number" ? { position: row.position }
         : {}) };
   } catch (e) {
-    return { state: "failed", why: (e as Error).message.slice(0, 200) };
+    return { state: "failed", why: (e as Error).message };
   }
 }
 
@@ -98,7 +98,7 @@ Promise<AnswerFacts> {
       const text = await o.ask({ role: "marketing-analyst",
         system: SYSTEM, task: question });
       questions.push({ question, named: namedIn(text, names) });
-    } catch (e) { why = (e as Error).message.slice(0, 200); }
+    } catch (e) { why = (e as Error).message; }
   }
   if (questions.length === 0) return { state: "failed", why };
   return { state: "checked", asked: questions.length, cap,
@@ -119,13 +119,13 @@ export function weekFacts(o: FactsOpts) {
         startDate: r.from, endDate: to, rowLimit: 1 });
       const row = q?.ok ? q.report?.rows?.[0] : undefined;
       if (!q?.ok) return { state: "failed", why: String(q?.message
-        ?? "not read").slice(0, 200) };
+        ?? "not read") };
       return { state: "read", from: r.from, to,
         clicks: row?.clicks ?? 0, impressions: row?.impressions ?? 0,
         ...(typeof row?.position === "number" ? { position: row.position }
           : {}) };
     } catch (e) {
-      return { state: "failed", why: (e as Error).message.slice(0, 200) };
+      return { state: "failed", why: (e as Error).message };
     }
   };
 }

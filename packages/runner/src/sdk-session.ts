@@ -174,7 +174,7 @@ export class Follow {
       if (m) this.reached(m, b["content"]);
       const n = this.native.get(id);
       if (n) this.r.emit({ kind: "native", name: n.n, input: n.input,
-        answer: JSON.stringify(b["content"]).slice(0, 20_000) });
+        answer: JSON.stringify(b["content"]) });
     }
   }
 
@@ -182,7 +182,7 @@ export class Follow {
     const at = this.seen.indexOf(keyOf(m.name, m.input));
     if (at >= 0) this.seen.splice(at, 1);
     else this.r.emit({ kind: "unreached", name: m.name, input: m.input,
-      answer: JSON.stringify(c).slice(0, 5000) });
+      answer: JSON.stringify(c) });
   }
 
   /** What the client says it started with: the evidence that no

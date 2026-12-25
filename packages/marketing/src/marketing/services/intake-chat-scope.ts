@@ -53,10 +53,10 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
     if (like === "") problems.push("say what the client likes about "
       + "each reference");
     else if (b.handle !== undefined) {
-      const h = marketingChatClean(b.handle, 80).toLowerCase();
+      const h = marketingChatClean(b.handle).toLowerCase();
       const plat = MARKETING_HANDLE_PLATFORMS.find((p) => p === b.platform);
       if (!/^@[\w.]{1,60}$/.test(h) || !said.includes(h)) problems.push(
-        `"${h.slice(0, 60)}" is not a handle the client typed`);
+        `"${h}" is not a handle the client typed`);
       else if (!plat) problems.push(`${h}: the platform is one of ${
         MARKETING_HANDLE_PLATFORMS.join(", ")}`);
       else if (!seen.has(h)) {
@@ -64,7 +64,7 @@ export function marketingScopeBenchmarks(st: MarketingIntakeChatState,
       }
     } else {
       const url = marketingChatAddress(b.url ?? "");
-      if (!url) problems.push(`"${String(b.url).slice(0, 60)}" is not a `
+      if (!url) problems.push(`"${String(b.url)}" is not a `
         + "web address; an account handle goes in `handle` with its "
         + "platform and is never made into a web address");
       else if (!typedAsAddress(typed, bare(url))) problems.push(`${url} is not `
@@ -87,7 +87,7 @@ Result<string | undefined> {
   }
   const ids = marketingIntakeSet(st.service).guardrails.directions
     .map((d) => d.id);
-  const pick = marketingChatClean(t.directionPick, 40);
+  const pick = marketingChatClean(t.directionPick);
   const problems = !spoke ? ["no direction is recorded before the "
     + "client speaks"] : ids.includes(pick) ? []
     : [`directionPick is one of: ${ids.join(", ")}`];

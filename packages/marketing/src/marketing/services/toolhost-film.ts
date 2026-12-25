@@ -15,8 +15,8 @@ import type { MarketingToolEnv } from "./toolhost-types";
 const PURPOSE = "evidence";
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u001f\u007f-\u009f‪-‮⁦-⁩]/g;
-const say = (s: string, n = 200) => s.replace(CONTROL, " ").trim()
-  .slice(0, n);
+const say = (s: string) => s.replace(CONTROL, " ").trim()
+;
 
 /** The page that was checked: what to film and how to name it. */
 export type FilmPage = { kind: "preview" | "own-site"; url: string;
@@ -35,7 +35,7 @@ type Job = { target: "page" | "reference"; address: string;
 export function marketingFilmReference(r: string): string | null {
   const a = marketingSiteAddressCheck(r);
   if (!a.ok || !a.url.startsWith("https:")) return null;
-  return a.url.slice(0, 2000);
+  return a.url;
 }
 
 const noFilm = (note: string): FilmStage => ({ films: [], notes: [note],
@@ -49,7 +49,7 @@ async function pageJobs(port: MarketingFilmPort, env: MarketingToolEnv,
     const { client } = env.run;
     const k = await port.pack(client, env.run.task.id, p.preview ?? "");
     if (!k.ok) {
-      notes.push(`page not filmed: ${k.code}, ${say(k.message, 150)}`);
+      notes.push(`page not filmed: ${k.code}, ${say(k.message)}`);
       return [];
     }
     src = { site: k.tgz };
@@ -64,7 +64,7 @@ function referenceJobs(refs: string[], notes: string[]): Job[] {
   for (const r of refs) {
     const url = marketingFilmReference(r);
     if (url === null) {
-      notes.push(`reference refused: ${say(r, 80)} is not a public https `
+      notes.push(`reference refused: ${say(r)} is not a public https `
         + "address");
     } else jobs.push({ target: "reference", address: url, url, width,
       height });
@@ -81,16 +81,16 @@ async function keepFilm(env: MarketingToolEnv, j: Job,
     env.ports.files.put(client, { purpose: PURPOSE, bytes, extension });
   const v = await put(m.video, "webm");
   if (!v.ok) {
-    notes.push(`film of ${say(j.address, 80)} at ${j.width}px not kept: `
-      + say(v.message, 120));
+    notes.push(`film of ${say(j.address)} at ${j.width}px not kept: `
+      + say(v.message));
     return null;
   }
   m.stored?.();
   const stills = await Promise.all(m.frames.map((f) => put(f, "jpeg")));
   const frames = stills.flatMap((s) => s.ok ? [s.ref] : []);
   if (frames.length < stills.length) notes.push(`${stills.length
-    - frames.length} stills of ${say(j.address, 80)} not kept`);
-  return { target: j.target, address: j.address.slice(0, 2000),
+    - frames.length} stills of ${say(j.address)} not kept`);
+  return { target: j.target, address: j.address,
     width: j.width, gpu: m.gpu, renderer: say(m.renderer), ref: v.ref,
     frames: frames.slice(0, MARKETING_FILM_LIMITS.frames) };
 }
@@ -104,14 +104,14 @@ async function one(env: MarketingToolEnv, port: MarketingFilmPort, j: Job,
       ...(j.site ? { site: j.site } : {}),
       ...(j.url ? { url: j.url } : {}) });
     if (!a.ok) {
-      notes.push(`film of ${say(j.address, 80)} at ${j.width}px: `
-        + `${a.code}, ${say(a.message, 150)}`);
+      notes.push(`film of ${say(j.address)} at ${j.width}px: `
+        + `${a.code}, ${say(a.message)}`);
       return null;
     }
     return await keepFilm(env, j, a, notes);
   } catch (e) {
-    notes.push(`film of ${say(j.address, 80)} did not finish: `
-      + say(String((e as Error)?.message ?? "").split("\n")[0]!, 120));
+    notes.push(`film of ${say(j.address)} did not finish: `
+      + say(String((e as Error)?.message ?? "").split("\n")[0]!));
     return null;
   }
 }
@@ -149,6 +149,6 @@ export async function marketingFilmStage(env: MarketingToolEnv,
     return { films, notes, check: verdict(films, asked) };
   } catch (e) {
     return noFilm("films not made: " + say(String((e as Error)?.message
-      ?? ""), 150));
+      ?? "")));
   }
 }

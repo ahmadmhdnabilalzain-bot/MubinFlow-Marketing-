@@ -83,7 +83,7 @@ async function attempt(e: JobEnv, row: JobRow, client: string,
     return { ok: false, code: "failed", message: `no reader for ${row.id}` };
   } catch (x) {
     return { ok: false, code: "failed", message: String(
-      (x as Error)?.message ?? x).slice(0, 300) };
+      (x as Error)?.message ?? x) };
   }
 }
 
@@ -119,7 +119,7 @@ async function eachPlatform(e: JobEnv, client: string, at: string,
   }
   if (bad.length === 0) return { ok: true, note: `day ${day}` };
   return { ok: false, code: other ? "failed" : "not-connected",
-    message: bad.join("; ").slice(0, 300) };
+    message: bad.join("; ") };
 }
 
 /** The state after a result: done, waiting to retry, or given up. An
@@ -272,7 +272,7 @@ export function jobFailed(job: string, client: string, at: string,
   x: unknown): JobRan {
   logError(x, { client, job, ts: at });
   return { job, slot: "error", state: "retrying",
-    why: String((x as Error)?.message ?? x).slice(0, 200) };
+    why: String((x as Error)?.message ?? x) };
 }
 
 /** Every job of the table that is due for one client now. */

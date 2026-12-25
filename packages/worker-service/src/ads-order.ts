@@ -243,7 +243,7 @@ async function failed(r: AdsRun, x: unknown): Promise<JobRan> {
   if (x instanceof StrangerAccount) await tell(r,
     `not-yours/${x.platform}`, say.notYours(x.platform));
   s.failures[s.step] = n;
-  s.held[s.step] = [String((x as Error).message).slice(0, 200)];
+  s.held[s.step] = [String((x as Error).message)];
   if (n === MAX_TRIES) await tell(r, `gave-up/${s.step}`, say.held());
   await r.e.records.put(COLL, `${r.client}/${r.order}`, s);
   return { job: `ads-order:${r.order}`, slot: s.step,

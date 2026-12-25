@@ -97,7 +97,7 @@ async function read(o: SearchOrder, p: WeeklyPorts, r: WeekRange):
 Promise<ConsoleFacts> {
   if (!p.week) return { state: "not-connected" };
   try { return await p.week(o, r); } catch (e) {
-    return { state: "failed", why: (e as Error).message.slice(0, 200) };
+    return { state: "failed", why: (e as Error).message };
   }
 }
 

@@ -94,7 +94,7 @@ async function captureThree(d: MarketingFloorJudgeDeps, sector: string) {
     try { return { s, e: { who: s.url, cap: await d.capture(s.url) } }; }
     catch (e) {
       notes.push(`${s.url} was not captured and was replaced: ${String(
-        (e as Error).message).split("\n")[0]!.slice(0, 160)}`);
+        (e as Error).message).split("\n")[0]!}`);
       return null;
     }
   };

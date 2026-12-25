@@ -114,7 +114,7 @@ function cut(text: string, room: number): { text: string; cut: boolean } {
 /** What a refusal of the reader says, as a status to act on. */
 function failed(e: unknown) {
   const why = (e instanceof Error ? e.message : "the page was not read")
-    .slice(0, 400);
+;
   const status = /robots/i.test(why) ? "robots"
     : /sign-in|log.?in/i.test(why) ? "walled"
       : /private|local|address|not allowed|refus/i.test(why) ? "refused"

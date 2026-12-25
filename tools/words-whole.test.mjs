@@ -86,7 +86,7 @@ test('no row of the allowed list is dead', () => {
 // a shape that refuses a long answer limits it as surely as a cut does
 const TIGHT = new RegExp('\\b(words|why|note|problem|fix|fault|because|'
   + 'known|heldBecause|reason|summary|clientNote|held|clearedBecause|'
-  + 'english|span):'
+  + 'english|span|error|held|notice|errorData|analysisWhy):'
   + ' z\\.string\\(\\).*\\.max\\([\\d_]+\\)');
 
 test('no shape refuses a long answer a seat gives', () =>
@@ -110,3 +110,15 @@ const DOORS = ['runner/src/sdk-session.ts', 'runner/src/door-session.ts',
 test('every model door takes the ruling model for a ruling', () =>
   assert.deepEqual(DOORS.filter((d) => !sources.find((s) => s.file === d)
     ?.text.includes('marketingModelNow(')), []));
+
+// a shared label hides what nobody read: each cut that stays says who reads
+test('each cut that stays has its own reason', () => {
+  const whys = ALLOWED.cuts.map((r) => r.why);
+  assert.deepEqual(whys.filter((w, i) => whys.indexOf(w) !== i), []);
+});
+
+test('a planted cut of a held reason is found', () => {
+  const planted = 'rec.held[platform] = a.why.slice(0, 200);';
+  assert.ok(CUT.test(planted));
+  assert.equal(ALLOWED.cuts.some((r) => planted.includes(r.has)), false);
+});

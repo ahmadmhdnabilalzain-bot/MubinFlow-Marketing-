@@ -300,7 +300,7 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
   const merged = { general: put(base.general, p.general),
     sectors: sectors.filter((s) => s.guidelines.length > 0) };
   const over = floorOverLimits(merged);
-  if (over.length > 0) throw new Error(over.join("; ").slice(0, 1400));
+  if (over.length > 0) throw new Error(over.join("; "));
   return MarketingFloorDraft.parse(merged);
 }
 
@@ -325,8 +325,8 @@ export function floorRepairPrompt(bad: string, why: string,
   shape: string): string {
   // What was wrong and the answer are data: they come before the line.
   return "Your last answer broke the shape asked for.\n"
-    + `WHAT WAS WRONG: ${why.slice(0, 1500)}\nYOUR ANSWER:\n`
-    + `${bad.slice(0, 40_000)}\nRound 2: fix only the shape and answer `
+    + `WHAT WAS WRONG: ${why}\nYOUR ANSWER:\n`
+    + `${bad}\nRound 2: fix only the shape and answer `
     + "with the whole corrected JSON object, nothing else. "
     + (shape.includes('"sentence"') ? KEYS : "") + `${TODO}${shape}`;
 }
