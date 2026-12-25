@@ -6,7 +6,7 @@ import { marketingConsultSteps, marketingTalkHold }
   from "../../../src/marketing";
 import { marketingTalkOpen } from "@payroll/engine/marketing";
 import { CLIENT, m2aRig, runFor } from "./m2a-kit";
-import { answer, asked, call, close, done, moveOf, talkOf, type Rig }
+import { answer, asked, call, close, done, moveOf, order, talkOf, type Rig }
   from "./talk-kit";
 
 const BY = "marketing-strategist";
@@ -131,6 +131,7 @@ describe("the delivery hold is per order", () => {
   it("records the order of the task that opened it", async () => {
     const r = await m2aRig();
     const h = await runFor(r, "copywriter", "start", "copy-deliverable");
+    await order(r, "C-0001-J002");
     const host = r.tools.forRun({ client: CLIENT, agent: "copywriter" as never,
       task: { ...h.task, jobNumber: "C-0001-J002" }, step: h.step });
     const a = await call(host, "consult", { to: BY, question: "Warm?" });
