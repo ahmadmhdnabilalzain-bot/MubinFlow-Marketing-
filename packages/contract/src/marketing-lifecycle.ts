@@ -578,6 +578,9 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "assessment-lifecycle", status: "signed-off" },
       { artifact: "assessment-website", status: "signed-off" },
     ],
+    cites: [
+      { artifact: "research-dossier", status: "signed-off" },
+    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -907,6 +910,9 @@ export const MARKETING_LIFECYCLE = {
     stage: "production",
     needs: [{ artifact: "council-record", status: "signed-off" }],
     needsPaid: true,
+    cites: [
+      { artifact: "website-concept", status: "signed-off" },
+    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1023,6 +1029,9 @@ export const MARKETING_LIFECYCLE = {
       whenId: "motion-is-moving",
       holdsWhen: "client",
     },
+    cites: [
+      { artifact: "website-visuals", status: "signed-off" },
+    ],
     cadence: "once",
     clientApproval: "none",
     release: false,
@@ -1289,6 +1298,9 @@ export const MARKETING_LIFECYCLE = {
         holdsWhen: "plan",
       },
     ],
+    cites: [
+      { artifact: "brand-guidelines", status: "signed-off" },
+    ],
     cadence: "per-campaign",
     clientApproval: "none",
     release: false,
@@ -1368,6 +1380,7 @@ export const MARKETING_LIFECYCLE = {
   "video-deliverable": {
     stage: "production",
     needs: [
+      { artifact: "video-brief", status: "signed-off" },
       { artifact: "production-plan", status: "signed-off" },
       { artifact: "rough-cut", status: "signed-off" },
       { artifact: "grade-pass", status: "draft" },
@@ -1395,6 +1408,10 @@ export const MARKETING_LIFECYCLE = {
         whenId: "piece-carries-arabic",
         holdsWhen: "plan",
       },
+    ],
+    cites: [
+      { artifact: "brand-guidelines", status: "signed-off" },
+      { artifact: "creative-brief", status: "signed-off" },
     ],
     cadence: "per-campaign",
     clientApproval: "always",

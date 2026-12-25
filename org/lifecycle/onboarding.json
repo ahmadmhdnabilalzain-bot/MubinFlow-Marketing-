@@ -382,6 +382,9 @@
           "status": "signed-off"
         }
       ],
+      "cites": [
+        { "artifact": "research-dossier", "status": "signed-off" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false

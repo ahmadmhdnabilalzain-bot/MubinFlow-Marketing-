@@ -57,6 +57,7 @@ export const MARKETING_SERVICES = [
       "disclosure-record",
       "copy-deliverable",
       "design-deliverable",
+      "video-brief",
       "production-plan",
       "generation-plan",
       "rough-cut",
@@ -82,7 +83,6 @@ export const MARKETING_SERVICES = [
     available: true,
     artifacts: [
       "content-calendar",
-      "video-brief",
       "trend-watch",
       "publishing-log",
       "social-report",

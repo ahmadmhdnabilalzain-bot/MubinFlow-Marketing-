@@ -132,17 +132,37 @@ function sawOnly<T>(t: MarketingTask, given: T): T {
   return given;
 }
 
+/** What each stand-in's first version cited, for its revisions. */
+const cited = new Map<string, MarketingTask["builtFrom"]>();
+
+/** A stand-in cites what its task was built from, which is what is on
+ * file, never the sample's own list; a revision cites what its first
+ * version did. */
+function onFile<T>(t: MarketingTask, artifact: string, given: T): T {
+  const of = `${t.client}/${artifact}/${t.period}/${t.key ?? ""}`;
+  if (t.step === "start") {
+    cited.set(of, (t.builtFrom ?? []).filter((r) =>
+      r.artifact !== artifact));
+  }
+  const refs = cited.get(of);
+  if (refs) {
+    (given as { document: { envelope: { builtFrom: unknown } } })
+      .document.envelope.builtFrom = refs;
+  }
+  return given;
+}
+
 function callsFor(t: MarketingTask, todo: Todo) {
   const row = MARKETING_ARTIFACTS.find((a) => a.id === todo.artifact);
   const ref = { artifact: todo.artifact, version: todo.version };
   const client = t.client;
   switch (todo.step) {
     case "start": return [{ tool: "artifact_submit" as const, input:
-      sawOnly(t, submission(todo.artifact, todo.version, row?.signOff
-        === null ? "draft" : "for-review")) }];
+      onFile(t, todo.artifact, sawOnly(t, submission(todo.artifact,
+        todo.version, row?.signOff === null ? "draft" : "for-review"))) }];
     case "submit": return [{ tool: "artifact_submit" as const, input:
-      submission(todo.artifact, todo.version + 1, "for-review", CLIENT,
-        false, answersOf(t.todo)) }];
+      onFile(t, todo.artifact, submission(todo.artifact, todo.version + 1,
+        "for-review", CLIENT, false, answersOf(t.todo))) }];
     case "review": return [{ tool: "review_record" as const,
       input: { client, ref, verdict: "agree",
         note: "Department position: agreed.",

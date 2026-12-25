@@ -110,6 +110,9 @@
     "concept-preview": {
       "needs": [{ "artifact": "council-record", "status": "signed-off" }],
       "needsPaid": true,
+      "cites": [
+        { "artifact": "website-concept", "status": "signed-off" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -203,6 +206,9 @@
         "when": "the client chose a film or made 3D",
         "whenId": "motion-is-moving", "holdsWhen": "client"
       },
+      "cites": [
+        { "artifact": "website-visuals", "status": "signed-off" }
+      ],
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
@@ -462,6 +468,9 @@
           "holdsWhen": "plan"
         }
       ],
+      "cites": [
+        { "artifact": "brand-guidelines", "status": "signed-off" }
+      ],
       "cadence": "per-campaign",
       "perPiece": ["video", "picture"],
       "startsWhenAny": ["piece-is-video", "piece-is-generated"],
@@ -540,6 +549,7 @@
     },
     "video-deliverable": {
       "needs": [
+        { "artifact": "video-brief", "status": "signed-off" },
         { "artifact": "production-plan", "status": "signed-off" },
         { "artifact": "rough-cut", "status": "signed-off" },
         { "artifact": "grade-pass", "status": "draft" },
@@ -567,6 +577,10 @@
           "whenId": "piece-carries-arabic",
           "holdsWhen": "plan"
         }
+      ],
+      "cites": [
+        { "artifact": "brand-guidelines", "status": "signed-off" },
+        { "artifact": "creative-brief", "status": "signed-off" }
       ],
       "cadence": "per-campaign",
       "perPiece": ["video"],
