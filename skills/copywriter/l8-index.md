@@ -11,7 +11,7 @@ File list: [library/l8/index.md](library/l8/index.md).
 
 - [Whole-site copy](library/l8/site-copy.md): home, about, service,
   pricing, contact.
-- [Case study and white paper](library/l8/case-study-and-white-paper.md)
+- [Case study page](library/l8/website-case-study.md)
 - [Deck and proposal](library/l8/deck-and-proposal.md)
 - [Job ads and employer brand](library/l8/job-ads.md)
 

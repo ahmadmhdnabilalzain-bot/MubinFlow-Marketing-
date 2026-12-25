@@ -16,7 +16,7 @@ by a page below it. File: library/l8/site-copy.md.
 
 ### QL9 [core]: what must exist before a named case study is written?
 Written consent for the name, logo, quote and every figure, with each figure
-sourced. File: library/l8/case-study-and-white-paper.md.
+sourced. File: library/l8/website-case-study.md.
 
 ### QL10 [core]: what is the headline test for a deck?
 Read only the headlines; a stranger can say what is offered and why. File:

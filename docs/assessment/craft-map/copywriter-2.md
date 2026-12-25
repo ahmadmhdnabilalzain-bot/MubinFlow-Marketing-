@@ -184,7 +184,7 @@ store copy,
 
 packaging copy. Adds `playbooks/site-copy.md`,
 
-`playbooks/case-study-and-white-paper.md`,
+`library/l8/website-case-study.md`,
    `playbooks/app-store-copy.md`,
 `playbooks/push-and-chatbot-copy.md`,
    `playbooks/brochure-deck-packaging.md`,
