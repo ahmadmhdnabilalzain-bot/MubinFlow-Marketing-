@@ -19,6 +19,7 @@ export default async function probe() {
   const never = [];
   await sop({ talks: never, ask: seats({ 'managing-director': [back] }) });
   const of = (t) => t.find((x) => x.channel === 'second-read');
-  return { block: trailProblems({ talks: open }, ROW, matrix),
+  // the second read's talk alone: no other open talk may hold for it
+  return { block: trailProblems({ talks: [of(open)] }, ROW, matrix),
     confirmed: of(good), third: of(never) };
 }
