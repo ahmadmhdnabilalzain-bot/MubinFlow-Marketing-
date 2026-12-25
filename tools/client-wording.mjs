@@ -35,7 +35,8 @@ export async function fileWording(file, change, gate) {
   const talks = path.join(path.dirname(file), 'docs', 'arabic-talk');
   const said = kept ? { approved: true, models: [] } : await writerGate(gate,
     () => ({ dir: talks, piece: 'client-wording',
-      places: [change.from.en] }))(lines);
+      places: [change.from.en],
+      job: jobNumberOf(file, path.basename(path.dirname(file))) }))(lines);
   if (!said.approved) return { ok: false, faults: ['the Arabic editor did '
     + `not approve the new line: ${said.heldBecause ?? 'no reason given'}`] };
   const other = kept ? undefined : rewritten(lines, said.lines);
