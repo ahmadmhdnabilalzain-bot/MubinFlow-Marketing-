@@ -4,7 +4,7 @@ import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission, walkAll,
+  CLIENT, PERIOD, answersOf, m2aRig, scriptOf, stateOf, submission, onFile, walkAll,
 } from "./m2a-kit";
 
 const ART = "access-checklist";
@@ -24,8 +24,8 @@ function literal(t: MarketingTask, more: (t: MarketingTask) =>
   if (first) return first;
   if (t.step !== "submit") return scriptOf(t);
   return { ...scriptOf(t), calls: [{ tool: "artifact_submit" as const,
-    input: submission(t.artifact, named(t), "for-review", CLIENT,
-      false, answersOf(t.todo)) }] };
+    input: onFile(t, t.artifact, submission(t.artifact, named(t),
+      "for-review", CLIENT, false, answersOf(t.todo))) }] };
 }
 
 const send = (t: MarketingTask, items: string[]) => ({ calls: [{

@@ -26,6 +26,18 @@ export async function dropStandIn(r: M2aRig, artifact: string,
   }
 }
 
+/** Once the test's own document is on file, no stand-in of another
+ * version of it stays: a later one would pass for the current draft. */
+export async function dropOtherStandIns(r: M2aRig, artifact: string,
+  client = r.client) {
+  const head = `${client}/${artifact}@`;
+  for (const of of [...standIns.get(r.ports.store) ?? []]) {
+    if (of.startsWith(head)) {
+      await dropStandIn(r, artifact, Number(of.slice(head.length)), client);
+    }
+  }
+}
+
 /** Files what the sample of `artifact` is built from; answers the
  * citations no document can be filed for, the circle closing on it. */
 export async function fileInputs(r: M2aRig, artifact: string,

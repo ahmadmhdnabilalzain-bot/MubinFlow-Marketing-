@@ -1,7 +1,7 @@
 // What the tool host and orchestrator tests share: a host whose agents
 // are scripted, a client with a signed-off brief and no plan, and the
 // documents the scripts submit, made from the contract's fixtures.
-import { dropStandIn, fileInputs } from "./inputs-kit";
+import { dropOtherStandIns, dropStandIn, fileInputs } from "./inputs-kit";
 import {
   MARKETING_ACTION_CLASSES, MARKETING_ARTIFACTS, MARKETING_LIFECYCLE,
   MarketingOperatorSettings,
@@ -133,13 +133,22 @@ function sawOnly<T>(t: MarketingTask, given: T): T {
   return given;
 }
 
+/** The one sample plans a video. Where no video-brief is on file the
+ * piece is a still one, and its plan says so. */
+function asPicture(given: unknown, refs: MarketingTask["builtFrom"]) {
+  if (refs!.some((r) => r.artifact === "video-brief")) return;
+  const b = (given as { document: { body: any } }).document.body;
+  b.piece.kind = "picture";
+  b.piece.ratios ??= ["1:1"];
+}
+
 /** What each stand-in's first version cited, for its revisions. */
 const cited = new Map<string, MarketingTask["builtFrom"]>();
 
 /** A stand-in cites what its task was built from, which is what is on
  * file, never the sample's own list; a revision cites what its first
  * version did. */
-function onFile<T>(t: MarketingTask, artifact: string, given: T): T {
+export function onFile<T>(t: MarketingTask, artifact: string, given: T): T {
   const of = `${t.client}/${artifact}/${t.period}/${t.key ?? ""}`;
   if (t.step === "start") {
     cited.set(of, (t.builtFrom ?? []).filter((r) =>
@@ -149,6 +158,7 @@ function onFile<T>(t: MarketingTask, artifact: string, given: T): T {
   if (refs) {
     (given as { document: { envelope: { builtFrom: unknown } } })
       .document.envelope.builtFrom = refs;
+    if (artifact === "production-plan") asPicture(given, refs);
   }
   return given;
 }
@@ -361,6 +371,7 @@ export async function storeDoc(r: M2aRig, artifact: string, version: number,
     ...identity(artifact), envelope: { ...s.document.envelope,
       builtFrom: cites, status, ...more } });
   if (!w.ok) throw new Error(w.message);
+  await dropOtherStandIns(r, artifact, client);
 }
 
 /** A stored document by artifact and version, shaped as a `get` answers. */

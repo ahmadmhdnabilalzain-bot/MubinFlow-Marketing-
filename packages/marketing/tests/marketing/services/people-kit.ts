@@ -74,7 +74,7 @@ export async function storePlanDocs(r: Rig, only: readonly string[] =
     async (d) => {
       const w = await store.create(r.client, "document", d);
       if (!w.ok) throw new Error(`${d.envelope.artifact}: ${w.message}`);
-    });
+    }, true);
 }
 
 /** A post the agent finished after the calendar's release. */

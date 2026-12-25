@@ -65,8 +65,11 @@ describe("M2b proof: from a waiting client to posts that are due", () => {
     expect(await r.plan.settle({ client: r.client, period: "2026-12-01-31d" }))
       .toMatchObject({ ok: true });
     const docs = await list(r, "document");
-    expect(docs.every((d: any) => d.envelope.status === "released"))
-      .toBe(true);
+    // the plan's own documents: what they cite is on file beside them
+    const plan = docs.filter((d: any) => d.envelope.version === 1
+      && (PLAN_DOCS as readonly string[]).includes(d.envelope.artifact));
+    expect(plan.map((d: any) => d.envelope.status))
+      .toEqual(PLAN_DOCS.map(() => "released"));
     const recs = await list(r, "standing-release");
     expect(recs.length).toBeGreaterThan(0);
     expect(await list(r, "standing-usage")).toHaveLength(recs.length);
