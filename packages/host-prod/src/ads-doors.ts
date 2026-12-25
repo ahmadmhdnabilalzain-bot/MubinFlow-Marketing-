@@ -161,7 +161,7 @@ export function destinationOf(f: MarketingAdsForm, creatives: {
     pageId: d.pageId, link: d.link, form: { id: d.formId },
     copy: Object.fromEntries(creatives.map((c) => [c.id, {
       message: [c.text.en, c.text.ar].filter(Boolean).join("\n")
-        .slice(0, 500), imageHash: images[c.id]! }])) } };
+, imageHash: images[c.id]! }])) } };
 }
 
 /** The start day kept with the order (its period), or undefined for

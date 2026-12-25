@@ -15,6 +15,9 @@ export const Lang = z.enum(["en", "ar"]);
 /** No control or bidi-override characters. */
 export const SAFE_TEXT = new RegExp("^[^\\u0000-\\u001f\\u007f-\\u009f" +
   "\\u202a-\\u202e\\u2066-\\u2069]*$");
+/** `SAFE_TEXT` for what a seat said: line breaks and tabs stay. */
+export const SAID_TEXT = new RegExp("^[^\\u0000-\\u0008\\u000b\\u000c" +
+  "\\u000e-\\u001f\\u007f-\\u009f\\u202a-\\u202e\\u2066-\\u2069]*$");
 /** No writer is refused for length (LEDGER 4za): this only stops a
  * runaway text. */
 export const MARKETING_RUNAWAY_CHARS = 100_000;

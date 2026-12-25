@@ -3,6 +3,7 @@
 // Anthropic API key before launch). Made once here so the search order
 // and the ads order's creative maker share it, each under a job of its
 // own with its own cap.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -74,7 +75,8 @@ Promise<Ask | null> {
       task: `${system}\n\n${task}` }, (q) =>
       u.withUsage({ job, step: `${role}-${q.step}`, role, root,
         service: o.service }, () =>
-        c.claudeAsk({ ...q, model: q.model as string,
+        c.claudeAsk({ ...q,
+          model: marketingModelNow(q.model as string),
           system: q.system as string, task: q.task as string })),
     { folder: { job, root } });
     if (r.held) throw new Error("review held (4ts): the draft is not final");
@@ -92,5 +94,6 @@ Promise<Ask | null> {
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root,
     service: o.service }, () => c.claudeAsk({
-    channel: o.channel, model: "claude-sonnet-5-6", system, task }))).text;
+    channel: o.channel,
+    model: marketingModelNow("claude-sonnet-5-6"), system, task }))).text;
 }

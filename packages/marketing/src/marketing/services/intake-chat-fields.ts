@@ -15,12 +15,11 @@ import {
 } from "./intake-chat-sets";
 import { marketingNeedsProblems } from "./intake-needs";
 
-/** Text made safe for a record: no control or direction marks, one
- * line. Words are kept whole (4za): `max` is only for an id, or for a
- * caller that refuses what passes it. */
-export function marketingChatClean(s: string, max?: number): string {
+/** One clean line, whole: a caller that has a maximum refuses what passes
+ * it. */
+export function marketingChatClean(s: string): string {
   return s.replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]+/g,
-    " ").replace(/\s+/g, " ").trim().slice(0, max);
+    " ").replace(/\s+/g, " ").trim();
 }
 
 /** Text kept as the agent wrote it, line breaks kept, made safe. */
@@ -32,7 +31,7 @@ export function marketingChatKeep(s: string): string {
 
 /** The address the client gave, as a web address, or null. */
 export function marketingChatAddress(raw: string): string | null {
-  const t = marketingChatClean(raw, 400);
+  const t = marketingChatClean(raw);
   if (t === "") return null;
   try {
     const u = new URL(/^[a-z]+:\/\//i.test(t) ? t : `https://${t}`);

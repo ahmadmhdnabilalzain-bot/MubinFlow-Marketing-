@@ -211,7 +211,8 @@ export function marketingTalkTodo(t: {
       + (who === t.ruler ? ", with `stands` true or false" : "")
       + ", then close this task with `task_update`."
     : `A talk waits for your confirmation. Use \`talk_close\` (talk `
-      + `"${t.id}"): \`settled\` true with one line on what you now do`
+      + `"${t.id}"): \`settled\` true and, in \`words\`, what you now do, `
+      + `each point, in full`
       + (who === t.asker && t.ruler === undefined
         ? ", or false to ask again" : "")
       + ", then close this task with `task_update`.";

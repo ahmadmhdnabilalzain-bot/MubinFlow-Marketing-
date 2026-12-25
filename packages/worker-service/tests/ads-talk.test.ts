@@ -287,3 +287,20 @@ describe("a silent seat on the ad's talk", () => {
     });
   }
 });
+
+describe("the manager who rules on an ad", () => {
+  it("is shown the signed brief, the client's words and the ad", async () => {
+    const seen: string[] = [];
+    const inner = reader("clear").read;
+    const d = door([BAD], async (q) => {
+      if (q.question.startsWith("May the ad")) seen.push(q.material);
+      return inner(q);
+    });
+    await d.preview.show(C, ORDER, PLAN).catch(() => undefined);
+    expect(seen.length).toBeGreaterThan(0);
+    for (const part of ["sell more bread", "keep it warm, please", BAD,
+      "The signed brief"]) {
+      expect(seen[0]).toContain(part);
+    }
+  });
+});

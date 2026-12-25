@@ -260,8 +260,8 @@ describe("round 2, 8: hostile input at every door", () => {
     });
 });
 
-describe("round 2, 9: platform_read says what it cut to", () => {
-  it("names the size", async () => {
+describe("round 2, 9: platform_read says how it was split", () => {
+  it("names the part and how many there are", async () => {
     const r = await m2aRig();
     const { task, step } = await runFor(r, "performance-lead", "start",
       "performance-report");
@@ -269,7 +269,8 @@ describe("round 2, 9: platform_read says what it cut to", () => {
       .forRun({ client: CLIENT, agent: "performance-lead", task, step });
     const a = ASK(await host.call("platform_read", { client: CLIENT,
       platform: "instagram", question: "results" }));
-    expect(a.output.cutTo).toBe(16);
+    expect(a.output.part).toBe(1);
+    expect(a.output.parts).toBeGreaterThan(1);
   });
 });
 

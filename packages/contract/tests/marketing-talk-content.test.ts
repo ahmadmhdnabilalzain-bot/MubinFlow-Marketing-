@@ -1,0 +1,46 @@
+import { describe, expect, it } from "vitest";
+import list from "../../../org/talk-content.json";
+import { marketingAskOf, marketingFullAsk, marketingHoles, marketingShapeOf }
+  from "../src/marketing-talk-content";
+
+const full = { piece: "p", why: "w", facts: "f", keep: "k", done: "d",
+  sides: "s", decision: "x", reason: "r", each: "e", falls: "None: nothing" };
+
+describe("a message holds its points", () => {
+  it("asks every point of every kind, from the one list", () => {
+    for (const [kind, k] of Object.entries(list.kinds)) {
+      const ask = marketingAskOf(kind);
+      const each = "each" in k ? k.each.points : [];
+      for (const p of [...list.every, ...k.points, ...each]) {
+        expect(ask).toContain(`- ${p.id}: ${p.holds}`);
+      }
+    }
+  });
+  it("forces the same points as fields", () => {
+    const shape = marketingShapeOf("decision");
+    expect(shape.required).toEqual(Object.keys(full));
+    expect(shape.additionalProperties).toBe(false);
+    expect(marketingShapeOf("change").required).toContain("changes");
+  });
+  it("names each hole, and passes a whole message", () => {
+    expect(marketingHoles("decision", full)).toEqual([]);
+    const holes = marketingHoles("decision", { ...full, falls: "none" });
+    expect(holes).toHaveLength(1);
+    expect(holes[0]).toContain("what falls away");
+    expect(marketingHoles("change", { ...full, changes: [] }).at(-1))
+      .toContain("one by one");
+  });
+  it("asks until whole, and after three gives no message", async () => {
+    const seen: string[] = [];
+    const got = await marketingFullAsk(async (t) => { seen.push(t);
+      return seen.length < 2 ? "{}" : JSON.stringify(full); },
+    "decision", "Rule.");
+    expect(got.message).toEqual(full);
+    expect(seen[1]).toContain("Sent back.");
+    const never = await marketingFullAsk(async () => "no", "decision", "x");
+    expect([never.message, never.holes.length]).toEqual([undefined, 10]);
+  });
+  it("refuses a kind the list does not have", () => {
+    expect(() => marketingAskOf("memo")).toThrow(/memo/);
+  });
+});

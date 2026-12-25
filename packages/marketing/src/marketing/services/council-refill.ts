@@ -44,8 +44,7 @@ export function avoidText(w: Held, banned: ReadonlySet<string>,
   const gone = all.filter((x) => banned.has(x.draft.id)).map((x) =>
     `- idea: ${x.draft.centralIdea} (hero: ${x.draft.heroTreatment})`);
   return ([...said.map((t) => `judge: ${t}`), ...gone].join("\n")
-    || "none banned: the backed drafts repeat each other on the text gate")
-    .slice(0, 1500);
+    || "none banned: the backed drafts repeat each other on the text gate");
 }
 
 /** One statement and one screen pool for each slot. A statement is
@@ -100,7 +99,7 @@ async function refill(c: Refilling, all: Ranked[], banned: Set<string>,
       const why = slotProblems(d, i, kept, at === undefined ? undefined
         : statements[at], at === undefined ? [] : pools[at] ?? []);
       if (why.length > 0) w.dropped.push({ id, drafter: member.id,
-        why: why.join("; ").slice(0, 600) });
+        why: why.join("; ") });
       else fresh.push({ draft: { ...d, id, drafter: member.id },
         backers: [], score: 0 });
     });
@@ -148,7 +147,7 @@ async function reviewed(c: Refilling, fresh: Ranked[], round: number):
     });
     w.reviews.push({ member: member.id, backs: backs.map((v) =>
       (by.get(v.label) as Ranked).draft.id), comment: value.map((v) =>
-      `${v.label}: ${v.why}`).join("; ").slice(0, 1500) });
+      `${v.label}: ${v.why}`).join("; ") });
   }
   c.check(`refill review ${round}`);
   fresh.filter((x) => x.backers.length === 0).forEach((x) =>

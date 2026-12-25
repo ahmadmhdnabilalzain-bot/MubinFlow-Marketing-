@@ -12,8 +12,8 @@ import {
 import { marketingViewerFloorOf } from "./viewer-floor";
 import type { MarketingToolEnv } from "./toolhost-types";
 
-const cut = (s: string, n: number) => s.replace(/[^\x20-\x7e]/g, "?")
-  .slice(0, n) || "no reason";
+const plain = (s: string) => s.replace(/[^\x20-\x7e]/g, "?")
+  || "no reason";
 
 /** The sha-256 of a stored file, read through Files. */
 export async function marketingHashOfFile(env: MarketingToolEnv,
@@ -39,8 +39,8 @@ async function viewerPart(env: MarketingToolEnv, file: string) {
     if (v.ok && v.report.file === file) {
       return { part: { status: "present" as const, report: v.report } };
     }
-    return { part: { status: "missing" as const, why: cut(v.ok
-      ? "the report is for another file" : v.message, 200) } };
+    return { part: { status: "missing" as const, why: plain(v.ok
+      ? "the report is for another file" : v.message) } };
   } catch {
     return { part: { status: "missing" as const,
       why: "the viewer failed" } };
@@ -54,7 +54,7 @@ export async function marketingFinalChecks(env: MarketingToolEnv,
   file: string): Promise<MarketingFinalFindings> {
   const { run, ports } = env;
   const none = (why: string): MarketingFinalFindings => ({
-    analysis: "not-available", analysisWhy: cut(why, 200),
+    analysis: "not-available", analysisWhy: plain(why),
     viewer: "not-available", answers: [], parts: {},
     heldForClient: [...MarketingViewerQuestionId.options] });
   let a;

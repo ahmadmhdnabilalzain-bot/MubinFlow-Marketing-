@@ -4,7 +4,8 @@
 // (two Claude models), and their verdicts. Pure: no tool runs
 // here, so a server can read a record without any checker installed.
 import { z } from "zod";
-import { MarketingConsult } from "@payroll/contract";
+import {
+  MARKETING_RUNAWAY_CHARS, MarketingConsult } from "@payroll/contract";
 import { marketingToolsRecordProblems } from "./tools-record";
 import type { MarketingToolsRecord } from "./tools-record";
 import { judgedProblems } from "./judged-lines";
@@ -17,19 +18,21 @@ const Finding = z.strictObject({
   ref: z.string().min(1).max(20),
   source: z.string().min(1).max(40),
   line: z.string().min(1).max(80),
-  excerpt: z.string().max(5000), message: z.string().max(2000),
-  fix: z.string().max(5000).optional(),
+  excerpt: z.string().max(5000), message: z.string().max(
+    MARKETING_RUNAWAY_CHARS),
+  fix: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
 });
 const Clear = z.strictObject({ ref: z.string().min(1).max(20),
-  because: z.string().min(3).max(2000) });
+  because: z.string().min(3).max(MARKETING_RUNAWAY_CHARS) });
 const Fault = z.strictObject({ line: z.string().min(1).max(80),
-  fault: z.string().min(1).max(2000), fix: z.string().max(5000).optional() });
+  fault: z.string().min(1).max(MARKETING_RUNAWAY_CHARS), fix: z.string().max(
+    MARKETING_RUNAWAY_CHARS).optional() });
 const Review = z.strictObject({
   role: z.enum(["editor", "second"]), seat: z.string().min(1).max(80),
   model: z.string().min(1).max(120),
   verdict: z.enum(["pass", "faults"]),
   faults: z.array(Fault).max(200), clears: z.array(Clear).max(500),
-  words: z.string().min(1).max(300).optional(),
+  words: z.string().min(1).max(MARKETING_RUNAWAY_CHARS).optional(),
   at: z.string().min(10).max(40),
 });
 const Round = z.strictObject({
@@ -37,7 +40,7 @@ const Round = z.strictObject({
   textHash: z.string().regex(/^[0-9a-f]{64}$/),
   engineFaults: z.array(Finding).max(500),
   tools: z.array(z.strictObject({ tool: z.string().max(40),
-    ran: z.boolean(), why: z.string().max(500).optional(),
+    ran: z.boolean(), why: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
     findings: z.array(Finding).max(500) })).max(10),
   reviews: z.array(Review).max(2),
   /** The writer's note on the round that followed, if any. */
@@ -52,10 +55,10 @@ export const MarketingArabicRecord = z.strictObject({
     en: z.string().optional() })).min(1).max(2000),
   /** Words the checkers were told not to judge, joined by `|` (a
   * list of strings would be joined by the file's own wrapping). */
-  known: z.string().max(2000).optional(),
+  known: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
   date: z.string().min(10).max(40),
   verdict: z.enum(["approved", "held"]),
-  heldBecause: z.string().max(2000).optional(),
+  heldBecause: z.string().max(MARKETING_RUNAWAY_CHARS).optional(),
   // the first reading, three rewrites, and the one a ruling sends back
   rounds: z.array(Round).min(1).max(5),
   /** The readers' talks with the writer (channel `arabic-approve`). */

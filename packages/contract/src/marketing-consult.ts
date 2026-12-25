@@ -4,19 +4,21 @@
 // never replaces a review, a sign-off, a release or a question to the
 // client.
 import { z } from "zod";
-import { Timestamp, text } from "./primitives";
+import { MARKETING_RUNAWAY_CHARS, SAID_TEXT, Timestamp, text }
+  from "./primitives";
 import { MarketingRef } from "./marketing-fields";
 import { MarketingAgentId } from "./marketing-org";
 import { MarketingClientId } from "./marketing-product-ids";
 import { boundedText } from "./marketing-bounds";
 
-/** Room for a real message: what one turn of a talk may hold. */
-export const MARKETING_TALK_TURN_CHARS = 6000;
 /** A matter with this many turns, and every so many after, is shown to
  * the operator. Nothing is cut: the work goes on. */
 export const MARKETING_TALK_MANY_TURNS = 12;
 
-const said = text(1, MARKETING_TALK_TURN_CHARS);
+/** A turn is what a seat said, whole, on as many lines as it takes: only a
+ * runaway is refused, and aloud. */
+const said = z.string().trim().min(1).max(MARKETING_RUNAWAY_CHARS)
+  .regex(SAID_TEXT);
 const client = text(1, 120);
 /** A job a consult is booked under: `artifact@version`, or the id of a
  * work request. */
@@ -82,8 +84,9 @@ export const MARKETING_TALK_CHANNELS = ["consult", "escalation",
   "attempt-judge", "reader-panel", "read-back-page", "search-change-set",
   "ad-reading", "intake-watch", "lesson", "build-review", "support"] as const;
 export type MarketingTalkChannel = (typeof MARKETING_TALK_CHANNELS)[number];
-export { MARKETING_TALK_ASKS, MARKETING_TALK_ROUNDS,
-  MARKETING_TALK_RULING_ASKS } from "./marketing-rounds";
+export { MARKETING_SAY_FULL, MARKETING_SAY_RULING, MARKETING_TALK_ASKS,
+  MARKETING_TALK_ROUNDS, MARKETING_TALK_RULING_ASKS }
+  from "./marketing-rounds";
 
 const Turn = z.strictObject({
   by: MarketingAgentId,
@@ -140,6 +143,8 @@ export const MarketingConsult = z.strictObject({
   stands: z.boolean().optional(),
   /** When the maker acted on a ruling that did not stand. */
   acted: Timestamp.optional(),
+  /** When such a ruling stopped the work: nothing was acted. */
+  stopped: Timestamp.optional(),
   /** Work was handed over as the talk opened: a new version may be. */
   handed: z.literal(true).optional(),
   answer: said.optional(),

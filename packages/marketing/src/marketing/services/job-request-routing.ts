@@ -9,7 +9,6 @@ import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingJobEnv } from "./job";
 import { marketingLogIn } from "./job";
-import { marketingToldCut } from "./told-cut";
 
 type A<T extends object = object> = Promise<MarketingAnswer<T, string>>;
 
@@ -34,8 +33,7 @@ export function marketingRequestRoutingOpen(env: MarketingJobEnv,
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: o.client,
       job: o.job, by, kind: "adjustment", ref: `new order ${n}`,
-      what: marketingToldCut(
-        `New order ${n} opened (${o.reason}): ${o.request}`, 300) });
+      what: `New order ${n} opened (${o.reason}): ${o.request}` });
     return ev.ok ? marketingOk({ n }) : ev;
   });
 }

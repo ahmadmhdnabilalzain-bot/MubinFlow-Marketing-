@@ -19,7 +19,6 @@ import {
   marketingHeldAlarm, marketingTalkActSubject,
 } from "./talks-held";
 import { marketingQuoted, marketingFitTodo } from "./orchestrator-todo";
-import { marketingToldCut } from "./told-cut";
 
 type At = { now: string; period: string };
 

@@ -2,8 +2,8 @@
 // back without a listed reason: a silent cut of words (`.slice(0, N)`
 // with N from 40 up, or with a named ceiling) and a money stop (work
 // that ends because a cost passed a figure; 4ys, 4ui).
-// A new cut fails here. Keep the words whole, or use `marketingToldCut`
-// at a real maximum; only then list the file in `allowed-cuts.json`.
+// A new cut fails here. Keep the words whole, or refuse aloud at a real
+// maximum; a cut that shortens no words is listed in `allowed-cuts.json`.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it, vi } from "vitest";

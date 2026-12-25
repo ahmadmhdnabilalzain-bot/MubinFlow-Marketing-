@@ -78,7 +78,7 @@ async function failedRun(p: Ports, task: MarketingTask, why: string):
   task: task.id, agent: task.agent, model: "none", state: "failed",
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   actualCost: 0, startedAt: at, endedAt: at,
-  errorData: why.replace(/[^\x20-\x7e]/g, "?").slice(0, 400) || "failed" };
+  errorData: why.replace(/[^\x20-\x7e]/g, "?") || "failed" };
   await p.store.create(task.client, "agent-run", run);
 }
 

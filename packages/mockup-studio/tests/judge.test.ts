@@ -55,3 +55,16 @@ describe("mockup judge", () => {
     expect(v.costUsd).toBeCloseTo(0.2);
   });
 });
+
+describe("a mockup judge's long reason", () => {
+  it("is kept whole, never cut", async () => {
+    const long = Array.from({ length: 400 }, (_, i) => `word${i}`).join(" ");
+    const text = answer(9, 6).replace('"reason":"a"', `"reason":"${long}"`)
+      .replace('"reason":"b"', `"reason":"${long}"`)
+      .replace('"verdict":"v"', `"verdict":"${long}"`);
+    const v = await marketingMockupJudge(deps(text), input);
+    for (const lines of Object.values(v.reasons)) {
+      expect(lines.join(" ")).toBe(long);
+    }
+  });
+});
