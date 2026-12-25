@@ -1,4 +1,4 @@
-// The cuts that stay (LEDGER 5dp): read by tools/words-whole.test.mjs. A
+// The cuts that stay (LEDGER 5dp): read by tools/words-whole-tools.test.mjs. A
 // row names what is cut and who reads it. No seat's, person's or client's
 // words are on this list.
 const log = 'a program\'s log tail, no one\'s words; the run\'s operator';
