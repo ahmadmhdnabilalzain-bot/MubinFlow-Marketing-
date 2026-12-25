@@ -7,6 +7,9 @@
 import type {
   MarketingCapabilities, MarketingStore,
 } from "@payroll/marketing/marketing";
+import {
+  marketingStoredRefusal, marketingUpgradeStored,
+} from "@payroll/marketing/marketing";
 
 /** The writes made through the plain operations, after the client. */
 export const PLAIN = ["create", "replace", "remove", "leaseDue",
@@ -38,14 +41,22 @@ type Pin = <T>(at: string | undefined, fn: () => Promise<T>) => Promise<T>;
 export async function play(
   mem: MarketingStore, caps: ReplayCaps, pin: Pin, client: string, o: Op,
 ): Promise<{ ok: boolean; code?: string }> {
+  // a journalled write is read back the way any stored record is
+  let args = o.args;
+  if (o.cap === undefined && (o.op === "create" || o.op === "replace")) {
+    const [collection, value, ...rest] = args as [string, unknown];
+    const why = marketingStoredRefusal(collection, value);
+    if (why) return Promise.resolve({ ok: false, code: why });
+    args = [collection, marketingUpgradeStored(collection, value), ...rest];
+  }
   const m = mem as unknown as Record<string, (...a: unknown[]) =>
     Promise<{ ok: boolean; code?: string }>>;
   const call = (): Promise<{ ok: boolean; code?: string }> => {
     if (o.op === "issueInvoiceNumber") {
-      return m[o.op]!(caps.billing, ...o.args);
+      return m[o.op]!(caps.billing, ...args);
     }
-    if (o.cap !== undefined) return m[o.op]!(caps[o.cap], client, ...o.args);
-    return m[o.op]!(client, ...o.args);
+    if (o.cap !== undefined) return m[o.op]!(caps[o.cap], client, ...args);
+    return m[o.op]!(client, ...args);
   };
   return pin(o.at, call);
 }

@@ -3,7 +3,8 @@
 import { describe, expect, it } from "vitest";
 import { MarketingJobRequestRouting, MarketingServiceOrder }
   from "@payroll/contract";
-import { marketingUpgradeStored } from "../src/marketing";
+import { marketingStoredRefusal, marketingUpgradeStored }
+  from "../src/marketing";
 import { marketingStoreOps }
   from "../src/marketing/memory/store-ops";
 
@@ -52,5 +53,40 @@ describe("a stored record of the old shape", () => {
     const got = await ops.get(order.client, "service-order", ID);
     expect(got).toMatchObject({ ok: true,
       record: { estimate: { roundsSold: 2 } } });
+  });
+});
+
+describe("the retired key cameBy (LEDGER 5di)", () => {
+  const profile = { client: "mubinflow-ae-site", cameBy: "self-serve" };
+  const ops = (record: object) => marketingStoreOps(() => new Map([[
+    "profile", new Map([["mubinflow-ae-site",
+      { version: 1, record }]])]]) as never);
+
+  it("is dropped on a read at self-serve only", async () => {
+    expect(marketingUpgradeStored("profile", profile))
+      .toEqual({ client: "mubinflow-ae-site" });
+    expect(marketingStoredRefusal("profile", profile)).toBe(null);
+    const got = await ops(profile).get("mubinflow-ae-site", "profile",
+      "mubinflow-ae-site");
+    expect(got.ok && "cameBy" in got.record).toBe(false);
+  });
+  it("is refused by name at any other value, on every read", async () => {
+    const old = { ...profile, cameBy: "proposal" };
+    const store = ops(old);
+    for (const got of [
+      await store.get("mubinflow-ae-site", "profile", "mubinflow-ae-site"),
+      await store.list("mubinflow-ae-site", "profile"),
+    ]) {
+      expect(got).toMatchObject({ ok: false, code: "invalid-record" });
+      expect(JSON.stringify(got)).toContain("cameBy");
+    }
+  });
+  it("is refused in a new write, whatever it holds", async () => {
+    const store = marketingStoreOps(() => new Map() as never);
+    for (const cameBy of ["self-serve", "proposal"]) {
+      const got = await store.create("mubinflow-ae-site", "profile",
+        { ...profile, cameBy } as never);
+      expect(got).toMatchObject({ ok: false, code: "invalid-record" });
+    }
   });
 });
