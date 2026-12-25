@@ -1,7 +1,7 @@
 # Craft map summary, unit M3
 
-Agents: social-media-manager, cro-specialist,
-web-developer, graphic-designer, logo-designer,
+Agents: social-media-manager, community, cro-specialist,
+web-developer, graphic-designer, logo-designer, business-kit,
 creative-director. One map per agent in this folder. Method and limits
 are in each map; held, thin and missing were judged from the pack file
 lists, the opening of the files and targeted searches, not by reading
@@ -12,13 +12,11 @@ checked tool by tool against LEDGER.md.
 
 | Agent | Topics | Held | Thin | Missing |
 |---|---|---|---|---|
-| social-media-manager | 83 | 49 | 29 | 5 |
-| social-media-manager (community) | 70 | 34 | 19 | 17 |
+| social-media-manager | 153 | 83 | 48 | 22 |
 | cro-specialist | 73 | 42 | 19 | 12 |
 | web-developer | 81 | 40 | 29 | 12 |
 | graphic-designer | 71 | 43 | 20 | 8 |
-| logo-designer | 66 | 37 | 19 | 10 |
-| logo-designer (business-kit) | 67 | 35 | 21 | 11 |
+| logo-designer | 133 | 72 | 40 | 21 |
 | creative-director | 74 | 45 | 21 | 8 |
 | Total | 585 | 325 | 177 | 83 |
 
@@ -58,7 +56,7 @@ Ranked by how often a UAE client job needs the topics. Units are sized
    geometric pattern, mock-ups; grids, whitespace and density, long
    documents, slide and email design, share-image matrix, stickers.
    Files: about 13 under skills/graphic-designer/frameworks.
-2. Print production and the missing kit items (logo-designer
+2. Print production and the missing kit items (business-kit
    units 1 and 2, 20 topics): paper stocks, processes, finishes, colour
    and proofs, imposition, sustainable print, UAE vendor map;
    certificates, ID cards, uniforms, diaries, labels, bags, promotional
@@ -94,15 +92,15 @@ Ranked by how often a UAE client job needs the topics. Units are sized
    charts, distinctive assets, new-platform test; creator contracts,
    rate cards, ambassadors, creator ROI, Spark and Partnership ads.
    Files: about 10.
-9. Document types and sectors not covered (logo-designer units
+9. Document types and sectors not covered (business-kit units
    3 and 4, 14 topics): catalogues, annual reports, tenders, menus,
    document typography, office templates; real estate, government,
    events, retail. Files: about 11.
-10. Owned communities and moderator operations (social-media-manager units
+10. Owned communities and moderator operations (community units
     1 and 3, 19 topics): community models, platform choice, onboarding,
     roles, gamification, events, health metrics; volunteer mods,
     wellbeing, handover, account safety. Files: about 13.
-11. Community channels and tools (social-media-manager units 2, 4 and 5,
+11. Community channels and tools (community units 2, 4 and 5,
     19 topics): Discord, Telegram, Slack, forums, chatbots, ticketing,
     inbox suites, moderation settings by platform; comment coding,
     rumour correction, dialect guide, seasonal moderation. Files: about

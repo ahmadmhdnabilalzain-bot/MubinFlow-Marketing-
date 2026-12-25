@@ -29,7 +29,7 @@ pack, the UAE calendar files, the audit of current assets.
 5. Audit [distinctive assets](distinctive-assets.md) and pick the one for the
    quarter. Done when the style sheet names it.
 6. Run the [new-platform test](new-platform-test.md) for any platform the
-   client or the trend analyst raised. Done when each is enter, reserve or
+   client or a trend watch raised. Done when each is enter, reserve or
    ignore.
 7. Write the one-page plan and the quality gate below; hand to the account
    manager for the client.

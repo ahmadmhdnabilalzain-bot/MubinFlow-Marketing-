@@ -59,7 +59,7 @@ and a slate, 10 seconds of room tone of the same space.
 2. Technical: format, length, no clipping above -6 dBFS, noise floor
    10 dB under the quietest line in the film. [judgment]
 3. Sync: peak on the frame; ADR within 3 frames; lips checked on
-   close-ups by the editor.
+   close-ups in the edit.
 4. Room: the added sound matches the room tone of the shot; if not,
    ask the person for a re-record, not a heavy filter.
 5. Library check: every library file carries a licence and the

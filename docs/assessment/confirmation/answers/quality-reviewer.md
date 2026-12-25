@@ -223,8 +223,8 @@ Viewer: the frames viewer cannot hear. The watch-and-hear viewer says
 speech clear, 0.7 sure. I cite it by question and sureness. It is a
 model, so it does not replace the listen.
 
-Listen: a paid broadcast spot gets a human final listen. The film
-editor who mixed it says it needs none; I do not accept that, and the
+Listen: a paid broadcast spot gets a human final listen. The film editor who
+mixed it says it needs none; I do not accept that, and the
 mixer cannot be the only listener. Route:
 - Listener: a named person who did not mix it: the account lead or a
   producer, and an Arabic speaker (the Arabic editor, or a native speaker

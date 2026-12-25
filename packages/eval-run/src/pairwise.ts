@@ -6,7 +6,7 @@ import type { ModelSession, RunLimits } from "@payroll/marketing-runner";
 import { readAgentFile } from "@payroll/marketing-runner";
 import { answerScenario } from "./answer";
 import { judgeModelFor } from "./run";
-import { loadPack, type Scenario } from "./pack";
+import { holderOf, loadPack, type Scenario } from "./pack";
 import { bareAnswer } from "./bare";
 import { judgePair, pairPrompt, settlePair, type Judged,
   type Settled } from "./pairwise-judge";
@@ -40,7 +40,7 @@ const JLIM: RunLimits = { maxTurns: 4, maxSeconds: 240,
 /** Runs the pairwise comparison; never throws on a model failure. */
 export async function runPairwise(o: PairOptions): Promise<PairFile> {
   const { scenarios } = loadPack(o.root, o.pack, o.set);
-  const agent = readAgentFile(o.root, o.pack);
+  const agent = readAgentFile(o.root, holderOf(o.root, o.pack));
   const pick = o.only ? scenarios.filter((s) => o.only!
     .includes(s.id)) : scenarios.slice(0, o.first ?? 2);
   const model = o.model ?? agent.model;
@@ -67,7 +67,8 @@ export async function runPairwise(o: PairOptions): Promise<PairFile> {
 async function one(o: PairOptions, s: Scenario, run: number,
   model: string, judgeModel: string, ratio: number): Promise<PairRun> {
   const [p, b] = await Promise.all([
-    answerScenario({ root: o.root, agent: o.pack, session: o.packSession,
+    answerScenario({ root: o.root, agent: holderOf(o.root, o.pack),
+      session: o.packSession,
       model: o.model, scenario: s, limits: o.limits ?? LIM,
       id: randomUUID() }).then((a) => a.answer, () => ""),
     bareAnswer(o.bareSession, model, o.limits ?? LIM, s)]);

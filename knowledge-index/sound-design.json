@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fdd48edb0e",
+   "hash":"dff0f8b9a6",
    "tags":[
    "reads","sound","music","playbook","voice","frameworks","film",
    "arabic"
   ],"sections":[
-   [15,1,"Sound Designer and Mixer"],
+   [15,1,"Sound Design and Mixing"],
    [17,2,"Role in brief"],
    [38,2,"Operating principles"],
    [59,2,"Definition of done"],
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"22447cd559",
+   "hash":"8e083ad69f",
    "tags":[
    "sound","arabic","client","music","voice","cents","film","lines"
   ],"sections":[
@@ -184,9 +184,9 @@
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"bb0e483fea",
+   "hash":"6e0bf75e84",
    "tags":[
-   "every","line","voice","check","music","name","stems","effect"
+   "every","line","stems","voice","check","music","name","effect"
   ],"sections":[
    [1,1,"Pre-hand-off check"],
    [7,2,"Rights and sources"],
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "sound-pass-daleel-arabic.md",
-   "hash":"d3817aa195",
+   "hash":"2ab4043edd",
    "tags":[
    "voice","music","assets","frame","lufs","right","arabic","c0207"
   ],"sections":[
@@ -286,11 +286,11 @@
    [69,2,"Mix"],
    [90,2,"Stems"],
    [104,2,"Open items"],
-   [111,2,"Hand-off"]
+   [112,2,"Hand-off"]
   ]},
   {"file":
    "sound-pass-rimal-film.md",
-   "hash":"2bb2336c14",
+   "hash":"733c7d1cbb",
    "tags":[
    "voice","frame","frames","right","assets","lufs","music","c0142"
   ],"sections":[
@@ -301,11 +301,11 @@
    [78,2,"Mix"],
    [99,2,"Stems"],
    [115,2,"Open items"],
-   [123,2,"Hand-off"]
+   [124,2,"Hand-off"]
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"6c63cbf528",
+   "hash":"b85d8addb2",
    "tags":[
    "voice","decisions","asked","beats","file","measured","music","social"
   ],"sections":[
@@ -337,7 +337,7 @@
   ]},
   {"file":
    "beat-grid-and-sync.md",
-   "hash":"b66c33370d",
+   "hash":"61a105612a",
    "tags":[
    "beat","frame","frames","grid","track","tempo","early","file"
   ],"sections":[
@@ -468,7 +468,7 @@
   ]},
   {"file":
    "levels-ducking-and-bands.md",
-   "hash":"994c5d7e6f",
+   "hash":"45a15b3845",
    "tags":[
    "voice","loudness","music","speech","levels","ducking","peak","file"
   ],"sections":[
@@ -591,9 +591,9 @@
   ]},
   {"file":
    "sound-rights-and-consent.md",
-   "hash":"352659321e",
+   "hash":"7affac321f",
    "tags":[
-   "voice","library","sound","film","generated","never","records",
+   "voice","film","library","sound","generated","never","records",
    "rights"
   ],"sections":[
    [1,1,"Sound rights and consent"],
@@ -640,7 +640,7 @@
   ]},
   {"file":
    "trailer-and-theatrical-sound.md",
-   "hash":"7873a9399a",
+   "hash":"bb3382ef9d",
    "tags":[
    "sound","frames","cinema","trailer","room","master","voice","frame"
   ],"sections":[
@@ -705,21 +705,21 @@
   ]},
   {"file":
    "deaf-and-hard-of-hearing-access.md",
-   "hash":"1a98e58324",
+   "hash":"f6766e8d33",
    "tags":[
    "captions","sound","sign","film","level","speech","ffmpeg","language"
   ],"sections":[
    [1,1,"Access for viewers who cannot hear well: captions, cues…"],
    [9,2,"What was run, and what was not"],
    [16,2,"1. Captions, subtitles, and what goes in them"],
-   [30,2,"2. The sound designer's rules for captions"],
+   [30,2,"2. The sound pass's rules for captions"],
    [45,2,"3. Clarity: a mix that more people can follow"],
    [64,2,"4. Sign language"],
    [75,2,"5. Choosing"]
   ]},
   {"file":
    "index.md",
-   "hash":"36cf8f88a1",
+   "hash":"3cc01879ea",
    "tags":[
    "description","flashes","generated","rule","compliance","contrast",
    "cues","here"
@@ -731,7 +731,7 @@
   ]},
   {"file":
    "photosensitivity-and-contrast.md",
-   "hash":"adedc80d66",
+   "hash":"f1f1c7a9df",
    "tags":[
    "flashes","text","white","second","contrast","frame","gold","picture"
   ],"sections":[
@@ -906,7 +906,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e2cbd872fb",
+   "hash":"9bcef5e9e4",
    "tags":[
    "audio","open","sound","tools","chains","check","dialogue","ffmpeg"
   ],"sections":[
@@ -1025,7 +1025,7 @@
   ]},
   {"file":
    "synthesis-and-sample-sources.md",
-   "hash":"f10d133705",
+   "hash":"1be0440efc",
    "tags":[
    "sound","fits","open","peak","tool","centroid","code","error"
   ],"sections":[
@@ -1040,7 +1040,7 @@
   ]},
   {"file":
    "uae-rights-tariffs.md",
-   "hash":"0bc93ce1e9",
+   "hash":"692182e4ce",
    "tags":[
    "music","venue","line","s6910","tariff","range","fitness","licence"
   ],"sections":[
@@ -1049,7 +1049,7 @@
    [26,2,"The tariff table as summarised [S6910][unverified]"],
    [52,2,"What the fee is, and is not"],
    [63,2,"Who pays, by brief"],
-   [76,2,"How a sound designer prices the line"],
+   [76,2,"How to price a sound line"],
    [87,2,"Choosing"],
    [98,2,"Worked example, invented"],
    [110,2,"Hand-in and gate"]
@@ -1073,9 +1073,9 @@
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"69119f5210",
+   "hash":"860fb41c6e",
    "tags":[
-   "master","venue","rate","station","refresh","sheet","spec","written"
+   "master","venue","rate","station","refresh","sheet","films","spec"
   ],"sections":[
    [1,1,"Broadcaster and radio spec intake"],
    [20,2,"Who asks whom"],
@@ -1103,7 +1103,7 @@
   ]},
   {"file":
    "cinema-trailer-sound.md",
-   "hash":"df0d35a64d",
+   "hash":"a9b249eb53",
    "tags":[
    "frame","master","sheet","stage","cinema","rooms","booking","online"
   ],"sections":[
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"13c165db60",
+   "hash":"999b5cda0f",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -1162,7 +1162,7 @@
   ]},
   {"file":
    "effects-to-picture.md",
-   "hash":"e21bb18332",
+   "hash":"7780e66268",
    "tags":[
    "frame","sound","effects","joins","done","first","blurred","contact"
   ],"sections":[
@@ -1189,7 +1189,7 @@
   ]},
   {"file":
    "fix-a-bad-sound.md",
-   "hash":"e88ce095d7",
+   "hash":"510664e5ae",
    "tags":[
    "note","fault","band","change","inputs","name","voice","check"
   ],"sections":[
@@ -1201,7 +1201,7 @@
   ]},
   {"file":
    "foley-and-adr-request.md",
-   "hash":"011300baa7",
+   "hash":"77073b27ea",
    "tags":[
    "sound","line","recorded","room","check","foley","generation",
    "library"
@@ -1234,7 +1234,7 @@
   ]},
   {"file":
    "make-the-sound-pass.md",
-   "hash":"9878d86282",
+   "hash":"71a60bc818",
    "tags":[
    "line","peak","done","voice","stems","film","gain","music"
   ],"sections":[
@@ -1352,7 +1352,7 @@
   ]},
   {"file":
    "sound-off-and-silence.md",
-   "hash":"9511aa21ed",
+   "hash":"f2fafab405",
    "tags":[
    "silence","sound","muted","captions","film","done","visible",
    "autoplay"
@@ -1377,10 +1377,10 @@
   ]},
   {"file":
    "stems-and-hand-off.md",
-   "hash":"49ecf8925d",
+   "hash":"25769ec94b",
    "tags":[
-   "stems","voice","mixdown","version","editor","effects","file",
-   "language"
+   "stems","voice","mixdown","version","effects","file","language",
+   "music"
   ],"sections":[
    [1,1,"Stems and hand-off"],
    [9,2,"Steps"],
@@ -1417,7 +1417,7 @@
   ]},
   {"file":
    "work-to-the-beat-grid.md",
-   "hash":"ce02be56ee",
+   "hash":"2cc0206313",
    "tags":[
    "beat","cuts","grid","frames","music","frame","done","list"
   ],"sections":[
@@ -1431,7 +1431,7 @@
  {"dir":"templates","files":[
   {"file":
    "sound-pass.md",
-   "hash":"57372405fd",
+   "hash":"4e2bf3df6d",
    "tags":[
    "voice","arabic","frame","music","stems","assets","checked","client"
   ],"sections":[

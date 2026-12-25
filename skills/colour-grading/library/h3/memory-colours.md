@@ -23,7 +23,7 @@ the-real-place.md`.
 A memory colour is the hue a viewer expects of a familiar object; it
 shifts how the actual colour is seen, so a grey banana looks yellowish
 and a viewer corrects the other way to cancel it [S7022]. For a
-colourist the consequence is practical: a look may move an object
+grade the consequence is practical: a look may move an object
 away from its expected colour only as far as the story pays for.
 Viewers forgive a teal shadow but not teal skin, and a violet sand or
 a green sky reads as a fault.

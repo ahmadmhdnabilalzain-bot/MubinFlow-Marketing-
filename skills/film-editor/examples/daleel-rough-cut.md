@@ -78,12 +78,10 @@ Not applicable: nothing is open that the cut cannot hold.
 |---|---|---|
 | Likeness cover, generated technician | `creative-director` | 2027-05-12 |
 | Read the number in the voice | `arabic-editor` | 2027-05-12 |
+| Grade, mix and composite passes | `film-editor` | 2027-05-13 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `colourist` | Match s01 to s05, one clip | 2027-05-13 |
-| `sound-designer` | Mix to speech cuts; room tone | 2027-05-13 |
-| `compositor` | Real van and logo in s06 | 2027-05-13 |
 | `quality-reviewer` | Check sizes against the source pixels | 2027-05-11 |

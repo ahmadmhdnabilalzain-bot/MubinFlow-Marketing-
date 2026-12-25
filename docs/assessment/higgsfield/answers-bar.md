@@ -22,8 +22,8 @@ Each step: owner; AI tool; human check.
 3. Three clips, about 5 s each. Owner: me. Seedance 2.5 image to
    video from each accepted still, 9:16 set in the still, audio off.
    Check: fault catalogue and viewer report; a person for motion.
-4. Arabic voice-over, about 6 s. Owner: me for the asset, the Film
-   Editor for the mix. ElevenLabs Eleven v4 (Gulf Arabic only after
+4. Arabic voice-over, about 6 s. Owner: me for the asset, the Film Editor for
+   the mix. ElevenLabs Eleven v4 (Gulf Arabic only after
    the attested-usage check). Check: transcript diff against the
    approved script; the Arabic Editor listens.
 5. Lip sync. Not needed: a voice-over, no mouth on screen. Planned out.
@@ -32,9 +32,9 @@ Each step: owner; AI tool; human check.
    with the still.
 7. Captions. Owner: Film Editor and Arabic Editor. Auto-captions are a
    first pass. Check: a person fixes the Arabic; no model draws letters.
-8. Music, effects, mix. Owner: Film Editor (ElevenLabs effects and
+8. Music, effects, mix. Owner: film-editor (ElevenLabs effects and
    music). Check: loudness measured; voice clear.
-9. Grade. Owner: Film Editor. No AI from me. Check: the three clips match.
+9. Grade. Owner: film-editor. No AI from me. Check: the three clips match.
 10. Format and any enlarge, last. Owner: me or the editor. Host
     Reframe; no 4K or upscale unless the brief asks in writing.
     Check: the provenance mark is still present.

@@ -1,6 +1,6 @@
 // The blind reader's step for a trend that the word screen stopped.
 // The reader answers the seven questions of the sensitivity screen
-// (skills/trend-analyst/frameworks/sensitivity-screen.md) over the
+// (skills/trends/frameworks/sensitivity-screen.md) over the
 // stopped texts, in the language each is in. A text clears only when
 // the reader says so; a stop never clears from a miss, an unsure or a
 // failed answer. No person is asked.

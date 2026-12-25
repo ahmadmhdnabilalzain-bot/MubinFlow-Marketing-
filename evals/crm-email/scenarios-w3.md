@@ -1,4 +1,4 @@
-# Scenarios (wave 3): crm-email-specialist
+# Scenarios (wave 3): crm-email
 
 Invented cases. Each needs an exact value from the pack.
 

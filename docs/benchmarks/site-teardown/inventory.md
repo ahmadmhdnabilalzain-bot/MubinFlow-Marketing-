@@ -199,7 +199,7 @@ change for this direction [judgment].
 ### skills/blender
 
 - Can do: Blender 5.3 finishing by code on a rented GPU machine:
-  sequencer, Blender compositor, colour (OCIO, ACES), 3D for product and type
+  sequencer, compositing, colour (OCIO, ACES), 3D for product and type
   (modelling, materials, light, animation, geometry nodes,
   simulation, grease pencil, Arabic text in 3D), Cycles and EEVEE
   choice and render cost, three route templates (turntable, jewellery

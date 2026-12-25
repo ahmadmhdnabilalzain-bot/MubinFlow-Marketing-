@@ -2,7 +2,7 @@
 
 One per locked film: the voice, effects, music and mix of one version,
 with its stems by reference. It stays inside the agency and has no
-signer: the `film-editor` takes it into the `video-deliverable`. Fill
+signer: your edit pass takes it into the `video-deliverable`. Fill
 every field. Where something does not apply write "Not applicable:" and
 why; where it is not yet known write "Not known:" and how it will be
 found. Nothing is described as heard: a field about listening says
@@ -15,7 +15,7 @@ follow this block heading for heading.
 
 - Client: client name
 - Version: v<n>, YYYY-MM-DD
-- Author: `sound-designer`
+- Author: `film-editor`
 - Status: draft | superseded
 - Built from: `rough-cut` v<n> (required, signed off);
   `generation-plan` v<n> (required, signed off, voice, effects and
@@ -74,11 +74,12 @@ Risks, unverified items and decisions still open, one row each; owner
 is an agent id, `client` or a named person with their role; due is
 YYYY-MM-DD or a dash. Held as `not checked`: the phone and earphone
 listen, any low effect or swell. The Arabic reading is the Arabic gate (4me).
+Placing the stems into the `video-deliverable` is your own edit pass: a row
+here.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-One row per consumer: `film-editor` (places the stems into the
-`video-deliverable`), `quality-reviewer` (reads back the finished
+One row per consumer: `quality-reviewer` (reads back the finished
 film); give the stem references; by is YYYY-MM-DD or a dash.
 ```

@@ -273,7 +273,7 @@
         {
           "id": "M8",
           "state": "Contract offer sent",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "date": "2027-04-21",
           "dependsOn": [
             "M6"
@@ -369,7 +369,7 @@
         {
           "id": "M14",
           "state": "Renewal message",
-          "owner": "crm-email-specialist",
+          "owner": "cro-specialist",
           "date": "2027-06-04",
           "dependsOn": [
             "M8"

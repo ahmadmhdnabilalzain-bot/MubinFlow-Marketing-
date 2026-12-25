@@ -1,11 +1,11 @@
-# Craft map: Film Editor
+# Craft map: Compositing
 
 Unit M4, brief docs/briefs/u-craft-map.md. Role: after picture lock,
 makes the composite-pass for UAE film and pictures: mattes, putting a
 real product into a generated or filmed scene, relight, clean-up,
 tracking and attaching graphics, repair of generated faults,
 enlargement and added frames, and the decision not to composite.
-Packs read: film-editor plus the shared packs its agent.md lists
+Packs read: compositing plus the shared packs its agent.md lists
 (blender, compliance, document-shapes, ecommerce, measurement,
 media-generation, motion-design, platform-specs, studio-catalogue,
 taste, uae-market, video-editing, video-production and six external
@@ -30,7 +30,7 @@ of LEDGER 4gt.
 - Blender manual: Compositing, Motion Tracking, Cryptomatte.
 - OpenEXR, Cryptomatte and OpenColorIO specifications.
 - Academy ACES documentation: compositing colour spaces.
-- Senior film-editor and VFX supervisor job descriptions; VES and FX
+- Senior compositing artist and VFX supervisor job descriptions; VES and FX
 -  Guide award categories.
 - Cannes Lions Film Craft VFX criteria.
 
@@ -235,7 +235,7 @@ of LEDGER 4gt.
   motion-design/tool-lottie-rive.md side; hand-off playbook only.
   Filled in unit M9: library/m9/tools-scripts-and-expressions.md
   (expression reference read; After Effects paid, not run). (M9).
-- T74 Natron and open node compositing tools: HELD. library/h5/tools-natron.md.
+- T74 Natron and open node compositors: HELD. library/h5/tools-natron.md.
   Reference only, not run (H5).
   Filled in unit M9: library/m9/tools-fusion-and-natron-notes.md
   (guide read; Natron not installable here, not run). (M9).
@@ -269,13 +269,13 @@ Each: tool; agency can use it (open, free, in LEDGER, or needs
 the owner); taught to vendor-documentation depth (yes, partly, no).
 
 - Blender compositor, Motion Tracking and Cryptomatte: in LEDGER 4bv;
--  taught yes (five compositor node files, tracking, three-d handoffs).
+-  taught yes (five compositing node files, tracking, three-d handoffs).
 - FFmpeg filters (alphamerge, overlay, blend, colorkey, chromakey,
 -  minterpolate): open, in LEDGER; taught partly (one tools.md section
 -  and the motion-design assembly file).
 - DaVinci Resolve free (Fusion page): in LEDGER as reserve; not
 -  taught.
-- Natron (open, GPL) node compositor: open; not taught.
+- Natron (open, GPL) node compositing: open; not taught.
 - Nuke Non-commercial or Nuke Indie: paid for commercial use; needs the
 -  owner; taught as a hand-off only.
 - After Effects: paid; needs the owner; hand-off only.

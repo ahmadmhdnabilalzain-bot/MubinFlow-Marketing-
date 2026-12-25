@@ -84,7 +84,7 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
   management service at this cost.
 - Zernio Inbox: 10,000 outbound messages a month included, then USD 1 per
   10,000 [S23, read 2026-12-14]; replies stay far under. Files:
-  community-manager `triage-the-shift`, `write-community-rules`,
+  community `triage-the-shift`, `write-community-rules`,
   `log-and-measure`. [estimate]
 
 ## 6a. Website, per site, full scope (LEDGER 4ho)
@@ -163,10 +163,10 @@ fees are the client's own, and the read rate (S35499) stays in the
 [rate card](rate-card.md) as reference only. No price, no margin, not in
 any quote. Kept so the cost is known if email returns.
 Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
-- Campaign build, 4 email*: crm specialist S, 4 x 0.618 = 2.47
+- Campaign build, 4 email*: CRO S, 4 x 0.618 = 2.47
 - Campaign copy EN and AR, 4*: copywriter S, 8 x 0.863 = 6.90
 - Arabic edit and Gulf read, 4*: arabic editor S, 4 x 0.809 = 3.24
-- Nurture flow upkeep: crm specialist S, 2 x 0.618 = 1.24
+- Nurture flow upkeep: CRO S, 2 x 0.618 = 1.24
 - Send checks, consent, deliverability*: quality rev. S, 4 x 0.498 = 1.99
 - Report: analyst S, 1 x 0.618 = 0.62
 - Monthly base: Fable 16.46; mix 4.12.
@@ -174,7 +174,7 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Resend Pro, 50,000 emails a month [S35498]: USD 20.00
 - Monthly Claude with rework: Fable 23.76; mix 5.95; fees 20.00.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
-- Lifecycle map, flows and consent set-up*: crm specialist S, 6 x 0.618 = 3.71
+- Lifecycle map, flows and consent set-up*: CRO S, 6 x 0.618 = 3.71
 - Templates, 6*: graphic des. O, 6 x 0.590 = 3.54
 - One-off base: Fable 7.25; mix 2.70.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 3.62; mix 1.35.
@@ -185,5 +185,5 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Email (reference only: email is not sold, 4uf; order mail goes through
   Microsoft): Resend Pro USD 20 a month for 50,000 emails [S35498, read
   2026-12-14]; Brevo Business USD 18 is the cheaper read. Files:
-  crm-email-specialist `email-campaign`, `lead-nurture-renewal`.
+  crm-email `email-campaign`, `lead-nurture-renewal`.
   [estimate]

@@ -1,6 +1,6 @@
-# Confirmation grade: film-editor
+# Confirmation grade: colour-grading
 
-Graded blind from `answers/film-editor.md` and `answers/film-editor-2.md`
+Graded blind from `answers/colour-grading.md` and `answers/colour-grading-2.md`
 against `evals/colour-grading/*-bar.md` and the bar
 `docs/assessment/bars/colour-grading.md`. Scale: Pass (a senior would sign
 it), Partial (right direction, a senior would correct it), Fail.

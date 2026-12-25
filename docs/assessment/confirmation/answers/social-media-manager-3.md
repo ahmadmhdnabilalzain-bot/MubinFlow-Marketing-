@@ -20,8 +20,7 @@ the loudest. Each item is sorted before it is used.
    reply to a complaint is a person's; I prepare and stop.
 
 **Who handles what.**
-- The social-media-manager answers the part and price questions inside the
-  matrix
+- The community answers the part and price questions inside the matrix
   windows from the approved FAQ (L0 or L1 only where the FAQ answers it, with
   its date), moves bookings to DM or phone.
 - Complaints: a written, specific reply by a person (L2, then L3 if money or a

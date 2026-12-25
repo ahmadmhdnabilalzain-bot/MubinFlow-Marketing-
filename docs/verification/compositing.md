@@ -1,4 +1,4 @@
-# Verification note: film-editor
+# Verification note: compositing
 
 A role pack for the Film Editor, `skills/compositing/`, with its evals in
 `evals/compositing/`. Brought up to date in round 58.

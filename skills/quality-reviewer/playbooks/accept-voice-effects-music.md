@@ -100,9 +100,9 @@ track or a music bed. Use for any request with "call to prayer" or
      it. This is the default when no licence is on file by the time
      of release. Done when the re-export has no sacred audio.
 3. **Name the owner of each route by role and what the hold blocks.**
-   Licensed route: the film producer finds the licence; the sound
-   designer places it; the creative director signs the choice. Removal
-   route: the film editor cuts it and the sound designer re-mixes.
+   Licensed route: the film producer finds the licence; the film
+   editor places it; the creative director signs the choice. Removal
+   route: the film editor cuts it and re-mixes.
    The hold blocks the grade lock, the read-back and the release.
    Compliance gets the consent and respect question through the
    creative director
@@ -113,8 +113,8 @@ Gold", 45 s, has a generated call to prayer under a dawn shot of the
 grove at 00:03 to 00:11. Step 1: held, because the generator made the
 words and no check can confirm a generated recitation. Step 2: no licence is
 on file and release is Thursday. Default route: removal. Step 3:
-film editor lifts the audio from the dawn shot; sound designer
-re-mixes a wind and bird bed. The hold blocks the read-back and the
+film editor lifts the audio from the dawn shot and re-mixes a wind
+and bird bed. The hold blocks the read-back and the
 release; the re-export is re-measured whole. Output line: `held:
 sacred audio route; removal; film editor; blocks release`.
 

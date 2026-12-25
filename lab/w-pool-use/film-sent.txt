@@ -29,11 +29,11 @@
      22  ### ppc-specialist
      93  ### docs/standards/product-policy-3.md
      27  ### cro-specialist
-     36  ### cro-specialist
+     36  ### crm-email
      31  ### web-developer
      21  ### logo-designer
-     28  ### logo-designer
-     25  ### social-media-manager
+     28  ### business-kit
+     25  ### community
      90  ### docs/standards/product-policy-4.md
    2150  ## Standing releases
    4085  ## Never automatic
@@ -480,11 +480,11 @@
      22  ### ppc-specialist
      93  ### docs/standards/product-policy-3.md
      27  ### cro-specialist
-     36  ### cro-specialist
+     36  ### crm-email
      31  ### web-developer
      21  ### logo-designer
-     28  ### logo-designer
-     25  ### social-media-manager
+     28  ### business-kit
+     25  ### community
      90  ### docs/standards/product-policy-4.md
    2150  ## Standing releases
    4085  ## Never automatic

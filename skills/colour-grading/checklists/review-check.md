@@ -1,7 +1,7 @@
 # Checklist: reviewing a grade or a refusal
 
-For the quality reviewer, the Film Editor, or a colourist checking a
-colleague. Each item passes or fails on evidence.
+For the quality reviewer, or the film editor checking a grade before it
+is used. Each item passes or fails on evidence.
 
 - [ ] The pass is built from the signed rough cut; the shot ids match.
 - [ ] The sheet is current and shows each shot before and after at the
@@ -18,7 +18,7 @@ colleague. Each item passes or fails on evidence.
 - [ ] Banding, flicker and waxy skin checked on the generated shots.
 - [ ] The tags and levels of the master are as written.
 - [ ] A refusal names the shot, the measure and what would pass, and
-      does not re-grade it for the colourist.
+      does not re-grade it for the maker.
 - [ ] Taste notes are marked taste and sent to the Director, not
       presented as faults.
 - [ ] The scope scale used is named; a reading of 940 on a 10-bit scale

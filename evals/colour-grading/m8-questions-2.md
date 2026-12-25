@@ -1,4 +1,4 @@
-# Questions: colourist, unit M8 (tools and hand-off depth), part 2
+# Questions: colour-grading, unit M8 (tools and hand-off depth), part 2
 
 Continues `m8-questions.md`. Q31 to Q40 and Q42 are selection questions.
 
@@ -55,11 +55,11 @@ screen. Never present it as one. File:
 `library/m8/probes-and-profiling.md`
 
 ### Q29 (basic)
-What does the colourist do on the Fairlight page?
+What does the grade pass do on the Fairlight page?
 
 Expected answer: nothing to the sound; the page is the audio workspace
-[S10704]. The colourist checks the audio survives the render and tells
-the film editor if a grade changes length or speed. File:
+[S10704]. The grade pass checks the audio survives the render and flags
+it if a grade changes length or speed. File:
 `library/m8/fusion-and-fairlight-touchpoints.md`
 
 ### Q30 (expert)

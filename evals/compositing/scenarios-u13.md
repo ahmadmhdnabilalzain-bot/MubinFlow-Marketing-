@@ -1,4 +1,4 @@
-# Scenarios U13: halo and legibility (compositor)
+# Scenarios U13: halo and legibility (compositing)
 
 Each scenario gives the full input. The agent has only the pack.
 Set 1 ran before the fix and again after; set 2 was written after.

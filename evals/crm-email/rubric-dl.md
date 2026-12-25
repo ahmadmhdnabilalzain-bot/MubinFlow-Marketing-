@@ -1,4 +1,4 @@
-# Rubric (deliverability): crm-email-specialist
+# Rubric (deliverability): crm-email
 
 Score 0 to 3 as in `rubric.md`. A pack passes with no 0 and a mean of
 at least 2.7. Rules are our own and called so.

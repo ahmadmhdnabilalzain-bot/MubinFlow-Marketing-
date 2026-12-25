@@ -3,7 +3,7 @@
 **Advice only: not a service we sell.**
 
 Artifact `assessment-lifecycle`: what the owned channels specialist saw of a new
-client from outside, before any access. Produced by `crm-email-specialist`,
+client from outside, before any access. Produced by `cro-specialist`,
 signed by the `performance-lead`. Run it through [the assessment
 playbook](../playbooks/assess-from-outside.md); a finished one is
 [here](../examples/rimal-assessment-lifecycle.md). The whole structure is in the
@@ -14,7 +14,7 @@ block below; the notes outside it are for the author.
 
 - Client: client name
 - Version: v<n>, <YYYY-MM-DD>
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: draft | in review | changes requested | signed off
 - Built from: `client-brief` v<n>
 - Sign-off: `performance-lead`, <YYYY-MM-DD>

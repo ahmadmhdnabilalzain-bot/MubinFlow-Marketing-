@@ -1,11 +1,11 @@
 {
-  "_from": "skills/community-manager/examples/community-rules-rimal.md",
+  "_from": "skills/community/examples/community-rules-rimal.md",
   "envelope": {
     "artifact": "community-rules",
     "client": "Sahaab Skin Clinic",
     "version": 1,
     "date": "2027-02-01",
-    "author": "community-manager",
+    "author": "social-media-manager",
     "status": "released",
     "builtFrom": [
       {

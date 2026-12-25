@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Arithmetic for the community manager: cover, project, sample.
+// Arithmetic for community replies: cover, project, sample.
 // Run: node rates.mjs cover --hours 4,4,4,4,4,4,0 --events 7-9
 //        [--handling 6] [--seat 40]
 //      node rates.mjs project --rate 14 --hours 9

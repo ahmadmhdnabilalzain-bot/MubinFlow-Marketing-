@@ -1,4 +1,4 @@
-# Depth scores: project-manager (unit D7)
+# Depth scores: costing (unit D7)
 
 Date 2026-12-14. Score 0 to 3 against LEDGER 4gt: one point each for
 a "## Choosing" section (4gx), traps or failure modes, and a dated

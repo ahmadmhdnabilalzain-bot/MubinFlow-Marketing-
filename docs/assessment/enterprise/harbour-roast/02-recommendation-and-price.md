@@ -1,6 +1,6 @@
 # 02. Agency recommendation and price (screen: recommendation)
 
-Producer: account-manager with the costing step (agent 28, not built:
+Producer: account-manager with the costing step (not built:
 see "Blocked by"). Shape: `agency-recommendation`. Client chooses a tier
 or none. Rehearsal; figures are modelled, none is a quote.
 
@@ -183,7 +183,7 @@ Tier chosen: Daily (30 pieces a month), plus the six services above.
 
 ## Blocked by
 
-- The Project Manager (agent 28) is not built; I did what it would do
+- The Project Manager is not built; I did what it would do
   by hand. The Claude token rate and the credit price are not read from
   source today.
 - A global buyer needs an hourly rate card (brief question 15). The

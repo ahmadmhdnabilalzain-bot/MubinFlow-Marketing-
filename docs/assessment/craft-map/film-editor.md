@@ -238,7 +238,7 @@ the best-practitioner bar of LEDGER 4gt.
 - T67 Disclosure labels on generated media: HELD.
   compliance/ai-generated-content.md, video-production/ai-video.md.
 - T68 Content credentials and provenance hand-off: HELD. film-editor/sources.md
-  and film-editor content-credentials framework; no editor step-by-step.
+  and compositing content-credentials framework; no editor step-by-step.
   Now: film-editor/library/m10/content-credentials-handoff.md.
 ### UAE
 
@@ -316,6 +316,6 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
    frameworks/montage-and-match.md, playbooks/documentary-edit.md,
    series-edit.md.
 3. Sound in the edit: dialogue premix, music stem edit (T37, T38): shared with
-   the film-editor unit.
+   the sound-design unit.
 4. Picture and quality tail: grade-in-edit, scopes, upscaling, provenance steps,
    seasonal cut-downs, flash measure (T43, T45, T51, T68, T70, T76).

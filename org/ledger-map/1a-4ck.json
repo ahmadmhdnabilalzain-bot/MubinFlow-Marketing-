@@ -1467,7 +1467,7 @@
   },
   {
    "id": "4ch",
-   "title": "A costing agent; price is five times cost",
+   "title": "Costing by an agent; price is five times cost",
    "class": "rule",
    "grade": "enforced",
    "evidence": [

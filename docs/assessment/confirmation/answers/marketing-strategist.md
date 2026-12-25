@@ -130,7 +130,7 @@ I never send.
 known:, asked):
 1. Call and WhatsApp tracking: the cheapest, and it makes the rest
    measurable. Owner: marketing analyst.
-2. Page speed fixes: the web developer and CRO specialist compress the
+2. Page speed fixes: the web developer and Conversion Specialist compress the
    largest images and defer heavy scripts, then measure in the field.
 3. A reply-time target and WhatsApp reminders for show-up. Owner:
    client's front desk, agreed with the account manager.

@@ -1,7 +1,7 @@
 # CC3 part 2: site, search and lifecycle packs
 
 Unit CC3, read 2026-12-10. Packs here: cro-specialist, seo-specialist,
-ai-search, web-developer, cro-specialist. Shortcuts and status
+ai-search, web-developer, crm-email. Shortcuts and status
 words are as in `cc3-paid.md`. Extra shortcuts, under `packages/`:
 GB = connect-gbp, MK = marketing/src/marketing/services.
 
@@ -97,7 +97,7 @@ tools are "not available to the agent" (`tools.md`, last section).
 | GA4 and tag manager config | TEXT | ids only; pack says spec only |
 | Core Web Vitals regression watch | TEXT | one reading; no schedule |
 
-## cro-specialist (18 capabilities: 9 in, 2 part, 7 text)
+## crm-email (18 capabilities: 9 in, 2 part, 7 text)
 
 The best-covered pack in this unit: `message_send` is a real tool.
 

@@ -4,7 +4,7 @@ Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
 figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
-For the compositor's own second look, and for a read of another's
+For the composite pass's own second look, and for a read of another's
 pass. Each item passes or fails on evidence; a failure names its
 frame.
 

@@ -1,4 +1,4 @@
-# Rubric: colourist
+# Rubric: colour-grading
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the

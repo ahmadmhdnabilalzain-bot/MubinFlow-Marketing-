@@ -1,9 +1,9 @@
 # Assessment F: production (part 1 of 3)
 
-Group F: film-editor,
+Group F: film-editor, colour-grading, compositing, sound-design,
 generation-specialist. Assessed on branch claude/assess-f, cut from the
-integration branch at 9d618053 (2026-12-10). Part 2 holds the film
-editor; part 3 holds generation-specialist. The
+integration branch at 9d618053 (2026-12-10). Part 2 holds compositing
+and sound-design; part 3 holds generation-specialist. The
 bullet-by-bullet ratings are in `rating-<agent>.md`; each
 senior bar is in `bars/<agent>.md`.
 
@@ -32,7 +32,7 @@ senior bar is in `bars/<agent>.md`.
   Partnership on AI. Refused or empty: Bayt, GulfTalent, Indeed,
   Netflix partner help, VES, AES, the UAE Media Council site.
   Genuine senior UAE job specs found: film editor 4, AI video 4 (none
-  with a lead title), colour 0, compositing 0, sound design 0. The
+  with a lead title), colour-grading 0, compositing 0, sound-design 0. The
   bars for those three rest on a standards page, adjacent postings and
   the owner's floor; that is a gap in the evidence, not a finding that
   the roles do not exist in Dubai.
@@ -41,21 +41,15 @@ senior bar is in `bars/<agent>.md`.
 
 | Agent | Verdict | Tests | Gap that matters |
 |---|---|---|---|
-| film-editor | Senior reviewer | 3,3,3; probe sound | no edit tools |
-| Film Editor (colour-grading) | Senior reviewer | 3,3,3; probe sound | cannot
-see |
-| Film Editor (compositing) | Not ready | 3,3,3; probe sound | desk work is a
-person's |
-| film-editor (sound-design) | Senior reviewer | 3,3,3; probe sound | cannot
-hear |
+| film-editor | Not ready | 3,3,3; probe sound | no tools, sight or hearing |
 | generation-specialist | Senior reviewer | 3,3,3; probe sound | no live key |
 
 Bar ratings (bullets: Exceeds, Matches, Partial, Missing, Untested,
 Route):
 - film-editor 24: 0, 12, 4, 4, 3, 1
-- film-editor 25: 0, 14, 9, 0, 0, 2
-- film-editor 25: 0, 14, 6, 2, 1, 2
-- film-editor 25: 0, 15, 7, 0, 1, 2
+- colour-grading 25: 0, 14, 9, 0, 0, 2
+- compositing 25: 0, 14, 6, 2, 1, 2
+- sound-design 25: 0, 15, 7, 0, 1, 2
 - generation-specialist 24: 1, 15, 5, 1, 1, 1
 (Each row sums to its bullet total; checked against the rating files.)
 
@@ -205,7 +199,7 @@ Route 1 (24 bullets).
 
 ---
 
-## film-editor
+## colour-grading
 
 ### Job
 Grades the signed rough cut: a `look` (CDL plus at most one LUT in a
@@ -243,7 +237,7 @@ master to the film-editor. Reports to the Creative Director.
 
 ### Senior benchmark and side by side
 Bar: `bars/colour-grading.md`. Ratings and gaps: `rating-
-colour-grading.md`. No genuine UAE senior film-editor posting was found. The
+colour-grading.md`. No genuine UAE senior grading artist posting was found. The
 bar uses the Colorist Society role page, ACES, ITU BT.2020 (metadata
 only), the Blackmagic training page, adjacent postings (Kayali, Huda
 Beauty stills post, Visioneers) and the owner's floor.

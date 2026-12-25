@@ -1,4 +1,4 @@
-# Confirmation tasks: film-editor
+# Confirmation tasks: compositing
 
 Answer as the agent. Do not open evals/, docs/assessment/ or
 org/artifacts rubric files. Scenarios first, then questions.
@@ -44,8 +44,9 @@ it is fine. Decide and write the return note.
 ### Scenario 19: returned matte, numbers pass
 
 Client: Daleel Home Care. A desk compositing artist returns a roto of a
-technician holding a filter, frames 1 to 120. Halo 3 levels on black, 5 on
-plate; core holes 0.1 per cent; area change 1.2 per cent; but the hand is
+technician
+holding a filter, frames 1 to 120. Halo 3 levels on black, 5 on plate;
+core holes 0.1 per cent; area change 1.2 per cent; but the hand is
 missing three frames in 84 to 86 and the file is premultiplied though the
 brief said straight, and 118 frames arrived. What do you do, in order?
 

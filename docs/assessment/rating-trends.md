@@ -1,4 +1,4 @@
-# Rating: social-media-manager against the senior bar
+# Rating: trends against the senior bar
 
 Bar: `docs/assessment/bars/trends.md` (23 bullets, 4 groups).
 Rated 2026-12-10 against `skills/trends/` and the shared packs
@@ -233,26 +233,26 @@ Route (needs a person in the room).
 
 - Daily scan & breaking-news watch (Partial): public-figures token and
   a Trends route; route `social-listening` news file. Pack:
-  `social-media-manager` (tools.md, daily-scan.md).
+  `trends` (tools.md, daily-scan.md).
 - Search interest & social SEO (Partial): add a social-search method;
-  route `ai-search`. Pack: `social-media-manager` (language-and-search.md).
+  route `ai-search`. Pack: `trends` (language-and-search.md).
 - Category and competitor pattern reading (Untested): run a
-  `public_read` test once the token is held. Pack: `social-media-manager`
+  `public_read` test once the token is held. Pack: `trends`
   (evals).
 - Brand fit and luxury-code judgement (Partial): add luxury and
-  hospitality codes to fit tests. Pack: `social-media-manager`
+  hospitality codes to fit tests. Pack: `trends`
   (fit-and-risk.md), with `industry-playbooks` routed.
 - Mourning and crisis response (Partial): add a hold-and-phone route
-  the app can run. Pack: `social-media-manager` (sensitivity-screen.md).
+  the app can run. Pack: `trends` (sensitivity-screen.md).
 - Speed-to-publish chain (Partial): require a "by" hour on every
-  answer; add a 72-hour multi-site brief. Pack: `social-media-manager`
+  answer; add a 72-hour multi-site brief. Pack: `trends`
   (speed-and-timing.md).
 - Setting trends, not only following (Missing): add an owned-format
-  and creator-collaboration playbook. Pack: `social-media-manager`
+  and creator-collaboration playbook. Pack: `trends`
   (new playbook).
 - UGC, creator & community listening (Partial): route
   `social-listening`; add a reply-themes method. Pack:
-  `social-media-manager` (read-named-accounts.md).
+  `trends` (read-named-accounts.md).
 - Ride review & retention analytics (Partial): add watch time,
   drop-off, comment quality and a monthly one-page report. Pack:
-  `social-media-manager` (review-rides.md), with `measurement` linked.
+  `trends` (review-rides.md), with `measurement` linked.

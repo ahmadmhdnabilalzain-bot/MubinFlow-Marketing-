@@ -58,7 +58,7 @@ UAE row read on 14 Dec 2026 (card effective 1 October 2026, repeated
 on the 1 January 2027 card), AED per delivered message [S16901][S16902]:
 `m` 0.2115, `u` 0.0576, authentication 0.0576, `s` 0.0576,
 authentication-international 0.1872. So marketing costs about 3.7 times
-`u` or `s`. The costing analyst's rate card keeps the same line dated.
+`u` or `s`. The project manager's rate card keeps the same line dated.
 
 Other lines on the card, in words:
 

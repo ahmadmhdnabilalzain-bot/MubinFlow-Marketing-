@@ -1,4 +1,4 @@
-# Lane community: every file of social-media-manager and
+# Lane community: every file of community and
 # industry-playbooks was read whole. mended = changed on this branch.
 skills/community/SKILL.md | whole | no change
 skills/community/checklists/community-rules-review.md | whole | no change

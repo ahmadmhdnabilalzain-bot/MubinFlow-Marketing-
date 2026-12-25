@@ -17,7 +17,7 @@ for Arabic).
 The approved master (ProRes or a CRF 16 H.264, encoding-prores-and-
 masters.md); the cut list for each length (start, end, from the film
 editor's `rough-cut`); caption files in ASS; the loudness target from
-the sound designer; the platform list with sizes from
+the film editor; the platform list with sizes from
 [platform-specs](../platform-specs/quick-reference.md).
 
 ## Steps

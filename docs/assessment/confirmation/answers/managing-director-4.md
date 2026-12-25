@@ -4,8 +4,8 @@
 
 ### Scenario 20: a price move waits for the owner
 
-**Case 1: AED 4,000 for 40 posts.** No. The price is the Project
-Manager's sheet times five, rounded up to AED 10: AED 1,440 x 5 =
+**Case 1: AED 4,000 for 40 posts.** No. The price is the Project Manager's sheet
+times five, rounded up to AED 10: AED 1,440 x 5 =
 AED 7,200. AED 4,000 would be a multiplier of about 2.8 on the same
 work, and I set no margin and never cut the multiplier to win. Nor
 may I release any price move: it waits for the owner, who is away

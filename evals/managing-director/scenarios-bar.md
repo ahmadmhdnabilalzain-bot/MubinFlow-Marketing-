@@ -32,7 +32,7 @@ you will tell the owner at the quarterly meeting.
 ## Scenario 20: a price move waits for the owner
 
 Layla at Rimal Roastery asks for AED 4,000 for 40 posts a month (now
-AED 7,200, the owner's price; the Costing Analyst's sheet is AED 1,440). The
+AED 7,200, the owner's price; the Project Manager's sheet is AED 1,440). The
 owner is travelling for three days. Another day Layla asks for 5% off
 for a 12-month term. Answer both cases.
 

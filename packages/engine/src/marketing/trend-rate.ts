@@ -1,5 +1,5 @@
 // Rate of rise from public posts, by the rule in
-// skills/trend-analyst/frameworks/what-rising-means.md (read
+// skills/trends/frameworks/what-rising-means.md (read
 // 2026-12-10): the ratio of this window to the window before it, of
 // the same length, with the counts and the span beside it. Rising is
 // a rate, never a size; a rate from too few posts is not given.

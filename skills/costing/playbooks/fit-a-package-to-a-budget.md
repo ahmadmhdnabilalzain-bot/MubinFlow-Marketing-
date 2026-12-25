@@ -2,7 +2,7 @@
 
 ## Trigger
 A client states a ceiling (a figure with "VAT included", or "no
-more than" a sum). The costing desk finds a package whose cost sheet
+more than" a sum). The Project Manager finds a package whose cost sheet
 fits; it sets no price (pricing is parked, 4qq). There is no VAT line
 or VAT rate on a client sheet.
 

@@ -14,7 +14,7 @@ When you need X, read from the line of Y:
 
 Use when a key looks ragged on a phone file, red text shimmers on a
 dark picture, or a mixed-light shot will not balance. Mixed light on
-set is `../../playbooks/brief-the-shooter.md`; the editor's pack covers
+set is `../../playbooks/brief-the-shooter.md`; the editing pack covers
 correction (`../../../video-editing/SKILL.md`).
 
 ## Chroma subsampling

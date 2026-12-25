@@ -81,12 +81,12 @@ public Instagram plays and likes, not reach, saves or shares.
 - Chat, search-history and text-message mock-up stills and reels. Agent and
   tool: graphic-designer, motion-design. Verdict: Can today.
 - On-screen game text, news ticker, evidence boxes, order-now end-card. Agent
-  and tool: motion-design, film-editor. Verdict: Can today.
+  and tool: motion-design, compositing. Verdict: Can today.
 - Meme and silhouette teaser stills with real food photo. Agent and tool:
-  graphic-designer with the real pizza photo, film-editor. Verdict: Can today.
+  graphic-designer with the real pizza photo, compositing. Verdict: Can today.
 - Mascot dialogue with distinct voices, evil laugh, effects. Agent and tool:
-  film-editor on ElevenLabs voices and effects. Verdict: Can today.
-- Orchestral adventure score and synthwave bed. Agent and tool: film-editor
+  sound-design on ElevenLabs voices and effects. Verdict: Can today.
+- Orchestral adventure score and synthwave bed. Agent and tool: sound-design
   on ElevenLabs music. Verdict: Close (original music; the mood is easy, a hit
   score is not; none goes in a client piece until the covering plan is in
   place).
@@ -101,7 +101,7 @@ public Instagram plays and likes, not reach, saves or shares.
   fixed set.
   Verdict: Close.
 - ASMR bite and cheese pull on real food in a car. Agent and tool:
-  generation-specialist with an invented woman, film-editor for crunch.
+  generation-specialist with an invented woman, sound-design for crunch.
   Verdict: Gap (eating motion, cheese physics and ASMR sound are not proven).
 - Franchise-style parodies of films and games. Agent and tool:
   creative-director, compliance. Verdict: Close (an IP check comes before any

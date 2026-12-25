@@ -38,7 +38,7 @@ Files mended:
 - skills/compliance/trade-marks-uae.md
 - skills/compliance/vat-filing-and-reverse-charge.md
 
-## film-editor
+## compositing
 
 - examples/daleel-composite-pass.md: "Held: 1" with two shots held; now
   Done 1, Held 2.

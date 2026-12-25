@@ -4,7 +4,7 @@
 
 - Client: Daleel Home Care (fictional)
 - Version: v1, 2026-12-15
-- Author: `crm-email-specialist`
+- Author: `cro-specialist`
 - Status: signed off
 - Built from: `marketing-strategy` v2, `copy-deliverable` v2,
   `design-deliverable` v1, `measurement-plan` v2
@@ -103,7 +103,7 @@
 | Item | Owner | Due |
 |---|---|---|
 | Price lock date confirmed | Khalid (owner) | 2026-12-16 |
-| Pre-send checklist attached | `crm-email-specialist` | 2026-12-16 |
+| Pre-send checklist attached | `cro-specialist` | 2026-12-16 |
 
 ## Hand-off
 | To | What they do next | By |

@@ -1,4 +1,4 @@
-# Rating: social-media-manager
+# Rating: community
 
 Bar: docs/assessment/bars/community.md.
 
@@ -72,7 +72,7 @@ scenario in evals/<pack>/ that tests it.
    skills/social-listening/crisis-thresholds.md,
    skills/scrapecreators/recipes-community.md (recipe 3). Eval: S10 (spike);
    social-listening questions.
-   Gap: Not tied to social-media-manager shifts.
+   Gap: Not tied to community shifts.
 15. **Social commerce and DM funnels**: Partial.
    Evidence: skills/community/frameworks/platform-reply-rules.md,
    frameworks/whatsapp-message-count-design.md,

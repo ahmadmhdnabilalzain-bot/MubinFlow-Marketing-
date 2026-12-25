@@ -77,7 +77,7 @@ week.
 4. Arabic motion type at luxury standard. Kinetic Arabic titles,
    subtitles that follow right-to-left timing, and formal Modern
    Standard copy (a dialect only when the client asks). Closes with: an
-   arabic-editor pass on every film and a shaping test in compositing.
+   arabic-editor pass on every film and a shaping test in the film editor.
 5. Music and voice rights. Strings, house music, trending pop
    tracks, a presenter's voice and a lawyer's voice all need
    written clearance. No generated music enters client work before

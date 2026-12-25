@@ -6,7 +6,7 @@ Verified: 2026-12-06
 
 Before any work that touches a product, a person, a mark or a result.
 This framework decides what may be changed. The law and the
-platform rules sit in the compliance pack; this is the compositor's
+platform rules sit in the compliance pack; this is the composite pass's
 working rule.
 
 ## Three kinds of change
@@ -83,7 +83,7 @@ working rule.
 A certification or quality mark on a pack (a seal, a standard's
 logo, a grade sign, an award badge) is a claim by the client at the
 date the film runs. The supplied photograph is the product as it is.
-The Compositor never paints a mark out or in; the compliance pack holds the
+The composite pass never paints a mark out or in; the compliance pack holds the
 rule (`../compliance/SKILL.md`); an open claim is noted for the account
 manager and no person is waited for. This section sorts the
 cases and sets a default that does not wait.

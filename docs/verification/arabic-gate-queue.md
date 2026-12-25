@@ -6295,7 +6295,7 @@ then add the group to `org/client-arabic/gated.json`.
   EN: Spa and massage
   AR: سبا ومساج
 - `sectors.hair-colour`
-  EN: Hair specialist and colourist
+  EN: Hair specialist and colour-grading
   AR: تلوين وعناية بالشعر
 - `sectors.makeup`
   EN: Make-up artist and bridal

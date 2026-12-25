@@ -1,4 +1,4 @@
-// Proves the E1R3 sound-designer fixes landed and stay landed.
+// Proves the E1R3 sound design fixes landed and stay landed.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const PACK = path.join(ROOT, 'skills/sound-designer');
+const PACK = path.join(ROOT, 'skills/sound-design');
 const flat = (t) => t.replace(/\s+/g, ' ');
 const read = (p) => flat(fs.readFileSync(path.join(PACK, p), 'utf8'));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(

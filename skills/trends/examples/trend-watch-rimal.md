@@ -2,7 +2,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2026-12-13
-- Author: `trend-analyst`
+- Author: `social-media-manager`
 - Status: signed off
 - Built from: `research-dossier` v2
 - Reviews: `marketing-strategist`: agree, 2026-12-13
@@ -78,7 +78,7 @@ read at set-up. All figures are invented. Follows the
 Watched, not rising: a search for the Arabic for "cold brew" (a term
 with two common spellings), Google, region UAE. 7-day mean 9 against 5
 over 28 days, ratio 1.8: below the 2.0 rule, one kind of source. First
-seen 2026-12-08. Re-read by the analyst Wed 2026-12-16 09:00 Gulf time;
+seen 2026-12-08. Re-read due Wed 2026-12-16 09:00 Gulf time;
 it enters Rising only if two kinds of source are met.
 
 ## Passed
@@ -124,12 +124,12 @@ it enters Rising only if two kinds of source are met.
 | Item | Owner | Due |
 | --- | --- | --- |
 | Check the sound is in the library | `social-media-manager` | 2026-12-15 |
-| Read the Arabic cold brew term again | `trend-analyst` | 2026-12-16 |
+| Place rides and slots | `social-media-manager` | 2026-12-15 |
+| Read the Arabic cold brew term again | `social-media-manager` | 2026-12-16 |
 | Say whether a festival offer exists | Layla, founder | 2026-12-15 |
 
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `social-media-manager` | Place rides and slots; check the sound | 2026-12-15 |
 | `creative-director` | Judge the two rides and two ideas | 2026-12-15 |
 | `copywriter` | Write the Arabic overlay and the caption | 2026-12-15 |

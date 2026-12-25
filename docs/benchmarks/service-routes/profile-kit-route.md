@@ -11,7 +11,7 @@ Content of a profile and kit is study CK1
 
 ## 1. People
 
-- **Lead**: `logo-designer` (new agent, owner 4dv; working
+- **Lead**: `business-kit` (new agent, owner 4dv; working
   name [judgment]), reporting to the `creative-director`.
 - **Signer**: `creative-director` for `design-deliverable` (as now);
   `copywriter` drafts, `creative-director` signs
@@ -23,7 +23,7 @@ Content of a profile and kit is study CK1
 - **Helpers**: `copywriter` (profile text, both languages);
   `graphic-designer` (layouts, icons); `generation-specialist`
   (imagery when the client has none, with a disclosure record);
-  `account-manager`; `project-manager`.
+  `account-manager`; `project-manager`; `costing`.
 
 ## 2. Shortest set of artifacts
 
@@ -90,7 +90,7 @@ confirmed the wording from their own document.
 
 ## 5. Price
 
-Costed: Claude runs (brand identity designer for plan, layouts and
+Costed: Claude runs (business-kit for plan, layouts and
 export checks; copywriter and arabic runs per page and per language;
 creative director; quality reviewer; project and account manager);
 Gemini reads of page images and the Arabic read; Higgsfield pictures

@@ -1,4 +1,4 @@
-# Film Editor: rating against the senior bar
+# Compositing: rating against the senior bar
 
 Basis: pack files opened, plus the blind tests lead supplied (same model
 family, so lenient). Paths are under skills/ unless stated. No Exceeds:
@@ -136,7 +136,7 @@ agent: Route. Pack names Fusion as a node tool (sources, tools.md);
   measures, frame ranges and hours. The pack does tell it how to
   direct this (who-does-the-work).
 rating: Route
-evidence: compositing/tools.md (Desk compositing tools); compositing/
+evidence: compositing/tools.md (Desk compositing artists); compositing/
   frameworks/who-does-the-work.md.
 
 17. After Effects layer work

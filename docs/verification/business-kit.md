@@ -1,4 +1,4 @@
-# Verification note: logo-designer
+# Verification note: business-kit
 
 A role pack for the Brand Identity Designer, `skills/business-kit/`,
 with its evals in `evals/business-kit/`. Built in round 32

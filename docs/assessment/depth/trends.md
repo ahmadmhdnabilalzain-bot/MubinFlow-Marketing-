@@ -1,4 +1,4 @@
-# Depth scores: social-media-manager (unit D10)
+# Depth scores: trends (unit D10)
 
 0 to 3 against LEDGER 4gt.
 

@@ -16,7 +16,7 @@ const DESK: Env = { reducedMotion: false, coarsePointer: false,
   saveData: false, webgl: true, lowMemory: false, width: 1024, dpr: 1 };
 const PHONE: Env = { ...DESK, coarsePointer: true, width: 390 };
 
-// A warm grade written the way a colourist's file reads.
+// A warm grade written the way a grading file reads.
 function warmCube(n: number): string {
   const rows: string[] = ['TITLE "Warm test"', `LUT_3D_SIZE ${n}`];
   for (let b = 0; b < n; b++) for (let g = 0; g < n; g++)

@@ -2,7 +2,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-16
-- Author: `sound-designer`
+- Author: `film-editor`
 - Status: draft
 - Built from: `rough-cut` v1 (signed off); `generation-plan` v1 (signed
   off, voice, effects and music assets accepted); `creative-brief` v1;
@@ -69,7 +69,7 @@ measured 96.4 bpm by the edit suite's beat grid, confidence
 7.1 (a clear grid); first beat frame 4; beat frames from the exact time.
 Cuts on a beat within 2 frames: five of six (frames 154, 285, 435, 567,
 848). Cut off the beat: the reveal cut at frame 715, 2 frames before
-the beat at 717; kept because the pour ends on 714 (the editor's
+the beat at 717; kept because the pour ends on 714 (the cut's
 reason). Start frame 0. Tail 1.2 s, fade 30 frames. Level -17 dB
 against the voice in speech, -7 dB between lines. Right: library licence
 for online commercial use (Reels, landing page), UAE, 12 months, sync and
@@ -116,13 +116,13 @@ file pattern.
 
 | Item | Owner | Due |
 |---|---|---|
-| Phone-fold read-back at low level | `sound-designer` | 2027-02-17 |
-| Voice test on L1 to L3: transcript | `sound-designer` | 2027-02-17 |
+| Phone-fold read-back at low level | `film-editor` | 2027-02-17 |
+| Voice test on L1 to L3: transcript | `film-editor` | 2027-02-17 |
 | Reveal cut sits 2 frames early | `film-editor` | 2027-02-17 |
+| Place mixdown, keep E3 at 716 | `film-editor` | 2027-02-17 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Place mixdown, keep E3 at 716 | 2027-02-17 |
 | `quality-reviewer` | Read back against notHeard | 2027-02-17 |

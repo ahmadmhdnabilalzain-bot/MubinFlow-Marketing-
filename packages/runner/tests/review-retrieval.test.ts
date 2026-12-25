@@ -9,7 +9,7 @@ const docsOf = (k: Knowledge) => (k as unknown as {
   docs: { path: string; id?: string; meta?: unknown }[] }).docs;
 
 describe("a pack held under a folder keeps its metadata (4vc)", () => {
-  const a = readAgentFile(ROOT, "colourist");
+  const a = readAgentFile(ROOT, "film-editor");
   const k = new Knowledge(ROOT, a.packs, a.body);
   const ext = docsOf(k).filter((d) => d.path.startsWith("_blender-bridge/"));
   it("gives every section of an external pack its id and meta", () => {

@@ -30,7 +30,7 @@ labels move between versions [unverified].
   order is the order of operations. The manual's own example: a clean
   sky key pulled from node 1's data keys worse if a desaturating node
   sits first, because the qualifier then samples less colour [S10703].
-- The manual says most colourists spread operations across several
+- The manual says most graders spread operations across several
   nodes, "whether they need to or not", to sandbox volatile decisions
   that may be revised later; one node can hold several operations if
   you want a simpler tree [S10703].

@@ -22,8 +22,8 @@ whole.
 3. Three clips, 4 s each. Owner: me. AI: Seedance 2.5 image to video from the
    accepted still, draft at 480p first. Check: fault catalogue, then the
    viewer's report or a person for motion. I cannot watch motion.
-4. Arabic voice-over, about 6 s. Owner: me for the voice asset; the Film
-   Editor owns the mix. AI: ElevenLabs or the host's dubbing (`ara`). Check:
+4. Arabic voice-over, about 6 s. Owner: me for the voice asset; the Film Editor
+   owns the mix. AI: ElevenLabs or the host's dubbing (`ara`). Check:
    transcript equals the approved script word for word; a native Gulf listener.
 5. Lip sync: only if a person speaks to camera. Not in this film, so none.
 6. Rough cut. Owner: Film Editor. AI may propose; the editor decides. Check:
@@ -31,8 +31,8 @@ whole.
    accepted still, never a cut.
 7. Captions. Owner: Film Editor and Arabic Editor. Auto-captions are a first
    pass. Check: a person who reads Arabic confirms every line.
-8. Mix and music. Owner of mix, grade and composite of
-   the real box: Film Editor.
+8. Mix and music. Owner: film-editor. Grade: Film Editor. Composite of the real
+   box: Film Editor.
 9. Format, reframe, upscale last. Owner: me or the editor. Check: the provenance
    mark survives.
 10. Disclosure line and credential check. Owner: me writes the line; compliance

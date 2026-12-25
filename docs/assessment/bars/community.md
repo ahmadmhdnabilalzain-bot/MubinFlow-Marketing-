@@ -1,4 +1,4 @@
-# Senior Social Media Manager bar
+# Senior community bar
 
 A senior owns the conversation after a post is live: audience answers, reviews
 and messages in Arabic and English, protecting the brand and spotting what the

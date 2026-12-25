@@ -1,7 +1,7 @@
-# Confirmation grade: film-editor
+# Confirmation grade: sound-design
 
-Graded blind from `answers/film-editor.md` and
-`answers/film-editor-2.md` against `evals/sound-design/*-bar.md`
+Graded blind from `answers/sound-design.md` and
+`answers/sound-design-2.md` against `evals/sound-design/*-bar.md`
 and the bar `docs/assessment/bars/sound-design.md`. Scale: Pass (a
 senior would sign it), Partial, Fail. No sign that the answerer read
 the evals.

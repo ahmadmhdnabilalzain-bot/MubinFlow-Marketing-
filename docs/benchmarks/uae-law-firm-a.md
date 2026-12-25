@@ -98,17 +98,17 @@ Agents are the roster ids.
   graphic-designer, arabic-editor. Close: calligraphy quality
   needs an arabic-editor check on every card.
 - Word-highlight caption styling and animated title cards on a
-  filmed talking head. film-editor. Close: the
+  filmed talking head. film-editor with compositing. Close: the
   captions are buildable; Arabic caption timing needs a review.
 - Voice-over clone or English and Arabic dubbing of a founder
-  clip. film-editor on ElevenLabs. Close: needs the lawyer's
+  clip. sound-design on ElevenLabs. Close: needs the lawyer's
   written consent to a voice; see terms in the elevenlabs pack.
 - Office walk-through reel without a shoot. generation-specialist
   on Muse Video 2 or Happy Wan from reference photos. Gap: a generated office
   would not be the firm's real office; use only as an illustrated
   scene, labelled, never as proof of the premises.
 - Courtroom or skyline composite backgrounds for carousels.
-  generation-specialist (generated, never stock); film-editor. Close.
+  generation-specialist (generated, never stock); compositing. Close.
 - Explainer scripts in plain English and Arabic. copywriter,
   arabic-editor. Can today. Legal accuracy needs a lawyer.
 - Regular posting rhythm of three a week. social-media-manager.

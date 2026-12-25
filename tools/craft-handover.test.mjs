@@ -93,7 +93,7 @@ const GUIDES = [/^docs\/benchmarks\/makers\/(picture|video)-/,
   /^skills\/media-generation\//, /^skills\/video-editing\/performance-/,
   // the seats that brief, shoot or judge: their camera and light pages
   new RegExp('^skills/(graphic-designer|creative-director|film-producer|'
-    + 'social-media-manager|video-production|sound-designer)/.*'
+    + 'social-media-manager|video-production|sound-design)/.*'
     + '(prompt|photo-|photography|camera|light)[^/]*[.]md$'),
   /^skills\/taste\/slop-picture-film\.md$/,
   /^skills\/graphic-designer\/playbooks\/ai-images\.md$/];

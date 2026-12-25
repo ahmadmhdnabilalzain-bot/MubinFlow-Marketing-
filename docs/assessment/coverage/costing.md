@@ -1,4 +1,4 @@
-# Coverage: project-manager against its senior bar
+# Coverage: costing against its senior bar
 
 Bar: docs/assessment/bars/costing.md (14 bullets). The pack is
 new, so there is no "before".

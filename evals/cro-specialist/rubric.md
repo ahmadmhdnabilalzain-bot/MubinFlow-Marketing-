@@ -1,4 +1,4 @@
-# Rubric for the CRO Specialist pack
+# Rubric for the Conversion Specialist pack
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when no scenario scores 0 and the mean is at least 2.7.

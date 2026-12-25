@@ -14,7 +14,7 @@ characters, never a named real person (LEDGER 4cq).
 ## Route
 
 - Tool: never let an image model draw the Arabic. Generate the picture without
-  text, then set the Arabic in compositing or Blender (EEVEE) with a real
+  text, then set the Arabic in the film editor or Blender (EEVEE) with a real
   Arabic font and shaping (HarfBuzz via the layout engine). Kinetic titles are
   animated from the shaped outlines.
 - Inputs from the client: logo files, brand fonts (Arabic and Latin) or a

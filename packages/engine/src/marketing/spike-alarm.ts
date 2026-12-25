@@ -4,7 +4,7 @@
 // While an alarm is open at level 1 or above, automatic replies are held
 // until a quiet reading releases it: the crisis playbook says safe-stop
 // first and restart only once the cause has gone quiet (skills/
-// community-manager/playbooks/run-a-comment-crisis.md, read 2026-12-10).
+// community/playbooks/run-a-comment-crisis.md, read 2026-12-10).
 // The detector's fresh reading of the same cause is the release; no
 // person is in the loop.
 // Level 0 is a watch: logged, no alarm, no hold.

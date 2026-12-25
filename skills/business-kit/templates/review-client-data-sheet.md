@@ -7,7 +7,7 @@ per field; fill each as a senior would.
 ```
 # Client data sheet: <client> (fictional examples only in this pack)
 - Version: <number and date>
-- Author: business-kit-designer
+- Author: logo-designer
 - Client: <client name>
 - Licence kind: <mainland department | free-zone authority>
 - Signer: <name and role, named by the client>

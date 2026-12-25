@@ -2,7 +2,7 @@
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v4, 2027-01-10
-- Author: `trend-analyst`
+- Author: `social-media-manager`
 - Status: signed off
 - Built from: `research-dossier` v2; `trend-watch` v3
 - Reviews: `marketing-strategist`: change, 2027-01-10
@@ -109,11 +109,11 @@ every line. The slot idea is approved by Mon 2027-01-11 12:00 Gulf time.
 | --- | --- | --- |
 | Read the script for slot 1 | Dr Reem, medical director | 2027-01-12 |
 | Plan the Ramadan weeks | `social-media-manager` | 2027-01-13 |
+| Place the slots | `social-media-manager` | 2027-01-13 |
 | Confirm the Marathon is a post | Faisal, operations manager | 2027-01-12 |
 
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `social-media-manager` | Place slots; plan the Ramadan posts | 2027-01-13 |
 | `creative-director` | Judge the whiteboard reel and the ideas | 2027-01-12 |
 | `copywriter` | Write the Arabic script for the doctor's read | 2027-01-12 |

@@ -97,7 +97,7 @@ frameworks/ramadan-phases.md (listed in router, not opened).
 - Send the request to the managing director, with the reason: the
   account manager's case for a permanent senior motion designer.
 - First check whether the agent makers already cover it: the film
-  editor and a short freelance engagement
+  editor, compositing and colour-grading, and a short freelance engagement
   (operations manager, inside the monthly cap). A freelancer over 90
   days is also the managing director's call. Run that check against the
   production budgets file.

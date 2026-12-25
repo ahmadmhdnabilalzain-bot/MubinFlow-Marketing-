@@ -64,7 +64,7 @@ voice or likeness. A sound-alike is declined. I ask the creative director
 what they hear in that artist: tempo, instruments, energy, era, the way
 the drums hit, and write those down as the five answers, in our own
 words. If they want the actual track or a copy of its hook, that is a
-licensing question first (the film-editor's trending-sound playbook),
+licensing question first (the sound-design's trending-sound playbook),
 decided by a person, and not made here. After the take, a person listens
 for a recognisable hook; if one is suspected the take is discarded.
 Vocals are off (`force_instrumental`), so no voice can imitate anyone.

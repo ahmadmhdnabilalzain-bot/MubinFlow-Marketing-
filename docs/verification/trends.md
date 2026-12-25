@@ -1,8 +1,8 @@
-# Verification note: social-media-manager
+# Verification note: trends
 
 ## What was built
 
-A role pack for the Social Media Manager: `SKILL.md`, 11
+A role pack for trend and culture work: `SKILL.md`, 11
 playbooks, 9 frameworks, one template (`trend-watch`), two worked
 examples (Rimal Roastery, Sahaab Skin Clinic; both fictional),
 2 checklists, `uae.md`, `tools.md`, `sources.md` (17 sources, all
@@ -54,7 +54,7 @@ pages read. No permit lead-time claim in this pack; nothing to change.
 
 ## Finishing pass (round 58, 2026-12-11)
 
-Branch `claude/r58-social-media-manager`. Checked by automated readers; no
+Branch `claude/r58-trends`. Checked by automated readers; no
 person checked anything.
 
 - Pack now holds 16 playbooks, 12 frameworks, one template, two

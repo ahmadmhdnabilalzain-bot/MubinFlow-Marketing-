@@ -284,4 +284,4 @@ ddda5e53c543 tools/landed-arabic-editor.test.mjs
 34822b3ca02a tools/landed-blender-b3.test.mjs
 9d96f60902cc tools/landed-blender-b4.test.mjs
 b764412d4df4 tools/landed-blender-mastery.test.mjs
-1a83f684167b tools/landed-social-media-manager.test.mjs
+1a83f684167b tools/landed-community.test.mjs

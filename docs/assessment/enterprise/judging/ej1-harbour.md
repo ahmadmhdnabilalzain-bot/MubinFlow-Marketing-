@@ -99,7 +99,7 @@ price file or without the three plans.
 1. Re-cost and present the offer as a team and an outcome fee, with
    an hourly rate card on request and a clear list of what it does not
    buy. Belongs to: the account manager and the project manager
-   (agent 28, not built), with the owner's pricing decision.
+   (not built), with the owner's pricing decision.
 2. Write the three missing plans: influencer programme (fees by tier,
    contract, permits, pause clause), local search and maps for all 38
    stores, and the launch event as a dated run of show. Belongs to: the

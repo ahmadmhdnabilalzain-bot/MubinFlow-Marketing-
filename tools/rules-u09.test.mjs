@@ -163,7 +163,7 @@ export function packageFaults(pkg, files, cost, price) {
         e.push(`${s.id}: playbook lacks ${g}`);
       }
     }
-    const src = files('skills/business-kit-designer/sources.md');
+    const src = files('skills/business-kit/sources.md');
     for (const id of s.sources ?? []) {
       if (!src.includes(`## ${id}\n`)) e.push(`${s.id}: no source ${id}`);
     }
@@ -184,7 +184,7 @@ const files = (p) => read(p);
 // The costing file shows cost only, in USD (pricing is parked, 4qq);
 // the price is the owner's row in org/prices.json, in AED.
 const USD = Number(/3 Logo package \| - \(-\) \| - \(-\) \| ([\d.]+)/
-  .exec(read('skills/costing-analyst/frameworks/service-costs.md'))[1]);
+  .exec(read('skills/costing/frameworks/service-costs.md'))[1]);
 const COST = Math.round(USD * 3.6725);
 const PRICES = JSON.parse(read('org/prices.json'));
 const PRICE = (PRICES.items ?? PRICES.prices ?? PRICES)
@@ -223,7 +223,7 @@ test('4ht/4hu/4hw: the checker fails each broken package', () => {
 });
 
 test('4hw: no must-give section, no deliverable (stamp playbook)', () => {
-  const book = (p) => p === 'skills/business-kit-designer/playbooks/'
+  const book = (p) => p === 'skills/business-kit/playbooks/'
     + 'make-the-stamp-artwork.md' ? '## Steps\nnone\n' : read(p);
   const e = packageFaults(JSON.parse(read(PKG)), book, COST, PRICE);
   assert.ok(e.includes('stamp: no must-give'), e.join());
@@ -233,10 +233,10 @@ test('4ht/4hu: the logo hand-over passes the job on after confirmation',
   () => {
     const t = flat(read('skills/logo-designer/playbooks/hand-over.md'));
     assert.match(t, /once the client confirms the logo/);
-    assert.match(t, /business kit designer/);
+    assert.match(t, /business kit/);
     assert.match(t, /three business card drafts/);
     assert.match(t, /printing and making the physical stamp are not/);
-    const stamp = flat(read('skills/business-kit-designer/playbooks/'
+    const stamp = flat(read('skills/business-kit/playbooks/'
       + 'make-the-stamp-artwork.md'));
     assert.match(stamp, /no licence, no stamp/);
     assert.match(stamp, /two versions, a blue and a black/);

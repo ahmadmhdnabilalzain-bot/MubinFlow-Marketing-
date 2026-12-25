@@ -3,7 +3,7 @@
 Read when setting the numbers of a mix. The standing detail (gain
 staging, equalisation, compression, loudness by destination) is in
 [video-editing](../../video-editing/SKILL.md) `mixing-and-loudness.md`
-and `loudness-standards.md`; this file adds what a sound designer does
+and `loudness-standards.md`; this file adds what the sound pass does
 on top of them and where a generated voice changes the rule. Numbers
 are starting points. [judgment]
 

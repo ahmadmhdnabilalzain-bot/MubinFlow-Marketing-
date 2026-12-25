@@ -130,7 +130,7 @@ side-on blur, no hand across the label).
 
 Estimate (2026-12-11): 15 s x 16 credits = 240 credits, about
 USD 11.80 an attempt (derived); two attempts 480 credits, about
-USD 23.50; plate 1.75 credits; film-editor time is the real cost.
+USD 23.50; plate 1.75 credits; compositing time is the real cost.
 
 Accept rows: (1) tin shape, lid and proportions equal the client's
 photographs at 0 s and at the last frame; (2) the final composited

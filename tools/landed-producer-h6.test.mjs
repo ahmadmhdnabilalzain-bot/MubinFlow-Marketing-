@@ -40,12 +40,12 @@ test('topic files and playbooks have Choosing, rules and a run note', () => {
   }
 });
 
-test('no foreign market is named and costing-analyst is named', () => {
+test('no foreign market is named and costing is named', () => {
   const text = ALL.map(inDir).join('\n');
   assert.doesNotMatch(text, /\b(USD|GBP|EUR|Hollywood|Britain|Saudi)\b/);
   assert.doesNotMatch(text, /\$\s?\d/);
-  assert.match(inDir('budget-lines.md'), /costing-analyst/);
-  assert.match(inDir('talent-and-buyout-terms.md'), /costing-analyst/);
+  assert.match(inDir('budget-lines.md'), /costing/);
+  assert.match(inDir('talent-and-buyout-terms.md'), /costing/);
 });
 
 test('the sun script and its test exist; the month table is real', () => {

@@ -70,10 +70,10 @@ the winning piece uses real place b-roll.
 - Arabic headline carousels and stills - graphic-designer, arabic-editor: Can
   today
 - Price and offer claim checks - compliance: Close
-- WhatsApp call to action and tracking - cro-specialist: Close
+- WhatsApp call to action and tracking - crm-email: Close
 - Landmark b-roll (cathedral, markets, snow) - generation-specialist: Close
 - Real hotel and resort rooms - generation-specialist: Gap
-- Gulf Arabic voice-over and speaker - film-editor, ElevenLabs: Gap
+- Gulf Arabic voice-over and speaker - sound-design, ElevenLabs: Gap
 - Drone push into a real mall - generation-specialist: Close
 - Staff and customer branch story - generation-specialist: Gap
 

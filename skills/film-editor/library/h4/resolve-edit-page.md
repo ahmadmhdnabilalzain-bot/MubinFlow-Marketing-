@@ -54,7 +54,7 @@ and may look slow. Check the speed it set.
   moving several layers as one.
 - A Fusion clip (New Fusion Clip from the right-click menu) sends a
   stack to the Fusion page; its working resolution is the timeline's,
-  whatever the source, so a 4K source in an HD timeline is compositor
+  whatever the source, so a 4K source in an HD timeline is compositing
   work at HD [S7100]. Set the timeline size before you make it.
 - An adjustment clip puts one correction or effect over every clip
   beneath it [S7100].
@@ -141,7 +141,7 @@ person with Studio.
 - Cut page: fits an event edit in hours, with sync bin and live
   overwrite. It does not fit a film with layered titles.
 - Fusion clip: fits a few shots of compositing. A film-long
-  composite wants the compositor's own pack.
+  composite wants the compositing pack.
 - Proxies: fit 4K and RAW on a thin machine; skip them when the
   material is light H.264 on a fast disk.
 - Free Resolve versus Studio: free fits a person who cuts and grades at

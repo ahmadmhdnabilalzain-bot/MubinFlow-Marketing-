@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-For the trend analyst. A trend is something rising across independent
-accounts, not one big post (reading-the-data.md).
+For trend work by the social media manager. A trend is something rising across
+independent accounts, not one big post (reading-the-data.md).
 
 ## Sources by cost
 
@@ -38,7 +38,7 @@ sort setting cancels out.
 1. Song details by `clipId`: `user_count` is videos on that exact
    sound. [S3]
 2. Song videos, two pages; distinct creators; follower bands.
-3. Check the licence and use rights with the sound-designer before
+3. Check the licence and use rights with the film editor before
    recommending a commercial use: TikTok tells businesses to use its
    Commercial Music Library for organic posts, ads and branded
    content, so a trending sound from the general library may not be
@@ -105,7 +105,7 @@ same weeks of last year before calling anything "new".
   breakouts, about 10 to 30 credits), which needs one read.
 - A claim that something is "rising" in a monthly report: recipe 1
   with two reads a week apart; one read cannot show direction.
-- A music pick for a reel: recipe 2, then hand to the sound designer
+- A music pick for a reel: recipe 2, then hand to the film editor
   for rights before the client sees it.
 - A reel format to copy: recipe 3, with 20 videos; below that the
   tag shares are noise.

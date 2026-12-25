@@ -34,7 +34,7 @@ of workarounds.
 - Output. Resolve: the output colour space and the render tags.
   Blender: the display and the view transform [S7].
 - Primary correction. Resolve: primaries and curves. Blender: Color
-  Balance, Curves and Exposure nodes in the compositor.
+  Balance, Curves and Exposure nodes in the Blender compositor.
 - A look from a table. Resolve: a LUT on a node or the timeline.
   Blender: a look in the colour-management settings, or a LUT through
   the OCIO configuration [S7][S6].

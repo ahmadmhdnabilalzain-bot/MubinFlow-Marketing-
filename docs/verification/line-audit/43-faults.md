@@ -165,7 +165,7 @@ One entry a fault. Line numbers are those before the mend.
 - `skills/video-editing/loudness-standards.md` line 28.
   Pointed at a North America section that is not there.
 - `skills/video-editing/loudness-standards.md` line 43.
-  Cited a film-editor source number that does not exist.
+  Cited a sound artist source number that does not exist.
 - `skills/video-editing/media-management.md` line 58.
   Numbered versions v01 while the naming pattern uses v1.
 - `skills/trends/playbooks/review-ride-retention.md`

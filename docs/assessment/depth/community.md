@@ -1,4 +1,4 @@
-# Depth scores: social-media-manager
+# Depth scores: community
 
 Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 (sources cited, dated reading, Choosing, traps, size) plus spot reads.

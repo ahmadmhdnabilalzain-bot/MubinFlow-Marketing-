@@ -26,7 +26,7 @@
 - skills/client-onboarding/uae.md, line 46: "decide after the meeting", and
   there is no meeting; now "later, at home".
 
-## film-editor
+## colour-grading
 
 - skills/colour-grading/frameworks/arabic-and-bilingual.md, about line 134: a
   luma swing figure had no source; now marked [judgment].
@@ -74,7 +74,7 @@
 - skills/colour-grading/uae.md, about line 22: "evening shoots" (we book none);
   now "evening footage".
 
-## social-media-manager
+## community
 
 - skills/community/SKILL.md, Escalate section: was said only
   'escalate urgent'; now adds that nobody phones; alert by app and email.

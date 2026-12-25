@@ -1,13 +1,13 @@
 # Assessment F: production (part 2 of 3)
 
-Film Editor (compositing and sound). The read-first notes, the summary table and
-the film-editor sections are in `assess-f-production-1.md`;
+Compositing and sound-design. The read-first notes, the summary table and
+the film-editor and colour-grading sections are in `assess-f-production-1.md`;
 generation-specialist is in part 3. The tests were scored by the same
 family of model that answered them, so scores lean generous.
 
 ---
 
-## film-editor
+## compositing
 
 ### Job
 Makes the composite pass for shots the production plan declares
@@ -54,7 +54,7 @@ hands to the film-editor.
 
 ### Senior benchmark and side by side
 Bar: `bars/compositing.md`. Ratings and gaps:
-`rating-compositing.md`. No genuine UAE senior film-editor
+`rating-compositing.md`. No genuine UAE senior compositing artist
 posting was found. The bar uses adjacent postings (Piomotion, Emperor,
 Kayali, Huda Beauty), ACES, Foundry Learn (compositing path; VES refused
 the page) and the owner's floor.
@@ -142,7 +142,7 @@ Route 2 (total 25)
 
 ---
 
-## film-editor
+## sound-design
 
 ### Job
 Makes the `sound-pass`: casts and directs generated voice, makes music

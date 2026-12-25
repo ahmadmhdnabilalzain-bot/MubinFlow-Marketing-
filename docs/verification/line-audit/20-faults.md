@@ -49,7 +49,7 @@ Each entry: file, line as read, what it said, what it says now, why.
   body collapsed into one line of stray '>' marks. Now: restored blockquote.
   Why: unreadable copy.
 - `skills/copywriter/examples/rimal-ramadan-emails.md` line 295. Said:
-  cro-specialist builds the flow. Now: advises the client. Why: no
+  crm-email builds the flow. Now: advises the client. Why: no
   campaign or flow is built by us (4uf).
 - `skills/copywriter/examples/rimal-ramadan-whatsapp.md` line 5. Said: send
   09:00-18:00, 'after iftar' for Ramadan email (impossible window). Now:

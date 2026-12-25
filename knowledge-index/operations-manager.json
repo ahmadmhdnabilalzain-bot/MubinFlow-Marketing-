@@ -456,7 +456,7 @@
   ]},
   {"file":
    "signoff-draw-video.md",
-   "hash":"86ff1702e0",
+   "hash":"cf876b379a",
    "tags":[
    "hours","sign-off","draw","mixes","sound","step","agent-drafted",
    "cent"
@@ -493,9 +493,10 @@
   ]},
   {"file":
    "usage-report-nakhla.md",
-   "hash":"911d397359",
+   "hash":"ea7ad9837e",
    "tags":[
-   "calls","cost","unknown","step","google","name","provider","spend"
+   "calls","cost","unknown","google","name","provider","step",
+   "website-copy"
   ],"sections":[
    [1,1,"Usage report: what a job's paid calls cost (usage-repor…"],
    [10,2,"Scope"],
@@ -543,9 +544,9 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"35d15b4091",
+   "hash":"561cab7b3c",
    "tags":[
-   "margin","hours","cost","client","fees","monthly","cent","delivery"
+   "margin","hours","client","fees","cost","monthly","cent","delivery"
   ],"sections":[
    [1,1,"Agency financials: P&L, margin, realisation, forecast"],
    [17,2,"What a senior owns"],
@@ -1214,7 +1215,7 @@
   ]},
   {"file":
    "meeting-retro.md",
-   "hash":"58b60107af",
+   "hash":"8ac986a1e1",
    "tags":[
    "cause","change","facts","three","changes","client","project","first"
   ],"sections":[
@@ -1486,9 +1487,9 @@
   ]},
   {"file":
    "usage-report.md",
-   "hash":"b5b66b0b34",
+   "hash":"87ea8e28e3",
    "tags":[
-   "call","cost","providers","unknown","yyyy-mm-dd","step","totals",
+   "call","providers","unknown","cost","yyyy-mm-dd","step","totals",
    "name"
   ],"sections":[
    [1,1,"Template: usage-report"]

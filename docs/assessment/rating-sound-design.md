@@ -1,6 +1,6 @@
-# Rating: film-editor against the senior bar
+# Rating: sound-design against the senior bar
 
-Basis: pack files opened (film-editor, video-editing, video-production,
+Basis: pack files opened (sound-design, video-editing, video-production,
 elevenlabs, compliance, blender sound file, tools.md) and blind tests
 (0 to 3, same model family, so lenient): scenario 1 = 3, scenario 17 = 3,
 scenario 19 = 3. Senior probe: named causes before touching, refused

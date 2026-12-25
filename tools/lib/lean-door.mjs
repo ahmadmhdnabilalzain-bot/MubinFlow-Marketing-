@@ -13,6 +13,7 @@
 // The order steps (routes, hand-offs, the ledger digest) are not
 // carried: they govern the order's flow, not one answer; they are
 // recorded as left out (leftOutOf), never silently.
+import { packsOf } from "./held-packs.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { agentOf, briefOf, DoorRefusal, registry, REPO, servicesOf }
@@ -125,19 +126,30 @@ export function leanRules(services, root = REPO) {
       root).filter((m) => m.check).map((m) => m.check) };
 }
 
-/** The role's own SKILL.md and the step's playbook, whole. */
+/** The pack of the agent that holds a playbook: its own, else a shared
+ * pack marked `heldBy` it in org/packs.json. */
+function packOfPlaybook(agent, playbook, root) {
+  const packs = JSON.parse(read(root, "org/packs.json") ?? "{}").packs;
+  return packsOf(packs, agent).find((p) => read(root,
+    `skills/${p}/playbooks/${playbook}.md`)?.trim());
+}
+
+/** The role's own SKILL.md and the step's playbook, whole; a playbook of
+ * a held pack brings that pack's SKILL.md with it. */
 export function roleText(agent, playbook, root = REPO) {
   const skill = read(root, `skills/${agent}/SKILL.md`);
-  const book = playbook ? read(root, `skills/${agent}/playbooks/${
-    playbook}.md`) : "";
   if (!skill?.trim()) throw new DoorRefusal(`skills/${agent}/SKILL.md is `
     + "missing or empty");
-  if (book === null || (playbook && !book.trim())) {
+  const pack = playbook ? packOfPlaybook(agent, playbook, root) : null;
+  if (playbook && !pack) {
     throw new DoorRefusal(`playbook ${playbook} of ${agent} is missing`);
   }
+  const held = pack && pack !== agent
+    ? `\n\n## The pack of that work: ${pack}\n\n${
+      read(root, `skills/${pack}/SKILL.md`)}` : "";
   return { skill: `## Your own pack: ${agent}\n\n${skill}`,
-    playbook: book ? `## The playbook of this step: ${playbook}\n\n${book}`
-      : "" };
+    playbook: pack ? `## The playbook of this step: ${playbook}\n\n${
+      read(root, `skills/${pack}/playbooks/${playbook}.md`)}${held}` : "" };
 }
 
 /** Assembles what a lean call of `role` carries. opts: service, order,

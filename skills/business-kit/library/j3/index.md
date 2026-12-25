@@ -39,7 +39,7 @@ claims compliance, certification or that an authority accepts a piece.
 
 - `scripts/doc-checks.mjs` (tests beside it): `scale`, `contrast`,
   `cpl`, `ppi`, `pages`, `dv`.
-- Questions with keys: `evals/business-kit-designer/j3-questions.md`.
+- Questions with keys: `evals/business-kit/questions.md`.
 - Sources: S7900 to S7923 in [sources](../../sources.md).
 
 ## What was run here, 14 Dec 2026

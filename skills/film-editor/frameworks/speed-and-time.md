@@ -81,7 +81,7 @@ When a shot needs more than a retime, work in this order: interpolate
 first (where a frame-adding service is connected; the suite does not
 offer it [S19]), then resize, then grade last. The only enlargement is a
 plain resize of 720p to 1080p: no generation upscaler and nothing past
-1080p (5ay). Grading before this means the colourist grades twice. A reframe
+1080p (5ay). Grading before this means the grade is done twice. A reframe
 saves nothing across
 the delivery matrix when the wide frame is still needed: the wide
 version must be made anyway, so check the matrix before you crop. Grain

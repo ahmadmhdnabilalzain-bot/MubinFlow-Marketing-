@@ -49,7 +49,7 @@ export const meteredAsk = (job, ask) => ask ?? (async (c) => {
   const { claudeAsk } = await import('./claude-ask.mjs');
   return withUsage({ actions: ACTIONS, job,
     step: `social-people-${c.step}`,
-    role: 'media-generation', service: 'social-content' },
+    role: 'generation-specialist', service: 'social-content' },
   () => claudeAsk(c));
 });
 

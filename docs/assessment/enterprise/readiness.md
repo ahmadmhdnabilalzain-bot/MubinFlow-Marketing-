@@ -11,7 +11,7 @@ Yes in part, as a Gulf content and production partner, once the first
 live proofs are done.**
 
 Of 61 requirements a global brand's teams set, 2 are Ready, 39 are
-Partly and 20 are Not yet. The knowledge is deep: 26 agents, 51
+Partly and 20 are Not yet. The knowledge is deep: every agent has a pack, 51
 packs, 53 hand-off documents, Arabic and Gulf craft. What is thin is
 the proof and the corporate shell around it:
 
@@ -118,8 +118,7 @@ may be out by a factor of two. Get quotes before any decision.
 - `skills/higgsfield/adapter.md` and `skills/elevenlabs/adapter-and-
   gaps.md` should state the commercial-use status from `LEDGER.md`
   4cj so an agent never promises cleared output.
-- The handover says 18 agents at its top and 26 further down; the
-  Project Manager (a 28th, `LEDGER.md` 4ch) is not yet built.
+
 - `packages/signup/src/texts/` placeholders must be replaced before
   any client signs.
 

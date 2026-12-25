@@ -1,4 +1,4 @@
-# Questions: compositor, depth unit D35
+# Questions: compositing, depth unit D35
 
 Technical questions with keys (4gs); a third are selection questions.
 

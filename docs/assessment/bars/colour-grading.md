@@ -1,6 +1,6 @@
-# Senior Film Editor Capabilities
+# Senior Grading Artist Capabilities
 
-A Senior Film Editor (or Senior Colour Finishing Artist) goes far beyond
+A Senior Grading artist (or Senior Colour Finishing Artist) goes far beyond
 applying a LUT: they **own colour and tone from first ingest to final
 delivery: a managed pipeline, a look that serves the brand, skin and
 product that stay true, and a file that survives every platform**.
@@ -115,7 +115,7 @@ product that stay true, and a file that survives every platform**.
 ## Sources
 Built from a standards page and adjacent postings, not job specs.
 
-Gap in the evidence: job specs found for a film editor role in the UAE
+Gap in the evidence: job specs found for a grading artist role in the UAE
 or Gulf were ZERO genuine senior postings. Bayt, GulfTalent, Indeed,
 Glassdoor, Naukrigulf and Monster Gulf could not be read (403, 401 or
 a script shell). No count of specs is claimed.
@@ -129,7 +129,7 @@ Read:
   Resolve training route.
 - https://www.linkedin.com/jobs/view/senior-video-editor-at-kayali-
   4489907781 : Dubai senior editor; flags hand-off to a specialist
-  film-editor; colour correction, codecs, platform specs.
+  colour-grading; colour correction, codecs, platform specs.
 - https://www.linkedin.com/jobs/view/video-editor-ai-content-creator-at-
   fujairah-national-group-4496876471 : colour in short-form; AI review.
 - https://ae.linkedin.com/jobs/view/video-editor-at-blue-ocean-

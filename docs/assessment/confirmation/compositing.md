@@ -1,6 +1,6 @@
-# Confirmation grade: film-editor
+# Confirmation grade: compositing
 
-Phase B grade of `answers/film-editor.md` and `answers/film-editor-2.md`
+Phase B grade of `answers/compositing.md` and `answers/compositing-2.md`
 against `evals/compositing/scenarios-bar.md`, `rubric-bar.md`,
 `questions-bar.md` and `docs/assessment/bars/compositing.md`. Scores:
 Pass (a senior would sign it), Partial (right direction, a senior

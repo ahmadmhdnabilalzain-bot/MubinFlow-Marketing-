@@ -45,7 +45,7 @@ The standard is `standard.md`; the proof tests run in the order in
   https://www.instagram.com/reel/DdTOcOCq4-A/
   https://www.instagram.com/reel/De1ALQmIVxz/
 - Agent and tool: generation-specialist on Muse Video 2 or Happy Wan with the
-  client's photographs; film-editor; quality-reviewer.
+  client's photographs; compositing; quality-reviewer.
 - Verdict: Gap.
 - Closes with: The real product held from the client's photograph and the
   scene generated round it, the packshot pasted in the film editor, and a
@@ -63,7 +63,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Dd_mF2ogJFd/
   https://www.instagram.com/reel/DeY1nlHP9U1/
   https://www.instagram.com/reel/De0HqGihUYv/
-- Agent and tool: graphic-designer; copywriter; film-editor.
+- Agent and tool: graphic-designer; copywriter; compositing.
 - Verdict: Can today.
 - Closes with: Layouts from supplied photographs, locked templates and
   bilingual copy. Confirm 2 languages and 5-slide sets in one test.
@@ -79,7 +79,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/DfPMFfoOpVj/
   https://www.instagram.com/reel/DgP_mj6IMcG/
   https://www.instagram.com/reel/DgNumBoKI4d/
-- Agent and tool: film-editor, with ElevenLabs music.
+- Agent and tool: sound-design on ElevenLabs music; film-editor.
 - Verdict: Close.
 - Closes with: One generated 30 s score, grid-synced to a cut and measured;
   original music only, and none in a client piece until the ElevenLabs
@@ -135,7 +135,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DdGtXTdobF8/
   https://www.instagram.com/reel/DgFi6OFBHuV/
-- Agent and tool: film-editor.
+- Agent and tool: film-editor; compositing; colour-grading.
 - Verdict: Close.
 - Closes with: Edit supplied or generated clips on a grid-synced bed; every
   effect has a pack recipe, none has been run on a clip here.
@@ -151,7 +151,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Df4gXI9grzx/
   https://www.instagram.com/reel/Dc_KNu2IXaX/
   https://www.instagram.com/reel/De0HqGihUYv/
-- Agent and tool: generation-specialist; film-editor; quality-reviewer.
+- Agent and tool: generation-specialist; colour-grading; quality-reviewer.
 - Verdict: Close.
 - Closes with: Plates from the client's photographs, Muse Video 2 or Happy
   Wan for the pour, pull or glint, a physics and fidelity check on every shot.
@@ -167,7 +167,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DQUyVjhjg8E/
   https://www.instagram.com/reel/Df7a8aFsMt4/
-- Agent and tool: generation-specialist; film-editor on ElevenLabs; lip-
+- Agent and tool: generation-specialist; sound-design on ElevenLabs; lip-
   sync as a separate step.
 - Verdict: Gap.
 - Closes with: Test 8 s clips from a fixed face, then 3-shot chains. The pack
@@ -185,7 +185,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DfPMFfoOpVj/
   https://www.instagram.com/reel/DgpRdA8N6YP/
-- Agent and tool: film-editor on ElevenLabs speech; arabic-editor not
+- Agent and tool: sound-design on ElevenLabs speech; arabic-editor not
   needed.
 - Verdict: Can today.
 - Closes with: Eleven v4 narration at USD 0.08 per 1,000 characters; an
@@ -203,7 +203,7 @@ The standard is `standard.md`; the proof tests run in the order in
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/Df16pJruZ9P/
   https://www.instagram.com/reel/DgupqsGMj2x/
-- Agent and tool: motion-design; Blender 5.3 on RunPod; film-editor.
+- Agent and tool: motion-design; Blender 5.3 on RunPod; compositing.
 - Verdict: Close.
 - Closes with: A Blender scene from the developer's model or renders, rendered
   on an L40S; mascots need a character sheet and a rig (see the mascot gap).

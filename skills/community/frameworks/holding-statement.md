@@ -13,7 +13,7 @@ voice ([comment crisis](../playbooks/run-a-comment-crisis.md)).
 # Holding statement
 
 - Client: <name>   Incident: <label>   Level: <3|4>
-- Drafted: <YYYY-MM-DD HH:MM> Gulf time by `community-manager`
+- Drafted: <YYYY-MM-DD HH:MM> Gulf time by `social-media-manager`
 - Facts confirmed by the client (only these may be stated):
   1. <fact, who confirmed, when>
   2. <fact>

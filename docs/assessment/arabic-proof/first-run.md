@@ -47,8 +47,8 @@ meaning and gender the briefs state. No mismatch.
 ## Process fixes
 
 Routes to the client's reader or a native reader were replaced by the
-check in the five named paths: the holding-line gate (social media
-manager, arabic editor checklist), the gulf-reader tools, checklists
+check in the five named paths: the holding-line gate (community, arabic editor
+checklist), the gulf-reader tools, checklists
 and frameworks, and the SKILL router and escalation line.
 
 ## Not settled

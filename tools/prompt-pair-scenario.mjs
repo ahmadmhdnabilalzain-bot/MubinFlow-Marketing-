@@ -39,7 +39,7 @@ globalThis.fetch = async () => {
 const pay = async (road, planId, prompt) => {
   const before = sent;
   const ctx = { job: set.job, step: road.split(' ')[0],
-    role: 'media-generation', service: 'social-content', root, planId,
+    role: 'generation-specialist', service: 'social-content', root, planId,
     actions: ['picture-product'], checklist: guidelinesOf().files };
   try {
     await withUsage(ctx, () => gatedFetch(

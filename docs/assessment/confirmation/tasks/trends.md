@@ -1,4 +1,4 @@
-# Confirmation tasks: social-media-manager
+# Confirmation tasks: trends
 
 Answer as the agent. Do not open evals/, docs/assessment/ or
 org/artifacts rubric files. Scenarios first, then questions.

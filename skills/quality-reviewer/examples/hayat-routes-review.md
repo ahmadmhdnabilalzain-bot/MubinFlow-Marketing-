@@ -68,8 +68,8 @@ panel; "only a translation" is not a record.
 | Row | Owner | One change |
 |---|---|---|
 | tagline | copywriter | string equal to the approved one |
-| route A | logo designer | distil the tail; keep the stroke |
-| route B | logo designer | new idea; no squeezed Arabic |
+| route A | Brand Identity Designer | distil the tail; keep the stroke |
+| route B | Brand Identity Designer | new idea; no squeezed Arabic |
 | route C | creative director, compliance | search record, then decision |
 
 Never written: that anyone looked at or approved the lockups; the

@@ -1,4 +1,4 @@
-# Answers: social-media-manager (part 2 of 2)
+# Answers: community (part 2 of 2)
 
 Answered as the agent, from its pack only. Scenarios B6 to B10 and the
 questions. Scenarios B1 to B5 are in `community.md`.
@@ -16,7 +16,7 @@ and the standard rules both out. Dr Reem approves any post that names the
 clinic, and the clinic is liable for what is filmed on its premises.
 
 **What I do, in order.**
-1. Tell the Social Media Manager (who owns the creator programme) what
+1. Tell the creator-programme pass (which owns the creator programme) what
    fails and why, and that the shortlist needs a person's approval.
 2. Vet her: audience in the UAE, past posts in the category, past brand
    clashes, comment quality, any fake-engagement signs, language fit. A
@@ -183,8 +183,8 @@ examples/community-rules-daleel.md.
 **Level 3.** A second report of the same safety issue within seven days,
 and a large account the client does not control reposts it. Done before
 the draft, within 30 minutes: I safe-stop my own automatic replies and
-log it; I call Layla and the Account Manager; the Social Media Manager is
-asked to hold posts that name the blend; the PPC Specialist is told to
+log it; I call Layla and the Account Manager; the content pass is asked
+ to hold posts that name the blend; the PPC Specialist is told to
 stop paid promotion of it; I save the post, the top 20 comments and the
 reposts with times. I do not reply to the "poison" post, hide honest
 anger or delete anything.
@@ -195,7 +195,7 @@ posts it). I never post it alone and never write the cause.
 ```
 # Holding statement
 - Client: Rimal Roastery  Incident: itchy reaction reports  Level: 3
-- Drafted: 15:00 Gulf time by `social-media-manager`
+- Drafted: 15:00 Gulf time by `community`
 - Facts confirmed by the client (only these may be stated):
   1. Two reports received (Layla to confirm, time)
   2. The batch is being checked (Omar to confirm, time)

@@ -1,10 +1,10 @@
-# Craft map: Film Editor
+# Craft map: Sound design
 
 Unit M4, brief docs/briefs/u-craft-map.md. Role: voice, music, effects,
 mix and delivery of sound for UAE films, audio spots and pictures;
 Arabic and Gulf voice direction; rights for voice and music. The
 agency's sound tools are ElevenLabs (LEDGER), the host sound engine and
-FFmpeg; a person's DAW is a hand-over route. Packs read: film-editor
+FFmpeg; a person's DAW is a hand-over route. Packs read: sound-design
 plus the shared packs its agent.md lists (blender, compliance,
 document-shapes, ecommerce, elevenlabs, measurement, media-generation,
 platform-specs, taste, uae-market, video-editing, video-production).
@@ -32,7 +32,7 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
 -  design); FFmpeg audio filter documentation.
 - Arabic phonetics and dialect references used by Gulf voice casting;
 -  UAE rights bodies' published tariffs and rules.
-- Senior film editor and re-recording mixer job descriptions.
+- Senior sound artist and re-recording mixer job descriptions.
 - Cannes Lions Film Craft sound and music criteria; MPSE categories.
 
 ## Craft tree and status

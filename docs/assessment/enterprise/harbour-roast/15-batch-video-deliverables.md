@@ -1,6 +1,6 @@
 # 15. Batch: video deliverables as production specs (screen: batch)
 
-Producers: film-editor, with
+Producers: film-editor, sound-design, colour-grading and compositing, with
 the generation specialist (picture-to-film) and the quality reviewer.
 Client releases each. Shape: `video-deliverable`. Rehearsal: nothing is
 generated (no credits are spent); each film is a spec with the shot

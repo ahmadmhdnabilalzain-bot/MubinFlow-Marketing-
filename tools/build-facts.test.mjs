@@ -55,7 +55,7 @@ test('call forms and the director routes are generated', () => {
 
 test('real files: every role has the new blocks', () => {
   const ids = fs.readdirSync(path.join(ROOT, 'agents'));
-  assert.equal(ids.length, 31);
+  assert.equal(ids.length, 23);
   for (const id of ids) {
     const t = agent(id);
     for (const h of ['### Artifacts you review or sign',

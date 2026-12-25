@@ -3,7 +3,7 @@
 ## When to use it
 
 Use it when briefing audio, film or Reels for the season. Pair with
-the sound-designer pack's work by naming the `video-brief`; do not
+the sound-design pack's work by naming the `video-brief`; do not
 edit it.
 
 ## Rules

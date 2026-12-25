@@ -91,7 +91,7 @@ public Instagram plays and likes, not reach, saves or shares.
   graphic-designer on Nano Banana 3. Verdict: Can today.
 - Bold Arabic price type and burned-in bilingual subtitles. Agent and tool:
   arabic-editor, film-editor with a real font. Verdict: Can today.
-- Gulf Arabic voice-over for a price film. Agent and tool: film-editor on
+- Gulf Arabic voice-over for a price film. Agent and tool: sound-design on
   ElevenLabs. Verdict: Close (a dialect only when the client asks; the Arabic
   gate and the listening tool check it).
 - Cheese-pull and dip macro, 5 to 8 seconds. Agent and tool:
@@ -99,8 +99,8 @@ public Instagram plays and likes, not reach, saves or shares.
   still. Verdict:
   Close (real food texture needs a review pass).
 - Epic trailer piece with fantasy VFX and an orchestral score. Agent and tool:
-  generation-specialist on Muse Video 2 or Happy Wan, film-editor.
-  Verdict:
+  generation-specialist on Muse Video 2 or Happy Wan, sound-design,
+  compositing. Verdict:
   Close (the look is generable; a famous franchise needs an IP check).
 - Creator in a car explaining a savings offer with real eating. Agent and
   tool: generation-specialist with an invented presenter, ElevenLabs Arabic

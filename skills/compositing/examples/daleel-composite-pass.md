@@ -6,7 +6,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 - Client: Daleel Home Care (fictional)
 - Version: v2, 2027-04-21
-- Author: `compositor`
+- Author: `film-editor`
 - Status: in review
 - Built from: `production-plan` v1 (signed off, declares
   piece-needs-compositing for shots S3, S4 and S6), `generation-plan`
@@ -63,7 +63,7 @@ Labels and records:
 - Generated or altered content to label: S1 to S8 hold generated
   picture; S6 is resized only.
 - Content Credentials: Not known: the bench re-render's manifest is
-  not confirmed; `film-editor` finds out at the host's signing step.
+  not confirmed; the edit pass finds out at the host's signing step.
 - Source of truth for the product: supplied photographs `P-0112` to
   `P-0114` (van and service panel).
 
@@ -95,9 +95,9 @@ Labels and records:
 | Item | Owner | Due |
 |------|-------|-----|
 | Blind viewers read S6 face, S3 thumb | `creative-director` | 2027-04-23 |
+| Place files for S3, S4, S6 by frame range | `film-editor` | 2027-04-22 |
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `film-editor` | Place files for S3, S4, S6 by frame range | 2027-04-22 |
 | `creative-director` | Note the blind read on S6 | 2027-04-23 |

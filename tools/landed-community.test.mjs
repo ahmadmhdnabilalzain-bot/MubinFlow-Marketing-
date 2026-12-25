@@ -1,16 +1,16 @@
-// Proves the E1R3 community-manager fixes landed (briefs/e1r3-fixes).
+// Proves the E1R3 community pack fixes landed (briefs/e1r3-fixes).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { cover, project, sample } from
-  '../skills/community-manager/scripts/rates.mjs';
+  '../skills/community/scripts/rates.mjs';
 import { lintReply } from
-  '../skills/community-manager/scripts/reply-lint.mjs';
+  '../skills/community/scripts/reply-lint.mjs';
 import { flagRows, counts } from
-  '../skills/community-manager/scripts/coordination-flags.mjs';
+  '../skills/community/scripts/coordination-flags.mjs';
 
-const ROOT = 'skills/community-manager';
+const ROOT = 'skills/community';
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ');
 const has = (file, phrase) => assert.ok(

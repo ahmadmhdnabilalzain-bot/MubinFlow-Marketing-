@@ -19,7 +19,7 @@ true`:
 Each: stage; producer; consumers; reviewers; sign-off.
 
 - `service-plan`: planning; project-manager; account-manager,
-  operations-manager, project-manager, the route lead; reviewer
+  operations-manager, costing, the route lead; reviewer
   operations-manager; sign-off account-manager.
 - `service-update`: reporting; project-manager; account-manager; no
   reviewer; no sign-off.
@@ -29,10 +29,10 @@ Each: stage; producer; consumers; reviewers; sign-off.
 - `logo-routes`: production; logo-designer; creative-director,
   graphic-designer; reviewers arabic-editor, gulf-reader,
   quality-reviewer; sign-off creative-director.
-- `profile-brief`: onboarding; logo-designer; copywriter,
+- `profile-brief`: onboarding; business-kit; copywriter,
   graphic-designer, arabic-editor; reviewer arabic-editor; sign-off
   creative-director.
-- `profile-facts`: onboarding; logo-designer; copywriter,
+- `profile-facts`: onboarding; business-kit; copywriter,
   graphic-designer, quality-reviewer; reviewers quality-reviewer,
   arabic-editor; sign-off account-manager.
 - `site-spec`: execution; web-developer; copywriter, graphic-designer,
@@ -96,17 +96,17 @@ Route row: `id`, `name`, `lead`, `services`, `skips`, `roles`
 (`producers`, `signers`), `rounds`. `marketing` has no skips.
 Roles overrides: `creative-brief` producer `web-developer` in
 `website`; `design-deliverable` producer `logo-designer` in `logo` and
-`logo-designer` in `profile`; `brand-guidelines` producer
+`business-kit` in `profile`; `brand-guidelines` producer
 `logo-designer` and signer `creative-director` in `logo`.
 
 ## 3. Agents and policy (`org/`)
 
-- `org/org.json`: add `logo-designer`
+- `org/org.json`: add `logo-designer` and `business-kit`
   (group creative, reportsTo `creative-director`, `pipelineAgent`
   null, `placedBy` owner); add both to the creative director's
   `manages`. Stages in `org.json` carry no route logic and stay.
 - `org/release-policy/`: new `logo-designer.json` and
-  `logo-designer.json` (classes: the re-export of a
+  `business-kit.json` (classes: the re-export of a
   signed-off asset only, as `graphic-designer.json`; nothing public);
   `web-developer.json` gains the classes in `host-access-flow.md` s5;
   `never.json` gains `change-domain-registration-or-nameservers`;
@@ -119,7 +119,7 @@ Roles overrides: `creative-brief` producer `web-developer` in
 - `org/runtime.json` and `org/packs.json`: entries for the two new
   agents (model, minimum counts, templates). `[unread]` in detail;
   the agent-build rounds own these, not this route work.
-- `org/packs.json` `web-developer` and `project-manager` templates
+- `org/packs.json` `web-developer` and `costing` templates
   and minima change if new playbooks are added.
 
 ## 4. Tools (`tools/`)
@@ -187,8 +187,8 @@ in `packages/contract/src/` (by `npm run gen:org`).
 ## 8. Decisions the lead closes before the build (with a lean)
 
 1. Option B (routes) over option A: yes (overview s3).
-2. The brand identity designer (logo and kit) reports to the creative
-   director: yes.
+2. The Brand Identity Designer, business kit included, reports to the
+   creative director: yes.
 3. Sold rounds: five concept routes + two refinements (logo), two
    rounds (profile, website): yes [judgment].
 4. Hosting plan, domain and renewal paid by the client direct: yes.

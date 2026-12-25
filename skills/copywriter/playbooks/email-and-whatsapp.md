@@ -53,8 +53,8 @@ each list, send tool.
    first line; body; CTA; footer. The first line continues the
    subject. One main link repeated is fine; five competing links
    are not.
-4. **Subject lines.** The agency's rule is the CRM and Email
-   Specialist pack's, in its subject-lines file: the first 30
+4. **Subject lines.** The agency's rule is the crm-email
+   pack's, in its subject-lines file: the first 30
    characters carry the point, and no more than 9 words and 60
    characters. Your craft inside that rule: name something specific, a
    number or a real deadline; match the promise to the body; write five
@@ -62,7 +62,7 @@ each list, send tool.
    length are correlational or give no method [S23][S24], so test
    locally. Done when each subject fits the rule, names something
    specific and promises nothing the body does not deliver.
-5. **Check sender requirements** with the CRM and Email Specialist.
+5. **Check sender requirements** with the Conversion Specialist.
    The rules of the large mailbox providers are in
    `electronic-marketing.md` of the
    [compliance](../../compliance/SKILL.md) pack, deliverability

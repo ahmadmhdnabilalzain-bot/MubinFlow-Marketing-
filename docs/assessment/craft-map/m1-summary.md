@@ -3,7 +3,7 @@
 Unit M1 of the craft-map work (`LEDGER.md` 4gt, 4gw). Agents:
 managing-director, marketing-strategist, performance-lead,
 account-manager, client-onboarding, project-manager,
-operations-manager, project-manager. One map per agent sits beside
+operations-manager, costing. One map per agent sits beside
 this file.
 
 ## Counts per agent
@@ -17,7 +17,7 @@ Topics, then held, thin, missing.
 - client-onboarding: 65 topics; 36 held, 28 thin, 1 missing.
 - project-manager: 70 topics; 40 held, 27 thin, 3 missing.
 - operations-manager: 66 topics; 38 held, 25 thin, 3 missing.
-- project-manager (costing): 74 topics; 31 held, 35 thin, 8 missing.
+- Costing: 74 topics; 31 held, 35 thin, 8 missing.
 
 Total: 574 topics; 299 held, 232 thin, 43 missing.
 

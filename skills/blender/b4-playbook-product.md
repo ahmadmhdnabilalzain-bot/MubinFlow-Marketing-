@@ -80,7 +80,7 @@ cinematic film of a new 50 ml bottle, 9:16 and 4:5.
   (`render-engines-and-cost.md`).
 - Finish: turn then macros with 0.3 s dissolves, end card from the
   vector logo, a quiet oud bed (licensed), to the platform's
-  target (`../sound-designer/SKILL.md`).
+  target (`../sound-design/SKILL.md`).
 - Gate: the label text read back correctly in the macro; seam score
   1.000 on the turn.
 - Why it fits: a glossy bottle suits a turned product and Cycles with panels; an

@@ -3,7 +3,7 @@
 Advice only: not a service we sell (until talent signs up).
 
 Verified: 2026-12-14. T21. The pack holds no UAE crew rate: none was
-found in a primary source (see the `costing-analyst` pack, library/g5,
+found in a primary source (see the `costing` pack, library/g5,
 "UAE crew and permit rates", which reached the same finding). So this
 file teaches how to build a dated table from quotes. It carries no
 figure. [judgment]
@@ -30,7 +30,7 @@ One row per role and per kind of unit. Columns:
    missing day length is incomplete.
 5. **Range.** Keep every quote; show the lowest and highest, and use
    the higher for a first estimate (the field-work card rule in the
-   `costing-analyst` pack) until a quote replaces it.
+   `costing` pack) until a quote replaces it.
 
 ## Method: building it
 

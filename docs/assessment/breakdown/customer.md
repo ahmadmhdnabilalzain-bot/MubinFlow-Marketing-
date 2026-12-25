@@ -1,13 +1,13 @@
-# Customer and web: four agents
+# Customer and web
 
-The Conversion Specialist, the Social Media Manager
-and the Web Developer. Together they hold 95 senior-bar points. Before the
-build 48 were matched; now 90 are. One is still partly open and four are a
-person's job by design.
+The Conversion Specialist's CRM and email work, the Social Media Manager
+with community, and the Web Developer. Together they hold 95 senior-bar
+points. Before the build 48 were matched; now 90 are. One is still partly
+open and four are a person's job by design.
 
 Read the main summary first (README.md in this folder).
 
-## Conversion Specialist
+## CRM and email
 
 **What it does for a client.** It owns email, WhatsApp, SMS and the customer
 records behind them: lifecycle maps, flows, segments, sending rules and
@@ -84,7 +84,7 @@ and on-camera work in writing.
 `docs/assessment/bars/social-media-manager.md`; coverage
 `docs/assessment/coverage/social-media-manager.md`.
 
-## Social Media Manager
+## Community
 
 **What it does for a client.** It reads and answers comments, messages and
 reviews, enforces the community rules, handles complaints, and passes serious

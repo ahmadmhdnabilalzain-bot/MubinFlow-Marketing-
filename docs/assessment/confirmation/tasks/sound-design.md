@@ -1,4 +1,4 @@
-# Confirmation tasks: film-editor
+# Confirmation tasks: sound-design
 
 Answer as the agent. Do not open evals/, docs/assessment/ or
 org/artifacts rubric files. Scenarios first, then questions.

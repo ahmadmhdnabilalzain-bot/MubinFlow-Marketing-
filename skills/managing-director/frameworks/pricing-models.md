@@ -44,7 +44,7 @@ results-linked fees: [pricing an AI agency](ai-agency-pricing.md).
 
 - Fixed fee, milestones, a counted number of revisions, a cut-off date
   after which the project closes.
-- Fails by overrun. Ask the Costing Analyst to count expected retries
+- Fails by overrun. Ask the Project Manager to count expected retries
   in the sheet for first-time work types. [judgment]
 
 ## Performance-based and value-based: not offered
@@ -55,7 +55,7 @@ client's own data; more work is a new order.
 
 ## Price increases
 
-- A price moves when a rate or the package moves: the Costing Analyst
+- A price moves when a rate or the package moves: the Project Manager
   re-estimates and the owner's fixed price is the new price. No other
   uplift is added.
 - Method: tell the client the new sheet's kinds and counts before the

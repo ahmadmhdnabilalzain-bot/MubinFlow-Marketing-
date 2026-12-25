@@ -8,11 +8,10 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 ## Trigger
 
-The `rough-cut` is signed. The `colourist`, the `sound-designer` and,
-where the production plan declares compositing, the
-`compositor` each return a pass. They work side by side and none has a
-signer; you are the one who puts them together and sees that each kept the
-picture.
+The `rough-cut` is signed. You have made the grade pass, the sound pass
+and, where the production plan declares compositing, the composite pass.
+Each is its own document with no signer; now you put them together and
+check that each kept the picture.
 
 ## Inputs
 
@@ -25,7 +24,7 @@ effects, music, mix with the target and the measure, stems);
 ## Steps
 
 1. Check each pass names the rough-cut version it was made from. A pass
-   from an earlier version is returned unread. Done when the three
+   from an earlier version is remade first, unread. Done when the three
    versions match.
 2. Conform: lay each pass on the timeline: the grade as CDL or LUT by
    reference per shot, the composite shots in place of the original
@@ -37,8 +36,8 @@ effects, music, mix with the target and the measure, stems);
    picture is rejected with the frames that moved.
 4. Joins after the grade: look at the last and first frame at each join
    again; the grade must not make a match cut miss. Done when each join
-   has a line. A mismatch goes back to the `colourist` with the shot
-   ids and the frame pair, not fixed by you.
+   has a line. A mismatch goes back to the grade pass with the shot
+   ids and the frame pair, and is fixed in the grade, not in the cut.
 5. Composite shots: look at each at full size, before and after; the
    shot's length and place are unchanged; the edges, shadow and grain
    look like their neighbours. Done when each has a line.
@@ -54,18 +53,18 @@ effects, music, mix with the target and the measure, stems);
    final comes from the finishing engine, not the draft engine
    [S19][S12]. Done when a draft with all three passes exists.
 8. Look at the first 48 frames, the turn and the end again with the
-   passes on. A pass that spoils the hook is a change request to that
-   pass's maker.
+   passes on. A pass that spoils the hook is redone in that
+   pass.
 9. Record the result per pass: accepted, accepted with notes, or
-   returned with the reason in frames. Done when the three have a line.
+   to be redone, with the reason in frames. Done when the three have a line.
 
 ## Decision points
 
-- A pass wants a picture change (the colourist says a shot cannot be
-  graded to match, the compositor needs a longer shot): that is a change
-  after lock: [change after lock](change-after-lock.md).
-- Sound wants a different music edit: the sound designer owns it; you
-  move no picture.
+- A pass wants a picture change (a shot cannot be graded to match, a
+  composite needs a longer shot): that is a change after lock: [change after
+  lock](change-after-lock.md).
+- Sound wants a different music edit: make it in the sound pass; move
+  no picture.
 - A pass is late and the film must go: deliver without it only if the
   Director agrees; write which pass is missing in the document.
 
@@ -96,7 +95,7 @@ The conformed timeline and drafts, the pass log for the
 - **A change after lock** fits a pass that needs a picture change; the
   pass does not move the picture (see [change after
   lock](change-after-lock.md)).
-- **The sound designer owns the music edit**; you move no picture.
+- **The music edit belongs to the sound pass**; move no picture for it.
 - **Deliver without a late pass** only with the Director's agreement and
   with the missing pass named in the document.
 - **Conform each pass to the locked frame list** and probe it before it

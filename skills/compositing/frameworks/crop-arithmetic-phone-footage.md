@@ -70,8 +70,8 @@ An object at the edge for n frames (a rival cup for 8 frames):
    safety margin: use 6 to 8 per cent, z = 1.064 to 1.087.
 2. Keep the crop over the whole shot, not only the 8 frames, or the
    picture jumps.
-3. Ask the Film Editor first to trim the 8 frames; a trim moves a cut
-   and is theirs to make.
+3. Trim the 8 frames in your edit pass first; a trim moves a cut and
+   belongs there.
 4. Never remove the object by paint on a short clip if a crop clears
    it.
 
@@ -84,7 +84,7 @@ Pick the fix by the total scale s, in this order:
   no enlargement by a model (see
   [enlargement](enlargement-and-added-frames.md)).
 - s over 1.5 on a 2 to 3 second cutaway: keep it short, uncropped.
-- An object at one edge: trim frames first (Film Editor), crop second,
+- An object at one edge: trim frames first (edit pass), crop second,
   paint last; paint on a short clip is the worst of the three.
 Near alternative: stabilise by warp with no crop; the tools then
 invent edge pixels, so it does not fit a clip with text near the edge.

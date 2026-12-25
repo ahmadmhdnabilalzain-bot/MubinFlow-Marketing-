@@ -70,8 +70,8 @@ Facebook direct messages: they have no per-message price.
   business sends, whether a person, a bot or a third-party AI wrote it.
   [S18]
 - Prices of the other categories (utility, marketing, authentication)
-  and the dated UAE rate card sit in the CRM and Email Specialist's
-  cost model (crm-email-specialist frameworks/whatsapp-cost-model.md);
+  and the dated UAE rate card sit in the Conversion Specialist's
+  cost model (crm-email frameworks/whatsapp-cost-model.md);
   this file prices service replies only. Meta may change
   prices only on 1 January, 1 April, 1 July or 1 October. [S18]
 - Service rate for the UAE, read 14 Dec 2026: `s` = AED 0.0576 a

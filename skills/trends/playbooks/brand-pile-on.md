@@ -41,8 +41,8 @@ that name the client in the 24 hours before the surge.
 3. **Send the alert at minute 0**, headed `HOLD` and at most 120 words:
    the figures, the four classes, the list of every scheduled item
    with its hold hour, who confirms, and "I cannot hold or phone".
-   Recipients: the Account Manager, the Social Media Manager and the
-   client's person who can stop a post.
+   Recipients: the Account Manager and the client's person who can stop a
+   post; hold the calendar yourself.
 4. **List every item by hour, with its hold hour.** The hold hour is
    the latest hour by which a named person on the client's side must
    have stopped the item so it does not go public. A scheduled post,
@@ -80,8 +80,8 @@ that name the client in the 24 hours before the surge.
 ## Failure modes
 
 - Reading it as a trend because the format fits the tagline.
-- Alerting only the Account Manager: the Social Media Manager and the
-  client's person stop posts.
+- Alerting only the Account Manager: the client's person stops posts, and
+  you hold the calendar.
 - Leaving the advert and the auto-reply off the list.
 - A stand-down figure set after seeing the data.
 

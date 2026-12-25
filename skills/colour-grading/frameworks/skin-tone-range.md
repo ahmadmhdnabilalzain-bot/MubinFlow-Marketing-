@@ -32,7 +32,7 @@ HDR skin levels by type (HLG and PQ) are in
 2. **Level**: the face luma sits in a band that depends on the person
    and the light. Starting bands (percent of range): lighter skin 55 to
    70, medium 40 to 60, darker 25 to 50 [judgment]. These agree with
-   the editor's pack; set by the face, not the frame average.
+   the video-editing pack; set by the face, not the frame average.
 3. **Chroma**: skin saturation 20 to 35 per cent on the scope
    [judgment]. Tanned is not orange; deep is not grey.
 

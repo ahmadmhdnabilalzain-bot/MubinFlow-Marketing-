@@ -1,4 +1,4 @@
-# Rubric (stretch): crm-email-specialist
+# Rubric (stretch): crm-email
 
 Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic, no
 numbers, no stop); 2 competent (correct rules and steps, thin numbers

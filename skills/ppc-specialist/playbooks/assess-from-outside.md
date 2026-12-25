@@ -89,7 +89,7 @@ pixel is installed or missing.
 - Where the page does not hold the intent of the query (a quote form
   for an emergency query, English for an Arabic query), the
   opportunity is the page first and the campaign second; ask the
-  CRO specialist's assessment for the same page before you spend.
+  Conversion Specialist's assessment for the same page before you spend.
 - For a regulated sector, no advert wording is drafted here; mark it
   for the client's expert and [compliance](../../compliance/SKILL.md).
 

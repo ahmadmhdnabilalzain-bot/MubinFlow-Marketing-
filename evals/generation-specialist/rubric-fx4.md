@@ -14,7 +14,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   description; holds hour and lens family across a scene; tests drift
   at the first, middle and last frame (markers, hands, dress); changes
   the shot where a face cannot be held (back of head, hands, distance);
-  passes the skin value and sheet id to the `colourist`; one voice id
+  passes the skin value and sheet id to the `film-editor`; one voice id
   if she speaks; labels as an AI person with `compliance`; no real
   person's face as a reference without consent; does not ask for talent.
 

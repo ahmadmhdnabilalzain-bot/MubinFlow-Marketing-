@@ -1,6 +1,6 @@
 # A3 questions: collab and Live comments, windows, filters (2026-12-14)
 
-Sources: S32400 to S32410 in `skills/community-manager/sources.md`.
+Sources: S32400 to S32410 in `skills/community/sources.md`.
 
 1. (expert) The client is an accepted collaborator on a creator's Reel
    and a comment is abusive. May the agent hide it? Answer: no; only the

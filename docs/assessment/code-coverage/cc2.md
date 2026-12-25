@@ -1,7 +1,7 @@
 # CC2 code coverage: social and publishing (part 1 of 3)
 
 Unit CC2, brief `docs/briefs/code-coverage.md`. Read on 2026-12-10.
-Packs here: social-media-manager, platform-specs.
+Packs here: social-media-manager, community, platform-specs.
 Parts 2 and 3: `cc2-b.md`, `cc2-c.md` (the ranked build list is in
 part 3).
 
@@ -140,11 +140,11 @@ Notes (number = row):
    `marketing-art-video-brief.ts`; per-shape tests: not traced
 34. pack says do by hand; correct
 
-Overlaps: reply and moderate, classify and flag: social-media-manager
+Overlaps: reply and moderate, classify and flag: community
 (same code). Competitor watch and trends: scrapecreators,
-social-media-manager (CC4). Report building: marketing-analyst (CC3).
+trends (CC4). Report building: marketing-analyst (CC3).
 
-## 2. social-media-manager
+## 2. community
 
 | # | Capability | Status |
 |--:|---|---|
@@ -191,7 +191,7 @@ Notes (number = row):
 11. shape in `contract/src/marketing-art-engagement-log.ts`; entries are
    agent-written, no capture from the connector
 12. see crisis row above
-13. no lead record from a message; overlaps cro-specialist (CC3)
+13. no lead record from a message; overlaps crm-email (CC3)
 14. pack says use a flow tool; no code
 15. judgment; no code needed
 16. no comment endpoint in `public-provider/src/endpoints.ts`

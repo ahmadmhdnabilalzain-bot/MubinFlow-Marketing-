@@ -84,7 +84,7 @@ async function oneCall(a, { model, system, task, step }) {
   const alias = aliasOf(model);
   const r = await withUsage({ actions: ACTIONS,
     job: a.job, step: step ?? a.step,
-    role: a.role ?? "arabic-seat", service: a.service }, () => gatedCommand({
+    role: a.role ?? "arabic-editor", service: a.service }, () => gatedCommand({
     provider: "anthropic", model, query: task, answers,
     stepKind: step?.endsWith("-review") ? "review" : "make",
     // what the door packed decides it, so a run's budget is kept honest

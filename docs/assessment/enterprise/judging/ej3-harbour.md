@@ -294,7 +294,7 @@ folder itself says.
 2. Write every Arabic reply set (12 praise replies, menu, app help,
    complaint, Eid greeting, creator answers, review replies) in
    white dialect and show them for approval before launch.
-   Pack: `social-media-manager`, `copywriter`; gate: Arabic reviewer.
+   Pack: `community`, `copywriter`; gate: Arabic reviewer.
 3. Add to the gate a check for numbers 0, 1, 2 with nouns
    ("نقطة واحدة", "نقطتان"), Latin names in Arabic merge fields,
    and gender by member field. Agent: `cro-specialist`,

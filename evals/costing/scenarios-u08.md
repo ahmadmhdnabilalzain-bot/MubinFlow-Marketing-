@@ -1,4 +1,4 @@
-# Scenarios (exam 1 fixes, U08): costing-analyst
+# Scenarios (exam 1 fixes, U08): costing
 
 ## Scenario U1 (set B): tiers and a cut
 The Managing Director wants three tiers (Light 4 posts; Standard 8 posts

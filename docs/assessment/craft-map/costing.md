@@ -1,4 +1,4 @@
-# Craft map: project-manager
+# Craft map: costing
 
 Unit M1. Scope: price a client's package from first principles: every
 paid call, retry and pass-through, in AED from a dated rate card, to a
@@ -174,7 +174,7 @@ techniques are never defaults.
 - HELD: Choosing the price ladder shape for a client
   (~library/m5/pricing-strategy-methods.md)
 
-## Tools a top project manager uses
+## Tools a top Costing uses
 
 - Spreadsheets (Google Sheets, LibreOffice Calc): free. Pack: model
 templates; no structured-model rules.

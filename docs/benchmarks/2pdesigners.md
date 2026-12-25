@@ -90,11 +90,11 @@ account, not a client.
   Close for render-style reveals; Gap for photoreal
   continuity across shots until a proof run shows it.
 - Stills of rooms in the warm-neutral palette. generation-
-  specialist (image models) with film-editor. Close.
+  specialist (image models) with film editor. Close.
 - Four-angle portfolio carousels of one room. graphic-designer,
   generation-specialist. Close: the four views must show the
   same room, so a reference lock is needed.
-- Trending-audio matching. social-media-manager picks, film-editor
+- Trending-audio matching. trends picks, sound-design
   prepares. Close: rights to a commercial track must be cleared.
 - Text carousels with educational headlines. graphic-designer,
   copywriter. Close.

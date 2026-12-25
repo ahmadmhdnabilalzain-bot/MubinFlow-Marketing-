@@ -1,4 +1,4 @@
-# Depth scores: cro-specialist
+# Depth scores: crm-email
 
 Date: 2026-12-14. Scale 0 to 3 against LEDGER 4gt (settings from the
 vendor, advanced methods, traps, decision rule, Choosing). Unchanged

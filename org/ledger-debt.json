@@ -1538,6 +1538,97 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5db",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Kept by the lead at each start of a session."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dc",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Kept by the lead in each answer to the owner."
+  ],
+  "files": [
+   "HANDOVER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dd",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Nothing is left to build; the map row is closed."
+  ],
+  "files": [
+   "LEDGER.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5de",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The 23 agents everywhere, and the test over every file."
+  ],
+  "files": [
+   "org/org.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dh",
+  "grade": "partial",
+  "unit": "w-org-23",
+  "plan": [
+   "The two agents on Opus, and a test that holds the eight by name."
+  ],
+  "files": [
+   "org/runtime.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5dg",
+  "grade": "partial",
+  "unit": "w-open-talks",
+  "plan": [
+   "Open talk in the app and the tools; the one-way call refused."
+  ],
+  "files": [
+   "org/agent-talks.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
+  "id": "5df",
+  "grade": "partial",
+  "unit": "w-closed-loop",
+  "plan": [
+   "One talk record, its gate and the list of channels."
+  ],
+  "files": [
+   "org/agent-talks.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5da",
   "grade": "partial",
   "unit": "w-page-plan",

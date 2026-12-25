@@ -13,7 +13,7 @@ that is wrong or empty without the item. Packages are existing ones.
    `engine` (pure), data in `contract`. Large. Fails first: the
    `content-calendar` and `project-plan` dates, then `trend-watch`
    moments. Built once; it serves four packs (uae-market, gcc-markets,
-   project-manager, social-media-manager).
+   project-manager, trends).
 2. **Agency metrics engine.** Compute from the audit log, task log and
    cost records: lead time, cycle time, throughput, WIP, utilisation,
    load, first-attempt share, margin and revenue. Replace typed numbers
@@ -82,9 +82,9 @@ that is wrong or empty without the item. Packages are existing ones.
 ## Shared across packs (build once)
 
 - Calendar (item 1): uae-market, gcc-markets, project-manager,
-  social-media-manager, account-manager (client dates), content planning (CC2).
+  trends, account-manager (client dates), content planning (CC2).
 - Rights and permits (items 4 and 5): compliance, gcc-markets (Saudi
-  creator licence), social-media-manager (sound clearance), and the social
+  creator licence), trends (sound clearance), and the social
   and production packs in CC1 and CC2.
 - Metrics engine (item 2): operations-manager, managing-director,
   quality-reviewer, project-manager.

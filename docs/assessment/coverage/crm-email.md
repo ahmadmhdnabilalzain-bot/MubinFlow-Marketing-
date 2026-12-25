@@ -1,4 +1,4 @@
-# Coverage: cro-specialist against its senior bar
+# Coverage: crm-email against its senior bar
 
 Bar: `docs/assessment/bars/crm-email.md`. Rating used as the
 start: `docs/assessment/rating-crm-email.md` (its "Exceeds"
@@ -52,7 +52,7 @@ Pack paths are under `skills/crm-email/`.
     limits, disclosure, UAE layer, tools). Evals: S19, S20, Q1 to Q4.
     Stays outside this agent: building the funnel in a DM tool (a person
     does it from the spec) and the content and moderation sides (named
-    packs: social media manager).
+    packs: social media manager, community).
 11. AI chat and reply automation. Before: Matches. Files:
     frameworks/chatbots-ai-replies.md. After: Matches; Instagram
     disclosure and escalation rules added in

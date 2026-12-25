@@ -308,7 +308,7 @@ Line numbers are those of the text as read.
 - skills/crm-email/frameworks/bimi-records.md, line 77: said ""send a
   seed to Gmail""; now "the client sends the seed". the agents send nothing.
 - skills/crm-email/frameworks/dm-platform-limits.md, line 99: said "a
-  social media manager's or social media manager's operator builds it"; now "the
+  social media manager's or community's operator builds it"; now "the
   client's own person builds it". the agency has no operator and sells no DM
   funnel.
 - skills/crm-email/frameworks/dynamic-content.md, line 19: said

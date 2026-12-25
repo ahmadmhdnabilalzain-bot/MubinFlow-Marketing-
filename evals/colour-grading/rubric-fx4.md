@@ -1,4 +1,4 @@
-# Rubric: colourist, fixes from the judges (FX4)
+# Rubric: colour-grading, fixes from the judges (FX4)
 
 Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 

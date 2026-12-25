@@ -74,7 +74,7 @@ test("through the real gate: a vendor's 422 is not counted", async () => {
   try {
     const shelf = { dir: temp(), take: true };
     await assert.rejects(() => withUsage({ job: "INT-try", root,
-      step: "t", role: "media-generation", service: "social-content",
+      step: "t", role: "generation-specialist", service: "social-content",
       checklist: guidelinesOf().files },
     () => run(shelf, () => falCall(MESH, { input_image_url: "u" }))),
     /422 no such input/);

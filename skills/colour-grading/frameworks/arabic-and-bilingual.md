@@ -25,7 +25,7 @@ own the background's colour and the one look across versions.
 2. Compute the ratio of the caption colour to that sample (relative
    luminance, per WCAG [S29]); keep the worst of three.
 3. If it falls short: darken or lighten the background in that area
-   by a soft window (secondary-grading) or ask the editor for a plate
+   by a soft window (secondary-grading) or add, in the edit, a plate
    behind the caption; do not change the type colour (the designer's)
    or skin.
 4. One look across versions: grade the Arabic and the English
@@ -95,15 +95,15 @@ reads it.
    holds the readers' limits and the wording check.
 3. Compare the text read back with the supplied copy, letter by
    letter, in order. Any mismatch, broken join or reversed order is
-   an open item for the Film Editor or the maker of the type, never a
-   grade move: the colourist does not redraw or edit the type.
+   an open item for your edit pass or the maker of the type, never a
+   grade move: the grade does not redraw or edit the type.
 4. Record in the pass the tool, its version and the date, beside the
    frame id. Where a tool is missing, write "unproved" and what would
    settle it (the tool run on this frame). Do not substitute a person.
 
 A soft plate or a heavy grain can make a join read broken: re-run on
 the ungraded frame too. If only the graded frame fails, the grade
-caused it and the plate or grain is the colourist's to fix; if both
+caused it and the plate or grain is the grade's to fix; if both
 fail, it is the type's.
 
 ## Title contrast, solved from the ratio
@@ -116,7 +116,7 @@ the ratio, less 0.05. A wall reading 3.1 to 1 has L 0.289; one
 reading 2.3 to 1 has L 0.407. The worse moment sets the move: 0.407
 down to 0.10 is about 2 stops under the text (about 67 down to 35 in
 display luma). A soft window that deep shows,
-so use a wide feather, or ask the Film Editor for a plate behind the
+so use a wide feather, or add in your edit pass a plate behind the
 text at about 72 per cent opacity. Re-measure at three moments. The
 type, its colour and the flag are not touched. The English line gets
 the same plate. If the pair fails because of the type's own colour,
@@ -151,7 +151,7 @@ what no flame lights.
 - A thin Arabic letterform (hairline strokes): judge it on the phone
   model at half brightness. Not on the master.
 - A colour for type that the grade cannot save: the designer's call, a
-  plate or another colour. Not a recoloured title by the colourist.
+  plate or another colour. Not a recoloured title in the grade.
 
 Traps: a ratio computed on codes, not linear light; a pass signed on
 the English version only.

@@ -51,7 +51,7 @@ long, with a change by a word, a sound or a move every 2 to 4 seconds.
    ripple). Name at least two with frames and what matches.
 7. A still, such as an archive photograph, is held with a push of 3 to 8
    per cent; the source size allows it (3000 against 1920 allows 156 per
-   cent). Its colour is settled with the `colourist`, not by you.
+   cent). Its colour is settled in the grade pass, not in the cut.
 8. Words on screen: Arabic poem lines hold 0.3 s plus 0.3 s a word; an
    English subtitle 0.3 plus 0.25 a word. That formula is the floor,
    never the length: the text is on from 0 to 3 frames before the first
@@ -61,7 +61,7 @@ long, with a change by a word, a sound or a move every 2 to 4 seconds.
    shorter than it (a fast line), which then holds the formula minimum.
    The `arabic-editor` reads the poem on screen. Credit cards for poet
    and reciter, in frames.
-9. Sound request to the `sound-designer`: sea or room bed, no music if the
+9. Sound request to the sound pass: sea or room bed, no music if the
    brief says none, silence kept in the gaps and room tone under the
    lead-in. The editor does not add music to fill silence.
 10. Versions: a gallery loop in the film's own ratio; a vertical version

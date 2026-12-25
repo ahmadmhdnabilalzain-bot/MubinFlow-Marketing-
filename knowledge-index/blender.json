@@ -2,21 +2,21 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"57a29c08f3",
+   "hash":"dff95b3746",
    "tags":[
    "reads","render","blender","film","finishing","nodes","build","every"
   ],"sections":[
    [19,1,"Blender finishing"],
    [28,2,"What this pack is for"],
-   [48,2,"Operating principles"],
-   [87,2,"Definition of done"],
-   [95,2,"Escalation"],
-   [102,2,"Acting alone"],
-   [114,2,"Router"]
+   [47,2,"Operating principles"],
+   [86,2,"Definition of done"],
+   [94,2,"Escalation"],
+   [101,2,"Acting alone"],
+   [113,2,"Router"]
   ]},
   {"file":
    "arabic-and-uae.md",
-   "hash":"8f7c415399",
+   "hash":"b872139365",
    "tags":[
    "arabic","text","blender","film","layer","checked","layout","shaping"
   ],"sections":[
@@ -71,7 +71,7 @@
   ]},
   {"file":
    "b4-generated-hybrid.md",
-   "hash":"7e949f46a1",
+   "hash":"448f71a5fb",
    "tags":[
    "generated","depth","fits","frame","move","camera","model","blender"
   ],"sections":[
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "b4-playbook-product.md",
-   "hash":"aeb2542f5e",
+   "hash":"80bf540e6e",
    "tags":[
    "product","hero","label","macro","turn","ffmpeg","finish","frames"
   ],"sections":[
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "compositor-nodes-color.md",
-   "hash":"43c004ff68",
+   "hash":"91da93c4d7",
    "tags":[
    "scene","ocio","linear","display","srgb","image","rec709","gamma"
   ],"sections":[
@@ -668,9 +668,9 @@
   ]},
   {"file":
    "judging-a-finish.md",
-   "hash":"54b162f316",
+   "hash":"e1ae0cc248",
    "tags":[
-   "render","check","quality","agent","colour","frame","against","area"
+   "render","check","pass","quality","agent","colour","frame","against"
   ],"sections":[
    [1,1,"Judging a Blender finish"],
    [18,2,"What the agent can and cannot judge"],
@@ -721,7 +721,7 @@
   ]},
   {"file":
    "playbook-city-and-environment.md",
-   "hash":"813af39fcb",
+   "hash":"9fb970a3dc",
    "tags":[
    "frame","step","tests","render","script","blender","city","buildings"
   ],"sections":[
@@ -762,7 +762,7 @@
   ]},
   {"file":
    "playbook-generated.md",
-   "hash":"ade5335336",
+   "hash":"4d2aa70e98",
    "tags":[
    "generated","clips","real","film","grade","layers","shot","text"
   ],"sections":[
@@ -814,7 +814,7 @@
   ]},
   {"file":
    "playbook-product.md",
-   "hash":"8421a5172e",
+   "hash":"fbca87ed31",
    "tags":[
    "product","film","packshots","colour","hero","pack","brand","label"
   ],"sections":[
@@ -924,7 +924,7 @@
   ]},
   {"file":
    "sound-in-blender.md",
-   "hash":"6609ddd709",
+   "hash":"e4e7e36a60",
    "tags":[
    "sound","picture","audio","loudness","ducking","file","blender",
    "music"
@@ -1253,7 +1253,7 @@
   ]},
   {"file":
    "three-d-compositor-handoffs.md",
-   "hash":"9f1f605045",
+   "hash":"331c7e6765",
    "tags":[
    "render","plate","shadow","pass","product","data","nodes","object"
   ],"sections":[
@@ -1507,7 +1507,7 @@
   ]},
   {"file":
    "character-lipsync.md",
-   "hash":"9d704d4171",
+   "hash":"fba3e1552e",
    "tags":[
    "mouth","arabic","lines","voice","cues","s728","english","rhubarb"
   ],"sections":[

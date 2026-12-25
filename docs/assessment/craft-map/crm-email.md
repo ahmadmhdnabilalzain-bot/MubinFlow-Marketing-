@@ -1,6 +1,6 @@
-# Craft map: cro-specialist
+# Craft map: crm-email
 
-Unit M2 (4gt, 4gw). Packs read: `cro-specialist`, `app-marketing`,
+Unit M2 (4gt, 4gw). Packs read: `crm-email`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `industry-playbooks`,
 `measurement`, `platform-specs`, `taste`, `uae-market`.
 

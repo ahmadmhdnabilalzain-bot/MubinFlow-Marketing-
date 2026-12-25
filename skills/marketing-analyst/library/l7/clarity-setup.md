@@ -25,7 +25,7 @@ sessions, not single sessions.
 - Signs: rage clicks, dead clicks, excessive scrolling, quick backs.
 - Heatmaps: read after at least 1,000 views of the page `[judgment]`.
 - Write each finding as page, step, what users did, how many of the
-  sessions watched, and a test idea for the CRO specialist.
+  sessions watched, and a test idea for the Conversion Specialist.
 
 ## Traps
 - Recording a checkout or patient form unmasked.

@@ -241,7 +241,7 @@ Pick the repair by the code and what the shot can lose:
 - V3 weightless motion: name the weight and the surface in the beat;
   if it stays rigid, choose a different model for that shot.
 - V4 fluids, fire, particles: shorten, or composite a real element
-  (compositor pack) rather than regenerate.
+  (compositing pack) rather than regenerate.
 - V6 jump, pop-in, black frame: trim the frames and cut on the
   neighbour; check the first and last 10 frames of every clip.
 - V7 continuity drift: a frame reference and one shared spec line,

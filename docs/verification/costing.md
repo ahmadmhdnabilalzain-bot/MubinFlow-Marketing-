@@ -1,6 +1,6 @@
-# Verification: project-manager
+# Verification: costing
 
-Pack `skills/costing` (agent 28, unit CA1).
+Pack `skills/costing` (unit CA1).
 
 ## What was built
 

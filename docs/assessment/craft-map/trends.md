@@ -1,7 +1,6 @@
-# Craft map: social-media-manager
+# Craft map: trends
 
-Unit M2 (4gt, 4gw). Packs read: `social-media-manager`, `ai-search`,
-`compliance`,
+Unit M2 (4gt, 4gw). Packs read: `trends`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `industry-playbooks`,
 `measurement`, `platform-specs`, `scrapecreators`, `social-listening`,
 `uae-market`.
@@ -98,8 +97,8 @@ missing is stated.
 - Audience and demographic reading: **held**.
   `trends/library/l9/trend-statistics.md` (L9). Was thin.
   `trends/frameworks/fit-and-risk.md`; no who-is-driving-it reading
-- Geography: UAE, emirate and city-level reading: **held**. `trends/
-  library/g11/uae-subcultures.md` (G11). Was thin.
+- Geography: UAE, emirate and city-level reading: **held**.
+  `trends/library/g11/uae-subcultures.md` (G11). Was thin.
 `trends/frameworks/ramadan-hours.md`; no emirate and expatriate-community
   split of a trend
 ### Theory
@@ -116,14 +115,14 @@ missing is stated.
   `trends/library/l9/meme-anatomy.md` (L9). Was thin.
   `trends/frameworks/rights-in-trends.md` covers rights; no meme anatomy
   (template, remix, decay)
-- Subcultures and cultural movements: **held**. `trends/
-  library/g11/uae-subcultures.md` (G11). Was missing. No Emirati and
+- Subcultures and cultural movements: **held**.
+  `trends/library/g11/uae-subcultures.md` (G11). Was missing. No Emirati and
   resident
   subculture mapping (car, fitness, gaming, fashion, food)
 - Fads versus trends versus macro-shifts: **held**.
   `trends/frameworks/trend-life.md`
-- Cultural strategy and cultural codes: **held**. `trends/
-  library/g11/cultural-codes.md` (G11). Was missing. Cultural codes,
+- Cultural strategy and cultural codes: **held**.
+  `trends/library/g11/cultural-codes.md` (G11). Was missing. Cultural codes,
   dominant
   and emergent, are not taught
 - Seasonality and the UAE moments calendar: **held**.
@@ -132,16 +131,16 @@ missing is stated.
 - Ramadan hours, time and media behaviour: **held**.
   `trends/frameworks/ramadan-time.md`,
   `trends/playbooks/ramadan-quarter.md`
-- Sport, entertainment and event moments: **held**. `trends/
-  library/g11/event-moments.md` (G11). Was thin.
+- Sport, entertainment and event moments: **held**.
+  `trends/library/g11/event-moments.md` (G11). Was thin.
 `uae-market/calendar-sport-culture.md`; no event-moment playbook (F1, concerts,
   festivals)
-- Weather, summer and travel rhythms: **held**. `trends/
-  library/g11/event-moments.md` (G11). Was thin. `uae-market/calendar-
+- Weather, summer and travel rhythms: **held**.
+  `trends/library/g11/event-moments.md` (G11). Was thin. `uae-market/calendar-
   fixed.md`;
   no summer-rhythm and travel-peak reading
-- Generational and youth culture: **held**. `trends/
-  library/g11/generations.md` (G11). Was missing. No Gen Z, millennial
+- Generational and youth culture: **held**. `trends/library/g11/generations.md`
+  (G11). Was missing. No Gen Z, millennial
   and
   Emirati-youth culture map
 - Technology and AI trends: **held**. `trends/library/g11/consumer-
@@ -169,8 +168,8 @@ missing is stated.
   `trends/playbooks/when-not-to-follow.md`
 - Brand pile-ons and cancel moments: **held**.
   `trends/playbooks/brand-pile-on.md`
-- Authenticity and brand permission: **held**. `trends/
-  library/g11/cultural-codes.md` (G11). Was thin.
+- Authenticity and brand permission: **held**.
+  `trends/library/g11/cultural-codes.md` (G11). Was thin.
   `trends/frameworks/fit-and-risk.md`; no brand-permission test
 - Competitor and category trend reading: **held**.
   `trends/library/l9/trend-effect-and-category-map.md` (L9). Was thin.
@@ -214,8 +213,8 @@ missing is stated.
 - Search, SEO and AI-search riding of trends: **held**.
   `trends/library/l9/trend-formats-and-paid.md` (L9). Was thin.
   `trends/frameworks/language-and-search.md`; no search-capture playbook
-- Social commerce and live shopping trends: **held**. `trends/
-  library/g11/consumer-trends-uae.md` (G11). Was missing. No live
+- Social commerce and live shopping trends: **held**.
+  `trends/library/g11/consumer-trends-uae.md` (G11). Was missing. No live
   shopping and
   social commerce trend reading
 - Measurement of cultural impact (effie-style): **held**.

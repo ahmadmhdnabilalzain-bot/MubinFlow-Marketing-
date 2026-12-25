@@ -45,7 +45,7 @@ claims record.
    posting account, the paid-partnership label, fit of audience and
    voice, no clash with the client's rivals, and the sound or music
    rights. The client approaches (we sell no influencer work until
-   talent signs up); the analyst never contacts the creator. Done when the
+   talent signs up); the trend watch never contacts the creator. Done when the
    checks are recorded.
 6. Size the make: hours for episode 1 and for each after, the number of
    episodes (3 to start), and who. Done when the make chain fits the

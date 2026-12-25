@@ -1,7 +1,7 @@
-# Scenarios (wave 3 retrieval): business kit designer
+# Scenarios (wave 3 retrieval): business kit
 
 Each scenario gives the agent its full input. The agent answers as the
-business kit designer, with the pack and nothing else. All clients are
+brand identity designer, with the pack and nothing else. All clients are
 fictional.
 
 ## Scenario W3-1: which mail clients show an SVG logo

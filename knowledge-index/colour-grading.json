@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"45b8562b98",
+   "hash":"6235e3a7bd",
    "tags":[
    "reading","looks","grade","playbooks","frameworks","shot","colour",
    "skin"
   ],"sections":[
-   [15,1,"Colourist"],
+   [15,1,"Colour grading"],
    [17,2,"Role in brief"],
    [26,2,"Operating principles"],
    [45,2,"Definition of done"],
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"cc6639914a",
+   "hash":"70956d8318",
    "tags":[
    "supports","title","published","publisher","tier","https","retrieved",
    "itu-r"
@@ -136,7 +136,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"2bbc765e36",
+   "hash":"6161059f88",
    "tags":[
    "warm","colour","skin","grade","look","cent","changes","check"
   ],"sections":[
@@ -160,9 +160,9 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"5f66b60b24",
+   "hash":"788f09783e",
    "tags":[
-   "shot","match","checking","claim","grade","measure","pass","skin"
+   "shot","grade","match","checking","claim","measure","pass","skin"
   ],"sections":[
    [1,1,"Checklist: reviewing a grade or a refusal"]
   ]}
@@ -170,7 +170,7 @@
  {"dir":"examples","files":[
   {"file":
    "grade-pass-rimal.md",
-   "hash":"dc85dcd1fc",
+   "hash":"742a613c89",
    "tags":[
    "cent","skin","shot","crema","face","brightness","full","hero"
   ],"sections":[
@@ -181,13 +181,13 @@
    [66,2,"Consistency"],
    [79,2,"Open issues"],
    [86,2,"Open items"],
-   [91,2,"Hand-off"]
+   [92,2,"Hand-off"]
   ]},
   {"file":
    "grade-pass-sahaab.md",
-   "hash":"0910203ee8",
+   "hash":"e968f5ea21",
    "tags":[
-   "cent","shot","skin","face","grade","look","frames","graded"
+   "cent","shot","skin","face","grade","look","film","frames"
   ],"sections":[
    [1,1,"Grade pass (grade-pass)"],
    [13,2,"Look"],
@@ -196,15 +196,15 @@
    [51,2,"Consistency"],
    [63,2,"Open issues"],
    [73,2,"Open items"],
-   [78,2,"Hand-off"]
+   [79,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"90cb3f8328",
+   "hash":"9124a92aa9",
    "tags":[
-   "arabic","colour","text","grade","type","wall","frame","plate"
+   "arabic","colour","grade","text","type","wall","frame","plate"
   ],"sections":[
    [1,1,"Arabic and bilingual colour"],
    [8,2,"Contrast figure"],
@@ -219,7 +219,7 @@
   ]},
   {"file":
    "cdl-and-lut-discipline.md",
-   "hash":"24f57a448d",
+   "hash":"8fd5cb3185",
    "tags":[
    "space","numbers","look","power","shot","judgment","offset","skin"
   ],"sections":[
@@ -236,7 +236,7 @@
   ]},
   {"file":
    "cinema-and-hdr-finishing.md",
-   "hash":"1d6a579c85",
+   "hash":"14a5e3f831",
    "tags":[
    "cinema","mastering","render","screen","sheet","spec","ceiling","file"
   ],"sections":[
@@ -268,7 +268,7 @@
   ]},
   {"file":
    "generated-footage-faults.md",
-   "hash":"45d8f3ddf1",
+   "hash":"5537800212",
    "tags":[
    "shot","cures","faults","grade","banding","generation","grain","skin"
   ],"sections":[
@@ -340,9 +340,9 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"ed454e4592",
+   "hash":"981285283e",
    "tags":[
-   "masters","file","spec","cinema","film","range","copy","grade"
+   "masters","file","spec","cinema","grade","range","copy","upload"
   ],"sections":[
    [1,1,"Masters and deliverables to spec"],
    [9,2,"Levels and range (all masters)"],
@@ -357,7 +357,7 @@
   ]},
   {"file":
    "measures-and-tolerances.md",
-   "hash":"0a11bc5f9a",
+   "hash":"746f8fcbe9",
    "tags":[
    "cent","range","read","code","judgment","luma","preferred","mired"
   ],"sections":[
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "reading-scopes.md",
-   "hash":"79ced541ed",
+   "hash":"f57ab94dcb",
    "tags":[
    "cent","reading","type","coloured","frame","line","clipping","wall"
   ],"sections":[
@@ -429,7 +429,7 @@
   ]},
   {"file":
    "skin-tone-range.md",
-   "hash":"93b5aeee2a",
+   "hash":"c04fb4a2c9",
    "tags":[
    "skin","face","person","band","degrees","line","move","read"
   ],"sections":[
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "two-engines.md",
-   "hash":"d0ab78da19",
+   "hash":"c29abf299a",
    "tags":[
    "blender","resolve","space","engine","colour","grade","look","same"
   ],"sections":[
@@ -478,7 +478,7 @@
  {"dir":"library/h3","files":[
   {"file":
    "aces-2-output-ids-and-gamut.md",
-   "hash":"43a1ca9675",
+   "hash":"9df2dde88f",
    "tags":[
    "aces","looks","compression","gamut","p3-d65","transforms","output",
    "s35803"
@@ -494,7 +494,7 @@
   ]},
   {"file":
    "aces-transforms.md",
-   "hash":"0d16ca3870",
+   "hash":"4757339d8e",
    "tags":[
    "aces","transform","acescct","acescg","output","rendering","display",
    "encoding"
@@ -508,7 +508,7 @@
   ]},
   {"file":
    "camera-curves.md",
-   "hash":"a51bcca7c4",
+   "hash":"168a673582",
    "tags":[
    "grey","vendor","canon","clip","codes","curve","encoded","stop"
   ],"sections":[
@@ -523,7 +523,7 @@
   ]},
   {"file":
    "chroma-and-illuminants.md",
-   "hash":"f99e8d0eb4",
+   "hash":"4f4a99c665",
    "tags":[
    "colour","mired","edges","grade","light","temperature","tlci","chroma"
   ],"sections":[
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "dolby-vision-and-hdr-trims.md",
-   "hash":"943bcc2e60",
+   "hash":"6b52be2ff1",
    "tags":[
    "trim","s7010","dolby","vision","metadata","nits","hdr10","master"
   ],"sections":[
@@ -677,7 +677,7 @@
   ]},
   {"file":
    "memory-colours.md",
-   "hash":"b91f406d22",
+   "hash":"8e30652fc4",
    "tags":[
    "skin","sand","bands","colours","dunes","look","saturation","foliage"
   ],"sections":[
@@ -767,7 +767,7 @@
   ]},
   {"file":
    "sahaab-hdr-or-sdr-decision.md",
-   "hash":"bed73b1d61",
+   "hash":"f8c64b4425",
    "tags":[
    "screen","skin","nits","chosen","clip","phone","tags","clinic"
   ],"sections":[
@@ -795,7 +795,7 @@
   ]},
   {"file":
    "video-metadata-messages.md",
-   "hash":"fe76235389",
+   "hash":"c7ce427ad0",
    "tags":[
    "dsci","content","flag","s38904","signing","unit","s35806","request"
   ],"sections":[
@@ -809,10 +809,10 @@
  {"dir":"library/m8","files":[
   {"file":
    "alternatives-rejected.md",
-   "hash":"ff91c6d071",
+   "hash":"6fd41322cc",
    "tags":[
    "recording","rejected","entry","look","evidence","reopening","film",
-   "pass"
+   "grade"
   ],"sections":[
    [1,1,"Alternatives rejected: recording the choice in the grad…"],
    [12,2,"When to use"],
@@ -824,9 +824,9 @@
   ]},
   {"file":
    "example-rimal-recut-handoff.md",
-   "hash":"c5a60af188",
+   "hash":"fa3c059026",
    "tags":[
-   "shots","pass","clip","cube","grade","post","hand","house"
+   "shots","pass","clip","cube","grade","post","edition","hand"
   ],"sections":[
    [1,1,"Worked example: Rimal Roastery capsule film, re-cut and…"],
    [10,2,"Brief"],
@@ -856,11 +856,11 @@
   ]},
   {"file":
    "fusion-and-fairlight-touchpoints.md",
-   "hash":"42d47f1658",
+   "hash":"96cfc6f41d",
    "tags":[
-   "fusion","colour","page","grade","composite","sound","ocio","clip"
+   "fusion","grade","colour","page","composite","sound","ocio","clip"
   ],"sections":[
-   [1,1,"Fusion and Fairlight: where a colourist touches them"],
+   [1,1,"Fusion and Fairlight: where a grade touches them"],
    [11,2,"When to use"],
    [22,2,"Fusion"],
    [41,2,"Colour in Fusion"],
@@ -869,7 +869,7 @@
   ]},
   {"file":
    "grade-round-trip.md",
-   "hash":"d84db3cdfd",
+   "hash":"32cda0d612",
    "tags":[
    "clip","grade","timecode","proxy","match","check","file","relink"
   ],"sections":[
@@ -895,7 +895,7 @@
   ]},
   {"file":
    "measure-in-code.md",
-   "hash":"75ca879bf5",
+   "hash":"cf7db834c3",
    "tags":[
    "frame","signalstats","numbers","numpy","read","lavfi","mean",
    "measure"
@@ -923,7 +923,7 @@
   ]},
   {"file":
    "open-colour-tools-stills.md",
-   "hash":"659fe29c8b",
+   "hash":"3191f2ad42",
    "tags":[
    "krita","tools","views","space","stills","colour","looks","works"
   ],"sections":[
@@ -936,7 +936,7 @@
   ]},
   {"file":
    "playbook-grade-handoff-and-qc.md",
-   "hash":"cd4a9aace5",
+   "hash":"4f04e6d31a",
    "tags":[
    "done","grade","clips","playbook","gate","pass","steps","tool"
   ],"sections":[
@@ -950,12 +950,12 @@
   ]},
   {"file":
    "probes-and-profiling.md",
-   "hash":"afcb46da5d",
+   "hash":"90a7e02312",
    "tags":[
-   "probe","read","display","screen","numbers","calibrated","report",
+   "probe","read","display","screen","calibrated","numbers","report",
    "file"
   ],"sections":[
-   [1,1,"Display probes and profiling: what a colourist without …"],
+   [1,1,"Display probes and profiling: what a grade without a pr…"],
    [12,2,"When to use"],
    [23,2,"What a probe is"],
    [47,2,"Ran here"],
@@ -965,7 +965,7 @@
   ]},
   {"file":
    "resolve-node-tree.md",
-   "hash":"a850913833",
+   "hash":"efc5a4b6dd",
    "tags":[
    "node","s10703","layers","inputs","look","mixers","outputs","serial"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "client-review-session.md",
-   "hash":"afc3f8aa71",
+   "hash":"369f40a706",
    "tags":[
    "notes","look","client","record","version","account","asks","chat"
   ],"sections":[
@@ -1092,9 +1092,10 @@
   ]},
   {"file":
    "deliver-for-platforms.md",
-   "hash":"c50d6f6686",
+   "hash":"e795802449",
    "tags":[
-   "platforms","grade","film","check","master","range","limited","editor"
+   "platforms","grade","check","master","range","edit","limited",
+   "exports"
   ],"sections":[
    [1,1,"Playbook: deliver for platforms"],
    [3,2,"Trigger"],
@@ -1110,9 +1111,9 @@
   ]},
   {"file":
    "deliver-hdr-or-not.md",
-   "hash":"9dec91a4f5",
+   "hash":"f083eb7ff8",
    "tags":[
-   "master","grade","platform","shot","clip","film","verified","done"
+   "master","grade","platform","shot","clip","verified","done","film"
   ],"sections":[
    [1,1,"Playbook: deliver HDR or not"],
    [3,2,"Trigger"],
@@ -1130,7 +1131,7 @@
   ]},
   {"file":
    "grade-a-film.md",
-   "hash":"564d272085",
+   "hash":"adf6996e3e",
    "tags":[
    "shots","film","scene","done","grade","hero","every","table"
   ],"sections":[
@@ -1181,9 +1182,9 @@
   ]},
   {"file":
    "hook-and-cover-frame.md",
-   "hash":"a89d1ac307",
+   "hash":"3cee4c643a",
    "tags":[
-   "frame","cover","look","caption","film","read","check","face"
+   "frame","cover","look","caption","read","check","face","first"
   ],"sections":[
    [1,1,"Playbook: make the hook and the cover frame read"],
    [7,2,"Trigger"],
@@ -1220,7 +1221,7 @@
   ]},
   {"file":
    "match-shots.md",
-   "hash":"63905a19c0",
+   "hash":"09a9a3ff82",
    "tags":[
    "match","shots","generated","cent","clip","face","ceiling","reading"
   ],"sections":[
@@ -1278,9 +1279,9 @@
   ]},
   {"file":
    "rework-after-refusal.md",
-   "hash":"8c1763ba43",
+   "hash":"ad860bf7d4",
    "tags":[
-   "refusal","measure","point","shot","director","look","notes","change"
+   "refusal","measure","point","shot","director","look","notes","pass"
   ],"sections":[
    [1,1,"Playbook: rework after a refusal"],
    [3,2,"Trigger"],
@@ -1295,7 +1296,7 @@
   ]},
   {"file":
    "secondary-grading.md",
-   "hash":"f718096a82",
+   "hash":"a6bba63488",
    "tags":[
    "windows","tracking","frame","shot","edge","clean","clips","face"
   ],"sections":[
@@ -1315,7 +1316,7 @@
   ]},
   {"file":
    "skin-and-dress.md",
-   "hash":"46f0908a8a",
+   "hash":"6ab8b4cf4e",
    "tags":[
    "face","window","cloth","band","readings","light","line","cent"
   ],"sections":[
@@ -1337,7 +1338,7 @@
   ]},
   {"file":
    "variants-and-same-day.md",
-   "hash":"fc1f1e75dc",
+   "hash":"2d3af21c3d",
    "tags":[
    "clip","hours","grade","master","check","minutes","look","shots"
   ],"sections":[
@@ -1360,9 +1361,9 @@
   ]},
   {"file":
    "version-and-hand-off.md",
-   "hash":"251cc8b78a",
+   "hash":"e13b47b9cc",
    "tags":[
-   "shot","changed","files","version","pass","edit","film","grade"
+   "shot","changed","files","version","edit","pass","grade","node"
   ],"sections":[
    [1,1,"Playbook: version and hand off"],
    [7,2,"Trigger"],
@@ -1379,9 +1380,9 @@
  {"dir":"templates","files":[
   {"file":
    "grade-pass.md",
-   "hash":"ae950a03cd",
+   "hash":"e83f55fba5",
    "tags":[
-   "shot","space","version","checking","clipped","film","item","list"
+   "shot","space","version","item","checking","clipped","list","pass"
   ],"sections":[
    [1,1,"Template: grade-pass"]
   ]}

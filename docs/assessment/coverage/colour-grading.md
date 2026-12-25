@@ -1,4 +1,4 @@
-# Coverage: film-editor against the senior bar
+# Coverage: colour-grading against the senior bar
 
 Pack: skills/colour-grading/. Bar: docs/assessment/bars/colour-grading.md.
 Paths below are inside the pack. Eval items are in

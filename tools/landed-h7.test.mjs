@@ -7,18 +7,18 @@ import fs from "node:fs";
 import path from "node:path";
 import { flickerIndex } from
   "../skills/generation-specialist/scripts/flicker-index.mjs";
-import { adFit } from "../skills/sound-designer/scripts/ad-fit.mjs";
+import { adFit } from "../skills/sound-design/scripts/ad-fit.mjs";
 import { nonEmpty } from './lib/non-empty.mjs';
 
 const read = (p) => fs.readFileSync(p, "utf8");
 const UNITS = [
-  { pack: "skills/sound-designer", dir: "library/hearing-accessibility",
+  { pack: "skills/sound-design", dir: "library/hearing-accessibility",
     frameworks: ["audio-description", "deaf-and-hard-of-hearing-access",
       "photosensitivity-and-contrast", "accessibility-of-generated-media"],
     playbook: "playbook-described-video",
-    q: ["evals/sound-designer/hearing-accessibility-questions.md"],
+    q: ["evals/sound-design/hearing-accessibility-questions.md"],
     qid: "HA", src: /^## (S74\d\d)$/gm, lo: "S7440", hi: "S7446",
-    map: "sound-designer", held: ["T05"] },
+    map: "sound-design", held: ["T05"] },
 ];
 
 for (const u of UNITS) {
@@ -88,7 +88,7 @@ for (const u of UNITS) {
 }
 
 test("the accessibility topics are each in a file", () => {
-  const d = "skills/sound-designer/library/hearing-accessibility/";
+  const d = "skills/sound-design/library/hearing-accessibility/";
   const need = [
     ["audio-description.md", ["1.2.5", "extended", "ducking", "WebVTT"]],
     ["deaf-and-hard-of-hearing-access.md", ["1.4.7", "20 dB", "sign"]],
@@ -106,7 +106,7 @@ const OTHER = new RegExp("\\b(" + ["Saudi", "Qatar", "Kuwait", "Oman",
   .join("|") + ")\\b");
 
 test("no other country is named in the unit's files", () => {
-  const dirs = ["skills/sound-designer/library/hearing-accessibility"];
+  const dirs = ["skills/sound-design/library/hearing-accessibility"];
   for (const d of dirs) {
     for (const f of fs.readdirSync(d)) {
       const t = read(path.join(d, f));

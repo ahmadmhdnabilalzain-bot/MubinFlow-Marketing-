@@ -50,8 +50,8 @@ queries, tools and limits.
 - A theme from one account's fans only: say so; do not generalise.
 - Comments in Hindi, Urdu or Tagalog: a blind model reader of that language;
   never guess.
-- A complaint that needs a reply: pass to the community manager role;
-  the analyst never replies.
+- A complaint that needs a reply: pass to the reply queue (community
+  pack); the trend watch never replies.
 
 ## Failure modes
 
@@ -67,7 +67,7 @@ English: 19 questions (on products, on price, on whether it hurts), 12
 praise, 8 tag-a-friend, 6 spam, 3 requests for a booking, 2 objections.
 No health claim in the replies. Ideas: an answer reel for "does it
 hurt" (19 questions, 11 on that), for Dr Reem to review; booking
-requests go to Faisal through the community manager. `by Fri 2026-12-18
+requests go to Faisal through the reply queue. `by Fri 2026-12-18
 12:00 Gulf` for the slot idea.
 
 ## Effort

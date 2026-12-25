@@ -75,7 +75,8 @@ export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
   'copywriter', 'generation-specialist', 'web-developer',
   'marketing-strategist', 'account-manager', 'client-onboarding',
   'arabic-editor', 'cro-specialist', 'gulf-reader', 'operations-manager',
-  'project-manager', 'quality-reviewer', 'seo-specialist'];
+  'project-manager', 'quality-reviewer', 'seo-specialist',
+  'managing-director'];
 // Generated design references and the seats that read them: the block
 // list for who builds and judges a page, the post design options for who
 // designs and judges a post.
@@ -198,7 +199,8 @@ function sharedPacks(id, data, root) {
     ...Object.keys(SEAT_REFERENCES)
       .filter((p) => SEAT_REFERENCES[p].includes(id))])];
   // An agent that holds the motion-design pack also gets the studio.
-  if (id === 'motion-design' || shared.includes('motion-design')) {
+  if ((id === 'motion-design' || shared.includes('motion-design'))
+    && !shared.includes(CATALOGUE)) {
     shared.push(CATALOGUE);
   }
   shared.sort();

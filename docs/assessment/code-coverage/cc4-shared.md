@@ -2,7 +2,7 @@
 
 Keys as in `cc4.md` (P = `packages/`, file names omit `.ts`). The
 `costing` pack is not on this branch (it is built on
-`claude/project-manager`); it is not assessed here. Its code (price =
+the costing branch); it is not assessed here. Its code (price =
 five times API cost) is in `cc4.md` under managing-director.
 
 ## compliance

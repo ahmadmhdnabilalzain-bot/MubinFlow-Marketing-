@@ -90,7 +90,7 @@ async function render({ prompt: full, ratio, job, dir, planId,
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ actions: ACTIONS,
     job, step: 'social-picture',
-    role: 'media-generation', planId, checklist: files },
+    role: 'generation-specialist', planId, checklist: files },
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
@@ -140,7 +140,7 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ actions: ACTIONS,
       job, step: `social-picture-${
-      c.step}`, role: 'media-generation', service: 'social-content' },
+      c.step}`, role: 'generation-specialist', service: 'social-content' },
       () => seat(c)));
     const shot = (plan, stage, planId) => {
       // the full prompt is checked against the art direction before any
@@ -203,7 +203,7 @@ async function peoplePicture({ prompt, ratio, job, dir, model, character,
       const seat = orderAsk(claudeAsk, order);
       ask = (c) => withUsage({ actions: ACTIONS,
         job, step: `social-picture-${c.step}`,
-        role: 'media-generation', service: 'social-content' },
+        role: 'generation-specialist', service: 'social-content' },
       () => seat(c));
     }
     // the model and size are the table's, by the final's use (4zm)

@@ -23,8 +23,8 @@ the 20 per cent flag line [judgment], so this client is flagged.
    brief, or a duplicate run. Work in lever order: waste first (retry
    loops, duplicate runs), then cheaper models for simple steps,
    caching, batching; reduce scope or price last.
-4. Send the flag, with the line-by-line method and n, to the Project
-   Manager for a new sheet and to the Managing Director. A price
+4. Send the flag, with the line-by-line method and n, to the Project Manager for
+   a new sheet and to the Managing Director. A price
    changes only by a new sheet.
 5. Show the effect on the client's delivery margin with the formula
    (fees minus delivery cost, over fees), using the real loaded hours.

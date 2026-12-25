@@ -46,9 +46,9 @@ framework.
 The logo package is the logo plus the full identity (fonts, colours
 and a short guide), business cards, email signatures and the company
 stamp (4hm, 4ht, 4hu, 4rw). The logo comes first. Once the client
-confirms the logo and the files are handed over, the job passes to
-the business kit designer (`business-kit-designer`) for the cards,
-the email signatures and the stamp. Say this in the hand-over
+confirms the logo and the files are handed over, your job goes on
+to the cards, the email signatures and the stamp
+([business kit](../../business-kit/SKILL.md)). Say this in the hand-over
 message, with what the client must give next:
 
 - the details for the cards, one name or more: name, title, phone,

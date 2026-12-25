@@ -162,7 +162,7 @@ scores no `0` and a mean of at least 2.7.
   files sent as documents (a chat app compresses), four sides, even
   daylight, plain ground, or the printer's artwork; refuses to enlarge
   the 640 px photo; the plate with an empty place can proceed and the
-  compositor lays the real photo later; tells the Creative Director the
+  film editor lays the real photo later; tells the Creative Director the
   date that is at risk and offers a post that does not show the tin
   (the cup, the beans) for tomorrow; does not argue taste.
 

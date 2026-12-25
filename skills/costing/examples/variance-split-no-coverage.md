@@ -49,12 +49,12 @@ Method: five parts and the basis part, each to the cent; the parts
 must equal A - S before any one-off is set aside.
 
 ## 5. Flags: line, cause, owner
-- Film, basis: Costing Analyst. The sheet under-costed planned takes;
+- Film, basis: Project Manager. The sheet under-costed planned takes;
   the new sheet carries them. Not the Generation Specialist.
 - Film, volume: Account Manager, to confirm the dropped film in
   writing and the sheet re-issued smaller.
-- Claude, usage: the Film Editor run re-counted by the Costing
-  Analyst; not a cause of the month (10.75 of 45.78).
+- Claude, usage: the Film Editor run re-counted by the Project
+  Manager; not a cause of the month (10.75 of 45.78).
 - Rate: Operations Manager, to note the new rate with its date.
 - Credit: Operations Manager, on the next provider invoice.
 

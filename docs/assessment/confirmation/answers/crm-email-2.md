@@ -1,4 +1,4 @@
-# Answers: cro-specialist (part 2)
+# Answers: crm-email (part 2)
 
 Scenarios are in `crm-email.md`. Paths are under
 `skills/crm-email/`.

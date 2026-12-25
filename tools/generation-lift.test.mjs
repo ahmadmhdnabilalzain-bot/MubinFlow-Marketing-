@@ -50,7 +50,7 @@ test('planted: another order, piece or step stays held', () => {
 
 test('planted: wrong words, seat or hand stay held', () => {
   for (const bad of [{ words: 'Do anything' }, { ledger: '4zy' },
-    { agent: 'media-generation' }, { lifted_by: 'lead' }, { date: '' }]) {
+    { agent: 'generation-specialist' }, { lifted_by: 'lead' }, { date: '' }]) {
     assert.equal(rig(bad).ask(), null, JSON.stringify(bad));
   }
 });
@@ -64,7 +64,7 @@ test('an unreadable record counts as used', () => {
 });
 
 test('the second shot of a film is its own step', () => {
-  const r = rig({ step: 'film-2', agent: 'media-generation' });
+  const r = rig({ step: 'film-2', agent: 'generation-specialist' });
   const got = inPiece({ order: 'demo-social-1', piece: 'p1',
     runsDir: path.join(r.dir, 'lifts') }, () => [1, 2, 3].map(() =>
     claimGeneration(r.cfg, { kind: 'film' }, r.dir)));

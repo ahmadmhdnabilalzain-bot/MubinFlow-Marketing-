@@ -10,9 +10,9 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 
 ## Counts
 
-- reachable: 471
+- reachable: 472
 - works: 7
-- cannot-reach: 7
+- cannot-reach: 6
 
 ## Gaps
 
@@ -26,17 +26,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   logo-designer/start/make-picture
   size M: media_make is closed to the logo designer
 - business-kit
-  business-kit-designer/start/make-picture
+  logo-designer/start/make-picture
   size M: media_make is closed to this role
 - business-kit
-  business-kit-designer/start/brand-files
+  logo-designer/start/brand-files
   size S: brand_kit lists the graphic designer only
 - brand-guidelines
   creative-director/start/brand-files
   size S: brand_kit lists the graphic designer only
-- trend-watch
-  trend-analyst/start/public-data
-  size S: public_read does not list the trend analyst
 
 ## account-manager
 
@@ -176,17 +173,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - assessment-arabic start: read-web
   web_read: reachable
 
-## business-kit-designer
-
-- business-kit start: read-docs
-  artifact_read: reachable
-- business-kit start: write-doc
-  artifact_submit: reachable
-- business-kit start: brand-files
-  brand_kit: cannot-reach (gap)
-- business-kit start: make-picture
-  media_make/media_render: cannot-reach (gap)
-
 ## client-onboarding
 
 - client-brief start: read-docs
@@ -232,41 +218,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - client-brief loop-intake-chat: write-doc
   artifact_submit: reachable
 
-## colourist
-
-- grade-pass start: read-docs
-  artifact_read: reachable
-- grade-pass start: write-doc
-  artifact_submit: reachable
-- grade-pass start: finish-film
-  film_finish: reachable
-- grade-pass start: see-made
-  site_look: reachable
-
-## community-manager
-
-- community-rules start: read-docs
-  artifact_read: reachable
-- community-rules start: write-doc
-  artifact_submit: reachable
-- engagement-log start: read-docs
-  artifact_read: reachable
-- engagement-log start: write-doc
-  artifact_submit: reachable
-- engagement-log start: reply
-  reply_send+comment_moderate: reachable
-
-## compositor
-
-- composite-pass start: read-docs
-  artifact_read: reachable
-- composite-pass start: write-doc
-  artifact_submit: reachable
-- composite-pass start: finish-film
-  film_finish: reachable
-- composite-pass start: see-made
-  site_look: reachable
-
 ## copywriter
 
 - assessment-copy start: read-docs
@@ -291,13 +242,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   web_read: reachable
 - website-copy start: check-copy
   artifact_check: reachable
-
-## costing-analyst
-
-- cost-model start: read-docs
-  artifact_read: reachable
-- cost-model start: write-doc
-  artifact_submit: reachable
 
 ## creative-director
 
@@ -379,10 +323,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   web_read: reachable
 - website-concept start: see-web
   web_capture+site_look: reachable
-- website-concept sign-off: read-docs
-  artifact_read: reachable
-- website-concept sign-off: verdict
-  signoff_decide: reachable
 - concept-cards start: read-docs
   artifact_read: reachable
 - concept-cards start: write-doc
@@ -434,7 +374,7 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - business-kit sign-off: judge-made
   artifact_read: reachable
 
-## crm-email-specialist
+## cro-specialist
 
 - assessment-lifecycle start: read-docs
   artifact_read: reachable
@@ -454,9 +394,6 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_submit: reachable
 - lifecycle-report start: platform-figures
   platform_read: reachable
-
-## cro-specialist
-
 - assessment-conversion start: read-docs
   artifact_read: reachable
 - assessment-conversion start: write-doc
@@ -495,6 +432,30 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - rough-cut start: finish-film
   film_finish: reachable
 - rough-cut start: see-made
+  site_look: reachable
+- grade-pass start: read-docs
+  artifact_read: reachable
+- grade-pass start: write-doc
+  artifact_submit: reachable
+- grade-pass start: finish-film
+  film_finish: reachable
+- grade-pass start: see-made
+  site_look: reachable
+- sound-pass start: read-docs
+  artifact_read: reachable
+- sound-pass start: write-doc
+  artifact_submit: reachable
+- sound-pass start: finish-film
+  film_finish: reachable
+- sound-pass start: see-made
+  site_look: reachable
+- composite-pass start: read-docs
+  artifact_read: reachable
+- composite-pass start: write-doc
+  artifact_submit: reachable
+- composite-pass start: finish-film
+  film_finish: reachable
+- composite-pass start: see-made
   site_look: reachable
 - video-deliverable start: read-docs
   artifact_read: reachable
@@ -596,6 +557,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   media_make/media_render: cannot-reach (gap)
 - logo-routes start: see-made
   site_look: reachable
+- business-kit start: read-docs
+  artifact_read: reachable
+- business-kit start: write-doc
+  artifact_submit: reachable
+- business-kit start: brand-files
+  brand_kit: cannot-reach (gap)
+- business-kit start: make-picture
+  media_make/media_render: cannot-reach (gap)
 
 ## managing-director
 
@@ -622,6 +591,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
 - usage-report sign-off: read-docs
   artifact_read: reachable
 - usage-report sign-off: verdict
+  signoff_decide: reachable
+- website-concept sign-off: read-docs
+  artifact_read: reachable
+- website-concept sign-off: verdict
   signoff_decide: reachable
 - proposal start: read-docs
   artifact_read: reachable
@@ -935,6 +908,10 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_submit: reachable
 - website-launch start: ask-release
   release_request: reachable
+- cost-model start: read-docs
+  artifact_read: reachable
+- cost-model start: write-doc
+  artifact_submit: reachable
 - service-plan start: read-docs
   artifact_read: reachable
 - service-plan start: write-doc
@@ -1012,6 +989,14 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   artifact_read: reachable
 - video-brief start: write-doc
   artifact_submit: reachable
+- trend-watch start: read-docs
+  artifact_read: reachable
+- trend-watch start: write-doc
+  artifact_submit: reachable
+- trend-watch start: read-web
+  web_read: reachable
+- trend-watch start: public-data
+  public_read: reachable
 - publishing-log start: read-docs
   artifact_read: reachable
 - publishing-log start: write-doc
@@ -1026,28 +1011,16 @@ Do not edit. Source: org/step-needs.json, the runner's tool rules.
   social_report: reachable
 - social-report start: platform-figures
   platform_read: reachable
-
-## sound-designer
-
-- sound-pass start: read-docs
+- community-rules start: read-docs
   artifact_read: reachable
-- sound-pass start: write-doc
+- community-rules start: write-doc
   artifact_submit: reachable
-- sound-pass start: finish-film
-  film_finish: reachable
-- sound-pass start: see-made
-  site_look: reachable
-
-## trend-analyst
-
-- trend-watch start: read-docs
+- engagement-log start: read-docs
   artifact_read: reachable
-- trend-watch start: write-doc
+- engagement-log start: write-doc
   artifact_submit: reachable
-- trend-watch start: read-web
-  web_read: reachable
-- trend-watch start: public-data
-  public_read: cannot-reach (gap)
+- engagement-log start: reply
+  reply_send+comment_moderate: reachable
 
 ## web-developer
 

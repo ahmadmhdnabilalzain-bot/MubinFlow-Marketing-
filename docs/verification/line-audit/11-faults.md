@@ -212,7 +212,7 @@ not edited. Faults to mend at source:
 - Same file CM10: cover "until morning", window unstated. Now: 15 minutes at
   any hour. Why: settled comments and DMs.
 - docs/standards/skill-matrix-compositing.md K01, K03: a "senior" and "two
-  film editors" judge, and "a person does it". Now: model readers, and no
+  compositing artists" judge, and "a person does it". Now: model readers, and no
   tool of ours does it. Why: 4er, no person in the loop. Packs:
   `playbooks/brief-the-desk.md`, `frameworks/who-does-the-work.md` in
   `skills/compositing/` still hand work to a person: to check.
@@ -369,15 +369,3 @@ not edited. Faults to mend at source:
 - docs/standards/product-policy-8.md line 192: said: "Needs: website-concept,
   arabic-brand-sheet"; now: "arabic-brand-sheet (piece-carries-arabic)"; why:
   Ruling 2; mended in org/lifecycle/production.json.
-- docs/standards/skill-matrix-compositing.md
-  line 38: said "a film editor panel"; now says "a compositing panel": the
-  panel was a panel of the craft, not the seat.
-- docs/standards/skill-matrix-compositing.md
-  line 40: said "A desk film-editor"; now says "A desk compositing tool": a
-  tool, not the seat.
-- docs/standards/skill-matrix-compositing.md
-  line 165: said "a leading desk film-editor"; now says "a leading desk
-  compositing package": a tool, not the seat.
-- docs/standards/skill-matrix-film-editor.md
-  line 522: said "stays with the `film-editor`"; now says "stays with the
-  sound design pack": the seat cannot hand a task to itself.

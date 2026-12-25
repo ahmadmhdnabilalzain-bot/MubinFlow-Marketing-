@@ -15,7 +15,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 
 - Client: <client name>
 - Version: v<n>, <YYYY-MM-DD>
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
 - Built from: `brand-guidelines` v<n>, `arabic-brand-sheet` v<n>,
@@ -93,7 +93,8 @@ rule.
 |---|---|---|
 
 Rows: each reply class not yet agreed, each keyword review, the
-quarterly review date, each FAQ line still to be dated.
+quarterly review date, each FAQ line still to be dated. Your own next
+step, carrying the FAQ lines and pinned comments into posts, goes here.
 
 ## Hand-off
 
@@ -102,5 +103,5 @@ quarterly review date, each FAQ line still to be dated.
 
 Rows:
 - `account-manager`: prepare the rules for release.
-- `social-media-manager`: carry the FAQ lines and pinned comments.
+
 ```

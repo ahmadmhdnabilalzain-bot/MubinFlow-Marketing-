@@ -3,7 +3,7 @@
 Same caveats as part 1.
 
 =====================================================================
-3. SOCIAL MEDIA MANAGER
+3. Community
 =====================================================================
 Job: answers the client's audience (comments, DMs, reviews) in Arabic, English
 and mixed writing; makes community-rules and engagement-log; reports to the

@@ -1,4 +1,4 @@
-# Questions (bar): trend-analyst
+# Questions (bar): social-media-manager
 
 ### QB1
 What must every call end in, even watch and pass? A "by" or re-read

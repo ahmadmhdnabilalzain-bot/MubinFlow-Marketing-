@@ -70,14 +70,14 @@ the second page.
 Capability: agent and tool: verdict.
 
 - Event recap reel, beat cuts, 30-45 s (theirs run 6-16 s):
-  film-editor: Close
-- 3D screen mall stunt look: film-editor, generation-specialist: Gap
+  film-editor, compositing: Close
+- 3D screen mall stunt look: compositing, generation-specialist: Gap
 - Whip-pan and speed-ramp edit: film-editor: Close
 - Crowd scenes as AI characters: generation-specialist: Gap
 - Staged athlete portrait carousel: graphic-designer, Nano Banana 3:
   Close
 - Text-gag skit with piano: film-editor, copywriter: Close
-- Arabic type on screen: film-editor, arabic-editor: Close
+- Arabic type on screen: compositing, arabic-editor: Close
 - English caption copy: copywriter: Can today
 
 What closes each Gap or Close:
@@ -85,7 +85,7 @@ What closes each Gap or Close:
 - Event reel: needs real clips or a believable generated crowd; one star plus
   a crowd with continuity is not proven.
 - 3D mall stunt: a compositing job on real footage; the app can plan it, a
-  film editor pass is untested at this level.
+  compositing artist pass is untested at this level.
 - Arabic type: a real check by the Arabic editor and the viewer pass; a run on
   a test set closes it.
 

@@ -1,4 +1,4 @@
-# Scenarios E1R2: terms, level scripts, sign-offs (sound designer)
+# Scenarios E1R2: terms, level scripts, sign-offs (film editor)
 
 Each scenario gives the full input. The agent has only the pack. All
 clients are fictional. Pass is by method and file opened, not by wording.

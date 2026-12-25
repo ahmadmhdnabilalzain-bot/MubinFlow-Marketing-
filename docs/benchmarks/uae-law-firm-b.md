@@ -86,12 +86,12 @@ records hold all 24 pictures). Reference account, not a client.
   arabic-editor; no agent checks Russian: say so, and the client
   approves that wording. Close: Cyrillic review is unproven.
 - Skyline and courtroom composites. generation-specialist (image)
-  and film-editor. Close.
+  and compositing. Close.
 - Portraits of the partners. Gap if generated: they must be real
   photographs; generation could only retouch or relight them.
 - Reels for this account type. None exist here; the app should
   add them: a lawyer clip with captions (film-editor) and a
-  quick animated card (film-editor). Close.
+  quick animated card (compositing). Close.
 - Volume: four posts a week for months. social-media-manager,
   with approvals. Close: depends on the client's approval speed.
 

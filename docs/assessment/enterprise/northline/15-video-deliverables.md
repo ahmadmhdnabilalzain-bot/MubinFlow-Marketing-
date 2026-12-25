@@ -1,7 +1,7 @@
 # Video deliverables: production specs
 
-Step: batch. Producers: film-editor
- (the media makers) with the generation-specialist for
+Step: batch. Producers: film-editor, colour-grading, sound-design,
+compositing (the media makers) with the generation-specialist for
 background assets. Reviewer: quality reviewer. Signer: creative
 director then account manager. Version 1. Nothing is generated and no
 credit is spent: these are production specs and cost lines. Blocked

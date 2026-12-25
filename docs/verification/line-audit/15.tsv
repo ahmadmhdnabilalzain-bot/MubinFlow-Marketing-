@@ -1,5 +1,5 @@
 skills/blender/eevee-and-layer-settings.md	190	5e55e1790d37	f7177c3819ae	1	Set EEVEE samples, shadows and view layers from measured tables
-skills/blender/effect-and-modifier-reference.md	299	7271a337f6b6	51e93cdeb7dc	1	Look up modifier and film-editor effect names and inputs
+skills/blender/effect-and-modifier-reference.md	299	7271a337f6b6	51e93cdeb7dc	1	Look up modifier and compositing effect names and inputs
 skills/blender/encoding-and-colour-settings.md	161	bddc39027732	-	0	Set encoder, pixel format and colour tags for Blender output
 skills/blender/engine-support.md	97	ef31889d13be	cf43dcefd595	2	See which edits the engine builds and which need Blender
 skills/blender/headless-troubleshooting.md	153	56fe5cd13085	-	0	Diagnose a Blender run that fails without a screen

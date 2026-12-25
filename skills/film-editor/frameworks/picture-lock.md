@@ -22,11 +22,11 @@ composite passes start from it and run side by side.
 
 ## What the passes may rely on
 
-- The `colourist` grades per shot, so a shot's id and its frames do not
+- The grade pass works per shot, so a shot's id and its frames do not
   move. A change of one shot's length is allowed only if no neighbour moves.
-- The `sound-designer` builds the mix against the length and the grid. A
+- The sound pass builds the mix against the length and the grid. A
   one-frame change moves every sound after it.
-- The `compositor` works on named shots and frame ranges.
+- The composite pass works on named shots and frame ranges.
 
 ## Allowed after the lock
 
@@ -60,8 +60,8 @@ reserved, how long. See [change after lock](../playbooks/change-after-lock.md).
 ## Failure modes
 
 - Locking to meet a schedule and reopening for every comment.
-- A "small" trim in the sound pass that moves picture: the sound
-  designer never changes picture; asks for a new version.
+- A "small" trim in the sound pass that moves picture: the
+  sound pass never changes picture; cut and sign a new version.
 - Locking before the voice and music assets are accepted: the cut then
   has to move to them.
 - A lock with no frame list: the passes cannot find the shots.

@@ -73,7 +73,7 @@ export async function renderPeople({ model, size, prompt, ratio, uploads,
     references: [], planId, checklist: files,
     ...(d.http ? {} : { jobs: paidJobsDir() }) };
   const got = await u.withUsage({ actions: ACTIONS, job, step,
-    role: 'media-generation',
+    role: 'generation-specialist',
     service: 'social-content', planId, checklist: files },
   () => (d.run ?? m.runFalOp)(ctx, op));
   if (got.ok === false) throw new Error(got.message);

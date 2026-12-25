@@ -6,7 +6,7 @@ Verified: 2026-12-06
 
 The last step of any insert: after place, track and light, make it the
 same material as the plate. Not the grade: the film's look is the
-Colourist's.
+grade pass's.
 
 ## Grain and noise
 
@@ -89,10 +89,10 @@ unsharpened original.
   just noticeable difference [S32]. [judgment] A warm lamp makes a
   green label read olive: that is the light and passes; a green that
   has gone olive after the light is divided out fails.
-- A compositor corrects with a simple, recorded transform; a grade
+- A composite corrects with a simple, recorded transform; a grade
   can be written as ASC CDL: slope, offset and power per channel, and
   saturation, with `out = (in x slope + offset) ^ power` [S8]. Give the
-  numbers in the pass so the Colourist can place them.
+  numbers in the pass so the grade pass can place them.
 
 ## Bit depth and banding
 

@@ -1,7 +1,7 @@
-# Verification note: film-editor
+# Verification note: sound-design
 
 Pack `skills/sound-design/`, evals `evals/sound-design/`. Branch
-`claude/pack-film-editor`. Part K4 of
+`claude/pack-sound-design`. Part K4 of
 `docs/briefs/p-roster-eight-agents.md`.
 
 ## What was built
@@ -63,7 +63,7 @@ Pack `skills/sound-design/`, evals `evals/sound-design/`. Branch
 
 ## What remains
 
-- Part R must add the `film-editor` row to `org/packs.json` and the
+- Part R must add the `sound-design` row to `org/packs.json` and the
   `sound-pass` artifact with its consumers.
 - Examples show measured values for a fictional client; no sound in
   this pack has been heard.

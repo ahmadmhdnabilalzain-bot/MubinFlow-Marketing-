@@ -53,7 +53,7 @@
 - skills/film-editor/frameworks/reading-time.md line 65: said nothing can time
   words; the repository holds a Scribe transcription call with word times.
 - skills/film-editor/frameworks/cinema-master-route.md line 36: said our
-  film-editor measures with a Leq(m) meter; none is in the repository (the
+  sound-design measures with a Leq(m) meter; none is in the repository (the
   sound pack measures on the stage's meter).
 - skills/film-editor/library/h4/avid-and-frameio.md line 12: offered to set a
   Frame.io review route; we hold no seat and a new paid tool needs the owner.

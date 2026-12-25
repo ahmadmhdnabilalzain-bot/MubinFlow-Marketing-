@@ -107,7 +107,7 @@ One line a fault: file, line after mending, said, now, why.
   agency steps.
 - skills/sound-design/library/sound-craft/synthesis-and-sample-sources.md
   line 10: said: "or as a patch sheet for a person."; now: "or as a patch
-  sheet for the client's own film editor."; why: no person works inside
+  sheet for the client's own sound-design."; why: no person works inside
   agency steps.
 - skills/sound-design/library/sound-craft/synthesis-and-sample-sources.md
   line 67: said: "They are listed so a person can choose"; now: "They are

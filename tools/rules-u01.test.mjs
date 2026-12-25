@@ -31,7 +31,7 @@ const OLD_BRIEFS = new Set([
   'README', 'account-manager', 'ai-search', 'build-in-code',
   'client-onboarding', 'code-coverage', 'compliance-findings', 'compliance',
   'copywriter', 'corrections-2026-12-06', 'creative-director',
-  'crm-email-specialist', 'cro-specialist', 'ecommerce',
+  'crm-email', 'cro-specialist', 'ecommerce',
   'final-round-2026-12-06', 'graphic-designer', 'industry-playbooks',
   'links-unit-2', 'managing-director', 'marketing-analyst',
   'marketing-strategist', 'measurement', 'operations-manager', 'p-common',
@@ -453,7 +453,7 @@ test('4je: a role pack names only tools its agent may call', () => {
   const plant = [{ f: 'skills/copywriter/x.md', t: 'Run `reply_send` now.' }];
   assert.deepEqual(callerProblems('copywriter', plant, table),
     ['skills/copywriter/x.md:1 reply_send']);
-  plant[0].t = 'The community manager runs `reply_send`.';
+  plant[0].t = 'The social media manager runs `reply_send`.';
   assert.deepEqual(callerProblems('copywriter', plant, table), []);
 });
 

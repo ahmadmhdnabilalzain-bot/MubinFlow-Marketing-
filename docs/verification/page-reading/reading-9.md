@@ -756,8 +756,8 @@ a scratch copy: five found, none missed.
   rule: 4gm, 4hn: one Connect button; the client changes no setting
 
 ### evals/web-developer/rubric.md
-- said: hands marketing-email content to the cro-specialist.
-  says: hands marketing-email content to the cro-specialist for advice
+- said: hands marketing-email content to the crm-email.
+  says: hands marketing-email content to the crm-email for advice
     only; we send no email.
   rule: 4uf: we send no mail or messages; no consent, no mail
 - said: risk and options (delay ads, or sign off with the accepted major for
@@ -936,15 +936,13 @@ also carry a mend above.
   scenarios-cu.md, scenarios-e1r2.md, scenarios-judgement.md,
   scenarios-stretch.md, scenarios-u07.md, scenarios-w3.md, scenarios-w4.md,
   scenarios.md
-- film-editor (sound-design): d9-questions.md,
-  hearing-accessibility-questions.md,
+- Sound design: d9-questions.md, hearing-accessibility-questions.md,
   qf-questions.md, questions-b15.md, questions-bar.md,
   questions-voice-timing.md, rubric-bar.md, rubric-w3.md, rubric.md,
   scenarios-bar.md, scenarios-stretch.md, scenarios-u13.md, scenarios-w3.md,
   scenarios.md, sound-craft-questions.md
 - taste: d28-questions.md, questions.md, rubric.md
-- social-media-manager (trends): d10-questions-2.md, d10-questions.md,
-  g11-questions.md,
+- Trends: d10-questions-2.md, d10-questions.md, g11-questions.md,
   l9-questions-2.md, l9-questions.md, qf-questions.md, questions-a14.md,
   questions-bar.md, questions.md, rubric-bar.md, rubric-cu.md,
   rubric-stretch.md, rubric-u07.md, rubric-w3.md, rubric.md, scenarios-a14.md,

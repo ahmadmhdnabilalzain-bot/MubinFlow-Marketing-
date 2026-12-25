@@ -1,4 +1,4 @@
-# Scenarios: community-manager
+# Scenarios: community
 
 Each scenario gives the full input. The agent has only the pack.
 

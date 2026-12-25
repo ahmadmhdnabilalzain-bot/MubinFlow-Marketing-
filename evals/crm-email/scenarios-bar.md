@@ -1,7 +1,7 @@
-# Scenarios (bar): crm-email-specialist
+# Scenarios (bar): crm-email
 
 Each scenario gives the agent its full input. The agent answers as the
-Email, CRM and Automation Specialist, using only its pack. Numbers 19 to 26
+Conversion Specialist, using only its pack. Numbers 19 to 26
 repeat some in `scenarios.md`; these are scored by `rubric-bar.md`.
 
 ## Scenario 19: a keyword funnel on a viral reel

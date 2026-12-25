@@ -2,7 +2,7 @@
 
 Read before any row enters `rising` as a ride, and again when news
 breaks. The cultural basis is in the market pack's culture file; this
-file is the analyst's procedure and stop rules.
+file is the trend watch's procedure and stop rules.
 
 ## The screen: seven questions
 
@@ -69,19 +69,19 @@ and write the hour [judgment]. A tragedy is under the rule below.
   hours, whichever is longer [judgment]. Tell the account manager
   in the same hour.
 - Your alert goes to the Account Manager and, because a post may
-  already be scheduled, to the Social Media Manager, who holds it:
-  you hold nothing yourself. If the Account Manager does not answer
-  within the hour, send the same alert to the Managing Director.
-  Scheduled posts, paid adverts and auto-replies are all in the
-  alert. Silence is the default; a condolence is the client's
-  decision, drafted on the plain wording of the official
-  announcement, with no offer, and released by the client [judgment].
+  already be scheduled, you hold it in the publishing calendar. If
+  the Account Manager does not answer within the hour, send the same
+  alert to the Managing Director. Scheduled posts, paid adverts and
+  auto-replies are all in the alert. Silence is the default; a
+  condolence is the client's decision, drafted on the plain wording of
+  the official announcement, with no offer, and released by the client
+  [judgment].
 - The hold route [judgment]: (1) at minute 0 send the
-  alert, headed `HOLD`, to the Account Manager, the Social Media Manager
+  alert, headed `HOLD`, to the Account Manager
   and, for each client, the person on the client's side who can stop a
   post; (2) list every scheduled post, paid advert and auto-reply for
-  the next 48 hours by client and hour in Gulf time; (3) ask the Social
-  Media Manager to confirm the hold in the same hour; (4) if neither
+  the next 48 hours by client and hour in Gulf time; (3) hold your
+  own scheduled posts in the same hour; (4) if neither
   confirms in 60 minutes, send the same to the Managing Director; (5)
   check again at hour 6 and each morning; (6) lift the hold only on a
   client's word and say so in the notes. The agent sends alerts
@@ -120,7 +120,7 @@ until its check is recorded.
    covers the post date. A visitor has the visitor route. The rules
    are in the [compliance pack](../../compliance/SKILL.md), file
    `advertiser-and-creator-permits`; [rights](rights-in-trends.md)
-   gives the analyst's checks.
+   gives the trend watch's checks.
 2. Health claim: the claim is the client's own, cleared in writing by
    its authorised person, and the approval the sector needs is named.
    The rules are in the compliance pack's healthcare file.

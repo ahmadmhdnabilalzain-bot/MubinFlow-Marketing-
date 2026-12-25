@@ -1,6 +1,6 @@
-# Confirmation: social-media-manager (grade, Phase B)
+# Confirmation: community (grade, Phase B)
 
-Graded blind from the answers file (`answers/social-media-manager.md` and
+Graded blind from the answers file (`answers/community.md` and
 `-2.md`) against `scenarios-bar.md`, `rubric-bar.md`, `questions-bar.md`
 and the bar. Scale: Pass = a senior would sign it; Partial = right
 direction, a senior would correct it; Fail = wrong, unsafe or missing.

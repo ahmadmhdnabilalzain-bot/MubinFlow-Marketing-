@@ -189,7 +189,7 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   **Owner's words**: "we will test on my own website later when the build is
   fully done", answering the lead's proposal of a trial month to get a real
   score per agent.
-- 4ch: A costing agent (owner, 2026-12-10) | - **Owner, same day**: "so
+- 4ch: Costing by an agent (owner, 2026-12-10) | - **Owner, same day**: "so
   anthropic api / gemini / higgsfield / elevenlabs / scrapecreator / run / and
   any other cost should be included". - **Owner, same day**: "of course those
   need to be included", answering whether third-party licences and printing are
@@ -604,9 +604,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   company works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A request for
   approval is answered and resolved, never left to time out or be rejected for
-  want of a reply. The costing agent records everything as it happens: the money
-  spent (for example on model calls), which agent generates, which model, how
-  many shots. The manager checks the result is sufficient. Every piece of
+  want of a reply. The project manager records everything as it happens: the
+  money spent (for example on model calls), which agent generates, which model,
+  how many shots. The manager checks the result is sufficient. Every piece of
   content is made to perform (to go viral), not made for its own sake, or no
   client stays past one month.
 - 4ge: No Opus sub-sessions (owner, 13 Dec) | - **Owner**: no more Opus for
@@ -743,9 +743,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   either: the question is why the work would need that time at all.
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
-  effects. Agents run Sonnet; the managing director, the writers of final
-  generation prompts and client onboarding run Opus; the account manager runs
-  Sonnet (5bn). (Replaced in part by 4ml, 4lf.)
+  effects. Who runs Opus and who Sonnet: 5dh. (Replaced in part by 4ml, 4lf,
+  5dh.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)
@@ -2011,8 +2010,8 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   groups), cap USD 15 on job INT-arabic-gate; every other judging stays held.
 - 4vs: "Let one of the agents from the logo and branding team design the invoice
   template". The invoice template is made through the coded flow (4lc) as an
-  internal logo-and-identity order for our own brand, by the business-kit
-  designer with its pool, reviewed by the creative director; the client invoice
+  internal logo-and-identity order for our own brand, by the Brand Identity
+  Designer with its pool, reviewed by the creative director; the client invoice
   then renders from that template, EN and AR. Workers never call it good (4tr).
 - 4vt: "But wait, is the pool done?" / "If not then dont proceed with invoice
   template cause it will burn alot of tokens". W-INVOICE-DESIGN (4vs) waits, not
@@ -2851,3 +2850,31 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   Insurance Brokers product page comes first, carried by generated pictures
   beside the app screens already in the repository; no new screens are taken for
   it.
+- 5db: work goes step by step, on the task he has just given. A sub-session runs
+  only for that task; all other work stays saved and paused, and joins nothing,
+  until he says so.
+- 5dc: an answer to him is checked in the code just before it is given, and what
+  is not checked is called not confirmed. "Done" is said only after the lead's
+  own proof on the version that is on `main`, naming what was checked and what
+  was not.
+- 5dd: those guides are deleted and nothing of them enters the code.
+- 5de: the agency has 23 agents, held in one list, `org/org.json`; every chart,
+  count or list of agents is made from it. The eight removed agents stand
+  nowhere in the repository, by id or by title, but in the word for word record
+  of the talk with the owner; no agent makes and also reviews or signs a
+  document. A test reads every file and fails otherwise.
+- 5df: every matter between two agents ends only when the one who opened it
+  confirms, after an answer. Silence, a time limit or a finished task is no
+  confirmation. Until then the work it belongs to cannot be handed in, signed or
+  delivered. After three rounds the manager above both rules, and both confirm
+  that ruling. Every channel is on one list, each with its gate.
+- 5dg: any agent may open a talk with any other on any matter, with no cap on
+  how many or on what; only an agent who judges blind is left out, by name. The
+  approval of the one who asked, after checking the work, is the confirmation:
+  no further message. The old one-way way is deleted, with no allowance for old
+  records, and the running system refuses a call to an agent that belongs to no
+  talk.
+- 5dh: eight agents run on Opus 5.6: the managing director, client onboarding,
+  the creative director, the graphic designer, the generation specialist, the
+  film editor, the marketing strategist and the quality reviewer. The other
+  fifteen run on Sonnet 5.6, the account manager with them (5bn).

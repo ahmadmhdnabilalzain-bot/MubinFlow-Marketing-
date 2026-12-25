@@ -19,7 +19,7 @@ reviewer; this file covers what the grade can touch.
   phone at arm's length.
 - Grain does not make pores. The true cure is texture from a better
   source: a retake at native resolution without a smoothing upscale, or
-  a skin-texture plate from the compositor.
+  a skin-texture plate from your composite pass.
 - If it stays waxy: refuse the shot to the generation specialist with
   the sample; a stronger grade only paints over it.
 

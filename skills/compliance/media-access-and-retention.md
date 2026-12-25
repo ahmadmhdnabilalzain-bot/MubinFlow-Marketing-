@@ -198,7 +198,7 @@ keep a client's customer data "for reference".
 ## 9. Worked example (fictional)
 
 Rimal Roastery is shooting a Ramadan range for release on a set date
-under embargo. Layla wants her cousin, a freelance colourist, to see
+under embargo. Layla wants her cousin, a freelance grading artist, to see
 the cut.
 1. Level 2 item. The cousin gets a written confidentiality term for the
    range and the period, then a named review link, a watermarked proxy
@@ -208,7 +208,7 @@ the cut.
    its preview stay as long as the operator's setting says; the three
    releases, the licence rows, the claims log and the check report stay
    for the content's live period plus 12 months.
-3. The colourist is removed on delivery day and the link is switched
+3. The grading artist is removed on delivery day and the link is switched
    off. Omar signs the close-out list.
 
 Guidance for marketers, not legal advice. On a matter of law the system

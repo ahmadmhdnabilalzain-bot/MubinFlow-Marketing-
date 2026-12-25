@@ -39,9 +39,10 @@ Files in this folder:
   `brand-guidelines` needs `marketing-strategy` and `research-dossier`;
   `creative-brief` needs both of those too; `change-order` needs
   `roadmap-90d`; `project-plan` needs six always artifacts.
-- **Agents** (`org/org.json`): 28 agents. The web developer
+- **Agents** (`org/org.json`): The web developer
+
   reports to the operations manager; the graphic designer to the
-  creative director. There is no logo designer and no company profile
+  creative director. There is no Brand Identity Designer and no company profile
   agent.
 - **Release** (`org/release-policy/*.json`, `docs/standards/
   hand-offs.md` s1, s2): sign-off is an agent's gate; client approval

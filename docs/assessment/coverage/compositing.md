@@ -1,4 +1,4 @@
-# Coverage: film-editor against its senior bar
+# Coverage: compositing against its senior bar
 
 Bar: `docs/assessment/bars/compositing.md` (25 bullets, in its order).
 Paths are under `skills/compositing/` unless stated; "evals" is

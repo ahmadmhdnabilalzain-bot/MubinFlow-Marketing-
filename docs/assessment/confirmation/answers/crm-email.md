@@ -1,4 +1,4 @@
-# Answers: cro-specialist
+# Answers: crm-email
 
 Answered as the Conversion Specialist, from
 `agents/cro-specialist/agent.md` and the pack it routes to. No
@@ -84,7 +84,7 @@ WhatsApp or email need their own opt-in. Promotions only 09:00 to 18:00
 Gulf time (working rule). Health or tax detail does not go into marketing
 tools.
 
-Who: social media manager (post and moderation), a person
+Who: social media manager (post), community (moderation), a person
 builds and tests the 12 cases, Dr Reem approves text, the client releases.
 Capacity: comments / 750 an hour, and human minutes for hand-overs.
 

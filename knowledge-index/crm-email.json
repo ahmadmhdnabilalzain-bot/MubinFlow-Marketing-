@@ -2,20 +2,20 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"6566322376",
+   "hash":"703d58ac8f",
    "tags":[
    "read","frameworks","playbook","reporting","send","flows","email",
    "rules"
   ],"sections":[
-   [14,1,"Email, CRM and Automation Specialist"],
+   [14,1,"Email, CRM and automation"],
    [22,2,"Role in brief"],
-   [35,2,"Acting alone"],
-   [47,2,"Operating principles"],
-   [87,2,"Definition of done"],
-   [94,2,"Escalate"],
-   [107,2,"Router"],
-   [109,3,"Playbooks"],
-   [227,3,"Reference"]
+   [36,2,"Acting alone"],
+   [48,2,"Operating principles"],
+   [88,2,"Definition of done"],
+   [95,2,"Escalate"],
+   [108,2,"Router"],
+   [110,3,"Playbooks"],
+   [228,3,"Reference"]
   ]},
   {"file":
    "sources.md",
@@ -395,7 +395,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-renewal-email.md",
-   "hash":"3c45ecb460",
+   "hash":"14d5ae8a8b",
    "tags":[
    "renewal","contract","date","email","cent","price","customer","renew"
   ],"sections":[
@@ -412,7 +412,7 @@
   ]},
   {"file":
    "fanar-micro-budget.md",
-   "hash":"467f5c333c",
+   "hash":"f7d8226ca7",
    "tags":[
    "month","order","whatsapp","three","budget","build","instead","mariam"
   ],"sections":[
@@ -427,7 +427,7 @@
   ]},
   {"file":
    "raha-kids-launch-send.md",
-   "hash":"973deaa110",
+   "hash":"352d929a1c",
    "tags":[
    "cent","batch","read","week","send","delivered","green","launch"
   ],"sections":[
@@ -442,7 +442,7 @@
   ]},
   {"file":
    "rimal-assessment-lifecycle.md",
-   "hash":"364e453bc9",
+   "hash":"988e1f4685",
    "tags":[
    "consent","read","record","evidence","pages","platform","button",
    "example"
@@ -460,7 +460,7 @@
   ]},
   {"file":
    "rimal-lifecycle-report.md",
-   "hash":"3c26120a2e",
+   "hash":"5f17218fb9",
    "tags":[
    "cent","order","rates","against","flows","leads","revenue","arabic"
   ],"sections":[
@@ -478,10 +478,10 @@
   ]},
   {"file":
    "rimal-roastery-flows.md",
-   "hash":"a93c91df85",
+   "hash":"167dfbe0c0",
    "tags":[
-   "orders","email","crm-email-specialist","cent","contacts","flows",
-   "hours","shopify"
+   "orders","email","cro-specialist","cent","contacts","flows","hours",
+   "shopify"
   ],"sections":[
    [1,1,"Lifecycle map (lifecycle-map)"],
    [15,2,"Scope"],
@@ -497,7 +497,7 @@
   ]},
   {"file":
    "sahaab-whatsapp-campaign.md",
-   "hash":"5420048626",
+   "hash":"b759691bba",
    "tags":[
    "booking","laser","whatsapp","offer","contacts","approval","arabic",
    "batches"
@@ -515,7 +515,7 @@
   ]},
   {"file":
    "tharwa-nurture-scoring.md",
-   "hash":"b5b08f5145",
+   "hash":"50b293b70f",
    "tags":[
    "email","leads","booked","call","consent","business","arjun","days"
   ],"sections":[
@@ -552,7 +552,7 @@
   ]},
   {"file":
    "bimi-records.md",
-   "hash":"42ee679f77",
+   "hash":"a57a778a7c",
    "tags":[
    "bimi","logo","record","check","dmarc","publishing","file","freeze"
   ],"sections":[
@@ -1031,7 +1031,7 @@
   ]},
   {"file":
    "testing-small-lists.md",
-   "hash":"694f41f82d",
+   "hash":"b24114bc3d",
    "tags":[
    "testing","cent","send","lists","click","needs","labels","metric"
   ],"sections":[
@@ -1066,9 +1066,9 @@
   ]},
   {"file":
    "whatsapp-cost-model.md",
-   "hash":"abdd87761c",
+   "hash":"6cd1815a9a",
    "tags":[
-   "market","rates","messages","utility","free","cost","card","window"
+   "market","rates","messages","utility","free","card","cost","window"
   ],"sections":[
    [1,1,"Framework: WhatsApp cost model"],
    [31,2,"1. What Meta charges for"],
@@ -1228,7 +1228,7 @@
   ]},
   {"file":
    "build-and-test-an-email.md",
-   "hash":"70baa20fec",
+   "hash":"7accac5387",
    "tags":[
    "test","build","client","arabic","email","file","checked","layout"
   ],"sections":[
@@ -1660,7 +1660,7 @@
   ]},
   {"file":
    "dm-funnels.md",
-   "hash":"bef7032986",
+   "hash":"6e0eba2a3a",
    "tags":[
    "replies","comment","keyword","post","funnels","hour","done","link"
   ],"sections":[
@@ -1675,7 +1675,7 @@
   ]},
   {"file":
    "lead-nurture-renewal.md",
-   "hash":"3892a4f31b",
+   "hash":"fb75e92dd9",
    "tags":[
    "renewal","days","email","lead","nurture","price","consent",
    "contracts"
@@ -1790,7 +1790,7 @@
   ]},
   {"file":
    "reporting-optimisation.md",
-   "hash":"f83f055866",
+   "hash":"6b5e01f973",
    "tags":[
    "holdout","recipient","revenue","sends","monthly","read","targets",
    "decisions"
@@ -1867,7 +1867,7 @@
   ]},
   {"file":
    "upgrade-flow.md",
-   "hash":"5c3650ffba",
+   "hash":"55c6bab382",
    "tags":[
    "plan","upgrade","done","cancel","marketing","usage","events","flow"
   ],"sections":[
@@ -1884,7 +1884,7 @@
  {"dir":"templates","files":[
   {"file":
    "assessment-lifecycle.md",
-   "hash":"010b02a435",
+   "hash":"cf7eefecae",
    "tags":[
    "read","findings","form","client","looked","date","line","words"
   ],"sections":[
@@ -1893,7 +1893,7 @@
   ]},
   {"file":
    "lifecycle-map.md",
-   "hash":"a67809dcc2",
+   "hash":"a036decd1f",
    "tags":[
    "contact","flows","channel","rule","yyyy-mm-dd","client","lead",
    "count"
@@ -1902,7 +1902,7 @@
   ]},
   {"file":
    "lifecycle-report.md",
-   "hash":"91496a9b6c",
+   "hash":"4abc122065",
    "tags":[
    "lead","rates","cent","applicable","client","monthly","orders",
    "source"

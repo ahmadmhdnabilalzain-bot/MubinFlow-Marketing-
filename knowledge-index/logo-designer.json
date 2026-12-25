@@ -2,12 +2,12 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2e636477d3",
+   "hash":"3b8c3bc8b3",
    "tags":[
-   "mark","reading","frameworks","logo","five","routes","playbooks",
+   "mark","reading","frameworks","five","logo","routes","playbooks",
    "arabic"
   ],"sections":[
-   [18,1,"Logo and Identity Designer"],
+   [18,1,"Brand Identity Designer"],
    [20,2,"Role in brief"],
    [36,2,"The studied library"],
    [45,2,"The method"],
@@ -211,11 +211,11 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"30f1899a6b",
+   "hash":"8f8fa5b0a9",
    "tags":[
    "marks","read","arabic","client","digits","names","second","page"
   ],"sections":[
-   [1,1,"The UAE angle for the logo designer"],
+   [1,1,"The UAE angle for the Brand Identity Designer"],
    [11,2,"Scripts and names"],
    [24,2,"Signs and surfaces"],
    [34,2,"Register and sensitivity"],
@@ -493,7 +493,7 @@
   ]},
   {"file":
    "check-plan.md",
-   "hash":"a77981dfb5",
+   "hash":"11b70c0a4a",
    "tags":[
    "check","file","plan","against","bimi","date","mark","sheet"
   ],"sections":[
@@ -544,7 +544,7 @@
   ]},
   {"file":
    "earlier-marks-and-missed-sightings.md",
-   "hash":"86327b37c0",
+   "hash":"e4ae49ea28",
    "tags":[
    "marks","trade","status","listed","picture","sheet","tier","ranked"
   ],"sections":[
@@ -656,7 +656,7 @@
   ]},
   {"file":
    "marks-that-scale.md",
-   "hash":"a0e1f61434",
+   "hash":"bf2a8bda2d",
    "tags":[
    "marks","icon","sizes","favicon","small","layer","master","colour"
   ],"sections":[
@@ -1159,9 +1159,9 @@
   ]},
   {"file":
    "naming-and-tagline-lockups.md",
-   "hash":"afaac493ce",
+   "hash":"b741a7784d",
    "tags":[
-   "names","tagline","lockups","mark","line","word","brand","fail"
+   "names","tagline","lockups","mark","brand","line","word","fail"
   ],"sections":[
    [1,1,"Framework: names, taglines and their lockups"],
    [5,2,"When to use"],
@@ -1313,7 +1313,7 @@
   ]},
   {"file":
    "imagery-direction.md",
-   "hash":"9b7404b0f3",
+   "hash":"b9aac585e7",
    "tags":[
    "pictures","mark","rules","brand","picture","write","direction","five"
   ],"sections":[
@@ -1369,7 +1369,7 @@
   ]},
   {"file":
    "verbal-identity.md",
-   "hash":"f27c96c8e0",
+   "hash":"afaffd3f94",
    "tags":[
    "voice","card","brand","lines","words","client","lockup","mark"
   ],"sections":[
@@ -1424,7 +1424,7 @@
   ]},
   {"file":
    "hand-over.md",
-   "hash":"c3995a9ca1",
+   "hash":"71b1b84d81",
    "tags":[
    "file","client","folder","hand-over","mark","licence","lists","font"
   ],"sections":[
@@ -1669,7 +1669,7 @@
  {"dir":"templates","files":[
   {"file":
    "logo-brief.md",
-   "hash":"562a36e9ca",
+   "hash":"c3404bad9b",
    "tags":[
    "yyyy-mm-dd","name","arabic","client","mark","check","next","file"
   ],"sections":[
@@ -1677,9 +1677,9 @@
   ]},
   {"file":
    "logo-routes.md",
-   "hash":"6b3442eed4",
+   "hash":"bf4b469279",
    "tags":[
-   "yyyy-mm-dd","routes","name","built","check","client","next","five"
+   "routes","yyyy-mm-dd","client","name","built","check","five","items"
   ],"sections":[
    [1,1,"Template: logo-routes"]
   ]},

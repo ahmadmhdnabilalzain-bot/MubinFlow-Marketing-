@@ -1,4 +1,4 @@
-# Scenarios for the CRO Specialist pack: stretch test
+# Scenarios for the Conversion Specialist pack: stretch test
 
 Five of the hardest jobs a world-class conversion specialist meets.
 Each scenario gives the full input. The agent under test may use only

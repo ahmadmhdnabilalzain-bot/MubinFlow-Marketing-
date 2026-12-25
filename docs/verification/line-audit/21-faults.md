@@ -27,7 +27,7 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/copywriter/templates/copy-deliverable.md` line 55. Said: en, ar or
   both. Now: any chosen language code. Why: 5bf, 4rk.
 - `skills/copywriter/templates/copy-deliverable.md` line 138. Said:
-  cro-specialist builds the flow. Now: advises the client. Why: 4uf.
+  crm-email builds the flow. Now: advises the client. Why: 4uf.
 - `skills/copywriter/templates/website-copy.md` line 3. Said: Arabic editor and
   Gulf reader review every site. Now: only where the site holds Arabic. Why:
   5bf; website-order playbook.

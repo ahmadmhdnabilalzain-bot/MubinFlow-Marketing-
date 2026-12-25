@@ -10,15 +10,15 @@ export const WHY = {
 };
 export const ALLOW = {
   'skills/document-shapes/proposal.json': ['contract', ['retainer']],
-  'skills/community-manager/library/j5/code-and-report-comments.md':
+  'skills/community/library/j5/code-and-report-comments.md':
     ['report', ['month-to-month']],
   'skills/copywriter/examples/bayan-website-copy.md':
     ['client', ['a-month-fee', 'fee-a-month', 'monthly-offer']],
-  'skills/costing-analyst/library/m5/saas-seats-and-quotas.md':
+  'skills/costing/library/m5/saas-seats-and-quotas.md':
     ['vendor', ['monthly-offer']],
-  'skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md':
+  'skills/crm-email/library/g6/wire-baraka-studio-leads.md':
     ['vendor', ['monthly-offer']],
-  'skills/crm-email-specialist/playbooks/dm-funnels.md':
+  'skills/crm-email/playbooks/dm-funnels.md':
     ['client', ['a-month-fee']],
   'skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md':
     ['client', ['a-month-fee', 'monthly-offer']],

@@ -29,7 +29,7 @@ Three to six; never the chair. Seat those who held the work:
 - `account-manager`: what the client said and felt; client delays.
 - `creative-director`, or the maker who led the creative.
 - `quality-reviewer`: rework and defects, from outside the work.
-- by scope: `performance-lead`, `web-developer`, `costing-analyst`.
+- by scope: `performance-lead`, `web-developer`, `project-manager`.
 
 Seat the people closest to the cause, not the most senior. If a
 cause lies in one agent's work, that agent attends.

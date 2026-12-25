@@ -1,4 +1,4 @@
-# Rubric: business-kit-designer (senior bar, LEDGER 4nt)
+# Rubric: business kit (senior bar, LEDGER 4nt)
 
 ## Scenario S1: the card page that is a contact list
 

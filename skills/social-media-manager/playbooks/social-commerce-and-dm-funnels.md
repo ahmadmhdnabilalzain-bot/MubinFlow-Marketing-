@@ -9,10 +9,10 @@ management service (4uo).
 A client wants posts to produce leads or orders: a shop on Instagram,
 a catalogue, a "comment a word to get the link" mechanic, a WhatsApp
 flow. Craft owners: WhatsApp and DM flow design is in the
-crm-email-specialist pack (WhatsApp marketing); store and checkout are
+crm-email pack (WhatsApp marketing); store and checkout are
 in the [ecommerce pack](../../ecommerce/SKILL.md) where held;
-comments and inbox rules are the community-manager's. The social
-manager owns the offer, the content that triggers it, the route and
+comments and inbox rules are in the community pack. You own the
+offer, the content that triggers it, the route and
 the numbers.
 
 ## What is available in the UAE (checked 2026-12-10)

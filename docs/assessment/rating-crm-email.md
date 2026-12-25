@@ -1,4 +1,4 @@
-# Rating: cro-specialist
+# Rating: crm-email
 
 Bar: docs/assessment/bars/crm-email.md.
 

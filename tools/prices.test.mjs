@@ -13,7 +13,7 @@ const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const json = (p) => JSON.parse(read(p));
 const prices = () => json('org/prices.json');
 const scope = () => json('org/service-scope.json');
-const COST = 'skills/costing-analyst/';
+const COST = 'skills/costing/';
 
 // 5ca: no selling price is set, so every agreed item is held at 0 (unset)
 const WANT = {

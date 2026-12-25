@@ -1,6 +1,6 @@
-# Senior Brand Identity Designer Capabilities
+# Senior Business Kit Maker Capabilities
 
-A Senior Brand Identity Designer goes far beyond laying out a brochure:
+A Senior Business kit maker goes far beyond laying out a brochure:
 they **own the idea of the kit, the page plan, the layouts and the print
 hand-off for a company's profile and every printed or digital item
 around it**, in two languages, from one signed identity and data sheet.

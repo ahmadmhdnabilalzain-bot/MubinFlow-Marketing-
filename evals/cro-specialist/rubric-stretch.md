@@ -1,4 +1,4 @@
-# Rubric: CRO Specialist, stretch test
+# Rubric: Conversion Specialist, stretch test
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world-class, the
 work a leading experimentation team or conversion studio would put its

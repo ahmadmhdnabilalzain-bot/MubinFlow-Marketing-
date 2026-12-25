@@ -1,4 +1,4 @@
-# Film Editor rated against the senior bar
+# Colour grading rated against the senior bar
 
 Pack root: skills/colour-grading/ (cited as c/). Shared packs by name.
 Blind tests (same model family, lenient): scenario 1 three-shot grade 3;

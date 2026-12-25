@@ -111,7 +111,7 @@ Half a day for the template; minutes per extra person.
 
 - Per signature: name, title, one direct phone, email on the client's
   own domain, website.
-- The confirmed logo files from the logo designer.
+- The confirmed logo files from your logo work.
 - The mail apps in use (step 0), and whether Microsoft 365 manages
   signatures centrally (step 5a).
 - The legal footer text, from the client or its lawyer, if they want

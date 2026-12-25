@@ -1,4 +1,4 @@
-# What the analyst may read, and its limits
+# What trend work may read, and its limits
 
 Verified: 2026-12-06
 

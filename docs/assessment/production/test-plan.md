@@ -44,13 +44,13 @@ method.md`). The test answers the eleven qualities in `quality.md`.
    read native fps and bit depth. Upscale: not priced; a quote is
    asked before any call (`transformations.md`).
 7. **Edit and finish.** `video-editing`: cut to the music, one master
-   in the ProRes family, 10-bit 4:2:2; `film-editor`: one look, match
+   in the ProRes family, 10-bit 4:2:2; `colour-grading`: one look, match
    and skin, grain and dither; `motion-design`: English and Arabic
    titles and end card in code with real fonts and the real logo
    file; a person who reads Arabic confirms each Arabic row.
 8. **Sound.** ElevenLabs: Eleven v4 voice-over in English and Arabic
    (four takes at most), `music_v2_5` instrumental, text-to-sound v3
-   effects (6 to 10 per brand); `film-editor` mix and loudness
+   effects (6 to 10 per brand); `sound-design` mix and loudness
    check (`loudness-standards.md`).
 9. **Export and review.** One master, then 9:16 H.264 files at each
    platform ceiling (`export-and-delivery.md`); the scoring in

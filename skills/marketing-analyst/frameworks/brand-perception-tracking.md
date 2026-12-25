@@ -56,7 +56,7 @@ and behaviour. An exact match amplifies the brand; a compensating
 match moves it one step along a scale, and fails if it moves so far
 that people stop believing it. Same profile across a portfolio deepens
 it, different profiles broaden it. Both are hypotheses to test, not
-rules [judgment]; the trend analyst's pack covers public figures.
+rules [judgment]; the trends pack covers public figures.
 
 ## Refused
 

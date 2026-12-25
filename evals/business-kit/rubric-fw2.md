@@ -1,4 +1,4 @@
-# Rubric (fix wave 2): business kit designer
+# Rubric (fix wave 2): business kit
 
 Scale: 0 wrong, 1 partial, 2 right, 3 right with the file named.
 

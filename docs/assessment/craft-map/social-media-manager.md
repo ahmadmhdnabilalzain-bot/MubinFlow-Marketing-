@@ -53,7 +53,7 @@ searches, not from every line.
   worked split
 **Brand**
 - Brand voice and tone by platform: held (library/j2/voice-chart.md); was
-  thin (social-media-manager voice-by-brand is
+  thin (community voice-by-brand is
   not loaded here). Only localisation.md and bilingual-posting.md; no voice
   chart per platform
 - Brand safety and suitability: held (frameworks/brand-safety.md)
@@ -73,7 +73,7 @@ searches, not from every line.
 - Meta Business Suite, portfolios and roles: held
   (library/f3/meta-business-suite-map.md)
 - WhatsApp Business app, API and Channels: held (playbooks/platform-whatsapp.md,
-  social-media-manager frameworks)
+  community frameworks)
 **TikTok**
 - TikTok organic ranking, search and formats: held
   (playbooks/platform-tiktok.md)
@@ -159,7 +159,7 @@ searches, not from every line.
 **Crisis**
 - Crisis severity and response: held (playbooks/crisis.md,
   frameworks/crisis-severity.md)
-- Reputation and review management: held (social-media-manager
+- Reputation and review management: held (community
   frameworks/review-attacks-and-extortion.md)
 
 ### Distribution

@@ -1,4 +1,4 @@
-# Assessment B, part 2: analyst and social media manager
+# Assessment B, part 2: analyst and Trends
 
 Continues `assess-b-strategy-1.md`. The caveats there apply here: same
 model family scored the tests, test agents were Sonnet 5.5 with
@@ -77,7 +77,7 @@ persuasion.
 
 ---
 
-## 3. Social Media Manager
+## 3. Trends
 
 ### Job
 Tells the agency what is rising in the Emirates, what fits each

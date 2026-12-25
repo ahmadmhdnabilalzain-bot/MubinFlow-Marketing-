@@ -1,11 +1,11 @@
-# Craft map: Film Editor
+# Craft map: Colour grading
 
 Unit M4, brief docs/briefs/u-craft-map.md. Role: grades every film and
 still set for UAE brands, keeps brand colour true, delivers masters
 per platform. The agency's engines are Blender's colour management and
 FFmpeg, with Resolve free in reserve (LEDGER 4bv), and the agent works
 from numbers and scopes rather than a calibrated eye. Packs read:
-film-editor plus the shared packs its agent.md lists (blender,
+colour-grading plus the shared packs its agent.md lists (blender,
 compliance, document-shapes, ecommerce, measurement, media-generation,
 out-of-home, platform-specs, taste, uae-market, video-editing,
 video-production). Held means a file teaches it, not that it meets the
@@ -31,7 +31,7 @@ bar of LEDGER 4gt.
 -  delivery requirements; DCI digital cinema specification.
 - Blender manual: Color Management, View Transforms, Compositing.
 - FFmpeg documentation: colour filters (colorspace, zscale, lut3d).
-- Senior film-editor job descriptions at post houses and agencies.
+- Senior grading artist job descriptions at post houses and agencies.
 - Cannes Lions Film Craft and colour-grading award criteria.
 
 ## Craft tree and status
@@ -246,8 +246,8 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
 -  deferred, needs the owner; taught partly (one 139-line playbook; the
 -  colour page, nodes, Resolve colour management and HDR tool pages are
 -  not at manual depth).
-- Blender colour management and the Blender compositor: in LEDGER 4bv;
-  taught yes (blender/colour-ocio-aces.md and compositor node references).
+- Blender colour management and compositor: in LEDGER 4bv; taught yes
+-  (blender/colour-ocio-aces.md and compositor node references).
 - FFmpeg colour filters and signalstats: open, in LEDGER; taught
 -  partly (named in tools.md, no option-level reference).
 - OpenColorIO command-line tools (ociobakelut, ociocheck): open; not

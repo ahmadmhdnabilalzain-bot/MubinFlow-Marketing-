@@ -25,7 +25,7 @@ it("buys past a dollar already spent, and logs the call", async () => {
   fs.writeFileSync(log, JSON.stringify(
     { job: "INT-tex", provider: "fal", costUsd: 5, status: 200 }) + "\n");
   Object.assign(process.env, { MF_JOBS_ROOT: tmp, MF_USAGE_JOB: "INT-tex",
-    MF_USAGE_STEP: "texture", MF_USAGE_ROLE: "media-generation",
+    MF_USAGE_STEP: "texture", MF_USAGE_ROLE: "generation-specialist",
     MF_USAGE_SERVICE: "website" });
   // a website call names its order, as a command line names it
   const order = path.join(tmp, "order.json");

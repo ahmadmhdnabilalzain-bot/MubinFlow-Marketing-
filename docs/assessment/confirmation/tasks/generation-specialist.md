@@ -47,8 +47,8 @@ what you cannot state, and who builds the workflow.
 Client: Daleel Home Care. A 20-second ad has live footage of a technician at
 a villa door, shot at 25 fps with the key from the right. The editor wants a
 generated 4-second establishing view of the villa at golden hour and a
-generated ambience under it. Write the shot row and the brief to the film
-editor (cut and grade), and the accept rows.
+generated ambience under it. Write the shot row and the brief to the editor,
+the colour-grading and the sound design, and the accept rows.
 
 ### Scenario B6: nothing arrived
 

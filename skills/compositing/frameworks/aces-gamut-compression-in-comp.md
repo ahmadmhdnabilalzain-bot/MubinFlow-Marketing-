@@ -25,7 +25,7 @@ last before the output transform.
 
 ## Where it is applied, where it is not
 
-1. VFX pulls arrive in AP0 without it. Do not ask a colourist or
+1. VFX pulls arrive in AP0 without it. Do not ask a grading artist or
    lab to bake it into a pull [S35604].
 2. Apply it in the comp where the whole chain benefits: usually the
    first node. Do a despill on a screen before it, on the original
@@ -59,11 +59,11 @@ Write in the pass, per shot: pull colour space; RGC applied by us at
 node name, yes or no; despill before or after; working space; file
 colour tag (see [OpenEXR](openexr-compression-and-metadata.md)).
 Worked case: a Ramadan plate has a neon sign (blue LED) in it.
-A key fringes blue-magenta. The compositor pulls in AP0, applies the
+A key fringes blue-magenta. The composite pass pulls in AP0, applies the
 RGC at the top of the graph, despills the green screen from the
 untouched copy, then merges. The return note says "RGC applied, not
-inverted"; the colourist then skips it for this shot
-(`../../colourist/SKILL.md`, ACES output transforms and VFX returns).
+inverted"; the grade pass then skips it for this shot
+(`../../colour-grading/SKILL.md`, ACES output transforms and VFX returns).
 
 ## Failure modes
 

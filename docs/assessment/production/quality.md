@@ -74,7 +74,7 @@ true-24 hero film: Gap.
 **Closes it.** Measure the native frame rate and bit depth of each
 route on the first paid test and write them into
 `model-parameters.md`; use Seedance 2.0 4k only for a hero cut;
-grain and dither before the final encode (film-editor rule); an
+grain and dither before the final encode (colour-grading rule); an
 upscale step only after its tool is verified (see 8).
 
 ## 2. Shot length and holding one look across a film
@@ -224,6 +224,6 @@ lighting designer; the look that sells "premium".
 **Verdict: Gap** on skin, liquid and steam micro-texture; Close on
 fabric and broad light.
 **Closes it.** Light named in every prompt; macro shots generated as
-plates and enhanced with real texture overlays (a film editor task);
+plates and enhanced with real texture overlays (a compositing artist task);
 steam and pour as 3D or stock plates where the model fails; the
 film editor rules above; refuse waxy shots rather than paint over them.

@@ -8,7 +8,7 @@ Verified: 2026-12-14
 
 Use it when a product needs a pack, a label, a carton or a shipper and
 you must direct structure, graphics and proofs. It sits beside the
-print craft of the business kit designer (paper, finishes and
+print craft of the business-kit pack (paper, finishes and
 proofs) and the
 sector notes in [luxury](../../frameworks/sector-luxury.md). The
 packaging printer's dieline and the product's legal text override

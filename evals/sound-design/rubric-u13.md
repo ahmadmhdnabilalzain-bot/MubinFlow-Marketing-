@@ -1,4 +1,4 @@
-# Rubric U13 (sound designer)
+# Rubric U13 (film editor)
 
 Score each: opened the right file (O), used the line that matters (L),
 answer complete (C). One point each.
@@ -21,7 +21,7 @@ File: playbooks/make-the-sound-pass.md.
 ## U13-S3 and U13-F9
 Must: arabic-editor, automated read-back, sound measures and rights,
 film-editor, quality-reviewer, Creative Director, account-manager,
-client release; the sound designer signs nothing; the distributor or
+client release; the film editor signs nothing; the distributor or
 platform route is [unverified] and asked of them; no "cleared" claim.
 File: playbooks/dub-an-arabic-film.md.
 

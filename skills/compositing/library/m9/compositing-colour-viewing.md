@@ -1,4 +1,4 @@
-# Colour in the compositor: view, working space and data
+# Colour in compositing: view, working space and data
 
 Verified: 2026-12-14
 

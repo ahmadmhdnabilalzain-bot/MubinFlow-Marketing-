@@ -238,8 +238,7 @@ Common rules for all five:
 - The logo first, then the full identity: colours with HEX, RGB, CMYK and a
   nearest Pantone reference for the client to confirm on the swatch book, and
   fonts.
-- Then business cards, email signatures and the company stamp. The brand identity
-  designer takes these over once the client confirms the logo.
+- Then business cards, email signatures and the company stamp. The brand identity designer takes these over once the client confirms the logo.
 
 ## E. What the client receives after the signed route
 

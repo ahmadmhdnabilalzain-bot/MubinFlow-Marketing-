@@ -47,7 +47,7 @@ Notes:
   - the website 5-minute change window is absent from this prefix (scoped
     to the website in org/knowledge-map.json).
   - passages: 3 of 6 are on point (arabic-latin-pairing, brand sheet,
-    web-brand-assets); project-manager and brand-audit are weak. The
+    web-brand-assets); costing and brand-audit are weak. The
     task's words 'Latin only' pulled Arabic passages. Retrieval is a first
     version; ranking by role-owned packs and step kind is the lever.
 

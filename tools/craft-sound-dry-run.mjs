@@ -69,7 +69,7 @@ function retrieval() {
   const mine = new Set([...CRAFT_FILES, REVIEW_BAR]);
   console.log('\n== Retrieval: ten paraphrased questions, top 3 passages');
   for (const [kind, service, query] of QUESTIONS) {
-    const got = retrieve({ services: [service], role: 'sound-designer',
+    const got = retrieve({ services: [service], role: 'film-editor',
       kind, query, limit: 3 });
     const top = [...new Set(got.map((p) => p.path))].slice(0, 3);
     const hit = top.findIndex((p) => mine.has(p)) + 1;

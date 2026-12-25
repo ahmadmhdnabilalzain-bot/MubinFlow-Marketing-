@@ -156,10 +156,10 @@ phrase, a crowd, speech. In the trailer:
 ## Lines out of sync
 
 Picture and voice stay a unit. A line whose mouth leads the voice by 7
-frames (292 ms at 24 fps) is a picture decision: send the shot number
-and the frames to the `film-editor`; do not slide the voice in sound
+frames (292 ms at 24 fps) is a picture decision: take the shot number
+and the frames to your edit pass; do not slide the voice in sound
 without word, because the line is placed to a subtitle in-point and a
-hit. A slip of 2 frames or less on a hit is the sound designer's.
+hit. A slip of 2 frames or less on a hit is fixed in the sound pass.
 
 ## Languages and subtitles
 

@@ -27,7 +27,7 @@ The craft itself (process, formats, tools) is study LG1
   `generation-specialist` only for mock-up scenes, never for the mark
   (a generated picture is not a vector mark, and its origin would need
   a disclosure record); `account-manager` (client messages, extra
-  rounds); `project-manager`.
+  rounds); `project-manager`; `costing`.
 
 ## 2. Shortest set of artifacts
 
@@ -64,7 +64,7 @@ New artifacts:
    sign), mono and reverse, two or three mock-ups. The client chooses
    one; refinement rounds follow on the chosen route.
 4. `design-deliverable` carries the final file set (list in LG1); it
-   is produced by the logo designer in this route (producer override
+   is produced by the Brand Identity Designer in this route (producer override
    from `graphic-designer`).
 5. `brand-guidelines` carries clear space, minimum size, colour
    (RGB, CMYK, Pantone, RAL where used), do and do not, Arabic lockup
@@ -103,7 +103,7 @@ appears anywhere (CLAUDE.md "No claim of compliance").
 
 ## 5. Price
 
-Costed: Claude runs for logo designer (discovery synthesis, five
+Costed: Claude runs for Brand Identity Designer (discovery synthesis, five
 routes, refinement, file set, guidelines), creative director, arabic
 editor, gulf reader, quality reviewer, graphic designer (mock-ups),
 project and account manager, operations of sign-off; Gemini reads of

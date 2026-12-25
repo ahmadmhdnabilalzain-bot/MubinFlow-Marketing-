@@ -1,6 +1,6 @@
-# Verification note: cro-specialist
+# Verification note: crm-email
 
-Branch `claude/kb-cro-specialist`. Written 2026-12-06.
+Branch `claude/kb-crm-email`. Written 2026-12-06.
 
 ## What was built
 
@@ -81,7 +81,7 @@ every level. A timing section was added to the lifecycle map.
 
 ## Mastery build (2026-12-10)
 
-Branch `claude/mb-cro-specialist`.
+Branch `claude/mb-crm-email`.
 
 ### Units and files
 

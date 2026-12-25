@@ -200,7 +200,7 @@ against the identifiers of `bpy` 5.3.1 (0 unknown of 9 listed)
   space first; not a grade on the raw log values.
 - A balance of exposure, white and contrast: do it before colour
   balance and curves; not curves first.
-- A look from the colourist: a look table (OCIO file transform);
+- A look from the grade pass: a look table (OCIO file transform);
   not hand-matched sliders.
 - A finished frame for a file: Convert to Display at the very end;
   never mid-chain, which bakes the view twice.

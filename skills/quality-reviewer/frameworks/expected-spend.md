@@ -90,7 +90,7 @@ Run it before the review is sent; each line has its reason.
    the split, and re-check each total within 2 per cent. Reason: a
    split by your own assumption moves money between plans unseen.
 3. **A gap between the rule's line and the expected capped cost is
-   one line to the costing analyst, by role.** Any change to the
+   one line to the project manager, by role.** Any change to the
    rule goes to the managing director in writing. Reason: the rule
    is not the reviewer's to change or to bend.
 4. **Questions are ranked, at most five, the first the one that

@@ -4,7 +4,7 @@
 
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-05-15
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: draft
 - Sign-off: `account-manager`, not yet given
 - Built from: `community-rules` v1
@@ -84,7 +84,8 @@ A sample under 30 items is indicative: counts matter, not percentages.
 |---|---|---|
 | Batch check on the blend | Omar | 2027-05-17 |
 | Hold posts naming the blend | `social-media-manager` | 2027-05-17 |
-| FAQ line: pregnancy, ask a doctor | `community-manager` | 2027-05-18 |
+| FAQ line: pregnancy, ask a doctor | `social-media-manager` | 2027-05-18 |
+| Calendar: hold posts, one FAQ line | `social-media-manager` | 2027-05-17 |
 
 ## Hand-off
 
@@ -92,4 +93,3 @@ A sample under 30 items is indicative: counts matter, not percentages.
 |---|---|---|
 | `account-manager` | Review two reports, press query | 2027-05-17 |
 | `marketing-analyst` | Read the weekly summary | 2027-05-21 |
-| `social-media-manager` | Hold blend posts; one FAQ line | 2027-05-17 |

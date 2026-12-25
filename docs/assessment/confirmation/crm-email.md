@@ -1,7 +1,7 @@
-# Confirmation grade: cro-specialist
+# Confirmation grade: crm-email
 
-Graded blind from `answers/cro-specialist.md` and
-`answers/cro-specialist-2.md` against the bar evals. A paper
+Graded blind from `answers/crm-email.md` and
+`answers/crm-email-2.md` against the bar evals. A paper
 check by a model, not a client trial. No sign the answerer read the
 evals. Q19 was skipped by the answerer: not graded.
 

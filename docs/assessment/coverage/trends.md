@@ -1,4 +1,4 @@
-# Coverage: social-media-manager against the senior bar
+# Coverage: trends against the senior bar
 
 Bar: `docs/assessment/bars/trends.md` (23 bullets). Before
 status from `rating-trends.md`, checked against the pack. Eval

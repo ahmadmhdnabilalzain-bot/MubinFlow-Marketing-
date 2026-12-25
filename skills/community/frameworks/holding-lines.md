@@ -103,7 +103,7 @@ and hold ([religion](religion-and-our-own-error.md)).
 
 ### Press, regulator, lawyer
 
-- Press or regulator: no public line from the community manager; the
+- Press or regulator: no public line from you in the replies; the
   Account Manager's side writes any line (level 4).
 - A lawyer or a legal threat from a customer: one neutral public line,
   then private contact and the level 4 route ([matters of

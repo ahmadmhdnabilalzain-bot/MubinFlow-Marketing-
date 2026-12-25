@@ -25,7 +25,7 @@ Write at least three routes, each a different idea, not a different
 wording of one. Done when the three differ on the central claim, the
 tone, or the visual world, and each fits in two sentences. A logo
 order delivers five routes (4hm) and two revision rounds (4qr); see
-the logo designer's revision rules.
+the Brand Identity Designer's revision rules.
 
 ## 3. Kill the first obvious route
 

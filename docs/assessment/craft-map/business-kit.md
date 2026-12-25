@@ -1,4 +1,4 @@
-# Craft map: Brand Identity Designer
+# Craft map: Business kit
 
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/business-kit, plus the shared packs its

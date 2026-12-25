@@ -586,7 +586,7 @@ The owner's words are in
   fully done", answering the lead's proposal of a trial month to get a real
   score per agent.
 
-### 4ch. A costing agent (owner, 2026-12-10)
+### 4ch. Costing by an agent (owner, 2026-12-10)
 
 - **Owner, same day**: "so anthropic api / gemini / higgsfield / elevenlabs /
   scrapecreator / run / and any other cost should be included".
@@ -1310,7 +1310,7 @@ The owner's words are in
   works as a team: one whole loop, as in a real company, with back and
   forth messages, approvals and who is responsible for what. A
   request for approval is answered and resolved, never left to time
-  out or be rejected for want of a reply. The costing agent records
+  out or be rejected for want of a reply. The project manager records
   everything as it happens: the money spent (for example on model
   calls), which agent generates, which model, how many shots. The
   manager checks the result is sufficient. Every piece of content is
@@ -3865,7 +3865,7 @@ The owner's words are in
 - **4vs** (2026-12-20) Owner: "Let one of the agents from the logo and
   branding team design the invoice template". The invoice template is
   made through the coded flow (4lc) as an internal logo-and-identity
-  order for our own brand, by the business-kit designer with its pool,
+  order for our own brand, by the Brand Identity Designer with its pool,
   reviewed by the creative director; the client invoice then renders
   from that template, EN and AR. Workers never call it good (4tr).
 - **4vt** (2026-12-20) Owner: "But wait, is the pool done?" / "If not
@@ -5561,3 +5561,63 @@ The owner's words are in
   pages. The Insurance Brokers product page comes first, carried by
   generated pictures beside the app screens already in the repository; no new
   screens are taken for it.
+- **5db** (2026-12-25) Owner: "I dont want random stuff going on in the sub
+  sessions. We finish step by step."; "Save all their current work and pause.
+  No merging."; later: "you can use sub sessions to finish faster. but only
+  for the tasks i am giving".
+  Rule: work goes step by step, on the task he has just given. A sub-session
+  runs only for that task; all other work stays saved and paused, and joins
+  nothing, until he says so.
+- **5dc** (2026-12-25) Owner: "So i want confirmed answers only from now on
+  which are 100% accurate."; "you will do exactly as i say then confirm when
+  its done"; "and you wont say done unless you are 100% sure."
+  Rule: an answer to him is checked in the code just before it is given, and
+  what is not checked is called not confirmed. "Done" is said only after the
+  lead's own proof on the version that is on `main`, naming what was checked
+  and what was not.
+- **5dd** (2026-12-25) Owner, on the general guides for every kind of page:
+  "English only for now"; then "delete the guidelines fable gave", "dont
+  integrate anything from it to the code" and "Remove that rule".
+  Rule: those guides are deleted and nothing of them enters the code.
+- **5de** (2026-12-25) Owner: "apply this new organization chart and merge
+  it."; "anything related to agents in the code apart from what we are doing
+  need to be deleted permanently from the code. i dont wanna see the old
+  organization chart [...] anywhere else ever"; "you have to prove that. the 8
+  agents you removed shouldnt exist anywhere in the code".
+  Rule: the agency has 23 agents, held in one list, `org/org.json`; every
+  chart, count or list of agents is made from it. The eight removed agents
+  stand nowhere in the repository, by id or by title, but in the word for
+  word record of the talk with the owner; no agent makes and also reviews or
+  signs a document. A test reads every file and fails otherwise.
+- **5df** (2026-12-25) Owner: "make sure the communication between agents is a
+  loop and not a one way line. there shouldnt be a single case where they dont
+  finish their conversation without a final confirmation on any matter they
+  talk to each other with".
+  Rule: every matter between two agents ends only when the one who opened it
+  confirms, after an answer. Silence, a time limit or a finished task is no
+  confirmation. Until then the work it belongs to cannot be handed in, signed
+  or delivered. After three rounds the manager above both rules, and both
+  confirm that ruling. Every channel is on one list, each with its gate.
+- **5dg** (2026-12-25) Owner: "Why shall we put a limit on the type of
+  conversation? Why cant it be open ended like real human company team?";
+  "if the manager is telling an agent in his department to do something, then
+  [...] he would [do] it and report after doing it. Then the manager will
+  check [...] then he will approve which is basically a confirmation";
+  "make sure that the old scenario will never happen again. So it has to be
+  removed totally or replaced fully".
+  Rule: any agent may open a talk with any other on any matter, with no cap
+  on how many or on what; only an agent who judges blind is left out, by
+  name. The approval of the one who asked, after checking the work, is the
+  confirmation: no further message. The old one-way way is deleted, with no
+  allowance for old records, and the running system refuses a call to an
+  agent that belongs to no talk.
+- **5dh** (2026-12-25) Owner, asked which of the 23 agents belong on Opus
+  and which on Sonnet, and on the lead's advice to move the Marketing
+  Strategist and the Quality Reviewer: "Yes do the switch to opus"; on the
+  Film Editor: "doesnt the film editor requires much better visuals handling
+  and thats why opus?"
+  Rule: eight agents run on Opus 5.6: the managing director, client
+  onboarding, the creative director, the graphic designer, the generation
+  specialist, the film editor, the marketing strategist and the quality
+  reviewer. The other fifteen run on Sonnet 5.6, the account manager with
+  them (5bn).

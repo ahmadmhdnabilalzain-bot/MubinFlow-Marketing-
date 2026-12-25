@@ -63,7 +63,7 @@ sound effect length, and latency figures.
   measure.
 - The dirham conversion figure is marked as unverified.
 - Role packs do not yet link to this pack; the holders named in the
-  brief (film editor, generation specialist, copywriter) need a link
+  brief (sound-design, generation specialist, copywriter) need a link
   to `../elevenlabs/SKILL.md` in their packs, which this unit did not
   touch.
 

@@ -1,4 +1,4 @@
-Pack lane "project": every file of project-manager
+Pack lane "project": every file of project-manager and costing
 and their evals. "whole" = read first line to last.
 
 skills/project-manager/SKILL.md

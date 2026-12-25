@@ -245,7 +245,7 @@ test('4dr: a lost weekly update and a lost meeting kind are named',
   });
 
 // ---- 4ed, 4ee: card and brochure libraries: words, links, no images ----
-const KIT = 'skills/business-kit-designer/';
+const KIT = 'skills/business-kit/';
 const PICTURE = /\.(png|jpe?g|gif|webp|svg|pdf|psd|ai|eps|indd|zip)$/i;
 const IMAGE = /!\[[^\]]*\]\(|data:image\/|<img[^>]+src=["']?(https?:|data:)/i;
 export function libraryProblems(src) {

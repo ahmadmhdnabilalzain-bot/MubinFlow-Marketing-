@@ -1,4 +1,4 @@
-# Depth scores: film-editor (D12, 2026-12-14)
+# Depth scores: compositing (D12, 2026-12-14)
 
 Score 0 to 3 against LEDGER 4gt, first pass from the file's
 structure (Choosing, dated read, traps, rule, source ids); files

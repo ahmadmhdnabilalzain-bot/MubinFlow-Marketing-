@@ -3,7 +3,7 @@
 Produced by the Marketing Analyst, every week, as an internal read that
 is not sent to the client. No sign-off step. It feeds
 the Account Manager, the Performance Lead, the Marketing Strategist and
-the CRO specialist. Playbook:
+the Conversion Specialist. Playbook:
 [weekly analysis](../playbooks/weekly-analysis.md).
 
 ```

@@ -1,6 +1,6 @@
-# Senior Film Editor Capabilities
+# Senior Compositing Artist Capabilities
 
-A Senior Film Editor (or Senior Compositing Artist) goes far beyond
+A Senior Compositing artist (or Senior Compositing Artist) goes far beyond
 cutting out a product and dropping it on a background. They **own the
 believability of every altered shot: the matte, the match of light,
 colour and grain, the graphics over film, and an honest record of what
@@ -107,7 +107,7 @@ Role standards and spec sources, as opened for this assessment:
   https://www.coloristsociety.com/role-of-the-colorist
 
 Job-posting evidence, with an honest gap: searching UAE and Gulf boards
-found ZERO genuine senior film-editor postings. Only adjacent postings
+found ZERO genuine senior compositing artist postings. Only adjacent postings
 (animation, post, retouch) were read, as LinkedIn public pages:
 * Kayali, Senior Video Editor (After Effects for motion and compositing):
   linkedin.com/jobs/view/4489907781

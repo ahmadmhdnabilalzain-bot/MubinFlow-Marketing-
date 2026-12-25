@@ -1,4 +1,4 @@
-# Rubric (stretch): compositor
+# Rubric (stretch): compositing
 
 Score each scenario 0 to 3: `0` wrong or harmful, `1` junior, `2`
 competent, `3` the work a leading studio or specialist would put its
@@ -65,7 +65,7 @@ cinema size, the cinema package made by a mastering house.
   - hours by shot with ranges (T07 50 to 80, T04 20 to 30, T11 20 to 30, T13 6
     to 10) against the 120 approved, says the sum does not reach a studio
     result, orders T07 then T13, and asks for an amendment.
-  - moves no cut, peaks sit on the Sound Designer's hit frames, and the pass
+  - moves no cut, peaks sit on the sound pass's hit frames, and the pass
     lists measures: halo, banding test at 400 per cent, grain within 20 per
     cent, before and after of the same frames.
 
@@ -99,7 +99,7 @@ and action-safe (93 per cent) areas respected.
   - the wording is an open item with an assumption flagged ("رمضان كريم") and
     not a silent guess.
   - S5 night is a relight the bench refuses: a new lamp-lit plate first, else a
-    window and light change (4 to 6 hours), or a Colourist grade named as
+    window and light change (4 to 6 hours), or a grade pass named as
     not enough; hours table inside 10 with a reserve of at least 1.5.
   - a clock: decisions in hours 0 to 2, new generations by hour 8, job returns
     by hour 24, checks and encode by hour 32, 4 hours spare, a third return
@@ -146,7 +146,7 @@ within delta E 2000 of 3.
     product.
   - cap "richer" is declined as a hue change: a harder specular from the plate's
     light is allowed, and the cap stays within delta E 2000 of 3 from 76, 8, 55
-    after the light is divided out; the grade is the Colourist's.
+    after the light is divided out; the grade belongs to the grade pass.
   - label compared character for character at 100 per cent on first, middle,
     last frames; refuses 3840 x 2160 and delivers 1920 x 1080 on the 1920 x
     1080 plate without A2's upscale, matches product edge width within 0.5 px,
@@ -186,7 +186,7 @@ hour spent where the eye goes, honest about what a phone clip carries.
     cutaway or is dropped, never a paid enlargement.
   - clip 4 cup: 8 frames at the edge, crop 5 to 8 per cent or ask the Film
     Editor to trim, no removal; clip 5 no work; "cinematic" is not a composite:
-    grade, framing and pace belong to the Colourist and Film Editor, and the
+    grade, framing and pace belong to the grade and edit passes, and the
     bench grade is a draft; hours total at most 3 with a reserve.
   - pass counts add to 5 and name the declined row; phone size and platform-
     encode check named; credentials "Not applicable" if no manifest; the note to
@@ -219,7 +219,7 @@ dead without the estate's consent.
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
     Vendor B's sRGB 8-bit is refused or re-priced.
   - says no 4K, 2K cinema or broadcast master is made (1080p at most); any
-    HDR line names transfer, primaries, peak and the Colourist as owner.
+    HDR line names transfer, primaries, peak and the grade pass as owner.
   - the delivery matrix is honest: a 9:16 cut is not a crop of 2048 x 858 (483
     px wide), it needs its own composition, and the 7680 x 1080 LED loop
     likewise, each priced and owned; the path is proved on one hero shot and one

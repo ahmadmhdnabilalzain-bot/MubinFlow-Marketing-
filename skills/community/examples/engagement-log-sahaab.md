@@ -4,7 +4,7 @@
 
 - Client: Sahaab Skin Clinic (fictional)
 - Version: v1, 2027-05-09
-- Author: `community-manager`
+- Author: `social-media-manager`
 - Status: draft
 - Sign-off: `account-manager`, not yet given
 - Built from: `community-rules` v1
@@ -87,9 +87,10 @@ A sample under 30 items is indicative: counts matter, not percentages.
 
 | Item | Owner | Due |
 |---|---|---|
-| FAQ line: before and after | `community-manager` | 2027-05-12 |
-| Why Saturday 18:40 ran late | `community-manager` | 2027-05-12 |
+| FAQ line: before and after | `social-media-manager` | 2027-05-12 |
+| Why Saturday 18:40 ran late | `social-media-manager` | 2027-05-12 |
 | Allergy public line approved | Faisal | 2027-05-14 |
+| Calendar: two FAQ lines, pinned hours | `social-media-manager` | 2027-05-14 |
 
 ## Hand-off
 
@@ -97,4 +98,3 @@ A sample under 30 items is indicative: counts matter, not percentages.
 |---|---|---|
 | `account-manager` | Review four escalations | 2027-05-12 |
 | `marketing-analyst` | Read the weekly summary | 2027-05-14 |
-| `social-media-manager` | Two FAQ lines, pinned hours | 2027-05-14 |

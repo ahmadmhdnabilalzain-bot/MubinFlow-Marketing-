@@ -1176,7 +1176,7 @@
  "tools/landed-arabic-editor.test.mjs": [
   "loop-only:a33c3cc9ef"
  ],
- "tools/landed-community-manager.test.mjs": [
+ "tools/landed-community.test.mjs": [
   "loop-only:4d9be779e4"
  ],
  "tools/landed-copywriter.test.mjs": [

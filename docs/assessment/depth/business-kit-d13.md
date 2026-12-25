@@ -1,4 +1,4 @@
-# Depth assessment, logo-designer (D13)
+# Depth assessment, business-kit (D13)
 
 Scored 0 to 3 against LEDGER 4gt: 3 has Choosing, sources, traps;
 2 has Choosing and sources or traps; 1 is dated only; 0 nothing.

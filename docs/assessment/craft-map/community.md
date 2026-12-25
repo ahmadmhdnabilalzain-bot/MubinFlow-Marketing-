@@ -1,4 +1,4 @@
-# Craft map: Social Media Manager
+# Craft map: Community
 
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/community, plus the shared packs its

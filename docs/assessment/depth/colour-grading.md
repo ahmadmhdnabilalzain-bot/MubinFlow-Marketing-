@@ -1,4 +1,4 @@
-# Depth scores: film-editor (unit D11)
+# Depth scores: colour-grading (unit D11)
 
 Score 0 to 3 against the bar of `docs/briefs/u-depth-1.md`, by three
 marks, one point each: a Choosing section; a source id or a dated

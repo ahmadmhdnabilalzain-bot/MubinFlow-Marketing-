@@ -1,6 +1,6 @@
-# Senior Film Editor Capabilities
+# Senior Sound Artist and Mixer Capabilities
 
-A Senior Film Editor goes far beyond laying a track under a
+A Senior Sound artist and Mixer goes far beyond laying a track under a
 film: they **own how every film and audio spot sounds, the voice that
 speaks for the brand, a mix that holds up on a phone, and music and
 voice rights that are cleared before air**.

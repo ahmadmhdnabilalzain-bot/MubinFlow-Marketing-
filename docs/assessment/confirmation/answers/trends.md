@@ -1,4 +1,4 @@
-# Answers: social-media-manager (part 1 of 2)
+# Answers: trends (part 1 of 2)
 
 Answered as the agent, from its pack only. Scenarios 14 to 19 here;
 scenarios 20 to 23 and the questions are in `trends-2.md`.
@@ -142,7 +142,7 @@ sensitivity screen already says silence is the default.
 **In order:**
 
 1. **15:30 (minute 0).** Send the alert headed `HOLD` to the Account
-   Manager, the Social Media Manager and, for each client, the person on
+   Manager, the content pass and, for each client, the person on
    the client's side who can stop a post. It states what was announced
    (the official wording) and the stop: every light ride and every
    light slot idea is paused for the mourning period or 48 hours,
@@ -151,7 +151,7 @@ sensitivity screen already says silence is the default.
    light reel at 18:00 (2 hours 30 minutes away); Sahaab's paid advert
    running now; every auto-reply and scheduled post for both. Paid
    adverts and auto-replies are in the alert, not only posts.
-3. **Ask the Social Media Manager to confirm the hold in the same hour,**
+3. **Ask the content pass to confirm the hold in the same hour,**
    by 16:30 Gulf the same Thursday.
 4. **If neither confirms in 60 minutes,** send the same alert to the
    Managing Director.
@@ -165,7 +165,7 @@ the official announcement, with no offer, and released by a person
 [judgment]. No trend that grows around the death is ridden, even for a
 charity, without a named person's decision. No brief goes out.
 
-**Who is told:** Account Manager, Social Media Manager, each client's
+**Who is told:** Account Manager, the content pass, each client's
 person with power to stop a post, and the Managing Director after 60
 minutes of silence.
 
@@ -192,7 +192,7 @@ confirm the client's own].
   `by Wed 2026-12-16 12:00 Gulf`, with its local part (an Al Ain street
   name in the caption).
 - Hours 12 to 24: the Account Manager sends the pack and sheet, copy to
-  the Social Media Manager, the copywriter and the Arabic editor. Each
+  the content pass, the copywriter and the Arabic editor. Each
   site answers one word: `yes`, `no` or `changes`, with a reason.
 - Hours 24 to 60: the sites make; language and rights checks run per
   site. Hours 60 to 72: release by the person named for each site.

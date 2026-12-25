@@ -71,8 +71,8 @@ under `skills/generation-specialist/` unless stated. New eval items are in
     - Before: Partial.
     - After: Matches as brief-and-judge. `playbooks/match-generated-to-
       live.md` (rate, key side, no baked look, grain, sound, placement);
-      the cut, grade, composite and mix stay with the Film
-      Editor. Evals: B5, QB12.
+      the cut, grade, composite and mix stay with the Film Editor,
+      Colour grading, Compositing and Sound design. Evals: B5, QB12.
 16. **People, likeness and voice consent**: Matches.
     `playbooks/people-and-consent.md`.
 17. **UAE rules on AI people, landmarks and property**: Matches.

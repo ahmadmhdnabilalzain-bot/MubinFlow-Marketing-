@@ -1,4 +1,4 @@
-# Coverage: social-media-manager against its senior bar
+# Coverage: community against its senior bar
 
 Bar: `docs/assessment/bars/community.md`, 21 bullets, in its
 order. Status key: Matches, Partial, Missing, Route. "Before" is the

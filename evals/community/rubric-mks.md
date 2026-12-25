@@ -1,4 +1,4 @@
-# Rubric (brand community): community-manager
+# Rubric (brand community): community
 
 Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
 passes when no scenario scores 0 and the mean is at least 2.7.

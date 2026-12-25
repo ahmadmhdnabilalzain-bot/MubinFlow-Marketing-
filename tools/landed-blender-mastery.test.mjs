@@ -16,7 +16,7 @@ const CITY = ['city-buildings-procedural', 'city-streets-blocks-terrain',
   'city-flythrough-camera', 'city-render-cost'].map((n) => `${n}.md`);
 const PLAYBOOK = 'playbook-city-and-environment.md';
 const REPOS = 'repos-and-add-ons.md';
-const HOLDERS = ['film-editor', 'compositor', 'film-producer',
+const HOLDERS = ['film-editor', 'compositing', 'film-producer',
   'generation-specialist'];
 
 test('every city file says which approach fits and which does not', () => {

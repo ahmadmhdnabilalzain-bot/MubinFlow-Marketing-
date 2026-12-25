@@ -15,11 +15,11 @@ When you need X, read from the line of Y:
 ## What it is
 
 ComfyUI is an open (GPL-3.0) node tool that runs image models on a local
-or rented GPU [S10812]. For a compositor it is a repair bench for still
+or rented GPU [S10812]. For compositing it is a repair bench for still
 frames: fill a mask, enlarge, or restyle a patch. The graph, queue and
 API are in the generation-specialist pack
 (`library/open-generation/comfyui-workflows.md`);
-this file is the compositor's use of it. Ran here: nothing. No GPU, no
+this file is the composite pass's use of it. Ran here: nothing. No GPU, no
 weights; the ComfyUI example pages and licences were read [S10813].
 
 ## Inpaint

@@ -7,7 +7,7 @@ would be a claim nobody checked.
 
 Use when: you must brief a UAE print or sign vendor, plan artwork for
 a permit, or judge whether a quoted lead time is realistic. Not for:
-the full vendor map and quote method (the business-kit-designer pack
+the full vendor map and quote method (the business-kit pack
 holds it in its UAE print vendors file); permit paths by site (the
 out-of-home pack holds them); proofs and Delta E (see print vendor
 and proofs (`../j10/print-vendor-and-proofs.md`)).

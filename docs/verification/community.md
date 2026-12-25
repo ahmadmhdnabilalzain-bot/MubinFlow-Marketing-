@@ -1,4 +1,4 @@
-# Verification: social-media-manager
+# Verification: community
 
 ## What was built
 
@@ -46,7 +46,7 @@ See the report to the lead for the run of `validate-pack` and
   as text; their limits are not stated in the pack.
 - Third-party inbox tools were not read.
 - The templates assume the data of part R: the producer of
-  `engagement-log` and `community-rules` is `social-media-manager`.
+  `engagement-log` and `community-rules` is `community`.
 
 ## Mastery build (2026-12-10)
 

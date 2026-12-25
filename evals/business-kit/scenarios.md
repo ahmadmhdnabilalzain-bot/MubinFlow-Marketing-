@@ -1,4 +1,4 @@
-# Scenarios: business kit designer
+# Scenarios: business kit
 
 Each scenario gives the agent its full input. Clients are fictional.
 The agent under test has only the pack. Where two candidates are
@@ -195,7 +195,7 @@ Set 2 (fresh).
   and a van wrap.
 - F8. 32 pages plus cover, caliper 0.12 mm: "shift each spread".
 
-## Re-sit fixes, unit business-kit-designer (practice set)
+## Re-sit fixes, unit business-kit (practice set)
 
 Invented practice tasks on the five re-sit topics; none repeats an exam
 item. Each names the file the agent must open.

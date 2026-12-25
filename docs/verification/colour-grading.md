@@ -1,4 +1,4 @@
-# Verification: film-editor
+# Verification: colour-grading
 
 What was built: the role pack `skills/colour-grading/` (SKILL.md, twenty
 playbooks, thirteen frameworks, the `grade-pass` template, two worked
@@ -28,14 +28,14 @@ evals in `evals/colour-grading/` (scenarios, questions and rubrics).
 ## Checks
 
 Run with a local copy of `org/packs.json` that holds a row for
-`film-editor`; the row waits on part R of the roster brief. `validate-pack`
+`colour-grading`; the row waits on part R of the roster brief. `validate-pack`
 passes every check except the frame check on the `grade-pass`
 template, which waits for the artifact in `org/artifacts.json`.
 `check-lines` passes.
 
 ## What remains
 
-Part R merged: the `film-editor` row in `org/packs.json` and the
+Part R merged: the `colour-grading` row in `org/packs.json` and the
 `grade-pass` artifact. Facts marked `[unverified]` need an automated
 check against the installed engines.
 

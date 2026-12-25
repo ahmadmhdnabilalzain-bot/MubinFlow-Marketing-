@@ -127,8 +127,8 @@ three. The re-encode, not the master, is judged.
 
 ## Decision points
 - Any critical fault, or any "below": `return` with the fix list by
-  timecode and by owner (film editor, colourist, sound designer,
-  compositor).
+  timecode and by owner (film editor), naming the cut or the pass
+  (grade, sound, composite).
 - An item you cannot answer: `hold`, with the person or input named.
 - A film that passes every item and is below on one axis is returned.
   A film that is at the level and has one minor note is passed with the

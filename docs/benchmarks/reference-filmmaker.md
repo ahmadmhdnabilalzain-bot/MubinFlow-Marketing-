@@ -75,8 +75,8 @@ travel and music-video promo craft for property and place films.
 
 - Cinematic city and travel montage (our reels run 30 to 45 s, 60 s at
   most), teal-and-orange, 9 to
-  14 cuts a 10 s, speed ramps, whip, light leaks, fisheye: film-editor
-   on supplied footage. Can today for the edit and grade of
+  14 cuts a 10 s, speed ramps, whip, light leaks, fisheye: film-editor and
+  colour-grading on supplied footage. Can today for the edit and grade of
   real footage. Generated: generation-specialist on Muse Video 2 or
   Happy Wan with a shot list; Close for 4 to 8 s shots of generic city,
   Gap for a named real place (Souq Waqif, Doha skyline) being true.
@@ -86,7 +86,7 @@ travel and music-video promo craft for property and place films.
   and film-editor. Can today.
 - Poetic English voice-over, calm, deep: ElevenLabs. Can today.
 - Cinematic build score, trap beat with cuts on the snare: ElevenLabs
-  music, film-editor. Close. No client piece carries it until the
+  music, sound-design. Close. No client piece carries it until the
   ElevenLabs Scale plan is in place.
 - Moroccan Darija rap vocal: generated Darija speech and singing is
   unreliable (voice packs); Gap. A real artist's track is not ours.

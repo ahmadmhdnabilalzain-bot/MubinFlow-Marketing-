@@ -26,17 +26,17 @@ test('the calendar level and the reply record agree (2, 10)', () => {
   assert.match(st.find((s) => s.id === 'reply-rules').name, /moderation/);
   assert.match(flat('skills/creative-director/SKILL.md'),
     /record stands from level 1; your own creative is covered at level 2/);
-  assert.match(flat('skills/community-manager/SKILL.md'),
+  assert.match(flat('skills/community/SKILL.md'),
     /\(replies and moderation\)/);
 });
 
 test('ad spend is on no quotation or sheet (8)', () => {
-  const pack = flat('skills/costing-analyst/SKILL.md');
+  const pack = flat('skills/costing/SKILL.md');
   assert.doesNotMatch(pack, /Ad spend,\s+permits/);
   assert.match(pack, /ad spend is the client's own, never on a sheet/);
-  assert.doesNotMatch(read('agents/costing-analyst/agent.md'),
+  assert.doesNotMatch(read('agents/project-manager/agent.md'),
     /Ad spend, permits, third-party licences and printing are listed apart/);
-  const apart = flat('skills/costing-analyst/frameworks/'
+  const apart = flat('skills/costing/frameworks/'
     + 'pass-through-lines.md');
   assert.match(apart, /Ad spend is not here/);
   assert.match(apart, /planned ad budget as information/);
@@ -51,7 +51,7 @@ test('the protocol names the alarm tool and the fix point (13, 14)', () => {
 });
 
 test('five packs no longer send a matter to the operator (16)', () => {
-  const files = ['business-kit-designer', 'logo-designer',
+  const files = ['business-kit', 'logo-designer',
     'managing-director', 'media-generation', 'project-manager'];
   for (const f of files) {
     const text = read(`skills/${f}/SKILL.md`);
@@ -66,7 +66,7 @@ test('five packs no longer send a matter to the operator (16)', () => {
 test('gulf reader and alarm notes are in the role texts (9, 12, 13)', () => {
   const text = (id) => read(`agents/${id}/agent.md`).replace(/\s+/g, ' ');
   assert.match(text('gulf-reader'), /only where the piece holds Arabic/);
-  assert.match(text('costing-analyst'), /say why in the `package` section/);
+  assert.match(text('project-manager'), /say why in the `package` section/);
   assert.match(text('account-manager'), /summary that starts "Alarm:"/);
   assert.match(text('managing-director'), /Answer it with `alarm_answer`/);
   assert.match(text('social-media-manager'), /posting slots/);

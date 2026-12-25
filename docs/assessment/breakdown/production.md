@@ -1,9 +1,10 @@
-# Production: five agents
+# Production
 
-The Film Editor and the
-Generation Specialist. Together they hold 123 senior-bar points. Before the
-build 73 were matched; now 97 are. Six are still partly open and twenty are a
-person's job by design. This is the group with the most gaps.
+The Film Editor, with its colour grading, compositing and sound design
+packs, and the Generation Specialist. Together they hold 123 senior-bar
+points. Before the build 73 were matched; now 97 are. Six are still partly
+open and twenty are a person's job by design. This is the group with the
+most gaps.
 
 The reason is simple. These agents cannot see a picture move or hear a mix.
 They write the plan, set the measures, check what comes back, and refuse what
@@ -49,7 +50,7 @@ long video: the cut, the hook, captions, versions, delivery and final checks.
 `docs/assessment/bars/film-editor.md`; coverage
 `docs/assessment/coverage/film-editor.md`.
 
-## Film Editor
+## Colour grading
 
 **What it does for a client.** It plans and checks the grade: colour pipeline,
 looks, shot matching, skin tones and delivery to each platform.
@@ -87,7 +88,7 @@ looks, shot matching, skin tones and delivery to each platform.
 `docs/assessment/bars/colour-grading.md`; coverage
 `docs/assessment/coverage/colour-grading.md`.
 
-## Film Editor
+## Compositing
 
 **What it does for a client.** It plans and checks composites: putting a
 product into a scene, titles over film, light and shadow matching, cleaning
@@ -126,7 +127,7 @@ and a person does the compositing.
 `docs/assessment/bars/compositing.md`; coverage
 `docs/assessment/coverage/compositing.md`.
 
-## Film Editor
+## Sound design
 
 **What it does for a client.** It plans and checks voice, music and mix:
 casting, consent, Arabic dubbing, loudness, stems and delivery to each

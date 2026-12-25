@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
-const PACK = "skills/crm-email-specialist";
+const PACK = "skills/crm-email";
 const LIB = `${PACK}/library/e3`;
 const read = (p) => readFileSync(p, "utf8");
 const TOPICS = ["arabic-merge-fields", "language-preference",
@@ -49,7 +49,7 @@ test("router item exists and SKILL.md stays within 250 lines", () => {
 });
 
 test("evals hold 30 questions, selection and expert depth", () => {
-  const s = read("evals/crm-email-specialist/e3-questions.md");
+  const s = read("evals/crm-email/e3-questions.md");
   const n = (s.match(/^### E3-Q\d+/gm) || []).length;
   assert.ok(n >= 30, `${n} questions`);
   assert.ok((s.match(/\(selection\)/g) || []).length >= 6);
@@ -60,7 +60,7 @@ test("evals hold 30 questions, selection and expert depth", () => {
 test("script and its test exist; the map marks the topics held", () => {
   assert.ok(existsSync(`${PACK}/scripts/merge-check.mjs`));
   assert.ok(existsSync(`${PACK}/scripts/merge-check.test.mjs`));
-  const m = read("docs/assessment/craft-map/crm-email-specialist-2.md");
+  const m = read("docs/assessment/craft-map/crm-email-2.md");
   assert.match(m, /library\/e3\/arabic-merge-fields\.md/);
   assert.match(m, /library\/e3\/crm-calendar-uae\.md/);
 });

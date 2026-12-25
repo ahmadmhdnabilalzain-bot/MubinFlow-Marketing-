@@ -1,6 +1,6 @@
-# Senior Project Manager Capabilities
+# Senior Estimator Capabilities
 
-A Senior Project Manager for an AI-run marketing agency prices the exact
+A Senior Estimator for an AI-run marketing agency prices the exact
 package from the real calls it needs, on dated rates, and never lets a
 guess pass as a figure.
 

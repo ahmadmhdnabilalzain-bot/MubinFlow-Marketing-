@@ -1,7 +1,7 @@
 # Craft maps, unit M4: summary and ranked units
 
-Seven agents: film-producer, film-editor,
-generation-specialist, quality-reviewer. One map per
+Seven agents: film-producer, film-editor, colour-grading, compositing,
+sound-design, generation-specialist, quality-reviewer. One map per
 agent in this folder. Each topic is marked held (a file teaches it to
 working depth), thin (a file touches it, depth missing) or missing.
 Held does not mean the LEDGER 4gt bar is met: it means a pack file
@@ -12,9 +12,9 @@ advanced studio methods, the traps and a decision rule.
 
 - film-producer: 78 topics. Held 47, thin 25, missing 6.
 - film-editor: 79 topics. Held 55, thin 20, missing 4.
-- Film Editor (colour-grading): 76 topics. Held 39, thin 31, missing 6.
-- Film Editor (compositing): 81 topics. Held 43, thin 28, missing 10.
-- film-editor (sound-design): 75 topics. Held 42, thin 26, missing 7.
+- Colour grading: 76 topics. Held 39, thin 31, missing 6.
+- Compositing: 81 topics. Held 43, thin 28, missing 10.
+- Sound design: 75 topics. Held 42, thin 26, missing 7.
 - generation-specialist: 68 topics. Held 53, thin 12, missing 3.
 - quality-reviewer: 71 topics. Held 38, thin 24, missing 9.
 - All seven: 528 topics. Held 317, thin 166, missing 45.
@@ -52,7 +52,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
    blackdetect, ebur128, libvmaf), plus ffprobe, OpenTimelineIO,
    scripted and open editors, scene detection, OpenImageIO and
    Python measures, Python audio. Covers film-editor T25, T52 to T59;
-   film-editor T56 to T61; film-editor open-tool rows; film-editor
+   colour-grading T56 to T61; compositing open-tool rows; sound-design
    open-tool rows; quality-reviewer film-tool rows. Adds
    skills/ffmpeg/ (new pack, as LEDGER 4gs says), skills/open-
    measure/, and film-editor/frameworks/interchange-reference.md.
@@ -141,7 +141,7 @@ numbers refer to each agent's map. A unit is 10 to 25 topics.
 - Units 1 and 2 share the new FFmpeg pack and probe scripts.
 - Units 4 and 6 share OpenColorIO and OpenImageIO material.
 - Units 3 and 5 share dialogue and music editing (film-editor T37,
-  T38 and film-editor dialogue rows): write once, link twice.
+  T38 and sound-design dialogue rows): write once, link twice.
 - Unit 7 is the only one that is shoot-side; the agency generates
   first, so it can wait behind 1 to 6.
 

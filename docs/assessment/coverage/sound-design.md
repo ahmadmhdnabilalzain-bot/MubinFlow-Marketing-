@@ -1,4 +1,4 @@
-# Coverage: film-editor against its senior bar
+# Coverage: sound-design against its senior bar
 
 Bar: `docs/assessment/bars/sound-design.md` (25 bullets). Paths are
 under `skills/sound-design/` unless stated; "evals" is
