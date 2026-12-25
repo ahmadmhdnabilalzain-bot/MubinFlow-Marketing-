@@ -7,5 +7,9 @@
     "reason": "The clock's bar-compare step repairs with the ruling." },
   { "id": "build-compare", "file": "tools/lib/build-match-step.mjs",
     "line": "tried(readOrder(file), 'repair').length >= REPAIRS",
-    "reason": "Both repairs spent: ruling-build-again.test.mjs." }
+    "reason": "Both repairs spent: ruling-build-again.test.mjs." },
+  { "id": "direction",
+    "file": "packages/worker-service/src/social-direction.ts",
+    "line": "if (!c.rec.direction) await propose(c);",
+    "reason": "The social order's clock proposes again while ruled." }
 ]
