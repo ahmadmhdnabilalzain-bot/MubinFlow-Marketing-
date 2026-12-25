@@ -10,6 +10,7 @@ import path from "node:path";
 import {
   marketingPeriodFrom, marketingPeriodOrderId, type MarketingSigner,
 } from "@payroll/contract";
+import { giveList } from "../../../packages/signup/tests/list-kit";
 import { loadFixture } from
   "../../../packages/contract/tests/marketing-fixture";
 import { kit as hostKit } from "../src/server/host";
@@ -59,9 +60,13 @@ async function seedOne(kit: HostKit, job: string, a: string, i: number) {
 }
 
 /** The client confirms the brief: the signed client-brief with the
- * client's own approval is put on the job (LEDGER 4re). */
-export const seedBrief = (kit: HostKit, job: string) =>
-  seedOne(kit, job, "client-brief", 0);
+ * client's own approval is put on the job (LEDGER 4re), and with it the
+ * full intake list the payment door reads (5dp). */
+export async function seedBrief(kit: HostKit, job: string,
+  order: string) {
+  await seedOne(kit, job, "client-brief", 0);
+  await giveList(kit.ports.store, CLIENT, order, "website");
+}
 
 /** Puts the signed-off documents a website build needs on the job.
  * With `brief: false` the client-brief is left out: the intake is not
@@ -122,6 +127,10 @@ export async function jobWorld(o: { brief?: boolean;
   if (!chosen.job) throw new Error("the pick opened no job");
   const j = { job: { number: chosen.job } };
   await seedNeeds(kit, j.job.number, o.brief !== false);
+  // the door reads the intake list (5dp): a confirmed brief has it full
+  if (o.brief !== false) {
+    await giveList(kit.ports.store, CLIENT, orderId, "website");
+  }
   return { kit, w, orderId, job: j.job.number,
     owner: await seatOf(kit, "owner"), member: await seatOf(kit, "member"),
     operator: await seatOf(kit, "operator") };
