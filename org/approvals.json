@@ -37,7 +37,7 @@
         "website-design", "website-motion", "design-deliverable",
         "production-plan", "generation-plan", "rough-cut",
         "video-deliverable", "video-brief", "logo-brief", "logo-routes",
-        "business-kit", "assessment-design"
+        "business-kit", "assessment-design", "cro-audit"
       ]
     },
     "copy": {
@@ -113,11 +113,11 @@
       "consult": [
         "marketing-analyst", "seo-specialist"
       ],
-      "about": "Search, paid, conversion and lifecycle work.",
+      "about": "Search and paid work.",
       "artifacts": [
         "assessment-search", "assessment-paid", "seo-audit", "keyword-map",
         "seo-change-set", "paid-media-plan", "campaign-build",
-        "cro-audit", "learning-log",
+        "learning-log",
         "ranking-report", "paid-report"
       ]
     },

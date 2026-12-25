@@ -196,11 +196,8 @@ export const MARKETING_LIFECYCLE = {
   },
   "cro-audit": {
     stage: "execution",
-    needs: [
-      { artifact: "marketing-strategy", status: "signed-off" },
-      { artifact: "performance-report", status: "draft" },
-    ],
-    cadence: "quarterly",
+    needs: [{ artifact: "website-build", status: "signed-off" }],
+    cadence: "once",
     clientApproval: "none",
     release: false,
     feeds: [],
@@ -1482,10 +1479,10 @@ export const MARKETING_ORDER = {
     "seo-change-set",
     "paid-media-plan",
     "campaign-build",
-    "cro-audit",
     "landing-page-build",
     "qa-report",
     "website-build",
+    "cro-audit",
     "website-launch",
   ],
   onboarding: [

@@ -153,10 +153,10 @@ Screen: none.
 Needs: landing-page-build, measurement-plan.
 
 #### `cro-audit`
-Service: website. Cadence: quarterly.
+Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
-Needs: marketing-strategy, performance-report.
+Needs: website-build.
 
 #### `website-brief`
 Service: website. Cadence: once.

@@ -64,7 +64,8 @@ describe("an assumed value is graded and shown as assumed", () => {
       stated: "", observed: "A baby store" });
     expect(r.ok && r.standing.assumed?.map((a) => a.field))
       .toContain("budget.mediaMonthly");
-    const none = marketingBriefReview({ body: { a: 1, questionsForClient: { notApplicable: "x" } },
+    const none = marketingBriefReview({ body: { a: 1,
+      questionsForClient: { notApplicable: "x" } },
       stated: "", observed: "" });
     expect(none.ok && "assumed" in none.standing).toBe(false);
   });

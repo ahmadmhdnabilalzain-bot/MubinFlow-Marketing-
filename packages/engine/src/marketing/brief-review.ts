@@ -18,7 +18,8 @@ export type BriefFaultCode = (typeof BRIEF_FAULT_CODES)[number];
 export type BriefFault = { code: BriefFaultCode; field: string;
   why: string };
 
-/** What the brief is read against: what the client wrote (stated). `observed` is the study's public text, kept
+/** What the brief is read against: what the client wrote (stated).
+ * `observed` is the study's public text, kept
  * for readers that have it; no rule needs it yet. */
 export type BriefReadInput = {
   body: unknown; stated: string; observed: string;
