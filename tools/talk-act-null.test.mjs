@@ -40,8 +40,8 @@ const SETS = {
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework has
  * its ruled talk held, never filed as acted, and stops on the line: own-
  * module-step and pair-talk pass theirs, as does website interaction.
- * Interaction trial waits for the next page build. Media review calls no
- * maker (the step's worker reads review.md): held till a changed take.
+ * Interaction trial waits for the next page build. Media review's maker
+ * writes the next take's ask; the take is made outside: held till changed.
  * Screen choice's acts run on its own talks; lettering's rework (logo-
  * symbol) is not plugged. */
 const SEATED = {

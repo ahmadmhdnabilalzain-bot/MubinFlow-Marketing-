@@ -134,6 +134,43 @@ test('a held ruling: the step refuses, the account manager has a row',
       [['held', 'account-manager', 'film-editor', 'INT-r']]);
   });
 
+test('the maker gets the whole ruling once and writes the next ask',
+  async (t) => {
+    const words = `Show the shop front. ${'Keep the sign. '.repeat(9)}`;
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rev-ask-'));
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const media = path.join(dir, 'a.png');
+    fs.writeFileSync(media, 'take one');
+    const a = { out: path.join(dir, 'r.md'), job: 'INT-r', step: 's',
+      role: 'creative-director', maker: 'film-editor', media: [media] };
+    const made = [];
+    const channels = new Set();
+    const say = async (agent, { task, channel }) => {
+      channels.add(channel);
+      if (task.includes('"stands"')) return ruled(words, false);
+      if (task.includes('"settled"')) {
+        return '{"settled":false,"words":"Not yet."}';
+      }
+      if (!task.includes('next take')) return had('I have it.');
+      made.push([agent, task]);
+      return 'A new take: the shop front, sign in full.';
+    };
+    let got;
+    for (let i = 0; i < 8; i += 1) {
+      got = await mediaTalk({ a, returned: true, say,
+        text: 'Judged.\nVerdict: returned' });
+    }
+    assert.equal(made.length, 1);
+    assert.equal(made[0][0], 'film-editor');
+    assert.ok(made[0][1].includes(words.trim()));
+    assert.ok(got.line.includes('A new take: the shop front'));
+    assert.ok(!got.talk.acted, 'words are no new take');
+    fs.writeFileSync(media, 'take two');
+    await mediaTalk({ a, returned: true, say,
+      text: 'Judged.\nVerdict: returned' });
+    assert.deepEqual([...channels], ['media-review'], 'every call is named');
+  });
+
 test('the same file is not met, whatever the asker would say', async (t) => {
   const { run } = await ruledMedia(t);
   assert.ok(!(await run()).talk.acted);

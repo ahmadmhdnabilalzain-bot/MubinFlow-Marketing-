@@ -28,13 +28,32 @@ export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
   !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
   : `Talk: ${NO_TALK}\n`);
 
+/** The maker's own work on a new ruling: it has the whole of it and writes
+ * what the next take is to be made from. Asked once; kept in `file`. */
+async function nextAsk(talk, a, say, file) {
+  const ruling = talk.turns.findLast((t) => t.kind === 'ruling').text;
+  if (fs.existsSync(file)) return fs.readFileSync(file, 'utf8');
+  const made = String(await say(a.maker, { ...await agentSeat(a.maker),
+    channel: talk.channel,
+    task: `The manager ruled that your work does not stand. The ruling, in `
+      + `full:\n${ruling}\nWrite, in full, what the next take is to be made `
+      + 'from so that it meets the ruling.' })).trim();
+  writeAtomic(file, made);
+  return made;
+}
+
 /** The ruling the next take must meet, whole, for its maker; else ''. */
 const owed = (talk) => (ruledStop(talk) && !talk.acted
   ? `\nThe manager's ruling, to be met by the next take:\n${
     talk.turns.findLast((t) => t.kind === 'ruling').text}\n` : '');
 
+/** The review file's part on a ruling not yet met. */
+const owedWith = async (talk, a, say, file) => (owed(talk)
+  ? `${owed(talk)}\nThe maker's ask for that take:\n${
+    await nextAsk(talk, a, say, file)}\n` : '');
+
 /** One row on the order's file for the account manager, while no take has
- * met the ruling. No maker is called here: the step's own reads review.md. */
+ * met the ruling: the take itself is made by the step's worker. */
 function holdFor(a, talk) {
   if (!owed(talk) || !a.order || !fs.existsSync(a.order)) return;
   const order = JSON.parse(fs.readFileSync(a.order, 'utf8'));
@@ -72,7 +91,8 @@ const newTake = (mark, a, say, review) => async (order, t) => {
     return LATER;
   }
   const yes = await askerCheck(t, async (task) => say(a.role,
-    { ...await agentSeat(a.role), task }), { ruling: order, review });
+    { ...await agentSeat(a.role), task, channel: t.channel }),
+  { ruling: order, review });
   // an accepted take is not marked: a run that dies here asks again
   if (!yes) keep();
   return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
@@ -96,7 +116,9 @@ export async function mediaTalk({ a, text, returned, say }) {
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say, newTake(mark, a, say, review)), save });
   holdFor(a, talk);
-  return { talk, line: `${owed(talk)}${talkLine(talk)}` };
+  const asked = `${mark}-ask`;
+  return { talk,
+    line: `${await owedWith(talk, a, say, asked)}${talkLine(talk)}` };
 }
 
 /** Why a review file's talk still holds its step, or ''. The talk line
