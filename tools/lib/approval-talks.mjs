@@ -91,6 +91,30 @@ export const openOf = (run, channel, seat) => heldTalks(run.talks,
   run.artifact).find((t) => t.channel === channel && t.asker === seat
   && !t.id.includes(':up:'));
 
+const consults = (run, seat) => run.talks.filter((t) => t.channel
+  === 'approval-consult' && t.id.split(':')[1] === run.artifact
+  && t.asker === seat);
+
+/** How many of `seat`'s consults a ruling has closed. */
+export const decided = (run, seat) => consults(run, seat)
+  .filter((t) => t.ruler && t.state === 'confirmed').length;
+
+/** What a consult would only say again, or null. A matter that went up is
+ * not put to the colleague again: the same words stop, new ones go up. */
+export function ruledOn(run, seat, want) {
+  const mine = consults(run, seat);
+  const gone = mine.find((t) => t.to === want.seat && t.ruler);
+  if (!gone) {
+    const open = openOf(run, 'approval-consult', seat)?.to === want.seat;
+    return !open && run.asked.has(`${want.seat}\n${want.question}`)
+      ? { stop: true } : null;
+  }
+  const had = mine.some((t) => (t.to === want.seat || t.to === gone.ruler)
+    && (t.turns ?? []).some((x) => x.by === seat
+      && x.text === want.question));
+  return had || gone.ruler === seat ? { stop: true } : { up: gone.ruler };
+}
+
 /** Opens a talk `seat` waits on, or nothing when there is no other
  * agent to talk to. */
 export async function raise(run, channel, seat, answerer, about, more) {

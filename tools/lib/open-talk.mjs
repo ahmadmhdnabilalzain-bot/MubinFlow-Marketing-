@@ -204,6 +204,11 @@ async function talkWith(t, ask) {
 /** Why a question cannot be put; null when it can. */
 function refusal(t, ask) {
   if (ask.to === t.seat.id) return 'you cannot ask yourself';
+  // the same words to the same colleague move nothing: no call is paid
+  const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
+    && x.to === ask.to
+    && x.question === ask.question.trim().slice(0, TALK_CHARS));
+  if (had) return `you asked that already and have ${ask.to}'s answer`;
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
 }
