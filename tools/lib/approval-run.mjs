@@ -230,6 +230,7 @@ export async function approve(opts) {
   const run = { artifact, matrix, ask: worded(ask), matter,
     agents: new Set(agents),
     rework: rework ?? (async () => {}), records: [], consults: [],
+    work: opts.work,
     stopOnReturn: opts.stopOnReturn === true,
     prior: opts.prior ?? (() => 0),
     now: opts.now ?? (() => new Date().toISOString()),

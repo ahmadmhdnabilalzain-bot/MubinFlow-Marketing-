@@ -4,6 +4,8 @@
 // its own reading, never code. What it is still not content with goes
 // back to the answerer, and after three rounds to the manager above both.
 import fs from 'node:fs';
+import { onNewWork } from './talk-ruling.mjs';
+import { askerCheck } from './talk-seat.mjs';
 import { LATER, settle } from './talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -35,6 +37,27 @@ async function spoken(ask) {
 const log = (t) => (t.turns ?? []).map((x) => ({ seat: x.by, kind: x.kind,
   reasons: [x.text] }));
 
+/** A consult ruled against the document: the maker reworks it on the whole
+ * ruling and the one who asked reads the changed one; a no leaves the
+ * ruling unmet. With no maker to rework it (`run.work` shows what stands)
+ * the talk waits. */
+function remadeOn(run) {
+  if (!run.work) return async () => LATER;
+  const made = onNewWork(run.work, async (order, t) => {
+    await run.rework(run.artifact, [order], t.asker);
+  });
+  const read = async (t) => JSON.stringify(verdict(await run.ask({
+    kind: 'review', seat: t.asker, artifact: run.artifact,
+    positions: [...run.records, ...log(t)], consults: [],
+    closing: true })) ?? null);
+  return Object.assign(async (order, t) => {
+    const did = await made(order, t);
+    if (did === LATER || did.nothing) return did;
+    return await askerCheck(t, () => read(t), {}, run.save)
+      ? did : { nothing: true };
+  }, { counted: true });
+}
+
 const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
   handedOver: t.handedOver,
   opener: t.asker, answerer: t.to, about: t.question, save: run.save,
@@ -43,7 +66,8 @@ const specOf = (run, t, over) => ({ id: t.id, channel: t.channel,
     artifact: run.artifact, positions: log(now) }),
   have: (who, now) => run.ask({ kind: 'have', seat: who,
     artifact: run.artifact, positions: log(now) }),
-  ...over });
+  ...over,
+  ...(t.channel === 'approval-consult' ? { act: remadeOn(run) } : {}) });
 
 const step = async (run, t, over) => settle(run.talks, specOf(run, t, over),
   run.now);

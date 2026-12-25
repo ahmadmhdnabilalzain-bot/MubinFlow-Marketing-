@@ -1,0 +1,14 @@
+approval-consult: a ruling against the document now reaches the maker
+whole; the one who asked reads the reworked one. With no maker to
+rework it the sign-off stays held. Real approve(), stand-in seats,
+no paid call.
+
+Before (tools/talk-ruled-consult.test.mjs):
+not ok 1 - the maker gets the ruling; the asker takes the changed one
+# pass 3
+# fail 1
+After: 4 pass, 0 fail.
+
+Approval, social, logo, strategy and film suites: 343 of 344 pass. The
+red (visual-flow-make, 'final seat returning it') is red without this
+change. Talk guard: same 48 finding lines before and after.
