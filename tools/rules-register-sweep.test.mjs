@@ -28,6 +28,14 @@ test('every file with a rule line has a row, and every row is true', () => {
   assert.deepEqual(sweepProblems(ROOT, rows), []);
 });
 
+test('an unknown subject id in a row is refused, in either form', () => {
+  for (const s of ['all-but:ghost', 'all-but:website ghost', 'ghost']) {
+    assert.throws(() => expandKinds(s), /unknown subject id: ghost/);
+  }
+  assert.equal(expandKinds('all-but:website seo-geo').length,
+    SERVICES.length - 2);
+});
+
 test('every row has kinds from the six services and a reason or proof', () => {
   for (const r of [...rows.files, ...rows.lines]) {
     const k = expandKinds(r.kinds);
