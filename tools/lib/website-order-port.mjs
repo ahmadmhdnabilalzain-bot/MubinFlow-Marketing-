@@ -4,6 +4,7 @@
 // flow's `main` in this process (no shell, no copy of its logic). Paid
 // steps ask the order's spend rule. `dry: true` runs nothing at all.
 import { withOutcome } from './run-outcome.mjs';
+import { releaseHeld } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
   siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
@@ -173,6 +174,9 @@ export function websiteOrderPort(client, files, flow, dry = false,
   };
   const port = {
     orders: async () => Object.keys(files),
+    release: async (c, id, words, by) => {
+      releaseHeld(path.dirname(files[id]), words, by);
+    },
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);

@@ -24,10 +24,10 @@ export async function holdRun(e: JobEnv, client: string, order: string,
   rec.held = subject;
 }
 
-/** True while the hold's alarm has no answer in words. */
-export async function stillHeld(e: JobEnv, client: string,
-  subject: string): Promise<boolean> {
+/** The answer in words to the hold's alarm; none while it still holds. */
+export async function holdAnswer(e: JobEnv, client: string,
+  subject: string) {
   const got = await e.host.ports.store.get(client, "alarm",
     `talk-held/${subject}`);
-  return !(got.ok && got.record.answer !== undefined);
+  return got.ok ? got.record.answer : undefined;
 }

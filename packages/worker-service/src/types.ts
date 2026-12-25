@@ -167,6 +167,10 @@ export interface WebsiteOrderPorts {
   /** Asks the spend rule before a paid step; a refusal holds it. */
   maySpend(client: string, order: string, step: string):
   Promise<{ ok: true } | { ok: false; reason: string }>;
+  /** The answer to a held run's alarm: the order's held talks start
+   * again with these words. Absent: the order keeps none. */
+  release?(client: string, order: string, words: string, by: string):
+  Promise<void>;
   /** Runs the step through the flow's function and records it. */
   run(client: string, order: string, step: string, at: string):
   Promise<JobResult>;

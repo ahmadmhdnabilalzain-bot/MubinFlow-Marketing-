@@ -26,9 +26,13 @@ function world(result: () => JobResult = () => HELD) {
   const records = memoryRecords();
   const told: unknown[] = [];
   let runs = 0;
+  const released: string[][] = [];
   const website: WebsiteOrderPorts = { orders: async () => ["w1"],
     state: async () => ({ step: "build" }),
     maySpend: async () => ({ ok: true }),
+    release: async (_c, order, words, by) => {
+      released.push([order, words, by]);
+    },
     run: async () => { runs += 1; return result(); } };
   const env = { records, settings: SERVICE_DEFAULTS, owner: "t",
     host: { run: {}, ports: { store: leased(store), notify: { put: async (
@@ -46,7 +50,8 @@ function world(result: () => JobResult = () => HELD) {
     "cafe", "talk-held", subject, "2026-12-22T08:00:00Z",
     "account-manager",
     { kind: "action", words: "The brief is fixed; build it again." });
-  return { tick, alarms, answer, records, runs: () => runs, told };
+  return { tick, alarms, answer, records, released, told,
+    runs: () => runs };
 }
 
 describe("a run that ends held", () => {
@@ -80,6 +85,8 @@ describe("a run that ends held", () => {
       await w.tick(2);
       expect(w.runs()).toBe(2);
       expect(await w.alarms()).toHaveLength(2);
+      expect(w.released).toEqual([["w1",
+        "The brief is fixed; build it again.", "account-manager"]]);
     });
   it("goes on when the released step succeeds", async () => {
     let held = true;
