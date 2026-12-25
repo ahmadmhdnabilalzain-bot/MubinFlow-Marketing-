@@ -1,4 +1,4 @@
-From b7306c39b78b7b930ad0892138079b7037afc96d Mon Sep 17 00:00:00 2001
+From def1d22e5d28ad8e87ffe5f55a7b057f02840ae0 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 09:13:45 +0000
 Subject: [PATCH 1/2] Exam floors back: new questions for the removed ones
@@ -454,7 +454,7 @@ index c313b073a5..a9093ab0fe 100644
 +168 divided by 40 hours is 4.2 before leave and sickness.
 +`frameworks/contact-hours-matrix-and-cover-gap.md`.
 diff --git a/evals/costing/g5-questions.md b/evals/costing/g5-questions.md
-index 05905f5da6..7c2bb033dc 100644
+index 2b38871b25..7b4814feb8 100644
 --- a/evals/costing/g5-questions.md
 +++ b/evals/costing/g5-questions.md
 @@ -92,3 +92,149 @@ Expected: We buy none; a picture is generated or is the client's own. If
@@ -1101,11 +1101,11 @@ index 999b03effd..08e79e1cd0 100644
 +Answer: The one with float; a house with spare crew adds a person instead.
 +File: `schedule-and-float.md`.
 diff --git a/evals/graphic-designer/m7-questions.md b/evals/graphic-designer/m7-questions.md
-index c4a4354b02..41ed974ace 100644
+index fe791caa74..526b232d91 100644
 --- a/evals/graphic-designer/m7-questions.md
 +++ b/evals/graphic-designer/m7-questions.md
 @@ -228,3 +228,70 @@ shown. Which format, and what misfits?
- Expected: A screen or menu board; offset print misfits.
+ Expected: A social post or website page; offset print misfits.
  
  File: choosing-format-medium-finish.md
 +
@@ -1468,7 +1468,7 @@ index 4edd4a201c..897bcbe33e 100644
 2.43.0
 
 
-From 50cef4383716a80ca0250967f52c75eeadb1633d Mon Sep 17 00:00:00 2001
+From dbde53019063ff0fc955328e8d68feb6d309de13 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 25 Dec 2026 09:16:24 +0000
 Subject: [PATCH 2/2] Conversion exam: written for the agent's one job [skip
