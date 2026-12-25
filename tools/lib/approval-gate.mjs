@@ -10,7 +10,6 @@ import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
 import { markOf } from './make-util.mjs';
 import { talkProblems } from './talks.mjs';
-import { heldTalks } from './approval-talks.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
@@ -50,8 +49,10 @@ export function trailProblems(order, rec, matrix = loadApprovals(ROOT)) {
   if (!chainOf(matrix, seatFor(matrix, rec.artifact)).includes(rec.role)) {
     return [];
   }
-  // a talk not confirmed holds the sign-off, whatever else is filed
-  const open = talkProblems(heldTalks(order.talks, rec.artifact));
+  // a talk not confirmed, or ruled and not acted on, holds the sign-off,
+  // whatever else is filed
+  const open = talkProblems((order.talks ?? [])
+    .filter((t) => t.id.split(':')[1] === rec.artifact));
   const held = standing(order, rec.artifact, rec.role);
   const now = documentMark(order, rec.artifact);
   if (held.some((a) => !a.docMark || !now || a.docMark === now)) {

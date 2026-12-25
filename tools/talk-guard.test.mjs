@@ -90,6 +90,36 @@ test('a question opened as an event is nobody\'s words', () => {
   assert.equal(planted(saidByCode, open(`, event: 'opener'`)), 0);
 });
 
+test('a bare event is a fact of code, not words', () => {
+  const t = (again, more = 'answer: a.text,') => planted(saidByCode,
+    `settle(t, { channel: 'c', opener: a, ${more} again: ${again} });`);
+  assert.equal(t(`() => ({ event: 'The work was made again.' })`), 0);
+  assert.equal(planted(saidByCode, `const M = { event: 'Made again.' };
+    settle(t, { ...spec, read: look, again: () => M });`), 0);
+  // an event beside fixed words, or one that speaks as a seat
+  assert.equal(t(`() => ({ event: 'Made.', words: 'done as asked' })`), 1);
+  for (const said of ['I have mended it.', 'Agreed, made again.',
+    'Confirmed by the maker.', 'The point is accepted.']) {
+    assert.equal(t(`() => ({ event: '${said}' })`), 1, said);
+  }
+  // on a question nothing was handed over: an event answers nothing
+  assert.equal(t(`() => ({ event: 'The work was made again.' })`, ''), 1);
+});
+
+test('a talk handed to a printer is not read', () => {
+  const t = (code) => planted(rulingUnread, `async function f() {
+    ${code} }`);
+  assert.equal(t('console.log(await judgeTalk(t, {}));'), 1);
+  assert.equal(t('console.log(JSON.stringify(await settle(t, {})));'), 1);
+  assert.equal(t('process.stdout.write(String(await settle(t, {})));'), 1);
+  assert.equal(t('const s = String(await settle(t, {})); use(s);'), 0);
+});
+
+test('a fixed word turned into text is still code\'s', () => {
+  assert.equal(planted(saidByCode, `settle(t, { channel: 'c', opener: a,
+    answer: said, again: () => String('mended') });`), 1);
+});
+
 test('an allowed row must still name a hit, and say why', () => {
   const hits = [{ file: 'a', text: 'talks: [],' }];
   const row = { file: 'a', line: 'talks: [],', reason: 'never talked' };

@@ -197,10 +197,10 @@ export async function makeDoc(w, artifact, first, base, deps) {
         + 'covers one review' };
     }
     if (next.kind === 'sign-off') {
-      const heard = await readHeard(base.order, artifact, life.signer, {
-        settled: r.status === 'signed-off',
-        words: `Read again: ${r.status}.` },
-      deps.talkAsk && ((i) => deps.talkAsk(i, '')));
+      // the signer is asked over the document it has just read
+      const text = JSON.stringify((await docOf(w, artifact))?.record.body);
+      const heard = await readHeard(base.order, artifact, life.signer,
+        undefined, deps.talkAsk && ((i) => deps.talkAsk(i, text)));
       if (heard) deps.write(deps.file, base.order);
     }
     if (!r.ok) return { runs, why: `make-run-failed: ${next.agent}: `
@@ -213,7 +213,13 @@ export async function makeDoc(w, artifact, first, base, deps) {
 /** A run's time; now, when it names none. */
 const timeOf = (at) => uae(at ? Date.parse(at) : Date.now());
 
+/** The talks on `artifact` the order keeps confirmed: a record names
+ * them. An open one stays on the order, which holds the approval. */
+const talksOn = (order, artifact) => (order.talks ?? []).filter((t) =>
+  t.state === 'confirmed' && t.id.split(':')[1] === artifact);
+
 function recordsOf(order, artifact, runs, files) {
+  const talks = talksOn(order, artifact);
   let round = 0;
   let returns = 0;
   return runs.map((r) => {
@@ -222,7 +228,7 @@ function recordsOf(order, artifact, runs, files) {
     const back = sign && r.status !== 'signed-off';
     const rec = { artifact, role: r.role, kind: sign ? 'sign-off' : 'make',
       model: r.model ?? 'unknown', round, files, findings: 0,
-      points: [], talks: [], returns, done: true,
+      points: [], talks, returns, done: true,
       decidedBy: sign ? r.role : null,
       started: timeOf(r.run?.startedAt),
       finished: timeOf(r.run?.endedAt),
@@ -332,7 +338,9 @@ function unguided(w, artifact, docFile, deps) {
 export async function file(w, fileName, order, artifact, made, life, deps) {
   const docFile = path.join(dirOf(fileName), 'docs', `${artifact}.json`);
   const recs = recordsOf(order, artifact, made.runs, [rel(docFile)]);
-  if (made.talks) recs.at(-1).talks = made.talks;
+  if (made.talks) {
+    recs.at(-1).talks = [...recs.at(-1).talks, ...made.talks];
+  }
   const bad = [...recordProblems(order, recs, deps.agents),
     ...reportBarProblems(order, artifact, made.doc.record.body),
     ...unguided(w, artifact, docFile, deps)];

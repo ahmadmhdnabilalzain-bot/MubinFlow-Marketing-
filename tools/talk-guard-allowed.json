@@ -66,5 +66,17 @@
     "reason": "the writer's own reply; the strings are its task" },
   { "file": "tools/lib/opening-receipt.mjs",
     "line": "again: (question) => say(DIRECTOR, 'answer', `${ANSWER}\\n\\n${",
-    "reason": "the director's own reply; the strings are its task" }
+    "reason": "the director's own reply; the strings are its task" },
+ {
+  "file": "tools/lib/visual-flow-council.mjs",
+  "line": "talks: [], returns: 0, decidedBy: null,",
+  "reason":
+   "a new record, appended; the council talks are kept in its run"
+ },
+ {
+  "file": "tools/lib/talk-seats.mjs",
+  "line": "again: mend, ...up, act: mend, save, spent });",
+  "reason":
+   "mend() files a code fact as an event; the words are the maker's own"
+ }
 ]
