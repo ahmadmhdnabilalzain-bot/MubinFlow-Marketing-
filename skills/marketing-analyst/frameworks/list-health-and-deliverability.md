@@ -7,9 +7,8 @@ and no WhatsApp marketing; this reads a list the client sends itself.
 Weekly for any client that sends email or keeps a CRM list, and before
 any email result enters a report. The Conversion specialist advises
 the fixes and the client sends; the analyst reads the numbers, judges
-the trend and says what the data cannot see. Method for sending lives in
-the crm-email pack (deliverability playbook, metrics after
-mail privacy protection).
+the trend and says what the data cannot see. We hold no method for
+sending.
 
 ## What a senior does, in order
 1. **Pull the send table** by send: sent, delivered, hard and soft
@@ -71,8 +70,7 @@ type and weekday; a newsletter and a flash sale differ by nature.
   times ([baselines](baselines-seasonality.md)); do not read a fall
   as list decay before aligning the period.
 - WhatsApp lists have their own health (opt-in, blocks, quality
-  rating); read them with the crm-email pack
-  (whatsapp-cost-model.md) and say which channel a figure is for.
+  rating); say which channel a figure is for.
 - Personal data stays out of the report: aggregate counts only
   ([personal data](personal-data-reports.md)).
 
