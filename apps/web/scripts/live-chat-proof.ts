@@ -33,7 +33,7 @@ async function start(preload = "") {
     env: { ...process.env, NODE_OPTIONS: `--import tsx ${preload}`,
       MARKETING_DEV_SIGNIN: "1", MARKETING_BASE_PATH: "",
       NODE_USE_ENV_PROXY: "1",
-      MARKETING_CHAT_MODEL: "claude-sonnet-5-6" } });
+      MARKETING_CHAT: "on" } });
   for (let i = 0; i < 480; i += 1) {
     if (await fetch(`${url}/sign-in`).then((r) => r.ok, () => false)) return;
     await new Promise((r) => setTimeout(r, 500));

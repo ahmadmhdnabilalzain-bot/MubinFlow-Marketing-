@@ -14,9 +14,11 @@ import { promisify } from "node:util";
 import { checkGuide, gateGuide, renderGuide, SHAPE } from "./web-guide.mjs";
 import { received } from "./talk-seat.mjs";
 import { onRoster } from "./talks.mjs";
+import { SONNET }
+  from './claude-pair.mjs';
 
-export const CHEAP = "claude-sonnet-5-6";
-export const WRITER = "claude-sonnet-5-6";
+export const CHEAP = SONNET;
+export const WRITER = SONNET;
 
 /** Where gaps and provisional guides live: a persistent disk. */
 export function gapDir(env = process.env, jobsRoot) {

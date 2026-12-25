@@ -708,51 +708,51 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11248648
+   "bytes": 11248543
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129923
+   "bytes": 6129818
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523103
+   "bytes": 10522998
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571409
+   "bytes": 6571304
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167013
+   "bytes": 11166908
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173477
+   "bytes": 10173372
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 433101
+   "bytes": 431718
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 235244
+   "bytes": 233861
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 380895
+   "bytes": 379932
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 149785
+   "bytes": 148402
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 310778
+   "bytes": 309395
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 261904
+   "bytes": 247016
   },
   "website/rules": {
    "files": 33,
@@ -839,9 +839,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "cdba10115f19fe80",
+   "7d0ecffe19709790",
    "rules",
-   323877
+   323874
   ],
   "docs": {
    "benchmarks": {
@@ -10943,7 +10943,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "3c77c9fb698e89b2",
+     "06d7d77c116d281f",
      "order-steps",
      32894
     ]
@@ -11656,7 +11656,7 @@
     "automated-review.md": [
      "Automated review: the checks that replace a person",
      "Owner decision `LEDGER.md` 4er (2026-12-11): no...",
-     "7e0d84408ffa1ac1",
+     "2b4c5fa7f74ab99c",
      "review-bar",
      10131
     ],
@@ -11691,9 +11691,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "ef946ba0044f7e3b",
+     "2151d23a319dcbad",
      "order-steps",
-     21511
+     20128
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11985,7 +11985,7 @@
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
      "Version 2, 2026-12-11. Owner directions: `LEDGE...",
-     "2370df2c0c37871f",
+     "e54c840e15678747",
      "craft",
      20634
     ],
@@ -21399,9 +21399,9 @@
      "review-decision.md": [
       "Playbook: review creative and sign off or decline",
       "Verified: 2026-12-14",
-      "678b31becc664ee8",
+      "0e4bd34594ab782c",
       "craft",
-      8684
+      8579
      ],
      "rights-clearance.md": [
       "Playbook: rights clearance",

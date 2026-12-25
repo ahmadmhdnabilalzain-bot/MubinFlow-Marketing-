@@ -12,6 +12,8 @@ import { writerGate } from './arabic-talk.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 import { seatsOf } from './concept-cards.mjs';
 import { BUILT_ON_PICK } from './order-wiring.mjs';
+import { PAIR }
+  from './claude-pair.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -105,7 +107,7 @@ export async function approveHeadlines(file, concept, gate, ctx = {}) {
 /** A recorded stand-in for the gate (LEDGER 4sm): approves with two
  * Claude model names and calls no seat. For a --stub run or a test. */
 export const standInGate = async () => ({ approved: true,
-  models: ['claude-opus-5-6', 'claude-sonnet-5-6'] });
+  models: PAIR });
 
 /** The real gate: the Arabic editor and a second reviewer, both Claude
  * (a paid call; run under `--import tsx`). */

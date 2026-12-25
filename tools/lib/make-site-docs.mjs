@@ -28,6 +28,8 @@ import { livePageGate } from './site-arabic-gate.mjs';
 import { PRODUCER, REVIEWERS, SIGNER } from './site-doc-frame.mjs';
 import { holdReason, reviewRuns, submitBuilt } from './site-doc-file.mjs';
 import { dirOf, docOf, refuse, uae } from './make-util.mjs';
+import { modelOfAgent }
+  from './agent-model.mjs';
 
 export const SITE_DOCS = ['website-brief', 'measurement-plan',
   'arabic-brand-sheet', 'website-copy'];
@@ -137,7 +139,7 @@ async function reopened(w, fileName, order, wait, deps, loop) {
 }
 
 const makerRun = (artifact) => ({ role: PRODUCER[artifact], kind: 'make',
-  model: artifact === 'website-copy' ? 'claude-sonnet-5-6' : 'code',
+  model: artifact === 'website-copy' ? modelOfAgent('copywriter') : 'code',
   version: 1, costUsd: 0, run: { startedAt: new Date().toISOString(),
     endedAt: new Date().toISOString() } });
 

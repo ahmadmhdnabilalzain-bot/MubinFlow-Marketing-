@@ -1584,7 +1584,8 @@
    "The 23 agents everywhere, and the test over every file."
   ],
   "files": [
-   "org/org.json"
+   "tools/org-23.test.mjs",
+   "tools/find-gone.mjs"
   ],
   "due": "2026-12-27",
   "added": "2026-12-25"

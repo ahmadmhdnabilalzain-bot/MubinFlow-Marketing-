@@ -4,6 +4,8 @@
 import { richProblems, KINDS } from './rich-media-record.mjs';
 import { conceptText } from './preview-prompt.mjs';
 import { received } from './talk-seat.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const SYSTEM = 'You are the designer of a UAE brand website. Answer with '
   + 'JSON alone.';
@@ -26,7 +28,7 @@ export const richTask = (concept, chosen, kinds = KINDS) => (
 export async function askRich(concept, ask, chosen, kinds = KINDS,
   talk = {}) {
   const choose = (asked) => ask({ work: 'website-motion-choice',
-    step: 'draft', model: 'claude-sonnet-5-6',
+    step: 'draft', model: SONNET,
     system: SYSTEM, task: `${richTask(concept, chosen, kinds)}${asked}` });
   let got = judged(await choose(''), chosen, kinds);
   if (got.refusal) return got;

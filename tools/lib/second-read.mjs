@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { OPUS } from './claude-pair.mjs';
+import { modelOfAgent } from './agent-model.mjs';
 import { answered, finishTalks, judged, openOf, raise }
   from './approval-talks.mjs';
 
@@ -67,7 +67,7 @@ export async function askSenior({ root, seat, job, artifact, task }) {
     fs.writeFileSync(at('task.md'), task);
     await new Promise((done, fail) => {
       const p = spawn('node', [path.join(root, 'tools/claude-seat.mjs'),
-        '--model', OPUS, '--system', at('system.md'), '--task',
+        '--model', modelOfAgent(seat), '--system', at('system.md'), '--task',
         at('task.md'), '--out', at('out.md'), '--job', job, '--step',
         `second-read-${artifact}`, '--role', seat], { cwd: root,
         stdio: ['ignore', 'ignore', 'pipe'], timeout: 300_000 });
