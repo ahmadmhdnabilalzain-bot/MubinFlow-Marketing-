@@ -177,3 +177,17 @@ Five J3 questions cited pages that are gone (Q16, Q18, Q21, Q23, Q33);
 each is now asked of a standing sector page, so the count stays. F7
 gained its own rubric. Logo-designer asks for logo work throughout;
 only stretch S2 changed (logo files for the client's wrap supplier).
+
+## The retrieval questions pointing at removed sections
+
+39 questions expected a section that is gone. Where the matter stands
+on another page the question now expects it there; the rest are new
+questions on standing pages, mostly for work we no longer sell. nc-06
+kept its live section and lost the dead one. Still 318 questions, with
+the same count of each type, service and step.
+
+With the knowledge index rebuilt (not committed here): retrieval 15 of
+15, rerank 13 of 13; exact recall at 3 is 68 of 72 (floor 92.6 per
+cent), held-out 53.1 (floor 50). The four exact misses (lg-15, lg-22,
+sc-18, ns-14) are not questions changed here. Several new paraphrase
+and none questions rank below ten on words alone, as such asks do.

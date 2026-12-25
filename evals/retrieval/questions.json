@@ -236,9 +236,10 @@
     "service": "logo-and-identity",
     "filters": {"kind":"brand-kit"},
     "q": [
-      "Lookbook for a fashion retailer: grid and captions"
+      "Deck master with named layouts and real placeholders, not text",
+      "boxes: how many slides and which layouts?"
     ],
-    "expect": ["8817b71505d4"]
+    "expect": ["b3710e21ce09"]
   },
   {
     "id": "lg-27", "type": "paraphrase", "step": "make",
@@ -264,10 +265,10 @@
     "id": "sc-01", "type": "exact", "step": "make",
     "service": "social-content",
     "q": [
-      "What are the failure modes of deep links and deferred deep",
-      "links?"
+      "What are the failure modes of the TikTok playbook?"
     ],
-    "expect": ["206860efff4b"]
+    "expect": ["e366dfdad09b"],
+    "filters": {}
   },
   {
     "id": "sc-02", "type": "paraphrase", "step": "plan",
@@ -381,7 +382,7 @@
     "q": [
       "Instagram paid partnership label for organic branded content"
     ],
-    "expect": ["f13db71e717d"]
+    "expect": ["d1fc2edeb22f"]
   },
   {
     "id": "sc-14", "type": "exact", "step": "make",
@@ -453,10 +454,11 @@
     "id": "sc-21", "type": "paraphrase", "step": "make",
     "service": "social-content",
     "q": [
-      "Does the store's promotional blurb help the app rank for",
-      "keywords?"
+      "Do the words under a post help people find it when they look",
+      "for something?"
     ],
-    "expect": ["764552923368"]
+    "expect": ["649ecfc0f1a7"],
+    "filters": {}
   },
   {
     "id": "sc-22", "type": "paraphrase", "step": "make",
@@ -499,19 +501,20 @@
     "service": "social-content",
     "filters": {"kind":"video"},
     "q": [
-      "Which production level suits talking head daily tips: phone",
-      "and microphone or mirrorless?"
+      "Which microphone types suit a talking head tip recorded on a",
+      "phone?"
     ],
-    "expect": ["7cac6a4d1b1a"]
+    "expect": ["fac18c695b47"]
   },
   {
     "id": "sc-27", "type": "exact", "step": "make",
     "service": "social-content",
     "q": [
-      "Media kit for a creator the client will use for paid ads:",
-      "paid usage line"
+      "Licence record identity fields: asset id, licensor or marketplace,",
+      "order or invoice number, licensee. Which are logged?"
     ],
-    "expect": ["36b9565b0432"]
+    "expect": ["06bbb1228359"],
+    "filters": {}
   },
   {
     "id": "sc-28", "type": "none", "step": "make",
@@ -584,7 +587,7 @@
       "Why is a promotional message on the chat app charged so much",
       "more than an order update?"
     ],
-    "expect": ["5d01a85049ec"]
+    "expect": ["57729c0866b5"]
   },
   {
     "id": "cm-08", "type": "paraphrase", "step": "make",
@@ -593,7 +596,8 @@
       "A template mixes an order update with a promotion; which",
       "price band will it be billed in?"
     ],
-    "expect": ["5d01a85049ec"]
+    "expect": ["fd6f5802cc5f"],
+    "filters": {}
   },
   {
     "id": "cm-09", "type": "exact", "step": "make",
@@ -631,7 +635,7 @@
       "Raising a WhatsApp messaging tier from 250 to 100,000 unique",
       "people"
     ],
-    "expect": ["f77bcacb753f"]
+    "expect": ["bf5f96291e35"]
   },
   {
     "id": "cm-13", "type": "paraphrase", "step": "make",
@@ -646,10 +650,11 @@
     "id": "cm-14", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "Which roadside screen type suits a single bold idea with",
-      "long reach?"
+      "How short should a Story ad stay so people do not swipe past",
+      "it?"
     ],
-    "expect": ["bde089997c81"]
+    "expect": ["6a17399b7fe0"],
+    "filters": {}
   },
   {
     "id": "cm-15", "type": "exact", "step": "make",
@@ -672,12 +677,12 @@
   {
     "id": "cm-17", "type": "none", "step": "make",
     "service": "social-campaigns",
-    "filters": {"channel":"email"},
+    "filters": {},
     "q": [
-      "A mailing to a short list that only needs the first name and",
-      "one product: how much personalisation is worth it?"
+      "We get only a handful of visitors a week: is it worth trying",
+      "two headlines?"
     ],
-    "expect": ["f33d11eeed3a"]
+    "expect": ["37171980a8a3"]
   },
   {
     "id": "cm-18", "type": "none", "step": "make",
@@ -721,10 +726,11 @@
     "id": "cm-22", "type": "none", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "Our welcome series, cart reminders and texts all hit one",
-      "person in a day and the cap clashes with a flow"
+      "People keep seeing our advert all week and now scroll past",
+      "it; what do we do?"
     ],
-    "expect": ["89ee30d3c30a"]
+    "expect": ["82da691b3e2e"],
+    "filters": {}
   },
   {
     "id": "cm-23", "type": "exact", "step": "make",
@@ -740,10 +746,10 @@
     "id": "cm-24", "type": "none", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "Can the outdoor poster show the national flag or a famous",
-      "tower?"
+      "Can an advert show the national flag or a famous tower?"
     ],
-    "expect": ["2cac7a4942f0"]
+    "expect": ["cecd75c90fbd"],
+    "filters": {}
   },
   {
     "id": "cm-25", "type": "none", "step": "make",
@@ -902,7 +908,8 @@
       "Link building: what is allowed, links bought or sold for",
       "ranking are spam"
     ],
-    "expect": ["2a225f821e11"]
+    "expect": ["326dbd0af65c"],
+    "filters": {}
   },
   {
     "id": "sg-12", "type": "paraphrase", "step": "make",
@@ -1126,10 +1133,10 @@
     "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
-      "Cut in the creator style: captions timed to the raw file",
-      "drift after the first jump cut"
+      "Cut in the native phone style: captions timed to the raw",
+      "file drift after the first jump cut"
     ],
-    "expect": ["68243aa4726f"]
+    "expect": ["e6c0b9285012"]
   },
   {
     "id": "ug-08", "type": "paraphrase", "step": "make",
@@ -1138,7 +1145,8 @@
       "The film looks native but says nothing; how do I test if the",
       "hook is a sentence?"
     ],
-    "expect": ["68243aa4726f"]
+    "expect": ["e6c0b9285012"],
+    "filters": {}
   },
   {
     "id": "ug-09", "type": "exact", "step": "make",
@@ -1334,10 +1342,10 @@
     "service": "website",
     "filters": {"kind":"website"},
     "q": [
-      "Card sorting and tree testing: when visitors cannot find a",
-      "service or page in the menu"
+      "Card sort: an open sort with at least 15 users per group, when",
+      "do we run one to group the menu?"
     ],
-    "expect": ["596989f89848"]
+    "expect": ["ecec00eeab18"]
   },
   {
     "id": "wb-02", "type": "paraphrase", "step": "make",
@@ -1373,19 +1381,20 @@
     "service": "website",
     "filters": {"kind":"website"},
     "q": [
-      "On a phone what should the first screen carry, and how many",
-      "main buttons per view?"
+      "On a software home page, what may the first screen hold and",
+      "how many buttons?"
     ],
-    "expect": ["801193694149"]
+    "expect": ["06b94e2ce0f1"]
   },
   {
     "id": "wb-06", "type": "paraphrase", "step": "make",
     "service": "website",
     "q": [
-      "What must the first screen on a small phone show before the",
-      "visitor scrolls?"
+      "What must the first screen on a small phone keep from the",
+      "desktop one?"
     ],
-    "expect": ["801193694149"]
+    "expect": ["4b8614d12c83"],
+    "filters": {}
   },
   {
     "id": "wb-07", "type": "exact", "step": "make",
@@ -1577,10 +1586,10 @@
     "service": "website",
     "filters": {"kind":"website"},
     "q": [
-      "B2B software demo funnel example: request to booked and",
-      "booked to held leaks"
+      "Clinic funnel example: where are people lost between enquiry",
+      "and booking?"
     ],
-    "expect": ["f58d71ba549c"]
+    "expect": ["ab4781fa720c"]
   },
   {
     "id": "wb-27", "type": "none", "step": "make",
@@ -1643,7 +1652,8 @@
       "How should a group with sub-brands and product names be",
       "organised, one umbrella or separate houses?"
     ],
-    "expect": ["7a9c5a7f98c8"]
+    "expect": ["06b70a5a0a17"],
+    "filters": {}
   },
   {
     "id": "nl-06", "type": "none", "step": "make",
@@ -1820,10 +1830,11 @@
     "id": "nl-25", "type": "paraphrase", "step": "make",
     "service": "social-content",
     "q": [
-      "What does a brief to a home-brewing creator in Abu Dhabi",
-      "look like for a proof job?"
+      "Before we plan posts for a new client, how do we settle the",
+      "few themes we keep coming back to?"
     ],
-    "expect": ["480aaedb95cb"]
+    "expect": ["465a8140bd8a"],
+    "filters": {}
   },
   {
     "id": "ns-01", "type": "none", "step": "make",
@@ -1868,9 +1879,11 @@
     "id": "ns-05", "type": "none", "step": "make",
     "service": "social-content",
     "q": [
-      "What is the loudness target for a streaming music ad?"
+      "What loudness do we aim for on a clip that plays on the",
+      "internet?"
     ],
-    "expect": ["d55b206dab1c"]
+    "expect": ["60205edd1042"],
+    "filters": {}
   },
   {
     "id": "ns-06", "type": "exact", "step": "make",
@@ -2015,19 +2028,21 @@
     "id": "ns-21", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "What size is the master for UAE cinema and what sound level",
-      "is the cap?"
+      "Are films handed over in 4K, and is anything sized for the",
+      "big screen?"
     ],
-    "expect": ["b88253fa50ee"]
+    "expect": ["35b2f5f9a381"],
+    "filters": {}
   },
   {
     "id": "ns-22", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "What length of video ad suits a seller with a registered",
-      "brand on the shopping marketplace?"
+      "How long must someone watch a TikTok ad before the platform",
+      "credits a later sale to it?"
     ],
-    "expect": ["3f0b6f528f05"]
+    "expect": ["9286932dd485"],
+    "filters": {}
   },
   {
     "id": "ns-23", "type": "none", "step": "make",
@@ -2240,9 +2255,11 @@
     "id": "ng-22", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "Which telecom operator offers a business bulk text portal?"
+      "Does a shop need official leave before it advertises money",
+      "off?"
     ],
-    "expect": ["d6594a6d87c9"]
+    "expect": ["367c71ce72ff"],
+    "filters": {}
   },
   {
     "id": "ng-23", "type": "paraphrase", "step": "make",
@@ -2266,10 +2283,11 @@
     "id": "nw-01", "type": "paraphrase", "step": "make",
     "service": "website",
     "q": [
-      "When should the shop ask a happy buyer to share, and how",
-      "many taps does sharing take?"
+      "When should the shop ask a happy buyer for a review, and how",
+      "much should it ask them to do?"
     ],
-    "expect": ["7c8ea6bcdb94"]
+    "expect": ["7b1540c80f84"],
+    "filters": {}
   },
   {
     "id": "nw-02", "type": "none", "step": "make",
@@ -2287,7 +2305,8 @@
       "I want to cite a psychology law to justify a change; what",
       "grade of evidence do I give it?"
     ],
-    "expect": ["6142f3d72594"]
+    "expect": ["4be903a1604a"],
+    "filters": {}
   },
   {
     "id": "nw-04", "type": "none", "step": "make",
@@ -2322,16 +2341,18 @@
       "Which items must be ticked before the audit goes to the",
       "signer?"
     ],
-    "expect": ["c1c1344373b3"]
+    "expect": ["5e2631f17146"],
+    "filters": {}
   },
   {
     "id": "nw-08", "type": "none", "step": "make",
     "service": "website",
     "q": [
-      "The delivery zones share riders; at what level should a test",
-      "be randomised?"
+      "Two page versions got very different numbers of visitors;",
+      "can I still compare them?"
     ],
-    "expect": ["877a82445abe"]
+    "expect": ["644682bb4909"],
+    "filters": {}
   },
   {
     "id": "nw-09", "type": "paraphrase", "step": "make",
@@ -2373,9 +2394,11 @@
     "id": "nw-13", "type": "none", "step": "make",
     "service": "website",
     "q": [
-      "Why does my funnel show no search terms for some rows?"
+      "Why are some rows of what people typed missing from my",
+      "report?"
     ],
-    "expect": ["38750fb2a591"]
+    "expect": ["437aab3ed5a6"],
+    "filters": {}
   },
   {
     "id": "nw-14", "type": "none", "step": "make",
@@ -2398,10 +2421,11 @@
     "id": "nw-16", "type": "none", "step": "make",
     "service": "social-content",
     "q": [
-      "The creator video gets comments saying it sounds like an",
-      "advert; what do I change?"
+      "People leave my short video in the first seconds; what do I",
+      "change?"
     ],
-    "expect": ["7218f8869dd9"]
+    "expect": ["220f97ea3979"],
+    "filters": {}
   },
   {
     "id": "nw-17", "type": "none", "step": "plan",
@@ -2719,12 +2743,12 @@
   {
     "id": "nc-02", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
-    "filters": {"channel":"email"},
+    "filters": {},
     "q": [
-      "The greeting shows \"Hi ,\" with nothing after it; what went",
+      "The picture came back with a hand of six fingers; what went",
       "wrong?"
     ],
-    "expect": ["a3f49949f228"]
+    "expect": ["f8324c507794"]
   },
   {
     "id": "nc-03", "type": "none", "step": "make",
@@ -2739,12 +2763,11 @@
   {
     "id": "nc-04", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
-    "filters": {"channel":"email"},
+    "filters": {},
     "q": [
-      "Can someone who never subscribed still get a basket",
-      "reminder?"
+      "Can we still show ads to a visitor who said no to cookies?"
     ],
-    "expect": ["81408c5518ca"]
+    "expect": ["b1974b0437e0"]
   },
   {
     "id": "nc-05", "type": "none", "step": "make",
@@ -2754,7 +2777,7 @@
       "After which date does the chat platform stop marketing sends",
       "on its original interface?"
     ],
-    "expect": ["6abafc56a8f9"]
+    "expect": ["e26002db7f47"]
   },
   {
     "id": "nc-06", "type": "none", "step": "make",
@@ -2764,7 +2787,7 @@
       "The client wants us to plan a bulk promotional chat",
       "campaign; do we quote it?"
     ],
-    "expect": ["35cde626b456", "9c1e82244b71"]
+    "expect": ["9c1e82244b71"]
   },
   {
     "id": "nc-07", "type": "none", "step": "make",
@@ -2788,11 +2811,12 @@
   {
     "id": "nc-09", "type": "none", "step": "make",
     "service": "social-campaigns",
-    "filters": {"channel":"email"},
+    "filters": {},
     "q": [
-      "Does the agent log into the email platform itself?"
+      "A client sends us the password to their ad account; does the",
+      "agent sign in with it?"
     ],
-    "expect": ["8d200b0cd2be"]
+    "expect": ["997e38097b58"]
   },
   {
     "id": "nc-10", "type": "none", "step": "make",
@@ -2805,12 +2829,12 @@
   {
     "id": "nc-11", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
-    "filters": {"channel":"email"},
+    "filters": {},
     "q": [
-      "The new sender has no suppression list yet; can we send on",
-      "the planned date?"
+      "The tracking broke on the first morning; do we keep spending",
+      "as planned?"
     ],
-    "expect": ["144ddca06fa3"]
+    "expect": ["051bd5dd9089"]
   },
   {
     "id": "nc-12", "type": "paraphrase", "step": "make",
@@ -2825,9 +2849,10 @@
     "id": "nc-13", "type": "paraphrase", "step": "make",
     "service": "social-campaigns",
     "q": [
-      "When is a newspaper notice worth paying for?"
+      "Which of our own posts is worth putting money behind?"
     ],
-    "expect": ["5b7d39890e0a"]
+    "expect": ["2c6fb8e149d3"],
+    "filters": {}
   },
   {
     "id": "nc-14", "type": "none", "step": "make",
