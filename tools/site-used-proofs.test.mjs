@@ -114,11 +114,19 @@ test('a source its maker owns to be wrong stays refused likewise',
     assert.match((await later(ctx)).hold, /agrees it is wrong/);
   });
 
-test('a source cut short says so in the task', async () => {
+test('a long source reaches the seat whole; a very long one in numbered '
+  + 'parts, nothing left out', async () => {
+  const long = `${'x'.repeat(90_000)}END-OF-SOURCE`;
   let task = '';
-  await run(context(async (s) => { task = s.task; return FINE; }),
-    'x'.repeat(9000));
-  assert.match(task, /cut here/);
+  await run(context(async (s) => { task = s.task; return FINE; }), long);
+  assert.ok(task.includes(long));
+  assert.doesNotMatch(task, /cut here|\[part /);
+  const longer = `${'y'.repeat(150_000)}END-OF-SOURCE`;
+  await run(context(async (s) => { task = s.task; return FINE; }), longer);
+  assert.match(task, /\[part 1 of 2\]/);
+  assert.match(task, /\[part 2 of 2\]/);
+  const whole = task.replace(/\n?\[part \d of \d\]\n/g, '');
+  assert.ok(whole.includes(longer));
 });
 
 test('a fault in its own document stops the hand-in', async () => {

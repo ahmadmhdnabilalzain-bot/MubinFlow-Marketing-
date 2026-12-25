@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { docsDir, readOrder } from './card-record.mjs';
-import { producerSays, shown } from './site-used.mjs';
+import { producerSays, sourceText } from './site-used.mjs';
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
@@ -16,7 +16,7 @@ export function briefSource(order) {
   if (!made) throw new Error('hand-over: the order files no client-brief');
   return { at: 'client-brief@1', artifact: 'client-brief', version: 1,
     maker: made.role ?? 'client-onboarding',
-    text: made.files.map((f) => shown(json(f))).join('\n') };
+    text: made.files.map((f) => sourceText(json(f))).join('\n') };
 }
 
 /** Why the record may not be signed, or undefined. */

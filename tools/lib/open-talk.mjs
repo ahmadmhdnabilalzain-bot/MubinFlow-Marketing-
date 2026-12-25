@@ -13,7 +13,7 @@ import { roleText } from './lean-door.mjs';
 import { asDecided } from './ruling-case.mjs';
 import { agentOf } from './model-door.mjs';
 import { isBlindRead, isRuleRead } from './rule-door.mjs';
-import { keepJson, readKept, FULL, settle, talkRules, TALK_CHARS, whole }
+import { keepJson, readKept, FULL, settle, talkRules, whole }
   from './talks.mjs';
 import { jobDir, usageContext, withUsage } from './usage.mjs';
 import { RULE_ASK, HAVE_ASK } from './talks.mjs';
@@ -211,7 +211,7 @@ function refusal(t, ask) {
   // the same words to the same colleague move nothing: no call is paid
   const had = [...t.talks.values()].some((x) => x.state === 'confirmed'
     && x.to === ask.to
-    && x.question === ask.question.trim().slice(0, TALK_CHARS));
+    && x.question === ask.question.trim());
   if (had) return `you asked that already and have ${ask.to}'s answer`;
   return agents().some((a) => a.id === ask.to) ? null
     : `"${ask.to}" is no agent of the agency (a person is not asked here)`;
