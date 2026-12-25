@@ -1,6 +1,7 @@
 // LEDGER 4zd: a comment is sorted before anything changes, the client's
 // own goods are never refused, a buyer's no is bounded and stops nothing,
 // what was paid for is not paid again, and a broken brief is kept.
+import { SEAT_YES } from './lib/seat-yes.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -12,6 +13,7 @@ import { notOwn } from './lib/social-refused.mjs';
 import { socialSeams } from './lib/social-approved-seams.mjs';
 import { writeBrief } from './lib/social-order-text.mjs';
 import { buyerReader } from './lib/social-buyer.mjs';
+import { toTalk } from './lib/had-testkit.mjs';
 
 const l = (say) => ({ say, source: 'test' });
 const P = { buyer: l('A mother in Sharjah ordering a birthday cake'),
@@ -42,14 +44,15 @@ function rig({ answer = YES, sort, write, pictures } = {}) {
       goals: 'orders', tone: 'warm', offer: 'cakes made to order',
       positioning: P }),
     agents: { write: write ?? (async () => [structuredClone(POST)]),
-      seat: async () => ({ ok: true }),
+      seat: async () => SEAT_YES,
       repair: async (_b, p) => (calls.mend++, { ...p, caption: { en:
         `Baked the same morning. Order ${'today'.repeat(calls.mend)}.` } }),
       revise: async (_b, p, req) => (calls.revise++, structuredClone({ ...p,
         campaign: /IDEA/.test(req) ? { ...p.campaign, idea: 'Your own cake' }
           : p.campaign, caption: { en: 'Baked this morning.' } })) },
     buyer: async () => (calls.buyer++, answer), stranger: async () => null,
-    talkSeat: async () => 'The best version goes on.',
+    talkSeat: async (...a) => toTalk(JSON.stringify(a)
+      .replaceAll('\\"', '"'), 'The best version goes on.'),
     ideas: async (a) => { calls.ideas.push(a);
       const n = calls.ideas.length;
       a.onChoice?.({ idea: { line: `Line ${n}`,

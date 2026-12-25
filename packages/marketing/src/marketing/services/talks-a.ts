@@ -3,6 +3,7 @@
 // with `artifact_read`. The hand-in carries the receiver's own sentence
 // for each at that version, or the doubt that goes to its maker. A right
 // to read that nobody uses is no talk, and no run is made for any of it.
+import type { MarketingToolEnv } from "./toolhost-types";
 import {
   marketingHandOverHold, marketingQuestioned,
 } from "./talks-a-held";
@@ -253,11 +254,9 @@ export async function marketingHandOverRows(ops: MarketingStore,
     + "end your run";
 }
 
-/** One talk confirmed in the receiver's words, or why it cannot be;
- * the record as it was is kept in `was`. */
+/** One talk confirmed in the receiver's words, or why it cannot be. */
 async function confirmOne(tx: MarketingStoreOps, task: MarketingTask,
-  id: string, words: string | undefined, now: string,
-  was: MarketingTalk[]) {
+  id: string, words: string | undefined, now: string) {
   const no = () => marketingRefuse("store-failed",
     "the hand-over was not kept");
   const got = await tx.get(task.client, "consult", id);
@@ -267,40 +266,28 @@ async function confirmOne(tx: MarketingStoreOps, task: MarketingTask,
   const m = marketingTalkConfirm(got.record, task.agent, words, now);
   if (!m.ok) return no();
   const w = await tx.replace(task.client, "consult", m.talk, got.version);
-  if (!w.ok) return no();
-  was.push(got.record);
-  return null;
+  return w.ok ? null : no();
 }
 
 /** Each row is the receiver's confirmation of its document, in its own
- * words. All are written in one transaction before the work is filed, so
- * that no other process can raise a doubt in between. Returns the talks
- * as they were, or null when one is not open to confirm. */
+ * words. What is returned writes them all inside the transaction that
+ * files the work: both are on file or neither is, whatever dies, and no
+ * other process raises a doubt in between. Undefined when there is
+ * nothing to confirm, null when the task cannot be read. */
 export async function marketingHandOverConfirm(ops: MarketingStore,
   run: MarketingTask, rows: Rows, now: string):
-  Promise<MarketingTalk[] | null> {
+  Promise<MarketingToolEnv["confirm"] | null> {
   const got = await stored(ops, run);
-  if (typeof got === "string") return got === "none" ? [] : null;
+  if (typeof got === "string") return got === "none" ? undefined : null;
   const used = await usedBy(ops, got.record);
-  const was: MarketingTalk[] = [];
-  const done = await ops.transaction(run.client, async (tx) => {
-    was.length = 0;
+  if (used.length === 0) return undefined;
+  return async (tx) => {
     for (const { ref, doc } of used) {
       const bad = await confirmOne(tx, got.record,
         talkId(got.record, ref, doc),
-        rows.find((r) => same(r.ref, ref))?.words, now, was);
+        rows.find((r) => same(r.ref, ref))?.words, now);
       if (bad !== null) return bad;
     }
-    return marketingOk({});
-  });
-  return done.ok ? was : null;
-}
-
-/** The work was not filed: its talks wait to be confirmed again. */
-export async function marketingHandOverUndo(ops: MarketingStore,
-  client: string, was: readonly MarketingTalk[]): Promise<void> {
-  for (const talk of was) {
-    const now = await ops.get(client, "consult", talk.id);
-    if (now.ok) await ops.replace(client, "consult", talk, now.version);
-  }
+    return null;
+  };
 }

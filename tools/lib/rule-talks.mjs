@@ -4,7 +4,8 @@
 // next reading confirms it. A third unsettled reading goes to the manager
 // above both, whose ruling each side confirms in its own words.
 import { jsonOf } from './gen-loop-record.mjs';
-import { HAVE_ASK, LATER, settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
+  from './talks.mjs';
 
 export const READER = 'quality-reviewer';
 
@@ -26,8 +27,10 @@ const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
   id, channel: 'rule-read', opener: READER,
   answerer: s.draft.by, about: s.about, save: o.save,
   read: async () => LATER, again: async () => LATER,
-  rule: async (t) => word(o, t.ruler, 'Two agents under you have not '
-    + `agreed after three rounds. Give your ruling.\n\n${said(t)}`),
+  rule: async (t) => (await o.ask({ channel: 'rule-read', files: [],
+    system: `Talk. You are the ${t.ruler} of a UAE marketing agency. ${
+      RULE_ASK}`, task: 'Two agents under you have not agreed after three '
+      + `rounds. Give your ruling.\n\n${said(t)}` })).text,
   have: async (who, t) => (await o.ask({ channel: 'rule-read', files: [],
     system: `Talk. You are the ${who} of a UAE marketing agency. ${HAVE_ASK}`,
     task: 'The ruling below is final. Confirm you have it and what you do.'
@@ -44,15 +47,17 @@ export async function raiseRead(o, s) {
   if (s.draft.by === READER) return;
   s.about = faultsOf(s.last);
   // an ended talk never swallows a later raise, though the words match
-  const ended = s.talks.at(-1)?.state === 'confirmed';
+  const last = s.talks.at(-1);
+  const ended = last !== undefined && !unsettled(last);
   await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
 }
 
 /** The writer's corrected draft is its answer. */
 export async function answerRead(o, s) {
   if (s.talks.at(-1)?.state !== 'open') return;
-  await step(o, s, { again: async () => 'I have sent the draft as I now '
-    + 'hold it; read it again.' });
+  await step(o, s, { again: async () => word(o, s.draft.by, 'You have '
+    + `corrected the draft for these faults. Say what you changed.\n\n${
+      s.about}`) });
 }
 
 /** The reader's own reading of it, after the answer. */
@@ -62,12 +67,13 @@ export async function hearRead(o, s, clear) {
   await step(o, s, { read: async () => {
     if (read) return LATER;
     read = true;
-    if (s.last.setAside) {
-      return { settled: true, words: s.last.setAside.reason
-        ?? 'I set it aside.' };
+    if (s.last.setAside?.reason) {
+      return { settled: true, words: s.last.setAside.reason };
     }
-    return clear ? { settled: true, words: 'I read it again: no fault '
-      + 'stands.' } : { settled: false, words: faultsOf(s.last) };
+    if (!clear) return { settled: false, words: faultsOf(s.last) };
+    return { settled: true, words: await word(o, READER, 'You read the '
+      + 'corrected draft again and found no fault. Say so in your own '
+      + `words.\n\n${s.about}`) };
   } });
 }
 

@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { namedFaults, verdictsOf } from './copy-faults.mjs';
 import { dirOf } from './make-util.mjs';
-import { settle, talkProblems } from './talks.mjs';
+import { RULE_ASK, settle, talkProblems, unsettled } from './talks.mjs';
 
 const DIRECTOR = 'creative-director';
 const WRITER = 'copywriter';
@@ -93,7 +93,7 @@ const spent = (record) => Object.keys(record.open ?? {}).some((name) =>
   record.rounds?.[name] >= PAGE_ROUNDS);
 
 export async function copyTalk(record, next, io) {
-  const waiting = record.talks.find((t) => t.state !== 'confirmed');
+  const waiting = record.talks.find(unsettled);
   if (Object.keys(record.open).some((n) => pick(next, n) < 0)) {
     throw new Error('review: a page with an open talk was not named: '
       + Object.keys(record.open).join(', '));
@@ -110,10 +110,12 @@ export async function copyTalk(record, next, io) {
     read: () => reading(record, next, io),
     again: () => mend(record, next, io),
     rule: async (t) => {
-      const words = await io.rule(t.ruler, JSON.stringify({ turns: t.turns,
-        faults: record.open }));
-      await mend(record, next, io, `The ruling, which you follow: ${words}`);
-      return words;
+      return io.rule(t.ruler, `${JSON.stringify({ turns: t.turns,
+        faults: record.open })}\n${RULE_ASK}`);
+    },
+    act: async (order) => {
+      await mend(record, next, io, `The ruling, which you follow: ${order}`);
+      return { event: 'The ruling was applied.' };
     },
     have: (who, t) => io.have(who, `--- the ruling ---\n${t.answer}`),
     save: () => {

@@ -56,9 +56,9 @@ export async function marketingRevision(env: MarketingToolEnv,
   return { ...rest, reviews: i.as === "for-review" ? kept.reviews : [] };
 }
 
-/** A signer's third return of a document goes to the signer's own lead
- * (the operator, for the managing director). Returns a refusal when the
- * escalation could not be raised; null otherwise. */
+/** On a third return the points go up as talks (talks-b). A signer with
+ * no seat above it also tells the operator. Returns a refusal when that
+ * could not be done; null otherwise. */
 export async function marketingThirdReturn(env: MarketingToolEnv,
   i: MarketingSignoffDecideInput) {
   if (i.decision !== "return" || i.kind !== "sign-off") return null;
@@ -68,9 +68,10 @@ export async function marketingThirdReturn(env: MarketingToolEnv,
     < MARKETING_TALK_ROUNDS) return null;
   const lead = MARKETING_AGENTS.find((a) => a.id === env.run.agent)
     ?.reportsTo ?? null;
+  if (lead !== null) return null;
   const r = await marketingToolEscalate(env, { client: env.run.client,
-    to: lead ?? "person", reason: "conflict", ref: i.ref, urgent: false,
-    summary: "A third return of this document: the signer's own lead "
-      + "decides what happens next." });
+    to: "person", reason: "conflict", ref: i.ref, urgent: false,
+    summary: "A third return of this document: its points have gone up "
+      + "to be ruled on." });
   return r.ok ? null : r;
 }

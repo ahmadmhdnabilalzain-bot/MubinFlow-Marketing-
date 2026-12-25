@@ -30,7 +30,7 @@ import { refusal } from "./toolhost-refusal";
 import {
   marketingKeepShownOptions, marketingShownByDocument,
 } from "./shown-options";
-import {
+import { marketingFiling,
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
 } from "./toolhost-types";
 
@@ -155,7 +155,7 @@ export async function marketingToolSubmit(env: MarketingToolEnv,
   i: Submit): Promise<MarketingToolAnswer> {
   const { ports, run } = env;
   await marketingCiteSweep(env);
-  const r = await ports.store.transaction(run.client,
+  const r = await marketingFiling(env,
     async (tx: MarketingStoreOps) => {
       const { faults, plan } = await marketingSubmitFaults(env, tx, i);
       if (!plan) {

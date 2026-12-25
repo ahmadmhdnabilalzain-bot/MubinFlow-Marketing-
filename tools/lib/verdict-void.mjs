@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { unsettled } from './talks.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..', '..');
@@ -18,8 +19,9 @@ export const VOID_BEFORE_MS = Date.parse(VOID.before);
 
 /** Whether a verdict counts: it carries a date on or after the cut. */
 export const verdictCounts = (v) => {
-  // a pass whose judge's talk with the maker is open does not count
-  if (v?.talk !== undefined && v.talk.state !== 'confirmed'
+  // a pass does not count while its judge's talk with the maker is open,
+  // or ruled and not acted on
+  if (v?.talk !== undefined && unsettled(v.talk)
     && (v.outcome === 'pass' || v.outcome === 'win')) return false;
   const t = typeof v?.at === 'string' ? Date.parse(v.at) : NaN;
   return Number.isFinite(t) && t >= VOID_BEFORE_MS;

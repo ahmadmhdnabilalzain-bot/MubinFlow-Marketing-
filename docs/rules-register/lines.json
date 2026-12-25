@@ -43629,8 +43629,11 @@
    "kinds": "all",
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/step-agents.test.ts",
-    "packages/marketing/tests/marketing/support-entry.test.ts"
+    [
+     "packages/marketing/tests/marketing/services/talk-roster.",
+     "test.ts"
+    ],
+    "packages/marketing/tests/marketing/step-agents.test.ts"
    ]
   },
   {
@@ -44264,9 +44267,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:180",
+   "id": "org/talk-channels.json:191",
    "file": "org/talk-channels.json",
-   "line": 180,
+   "line": 191,
    "words": [
     "\"opener\": \"the checking seat that refuses\","
    ],
@@ -44281,9 +44284,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:974",
+   "id": "org/talk-channels.json:1009",
    "file": "org/talk-channels.json",
-   "line": 974,
+   "line": 1009,
    "words": [
     "\"roundsWhy\": \"a client never waits for a disagreement ",
     "between agents\","
@@ -44299,9 +44302,9 @@
    ]
   },
   {
-   "id": "org/talk-channels.json:1062",
+   "id": "org/talk-channels.json:1115",
    "file": "org/talk-channels.json",
-   "line": 1062,
+   "line": 1115,
    "words": [
     "\"confirm\": \"the director takes the edit, or says what must ",
     "go back\","

@@ -9,7 +9,7 @@ import { doorSeats, filedAs, laterAnswer, settleSoFar, spokeOf, talkFor,
 import { withUsage } from './usage.mjs';
 
 const MAKER = 'creative-director';
-const RULING = ' Begin with ACCEPT: (the document stands) or REJECT: (it '
+const RULING = ' stands true: the document stands; stands false: it '
   + 'is not filed).';
 const UNLIKE = /the judge rates the difference/;
 
@@ -20,7 +20,8 @@ export const MATTERS = {
     faults: (j) => (j.kind === 'gate' ? j.fix.filter((f) => UNLIKE.test(f))
       : []),
     read: (j) => j.approved || j.kind === 'review' },
-  review: { opener: 'creative-director',
+  // signed by the managing director: never the maker itself (5de)
+  review: { opener: 'managing-director',
     faults: (j) => (j.kind === 'review' && !j.directorOk ? j.whole : []),
     read: (j) => !!(j.approved || j.directorOk) },
   // the seat that wrote no direction (`c.seat`): its own matter
@@ -47,7 +48,7 @@ async function hearOne(c, j, name, base, deps) {
   const file = `website-concept version ${version}`;
   const answers = (c.doc.record.envelope.answers ?? [])
     .map((a) => a.answer).filter(Boolean).join('; ');
-  const seats = doorSeats(door(base, deps), RULING);
+  const seats = { ...doorSeats(door(base, deps), RULING), act: null };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
     about: open ? undefined : said, fact: filedAs(version, file),
@@ -86,8 +87,7 @@ async function hearMatters(c, j, base, deps) {
     if (j.approved || !wasRuled(t) || t.state !== 'confirmed'
       || !spokeOf(t, c.doc.record.envelope.version)) continue;
     const ruling = t.turns.find((x) => x.kind === 'ruling').text;
-    return /^\s*ACCEPT/i.test(ruling) ? { accept: true }
-      : { reject: ruling };
+    return t.stands === false ? { reject: ruling } : { accept: true };
   }
   return null;
 }

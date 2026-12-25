@@ -5,7 +5,7 @@
 import { openBlocking } from './site-revise.mjs';
 import { PRODUCER } from './site-doc-frame.mjs';
 import { managerOf, readerOf, sayAs, talksOf } from './site-talk.mjs';
-import { settle } from './talks.mjs';
+import { settle, unsettled } from './talks.mjs';
 
 const CHANNEL = 'site-return';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -20,7 +20,7 @@ export const returnedPoints = (envelope) => [...openBlocking(envelope),
     === envelope.version)];
 
 const mine = (t, artifact) => t.channel === CHANNEL
-  && t.id.startsWith(`${artifact}:`) && t.state !== 'confirmed';
+  && t.id.startsWith(`${artifact}:`) && unsettled(t);
 const pointOf = (t) => t.id.slice(t.id.indexOf(':') + 1,
   t.id.lastIndexOf('@'));
 const filed = (version) => `Version ${version} is built.`;
@@ -46,30 +46,24 @@ export async function answerReturns(ctx, facts, { artifact, version,
   }
 }
 
-/** What the stored document already says of a talk; null while the
- * reviewer has not looked, 'ask' where it will not look again. */
+/** What the stored document holds of the reviewer's own words on a
+ * talk: the point it still keeps open. null while it has not looked,
+ * 'ask' where its act left no words and it is asked for them. */
 function seen(envelope, t) {
   if (envelope.version < versionOf(t)) return null;
   const p = list(envelope.ledger).find((x) => x.id === pointOf(t));
-  const v = envelope.version;
-  if (p && CLOSED.includes(p.state)) {
-    return { settled: true, words: `I close ${p.id} as ${p.state} in `
-      + `version ${p.closedIn ?? v}.` };
-  }
+  if (p && CLOSED.includes(p.state)) return 'ask';
   const review = list(envelope.reviews).find((r) => r.by === t.asker
     && r.carried === undefined);
-  if (review?.verdict === 'agree' && p?.kind === 'note') {
-    return { settled: true, words: `My review of version ${v} agrees.` };
-  }
+  if (review?.verdict === 'agree' && p?.kind === 'note') return 'ask';
   if (!WAITING.includes(envelope.status)) return 'ask';
-  return review && p?.kind === 'blocking' ? { settled: false,
-    words: `Not fixed: my review of version ${v} keeps ${p.id} open.` }
-    : null;
+  return review && p?.kind === 'blocking'
+    ? { settled: false, words: p.text } : null;
 }
 
-const ASK = 'You returned a website document with these points. It is now '
-  + 'signed off and you were not shown it again. For each, read what the '
-  + 'writer says was done and say whether you accept it.';
+const ASK = 'You returned a website document with these points. For '
+  + 'each, read what the writer says was done and say whether you accept '
+  + 'it.';
 const ANSWER = 'A reviewer is not content with your answer on a point of a '
   + 'signed document. Say in one whole sentence what stands and why. '
   + 'Answer one JSON object {"done"}.';
@@ -89,10 +83,10 @@ export async function closeReturns(ctx, facts, artifact, envelope) {
       const v = seen(envelope, now);
       return v === 'ask' ? ask(now, answer) : v;
     }, again: async (words, now) => (WAITING.includes(envelope.status) ? null
-      : `Version ${envelope.version}: ${(await sayAs(ctx, facts, {
+      : { event: filed(envelope.version), words: (await sayAs(ctx, facts, {
         role: t.to, step: 'talk-answer', system: ANSWER,
         task: `Point: ${t.question}\nStill open: ${words}\nTurn ${
           now.turns.length}` },
-      ['done'])).done}`), ...managerOf(ctx, facts), save: ctx.save });
+      ['done'])).done }), ...managerOf(ctx, facts), save: ctx.save });
   }
 }

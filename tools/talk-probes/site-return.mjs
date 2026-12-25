@@ -28,7 +28,7 @@ const seat = (read) => async ({ step, task }) => {
   }
   const words = 'Keep the line as the writer has it.';
   return JSON.stringify(step.startsWith('talk-have')
-    ? { confirmed: true, words } : { words });
+    ? { confirmed: true, words } : { stands: true, words });
 };
 
 /** The writer answered version 2; the reviewer has not looked yet. */
@@ -41,7 +41,7 @@ async function answered(read) {
 }
 
 export default async function probe() {
-  const good = await answered();
+  const good = await answered((task) => verdicts(task, true));
   const block = siteTalkProblems(good.order, artifact);
   await closeReturns(good, {}, artifact, signed('fixed'));
   const lost = await answered(() => {

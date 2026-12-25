@@ -15,10 +15,11 @@ import os from 'node:os';
 import { mediaTalk } from './lib/media-talk.mjs';
 import { pairTalk } from './lib/pair-talk.mjs';
 import path from 'node:path';
+import { had } from './lib/had-testkit.mjs';
 
 const maker = (t) => t.turns.filter((x) => x.by === t.to
   && x.kind !== 'confirm').map((x) => [x.kind, x.text]);
-const up = upSeats(async () => 'I have it.');
+const up = upSeats(async () => had('I have it.'));
 
 test('the designer answers in the reason it gave', async () => {
   const [first, second] = options('inter', 'Zaytoon');
@@ -27,7 +28,8 @@ test('the designer answers in the reason it gave', async () => {
   const talks = [];
   let looked = 0;
   const got = await letterName({ name: 'Zaytoon', face: 'inter', talks, up,
-    judge: async () => ((looked += 1) > 1 ? { ok: true }
+    judge: async () => ((looked += 1) > 1
+      ? { ok: true, reasons: ['reads at once'] }
       : { ok: false, reasons: ['thin'] }),
     ask: async () => {
       const [pick, why] = picks.shift();
@@ -78,7 +80,8 @@ test('a judging talk opens on the judge\'s finding, not a label',
     const pair = path.join(dir, 'pair.json');
     fs.writeFileSync(pair, '{}');
     const talk = await pairTalk(pair, { brief: 'b', piece: 'p', round: 1,
-      outcome: 'lose', falls: [{ criterion: 'originality' }] },
+      outcome: 'lose', falls: [{ criterion: 'originality' }],
+      reasons: { verdict: ['The rival mark is', 'the more original.'] } },
     { maker: 'logo-designer', say: async () => 'I have it.' });
     const media = await mediaTalk({ a: { job: 'J-1', step: 'cut',
       out: path.join(dir, 'r.md'), role: 'creative-director',
@@ -88,7 +91,17 @@ test('a judging talk opens on the judge\'s finding, not a label',
       assert.deepEqual(t.turns.map((x) => [x.kind, x.by === t.to]),
         [['event', true], ['again', false]]);
     }
-    assert.match(talk.turns[1].text, /originality/);
+    assert.equal(talk.turns[1].text, 'The rival mark is the more original.');
     assert.match(media.talk.turns[1].text, /lands late/);
     assert.match(media.talk.turns[0].text, /film\.mp4/);
   });
+
+test('a pair verdict with no sentence is asked of the judge', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'judge-'));
+  const pair = path.join(dir, 'pair.json');
+  fs.writeFileSync(pair, '{}');
+  const talk = await pairTalk(pair, { round: 1, outcome: 'lose', falls: [] },
+    { maker: 'logo-designer', say: async () =>
+      '{"settled":false,"words":"Ours is flatter than the rival."}' });
+  assert.equal(talk.turns[1].text, 'Ours is flatter than the rival.');
+});

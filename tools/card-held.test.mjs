@@ -28,8 +28,9 @@ function scripted(spoil) {
   const first = [];
   deps.ask = async (q) => {
     const r = await real(q);
-    // the rule reader is not a part these tests spoil or count
-    if (partOf(q) === 'rules') return r;
+    // the rule reader and the drop talk are not parts these tests spoil
+    // or count
+    if (q.channel === 'cards-drop' || partOf(q) === 'rules') return r;
     asked.push(partOf(q));
     if (!/## Turned away/.test(q.task ?? '')) first.push(partOf(q));
     return state.bad ? { ...r, text: await spoil(q, r.text, real) }

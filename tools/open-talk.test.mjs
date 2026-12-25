@@ -11,7 +11,6 @@ import { folderTalkProblems, orderTalkProblems }
   from './lib/talk-gate.mjs';
 import { openTalkWorld } from './lib/open-talk-testkit.mjs';
 import { had } from './lib/had-testkit.mjs';
-import { HAVE_ASK } from './lib/talks.mjs';
 
 const ask = (to, question = 'What should I know?') =>
   JSON.stringify({ ask: { to, question } });
@@ -154,24 +153,6 @@ test('random rings of questions always end with every talk confirmed',
     assert.ok(talks >= 8, `${talks} talk files`);
     assert.ok(deep > 0, 'no ring went two deep');
   });
-
-test('a ruling reaches the asker before its work goes on', async () => {
-  const w = openTalkWorld();
-  const RULING = 'Use Ajman, not Sharjah.';
-  const r = await w.run((c) => {
-    if (c.task.includes(HAVE_ASK)) return had('I have it.');
-    if (c.task.includes('rule on it')) return RULING;
-    if (c.agent === 'web-developer') return 'An answer.';
-    if (asked(c)) return ask('web-developer', 'Still unclear?');
-    return c.task.includes('## Your talks') ? 'Built.'
-      : ask('web-developer');
-  });
-  assert.equal(r.text, 'Built.');
-  assert.equal(w.talks()[0].state, 'confirmed');
-  assert.equal(w.talks()[0].answer, RULING);
-  // the call that produced the work was shown the ruling
-  assert.ok(w.seen.at(-1).task.includes(RULING));
-});
 
 test('an agent already waiting is told no more than to answer',
   async () => {

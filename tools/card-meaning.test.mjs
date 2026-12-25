@@ -11,6 +11,7 @@ import { draftCards } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
 import { ownOrder } from './lib/cards-test-kit.mjs';
+import { ruleSeat } from './lib/had-testkit.mjs';
 
 const MODELS = { cd: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6' };
 const SEAT = () => ({ model: MODELS.sonnet, role: 'copywriter',
@@ -180,7 +181,7 @@ test('90 holds for what is shown: a card that falls is replaced', async () => {
 
 /** The reader above, and a plain word for each seat of its talk. */
 const talking = (asked, mends) => async (q) => (/^Talk\./.test(q.system)
-  ? { model: q.model, text: '{"words":"I hear it; the card falls."}' }
+  ? { model: q.model, text: ruleSeat(q, 'I hear it; the card falls.') }
   : mends ? reader(asked)(q)
     : /^Rule read/.test(q.system) ? reader(asked)(q)
       : { model: q.model, text: JSON.stringify({ card: JSON.parse(
