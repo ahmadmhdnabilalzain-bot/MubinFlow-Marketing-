@@ -35228,6 +35228,21 @@
    ]
   },
   {
+   "id": "packages/runner/src/intake-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the meter's own words go to the door, never to the ",
+    "model"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/runner/src/knowledge.ts",
    "rules": 2,
    "kinds": "all",
