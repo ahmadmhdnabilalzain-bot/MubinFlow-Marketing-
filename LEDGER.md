@@ -5843,3 +5843,7 @@ The owner's words are in
   Rule: before payment only the first chat, its own study and the brief run.
   No concept, strategy, calendar, picture or other work starts, in any
   service, until that order is paid; then the concepts start by themselves.
+- **5dx** (2026-12-25) Owner: "Don't worry about the costing now because
+  we're not done. We'll do the costing later, so I don't want you to spend
+  time or sub-sessions just to check the costing."
+  Rule: no work on cost figures, tables or estimates until the owner asks.

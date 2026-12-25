@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/owner-orders.md"
+  ],
+  "why": "the lead's own plan; holds until the owner asks"
+ },
+ {
   "id": "5dw",
   "class": "rule",
   "grade": "partial",

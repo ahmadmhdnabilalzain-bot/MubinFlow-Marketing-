@@ -31614,6 +31614,29 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5dx",
+   "source": {
+    "ledger": "5dx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Don't worry about the costing now because we're not done. ",
+    "We'll do the costing later, so I don't want you to spend ",
+    "time or sub-sessions just to check the costing.\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every cost job stopped; costing waits for the owner's ",
+    "word."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -2872,3 +2872,4 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5dw: before payment only the first chat, its own study and the brief run. No
   concept, strategy, calendar, picture or other work starts, in any service,
   until that order is paid; then the concepts start by themselves.
+- 5dx: no work on cost figures, tables or estimates until the owner asks.

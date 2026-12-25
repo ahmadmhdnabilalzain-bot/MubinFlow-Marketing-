@@ -1629,6 +1629,19 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dx",
+  "grade": "partial",
+  "unit": "lead",
+  "plan": [
+   "Every cost job stopped; costing waits for the owner's word."
+  ],
+  "files": [
+   "docs/owner-orders.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5dw",
   "grade": "partial",
   "unit": "w-payment-door",
