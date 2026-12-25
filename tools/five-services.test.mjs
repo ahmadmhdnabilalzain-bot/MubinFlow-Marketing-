@@ -48,7 +48,9 @@ test('planted: a removed document, pack or name returns', () => {
     'company profile', 'vehicle wrap', 'signage', 'a billboard',
     'print vendor', 'retail media', 'Mailchimp', '"proposal"',
     'skills/crm-email/SKILL.md', 'Klaviyo',
-    'out-of-home', 'the CLV model', 'service-plan', 'app marketing'];
+    'out-of-home', 'the CLV model', 'service-plan', 'app marketing',
+    'a digital business card', 'wallet passes', 'an NFC tag',
+    'card/ and vcard/', 'the digital card page'];
   for (const text of planted) {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
@@ -77,7 +79,7 @@ test('planted: a removed document, pack or name returns', () => {
   }
   assert.deepEqual(fileHits('skills/logo-designer/a.md',
     'the spread of round one; heads spread black'), []);
-  assert.equal(BANNED.length, 18);
+  assert.equal(BANNED.length, 19);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
 });

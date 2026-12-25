@@ -135,7 +135,7 @@ wait (S); G-W5 zip guides (M); G-W6 Arabic message fallback (S).
   `signature.ts`, stamps in `types.ts`, `docx-out.ts`, `pdf-out.ts`, `idml`);
   `org/logo-package.json`; seat: creative
 - **Quality gates**: partial | `gate-logo.ts` stranger test,
-  `business-kit/src/gate.ts`, `card-check.ts`; `tools/logo-beat.mjs` is a paid
+  `business-kit/src/gate.ts`; `tools/logo-beat.mjs` is a paid
   judge
 - **Delivery**: missing | No logo zip (files plus guide) built from an order
 - **Reminders**: missing | Order job is website only

@@ -107,6 +107,9 @@ export const BANNED = [
       '[1-9]\\d)[ -]((client|agency|marketing|core|sold|main)[ -])?services\\b',
     '\\bsix[ -]service\\b', '\\bsixth[ -]service\\b',
     '(ست|ستة|سبع|سبعة|أربع|أربعة) خدمات', 'خدمة سادسة') },
+  { name: 'digital cards', re: words('digital[ -](business[ -])?cards?\\b',
+    'digital[ -]?card[ -]?page', 'wallet[ -]pass', '\\bnfc (record|tag|chip)',
+    '\\bvcard/') },
   // words the billing code and the other services use rightly
   { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
     re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',

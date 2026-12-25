@@ -17,13 +17,6 @@ A client's finance team uses Mozilla Thunderbird and Outlook 2016.
 Can the template use `max-width` on a div wrapper? Give each client's
 result and the test date, and the fix.
 
-## Scenario W3-3: both names on the vCard
-
-Sara Al-Example, Dubai, wants one vCard with her English and Arabic
-names and one job title shown in both languages. Write the `FN`, `N`
-and `TITLE` lines with their parameters, and say what breaks if the
-Arabic `N` carries no `ALTID`.
-
 ## Scenario W3-4: matt-laminated business cards on coated board
 
 The printer's sheet says "coated board, matt OPP film, ISO Coated v2".

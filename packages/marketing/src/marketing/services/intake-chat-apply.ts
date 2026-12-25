@@ -18,6 +18,7 @@ import {
   marketingChatMissing, marketingChatScenario,
 } from "./intake-chat-fields";
 import { marketingIntakeKnown } from "./intake-chat-sets";
+import { marketingLogoListed } from "./intake-logo";
 import {
   marketingPositioningTaken, marketingPositioningUnshown,
 } from "./intake-chat-positioning";
@@ -249,6 +250,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const answered = new Set((t.floor ?? []).map((x) => x.field));
   const left = Object.fromEntries(Object.entries(st.prefilled ?? {})
     .filter(([k]) => !answered.has(k)));
+  const listed = marketingLogoListed(st.service, s.deliverables, f.floor,
+    sec.sector ?? st.sector);
   const next: MarketingIntakeChatState = { ...st, floor: f.floor,
     prefilled: left,
     brief: b.brief, scenario, ready: false,
@@ -258,7 +261,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     benchmarks: s.benchmarks,
     ...(s.direction ? { directionPicked: s.direction } : {}),
     ...(s.assets ? { assetsMissing: s.assets } : {}),
-    ...(s.deliverables ? { deliverables: s.deliverables } : {}),
+    ...(listed ? { deliverables: listed } : {}),
     ...(bs.value ? { brandSource: bs.value } : {}),
     ...(t.noLogo === true && spoke(st) ? { noLogoConfirmedAt: at }
       : st.noLogoConfirmedAt ? { noLogoConfirmedAt: st.noLogoConfirmedAt }
@@ -267,6 +270,8 @@ export function marketingChatApply(st: MarketingIntakeChatState,
     ...(needs.needs ? { needs: needs.needs } : {}),
     ...(needs.materials.length > 0 ? { materials: needs.materials } : {}),
     briefVersion: st.briefVersion + (b.changed || s.changed
+      || listed?.sha256 !== s.deliverables?.sha256
+        && listed?.sha256 !== st.deliverables?.sha256
       || needs.changed || changedPositioning(st, pos.value) ? 1 : 0),
     study: none || f.site !== null ? null : st.study };
   const kept = withSettle(next);

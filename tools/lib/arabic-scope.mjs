@@ -162,6 +162,8 @@ export const RULES = [
     + '(tools/arabic-site-samples.test.mjs)'),
   M('packages/signup/src/terms-plain.ts',
     'marker words the terms are checked for; never shown'),
+  M('packages/contract/src/marketing-logo-stamp.ts',
+    'stamp and Arabic-letter patterns matched against text; never shown'),
   M('packages/field-library/src/',
     'activity and place words matched against licences; never shown'),
   S(['packages/host-prod/scripts/w-f2-run.ts',

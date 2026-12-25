@@ -45,7 +45,7 @@ check that ran.
 - [ ] Editable sources open in the target app and keep their styles.
 - [ ] Fonts and licences are in the delivery; every bought picture has a
   licence line.
-- [ ] QR decoded in code from the rendered proof. A phone, vCard or mail
+- [ ] QR decoded in code from the rendered proof. A phone or mail
   app check nobody ran is written "not checked".
 
 ## Handing over

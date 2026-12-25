@@ -23,22 +23,6 @@ export const LABELS = {
   web: L("web"),
   address: L("address"),
   hours: L("hours"),
-  saveContact: L("saveContact"),
-  scanToSave: L("scanToSave"),
-  share: L("share"),
-  map: L("map"),
-  quote: L("quote"),
-  book: L("book"),
-  menu: L("menu"),
-  consult: L("consult"),
-  ourServices: L("ourServices"),
-  ourWork: L("ourWork"),
-  viaMail: L("viaMail"),
-  viaWeb: L("viaWeb"),
-  viaWhatsApp: L("viaWhatsApp"),
-  viaPhone: L("viaPhone"),
-  mailAct: L("mailAct"),
-  webAct: L("webAct"),
 } as const;
 
 export type LabelId = keyof typeof LABELS;

@@ -227,7 +227,6 @@ the sector fit is our judgment.
   title changed.
 - A sector's licence lines: only as the client shows them.
 - A card that must be kept: one finish placed where the hand lands.
-- Near alternative: a digital card with a QR; it costs the keepsake.
 
 ## Traps
 

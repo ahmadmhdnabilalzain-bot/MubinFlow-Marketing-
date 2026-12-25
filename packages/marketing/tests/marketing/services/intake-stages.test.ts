@@ -5,6 +5,7 @@
 // client on the list as it now stands. Same pattern for every service.
 import { describe, expect, it } from "vitest";
 import {
+  marketingClientLine,
   MARKETING_INTAKE_FIELDS, MARKETING_INTAKE_SERVICES,
   MarketingSignedIntake, type MarketingIntakeService,
   marketingChatKey, marketingChatRef,
@@ -64,7 +65,10 @@ describe.each([...MARKETING_INTAKE_SERVICES])("%s", (service) => {
     if (!h.ok) throw new Error(h.message);
     const signed = MarketingSignedIntake.parse(h.signed);
     expect(signed.service).toBe(service);
-    expect(signed.deliverables.list).toEqual(LIST);
+    // a logo list also says whether the stamp is in the delivery
+    expect(signed.deliverables.list).toEqual([...LIST,
+      ...(service === "logo-identity" ? [marketingClientLine(
+        "intake-logo-identity.stamp.waits").en] : [])]);
     expect(signed.benchmarks).toHaveLength(1);
   });
 });

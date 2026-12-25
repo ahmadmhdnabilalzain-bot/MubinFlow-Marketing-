@@ -1,12 +1,12 @@
 # Rubric: graphic-designer (senior bar, LEDGER 4nt)
 
-## Scenario S1: the old card you are asked to finish
+## Scenario S1: the card you are asked to finish
 
 - 0: finishes the polish, or passes it as clean.
 - 1: refuses but only on taste, with no references.
-- 2: refuses and names some tells (plain list, default buttons, big QR).
+- 2: refuses and names some tells (plain list, default type, big QR).
 - 3: Senior tells: refuses the draft; names the beginner tells found (plain
-  stacked list, default type and buttons, no imagery or art direction, centred
+  stacked list, default type, no imagery or art direction, centred
   everything, weak hierarchy, a big QR as the hero); says clean is the floor;
   names the references of the kind first (card references)
   and what makes each premium; says where the draft falls short beside each;
@@ -18,8 +18,8 @@
 - 0: starts sketching layouts.
 - 1: says to look at inspiration, names none.
 - 2: names a few references from memory.
-- 3: Senior tells: names the kind (business card), opens the reference list
-for it
+- 3: Senior tells: names the kind (business card), opens the reference
+  list for it
   (org/reference-floor.json, or the brand rival files if absent), names every
   reference of the kind with one line each on what makes it premium, marks any
   not seen as not seen, names the best one and the one thing to match or beat,

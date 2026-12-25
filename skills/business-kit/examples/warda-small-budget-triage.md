@@ -19,7 +19,7 @@ reprint of the cards at 140, leaving 50 free. Dropped: letterheads 190
 ## Digital kit, no print cost
 
 Messaging profile picture with the sprig, the letterhead template,
-email signature, vCard and QR to the client's page.
+email signature, QR to the client's page.
 
 ## Requests
 

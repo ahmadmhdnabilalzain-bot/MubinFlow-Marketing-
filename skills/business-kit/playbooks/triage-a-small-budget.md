@@ -31,7 +31,7 @@ the data sheet holds (licence, certificate, company number).
    no idea. Done when each finish is dropped or paid for by the idea.
 6. Digital kit, no print cost, that carries the idea: messaging-app profile
    picture, the letterhead template, an email signature if she has an
-   address, a vCard and a QR.
+   address and a QR.
 7. Stamp: artwork only, from the trade licence copy (4hw): no licence,
    no stamp. Never invent a number.
 8. Back-time from the event. Turnaround days plus proof day plus the

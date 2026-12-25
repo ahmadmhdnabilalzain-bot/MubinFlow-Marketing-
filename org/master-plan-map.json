@@ -403,7 +403,7 @@
    "status": "partial",
    "where": [
     "packages/brand-kit/src/file-matrix.ts",
-    "packages/business-kit/src/qr.ts", "packages/business-kit/src/vcard.ts",
+    "packages/business-kit/src/qr.ts",
     "packages/business-kit/src/signature.ts",
     "packages/business-kit/src/idml", "packages/vector-kit"
    ],

@@ -47,6 +47,16 @@
    ]
   },
   "logo-guide": {
+   "intro_plain": [
+    "Everything in this zip is yours to use. Here is ",
+    "how to print the cards and set up your e-mail ",
+    "signature."
+   ],
+   "readme_plain": [
+    "Open guide/index.html first: it explains ",
+    "printing and your e-mail signature. The Arabic ",
+    "guide is guide/ar/index.html."
+   ],
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
     "letters in; its print-ready PDF files are in print/"
@@ -661,6 +671,77 @@
    ]
   },
   "intake-logo-identity": {
+   "q.aboutAr": [
+    "If you chose Arabic: write that description of your business ",
+    "in Arabic, in your own words."
+   ],
+   "q.servicesAr": [
+    "If you chose Arabic: list the same services in Arabic, one ",
+    "for each, in the same order."
+   ],
+   "q.addressAr": [
+    "If you chose Arabic: write that address in Arabic."
+   ],
+   "q.authorityAr": [
+    "If you chose Arabic and gave a licence: write the name of ",
+    "the issuing authority in Arabic, as on your licence."
+   ],
+   "hold.arabic": [
+    "Before you pay: your files print {line} in Arabic. Please ",
+    "write it in your own words; we do not translate it."
+   ],
+   "line.name": [
+    "your business name"
+   ],
+   "line.legal": [
+    "your legal name"
+   ],
+   "line.about": [
+    "the description of your business"
+   ],
+   "line.services": [
+    "each of your services"
+   ],
+   "line.address": [
+    "your address"
+   ],
+   "line.authority": [
+    "the licensing authority"
+   ],
+   "q.stampYes": [
+    "Your stamp will carry your legal name, licence number and ",
+    "authority, exactly as in the list you approve. Shall we make ",
+    "it with those words? Yes or no."
+   ],
+   "q.wordingApproved": [
+    "Is the public wording for your cards and documents approved ",
+    "for use? We need your yes before you pay."
+   ],
+   "stamp.words": [
+    "Stamp, reading exactly: {words}"
+   ],
+   "stamp.long": [
+    "Stamp: not in this delivery. Your trade name, licence number ",
+    "and authority make a line too long to show whole. Give the ",
+    "authority by its short name."
+   ],
+   "stamp.waits": [
+    "Stamp: not in this delivery. It waits for your licence ",
+    "number and authority and your yes to the exact words it will ",
+    "carry."
+   ],
+   "health.stated": [
+    "Public wording: you state it is approved for use."
+   ],
+   "hold.english": [
+    "We also need your business name in English: a logo in Arabic ",
+    "only is not made yet."
+   ],
+   "hold.health": [
+    "Before you pay: a health business needs to state that the ",
+    "public wording for its cards and documents is approved for ",
+    "use."
+   ],
    "q.usages": [
     "Where will the logo appear: cards, stamp, letterhead, ",
     "presentation, app icon, social avatar?"
