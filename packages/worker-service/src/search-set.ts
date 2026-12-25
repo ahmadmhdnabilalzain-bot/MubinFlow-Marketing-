@@ -255,7 +255,7 @@ export function packFiles(s: ChangeSet,
       .join("\n");
     const guide = [`# ${ws("guide.title")}`, "", ws("guide.intro"), "",
       ...[...s.items, ...pages].map((i, n) => `${n + 1}. ${
-        i.title[lang]}: ${ws("guide.step")}`), "", ws("guide.verify"), ""];
+        i.title[lang]}: ${ws("guide.step")}`), ""];
     files[`guide.${lang}.md`] = guide.join("\n");
   }
   files["change-set.json"] = JSON.stringify(onlyChosen(s, langs), null, 2)

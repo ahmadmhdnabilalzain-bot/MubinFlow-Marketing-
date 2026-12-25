@@ -581,10 +581,6 @@
       "Apply the change, then open the page to check ",
       "it."
     ],
-    "guide.verify": [
-      "When you are done, tell us in the chat and we ",
-      "read the site again."
-    ],
     "report.title": [
       "Search and smart-answer visibility report"
     ],
@@ -746,15 +742,6 @@
     "report.gsc.empty": [
       "Google Search Console, {from} to {to}: your site has not shown ",
       "in any search yet."
-    ],
-    "report.gsc.none": [
-      "Google Search Console is not connected, so there are no ",
-      "clicks, impressions or positions to show. Connect it in your ",
-      "account and next month's report will include them."
-    ],
-    "report.gsc.failed": [
-      "Google Search Console is connected but could not be read this ",
-      "month, so no figures are shown. We will try again next month."
     ],
     "report.ai.line": [
       "We put {asked} of your agreed questions to a smart assistant; it ",
@@ -1338,12 +1325,11 @@
     ],
     "gsc.none": [
       "No search figures were recorded this week, because Google ",
-      "Search Console is not connected. Connect it in your account and ",
-      "next week's update will include them."
+      "Search Console is not connected."
     ],
     "gsc.failed": [
       "Google Search Console is connected but could not be read ",
-      "this week, so no figures are shown. We will try again next week."
+      "this week, so no figures are shown."
     ],
     "before.read": [
       "The week before, Google Search Console, {from} to {to}: ",
