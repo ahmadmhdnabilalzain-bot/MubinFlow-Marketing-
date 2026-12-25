@@ -20,7 +20,7 @@ function seats(t, answers = {}) {
     asked.push({ agent, task: c.task });
     const { maker = true, asker = true } = answers;
     if (c.task.startsWith('The manager ruled')) {
-      return JSON.stringify({ confirmed: maker,
+      return JSON.stringify({ takes: maker,
         words: maker ? 'I will set it heavier.' : 'I will not.' });
     }
     if (c.task.includes('"settled"')) {

@@ -170,8 +170,11 @@ const tmp = (t) => {
   return path.join(dir, "v.json");
 };
 const talksIn = (f) => JSON.parse(fs.readFileSync(f, "utf8")).talks;
-const up = async (_, c) => (c.task.startsWith("Rule on") ? STOP
-  : had("I have it"));
+const TOOK = '{"takes": true, "words": "I will mend it."}';
+const up = async (_, c) => {
+  if (c.task.startsWith("The manager ruled")) return TOOK;
+  return c.task.startsWith("Rule on") ? STOP : had("I have it");
+};
 
 test("E: a lost template is a talk with its maker, one per piece",
   async (t) => {

@@ -24,7 +24,7 @@ export const upWords = (task) => (task.startsWith('Rule on')
  * and the judge asked to check the new work says yes. */
 export const makerWords = (task) => {
   if (task.startsWith('The manager ruled')) {
-    return '{"confirmed": true, "words": "I will move it."}';
+    return '{"takes": true, "words": "I will move it."}';
   }
   return task.includes('"settled"')
     ? '{"settled": true, "words": "It is right now."}' : upWords(task);
