@@ -68,7 +68,7 @@ export function navLabel(page, lang) {
   return page.copy.text.ar.seoTitle.split(/\s+[|–—-]\s+|[:،]\s/)[0].trim();
 }
 
-const actionsOf = (page, lang, ctx) => {
+export const actionsOf = (page, lang, ctx) => {
   const links = page.copy.callsToAction.map((c, i) => `<a class="btn${
     i ? ' alt' : ''}" href="${esc(linkOf(c.destination, lang, ctx))}">${
     esc(c.label[lang])}</a>`);

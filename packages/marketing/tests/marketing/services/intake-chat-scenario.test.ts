@@ -28,7 +28,7 @@ describe("a Dubai clinic start-up", () => {
         + "in Dubai"]]) }),
       () => ({ say: "Got it. Which look feels right? Say show me three "
         + "directions if you have no sites you love.",
-      floor: FLOOR([["action", "Book a visit on WhatsApp"],
+      floor: FLOOR([["action", "Book a visit on the site"],
         ["whyUs", "Gentle, same-week appointments"]]) }),
       () => ({ say: "Three directions: dark editorial luxury, clean Swiss "
         + "tech, warm minimalist. Which one, and how should the clinic "

@@ -1,6 +1,7 @@
 // Each page row of the website brief (W-SITE-DOCS): purpose, sections,
 // screens and its own action, from the signed documents. Purposes are
 // whole sentences; nothing a client approves is cut.
+import { wayWords } from './main-way.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { missingLegal } from './site-legal.mjs';
 import { whole } from './site-sentences.mjs';
@@ -26,8 +27,8 @@ export function actionOf(name, f) {
   if (name.toLowerCase() === 'home' && all.length) {
     return all.map(oneAction).join('; ');
   }
-  // the client's own answer to what a visitor should do
-  return String(f.action ?? '').trim() || 'Open the contact form';
+  // the client's own action; a site of listed products keeps theirs
+  return f.action && !all.length ? wayWords(f) : 'Open the contact form';
 }
 
 /** The signed line of what the business is, never naming it bare. */

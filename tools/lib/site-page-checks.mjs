@@ -1,7 +1,7 @@
 // Each page of the copy against the signed page row (W-SITE-DOCS): the
 // named sections, the actions, the products and the footer, in both
 // languages. The writer meets the same checks the guard runs. Pure.
-import { actionsOn, destinationOf } from './site-cta.mjs';
+import { actionsOn, destinationOf, plainAt } from './site-cta.mjs';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { copyFaults } from './site-copy-gates.mjs';
 import { sectionsOf, shapeFaults } from './site-copy-shape.mjs';
@@ -54,10 +54,16 @@ const actionFaults = (f, name, row) => actionsOn(name, f).flatMap((p) => {
     : [{ field: 'action', fault: `the action of ${p.name} is missing` }];
 });
 
-/** The contact request is the lead goal: its page carries the form. */
-const goalFaults = (name, row) => (!/^contact/i.test(name)
-  || list(row.callsToAction).some((c) => c.destination === '/contact#form')
-  ? [] : [{ field: 'action', fault: 'the contact form action is missing' }]);
+/** The contact request is the lead goal: its page carries the form.
+ * A page with no product's action leads where the client's action goes. */
+function goalFaults(f, name, row) {
+  const contact = /^contact/i.test(name);
+  if (!contact && actionsOn(name, f).length) return [];
+  const to = contact ? '/contact#form' : plainAt(f);
+  return list(row.callsToAction).some((c) => c.destination === to) ? []
+    : [{ field: 'action', fault: contact ? 'the contact form action is '
+      + 'missing' : `the button does not lead to ${to}, the client's action` }];
+}
 
 const parity = (name, row) => (row.arabic === undefined ? []
   : shapeFaults(row.arabic, { count: row.english === undefined ? undefined
@@ -91,7 +97,7 @@ export function copyDocFaults(f, body) {
       if (!found) return [];
       const row = { ...found, ...fieldsOf(found) };
       return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
-        ...actionFaults(f, name, row), ...goalFaults(name, row),
+        ...actionFaults(f, name, row), ...goalFaults(f, name, row),
         ...countFaults(row.english ?? row.arabic), ...parity(name, row),
         ...(row.english === undefined ? []
           : productFaults(f, name, row.english)), ...partFaults(f, name, row,

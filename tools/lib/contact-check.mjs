@@ -3,6 +3,9 @@
 // Code finds pages with nothing to click, the specialist decides the rest
 // by meaning, the creative director signs. It runs on our own site too,
 // once for each build.
+import { enquiryWaysOf } from './enquiry-ways.mjs';
+import { wayFaults } from './main-way.mjs';
+import { intakeFile } from './need-sources.mjs';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
 import { seatModelOf } from './approval-seats.mjs';
@@ -52,13 +55,22 @@ function askTask(pages, again) {
     + `\n\n${JSON.stringify(pages)}`;
 }
 
+/** The client's action and numbers, from the signed intake. */
+function actionFacts(order) {
+  const { whatsapp, phone } = enquiryWaysOf(order);
+  return { action: intakeFile(order)?.floor?.action?.value,
+    enquiryWhatsapp: whatsapp, callPhone: phone };
+}
+
 /** Code's dead ends and the specialist's findings, as the audit's body. */
 function bodyOf(said, pages, order, stamp) {
   const dead = deadEnds(pages);
   const known = new Set(pages.map((p) => p.page));
+  const away = wayFaults(pages, actionFacts(order));
+  const found = [...dead, ...away];
   const own = list(said.findings).filter((f) => known.has(f.page)
-    && !dead.some((d) => d.page === f.page));
-  const findings = [...dead, ...own].map((f, i) => ({ id: `F${i + 1}`,
+    && !found.some((d) => d.page === f.page));
+  const findings = [...found, ...own].map((f, i) => ({ id: `F${i + 1}`,
     page: f.page, problem: f.problem, evidence: f.evidence,
     recommendation: f.recommendation, owner: f.owner }));
   return c.MarketingCroAuditBody.parse({

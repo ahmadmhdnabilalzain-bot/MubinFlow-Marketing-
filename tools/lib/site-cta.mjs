@@ -1,5 +1,6 @@
 // The calls to action of each written page (W-SITE-DOCS): the signed
 // action of each product, never one button for all. Pure.
+import { mainWay, wayRule } from './main-way.mjs';
 import { slugOf } from './site-facts.mjs';
 import { productOf } from './site-rows.mjs';
 import { GIVEN } from './host-settings.mjs';
@@ -40,7 +41,7 @@ export function actionsOn(name, f) {
 /** What the writer is told of the page's buttons. */
 export function ctaRule(name, f) {
   const [one, ...more] = actionsOn(name, f);
-  if (!one) return '';
+  if (!one) return /^contact/i.test(name) ? '' : wayRule(f);
   return `\n\`ctaLabel\` is the button "${one.label}" for ${one.name}.`
     + more.map((p, i) => ` Also answer "${ctaKey(i + 1)}", the button "${
       p.label}" for ${p.name}.`).join('');
@@ -58,11 +59,8 @@ export const secondAr = (name, f) => actionsOn(name, f).slice(1)
   .map((p, i) => ` Also answer "${ctaKey(i + 1)}Ar" for the button of ${
     p.name}.`).join('');
 
-/** A plain page's button: the named WhatsApp number when that is the
- * action the client asked for, else the enquiry form. */
-const plainAt = (f) => (f.enquiryWhatsapp
-  && /whats\s*app|واتس/i.test(f.action ?? '')
-  ? `https://wa.me/${f.enquiryWhatsapp}` : enquiryAt(f));
+/** A plain page's button: the way of the client's action. */
+export const plainAt = (f) => mainWay(f).to ?? enquiryAt(f);
 
 export function callsOf(name, f, en, ar) {
   const t = (v) => String(v).trim();

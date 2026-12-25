@@ -70,19 +70,32 @@ export function marketingWayTaken(st: MarketingIntakeChatState,
     + "take it from the sign-up; ask the client, and record their words"] };
 }
 
+/** An action by WhatsApp or by call needs that number. */
+function actionProblems(st: MarketingIntakeChatState): string[] {
+  const said = st.floor["action"]?.value ?? "";
+  return ([["enquiryWhatsapp", /whats\s*app|واتس/i, "WhatsApp"],
+    ["callPhone", /\b(call|phone|ring)\b|اتصل|اتصال|مكالم/i, "a call"]] as
+    const).filter(([f, re]) => re.test(said)
+    && st.floor[f]?.value === "none").map(([f, , by]) => `the client's main `
+    + `action is by ${by} but ${f} is "none": ask which number it is, or `
+    + "what they want visitors to do instead");
+}
+
 /** The client approves where enquiries go: one line of the list it
  * confirms holds every address and number given. */
 export function marketingWayProblems(st: MarketingIntakeChatState):
   string[] {
   const given = MARKETING_WAY_FIELDS.flatMap((f) =>
     ways(st.floor[f]?.value ?? ""));
-  if (given.length === 0) return [];
+  const missing = actionProblems(st);
+  if (given.length === 0) return missing;
   const shown = (st.deliverables?.list ?? []).some((line) => {
     const has = new Set(ways(line));
     return given.every((w) => has.has(w));
   });
   const said = MARKETING_WAY_FIELDS.map((f) => st.floor[f]?.value);
-  return shown ? [] : ["the client has not approved where enquiries go: "
+  return shown ? missing : [...missing, "the client has not approved "
+    + "where enquiries go: "
     + "add one line to `deliverables`, in the client's language, and read "
     + `it back: "Enquiries go to ${said[0]}; WhatsApp ${said[1]}; calls ${
       said[2]}"`];

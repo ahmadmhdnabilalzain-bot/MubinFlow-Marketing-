@@ -64,4 +64,17 @@ describe("the ways to the business", () => {
       "Enquiries go to desk@sample.ae; WhatsApp 055 765 4321"])))
       .toEqual([]);
   });
+
+  it("asks for the number the client's action needs", () => {
+    const st = (action: string, callPhone: string) => ({
+      deliverables: { list: [] }, floor: { action: { value: action },
+        enquiryWhatsapp: { value: "none" },
+        callPhone: { value: callPhone } } }) as unknown as
+      MarketingIntakeChatState;
+    expect(marketingWayProblems(st("Order on WhatsApp", "none")).join())
+      .toContain("enquiryWhatsapp");
+    expect(marketingWayProblems(st("Call us to book", "none")).join())
+      .toContain("callPhone");
+    expect(marketingWayProblems(st("Request a quote", "none"))).toEqual([]);
+  });
 });
