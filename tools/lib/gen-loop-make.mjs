@@ -167,7 +167,6 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
       at.faults = faults;
       keep("faulty");
     },
-    held: (why) => held(ctx, shelf, `${HELD_FOR}: ${why}`),
     rebuy: remake(ctx, shelf, at, steps) }, steps.seats);
   const why = stopped(talk, at.n);
   // what is filed with a refused thing: the judge's last words

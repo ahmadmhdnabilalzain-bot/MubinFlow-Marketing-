@@ -2,6 +2,8 @@
 // what each agent of the step is asked. Pure: no model, no file.
 export const PASS = 90;
 
+import { holds } from './talk-say.mjs';
+
 export const PLAN_FIELDS = ['rest', 'pointer', 'press', 'scroll', 'enter',
   'back', 'phone', 'keyboard', 'reducedMotion', 'lighter'];
 export const TRIGGERS = ['pointer', 'press', 'back', 'scroll', 'key',
@@ -77,7 +79,8 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
   + 'whole revised plan as one JSON object of the same shape. Add "answer": '
-  + 'one line to your reviewer saying what you changed, or why not.';
+  + 'to your reviewer, what you changed, or why not. '
+  + holds('answer').replace('"words"', '"answer"');
 
 function ideaFaults(p, ids) {
   const ideas = list(p.ideas);

@@ -3269,10 +3269,6 @@
  ],
  "leftOut": [
   {
-   "match": "org/talk-content.json",
-   "why": "what each message between agents must hold: the door reads it"
-  },
-  {
    "match": "org/talk-channels.json",
    "why": "the list of talk channels between agents: data a gate reads"
   },

@@ -51,7 +51,7 @@
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "await settle(list, { ...spec(t, talk, list), save });",
-    "reason": "settle() carries the ruling out itself, by act or again." },
+    "reason": "Only seats' returns are filed; list[0].stands is read next." },
   {
     "file": "tools/lib/open-talk.mjs",
     "line": "again: (words, x) => colleague(t, x.to,",
@@ -97,7 +97,7 @@
     "reason": "It returns the writer's mended piece alone." },
   {
     "file": "tools/lib/made-talk.mjs",
-    "line": "again: rounds(make, to),",
+    "line": "read, again,",
     "reason":
-      "rounds() returns the maker's own reply; its literals are the task" }
+      "again files the maker's own reply; its literals are the task sent" }
 ]

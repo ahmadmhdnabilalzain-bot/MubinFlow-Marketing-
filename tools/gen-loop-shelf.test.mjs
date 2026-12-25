@@ -70,7 +70,7 @@ test("two at most over the order; refused is filed with its findings",
     const kept = JSON.parse(fs.readFileSync(path.join(made, key,
       "2.json"), "utf8"));
     assert.equal(kept.status, "refused");
-    assert.ok(kept.faults[0].what.includes(FAULT.what));
+    assert.equal(kept.faults[0].what, FAULT.what);
     assert.equal(fs.readFileSync(path.join(made, key, "2.content"), "utf8"),
       "made 2");
   });

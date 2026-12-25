@@ -51,7 +51,7 @@ test("B: the judge reads the new make with its points and confirms",
     const { record } = await m.run;
     const [t] = record.talks;
     assert.equal(t.channel, "make-judge");
-    assert.match(t.question, /becomes: the handle is bent/);
+    assert.equal(t.question, "the handle is bent");
     assert.deepEqual(kinds(t), ["ask", "answer", "confirm"]);
     assert.match(t.turns[1].text, /straightened/);
     const read = m.log.find((c) => c.step === "confirm");
@@ -82,9 +82,8 @@ test("B: a silent judge is asked twice more, then a loud stop",
     const log = [];
     const m = await make(() => '{"settled":true,"words":""}', undefined,
       log);
-    await assert.rejects(m.run, /not whole/);
-    // the faults written out once, then the verdict asked three times
-    assert.equal(log.filter((c) => c.step === "confirm").length, 4);
+    await assert.rejects(m.run, /confirmation/);
+    assert.equal(log.filter((c) => c.step === "confirm").length, 3);
   });
 
 const END = { reason: "finished", turns: 1, costMicros: 1,

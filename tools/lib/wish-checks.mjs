@@ -108,6 +108,7 @@ export async function settleWishes(piece, { check, mend, say, held = {},
     event: 'answerer',
     about: `Standing wishes broken: ${why.join('; ')}`,
     answer: JSON.stringify(clientWords(cur)), say, save: held.save,
+    material: () => JSON.stringify(clientWords(cur)),
     // the breach the code check found goes with the director's words
     again: async (words) => set(await mend(cur, [...why, words])),
     read: async () => {
