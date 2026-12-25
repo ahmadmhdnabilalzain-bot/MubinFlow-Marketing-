@@ -1,72 +1,67 @@
 {
- "why": "Which rows one typical order of each kind passes, and how often.",
- "how": "A judgement from each row's purpose, not a measured order run.",
- "questions": [
-  "consult",
-  "escalation",
-  "open-talk",
-  "approval-consult"
- ],
+ "services": {
+  "website": ["website"],
+  "logo": ["logo-identity"],
+  "social": ["organic-social"],
+  "search": ["search-optimisation", "search-keywords"],
+  "paid ads": ["paid"]
+ },
  "orders": {
-  "website": {
-   "read-back": 1,
-   "rule-read": 1,
-   "loop-review": 1,
-   "copy-review": 1,
-   "arabic-pass": 1,
-   "site-legal": 1,
-   "concept-judge": 1,
-   "cards-review": 1,
-   "picture-judge": 1,
-   "people-judge": 1,
-   "page-review": 1,
-   "build-compare": 1,
-   "screen-choice": 1,
-   "interaction-score": 1,
-   "module-review": 1,
-   "interaction-trial": 1,
-   "approval-return": 1,
-   "approval-consult": 1,
-   "second-read": 1,
-   "document-sheet": 1,
-   "wish-check": 1,
-   "media-review": 1
-  },
-  "logo": {
-   "read-back-page": 1,
-   "rule-read": 1,
-   "loop-review": 1,
-   "lettering-judge": 1,
-   "pair-judge": 1,
-   "approval-return": 1,
-   "approval-consult": 1,
-   "second-read": 1
-  },
-  "social, 12 still posts": {
-   "read-back-page": 1,
-   "direction": 1,
-   "stranger-buyer": 1,
-   "wish-check": 1,
-   "rule-read": 12,
-   "loop-review": 12,
-   "picture-judge": 12,
-   "people-judge": 12,
-   "approval-return": 1,
-   "second-read": 1
-  }
+  "website, one order": { "service": "website" },
+  "logo, one order": { "service": "logo" },
+  "social, 12 posts": { "service": "social", "pieces": 12 },
+  "social, 24 posts": { "service": "social", "pieces": 24 },
+  "search, one month": { "service": "search" },
+  "paid ads, one month": { "service": "paid ads" }
+ },
+ "cadence": { "once": 1, "per-campaign": 1, "monthly": 1, "quarterly": 1,
+  "weekly": 4, "on-event": 0 },
+ "perPiece": ["copy-deliverable", "design-deliverable"],
+ "signOff": ["approval-return", "approval-consult", "second-read"],
+ "links": {
+  "read-back": ["client-brief"],
+  "loop-review": ["website-build", "website-visuals", "website-design",
+   "website-concept-pictures", "website-motion", "design-deliverable",
+   "website-brief", "measurement-plan", "website-copy"],
+  "rule-read": ["generation-plan", "card-preview"],
+  "copy-review": ["website-copy"],
+  "site-return": ["website-copy"],
+  "site-legal": ["website-copy"],
+  "arabic-pass": ["website-copy", "arabic-brand-sheet"],
+  "concept-judge": ["website-concept"],
+  "concept-edit": ["website-concept"],
+  "cards-review": ["concept-cards"],
+  "picture-judge": ["concept-preview", "website-concept-pictures",
+   "website-visuals"],
+  "page-review": ["website-build"],
+  "build-compare": ["website-build"],
+  "module-review": ["website-build"],
+  "interaction-score": ["website-build"],
+  "interaction-trial": ["website-build"],
+  "studies-choice": ["website-build"],
+  "screen-choice": ["website-visuals"],
+  "pair-judge": ["logo-routes", "business-kit"],
+  "lettering-judge": ["logo-routes"],
+  "direction": ["creative-direction"],
+  "stranger-buyer": ["copy-deliverable"],
+  "wish-check": ["copy-deliverable"],
+  "people-judge": ["video-deliverable"],
+  "film-seats": ["video-deliverable"],
+  "film-bar": ["video-deliverable"],
+  "media-review": ["video-deliverable", "rough-cut"],
+  "study-sheet": ["research-dossier"],
+  "search-change-set": ["seo-change-set"],
+  "read-back-page": ["client-brief"]
+ },
+ "onlyFor": {
+  "read-back": ["website"],
+  "read-back-page": ["logo", "social", "search", "paid ads"]
  },
  "app": {
-  "why": "Rows one order also passes when it runs in the app.",
-  "rows": {
-   "intake-watch": 1,
-   "intake-review": 1,
-   "consult": 1,
-   "meeting-decisions": 1,
-   "meeting-action": 1,
-   "council": 1,
-   "hand-over": 1,
-   "review-point": 1,
-   "return": 1
-  }
- }
+  "why": "Rows an order also passes when it runs in the app.",
+  "rows": { "intake-watch": 1, "intake-review": 1, "consult": 1,
+   "meeting-decisions": 1, "meeting-action": 1, "council": 1,
+   "hand-over": 1, "review-point": 1, "return": 1 }
+ },
+ "questions": ["consult", "escalation", "open-talk", "approval-consult"]
 }

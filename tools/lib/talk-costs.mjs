@@ -1,10 +1,14 @@
-// The price of one model call, from our own usage records: the median of
-// the recorded calls of each model, at the price table's own rates.
+// The price of a talk's call. Where the probe gave the seat a real
+// prompt, from that call's own size; else the median of our usage records.
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 
-const MODELS = ['claude-opus-5-6', 'claude-sonnet-5-6'];
+const SONNET = 'claude-sonnet-5-6';
+/** Characters to a token, the usual estimate for English. */
+const CHARS = 4;
+/** A shorter input is a stand-in's own stub, not the flow's prompt. */
+const REAL = 200;
 
 const median = (xs) => {
   const s = [...xs].sort((a, b) => a - b);
@@ -17,40 +21,38 @@ function records(root) {
   return files.flatMap((f) => fs.readFileSync(path.join(root, f), 'utf8')
     .split('\n').filter(Boolean).flatMap((l) => {
       try { return [JSON.parse(l)]; } catch { return []; }
-    })).filter((r) => MODELS.includes(r.model) && r.units?.tokensOut > 0);
+    })).filter((r) => r.units?.tokensOut > 0);
 }
 
-/** USD of one call at the rates of tools/lib/usage-prices.json. */
-function usdOf(r, table) {
-  const price = (part) => table[`anthropic/${r.model}:${part}`].micros;
-  const u = r.units, hour = u.cacheWrite1h ?? 0;
-  const plain = Math.max(0, u.tokensIn - u.cacheRead - u.cacheWrite);
-  return (plain * price('in') + u.cacheRead * price('cache-read')
-    + hour * price('cache-write-1h')
-    + (u.cacheWrite - hour) * price('cache-write-5m')
-    + u.tokensOut * price('out')) / 1e6;
-}
-
-export function costsPerCall(root) {
-  const file = JSON.parse(fs.readFileSync(path.join(root,
-    'tools/lib/usage-prices.json'), 'utf8'));
-  const table = file.rows;
+/** `models`: seat to model, from org/runtime.json. */
+export function pricing(root, models) {
+  const table = JSON.parse(fs.readFileSync(path.join(root,
+    'tools/lib/usage-prices.json'), 'utf8')).rows;
+  const rate = (model, part) =>
+    table[`anthropic/${model}:${part}`].micros;
+  const priced = (m) => (table[`anthropic/${m}:in`] ? m : SONNET);
   const all = records(root);
-  const per = Object.fromEntries(MODELS.map((m) => {
-    const rs = all.filter((r) => r.model === m);
-    return [m, { n: rs.length,
-      usd: median(rs.map((r) => usdOf(r, table))),
-      tin: median(rs.map((r) => r.units.tokensIn)),
-      cached: median(rs.map((r) => r.units.cacheRead)),
-      tout: median(rs.map((r) => r.units.tokensOut)) }];
-  }));
-  const text = ['Medians of the recorded calls; the last column is one '
-    + 'call.', '', '| Model | Calls | In (cached) | Out | Per call |',
-  '|---|---|---|---|---|', ...MODELS.map((m) => {
-    const p = per[m];
-    return `| ${m.replace('claude-', '')} | ${p.n} | ${p.tin} (${
-      p.cached}) | ${p.tout} | $${p.usd.toFixed(3)} |`;
-  })].join('\n');
-  // a seat with no model of its own is priced as Sonnet
-  return { text, of: (m) => (per[m] ?? per[MODELS[1]]).usd };
+  const recorded = (model) => median(all.filter((r) => r.model === model)
+    .map((r) => {
+      const u = r.units, hour = u.cacheWrite1h ?? 0;
+      const plain = Math.max(0, u.tokensIn - u.cacheRead - u.cacheWrite);
+      return (plain * rate(model, 'in')
+        + u.cacheRead * rate(model, 'cache-read')
+        + hour * rate(model, 'cache-write-1h')
+        + (u.cacheWrite - hour) * rate(model, 'cache-write-5m')
+        + u.tokensOut * rate(model, 'out')) / 1e6;
+    }));
+  const cache = new Map();
+  const byRecords = (seat) => {
+    const m = priced(models[seat]);
+    if (!cache.has(m)) cache.set(m, recorded(m));
+    return cache.get(m);
+  };
+  const bySize = (c) => {
+    const m = priced(models[c.by]);
+    return (Math.ceil(c.in / CHARS) * rate(m, 'in')
+      + Math.ceil(c.out / CHARS) * rate(m, 'out')) / 1e6;
+  };
+  return { byRecords, bySize, real: (calls) => calls.every((c) =>
+    c.in >= REAL) };
 }

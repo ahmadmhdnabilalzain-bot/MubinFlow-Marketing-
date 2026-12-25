@@ -20,37 +20,36 @@ export function callsByTurn(events, talk) {
   }
   if (open < 0) return null;
   const out = events[open].turns.map(() => null);
-  let calls = 0;
+  let calls = [];
   for (const e of events.slice(open + 1, end + 1)) {
-    if (e.call) calls += 1;
-    if (e.id !== talk.id || e.open) continue;
+    if (e.call) calls.push(e);
     // a move adds one turn; a raise adds none
-    if (e.turns.length > out.length) {
-      out.push(calls);
-      calls = 0;
-    }
+    if (e.id !== talk.id || e.open || e.turns.length <= out.length) continue;
+    out.push(calls);
+    calls = [];
   }
   return out;
 }
 
-const sum = (xs) => xs.reduce((a, x) => a + (x ?? 0), 0);
+/** The calls of turns `from` to `to`, each with the seat of its turn. */
+const slice = (talk, by, from, to) => by.slice(from, to).flatMap((c, i) =>
+  (c ?? []).map((x) => ({ ...x, by: talk.turns[from + i].by })));
 
-/** The extra calls of one row. `had` is how many opening turns the step
- * made before there were talks; `all` is asked only where a talk opens
- * although nothing is wrong. */
+/** The calls one row adds, by phase. `had` is how many opening turns the
+ * step made before there were talks; `all` is asked only where a talk
+ * opens although nothing is wrong. */
 export function extraCalls(events, got, { had, opensAlways, rounds }) {
   const good = callsByTurn(events, got?.confirmed);
   if (!good) return null;
-  const all = opensAlways ? good.at(-1) : 0;
-  if (rounds === 0) return { all, round: 0, most: all, bare: [] };
+  const all = opensAlways
+    ? slice(got.confirmed, good, good.length - 1) : [];
+  if (rounds === 0) return { all, round: [], most: all };
   const far = callsByTurn(events, got?.third);
   if (!far) return null;
   const agains = got.third.turns.map((t, i) => (t.kind === 'again' ? i : -1))
     .filter((i) => i >= 0);
+  if (agains.length < 2) return null;
   // one round: what follows the first 'again', up to the next one
-  const round = agains.length > 1
-    ? sum(far.slice(agains[0] + 1, agains[1] + 1)) : null;
-  const bare = [...new Set(got.third.turns.map((t, i) => (i >= had
-    && far[i] === 0 ? t.kind : null)).filter(Boolean))];
-  return { all, round, most: sum(far.slice(had)), bare };
+  return { all, round: slice(got.third, far, agains[0] + 1, agains[1] + 1),
+    most: slice(got.third, far, had) };
 }
