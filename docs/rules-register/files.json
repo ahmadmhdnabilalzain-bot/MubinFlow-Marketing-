@@ -26893,8 +26893,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/engine/tests/marketing/talks-resume.test.ts",
-    "packages/engine/tests/marketing/talks.test.ts"
+    "packages/engine/tests/marketing/review-talk-top.test.ts",
+    "packages/engine/tests/marketing/talks-resume.test.ts"
    ]
   },
   {
@@ -32691,11 +32691,12 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
-    "order never"
+    "order never ⏎ /** Why the rows of a hand-in do not speak ",
+    "for each document used. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32761,8 +32762,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/review-talks",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "cancel.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "left.test.ts"
     ]
    ]
   },
@@ -32777,8 +32782,12 @@
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/review-talks",
-     ".test.ts"
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "launch.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/review-talk-",
+     "resubmit.test.ts"
     ]
    ]
   },
@@ -44735,7 +44744,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/round2-locks.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts"
    ]
   },
   {
@@ -44795,7 +44804,7 @@
    "check": "code",
    "evidence": [
     "packages/worker-service/tests/audit-search.test.ts",
-    "packages/worker-service/tests/round2-locks.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts"
    ]
   },
   {
@@ -45327,8 +45336,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/round2-steps.test.ts",
-    "packages/worker-service/tests/stops.test.ts"
+    "packages/worker-service/tests/review-talk-hold.test.ts",
+    "packages/worker-service/tests/round2-steps.test.ts"
    ]
   },
   {

@@ -179,7 +179,9 @@ async function door(env: MarketingToolEnv, name: unknown, raw: unknown):
   const used = (p.data as { used?: MarketingUsedRows }).used ?? [];
   const held = (ends(tool, p.data)
     ? await marketingTalkGate(env.ports.store, env.run.task) : null)
-    ?? (handIn ? await notReceived(env, used) : null);
+    // another client's call is refused by its tool, and reads nothing
+    ?? (handIn && (p.data as { client?: string }).client === env.run.client
+      ? await notReceived(env, used) : null);
   if (held !== null) return marketingToolNo("not-ready", held);
   const a = await TOOLS[tool](env, p.data as never);
   if (handIn && a.ok && !await confirmUsed(env, used)) {

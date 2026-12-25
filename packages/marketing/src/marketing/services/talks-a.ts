@@ -51,7 +51,9 @@ async function docsOf(ops: MarketingStoreOps, client: string,
 async function usedBy(ops: MarketingStoreOps, task: MarketingTask) {
   const out: { ref: MarketingRef; doc: MarketingStoredDocument }[] = [];
   for (const ref of task.builtFrom) {
-    if (ref.artifact === task.artifact) continue;
+    // a document listed twice is used once
+    if (ref.artifact === task.artifact
+      || out.some((u) => same(u.ref, ref))) continue;
     const doc = (await docsOf(ops, task.client, ref.artifact)).find((d) =>
       d.envelope.version === ref.version);
     if (doc && makerOf(doc) !== task.agent) out.push({ ref, doc });
@@ -206,8 +208,7 @@ export async function marketingHandOverRows(ops: MarketingStore,
   }
   const open = await unsaid(ops, task);
   if (typeof open === "string") return open;
-  const used = (await usedBy(ops, task)).map((u) => u.ref);
-  const bad = lacking(open, used, rows);
+  const bad = lacking(open, task.builtFrom, rows);
   if (bad !== null) return bad;
   const doubts = open.flatMap((o) => rows.filter((r) => r.wrong
     && same(r.ref, o.ref)).map((r) => ({ ...o, words: r.words })));
