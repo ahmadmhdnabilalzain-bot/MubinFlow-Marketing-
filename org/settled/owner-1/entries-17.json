@@ -271,7 +271,7 @@
   "agents knowing what is there in the pool, an..",
   "-",
   36,
-  "apps/web/scripts/w-briefs-run.ts",
+  "tools/actions.test.mjs",
   "test"
  ],
  [

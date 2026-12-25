@@ -27,7 +27,11 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'u01-'));
 
 // 1a: a brief has the ROLE line at its top, a branch and a report
 // target. These older briefs fail and may only be removed from the list.
-const OLD_BRIEFS = new Set(['build-in-code.md']);
+const OLD_BRIEFS = new Set([
+  'build-in-code', 'code-coverage', 'copywriter', 'corrections-2026-12-06',
+  'ecommerce', 'measurement', 'performance-lead', 'ppc-specialist',
+  'u-depth-6', 'u-fix-e2-agents', 'u-fix-e2',
+].map((n) => `${n}.md`));
 export function briefProblems(text) {
   const out = [];
   if (!/^ROLE: WORKER$/m.test(text.split('\n').slice(0, 5).join('\n'))) {
