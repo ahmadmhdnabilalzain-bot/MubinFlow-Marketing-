@@ -3,6 +3,11 @@
 // field answered with its own odd word, the yes and the hand-over;
 // then the brief task, made and run by the orchestrator, whose stand-in
 // agent reads the client only through `intake_read`.
+import { chatFormsPort } from
+  "../../packages/host-prod/src/chat-forms";
+import { socialChatPort, socialFormRecords } from
+  "../../packages/host-prod/src/social-form";
+import { FORM } from "./ads-drive";
 import {
   marketingIntakeChat, marketingMeter,
   marketingOrchestrator, type MarketingPorts,
@@ -19,8 +24,6 @@ import { marketingApproveDocument } from
 import { POSITIONING, wholeTurn } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 import { spendGates } from "../../packages/worker-service/src";
-import { pgRecords } from "../../packages/host-prod/src/kv";
-import { socialChatPort } from "../../packages/host-prod/src/social-form";
 import type { World } from "./world";
 
 /** The odd word of a field: nothing else says it. */
@@ -30,19 +33,27 @@ export const odd = (field: string) => `zq${field.toLowerCase()}zq`;
 const SITE = "flourandfig.ae";
 
 /** What the client answers, line by line, in the words they say it. */
-export const answersOf = (s: MarketingIntakeService) => allOf(s,
-  MARKETING_INTAKE_FIELDS[s].site ? [{ field: "site",
-    value: s === "website" ? "none" : SITE }] : [])
+export const answersOf = (s: MarketingIntakeService) => allOf(s, [])
   .map((f) => f.field === "site"
-  || ["motion", "testimonials", "notReady"].includes(f.field) ? f
-  : { field: f.field,
-    value: inFull(s, f.field, `We say ${odd(f.field)} here`) });
+    ? { field: "site", value: s === "website" ? "none" : SITE }
+    : ["motion", "testimonials", "notReady"].includes(f.field) ? f
+      : { field: f.field,
+        value: inFull(s, f.field, `We say ${odd(f.field)} here`) });
 
 /** Their messages after the first: the whole list, then the close. */
 const wordsOf = (s: MarketingIntakeService) => ["We bake cakes.",
   `Calm music, like @flourandfig. ${answersOf(s)
     .map((f) => f.value).join(". ")}`, "Nothing else."];
 
+/** The order's form as the client answers it in the chat. */
+const FORMS: Partial<Record<MarketingIntakeService,
+  Record<string, unknown>>> = {
+  "organic-social": { platforms: [{ platform: "instagram",
+    handle: "flourandfig" }], goal: "enquiries", package: 1 },
+  "search-optimisation": { site: SITE, sector: "food", areas: ["dubai"],
+    goals: ["calls"], languages: ["en"] },
+  "paid-social": FORM,
+};
 const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
 
@@ -58,6 +69,7 @@ function turnsOf(s: MarketingIntakeService) {
       benchmarks: [{ handle: "@flourandfig", platform: "instagram",
         like: "warm close photos" }],
       assets: { copy: false, photos: true, logo: true },
+      ...(FORMS[s] ? { orderForm: FORMS[s] } : {}),
       positioning: { ...POSITIONING, notYet: [{
         say: `We say ${odd("notReady")}`, source: "client:notReady" }] },
       ...(MARKETING_INTAKE_FIELDS[s].brandSource
@@ -73,7 +85,8 @@ export async function signedChat(w: World, client: string, order: string,
     agent: opening(async () => wholeTurn(turns[Math.min(n++,
       turns.length - 1)] as never)),
     reviewer: yesReviewer,
-    social: socialChatPort(pgRecords(w.db, w.h.time.iso)) });
+    social: socialChatPort(socialFormRecords(w.h)!),
+    forms: chatFormsPort(w.h) });
   const ref = service === "website" ? client : `${client}/${service}`;
   const st = await chat.start({ client, order, service });
   if (!st.ok) throw new Error(st.message);

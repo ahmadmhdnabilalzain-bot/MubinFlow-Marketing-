@@ -33,6 +33,8 @@ import {
   MARKETING_CONFIRM_HINT, MARKETING_NOT_YET, marketingDeliverablesHash,
   marketingIntakeSet, marketingIsConfirmWord,
 } from "./intake-chat-sets";
+import { marketingFormFiled } from "./intake-chat-order-form";
+import { marketingSiteKept } from "./intake-chat-study";
 import { marketingSocialOpen } from "./intake-chat-social";
 import { marketingSignIntake } from "./intake-chat-sign";
 import { MARKETING_NOT_RELEASED } from "./intake-release";
@@ -181,6 +183,9 @@ export function marketingIntakeChat(d: MarketingIntakeChatDeps) {
         return marketingRefuse("not-ready", [MARKETING_NOT_YET,
           ...marketingLogoHoldsOf(st), ...owed].join(" "));
       }
+      const unfiled = await marketingFormFiled(d.forms, st);
+      if (unfiled) return marketingRefuse("not-ready", unfiled);
+      await marketingSiteKept(d.ports, st, at);
       const list = st.deliverables;
       return keep({ ...st, status: "confirmed", confirmedAt: at,
         deliverables: { ...list, confirmedAt: at,

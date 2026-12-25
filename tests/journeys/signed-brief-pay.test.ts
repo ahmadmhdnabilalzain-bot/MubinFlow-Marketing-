@@ -2,6 +2,7 @@
 // read, the yes. Then payment is ASKED, with no form filled beside it,
 // and the brief of THIS order is made and confirmed. Every service, and
 // two orders of one client at once. Nothing is planted by the test.
+import { handInAdFiles } from "./ad-files";
 import { describe, expect, it } from "vitest";
 import { openAsApp, signUp, world } from "./world";
 import { marketingFixture } from
@@ -25,6 +26,10 @@ async function orderedBy(service: MarketingIntakeService) {
   const choice = await w.h.ports.store.create(up.client, "content-choice",
     { ...marketingFixture("content-choice"), client: up.client } as never);
   if (!choice.ok) throw new Error(choice.message);
+  // an ad is made from the client's own pictures: they add them
+  if (service === "paid-social") {
+    await handInAdFiles(w, up.client, ["meta"]);
+  }
   await signedChat(w, up.client, up.order.id, service);
   return { w, client: up.client, order: up.order.id };
 }

@@ -55,6 +55,8 @@ import {
   MARKETING_SAFE_ROAD, marketingSafeRoad, marketingWatchInput,
   type MarketingWatchVerdict,
 } from "./intake-chat-watch";
+import { marketingFormFault, marketingFormGuide }
+  from "./intake-chat-order-form";
 import { marketingReadApply, marketingReadLines }
   from "./intake-chat-read";
 import { marketingWatched } from "./intake-watch-talk";
@@ -197,6 +199,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const so = r.sa ? marketingSocialCheck(r.sa, t, a.wantsReview) : null;
     if (so && !so.ok) { r.notice = so.notice; return "again"; }
     r.cur = a.state; r.notice = undefined;
+    if (t.orderForm) r.cur = { ...r.cur,
+      orderForm: { ...r.cur.orderForm, ...t.orderForm } };
     if (so?.ok) r.sa = so.answers;
     if (a.site) r.cur = await surveyed(r.cur, a.site, at);
     if (t.benchmarks) r.cur = await marketingExamplesFilled(d, r.cur);
@@ -213,6 +217,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
     const g = marketingChatProblems(r.cur, true);
     if (g.length > 0) { r.notice = `not ready: ${g.join("; ")}`;
       return "again"; }
+    const owed = await marketingFormFault(d.forms, r.cur);
+    if (owed) { r.notice = `not ready: ${owed}`; return "again"; }
     const v = await review(r.cur, at, t.words);
     if ("silent" in v) {
       r.notice = "the reviewer's points are still open: give `words`, one "
@@ -327,6 +333,8 @@ export function marketingChatCore(d: MarketingIntakeChatDeps) {
         await marketingWithoutRemoved(d.profile, r.cur),
         takenOver ? [...why].join("\n") : r.notice, r.sa, known),
         browse: marketingChatBrowser(d, r.cur) };
+      const form = await marketingFormGuide(d.forms, r.cur);
+      if (form) input.orderForm = form;
       const path = await marketingOrderNote(d.ports.store, r.cur);
       if (path) input.orderOfWork = path;
       d.step?.("studying");

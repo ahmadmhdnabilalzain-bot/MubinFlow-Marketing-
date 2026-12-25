@@ -56,6 +56,8 @@ export type ChatPeople = { agent: MarketingIntakeAgent;
   /** The social form record's answers (the content order's chat is
    * gated by its topics only when the host gives this). */
   social?: NonNullable<MarketingIntakeChatDeps["social"]>;
+  /** The order forms the chat fills and files (5dp). */
+  forms?: NonNullable<MarketingIntakeChatDeps["forms"]>;
   /** Keeps a paying client out while no practice round stands. */
   release?: MarketingIntakeChatDeps["release"];
   /** What the client typed into the order's forms (5ca). */
