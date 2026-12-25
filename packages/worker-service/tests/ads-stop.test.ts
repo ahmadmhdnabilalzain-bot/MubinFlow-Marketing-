@@ -176,7 +176,7 @@ describe("a new plan after the money was approved", () => {
 });
 
 describe("a change that cannot be written", () => {
-  it("is tried a few times, then left to the team", async () => {
+  it("is tried twice, then left to the team", async () => {
     const w = world(["meta"]);
     w.st.linked = [{ platform: "meta", accountId: "meta-1",
       username: "bakery", owned: true }];
@@ -187,9 +187,9 @@ describe("a change that cannot be written", () => {
       throw new Error("the model failed"); };
     w.act({ kind: "revise", creative: "cr-meta", note: "shorter" });
     for (let h = 1; h < 9; h += 1) await w.tick(at(h));
-    expect(calls).toBe(3);
+    expect(calls).toBe(2);
     const matters = await w.records.list(TEAM_MATTERS);
-    expect(JSON.stringify(matters)).toContain("not tried again");
+    expect(JSON.stringify(matters)).toContain("asked 2 times");
   });
 });
 

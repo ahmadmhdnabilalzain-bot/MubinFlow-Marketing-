@@ -3,7 +3,8 @@
 import { clearMatter, fileMatter } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
 import { marketingAdLanguages } from "@payroll/contract";
-import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
+import { type AdsRun, type AdsState } from "./ads-core";
+import { askedTwice, AsksSpent } from "./ads-ask";
 import { type AdsAct } from "./ads-ports";
 import { adMark } from "./ads-mark";
 
@@ -52,29 +53,24 @@ export async function acts(r: AdsRun): Promise<void> {
 export async function rewrite(r: AdsRun) {
   for (const [id, c] of Object.entries(r.s.creatives)) {
     if (c.status !== "rewriting") continue;
-    // each try is a paid model call: after a few, the team writes it
-    const n = `rewrite/${id}/${c.rounds}`;
-    if ((r.s.failures[n] ?? 0) >= MAX_TRIES) continue;
     const key = `${r.client}/${r.order}/ads-rewrite/${id}/${c.rounds}`;
     try {
-      if (!r.p.preview.rewrite) throw new Error("no writer is joined");
-      c.creative = await r.p.preview.rewrite(r.client, r.order, c.creative,
-        c.note ?? "");
+      const write = r.p.preview.rewrite;
+      if (!write) throw new Error("no writer is joined");
+      c.creative = await askedTwice(r, `rewrite/${id}`, String(c.rounds),
+        () => write(r.client, r.order, c.creative, c.note ?? ""));
       Object.assign(c, { status: "shown", shownAt: r.at });
       delete c.told;
       delete c.note; delete r.s.held[id];
       await clearMatter(r.e, key);
     } catch (e) {
       r.s.held[id] ??= ["the change asked for is not made yet"];
-      const tries = r.s.failures[n] = (r.s.failures[n] ?? 0) + 1;
-      const end = tries >= MAX_TRIES ? ` It failed ${tries} times and is `
-        + "not tried again: please write it." : "";
+      if (e instanceof AsksSpent) continue;
       // a matter of its own: an open one keeps its first words
-      await fileMatter(r.e, end ? `${key}/end` : key, { client: r.client,
-        order: r.order, kind: "ads-held", at: r.at,
-        reasons: [`The client asked for a `
+      await fileMatter(r.e, key, { client: r.client, order: r.order,
+        kind: "ads-held", at: r.at, reasons: [`The client asked for a `
           + `change to an ad and it is not written: “${c.note}”. ${
-            (e as Error).message}${end}`] });
+            (e as Error).message}`] });
     }
   }
 }

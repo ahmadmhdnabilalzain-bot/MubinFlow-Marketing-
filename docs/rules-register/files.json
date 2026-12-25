@@ -15501,6 +15501,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/marketing-ads-area.test.ts",
     "packages/contract/tests/marketing-ads-promises.test.ts"
    ]
   },

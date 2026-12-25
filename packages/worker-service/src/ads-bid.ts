@@ -4,13 +4,11 @@
 // paid, so it is asked twice at most until somebody acts, and an answer
 // is kept for as long as what it was asked about stands.
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
-import type { AdsRun } from "./ads-core";
+import { ASKS, type AdsRun } from "./ads-core";
 import { changeMark } from "./stops";
 
 /** The platforms whose writer takes a click cap. */
 export const BIDS_BY_CLICK: readonly string[] = ["youtube"];
-
-const ASKS = 2;
 
 export async function setBids(r: AdsRun, plan: AdsPlan): Promise<void> {
   for (const line of plan.platforms) {

@@ -27,6 +27,7 @@ import {
   countsLive, over, settle, switchBuilt, syncLaunched, want,
 } from "./ads-switch";
 import type { JobEnv, JobRan } from "./jobs";
+import { askedTwice } from "./ads-ask";
 import { acts, rewrite } from "./ads-order-acts";
 import { build, renew } from "./ads-order-build";
 import { link, plan, StrangerAccount, type AdsGo }
@@ -64,8 +65,10 @@ _joined = true): Promise<AdsOrderRecord> {
  * released by a person only. */
 async function creatives(r: AdsRun): Promise<AdsGo> {
   if (!r.s.link) {
-    const shown = await r.p.preview.show(r.client, r.order, r.s.plan!,
-      Object.values(r.s.creatives).map((c) => c.creative));
+    const plan = r.s.plan!;
+    const shown = await askedTwice(r, "ad", plan.id, () => r.p.preview.show(
+      r.client, r.order, plan, Object.values(r.s.creatives)
+        .map((c) => c.creative)));
     const bare = r.s.plan!.platforms.filter((x) => !shown.creatives
       .some((c) => c.platform === x.platform));
     if (bare.length > 0) throw new Error("no creatives were made for "
@@ -254,7 +257,10 @@ export async function adsOrderJobs(e: JobEnv, p: AdsPorts, client: string,
   at: string): Promise<JobRan[]> {
   const out: JobRan[] = [];
   for (const order of await p.order.orders(client)) {
-    const ran = await one(e, p, client, order, at);
+    // one order's fault is its own: the next one still runs
+    const ran = await one(e, p, client, order, at).catch((x): JobRan => ({
+      job: `ads-order:${order}`, slot: "order", state: "retrying",
+      why: String((x as Error).message).slice(0, 200) }));
     if (ran) out.push(ran);
   }
   await recordStops(e, client, out, at);

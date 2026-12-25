@@ -86,8 +86,8 @@ export function rig(o: Opt = {}) {
       _n: unknown) => ({ ok: true }) },
     store: { get: async () => ({ ok: false }) } } } } as never as JobEnv;
   const tick = (at: string) => adsOrderJobs(e, ports, C, at);
-  const pay = (at = START) => openAdsOrder(e, { client: C, order: ORDER,
-    at, event: { id: "evt-1" } });
+  const pay = (at = START, order = ORDER) => openAdsOrder(e, { client: C,
+    order, at, event: { id: "evt-1" } });
   const act = (a: Partial<AdsAct> & { kind: AdsAct["kind"] }) =>
     st.acts.push({ id: `a${st.acts.length + 1}`, at: START, by: "Sara",
       signedInAs: C, ...a } as AdsAct);

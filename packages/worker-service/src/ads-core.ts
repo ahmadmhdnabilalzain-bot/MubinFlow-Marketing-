@@ -22,6 +22,8 @@ export const HOLDS = "ads-hold";
 export const NO_FORM = "no ads form on the order";
 export const HOUR = 3_600_000;
 export const MAX_TRIES = 3;
+/** How often a paid ask is made before the order is held. */
+export const ASKS = 2;
 /** Spreading the month: the days a plan covers at most. */
 export const PLAN_DAYS = 30;
 
@@ -63,6 +65,8 @@ export type AdsState = { step: AdsStep; since: string;
   retired?: AdsRetired[];
   launched: Partial<Record<AdsPlatform, { at: string }>>;
   seenActs: string[]; failures: Record<string, number>;
+  /** Paid asks still unanswered (`ads-ask`). */
+  asks?: Record<string, { key: string; mark: string; tries: number }>;
   /** The click caps asked for, by platform: what was asked about, how
    * often without an answer, and the answer. */
   bids?: Record<string, { key: string; mark: string; tries: number;
