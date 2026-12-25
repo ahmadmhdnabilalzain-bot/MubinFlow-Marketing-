@@ -14575,7 +14575,6 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/search-languages.test.ts",
     "tools/held-keys.test.mjs"
    ]
   },
