@@ -1,12 +1,16 @@
 // A held price (4ro) is never shown in a live client's proposal; a
 // sample client's dry one may use it.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MARKETING_COST_PARTS } from "@payroll/contract";
 import type { MarketingStoreOps } from "../../../src/marketing";
 import { marketingPriceCheck, type PricedTier }
   from "../../../src/marketing/services/toolhost-prices";
 import type { MarketingToolEnv }
   from "../../../src/marketing/services/toolhost-types";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 describe("a proposal tier and a held price", () => {
   const today = "2026-12-24";
