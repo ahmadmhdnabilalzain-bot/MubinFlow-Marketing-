@@ -43,7 +43,7 @@ function Change({ doc, locale, action }: { doc: SiteDoc; locale: Locale;
     <form action={action} className="mt-2 grid gap-3">
       <input type="hidden" name={`token:${doc.artifact}`}
         value={doc.token} />
-      <WordGuard>
+      <WordGuard kind="docNote">
         <Field id={`note-${doc.artifact}`} label={note.text}>
           <Textarea name="note" required dir="auto" /></Field>
       </WordGuard>

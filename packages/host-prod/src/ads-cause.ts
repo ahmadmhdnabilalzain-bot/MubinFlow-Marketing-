@@ -7,7 +7,7 @@ import {
   ADS_CRISIS, ADS_ORDERS, CAUSE_DAYS, type AdsPlatform, type CrisisCause,
   type CrisisState, type ServiceRecords,
 } from "@payroll/marketing-worker-service";
-import { tooLong } from "../../client-api/src/limits";
+import { wordsMax } from "../../client-api/src/limits";
 import { adsLine } from "../../worker-service/src/ads-lines";
 import { liveCauses } from "../../worker-service/src/ads-crisis-cause";
 import { platformAds } from "../../worker-service/src/platform-names";
@@ -31,7 +31,7 @@ export async function fileCauseOver(rec: Rec, at: string, seat: {
 Promise<{ ok: true } | { ok: false; why: string }> {
   const words = a.words.trim();
   if (!words) return { ok: false, why: "say what happened" };
-  if (tooLong(words)) {
+  if (words.replace(/\r\n/g, "\n").length > wordsMax("cause")) {
     return { ok: false, why: "too long" };
   }
   if (!ABOUT.includes(a.about)) return { ok: false, why: "no such place" };

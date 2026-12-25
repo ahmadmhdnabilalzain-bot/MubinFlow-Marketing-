@@ -230,6 +230,7 @@ function build(o: PilotOptions, host: Hosted, clock: MarketingClock,
       parallel: o.parallel ?? PILOT_PARALLEL },
     intake: { reader: r.reader, allowedExtensions: READABLE,
       maxBytes: r.limits.maxBytes,
+      readerTimeoutMs: (r.limits.maxFileSeconds + 30) * 1000,
       sorter: o.sorter ?? modelSorter(sdkAsk(undefined, o.claude)),
       screen: o.screen ?? marketingScreenFromClassifier(classifier) } });
   return { host, ports, folder: o.folder, orchestrator: svc.orchestrator,

@@ -153,7 +153,7 @@ export default async function Messages({ searchParams }: {
         <form action={sendThread} className="grid gap-2">{svcField}
           <input type="hidden" name="chat" value="facts" />
           <input type="hidden" name="job" value={teamQ.job} />
-          <WordGuard>
+          <WordGuard kind="chat">
             <Textarea name="text" dir="auto" required
               aria-label={t("say")} placeholder={t("say")} />
           </WordGuard>
@@ -169,7 +169,7 @@ export default async function Messages({ searchParams }: {
           : <form action={sendThread} className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
             <input type="hidden" name="job" value={th.reply.job ?? ""} />
-            <WordGuard>
+            <WordGuard kind="chat">
               <Textarea name="text" dir="auto" required
                 aria-label={t("say")} placeholder={t("say")} />
             </WordGuard>

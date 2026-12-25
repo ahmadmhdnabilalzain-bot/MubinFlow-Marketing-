@@ -312,7 +312,7 @@ describe("the brand source (LEDGER 4lu)", () => {
 });
 
 describe("the reviewer's list and the length of a turn", () => {
-  it("keeps every blocking gap and a later list that does "
+  it("keeps at most three blocking gaps and a later list that does "
     + "not block", async () => {
     const rig = await chatRig([ask("x"), () => fin, () => ({
       say: "One thing.", brief: BRIEF }), () => ({ ...fin,
@@ -323,7 +323,7 @@ describe("the reviewer's list and the length of a turn", () => {
     await rig.chat.start(OPEN);
     await rig.chat.reply(CLIENT, "all");
     const rev = rig.seen.at(-1)!.state.review!;
-    expect(rev.gaps).toHaveLength(4);
+    expect(rev.gaps).toHaveLength(3);
     expect(rev.later).toEqual(["e"]);
     const r = await rig.chat.reply(CLIENT, "ok");
     expect(r.ok && r.state.review?.later).toEqual(["nice photos"]);

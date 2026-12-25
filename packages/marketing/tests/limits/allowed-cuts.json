@@ -12,6 +12,9 @@
  },
  "files": {
     "packages/worker-service/src/ads-preflight.ts": [1, "i"],
+  "packages/marketing/src/marketing/services/intake-chat-history.ts":
+    [1, "s"],
+  "apps/web/src/server/earlier-lines.ts": [1, "s"],
   "packages/worker-service/src/order-read-back.ts": [1, "s"],
   "apps/web/src/server/host-backup-node.ts": [1, "i"],
     "packages/marketing/src/marketing/services/intake-chat-apply.ts": [1, "s"],
@@ -21,7 +24,6 @@
     "packages/marketing/src/marketing/services/intake-chat-positioning.ts":
       [3, "m"],
     "packages/runner/src/positioning-seat.ts": [4, "m"],
-    "packages/runner/src/long-read.ts": [1, "p"],
     "apps/web/src/components/client/profile-line.tsx": [1, "v"],
   "apps/web/src/app/client/job/[job]/actions.ts": [3, "d"],
   "apps/web/src/components/client/figures-body.tsx": [1, "s"],

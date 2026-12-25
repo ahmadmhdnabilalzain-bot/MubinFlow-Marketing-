@@ -41,7 +41,7 @@ import {
   readConcepts, readNote, reviewPrompt,
 } from "./council-prompts";
 import {
-  budgetSpent, each, elapsed, Hold, startRun, type CouncilRun,
+  budgetSpent, each, elapsed, Hold, overLimit, startRun, type CouncilRun,
 } from "./council-round";
 import type {
   MarketingCouncilAnswer, MarketingCouncilMember,
@@ -72,8 +72,10 @@ function stop(why: string): never {
   throw new Refused(why);
 }
 
-/** Stops the council when fewer than three members are still sitting. */
+/** Stops the council when fewer than three members are still sitting
+ * or the time is out. */
 function quorum(r: CouncilRun, round: string): void {
+  if (overLimit(r)) stop(`past the limit of ${r.limitMs} ms in ${round}`);
   const left = [...r.seats.values()].filter((s) =>
     s.failures.length === 0);
   if (left.length < MARKETING_COUNCIL_MEMBERS_MIN) {
@@ -275,20 +277,21 @@ function record(r: CouncilRun, i: MarketingCouncilInput, w: Work,
       MARKETING_COUNCIL_FAILURES_MAX, used: r.slips,
       held: budgetSpent(r) } }),
     elapsedMs: ms, targetMs: MARKETING_COUNCIL_TARGET_MS,
-    withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
+    limitMs: r.limitMs, withinTarget: ms <= MARKETING_COUNCIL_TARGET_MS,
     phaseMs: Object.fromEntries(Object.entries(r.phaseMs).map(
       ([k, v]) => [k, Math.round(v)])),
     costUsd: seats.reduce((a, s) => a + s.costUsd, 0) });
 }
 
 /** Runs the council. Always returns a record: `accepted` with the
- * five, or `refused` with the reason (a member
+ * five, or `refused` with the reason (past five minutes, a member
  * lost, a gate broken, the bench lost). */
 export async function marketingRunCouncil(input: MarketingCouncilInput,
   members: MarketingCouncilMember[], options: MarketingCouncilOptions = {}):
   Promise<MarketingCouncilRun> {
   const r = startRun(members, options);
   r.arabic = hasArabic(JSON.stringify(input));
+  const timer = setTimeout(() => r.ctl.abort(), r.limitMs);
   const w: Work = { notes: [], drafts: [], refills: [], dropped: [],
     reviews: [], picks: [] };
   try {
@@ -314,5 +317,7 @@ export async function marketingRunCouncil(input: MarketingCouncilInput,
       return record(r, input, w, e.message);
     }
     throw e;
+  } finally {
+    clearTimeout(timer);
   }
 }

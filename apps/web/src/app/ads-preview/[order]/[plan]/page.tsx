@@ -101,7 +101,7 @@ export default async function AdsPreview({ params, searchParams }: {
           <input type="hidden" name="plan" value={plan} />
           <input type="hidden" name="creative" value={c.id} />
           <label className={SM}>{t("note")}
-            <WordGuard>
+            <WordGuard kind="other">
               <textarea name="note" required dir="auto"
                 data-testid={`note-${c.id}`}
                 className="mt-1 w-full rounded-xl border p-2" />

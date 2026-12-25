@@ -53,7 +53,7 @@ export function SupportForm({ w, email, orders, error, typed }: {
         required readOnly={!!email} defaultValue={email ?? v["email"] ?? ""}
         className={cn(email && "text-app-text-2")} />
     </Field>
-    <WordGuard>
+    <WordGuard kind="support">
       <Field id="message" label={w.message} hint={w.messageHint}>
         <Textarea name="message" required dir="auto"
           defaultValue={v["message"] ?? ""} />

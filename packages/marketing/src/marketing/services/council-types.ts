@@ -62,6 +62,8 @@ export type MarketingCouncilOptions = {
   /** A number in [0, 1); used to hide who drafted a draft and to
    * place the two sets on the blind bench. */
   rng?: () => number;
+  /** A limit lower than the hard limit of five minutes. */
+  limitMs?: number;
   /** The id of the member that judges distinctness; by default the
    * creative director's seat, else the first. */
   judge?: string;

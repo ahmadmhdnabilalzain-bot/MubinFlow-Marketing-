@@ -86,7 +86,7 @@ async function run(chat: ReturnType<typeof marketingIntakeChat>,
 /** Runs one act of the chat and says how it went. */
 export async function chatAct(ports: ChatPorts, who: ChatPeople,
   a: ChatAct): Promise<ChatSaid> {
-  if ("text" in a && tooLong(a.text)) {
+  if ("text" in a && tooLong(a.text, "chat")) {
     return { ok: false, code: "too-long",
       message: "shorten the words and send them again" };
   }

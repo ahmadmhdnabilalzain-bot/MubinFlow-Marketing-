@@ -61,7 +61,7 @@ export async function SearchPreview({ v }: { v: Found }) {
           {t("commentsOpen")}</summary>
         <form action={commentSearch} className="mt-2 grid gap-2">
           <input type="hidden" name="order" value={v.id} />
-          <WordGuard>
+          <WordGuard kind="other">
             <Area name="comment" required
               aria-label={t("comment")} placeholder={t("commentHint")} />
           </WordGuard>

@@ -19,8 +19,8 @@ export function beatTask(files) {
     + 'not just a shrunk page) and originality (how far it goes beyond '
     + 'what is common). Judge only what you see, and use the whole '
     + 'scale: a good piece is 7, an award-winning one 9. Reply with one '
-    + `JSON object only: {"A": {${form}, "reason": "your whole `
-    + 'reason"}, "B": {...}, "verdict": "which is '
+    + `JSON object only: {"A": {${form}, "reason": "one or two `
+    + 'sentences"}, "B": {...}, "verdict": "one sentence on which is '
     + 'better and why"}.'].join('\n');
 }
 

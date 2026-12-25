@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import { createIntakeReader } from "../src/reader";
 import type { FileRecord } from "../src/types";
 import {
@@ -156,26 +156,17 @@ describe("limits", () => {
     expect(r.ok && r.text).toContain("three");
     expect(r.ok && r.truncated).toBeFalsy();
   });
-  it("gives up only on a question with no answer for ten minutes",
-    async () => {
-      vi.useFakeTimers();
-      const slow = { see: () => new Promise<never>(() => undefined) };
-      const { got, sink } = sinkOf();
-      const a = createIntakeReader({ see: slow.see, sink });
-      const going = a.reader({ bytes: pngOf(), extension: "png",
-        purpose: "other" });
-      await vi.advanceTimersByTimeAsync(599_000);
-      expect(got).toHaveLength(0);
-      await vi.advanceTimersByTimeAsync(2_000);
-      expect(await going).toEqual({ ok: false, reason: "image-only" });
-      expect(got[0]?.leftOut.join()).toContain("the model did not answer");
-      vi.useRealTimers();
-    });
-  it("refuses a file past the size guard", async () => {
+  it("stops on time and on size", async () => {
+    const slow = { see: () => new Promise<never>(() => undefined) };
     const { got, sink } = sinkOf();
+    const a = createIntakeReader({ see: slow.see, sink,
+      limits: { maxSeconds: 0.05 } });
+    expect(await a.reader({ bytes: pngOf(), extension: "png",
+      purpose: "other" })).toEqual({ ok: false, reason: "image-only" });
+    expect(got[0]?.leftOut.join()).toContain("time limit");
     const b = createIntakeReader({ limits: { maxBytes: 10 }, sink });
     expect(await b.reader({ bytes: pngOf(), extension: "png",
       purpose: "other" })).toEqual({ ok: false, reason: "too-large" });
-    expect(got[0]?.leftOut[0]).toContain("size limit");
+    expect(got[1]?.leftOut[0]).toContain("size limit");
   });
 });

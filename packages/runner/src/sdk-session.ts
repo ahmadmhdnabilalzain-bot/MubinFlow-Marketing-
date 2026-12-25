@@ -106,7 +106,8 @@ function options(r: SessionRequest, seen: string[]): Options {
   allowedTools: [...nat, ...r.tools.map((t) => `mcp__${SERVER}__${t.name}`)],
   permissionMode: "dontAsk", settingSources: [], persistSession: false,
   skills: [], agents: {}, settings: { disableBundledSkills: true },
-  // no turn limit, and no money limit on a Claude run (LEDGER 4ui)
+  maxTurns: r.limits.maxTurns,
+  // no money limit on a Claude run (LEDGER 4ui)
   abortController: ctl };
 }
 
@@ -193,7 +194,9 @@ export class Follow {
 
   result(msg: Msg): void {
     const sub = msg["subtype"] as string;
-    const reason = sub === "success" ? "finished" : "error";
+    const reason = sub === "success" ? "finished"
+      : sub === "error_max_turns" ? "max-turns"
+        : "error";
     this.end = { reason, turns: msg["num_turns"] ?? this.turns,
       costMicros: Math.round((msg["total_cost_usd"] ?? 0) * 1e6),
       usage: usageOf(msg["usage"]),

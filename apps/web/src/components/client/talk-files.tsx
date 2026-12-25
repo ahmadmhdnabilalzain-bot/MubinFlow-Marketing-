@@ -35,7 +35,7 @@ export function TalkFiles({ talk, words, labels }: { talk: string;
     <input type="file" name="files" multiple required
       aria-label={labels.files}
       className="min-h-11 w-full min-w-0 text-sm" />
-    <WordGuard>
+    <WordGuard kind="chat">
       <Textarea name="text" dir="auto" aria-label={labels.say} />
     </WordGuard>
     {state === "bad" ? <p role="alert"

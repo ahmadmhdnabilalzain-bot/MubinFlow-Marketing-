@@ -64,7 +64,7 @@ export function judgePrompt({ what, a, b }) {
     + 'with controls and inputs), accuracy, and ready-to-use steps.',
   'Answer with one JSON object and nothing else: {"winner":"A"|"B"|'
     + '"tie","scoreA":n,"scoreB":n,"missingInA":[strings],'
-    + '"missingInB":[strings],"reason":"your whole reason"}.',
+    + '"missingInB":[strings],"reason":"one or two sentences"}.',
   `=== A ===\n${a}`, `=== B ===\n${b}`].join('\n\n');
 }
 

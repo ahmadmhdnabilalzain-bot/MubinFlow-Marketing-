@@ -53,21 +53,20 @@ describe("the team's queue", () => {
 
   it("needs a note to mark done, and keeps the history", async () => {
     const r = await seeded();
-    const long = "word ".repeat(700).trim();
     await takeItem(r, held, sara, NOW);
     expect(await finishItem(r, held, sara, "  ", NOW))
       .toEqual({ ok: false, code: "note-needed" });
-    // a long note is kept; only past the abuse guard is it refused
-    expect(await finishItem(r, held, sara, "x".repeat(100_001), NOW))
+    // never cut without a word (4za)
+    expect(await finishItem(r, held, sara, "x".repeat(501), NOW))
       .toEqual({ ok: false, code: "note-long" });
     expect(await finishItem(r, held, omar, "mine", NOW))
       .toEqual({ ok: false, code: "taken" });
-    expect(await finishItem(r, held, sara, long, NOW))
+    expect(await finishItem(r, held, sara, "wrote it again", NOW))
       .toEqual({ ok: true });
     const done = await one(r);
     expect(done.state).toBe("done");
     expect(done.log.map((e) => [e.act, e.by, e.note ?? ""])).toEqual([
-      ["taken", sara.id, ""], ["done", sara.id, long]]);
+      ["taken", sara.id, ""], ["done", sara.id, "wrote it again"]]);
     expect(await takeItem(r, held, omar, NOW))
       .toEqual({ ok: false, code: "done" });
   });

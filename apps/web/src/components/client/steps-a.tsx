@@ -53,7 +53,7 @@ export async function Files({ v }: { v: SetupView }) {
           {t("fileKept", { n: have(p) })}</Badge> : null}
       </Field>)}
     <Field label={t("notes")} hint={t("notesHint")}>
-      <WordGuard>
+      <WordGuard kind="setupNotes">
         <Area name="notes" defaultValue={v.notes} />
       </WordGuard></Field>
     <p className="text-xs text-ink-2">{t("fileTypes")}</p>

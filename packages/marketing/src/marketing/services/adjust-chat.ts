@@ -171,7 +171,10 @@ export function marketingAdjustChat(d: MarketingAdjustChatDeps) {
   Promise<Answer> {
     let notice: string | undefined;
     const earlier = await marketingEarlierTalks(d.ports.store,
-      { client: st.client, own: `changes, job ${st.jobNumber}` });
+      { client: st.client, own: `changes, job ${st.jobNumber}` },
+      st.turns
+        .filter((x) => x.from === "client")
+        .at(-1)?.text);
     for (let n = 0; n < (d.tries ?? 3); n++) {
       const t = await d.agent({ ...(earlier ? { earlier } : {}),
         turns: st.turns.map((x) => ({ from: x.from,

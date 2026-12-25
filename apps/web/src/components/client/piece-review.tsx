@@ -47,7 +47,7 @@ export function PieceReview({ piece, order, words, picture, approve,
       <form action={comment} className="grid gap-2">{hidden}
         <label htmlFor="change" className="app-t-label">{words.change}
         </label>
-        <WordGuard>
+        <WordGuard kind="other">
           <Textarea id="change" name="text" dir="auto"
             required placeholder={words.hint} />
         </WordGuard>

@@ -147,7 +147,7 @@ export function TalkComposer({ talk, words, button, initial = "",
     data-testid="talk-form">
     {label ? <label htmlFor={inputId} className="app-t-label">{label}
     </label> : null}
-    <WordGuard>
+    <WordGuard kind="chat">
       <Textarea id={inputId} name="text" dir="auto" required
         value={draft.text} onChange={(e) => type(e.target.value)}
         aria-label={label ?? words.say} placeholder={words.say} />

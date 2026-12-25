@@ -8,6 +8,10 @@
 export type ReaderLimits = {
   /** Most bytes in one file. */
   maxBytes: number;
+  /** Seconds one question to the model may take. */
+  maxSeconds: number;
+  /** Seconds all of one file's questions may take together. */
+  maxFileSeconds: number;
   /** Pictures in one question; more are asked in further questions,
    * never left out. */
   pagesPerQuestion: number;
@@ -17,7 +21,7 @@ export type ReaderLimits = {
 };
 
 export const DEFAULT_LIMITS: ReaderLimits = {
-  maxBytes: 8 * 1024 * 1024,
+  maxBytes: 8 * 1024 * 1024, maxSeconds: 90, maxFileSeconds: 900,
   pagesPerQuestion: 20, maxCostMicros: 1_000_000,
 };
 

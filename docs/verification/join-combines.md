@@ -128,3 +128,6 @@ Settled by hand, both meanings kept:
   contact-talk keeps its act-null row beside core's list.
 - core made usage.mjs pull the whole tool tree into the web build: its
   lazy load of claude-ask is not bundled; talk-content imports its JSON.
+- chat part: for merge 2 the chat is 041378c2a5. The commits after it
+  (no-limits, old ways) are taken out again; merge 3 must revert that
+  one commit to bring them back.
