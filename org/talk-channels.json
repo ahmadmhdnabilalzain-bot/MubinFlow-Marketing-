@@ -152,6 +152,18 @@
    ]
   },
   {
+   "id": "open-talk",
+   "road": "tools",
+   "gate": "tools",
+   "built": true,
+   "opener": "any seat that asks instead of doing the work",
+   "answerer": "any agent of org/org.json it names",
+   "confirm": "the asker: a SETTLED line of its own, or asks again",
+   "sites": [
+    "tools/lib/open-talk.mjs"
+   ]
+  },
+  {
    "id": "loop-review",
    "road": "tools",
    "gate": "tools",

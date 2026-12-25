@@ -12,7 +12,7 @@
 import { tsImport } from 'tsx/esm/api';
 
 let loaded;
-const rules = () => (loaded ??= tsImport(
+export const talkRules = () => (loaded ??= tsImport(
   '../../packages/engine/src/marketing/talks.ts', import.meta.url));
 
 /** Why talks still hold the work; [] when every one is confirmed. */
@@ -21,11 +21,14 @@ export const talkProblems = (talks) => (talks ?? [])
   .map((t) => `talk ${t.id}: ${t.asker} with ${t.to} is ${t.state}, not `
     + 'confirmed');
 
+/** Room for one turn of a talk, in characters. */
+export const TALK_CHARS = 6000;
+
 const words = (v, what) => {
   if (typeof v !== 'string' || v.trim() === '') {
     throw new Error(`talk: ${what} gave no words`);
   }
-  return v.trim().slice(0, 600);
+  return v.trim().slice(0, TALK_CHARS);
 };
 
 async function opened(r, talks, spec, at) {
@@ -34,7 +37,10 @@ async function opened(r, talks, spec, at) {
   talks.push(r.marketingTalkOpen({ id: spec.id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'),
-    answered: words(spec.answer, 'answer') }, at()));
+    // no answer yet: the answerer gives it by `again`
+    ...(spec.answer === undefined ? {}
+      : { answered: words(spec.answer, 'answer') }) }, at()));
+  spec.save?.();
   return talks.length - 1;
 }
 
@@ -68,7 +74,7 @@ async function move(r, t, spec, at) {
  * move, so a run that fails is taken up where it stopped. */
 export async function settle(talks, spec,
   at = () => new Date().toISOString()) {
-  const r = await rules();
+  const r = await talkRules();
   const i = await opened(r, talks, spec, at);
   while (talks[i].state !== 'confirmed') {
     const m = await move(r, talks[i], spec, at);
