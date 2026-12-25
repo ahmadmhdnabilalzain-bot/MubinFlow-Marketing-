@@ -413,7 +413,8 @@
      ],
      "what": ["Approval of the public wording for cards and documents"],
      "usedBy": ["logo-identity/logo-kit"], "readFrom": [],
-     "inHand": "Their yes to the wording", "answer": "consent", "mayRefuse": true,
+     "inHand": "Their yes to the wording", "answer": "consent",
+     "mayRefuse": true,
      "ownYes": true,
      "notNeeded": "no health wording is printed", "skipIf": {"sector": true},
      "requiredFor": ["health"]
