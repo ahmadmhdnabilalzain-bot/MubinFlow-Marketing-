@@ -1065,7 +1065,7 @@
   },
   {
     "id": "ug-01", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Animation planning stages: boards, animatic and locking the",
@@ -1075,7 +1075,7 @@
   },
   {
     "id": "ug-02", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "When does a drawn 2D film fit better than cut-out or 3D?"
@@ -1084,7 +1084,7 @@
   },
   {
     "id": "ug-03", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "A mascot held across clips: a clip over about 15 seconds",
@@ -1094,7 +1094,7 @@
   },
   {
     "id": "ug-04", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "The presenter needs to say lines but we can avoid",
@@ -1104,7 +1104,7 @@
   },
   {
     "id": "ug-05", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "The person talking must say an Arabic price; which route do",
       "I take and how is it accepted?"
@@ -1113,7 +1113,7 @@
   },
   {
     "id": "ug-06", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Track and attach: feature lost at occlusion or blur, split",
@@ -1123,7 +1123,7 @@
   },
   {
     "id": "ug-07", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Cut in the creator style: captions timed to the raw file",
@@ -1133,7 +1133,7 @@
   },
   {
     "id": "ug-08", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "The film looks native but says nothing; how do I test if the",
       "hook is a sentence?"
@@ -1142,7 +1142,7 @@
   },
   {
     "id": "ug-09", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Ramadan: no person eats, drinks or smokes in a daytime scene"
     ],
@@ -1150,7 +1150,7 @@
   },
   {
     "id": "ug-10", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A scene shows someone sipping coffee at noon during the",
       "fasting month; is that allowed?"
@@ -1159,7 +1159,7 @@
   },
   {
     "id": "ug-11", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "In which order do we work on a shot: stabilise, clean plate,",
@@ -1169,7 +1169,7 @@
   },
   {
     "id": "ug-12", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A swoosh sound on each transition makes the film feel cheap;",
       "what is the limit?"
@@ -1178,7 +1178,7 @@
   },
   {
     "id": "ug-13", "type": "paraphrase", "step": "plan",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "The client changed the film after sign-off; is that an edit",
       "in place or a new version of the grade?"
@@ -1187,7 +1187,7 @@
   },
   {
     "id": "ug-14", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"photo"},
     "q": [
       "Fragrance and glass recipe: liquid, smoke and macro, with",
@@ -1197,7 +1197,7 @@
   },
   {
     "id": "ug-15", "type": "exact", "step": "review",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Pre-hand-off check of the mix: loudness and true peak",
       "measured on the export"
@@ -1206,7 +1206,7 @@
   },
   {
     "id": "ug-16", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "We asked the bench to scale the clip up and add in-between",
@@ -1216,7 +1216,7 @@
   },
   {
     "id": "ug-17", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "The same room across shots: photographs cover one angle",
@@ -1226,7 +1226,7 @@
   },
   {
     "id": "ug-18", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Which free local tools check size, rate, length and audio",
       "levels of a made clip?"
@@ -1235,7 +1235,7 @@
   },
   {
     "id": "ug-19", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Film from a still: a face or hands in motion, reduce to a",
@@ -1245,7 +1245,7 @@
   },
   {
     "id": "ug-20", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Crop arithmetic for phone footage: total scale up to 1.5",
@@ -1255,7 +1255,7 @@
   },
   {
     "id": "ug-21", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Lighting looks: high key for skincare and clinic, low key",
@@ -1265,7 +1265,7 @@
   },
   {
     "id": "ug-22", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A healthcare brand wants a warm honest look; which light",
       "ratio suits it?"
@@ -1274,7 +1274,7 @@
   },
   {
     "id": "ug-23", "type": "exact", "step": "review",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Plan review checklist: after is acyclic and the first wave",
       "has an empty after"
@@ -1283,7 +1283,7 @@
   },
   {
     "id": "ug-24", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "A film cut tightly to a licensed track: the track is first",
@@ -1293,7 +1293,7 @@
   },
   {
     "id": "ug-25", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "One source, many angles: count what the plan gives, shots",
@@ -1303,7 +1303,7 @@
   },
   {
     "id": "ug-26", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Should a simple tint and contrast move for one film be saved",
@@ -1313,7 +1313,7 @@
   },
   {
     "id": "ug-27", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A vendor returns a finished shot; what do we check before we",
       "look at it?"
@@ -1322,7 +1322,7 @@
   },
   {
     "id": "ug-28", "type": "exact", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A leaked or uploaded voice recording put on a free site to",
       "test"
@@ -1755,7 +1755,7 @@
   },
   {
     "id": "nl-18", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "The quote says both films on one day; can the client ask for",
       "credit on each?"
@@ -2477,7 +2477,7 @@
   },
   {
     "id": "nu-01", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "How long do I hold the screen after the last person walks",
@@ -2487,7 +2487,7 @@
   },
   {
     "id": "nu-02", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "The flash looks like a sticker; how do I make it light the",
@@ -2497,7 +2497,7 @@
   },
   {
     "id": "nu-03", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "One model keeps failing at the first attempt; at what share",
       "do I switch it?"
@@ -2506,7 +2506,7 @@
   },
   {
     "id": "nu-04", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Can I brief a composer for a tune that feels like a famous",
       "jingle?"
@@ -2515,7 +2515,7 @@
   },
   {
     "id": "nu-05", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "How do I structure a how-to video so the viewer can do the",
@@ -2525,7 +2525,7 @@
   },
   {
     "id": "nu-06", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Should the caption say who is talking and describe a door",
@@ -2535,7 +2535,7 @@
   },
   {
     "id": "nu-07", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Who handles joining letters and right-to-left direction in a",
       "generated picture, the model or the renderer?"
@@ -2544,7 +2544,7 @@
   },
   {
     "id": "nu-08", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Slow motion made twice looks smeared; why?"
@@ -2553,7 +2553,7 @@
   },
   {
     "id": "nu-09", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "How many words fit in a thirty second script, and what is",
@@ -2563,7 +2563,7 @@
   },
   {
     "id": "nu-10", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Two versions of the film are ready; how do I pick without",
       "arguing afterwards?"
@@ -2572,7 +2572,7 @@
   },
   {
     "id": "nu-11", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Where do I find which tracks the platform cleared for",
       "brands?"
@@ -2581,7 +2581,7 @@
   },
   {
     "id": "nu-12", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "How do I test that the mix still works on a phone speaker?"
     ],
@@ -2589,7 +2589,7 @@
   },
   {
     "id": "nu-13", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Which shoot details do I need before matching a rendered",
       "object to the plate?"
@@ -2598,7 +2598,7 @@
   },
   {
     "id": "nu-14", "type": "none", "step": "plan",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "How many frames of margin does a shot need at the start and",
@@ -2608,7 +2608,7 @@
   },
   {
     "id": "nu-15", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Why does a spoken Arabic line fail if I judged the voice on",
       "English demo text?"
@@ -2617,7 +2617,7 @@
   },
   {
     "id": "nu-16", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"channel":"youtube"},
     "q": [
       "What video encoding settings does the biggest video site",
@@ -2627,7 +2627,7 @@
   },
   {
     "id": "nu-17", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "A perfume film must make the smell visible; what beats do I",
       "give the model?"
@@ -2636,7 +2636,7 @@
   },
   {
     "id": "nu-18", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "What fails a generated clip at once before looking at",
       "quality?"
@@ -2645,7 +2645,7 @@
   },
   {
     "id": "nu-19", "type": "none", "step": "plan",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "When does the editor go to the creative director instead of",
       "fixing it?"
@@ -2654,7 +2654,7 @@
   },
   {
     "id": "nu-20", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "A shot does not carry its moving object; may I add dust",
@@ -2664,7 +2664,7 @@
   },
   {
     "id": "nu-21", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "Over a quarter of my cuts miss the beat; what now?"
     ],
@@ -2672,7 +2672,7 @@
   },
   {
     "id": "nu-22", "type": "paraphrase", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Footage comes from a cinema camera shooting flat; which",
@@ -2682,7 +2682,7 @@
   },
   {
     "id": "nu-23", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"video"},
     "q": [
       "Which shot do I choose as the reference when balancing the",
@@ -2692,7 +2692,7 @@
   },
   {
     "id": "nu-24", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "filters": {"kind":"photo"},
     "q": [
       "Should I pay to cut out the background of a product photo?"
@@ -2701,7 +2701,7 @@
   },
   {
     "id": "nu-25", "type": "none", "step": "make",
-    "service": "ugc-photo-video",
+    "service": "pictures-and-video",
     "q": [
       "How do I report results by idea, not by single ad?"
     ],

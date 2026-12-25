@@ -8,7 +8,7 @@
    "tools/arabic-check.test.mjs"
   ],
   "fix": "None needed",
-  "why": "owner: launch all but ugc-photo-video; Arabic by a tool"
+  "why": "owner: launch all but pictures-and-video; Arabic by a tool"
  },
  {
   "id": "4vj",

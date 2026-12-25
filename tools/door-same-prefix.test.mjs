@@ -21,7 +21,7 @@ const sha = (t) => crypto.createHash("sha256").update(t).digest("hex")
 const SEATS = { website: "web-developer", "logo-and-identity":
   "logo-designer", "social-content": "social-media-manager",
 "seo-geo": "seo-specialist", "social-campaigns": "ppc-specialist",
-"ugc-photo-video": "film-producer" };
+"pictures-and-video": "film-producer" };
 const PATHS = (s) => ({ maker: SEATS[s], reviewer: "quality-reviewer",
   judge: "creative-director", chat: "account-manager" });
 const doors = new Map();

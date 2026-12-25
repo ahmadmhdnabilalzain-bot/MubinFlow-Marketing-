@@ -5,35 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-162 commits touched the pool's map, scope, cards or door in the last day:
-- Map the talk rules; the scene chat's quiet view; regenerate
-- A hero photo figure is an aim
-- Join six branches; handover, lead notes and chat record of 15:30Z
-- A client talk carries a small core; order service ids are filed
-- A rubric of its own kind for every deliverable
-- Regenerate after hunt-visuals, practice-clients and own-site-go
-- No business fact on the set-up screen; short films and scopes say what they
-  are
-- Copy: a run's pages share one retrieval, cached in the system text
-- Regenerate after hunt-content, red-tools-2, rule-order and real-material
-- Words rule hunt: invented fees and exam prices out; price check reads prices
-- maker-refusals in every service's rules; the lead pushes only after the
-  quick checks
-- Keep the talk cards free of a script after the merge; regenerate
+41 commits touched the pool's map, scope, cards or door in the last day:
+- Join the newer share heads; mend a comma in two form tests [skip ci]
+- Join the shares; drop the map rows of removed pack files [skip ci]
+- Bring the marketing, pilot, runner and signup tests to the five services
+  [skip ci]
+- Retire rows and references of the removed knowledge files [skip ci]
+- Cut the labelled parts of the mixed knowledge files [skip ci]
+- Drop outlets outside the five and the unused show class [skip ci]
+- Keep only knowledge a service of the five uses [skip ci]
+- Take rows of removed documents and packs out of the org maps [skip ci]
+- Remove the media buying pack and routes outside the five services [skip ci]
+- Cut matrix rows and map entries of removed services [skip ci]
+- Move the paid ads terms to their own service row; regenerate [skip ci]
+- Give the Conversion Specialist one job in bar-compare [skip ci]
 
 Ingest journal: 6456 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4724 sources, 27120 KB.
+4715 sources, 27068 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
-| craft | 1616 | 10197 KB |
+| craft | 1604 | 10127 KB |
 | taste | 91 | 276 KB |
-| studies | 2651 | 14529 KB |
+| studies | 2654 | 14547 KB |
 | review-bar | 278 | 1456 KB |
 | order-steps | 56 | 392 KB |
 
@@ -46,8 +45,8 @@ Ingest journal: 6456 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1662 sources (9942 KB) are common to every service and copied into this one;
-2366 (12382 KB) are shared with some services; 696 (4796 KB) are this
+1660 sources (9933 KB) are common to every service and copied into this one;
+2359 (12339 KB) are shared with some services; 696 (4796 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -67,10 +66,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 450 KB | 115118 |
+| make | 448 KB | 114732 |
 | review | 290 KB | 74114 |
 | plan | 250 KB | 63901 |
-| study | 585 KB | 149877 |
+| study | 586 KB | 149971 |
 | all | 243 KB | 62152 |
 
 - make opens: rules, craft, taste

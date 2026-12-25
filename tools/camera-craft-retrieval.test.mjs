@@ -10,7 +10,7 @@ import { retrieve } from './lib/pool-retrieve.mjs';
 const ROOT = new URL('../', import.meta.url).pathname;
 const has = fs.existsSync(`${ROOT}pool/social-content`);
 const SERVICES = ['social-content', 'social-campaigns',
-  'ugc-photo-video', 'website'];
+  'pictures-and-video', 'website'];
 // [question, kind, a file name that must be in the top 3]
 export const QUESTIONS = [
   ['what shot size should the hook of a 9:16 reel be, close-up or wide',

@@ -190,7 +190,7 @@ test('4ui: a run budget does not refuse a Claude call', async () => {
 
 test('4tz: a warm call of the real door stays under USD 0.25', () => {
   for (const svc of ['website', 'logo-and-identity', 'social-content',
-    'seo-geo', 'social-campaigns', 'ugc-photo-video']) {
+    'seo-geo', 'social-campaigns', 'pictures-and-video']) {
     const k = assembleRaw('account-manager', undefined, { service: svc });
     const sys = `Answer.\n${k.prefix}`;
     const warm = estimateSeatUsd('sonnet', sys, 'Where is my zip?', 0,
