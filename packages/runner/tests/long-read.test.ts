@@ -55,6 +55,5 @@ describe("what the chat agent is given", () => {
       expect(all).toContain(`line number ${i} of`);
     }
     expect(seen[0]!.tools.map((x) => x.name)).toContain("read_rest");
-    expect(seen[0]!.limits.maxTurns).toBeGreaterThan(LIMITS.maxTurns);
   });
 });

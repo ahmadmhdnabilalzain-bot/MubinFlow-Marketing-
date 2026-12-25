@@ -14,6 +14,7 @@ import type {
 import { marketingDistinctFiles } from "@payroll/marketing/marketing";
 import { priced } from "./model-cost";
 import { longRead } from "./long-read";
+import { quietWatch } from "./quiet";
 import { readAgentFile, type AgentFile } from "./definition";
 import { Knowledge } from "./knowledge";
 import { PackAccess } from "./packs";
@@ -163,7 +164,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
   const know = new Knowledge(cfg.root, agent.packs, agent.body);
   let got: unknown;
   const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), cfg.limits.maxSeconds * 1000);
+  const quiet = quietWatch(cfg.limits, () => ctl.abort());
   stats.calls += 1;
   const long = longRead(first);
   try {
@@ -174,11 +175,12 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
       ...(extra?.firstImages?.length ? { firstImages: extra.firstImages }
         : {}),
       native: extra?.native ?? [],
-      limits: { ...cfg.limits, maxTurns: cfg.limits.maxTurns + long.parts,
+      limits: { ...cfg.limits,
         maxCostMicros: priced(agent.model, cfg.limits.maxCostMicros) },
       signal: ctl.signal,
-      emit: extra?.emit ?? (() => {}),
-      dispatch: async (name, input): Promise<ToolReply> => {
+      emit: (e) => { quiet.heard(); extra?.emit?.(e); },
+      dispatch: (name, input) => quiet.during(async ():
+      Promise<ToolReply> => {
         const i = (input ?? {}) as Record<string, string>;
         if (name === "read_rest" && long.parts > 0) {
           const text = long.read(Number(i["part"]));
@@ -210,7 +212,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
           return { text: asData(name, e instanceof Error ? e.message
             : "refused"), images: [] };
         }
-      } });
+      }) });
     stats.costMicros += end.costMicros;
     stats.turns += end.turns;
     stats.maxCallMicros = Math.max(stats.maxCallMicros, end.costMicros);
@@ -230,7 +232,7 @@ async function one<T>(cfg: IntakeAgentsConfig, stats: IntakeAgentStats,
         .map((x) => `${x.path.join(".")} ${x.message}`).join("; ")}` };
     }
     return { value: p.data };
-  } finally { clearTimeout(timer); }
+  } finally { quiet.done(); }
 }
 
 /** One run of an agent that hands back one answer, for the units that
