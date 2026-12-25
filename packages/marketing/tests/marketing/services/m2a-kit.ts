@@ -30,7 +30,7 @@ const read = (a: string): Fixture => loadFixture(a) as Fixture;
 /** The answers a maker gives to the open blocking points its task
  * names: each point's id and what was done. */
 export function answersOf(todo: string) {
-  const at = todo.split("Answer each open blocking point")[1] ?? "";
+  const at = todo.split("Answer each open point and note")[1] ?? "";
   return [...at.matchAll(/"([a-z0-9-]+) \(/g)].map((m) => ({
     point: m[1] as string, done: "Done as asked." }));
 }

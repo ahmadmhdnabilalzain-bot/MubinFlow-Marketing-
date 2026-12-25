@@ -54,31 +54,43 @@
    "id": "review-point",
    "road": "app",
    "gate": "app",
-   "built": false,
+   "built": true,
    "opener": "the reviewer",
    "answerer": "the maker",
    "confirm": "the reviewer closes each point and note",
-   "sites": ["packages/marketing/src/marketing/services/toolhost-review.ts"]
+   "sites": [
+    "packages/marketing/src/marketing/services/toolhost-review.ts",
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ]
   },
   {
    "id": "override",
    "road": "app",
    "gate": "app",
-   "built": false,
+   "built": true,
    "opener": "the reviewer passed over",
    "answerer": "the signer",
    "confirm": "the reviewer: has the decision and its reason",
-   "sites": ["packages/marketing/src/marketing/services/toolhost-review.ts"]
+   "sites": [
+    "packages/marketing/src/marketing/services/toolhost-review.ts",
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ]
   },
   {
    "id": "return",
    "road": "app",
    "gate": "app",
-   "built": false,
+   "built": true,
    "opener": "the signer that returns",
    "answerer": "the maker",
    "confirm": "the signer: each reason settled or not",
-   "sites": ["packages/marketing/src/marketing/services/revisions.ts"]
+   "sites": [
+    "packages/marketing/src/marketing/services/revisions.ts",
+    "packages/marketing/src/marketing/services/talks-b.ts",
+    "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ]
   },
   {
    "id": "meeting-decisions",

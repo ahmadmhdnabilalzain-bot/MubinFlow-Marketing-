@@ -21,16 +21,19 @@ export async function marketingConsultSteps(ops: MarketingStoreOps,
   const notDue = (c: (typeof l.records)[number]["record"]) =>
     l.records.some(({ record: o }) => o.id !== c.id && o.state === "open"
       && o.askerTask === c.askerTask && o.asker === c.asker);
-  return l.records.flatMap((c) => marketingTalkWaits(c.record).filter((who) =>
-    !(who === c.record.asker && c.record.state === "answered"
-      && notDue(c.record))).flatMap(
-    (who) => {
-      const task = mine.get(who === c.record.asker ? c.record.askerTask
-        : c.record.consultTask);
+  // a task may carry several talks: one step for it
+  const steps = new Map<string, MarketingStep>();
+  for (const { record: c } of l.records) {
+    for (const who of marketingTalkWaits(c)) {
+      // the opener's turn waits while another of its talks is open
+      if (who === c.asker && c.state === "answered" && notDue(c)) continue;
+      const task = mine.get(who === c.asker ? c.askerTask : c.consultTask);
       // the short task of several hand-overs is stepped by talks-a
-      return task && task.agent === who
-        && task.key === c.record.id ? [{ kind: "start" as const,
-        artifact: "consult" as never, version: task.version, period,
-        key: c.record.id, by: who }] : [];
-    }));
+      if (task?.agent !== who || (c.channel === "hand-over"
+        && task.key !== c.id)) continue;
+      steps.set(task.id, { kind: "start", artifact: "consult" as never,
+        version: task.version, period, key: task.key ?? c.id, by: who });
+    }
+  }
+  return [...steps.values()];
 }
