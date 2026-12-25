@@ -1500,6 +1500,7 @@
    "tools/build-words.test.mjs",
    "tools/talk-mend-no.test.mjs",
    "tools/talk-app-held.test.mjs",
+   "tools/talk-second-ask.test.mjs",
    "tools/judge-own-age.test.mjs",
    "packages/engine/tests/marketing/lifecycle.test.ts",
    "test: does not list one that exists, or whose gate is shut",
