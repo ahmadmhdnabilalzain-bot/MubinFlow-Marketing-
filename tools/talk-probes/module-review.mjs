@@ -1,4 +1,5 @@
 // Runs the real module step for the module-review channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'logo-and-identity';
 //   node --import tsx tools/logo-beat.mjs [--logo id] [--row slug]
 //     [--round 1] [--seed n] [--jobs 4]
 // MF_JOBS_ROOT defaults to lab/w-gap-logos/jobs (job INT-logo-beat).
+import 'tsx';
 import { meteredSay } from './lib/judge-talk.mjs';
 import { pairTalk } from './lib/pair-talk.mjs';
 import fs from 'node:fs';

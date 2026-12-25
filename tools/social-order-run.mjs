@@ -17,6 +17,7 @@
 //   node ... say p1 --words <json>   (words set exactly, free)
 //   node ... redraw p1   (free: the kept design through our renderer)
 //   node ... script-edit p3 <file with the edited script>
+import 'tsx';
 import { lockRun } from './lib/run-lock.mjs';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';

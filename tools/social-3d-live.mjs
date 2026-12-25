@@ -9,6 +9,7 @@
 //   node --import tsx tools/social-3d-live.mjs [out-dir]
 // Writes the order record, the films, the contact sheets, the verdicts
 // and ffprobe of each film to the out dir (default lab/reach/social-3d).
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

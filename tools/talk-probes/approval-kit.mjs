@@ -1,5 +1,6 @@
 // The approval run the approval probes drive: the real approve() on the
 // real matrix, with recorded answers only the seat named could give.
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import { loadApprovals } from '../lib/approvals.mjs';

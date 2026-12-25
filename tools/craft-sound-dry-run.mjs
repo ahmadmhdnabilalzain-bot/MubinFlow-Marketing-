@@ -4,6 +4,7 @@
 // (no model call, no spend), and the sound plan the flow records is
 // printed with the craft lines it used. Run:
 //   node tools/craft-sound-dry-run.mjs > docs/verification/craft-sfx-music.txt
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

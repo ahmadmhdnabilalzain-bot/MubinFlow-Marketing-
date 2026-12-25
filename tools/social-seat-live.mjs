@@ -4,6 +4,7 @@
 // as a draft, the loop runs the draft on Sonnet and holds the review
 // (4ts). Cap USD 0.30; no picture. Prints the loop record and usage.
 //   NODE_USE_ENV_PROXY=1 node tools/social-seat-live.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

@@ -6,6 +6,7 @@
 // it can be run again after any stop. A sheet on this disk is used; the
 // others come from the volume on one rented machine, ended at once. The
 // store is DATABASE_URL or MF_SHEETS_DIR (see lib/clean-pool-sheets).
+import 'tsx';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

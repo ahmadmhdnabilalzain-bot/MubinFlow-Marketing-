@@ -1,4 +1,5 @@
 // Runs the real approval for the approval-consult channel.
+import 'tsx';
 import assert from 'node:assert/strict';
 import { trailProblems } from '../lib/approval-gate.mjs';
 import { matrix, ok, run, seats } from './approval-kit.mjs';

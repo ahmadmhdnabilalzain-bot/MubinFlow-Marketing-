@@ -5,6 +5,7 @@
 // --go the steps before the build that are still due (visuals, design)
 // run first, each through the same port, as the worker runs them.
 //   node --import tsx tools/site-build-run.mjs <order.json> [--go]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import * as flow from './visual-flow.mjs';

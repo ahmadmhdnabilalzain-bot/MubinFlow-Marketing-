@@ -1,4 +1,5 @@
 // Runs the real reading of a comment for the comment-reading channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { readComment } from '../lib/comment-reading.mjs';

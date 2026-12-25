@@ -6,6 +6,7 @@
 //     org/door-size.json becomes its new size plus 5 per cent. Run it
 //     only after the live A/B (tools/door-ab.mjs run --split) passed;
 //     then node tools/build-pool.mjs.
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { REPO } from "./lib/knowledge-pool.mjs";

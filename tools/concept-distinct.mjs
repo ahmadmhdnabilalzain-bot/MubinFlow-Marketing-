@@ -4,6 +4,7 @@
 // --judge --paid --job <id> --out <file> also runs the blind pairwise
 // judge (a metered Sonnet seat, ten calls) and files its record; without
 // --paid, --judge is refused and nothing is spent.
+import 'tsx';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { distinctProblems } from './lib/concept-distinct.mjs';

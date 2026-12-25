@@ -9,6 +9,7 @@
 // tool; (B) with the hold flipped in a test config only, draft, Opus
 // review, adjust, and one filing of the adjusted artefact.
 //   node --import tsx tools/gen-loop-session-scenario.mjs
+import 'tsx';
 import { isRuleRead, ruleAnswer } from "./lib/rule-read-standin.mjs";
 import fs from "node:fs";
 import os from "node:os";

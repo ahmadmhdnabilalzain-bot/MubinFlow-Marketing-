@@ -1,6 +1,7 @@
 // Runs the real judge of a made picture step (picture-judge): refused,
 // made again by the real remake road, read again by the director. The
 // seats are stand-ins; the flow is a small one with the real step gate.
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';

@@ -10,6 +10,7 @@
 // through the usage gateway (job INT-social-study, service
 // social-content). Nothing is written to the profile.
 //   node tools/social-study.mjs --ig <handle> [--fb <page>] --out <dir>
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';

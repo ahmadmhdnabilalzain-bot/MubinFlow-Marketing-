@@ -4,6 +4,7 @@
 // only the seats' answers are scripted (no paid call). Every matter's
 // seat decides one step; one is sent back; one escalates on a consult
 // that disagrees. Prints what the order holds afterwards.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

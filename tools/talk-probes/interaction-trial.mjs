@@ -1,5 +1,6 @@
 // Runs the real trial check for the interaction-trial channel; the film
 // of the page is a stand-in, the director's words are a seat's.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -6,6 +6,7 @@
 // and unreached.txt. Exit 1 when anything is missing, unreached, or a
 // settled answer is not yet written into the page it settles. A list of
 // links (sources.md) is exempt; org/settled itself is a lead record.
+import 'tsx';
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";

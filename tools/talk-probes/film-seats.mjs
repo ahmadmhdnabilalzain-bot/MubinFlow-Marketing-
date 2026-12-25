@@ -1,5 +1,6 @@
 // Runs the real film script talk (settleScript): the creative director
 // reads as the buyer, the copywriter mends.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { scriptHolds, settleScript } from '../lib/social-film-script.mjs';

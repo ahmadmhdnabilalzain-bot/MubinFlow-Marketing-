@@ -7,6 +7,7 @@
 //     fails when a repeat call of one pool prefix inside the TTL read
 //     0 cache tokens, or the day's read share on such calls is < 90%
 //     (--only-roots reads the --root folders alone, not the repository)
+import 'tsx';
 import { staticProblems } from "./lib/cache-check-static.mjs";
 import { liveReport } from "./lib/cache-check-live.mjs";
 

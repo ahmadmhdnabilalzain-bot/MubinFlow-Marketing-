@@ -9,6 +9,7 @@
 // `keep`: the new passage follows `from`. An agent named in `by` reads
 // the new passage and confirms it before it is filed; a person who asks
 // is the client's own talk.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';

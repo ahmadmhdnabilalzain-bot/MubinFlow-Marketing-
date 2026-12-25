@@ -3,6 +3,7 @@
 // Lists the tools this machine lacks for the website-build step (the
 // lab vitals need Lighthouse and Chromium). `--all` adds every outside
 // tool a live order needs. Exit 1 when any is missing.
+import 'tsx';
 import { fileURLToPath } from 'node:url';
 import { missingTools } from './lib/build-machine.mjs';
 import { missingOutside } from './lib/outside-tools.mjs';

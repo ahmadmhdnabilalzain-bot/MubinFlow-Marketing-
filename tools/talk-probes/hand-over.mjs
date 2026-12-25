@@ -1,5 +1,6 @@
 // Runs the real tools-road hand-over: a reader that never answers holds
 // the delivery, one that is content confirms, one that never is goes up.
+import 'tsx';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

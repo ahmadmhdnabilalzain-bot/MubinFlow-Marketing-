@@ -10,6 +10,7 @@
 // Run with NODE_USE_ENV_PROXY=1 (the relay's key comes by the proxy).
 // A video that has a valid note is skipped (--redo asks again). One
 // that falls short after the asks is reported and exits 3; never used.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

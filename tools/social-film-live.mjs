@@ -12,6 +12,7 @@
 // paid door throws, and the run ends where the prepared-film gate stops it.
 // `--free --requests`: stand-ins carry it to the first real shot, whose
 // request is printed with its files.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

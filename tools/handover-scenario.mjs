@@ -3,6 +3,7 @@
 // (concepts, pictures, build) are stand-ins written by this file, and
 // the delivery is caught here instead of being sent.
 // Run: node --import tsx tools/handover-scenario.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

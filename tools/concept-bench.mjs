@@ -8,6 +8,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // owner go".
 //   node tools/concept-bench.mjs --doc document.json
 //     --job C-0001-J001 --out bench.json [--seed n]
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

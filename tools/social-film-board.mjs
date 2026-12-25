@@ -3,6 +3,7 @@
 // any film clip: the owner approves the script before the film is made.
 //   node --import tsx tools/social-film-board.mjs <verb> <order> <piece>
 //   verbs: script | mend (take up the talk) | revise <notes> | board | page
+import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

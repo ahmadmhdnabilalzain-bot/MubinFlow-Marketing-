@@ -4,6 +4,7 @@
 // flow (refusal, plan, look, shots) on fake doors. No model is called and
 // nothing is spent. Writes docs/verification/craft-cgi-vfx.txt.
 //   node tools/craft-cgi-vfx-dry-run.mjs [--out file]
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

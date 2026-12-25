@@ -3,6 +3,7 @@
 // Run while the image is built: LanguageTool is started, then one right
 // and one wrong line go through the real gate's tools tier. All three
 // checkers must run, the wrong line must be found and the right one not.
+import 'tsx';
 import assert from 'node:assert/strict';
 import { superviseLanguageTool } from './lib/languagetool-server.mjs';
 import { runTools } from './lib/arabic-tools-tier.mjs';

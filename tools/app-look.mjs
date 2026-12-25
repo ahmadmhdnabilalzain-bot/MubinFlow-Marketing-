@@ -7,6 +7,7 @@
 //   ... apply|restore <order.json> [--root dir]
 //   ... page <order.json>              the owner's page
 // Without --live every seat is a scripted stand-in: nothing is paid.
+import 'tsx';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { apply, restore, sayYes } from './lib/app-look/apply.mjs';

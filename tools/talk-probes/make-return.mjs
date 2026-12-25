@@ -3,6 +3,7 @@
 // times, the seat above signs and the account manager is never content.
 // The sessions are scripted and act through the real tool host and store
 // (nothing paid).
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

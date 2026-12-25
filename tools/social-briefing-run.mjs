@@ -7,6 +7,7 @@
 // against actual per call, flagging overruns. No cap is set.
 //   node tools/social-briefing-run.mjs [--only s01,s05] [--jobs 8]
 //     [--max-turns 20] [--run name] [--first-alone]
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

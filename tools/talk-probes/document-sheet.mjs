@@ -1,4 +1,5 @@
 // Runs the real filing of a document for the document-sheet channel.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import { fileDocument, sheetOf } from '../lib/document-sheet.mjs';

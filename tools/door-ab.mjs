@@ -9,6 +9,7 @@
 // The briefs, the answers and the judge's notes stay in lab/private/
 // door-ab/ (git-ignored); anything pushed calls the businesses site A to D.
 // The judge runs only inside withScope("door-ab") (LEDGER 4vh).
+import 'tsx';
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

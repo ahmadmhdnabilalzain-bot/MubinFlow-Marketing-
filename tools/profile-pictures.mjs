@@ -9,6 +9,7 @@ process.env.MF_USAGE_SERVICE ??= 'social-content';
 // stands. Run under `node --import tsx`.
 //   node --import tsx tools/profile-pictures.mjs --order <order-folder>
 //     --out <dir> [--cap 1]
+import 'tsx';
 import { keptThenLetGo, paidJobsDir }
   from './lib/paid-jobs.mjs';
 import './lib/logo-tsx.mjs';
