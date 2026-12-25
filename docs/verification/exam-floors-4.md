@@ -1,9 +1,5 @@
 # Exam floors: questions gone, part 4
 
-## ffmpeg/d20-questions-4: 24 to 21
-
-- page left: playbook-podcast-audiogram.md: D97, D98, D99
-
 ## film-editor/d30-questions: 39 to 38
 
 - same question, wording follows the page (no human seats, no Remotion): D2,
@@ -140,8 +136,8 @@
 - page left: email-design.md: Q29
 - page left: stickers.md: Q30, Q37
 - brochures are not sold (5di): Q32
-- vehicle wraps and packaging are not sold; same question on a post and a
-  card: Q35
+- vehicle wraps and packaging are not sold; same question on a website screen
+  and a card: Q35
 
 ## graphic-designer/f1-questions: 20 to 17
 
@@ -258,3 +254,7 @@
 ## operations-manager/d36-questions: 29 to 28
 
 - the ops-review playbook left and no page states this key: QD36-om7
+
+## operations-manager/g12-questions: 33 to 32
+
+- page left: uae-hr-admin.md: QG29, QG30

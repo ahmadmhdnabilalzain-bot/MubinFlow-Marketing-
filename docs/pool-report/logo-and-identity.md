@@ -26,7 +26,7 @@ Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-3410 sources, 18082 KB.
+3410 sources, 18083 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Ingest journal: 828 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1647 sources (9860 KB) are common to every service and copied into this one;
+1647 sources (9861 KB) are common to every service and copied into this one;
 1472 (6907 KB) are shared with some services; 291 (1338 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)

@@ -18,3 +18,12 @@ rule follows?
 Expected answer: Nine digits starting 50, 52, 53, 54, 55, 56 or 58
 (`5[02-68]\d{7}`); validate with a library, never hard-code the list.
 File: `uae.md`
+
+### D62-Q10 (expert)
+A report says mobile connections are 202% of the population. What is
+wrong with reading that as mobile web use?
+
+Expected answer: It counts cellular connections, not web use; no sourced
+share of web traffic from mobile was found, so read it from the client's
+own analytics.
+File: `uae.md`

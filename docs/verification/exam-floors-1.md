@@ -248,10 +248,12 @@
   Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25,
   Q26
 
-## compliance/d49-questions-2: 30 to 29
-
-- influencers and creators are not sold (5di): Q10
-
 ## compliance/d49-questions-3: 30 to 27
 
 - page left: outdoor-and-site-permits.md: Q4, Q5, Q6
+
+## compliance/d49-questions: 30 to 28
+
+- ChatGPT ads not planned for this market; replaced under the same number by
+  the AI Mode question: Q1, Q2, Q3
+- influencers and creators are not sold (5di): Q10, Q12

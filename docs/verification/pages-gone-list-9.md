@@ -180,6 +180,5 @@
 - not one of the five services: no drawn pictures, confirmed by the lead
   (27276d5f46): templates/cap-shaders-starter/README,
   templates/cap-shaders-starter/licence
-- not one of the five services: failed website starter, confirmed by the lead
-  (9769c3c594): templates/hero-glass-starter/LICENCE,
-  templates/hero-glass-starter/README
+- the failed website starters, gone with their code (9769c3c594):
+  templates/hero-glass-starter/LICENCE, templates/hero-glass-starter/README

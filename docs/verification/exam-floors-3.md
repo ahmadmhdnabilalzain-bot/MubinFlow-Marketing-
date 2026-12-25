@@ -42,17 +42,15 @@
 - the crm-email-specialist agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9,
   Q10, Q11, Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19
 
-## cro-specialist/d16-questions: 16 to 2
+## cro-specialist/d16-questions: 16 to 6
 
 - page left: test-platform-reference.md: D16-Q1, D16-Q2, D16-Q3, D16-Q4,
   D16-Q5, D16-Q6
-- page rewritten: research is by task-visitor runs: D16-Q8, D16-Q9
 - page left: funnel-analysis.md: D16-Q10, D16-Q11, D16-Q12
-- page rewritten: multi-step now from 8 fields, not 6: D16-Q13
-- page rewritten: no test ranking on it now: D16-Q14
+- back, reworded to what the page teaches now: D16-Q13, D16-Q14
 - repeat of m14 Q18: D16-Q15
 
-## cro-specialist/d38-questions-2: 35 to 13
+## cro-specialist/d38-questions-2: 35 to 14
 
 - page left: wallet-and-bnpl-tests.md: D38-Q37, D38-Q38, D38-Q39
 - repeat of m14 Q38: D38-Q42
@@ -75,7 +73,6 @@
 
 - page left: survey-design.md: D38-Q71, D38-Q72
 - page rewritten: no order of evidence now: D38-Q73
-- page rewritten: a finding no longer needs a date: D38-Q74
 - page left: experiment-plan.md: D38-Q75, D38-Q76
 - page left: hypotheses-and-backlog.md: D38-Q77, D38-Q78
 - page left: low-traffic-pages.md: D38-Q79, D38-Q80
@@ -100,16 +97,15 @@
 - page left: clarity-settings.md: D38-Q28, D38-Q29, D38-Q30
 - repeat of m14 Q37: D38-Q31
 
-## cro-specialist/d62-questions-2: 23 to 1
+## cro-specialist/d62-questions-2: 23 to 3
 
 - page left: wireframe-and-component-rules.md: D62-Q21, D62-Q22
 - page left: survey-design.md: D62-Q23, D62-Q24
-- outside the job: advert Quality Score: D62-Q25
 - page left: consent-and-test-branches.md: D62-Q27
 - page left: clarity-settings.md: D62-Q28, D62-Q29
 - page left: small-scale-personalisation.md: D62-Q30
 - page left: store-conversion.md: D62-Q31
-- page rewritten: the sweep figures left: D62-Q32
+- back, reworded to what the page teaches now: D62-Q32
 - page left: cro-tool-build.md: D62-Q33
 - page left: pricing-page-tests.md: D62-Q34
 - page left: shipping-and-delivery-messaging.md: D62-Q35
@@ -122,12 +118,11 @@
 - page left: prioritisation-models.md: D62-Q42
 - page left: subscription-flows.md: D62-Q43
 
-## cro-specialist/d62-questions: 20 to 2
+## cro-specialist/d62-questions: 20 to 3
 
 - page left: chat-attribution-and-answered-rate.md: D62-Q1, D62-Q2, D62-Q3
 - page left: gated-content-decisions.md: D62-Q4, D62-Q5, D62-Q6
 - repeat of m14 Q16: D62-Q8
-- outside the job: traffic figures: D62-Q10
 - page left: benchmarks-and-lead-quality.md: D62-Q11
 - page left: feature-flags.md: D62-Q12, D62-Q14
 - page left: sample-ratio-diagnosis.md: D62-Q13
@@ -192,15 +187,13 @@
 - page left: cuped-worked.md: Q13, Q14, Q15, Q16, Q17, Q18
 - page left: sample-ratio-diagnosis.md: Q19, Q20
 
-## cro-specialist/questions-bar: 21 to 7
+## cro-specialist/questions-bar: 21 to 10
 
 - page left: seo-split-tests.md: Q1, Q2, Q3, Q4
-- page rewritten: 24 by 24 size no longer stated: Q6
+- back, reworded to what the page teaches now: Q6, Q15
 - repeat of m14 Q21: Q9
 - page left: wireframe-and-component-rules.md: Q12, Q13, Q14
-- page rewritten: review now runs the Arabic gate: Q15
 - page rewritten: no reader count now: Q16
-- outside the job: conversion log after launch: Q17
 - page left: usability-tests-and-interviews.md: Q18, Q19
 
 ## cro-specialist/questions-growthbook-f6: 10 to 0
@@ -258,3 +251,7 @@
 - page left: quick-commerce-retail-media.md: Q32, Q33
 - page left: retail-media-measurement.md: Q34, Q35
 - page left: referral-and-affiliate.md: Q36, Q37, Q38
+
+## ffmpeg/d20-questions-4: 24 to 21
+
+- page left: playbook-podcast-audiogram.md: D97, D98, D99

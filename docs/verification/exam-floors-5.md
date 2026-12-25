@@ -1,9 +1,5 @@
 # Exam floors: questions gone, part 5
 
-## operations-manager/g12-questions: 33 to 32
-
-- page left: uae-hr-admin.md: QG29, QG30
-
 ## operations-manager/questions-bar: 28 to 21
 
 - page left: hiring-onboarding.md: Q1, Q2, Q3, Q4, Q20, Q21
@@ -258,3 +254,7 @@
 
 - the uae-media-buying agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10,
   Q11, Q12
+
+## uae-media-buying/d65-questions: 4 to 0
+
+- the uae-media-buying agent left: Q1, Q2, Q3, Q4

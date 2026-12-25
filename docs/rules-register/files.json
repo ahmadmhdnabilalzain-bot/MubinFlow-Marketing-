@@ -2372,11 +2372,12 @@
   },
   {
    "id": "evals/compliance/questions-2.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
-    "An agent must answer each from the pack alone. ⏎ products ",
-    "is banned."
+    "An agent must answer each from the pack alone. ⏎ Expected: ",
+    "At least 95 per cent excluding water and salt; 70 to 95 ",
+    "per cent"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4084,10 +4085,11 @@
   },
   {
    "id": "evals/cro-specialist/d38-questions-2.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "A client wants a before price that never existed. Reply?"
+    "A client wants a before price that never existed. Reply? ⏎ ",
+    "What must a finding have to stand in an audit?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4119,6 +4121,21 @@
     "### M14-Q1 (core) What is never done to the site or the ",
     "client's claims? ⏎ Expected answer: The site is never ",
     "edited, claims never changed and nothing"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "evals/cro-specialist/questions-bar.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "### Q15: what must pass before Arabic copy is called ",
+    "reviewed?"
    ],
    "check": "review",
    "reasonKey": "guidance",

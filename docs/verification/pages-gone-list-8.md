@@ -176,7 +176,7 @@
 
 ## studio-catalogue: 2
 
-- not one of the five services: map guide, confirmed by the lead (a06000b686):
-  geo
-- not one of the five services: puppet guide, confirmed by the lead
-  (3ca6f4477a): puppet
+- generated map guide, cut 23 December by the object rule, no pictures drawn
+  by code (5bc); code families are a later unit (a06000b686): geo
+- generated puppet guide, cut 23 December by the object rule, no pictures
+  drawn by code (5bc); code families are a later unit (3ca6f4477a): puppet

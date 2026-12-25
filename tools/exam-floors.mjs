@@ -1,6 +1,7 @@
 // Every exam file under main's count: each question gone, and why.
 // node tools/exam-floors.mjs         writes docs/verification/exam-floors*.md
-// A question without a reason stops the run.
+// A question without a reason stops the run, and so does a reason that
+// matches no gone question.
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 
@@ -97,6 +98,20 @@ export function lowered(reasons) {
     });
 }
 
+/** Reason keys that no gone question or heading asks for. */
+export function dead(reasons, rows, cases) {
+  const used = new Set();
+  for (const r of rows) {
+    for (const g of r.gone) used.add(`${r.file} ${g.id}`);
+  }
+  for (const c of cases) {
+    for (const g of c.gone) {
+      used.add(`${c.file} ${g.id}`).add(`${c.file.split('/')[1]} ${g.id}`);
+    }
+  }
+  return Object.keys(reasons).filter((k) => !used.has(k));
+}
+
 async function write() {
   const { section, parts } = await import('./lib/floors-doc.mjs');
   const reasons = readReasons();
@@ -105,6 +120,8 @@ async function write() {
   const bare = [...rows, ...cases].flatMap((r) => r.gone.filter((g) => !g.why)
     .map((g) => `${r.file} ${g.id}`));
   if (bare.length) throw new Error(`no reason:\n${bare.join('\n')}`);
+  const idle = dead(reasons, rows, cases);
+  if (idle.length) throw new Error(`dead reason:\n${idle.join('\n')}`);
   const dir = 'docs/verification';
   const made = parts([...rows, ...cases].map((r) => section(
     `${r.file.replace(/^evals\/|\.md$/g, '')}: ${r.main} to ${r.now}`,

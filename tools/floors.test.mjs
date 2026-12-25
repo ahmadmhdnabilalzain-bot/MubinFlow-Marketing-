@@ -5,7 +5,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { MAIN, lost, lowered, readReasons } from './exam-floors.mjs';
+import { MAIN, dead, lost, lowered, readReasons }
+  from './exam-floors.mjs';
 import { gonePages } from './pages-gone.mjs';
 
 const read = (f) => fs.readFileSync(`docs/verification/${f}`, 'utf8');
@@ -38,6 +39,16 @@ test('lowered scenario and rubric counts match the tree', { skip }, () => {
   const text = read('exam-floors.md');
   assert.equal(stated(text, 'Scenario and rubric files lowered'),
     lowered(readReasons()).length);
+});
+
+test('no reason row is dead; a planted one is found', { skip }, () => {
+  const reasons = readReasons();
+  const rows = lost(reasons);
+  const cases = lowered(reasons);
+  assert.deepEqual(dead(reasons, rows, cases), []);
+  const planted = 'evals/taste/questions.md Q9999';
+  assert.deepEqual(dead({ ...reasons, [planted]: 'x' }, rows, cases),
+    [planted]);
 });
 
 test('page floors total matches the tree', { skip }, () => {

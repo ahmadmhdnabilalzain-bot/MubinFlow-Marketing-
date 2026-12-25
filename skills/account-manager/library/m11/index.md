@@ -29,4 +29,5 @@ owner". Older files stay in [SKILL.md](../../SKILL.md).
 
 ## Scripts
 
+`scripts/approval-clock.mjs`: overdue steps of the clock.
 `scripts/capacity-check.mjs`: can a date be promised.

@@ -27,9 +27,10 @@
   store-listing, store-review-privacy, uae-app-sectors
 - agent gone (app-marketing); not one of the five services: ad outlet we do
   not run (3d34dcdcf5): apple-ads
-- agent gone (app-marketing); not one of the five services: app, ChatGPT and
-  Microsoft ads (9741f7ac5a): attribution-partners, google-app-campaigns,
-  meta-app-promotion, skan-adattributionkit
+- agent gone (app-marketing); app ads: installs goal and app marketing are out
+  (the lead's order; the older brief is overruled) (9741f7ac5a):
+  attribution-partners, google-app-campaigns, meta-app-promotion,
+  skan-adattributionkit
 - agent gone (app-marketing); not one of the five services: app marketing,
   creator and film costings (221abffe0b): sources
 

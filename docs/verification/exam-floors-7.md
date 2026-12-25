@@ -1,10 +1,5 @@
 # Exam floors: questions gone, part 7
 
-## ppc-specialist/scenarios-cu8: 12 to 10
-
-- email marketing: bought number list: 87
-- not one of the five services: creator posts: 88
-
 ## project-manager/rubric-bar: 11 to 8
 
 - not one of the five services: tender costing: 16

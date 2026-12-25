@@ -11,8 +11,8 @@ Decision rule: one desk, one owner of the words, one clock. If two
 people can approve different text, the statement will contradict
 itself within the hour.
 
-Map: roles from "The desk"; the clock from "Approvals clock"; choice from
-"Choosing".
+Map: roles from "The desk"; the clock from "Approvals clock"; the
+script from "Run it"; choice from "Choosing".
 
 ## The desk
 
@@ -59,6 +59,12 @@ Starting points [judgment]; the client's own rules win.
 5. Stop paid promotion on a sensitive matter and say so; see
    [sensitive-season errors](../../playbooks/escalation-talks.md).
 6. A correction is posted in the same place as the error.
+
+## Run it
+
+`skills/account-manager/scripts/approval-clock.mjs` takes the time
+the matter started and the log of approvals, and prints each overdue
+step. It checks the clock; it decides nothing.
 
 ## Choosing
 

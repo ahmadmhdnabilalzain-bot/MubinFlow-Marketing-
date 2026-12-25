@@ -1,9 +1,5 @@
 # Exam floors: questions gone, part 6
 
-## uae-media-buying/d65-questions: 4 to 0
-
-- the uae-media-buying agent left: Q1, Q2, Q3, Q4
-
 ## uae-media-buying/d80-questions: 6 to 0
 
 - the uae-media-buying agent left: Q1, Q2, Q3, Q4, Q5, Q6
@@ -256,3 +252,8 @@
 
 - not one of the five services: direct buy order, or app installs: 30
 - not one of the five services: direct media buying: 31, 32
+
+## ppc-specialist/scenarios-cu8: 12 to 10
+
+- email marketing: bought number list: 87
+- not one of the five services: creator posts: 88

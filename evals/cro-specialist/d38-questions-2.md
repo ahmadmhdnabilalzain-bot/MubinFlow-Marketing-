@@ -87,3 +87,9 @@ A client wants a before price that never existed. Reply?
 Expected answer: Decline; use a real before price held for a stated time or lead
 with value.
 File: `frameworks/offers-and-dark-patterns.md`
+
+### D38-Q74 (core)
+What must a finding have to stand in an audit?
+
+Expected answer: What you saw, quoted by page and place.
+File: `playbooks/cro-audit.md`

@@ -52,9 +52,8 @@
    "influencers and creators are not sold (5di)"
   ],
   "ids": [
-   "evals/compliance/d49-questions-2.md Q10",
    "evals/compliance/d49-questions.md Q10 Q12",
-   "evals/compliance/questions.md Q8: Q17: Q8 Q17",
+   "evals/compliance/questions.md Q8: Q17:",
    "evals/project-manager/questions-bar.md Q22 Q23"
   ]
  },
@@ -153,7 +152,7 @@
    "model list on the page changed; same question"
   ],
   "ids": [
-   "evals/creative-director/questions-bar.md Q13: Q13"
+   "evals/creative-director/questions-bar.md Q13:"
   ]
  },
  {
@@ -219,7 +218,7 @@
    "cinema trailers are not sold (5di)"
   ],
   "ids": [
-   "evals/film-producer/questions-p4.md P4-Q1: P4-Q1"
+   "evals/film-producer/questions-p4.md P4-Q1:"
   ]
  },
  {
@@ -227,7 +226,7 @@
    "no cinema package is made (5ay); same question, reworded"
   ],
   "ids": [
-   "evals/film-producer/questions-p4.md P4-Q5: P4-Q5"
+   "evals/film-producer/questions-p4.md P4-Q5:"
   ]
  },
  {
@@ -289,8 +288,8 @@
  },
  {
   "why": [
-   "vehicle wraps and packaging are not sold; same question on a post",
-   "and a card"
+   "vehicle wraps and packaging are not sold; same question on a",
+   "website screen and a card"
   ],
   "ids": [
    "evals/graphic-designer/f1-questions-2.md Q35"
@@ -334,7 +333,7 @@
    "signage and exhibition screens are not sold (5di)"
   ],
   "ids": [
-   "evals/marketing-strategist/questions-2.md Q20: Q20"
+   "evals/marketing-strategist/questions-2.md Q20:"
   ]
  },
  {
@@ -399,7 +398,7 @@
    "the benchmark page no longer holds the walk-and-talk case"
   ],
   "ids": [
-   "evals/taste/questions.md Q35: Q35"
+   "evals/taste/questions.md Q35:"
   ]
  },
  {
@@ -437,26 +436,12 @@
  },
  {
   "why": [
-   "page rewritten: research is by task-visitor runs"
+   "back, reworded to what the page teaches now"
   ],
   "ids": [
-   "evals/cro-specialist/d16-questions.md D16-Q8 D16-Q9"
-  ]
- },
- {
-  "why": [
-   "page rewritten: multi-step now from 8 fields, not 6"
-  ],
-  "ids": [
-   "evals/cro-specialist/d16-questions.md D16-Q13"
-  ]
- },
- {
-  "why": [
-   "page rewritten: no test ranking on it now"
-  ],
-  "ids": [
-   "evals/cro-specialist/d16-questions.md D16-Q14"
+   "evals/cro-specialist/d16-questions.md D16-Q13 D16-Q14",
+   "evals/cro-specialist/questions-bar.md Q6: Q15:",
+   "evals/cro-specialist/d62-questions-2.md D62-Q32"
   ]
  },
  {
@@ -472,9 +457,8 @@
    "page rewritten: 24 by 24 size no longer stated"
   ],
   "ids": [
-   "evals/cro-specialist/d38-questions.md D38-Q18 D38-Q60",
-   "evals/cro-specialist/d38-questions-2.md D38-Q60",
-   "evals/cro-specialist/questions-bar.md Q6: Q6"
+   "evals/cro-specialist/d38-questions.md D38-Q18",
+   "evals/cro-specialist/d38-questions-2.md D38-Q60"
   ]
  },
  {
@@ -520,14 +504,6 @@
  },
  {
   "why": [
-   "page rewritten: a finding no longer needs a date"
-  ],
-  "ids": [
-   "evals/cro-specialist/d38-questions-3.md D38-Q74"
-  ]
- },
- {
-  "why": [
    "repeat of d38 Q51, which is back"
   ],
   "ids": [
@@ -540,8 +516,7 @@
   ],
   "ids": [
    "evals/cro-specialist/d38-questions-3.md D38-Q92 D38-Q93 D38-Q94",
-   "evals/cro-specialist/d85-questions.md D85-Q1 D85-Q2 D85-Q3 D85-Q8",
-   "evals/cro-specialist/d85-questions.md D85-Q9"
+   "evals/cro-specialist/d85-questions.md D85-Q1 D85-Q2 D85-Q3 D85-Q8 D85-Q9"
   ]
  },
  {
@@ -554,42 +529,10 @@
  },
  {
   "why": [
-   "outside the job: traffic figures"
-  ],
-  "ids": [
-   "evals/cro-specialist/d62-questions.md D62-Q10"
-  ]
- },
- {
-  "why": [
-   "outside the job: advert Quality Score"
-  ],
-  "ids": [
-   "evals/cro-specialist/d62-questions-2.md D62-Q25"
-  ]
- },
- {
-  "why": [
-   "page rewritten: the sweep figures left"
-  ],
-  "ids": [
-   "evals/cro-specialist/d62-questions-2.md D62-Q32"
-  ]
- },
- {
-  "why": [
    "repeat of m14 Q21"
   ],
   "ids": [
-   "evals/cro-specialist/questions-bar.md Q9: Q9"
-  ]
- },
- {
-  "why": [
-   "page rewritten: review now runs the Arabic gate"
-  ],
-  "ids": [
-   "evals/cro-specialist/questions-bar.md Q15: Q15"
+   "evals/cro-specialist/questions-bar.md Q9:"
   ]
  },
  {
@@ -597,15 +540,7 @@
    "page rewritten: no reader count now"
   ],
   "ids": [
-   "evals/cro-specialist/questions-bar.md Q16: Q16"
-  ]
- },
- {
-  "why": [
-   "outside the job: conversion log after launch"
-  ],
-  "ids": [
-   "evals/cro-specialist/questions-bar.md Q17: Q17"
+   "evals/cro-specialist/questions-bar.md Q16:"
   ]
  },
  {
@@ -703,8 +638,8 @@
    "job now, new cases"
   ],
   "ids": [
-   "cro-specialist 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21",
-   "cro-specialist 22 23 24"
+   "cro-specialist 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22",
+   "cro-specialist 23 24"
   ]
  },
  {
@@ -851,7 +786,8 @@
   ],
   "ids": [
    "project-manager 23 24 11 12 U09-A7_creator_waves",
-   "project-manager U09-B5_creator_waves_and_small_counts"
+   "project-manager U09-B5_creator_waves_and_small_counts",
+   "social-media-manager SB12 SC4 7 9"
   ]
  },
  {
@@ -900,14 +836,6 @@
   ],
   "ids": [
    "seo-specialist 28 31 40"
-  ]
- },
- {
-  "why": [
-   "not one of the five services: creators"
-  ],
-  "ids": [
-   "social-media-manager SB12 SC4 7 9"
   ]
  },
  {

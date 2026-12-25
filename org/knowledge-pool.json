@@ -660,19 +660,19 @@
  "segments": {
   "website/studies": {
    "files": 2637,
-   "bytes": 14803577
+   "bytes": 14803893
   },
   "logo-and-identity/studies": {
    "files": 2123,
-   "bytes": 10670123
+   "bytes": 10670439
   },
   "social-content/studies": {
    "files": 2373,
-   "bytes": 12253473
+   "bytes": 12253789
   },
   "social-campaigns/studies": {
    "files": 2468,
-   "bytes": 12752817
+   "bytes": 12753133
   },
   "website/craft": {
    "files": 1600,
@@ -728,11 +728,11 @@
   },
   "pictures-and-video/studies": {
    "files": 840,
-   "bytes": 4903487
+   "bytes": 4903803
   },
   "seo-geo/studies": {
    "files": 712,
-   "bytes": 4064385
+   "bytes": 4064701
   },
   "social-content/rules": {
    "files": 33,
@@ -12508,9 +12508,9 @@
       "client-crisis-desk.md": [
        "The client-side crisis desk and the approvals c...",
        "Use when a public problem on a client's account...",
-       "820b74179b264092",
+       "46bc657c678e748a",
        "studies",
-       3738
+       3959
       ],
       "client-workspace.md": [
        "A shared client workspace: set-up, access and h...",
@@ -12522,16 +12522,16 @@
       "index.md": [
        "Account craft, sixth wave: index (unit M11)",
        "Read this file to find the right method. Source...",
-       "3ec4439179e947c5",
+       "6b95b7c20f32ffd7",
        "studies",
-       1034
+       1092
       ],
       "playbook-run-a-client-crisis-desk.md": [
        "Playbook: run a client-side crisis desk",
        "Verified: 2026-12-14",
-       "fd37ede3f60204a2",
+       "52e2642540f3d0d2",
        "studies",
-       2774
+       2811
       ],
       "worked-examples.md": [
        "Worked examples (invented businesses)",

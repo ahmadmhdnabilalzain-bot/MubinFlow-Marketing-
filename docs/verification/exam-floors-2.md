@@ -1,11 +1,5 @@
 # Exam floors: questions gone, part 2
 
-## compliance/d49-questions: 30 to 28
-
-- ChatGPT ads not planned for this market; replaced under the same number by
-  the AI Mode question: Q1, Q2, Q3
-- influencers and creators are not sold (5di): Q10, Q12
-
 ## compliance/f5-questions: 10 to 7
 
 - page left: sms-sender-ids-and-opt-out.md: F5-1, F5-2, F5-3

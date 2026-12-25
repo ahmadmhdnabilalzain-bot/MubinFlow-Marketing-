@@ -6,8 +6,8 @@ In place of "to confirm". Reasons for every page are in `pages-gone.md`.
 
 The account manager's two client crisis desk pages: comment replies and
 crisis watch belong to the social and ads services. Back from main, without
-the email alert and without the approval-clock script they named (the script
-is not restored), with their six exam questions.
+the email alert, with the approval-clock script, its test and their six exam
+questions.
 
 ## Confirmed gone
 

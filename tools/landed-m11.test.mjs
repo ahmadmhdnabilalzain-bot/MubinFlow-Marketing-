@@ -9,6 +9,8 @@ import { choose }
   from '../skills/community/scripts/channel-chooser.mjs';
 import { capacity }
   from '../skills/account-manager/scripts/capacity-check.mjs';
+import { clock }
+  from '../skills/account-manager/scripts/approval-clock.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
 const CM = 'skills/community';
@@ -75,6 +77,8 @@ test('the scripts give the documented answers', () => {
     fast: 'days', own: 'yes' }).picked, ['forum']);
   assert.equal(capacity({ need: 40, avail: 60, booked: 30 }).verdict,
     'refuse or cut scope');
+  assert.equal(clock({ start: '10:00', now: '10:20' }).overdue.length, 1);
+  assert.throws(() => clock({ start: '10:00', now: '09:00' }));
 });
 
 test('craft maps show no thin or missing topic for these lines', () => {

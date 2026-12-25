@@ -1031,17 +1031,17 @@
   ]},
   {"file":
    "client-crisis-desk.md",
-   "hash":"1efe6da3c2",
+   "hash":"1b61a19cc1",
    "tags":[
-   "post","desk","minutes","adviser","wait","approver","client",
-   "client's"
+   "post","desk","minutes","adviser","clock","times","wait","approver"
   ],"sections":[
    [1,1,"The client-side crisis desk and the approvals clock"],
    [17,2,"The desk"],
    [31,2,"Approvals clock"],
    [46,2,"Rules"],
-   [63,2,"Choosing"],
-   [75,2,"Failure modes"]
+   [63,2,"Run it"],
+   [69,2,"Choosing"],
+   [81,2,"Failure modes"]
   ]},
   {"file":
    "client-workspace.md",
@@ -1058,10 +1058,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"3d00e4650d",
+   "hash":"4fe5f48ccf",
    "tags":[
-   "read","choosing","client","promising","sources","crisis","date",
-   "desk"
+   "read","choosing","client","promising","scripts","sources","clock",
+   "crisis"
   ],"sections":[
    [1,1,"Account craft, sixth wave: index (unit M11)"],
    [7,2,"Methods"],
@@ -1071,17 +1071,17 @@
   ]},
   {"file":
    "playbook-run-a-client-crisis-desk.md",
-   "hash":"6e94a3d723",
+   "hash":"3bccf0500f",
    "tags":[
    "times","posting","client","done","statement","desk","error","fact"
   ],"sections":[
    [1,1,"Playbook: run a client-side crisis desk"],
    [10,2,"Steps"],
-   [28,2,"Quality gate"],
-   [35,2,"Output"],
-   [39,2,"Choosing"],
-   [45,2,"Cases"],
-   [61,2,"Traps"]
+   [29,2,"Quality gate"],
+   [36,2,"Output"],
+   [40,2,"Choosing"],
+   [46,2,"Cases"],
+   [62,2,"Traps"]
   ]},
   {"file":
    "worked-examples.md",
