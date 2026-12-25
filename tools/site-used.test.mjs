@@ -8,6 +8,9 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { submitBuilt } from './lib/site-doc-file.mjs';
 
+const SAID = JSON.stringify({ 'assessment-website@1': {
+  words: 'The brief puts the menu first, as it was found hidden.' },
+own: { wrong: false } });
 const cacheDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'used-'));
 const ASK = 'add to `used` your own sentence for assessment-website@1: '
   + 'what you took from it, or `wrong` true and what is wrong';
@@ -37,12 +40,11 @@ test('the producer says what it took, and that is handed in', async () => {
   const asked = [];
   const seat = async (spec) => {
     asked.push(spec);
-    return JSON.stringify({ 'assessment-website@1': {
-      words: 'The brief puts the menu first, as it was found hidden.' } });
+    return SAID;
   };
   const r = await submitBuilt(host(sent), 'website-brief',
-    { envelope: { builtFrom: [] } }, { job: 'j1' }, null, 0,
-    { seat, cacheDir: cacheDir() });
+    { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
+    { seat, cacheDir: cacheDir(), order: { talks: [] }, save: () => {} });
   assert.deepEqual(r.faults, []);
   assert.equal(asked[0].role, 'account-manager');
   assert.match(asked[0].task, /the menu is hard to find/);
@@ -51,11 +53,35 @@ test('the producer says what it took, and that is handed in', async () => {
     'The brief puts the menu first, as it was found hidden.' }]]);
 });
 
+test('a crash between answer and submit: still one call', async () => {
+  const sent = [];
+  let calls = 0;
+  const seat = async () => { calls += 1; return SAID; };
+  const dir = cacheDir();
+  const dies = host(sent);
+  const forRun = dies.tools.forRun;
+  dies.tools = { forRun: (r) => ({ call: async (name, input) => {
+    if (name === 'artifact_submit' && input.used) {
+      throw new Error('the process died');
+    }
+    return forRun(r).call(name, input);
+  } }) };
+  const go = (h) => submitBuilt(h, 'website-brief',
+    { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
+    { seat, cacheDir: dir, order: { talks: [] }, save: () => {} });
+  await assert.rejects(go(dies), /the process died/);
+  assert.deepEqual((await go(host(sent))).faults, []);
+  assert.equal(calls, 1);
+  assert.equal(sent.length, 1);
+});
+
 test('a seat that gives no sentence leaves the document unfiled',
   async () => {
     const sent = [];
-    await assert.rejects(submitBuilt(host(sent), 'website-brief',
-      { envelope: { builtFrom: [] } }, { job: 'j1' }, null, 0,
-      { seat: async () => '{}', cacheDir: cacheDir() }), /no sentence/);
+    const r = await submitBuilt(host(sent), 'website-brief',
+      { envelope: { builtFrom: [] }, body: {} }, { job: 'j1' }, null, 0,
+      { seat: async () => '{}', cacheDir: cacheDir(),
+        order: { talks: [] }, save: () => {} });
+    assert.match(r.faults.join(), /no sentence/);
     assert.equal(sent.length, 0);
   });

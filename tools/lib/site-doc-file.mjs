@@ -31,8 +31,10 @@ export async function submitBuilt(w, artifact, document, base,
   };
   // the host names the documents still unsaid: the producer speaks
   const first = await hand(input);
-  const used = await usedRows(ctx, w, artifact, agent, first.faults);
-  return used.length > 0 ? hand({ ...input, used }) : first;
+  const got = await usedRows(ctx, w, artifact, agent, first.faults,
+    document);
+  if (got.hold) return { faults: [got.hold] };
+  return got.rows.length > 0 ? hand({ ...input, used: got.rows }) : first;
 }
 
 /** Why the reviews of this document wait, naming the entry the lead

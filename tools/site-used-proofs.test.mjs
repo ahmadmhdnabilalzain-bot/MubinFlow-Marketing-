@@ -1,6 +1,7 @@
-// The producer's call for a code-built site document (4sm): bought once
-// over restarts, asked twice and then stopped when silent, and it goes
-// through the model seam when no stand-in seat is given.
+// The producer's say on a code-built site document (4sm): it reads what
+// goes out in its name beside the sources, the answer is bought once, a
+// doubt goes to the source's maker and back, and silence or a fault in
+// its own document holds the work.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -11,57 +12,130 @@ import { usedRows } from './lib/site-used.mjs';
 const AT = 'assessment-website@1';
 const ASK = [`add to \`used\` your own sentence for ${AT}: what you took `
   + 'from it, or `wrong` true and what is wrong'];
-const SAID = JSON.stringify({ [AT]: { words: 'It puts the menu first.' } });
+const json = (v) => JSON.stringify(v);
+const FINE = json({ [AT]: { words: 'It puts the menu first.' },
+  own: { wrong: false } });
+const DOUBT = json({ [AT]: { words: 'It names no menu.', wrong: true },
+  own: { wrong: false } });
+const BUILT = { envelope: { builtFrom: [] },
+  body: { aim: 'show the menu first' } };
 
-const store = (turns = []) => ({ list: async (_c, kind) => ({ ok: true,
-  records: kind === 'consult' ? [{ record: { channel: 'hand-over',
-    opener: 'account-manager', turns,
-    ref: { artifact: 'assessment-website', version: 1 } } }]
-    : [{ record: { body: { finding: 'the menu is hidden' } } }] }) });
+const store = (long = 'the menu is hidden') => ({ list: async () => ({
+  ok: true, records: [{ record: { body: { finding: long },
+    envelope: { author: 'web-developer' } } }] }) });
+const w = (long) => ({ client: 'c1', store: store(long) });
 
-const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'used-'));
-const run = (ctx, w = { client: 'c1', store: store() }) =>
-  usedRows(ctx, w, 'website-brief', 'account-manager', ASK);
+/** A context as the flow gives it, with an order that is written. */
+const context = (seat) => {
+  const ctx = { order: { talks: [] }, saved: 0, seat,
+    cacheDir: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')) };
+  ctx.save = () => { ctx.saved += 1; };
+  return ctx;
+};
+const run = (ctx, long) => usedRows(ctx, w(long), 'website-brief',
+  'account-manager', ASK, BUILT);
 
-test('a restart reuses the answer and buys nothing', async () => {
-  const cacheDir = dir();
-  let calls = 0;
-  const seat = async () => { calls += 1; return SAID; };
-  const first = await run({ cacheDir, seat });
-  const again = await run({ cacheDir, seat });
-  assert.deepEqual(again, first);
-  assert.equal(calls, 1);
+/** Seats by step: the producer's say, the maker's answer, the rest. */
+const seats = (log, verdicts) => async (s) => {
+  log.push(s);
+  if (s.step === 'used-website-brief') return DOUBT;
+  if (s.step === 'used-answer') return 'The menu is on the page, top left.';
+  if (s.step === 'used-read') return json(verdicts.shift()
+    ?? { settled: false, words: 'Still no menu.' });
+  if (s.step === 'used-rule') return 'The menu is named in the brief.';
+  return json({ confirmed: true, words: 'I have the ruling and follow it.' });
+};
+
+test('the producer sees what it built beside its sources', async () => {
+  let task = '';
+  await run(context(async (s) => { task = s.task; return FINE; }));
+  assert.match(task, /show the menu first/);
+  assert.match(task, /the menu is hidden/);
+  assert.match(task, /"own"/);
 });
 
-test('what the maker answers is put to the producer again', async () => {
-  const cacheDir = dir();
-  const asked = [];
-  const seat = async (s) => { asked.push(s.task); return SAID; };
-  await run({ cacheDir, seat });
-  await run({ cacheDir, seat }, { client: 'c1', store: store([
-    { by: 'web-developer', kind: 'answer', text: 'The menu is moved.' }]) });
-  assert.equal(asked.length, 2);
-  assert.match(asked[1], /The menu is moved/);
+test('a source cut short says so in the task', async () => {
+  let task = '';
+  await run(context(async (s) => { task = s.task; return FINE; }),
+    'x'.repeat(9000));
+  assert.match(task, /cut here/);
 });
 
-test('a silent seat is asked twice, then the work stops', async () => {
-  let calls = 0;
-  const seat = async () => { calls += 1; return '{}'; };
-  await assert.rejects(run({ cacheDir: dir(), seat }),
-    /account-manager .*no sentence.*twice/);
-  assert.equal(calls, 2);
+test('a fault in its own document stops the hand-in', async () => {
+  const ctx = context(async () => json({ [AT]: { words: 'Fine.' },
+    own: { wrong: true, words: 'It states a menu nobody found.' } }));
+  const got = await run(ctx);
+  assert.match(got.hold, /its own website-brief is wrong.*nobody found/);
+  assert.equal(ctx.order.waits['website-brief'], got.hold);
+  assert.ok(ctx.saved > 0);
 });
+
+test('a doubt is answered by the maker, confirmed, and goes on',
+  async () => {
+    const log = [];
+    const ctx = context(seats(log, [{ settled: true,
+      words: 'Top left will do.' }]));
+    const got = await run(ctx);
+    assert.deepEqual(got.rows.map((r) => [r.words, r.wrong]),
+      [['Top left will do.', undefined]]);
+    assert.deepEqual(log.map((s) => `${s.step}:${s.role}`),
+      ['used-website-brief:account-manager', 'used-answer:web-developer',
+        'used-read:account-manager']);
+    assert.equal(ctx.order.talks[0].state, 'confirmed');
+  });
+
+test('no agreement after three rounds: the manager rules', async () => {
+  const log = [];
+  const ctx = context(seats(log, []));
+  const got = await run(ctx);
+  assert.ok(log.some((s) => s.step === 'used-rule'));
+  assert.equal(ctx.order.talks[0].state, 'confirmed');
+  assert.equal(got.rows[0].words, 'I have the ruling and follow it.');
+  const paid = log.length;
+  // a rerun finds the talk ended and the answer kept: nothing is bought
+  await run(ctx);
+  assert.equal(log.length, paid);
+});
+
+test('a ruling nobody confirms holds the hand-in', async () => {
+  const say = seats([], []);
+  const ctx = context(async (s) => (s.step === 'used-have'
+    ? json({ confirmed: false, words: 'I cannot accept it.' }) : say(s)));
+  const got = await run(ctx);
+  assert.match(got.hold, /not confirmed/);
+});
+
+test('a wrong fact the client gave holds for the Account Manager',
+  async () => {
+    const at = 'client-brief@1';
+    const ctx = context(async () => json({ [at]: { words: 'The phone is '
+      + 'not theirs.', wrong: true }, own: { wrong: false } }));
+    const got = await usedRows(ctx, w(), 'measurement-plan',
+      'marketing-analyst', [ASK[0].replace(AT, at)], BUILT);
+    assert.match(got.hold, /Account Manager.*phone is not theirs/);
+    assert.equal(ctx.order.waits['measurement-plan'], got.hold);
+  });
+
+test('silent or unreadable: three askings on record, then held',
+  async () => {
+    let calls = 0;
+    const ctx = context(async () => { calls += 1; return '{"own": nope'; });
+    const got = await run(ctx);
+    assert.match(got.hold, /Account Manager.*no sentence.*3 askings/);
+    await run(ctx);
+    assert.equal(calls, 3);
+  });
 
 test('with no stand-in seat the call goes to the model seam', async () => {
   const seen = [];
-  const ask = async (c) => { seen.push(c.channel); return { text: SAID }; };
-  const ctx = { cacheDir: dir(), jobNumber: 'C-0001-J001',
-    jobsRoot: dir(), file: path.join(dir(), 'order.json') };
+  const ask = async (c) => { seen.push(c.channel); return { text: FINE }; };
+  const ctx = { ...context(undefined), jobNumber: 'C-0001-J001',
+    jobsRoot: fs.mkdtempSync(path.join(os.tmpdir(), 'used-')) };
+  ctx.file = path.join(ctx.jobsRoot, 'order.json');
   fs.writeFileSync(ctx.file, '{"client":"c1","records":[]}\n');
   await run({ ...ctx, ask });
   assert.deepEqual(seen, ['hand-over']);
-  // and with no seam given either, it reaches the model, which a test
-  // run refuses: never a crash on a missing function
-  await assert.rejects(run({ ...ctx, cacheDir: dir() }),
+  // with no seam either it reaches the model, which a test run refuses
+  await assert.rejects(run({ ...ctx, cacheDir: context().cacheDir }),
     (e) => !/is not a function/.test(e.message));
 });

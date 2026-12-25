@@ -1,91 +1,156 @@
 // The hand-in of a document built by code carries its producer's own
 // sentence on each document it was built from (4sm). The host names
-// those still unsaid; the producing seat is asked, in one call, and
-// code writes no sentence of its own.
+// those still unsaid. The producing seat reads what it built beside
+// them: code writes no sentence of its own. A source called wrong goes
+// to its maker and back; a fact the client gave, a fault in its own
+// document and silence hold the work for the Account Manager.
 import fs from 'node:fs';
 import path from 'node:path';
 import { writeAtomic } from './atomic-write.mjs';
 import { keyOf } from './site-seat.mjs';
-import { TALK_CHARS } from './talks.mjs';
+import { bossTalk, verdictOf } from './talk-seat.mjs';
+import { settle, TALK_CHARS } from './talks.mjs';
 
+// the host's refusal names them; the real-host test ties the two
+// (tools/site-used-wrong.test.mjs)
 const ASK = /own sentence for (.+?): what you took/;
+const ASKINGS = 3;
+const CLIENT_GIVEN = new Set(['client-brief']);
 
-/** What the document's maker has said on this producer's doubt. */
-async function answered(w, agent, at) {
-  const [artifact, version] = at.split('@');
-  const l = await w.store.list(w.client, 'consult', (t) =>
-    t.channel === 'hand-over' && t.opener === agent
-    && t.ref?.artifact === artifact && t.ref.version === Number(version));
-  return (l.records ?? []).flatMap((r) => r.record.turns ?? [])
-    .filter((t) => t.by !== agent && t.kind !== 'opener')
-    .map((t) => `${t.by}: ${t.text}`);
-}
+const shown = (body) => {
+  const text = JSON.stringify(body);
+  return text.length <= TALK_CHARS ? text
+    : `${text.slice(0, TALK_CHARS)}\n[cut here: ${text.length} `
+      + `characters, the first ${TALK_CHARS} shown]`;
+};
 
-async function textOf(w, agent, at) {
+async function sourceOf(w, at) {
   const [artifact, version] = at.split('@');
   const l = await w.store.list(w.client, 'document', (d) =>
     d.envelope.artifact === artifact
     && d.envelope.version === Number(version));
-  const body = l.records?.[0]?.record.body;
-  if (!body) throw new Error(`hand-over: ${at} cannot be read`);
-  const talk = await answered(w, agent, at);
-  return [`## ${at}`, JSON.stringify(body).slice(0, TALK_CHARS), ...talk]
-    .join('\n');
+  const found = l.records?.[0]?.record;
+  if (!found) throw new Error(`hand-over: ${at} cannot be read`);
+  return { at, artifact, version: Number(version),
+    maker: found.envelope.author, text: shown(found.body) };
 }
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
-async function ask(ctx, agent, artifact, task) {
-  const spec = { step: `used-${artifact}`, role: agent, task };
-  if (ctx.seat) return ctx.seat(spec);
+async function say(ctx, role, step, task) {
+  if (ctx.seat) return ctx.seat({ step, role, task });
   const { seatCall } = await import('./hand-over.mjs');
   const { orderAsk } = await import('./order-context.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
   return seatCall({ job: ctx.jobNumber, jobsRoot: ctx.jobsRoot,
     service: 'website', file: ctx.file,
-    ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, agent, task);
+    ask: ctx.ask ?? orderAsk(claudeAsk, ctx.file) }, role, task);
 }
 
-const answers = (text) => {
-  try { return JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? '{}'); }
-  catch { return {}; }
-};
+function hold(ctx, artifact, why) {
+  ctx.order.waits = { ...ctx.order.waits, [artifact]: why };
+  ctx.save();
+  return { hold: why };
+}
 
-const rowsOf = (names, got) => names.map((at) => {
-  const [name, version] = at.split('@');
-  const { words, wrong } = got[at] ?? {};
-  return { ref: { artifact: name, version: Number(version) },
-    words: String(words ?? '').trim(),
-    ...(wrong === true ? { wrong: true } : {}) };
-});
+/** The answer in its whole shape, or undefined. */
+function read(text, names) {
+  let got;
+  try { got = JSON.parse(/\{[\s\S]*\}/.exec(text)?.[0] ?? 'null'); }
+  catch { return undefined; }
+  const words = (x) => String(x?.words ?? '').trim();
+  const own = got?.own;
+  if (typeof own?.wrong !== 'boolean' || (own.wrong && !words(own))
+    || names.some((at) => !words(got[at]))) return undefined;
+  return { own: { wrong: own.wrong, words: words(own) },
+    said: names.map((at) => ({ at, words: words(got[at]),
+      wrong: got[at].wrong === true })) };
+}
 
-/** The producer's rows: the answer kept from an earlier run, else one
- * call, asked once more when it does not speak for every document. */
+/** The producer's answer: the one kept, else asked, every asking on
+ * record before it is paid; undefined once all are used up. */
 async function spoken(ctx, agent, artifact, names, task) {
-  const kept = path.join(ctx.cacheDir,
+  const file = path.join(ctx.cacheDir,
     `used-${artifact}-${keyOf(`${agent}\n${task}`)}.json`);
-  if (fs.existsSync(kept)) return JSON.parse(fs.readFileSync(kept, 'utf8'));
-  for (let n = 0; n < 2; n += 1) {
-    const rows = rowsOf(names, answers(await ask(ctx, agent, artifact, task)));
-    if (rows.some((r) => !r.words)) continue;
-    fs.mkdirSync(ctx.cacheDir, { recursive: true });
-    writeAtomic(kept, `${JSON.stringify(rows, null, 2)}\n`);
-    return rows;
+  const kept = fs.existsSync(file)
+    ? JSON.parse(fs.readFileSync(file, 'utf8')) : { asked: 0 };
+  fs.mkdirSync(ctx.cacheDir, { recursive: true });
+  while (!kept.answer && kept.asked < ASKINGS) {
+    kept.asked += 1;
+    writeAtomic(file, `${JSON.stringify(kept)}\n`);
+    kept.answer = read(await say(ctx, agent, `used-${artifact}`, task),
+      names);
+    writeAtomic(file, `${JSON.stringify(kept, null, 2)}\n`);
   }
-  throw new Error(`hand-over: ${agent} gave no sentence on ${
-    names.join(', ')}, asked twice (${artifact})`);
+  return kept.answer;
 }
 
-/** The `used` rows the hand-in still needs, or [] when the refusal asks
- * for none. */
-export async function usedRows(ctx, w, artifact, agent, faults) {
+/** The doubt to the source's maker and back until the producer confirms
+ * (three rounds, then the manager): the producer's last words. */
+async function talked(ctx, agent, source, doubt) {
+  const told = `${source.at}\n${source.text}`;
+  const turns = (t) => t.turns.map((x) => `${x.by}: ${x.text}`).join('\n');
+  const talk = await settle(ctx.order.talks ??= [], {
+    id: `hand-over/${source.at}>${agent}#${keyOf(doubt)}`,
+    channel: 'hand-over', opener: agent, answerer: source.maker,
+    about: doubt, save: ctx.save,
+    again: (_q, t) => say(ctx, source.maker, 'used-answer', 'A colleague '
+      + `questions your document. Answer the point.\n\n${told}\n\n${
+        turns(t)}`),
+    read: async (t) => verdictOf(await say(ctx, agent, 'used-read',
+      `${told}\n\n${turns(t)}\n\nAnswer one JSON object: {"settled":`
+      + 'true|false,"words":"one line: what you now take from it, or what '
+      + 'is still wrong"}.')),
+    ...bossTalk((role, step, task) => say(ctx, role, `used-${step}`,
+      task)) });
+  return talk.state === 'confirmed'
+    ? talk.turns.findLast((x) => x.by === agent).text : undefined;
+}
+
+const taskOf = (artifact, document, sources) =>
+  `You built ${artifact}; it goes out in your name. Read it beside the `
+  + 'documents it was built from. For each say in one sentence of your own '
+  + 'what you took from it, or `wrong` true and what is wrong in it. Then '
+  + 'say whether your own document says what they say. Answer one JSON '
+  + 'object: {"<name@version>":{"words":"one sentence","wrong":false},'
+  + '"own":{"wrong":false,"words":"what is wrong in yours, if true"}}.'
+  + `\n\n## your ${artifact}\n${shown(document.body)}\n\n${
+    sources.map((s) => `## ${s.at}\n${s.text}`).join('\n\n')}`;
+
+/** `{ rows }` for the hand-in (none where the refusal asks for none), or
+ * `{ hold }`: why the work waits, written on the order. */
+export async function usedRows(ctx, w, artifact, agent, faults, document) {
   const found = ASK.exec(faults.join(' '));
-  if (!found) return [];
+  if (!found) return { rows: [] };
   const names = found[1].split(', ');
-  const docs = [];
-  for (const at of names) docs.push(await textOf(w, agent, at));
-  return spoken(ctx, agent, artifact, names,
-    `You built ${artifact} from these documents. For each say in one `
-    + 'sentence of your own what you took from it, or that it is wrong '
-    + 'and what is wrong. Answer one JSON object: {"<name@version>":'
-    + `{"words":"one sentence","wrong":false}}.\n\n${docs.join('\n\n')}`);
+  const sources = [];
+  for (const at of names) sources.push(await sourceOf(w, at));
+  const got = await spoken(ctx, agent, artifact, names,
+    taskOf(artifact, document, sources));
+  const tell = `for the Account Manager: ${agent}`;
+  if (!got) {
+    return hold(ctx, artifact, `${tell} gave no sentence on ${
+      names.join(', ')} in ${ASKINGS} askings (${artifact})`);
+  }
+  if (got.own.wrong) {
+    return hold(ctx, artifact, `${tell} says its own ${artifact} is `
+      + `wrong: ${got.own.words}`);
+  }
+  const given = got.said.find((s, i) => s.wrong
+    && CLIENT_GIVEN.has(sources[i].artifact));
+  if (given) {
+    return hold(ctx, artifact, `${tell} says a fact the client gave is `
+      + `wrong (${given.at}): ${given.words}`);
+  }
+  const rows = [];
+  for (const [i, said] of got.said.entries()) {
+    const { artifact: name, version } = sources[i];
+    const words = said.wrong
+      ? await talked(ctx, agent, sources[i], said.words) : said.words;
+    if (!words) {
+      return hold(ctx, artifact, `${tell} still calls ${said.at} wrong, and `
+        + `the talk with its maker is not confirmed: ${said.words}`);
+    }
+    rows.push({ ref: { artifact: name, version }, words });
+  }
+  return { rows };
 }
