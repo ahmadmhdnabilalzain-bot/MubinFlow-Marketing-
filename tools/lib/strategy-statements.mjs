@@ -115,8 +115,8 @@ export async function strategyStatements(o, seat, gates, maker) {
       director: 'marketing-strategist',
       material: () => said.map((x) => x.text).join('\n'),
       save: fileTalks(path.join(o.out, 'talks.json')).save,
-      redo: (q, ruled) => redo(ruled ? `The ruling to follow: ${q}`
-        : `The creative director asks: ${q}`),
+      redo: (q, ruled) => redo(`${ruled ? 'The ruling to follow'
+        : 'The creative director asks'}: ${q}`),
       say: async (role, _step, words) => {
         const who = role === 'creative-director' ? maker : seat;
         const got = await who.ask({ phase: 'brainstorm', system: '',

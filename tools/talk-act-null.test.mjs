@@ -21,29 +21,23 @@ const stops = (rows) => {
 };
 
 const SETS = {
-  'lib/card-preview-talk.mjs': ['lib/card-preview-run.mjs',
-    /paid\.verdict\?\.stands \? heldOf\(shown\)/],
   // no reading came: the case is filed for the senior, nothing is read
   'lib/comment-take.mjs': ['lib/comment-take.mjs',
     /await giveUp\(records, row, ask\);\s*return null;/],
-  'lib/concept-bar-talk.mjs': ['lib/concept-bar-talk.mjs',
-    /talk\.stands \? narrow : \[\]/],
-  'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
-  'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
   // no run is left: the ruled document is held
   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(done\)\) why/],
-  'lib/picture-talk.mjs': ['lib/picture-talk.mjs', /talk\.stands === false/],
 };
 /** Those on the seats of judge-talk.mjs. A caller that passes no rework
  * has its ruled talk held, never filed as acted, and stops on the line:
  * own-module-step, pair-talk and website interaction pass theirs. Of the
  * rest: interaction trial and media cannot yet remake inside the run;
- * lettering's rework (logo-symbol) and screen choice's are not plugged. */
+ * screen choice's is not plugged. Lettering sets its own rework over the
+ * caller's seats, and stops where that drawing is not taken. */
 const SEATED = {
   'lib/interaction-trial.mjs': ['lib/interaction-trial.mjs',
     /if \(ruledStop\(talk\)\)/],
   'lib/logo-symbol-ports.mjs': ['lib/lettering-pick.mjs',
-    /ruledStop\(talk\)\)/],
+    /ruledStop\(talk\) && !ruledMet\(talk\)/],
   'lib/media-talk.mjs': ['lib/media-talk.mjs',
     /ruledStop\(talk\) \? 'stopped'/],
   'lib/own-module-step.mjs': ['lib/own-module-step.mjs',

@@ -7,12 +7,13 @@ import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './talk-say.mjs';
 
 const RANKER = 'graphic-designer';
 const RULING = ' stands true: the card is shown; stands false: it '
-  + 'is dropped).';
+  + 'cannot stay as it is and its writer reworks it once.';
 const GONE = (note) => 'You ranked a card and noted: ' + note + '\nIts '
   + 'writer\'s adjustment was refused by the code gates, so it is out. '
   + 'Answer one JSON object: {"settled":true|false,"words":"…"}. '
@@ -88,7 +89,11 @@ function talkOn({ state, mend, d, talks }, id, note) {
       return { event: answer() };
     },
     ...up,
-    act: null });
+    // ruled against: the writer reworks the card once under the ruling
+    act: onNewWork(() => [card(), state.gone.has(id)], async (order) => {
+      await mend([id, `Ruling to follow: ${order}`]);
+      return answer();
+    }, { free: true }) });
 }
 
 /** Talks over every noted card. `tools`: adjust(cards, notes) -> cards,
@@ -115,7 +120,8 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     // a ruling settles the ranker's judgement: never a gate's refusal,
     // nor a card nobody scored
     const accepted = !state.gone.has(id) && !scoreless(state, id)
-      && (ruling ? talk.stands === true : !faults.length);
+      && (!ruling || talk.stands === true || Boolean(talk.acted))
+      && (ruling && talk.stands === true || !faults.length);
     if (accepted) {
       const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });
