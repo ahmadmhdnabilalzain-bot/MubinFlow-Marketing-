@@ -20,4 +20,9 @@ export const temp = (t, name) => {
 export const upWords = (task) => (task.startsWith('Rule on')
   ? '{"stands":false,"words":"stop it here"}' : had('I have the ruling.'));
 
+/** As upWords, and a maker asked to make answers as a maker, not with
+ * a confirmation. */
+export const makerWords = (task) => (task.startsWith('The manager ruled')
+  ? 'I will move it.' : upWords(task));
+
 export const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));

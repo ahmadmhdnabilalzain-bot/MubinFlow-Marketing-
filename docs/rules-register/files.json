@@ -28515,6 +28515,21 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/queue-runner.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* asked afresh. One not yet on record is handed back, ",
+    "never bought twice. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/read-back-order.ts",
    "rules": 1,
    "kinds": "all",

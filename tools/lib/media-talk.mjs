@@ -2,9 +2,13 @@
 // director's judgement of a maker's work is one talk, kept beside the
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
+import { askerCheck } from './talk-seat.mjs';
+import { agentSeat } from './talk-seats.mjs';
+import { LATER } from './talks.mjs';
 
 export const VERDICT_NOTE = '\n\n---\nEnd the answer with one line, '
   + 'exactly: Verdict: pass  or  Verdict: returned\n';
@@ -19,7 +23,8 @@ const NO_TALK = 'none nothing-refused';
 
 /** The footer line that says where the review's talk stands. */
 export const talkLine = (talk) => (talk ? `Talk: ${talk.id} ${
-  ruledStop(talk) ? 'stopped' : talk.state}\n` : `Talk: ${NO_TALK}\n`);
+  !talk.acted && ruledStop(talk) ? 'stopped' : talk.state}\n`
+  : `Talk: ${NO_TALK}\n`);
 
 /** Ends the review file with the talk's line, replacing an earlier one. */
 export function stampTalk(file, talk) {
@@ -28,6 +33,31 @@ export function stampTalk(file, talk) {
   fs.writeFileSync(file, text + talkLine(talk));
 }
 
+const takeOf = (media) => media.reduce((h, f) => h.update(
+  fs.existsSync(f) ? fs.readFileSync(f) : ''), createHash('sha256'))
+  .digest('hex');
+
+/** A changed file is the maker's new take: it meets the ruling once the
+ * one who asked says so in own words. The same file closes nothing. */
+const newTake = (mark, a, say, review) => async (order, t) => {
+  const now = takeOf(a.media);
+  const seen = fs.existsSync(mark) ? fs.readFileSync(mark, 'utf8') : '';
+  if (now === seen) return LATER;
+  const keep = () => {
+    fs.mkdirSync(path.dirname(mark), { recursive: true });
+    fs.writeFileSync(mark, now);
+  };
+  if (!seen) {
+    keep();
+    return LATER;
+  }
+  const yes = await askerCheck(t, async (task) => say(a.role,
+    { ...await agentSeat(a.role), task }), { ruling: order, review });
+  // an accepted take is not marked: a run that dies here asks again
+  if (!yes) keep();
+  return yes ? { event: 'New work came on the ruling.' } : { nothing: true };
+};
+
 /** Runs the talk for one judgement: { talk, line } where `line` goes to
  * the review file's footer. `a`: the command's arguments. */
 export async function mediaTalk({ a, text, returned, say }) {
@@ -35,12 +65,15 @@ export async function mediaTalk({ a, text, returned, say }) {
     a.out)), `${a.job}-${a.step}.talks.json`));
   const lines = text.trim().split('\n').slice(-6).join(' ');
   const files = a.media.map((f) => path.basename(f)).join(', ') || a.step;
+  const base = `${a.job}/${a.step}/media-review`;
+  const mark = path.join(path.dirname(path.resolve(a.out)),
+    `${a.job}-${a.step}.ruled-take`);
   const talk = await judgeTalk(talks, {
-    base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
+    base, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
-    up: upSeats(say), save });
+    up: upSeats(say, newTake(mark, a, say, lines)), save });
   return { talk, line: talkLine(talk) };
 }
 

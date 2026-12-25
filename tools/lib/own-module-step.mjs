@@ -7,11 +7,13 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { loopConfig, loopModels, reviewHeld } from './gen-loop-config.mjs';
 import { jsonOf, parseReview } from './gen-loop-record.mjs';
-import { judgeTalk, latestTalk, meteredSay, ruledStop, talksAt, upSeats }
+import { judgeTalk, latestTalk, meteredSay, ruledMet, ruledStop,
+  talksAt, upSeats }
   from './judge-talk.mjs';
 import { dirOf } from './make-util.mjs';
 import { bundle, fileModule, inject, SHARED } from './own-module.mjs';
 import { NO_CODE_PICTURE, PASS } from './interaction-plan.mjs';
+import { onNewWork } from './talk-ruling.mjs';
 import { raiseNow } from './talk-seats.mjs';
 import { talkProblems } from './talks.mjs';
 import { withUsage } from './usage.mjs';
@@ -128,46 +130,56 @@ async function wordsOf({ ctx, deps, models }, faults, made) {
   return words;
 }
 
+/** A ruling against the module: the developer writes it again with the
+ * ruling's words, and only other code meets it. `box.now` is the module. */
+const onModule = (run, box, faults) => onNewWork(() => box.now.code,
+  async (order) => {
+    const told = [`The ruling, which you follow: ${order}`, ...faults()];
+    box.now = await remade(run, box.now.need, told);
+    return box.now.words || wordsOf(run, told, box.now);
+  });
+
 /** The reviewer's talk with the web developer over one module. */
 async function moduleTalk(run, first, kept) {
   const { ctx, deps, models } = run;
-  let now = first;
+  const box = { now: first };
   let faults = [];
   const look = async () => {
-    const seen = await reviewFaults(ctx, deps, now, models);
+    const seen = await reviewFaults(ctx, deps, box.now, models);
     faults = seen.faults.map((f) => `interaction: ${f}`);
     // the talk holds the reviewer's own reply, never a line of ours
     return { settled: !faults.length, words: seen.reply };
   };
   const up = upSeats(meteredSay({ job: ctx.jobNumber, root: deps.jobsRoot,
-    step: 'website-interaction-module', door: deps.ask ?? claudeAsk }));
+    step: 'website-interaction-module', door: deps.ask ?? claudeAsk }),
+  onModule(run, box, () => faults));
   const spec = {
     base: `${ctx.jobNumber}/module/${first.id}`, channel: 'module-review',
     opener: 'quality-reviewer', answerer: 'web-developer',
     about: `A module was handed over for: ${first.need.what}`,
     event: 'opener', look, save: kept.save,
     remake: async () => {
-      now = await remade(run, first.need, faults);
-      return { words: now.words || await wordsOf(run, faults, now),
+      box.now = await remade(run, first.need, faults);
+      return { words: box.now.words || await wordsOf(run, faults, box.now),
         event: 'The module was written again and passes the page check.' };
     },
     up };
   try {
-    return { talk: await judgeTalk(kept.talks, spec), made: now };
+    return { talk: await judgeTalk(kept.talks, spec), made: box.now };
   } catch (e) {
     if (!e.faults) throw e;
-    return spent(run, kept, { base: spec.base, up, now, why: e.message });
+    return spent(run, kept, { base: spec.base, up, box, why: e.message });
   }
 }
 
 /** The developer's tries are spent: the version that works stands, and the
  * manager rules whether the work goes on with it. */
-async function spent(run, kept, { base, up, now, why }) {
-  inject(run.file, now.id, now.js);
+async function spent(run, kept, { base, up, box, why }) {
+  inject(run.file, box.now.id, box.now.js);
   const { id } = latestTalk(kept.talks, base);
   const talk = await raiseNow(kept.talks, id, { up, save: kept.save,
     fact: `The developer's ${TRIES} tries are spent: ${why}` });
-  return { talk, made: now };
+  return { talk, made: box.now };
 }
 
 /** Each module's talk, then the passed ones filed: the faults left. */
@@ -176,11 +188,14 @@ async function reviewedAll(run, made) {
   const passed = [];
   for (const first of made) {
     const got = await moduleTalk(run, first, kept);
-    if (ruledStop(got.talk)) {
-      return [`interaction: the ruling drops the module ${first.id}`];
-    }
     const open = talkProblems([got.talk]);
     if (open.length) return open.map((f) => `interaction: ${f}`);
+    // other code since a ruling against it: the module goes on
+    if (ruledStop(got.talk)) {
+      if (!ruledMet(got.talk)) {
+        return [`interaction: the ruling drops the module ${first.id}`];
+      }
+    }
     passed.push(got.made);
   }
   for (const m of passed) {

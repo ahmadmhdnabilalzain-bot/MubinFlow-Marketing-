@@ -69,6 +69,42 @@ test('planted: an ordinary opening is looked at again, then ruled',
       .map((x) => x.by).sort(), ['creative-director', 'web-developer']);
   });
 
+test('planted: a ruling waits for a new page, told in its own words',
+  async (t) => {
+    const { dir, file } = built(t);
+    let score = 70;
+    const deps = seats(false, []);
+    const { ask } = deps;
+    deps.ask = async (c) => (c.files ? { costUsd: 0, text: JSON.stringify(
+      { ...low, score }) } : ask(c));
+    const check = () => trialOf({ jobNumber: 'INT-t', order: {} }, deps,
+      PLAN)(file);
+    await check();
+    await check();
+    // these words go into the next page's ask (the builder's refusal)
+    assert.match((await check()).join(), /until a new page.*the ruling/);
+    assert.match((await check()).join(), /the ruling/);
+    assert.ok(!talksOf(dir)[0].acted, 'the same page is not acted');
+    fs.appendFileSync(file, '<!-- made again -->');
+    score = 95;
+    assert.deepEqual(await check(), []);
+    assert.ok(talksOf(dir)[0].acted);
+  });
+
+test('planted: no further page due: the held row is filed, not acted',
+  async (t) => {
+    const { dir, file } = built(t);
+    const order = {};
+    const trial = trialOf({ jobNumber: 'INT-t', order }, seats(false, []),
+      PLAN);
+    for (let n = 0; n < 3; n += 1) await trial(file);
+    assert.equal(await trial.close('3 pages were generated'), false);
+    assert.ok(!talksOf(dir)[0].acted);
+    assert.equal(order.approvals.length, 1);
+    assert.deepEqual([order.approvals[0].kind, order.approvals[0].to,
+      order.approvals[0].order], ['held', 'account-manager', 'INT-t']);
+  });
+
 test('a director who passes it leaves no fault', async (t) => {
   const { file } = built(t);
   const deps = { loop: config(), ask: async () => ({ costUsd: 0,

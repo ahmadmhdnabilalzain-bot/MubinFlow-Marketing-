@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { flat } from './lib/horizonx-catalogue.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled, versionOf } from './lib/pair-talk.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 import {
   clip, judgePrompt, normalisePair, orders, overall, parseJudgement,
@@ -104,8 +104,9 @@ async function round(d, p, rival, ours, n, oursIsA) {
 /** Files the pair's verdict, keeping its talk, and runs the talk with the
  * maker: the judge's reasons are answered, not only filed. */
 export async function fileBeat(file, v, say) {
-  const { talks } = readKept(file, {});
-  keepJson(file, { ...v, ...(talks ? { talks } : {}) });
+  const { talks, ruledOn } = readKept(file, {});
+  keepJson(file, { ...v, ...(talks ? { talks } : {}),
+    ...(ruledOn ? { ruledOn } : {}) });
   const passed = v.outcome === 'ours';
   return stopIfRuled(await pairTalk(file, v, {
     maker: 'web-developer', say, passed,
@@ -122,6 +123,7 @@ async function judgePair(d, p, claims, base) {
   const rounds = [await round(d, p, rival, ours, 1, first),
     await round(d, p, rival, ours, 2, second)];
   const v = { pair: p.id, rows: p.rows, date: d.now(), rounds,
+    version: versionOf(ours),
     outcome: overall(rounds), model: rounds[0].model,
     costUsd: rounds.reduce((s, r) => s + r.costUsd, 0) };
   await fileBeat(J(verdictPath(p.id)), v,
