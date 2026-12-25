@@ -111,7 +111,8 @@ export function loopAsk(ctx, deps) {
     return generateWith({ actions: deps.actions ?? ACTIONS,
       id: `${ctx.jobNumber}:website-build:${unit}`,
       kind: 'website', service: 'website', task, visual: false }, asked,
-    { config: deps.loop });
+    { config: deps.loop,
+      folder: { job: ctx.jobNumber, root: deps.jobsRoot } });
   };
 }
 

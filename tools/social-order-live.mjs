@@ -37,7 +37,7 @@ const orderFile = path.join(tmp, 'order.json');
 fs.writeFileSync(orderFile, JSON.stringify({ intake: { file: intake,
   kind: 'file' } }));
 const agents = { write: loopWriter(orderAsk(claudeAsk, orderFile), {
-  id: JOB,
+  id: JOB, folder: { job: JOB, root: jobsRoot },
   onRecord: (r) => records.push(r) }),
 seat: async () => { throw new Error('not reached while held'); },
 repair: async () => { throw new Error('not reached while held'); },

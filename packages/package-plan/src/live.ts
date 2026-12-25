@@ -34,6 +34,8 @@ export interface LiveWriterOptions {
   post?: Post;
   /** The generation loop's config (a test's own); else the shipped one. */
   loop?: { config?: unknown };
+  /** Where the loop files its talk; without it nothing is called. */
+  folder?: { dir: string } | { job: string; root: string };
 }
 
 /** The strict shape of a reply. */
@@ -114,7 +116,8 @@ export function liveWriter(o: LiveWriterOptions): Writer {
         kind: "social", service: "social",
         task: prompt(req, o.direction, faults) };
       const r = await generateWith(job, (c) => ask(o,
-        `${c.system}\n\n${c.task}`, c.model), { config: o.loop?.config });
+        `${c.system}\n\n${c.task}`, c.model),
+      { config: o.loop?.config, folder: o.folder });
       if (r.held) throw new Error("review held (4ts): the plan is not "
         + "final");
       const w = parse(r.content ?? "");

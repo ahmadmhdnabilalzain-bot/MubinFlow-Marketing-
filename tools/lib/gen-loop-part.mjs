@@ -9,11 +9,18 @@ import { jobDir, usageContext } from './usage.mjs';
 const tag = (s) => crypto.createHash('sha256').update(String(s))
   .digest('hex').slice(0, 12);
 
-/** { had, save(part), done(talks) } of one job; null outside a job
- * folder, where nothing outlives the run. */
-export function partOf(job) {
+const dirFor = (folder = {}) => {
   const c = usageContext();
-  const dir = c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
+  const at = folder.dir ?? c.dir;
+  if (at) return at;
+  const root = folder.root ?? c.root, job = folder.job ?? c.job;
+  return root && job ? jobDir(root, job) : null;
+};
+
+/** { had, save(part), done(talks) } of one job, in `folder` ({ dir } or
+ * { job, root }) or the usage context's; null where there is neither. */
+export function partOf(job, folder) {
+  const dir = dirFor(folder);
   if (!dir) return null;
   const name = job.id.replace(/[^\w.-]+/g, '_');
   const file = path.join(dir, 'talks', `loop-${name}-${tag(job.task)}.json`);
