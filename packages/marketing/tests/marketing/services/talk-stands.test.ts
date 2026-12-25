@@ -135,14 +135,33 @@ describe("a ruling in the app says whether the work stands", () => {
       const told = await r.ports.store.list(CLIENT, "alarm");
       expect(told.ok && told.records.map((x) => x.record.subject))
         .toContain(`act ${t.consultTask}`);
-      // the walk runs it, and the version it files is the act
+      // the walk runs it; the asker has yet to read the new version
       await walkAll(r, {}, false);
-      const after = await talkOf(r, id);
-      expect(after.acted).toBeDefined();
-      expect(after.turns.at(-1)).toMatchObject({ by: TO, kind: "event",
-        text: "version 2 of research-dossier was filed" });
+      expect((await talkOf(r, id)).turns.map((x) => x.text).join())
+        .toContain("version 2 of research-dossier");
+      expect((await talkOf(r, id)).acted).toBeUndefined();
+      expect(await hold(r)).toContain("copywriter to read");
+      const read = await moveOf(r, id, "copywriter");
+      expect(read.task.todo).toContain("version 2 of research-dossier");
+      // and the walk runs that task: it is not left to be found
+      expect(await marketingConsultSteps(r.ports.store, CLIENT, PERIOD))
+        .toContainEqual(expect.objectContaining(
+          { by: "copywriter", task: read.task.id }));
+      expect((await close(r, id, "copywriter", true)).ok).toBe(true);
+      expect((await talkOf(r, id)).acted).toBeDefined();
       expect(await hold(r)).toBeNull();
     });
+  it("that the asker does not accept goes back to the maker", async () => {
+    const { r, id } = await refused();
+    await walkAll(r, {}, false);
+    const no = await close(r, id, "copywriter", false,
+      "The price is still missing.");
+    expect(no.ok, no.message).toBe(true);
+    expect((await talkOf(r, id)).acted).toBeUndefined();
+    const made = await moveOf(r, id, TO);
+    expect(made.task).toMatchObject({ artifact: "research-dossier",
+      version: 2 });
+  });
   it("tells the account manager when the task is cancelled, and places "
     + "it again on the answer", async () => {
     const { r, id } = await refused();
@@ -172,9 +191,10 @@ describe("a ruling in the app says whether the work stands", () => {
       const ok = await r.ports.store.transaction(CLIENT, async (tx) =>
         marketingOk({ done: await marketingActFiled(tx, CLIENT,
           { artifact, version, author: TO } as never, undefined,
-          "2026-12-06T10:00:00.000Z") }));
+          { now: "2026-12-06T10:00:00.000Z", period: PERIOD }) }));
       expect(ok.ok).toBe(true);
-      return (await talkOf(r, id)).acted;
+      return (await talkOf(r, id)).turns.map((x) => x.text)
+        .find((x) => x.startsWith("filed for the asker"));
     };
     expect(await next("marketing-strategy", 2)).toBeUndefined();
     expect(await next("research-dossier", 1)).toBeUndefined();

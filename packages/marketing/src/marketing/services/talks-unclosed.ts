@@ -5,7 +5,7 @@
 // task.
 import { type MarketingTask } from "@payroll/contract";
 import {
-  marketingTalkDue, marketingTalkWaits,
+  marketingTalkDue, marketingTalkFiled, marketingTalkWaits,
 } from "@payroll/engine/marketing";
 import type { MarketingNotify, MarketingStoreOps } from "../ports";
 import { marketingToldCut } from "./told-cut";
@@ -23,7 +23,8 @@ export async function marketingTalksOwed(ops: MarketingStoreOps,
   const l = await ops.list(task.client, "consult", (c) =>
     (c.askerTask === task.id || c.consultTask === task.id)
     && (marketingTalkWaits(c).includes(task.agent)
-      || (marketingTalkDue(c) && c.to === task.agent)));
+      || (marketingTalkFiled(c) ? c.asker === task.agent
+        : marketingTalkDue(c) && c.to === task.agent)));
   return l.ok ? l.records.map((r) => r.record) : [];
 }
 
