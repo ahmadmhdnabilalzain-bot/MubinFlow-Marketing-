@@ -181,7 +181,8 @@ LEDGER.md before the second 4uh pass. The ledger keeps the owner's words.
   - A new **logo designer** agent: the whole identity craft, Arabic
     and English marks, and every standard file format (vector, print,
     screen, favicon and app icon, colour spaces), with guidelines.
-  - A new **company profile and business kit** agent: company
+  - **Company profile and business kit**, the Brand Identity
+    Designer's: company
     profiles, stationery, cards, email signatures, decks, brochures
     and the kits a business needs, built on the existing brand kit.
   - Website, logo and company profile can each be bought on their
