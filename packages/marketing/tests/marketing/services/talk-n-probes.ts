@@ -139,7 +139,6 @@ const floorDeps = (n: number): MarketingFloorJudgeDeps => ({
       if (who !== "ours") reskin[f.name[0]!] = { yes: false };
     }
     return { text: JSON.stringify({ ...out, reskin,
-      words: "B is flatter.",
       words: "A holds up best; the rest read alike." }), costUsd: 0,
       model: "gemini-test" };
   } });
