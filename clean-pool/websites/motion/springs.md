@@ -1,5 +1,8 @@
 # CSS keyframes and springs
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: arrivals, press and hover. The first tool to reach for.
 The shape of an arrival is `panels.md` M2.
 

@@ -1,5 +1,8 @@
 # Movement tied to the scroll, with no script
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: one picture or object must change in step with the reader's scroll,
 both ways. Not for progress bars or cards sliding in (`choose.md`). For a
 pinned stage with its own maths use `../build/scroll-scene.md` H2.

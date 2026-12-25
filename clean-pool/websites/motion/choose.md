@@ -1,9 +1,14 @@
 # Which tool moves this
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## When NOT to move
 
-First say: "this moves because ..." (what the visitor learns or can now
-do). Without the sentence, it stays still. Also still: body text, prices,
+The first movement to design is the device of the idea doing its job
+(`concept/idea.md`, the device): if the page has one moving thing, it
+is that. Then say: "this moves because ..." (what the visitor learns or
+can now do). Without the sentence, it stays still. Also still: body text, prices,
 forms, anything being read or typed, and a first screen that already
 makes its point.
 

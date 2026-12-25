@@ -1,5 +1,8 @@
 # Surfaces (ambientCG, 1K: colour, normal, roughness)
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 | Pin id (`tex:`) | What it is |
 |---|---|
 | `Travertine009` | pale polished stone |

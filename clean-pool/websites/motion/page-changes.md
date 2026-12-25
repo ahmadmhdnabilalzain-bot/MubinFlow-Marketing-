@@ -1,5 +1,8 @@
 # View transitions: the same things, new places
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: a layout changes, or a press lands on another page of ours and one
 thing carries over (`../build/walk-in.md` H4).
 

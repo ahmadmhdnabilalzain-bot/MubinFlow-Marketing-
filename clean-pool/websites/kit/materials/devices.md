@@ -1,5 +1,8 @@
 # Device frames with the client's screen (our `mockup-studio`)
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 Seen with a real page screen on them: `device` (one phone), `phone-duo`
 (front and back), `tablet`. All ours, CC0 (`packages/mockup-studio`).
 

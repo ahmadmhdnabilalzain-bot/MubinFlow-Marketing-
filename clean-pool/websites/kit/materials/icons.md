@@ -1,5 +1,8 @@
 # Icons
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 One set a site, one colour, one stroke (B12). Take Tabler unless the client
 asks for a softer look.
 

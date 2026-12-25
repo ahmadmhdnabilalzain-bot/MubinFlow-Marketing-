@@ -1,5 +1,8 @@
 # Fetching a ready material, and adding one
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 The lists are `packages/asset-pipe/pinned/*.json`: one entry a piece, with
 its address, checksum (SHA-256) and licence. Nothing is kept in git.
 Fetch at build time. A changed file stops the build.

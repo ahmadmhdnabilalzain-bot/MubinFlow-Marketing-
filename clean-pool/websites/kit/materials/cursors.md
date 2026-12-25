@@ -1,5 +1,8 @@
 # The pointer
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 The system cursor is the default: nearly every case that names its pointer
 uses it. A ring that follows is the only extra in the pool: it keeps the real
 pointer, and is off for touch and reduced motion. Run at 1440, at 390 with a

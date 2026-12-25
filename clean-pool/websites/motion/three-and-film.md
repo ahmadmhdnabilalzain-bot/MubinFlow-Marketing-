@@ -1,5 +1,8 @@
 # Motion with 3D, and with film
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## Motion driving a 3D view
 When: two or three fixed views of a real model. Animate a plain object
 and draw from it. Light and materials are not this file's matter.

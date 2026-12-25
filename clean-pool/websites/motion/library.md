@@ -1,5 +1,8 @@
 # Motion without React: order, springs, in view
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: CSS cannot say it: several things in one order, a count with them,
 a spring that can be interrupted. Package `motion` 15.0.2 (MIT), already
 ours in `packages/site-runtime`, bundled into the client's files.

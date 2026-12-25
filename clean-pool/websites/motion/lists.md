@@ -1,5 +1,8 @@
 # The Web Animations API: rows that move, not jump
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: a short list is sorted or filtered and there is no React. Note
 where each row was, change the page, then animate from the old place.
 

@@ -1,5 +1,8 @@
 # Canvas: frames made in advance, played by the scroll
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 When: a turn or a change that was rendered or filmed, and each step must
 be exact. A film with `currentTime` is `camera.md` M12: try it
 first, it is lighter than many pictures. Canvas draws only pictures
