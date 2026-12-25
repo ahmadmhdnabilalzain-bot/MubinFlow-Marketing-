@@ -25,36 +25,46 @@ function world() {
   return { dir, url };
 }
 
-/** The reviewer never agrees, so the manager rules `proceed`. */
-const seats = (w, proceed) => async (q) => {
-  if (q.task.includes('"proceed"')) {
-    return JSON.stringify({ proceed, words: 'My ruling.' });
+/** The reviewer never agrees, so the manager rules; a research seat
+ * given the ruling to act on keeps the guide provisional. */
+const seats = (w, stands, confirmed = true) => async (q) => {
+  if (q.task.includes('"stands"')) {
+    return JSON.stringify({ stands, words: 'Recheck line two.' });
   }
   if (q.task.includes('"settled"')) {
     return '{"settled":false,"words":"Check line two again."}';
   }
   if (/CRAFT or REFUSE/.test(q.task)) return 'CRAFT';
-  if (/this ruling/.test(q.task)) return 'I have it.';
-  return JSON.stringify({ verdict: 'accept', why: 'matches',
-    notes: notes(w.url) });
+  if (/this ruling/.test(q.task)) {
+    return JSON.stringify({ confirmed, words: 'My line on it.' });
+  }
+  return JSON.stringify({ why: 'matches', notes: notes(w.url),
+    verdict: q.task.includes('You are asked: Recheck line two.')
+      ? 'keep-provisional' : 'accept' });
 };
 
-const audit = async (proceed) => {
+const audit = async (stands, confirmed) => {
   const w = world();
-  const [got] = await auditGaps({ dir: w.dir, ask: seats(w, proceed),
-    read: async () => 'a second page' });
+  const [got] = await auditGaps({ dir: w.dir,
+    ask: seats(w, stands, confirmed), read: async () => 'a second page' });
   const accepted = fs.existsSync(path.join(w.dir, 'accepted'));
   return { got, accepted };
 };
 
-test('a ruling to go on lets the accepted notes through', async () => {
+test('a verdict that stands is filed as it is', async () => {
   const r = await audit(true);
   assert.equal(r.got.verdict, 'accept', r.got.verdict);
   assert.equal(r.accepted, true);
 });
 
-test('a ruling to stop keeps the guide provisional', async () => {
+test('a verdict that does not stand is audited again first', async () => {
   const r = await audit(false);
-  assert.equal(r.got.verdict, 'keep-provisional');
+  assert.equal(r.got.verdict, 'keep-provisional', r.got.verdict);
+  assert.equal(r.accepted, false);
+});
+
+test('an unconfirmed ruling accepts nothing', async () => {
+  const r = await audit(true, false);
+  assert.equal(r.got.verdict, 'keep-provisional', r.got.verdict);
   assert.equal(r.accepted, false);
 });

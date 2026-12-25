@@ -6,8 +6,7 @@
   {
     "file": "tools/lib/hand-over.mjs",
     "line": "again: (words, x) => (hold ? null : seatCall(c, h.maker,",
-    "reason": "The turn is the maker's reply; the literal is its instruction."
-  },
+    "reason": "The maker's reply is the turn; the literal is its instruction" },
   {
     "file": "tools/lib/app-look/apply.mjs",
     "line": "talks: [],",
@@ -30,11 +29,6 @@
     "line": "points: [], talks: [], returns: 0,",
     "reason":
       "a scratch record the live run writes itself; it never held a talk" },
-  {
-    "file": "tools/lib/build-talk.mjs",
-    "line": "await settle(talks, {",
-    "reason":
-      "ruledOn() in build-ruled.mjs reads the ruling off the order; test R16" },
   {
     "file": "tools/lib/build-talk.mjs",
     "line": "again: async (words, t) => {",
@@ -96,5 +90,14 @@
     "file": "tools/lib/talk-seats.mjs",
     "line": "again: mend, ...up, act: mend, save, spent });",
     "reason":
-      "mend() files a code fact as an event; the words are the maker's own" }
+      "mend() files a code fact as an event; the words are the maker's own" },
+  {
+    "file": "tools/lib/arabic-talk.mjs",
+    "line": "try { await settle(kept.talks, spec); } catch (e) {",
+    "reason": "arabicSpec carries act: tools/ruling-acted-website.test.mjs" },
+  {
+    "file": "tools/lib/site-legal-talk.mjs",
+    "line": "await settle(talks, { id, channel: 'site-legal', opener: OPENER,",
+    "reason": "opens only; the next settle acts: ruling-acted-website.test.mjs"
+  }
 ]

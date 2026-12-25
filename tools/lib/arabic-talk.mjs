@@ -34,7 +34,7 @@ const parsed = (text) => {
 export function arabicSpec({ id, writer, about, shown, save, read, mend,
   say, open }) {
   return { id, channel: 'arabic-pass', opener: writer,
-    answerer: ARABIC_SEAT, about, answer: shown, save, read,
+    answerer: ARABIC_SEAT, event: 'opener', about, handed: shown, save, read,
     again: (_w, t) => mend('', t),
     rule: async (t) => {
       return say(t.ruler, 'rule', `${JSON.stringify(

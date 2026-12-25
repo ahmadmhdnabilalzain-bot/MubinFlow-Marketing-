@@ -5,12 +5,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { interactionFaults } from './lib/interaction-check.mjs';
 import { bundle, catalogue, sourceFaults } from './lib/own-module.mjs';
 import { checkWithModules } from './lib/own-module-step.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { entries } from './lib/interaction-index.mjs';
-import { had,ruled } from './lib/had-testkit.mjs';
 
 const GOOD = `export default function mount() {
   const b = document.querySelector('#s');
@@ -166,7 +166,7 @@ test('a module written again is answered in words, the hand-over beside',
     const r = noted(t, GOOD, '', 1);
     assert.deepEqual(await r.go(), []);
     const turns = r.talks()[0].turns.map((x) => [x.kind, x.text]);
-    const at = turns.findIndex(([k]) => k === 'event');
+    const at = turns.findLastIndex(([k]) => k === 'event');
     assert.deepEqual(turns[at + 1], ['answer', 'the lamp is warmer now']);
   });
 

@@ -95,8 +95,10 @@ export function marketingTalkWaits(t: MarketingTalk): Agent[] {
   if (t.state === "confirmed" || marketingTalkBefore(t)) return [];
   if (t.ruler !== undefined) {
     if (!marketingTalkRuled(t)) return [t.ruler];
+    // one who opened the talk and decided it confirms nothing of their own
     const have = acked(t);
-    return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a));
+    return [...new Set([t.asker, t.to])].filter((a) => !have.includes(a)
+      && !(a === t.asker && a === t.ruler));
   }
   return t.state === "open" ? [t.to] : [t.asker];
 }
