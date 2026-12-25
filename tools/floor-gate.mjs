@@ -47,7 +47,8 @@ export function parseArgs(argv) {
         a.ours.push(argv[++i]);
       }
     } else if (['--kind', '--job', '--subject', '--sector', '--round',
-      '--ours-url', '--ours-dir', '--out', '--seed', '--order'].includes(k)) {
+      '--ours-url', '--ours-dir', '--out', '--seed', '--order',
+      '--words'].includes(k)) {
       a[k.slice(2)] = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
   }
@@ -166,6 +167,7 @@ export async function floorVerdict(a, d = {}) {
     return await m.marketingFloorJudge(deps, { job: a.job, kind: a.kind,
       subject: a.subject, round, sector: a.sector, ours,
       ...(a.concept ? { concept: a.concept } : {}),
+      ...(a.words ? { words: a.words } : {}),
       guidelines: m.marketingFloorGuidelinesInUse(
         (await import('../packages/contract/src/index.ts'))
           .marketingFloorSectorOf(a.sector) ?? 'all', a.kind, root) });

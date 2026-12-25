@@ -25,6 +25,8 @@ export type MarketingMockupDeps = {
   talks?: MarketingTalkShelf; seats?: MarketingTalkSeats;
 };
 export type MarketingMockupInput = {
+  /** The maker's own words on the piece it hands in. */
+  words?: string;
   mockup: string; round: number;
   rival: { id: string; page: string; url: string };
   ours: File[]; theirs: File[];
@@ -131,7 +133,7 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
     ours: o, rivalScores: t, oursOriginality: at("ours").originality,
     rivalOriginality: at("rival").originality, oursOverall: c.oursOverall,
     falls: c.falls, outcome: c.falls.length === 0 ? "win" : "lose",
-    ...await talkOf(d, i, c.falls),
+    ...await talkOf(d, i, c.falls, a.verdict),
     reasons: { ours: marketingMockupWrap(at("ours").reason.slice(0, 700)),
       rival: marketingMockupWrap(at("rival").reason.slice(0, 700)),
       verdict: marketingMockupWrap(a.verdict.slice(0, 700)) },
@@ -141,13 +143,15 @@ export async function marketingMockupJudge(d: MarketingMockupDeps,
 /** Channel `floor-judge`: a loss opens the talk with the maker; the
  * next round's verdict on the mended piece confirms it or asks again. */
 async function talkOf(d: MarketingMockupDeps, i: MarketingMockupInput,
-  falls: { criterion: string; ours: number; floor: number }[]) {
+  falls: { criterion: string; ours: number; floor: number }[],
+  words: string) {
   const talk = await marketingTalkJudged(d.talks ?? marketingTalkMemory(), {
     id: `mockup:${i.mockup}`.slice(0, 120), client: "mubinflow-floor",
     channel: "floor-judge", opener: "creative-director",
     answerer: i.maker ?? "graphic-designer", at: d.now(),
-    mended: `the mended piece, round ${i.round}`,
-    handed: `the mockup, round ${i.round}`,
+    words, mended: i.words, handed: i.words,
+    ...(i.words === undefined
+      ? { event: `the mockup, round ${i.round}, was made` } : {}),
     open: falls.length === 0 ? null : falls.map((f) =>
       `${f.criterion} ${f.ours} under ${f.floor}`).join("; ") }, d.seats);
   return talk ? { talk } : {};

@@ -64,7 +64,8 @@ export function parseArgs(argv) {
   const a = { runs: 3, firstRound: 6 };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
-    if (['--effect', '--piece', '--runs', '--first-round'].includes(k)) {
+    if (['--effect', '--piece', '--runs', '--first-round',
+      '--words'].includes(k)) {
       a[k.slice(2).replace(/-(\w)/g, (_, c) => c.toUpperCase())]
         = argv[++i];
     } else throw new Error(`unknown argument ${k}`);
@@ -142,6 +143,7 @@ export async function main(argv) {
       id: `pair:${p.effect}:${rival.id}`, maker: 'web-developer',
       open: holds(run) ? null : 'the piece does not hold against theirs',
       version: `round ${a.firstRound + a.runs - 1}`,
+      words: run.at(-1)?.reasons.verdict.join(' '), made: a.words,
       at: new Date().toISOString() });
     rec.runs = rec.runs.filter((x) => x.pair !== name);
     rec.runs.push({ pair: name, runs: run, medians: medians(run),
