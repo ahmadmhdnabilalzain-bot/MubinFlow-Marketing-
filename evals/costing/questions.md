@@ -4,7 +4,7 @@ Factual questions an agent must answer from the pack. Answers carry
 the file that holds them.
 
 ### Q1
-Does the costing desk set a selling price? No: pricing is parked
+Does the costing work set a selling price? No: pricing is parked
 (4qq, 4qy); the sheet shows cost only, in USD. File:
 frameworks/method-and-formula.md.
 

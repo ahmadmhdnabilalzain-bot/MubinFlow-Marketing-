@@ -1,4 +1,4 @@
-// The sound seat picks a film's bed from the licensed library's tracks,
+// The film-editor seat picks a film's bed from the licensed library's tracks,
 // or none, through the loop (action music-sound).
 import { withUsage } from './usage.mjs';
 

@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { MarketingAgentId, marketingArtifact }
   from "../packages/contract/src/index.ts";
 import { z } from "../packages/contract/node_modules/zod/index.js";
-import { goneLines, namesGone, SOFTWARE_FILES, SOFTWARE_WORD }
+import { goneLines, LISTED, namesGone, textOf }
   from "./lib/gone-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
@@ -32,11 +32,7 @@ const tracked = () => execFileSync("git", ["ls-files", "-z"],
   .filter((f) => !f.startsWith("docs/history/chat-")
     && fs.existsSync(path.join(ROOT, f)));
 
-/** The file's text, or "" for a binary one. */
-function textOf(f) {
-  const b = fs.readFileSync(path.join(ROOT, f));
-  return b.subarray(0, 8000).includes(0) ? "" : b.toString("utf8");
-}
+const fileText = (f) => textOf(f, fs.readFileSync(path.join(ROOT, f)));
 
 test("the chart holds exactly these agents, one tree", () => {
   const ids = org.agents.map((a) => a.id);
@@ -66,22 +62,25 @@ test("no document's maker reviews, signs or approves it", () => {
 });
 
 test("the finder of removed seats sees ids, titles and Arabic", () => {
-  const sample = ["so" + "und", "desig" + "ner"];
+  const sample = [["so", "und"].join(""), ["desig", "ner"].join("")];
+  const ar = [["مد", "ير"].join(""), ["المج", "تمع"].join("")];
   for (const s of [sample.join("-"), sample.join(" ").toUpperCase(),
-    sample.join("_"), ["مد" + "ير", "المج" + "تمع"].join(" ")]) {
+    sample.join("_"), ar.join(" ")]) {
     assert.ok(namesGone(`ask the ${s} now`), s);
   }
-  assert.ok(!namesGone(`on the compo${"sitor"} thread`));
+  // a software phrase passes in the file that lists it, and nowhere else
+  const file = "docs/standards/app-look-owner.md";
+  const thread = LISTED.get(file)[0];
+  assert.ok(!namesGone(thread, file), thread);
+  assert.ok(namesGone(thread, "docs/standards/other.md"), thread);
   assert.ok(!namesGone("the film editor grades, mixes and composites"));
 });
 
 test("no file or path names a removed seat", () => {
   const found = [];
   for (const f of tracked()) {
-    const soft = SOFTWARE_FILES.some((s) => f.startsWith(s));
-    const read = (s) => (soft ? s.replace(SOFTWARE_WORD, "software") : s);
-    if (namesGone(read(f))) found.push(f);
-    for (const n of goneLines(read(textOf(f)))) found.push(`${f}:${n}`);
+    if (namesGone(f, f)) found.push(f);
+    for (const n of goneLines(fileText(f), f)) found.push(`${f}:${n}`);
   }
   assert.equal(found.length, 0, `${found.length} places, the first:\n${
     found.slice(0, 60).join("\n")}`);
@@ -125,7 +124,7 @@ test("every agent id in the org data is on the chart", () => {
 
 test("no file counts the old number of agents", () => {
   const old = /\b(31|thirty-one)[ -](agents?|ids|seats|roles)\b/i;
-  const found = tracked().filter((f) => old.test(textOf(f)));
+  const found = tracked().filter((f) => old.test(fileText(f)));
   assert.deepEqual(found, []);
 });
 

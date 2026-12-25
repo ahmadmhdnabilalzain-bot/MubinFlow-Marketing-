@@ -1020,8 +1020,8 @@
         "A council of agents on different models",
         "brainstorms"
       ],
-      "inCode": false,
-      "status": "partial",
+      "inCode": true,
+      "status": "proven",
       "actors": [],
       "requirements": [
         {
@@ -1170,18 +1170,13 @@
             "every member carries the shared website pack and",
             "the core do's and don'ts"
           ],
-          "proven": false,
+          "proven": true,
           "probes": [
             {
               "pack": "website-guide",
               "test": "tools/flow-map.test.mjs",
               "label": "pack skills/website-guide",
-              "problems": [
-                [
-                  "pack skills/website-guide: roles on the path do",
-                  "not list it: managing-director"
-                ]
-              ]
+              "problems": []
             },
             {
               "file": "packages/runner/src/council-core.ts",
@@ -1193,12 +1188,6 @@
               ],
               "problems": []
             }
-          ],
-          "gap": [
-            "every member carries the shared website pack and",
-            "the core do's and don'ts: pack",
-            "skills/website-guide: roles on the path do not",
-            "list it: managing-director"
           ]
         }
       ],
@@ -4064,7 +4053,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "partial",
+        "state": "proven",
         "proof": [
           {
             "id": "council-mix",
@@ -4164,17 +4153,12 @@
               "every member carries the shared website pack and",
               "the core do's and don'ts"
             ],
-            "proven": false,
+            "proven": true,
             "probes": [
               {
                 "label": "pack skills/website-guide",
                 "test": "tools/flow-map.test.mjs",
-                "problems": [
-                  [
-                    "pack skills/website-guide: roles on the path do",
-                    "not list it: managing-director"
-                  ]
-                ]
+                "problems": []
               },
               {
                 "label": [
@@ -4184,12 +4168,6 @@
                 "test": "packages/runner/tests/council-core.test.ts",
                 "problems": []
               }
-            ],
-            "gap": [
-              "every member carries the shared website pack and",
-              "the core do's and don'ts: pack",
-              "skills/website-guide: roles on the path do not",
-              "list it: managing-director"
             ]
           }
         ]
@@ -7240,9 +7218,10 @@
         "platform-specs",
         "taste",
         "uae-market",
+        "website-guide",
         "external/status-report"
       ],
-      "websiteGuide": false
+      "websiteGuide": true
     },
     "marketing-strategist": {
       "agentFile": "agents/marketing-strategist/agent.md",
@@ -8674,17 +8653,6 @@
       ]
     },
     {
-      "step": "council",
-      "requirement": "council-knowledge",
-      "ledger": "4lp",
-      "gap": [
-        "every member carries the shared website pack and",
-        "the core do's and don'ts: pack",
-        "skills/website-guide: roles on the path do not",
-        "list it: managing-director"
-      ]
-    },
-    {
       "step": "concepts",
       "gap": "directionFaults is run by no tool"
     },
@@ -8926,14 +8894,6 @@
         "a role loads skills/external/risk-assessment,",
         "which org/packs.json does not list: not",
         "validated"
-      ]
-    },
-    {
-      "role": "managing-director",
-      "gap": [
-        "managing-director does not carry the shared",
-        "website-guide pack (4lp): it is not listed or",
-        "not built"
       ]
     }
   ]

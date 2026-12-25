@@ -65,7 +65,7 @@
    ]
   },
   {
-   "id": "unsold-email-agent",
+   "id": "unsold-email-handoff",
    "kind": "conflict",
    "question": [
     "Is a CRM-email hand-off made when email campaigns are not sold?"

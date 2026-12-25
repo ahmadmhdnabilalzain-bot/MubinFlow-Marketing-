@@ -170,7 +170,7 @@
       "group": "performance",
       "reportsTo": "performance-lead",
       "manages": [],
-      "pipelineAgent": "Email/CRM Agent",
+      "pipelineAgent": "Conversion Specialist Agent",
       "placedBy": "lead"
     },
     {

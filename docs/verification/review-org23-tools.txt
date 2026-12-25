@@ -1,0 +1,9 @@
+Review run, scope org23-tools, 2026-12-25.
+
+$ node tools/rule-reach.mjs
+every binding card reaches every seat
+
+$ node --test build-facts concept-breadth rule-reach review-org-23 arabic-bypass
+# tests 44
+# pass 44
+# fail 0
