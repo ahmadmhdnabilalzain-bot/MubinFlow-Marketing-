@@ -3,6 +3,7 @@
 // a dropped guide hears why and answers.
 import { renderGuide } from './web-guide.mjs';
 import { bossTalk, nextTalkId, received, verdictOf } from './talk-seat.mjs';
+import { cleared, lastSaid, newWords } from './talk-maker.mjs';
 import { wasRuled } from './talk-ruled.mjs';
 import { onRoster, settle } from './talks.mjs';
 
@@ -21,8 +22,9 @@ export const blockOf = (x) => [`## In place of a missing guide `
 
 /** A refused guide is a fact of the code; its writer answers it. */
 async function dropped(x, { talks, save, say, maker, researcher }) {
-  const talk = await settle(talks, { channel: 'guide-dropped',
-    id: nextTalkId(talks, `guide-dropped/${x.gap.action}`), opener: maker,
+  const id = nextTalkId(talks, `guide-dropped/${x.gap.action}`);
+  const talk = await settle(talks, { channel: 'guide-dropped', id,
+    opener: maker,
     answerer: researcher, event: 'answerer', save,
     about: `The guide written for "${x.gap.is}" was dropped: ${x.note}`,
     again: (words) => say(researcher, 'answer',
@@ -30,8 +32,13 @@ async function dropped(x, { talks, save, say, maker, researcher }) {
       'guide-dropped'),
     read: async (_t, answer) => verdictOf(await say(maker, 'read',
       `${CHECK}\n\nThe research seat:\n${answer}`, 'guide-dropped')),
+    act: newWords(talks, id, undefined,
+      (task) => say(researcher, 'answer', `${WHY}\n\n${task}`,
+        'guide-dropped'),
+      (task) => say(maker, 'confirm', task, 'guide-dropped'), save),
     ...bossTalk(say) });
-  return `\n\n### the research seat on its dropped guide\n${talk.answer}`;
+  return `\n\n### the research seat on its dropped guide\n${
+    lastSaid(cleared(talk)) ?? talk.answer}`;
 }
 
 /** The maker takes what the research seat found, or asks it, before its
@@ -45,14 +52,21 @@ export async function handedOver(done, { talks, save, say, maker: named }) {
   for (const x of done.filter((d) => d.note?.startsWith('web guide refused'))) {
     block += await dropped(x, { talks, save, say, maker, researcher });
   }
+  const prefix = `guide-research/${done.map((x) => x.gap.action).join('+')}`;
+  const act = newWords(talks, nextTalkId(talks, prefix), block,
+    (task) => say(researcher, 'answer', `From these notes only, answer in a `
+      + `few lines.\n\n${block}\n\n${task}`, 'guide-research'));
   const talk = await received(talks, { channel: 'guide-research',
-    prefix: `guide-research/${done.map((x) => x.gap.action).join('+')}`,
+    prefix, act,
     maker, director: researcher, material: () => block, say, save,
     redo: async (q) => {
       block += `\n\n### the research seat answers: ${q}\n${await say(
         researcher, 'answer', `From these notes only, answer in a few `
           + `lines: ${q}\n\n${block}`, 'guide-research')}`;
     } });
+  if (talk.acted) {
+    block += `\n\n### the research seat on the ruling\n${lastSaid(talk)}`;
+  }
   if (wasRuled(talk)) block += `\n\n### the manager ruled\n${talk.answer}`;
   return block;
 }

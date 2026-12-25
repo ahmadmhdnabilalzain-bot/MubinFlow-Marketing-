@@ -1,0 +1,83 @@
+// A talk held on ruled work starts again by `reopen`, the answer to the
+// talk-held alarm: fresh tries under the same limits, the releaser's words
+// on the talk and in the maker's order, the asker asked anew.
+import 'tsx';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { had, ruled } from './lib/had-testkit.mjs';
+import { onNewWork, reopen } from './lib/talk-ruling.mjs';
+import { askerCheck } from './lib/talk-seat.mjs';
+import { settle, talkProblems } from './lib/talks.mjs';
+
+const WORDS = 'The line is back up: write it now.';
+
+/** `asker`: what it replies; `dead` makes the maker throw. */
+function world({ asker, dead = false }) {
+  const w = { page: 'first', orders: [], asks: 0, talks: [], asker, dead };
+  w.run = () => settle(w.talks, { id: 'copy-review:1',
+    channel: 'copy-review', opener: 'creative-director',
+    answerer: 'copywriter', about: 'the heading', answer: 'the page',
+    spent: true, rule: async () => ruled('Say the hour.', false),
+    have: async () => had('I have it.'),
+    act: onNewWork(() => w.page, async (order, t) => {
+      w.orders.push(order);
+      if (w.dead) throw new Error('OUTAGE 529');
+      const was = w.page;
+      w.page = `try ${w.orders.length}`;
+      const yes = await askerCheck(t, async () => {
+        w.asks += 1;
+        return JSON.stringify(w.asker);
+      }, { page: w.page });
+      if (!yes) w.page = was;
+    }) });
+  w.spend = async () => {
+    for (let n = 0; n < 4; n += 1) await w.run().catch(() => {});
+  };
+  w.release = () => { w.talks[0] = reopen(w.talks[0], WORDS); };
+  return w;
+}
+
+const YES = { settled: true, words: 'That is it.' };
+const NO = { settled: false, words: 'The hour is missing.' };
+
+for (const [name, how, tries, asks, why] of [
+  ['two outages', { asker: YES, dead: true }, 2, 0, /OUTAGE 529/],
+  ['a no', { asker: NO }, 1, 1, /hour is missing/],
+  ['silence', { asker: {} }, 1, 3, /no answer/]]) {
+  test(`held after ${name}: reopens, and holds at the same limits`,
+    async () => {
+      const w = world(how);
+      await w.spend();
+      assert.deepEqual([w.orders.length, w.asks], [tries, asks]);
+      assert.match(talkProblems(w.talks)[0], why);
+      w.release();
+      await w.spend();
+      assert.deepEqual([w.orders.length, w.asks], [tries * 2, asks * 2]);
+      assert.equal(talkProblems(w.talks).length, 1);
+      assert.match(w.orders.at(-1), /Say the hour\./);
+      assert.ok(w.orders.at(-1).includes(WORDS));
+      assert.ok(w.talks[0].turns.some((x) => x.text === WORDS
+        && x.by === 'person'));
+    });
+}
+
+test('a reopened talk closes on new work the asker takes', async () => {
+  const w = world({ asker: NO });
+  await w.spend();
+  w.release();
+  w.asker = YES;
+  await w.run();
+  assert.deepEqual(talkProblems(w.talks), []);
+  assert.equal(w.page, 'try 2');
+});
+
+test('only a held talk is reopened, and only with words', async () => {
+  const w = world({ asker: YES });
+  await w.run();
+  assert.throws(() => w.release(), /is not held/);
+  const held = world({ asker: NO });
+  await held.spend();
+  assert.throws(() => reopen(held.talks[0], '  '), /words/);
+  held.release();
+  assert.throws(() => held.release(), /is not held/);
+});

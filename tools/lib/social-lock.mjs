@@ -96,7 +96,8 @@ export async function lockStep({ w, dir, take, character, ask, model, say,
   const talk = await received(talks, { prefix: `direction/lock/${take}`,
     channel: 'direction', maker: 'generation-specialist',
     director: 'creative-director', material: () => JSON.stringify(seen), say,
-    save, redo: async (q) => {
+    save, handlesHeld: 'the lock stops below, saying nothing is locked',
+    redo: async (q) => {
       seen = await look(`\nThe maker asks: ${q}`);
     } });
   const [held] = talkProblems([talk]);
