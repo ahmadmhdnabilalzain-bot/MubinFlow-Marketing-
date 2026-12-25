@@ -19,7 +19,7 @@ function codeWords(file) {
 }
 
 for (const file of ['approval-run', 'approval-talks', 'picture-judge',
-  'website-interaction']) {
+  'website-interaction', 'concept-edit-talk']) {
   test(`${file}: no turn is written by code`, () => {
     assert.deepEqual(codeWords(`./lib/${file}.mjs`), []);
   });
