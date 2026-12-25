@@ -77,7 +77,8 @@ export default async function Orders() {
       {orders.map((o) => ({ o, t: truth.get(o.id) })).map(({ o, t: k }) => ({
         o, k, now: orderNow({ payment: o.state, job: o.job,
           kinds: [k?.ended ?? o.stage], paymentsOn: pay,
-          payable: k?.payable ?? false }) })).map(
+          payable: k?.payable ?? false,
+          answersDue: !!k?.answers }) })).map(
         ({ o, k, now }) => <li key={o.id} className="flex">
         <Card data-testid="order"
           className="flex w-full flex-col gap-3">
@@ -92,8 +93,10 @@ export default async function Orders() {
             <Status tone={now.next === "pay" ? PAY[o.state] ?? "warn"
               : STAGE[now.stage] ?? "neutral"}
               live={now.code === "in-progress"}>
-              {now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
-                : a(`stage.${now.stage}` as never)}</Status>
+              {now.code === "answers-due"
+                ? appLine("app-home", "answers-title", lang)
+                : now.code in OWED ? s(OWED[now.code as keyof typeof OWED])
+                  : a(`stage.${now.stage}` as never)}</Status>
           </div>
           {(k?.ended ?? o.stage) === "closed" ? <p className="app-t-small m-0"
             data-testid="order-closed-new">{a("closedNew")}</p> : null}
@@ -103,7 +106,15 @@ export default async function Orders() {
             <summary className={"app-focus flex min-h-11 cursor-pointer "
               + "items-center app-t-label"}>{t("open")}</summary>
             <PricedLines s={o} /></details> : null}
-          {k?.step?.href && now.next !== "pay" ? <Button asChild
+          {now.code === "answers-due" && k?.answers ? <>
+            <p className="app-t-small m-0">{appLine("app-home",
+              "answers-lead", lang, { n: k.answers.count })}</p>
+            <Button asChild data-testid="answers-due">
+              <Link href={k.answers.href}>
+                {appLine("app-home", "answers-go", lang)}</Link></Button>
+          </> : null}
+          {k?.step?.href && now.next !== "pay"
+            && now.code !== "answers-due" ? <Button asChild
             data-testid="order-step"><Link href={k.step.href}>
               <StepWords id={k.step.id} line={k.step.line}
                 lang={lang} /></Link>

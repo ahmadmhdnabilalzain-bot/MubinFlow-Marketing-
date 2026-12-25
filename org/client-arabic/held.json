@@ -391,6 +391,18 @@
    ]
   },
   "app-home": {
+   "answers-title": [
+    "Waiting for your answers"
+   ],
+   "answers-lead": [
+    "Answers still needed before you can pay: {n}."
+   ],
+   "answers-go": [
+    "Answer now"
+   ],
+   "ask-only": [
+    "Only you can tell us these."
+   ],
    "orders-unread": [
     "We could not read your orders just now."
    ],

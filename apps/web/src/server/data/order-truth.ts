@@ -19,7 +19,10 @@ import { timelinesByOrder, type ClientTimeline } from "./mine-timeline";
 
 export type NextStep = { id: string; line: "step" | "auto" | "flow";
   href: string | null };
+/** What the client still owes before paying, and where to give it. */
+export type Answers = { count: number; href: string };
 export type OrderTruth = { ended?: Ended | undefined; payable: boolean;
+  answers?: Answers | undefined;
   step: NextStep | null; timeline?: ClientTimeline };
 
 const CHAT_ID: Record<string, string> = { website: "website",
@@ -40,18 +43,19 @@ export async function payableNow(client: string, order: string,
 /** Why the checkout refuses a payment now, and where the client mends
  * it; nothing when it would take one. */
 export async function payNeed(seat: Seat, client: string,
-  order: string): Promise<{ code: string; href: string | null } |
-  undefined> {
+  order: string): Promise<{ code: string; href: string | null;
+  short?: number } | undefined> {
   const w = await signupWorld();
   const r = await w.flow.payState(client, order);
   if (r.ok) return undefined;
   if (!owesAnswers(r.code)) return { code: r.code, href: null };
+  const short = r.short ? { short: r.short } : {};
   // no service named: the client chat, which asks which one (4tz)
   const o = await w.book.order(client, order);
   const service = o?.service ?? o?.orderedServices?.[0] ?? "";
   const brief = service === "website" && r.code === "list-not-complete"
     ? await briefOf(seat, client) : null;
-  return { code: r.code,
+  return { code: r.code, ...short,
     href: brief?.ok && brief.value.state === "ready" ? "/client/brief"
       : payMend(r.code, service, order) };
 }
@@ -105,6 +109,15 @@ async function truthOfOne(seat: Seat, client: string, id: string,
     href: stepOffer(next.id, facts) } };
 }
 
+/** The answers that hold this order's payment, if any. */
+export async function answersDue(seat: Seat, client: string,
+  order: string, state: string): Promise<Answers | undefined> {
+  if (state === "paid" || state === "refunded" || !paymentsOn()) return;
+  const need = await payNeed(seat, client, order);
+  return need?.href ? { count: need.short ?? 1, href: need.href }
+    : undefined;
+}
+
 /** The truth of each listed order, by id. */
 export async function truthOf(seat: Seat, client: string,
   orders: readonly { id: string; state: string }[]):
@@ -113,8 +126,11 @@ Promise<Map<string, OrderTruth>> {
     orders.map((o) => o.id));
   const out = new Map<string, OrderTruth>();
   for (const o of orders) {
-    out.set(o.id, await truthOfOne(seat, client, o.id, o.state,
-      lines.get(o.id)));
+    const t = await truthOfOne(seat, client, o.id, o.state,
+      lines.get(o.id));
+    const answers = t.payable || t.ended ? undefined
+      : await answersDue(seat, client, o.id, o.state);
+    out.set(o.id, answers ? { ...t, answers } : t);
   }
   return out;
 }

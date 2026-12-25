@@ -9,7 +9,8 @@ import { requireClientPerson } from "../../../server/seat";
 import { isLocale } from "../../../i18n/config";
 import { aedFils, day, range } from "../../../lib/format";
 import { uaeDayAt } from "../../../lib/uae-day";
-import { payableNow } from "../../../server/data/order-truth";
+import { appLine } from "../../../lib/app-lines";
+import { answersDue, payableNow } from "../../../server/data/order-truth";
 import { paymentsOn } from "../../../server/flags";
 import { pageTitle } from "../../../lib/page-title";
 
@@ -32,6 +33,10 @@ export default async function Plan() {
   const o = await getTranslations("me.orders");
   const owed = order !== undefined
     && await payableNow(seat.client, order.id, order.state);
+  const answers = order && !owed
+    ? await answersDue(seat, seat.client, order.id, order.state)
+    : undefined;
+  const lang = locale === "ar" ? "ar" : "en";
   const name = (x: string) => n.has(x as never) ? n(x as never) : x;
   return <div className="rise">
     <h1 className="text-3xl font-semibold tracking-tight">{t("title")}</h1>
@@ -45,6 +50,15 @@ export default async function Plan() {
             : "warn"}>{t(`orderState.${order.state}` as never)}</Badge>
             : null}
         </div>
+        {answers ? <div data-testid="answers-due">
+          <Badge tone="warn">
+            {appLine("app-home", "answers-title", lang)}</Badge>
+          <p className="text-sm">{appLine("app-home", "answers-lead",
+            lang, { n: answers.count })}{" "}
+            <Link href={answers.href} className={"inline-flex min-h-11 "
+              + "items-center font-medium text-accent"}>
+              {appLine("app-home", "answers-go", lang)}</Link></p>
+        </div> : null}
         <p className="mb-3 text-sm text-ink-2">
           {t("chosen", { period: range(locale, order.period.start,
             order.period.end) })}</p>
