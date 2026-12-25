@@ -109,7 +109,7 @@ describe("the client's side", () => {
   it("keeps a set-up step, and refuses a card number", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/setup?step=files`);
-    await p.setInputFiles("input[name=profile]", { name: "about.txt",
+    await p.setInputFiles("input[name=licence]", { name: "about.txt",
       mimeType: "text/plain", buffer: Buffer.from("We bake bread.") });
     await p.click("button:has-text('Save this step')");
     await p.waitForSelector("main [role=status]");
