@@ -37,9 +37,7 @@
     "files": [
      "examples/rimal-instagram-captions.md",
      "playbooks/social-captions.md",
-     "frameworks/social-search-words.md",
-     "playbooks/creator-scripts.md",
-     "library/d22/creator-scripts-choosing.md"
+     "frameworks/social-search-words.md"
     ]
    },
    {
@@ -50,8 +48,7 @@
      "playbooks/paid-ad-copy.md",
      "examples/daleel-search-ads.md",
      "library/g2/g2-paid-social-rimal.md",
-     "library/g2/paid-social-copy.md",
-     "library/l8/billboard-and-speech.md"
+     "library/g2/paid-social-copy.md"
     ]
    },
    {
@@ -61,16 +58,6 @@
     ],
     "files": [
      "playbooks/seo-article.md"
-    ]
-   }
-  ],
-  "creative-director": [
-   {
-    "services": [
-     "organic-social"
-    ],
-    "files": [
-     "playbooks/brief-a-creator.md"
     ]
    }
   ],

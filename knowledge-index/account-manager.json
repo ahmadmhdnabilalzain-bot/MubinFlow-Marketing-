@@ -266,7 +266,7 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"95658cf54e",
+   "hash":"861949184e",
    "tags":[
    "client","action","names","price","reads","claim","first","month"
   ],"sections":[
@@ -299,7 +299,7 @@
  {"dir":"examples","files":[
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"1c04c6e1c0",
+   "hash":"e87e5dc62b",
    "tags":[
    "pages","arabic","client","product","order","store","version","owner"
   ],"sections":[
@@ -1282,7 +1282,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"7e92b5a7a5",
+   "hash":"dc948e1feb",
    "tags":[
    "client","assessment","tiers","price","never","done","holds","line"
   ],"sections":[
@@ -1405,7 +1405,7 @@
  {"dir":"templates","files":[
   {"file":
    "agency-recommendation.md",
-   "hash":"44853b902d",
+   "hash":"77001a4de2",
    "tags":[
    "client","line","price","tiers","assessments","choice","name","reads"
   ],"sections":[

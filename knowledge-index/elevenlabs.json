@@ -222,25 +222,25 @@
   ]},
   {"file":
    "recipes.md",
-   "hash":"c2f356d0ea",
+   "hash":"e845c1e47e",
    "tags":[
-   "route","speech","voice","judgment","adapter","check","prompt",
-   "dialogue"
+   "route","speech","voice","judgment","check","adapter","dialogue",
+   "eleven"
   ],"sections":[
    [1,1,"Recipes by piece"],
    [10,2,"1. Short reel voice-over (English, 10 to 20 s)"],
    [21,2,"2. Arabic ad read (MSA, 15 to 30 s)"],
    [29,2,"3. Phone or IVR prompt"],
-   [41,2,"4. Explainer narration (60 to 180 s)"],
-   [50,2,"5. Two-voice conversation ad"],
-   [56,2,"6. Client testimonial from a phone recording"],
-   [64,2,"7. Brand sting or bed"],
-   [71,2,"8. Ambience loop"],
-   [78,2,"9. UI or product sound set"],
-   [85,2,"10. Voice change for a presenter"],
-   [90,2,"11. Captions for a generated voice-over"],
-   [95,2,"Choosing between routes (decision rules)"],
-   [107,2,"Traps"]
+   [39,2,"4. Explainer narration (60 to 180 s)"],
+   [48,2,"5. Two-voice conversation ad"],
+   [54,2,"6. Client testimonial from a phone recording"],
+   [62,2,"7. Brand sting or bed"],
+   [69,2,"8. Ambience loop"],
+   [76,2,"9. UI or product sound set"],
+   [83,2,"10. Voice change for a presenter"],
+   [88,2,"11. Captions for a generated voice-over"],
+   [93,2,"Choosing between routes (decision rules)"],
+   [105,2,"Traps"]
   ]},
   {"file":
    "sound-effects.md",
@@ -352,7 +352,7 @@
   ]},
   {"file":
    "studio-and-agents.md",
-   "hash":"4f222081c5",
+   "hash":"06bb8813fe",
    "tags":[
    "projects","studio","voice","auto","download","default","kbps",
    "speech"
@@ -362,7 +362,7 @@
    [21,2,"Would we use them?"],
    [36,2,"Studio project settings (read 2026-12-14)"],
    [71,2,"Choosing"],
-   [81,2,"Traps"]
+   [80,2,"Traps"]
   ]},
   {"file":
    "terms-and-rights.md",
