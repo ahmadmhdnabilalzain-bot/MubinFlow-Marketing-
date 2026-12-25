@@ -51,3 +51,24 @@ describe("the Arabic gate's talks across a stopped run", () => {
     expect((await talks.get("t:editor"))!.state).toBe("confirmed");
   });
 });
+
+describe("the writer's answer in the gate's talks", () => {
+  const WORDS = "I put the line into plain words.";
+  const said = `LINE a: ${FIXED}\nSAID: ${WORDS}`;
+
+  it("is the writer's own words from its rewrite", async () => {
+    const d = deps([failing("a"), PASS]);
+    d.writer = seat("writer", "sonnet", [said]);
+    const r = await run(d);
+    expect(r.approved).toBe(true);
+    const t = r.record.talks!.find((x) => x.id === "t:editor")!;
+    expect(t.turns!.find((x) => x.kind === "answer")!.text).toBe(WORDS);
+  });
+  it("holds a rewrite that says nothing", async () => {
+    const d = deps([failing("a"), PASS]);
+    d.writer = seat("writer", "sonnet", [`LINE a: ${FIXED}`]);
+    const r = await run(d);
+    expect(r.approved).toBe(false);
+    expect(r.record.heldBecause).toContain("did not say");
+  });
+});

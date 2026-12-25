@@ -47,9 +47,10 @@ NonNullable<MarketingGateConfig["pieceOf"]> {
 
 /** The gate config of a host: its session, its model, its finder. */
 export function hostGate(o: { session: ModelSession; model: string;
-  store: MarketingStore }): MarketingGateConfig {
+  store: MarketingStore; now?: () => Date }): MarketingGateConfig {
   return { ports: { session: o.session, model: o.model,
-    ruler: panelRuler(o.session, o.model) },
-  talksOf: (client) => marketingStoreTalks(o.store, client),
+    ruler: panelRuler(o.session, o.model),
+    ...(o.now ? { now: o.now } : {}) },
+  talksOf: (client, of) => marketingStoreTalks(o.store, client, of),
   pieceOf: pieceFinder(o.store) };
 }

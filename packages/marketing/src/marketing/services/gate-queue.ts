@@ -15,7 +15,8 @@ export type MarketingGateConfig = {
   ports: GatePorts;
   pieceOf?: (a: MarketingAction) => Promise<GatePiece | null>;
   /** A client's talks, kept so a stopped run takes them up. */
-  talksOf?: (client: string) => MarketingTalkShelf;
+  talksOf?: (client: string,
+    of?: { jobNumber?: string; order?: string }) => MarketingTalkShelf;
 };
 
 export const GATE_NO_FINDER = "held: the piece's words are not reachable";
@@ -25,7 +26,9 @@ async function resultOf(a: MarketingAction, g: MarketingGateConfig):
   const piece = g.pieceOf ? await g.pieceOf(a) : null;
   if (piece) {
     return marketingGate(piece, { ...g.ports,
-      ...(g.talksOf ? { talks: g.talksOf(a.client) } : {}) });
+      ...(g.talksOf ? { talks: g.talksOf(a.client, {
+        ...(piece.job ? { jobNumber: piece.job } : {}),
+        ...(piece.order ? { order: piece.order } : {}) }) } : {}) });
   }
   if (!a.carriesArabic) return null;
   return { piece: a.id, status: "held", held: GATE_NO_FINDER,
