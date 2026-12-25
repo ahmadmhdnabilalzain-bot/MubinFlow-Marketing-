@@ -1,4 +1,23 @@
 {
+  "docs/assessment/assess-f-production-2.md": [
+    "itself blender § nodes are", "route blender § nodes blender"],
+  "docs/assessment/craft-map/colour-grading.md": [
+    "md and § node references"],
+  "docs/assessment/craft-map/compositing.md": [
+    "blender § nodes passes", "held blender § nodes md",
+    "md files § keying masks"],
+  "docs/briefs/w-org-23.md": [
+    "browser s § thread and", "craft words § thread a"],
+  "docs/plan/blender-ecosystem-addons.md": [
+    "layers on § nodes study"],
+  "docs/plan/blender-ecosystem.md": [
+    "all named § nodes bar", "build as § nodes md", "have all § nodes with"],
+  "docs/research/s4-sf-editing-software.md": [
+    "encode § node based keying"],
+  "docs/rules-register/files.json": [
+    "not bloom § node film"],
+  "docs/standards/app-look-owner.md": [
+    "browser s § thread for"],
   "engines/blender-image/runner.py": [
     "cpu for § in gpu", "device used § if §", "device § § if §",
     "job device § cpu json", "job device § § if", "the gpu § falls back",
@@ -54,11 +73,16 @@
   "evals/web-developer/d4-questions.md": [
     "opacity are § only and"],
   "knowledge-index/blender.json": [
-    "adjustment strip § strip modifiers", "modes file § keying masks",
+    "adjustment strip § strip modifiers", "frame sections § nodes input",
+    "gamma sections § nodes colour", "modes file § keying masks",
     "object sections § hand offs", "recipe a § pass blur",
-    "size sections § nodes keying"],
+    "sequencer § modifier data", "size sections § nodes keying",
+    "type sections § nodes alpha"],
   "knowledge-index/compositing.json": [
     "in the § view working"],
+  "lab/cap-scrollseq/gpu-jobs/case-film/film.py": [
+    "nodes new § node alpha", "nodes new § node composite",
+    "nodes new § node r", "nodes new § node rgb"],
   "lab/cap/web-orders/hero/order/build/index.html": [
     "and a ¤ who explains"],
   "org/client-arabic/groups/sectors.json": [
@@ -67,9 +91,15 @@
     "hair specialist and ¤"],
   "org/client-arabic/records/client_sectors.tools.json": [
     "hair specialist and ¤"],
+  "org/horizonx-catalogue/sitemap.json": [
+    "monitor kit agent ui"],
   "org/knowledge-pool.json": [
-    "e craft § keying masks", "handoffs md § hand offs",
-    "in the § view working", "transform md § nodes keying"],
+    "color md § nodes colour", "e craft § keying masks",
+    "filters md § nodes alpha", "handoffs md § hand offs",
+    "in the § view working", "io md § nodes input",
+    "transform md § nodes keying"],
+  "org/master-plan-map.json": [
+    "kit packages vector kit agents"],
   "org/pool-baseline.json": [
     "e f § keying masks", "three d § handoffs md"],
   "org/pool-ingests.json": [
@@ -105,6 +135,8 @@
     "w device § cpu gpus"],
   "packages/field-library/src/map/health.ts": [
     "hair specialist and ¤"],
+  "packages/marketing/tests/marketing/services/org-23-walk.test.ts": [
+    "packs crm email agent logo"],
   "packages/site-check/tests/rounds.test.ts": [
     "to the § thread date"],
   "packages/site-runtime/src/fx/path-scrub/drive.ts": [
@@ -243,12 +275,16 @@
   "skills/blender/§-nodes-matte-transform.md": [
     "clean up § keying masks", "skills blender § nodes matte",
     "their own § nodes files", "§ nodes keying"],
+  "skills/client-onboarding/examples/visibility-baseline-worked.md": [
+    "months trends analyst runs"],
   "skills/colour-grading/frameworks/cdl-and-lut-discipline.md": [
     "linear node § will not", "scene linear § will not"],
   "skills/colour-grading/frameworks/two-engines.md": [
     "in the § a look", "the blender § a look"],
   "skills/colour-grading/library/m8/open-colour-tools-stills.md": [
     "a node § for a"],
+  "skills/compositing/SKILL.md": [
+    "md blender § nodes keying"],
   "skills/compositing/library/h5/index.md": [
     "free open § tools open", "open node § tools open"],
   "skills/compositing/library/h5/tools-natron.md": [

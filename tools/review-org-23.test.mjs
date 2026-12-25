@@ -8,13 +8,15 @@ import { JUDGE_SEAT } from "./lib/bar-judge.mjs";
 import { assemble, REPO } from "./lib/model-door.mjs";
 
 const found = (s, f) => goneLines(s, f).length > 0;
-const one = "colo" + "urist";
-const two = ["so" + "und", "desig" + "ner"];
-const trend = ["tre" + "nd", "and", "cul" + "ture", "ana" + "lyst"];
-const mail = ["em" + "ail", "c" + "rm", "and", "auto" + "mation",
-  "spec" + "ialist"];
-const ar = ["\u0645\u062F" + "\u064A\u0631",
-  "\u0627\u0644\u0645\u062C" + "\u062A\u0645\u0639"];
+const one = ["colo", "urist"].join("");
+const two = [["so", "und"].join(""), ["desig", "ner"].join("")];
+const trend = [["tre", "nd"].join(""), "and", ["cul", "ture"].join(""),
+  ["ana", "lyst"].join("")];
+const mail = [["em", "ail"].join(""), ["c", "rm"].join(""), "and",
+  ["auto", "mation"].join(""),
+  ["spec", "ialist"].join("")];
+const ar = [["\u0645\u062F", "\u064A\u0631"].join(""),
+  ["\u0627\u0644\u0645\u062C", "\u062A\u0645\u0639"].join("")];
 
 test("vowel marks and full-width letters do not hide a name", () => {
   assert.ok(found(`\u0645\u064F${ar[0].slice(1)} ${ar[1]}`), "marks");
@@ -59,11 +61,12 @@ test("the blind judge gets the rules and no output check", () => {
   assert.deepEqual(blind.checks, []);
 });
 
-const mixer = ["desig" + "ner", "and", "mix" + "er"];
-const soft = "compo" + "sitor";
+const mixer = [["desig", "ner"].join(""), "and", ["mix", "er"].join("")];
+const soft = ["compo", "sitor"].join("");
 
 test("an old pipeline name is found, spaced, joined or cased", () => {
-  const p = ["Em" + "ail", "C" + "RM", "Ag" + "ent"];
+  const p = [["Em", "ail"].join(""), ["C", "RM"].join(""),
+    ["Ag", "ent"].join("")];
   for (const s of [`${p[0]}/${p[1]} ${p[2]}`, p.join(""),
     p.join("_").toUpperCase()]) {
     assert.ok(found(s), s);
@@ -110,5 +113,47 @@ test("a filed record may cite a software guide by its file name", () => {
   for (const s of [`skills/blender/${soft}-keying-masks.md#L47`,
     `skills/blender/three-d-${soft}-handoffs.md#L1`]) {
     assert.ok(!found(s, f), s);
+  }
+});
+
+// Nicknames of the gone seats; "~" keeps this file from naming one.
+const NICKNAMES = [
+  "so~und se~at", "k~it ag~ent", "k~it desi~gner",
+  "col~our se~at", "tr~end se~at", "tre~nds ana~lyst",
+  "tr~end resea~rcher", "comm~unity se~at",
+  "comm~unity m~gr", "cos~ting se~at", "co~st ana~lyst",
+  "c~rm speci~alist", "c~rm ag~ent", "em~ail speci~alist", "em~ail ag~ent",
+];
+const ARABIC = [
+  "\u0645\u0647\u0646\u062F\u0633 \u0627\u0644\u0635\u0648\u062A",
+  "\u0645\u062F\u064A\u0631\u0629 \u0627\u0644\u0645\u062C\u062A\u0645\u0639",
+  "\u0645\u0633\u0624\u0648\u0644 \u0627\u0644\u0645\u062C\u062A\u0645\u0639",
+  "\u0645\u062D\u0644\u0644 \u0627\u0644\u062A\u0643\u0644\u0641\u0629",
+  "\u0641\u0646\u0627\u0646 \u0627\u0644\u062A\u0631\u0643\u064A\u0628",
+  "\u0645\u0635\u0645\u0645 \u0639\u062F\u0629 "
+    + "\u0627\u0644\u0623\u0639\u0645\u0627\u0644",
+  "\u0645\u0635\u0645\u0645 \u0647\u0648\u064A\u0629 "
+    + "\u0627\u0644\u0623\u0639\u0645\u0627\u0644",
+  "\u0623\u062E\u0635\u0627\u0626\u064A \u0627\u0644\u0628\u0631\u064A\u062F",
+];
+
+test("nicknames are found, one and many, in both languages", () => {
+  for (const n of NICKNAMES.map((x) => x.replaceAll("~", ""))) {
+    assert.ok(found(`ask the ${n} now`), n);
+    assert.ok(found(`ask the ${n}s now`), `${n}s`);
+  }
+  for (const a of ARABIC) assert.ok(found(`(${a})`), a);
+});
+
+test("a name built from split strings is found", () => {
+  const [a, b] = [one.slice(0, 4), one.slice(4)];
+  assert.ok(found(`const x = "${a}" + "${b}";`), "one line");
+  assert.ok(found(`const x = "${a}" +\n    "${b}";`), "two lines");
+});
+
+test("a feature word passes only in a listed file", () => {
+  const f = "skills/social-media-manager/SKILL.md";
+  for (const t of ["thread", "node", "tree"]) {
+    assert.ok(found(`ask the ${soft} ${t} about it`, f), t);
   }
 });

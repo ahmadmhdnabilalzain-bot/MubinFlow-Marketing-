@@ -23,12 +23,12 @@ const SPAN = 5;
 // word is put together here, and written as \u00a7 in the list of uses.
 const SOFT = `compo${"sitor"}`;
 
-/** Software features whose words name no seat, wherever they stand. */
-export const CRAFT_TERMS = [
-  ...["thread", "node", "nodes", "tree", "device", "devices", "modifier",
-    "denoise", "glow"].map((w) => `${SOFT} ${w}`),
-  // the file names of two Blender guides, cited by filed records
-  `${SOFT} keying masks`, `three d ${SOFT} handoffs`];
+/** The file names of the Blender guides, cited by filed records: the one
+ * allowance that holds in any file, and only with the ".md". */
+export const CRAFT_TERMS = ["keying masks", "nodes alpha math filters",
+  "nodes color", "nodes io", "nodes matte transform"]
+  .map((n) => `${SOFT} ${n} md`)
+  .concat(`three d ${SOFT} handoffs md`);
 
 // the trade's word, for the salon worker of the client's sectors
 const TRADE = `colo${"urist"}`;
@@ -42,11 +42,14 @@ export const LISTED = new Map(Object.entries(JSON.parse(fs.readFileSync(
   .map(([f, phrases]) => [spelt(f), phrases.map(spelt)]));
 
 // Fragments of the names: a word group with none is never hashed.
-const MAYBE = /ourist|olorist|ound|omposit|ommunit|rend|osting|mail|usiness/i;
+const MAYBE = new RegExp(["ourist|olorist|ound|omposit|ommunit|rend|osting",
+  "mail|usiness|kit|seat|agent|cost|crm|omm"].join("|"), "i");
 const MAYBE_AR = new RegExp([
   "\u0645\u062F\u064A\u0631", "\u0645\u062D\u0644\u0644",
   "\u0645\u0635\u0645\u0645", "\u0645\u0635\u062D\u062D",
-  "\u0645\u0631\u0643\u0628"].join("|"));
+  "\u0645\u0631\u0643\u0628", "\u0645\u0647\u0646\u062f\u0633",
+  "\u0645\u0633\u0648", "\u0641\u0646\u0627\u0646",
+  "\u062e\u0635\u0627"].join("|"));
 
 const point = (hex, base = 16) => {
   const n = parseInt(hex, base);
@@ -59,6 +62,7 @@ const percent = (run) => {
 /** The text as its reader sees it: string escapes, entities and percent
  * codes read, and no vowel mark, invisible character or width form. */
 const plain = (s) => s
+  .replace(/(["'`])[ \t]*\+[ \t]*\1/g, "")
   .replace(/\\u\{([0-9a-fA-F]+)\}|\\u([0-9a-fA-F]{4})|\\x([0-9a-fA-F]{2})/g,
     (m, b, u, x) => point(b ?? u ?? x))
   .replace(/\\[nrtfv]/g, " ")
@@ -148,6 +152,9 @@ export function namesGone(text, file) {
   return starts(w, w.map(() => 0), 1).length > 0;
 }
 
+// a line that ends inside a word: a hyphen, or a string still to be added
+const CUT = /(?:\p{L}-|\p{L}["'`]\s*\+)\s*$/u;
+
 /** The words of the lines and the line of each; with `join`, a word cut by
  * a hyphen at a line's end is put back together. */
 function stream(lines, join) {
@@ -155,10 +162,10 @@ function stream(lines, join) {
   const line = [];
   let cut = false;
   lines.forEach((l, i) => {
-    const w = words(l);
+    const w = words(join && cut ? l.replace(/^\s*["'`]/, "") : l);
     if (cut && w.length) all[all.length - 1] += w.shift();
     for (const x of w) { all.push(x); line.push(i + 1); }
-    if (join) cut = /\p{L}-\s*$/u.test(l);
+    if (join) cut = CUT.test(l);
   });
   return { all, line };
 }
@@ -167,7 +174,7 @@ function stream(lines, join) {
  * broken over lines is found on the first of them. */
 export function goneLines(text, file) {
   const lines = text.split("\n");
-  const cut = lines.some((l) => /\p{L}-\s*$/u.test(l));
+  const cut = lines.some((l) => CUT.test(l));
   const found = new Set();
   for (const join of cut ? [false, true] : [false]) {
     const { all, line } = stream(lines, join);

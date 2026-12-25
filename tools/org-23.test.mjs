@@ -10,7 +10,8 @@ import { fileURLToPath } from "node:url";
 import { MarketingAgentId, marketingArtifact }
   from "../packages/contract/src/index.ts";
 import { z } from "../packages/contract/node_modules/zod/index.js";
-import { goneLines, namesGone, textOf } from "./lib/gone-names.mjs";
+import { goneLines, LISTED, namesGone, textOf }
+  from "./lib/gone-names.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   "..");
@@ -61,12 +62,17 @@ test("no document's maker reviews, signs or approves it", () => {
 });
 
 test("the finder of removed seats sees ids, titles and Arabic", () => {
-  const sample = ["so" + "und", "desig" + "ner"];
+  const sample = [["so", "und"].join(""), ["desig", "ner"].join("")];
+  const ar = [["مد", "ير"].join(""), ["المج", "تمع"].join("")];
   for (const s of [sample.join("-"), sample.join(" ").toUpperCase(),
-    sample.join("_"), ["مد" + "ير", "المج" + "تمع"].join(" ")]) {
+    sample.join("_"), ar.join(" ")]) {
     assert.ok(namesGone(`ask the ${s} now`), s);
   }
-  assert.ok(!namesGone(`on the compo${"sitor"} thread`));
+  // a software phrase passes in the file that lists it, and nowhere else
+  const file = "docs/standards/app-look-owner.md";
+  const thread = LISTED.get(file)[0];
+  assert.ok(!namesGone(thread, file), thread);
+  assert.ok(namesGone(thread, "docs/standards/other.md"), thread);
   assert.ok(!namesGone("the film editor grades, mixes and composites"));
 });
 
