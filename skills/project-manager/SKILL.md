@@ -201,8 +201,7 @@ Route by the client's words first:
   issue.
 - [Person-in-the-room routes](frameworks/person-in-the-room-routes.md):
   read for on-site and live events, steering meetings and client
-  growth; the people named do the in-person part
-  ([out-of-home](../out-of-home/SKILL.md) holds site permits).
+  growth; the people named do the in-person part.
 
 - [project-plan](templates/project-plan.md): read when writing or
   updating the scheduled work plan.

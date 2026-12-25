@@ -244,7 +244,7 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
 [specs](../platform-specs/SKILL.md), [AI search](../ai-search/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
-[media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
+[media](../media-generation/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
 Load [taste](../taste/SKILL.md) to make or check work (slop lists, score
 sheet): [defaults](../taste/defaults.md), [ai-tells](../taste/ai-tells.md).

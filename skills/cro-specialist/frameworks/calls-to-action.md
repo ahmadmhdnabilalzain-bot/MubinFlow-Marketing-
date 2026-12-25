@@ -37,7 +37,7 @@ booking routes. For the page-level layout see
 - Prefill a message that names the page or service ("Hi, I would like
   to book a laser consultation") so the team knows the source and the
   customer need not type. Use a different prefill per page to tell
-  sources apart (see [conversion counting](conversion-counting.md)).
+  sources apart.
 - Click-to-WhatsApp ads exist on Meta; ad set up needs a Page linked
   to a WhatsApp number [S46].
 - Promise a realistic response time and staff it. A WhatsApp button
@@ -51,13 +51,12 @@ booking routes. For the page-level layout see
   `+971...`. Show the number as text too; some people want to save it.
 - Show opening hours next to the number. After hours, switch the
   button to WhatsApp or a callback form.
-- Count calls: see [conversion counting](conversion-counting.md).
 
 ## Judging a call to action
 
 Score each: visible without scroll (mobile and desktop), contrast, size,
 verb and outcome, risk reduction, matches the next step. Anything
-failing two of six goes to the backlog with evidence.
+failing two of six is a finding, with the evidence.
 
 ## Button wording and placement, read 2026-12-14 [S15721]
 
@@ -114,3 +113,17 @@ the reliable levers [judgment].
 
 Click-through rate on the button by device; scroll depth to first
 button; taps on dead areas in recordings.
+
+## The check on every page, phone and laptop
+
+- The first screen at 360 by 640 holds the promise, a piece of proof and
+  one action [judgment].
+- Anything tapped is at least 44 by 44 CSS px; primary buttons and form
+  fields 48 px on a phone.
+- The primary action is within reach of a thumb; a sticky bar is tested
+  and never covers a focused field.
+- A pop-up, banner or video never covers or blocks the call to action or
+  the WhatsApp button. No full-screen takeover on a phone. A close
+  control is visible, a tap outside closes it, and on an Arabic page it
+  sits on the left.
+- Nothing essential hides on the phone layout, and both languages pass.

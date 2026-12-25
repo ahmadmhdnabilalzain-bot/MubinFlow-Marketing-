@@ -42,8 +42,8 @@ You prepare, 4 weeks before [judgment]:
   power, rigging and height limits, fire and safety approval, vehicle
   access, deliveries. Read from the venue's own document; if not
   seen, mark "unknown" and ask. Do not guess hall rules.
-- **Permits and approvals:** event, outdoor, or site permits per
-  [out-of-home](../../out-of-home/SKILL.md) and the compliance file
+- **Permits and approvals:** event, outdoor, or site permits per the
+  compliance file
   `outdoor-and-site-permits`; ads and content shown on screens follow
   the same rules as online. Lead times in the plan with a buffer.
 - **Supplier day sheet:** contact, arrival slot, access pass, crew

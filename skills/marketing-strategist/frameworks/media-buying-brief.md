@@ -6,8 +6,7 @@ Verified: 2026-12-10. The agent plans reach and writes the brief; the
 client's own person meets media owners and vendors, negotiates and
 signs. The agency never contacts a seller.
 Route and rate knowledge is in
-[uae-media-buying](../../uae-media-buying/SKILL.md); outdoor formats and
-permits in [out-of-home](../../out-of-home/SKILL.md).
+[uae-media-buying](../../uae-media-buying/SKILL.md).
 
 ## When to use
 

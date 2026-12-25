@@ -155,6 +155,7 @@ Director. Paid amplification: PPC Specialist.
 - [Listening to ideas](playbooks/listening-to-ideas.md): read to plan from talk.
 - [Paid creative](playbooks/paid-social-creative.md): read for Spark, ads.
 - [Commerce](playbooks/social-commerce-and-dm-funnels.md): read for shops, DMs.
+- [DM limits](frameworks/dm-platform-limits.md): read before a funnel.
 - [Content system](playbooks/content-system-and-batching.md): read to batch.
 - [Vendors](playbooks/production-vendors-and-budget.md): read for crew, budget.
 - [Profile and search](playbooks/profile-and-search.md): read for bios, tags.

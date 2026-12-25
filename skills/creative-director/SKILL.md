@@ -244,7 +244,6 @@ Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
 [design-foundations](../design-foundations/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Outdoor
-or screen: [out-of-home](../out-of-home/SKILL.md) first. Load
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md). Load
 [taste](../taste/SKILL.md) before routes, kill steps and sign-off; hand-offs:
 [reference first](../taste/reference-first.md).

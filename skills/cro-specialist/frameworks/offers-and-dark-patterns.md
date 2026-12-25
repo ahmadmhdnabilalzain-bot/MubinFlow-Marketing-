@@ -115,8 +115,7 @@ High-ticket launch pages draw the sharpest requests. The rules:
   client's, and what worked for it is unknown. Replace with the
   principles read from three rivals (what the visitor needs first:
   price, date, place, proof), built with the client's own photographs
-  and words. Worked in the
-  [Falak example](../examples/low-traffic-plan-falak-pottery.md).
+  and words.
 
 ## The honest upgrade pattern
 

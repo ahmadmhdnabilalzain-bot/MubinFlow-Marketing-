@@ -241,8 +241,7 @@ generated film; [media-generation](../media-generation/SKILL.md) for
 how shots are made and refused; [platform-specs](../platform-specs/SKILL.md)
 for sizes, codecs and ceilings; [uae-market](../uae-market/SKILL.md)
 for culture and calendar; [compliance](../compliance/SKILL.md) for
-claims and results imagery; [out-of-home](../out-of-home/SKILL.md) for
-outdoor screens; [blender](../blender/SKILL.md) for colour management and ACES;
+claims and results imagery; [blender](../blender/SKILL.md) for colour management and ACES;
 [ffmpeg](../ffmpeg/SKILL.md) for colour tags, tone mapping and LUTs.
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE

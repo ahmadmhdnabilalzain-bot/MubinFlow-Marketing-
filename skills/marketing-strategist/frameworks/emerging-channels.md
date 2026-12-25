@@ -34,8 +34,8 @@ whether it earns a place; the specialist pack holds the method.
   retail media.
 - **App marketing**: only where the app is the product's centre
   (delivery, mobility, fintech). Load
-  [app-marketing](../../app-marketing/SKILL.md): store listing first,
-  paid installs after retention is known.
+  [app ads](../../ppc-specialist/library/app-ads/index.md): paid
+  installs after retention is known.
 - **Outdoor and radio**: see
   [offline and earned media](offline-and-earned-media.md).
 

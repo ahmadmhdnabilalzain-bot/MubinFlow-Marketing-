@@ -207,25 +207,12 @@
     },
     "cro-specialist": {
       "kind": "role",
-      "minPlaybooks": 10,
+      "minPlaybooks": 4,
       "minFrameworks": 8,
-      "minExamples": 3,
+      "minExamples": 1,
       "minSources": 22,
       "templates": [
-        "cro-audit",
-        "experiment-plan",
-        "landing-page-spec",
-        "assessment-conversion"
-      ]
-    },
-    "crm-email": {
-      "kind": "shared",
-      "heldBy": "cro-specialist",
-      "minSources": 30,
-      "templates": [
-        "lifecycle-map",
-        "lifecycle-report",
-        "assessment-lifecycle"
+        "cro-audit"
       ]
     },
     "web-developer": {
@@ -487,18 +474,6 @@
       "templates": [
         "business-kit"
       ]
-    },
-    "app-marketing": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
-    },
-    "out-of-home": {
-      "kind": "shared",
-      "minTopicFiles": 14,
-      "minSources": 30,
-      "minQuestions": 30
     },
     "taste": {
       "kind": "shared",

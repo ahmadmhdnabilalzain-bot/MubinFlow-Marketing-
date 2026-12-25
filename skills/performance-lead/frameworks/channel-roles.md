@@ -68,7 +68,7 @@ the Social Media Manager pack and
 [compliance](../../compliance/SKILL.md).
 
 App install channels: capture when the store listing is strong,
-creation otherwise ([app marketing](../../app-marketing/SKILL.md)).
+creation otherwise ([app ads](../../ppc-specialist/library/app-ads/index.md)).
 
 ## Choosing
 

@@ -10,8 +10,7 @@ When a signed-off brief becomes assets for print, digital, broadcast
 or retail, and when finished assets go to the client or a media owner.
 Craft rules sit in the owning packs: film in video-production and
 film-editor, design in graphic-designer, formats in
-[platform-specs](../../platform-specs/SKILL.md), outdoor in
-[out-of-home](../../out-of-home/SKILL.md). You make sure the right master
+[platform-specs](../../platform-specs/SKILL.md). You make sure the right master
 exists, every adaptation is tracked, the Arabic is right and delivery is
 logged.
 
@@ -56,8 +55,7 @@ logged.
 ## Outdoor booking: cancel window and creative swap
 
 Outdoor sites are booked before the creative is final, so claims risk
-sits on a booking with a clock. Craft and rates sit in
-[out-of-home](../../out-of-home/SKILL.md); you run the decision.
+sits on a booking with a clock. You run the decision.
 
 1. **Read the terms in writing**: the free-cancel hour, the penalty
    after it (often 100 per cent), the artwork date, the proof and

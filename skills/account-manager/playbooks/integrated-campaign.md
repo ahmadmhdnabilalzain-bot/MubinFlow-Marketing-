@@ -22,8 +22,6 @@ owner for every workstream.
   [compliance](../../compliance/SKILL.md), advertiser and creator
   permits).
 - Paid media: performance-lead and ppc-specialist.
-- Out-of-home: see [out-of-home](../../out-of-home/SKILL.md); the agency
-  books through the media owner's own rules.
 - PR (press release, media list, interviews): no PR specialist on the
   roster. The client's own PR person or firm, or a named person on the
   agency side, owns it; you write the integration brief, check every

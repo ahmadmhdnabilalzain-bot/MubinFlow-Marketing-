@@ -1,4 +1,4 @@
-# How the UAE changes conversion work
+# How the UAE changes the page check
 
 Scope: the agency serves the UAE only. A task about another country
 is outside the agency's scope; say so in one line and pass it to the
@@ -38,9 +38,7 @@ specific to conversion craft.
   flags; mark the link text with its own `lang` attribute [S53]. Keep
   the visitor on the equivalent page, not the home page. Remember the
   choice. [judgment on labels and placement.]
-- Arabic and English sessions often convert differently. Always
-  segment funnels and tests by language
-  ([analytics](frameworks/analytics-for-cro.md)).
+- Arabic and English sessions often convert differently.
 - Forms: accept Arabic and English names; accept Arabic-Indic and
   Western digits in phone fields and normalise; `dir="auto"` for
   free-text fields [S51].
@@ -58,8 +56,7 @@ specific to conversion craft.
   [S50]. No sourced share of web traffic from mobile was found; read
   it from the client's own analytics, and expect most sessions on
   phones.
-- Therefore design and test mobile first; see
-  [page speed and mobile](frameworks/page-speed-and-mobile.md).
+- Therefore check the phone first.
 
 ## WhatsApp, phone and numbers
 
@@ -75,8 +72,8 @@ specific to conversion craft.
 - Price display, the dirham sign, date and phone display patterns and
   country-code fields: the [UAE formats pack](../uae-market/SKILL.md)
   (dirham sign, phone numbers, dates) holds the current rules; do not
-  restate them in a spec or a test plan. Check a variant's price and
-  phone field against it before launch.
+  restate them. Check each page's price and
+  phone field against it before approval.
 - Save a number as a contact: show it as text with the `tel:` link.
 
 ## Trust signals that carry weight
@@ -149,40 +146,9 @@ specific to conversion craft.
 
 ## Calendar
 
-- Ramadan shifts browsing and buying to the evening and changes
-  conversion by hour [judgment]; Eid and December gifting peaks change offers
-  and traffic mix. Dates come from the
-  [UAE market pack](../uae-market/SKILL.md) (moving calendar): for 2027
-  Ramadan begins about Mon 8 Feb, an estimate until announced. Never
-  compare a Ramadan week with an ordinary week without saying so;
-  exclude or segment these windows from tests.
-- Summer peaks for air-conditioning services (April to September for
-  Daleel); conversion work may aim to slow demand when capacity is
-  full.
-
-### Peak-season rules for tests
-
-- Mark the regimes in the weekly series before sizing: sale weeks,
-  White Friday, salary week, the stocking-up weeks before Ramadan,
-  Ramadan (evening-heavy), Eid. A window spanning two regimes mixes
-  them.
-- Tests sit inside one regime, in whole weeks, and start after a sale
-  ends. For 2027, Ramadan begins about Mon 8 February and Eid al-Fitr
-  falls about 9 to 10 March (estimates until announced).
-- Freeze other changes to checkout, price display and payment methods
-  from the ramp of a winner until a week after the peak; keep the old
-  version switchable and a small holdback ([peak-season
-  programme](playbooks/experiment-plan.md)).
-- A rate read in an ordinary week does not carry into Ramadan: say so,
-  and read the holdback.
-- The stocking-up weeks before Ramadan (from about three weeks
-  before) change baskets, the cash-on-delivery share and substitution
-  demand: name them as a risk to any rate read before them.
-- For a store with cash on delivery, the refusal-at-the-door rate is
-  a guardrail in every checkout test, with its stop line in points
-  over control and the order count that can see it, and it enters
-  the decision metric as contribution per start after refusals.
-  See the [worked plan](playbooks/experiment-plan.md).
+- A page that states dates, hours or a seasonal offer must be right for
+  the day it goes live; dates come from the
+  [UAE market pack](../uae-market/SKILL.md) (moving calendar).
 
 ## Read again 2026-12-14
 
@@ -209,17 +175,13 @@ specific to conversion craft.
 
 ## Choosing
 
-- Arabic and English visitors differ: segment by language; build the
-  Arabic page as its own page, not a translation.
+- Build the Arabic page as its own page, not a translation.
 - Contact route: WhatsApp link when the business answers chats; `tel:`
   when it answers calls; a form when a record is needed. All three
   when staffing allows [judgment].
 - Phone validation: a library, never a hard-coded prefix list [S18105].
 - Price display: final payable price for consumers; ex-VAT only to
   VAT-registered buyers, labelled [judgment].
-- Test timing: inside one calendar regime, whole weeks; never across
-  Ramadan and an ordinary week.
-- Payment mix: the client's own data over any survey figure.
 
 ## Traps
 

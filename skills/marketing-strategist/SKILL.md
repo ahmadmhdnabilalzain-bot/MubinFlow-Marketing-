@@ -231,9 +231,7 @@ Examples, finished work for fixture clients:
 - [Nujum calendar](examples/calendar-shift-nujum-tutoring.md): a shift.
 Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): answers, citations.
-  [app-marketing](../app-marketing/SKILL.md): apps and stores.
-- [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-  [social-listening](../social-listening/SKILL.md): Arabic listening.
+- [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:
 - [Arabic risk line](checklists/arabic-automated-checks.md): residual risk.

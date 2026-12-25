@@ -126,6 +126,9 @@ countries": A foreign part. "created_at_utc", "the times look off",
 lead signals. "reconcile script", "anomaly report": API and automation.
 - [Owner terms](owner-terms.md): refund, cancel, one more round, discount.
 
+- [CRM outcomes to ad platforms](frameworks/crm-outcomes-to-ad-platforms.md):
+  read when the client buys leads and the pixel counts only form fills.
+
 Playbooks:
 - [Paid media plan](playbooks/paid-media-plan.md): read to write the plan
 - [TikTok campaigns build](playbooks/tiktok-campaign-build.md): read first
@@ -244,7 +247,7 @@ Shared packs: [UAE market](../uae-market/SKILL.md),
 [measurement](../measurement/SKILL.md), [ecommerce](../ecommerce/SKILL.md),
 [industry playbooks](../industry-playbooks/SKILL.md). For Apple Ads, Google
 app campaigns and Meta app promotion, read
-[app-marketing](../app-marketing/SKILL.md). When search or video spend is
+[app ads](library/app-ads/index.md). When search or video spend is
 paired with other routes, or you plan a brand-lift or geo test, load
 [uae-media-buying](../uae-media-buying/SKILL.md) measurement and
 retail-media files.

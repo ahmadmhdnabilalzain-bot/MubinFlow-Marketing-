@@ -17,7 +17,7 @@ an order that needs a platform or film, and as advice otherwise.
 ## Facts that shape the work
 
 - Outdoor copy: seven words or fewer, one idea, the business name
-  present ([glance reading](../../out-of-home/glance-reading.md)).
+  present.
   Count the brand as words when it is set as words [judgment].
 - Spoken pace: about 2.5 words a second with the pauses a picture
   needs, so 150 words is a ceiling for 60 seconds, not a target
