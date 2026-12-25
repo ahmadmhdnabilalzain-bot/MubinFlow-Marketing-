@@ -86,7 +86,8 @@ export async function main(argv) {
     bytes: new Uint8Array(fs.readFileSync(f)) });
   const judge = checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'mockup-beat',
-      role: 'creative-director' }, () => claudeAsk({ model: seat, system,
+      role: 'creative-director' }, () => claudeAsk({ channel: 'pair-judge',
+        model: seat, system,
       task, files }));
     fs.appendFileSync(path.join(dir, 'answers.txt'),
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);

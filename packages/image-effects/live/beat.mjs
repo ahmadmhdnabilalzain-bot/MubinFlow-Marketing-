@@ -75,7 +75,8 @@ export async function judge(slug, o) {
   judge: checkedSeat(async ({ task, files }) => {
     const r = await withUsage({ job: JOB, step: 'image-fx-beat',
       service: 'website', role: 'creative-director' },
-    () => claudeAsk({ model: seat, system, task, files }));
+    () => claudeAsk({ channel: 'pair-judge',
+      model: seat, system, task, files }));
     fs.appendFileSync(answers, `--- ${r.model}, USD ${r.costUsd}\n`
       + `${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
