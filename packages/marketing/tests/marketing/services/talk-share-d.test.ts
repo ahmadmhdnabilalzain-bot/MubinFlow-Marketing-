@@ -145,7 +145,7 @@ describe("team-queue: the raiser confirms the decision", () => {
     const asked: string[] = [];
     await run(s, seats(true, asked));
     expect(asked).toEqual(["confirm:operations-manager"]);
-    expect(kinds(await talk(s))).toEqual(["operations-manager:ask",
+    expect(kinds(await talk(s))).toEqual(["account-manager:event",
       "account-manager:answer", "account-manager:event",
       "operations-manager:confirm"]);
     expect(await marketingTalkHold(s, CLIENT)).toBeNull();

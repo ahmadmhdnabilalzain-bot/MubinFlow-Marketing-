@@ -11,12 +11,10 @@ export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
   const runs = [];
   // one piece judged n times is one verdict of its talk, not n rounds
   const { talks, seats, ...one } = deps;
-  // the runs carry no talk, so it is read here: a waiting one has each
-  // run ask the judge for its words
+  // the runs carry no talk: the judge's words are read off its replies
   const id = m.marketingFloorTalkId('visual', input.kind, input.subject);
   let words;
   const each = n === 1 ? deps : { ...one,
-    waits: await m.marketingFloorTalkWaits({ talks }, id),
     judge: async (x) => {
       const r = await deps.judge(x);
       words = m.marketingJudgeWords(r.text) ?? words;

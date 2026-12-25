@@ -47,7 +47,7 @@ Ingest journal: 1041 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10661 KB) are common to every service and copied into this one;
+1796 sources (10660 KB) are common to every service and copied into this one;
 2436 (12848 KB) are shared with some services; 321 (1703 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 434 KB | 111228 |
+| make | 434 KB | 111223 |
 | review | 278 KB | 71250 |
 | plan | 238 KB | 60962 |
 | study | 559 KB | 143036 |

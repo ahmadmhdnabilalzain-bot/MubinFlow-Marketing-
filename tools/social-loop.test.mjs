@@ -5,6 +5,7 @@
 import { isRuleRead, ruleAnswer } from './lib/rule-read-standin.mjs';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { scratchFolder } from './lib/scratch-folder.mjs';
 import { loopConfig } from './lib/gen-loop-config.mjs';
 import { inTerms } from './lib/social-order-terms.mjs';
 import { loopWriter, ReviewHeld, parsePieces } from './lib/social-loop.mjs';
@@ -30,7 +31,8 @@ const open = { ...held, reviewHold: { held: false, rule: '4ts' } };
 test('held: the draft is made, nothing becomes a post', async () => {
   calls.length = 0;
   let rec;
-  const write = loopWriter(ask, { config: held,
+  const write = loopWriter(ask, { folder: scratchFolder(),
+    config: held,
     onRecord: (r) => { rec = r; } });
   await assert.rejects(write({ business: 'K', languages: ['en'] },
       ['2026-12-28'], 'ig'),
@@ -40,7 +42,8 @@ test('held: the draft is made, nothing becomes a post', async () => {
 });
 test('planted: with the hold off the five steps run', async () => {
   calls.length = 0;
-  const write = loopWriter(ask, { config: open });
+  const write = loopWriter(ask, { folder: scratchFolder(),
+    config: open });
   const got = await write({ business: 'K', languages: ['en'] }, ['2026-12-28'],
       'ig');
   assert.deepEqual(calls, ['draft', 'review']);
@@ -55,7 +58,8 @@ test('planted: a caption that breaks an owner term is refused after two '
     ar: post.caption.ar } };
   const badAsk = async (c) => ({ text: JSON.stringify([bad]),
     model: c.model });
-  const write = loopWriter(badAsk, { config: { ...held,
+  const write = loopWriter(badAsk, { folder: scratchFolder(),
+    config: { ...held,
     reviewHold: { held: true, rule: '4ts' } } });
   // held: stops at the draft before the gate (no text is made)
   await assert.rejects(write({ business: 'K', languages: ['en'] },
@@ -63,7 +67,8 @@ test('planted: a caption that breaks an owner term is refused after two '
     ReviewHeld);
   const reviewAsk = async (c) => c.step === 'review' ? ask(c)
     : badAsk(c);
-  const open2 = loopWriter(reviewAsk, { config: open });
+  const open2 = loopWriter(reviewAsk, { folder: scratchFolder(),
+    config: open });
   const why = [];
   const never = inTerms({ write: open2,
     repair: async (_b, w, x) => { why.push(...x); return w; } });
@@ -78,7 +83,8 @@ test('the studio catalogue is never in the task: it is in the system '
   + 'text (R4, 4vc)', async () => {
   const tasks = [];
   const spy = async (c) => { tasks.push(c.task); return ask(c); };
-  const write = loopWriter(spy, { config: open });
+  const write = loopWriter(spy, { folder: scratchFolder(),
+    config: open });
   await write({ business: 'K', languages: ['en'] }, ['2026-12-28'], 'ig',
     '- headline: type that builds');
   assert.ok(tasks.length > 0 && tasks[0]);

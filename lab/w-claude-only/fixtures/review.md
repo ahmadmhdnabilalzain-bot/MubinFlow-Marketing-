@@ -9,3 +9,4 @@ Files sent (1):
 Model: claude-opus-5-6
 Tokens: 27900 in, 111 out, 0 thinking
 Cost: USD 0.2333
+Talk: talk-stand-in confirmed

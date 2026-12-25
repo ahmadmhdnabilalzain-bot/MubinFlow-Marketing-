@@ -82,6 +82,9 @@ async function nowShots(ctx) {
 
 /** The faults held on the direction, mended in the screens or no pass. */
 async function mended(ctx) {
+  const store = talksAt(path.join(dirOf(ctx.file), 'docs',
+    'app-judging-talks.json'));
+  const held = heldFaults(ctx.file);
   let round = 0;
   const look = async (held) => {
     round += 1;
@@ -96,8 +99,11 @@ async function mended(ctx) {
     return held.filter((_, i) => said[`f${i + 1}`].length);
   };
   try {
-    return await clearCarried(heldFaults(ctx.file), { look,
+    const points = await clearCarried(held, { look, talks: store.talks,
+      id: `${ctx.order.job}/held/${sha(JSON.stringify(held)).slice(0, 8)}`,
+      save: store.save, up: lookSeats(ctx),
       remake: (list) => makePart(ctx, 'system', list) });
+    return { points, talks: store.talks };
   } catch (e) {
     for (let n = 1; n <= round; n += 1) forget(ctx, `app-judging-held-${n}`);
     throw e;
@@ -120,7 +126,8 @@ function keepShown(ctx, rows) {
 export async function judgeScreens(ctx) {
   const first = await measure(ctx, { log: ctx.log });
   const screens = await approved(ctx, first.rows);
-  const points = [...screens.points, ...await mended(ctx)];
+  const carried = await mended(ctx);
+  const points = [...screens.points, ...carried.points];
   // a stylesheet made again is checked again over the whole app
   const last = points.length ? await measure(ctx, { log: ctx.log }) : first;
   const open = returnsOf(faultsOf([...last.rows, ...last.probed],
@@ -134,7 +141,7 @@ export async function judgeScreens(ctx) {
   if (bare.length) throw new Error(bare.join('; '));
   const shown = keepShown(ctx, rows);
   fileRecord(ctx.file, { artifact: 'app-judging', role: 'creative-director',
-    talks: screens.talks,
+    talks: carried.talks,
     kind: 'review', points, shown, sha256s: lookShas(ctx.file),
     parts: PARTS, costUsd: ctx.spent.usd, scripted: ctx.scripted });
 }

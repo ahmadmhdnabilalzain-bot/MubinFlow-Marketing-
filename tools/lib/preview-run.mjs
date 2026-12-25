@@ -27,6 +27,7 @@ import { ENDPOINT, makeImage, noWordmarkReason, wordmarkFor, wordmarkPng }
   from './preview-image.mjs';
 import { guidesText, secondReading } from './prompt-write.mjs';
 import { screensOf } from './preview-screens.mjs';
+import { previewTalk } from './preview-talk.mjs';
 
 /** A refused prompt gets one rewrite; a judge's fail, two remakes. */
 export const REVISIONS = { gate: 1, floor: 2 };
@@ -251,7 +252,10 @@ async function oneRound(c, i, d, k) {
   spend(i, k, j.cost);
   fs.writeFileSync(path.join(k.dir, 'verdict.json'), `${JSON.stringify(
     k.verdicts, null, 2)}\n`);
-  if (j.verdict.outcome === 'pass') return { kind: 'pass' };
+  const passed = j.verdict.outcome === 'pass';
+  await k.talk.heard({ bytes: fs.readFileSync(m.png), round: k.round,
+    passed, plain: passed ? [] : plainOf(j.verdict) });
+  if (passed) return { kind: 'pass' };
   keepBest(k, m.png, j.verdict);
   return { kind: 'floor', plain: plainOf(j.verdict),
     fix: fixOf(j.verdict) };
@@ -278,6 +282,7 @@ async function rounds(c, i, d, k) {
     if (r.kind !== 'floor') break;
     k.fix = r.fix;
   }
+  await k.talk.giveUp();
   return rowOf(c, i, k, { reasons: k.reasons });
 }
 
@@ -295,6 +300,11 @@ export async function previewOne(c, i0, d) {
     fix: ownerFixOf(i.before, c.id),
     log: [], verdicts: [],
     labels: [], calls: { writer: 0, image: 0, judge: 0 } };
+  k.talk = previewTalk({ dir, job: i.job, concept: c.id, ask: async (q) => {
+    const r = await (d.talkAsk ?? d.ask)(q);
+    spend(i, k, r.costUsd ?? 0);
+    return r;
+  } });
   const sc = screensOf(c, i.order, i.opts);
   const stop = (reasons) => rowOf(c, i, k, { reasons });
   if (sc.missing.length > 0) return stop([`no file for the screen ${

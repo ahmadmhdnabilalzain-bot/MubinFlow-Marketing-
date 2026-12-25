@@ -107,12 +107,13 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
     return r;
   }, (r) => r.why, "the seat on the ad's talk");
   if (!t.turns!.some((x) => x.kind === "ruling")) {
-    const r = await seat("You are the manager above the writer and the "
+    const decided = await seat("You are the manager above the writer and the "
       + "reader of a paid ad. Your ruling is final.", "May the ad as last "
       + "written be shown to the client? Say clear to show it, stop to "
       + "hold it, and why in one sentence.");
-    if (r.verdict === "clear") (state.shown ??= []).push(t.id);
-    state.talks[i] = moved(marketingTalkRule(t, t.ruler!, cut(r.why), at));
+    if (decided.verdict === "clear") (state.shown ??= []).push(t.id);
+    state.talks[i] = moved(marketingTalkRule(t, t.ruler!,
+      cut(decided.why), at));
     return;
   }
   const has = (who: string) => t.turns!.some((x) => x.by === who
@@ -123,15 +124,15 @@ async function ruled(o: AdsTalkRun, state: AdsTalks, i: number,
     state.creatives[n] = c;
     t = moved(marketingTalkConfirm(t, t.to, said(c), at));
   } else {
-    const r = await seat("You read paid social ads and raised points on "
+    const taken = await seat("You read paid social ads and raised points on "
       + "this one.", "The manager has ruled. Say clear if you have the "
       + "ruling and accept it, stop if not, and in one sentence what you "
       + "now accept.");
-    if (r.verdict !== "clear") {
+    if (taken.verdict !== "clear") {
       throw new Error(`talk ${t.id} is not confirmed: the reader has not `
-        + `accepted the ruling: ${r.why}`);
+        + `accepted the ruling: ${taken.why}`);
     }
-    t = moved(marketingTalkConfirm(t, t.asker, cut(r.why), at));
+    t = moved(marketingTalkConfirm(t, t.asker, cut(taken.why), at));
   }
   state.talks[i] = t;
 }

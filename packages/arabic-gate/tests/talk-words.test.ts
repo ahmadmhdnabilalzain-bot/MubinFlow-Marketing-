@@ -75,3 +75,28 @@ describe("a side's receipt of the ruling in the gate's talks", () => {
     });
   }
 });
+
+describe("a review with no SAID line", () => {
+  const silent = async (role: "editor" | "second") => {
+    const mute = seat(role, role === "editor" ? "sonnet" : "opus",
+      ["VERDICT: pass"]);
+    const r = await marketingArabicApproved({ subject: "t", lines: LINES }, {
+      editor: role === "editor" ? mute
+        : seat("arabic-editor", "sonnet", [PASS]),
+      second: role === "second" ? mute : seat("second", "opus", [PASS]),
+      writer: seat("writer", "sonnet", []), runTools: async () => CLEAN,
+      now: NOW });
+    return { r, mute };
+  };
+  for (const role of ["editor", "second"] as const) {
+    it(`is asked twice of the ${role}, then holds the text, saying why`,
+      async () => {
+        const { r, mute } = await silent(role);
+        expect(mute.asked).toHaveLength(2);
+        expect(r.approved).toBe(false);
+        expect(r.record.verdict).toBe("held");
+        expect(r.record.heldBecause).toBe(
+          `the ${role} passed no judgement in its own words`);
+      });
+  }
+});
