@@ -10,6 +10,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { withUsage } from "./usage.mjs";
 import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
@@ -21,7 +22,7 @@ import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
-import { makeJudged } from "./gen-loop-make.mjs";
+import { makeJudged, sheetTask } from "./gen-loop-make.mjs";
 import { reviewTalk, TALK_FORM } from "./gen-loop-talk.mjs";
 import { partOf } from "./gen-loop-part.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
@@ -177,7 +178,7 @@ function noteRender(record, r) {
 }
 
 /** What gen-loop-make.mjs asks of the loop for one made thing. */
-const makeSteps = (ctx) => ({
+const makeSteps = (ctx, save) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
   render: async (answer) => {
@@ -191,12 +192,20 @@ const makeSteps = (ctx) => ({
     return r;
   },
   judge: (task, files) => judged(ctx, handed(ctx, "judge", task), files),
-  mend: async (plan, faults) => (await applied(ctx, plan, faults)).text,
+  mend: (plan, faults) => applied(ctx, plan, faults),
+  sheet: (plan, made) => handed(ctx, "judge", sheetTask(ctx, plan, made)),
+  seats: { say: (seat, step, task, files) => withUsage({ role: seat,
+    step: `loop-talk-${step}` }, () => ask(ctx, step, step === "ack"
+    ? ctx.models.draft : ctx.models.review, task, files)), save },
 });
 
 async function finalStep(ctx, adjusted, media) {
-  const content = media
-    ? (await makeJudged(ctx, adjusted, makeSteps(ctx))).content : adjusted;
+  // the make talk is taken up from the sheet as it was made
+  const save = () => ctx.part?.save({ record: ctx.record, stage: "make",
+    text: adjusted, prompt: ctx.prompt, planId: ctx.planId,
+    extra: ctx.ports.keep?.() });
+  const content = media ? (await makeJudged(ctx, adjusted,
+    makeSteps(ctx, save))).content : adjusted;
   mark(ctx.record, "final", "done");
   ctx.record.finalHash = sha(content);
   ctx.record.status = "final";
@@ -251,12 +260,17 @@ async function resumed(ctx, had) {
   Object.assign(ctx.record, had.record);
   Object.assign(ctx, { prompt: had.prompt, planId: had.planId });
   ctx.ports.restore?.(had.extra);
+  if (had.stage === "make") return closed(ctx, had.text);
   return ended(ctx, await talked(ctx, had.review, had.text));
 }
 
 async function ended(ctx, talkedText) {
   const adjusted = readsRules(ctx.cfg, ctx.ports)
     ? await ruleStep(ctx, talkedText, applied) : talkedText;
+  return closed(ctx, adjusted);
+}
+
+async function closed(ctx, adjusted) {
   const content = await finalStep(ctx, adjusted, ctx.media);
   ctx.part?.done(ctx.record.talks);
   return assertDeliverable({ content, record: ctx.record });
