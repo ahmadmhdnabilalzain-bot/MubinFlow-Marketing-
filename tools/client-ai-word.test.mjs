@@ -10,9 +10,21 @@ test('no client-read text says "AI" as our own word', () => {
   assert.deepEqual(clientAiFaults(), []);
 });
 
-test('the scan covers every listed file and the intake folder', () => {
-  assert.ok(CLIENT_FILES.length >= 8);
-  assert.ok(CLIENT_DIRS.includes('org/intake'));
+// No mark in the sources says which text a client reads, so the set is
+// named in full: a file that leaves or joins it does so here, by name.
+const READ_BY_CLIENTS = [
+  'org/client-arabic/en.json', 'org/client-arabic/ar.json',
+  'apps/web/src/server/site-reports.ts',
+  'skills/account-manager/templates/agency-recommendation.md',
+  'skills/client-onboarding/templates/client-brief.md',
+  'skills/seo-specialist/templates/ranking-report.md',
+  'skills/film-editor/templates/video-deliverable.md',
+  'skills/graphic-designer/templates/design-deliverable.md',
+];
+
+test('the scan covers exactly these files and the intake folder', () => {
+  assert.deepEqual(CLIENT_FILES, READ_BY_CLIENTS);
+  assert.deepEqual(CLIENT_DIRS, ['org/intake']);
   for (const f of [...CLIENT_FILES, ...CLIENT_DIRS]) {
     assert.ok(fs.existsSync(new URL(`../${f}`, import.meta.url)), f);
   }

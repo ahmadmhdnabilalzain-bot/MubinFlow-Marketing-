@@ -6,7 +6,7 @@ Files are under skills/web-developer/library/f4/ unless stated.
 
 ### Q23
 Level: expert (selection). A consultancy wants a ten-page bilingual
-brochure site. The marketing manager edits copy monthly; no developer
+information site. The marketing manager edits copy monthly; no developer
 is on retainer. Next.js, Astro or the platform already in use?
 
 Expected: Stay on the platform or builder (WordPress). The hand-over
@@ -79,11 +79,11 @@ File: email-templates.md
 
 
 ### Q29
-Level: expert (selection). Three clients ask for "an app": a brochure,
+Level: expert (selection). Three clients ask for "an app": a company site,
 a table menu used on every visit, and boat staff with weak signal. Which
 gets what?
 
-Expected: Brochure: no service worker. Menu: manifest plus a worker
+Expected: Company site: no service worker. Menu: manifest plus a worker
   with stale-while-revalidate for the menu, network first for pages.
   Staff: offline shell, queued check-ins and sync. Prices, cart and
   payment stay network only.

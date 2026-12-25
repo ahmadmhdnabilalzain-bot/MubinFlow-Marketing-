@@ -117,13 +117,23 @@ FSC stock from a certified printer with the certificate in the bid,
 aqueous coat, no film lamination. Not a bare "eco" line; not
 soft-touch film. `library/f2/sustainable-print.md`.
 
-### E15 (expert) 1,000 cards, 90 x 50 mm, on SRA3 with 3 mm bleed and a
+### E15 (expert) A card is one flat piece with no fold. Does grain decide
+the stock?
+No: grain matters against a fold, so write "no fold" on the spec and
+choose by writing, weight and finish. `library/f2/paper-stocks.md`.
+
+### E16 (expert) A digital run of 300 letterheads carries a different name
+on each. Which process and why?
+Digital at any quantity, since the piece varies per copy; offset plates
+cannot vary per copy. `library/f2/print-processes.md`.
+
+### E17 (expert) 1,000 cards, 90 x 50 mm, on SRA3 with 3 mm bleed and a
 5 mm margin. How many per sheet, and how many sheets with 30 spoils?
 21 per sheet, so 48 sheets plus 30, 78 sheets; run `print-checks.mjs
 fit` and quote the printer's own gripper margin. Not a guess from the
 area of the sheet. `library/f2/imposition.md`.
 
-### E16 (expert) A CMYK build of 80 70 70 90 goes to a printer whose
+### E18 (expert) A CMYK build of 80 70 70 90 goes to a printer whose
 limit is 300 per cent. What now?
 The total is 310, 10 over: lower the build before the file leaves
 (`print-checks.mjs tac`), and proof the new colour. Not send it and

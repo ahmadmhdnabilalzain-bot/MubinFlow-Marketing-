@@ -106,7 +106,7 @@ the file warns to read ISO 15930 before any claim.
 
 ### D21 (selection) Spot colour or CMYK start for a long run in two
 colours?
-Spot, with a signed swatch; CMYK start suits short flyers and
+Spot, with a signed swatch; CMYK start suits short runs of
 stationery. `colour-and-print.md`.
 
 ### D22 Which Unicode joiner does the layout standard prefer for

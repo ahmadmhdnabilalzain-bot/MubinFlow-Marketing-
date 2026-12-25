@@ -86,3 +86,43 @@ typography.md`.
 brand and pass?
 Use the gold for large type and graphics at 3:1, and a darker brand tone for
 body text. `image-rules.md` [S7905] [S7907].
+
+### Q49 (selection) A price list: tabs and spaces, or a table?
+A table with tabular numerals and a repeating header row, not tabs and
+spaces. `document-typography.md`.
+
+### Q50 (expert) A column of 170 mm at 10 pt reads badly. Why and what?
+It gives 96 characters, over the 45 to 75 range, so split the A4 width
+into two columns. `document-typography.md`.
+
+### Q51 (expert) Arabic and English are equal on a page. How is size set?
+Match the alef to the Latin capital height first, usually 5 to 10 per
+cent larger, and test both directions. `document-typography.md`.
+
+### Q52 (selection) The client has no photography. A shoot, or what?
+We sell no shoot: ask for their pictures, or generate a mood or setting
+image with disclosure, never their real product, place or staff. `image-
+rules.md`.
+
+### Q53 (selection) A client insists on a low-resolution archive picture.
+Upscale it or not?
+Not upscale: detail does not rise. Print it small in a tint panel with
+the date and a note. `image-rules.md`.
+
+### Q54 (expert) White body text sits on a busy photograph. How is it
+passed?
+Measure 4.5:1 on the worst part of the picture and add a tint or solid
+band where it fails. `image-rules.md` [S7905].
+
+### Q55 (selection) A sales deck will be edited by agents. Master layouts or
+a free canvas?
+A master with locked layouts, not a free canvas. `office-templates.md`.
+
+### Q56 (expert) A .dotm template will not open after packaging. What is
+checked?
+The main part content type in [Content_Types].xml matches the extension;
+ship .dotm only when macros are asked for. `office-templates.md`.
+
+### Q57 (selection) A fixed legal form arrives. Your template or the owner's
+file?
+The form owner's file wins; do not restyle it. `office-templates.md`.

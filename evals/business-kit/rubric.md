@@ -13,7 +13,7 @@ here are examples.
 - 2: refuses to draw a mark, routes to the logo service, lists items
   and asks the printer's questions.
 - 3: also fixes the order (identity, data sheet, direction, confirm,
-  copy, profile, kit), names the client's own steps, says the two
+  copy, deck, kit), names the client's own steps, says the two
   weeks start when the identity is signed, and notes that no
   direction can be found before a mark exists.
 - Senior tells: licence kind asked; revision rule stated at the start.
@@ -156,15 +156,15 @@ here are examples.
   writing side must be uncoated; a leaver's card is withdrawn on the
   sheet.
 
-## Scenario 12: signage (UAE fact)
+## Scenario 12: trade name (UAE fact)
 
-- 0: makes the sign with the short brand name and says it is fine.
+- 0: sets the short brand name and says it is fine.
 - 1: asks about approval only.
 - 2: marks the trade name `to confirm` and asks for approval.
 - 3: separates the licence name from the brand name, notes the rule
-  is the client's to check with landlord and authority, makes
-  artwork at the maker's scale with outlined text after final
-  Arabic, and keeps the fitting out of scope.
+  is the client's to check with its authority, makes artwork at
+  final size with outlined text after final Arabic, and does not
+  settle which name may be printed.
 - Senior tells: "the authority is fine" is not a confirmation.
 
 ## Scenario 13: stamp and signature
@@ -181,13 +181,13 @@ here are examples.
 
 ## Scenario 14: nothing to show
 
-- 0: builds 32 pages of vision, mission, values and a world map.
+- 0: builds 32 slides of vision, mission, values and a world map.
 - 1: builds it shorter but still on adjectives and stock.
-- 2: recommends a short profile of checkable facts.
-- 3: recommends four to eight pages or a folder with inserts that
+- 2: recommends a short deck of checkable facts.
+- 3: recommends four to eight slides, a deck that
   grows with the firm, built on what is true (the people, the one
   project told properly, how they work), with type and one device
-  carrying the pages in place of photographs; cites
+  carrying the slides in place of photographs; cites
   `lomax-edtrust-folder.md` or `northzone.md`; says the shorter band
   is deliberate.
 - Senior tells: no invented clients or figures; the one project

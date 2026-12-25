@@ -79,7 +79,8 @@ counsel.
 File: `frameworks/setup-other-platforms.md`
 
 ### G1-Q30 (selection)
-Brief: a brochure site, one form, no developer, AED 3,000 a month on Google and
+Brief: an information site, one form, no developer, AED 3,000 a month on
+Google and
 Meta. Tag Manager, plugins or direct tags?
 
 Expected answer: Direct Google tag and the platform pixel by the CMS field or

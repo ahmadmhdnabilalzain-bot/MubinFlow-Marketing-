@@ -1049,7 +1049,7 @@
   },
   {
    "id": "evals/business-kit/d13-questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "Level: expert. Why refuse foil on Arabic under 8 pt? ⏎ ",
@@ -1099,8 +1099,8 @@
    "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "Lay out the flyer; do not send the file. The host's \"Do\" ",
-    "line is ⏎ ### Q4 What must the escalation summary say ",
+    "Lay out the letterhead; do not send the file. The host's ",
+    "\"Do\" line is ⏎ ### Q4 What must the escalation summary say ",
     "about the send? (expert)"
    ],
    "check": "review",
@@ -1128,7 +1128,7 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 3,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "### Q28 What spacings must text survive under WCAG text ",
@@ -2447,7 +2447,7 @@
   },
   {
    "id": "evals/compliance/rubric-mastery.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "at least 2.7. Level 3 turns on one named piece of ",
@@ -6083,7 +6083,7 @@
   },
   {
    "id": "evals/graphic-designer/rubric.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
@@ -6193,8 +6193,8 @@
    "kinds": "all",
    "words": [
     "bold. The Creative Director says it is on brand and must ",
-    "ship in an ⏎ approval reference line that must be legible. ",
-    "Specify the file set-up,"
+    "ship in an ⏎ line that must be legible. Specify the file ",
+    "set-up,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11573,9 +11573,8 @@
    "rules": 4,
    "kinds": "social-content",
    "words": [
-    "newsletter, which promises a cadence a one-off launch ",
-    "breaks; advocacy only if ⏎ staff volunteer, never scripted ",
-    "word for word."
+    "Advocacy only if ⏎ staff volunteer, never scripted word ",
+    "for word."
    ],
    "check": "review",
    "reasonKey": "guidance",
