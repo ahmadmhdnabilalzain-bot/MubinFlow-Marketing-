@@ -17,13 +17,7 @@ test('WL-11: the built document is one the store accepts', async () => {
   const read = MarketingStoredDocument.safeParse({ ...doc,
     client: 'demo-bakery', jobNumber: 'C-0001-J001' });
   assert.deepEqual(read.error?.issues ?? [], []);
-});
-
-test('4ji: it says the grade it has: weekend, not premium', async () => {
-  const { body } = await buildDoc({ order: { client: 'demo-bakery' },
-    jobNumber: 'C-0001-J001' }, '.', { lab: async () => ({ lcpMs: 900,
-    cls: 0.01, weightKb: 120 }) });
-  assert.equal(body.grade.level, 'weekend');
-  assert.equal(body.grade.premium, false);
-  assert.ok(body.reviewLoop.notApplicable);
+  // 4ji: the builder has judged no grade, so it states none
+  assert.equal(doc.body.grade, undefined);
+  assert.equal(doc.body.reviewLoop, undefined);
 });

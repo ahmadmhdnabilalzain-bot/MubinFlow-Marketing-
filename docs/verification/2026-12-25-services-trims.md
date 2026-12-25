@@ -78,3 +78,11 @@ Check it again with:
   is now `social-media-manager/frameworks/idea-tests-and-results-note.md`
 - `sound-design/playbooks/foley-and-adr-request.md`
   is now `sound-design/playbooks/foley-request.md`
+
+## The website build's grade (4ji)
+
+Nothing in the automatic website flow says a site is premium or makes its
+three review rounds; the same is true on main. The grade and the review
+loop are therefore optional on `website-build`, as a pair. The automatic
+builder states neither. A document that states them is held to 4ji in
+full. A record with neither stays readable as it is.
