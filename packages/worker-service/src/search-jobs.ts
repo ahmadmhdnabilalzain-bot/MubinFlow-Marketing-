@@ -6,7 +6,8 @@
 import { marketingTalkReleased,
   marketingTalksHeldTold } from "@payroll/marketing/marketing";
 import {
-  changeMark, restMinutes, tellDelay, tellStillTrying, unchanged,
+  changeMark, restMinutes, tellDelay, tellStillTrying, talkAnswered,
+  unchanged,
 } from "./stops";
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
@@ -216,9 +217,10 @@ async function rested(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   // an order stuck before this rule starts its rest now
   const since = o.stuckAt ?? (o.stuckAt = at);
   const due = Date.parse(since) + restMinutes(o.stops ?? 0) * 60_000;
-  let go = Date.parse(at) >= due;
+  const answered = await talkAnswered(e, o.client, since);
+  let go = answered || Date.parse(at) >= due;
   // after a week of rest, only a change is worth paying for again
-  if (go && await unchanged(e, o.client,
+  if (go && !answered && await unchanged(e, o.client,
     { failures: (o.stops ?? 0) + 3, mark: o.mark ?? "" })) {
     go = false;
     o.stuckAt = at;
