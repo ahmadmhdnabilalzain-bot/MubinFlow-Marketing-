@@ -44,7 +44,7 @@ async function sourceOf(w, at) {
 
 /** `ctx.seat` (a test's stand-in) replaces the paid call. */
 export async function say(ctx, role, step, task) {
-  if (ctx.seat) return ctx.seat({ step, role, task });
+  if (ctx.seat) return ctx.seat({ work: step, step, role, task });
   const { seatCall } = await import('./hand-over.mjs');
   const { orderAsk } = await import('./order-context.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
