@@ -162,6 +162,55 @@ describe("a ruling in the app says whether the work stands", () => {
     expect(made.task).toMatchObject({ artifact: "research-dossier",
       version: 2 });
   });
+  it("is not read by the maker who filed it", async () => {
+    const { r, id } = await refused();
+    await walkAll(r, {}, false);
+    const own = await close(r, id, TO, true, "It does it.");
+    expect(own.ok).toBe(false);
+    expect((await talkOf(r, id)).acted).toBeUndefined();
+    expect((await talkOf(r, id)).turns.map((x) => x.text))
+      .not.toContain("It does it.");
+  });
+  // every try is a paid run: they end, and a person is told
+  // every try is a paid run: they end, and a person is told
+  it("is made again no more often than there are rounds", async () => {
+    const { r, id } = await refused();
+    const made = async () => {
+      const l = await r.ports.store.list(CLIENT, "task",
+        (x) => x.agent === TO && x.todo.includes("does not stand"));
+      if (!l.ok) throw new Error(l.message);
+      return l.records.length;
+    };
+    const no = async (n: number) => {
+      await walkAll(r, {}, false);
+      const a = await close(r, id, "copywriter", false, `Missing ${n}.`);
+      expect(a.ok, a.message).toBe(true);
+    };
+    await no(1);
+    await no(2);
+    expect(await made()).toBe(3);
+    await no(3);
+    expect(await made()).toBe(3);
+    const told = await r.ports.store.list(CLIENT, "alarm");
+    expect(told.ok && told.records.map((x) => x.record.subject))
+      .toContain(`act ${(await talkOf(r, id)).consultTask}`);
+  });
+  it("is read on its own where the question went to several", async () => {
+    const { r, id } = await refused();
+    await walkAll(r, {}, false);
+    const got = await r.ports.store.get(CLIENT, "consult", id);
+    if (!got.ok) throw new Error(got.message);
+    const part = { ...got.record, group: "g1" };
+    const put = await r.ports.store.replace(CLIENT, "consult", part,
+      got.version);
+    expect(put.ok).toBe(true);
+    const other = await r.ports.store.create(CLIENT, "consult",
+      { ...part, id: "other-part", n: part.n + 1, stands: true });
+    expect(other.ok, other.ok ? "" : other.message).toBe(true);
+    const a = await close(r, id, "copywriter", true);
+    expect(a.ok, a.message).toBe(true);
+    expect((await talkOf(r, id)).acted).toBeDefined();
+  });
   it("tells the account manager when the task is cancelled, and places "
     + "it again on the answer", async () => {
     const { r, id } = await refused();
