@@ -6,11 +6,12 @@ import path from 'node:path';
 import { repairField } from '../site-field-repair.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
+import { AR } from '../lib/site-testkit.mjs';
 
 const from = { en: '## Old\n\nThe screens show a calendar.',
-  ar: '## قديم\n\nتعرض الشاشات تقويمًا.' };
+  ar: `## ${AR}\n\n${AR}.` };
 const good = { en: `## Who plans\n\n${'word '.repeat(25).trim()}`,
-  ar: '## من يخطط\n\nمدير تسويق واحد مع تطبيقنا.' };
+  ar: `## ${AR}\n\n${AR} ${AR}.` };
 const PAGES = { envelope: {}, body: { pages: [{ english: from.en,
   arabic: from.ar }] } };
 
