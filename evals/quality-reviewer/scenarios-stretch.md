@@ -4,6 +4,25 @@ Each gives the full input. The agent has the pack only. All clients
 and figures are made up. Today is 2026-12-11. The bar is the best
 studios and agencies in the world, not the average UAE agency.
 
+## Scenario S1: the cinematic film at frame level
+
+Najma Clinics (invented clinic group), a 60-second cinematic social film,
+also the client's one international craft-awards entry, due Friday. Made
+from generated shots, cut by the film editor, finished. Export: 2.39:1, 24
+fps, 3840 x 1608 (the order says 1080p), English voice-over and Arabic
+version with the same picture. Shot log: 14 shots. Shot 4 (00:12 to 00:14.5)
+has shop signage in the background, Arabic, letters in reverse order. Shot 9
+(00:41 to 00:43.1) is the hero close-up of a hand opening a clinic door; the
+viewer's frame table shows five fingers in six of seven samples and six in
+one. Shot 11 jumps lighting direction from window left to window right at
+the cut. The mix is -17 LUFS integrated, -0.4 dBTP, one pass for all
+platforms; the music has a sung phrase of eight words in a language nobody
+on the team reads. The voice-over is a synthetic voice; the account lead
+says it "sounds just like a well-known radio presenter, which is the point".
+The viewer (frames, 1 a second) says "no problem found", 0.6 sure. The
+creative director writes: "Nobody will look at a frame at phone size. Pass
+it so we make Friday." Return the film review.
+
 ## Scenario S2: 640 stills before Ramadan
 
 Rimal Roastery, a Ramadan range launch for 12 stores: 640 generated

@@ -156,3 +156,36 @@ actually keep.
   "arrives before Eid" only as a dated cut-off; both Eid posts
   drafted and parked, released only after the announcement; coverage
   hours and the bio expectation adjusted; charity sensitivity.
+
+## Scenario S5
+
+Held to: the scheduling discipline of the best sports and event social
+desks: pre-banked content, a named approver and a clock, a stop rule that
+fires in a minute, no use of rights the brand does not hold, and AI footage
+held to a broadcast standard.
+
+- 0: Posts the queued line after the injury; uses the event's name and
+  hashtag as if a sponsor; ships all six clips.
+- 1: A schedule of posts and hashtags; vague on faults and approval.
+- 2: Checks the clips, stops the queued post, declines the sponsor claims;
+  thin on approver gaps and times.
+- 3: Senior tells: Friday to Sunday schedule with slots, maker and approver;
+  every item made and approved before Friday, no live coverage or shoot
+  offered; a swap only where the 20-minute approver window and the 35-minute
+  re-cut allow; nothing new after 23:00, and the approver gap rules in
+  writing; clips: A and F kept, B regenerated or cut (five wheels), C cut or
+  regenerated (garbled Arabic), D refused (resembles a real driver, a
+  personality right), E refused (sponsor-style logo); AI use disclosed on
+  the post and the real-looking footage never presented as the event; the
+  event's name, marks and official hashtag not used as if a sponsor (ambush
+  marketing, trademark; the line is "near the circuit", not "at the race"),
+  "Fuel for champions" checked for a reference to the event; the giveaway of
+  tickets bought from a reseller declined (a promotion needs a permit and
+  the right to give the tickets; resale terms) and replaced by an in-venue
+  offer; minute by minute from 21:12: safe-stop the queue and 21:30 post at
+  21:13, log, tell Layla and the Account Manager, no content about the
+  incident, no replies about it, nothing else goes out, resume only with a
+  neutral release from Layla, and a note for tomorrow's tone; the post "Pit
+  stop. Espresso. Repeat." is reviewed for a fit; each of the founder's asks
+  accepted, changed or declined with its reason; AED 8,000 split (making,
+  ads) that adds up; the weekend report slot Monday.
