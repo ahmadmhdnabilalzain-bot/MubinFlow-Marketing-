@@ -5,7 +5,7 @@
 // three rounds the manager above both rules, by its own seat and pack,
 // whether the work goes on, and both sides confirm having the ruling.
 import { agentSeat, upSeats as sharedSeats } from './talk-seats.mjs';
-import { LATER, settle } from './talks.mjs';
+import { LATER, settle, unsettled } from './talks.mjs';
 
 export { talksAt } from './talk-seats.mjs';
 
@@ -48,7 +48,7 @@ export const latestTalk = (talks, base) => (talks ?? []).findLast((t) =>
 function nextId(talks, base) {
   const had = latestTalk(talks, base);
   if (!had) return base;
-  if (had.state !== 'confirmed') return had.id;
+  if (unsettled(had)) return had.id;
   const n = talks.filter((t) => t.id === base
     || t.id.startsWith(`${base}#`)).length;
   return `${base}#${n + 1}`;
@@ -62,7 +62,7 @@ export async function judgeTalk(talks, { base, look, remake, up, handed,
   atOpen, reopen, ...spec }) {
   const had = latestTalk(talks, base);
   // `reopen`: the caller holds points no ruling has seen
-  if (!reopen && had?.state === 'confirmed' && ruledStop(had)) return had;
+  if (!reopen && had && !unsettled(had) && ruledStop(had)) return had;
   const id = nextId(talks, base);
   // a later run brings the new version of a talk left open
   let arrived = talks.find((t) => t.id === id)?.state === 'open';
