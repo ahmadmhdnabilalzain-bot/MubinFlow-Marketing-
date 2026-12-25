@@ -31882,7 +31882,11 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/marketing/tests/marketing/services/judge-flow.test.ts"
+    "packages/marketing/tests/marketing/services/judge-flow.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/talk-b-words",
+     ".test.ts"
+    ]
    ]
   },
   {
@@ -32677,7 +32681,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/talks-a.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "/** One talk for each order that uses the version, so one ",
@@ -32739,6 +32743,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/talks-n.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Why this call must carry `words`: a talk on the asset ",
+    "waits for the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/talks-take-up.ts",
    "rules": 1,
    "kinds": "all",
@@ -32768,13 +32787,10 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/limits/talk-words-written.test.ts",
     [
      "packages/marketing/tests/marketing/services/review-talk-",
      "launch.test.ts"
-    ],
-    [
-     "packages/marketing/tests/marketing/services/review-talk-",
-     "resubmit.test.ts"
     ]
    ]
   },
