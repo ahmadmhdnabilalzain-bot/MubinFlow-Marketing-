@@ -143,3 +143,27 @@ folder exactly. Taking one out of the list was run and turns it red.
   rules-u01, rules-u07, senior-bar, skill-matrix.
 - The knowledge index is out of date at this base, and 39 other
   retrieval questions point at sections that no longer exist.
+
+## Craft maps after the pruning (share 3, 77546bdac4 and later)
+
+Moved, so the map names the new page: the 16 sound pages now in
+`sound-design/library/sound-craft/`, and five renamed pages
+(deck-and-proposal, cut-native-style, service-orders, vendors,
+media-runner-scorecard). Two lines in the operations and
+managing-director maps were re-joined by the pruning and are unwrapped.
+
+Cut, so the expectation is taken out by name in its test:
+
+- f1 email design; f2 promotional products; g3 and g8 negotiation
+  craft; g8 quarterly review; g12 UAE HR administration.
+- h5 T70; m9 T70 and T77; j4 three topics; j5 three topics; j7 sonic
+  logo and signage.
+- m10 T60, and nine film-producer lines named in the test.
+- m15 two logo-designer and thirteen creative-director lines.
+- producer-h6 T37 and T44; sound-craft T32, T55 and T58.
+- f3 source S5310; depth-d1 source S12017.
+
+Map headers keep their first counts; m10 and m15 add the named cut
+lines to the lines listed, so a header cannot drift unnoticed. A
+lowered header and a missing held line were both tried: each turns its
+test red. All landed tests pass.

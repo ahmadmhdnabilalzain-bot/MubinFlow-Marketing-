@@ -63,9 +63,8 @@ test('router item and craft map lines point at the unit', () => {
   assert.match(read(`${PACK}/SKILL.md`), /library\/j4\/index\.md/);
   const map = read('docs/assessment/craft-map/community.md')
     .replace(/\s+/g, ' ');
-  for (const t of ['Roles, ranks and member tiers: held (library/j4/',
-    'Moderator wellbeing and abuse exposure: held (library/j4/',
-    'Community health metrics (activity, retention, contribution): held']) {
-    assert.ok(map.includes(t), t);
-  }
+  // cut (5di): 'Roles, ranks and member tiers', 'Moderator wellbeing and
+  // abuse exposure', 'Community health metrics'
+  for (const t of ['Roles, ranks', 'Moderator wellbeing',
+    'Community health metrics']) assert.ok(!map.includes(t), t);
 });

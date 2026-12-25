@@ -54,8 +54,8 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
   watch sheet
   Filled in L5: `managing-director/library/l5/rival-watch.md`
 - HELD: Build, partner or buy a capability. Lacks: a decision rule with costs,
-  exit and lock-in; acquisition and acqui-hire logic Filled in L5:
-  `managing-director/library/l5/strategy-test.md`
+  exit and lock-in; acquisition and acqui-hire logic
+  Filled in L5: `managing-director/library/l5/strategy-test.md`
 - HELD: Scenario planning and stress tests for the agency ( ). Lacks:
   downside cases for losing the top client, a platform change or a model price
   rise
@@ -63,8 +63,8 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
   `managing-director/scripts/scenario-stress.mjs`
 - HELD: Annual and quarterly agency planning
   (~playbooks/portfolio-management.md). Lacks: an annual plan template with
-  targets, hiring and investment gates Filled in L5:
-  `managing-director/library/l5/annual-plan.md`
+  targets, hiring and investment gates
+  Filled in L5: `managing-director/library/l5/annual-plan.md`
 - HELD: Agency brand strategy and own-site, case-study method ( ). Lacks: how
   the agency markets itself: proof, claims rules, case-study consent
   Filled in L5: `managing-director/library/l5/agency-brand.md`
@@ -217,8 +217,8 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
   (~frameworks/liability-and-insurance.md). Also
   `managing-director/library/g12/continuity-and-security.md` (G12).
 - HELD: Conflicts of interest and category exclusivity. Lacks: a conflict
-  check method and written policy Filled in G12:
-  `managing-director/library/g12/client-due-diligence.md`.
+  check method and written policy
+  Filled in G12: `managing-director/library/g12/client-due-diligence.md`.
 - HELD: Advertising law, regulator map and licences
   (compliance/map-of-regulators.md, compliance/licence-record.md)
 - HELD: Data protection duties (compliance/data-protection.md)

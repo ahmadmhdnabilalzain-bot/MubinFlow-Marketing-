@@ -69,7 +69,8 @@ test('index links every file and the router links the index', () => {
 
 test('the craft map marks the topics held', () => {
   const m = rd('docs/assessment/craft-map/film-producer.md');
-  for (const t of ['T03', 'T12', 'T16', 'T17', 'T30', 'T37', 'T44']) {
+  for (const t of ['T03', 'T12', 'T16', 'T17', 'T30']) {
+    // cut (5di): T37 recce, T44 set safety
     assert.match(m, new RegExp(`- ${t} [^\\n]*: HELD\\.`), t);
   }
 });

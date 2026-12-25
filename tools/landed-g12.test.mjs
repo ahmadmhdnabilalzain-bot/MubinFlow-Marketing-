@@ -140,6 +140,7 @@ test('6 the index links every file and the Router has one item', () => {
 });
 
 test('7 the craft maps mark the topics held with their file', () => {
+  // cut (5di): 'UAE HR administration', we hire nobody
   const want = {
     'managing-director': ['Cash-flow forecasting', 'Client profitability',
       'Valuation and exit', 'UAE corporate tax', 'Funding, banking',
@@ -148,7 +149,7 @@ test('7 the craft maps mark the topics held with their file', () => {
     'operations-manager': ['Prompt, model and evaluation', 'Agent observ',
       'Workflow automation', 'Data backup, restore', 'Password, secrets',
       'Third-party and sub-processor', 'Month-end close',
-      'Accounts payable and receivable', 'UAE HR administration'],
+      'Accounts payable and receivable'],
   };
   for (const [a, topics] of Object.entries(want)) {
     const map = fs.readFileSync(path.join(REPO,

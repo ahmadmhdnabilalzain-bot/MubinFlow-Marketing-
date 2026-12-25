@@ -18,8 +18,8 @@ const UNITS = [{
   ran: ['exr-aovs-cryptomatte', 'compositing-colour-viewing',
     'film-defects-repair', 'glow-bloom-flare'],
   playbook: 'playbook-finish-pass',
-  held: ['T03', 'T06', 'T36', 'T44', 'T55', 'T70', 'T71', 'T73', 'T74',
-    'T77', 'T81'],
+  held: ['T03', 'T06', 'T36', 'T44', 'T55', 'T71', 'T73', 'T74',
+    'T81'], // cut (5di): T70 (Nuke), T77 (ComfyUI)
   map: 'compositing', scripts: ['exr-id'],
 }];
 

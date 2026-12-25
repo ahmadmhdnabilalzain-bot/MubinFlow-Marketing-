@@ -131,12 +131,12 @@ test('the index links every file and the router has one item', () => {
 
 test('the craft map marks the topics held with their files', () => {
   const map = read('docs/assessment/craft-map/graphic-designer.md');
+  // cut (5di): 'Email and HTML newsletter design'
   for (const topic of ['Retouching and image editing technique',
     'Illustration styles and commissioning',
     'Iconography and pictogram systems',
     'Mockups and product rendering',
     'Presentation and slide design',
-    'Email and HTML newsletter design',
     'Stickers, emoji and messaging assets',
     'Open-source suite (Inkscape, Krita, GIMP, Scribus)']) {
     const i = map.indexOf(`- ${topic}`);
