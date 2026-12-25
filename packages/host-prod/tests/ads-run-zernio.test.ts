@@ -20,7 +20,7 @@ const T0 = Date.parse("2026-12-01T09:00:00.000Z");
 const at = (h: number) => new Date(T0 + h * 3_600_000).toISOString();
 const FIELDS = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };

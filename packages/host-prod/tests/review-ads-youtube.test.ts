@@ -57,7 +57,7 @@ describe("a business name longer than the ad shows", () => {
     await adsFormStore(h.db, h.time.iso).save(CLIENT, "o-1", {
       platforms: [{ platform: x, adAccount: null }], goal: "visits",
       emirates: ["dubai"], languages: ["english"],
-      monthlyAdBudgetAed: 9000, tier: null, accounts: {
+      monthlyAdBudgetAed: 9000, accounts: {
         "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
         "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
         "youtube-own": "yes",

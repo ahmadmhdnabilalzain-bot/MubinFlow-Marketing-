@@ -16,7 +16,7 @@ const OK = { "snapchat-profile": UUID, "linkedin-page": "107655573",
 const form = (platforms: string[], extra: object = {}) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
   goal: "visits", emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 9000, tier: null, accounts: OK, ...extra });
+  monthlyAdBudgetAed: 9000, accounts: OK, ...extra });
 const why = (f: unknown) => {
   const r = parseMarketingAdsForm(f);
   return r.ok ? "" : r.why;

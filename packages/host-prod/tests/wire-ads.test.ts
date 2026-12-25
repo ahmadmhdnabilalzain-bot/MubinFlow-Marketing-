@@ -20,7 +20,7 @@ const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"],
   languages: ["english", "modern-standard-arabic"],
-  monthlyAdBudgetAed: 3000, tier: null,
+  monthlyAdBudgetAed: 3000,
   accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };

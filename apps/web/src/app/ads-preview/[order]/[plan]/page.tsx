@@ -119,8 +119,8 @@ export default async function AdsPreview({ params, searchParams }: {
       <Button type="submit" data-testid="approve-money">
         {t("approveMoney", { total: v.plan.totalAed })}</Button></form>
       : <p className={SM} data-testid="money-wait">{t("moneyWait")}</p>}
-    {causes.closed || !v.plan.platforms.some((p) =>
-      causes.watched.includes(p.platform)) ? null : <CauseForm view={causes} lang={lang}
+    {causes.closed || !v.plan.platforms.some((p) => causes.watched
+      .includes(p.platform)) ? null : <CauseForm view={causes} lang={lang}
       order={order} plan={plan} platforms={v.plan.platforms.map((p) =>
         ({ id: p.platform, label: name(p.platform) }))} />}
   </div>;

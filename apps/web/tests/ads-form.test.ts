@@ -30,7 +30,7 @@ function form(o: Record<string, string | string[]> = {}) {
     platform: ["meta", "google"], "account-meta": "act_2002",
     "meta-page": "yes", goal: "bookings", emirate: ["dubai", "abu-dhabi"],
     language: ["modern-standard-arabic", "english"], budget: "6,000",
-    tier: "", "lead-page": "100200300", "lead-form": "400500600",
+    "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire", ...o };
   for (const [k, v] of Object.entries(d)) {
     for (const x of Array.isArray(v) ? v : [v]) f.append(k, x);
@@ -56,12 +56,12 @@ describe("the form's fields", () => {
     expect(r).toMatchObject({ ok: true, input: {
       platforms: [{ platform: "meta", adAccount: "act_2002" },
         { platform: "google", adAccount: null }],
-      goal: "bookings", monthlyAdBudgetAed: 6000, tier: null } });
+      goal: "bookings", monthlyAdBudgetAed: 6000 } });
   });
   it("refuse a word that is not a choice, or a budget not whole", () => {
     for (const o of [{ goal: "fame" }, { emirate: ["riyadh"] },
       { language: ["klingon"] }, { budget: "12.5" }, { budget: "" },
-      { platform: [] }, { tier: "gold" }]) {
+      { platform: [] }]) {
       const r = parseMarketingAdsForm(marketingAdsFormFields(form(o)));
       expect(r.ok).toBe(false);
     }
@@ -75,7 +75,6 @@ describe("the server action", () => {
     const r = (await s.read("ord-1"))!;
     expect(r.client).toBe("kestrel-bakery");
     expect(r.adBudget).toEqual({ monthlyAed: 6000, paidTo: "platforms" });
-    expect(r.package).toEqual({ tier: null, price: null });
     expect(r.emirates).toEqual(["dubai", "abu-dhabi"]);
   });
   it("keeps one record when the form is saved again", async () => {

@@ -26,7 +26,7 @@ export const FILL_THE_FORM = "Your ads order needs its form first: the "
 /** A saved form as the fields that would save it again. */
 const fieldsOf = (f: MarketingAdsForm) => ({ platforms: f.platforms,
   goal: f.goal, emirates: f.emirates, languages: f.languages,
-  monthlyAdBudgetAed: f.adBudget.monthlyAed, tier: f.package.tier,
+  monthlyAdBudgetAed: f.adBudget.monthlyAed,
   destination: f.destination ?? null,
   ...(f.accounts ? { accounts: f.accounts } : {}) });
 

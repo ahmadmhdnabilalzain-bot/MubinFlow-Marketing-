@@ -11,7 +11,6 @@ export const ADS_GOAL_PLATFORMS = {
   enquiries: ["meta", "google"],
   bookings: ["meta", "google"],
   sales: ["google"],
-  installs: [],
   followers: ["meta", "tiktok", "snapchat", "linkedin", "x"],
   visits: ["meta", "tiktok", "google", "youtube", "snapchat",
     "linkedin", "x", "reddit"],
@@ -21,8 +20,7 @@ export const ADS_GOAL_PLATFORMS = {
 
 const GOAL: Record<string, string> = { enquiries: "Enquiries",
   sales: "Sales", visits: "Visits", followers: "Followers",
-  bookings: "Bookings", installs: "App installs",
-  awareness: "Awareness" };
+  bookings: "Bookings", awareness: "Awareness" };
 
 /** Why the ticked platforms cannot run this goal, or nothing. */
 export function adsGoalRefusal(goal: string,

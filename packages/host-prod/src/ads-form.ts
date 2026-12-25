@@ -50,7 +50,6 @@ AdsFormStore {
         goal: i.goal, emirates: i.emirates, languages: i.languages,
         adBudget: { monthlyAed: i.monthlyAdBudgetAed,
           paidTo: "platforms" },
-        package: { tier: i.tier, price: null },
         ...(i.destination ? { destination: i.destination } : {}),
         ...(i.accounts ? { accounts: i.accounts } : {}) });
       const body = JSON.stringify(record);

@@ -10,8 +10,8 @@ const FORM = { order: "o-1", client: "c-1", savedAt: "2026-12-20",
   platforms: [{ platform: "meta", adAccount: null },
     { platform: "tiktok", adAccount: null }], goal: "enquiries",
   emirates: ["dubai"], languages: ["english"],
-  adBudget: { monthlyAed: 6000, paidTo: "platforms" },
-  package: { tier: null, price: null } } as unknown as MarketingAdsForm;
+  adBudget: { monthlyAed: 6000, paidTo: "platforms" } } as unknown as
+  MarketingAdsForm;
 
 const ROWS: LinkedAccount[] = [
   { accountId: "m1", platform: "metaads", username: "bakery",

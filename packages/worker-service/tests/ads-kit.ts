@@ -20,8 +20,7 @@ export const FORM: MarketingAdsForm = { order: ORDER, client: C,
   languages: ["english", "emirati-arabic"],
   platforms: [{ platform: "meta", adAccount: "act_1" },
     { platform: "tiktok", adAccount: null }],
-  adBudget: { monthlyAed: 12001, paidTo: "platforms" },
-  package: { tier: null, price: null } };
+  adBudget: { monthlyAed: 12001, paidTo: "platforms" } };
 
 export const own = (platform: AdsPlatform): AdsLinked => ({ platform,
   accountId: `${platform}-1`, username: "bakery", owned: true });

@@ -27770,8 +27770,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-youtube-order.test.ts",
-    "packages/host-prod/tests/google-ads-review.test.ts"
+    "packages/host-prod/tests/ads-door.test.ts",
+    "packages/host-prod/tests/ads-youtube-order.test.ts"
    ]
   },
   {
@@ -43446,6 +43446,19 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/ads-bid.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// paid, so it is asked twice at most until somebody acts, ",
+    "and an answer"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-bid.test.ts"
    ]
   },
   {

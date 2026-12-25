@@ -20,7 +20,7 @@ const FOLLOW: Platform[] = ["meta", "tiktok", "snapchat", "linkedin", "x"];
 /** The platforms that can run each goal; every other pair is refused. */
 const CAN: Record<Goal, Platform[]> = {
   enquiries: ["meta", "google"], bookings: ["meta", "google"],
-  sales: ["google"], installs: [],
+  sales: ["google"],
   followers: FOLLOW, visits: [...FOLLOW, "reddit", "google", "youtube"],
   // YouTube bids for clicks only, so it is not sold for awareness
   awareness: [...FOLLOW, "reddit", "google"] };
@@ -32,7 +32,7 @@ const FORM_DESTINATION = { kind: "instant-form", pageId: "100200300",
 const fields = (goal: Goal, platforms: Platform[]) => ({
   platforms: platforms.map((platform) => ({ platform, adAccount: null })),
   goal, emirates: ["dubai"], languages: ["english"],
-  monthlyAdBudgetAed: 6000, tier: null, accounts: {
+  monthlyAdBudgetAed: 6000, accounts: {
     "snapchat-profile": "0f8fad5b-d9cb-469f-a165-70867728950e",
     "linkedin-page": "107655573", "linkedin-admin": "yes",
     "reddit-pixel": "yes", "reddit-profile": "yes", "meta-page": "yes",
@@ -48,7 +48,6 @@ const record = (goal: Goal, p: Platform): MarketingAdsForm => ({
   platforms: [{ platform: p, adAccount: null }], goal,
   emirates: ["dubai"], languages: ["english"],
   adBudget: { monthlyAed: 6000, paidTo: "platforms" },
-  package: { tier: null, price: null },
   destination: FORM_DESTINATION,
   accounts: { "youtube-film": "https://youtu.be/dQw4w9WgXcQ",
     "youtube-own": "yes",
@@ -98,9 +97,6 @@ describe("goal by platform", () => {
     const r = parseMarketingAdsForm(fields("sales", ["tiktok", "meta"]));
     expect(r).toMatchObject({ ok: false, why: expect.stringContaining(
       "TikTok, Facebook and Instagram cannot run ads for Sales") });
-    expect(parseMarketingAdsForm(fields("installs", ["google"])))
-      .toMatchObject({ ok: false, why: expect.stringContaining(
-        "no platform can run ads for App installs yet") });
   });
 
   it("takes no money for a saved pair that cannot run", async () => {
