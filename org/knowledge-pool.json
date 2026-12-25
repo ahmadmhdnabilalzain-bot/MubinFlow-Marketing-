@@ -700,11 +700,11 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884559
+   "bytes": 12884575
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846431
+   "bytes": 13843612
   },
   "website/craft": {
    "files": 1722,
@@ -716,7 +716,7 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10522998
+   "bytes": 10522520
   },
   "seo-geo/craft": {
    "files": 945,
@@ -724,11 +724,11 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11166908
+   "bytes": 11166087
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173372
+   "bytes": 10172894
   },
   "website/order-steps": {
    "files": 61,
@@ -760,11 +760,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432645
+   "bytes": 5432661
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491046
+   "bytes": 4488211
   },
   "social-content/rules": {
    "files": 34,
@@ -11964,9 +11964,9 @@
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "78852c90fe8b6135",
+     "18325d7f8ac771a4",
      "craft",
-     20856
+     20845
     ],
     "skill-matrix-ppc-specialist.md": [
      "Skill matrix: the PPC specialist",
@@ -35218,9 +35218,9 @@
      "ceilings-ads.md": [
       "Paid delivery ceilings",
       "Verified: 2026-12-14",
-      "aaf59c66f06dae15",
+      "07140961155ba801",
       "craft",
-      5608
+      5276
      ],
      "display-banners.md": [
       "Display banners and HTML5",
@@ -35416,9 +35416,9 @@
      "pinterest-threads.md": [
       "Pinterest and Threads",
       "Verified: 2026-12-14",
-      "08496ff0e26aaf4b",
+      "619d3e0c4ad8f844",
       "craft",
-      3985
+      3507
      ],
      "snapchat.md": [
       "Snapchat: Snaps, Spotlight, public profile",
@@ -35487,9 +35487,9 @@
     "sources.md": [
      "Sources",
      "Service (SMS)",
-     "2bcb783e6f321ebd",
+     "5b676290a715507e",
      "studies",
-     98322
+     98338
     ]
    },
    "ppc-specialist": {
@@ -36108,9 +36108,9 @@
       "index.md": [
        "Google settings and other-channel references: i...",
        "Read this file to find the right reference. Old...",
-       "df13485f6fa5b33d",
+       "fe4493327106069c",
        "studies",
-       2317
+       2292
       ],
       "linkedin-reference.md": [
        "LinkedIn Campaign Manager: formats, forms, bidd...",
@@ -36157,16 +36157,9 @@
       "other-channel-test-brief.md": [
        "Playbook: pick and brief a test on a second-wav...",
        "Trigger: a client or the plan names TikTok, Sna...",
-       "c43154bf6a05b37c",
+       "7e0fbd8540640376",
        "studies",
-       2824
-      ],
-      "pinterest-x-reddit.md": [
-       "Pinterest, X and Reddit ads: what each is for a...",
-       "Use when a brief names Pinterest, X (formerly T...",
-       "e76e5130388acb16",
-       "studies",
-       5127
+       2743
       ],
       "rsa-assets-and-ad-strength.md": [
        "Responsive search ads: assets, pinning and ad s...",
@@ -36195,6 +36188,13 @@
        "6e3eb0a054b85fae",
        "studies",
        4182
+      ],
+      "x-reddit.md": [
+       "X and Reddit ads: what each is for and how to s...",
+       "Use when a brief names X (formerly Twitter) or...",
+       "b2551c7a67b4840a",
+       "studies",
+       3433
       ]
      },
      "m17": {
@@ -36534,9 +36534,9 @@
     "sources.md": [
      "Sources",
      "no ranking of eight website events, no value se...",
-     "527a80b83d1860f2",
+     "c63e2a2738e6f198",
      "studies",
-     120692
+     119657
     ],
     "templates": {
      "assessment-paid.md": [

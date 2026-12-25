@@ -20554,21 +20554,6 @@
    ]
   },
   {
-   "id": "packages/connect-pinterest/src/ads-write.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** Lowers the budget or the total; never raises, never ",
-    "changes kind. */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/connect-pinterest/src/call.ts",
    "rules": 3,
    "kinds": "all",
@@ -27836,10 +27821,11 @@
   },
   {
    "id": "packages/host-prod/src/ads-assets.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// media only: a licence scan or a document is never an ad"
+    "// media only: a licence scan or a document is never an ad ",
+    "⏎ // a Reddit film needs a thumbnail, which we do not hold"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27933,23 +27919,39 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-run-zernio.test.ts",
-    "packages/host-prod/tests/ads-stop.test.ts"
+    "packages/host-prod/tests/ads-platforms.test.ts",
+    "packages/host-prod/tests/ads-run-zernio.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/ads-zernio-parts.ts",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "/** Meta's button by goal, never \"Learn more\"; else ",
+    "\"Contact us\". */ ⏎ * film needs a thumbnail, which we do ",
+    "not hold: pictures only. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
    "id": "packages/host-prod/src/ads-zernio-port.ts",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "* sent again only well inside that, never after. ",
-    "[judgment] */ ⏎ /** Meta's button by goal, never \"Learn ",
-    "more\"; else \"Contact us\". */"
+    "[judgment] */ ⏎ * is searched first, and only when it ",
+    "holds no such campaign is it sent"
    ],
    "check": "code",
    "evidence": [
-    "packages/host-prod/tests/ads-zernio-port.test.ts",
-    "packages/host-prod/tests/ads-zernio-search.test.ts"
+    "packages/host-prod/tests/ads-new-writers.test.ts",
+    "packages/host-prod/tests/ads-platforms.test.ts"
    ]
   },
   {
@@ -27960,11 +27962,9 @@
     "/** The words sent: every language the client chose, never ",
     "fewer (5bf);"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/ads-platforms.test.ts"
    ]
   },
   {
@@ -92238,22 +92238,6 @@
    ]
   },
   {
-   "id": "skills/ppc-specialist/library/l2/pinterest-x-reddit.md",
-   "rules": 3,
-   "kinds": "social-campaigns",
-   "words": [
-    "Decision rule: add one of these only when the audience is ",
-    "proven ⏎ collection, lead gen and dynamic product ads; at ",
-    "least two creatives per ad"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/ppc-specialist/library/l2/rsa-assets-and-ad-strength.md",
    "rules": 7,
    "kinds": "social-campaigns",
@@ -92306,6 +92290,22 @@
    "words": [
     "times the daily minimum [S9136]. Campaign budget must not ",
     "be lower ⏎ at least 10 times [S9138]."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/ppc-specialist/library/l2/x-reddit.md",
+   "rules": 3,
+   "kinds": "social-campaigns",
+   "words": [
+    "Decision rule: add one of these only when the audience is ",
+    "proven ⏎ collection, lead gen and dynamic product ads; at ",
+    "least two creatives per ad"
    ],
    "check": "review",
    "reasonKey": "guidance",

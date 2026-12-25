@@ -286,7 +286,7 @@ tools:
       required:[type,spec],additionalProperties: false},{type: object,
       properties:{type:{type: string,const: boost},post: *s30,platform:
       &s39 {type: string,enum:[meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads,pinterest-ads]},amount: *s34,days: *s4},required:[type,
+      snapchat-ads,x-ads,reddit-ads]},amount: *s34,days: *s4},required:[type,
       post,platform,amount,days],additionalProperties: false},{type: object,
       properties:{type:{type: string,const: activate},campaign: *s30,total:
       *s34},required:[type,campaign,total],additionalProperties: false},{type:
@@ -413,7 +413,7 @@ tools:
     input_schema: {type: object,properties:{client: *s50,platform: &s54 {type:
       string,enum:[instagram,facebook,tiktok,x,youtube,linkedin,snapchat,*s52,
       threads,pinterest,meta-ads,tiktok-ads,google-ads,linkedin-ads,
-      snapchat-ads,x-ads,pinterest-ads,google-analytics,search-console,
+      snapchat-ads,x-ads,reddit-ads,google-analytics,search-console,
       tag-manager]},tier:{type: string,enum:[lean,standard,ambitious]},
       postsPerWeek:{minItems: 1,maxItems: 7,type: array,items:{type: object,
       properties:{kind:{type: string,enum:[reel,video,short,image,carousel,

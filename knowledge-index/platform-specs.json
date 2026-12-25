@@ -149,7 +149,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d9463a51a0",
+   "hash":"5e55344699",
    "tags":[
    "support","title","published","help","https","publisher","tier",
    "retrieved"
@@ -539,9 +539,9 @@
   ]},
   {"file":
    "ceilings-ads.md",
-   "hash":"7107974cd0",
+   "hash":"06b194b7be",
    "tags":[
-   "size","block","pages","recommended","video","ceilings","accepts",
+   "size","pages","block","recommended","ceilings","video","accepts",
    "image"
   ],"sections":[
    [1,1,"Paid delivery ceilings"],
@@ -550,11 +550,10 @@
    [44,2,"Google ads ([accepts](google-ads.md))"],
    [58,2,"LinkedIn ads ([accepts](linkedin-ads.md))"],
    [72,2,"TikTok and Snapchat ads ([accepts](tiktok-snap-ads.md))"],
-   [82,2,"Pinterest ads ([accepts](../organic/pinterest-threads.m…"],
-   [88,2,"Display banners ([accepts](display-banners.md))"],
-   [97,2,"Choosing"],
-   [104,2,"Traps"],
-   [108,2,"Read log 2026-12-14"]
+   [82,2,"Display banners ([accepts](display-banners.md))"],
+   [91,2,"Choosing"],
+   [98,2,"Traps"],
+   [102,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "display-banners.md",
@@ -969,19 +968,18 @@
   ]},
   {"file":
    "pinterest-threads.md",
-   "hash":"d0146613f3",
+   "hash":"e3ea170b0b",
    "tags":[
-   "pinterest","post","video","characters","seconds","text","threads",
-   "counting"
+   "post","pinterest","characters","text","threads","counting","video",
+   "arabic"
   ],"sections":[
    [1,1,"Pinterest and Threads"],
    [5,2,"Pinterest image Pins [S33]"],
    [21,2,"Pinterest video Pins [S33]"],
-   [27,2,"Pinterest ads in brief [S34]"],
-   [37,2,"Threads [S36]"],
-   [57,2,"Traps"],
-   [69,2,"Choosing"],
-   [79,2,"Read log 2026-12-14"]
+   [27,2,"Threads [S36]"],
+   [47,2,"Traps"],
+   [59,2,"Choosing"],
+   [69,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "snapchat.md",
