@@ -1,12 +1,12 @@
 // Checks that unit J4 landed (LEDGER 4gt, 4gw, 4gx): owned communities
-// and moderator operations in community-manager/library/j4.
+// and moderator operations in community/library/j4.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { run } from
-  '../skills/community-manager/scripts/community-health.mjs';
+  '../skills/community/scripts/community-health.mjs';
 
-const PACK = 'skills/community-manager';
+const PACK = 'skills/community';
 const LIB = `${PACK}/library/j4`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['community-purpose-and-models', 'platform-choice',
@@ -17,7 +17,7 @@ const FRAMEWORKS = ['community-purpose-and-models', 'platform-choice',
 const PLAYBOOKS = ['playbook-launch-an-owned-community',
   'playbook-run-a-moderator-team'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
-const Q = 'evals/community-manager/j4-questions.md';
+const Q = 'evals/community/j4-questions.md';
 
 test('every topic has a file and the index links it', () => {
   const idx = read(`${LIB}/index.md`);

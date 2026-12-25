@@ -94,7 +94,7 @@ test('6 the script and its test run and pass', () => {
   const env = { ...process.env };
   delete env.NODE_TEST_CONTEXT;
   const out = execFileSync('node', ['--test',
-    'skills/costing-analyst/scripts/price-research.test.mjs'],
+    'skills/costing/scripts/price-research.test.mjs'],
   { cwd: ROOT, encoding: 'utf8', env });
   assert.ok(/# fail 0/.test(out));
   const n = [...rd(...CA, 'scripts', 'price-research.test.mjs')

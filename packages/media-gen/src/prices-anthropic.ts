@@ -1,6 +1,6 @@
 // Claude prices for the usage gateway: the floor-guidelines seats run on
 // Claude (LEDGER 4mu). Plain input and output, as the rate card in
-// skills/costing-analyst/frameworks/rate-card.md holds them (read
+// skills/costing/frameworks/rate-card.md holds them (read
 // 2026-12-14, and again 2026-12-20, the figures unchanged). A dollar
 // per million tokens is the same number as micros
 // per token.

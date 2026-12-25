@@ -7,7 +7,7 @@ export async function pickVoice({ o, rows, want }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
   const { claudeAsk } = await import('./claude-ask.mjs');
   const ask = o.ask ?? ((c) => withUsage({ job: o.job,
-    step: `social-film-${c.step}`, role: 'media-generation',
+    step: `social-film-${c.step}`, role: 'generation-specialist',
     service: 'social-content', root: o.jobsRoot }, () => claudeAsk(c)));
   const lines = rows.map((v) => JSON.stringify({ voice_id: v.voice_id,
     name: v.name, age: v.age, gender: v.gender, accent: v.accent,

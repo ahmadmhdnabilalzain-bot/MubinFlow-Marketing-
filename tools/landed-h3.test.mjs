@@ -7,12 +7,12 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { checkTags, contrast, parseColour } from
-  '../skills/colourist/scripts/colour-check.mjs';
+  '../skills/colour-grading/scripts/colour-check.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/colourist';
+const PACK = 'skills/colour-grading';
 const LIB = path.join(PACK, 'library/h3');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -102,7 +102,7 @@ test('the script and its test exist and the script judges a limit', () => {
 });
 
 test('at least 30 questions: a third expert, 6 selection, all keyed', () => {
-  const dir = 'evals/colourist';
+  const dir = 'evals/colour-grading';
   const files = fs.readdirSync(dir).filter((f) =>
     /^h3-questions(-\d)?\.md$/.test(f));
   assert.ok(files.length >= 1);

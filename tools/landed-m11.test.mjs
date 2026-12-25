@@ -6,14 +6,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { choose }
-  from '../skills/community-manager/scripts/channel-chooser.mjs';
+  from '../skills/community/scripts/channel-chooser.mjs';
 import { capacity }
   from '../skills/account-manager/scripts/capacity-check.mjs';
 import { clock }
   from '../skills/account-manager/scripts/approval-clock.mjs';
 
 const read = (p) => fs.readFileSync(p, 'utf8');
-const CM = 'skills/community-manager';
+const CM = 'skills/community';
 const AM = 'skills/account-manager';
 const cmFiles = ['posts-pins-and-starters', 'comment-section-tactics',
   'content-formats', 'creators-and-ambassadors-inside',
@@ -63,7 +63,7 @@ test('sources S11000 to S11003 are registered', () => {
 });
 
 test('30 or more questions, a third expert, 8 or more selection', () => {
-  const qs = read('evals/community-manager/m11-questions.md')
+  const qs = read('evals/community/m11-questions.md')
     + read('evals/account-manager/m11-questions.md');
   const heads = qs.match(/^### Q\d+.*$/gm);
   assert.ok(heads.length >= 30, `${heads.length}`);

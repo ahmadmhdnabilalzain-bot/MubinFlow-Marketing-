@@ -69,7 +69,7 @@ test('a test run with the real relay is refused before it sends',
     const root = temp();
     writeCap(jobDir(root, 'INT-watch'), 1);
     await assert.rejects(withUsage({ job: 'INT-watch', step: 'motion-notes',
-      role: 'motion-notes', service: 'social-content', root },
+      role: 'film-editor', use: 'video-notes', service: 'social-content', root },
     () => gatedFetch(`${GEMINI_V1BETA}/models/gemini-3.8-flash:`
       + 'generateContent', { method: 'POST', body: JSON.stringify({
       contents: [{ parts: [{ text: 'hello' }] }] }) })),
@@ -79,7 +79,7 @@ test('a test run with the real relay is refused before it sends',
 test('5au: each study watch is refused before anything is sent', async () => {
   assert.throws(() => assertStudyWatch(), FilmWatchHeld);
   await assert.rejects(falAsk(Buffer.from('v'), 'video/mp4', 'watch',
-    { job: 'INT-x', role: 'motion-notes', service: 'social-content',
+    { job: 'INT-x', role: 'film-editor', use: 'video-notes', service: 'social-content',
       root: temp() }), FilmWatchHeld);
 });
 

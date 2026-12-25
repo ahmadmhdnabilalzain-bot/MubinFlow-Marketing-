@@ -10,12 +10,12 @@ const PACKS = [
 ].map((p) => `skills/${p}`);
 const DOCS = [
   'docs/standards/fixture-clients.md',
-  'docs/standards/skill-matrix-sound-designer.md',
+  'docs/standards/skill-matrix-sound-design.md',
   'docs/standards/video-sheets.md',
 ];
 const SKIP = new Set([
   'skills/social-media-manager/owner-terms.md',
-  'skills/sound-designer/owner-terms.md',
+  'skills/sound-design/owner-terms.md',
 ]);
 
 function walk(rel, out = []) {
@@ -94,7 +94,7 @@ test('the 11 platform playbooks link the Arabic register file', () => {
 });
 
 test('the reply window figure is stated once, in the community skill', () => {
-  const dir = 'skills/community-manager/playbooks';
+  const dir = 'skills/community/playbooks';
   const names = [
     'triage-the-shift.md', 'write-reply-sets-and-holding-line.md',
   ];
@@ -104,7 +104,7 @@ test('the reply window figure is stated once, in the community skill', () => {
     assert.match(t, /SKILL\.md#operating-principles/, f);
   }
   const s = fs.readFileSync(
-    path.join(ROOT, 'skills/community-manager/SKILL.md'), 'utf8');
+    path.join(ROOT, 'skills/community/SKILL.md'), 'utf8');
   assert.match(s, /reply window is 15 minutes/);
   assert.match(s, /Owner rule \(4gj, 4hq, 4hr, 4uo\)/);
 });

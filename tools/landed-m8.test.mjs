@@ -5,12 +5,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkCube } from '../skills/colourist/scripts/lut-check.mjs';
+import { checkCube } from '../skills/colour-grading/scripts/lut-check.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/colourist';
+const PACK = 'skills/colour-grading';
 const LIB = path.join(PACK, 'library/m8');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const lib = (n) => read(path.join(LIB, `${n}.md`));
@@ -22,8 +22,8 @@ const REFERENCE = ['resolve-node-tree', 'resolve-studio-colour-tools',
 const OTHER = ['playbook-grade-handoff-and-qc',
   'example-rimal-recut-handoff'];
 const ALL = [...REFERENCE, ...OTHER];
-const QFILES = ['evals/colourist/m8-questions.md',
-  'evals/colourist/m8-questions-2.md'];
+const QFILES = ['evals/colour-grading/m8-questions.md',
+  'evals/colour-grading/m8-questions-2.md'];
 const TOPICS = ['T19', 'T52', 'T53', 'T55', 'T56', 'T58', 'T59', 'T60',
   'T61', 'T63', 'T76'];
 

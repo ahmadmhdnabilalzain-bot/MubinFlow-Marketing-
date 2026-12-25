@@ -61,7 +61,7 @@ test('an eval without the old-card refusal or the naming case fails', () => {
 });
 
 test('a missing eval file fails', () => {
-  const f = 'evals/business-kit-designer/scenarios-senior.md';
+  const f = 'evals/business-kit/scenarios-senior.md';
   const fault = seniorBarProblems((p) => (p === f ? undefined : real(p)));
   assert.ok(fault.some((m) => m.includes('business-kit-designer')));
 });

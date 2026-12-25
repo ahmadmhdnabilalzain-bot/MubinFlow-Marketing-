@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DIR = path.join(ROOT, 'skills/costing-analyst');
+const DIR = path.join(ROOT, 'skills/costing');
 
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(
   (e) => e.isDirectory() ? walk(path.join(d, e.name))

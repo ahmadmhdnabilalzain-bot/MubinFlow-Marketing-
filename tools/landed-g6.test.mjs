@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { runScriptTests } from './lib/script-test.mjs';
 
-const PACK = "skills/crm-email-specialist";
+const PACK = "skills/crm-email";
 const LIB = `${PACK}/library/g6`;
 const read = (p) => readFileSync(p, "utf8");
 const TOPICS = ["email-client-rendering", "mjml-build", "rtl-email-build",
@@ -78,7 +78,7 @@ test("4 script and its test pass", () => {
 
 test("5 at least 30 questions, a third expert, 6 selection", () => {
   const qs = ["g6-questions.md", "g6-questions-2.md"]
-    .map((f) => read(`evals/crm-email-specialist/${f}`)).join("\n");
+    .map((f) => read(`evals/crm-email/${f}`)).join("\n");
   const heads = qs.match(/^### G6-Q\d+ \((basic|expert|selection)\)/gm);
   assert.ok(heads.length >= 30, `only ${heads.length} questions`);
   const n = (w) => heads.filter((h) => h.includes(`(${w})`)).length;

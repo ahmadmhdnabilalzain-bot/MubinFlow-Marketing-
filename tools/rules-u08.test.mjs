@@ -195,7 +195,7 @@ const OTHER = new RegExp('\\b(Saudi|KSA|Riyadh|Jeddah|Oman|Muscat|Qatar|Doha'
 const LEGACY = {
   // A studied site's footer; frozen until the floor step reruns (4ua).
   'skills/web-developer/library/floor/construction.md': 1,
-  'skills/costing-analyst/library/g5/talent-usage-and-buyouts.md': 2,
+  'skills/costing/library/g5/talent-usage-and-buyouts.md': 2,
   'skills/creative-director/SKILL.md': 1,
   'skills/creative-director/frameworks/scope-and-automated-review.md': 2,
   'skills/film-producer/SKILL.md': 3, 'skills/film-producer/uae.md': 1,
@@ -205,7 +205,7 @@ const LEGACY = {
   'skills/gulf-reader/library/l10/usage-check-recipes.md': 5,
   'skills/marketing-analyst/SKILL.md': 2,
   'skills/marketing-strategist/uae.md': 1, 'skills/ppc-specialist/SKILL.md': 2,
-  'skills/trend-analyst/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
+  'skills/trends/SKILL.md': 2, 'skills/uae-market/SKILL.md': 6,
   'skills/uae-market/scope.md': 1,
 };
 export function countryGrowth(counts, legacy) {

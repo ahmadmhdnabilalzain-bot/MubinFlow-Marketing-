@@ -156,7 +156,7 @@ test('voiceOf: no sound gives null and sends nothing; a film with '
   const job = jobDir(root, 'INT-fal-scribe-test');
   fs.mkdirSync(job, { recursive: true });
   writeCap(job, 1);
-  const ctx = { job: 'INT-fal-scribe-test', step: 't', role: 'motion-notes',
+  const ctx = { job: 'INT-fal-scribe-test', step: 't', role: 'film-editor', use: 'video-notes',
     root };
   const seen = [];
   const real = globalThis.fetch;

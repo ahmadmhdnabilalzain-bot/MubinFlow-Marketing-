@@ -3,7 +3,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 
-const PACK = "skills/crm-email-specialist";
+const PACK = "skills/crm-email";
 const LIB = `${PACK}/library/e3`;
 const read = (p) => readFileSync(p, "utf8");
 const TOPICS = ["arabic-merge-fields", "language-preference",
@@ -49,7 +49,7 @@ test("router item exists and SKILL.md stays within 250 lines", () => {
 });
 
 test("evals hold 30 questions, selection and expert depth", () => {
-  const s = read("evals/crm-email-specialist/e3-questions.md");
+  const s = read("evals/crm-email/e3-questions.md");
   const n = (s.match(/^### E3-Q\d+/gm) || []).length;
   assert.ok(n >= 30, `${n} questions`);
   assert.ok((s.match(/\(selection\)/g) || []).length >= 6);

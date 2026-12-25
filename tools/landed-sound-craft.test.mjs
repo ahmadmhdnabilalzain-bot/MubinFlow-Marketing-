@@ -5,13 +5,13 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { tailAtNext } from
-  '../skills/sound-designer/scripts/mix-space.mjs';
+  '../skills/sound-design/scripts/mix-space.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const PACK = path.join(ROOT, 'skills/sound-designer');
+const PACK = path.join(ROOT, 'skills/sound-design');
 const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
-const pack = (p) => read(`skills/sound-designer/${p}`);
+const pack = (p) => read(`skills/sound-design/${p}`);
 
 const PLAYBOOKS = ['adr-session', 'dialogue-premix',
   'spectral-repair-and-restoration',
@@ -65,7 +65,7 @@ test('4: the script and its test exist and agree', () => {
 });
 
 test('5: 30+ keyed questions, a third expert, 6+ selection', () => {
-  const dir = path.join(ROOT, 'evals/sound-designer');
+  const dir = path.join(ROOT, 'evals/sound-design');
   const files = fs.readdirSync(dir).filter((f) =>
     f.startsWith('sound-craft-questions'));
   let n = 0; let expert = 0; let sel = 0;

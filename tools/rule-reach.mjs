@@ -18,7 +18,7 @@ const judge = (action) => ({ role: "judge", actions: [action],
 /** Piece -> its service and its maker, writer and judge seats. */
 export const PIECES = {
   film: { service: "social-content", seats: [
-    seat("media-generation", "film-shot"),
+    seat("generation-specialist", "film-shot"),
     seat("social-media-manager", "film-script"), judge("film-shot")] },
   carousel: { service: "social-content", seats: [
     seat("graphic-designer", "carousel"),
@@ -30,7 +30,7 @@ export const PIECES = {
     seat("logo-designer", "logo-mark"),
     seat("copywriter", "client-message"), judge("logo-mark")] },
   ad: { service: "social-campaigns", seats: [
-    seat("media-generation", "picture-product"),
+    seat("generation-specialist", "picture-product"),
     seat("copywriter", "ad-copy"), judge("ad-copy")] },
 };
 

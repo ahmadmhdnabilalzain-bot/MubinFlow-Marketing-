@@ -120,7 +120,7 @@ for (const u of UNITS) {
 }
 
 test('the key facts are in the files', () => {
-  const c = (f) => read(`skills/compositor/library/m9/${f}`);
+  const c = (f) => read(`skills/compositing/library/m9/${f}`);
   for (const w of ['MurmurHash3', 'ZIPS', '65,504', 'manifest'])
     assert.ok(c('exr-aovs-cryptomatte.md').includes(w), w);
   for (const w of ['scene_linear', 'Raw', '0.349', 'un-tone-mapped'])

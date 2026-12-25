@@ -47,7 +47,7 @@ Pick<JobPorts, "startTrendWatch" | "refreshRivals"> {
       }
       const r = await h.queue.enqueue({ client, kind: "agent-run",
         key: `trend:${week}`, payload: { task: {
-          id: randomUUID(), client, agent: "trend-analyst",
+          id: randomUUID(), client, agent: "social-media-manager",
           artifact: "trend-watch", step: "start", builtFrom: [],
           todo: `Make the trend watch for the week of ${week}.`,
           period, key: week, version: 1,

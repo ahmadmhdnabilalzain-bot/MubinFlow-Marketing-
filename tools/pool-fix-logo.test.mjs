@@ -17,7 +17,7 @@ const EXTRA = [
   'skills/quality-reviewer/library/measured-qc/design-print-qa.md',
   'skills/quality-reviewer/frameworks/judge-calibration.md',
   'docs/standards/skill-matrix-logo.md',
-  'docs/standards/skill-matrix-business-kit-designer.md',
+  'docs/standards/skill-matrix-business-kit.md',
 ];
 
 // Each rule: id, pattern, and the packs it covers (null = every file).
@@ -83,16 +83,16 @@ test('planted stale text fails every rule', () => {
     routes: ['skills/logo-designer/a.md', 'Show the best two routes.'],
     'sold-alone': ['skills/logo-designer/a.md', 'A logo sold alone.'],
     'old-names': ['skills/logo-designer/a.md', 'run-the-one-revision.md'],
-    price: ['skills/business-kit-designer/a.md',
+    price: ['skills/business-kit/a.md',
       'beyond three is AED 10 (4hz)'],
     pending: ['skills/graphic-designer/a.md', 'Arabic `[AU pending]`'],
     native: ['skills/graphic-designer/a.md', 'the three-reader panel'],
     families: ['skills/logo-designer/a.md', 'by different model families'],
-    'eu-card': ['skills/business-kit-designer/a.md', 'the EU standard'],
-    tracking: ['skills/business-kit-designer/a.md',
+    'eu-card': ['skills/business-kit/a.md', 'the EU standard'],
+    tracking: ['skills/business-kit/a.md',
       "Tracking pixels or tracked links: the client's call"],
     'other-generators': ['skills/graphic-designer/a.md', 'a Midjourney file'],
-    'one-face': ['skills/business-kit-designer/a.md',
+    'one-face': ['skills/business-kit/a.md',
       'one language per face is the default'],
     shortened: ['skills/logo-designer/a.md',
       'Shortened for length: two of the five routes'],
@@ -114,18 +114,18 @@ test('the revision rule has one source, and a swap counts as a round', () => {
 
 test('the card pack states the ban-compliant numbers', () => {
   const card = read(
-    'skills/business-kit-designer/playbooks/make-the-business-card.md');
+    'skills/business-kit/playbooks/make-the-business-card.md');
   assert.match(card, /90 x 50 mm/);
   assert.match(card, /at most 14 mm/);
   assert.match(card, new RegExp('two by default \\(4tb\\); where the client'
     + ' chose English and\\s+Arabic, one on each'));
   const spec = read(
-    'skills/business-kit-designer/frameworks/kit-spec-table.md');
+    'skills/business-kit/frameworks/kit-spec-table.md');
   assert.match(spec, /6 to 8 mm/);
 });
 
 test('removed card patterns stay removed', () => {
-  const dir = path.join(ROOT, 'skills/business-kit-designer/frameworks');
+  const dir = path.join(ROOT, 'skills/business-kit/frameworks');
   const gone = {
     'card-library-commerce.md': ['F1', 'G4', 'G5'],
     'card-library-uae-sectors.md': ['C3', 'C4', 'O2', 'P2', 'T4'],

@@ -49,7 +49,7 @@ const inShape = ({ aspect, width, height }) => ({ ratio: aspect,
  * the film's other doors do: the usage record is where they are counted. */
 export function inOrderJob(o, ports) {
   const at = { job: o.job, root: o.jobsRoot, step: 'social-film-parts',
-    role: 'media-generation', service: 'social-content' };
+    role: 'generation-specialist', service: 'social-content' };
   return Object.fromEntries(Object.entries(ports).map(([name, door]) =>
     [name, typeof door === 'function'
       ? (a) => withUsage(at, () => door(a)) : door]));

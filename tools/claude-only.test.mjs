@@ -71,7 +71,7 @@ test('the gateway refuses a Google text call for any role but '
     assert.match(geminiRefusal({ ...text, role }),
       /ai-visibility measurement only/, String(role));
   }
-  assert.equal(geminiRefusal({ ...text, role: 'ai-visibility' }), null);
+  assert.equal(geminiRefusal({ ...text, role: 'marketing-analyst', use: 'engine-measure' }), null);
   // And through the real gate: nothing is sent.
   const real = globalThis.fetch;
   let sent = 0;

@@ -1,6 +1,6 @@
 // Community records: one inbound comment or message and the clock on it.
 // Windows and the meaning of "first response" come from the community
-// manager pack, read 2026-12-10: skills/community-manager/frameworks/
+// manager pack, read 2026-12-10: skills/community/frameworks/
 // response-windows.md and measuring-answers.md. Windows are starting
 // points marked [judgment] there; a client's own signed windows may be
 // passed in and replace them.

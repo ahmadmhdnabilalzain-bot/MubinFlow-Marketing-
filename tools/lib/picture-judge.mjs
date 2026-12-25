@@ -17,7 +17,7 @@ import { MODEL } from './concept-bench.mjs';
 import { refusedBy, unsignedResult } from './flow-step.mjs';
 import { loopConfig, reviewHeld } from './gen-loop-config.mjs';
 import { isFilmName } from './motion-crops.mjs';
-import { describeFilm, MOTION_ROLE } from './motion-gemini.mjs';
+import { describeFilm, MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { hashOf, noteProblems, readNote } from './motion-notes.mjs';
 import { JUDGED_STEPS } from './judge-seat.mjs';
 import { unlisted } from './judged-runs.mjs';
@@ -112,7 +112,7 @@ async function noted(at, order, notesRoot, ctx) {
   const held = filmWatchHeld(ctx.deps.loop, ctx.deps.ledgerRoot);
   if (held) throw new FilmWatchHeld(held);
   await (ctx.deps.describe ?? describeFilm)(at, { root: notesRoot,
-    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE,
+    usage: { job: ctx.jobNumber, step: 'motion-notes', role: MOTION_ROLE, use: MOTION_USE,
       service: 'website', root: ctx.deps.jobsRoot, spend: order.spend } });
 }
 

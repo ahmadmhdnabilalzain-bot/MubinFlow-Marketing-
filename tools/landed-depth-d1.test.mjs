@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 
 const read = (p) => readFileSync(p, "utf8");
 const SMM = "skills/social-media-manager";
-const CM = "skills/community-manager";
+const CM = "skills/community";
 const DEEPENED = {
   [SMM]: ["playbooks/platform-youtube.md", "playbooks/platform-gbp.md",
     "playbooks/platform-linkedin.md", "frameworks/best-time-to-post.md",
@@ -61,7 +61,7 @@ test("score tables exist for both packs", () => {
 
 test("evals hold at least 3 questions per deepened file", () => {
   const sets = [["evals/social-media-manager/d1-questions.md", SMM],
-    ["evals/community-manager/d1-questions.md", CM]];
+    ["evals/community/d1-questions.md", CM]];
   for (const [path, pack] of sets) {
     const s = read(path) + read(path.replace("questions", "questions-2"));
     for (const f of DEEPENED[pack]) {

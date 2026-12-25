@@ -7,7 +7,7 @@ import { runScriptTests } from './lib/script-test.mjs';
 
 const read = (p) => readFileSync(p, "utf8");
 const flat = (s) => s.replace(/\s+/g, " ");
-const LIB = "skills/trend-analyst/library/l9";
+const LIB = "skills/trends/library/l9";
 const METHODS = ["platform-trend-lists", "trend-statistics",
   "trend-forecasting", "meme-anatomy", "trend-formats-and-paid",
   "trend-effect-and-category-map", "semiotics", "horizon-scanning",
@@ -48,7 +48,7 @@ test("1 every method and playbook is at the bar, with sources", () => {
   const all = METHODS.map((n) => read(join(LIB, `${n}.md`))).join("\n");
   const cited = [...new Set(all.match(/S98\d\d/g))];
   assert.ok(cited.length >= 8, `${cited.length} cited`);
-  const src = read("skills/trend-analyst/sources.md");
+  const src = read("skills/trends/sources.md");
   const part = src.slice(src.indexOf("## S9800"));
   const ids = [...part.matchAll(/^## S(98\d\d)$/gm)];
   assert.ok(ids.length >= 8, `${ids.length} sources`);
@@ -66,7 +66,7 @@ test("2 what was and was not run is stated", () => {
   assert.ok(/Own run on 2026-12-14/.test(s));
   const f = flat(read(join(LIB, "trend-forecasting.md")));
   assert.ok(/Not run:/.test(f));
-  assert.ok(flat(read("skills/trend-analyst/sources.md"))
+  assert.ok(flat(read("skills/trends/sources.md"))
     .includes("excerpt read"));
 });
 
@@ -84,7 +84,7 @@ test("3 playbooks have a gate; example is an invented UAE firm", () => {
 });
 
 test("4 the script runs and its test passes", () => {
-  const d = "skills/trend-analyst/scripts";
+  const d = "skills/trends/scripts";
   const tt = read(join(d, "check-trend-signal.test.mjs"));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);
   assert.ok(/edge/.test(tt));
@@ -94,7 +94,7 @@ test("4 the script runs and its test passes", () => {
 test("5 at least 30 questions: a third expert, 6 selection", () => {
   let qs = 0, expert = 0, sel = 0;
   for (const f of ["l9-questions.md", "l9-questions-2.md"]) {
-    const t = read(join("evals/trend-analyst", f));
+    const t = read(join("evals/trends", f));
     assert.ok(t.split("\n").length <= 300);
     const heads = t.match(/^### Q\d+.*$/gm) || [];
     qs += heads.length;
@@ -114,7 +114,7 @@ test("6 index links every file; one router item at the end", () => {
   for (const n of [...METHODS, ...PLAYBOOKS, ...EXAMPLES]) {
     assert.ok(files.includes(`${n}.md`), n);
   }
-  const skill = read("skills/trend-analyst/SKILL.md").split("\n");
+  const skill = read("skills/trends/SKILL.md").split("\n");
   assert.ok(skill.length <= 250);
   const hits = skill.filter((l) => l.includes("library/l9/index.md"));
   assert.equal(hits.length, 1);
@@ -132,6 +132,6 @@ test("8 the craft map marks the filled topics held", () => {
 
 test("9 the files another unit owned are still in place", () => {
   for (const f of ["uae.md", "frameworks/ramadan-hours.md"]) {
-    assert.ok(read(`skills/trend-analyst/${f}`).length > 0, f);
+    assert.ok(read(`skills/trends/${f}`).length > 0, f);
   }
 });

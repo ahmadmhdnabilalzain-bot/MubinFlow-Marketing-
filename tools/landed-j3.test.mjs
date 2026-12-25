@@ -4,12 +4,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { run } from '../skills/business-kit-designer/scripts/doc-checks.mjs';
+import { run } from '../skills/business-kit/scripts/doc-checks.mjs';
 
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = 'skills/business-kit-designer';
+const PACK = 'skills/business-kit';
 const LIB = `${PACK}/library/j3`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['catalogue-structure', 'annual-report-structure',
@@ -18,7 +18,7 @@ const FRAMEWORKS = ['catalogue-structure', 'annual-report-structure',
   'sector-events', 'sector-retail'];
 const PLAYBOOKS = ['make-the-document', 'make-the-sector-kit'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
-const QS = 'evals/business-kit-designer/j3-questions.md';
+const QS = 'evals/business-kit/j3-questions.md';
 
 test('every topic has a file in the unit library', () => {
   for (const n of ALL) assert.ok(fs.existsSync(`${LIB}/${n}.md`), n);

@@ -11,7 +11,7 @@ import { sdkSession, doorSession, runnerSocialAgents } from
   '../packages/runner/src/index.ts';
 import { standInPng } from './lib/social-pictures.mjs';
 import { asImages, filmFacts, socialLook } from './lib/seat-eyes.mjs';
-import { describeFilm, MOTION_ROLE } from './lib/motion-gemini.mjs';
+import { describeFilm, MOTION_ROLE, MOTION_USE } from './lib/motion-gemini.mjs';
 import { measureVideo } from './lib/motion-measure.mjs';
 import { withUsage } from './lib/usage.mjs';
 
@@ -45,7 +45,7 @@ const file = process.env.SEAT_FILM;
 let reel;
 if (file) {
   const { text } = await describeFilm(file, { usage: { job: 'INT-seat-film',
-    step: 'social-describe', role: MOTION_ROLE, service: 'social-content',
+    step: 'social-describe', role: MOTION_ROLE, use: MOTION_USE, service: 'social-content',
     root: process.env.MF_JOBS_ROOT }, root: out });
   const m = measureVideo(file);
   const facts = filmFacts({ file, lengthMs: m.durationS * 1000,

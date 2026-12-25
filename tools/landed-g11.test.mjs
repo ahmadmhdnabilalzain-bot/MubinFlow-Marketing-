@@ -69,7 +69,7 @@ test("2 what was and was not run is stated", () => {
   const f = flat(read(join(lib("trend-analyst"),
     "playbook-uae-culture-map.md")));
   assert.ok(f.includes("check-culture-claims.mjs"));
-  const s = flat(read("skills/trend-analyst/sources.md"));
+  const s = flat(read("skills/trends/sources.md"));
   assert.ok(s.includes("excerpt read"));
 });
 
@@ -89,7 +89,7 @@ test("3 playbooks have a gate; examples are invented UAE firms", () => {
 });
 
 test("4 the script runs and its test passes", () => {
-  const d = "skills/trend-analyst/scripts";
+  const d = "skills/trends/scripts";
   assert.ok(existsSync(join(d, "check-culture-claims.mjs")));
   const tt = read(join(d, "check-culture-claims.test.mjs"));
   assert.ok((tt.match(/^test\(/gm) || []).length >= 2);

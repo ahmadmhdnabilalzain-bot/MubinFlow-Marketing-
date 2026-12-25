@@ -21,7 +21,7 @@ export const PEOPLE_PROMPT = 'You watch a short film shot for a colleague '
   + 'lower age. Answer with JSON only: {"youngest":0,"seen":["..."]}.';
 
 async function askViewer(file, prompt) {
-  const why = geminiRefusal({ role: MOTION_ROLE, provider: 'google',
+  const why = geminiRefusal({ role: MOTION_ROLE, use: MOTION_USE, provider: 'google',
     model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   const res = await geminiFetch(

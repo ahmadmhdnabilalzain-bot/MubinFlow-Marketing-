@@ -1,5 +1,5 @@
 {
-  "_from": "skills/costing-analyst/examples/tamar-cost-model.md",
+  "_from": "skills/costing/examples/tamar-cost-model.md",
   "envelope": {
     "artifact": "cost-model",
     "client": "Tamar Bakery (fictional)",

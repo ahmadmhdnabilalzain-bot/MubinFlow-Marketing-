@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const flat = (s) => s.replace(/\s+/g, ' ').toLowerCase();
 const PLAY = 'skills/social-media-manager/playbooks/scheduling-service.md';
-const SHEET = 'skills/costing-analyst/examples/'
+const SHEET = 'skills/costing/examples/'
   + 'scheduling-four-times-a-week.md';
 
 function walk(dir, out = []) {
@@ -105,13 +105,13 @@ test('the content service schedules and publishes (4ul, 4un)', () => {
 });
 
 test('campaigns are the fixed ads service, not x 20 (4gr, 4hq)', () => {
-  const skill = flat(read('skills/costing-analyst/SKILL.md'));
+  const skill = flat(read('skills/costing/SKILL.md'));
   assert.match(skill, /ads management is one service with its replies, price/);
   // 4ro, 4qy: no quote; the price waits until its cost is measured
   assert.match(skill, /price held until its cost is measured \(4ro\)/);
   assert.doesNotMatch(skill, /campaign work is cost x 20/);
   const bundle = flat(read(
-    'skills/costing-analyst/playbooks/estimate-a-package.md'));
+    'skills/costing/playbooks/estimate-a-package.md'));
   assert.match(bundle, /never appears on the agency's invoice/);
 });
 

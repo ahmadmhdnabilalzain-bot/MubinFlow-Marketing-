@@ -1,5 +1,5 @@
 // The four rules of "rising", as written in
-// skills/trend-analyst/frameworks/what-rising-means.md (read
+// skills/trends/frameworks/what-rising-means.md (read
 // 2026-12-10). The rules are fixed before the data is read; a rule is
 // met only when every part of its text holds, and a close miss is
 // never rounded up. A rule with too little to read is a gap, not a

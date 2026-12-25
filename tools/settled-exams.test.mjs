@@ -21,8 +21,8 @@ test('AM03: no priced change order is named as code', () => {
 });
 
 test('compositor E1R2-A: no film master above 1080p', () => {
-  const s = read('evals/compositor/scenarios-e1r2.md');
-  const r = read('evals/compositor/rubric-e1r2.md');
+  const s = read('evals/compositing/scenarios-e1r2.md');
+  const r = read('evals/compositing/rubric-e1r2.md');
   assert.doesNotMatch(`${s}${r}`, /3840|2160|\b4K\b/i);
   assert.match(s, /E1R2-A[^]*1920 x 1080/);
   assert.match(r, /A: width ratios[^]*1920 \/ 1080 = 1\.78, so 3\.6 px/);

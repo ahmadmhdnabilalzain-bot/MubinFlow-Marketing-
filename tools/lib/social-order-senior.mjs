@@ -12,7 +12,7 @@ import {
 } from './plan-trace-seams.mjs';
 import { designerNotes } from './social-order-design.mjs';
 import { asImages, socialLook } from './seat-eyes.mjs';
-import { MOTION_ROLE } from './motion-gemini.mjs';
+import { MOTION_ROLE, MOTION_USE } from './motion-gemini.mjs';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
 import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
@@ -51,7 +51,7 @@ export function seniorSeam(k) {
         // measured, never frames (fix-seat-film, LEDGER 4or)
         const facts = await seatFacts(dir(c, o), film, (file) => describe(
           file, { usage: { job: jobOf(o), step: 'social-describe',
-            role: MOTION_ROLE, order: o, service: 'social-content',
+            role: MOTION_ROLE, use: MOTION_USE, order: o, service: 'social-content',
             root: jobsRoot } }), cur);
         sheet = fileSheet(dir(c, o), p.id, facts) ?? sheet;
         // a shot of the plan the film does not show returns the piece

@@ -26,17 +26,17 @@ test('the calendar level and the reply record agree (2, 10)', () => {
   assert.match(st.find((s) => s.id === 'reply-rules').name, /moderation/);
   assert.match(flat('skills/creative-director/SKILL.md'),
     /record stands from level 1; your own creative is covered at level 2/);
-  assert.match(flat('skills/community-manager/SKILL.md'),
+  assert.match(flat('skills/community/SKILL.md'),
     /\(replies and moderation\)/);
 });
 
 test('ad spend is on no quotation or sheet (8)', () => {
-  const pack = flat('skills/costing-analyst/SKILL.md');
+  const pack = flat('skills/costing/SKILL.md');
   assert.doesNotMatch(pack, /Ad spend,\s+permits/);
   assert.match(pack, /ad spend is the client's own, never on a sheet/);
-  assert.doesNotMatch(read('agents/costing-analyst/agent.md'),
+  assert.doesNotMatch(read('agents/project-manager/agent.md'),
     /Ad spend, permits, third-party licences and printing are listed apart/);
-  const apart = flat('skills/costing-analyst/frameworks/'
+  const apart = flat('skills/costing/frameworks/'
     + 'pass-through-lines.md');
   assert.match(apart, /Ad spend is not here/);
   assert.match(apart, /planned ad budget as information/);

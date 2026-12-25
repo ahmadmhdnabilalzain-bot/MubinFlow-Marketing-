@@ -7,7 +7,7 @@ import { runScriptTests } from './lib/script-test.mjs';
 const OWN =
   /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
 
-const PACK = "skills/costing-analyst";
+const PACK = "skills/costing";
 const LIB = `${PACK}/library/g5`;
 const read = (p) => readFileSync(p, "utf8");
 const TOPICS = ["production-budget-structure", "uae-crew-and-permit-rates",
@@ -69,7 +69,7 @@ test("4 script and its test pass", () => {
 });
 
 test("5 at least 30 questions, a third expert, 6 selection", () => {
-  const qs = read("evals/costing-analyst/g5-questions.md");
+  const qs = read("evals/costing/g5-questions.md");
   const heads = qs.match(/^### G5-Q\d+ \((basic|expert|selection)\)/gm);
   assert.ok(heads.length >= 30, `only ${heads.length} questions`);
   const n = (w) => heads.filter((h) => h.includes(`(${w})`)).length;

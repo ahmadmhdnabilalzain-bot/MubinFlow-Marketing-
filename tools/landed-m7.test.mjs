@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkSignature } from
-  '../skills/business-kit-designer/scripts/signature-check.mjs';
+  '../skills/business-kit/scripts/signature-check.mjs';
 import { check } from
   '../skills/graphic-designer/scripts/store-shot-check.mjs';
 
@@ -34,14 +34,14 @@ const PACKS = {
     map: 'docs/assessment/craft-map/graphic-designer.md',
   },
   kit: {
-    pack: 'skills/business-kit-designer',
+    pack: 'skills/business-kit',
     topics: ['guideline-to-kit', 'einvoice-layout',
       'email-signature-clients', 'arabic-in-office-tools',
       'preflight-profiles', 'choosing-process-and-finish-by-item',
       'dtp-tools-and-dielines'],
     playbook: 'guideline-to-proof',
     ids: [10650, 10657],
-    evals: 'evals/business-kit-designer/m7-questions.md',
+    evals: 'evals/business-kit/m7-questions.md',
     map: 'docs/assessment/craft-map/business-kit-designer.md',
   },
 };

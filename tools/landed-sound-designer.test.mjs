@@ -8,7 +8,7 @@ import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
-const PACK = path.join(ROOT, 'skills/sound-designer');
+const PACK = path.join(ROOT, 'skills/sound-design');
 const flat = (t) => t.replace(/\s+/g, ' ');
 const read = (p) => flat(fs.readFileSync(path.join(PACK, p), 'utf8'));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap(
