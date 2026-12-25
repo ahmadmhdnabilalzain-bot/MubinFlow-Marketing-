@@ -33,7 +33,7 @@ export async function ruling(r, t, spec, at) {
   // a call that only opens a talk has no one to ask
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
-  const reply = await asRuling(() => spec.rule(t));
+  const reply = await asRuling(() => spec.rule(t), workNow(spec));
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
@@ -41,6 +41,9 @@ export async function ruling(r, t, spec, at) {
   return { ok: true, talk: now,
     ...(asked(now) >= 2 ? { stop: `${stop}; the talk is kept` } : {}) };
 }
+
+/** The work as it stands now, as the channel holds it. */
+const workNow = (spec) => (spec.work ?? spec.material ?? spec.shown)?.();
 
 const haveRead = (reply) => {
   const h = haveOf(reply);
@@ -54,7 +57,8 @@ const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
-  () => asRuling(() => spec.rule(shown)), (x) => ruleOf(x) ?? undefined,
+  () => asRuling(() => spec.rule(shown), workNow(spec)),
+  (x) => ruleOf(x) ?? undefined,
   () => file(now));
 
 /** True where `who` has already put a question on the ruling. */

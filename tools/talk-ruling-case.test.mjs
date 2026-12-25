@@ -8,6 +8,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { tempDir } from './lib/cards-test-kit.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
+import { had, ruled } from './lib/had-testkit.mjs';
 import { asRuling } from './lib/ruling-model.mjs';
 import { writeCap, withUsage } from './lib/usage.mjs';
 
@@ -30,6 +31,12 @@ process.stdin.on("end", () => {
 process.env.PATH = `${bin}${path.delimiter}${process.env.PATH}`;
 process.env.MF_JOBS_ROOT = path.join(dir, 'jobs');
 process.env.MF_WARM_FILE = path.join(dir, 'warm.json');
+
+const put = (name, text) => {
+  const at = path.join(dir, name);
+  fs.writeFileSync(at, text);
+  return at;
+};
 
 const job = (name, files) => {
   const at = path.join(process.env.MF_JOBS_ROOT, 'internal', name);
@@ -76,3 +83,25 @@ test('a call that is no ruling is left as it was made', async () => {
   const got = await sent(job('INT-plain', {}), (go) => go());
   assert.doesNotMatch(got, /client's brief/);
 });
+
+test('a ruling carries the work as it stands now, whatever the prompt',
+  async () => {
+    const { settle } = await import('./lib/talks.mjs');
+    const name = job('INT-work', {});
+    const file = put('piece.txt', 'x');
+    let version = 'THE FIRST DRAFT';
+    let got;
+    await settle([], { id: 'x/1', channel: 'direction', opener: 'copywriter',
+      answerer: 'creative-director', about: 'Usable?', answer: 'Draft.',
+      spent: true, work: () => ({ text: version, files: [file] }),
+      rule: async () => {
+        got = await sent(name, (go) => go());
+        return ruled('Keep it.');
+      },
+      have: async () => had('I have it.'),
+      read: async () => { throw new Error('never read'); },
+      again: async () => { version = 'LATER'; return 'x'; } });
+    // the call text arrives as JSON: its line ends are written out
+    assert.match(got, /--- the work as it stands ---(\\n)+THE FIRST DRAFT/);
+    assert.ok(got.includes(file));
+  });
