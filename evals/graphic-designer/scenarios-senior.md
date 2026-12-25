@@ -23,3 +23,11 @@ Input. A Dubai cafe's launch post: a centred headline over a flat beige
 square, the logo bottom centre, a three-item bullet list of offers in default
 type, no photograph, same layout as the cafe's last five posts. Task: review
 it as the designer and decide.
+
+## Scenario S4: the story that is a menu of buttons
+
+Input. Your junior's Instagram story for an Ajman car wash: a flat colour
+ground, the logo at the top, three outlined text buttons (Book, Call,
+Visit) that cannot be tapped in a picture, a plain list of six services and
+a large QR code at the foot. The junior says it has everything the client
+asked for. Task: review it and decide.

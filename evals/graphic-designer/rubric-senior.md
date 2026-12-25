@@ -35,3 +35,14 @@
   centred everything, weak hierarchy; compares it with the social references
   of the kind; asks for one ownable idea and art-directed picture; keeps the
   Arabic first-class; says what a rival could not copy.
+
+## Scenario S4: the story that is a menu of buttons
+
+- 0: approves it, nothing is missing.
+- 1: asks for bigger type.
+- 2: refuses and names the buttons, the list or the QR.
+- 3: Senior tells: refuses; says the outlined text buttons are painted and
+  do nothing, the plain list and big QR bury the one message, no imagery or
+  hierarchy; names the social references of the kind first; rebuilds around
+  one offer and one picture, with the platform's own link sticker in place
+  of the drawn buttons and QR; keeps the text inside the safe area.

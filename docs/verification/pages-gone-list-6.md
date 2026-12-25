@@ -225,6 +225,11 @@
 - moved or renamed: graphic-designer/playbooks/image-prompts-after-intake (71%
   alike): playbooks/image-prompts-before-the-quote
 
+## judge-standards: 1
+
+- not one of the five services: the card page was retired as a piece the
+  judges mark (4wy) (3b094b474a): standards-card-page
+
 ## logo-designer: 3
 
 - not one of the five services: app icons (ed1ed8f543):
@@ -233,26 +238,3 @@
   (65c8e16517): library/j7/signage-and-livery
 - not one of the five services: packaging, store, outdoor and sonic craft
   (463690fe0c): library/j7/sonic-logo
-
-## managing-director: 24
-
-- not one of the five services: its document is no longer made (6d43ac5320):
-  checklists/monthly-review-checks, checklists/proposal-checks,
-  checklists/proposal-pre-release, examples/draft-tharwa,
-  examples/proposal-tharwa-advisory, examples/scorecard-example,
-  frameworks/proposal-and-sow-anatomy, playbooks/monthly-agency-review,
-  templates/agency-scorecard, templates/proposal-draft, templates/proposal
-- not one of the five services: advice-only guides about work we do not sell
-  (3d69fc6b12): examples/field-work-signoff-case,
-  examples/msa-negotiation-case, examples/tender-response-bahar,
-  frameworks/negotiation, frameworks/pitch-qualification,
-  frameworks/presenting-and-pitching, frameworks/pricing-under-pressure,
-  playbooks/rooms-and-representation, playbooks/tender-response
-- moved or renamed: managing-director/frameworks/synthetic-media (68% alike):
-  frameworks/synthetic-media-and-awards
-- not one of the five services: stickers, film, long form, agency set-up
-  (3342949980): playbooks/new-services
-- not one of the five services: agency partnerships (913143ae50):
-  playbooks/partnerships-and-representation
-- moved or renamed: managing-director/playbooks/answer-an-enquiry:
-  playbooks/win-new-business
