@@ -17,6 +17,7 @@ import { judgeText, noteFor } from "./motion-notes.mjs";
 import { withKnowledge, withPassages } from "./model-door.mjs";
 import { gatedCommand } from "./usage.mjs";
 import { openAsk } from "./open-talk.mjs";
+import { unnamedProblem } from "./call-name.mjs";
 import { findingsOnly, isBlindRead, isRuleRead } from "./rule-door.mjs";
 import { isWarm } from "./prefix-warmth.mjs";
 import { leadCache } from "./cache-lead.mjs";
@@ -128,7 +129,10 @@ function warmth(k, system, model) {
  * go in the cached system text, once. Stable text given in `system`
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
-export const claudeAsk = (o) => openAsk(o, askOnce);
+export function claudeAsk(o) {
+  const why = unnamedProblem(o);
+  return why ? Promise.reject(new Error(why)) : openAsk(o, askOnce);
+}
 
 /** The one metered call; `invite` tells the seat it may ask. */
 async function askOnce({ model, system = "", task, files = [],

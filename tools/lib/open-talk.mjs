@@ -45,13 +45,22 @@ export function askedIn(text) {
   } catch { return null; }
 }
 
+/** The only seats that are never offered a question, each because its
+ * worth is that nobody influences it. Their own talk, confirmed, stays:
+ * rows rule-read, second-read and reader-panel of talk-channels.json. */
+export const NO_OPEN_ASK = [
+  { seat: 'rule read', is: isRuleRead,
+    why: 'reads drafts against its rules alone' },
+  { seat: 'blind read', is: isBlindRead,
+    why: 'a stranger who knows nothing of the work' },
+];
+
 /** Who is calling and where its talks are kept; null: no open talk. */
 function seatOf(o) {
   const c = usageContext();
   const shape = { system: o.system ?? '', task: o.task,
     files: o.files ?? [], guides: o.guides ?? [] };
-  // a rule read and a blind read hear nothing but their own line
-  if (isRuleRead(shape) || isBlindRead(shape)) return null;
+  if (NO_OPEN_ASK.some((x) => x.is(shape))) return null;
   const dir = c.dir ?? (c.root && c.job ? jobDir(c.root, c.job) : null);
   if (!dir || !c.step || !c.role) return null;
   let id;

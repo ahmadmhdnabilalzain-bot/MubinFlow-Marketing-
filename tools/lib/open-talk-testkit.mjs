@@ -48,20 +48,21 @@ function fake(say, seen, opener) {
   };
 }
 
-/** A temporary jobs root with `run(say, step)`: one seat call of the
- * copywriter through the real door. */
+/** A temporary jobs root with `run(say, step, task, role)`: one seat
+ * call through the real door, the copywriter's by default. */
 export function openTalkWorld() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'open-talk-'));
   const job = 'INT-open-talk';
   const dir = jobDir(root, job);
   const seen = [];
   const run = async (say, step = 'web-copy',
-    task = 'Write the hero line of the home page.') => {
-    useSpawn(fake(say, seen, 'copywriter'));
+    task = 'Write the hero line of the home page.', role = 'copywriter') => {
+    useSpawn(fake(say, seen, role));
     try {
-      return await withUsage({ job, root, step, role: 'copywriter',
+      return await withUsage({ job, root, step, role,
         service: 'social-content' }, () => claudeAsk({ model:
-        'claude-sonnet-5-6', system: 'Answer in one line.', task }));
+        'claude-sonnet-5-6', system: 'Answer in one line.', task,
+        channel: 'open-talk' }));
     } finally { useSpawn(null); }
   };
   return { root, job, dir, seen, run, usage: () => readUsage(dir) ?? [],
