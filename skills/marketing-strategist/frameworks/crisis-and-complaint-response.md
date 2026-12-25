@@ -7,7 +7,7 @@ for marketers, not legal advice; the client's counsel decides.
 ## When to use
 
 A public complaint is spreading about a client (a video, a thread, a
-review wave, a press question), and the client asks what to say, spend
+review wave), and the client asks what to say, spend
 or post. The strategist sets severity, the order of decisions, the
 message hierarchy and the measures. The Social Media Manager runs the
 comment desk (its comment-crisis playbook and escalation
@@ -20,7 +20,7 @@ client.
 
 Rate on four facts and write the reason: reach (views, shares, who
 reposts), claim type (service, money, health or safety, law, religion
-or state), who is asking (press, regulator, a rival), and whether the
+or state), who is asking (regulator, a rival, a news account), and whether the
 claim can be checked from the client's own file.
 
 - Level 1: one complaint, small reach, a fact to check. Reply
@@ -127,7 +127,7 @@ not as a reply under each comment.
   the top 50 comments, reposts, with times).
 - Hour 1 to 4: file read by the lead; the client's call; statement approved.
 - Hour 4 to 24: post the line once; listening read of 50 posts, then every 3
-  hours; any reporter is the client's to answer.
+  hours.
 - Day 2: second fact check if new facts; decide on the independent
   review offer; brief staff on one line and not to post.
 - Day 3: re-rate; decide the restart date of paused content; set the

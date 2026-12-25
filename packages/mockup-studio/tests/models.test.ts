@@ -13,13 +13,17 @@ const rows = ["d", "d2", "d3"].flatMap((p) => JSON.parse(readFileSync(
   { url: string; gap?: { unit: string }; ours?: string[] }[])
   .filter((r) => r.url.includes("/mockups/"));
 
+// signs and stages are no part of the five services (5di): never made
+const SIGNS = ["billboard", "signboard", "banner", "stage"];
+
 describe("the mockup list", () => {
-  it("has every reference mockup page, by its slug", () => {
+  it("has every reference mockup page we make, by its slug", () => {
     const want = rows.map((r) => r.url.split("/").pop()!
       .replace(/-mockup$/, ""));
     expect(want.length).toBe(46);
     const have = new Set(MARKETING_MODELS.map((m) => m.id));
-    expect(want.filter((id) => !have.has(id))).toEqual([]);
+    expect(want.filter((id) => !have.has(id)).sort())
+      .toEqual([...SIGNS].sort());
   });
   it("has unique ids, known families, real poses", () => {
     const ids = MARKETING_MODELS.map((m) => m.id);

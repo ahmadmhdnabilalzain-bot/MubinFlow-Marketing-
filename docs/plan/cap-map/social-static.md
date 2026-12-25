@@ -257,7 +257,6 @@ Proof files live under `lab/cap-map/social-static/out/` (made by
 ## Seen but another group's work
 
 - O1 short-form vertical video, Reels, TikTok (99, VM, WH): video group.
-- O2 creator and UGC campaigns, contracting (WH, VM, VN): creator group.
 - O3 CGI hero film (WS adidas, body double plus 3D): video and 3D groups.
 - O4 stop-motion film (OG Stayfree): video group.
 - O5 community management and live commerce (VN, VM): ads and support.

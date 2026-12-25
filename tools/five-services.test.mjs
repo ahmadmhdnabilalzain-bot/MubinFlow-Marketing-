@@ -133,3 +133,15 @@ test('every line naming a removed thing is listed with its reason', () => {
   assert.deepEqual([...files], [], `${found.length} lines in ${files.size} `
     + `files:\n${found.slice(0, 40).join('\n')}`);
 });
+
+test('a key ending in * stands for the one file it starts', () => {
+  const found = { 'org/notes/abcdef.json': ['a flyer'] };
+  const list = (key) => ({ reasons: { r: 'a note' },
+    files: { [key]: [['r', 'a flyer']] } });
+  assert.deepEqual(listProblems(found, list('org/notes/abc*')), []);
+  const two = { ...found, 'org/notes/abczzz.json': ['a flyer'] };
+  assert.match(listProblems(two, list('org/notes/abc*')).join(),
+    /org\/notes\/abc\*: stands for 2 files/);
+  assert.match(listProblems(found, list('org/notes/zzz*')).join(),
+    /org\/notes\/zzz\*: stands for 0 files/);
+});

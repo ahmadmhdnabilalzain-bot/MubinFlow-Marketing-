@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4a7cbfa045",
+   "hash":"a3fd51a1b5",
    "tags":[
    "frameworks","reads","playbooks","review","briefs","client","creative",
    "signing"
@@ -1331,20 +1331,19 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"f46ee8da66",
+   "hash":"0cd4196106",
    "tags":[
-   "dates","working","slot","calendar","hours","counting","days","swap"
+   "dates","working","calendar","hours","days","approver","closure",
+   "counting"
   ],"sections":[
-   [1,1,"Sign-off dates across closures, and swap rights on a fi…"],
+   [1,1,"Sign-off dates across closures"],
    [5,2,"When to use it"],
-   [12,2,"Map"],
-   [17,2,"Counting back: one calendar, the brief's"],
-   [65,2,"Asking the seller for swap rights on a fixed slot"],
-   [94,2,"Scheduling inside stated hours"],
-   [115,2,"Failure modes"],
-   [121,2,"Choosing"],
-   [134,2,"What the sources add, read 14 Dec 2026"],
-   [140,2,"More traps"]
+   [12,2,"Counting back: one calendar, the brief's"],
+   [61,2,"Scheduling inside stated hours"],
+   [82,2,"Failure modes"],
+   [87,2,"Choosing"],
+   [98,2,"What the sources add, read 14 Dec 2026"],
+   [104,2,"More traps"]
   ]},
   {"file":
    "single-minded-proposition.md",
@@ -1520,7 +1519,7 @@
  {"dir":"library/j1","files":[
   {"file":
    "brief-a-craft-direction.md",
-   "hash":"d7de7788a4",
+   "hash":"097b86fb12",
    "tags":[
    "craft","brief","studio","delivery","legal","must-haves","never",
    "piece"
@@ -1557,7 +1556,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"00125ee080",
+   "hash":"898694b989",
    "tags":[
    "brief","five","sources","tests","craft","direction","file","here"
   ],"sections":[
@@ -1569,7 +1568,7 @@
   ]},
   {"file":
    "insight-mining.md",
-   "hash":"379bc55633",
+   "hash":"f950837f38",
    "tags":[
    "interviews","want","count","diaries","insight","answer","data",
    "people"
@@ -1618,25 +1617,24 @@
    [73,2,"Choosing"]
   ]},
   {"file":
-   "positioning-and-platform.md",
-   "hash":"a0bdb0e718",
+   "positioning.md",
+   "hash":"a81d73c6d5",
    "tags":[
-   "tested","position","platform","frame","brand","category","fits",
-   "lines"
+   "tested","position","brand","frame","category","buyers","claim","fits"
   ],"sections":[
-   [1,1,"Playbook: positioning and the brand platform"],
+   [1,1,"Playbook: positioning"],
    [5,2,"Trigger"],
-   [15,2,"Method: five components, then a platform"],
-   [44,2,"Tests"],
-   [54,2,"UAE angle"],
-   [61,2,"Starting points"],
-   [69,2,"Run here"],
-   [74,2,"Trap"],
-   [80,2,"Quality gate"],
-   [90,2,"Choosing"],
-   [104,2,"Worked example (invented): Zahra Dates"],
-   [116,2,"What the sources add, read 14 Dec 2026"],
-   [126,2,"More traps"]
+   [15,2,"Method: five components"],
+   [31,2,"Tests"],
+   [41,2,"UAE angle"],
+   [48,2,"Starting points"],
+   [56,2,"Run here"],
+   [61,2,"Trap"],
+   [67,2,"Quality gate"],
+   [77,2,"Choosing"],
+   [91,2,"Worked example (invented): Zahra Dates"],
+   [103,2,"What the sources add, read 14 Dec 2026"],
+   [113,2,"More traps"]
   ]},
   {"file":
    "set-and-suite-practice.md",

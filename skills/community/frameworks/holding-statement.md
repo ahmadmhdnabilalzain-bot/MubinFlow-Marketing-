@@ -91,8 +91,7 @@ with the log; the statement is a view of it.
   silence.
 - No fact confirmed yet: "We are aware and checking; update by <time>".
   Not a guess at cause.
-- A press-involved incident: counsel's wording through the Account
-  Manager. Not this statement.
+- A reporter asks: the client answers; we do no press work.
 - A small post error: a correction, not this template.
 
 [pf]: ../library/m11/posts-pins-and-starters.md

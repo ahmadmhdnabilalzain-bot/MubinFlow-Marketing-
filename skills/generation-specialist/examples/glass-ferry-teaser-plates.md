@@ -1,10 +1,10 @@
 # Example: plates for "The Last Ferry" (invented)
 
-Client Hayat Films, an invented harbour drama. Cut 1 min 40 s, 2.39:1,
-24 fps. The editor has locked 11 plates to make; the rest is live
-footage. Reserve USD 38.00. Three free 1080p generations. All figures are
+Client Hayat Films, an invented harbour drama. Teaser post of 30 s,
+9:16, 24 fps. The editor has locked 11 plates to make. Reserve USD 38.00.
+Three free 1080p generations. All figures are
 invented placeholders until the code estimates.
-Method: [trailer plates](../playbooks/trailer-plates.md).
+Method: [teaser plates](../playbooks/teaser-plates.md).
 
 ## Money table (made seconds; method: cut + 1 s handle each end)
 
@@ -40,7 +40,7 @@ Method: [trailer plates](../playbooks/trailer-plates.md).
   real person's likeness altered; the actor's written consent for this
   use, through the Director, before any reference is used. Until then the
   captain is an invented person recorded for compliance review.
-- One 30 s pass at 4K for the cinema: refused; plates per shot, the
+- One 30 s pass at 4K: refused; plates per shot, the
   standard model at 1080p, no upscale of a film past 1080p. One
   failed 30 s pass costs 6.00, 18 per cent of the limit.
 - The ferry company's name on the hull: the designer sets it from the

@@ -41,15 +41,6 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: 108 dp layers, safe zone, monochrome layer for themed icons
 
-## S5
-- title: Designing adaptive icons
-- publisher: Google Design on Medium
-- url: https://medium.com/google-design/515af294c783
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: S
-- supports: the visible mask area of an adaptive icon
-
 ## S6
 - title: App icons, Human Interface Guidelines
 - publisher: Apple Developer
@@ -420,16 +411,6 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: the media feature detects a light or dark request; it works inside
   SVG
-
-## S8203
-- title: Design adaptive icons (Android)
-- publisher: Android Developers
-- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: layers are 108 x 108 dp; a logo is at least 48 dp and at most 66 dp,
-  as the inner 66 dp shows in the mask; a monochrome layer for themed icons
 
 ## S8204
 - title: How to Favicon in 2021: six files that fit most needs
@@ -1023,15 +1004,6 @@ thin the sentence also carries `[unverified]`.
 - supports: one approver decides; driver gathers and keeps the date;
   contributors advise without a vote; informed are told after; the
   25 per cent figure is the vendor's own claim
-## S13406
-- title: Adaptive icons, Android developers
-- publisher: Google
-- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: layers sized 108 by 108 dp; inner 66 by 66 dp is never clipped; logo
-  48 to 66 dp; one monochrome layer for themed icons
 ## S13407
 - title: From type to logotype, Google Fonts Knowledge
 - publisher: Google Fonts
@@ -1529,19 +1501,6 @@ thin the sentence also carries `[unverified]`.
   inside a circle of radius 40 per cent of the icon width; the outer 10
   per cent edge may be cropped; Chrome DevTools, Application panel, Icons
   section, "Show only the minimum safe area for maskable icons"
-
-## S38202
-- title: Adaptive icons, Android Developers (read again, current text)
-- publisher: Google
-- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
-- published: 2026-12-09
-- retrieved: 2026-12-14
-- tier: P
-- supports: size all layers 108 x 108 dp; logo at least 48 x 48 dp and no
-  more than 66 x 66 dp; the 66 x 66 dp safe zone is never clipped by any
-  maker's mask; the outer 18 dp on each side is reserved for masking and
-  effects; a single monochrome layer supports themed icons. The page
-  gives no figure for the visible mask size
 
 ## S38203
 - title: Federal Decree-Law No. (36) of 2021 on Trademarks (English text)

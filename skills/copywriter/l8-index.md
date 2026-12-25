@@ -13,7 +13,7 @@ File list: [library/l8/index.md](library/l8/index.md).
   pricing, contact.
 - [Case study page](library/l8/website-case-study.md)
 - [Deck and proposal](library/l8/deck-and-proposal.md)
-- [Job ads and employer brand](library/l8/job-ads.md)
+- [Careers page](library/l8/careers-page.md)
 
 ## Language craft (C4)
 

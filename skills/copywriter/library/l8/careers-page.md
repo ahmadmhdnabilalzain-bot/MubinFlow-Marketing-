@@ -1,12 +1,13 @@
-# Playbook: job ads and employer-brand copy
+# Playbook: the careers page of a website
 
 Verified: 2026-12-14
 
 ## Trigger
 
-A brief asks for a job advert, a careers page, an employer-brand line
-or recruitment social posts. Employment law and any recruitment rule
-are the client's adviser's to confirm; this file is the writing.
+A website brief includes a careers page or the vacancies on it. We write
+no job advert for a job board or a paid advert elsewhere. Employment law
+and any recruitment rule are the client's adviser's to confirm; this
+file is the writing.
 
 ## Inputs
 
@@ -45,13 +46,9 @@ about the job, and the client's approved employer-brand voice.
 
 ## Choosing
 
-- An entry-level role with many applicants: short ad, plain
-  requirements, clear stages.
-- A scarce specialist: a longer ad led by the project and the team.
-- A mass hire (retail, hospitality): a template with the facts that
-  change in bold fields.
-- Culture content for a careers page: stories from named, consenting
-  staff.
+- An entry-level role: short text, plain requirements, clear stages.
+- A scarce specialist: longer text led by the project and the team.
+- Culture content: stories from named, consenting staff.
 
 Why not a perks-first ad: perks are copied by every firm; the work and
 the people are what the candidate cannot find elsewhere.
@@ -75,7 +72,7 @@ the people are what the candidate cannot find elsewhere.
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
-## UAE rules for Emiratisation adverts, read 2026-12-14 [S14125]
+## UAE rules for Emiratisation vacancies, read 2026-12-14 [S14125]
 The government portal (page dated 24 November 2026) says that when
 advertising Emiratisation vacancies employers must avoid: advertising
 unskilled jobs or misleading adverts that do not reflect genuine
@@ -100,16 +97,16 @@ agency advert names its licence only if the client supplies it [S20125].
 
 ## Methods
 1. **Genuine-vacancy check.** The brief lists role, level, reporting
-   line, pay basis and start; an advert with no real vacancy is not
+   line, pay basis and start; a vacancy that is not real is not
    written.
-2. **Claims table for the advert.** Pay, allowances, visa, housing and
+2. **Claims table for the page.** Pay, allowances, visa, housing and
    hours each name their source (offer template, HR policy); a benefit
    not in writing is not printed.
 3. **Reference scan.** Search the draft for mentions of government
    policy, incentives and support; remove or send to the client's adviser
    for approval.
 4. **Employer-brand lines** from real staff words with consent.
-5. **Two-language advert**, each from the role facts, with the same
+5. **Two-language text**, each from the role facts, with the same
    terms.
 
 ## Decision rules
@@ -128,12 +125,10 @@ agency advert names its licence only if the client supplies it [S20125].
 - Using an employee's photo or quote without consent.
 
 ## Choosing
-- Plain role advert: fits a defined vacancy; an employer-brand piece
-  fits a talent pool, not a vacancy.
+- A vacancy on the page: a defined role; culture content fits a talent
+  pool, not a vacancy.
 - Stated pay range: fits roles where pay is a deciding factor; "market
   rate" fits nothing, it is evasion.
-- Platform route: fits roles listed on a national platform; a careers
-  page fits ongoing hiring.
 Choose by whether a real vacancy exists, what is in writing and who
 approves.
 

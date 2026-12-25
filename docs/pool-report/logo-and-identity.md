@@ -6,34 +6,34 @@ measured.
 
 ## What was upgraded (from git)
 
-41 commits touched the pool's map, scope, cards or door in the last day:
-- Join the newer share heads; mend a comma in two form tests [skip ci]
-- Join the shares; drop the map rows of removed pack files [skip ci]
-- Bring the marketing, pilot, runner and signup tests to the five services
-  [skip ci]
-- Retire rows and references of the removed knowledge files [skip ci]
-- Cut the labelled parts of the mixed knowledge files [skip ci]
-- Drop outlets outside the five and the unused show class [skip ci]
-- Keep only knowledge a service of the five uses [skip ci]
-- Take rows of removed documents and packs out of the org maps [skip ci]
-- Remove the media buying pack and routes outside the five services [skip ci]
-- Cut matrix rows and map entries of removed services [skip ci]
-- Move the paid ads terms to their own service row; regenerate [skip ci]
-- Give the Conversion Specialist one job in bar-compare [skip ci]
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Drop the old subject aliases and recast one eval case [skip ci]
+- Rename the subject id in the newest ingest records [skip ci]
+- Cut unsold services from the protocol and standards [skip ci]
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Regenerate after the joins; keep register kinds under 80 [skip ci]
+- Call the held subject pictures-and-video [skip ci]
+- Retire 4so's talent exception under 5di [skip ci]
+- Clear removed-service words from packs and exams; allow exact lines [skip
+  ci]
+- Ledger: retire the entries 5di replaced whole [skip ci]
+- Merge w-org-23; give each tools test file a time limit [skip ci]
+- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 803 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 570 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-3410 sources, 18102 KB.
+3410 sources, 18092 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 29 | 228 KB |
-| craft | 844 | 5503 KB |
+| rules | 29 | 229 KB |
+| craft | 844 | 5497 KB |
 | taste | 141 | 393 KB |
-| studies | 2123 | 10432 KB |
+| studies | 2123 | 10427 KB |
 | review-bar | 244 | 1347 KB |
 | order-steps | 29 | 199 KB |
 
@@ -46,8 +46,8 @@ Ingest journal: 803 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1645 sources (9862 KB) are common to every service and copied into this one;
-1474 (6920 KB) are shared with some services; 291 (1344 KB) are this service's
+1645 sources (9857 KB) are common to every service and copied into this one;
+1474 (6920 KB) are shared with some services; 291 (1338 KB) are this service's
 own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -60,18 +60,18 @@ own.
 The door: every call of the service carries 42 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 226 cards of 145 owner rules (21229 characters) bind this service;
+Rule cards: 226 cards of 145 owner rules (21143 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 322 KB | 82487 |
-| review | 250 KB | 64000 |
-| plan | 205 KB | 52365 |
-| study | 476 KB | 121903 |
-| all | 201 KB | 51437 |
+| make | 323 KB | 82649 |
+| review | 251 KB | 64167 |
+| plan | 205 KB | 52532 |
+| study | 477 KB | 122054 |
+| all | 202 KB | 51604 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 360813 | 90203 |
+| stable door prefix (cached) | 361227 | 90307 |
 | pack list after it | 429 | 107 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

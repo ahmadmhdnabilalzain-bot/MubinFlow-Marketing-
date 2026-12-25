@@ -256,7 +256,7 @@ Built: 3 rows. Partly built: 13. Not built: 1. Rows: 17.
 - Proof task: put five fixture posts beside five from a published award
   shortlist, unlabelled, in front of three blind model judges.
 - Measured by: a blind comparison scored by three model judges. Reference:
-  Cannes Lions, Effie and Dubai Lynx social and creator shortlists, technique
+  Cannes Lions, Effie and Dubai Lynx social shortlists, technique
   only.
 - Pass line: at least 2 of 3 judges place the agent's work in the upper half in
   at least 3 of 5 pairs.

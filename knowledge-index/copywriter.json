@@ -41,7 +41,7 @@
   ]},
   {"file":
    "l8-index.md",
-   "hash":"aa2ff12fbc",
+   "hash":"cb529ca1e5",
    "tags":[
    "library","copy","language","craft","case","deck","file",
    "ghostwriting"
@@ -64,7 +64,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"97c57f1ddc",
+   "hash":"2600e38231",
    "tags":[
    "supports","title","published","publisher","https","retrieved","tier",
    "google"
@@ -231,27 +231,26 @@
    [1413,2,"S17509"],
    [1424,2,"S17510"],
    [1433,2,"S17518"],
-   [1441,2,"S17519"],
-   [1451,2,"S17520"],
-   [1461,2,"S20120"],
-   [1470,2,"S20121"],
-   [1481,2,"S20122"],
-   [1489,2,"S20123"],
-   [1499,2,"S20125"],
-   [1514,2,"S35440"],
-   [1526,2,"S35441"],
-   [1536,2,"S36610"],
-   [1547,2,"S40101"],
-   [1561,2,"S40102"],
-   [1572,2,"S40103"],
-   [1583,2,"S40104"],
-   [1594,2,"S40105"],
-   [1605,2,"S40106"],
-   [1617,2,"S40107"],
-   [1629,2,"S40108"],
-   [1641,2,"S40109"],
-   [1653,2,"S40110"],
-   [1667,2,"S40111"]
+   [1441,2,"S17520"],
+   [1451,2,"S20120"],
+   [1460,2,"S20121"],
+   [1471,2,"S20122"],
+   [1479,2,"S20123"],
+   [1489,2,"S20125"],
+   [1504,2,"S35440"],
+   [1516,2,"S35441"],
+   [1526,2,"S36610"],
+   [1537,2,"S40101"],
+   [1551,2,"S40102"],
+   [1562,2,"S40103"],
+   [1573,2,"S40104"],
+   [1584,2,"S40105"],
+   [1595,2,"S40106"],
+   [1607,2,"S40107"],
+   [1619,2,"S40108"],
+   [1631,2,"S40109"],
+   [1643,2,"S40110"],
+   [1657,2,"S40111"]
   ]},
   {"file":
    "tools.md",
@@ -1704,6 +1703,26 @@
    [83,2,"Quality gate"]
   ]},
   {"file":
+   "careers-page.md",
+   "hash":"da26645b12",
+   "tags":[
+   "role","vacancies","advert","client's","adviser","line","confirm",
+   "page"
+  ],"sections":[
+   [1,1,"Playbook: the careers page of a website"],
+   [5,2,"Trigger"],
+   [12,2,"Inputs"],
+   [19,2,"Steps"],
+   [47,2,"Choosing"],
+   [56,2,"Traps"],
+   [65,2,"Quality gate"],
+   [75,2,"UAE rules for Emiratisation vacancies, read 2026-12-14 …"],
+   [98,2,"Methods"],
+   [112,2,"Decision rules"],
+   [120,2,"Traps"],
+   [127,2,"Choosing"]
+  ]},
+  {"file":
    "copy-operations-and-mentoring.md",
    "hash":"01e5b6b442",
    "tags":[
@@ -1781,32 +1800,12 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1b5077bb3e",
+   "hash":"d3996acdd8",
    "tags":[
    "copy","files","case","ghostwriting","humour","l8-index","language",
-   "study"
+   "page"
   ],"sections":[
    [1,1,"Site, owned-channel, language and practice copy: files"]
-  ]},
-  {"file":
-   "job-ads.md",
-   "hash":"ef61fda3e1",
-   "tags":[
-   "role","advert","client's","line","vacancies","adviser","confirm",
-   "employer-brand"
-  ],"sections":[
-   [1,1,"Playbook: job ads and employer-brand copy"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [18,2,"Steps"],
-   [46,2,"Choosing"],
-   [59,2,"Traps"],
-   [68,2,"Quality gate"],
-   [78,2,"UAE rules for Emiratisation adverts, read 2026-12-14 [S…"],
-   [101,2,"Methods"],
-   [115,2,"Decision rules"],
-   [123,2,"Traps"],
-   [130,2,"Choosing"]
   ]},
   {"file":
    "l8-case-study-najm.md",
@@ -1965,7 +1964,7 @@
   ]},
   {"file":
    "edit-proof-self-check.md",
-   "hash":"07e976dbf0",
+   "hash":"10e417b242",
    "tags":[
    "edit","signs","lines","pass","check","checklist","claims","done"
   ],"sections":[
@@ -1976,11 +1975,11 @@
    [66,2,"Decision points"],
    [82,2,"Choosing"],
    [89,2,"Limits to test in step 8"],
-   [103,2,"Quality gate"],
-   [108,2,"Output"],
-   [112,2,"Failure modes"],
-   [122,2,"When results are bad"],
-   [128,2,"Effort"]
+   [100,2,"Quality gate"],
+   [105,2,"Output"],
+   [109,2,"Failure modes"],
+   [119,2,"When results are bad"],
+   [125,2,"Effort"]
   ]},
   {"file":
    "fintech-instalment-copy.md",

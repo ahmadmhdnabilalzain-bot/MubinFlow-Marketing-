@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0fae5397d2",
+   "hash":"e085f313ff",
    "tags":[
    "frameworks","playbook","agency","client","read","price","checklist",
    "pricing"
@@ -527,19 +527,18 @@
   ]},
   {"file":
    "holding-statement.md",
-   "hash":"141c232e28",
+   "hash":"d1ecc5da04",
    "tags":[
-   "send","time","line","client's","words","post","update","customer"
+   "send","time","client's","post","words","update","customer","holding"
   ],"sections":[
-   [1,1,"Holding statement and press line"],
-   [8,2,"Rules"],
-   [21,2,"The form (copy and fill)"],
-   [32,2,"Variants"],
-   [40,2,"Press line (one line, to a reporter)"],
-   [45,2,"Holding reply to a creator or customer who tags the bra…"],
-   [51,2,"Record"],
-   [56,2,"Choosing"],
-   [79,2,"Traps"]
+   [1,1,"Holding statement"],
+   [9,2,"Rules"],
+   [22,2,"The form (copy and fill)"],
+   [33,2,"Variants"],
+   [41,2,"Holding reply to a customer who tags the brand"],
+   [47,2,"Record"],
+   [52,2,"Choosing"],
+   [73,2,"Traps"]
   ]},
   {"file":
    "ip-and-ai-output-rights.md",
@@ -864,17 +863,17 @@
  {"dir":"library/l5","files":[
   {"file":
    "agency-brand.md",
-   "hash":"3e2410d72f",
+   "hash":"7729007110",
    "tags":[
-   "method","case","client","work","niche","pages","reviews","sells"
+   "client","method","case","work","pages","reviews","sells","agency's"
   ],"sections":[
    [1,1,"The agency's own brand, proof and case studies"],
    [10,2,"Rule"],
    [17,2,"What the agency's own site needs"],
    [34,2,"Case-study method"],
    [53,2,"Inbound authority"],
-   [68,2,"Traps"],
-   [78,2,"Choosing"]
+   [67,2,"Traps"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "annual-plan.md",
@@ -1088,6 +1087,21 @@
    [118,2,"Traps"]
   ]},
   {"file":
+   "answer-an-enquiry.md",
+   "hash":"95d041361f",
+   "tags":[
+   "enquiry","price","order","client","date","list","package","counts"
+  ],"sections":[
+   [1,1,"Playbook: answer an enquiry in writing"],
+   [15,2,"Steps"],
+   [34,2,"Decision points"],
+   [41,2,"Numbers to track"],
+   [47,2,"Quality gate"],
+   [51,2,"Output"],
+   [55,2,"Failure modes"],
+   [61,2,"Choosing"]
+  ]},
+  {"file":
    "client-report-review.md",
    "hash":"8fa586b4ec",
    "tags":[
@@ -1134,7 +1148,7 @@
   ]},
   {"file":
    "escalation-handling.md",
-   "hash":"e34d163e96",
+   "hash":"28f8bfe714",
    "tags":[
    "client","hours","client's","money","done","post","same","account"
   ],"sections":[
@@ -1153,12 +1167,11 @@
    [207,3,"Release level and the 30-day look-back"],
    [221,3,"Evidence rules"],
    [231,3,"Money rule"],
-   [238,3,"Press line"],
-   [243,2,"Decision rights"],
-   [251,2,"Quality gate"],
-   [256,2,"Failure modes"],
-   [263,2,"Effort"],
-   [267,2,"Choosing"]
+   [238,2,"Decision rights"],
+   [246,2,"Quality gate"],
+   [251,2,"Failure modes"],
+   [258,2,"Effort"],
+   [262,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1314,22 +1327,6 @@
    [90,2,"Failure modes"],
    [97,2,"Effort"],
    [101,2,"Choosing"]
-  ]},
-  {"file":
-   "win-new-business.md",
-   "hash":"ba65f62b6b",
-   "tags":[
-   "offer","price","done","first","enquiry","intake","date","decision"
-  ],"sections":[
-   [1,1,"Playbook: win new business"],
-   [15,2,"Steps"],
-   [43,2,"Decision points"],
-   [50,2,"Numbers to track"],
-   [57,2,"Quality gate"],
-   [62,2,"Output"],
-   [66,2,"Failure modes"],
-   [73,2,"Effort"],
-   [77,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[

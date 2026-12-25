@@ -15,8 +15,6 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 - 4bx (partial): The six packs exist and validate. Nothing ties a provider...
 - 4gh (text only): test no licence refusal
 - 4gi (partial): stale-phrase test on skills
-- 4gj (partial): add UGC service
-- 4gk (partial): see 4gj
 - 4gl (partial): build content zip export
 - 4gm (partial): pin one-click in packs
 - 4hf (conflict): Owner to confirm whether 4hf still stands; record it
@@ -147,7 +145,6 @@ Companion to `docs/plan/ledger-buildout.md`. Grade is today's grade.
 
 ## U09
 
-- 4gb (missing): build UGC chat and clocks
 - 4ge (text only): brief model linter
 - 4gn (text only): see 4go
 - 4go (missing): build connect-zernio

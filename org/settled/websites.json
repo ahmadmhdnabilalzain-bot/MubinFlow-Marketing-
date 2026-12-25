@@ -60,11 +60,6 @@
      "becomes": "Same condition"
     },
     {
-     "at": "skills/cro-specialist/library/f5/video-on-page.md:50",
-     "says": "Hero loop under 1.5 MB",
-     "becomes": "Loop for the first view only"
-    },
-    {
      "at": "skills/web-developer/checklists/pre-handoff.md:100",
      "says": "Hero under 1 MB, page under 3 MB",
      "becomes": "First view only"
@@ -882,11 +877,6 @@
    ],
    "date": "2026-12-23",
    "places": [
-    {
-     "at": "skills/cro-specialist/library/j8/b2b-pages.md:37",
-     "says": "Three to five fields",
-     "becomes": "Add the longer-form case"
-    },
     {
      "at": "skills/cro-specialist/checklists/pre-handoff.md:48",
      "says": "Each field has a reason",

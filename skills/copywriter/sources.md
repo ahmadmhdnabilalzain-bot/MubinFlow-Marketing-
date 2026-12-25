@@ -1438,16 +1438,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: primary text 125 characters; headline 40 characters
-## S17519
-- title: Create and set up your app, store listing limits (Play Console Help)
-- publisher: Google
-- url: https://support.google.com/googleplay/android-developer/answer/9859152
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: app name 30, short description 80, full description 4,000
-  characters; limits count full and half width alike; repetitive keywords
-  in these fields can lead to suspension
 ## S17520
 - title: Text size in translation (W3C Internationalization)
 - publisher: W3C

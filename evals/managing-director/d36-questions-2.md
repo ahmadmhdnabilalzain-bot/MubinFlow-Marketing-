@@ -61,4 +61,4 @@ File: playbooks/strategy-approval.
 ### QD36-md55 [expert]
 Q: Why count qualified enquiries only?
 Key: Raw enquiries inflate the pipeline and hide the real win rate.
-File: playbooks/win-new-business.
+File: playbooks/answer-an-enquiry.

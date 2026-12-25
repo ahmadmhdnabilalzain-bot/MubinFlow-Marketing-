@@ -121,10 +121,13 @@ export const HISTORY = [
   ['docs/ledger', 'closed decisions'],
   ['docs/history/', 'chat history'],
   ['docs/verification/', 'filed runs and reviews'],
+  ['docs/audit/', 'dated record'],
   ['docs/briefs/', 'briefs of finished work, and this one'],
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],
   ['spend/', 'record of money paid, never edited'],
+  ['internal/INT-seo-launch/usage.jsonl',
+    'record of money paid, never edited'],
   ['docs/assessment/', 'assessments as made'],
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
@@ -190,8 +193,24 @@ function fileProblems(file, lines, rows, reasons) {
   return [...left.map((l) => `${file}: not listed: ${l}`), ...gone];
 }
 
+/** The list with every key ending in "*" put under the one file it
+ * starts: a path too long for a line of the list is cut that way. */
+export function fullKeys(files, names) {
+  const out = {};
+  const bad = [];
+  for (const [key, rows] of Object.entries(files)) {
+    const hits = key.endsWith('*')
+      ? names.filter((n) => n.startsWith(key.slice(0, -1))) : [key];
+    if (hits.length === 1) out[hits[0]] = [...(out[hits[0]] ?? []), ...rows];
+    else bad.push(`${key}: stands for ${hits.length} files`);
+  }
+  return { files: out, bad };
+}
+
 export function listProblems(found, { reasons, files }) {
-  const names = [...new Set([...Object.keys(found), ...Object.keys(files)])];
-  return names.flatMap((f) =>
-    fileProblems(f, found[f] ?? [], files[f] ?? [], reasons));
+  const full = fullKeys(files, Object.keys(found));
+  const names = [...new Set([...Object.keys(found),
+    ...Object.keys(full.files)])];
+  return [...full.bad, ...names.flatMap((f) =>
+    fileProblems(f, found[f] ?? [], full.files[f] ?? [], reasons))];
 }

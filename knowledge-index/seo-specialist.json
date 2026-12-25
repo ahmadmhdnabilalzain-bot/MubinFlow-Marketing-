@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"33d2f9e261",
+   "hash":"4070f48311",
    "tags":[
    "read","playbooks","frameworks","page","site","audits","indexing",
    "links"
@@ -1876,7 +1876,7 @@
   ]},
   {"file":
    "cross-functional-alignment.md",
-   "hash":"92c4cb2b1c",
+   "hash":"8862f01390",
    "tags":[
    "tickets","brief","links","review","staging","text","pages","content"
   ],"sections":[
@@ -2098,7 +2098,7 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"c3f59f0c68",
+   "hash":"9c1643e849",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2159,7 +2159,7 @@
   ]},
   {"file":
    "on-page-change-set.md",
-   "hash":"3c76622779",
+   "hash":"a655ff809b",
    "tags":[
    "page","change","links","title","brief","text","template","titles"
   ],"sections":[
@@ -2198,7 +2198,7 @@
   ]},
   {"file":
    "product-feed-seo.md",
-   "hash":"05ea55bd43",
+   "hash":"0a127adaa9",
    "tags":[
    "feed","product","page","price","site","title","brand","center"
   ],"sections":[
@@ -2369,7 +2369,7 @@
   ]},
   {"file":
    "store-seo.md",
-   "hash":"cab58328ac",
+   "hash":"f13e2b8d2c",
    "tags":[
    "pages","product","category","variants","copy","markup","searched",
    "templates"

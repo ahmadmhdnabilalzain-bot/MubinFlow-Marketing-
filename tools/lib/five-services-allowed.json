@@ -1,5 +1,7 @@
 {
  "reasons": {
+  "part":
+   "a part of a website",
   "guard":
    "a test that proves a removed thing is refused or absent",
   "clientown":
@@ -41,26 +43,319 @@
   "figure":
    "a book spine or a figure of speech, not a binding",
   "web":
-   "a web page: the one a card code opens, or a source page"
+   "a web page: the one a card code opens, or a source page",
+  "ruling":
+   "a dated owner rule or its closing record",
+  "record":
+   "a dated record kept as history",
+  "fault":
+   "a design fault the checker refuses",
+  "feature":
+   "a feature of a client website we study",
+  "generated":
+   "a generated row naming a page that is kept",
+  "fixture":
+   "a guard or fixture that refuses or records a gone thing",
+  "footage":
+   "a kind of footage the motion study sorts by",
+  "note":
+   "a note that the run files are elsewhere",
+  "clientsite":
+   "a study of a client website, as read",
+  "third":
+   "a third party page or offer, recorded as it was read",
+  "money":
+   "record of money paid, never edited",
+  "business":
+   "the kind of business a client runs, not our service",
+  "block":
+   "the name of a page layout block",
+  "owner":
+   "the owner's words and dated rulings, as given",
+  "rubric":
+   "the rubric key of the recommendation document",
+  "logouse":
+   "where the client will use the logo, asked"
  },
  "files": {
-  "apps/web/src/app/client/logo/[order]/parts.tsx": [
-   ["clientown",
-    "const RETIRED = /^(profile|forms)\\/|(^|\\",
-    "/)signage\\//;"]
-  ],
   "apps/web/src/lib/new-work.ts": [
-   ["clientown",
-    "+ \"|menu|flyer|brochure|leaflet|poster|b",
-    "anner|ad|advert|campaign\""],
-   ["clientown",
-    "+ \"|signage|packaging|business card)s?\\\\",
-    "b(?! colou?r)\", \"i\");"]
+   ["refused",
+    "const EN_UNSOLD = en(\"app|menu|flyer|bro",
+    "chure|leaflet|poster|banner\""],
+   ["refused",
+    "+ \"|signage|sign ?board|packaging\");"]
   ],
-  "apps/web/tests/logo-removed.test.tsx": [
-   ["guard",
-    "const gone = [\"logo/signage/sidra-fascia",
-    ".pdf\", \"profile/profile-en.pdf\","]
+  "apps/web/tests/new-work.test.ts": [
+   ["refused",
+    "it.each([\"a flyer please\", \"Can you also",
+    " design a menu?\","],
+   ["refused",
+    "\"Please make us a brochure too\", \"We als",
+    "o need an app\","],
+   ["refused",
+    "\"Shop sign, boxes and the delivery van\",",
+    " \"We hand out flyers\","]
+  ],
+  "apps/web/tests/open-question-answer.test.ts": [
+   ["refused",
+    "expect(await answer(\"a flyer please\"))"]
+  ],
+  "clean-pool/websites/cases/bbf.md": [
+   ["feature",
+    "contact page or takes a brochure from a ",
+    "project page. Seen live on 23"]
+  ],
+  "clean-pool/websites/cases/general-fusion.md": [
+   ["feature",
+    "at a newsletter field. Seen live on 23 D",
+    "ecember 2026; written from our own"]
+  ],
+  "clean-pool/websites/cases/rivian.md": [
+   ["feature",
+    "- End: newsletter, model names large, le",
+    "gal row."]
+  ],
+  "clean-pool/websites/how-to-think.md": [
+   ["feature",
+    "4. At least one stays close to what thei",
+    "r trade shows its visitors, told"]
+  ],
+  "docs/knowledge-drafts/cm-b-know.md": [
+   ["clientsite",
+    "Use for furniture, lighting, signage, a ",
+    "large product the buyer wants"]
+  ],
+  "docs/plan/cap-map/social-static.md": [
+   ["record",
+    "- Proof: `out/4-story-en-billboard/slide",
+    "-1..3.png`, 1080x1920."],
+   ["record",
+    "over type), `statement.ts`, `billboard.t",
+    "s`."],
+   ["record",
+    "- Proof: `out/4-story-en-billboard/slide",
+    "-2.png` (stat \"6 pm\")."],
+   ["record",
+    "`crumb.ts`, a soft one in `billboard.ts`",
+    ")."]
+  ],
+  "docs/plan/cap-map/video-a.md": [
+   ["record",
+    "- Studio write-ups (Variety VIP, Layer3 ",
+    "Labs, a trade newsletter, all"]
+  ],
+  "docs/plan/footage-model-test.md": [
+   ["record",
+    "### Shot 4. Gulf street at dusk with Ara",
+    "bic signage"],
+   ["record",
+    "| Text and signage              |       ",
+    "       |"],
+   ["record",
+    "| 4    | prompt, text and signage, camer",
+    "a, artefacts          |"]
+  ],
+  "docs/plan/parity/other-services.md": [
+   ["record",
+    "The pack `skills/uae-media-buying` has r",
+    "ates and worked examples."]
+  ],
+  "docs/plan/phases.md": [
+   ["record",
+    "client's papers (licence, company profil",
+    "e); a viewer of the"]
+  ],
+  "docs/plan/quote-flow-design.md": [
+   ["record",
+    "- `proposal` is agency-only (`inProduct:",
+    " false`), made by the MD, no"],
+   ["record",
+    "7. cost-model: project-manager; ops-mana",
+    "ger; MD; needs nothing, so it"],
+   ["record",
+    "one exists\"). Listed first in the onboar",
+    "ding order, feeds `proposal`."],
+   ["record",
+    "after acceptance. `cost-model` sits befo",
+    "re it but is tied to no plan."],
+   ["record",
+    "- P4 Costing: cost-model (project-manage",
+    "r) from the generation-plans;"],
+   ["record",
+    "the client gets. Needs cost-model signed",
+    "."],
+   ["record",
+    "video-brief, production-plan, generation",
+    "-plan, cost-model. Stay after:"],
+   ["record",
+    "access-checklist, onboarding-pack, resou",
+    "rce-confirmation,"],
+   ["record",
+    "- cost-model: ops-manager; MD. As today."],
+   ["record",
+    "re-planned and each gets its cost-model ",
+    "lines from the same sheets."],
+   ["record",
+    "- `org/lifecycle/onboarding.json`: `cost",
+    "-model` needs"],
+   ["record",
+    "`agency-recommendation` needs `cost-mode",
+    "l`, `content-calendar` and"],
+   ["record",
+    "- P4 cost-model, review, MD sign: 3, 25,",
+    " 0.89."],
+   ["record",
+    "(strategy, cost-model, recommendation), ",
+    "27 calls, USD 1.34."],
+   ["record",
+    "2. `proposal` against `agency-recommenda",
+    "tion`. Recommend: the"],
+   ["record",
+    "recommendation is the quote; retire `pro",
+    "posal` from the social path."]
+  ],
+  "docs/plan/repo-survey-2.md": [
+   ["record",
+    "- Ours today: `skills/app-marketing` (st",
+    "ore listing, product page"]
+  ],
+  "docs/plan/rival-units.md": [
+   ["record",
+    "`packages/connect-email` through their p",
+    "orts."]
+  ],
+  "docs/plan/w-converge-spec.md": [
+   ["record",
+    "proposal-draft review` 33116 over 33000)",
+    "; contract `@zumadubai is in"]
+  ],
+  "docs/plan/website-rival-study.md": [
+   ["record",
+    "a case; a reel; labs site; newsletter. S",
+    "ite of the year awards."]
+  ],
+  "docs/pool-report/logo-and-identity.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/pool-report/pictures-and-video.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/pool-report/seo-geo.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/pool-report/social-campaigns.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/pool-report/social-content.md": [
+   ["record",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/pool-report/website.md": [
+   ["generated",
+    "- Close the talent and UGC rules under 5",
+    "di; repoint three [skip ci]"]
+  ],
+  "docs/references/website/cm-b-know.md": [
+   ["clientsite",
+    "Use for furniture, lighting, signage, a ",
+    "large product the buyer wants"]
+  ],
+  "docs/reviews/senior-audit-build.md": [
+   ["record",
+    "12. Bilingual experiment design: thin, p",
+    "laybooks/experiment-plan.md:79"]
+  ],
+  "docs/reviews/site-v3-picture-review-gemini.md": [
+   ["record",
+    "signage totems displaying grey and white",
+    " wireframes. Without media or"],
+   ["record",
+    "digital-signage kiosks in the UAE rather",
+    " than cloud AI modules."],
+   ["record",
+    "Brief fit fails when software looks like",
+    " mall signage. Remove bezels"]
+  ],
+  "docs/reviews/site-v3-picture-review.md": [
+   ["record",
+    "- Form: tall portrait stands read as sho",
+    "p signage, not as the"],
+   ["record",
+    "laptop-height panel each. No portrait si",
+    "gnage. Faces made of"]
+  ],
+  "docs/rules-register/files.json": [
+   ["ruling",
+    "\"Expected: sponsored for paid, ugc for u",
+    "ser content; \","],
+   ["ruling",
+    "\"2.7. ⏎ - 3: refuses press-release and d",
+    "irectory links with \","],
+   ["ruling",
+    "\"id\": \"skills/business-kit/library/f2/ua",
+    "e-print-vendors.md\","],
+   ["ruling",
+    "\"brochure says\\\", \\\"numbers in ⏎ claims ",
+    "log and its \","],
+   ["ruling",
+    "\"Signage is judged by distance: the mark",
+    " must read in three \","],
+   ["ruling",
+    "\"Do not run it for a small brochure site",
+    ": the Crawl Stats \","],
+   ["ruling",
+    "\"newsletter pop-up covers the hero; ours",
+    " must not.\""],
+   ["ruling",
+    "\"newsletter or a date; it never leaves a",
+    " dead countdown at \","],
+   ["ruling",
+    "\"Do not run it for a one-page brochure o",
+    "n a builder that \","],
+   ["ruling",
+    "\"roll-up\""]
+  ],
+  "docs/rules-register/lines.json": [
+   ["ruling",
+    "\"\\\"Show the client totals by type (say 3",
+    " UGC videos of 30 \","]
+  ],
+  "docs/standards/card-bans.md": [
+   ["fault",
+    "3. Never treat the card like a brochure ",
+    "by listing services, bullet"]
+  ],
+  "docs/standards/judge-standards.md": [
+   ["fault",
+    "- evt-interact-signup-order: A newslette",
+    "r sign-up is optional and sits in the"]
+  ],
+  "docs/standards/skill-matrix-marketing-analyst.md": [
+   ["note",
+    "- Measured by: the effectiveness-case ch",
+    "ecks (not in the repository)."]
+  ],
+  "docs/standards/ui-bans-3.md": [
+   ["fault",
+    "157. Never interrupt users with newslett",
+    "er popups within 2 seconds of landing"]
+  ],
+  "docs/superpowers/specs/2026-12-06-stage-3-product-design.md": [
+   ["record",
+    "1. Intake in one sitting: logo, company ",
+    "profile, trade licence,"],
+   ["record",
+    "Payments to influencers; more than one b",
+    "rand per client."]
   ],
   "evals/account-manager/rubric.md": [
    ["refused",
@@ -283,6 +578,736 @@
     "holds the roll-up; the other entries rep",
     "ort per target. Do not retry;"]
   ],
+  "knowledge-index/account-manager.json": [
+   ["generated",
+    "\"date\",\"layla\",\"launch\",\"orders\",\"roaste",
+    "d\",\"founder\",\"influencers\","]
+  ],
+  "knowledge-index/business-kit.json": [
+   ["generated",
+    "\"uae-print-vendors.md\","],
+   ["generated",
+    "[1,1,\"Framework: the UAE print vendor ma",
+    "p and how to quote\"],"]
+  ],
+  "knowledge-index/client-onboarding.json": [
+   ["generated",
+    "\"rounds\",\"client\",\"accounts\",\"counts\",\"b",
+    "rief\",\"manager\",\"proposal\","]
+  ],
+  "knowledge-index/copywriter.json": [
+   ["generated",
+    "[37,2,\"2. Spoken language does not read ",
+    "like a brochure\"],"],
+   ["generated",
+    "\"deck\",\"reads\",\"proposal\",\"words\",\"done\"",
+    ",\"headline\",\"proof\",\"steps\""]
+  ],
+  "knowledge-index/logo-designer.json": [
+   ["generated",
+    "[43,2,\"Livery, tail and wall\"],"]
+  ],
+  "knowledge-index/quality-reviewer.json": [
+   ["generated",
+    "[80,2,\"proposal\"],"]
+  ],
+  "knowledge-index/taste.json": [
+   ["generated",
+    "[1,1,\"Carlsberg Malaysia integrated annu",
+    "al report (Black Sun)\"],"],
+   ["generated",
+    "[1,1,\"Rightmove annual report (Black Sun",
+    ")\"],"],
+   ["generated",
+    "[1,1,\"Hermes Retreats travel brochures a",
+    "nd box (Formulate)\"],"],
+   ["generated",
+    "[1,1,\"Mashreq integrated annual report 2",
+    "023 (Formulate)\"],"],
+   ["generated",
+    "[1,1,\"Studied library: company profiles,",
+    " brochures and reports\"],"],
+   ["generated",
+    "\"folder\",\"die-cut\",\"duotone\",\"pockets\",\"",
+    "suits\",\"booklets\",\"content\","],
+   ["generated",
+    "[1,1,\"Teach Plus annual report 2021 (Lom",
+    "ax Creative)\"],"],
+   ["generated",
+    "[1,1,\"PPHE Hotel Group annual report (Lu",
+    "minous)\"],"],
+   ["generated",
+    "[1,1,\"St George property brochure (Park ",
+    "Graphius, printer)\"],"],
+   ["generated",
+    "[1,1,\"\\\"Public Speaking\\\", Public Theate",
+    "r annual report (Pentag…\"],"],
+   ["generated",
+    "[1,1,\"Dar Al Takaful annual report 2020 ",
+    "(Punch)\"],"],
+   ["generated",
+    "[1,1,\"FANR annual report 2018 (Punch)\"],"],
+   ["generated",
+    "[1,1,\"Special Olympics UAE annual report",
+    " 2018-2019 (Punch)\"],"],
+   ["generated",
+    "[1,1,\"Pernod Ricard integrated annual re",
+    "port (Radley Yeldar)\"],"],
+   ["generated",
+    "[1,1,\"Zurich annual report, \\\"What do yo",
+    "u see?\\\" (Radley Yeldar)\"],"],
+   ["generated",
+    "\"brochure\""],
+   ["generated",
+    "[1,1,\"Trafalgar One penthouse brochure (",
+    "SO Creative)\"],"],
+   ["generated",
+    "\"page\",\"covers\",\"illustration\",\"rate\",\"b",
+    "rochure\",\"suits\",\"travel\","]
+  ],
+  "knowledge-index/web-developer.json": [
+   ["generated",
+    "[111,3,\"Format (https://useformat.ai/pod",
+    "casts)\"],"]
+  ],
+  "knowledge-index/web-library.json": [
+   ["generated",
+    "[146,3,\"Fluid billboards (https://github",
+    ".com/mrdoob/three.js)\"]"]
+  ],
+  "knowledge-index/zernio.json": [
+   ["generated",
+    "[55,2,\"7. Per-target status, never the r",
+    "oll-up\"],"]
+  ],
+  "org/brand-rivals.json": [
+   ["third",
+    "\"packaging design\","],
+   ["third",
+    "\"packaging design\","],
+   ["third",
+    "\"packaging design\","],
+   ["third",
+    "\"company profile\""]
+  ],
+  "org/client-arabic/groups/sectors.json": [
+   ["business",
+    "\"printing\": \"Printing and signage\","]
+  ],
+  "org/client-arabic/records/client_intake-logo-identity.json": [
+   ["logouse",
+    "\"screen, signage, stamp)?\""]
+  ],
+  "org/client-arabic/records/client_intake-logo-identity.tools.json": [
+   ["logouse",
+    "\"screen, signage, stamp)?\""]
+  ],
+  "org/client-arabic/records/client_sectors.json": [
+   ["business",
+    "\"en\": \"Printing and signage\""]
+  ],
+  "org/client-arabic/records/client_sectors.tools.json": [
+   ["business",
+    "\"en\": \"Printing and signage\""]
+  ],
+  "org/deliverable-rubrics.json": [
+   ["rubric",
+    "\"proposal\": { \"never\": \"a price of ours ",
+    "while none is set (5ca)\","]
+  ],
+  "org/floor-guidelines.json": [
+   ["third",
+    "\"A newsletter sign-up is optional and si",
+    "ts in the footer, and\","]
+  ],
+  "org/horizonx-catalogue/b.json": [
+   ["third",
+    "\"A creative-professional profile card in",
+    " Figma: cover banner, \","],
+   ["third",
+    "\"headline, newsletter signup and story g",
+    "rid\""],
+   ["third",
+    "\"Three glowing glass feature cards with ",
+    "3D icons for a newsletter, \","]
+  ],
+  "org/horizonx-catalogue/c.json": [
+   ["third",
+    "\"wordmark footer, a gooey newsletter foo",
+    "ter in HTML and\","]
+  ],
+  "org/horizonx-catalogue/d2.json": [
+   ["third",
+    "\"url\": \"https://horizonx.so/mockups/bill",
+    "board-mockup\","],
+   ["third",
+    "\"dir\": \"lab/w-hx-d2/shots/mockups/billbo",
+    "ard-mockup\","],
+   ["third",
+    "\"name\": \"Billboard Mockup\","],
+   ["third",
+    "\"Billboard Mockup: 3D mockup generator. ",
+    "Export PNG, JPG, MP4 video\","],
+   ["third",
+    "\"Shadows and anything the billboard stan",
+    "ds on stay; switch\","],
+   ["third",
+    "\"those off in the panel for the billboar",
+    "d alone. | Export PNG\","]
+  ],
+  "org/horizonx-catalogue/sitemap.json": [
+   ["third",
+    "\"/mockups/banner-mockup /mockups/billboa",
+    "rd-mockup /mockups/cap-mockup\","]
+  ],
+  "org/knowledge-map.json": [
+   ["fault",
+    "\"why\": \"page in a browser: newsletter po",
+    "pups\""]
+  ],
+  "org/knowledge-pool.json": [
+   ["generated",
+    "\"Company profile: what it holds, in what",
+    " order\","],
+   ["generated",
+    "\"03. Marks that scale: favicon to billbo",
+    "ard\","],
+   ["generated",
+    "\"Route: company profile and business kit",
+    ", sold a...\","],
+   ["generated",
+    "\"uae-print-vendors.md\": ["],
+   ["generated",
+    "\"Framework: the UAE print vendor map and",
+    " how to...\","],
+   ["generated",
+    "\"media pack's S15, an influencer report)",
+    "\","],
+   ["generated",
+    "\"Carlsberg Malaysia integrated annual re",
+    "port (Bl...\","],
+   ["generated",
+    "\"Rightmove annual report (Black Sun)\","],
+   ["generated",
+    "\"Hermes Retreats travel brochures and bo",
+    "x (Formu...\","],
+   ["generated",
+    "\"Mashreq integrated annual report 2023 (",
+    "Formulate)\","],
+   ["generated",
+    "\"Studied library: company profiles, broc",
+    "hures an...\","],
+   ["generated",
+    "\"Teach Plus annual report 2021 (Lomax Cr",
+    "eative)\","],
+   ["generated",
+    "\"PPHE Hotel Group annual report (Luminou",
+    "s)\","],
+   ["generated",
+    "\"St George property brochure (Park Graph",
+    "ius, pri...\","],
+   ["generated",
+    "\"Dar Al Takaful annual report 2020 (Punc",
+    "h)\","],
+   ["generated",
+    "\"FANR annual report 2018 (Punch)\","],
+   ["generated",
+    "\"Special Olympics UAE annual report 2018",
+    "-2019 (P...\","],
+   ["generated",
+    "\"Pernod Ricard integrated annual report ",
+    "(Radley...\","],
+   ["generated",
+    "\"Zurich annual report, \\\"What do you see",
+    "?\\\" (Rad...\","],
+   ["generated",
+    "\"premium company profile. Studio: SO Cre",
+    "ative.\","],
+   ["generated",
+    "\"Trafalgar One penthouse brochure (SO Cr",
+    "eative)\","],
+   ["generated",
+    "\"and signage in recycled materials\","],
+   ["generated",
+    "\"Read when cutting a webinar, interview,",
+    " podcast...\","]
+  ],
+  "org/ledger-map/4cl-4gs.json": [
+   ["ruling",
+    "\"why\": \"Closed by 5di: the agency sells ",
+    "no talent or UGC work\","],
+   ["ruling",
+    "\"why\": \"Closed by 5di: the agency sells ",
+    "no talent or UGC work\","],
+   ["ruling",
+    "\"why\": \"Closed by 5di: the agency sells ",
+    "no talent or UGC work\","],
+   ["ruling",
+    "\"tools/leftovers.test.mjs: 4gj, 4gk UGC ",
+    "is a service\""],
+   ["ruling",
+    "\"tools/leftovers.test.mjs: 4gj, 4gk UGC ",
+    "is a service\""]
+  ],
+  "org/ledger-map/4lc-4mx.json": [
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""],
+   ["ruling",
+    "\"why\": \"no email marketing; only order s",
+    "ervice mail is sent\""],
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""]
+  ],
+  "org/ledger-map/4vi-launch-terms.json": [
+   ["ruling",
+    "\"why\": \"Closed by 5di: the agency sells ",
+    "no talent or UGC work\","]
+  ],
+  "org/ledger-map/5di.json": [
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""]
+  ],
+  "org/ledger-scope.json": [
+   ["ruling",
+    "\"Offer no email marketing; reply to comm",
+    "ents and DMs the moment\","],
+   ["ruling",
+    "\"Offer no email marketing; send only the",
+    " order service mail.\""],
+   ["ruling",
+    "\"Offer no WhatsApp marketing for now; Me",
+    "ta's message fees are the\","],
+   ["ruling",
+    "\"Video models make live-action, UGC, cin",
+    "ematic, multi-shot work; code\","],
+   ["ruling",
+    "\"Show the client totals by type (say 3 U",
+    "GC videos of 30 s), never model\","]
+  ],
+  "org/ledger-supersedes.json": [
+   ["ruling",
+    "\"videographers, sign-up for UGC creators",
+    ", and the client dashboard.\""],
+   ["ruling",
+    "\"makes company profiles and media and bu",
+    "siness kits; reporting and\","],
+   ["ruling",
+    "\"UGC content, website design\""],
+   ["ruling",
+    "\"UGC, influencer\","],
+   ["ruling",
+    "\"why\": \"no UGC, influencer or shoot serv",
+    "ice\","],
+   ["ruling",
+    "\"except UGC and the photo video\","],
+   ["ruling",
+    "\"ugc-photo-video\""]
+  ],
+  "org/master-plan-map.json": [
+   ["ruling",
+    "\"UGC system; paid writes wait on Zernio ",
+    "and Meta later (4lh).\""],
+   ["ruling",
+    "\"calendar, newsletter or lead campaign f",
+    "or the agency itself.\""]
+  ],
+  "org/motion-notes/19ff9b9b9533285490f4a8430cf435a907b68323f3b*": [
+   ["third",
+    "\"Two wingsuit flyers run along an elevat",
+    "ed bridge platform toward\","],
+   ["third",
+    "\"Wide angle overhead follow cam of both ",
+    "wingsuit flyers entering\","],
+   ["third",
+    "\"Flyers soar out over a glittering night",
+    " bay filled with yachts\","],
+   ["third",
+    "\"headlights, red brake LEDs, and brillia",
+    "nt orange vehicle livery,\","],
+   ["third",
+    "\"technical graphics (#38BDF8), burnt ora",
+    "nge livery accents\","]
+  ],
+  "org/owner-noes/client.json": [
+   ["owner",
+    "\"We dont have that service: email market",
+    "ing campaigns\""],
+   ["owner",
+    "\"file\": \"tools/lib/no-email-marketing.mj",
+    "s\","],
+   ["owner",
+    "\"no WhatsApp marketing for now\""],
+   ["owner",
+    "\"file\": \"tools/lib/no-whatsapp-marketing",
+    ".mjs\","],
+   ["owner",
+    "\"clients cant use ugc or shoots yet, sig",
+    "n up only\""],
+   ["owner",
+    "\"talent sign-up\""]
+  ],
+  "org/pool-baseline.json": [
+   ["generated",
+    "\"uae-print-vendors.md\": \"005e4b99c583257",
+    "a\""]
+  ],
+  "org/pool-ingests.json": [
+   ["generated",
+    "\"file\": \"skills/business-kit/library/f2/",
+    "uae-print-vendors.md\","],
+   ["generated",
+    "\"file\": \"skills/business-kit/library/f2/",
+    "uae-print-vendors.md\","],
+   ["generated",
+    "\"file\": \"skills/business-kit/playbooks/m",
+    "ake-social-and-whatsapp-kit.md\","]
+  ],
+  "org/rival-gaps/logo.json": [
+   ["third",
+    "\"packaging, rebranding and a company pro",
+    "file\""]
+  ],
+  "org/rival-gaps/social-campaigns.json": [
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"Commerce including live shopping; influ",
+    "encer and talent\""],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"what\": \"Socially-led creative and influ",
+    "encer marketing\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"Nine service lines: influencer, creativ",
+    "e, experiential,\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","]
+  ],
+  "org/rival-gaps/social-content.json": [
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"Socially-led ideas, influencer marketin",
+    "g and campaigns; not a\","],
+   ["third",
+    "\"  the page read; 1,200+ people; influen",
+    "cer marketing. UAE\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"Community, sentiment, commerce tracking",
+    " and influencer\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  Social media transformation, influenc",
+    "er marketing and\","],
+   ["third",
+    "\"  strategy, analytics, influencer marke",
+    "ting, social at the\","]
+  ],
+  "org/rival-gaps/website.json": [
+   ["third",
+    "\"boxes, apparel, signage, posed and lit;",
+    " screenshot or\","],
+   ["third",
+    "\"signage) are not touched here and busin",
+    "ess cards stay with the\","]
+  ],
+  "org/rules-register.json": [
+   ["ruling",
+    "\"Never interrupt users with newsletter p",
+    "opups within 2 \","],
+   ["ruling",
+    "\"Never treat the card like a brochure by",
+    " listing services, \","],
+   ["ruling",
+    "\"its own: UGC content, website design, S",
+    "EO, and social \","],
+   ["ruling",
+    "\"proposed: UGC content, website design, ",
+    "SEO, logo and brand \","],
+   ["ruling",
+    "\"- **Owner**: UGC creators, photographer",
+    "s, videographers \","],
+   ["ruling",
+    "\"Email marketing is not offered for now,",
+    " like WhatsApp \","],
+   ["ruling",
+    "\"- **Owner**: email marketing is out: it",
+    " needs access to \","],
+   ["ruling",
+    "\"\\\"for ugc / cinematic / live action vid",
+    "eos / multi shot \","],
+   ["ruling",
+    "\"plans for those. for ugc and shoots, we",
+    " will [need] time \","],
+   ["ruling",
+    "\"business-kit company profile) that brok",
+    "e 4sd-4sh and asked \","],
+   ["ruling",
+    "\"email marketing campaigns ... I have al",
+    "ready an email.\\\"\""],
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""],
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""],
+   ["ruling",
+    "\"except UGC and the photo video\\\"\""],
+   ["ruling",
+    "\"tools/no-email-marketing.test.mjs\""]
+  ],
+  "org/settled/design.json": [
+   ["owner",
+    "\"says\": \"Brochure text 9 to 11 pt.\","],
+   ["owner",
+    "\"says\": \"A livery takes two or three fla",
+    "t colours.\","]
+  ],
+  "org/settled/owner-1.json": [
+   ["owner",
+    "\"Domains and hosting, outside UAE, UGC a",
+    "nd shoots until talent,\","]
+  ],
+  "org/settled/owner-1/entries-05.json": [
+   ["owner",
+    "\"(no quote) UGC: a creator network insid",
+    "e the app\","],
+   ["owner",
+    "\"(no quote) UGC: services, the chat, dea",
+    "dlines and payouts\","],
+   ["owner",
+    "\"(no quote) Photographers and videograph",
+    "ers sign up too\","]
+  ],
+  "org/settled/owner-1/entries-10.json": [
+   ["owner",
+    "\"for ugc the client can share a common r",
+    "eques..\","]
+  ],
+  "org/settled/owner-1/entries-11.json": [
+   ["owner",
+    "\"for ugc / cinematic / live action video",
+    "s / m..\","]
+  ],
+  "org/settled/owner-1/entries-15.json": [
+   ["owner",
+    "\"For ugc and photo video sign up, we wil",
+    "l hav..\","],
+   ["owner",
+    "\"apps/web/scripts/shoot-talent-signup.ts",
+    "\","]
+  ],
+  "org/settled/owner-2.json": [
+   ["owner",
+    "\"key\": \"talent-signup\","],
+   ["owner",
+    "\"said\": \"UGC sign up in the launch, no o",
+    "rdering\","],
+   ["owner",
+    "\"where\": \"app talent sign-up\""]
+  ],
+  "org/settled/people.json": [
+   ["owner",
+    "\"says\": \"Live action, UGC, cinematic goe",
+    "s to Muse.\","]
+  ],
+  "org/settled/words.json": [
+   ["owner",
+    "\"says\": \"example flyer in Gulf\","]
+  ],
+  "org/social-measure.json": [
+   ["third",
+    "\"formats\": \"adds video, UGC, ads\""],
+   ["third",
+    "\"UGC with usage rights as a product\""],
+   ["third",
+    "\"formats\": \"adds influencer and talent\""],
+   ["third",
+    "\"formats\": \"adds influencer\""],
+   ["third",
+    "\"20M influencer profile database\","]
+  ],
+  "org/social-rivals.json": [
+   ["third",
+    "\"video\": \"short-form videos, UGC videos ",
+    "by vetted creators\","],
+   ["third",
+    "\"creators\": \"UGC videos with usage right",
+    "s\","],
+   ["third",
+    "\"creators\": \"influencer and talent\","],
+   ["third",
+    "\"Commerce including live shopping; influ",
+    "encer and talent\""],
+   ["third",
+    "\"creators\": \"influencer marketing\","],
+   ["third",
+    "\"Socially-led creative and influencer ma",
+    "rketing\""],
+   ["third",
+    "\"creators\": \"AI influencer work shown\","],
+   ["third",
+    "\"creators\": \"influencer marketing, talen",
+    "t\","],
+   ["third",
+    "\"Nine service lines: influencer, creativ",
+    "e, experiential, community,\","],
+   ["third",
+    "\"creators\": \"influencer programmes\","],
+   ["third",
+    "\"access to 20M influencer profiles (thei",
+    "r figure)\""]
+  ],
+  "org/video-sheet.json": [
+   ["footage",
+    "\"walkthroughs, B for UGC, commercial, pr",
+    "oduct and narrative film. A\","],
+   ["footage",
+    "\"ugc\": \"B\","],
+   ["footage",
+    "\"title\": \"UGC, commercial, product film,",
+    " narrative\","],
+   ["footage",
+    "\"the archetype of each stretch: commerci",
+    "al, ugc, product-\","]
+  ],
+  "org/visual-evidence.json": [
+   ["third",
+    "\"signage, stationery, books.\""],
+   ["third",
+    "\"Header and footer links include: Brands",
+    ", Influencer Marketing,\","],
+   ["third",
+    "\"right, order button and newsletter card",
+    " at the bottom.\""],
+   ["third",
+    "\"Header and footer links include: Blog, ",
+    "Guides, Podcast, Safe\","],
+   ["third",
+    "\"Large warm portrait of a smiling patien",
+    "t behind a newsletter\","]
+  ],
+  "packages/brand-kit/tests/files.test.ts": [
+   ["guard",
+    "it(\"writes each one square and round, an",
+    "d no cover banner\", () => {"]
+  ],
   "packages/business-kit/tests/kit.test.ts": [
    ["guard",
     "it(\"calls no presentation a company prof",
@@ -303,7 +1328,20 @@
   "packages/contract/tests/marketing-art-logo-brief.test.ts": [
    ["guard",
     "[\"a use that is not listed\", \"body.uses.",
-    "0.use\", \"billboard\"],"]
+    "0.use\", \"billboard\"],"],
+   ["guard",
+    "[\"a removed use\", \"body.uses.0.use\", \"si",
+    "gnage\"],"]
+  ],
+  "packages/contract/tests/marketing-product-actions.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kind\", \"pod",
+    "cast\"],"]
+  ],
+  "packages/contract/tests/marketing-product-client.test.ts": [
+   ["guard",
+    "[\"a kind outside the list\", \"kinds.0\", \"",
+    "podcast\"],"]
   ],
   "packages/contract/tests/marketing-product-money.test.ts": [
    ["guard",
@@ -385,10 +1423,23 @@
     "[{ id: uid(3), item: \"email-marketing\" }",
     "] }))).toMatchObject("]
   ],
+  "packages/marketing/tests/marketing/services/removed-route.test.ts": [
+   ["guard",
+    "const old = { id: uid(10), client: r.cli",
+    "ent, route: \"signage\","],
+   ["guard",
+    "message: \"signage is not a service of th",
+    "e agency.\" };"]
+  ],
   "packages/marketing/tests/marketing/services/social-report.test.ts": [
    ["sense",
     "// The weekly roll-up: figures from read",
     "ings against the client's own"]
+  ],
+  "packages/mockup-studio/tests/models.test.ts": [
+   ["guard",
+    "const SIGNS = [\"billboard\", \"signboard\",",
+    " \"banner\", \"stage\"];"]
   ],
   "packages/runner/tests/pack-scope.test.ts": [
    ["guard",
@@ -413,7 +1464,13 @@
     "`\");"],
    ["guard",
     "expect(hits.filter((f) => /^(out-of-home",
-    "|platform-specs)\\//.test(f)))"]
+    "|platform-specs)\\//.test(f)))"],
+   ["guard",
+    "// 5di: the out-of-home pack left with i",
+    "ts service"],
+   ["guard",
+    "expect(a.packs.map((p) => p.id)).not.toC",
+    "ontain(\"out-of-home\");"]
   ],
   "packages/signup/tests/parts.test.ts": [
    ["guard",
@@ -449,12 +1506,15 @@
     "orm.md)"]
   ],
   "packages/ui-library/docs/components/newsletter-form.md": [
-   ["clientown",
+   ["part",
     "- `covers/newsletter-form-1440.webp`"],
-   ["clientown",
+   ["part",
     "- `covers/newsletter-form-390.webp`"],
-   ["clientown",
-    "- `loops/newsletter-form.mp4`"]
+   ["part",
+    "- `loops/newsletter-form.mp4`"],
+   ["technical",
+    "packages/ui-library/docs/components/news",
+    "letter-form.md"]
   ],
   "packages/ui-library/src/families.ts": [
    ["clientown",
@@ -498,10 +1558,7 @@
   "skills/ai-search/sources.md": [
    ["cite",
     "- supports: rel sponsored for paid place",
-    "ments, rel ugc for user content,"],
-   ["cite",
-    "- url: https://www.seroundtable.com/micr",
-    "osoft-ads-bing-ai-overviews-42578.html"]
+    "ments, rel ugc for user content,"]
   ],
   "skills/ai-search/third-party-citations.md": [
    ["named as a link spam warning",
@@ -630,12 +1687,6 @@
   ],
   "skills/business-kit/sources.md": [
    ["cite",
-    "- title: Envato Elements brochure templa",
-    "tes (access record)"],
-   ["cite",
-    "- url: https://elements.envato.com/graph",
-    "ic-templates/brochure"],
-   ["cite",
     "- title: Soft-touch, foil, spot UV, embo",
     "ss: packaging finish guide"],
    ["cite",
@@ -653,7 +1704,13 @@
     "in; envelope size families"],
    ["cite",
     "Packaging/WordprocessingDocument.cs, Spr",
-    "eadsheetDocument.cs and"]
+    "eadsheetDocument.cs and"],
+   ["cited",
+    "- title: Envato Elements brochure templa",
+    "tes (access record)"],
+   ["cited",
+    "- url: https://elements.envato.com/graph",
+    "ic-templates/brochure"]
   ],
   "skills/business-kit/uae.md": [
    ["place",
@@ -1054,10 +2111,6 @@
     "Social links only for real profiles. A n",
     "ewsletter field only if the"]
   ],
-  "skills/document-shapes/logo-brief.json": [
-   ["data",
-    "\"signage\","]
-  ],
   "skills/ecommerce/sources.md": [
    ["cite",
     "- url: https://www.zawya.com/en/press-re",
@@ -1175,11 +2228,11 @@
   ],
   "skills/graphic-designer/playbooks/logo-identity.md": [
    ["the client's sign or surface the design must work on",
-    "letterhead, signage, video end card, app",
-    " icon). Done when the list"],
-   ["the client's sign or surface the design must work on",
     "check at 16 px (favicon) and 1 m (signag",
-    "e)."]
+    "e)."],
+   ["logouse",
+    "letterhead, signage, video end card, hom",
+    "e-screen icon). Done when the list"]
   ],
   "skills/graphic-designer/sources.md": [
    ["cite",
@@ -1365,11 +2418,11 @@
     "found in a second on the shelf. Mock-ups",
     ": shop sign, paper bag."],
    ["place",
-    "shelf. Mock-ups: bread stamp, app icon, ",
-    "shop sign. Weakest point:"],
-   ["place",
     "Mock-ups: bag, shop sign. Weakest point:",
-    " the gap closes at 16"]
+    " the gap closes at 16"],
+   ["logouse",
+    "shelf. Mock-ups: bread stamp, home-scree",
+    "n icon, shop sign. Weakest point:"]
   ],
   "skills/logo-designer/frameworks/brand-architecture.md": [
    ["place",
@@ -1382,9 +2435,9 @@
     "s: shop sign, card,"]
   ],
   "skills/logo-designer/frameworks/judging-a-mark.md": [
-   ["place",
-    "a shop sign, an app icon and appointment",
-    " cards. Direction A: a"]
+   ["logouse",
+    "a shop sign, a home-screen icon and appo",
+    "intment cards. Direction A: a"]
   ],
   "skills/logo-designer/frameworks/marks-for-making.md": [
    ["place",
@@ -1617,25 +2670,15 @@
     "(newsletter, posts) carry over without s",
     "pend [S9610]."]
   ],
-  "skills/marketing-strategist/frameworks/content-inventory-and-authorship.md":
-  [
+  "skills/marketing-strategist/frameworks/content-inventory-and*": [
    ["source",
     "1. Collect: decks, brochures, event phot",
     "os and video, recorded talks,"]
   ],
-  "skills/marketing-strategist/frameworks/thought-leadership-and-partners.md":
-  [
+  "skills/marketing-strategist/frameworks/thought-leadership-an*": [
    ["proc",
     "- Content that is a product brochure. De",
     "tect: no point of view."]
-  ],
-  "skills/marketing-strategist/library/l3/store-plan.md": [
-   ["proc",
-    "page per site, a roll-up sheet, and a mo",
-    "nthly read. Time: half a day"],
-   ["proc",
-    "sum the budgets in the roll-up and compa",
-    "re with the plan"]
   ],
   "skills/marketing-strategist/sources.md": [
    ["cite",
@@ -2835,8 +3878,7 @@
    ["cite",
     "- title: WordPress Releases"]
   ],
-  "skills/web-developer/templates/blender-products-starter/blender/textures.py":
-  [
+  "skills/web-developer/templates/blender-products-starter/blen*": [
    ["site",
     "(\"Print and signage\", \"Mon\", \"- AED 1,15",
     "0\", False),"]
@@ -2885,6 +3927,246 @@
    ["a post status roll-up in the posting API",
     "events plus the daily reconciliation; th",
     "e roll-up is for the"]
+  ],
+  "tools/card-bans.test.mjs": [
+   ["fault",
+    "test('planted 3, 17, 96, 97: tagline, br",
+    "ochure, art that is not the logo',"],
+   ["fault",
+    "{ ...c.front.lines[2], baselineMm: 50 })",
+    "), 'ban-3 brochure');"]
+  ],
+  "tools/fixtures/word-checks.json": [
+   ["fixture",
+    "\"tools/lib/no-email-marketing.mjs\","]
+  ],
+  "tools/landed-depth-d1.test.mjs": [
+   ["fixture",
+    "// cut (5di): S12017, LinkedIn newslette",
+    "rs"]
+  ],
+  "tools/landed-f2.test.mjs": [
+   ["fixture",
+    "'uae-print-vendors'];"]
+  ],
+  "tools/landed-f3.test.mjs": [
+   ["fixture",
+    "// cut (5di): S5310, LinkedIn newsletter",
+    "s"]
+  ],
+  "tools/landed-j10.test.mjs": [
+   ["fixture",
+    "ids: /^## (S86[34]\\d)$/gm, script: null,",
+    " // sign checks left with signage"]
+  ],
+  "tools/landed-j7.test.mjs": [
+   ["fixture",
+    "// retired with the sonic logo and signa",
+    "ge (5di)"],
+   ["fixture",
+    "// cut (5di): sonic logos; signage, vehi",
+    "cle and large-format"],
+   ["fixture",
+    "/library\\/j7\\/(sonic-logo|signage-and-li",
+    "very)\\.md/);"]
+  ],
+  "tools/landed-m15.test.mjs": [
+   ["fixture",
+    "'Signage, vehicle and large-format appli",
+    "cation'],"],
+   ["fixture",
+    "'Out-of-home and cinema creative',"],
+   ["fixture",
+    "'Creator and influencer creative', 'Free",
+    "lancers, studios and talent',"]
+  ],
+  "tools/landed-sound-craft.test.mjs": [
+   ["fixture",
+    "// cut (5di): T22 ADR, T32 field recordi",
+    "ng, T55 cinema, T58 podcast"]
+  ],
+  "tools/lib/card-ban-layout.mjs": [
+   ["fault",
+    "if (det > 4) out.push(fault(3, 'brochure",
+    "', `${det} detail lines: a card is `"],
+   ["fault",
+    "+ 'not a brochure'));"]
+  ],
+  "tools/lib/card-ban-surface.mjs": [
+   ["fault",
+    "if (details(r).length > 4) out.push(faul",
+    "t(3, 'brochure',"]
+  ],
+  "tools/lib/concept-testkit.mjs": [
+   ["fault",
+    "layout: [`a${n}`, `b${n}`, `c${n}`], rej",
+    "ectedWhy: 'Too like a brochure.',"]
+  ],
+  "tools/lib/no-whatsapp-marketing.mjs": [
+   ["fixture",
+    "tools/lib/no-whatsapp-marketing.mjs"],
+   ["fixture",
+    "const NAMED = /marketing-connect-whatsap",
+    "p|createWhatsAppConnector/;"],
+   ["fixture",
+    ".map(([f]) => `${f}: wires WhatsApp mark",
+    "eting (LEDGER 4ho)`);"]
+  ],
+  "tools/lib/pool-map-seed.mjs": [
+   ["fault",
+    "[140, \"asking twice\"], [157, \"newsletter",
+    " popups\"], [159, \"404 pages\"],"]
+  ],
+  "tools/lib/rival-gaps.mjs": [
+   ["fixture",
+    "* a newsletter of our own. A newsletter ",
+    "made for a client as a service"],
+   ["fixture",
+    "'newsletter'];"],
+   ["fixture",
+    "* strategy, packaging design, digital bu",
+    "siness-card platforms). */"],
+   ["fixture",
+    "+ '|newsletters?', 'i');"],
+   ["fixture",
+    "p.push(`${at}: game assets, courses, lab",
+    "s, newsletter: 4tk exception`);"]
+  ],
+  "tools/lib/rules-prompt-words.mjs": [
+   ["fixture",
+    "String.raw`\\b(text|lettering|caption|hea",
+    "dline|signage|slogan) (s`,"]
+  ],
+  "tools/lib/settled-lines.mjs": [
+   ["fixture",
+    "+ 'Wan) (is )?for (UGC|talking|live acti",
+    "on|cinematic|sport|dance|'"],
+   ["fixture",
+    "+ '[^.;]{0,15}\\\\b(shoot|creator|photogra",
+    "pher|videographer)', 'i') },"]
+  ],
+  "tools/lib/site-plan-rules.mjs": [
+   ["fault",
+    "'tiktok', 'whatsapp', 'newsletter', 'qr'",
+    ", 'gbp', 'partner-<name>'];"]
+  ],
+  "tools/lib/social-people.mjs": [
+   ["fixture",
+    "+ '\\\\w*|celebrit\\\\w*|famous|influencer|f",
+    "ootballer|actor|actress|'"]
+  ],
+  "tools/lib/ui-bans-rules-c.mjs": [
+   ["fault",
+    "String.raw`(?:newsletter|subscribe|popup",
+    ")[\\s\\S]{0,160}?setTimeo`,"],
+   ["fault",
+    "'newsletter popup inside 2 seconds', (m)",
+    " => +m[1] < 2000);"],
+   ["fault",
+    "'No newsletter popup inside 2 seconds.',",
+    " popupDelay,"]
+  ],
+  "tools/lib/ui-bans-rules-d.mjs": [
+   ["fault",
+    "&& /\\bchecked\\b/.test(m[0]) && /marketin",
+    "g|newsletter|promo|offers|updates/i"],
+   ["fault",
+    "'<input type=\"checkbox\" name=\"newsletter",
+    "\" checked>',"],
+   ["fault",
+    "'<input type=\"checkbox\" name=\"newsletter",
+    "\">'),"]
+  ],
+  "tools/logo-kit.test.mjs": [
+   ["fixture",
+    "// the client's languages, no company pr",
+    "ofile, and its guide says so"],
+   ["fixture",
+    "const BANNED = /signage|vehicle|brochure",
+    "|invoice|quotation|profile\\/|^forms\\//i;"]
+  ],
+  "tools/logo-scope.test.mjs": [
+   ["fixture",
+    "/choosing the business name|\"naming\"|pac",
+    "kaging design/i);"]
+  ],
+  "tools/motion-notes.test.mjs": [
+   ["footage",
+    "n.archetypes = [{ kind: 'ugc', from: 0, ",
+    "to: 3 }];"],
+   ["footage",
+    "{ kind: 'ugc', from: 4, to: 8 }];"],
+   ["footage",
+    "delete n.sheet.continuity; // the ugc st",
+    "retch needs sheet B too"]
+  ],
+  "tools/packs-match-rules.test.mjs": [
+   ["fixture",
+    "+ 'talent-and-buyout-terms.md']:"]
+  ],
+  "tools/period-model-allow.mjs": [
+   ["fixture",
+    "'skills/crm-email/library/g6/wire-baraka",
+    "-studio-leads.md':"],
+   ["fixture",
+    "'skills/crm-email/playbooks/dm-funnels.m",
+    "d':"]
+  ],
+  "tools/period-model.test.mjs": [
+   ["fixture",
+    "'skills/costing/examples/tamar-cost-mode",
+    "l.md',"]
+  ],
+  "tools/pool-fix-role.test.mjs": [
+   ["fixture",
+    "['4so', /Outside talent \\(UGC, photograp",
+    "hers, shooters\\)/],"],
+   ["fixture",
+    "'Outside talent (UGC, photographers, sho",
+    "oters): book at their own',"]
+  ],
+  "tools/review-profile.test.mjs": [
+   ["fixture",
+    "{ name: 'brochure.pdf', service: 'websit",
+    "e',"],
+   ["fixture",
+    "await fileDocument(r, 'a', { name: 'broc",
+    "hure.pdf', service: 'website',"]
+  ],
+  "tools/rival-gaps.test.mjs": [
+   ["fixture",
+    "test('planted 4tk: each skipped kind, an",
+    "d a client newsletter', () => {"],
+   ["fixture",
+    "'a newsletter sign-up']) {"],
+   ["fixture",
+    "assert.equal(isSkippedRow({ capability: ",
+    "'client newsletters',"]
+  ],
+  "tools/routes.test.mjs": [
+   ["fixture",
+    "'win-plan', 'measurement-plan', 'proposa",
+    "l']) {"]
+  ],
+  "tools/rules-debt2-gaps.test.mjs": [
+   ["fixture",
+    "// markets outside the UAE, and UGC or s",
+    "hoots until talent is"]
+  ],
+  "tools/rules-u01.test.mjs": [
+   ["fixture",
+    "// for UGC and one for SEO alone cannot ",
+    "be added in owned files"]
+  ],
+  "tools/rules-u06.test.mjs": [
+   ["fixture",
+    "// ---- 4ed, 4ee: card and brochure libr",
+    "aries: words, links, no images ----"]
+  ],
+  "tools/settled-lines.test.mjs": [
+   ["fixture",
+    "'film-model-choice': '- Muse for UGC and",
+    " talking; Happy Wan for dance.',"]
   ]
  }
 }

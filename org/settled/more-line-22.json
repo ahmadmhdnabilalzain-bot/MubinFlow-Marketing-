@@ -4,25 +4,5 @@
   "One clash met in the CRM email pack; settled by the lead."
  ],
  "questions": [
-  {
-   "id": "email-to-ask-for-consent",
-   "question": [
-    "May a client's team send an email that only asks people with no",
-    "recorded consent to opt in (a re-permission series)?"
-   ],
-   "answer": [
-    "No. A mail that asks for consent is marketing; the client asks",
-    "at the form, the till or on the page (org/settled/README.md)."
-   ],
-   "condition": [
-    "Advice only: the agency sends nothing (4uf). SMS is already",
-    "barred (compliance, sms-sender-ids-and-opt-out).",
-    "Also in the Klaviyo and Mailchimp framework file, line 54."
-   ],
-   "authority": "org/settled/README.md (the higher standard)",
-   "date": "2026-12-24",
-   "needsOwner": false,
-   "places": []
-  }
  ]
 }

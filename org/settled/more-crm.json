@@ -16,20 +16,14 @@
     "Lead to confirm; narrow phones 40 to 60."
    ],
    "authority": [
-    "org/settled/ANSWERS.md, the Arabic screen line row."
+    "skills/arabic-editor/frameworks/arabic-web-typography.md"
    ],
    "date": "2026-12-24",
    "places": [
     [
-     "org/settled/ANSWERS.md",
+     "skills/arabic-editor/frameworks/arabic-web-typography.md",
      [
-      "How long may a text line be? 60 to 75, Arabic near the lower end"
-     ]
-    ],
-    [
-     "org/settled/ANSWERS.md",
-     [
-      "How long may an Arabic text line be on screen? Aim for 40 to 70"
+      "Aim for 40 to 70 characters with spaces per line on screen"
      ]
     ]
    ]

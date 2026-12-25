@@ -726,7 +726,7 @@
   ]},
   {"file":
    "crisis-and-complaint-response.md",
-   "hash":"385c8ddeae",
+   "hash":"e9d97fcde0",
    "tags":[
    "post","hours","week","client's","line","claim","reads","reach"
   ],"sections":[
@@ -1129,10 +1129,10 @@
   ]},
   {"file":
    "recruitment-and-employer.md",
-   "hash":"4c51154f54",
+   "hash":"e20ccc0853",
    "tags":[
-   "page","recruitment","applications","candidates","content","hires",
-   "hiring","s15708"
+   "page","applications","candidates","recruitment","content","goal",
+   "hires","s15708"
   ],"sections":[
    [1,1,"Recruitment and employer content as a goal"],
    [5,2,"When to use"],
@@ -1144,8 +1144,7 @@
    [72,2,"Worked mini-example: Daleel Home Care (fictional)"],
    [82,2,"Google job search listing, read 2026-12-14 [S15708]"],
    [97,2,"Choosing"],
-   [108,2,"More traps"],
-   [114,2,"Failure modes"]
+   [106,2,"Failure modes"]
   ]},
   {"file":
    "redesign-or-not.md",

@@ -12,7 +12,7 @@ sizes. A mark that scales is a small family, not one drawing
 
 - Favicon, 16 and 32 px: the mark alone, simplified; no thin
   strokes, no text.
-- App icon: mark alone on a ground; art inside the safe zone.
+- Home-screen icon: mark alone on a ground; art inside the safe zone.
 - Avatar (round crop): mark alone, centred, fits a circle.
 - Full lockup: mark and wordmark; on screen never under 80 px wide
   (the kit default is 96 px).
@@ -70,20 +70,9 @@ finest stroke and the finest gap are at least 1.2 units of a
 
 ## Icons
 
-- Android adaptive: each layer 108 by 108 dp; background opaque;
-  foreground may be transparent; keep the mark inside a 66 by 66 dp
-  safe zone; a monochrome layer supports themed icons [S38202]. The
-  72 dp visible mask of an older secondary source [S5] is not on the
-  current page: do not quote it. Maskable web icons: the safe zone is
-  a circle of radius 40% [S38200]. Spec, mask preview and device
-  plan: [app icon spec](app-icon-spec.md).
-- Apple: icons are a background layer and foreground layers put
-  together in the maker's tool; supply square, unmasked layers (SVG
-  preferred); the system adds rounded corners [S6]. Apple's page,
-  read 14 Dec 2026, gives the layout size: 1024 by 1024 px for iOS,
-  iPadOS, macOS and visionOS, 1088 by 1088 for watchOS, 800 by 480 for
-  tvOS; colour spaces sRGB, Gray Gamma 2.2 and Display P3 [S15206].
-  The client's developer assembles the final icon.
+- Maskable web icons: the safe zone is a circle of radius 40%
+  [S38200]. Spec and mask preview:
+  [website icon spec](website-icon-spec.md).
 - Web: an SVG favicon with dark mode by a media query inside the SVG,
   an ICO fallback, a 180 px touch icon, 192 and 512 px manifest
   icons, and a maskable 512 [S3]. Sources differ on the ICO sizes
@@ -112,15 +101,11 @@ impressions before deciding which fails the client most
 - A gradient mark on a favicon: muddy; supply the flat twin.
 - A maskable icon with art outside the safe zone: cropped by the
   circle.
-- A square iOS layer with transparent corners: looks broken.
 
 ## Vendor rules for small and themed icons, read 14 Dec 2026
 
-- Apple: put text in an icon only when essential; use the first letter
-  as a mnemonic at most; avoid thin lines and sharp corners, which
-  lose crispness small; leave highlights, shadows, blurs and glows to
-  the system; keep the same features in default, dark, clear and
-  tinted appearances; use vector layers, text as outlines [S15206].
+- Put text in an icon only when essential, a first letter at most; avoid
+  thin lines and sharp corners, which lose crispness small [S15206].
 - Material 2: bold geometric icons, stroke 2 dp, 1.5 dp only where a
   complex form needs it; touch target 48 dp around a 24 dp icon
   [S15200].
@@ -144,7 +129,7 @@ neighbouring rungs look the same at their sizes [judgment].
 
 - One favicon for every dark and light tab: use a dark-mode rule in the
   SVG or a mark that has contrast on both.
-- Text in an app icon: unreadable at 29 px and not localised [S15206].
+- Text in a small icon: unreadable at 29 px and not localised [S15206].
 - A mark drawn at 1000 px and judged at 1000 px.
 
 ## Choosing
@@ -154,7 +139,5 @@ neighbouring rungs look the same at their sizes [judgment].
   and gaps vanish.
 - Compact lockup: fits names over about 14 characters or two scripts.
   Mark alone: fits a mark already known; not a new brand.
-- Layered app icon with a mono layer: fits a client with an app. Not
-  for a site-only client; ship the favicon set.
 - Vector only above A3: fits signage and livery; a bitmap is for the
   screen.

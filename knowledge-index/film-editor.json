@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"55ceefa081",
+   "hash":"4064d49d18",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
@@ -30,7 +30,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"cf3cbe0e33",
+   "hash":"ffc6016d46",
    "tags":[
    "support","title","https","published","publisher","retrieved","tier",
    "html"
@@ -62,72 +62,71 @@
    [200,2,"S25"],
    [211,2,"S26"],
    [221,2,"S27"],
-   [231,2,"S28"],
-   [241,2,"S30"],
-   [251,2,"S4001"],
-   [262,2,"S4003"],
-   [272,2,"S4004"],
-   [283,2,"S4005"],
-   [293,2,"S4006"],
-   [303,2,"S88"],
-   [315,2,"S7100"],
-   [329,2,"S7101"],
-   [339,2,"S7102"],
-   [350,2,"S7103"],
-   [360,2,"S7104"],
-   [369,2,"S7105"],
-   [379,2,"S7106"],
-   [390,2,"S7107"],
-   [400,2,"S7108"],
-   [410,2,"S7109"],
-   [420,2,"S7110"],
-   [430,2,"S7111"],
-   [439,2,"S7600"],
-   [449,2,"S7601"],
-   [458,2,"S7602"],
-   [467,2,"S7603"],
-   [477,2,"S7604"],
-   [486,2,"S7605"],
-   [495,2,"S7606"],
-   [504,2,"S7607"],
-   [513,2,"S7608"],
-   [522,2,"S7609"],
-   [531,2,"S7610"],
-   [540,2,"S7612"],
-   [549,2,"S8808"],
-   [560,2,"S10900"],
-   [572,2,"S10901"],
-   [583,2,"S10902"],
-   [595,2,"S10903"],
-   [606,2,"S10904"],
-   [617,2,"S12700"],
-   [630,2,"S12701"],
-   [640,2,"S12702"],
-   [650,2,"S14900"],
-   [661,2,"S14901"],
-   [672,2,"S14902"],
-   [682,2,"S14903"],
-   [696,2,"S14904"],
-   [708,2,"S14905"],
-   [719,2,"S14906"],
-   [731,2,"S16703"],
-   [742,2,"S16704"],
-   [754,2,"S16705"],
-   [765,2,"S16706"],
-   [776,2,"S16707"],
-   [788,2,"S16708"],
-   [799,2,"S16709"],
-   [809,2,"S16710"],
-   [821,2,"S16711"],
-   [834,2,"S16712"],
-   [845,2,"S16713"],
-   [855,2,"S16714"],
-   [867,2,"S16715"],
-   [878,2,"S35460"],
-   [893,2,"S35461"],
-   [904,2,"S35462"],
-   [915,2,"S35463"],
-   [926,2,"S50003"]
+   [231,2,"S30"],
+   [241,2,"S4001"],
+   [252,2,"S4003"],
+   [262,2,"S4004"],
+   [273,2,"S4005"],
+   [283,2,"S4006"],
+   [293,2,"S88"],
+   [305,2,"S7100"],
+   [319,2,"S7101"],
+   [329,2,"S7102"],
+   [340,2,"S7103"],
+   [350,2,"S7104"],
+   [359,2,"S7105"],
+   [369,2,"S7106"],
+   [380,2,"S7107"],
+   [390,2,"S7108"],
+   [400,2,"S7109"],
+   [410,2,"S7110"],
+   [420,2,"S7111"],
+   [429,2,"S7600"],
+   [439,2,"S7601"],
+   [448,2,"S7602"],
+   [457,2,"S7603"],
+   [467,2,"S7604"],
+   [476,2,"S7605"],
+   [485,2,"S7606"],
+   [494,2,"S7607"],
+   [503,2,"S7608"],
+   [512,2,"S7609"],
+   [521,2,"S7610"],
+   [530,2,"S7612"],
+   [539,2,"S8808"],
+   [550,2,"S10900"],
+   [562,2,"S10901"],
+   [573,2,"S10902"],
+   [585,2,"S10903"],
+   [596,2,"S10904"],
+   [607,2,"S12700"],
+   [620,2,"S12701"],
+   [630,2,"S12702"],
+   [640,2,"S14900"],
+   [651,2,"S14901"],
+   [662,2,"S14902"],
+   [672,2,"S14903"],
+   [686,2,"S14904"],
+   [698,2,"S14905"],
+   [709,2,"S14906"],
+   [721,2,"S16703"],
+   [732,2,"S16704"],
+   [744,2,"S16705"],
+   [755,2,"S16706"],
+   [766,2,"S16707"],
+   [778,2,"S16708"],
+   [789,2,"S16709"],
+   [799,2,"S16710"],
+   [811,2,"S16711"],
+   [824,2,"S16712"],
+   [835,2,"S16713"],
+   [845,2,"S16714"],
+   [857,2,"S16715"],
+   [868,2,"S35460"],
+   [883,2,"S35461"],
+   [894,2,"S35462"],
+   [905,2,"S35463"],
+   [916,2,"S50003"]
   ]},
   {"file":
    "tools.md",
@@ -250,12 +249,12 @@
    [83,2,"Hand-off"]
   ]},
   {"file":
-   "najd-trailer-cut.md",
-   "hash":"b42a094c62",
+   "najd-teaser-cut.md",
+   "hash":"c4d978f41a",
    "tags":[
-   "frames","beat","clips","cuts","every","frame","trailer","bars"
+   "frames","beat","clips","cuts","every","frame","teaser","bars"
   ],"sections":[
-   [1,1,"Worked example: a trailer cut from windows"],
+   [1,1,"Worked example: a teaser cut from windows"],
    [9,2,"1. Count"],
    [37,2,"2. Structure (frames, 35 s)"],
    [54,2,"3. Cut list (speed 100 throughout, no ramp, no reverse)"],
@@ -742,12 +741,12 @@
    [102,2,"When the standard move is wrong"]
   ]},
   {"file":
-   "trailer-sound-request.md",
-   "hash":"e413410197",
+   "teaser-sound-request.md",
+   "hash":"be9ccac11d",
    "tags":[
    "frames","frame","sound","picture","stems","length","silence","start"
   ],"sections":[
-   [1,1,"Trailer sound request (to the sound pass)"],
+   [1,1,"Teaser sound request (to the sound pass)"],
    [9,2,"Header"],
    [18,2,"Layers, with frames"],
    [33,2,"Stems"],
@@ -756,21 +755,21 @@
    [49,2,"Choosing"]
   ]},
   {"file":
-   "trailer-structure.md",
-   "hash":"741a7716e0",
+   "teaser-structure.md",
+   "hash":"e6ddc3a5f7",
    "tags":[
-   "frames","trailer","beat","shots","montage","seconds","flash","title"
+   "frames","beat","shots","montage","teaser","flash","seconds","title"
   ],"sections":[
-   [1,1,"Trailer structure"],
+   [1,1,"Teaser structure"],
    [10,2,"The shape"],
-   [33,2,"Pace falls by stage"],
-   [49,2,"Transitions"],
-   [62,2,"An action stretch inside a trailer"],
-   [72,2,"Flashes are counted"],
-   [79,2,"Sound is half the trailer"],
-   [89,2,"Deliveries"],
-   [95,2,"Failure modes"],
-   [103,2,"Choosing"]
+   [30,2,"Pace falls by stage"],
+   [46,2,"Transitions"],
+   [59,2,"An action stretch inside a teaser"],
+   [69,2,"Flashes are counted"],
+   [76,2,"Sound is half the teaser"],
+   [86,2,"Deliveries"],
+   [92,2,"Failure modes"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "voice-handover-elevenlabs.md",
@@ -1370,7 +1369,7 @@
   ]},
   {"file":
    "clean-frames-and-shot-request.md",
-   "hash":"220fbd67f2",
+   "hash":"cb7a11fbce",
    "tags":[
    "shot","frames","request","slot","window","fault","clean","needs"
   ],"sections":[
@@ -1417,12 +1416,12 @@
    [93,2,"Choosing"]
   ]},
   {"file":
-   "cut-a-trailer.md",
-   "hash":"c53bdaea41",
+   "cut-a-teaser.md",
+   "hash":"a70493ad75",
    "tags":[
-   "frames","clean","length","shot","bars","beat","frame","trailer"
+   "frames","clean","length","shot","teaser","bars","beat","frame"
   ],"sections":[
-   [1,1,"Playbook: cut a trailer"],
+   [1,1,"Playbook: cut a teaser"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
@@ -1434,7 +1433,7 @@
   ]},
   {"file":
    "cut-an-action-sequence.md",
-   "hash":"e509e5f5da",
+   "hash":"ceab1f8503",
    "tags":[
    "shots","join","sound","frames","action","element","first","last"
   ],"sections":[

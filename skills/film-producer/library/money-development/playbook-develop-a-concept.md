@@ -17,7 +17,7 @@ Not for a film already approved.
    and note the result.
 4. **Pick one**; write the alternatives rejected and why.
 5. **Write the treatment** (`treatment.md`).
-6. **Make the look book** (`look-book.md`) if more than one maker
+6. **Make the look book** (`look-book.md`) for a cinematic post
    is involved.
 7. **If a series**, keep two finished episodes ahead of release; the
    last finished one is the series' float.

@@ -175,11 +175,16 @@ test("planted: a pack in a service 4on does not name fails", () => {
 
 // ---- 4. a scoped file sits in its services only ----
 
-test("4: the 29 scoped files are in their services only", () => {
+// the pinned count is the files that org/pack-file-services.json gives a
+// narrower service scope than their pack; a pin moves only with a page
+test("4: the scoped files are in their services only", () => {
   assert.deepEqual(fileFaults(REPO, loadMap(REPO)), []);
   const rows = JSON.parse(read("org/pack-file-services.json")).packs;
-  assert.equal(Object.values(rows).flat().flatMap((r) => r.files).length,
-    29);
+  const scoped = Object.entries(rows).flatMap(([pack, list]) =>
+    list.flatMap((r) => r.files.map((f) =>
+      (f.startsWith("skills/") ? f : `skills/${pack}/${f}`))));
+  assert.equal(scoped.length, 16);
+  for (const f of scoped) assert.ok(fs.existsSync(path.join(REPO, f)), f);
   assert.ok(fs.existsSync(path.join(REPO, "pool/social-content",
     "craft/skills/copywriter/playbooks/social-captions.md")));
   assert.ok(!fs.existsSync(path.join(REPO, "pool/website",

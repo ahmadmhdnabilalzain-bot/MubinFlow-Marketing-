@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2831e2fe2c",
+   "hash":"97359237ff",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"a93a5bb8db",
+   "hash":"5674088b87",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1202,12 +1202,11 @@
    [10080,2,"S37500"],
    [10090,2,"S37501"],
    [10100,2,"S37502"],
-   [10110,2,"S37503"],
-   [10120,2,"S37506"],
-   [10130,2,"S37507"],
-   [10139,2,"S47001"],
-   [10149,2,"S47002"],
-   [10158,2,"S47003"]
+   [10110,2,"S37506"],
+   [10120,2,"S37507"],
+   [10129,2,"S47001"],
+   [10139,2,"S47002"],
+   [10148,2,"S47003"]
   ]},
   {"file":
    "tools.md",
@@ -1434,8 +1433,30 @@
    [96,2,"Hand-off"]
   ]},
   {"file":
+   "clinic-landing-page-build.md",
+   "hash":"5129efd797",
+   "tags":[
+   "page","laser","analytics","clinic","event","once","checks","client"
+  ],"sections":[
+   [1,1,"Built landing page with tracking (landing-page-build)"],
+   [16,2,"Summary"],
+   [24,2,"Inputs used"],
+   [31,2,"Stack and reason"],
+   [40,2,"Performance"],
+   [53,2,"Accessibility and language"],
+   [61,2,"Form and leads"],
+   [78,2,"Tracking"],
+   [95,2,"Search basics"],
+   [103,2,"Restore point and rollback"],
+   [109,2,"Maintenance"],
+   [119,2,"Grade"],
+   [128,2,"Review loop"],
+   [132,2,"Open items"],
+   [138,2,"Hand-off"]
+  ]},
+  {"file":
    "coffee-store-qa-report.md",
-   "hash":"14f87d4bc1",
+   "hash":"00cec4268e",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
@@ -1502,7 +1523,7 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"6a87d84de2",
+   "hash":"78136292bd",
    "tags":[
    "pages","lang","round","build","checks","pass","agree","answer"
   ],"sections":[
@@ -1512,10 +1533,8 @@
    [42,2,"Tracking"],
    [53,2,"Findings of the last round"],
    [65,2,"What is left"],
-   [69,2,"Grade"],
-   [76,2,"Review loop"],
-   [80,2,"Open items"],
-   [86,2,"Hand-off"]
+   [69,2,"Open items"],
+   [75,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1835,7 +1854,7 @@
   ]},
   {"file":
    "design-system-and-tokens.md",
-   "hash":"367ca87c20",
+   "hash":"a05a05e567",
    "tags":[
    "tokens","component","judgment","page","arabic","colours","rules",
    "type"
@@ -2100,7 +2119,7 @@
   ]},
   {"file":
    "performance-budget.md",
-   "hash":"e34f152eff",
+   "hash":"6e11891c3f",
    "tags":[
    "budget","page","first","judgment","loads","data","build","field"
   ],"sections":[
@@ -2159,16 +2178,16 @@
   ]},
   {"file":
    "rejection-codes.md",
-   "hash":"20f5150cc7",
+   "hash":"56e3656357",
    "tags":[
-   "dkim","codes","gmail","dmarc","domain","permanent","policy","sender"
+   "codes","dkim","dmarc","domain","gmail","permanent","cause","lists"
   ],"sections":[
-   [1,1,"Gmail and Yahoo rejection and deferral codes"],
-   [10,2,"Rules first"],
-   [33,2,"Gmail codes [S37500]"],
-   [60,2,"Yahoo [S37502]"],
-   [86,2,"Outlook.com"],
-   [92,2,"Worked case: Gmail bounce after a platform change"]
+   [1,1,"Bounce codes for the mail a website form sends"],
+   [9,2,"Rules first"],
+   [25,2,"Gmail codes [S37500]"],
+   [48,2,"Yahoo [S37502]"],
+   [72,2,"Outlook.com"],
+   [78,2,"Worked case: Gmail bounce after a platform change"]
   ]},
   {"file":
    "responsive-layout.md",
@@ -2748,9 +2767,9 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"3a66ac5a13",
+   "hash":"e6dde94d99",
    "tags":[
-   "picture","plan","file","model","layers","ordering","make","generated"
+   "picture","plan","file","model","layers","page","generated","make"
   ],"sections":[
    [1,1,"Art ordering: how the page gets real art"],
    [15,2,"The rule"],
@@ -3186,22 +3205,22 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"52b85c54d1",
+   "hash":"f5d02736a3",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
    [1,1,"GPU studio: generated photography and Blender renders"],
    [15,2,"Technique"],
-   [24,2,"Choose the tool"],
-   [43,2,"Generated photography with mediamake"],
-   [70,3,"Prompt rules for Nano Banana 3 site pictures"],
-   [86,2,"Blender with mediarender"],
-   [103,2,"Where outputs go in a build"],
-   [115,2,"Budget"],
-   [132,2,"Licence notes"],
-   [144,2,"Failure it prevents"],
-   [152,2,"Phone version"],
-   [158,2,"Sources"]
+   [23,2,"Choose the tool"],
+   [42,2,"Generated photography with mediamake"],
+   [69,3,"Prompt rules for Nano Banana 3 site pictures"],
+   [85,2,"Blender with mediarender"],
+   [102,2,"Where outputs go in a build"],
+   [114,2,"Budget"],
+   [131,2,"Licence notes"],
+   [143,2,"Failure it prevents"],
+   [151,2,"Phone version"],
+   [157,2,"Sources"]
   ]},
   {"file":
    "index.md",
@@ -3378,7 +3397,7 @@
   ]},
   {"file":
    "review-loop.md",
-   "hash":"694d975f3b",
+   "hash":"1fb86d3a27",
    "tags":[
    "round","films","page","reference","premium","builds","check",
    "critique"
@@ -3455,7 +3474,7 @@
   ]},
   {"file":
    "study-set.md",
-   "hash":"a8f3e720da",
+   "hash":"7ac10fc41e",
    "tags":[
    "agency-scale","weekend","sites","grade","study-set-3d",
    "study-set-art","ordering","study-set-type"
@@ -3586,7 +3605,7 @@
   ]},
   {"file":
    "engineering-build-to-handoff.md",
-   "hash":"8474a5b03a",
+   "hash":"0ebbbeff8a",
    "tags":[
    "build","tests","done","note","brief","list","client","data"
   ],"sections":[
@@ -4887,7 +4906,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"749e473cb6",
+   "hash":"1950c800b7",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[
@@ -4899,7 +4918,7 @@
   ]},
   {"file":
    "media-render.md",
-   "hash":"5f23e5faf5",
+   "hash":"3cbb1f0adb",
    "tags":[
    "shots","render","frames","files","model","final","next","piece"
   ],"sections":[
@@ -5349,7 +5368,7 @@
   ]},
   {"file":
    "playbook-story-scroll.md",
-   "hash":"b134a2ba75",
+   "hash":"679c7a6abd",
    "tags":[
    "page","beats","motion","scrolls","story","arabic","done","action"
   ],"sections":[
@@ -5555,7 +5574,7 @@
   ]},
   {"file":
    "playbook-3d-launch-or-story-site.md",
-   "hash":"7c0d0f7933",
+   "hash":"5c3d895904",
    "tags":[
    "idea","scene","screens","object","poster","action","gate","done"
   ],"sections":[
@@ -5569,7 +5588,7 @@
   ]},
   {"file":
    "playbook-restaurant-3d-menu-site.md",
-   "hash":"fdce80ed18",
+   "hash":"ba46195c61",
    "tags":[
    "dishes","booking","first","model","menu","gate","done","hero"
   ],"sections":[
@@ -5583,7 +5602,7 @@
   ]},
   {"file":
    "playbook-showroom-configurator-site.md",
-   "hash":"75539b3479",
+   "hash":"504634f6d2",
    "tags":[
    "price","route","options","wheels","catalogue","option","phone",
    "configuration"
@@ -5598,7 +5617,7 @@
   ]},
   {"file":
    "playbook-studio-showcase-site.md",
-   "hash":"6a2191427a",
+   "hash":"ed38ce2431",
    "tags":[
    "page","case","studio","site","worked","home","layer","film"
   ],"sections":[
@@ -5612,7 +5631,7 @@
   ]},
   {"file":
    "playbook-tech-product-page.md",
-   "hash":"132f425b90",
+   "hash":"3f89669253",
    "tags":[
    "product","loop","page","demo","flow","real","screen","explains"
   ],"sections":[
@@ -5763,7 +5782,7 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"37e5d68e12",
+   "hash":"cc1f51bad9",
    "tags":[
    "checks","test","page","forms","site","links","path","change"
   ],"sections":[
@@ -5778,7 +5797,7 @@
   ]},
   {"file":
    "bilingual-rtl-pages.md",
-   "hash":"59b81ba828",
+   "hash":"da41d369b1",
    "tags":[
    "arabic","pages","language","marks","fonts","mirror","text",
    "direction"
@@ -5898,7 +5917,7 @@
   ]},
   {"file":
    "forms-crm-whatsapp.md",
-   "hash":"ca3975b4e8",
+   "hash":"14ac1b72d5",
    "tags":[
    "forms","leads","whatsapp","fields","events","done","server","checked"
   ],"sections":[
@@ -5912,7 +5931,7 @@
   ]},
   {"file":
    "handover-notes.md",
-   "hash":"28d15b2e0e",
+   "hash":"c23d8a5845",
    "tags":[
    "notes","staff","page","build","client","steps","test","dates"
   ],"sections":[
@@ -5924,7 +5943,7 @@
   ]},
   {"file":
    "hero-first.md",
-   "hash":"f2378793e9",
+   "hash":"a274a4268c",
    "tags":[
    "hero","reviewed","page","answers","first","idea","cold","headline"
   ],"sections":[
@@ -6003,7 +6022,7 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"6abbd63efd",
+   "hash":"a183915271",
    "tags":[
    "page","form","build","design","done","frameworks","spec","client"
   ],"sections":[
@@ -6046,9 +6065,9 @@
   ]},
   {"file":
    "no-code-and-cms-builds.md",
-   "hash":"c573b30c3c",
+   "hash":"daa7927c7a",
    "tags":[
-   "pages","plan","editor","site","theme","limits","building","code"
+   "pages","plan","editor","site","theme","building","limits","code"
   ],"sections":[
    [1,1,"Playbook: building in a CMS or no-code platform"],
    [19,2,"Steps"],
@@ -6074,7 +6093,7 @@
   ]},
   {"file":
    "pre-launch-qa.md",
-   "hash":"ab3c0c1ea3",
+   "hash":"4e3dabb9f4",
    "tags":[
    "page","tests","done","tracking","every","form","language","step"
   ],"sections":[
@@ -6168,7 +6187,7 @@
   ]},
   {"file":
    "site-builders.md",
-   "hash":"5185ac45b2",
+   "hash":"52dd1bef07",
    "tags":[
    "plan","pages","code","read","site","custom","platforms","limits"
   ],"sections":[
@@ -6221,7 +6240,7 @@
   ]},
   {"file":
    "tracking-implementation.md",
-   "hash":"9a1a9963d4",
+   "hash":"d2965fa445",
    "tags":[
    "events","page","names","consent","click","test","done","parameters"
   ],"sections":[
@@ -6253,7 +6272,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"e5f7d806b5",
+   "hash":"f4677b1729",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
@@ -6351,8 +6370,17 @@
    [71,2,"Choosing"]
   ]},
   {"file":
+   "landing-page-build.md",
+   "hash":"322cb21fa4",
+   "tags":[
+   "yyyy-mm-dd","name","client","page","event","known","build","field"
+  ],"sections":[
+   [1,1,"Template: landing-page-build"],
+   [142,2,"Choosing"]
+  ]},
+  {"file":
    "qa-report.md",
-   "hash":"344af6750b",
+   "hash":"04ef4dfdf1",
    "tags":[
    "result","yyyy-mm-dd","tested","links","check","evidence","defects",
    "columns"
@@ -6362,13 +6390,13 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"33a456e4d3",
+   "hash":"4848ca0374",
    "tags":[
-   "round","yyyy-mm-dd","build","applicable","line","pages","review",
-   "film"
+   "round","yyyy-mm-dd","build","applicable","signed","version","event",
+   "name"
   ],"sections":[
    [1,1,"Template: website-build"],
-   [96,2,"Choosing"]
+   [75,2,"Choosing"]
   ]},
   {"file":
    "website-motion.md",

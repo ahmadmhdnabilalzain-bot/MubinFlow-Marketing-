@@ -147,6 +147,6 @@ missing is stated.
 - Decks and proposals: **held**.
   `copywriter/library/l8/deck-and-proposal.md`
 - Employer brand and job ads: **held**.
-  `copywriter/library/l8/job-ads.md`
+  `copywriter/library/l8/careers-page.md`
 
 Continues in copywriter-2.md.

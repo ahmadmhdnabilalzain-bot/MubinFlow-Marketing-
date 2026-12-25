@@ -144,7 +144,7 @@ Account Manager; capacity to the Operations Manager.
 - [Positioning](playbooks/positioning-and-catalogue.md): what we sell, to whom.
 - [Pricing](playbooks/pricing-and-packaging.md): rate card or package price.
 - [AI package pricing](playbooks/ai-package-pricing.md)
-- [Win new business](playbooks/win-new-business.md)
+- [Answer an enquiry](playbooks/answer-an-enquiry.md)
 - [Strategy approval](playbooks/strategy-approval.md): a major strategy arrives.
 - [Client report review](playbooks/client-report-review.md)
 - [Handle an escalation](playbooks/escalation-handling.md)

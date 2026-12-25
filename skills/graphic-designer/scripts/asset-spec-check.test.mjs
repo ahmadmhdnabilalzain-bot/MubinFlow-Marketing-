@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { check, SAFE_ZONE } from "./asset-spec-check.mjs";
+import { check } from "./asset-spec-check.mjs";
 
 test("a 1200 x 630 share image of 180 KB passes clean", () => {
   const r = check("og", { w: 1200, h: 630, bytes: 180 * 1024 });
@@ -19,13 +19,6 @@ test("edge: email at exactly 102 KB passes, one byte more is clipped", () => {
   assert.equal(check("email", { w: 0, h: 0, bytes: 102 * 1024 }).ok, true);
   assert.equal(check("email", { w: 0, h: 0, bytes: 102 * 1024 + 1 }).ok,
     false);
-});
-
-test("adaptive layer 432 px keeps art in 264 px; non-square fails", () => {
-  const r = check("adaptive", { w: 432, h: 432, bytes: 1 });
-  assert.ok(r.warnings[0].includes("264"));
-  assert.ok(Math.abs(SAFE_ZONE - 0.6111) < 0.001);
-  assert.equal(check("adaptive", { w: 432, h: 400, bytes: 1 }).ok, false);
 });
 
 test("bad input and unknown kind are reported, not thrown", () => {

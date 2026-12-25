@@ -24,7 +24,7 @@ const CHANNELS = [
   ['facebook', /\b(facebook|fb|meta (ads?|campaigns?))\b/],
   ['snapchat', /\bsnap(chat)?\b/], ['youtube', /\byou-?tube\b/],
   ['x', /\b(twitter|x posts?)\b/], ['whatsapp', /\bwhats-?app\b/],
-  ['email', /\b(e-?mails?|newsletters?|edm)\b/],
+  ['email', /\be-?mails?\b/],
   ['google', /\b(google ads?|search ads?|ppc|gbp|google business)\b/],
   ['pinterest', /\bpinterest\b/], ['telegram', /\btelegram\b/],
 ];
@@ -38,7 +38,7 @@ const KINDS = [
   ['photo', /\b(photos?|photography|shoots?|product shots?)\b/],
   ['post', /\b(posts?|captions?|stories|story)\b/],
   ['ad', /\b(ads?|boost|creatives?|campaigns?)\b/],
-  ['email', /\b(e-?mails?|newsletters?|flows?)\b/],
+  ['email', /\b(e-?mails?|flows?)\b/],
   ['report', /\b(reports?|dashboards?|measurement|analytics)\b/],
   ['calendar', /\b(calendars?|schedul\w*|plan(ning)?)\b/],
   ['article', /\b(articles?|blogs?|content briefs?|answer blocks?)\b/],

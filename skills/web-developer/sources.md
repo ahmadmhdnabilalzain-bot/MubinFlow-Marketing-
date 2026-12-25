@@ -10107,16 +10107,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Yahoo 421, 451, 553, 554 classes, PH and TS texts, policy
   rejections including header too big, never retry 5xx
 
-## S37503
-- title: Sender Requirements and Recommendations
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Spam rate under 0.3 per cent counted on inbox mail; one-click
-  unsubscribe; unsubscribe within 2 days
-
 ## S37506
 - title: RFC 9990 DMARC Aggregate Reporting
 - publisher: IETF RFC Editor

@@ -100,15 +100,14 @@ public, paid or sent to people waits for the client's release.
   planning pacing or reading a retention curve.
 - [Pre-production](preproduction.md): read when turning an idea into a
   script, storyboard, shot list or call sheet.
-- [Shooting on a phone](phone-shooting.md): read when briefing a person
-  who films on a phone, or judging footage.
+- [Phone clips](phone-shooting.md): read when a client films their own
+  clips on a phone.
 - [Photography by subject](photography.md): read when directing photos
   of products, food, interiors, people or services.
 - [Talking head and founder video](talking-head.md): read when the
   client or an expert speaks to camera.
-- [Editing for the shoot](editing.md): read when planning what a shoot
-  must hand to the edit; the editing craft is in
-  [video-editing](../video-editing/SKILL.md).
+- [Clips for the edit](editing.md): read when asking a client for clips
+  the edit can use.
 - [Captions and subtitles](captions.md): read when producing Arabic or
   English captions or subtitle files.
 - [Music and sound](music-and-sound.md): read when choosing music,
@@ -134,17 +133,17 @@ public, paid or sent to people waits for the client's release.
 - [Framing](framing-composition.md): read when planning shots and cuts.
 - [Light](light.md): read when planning light and skin-tone exposure.
 - [Camera and lenses](camera-movement-and-lenses.md): read for moves, shutter.
-- [Capture](capture-fundamentals.md): read for exposure, focus, codec.
+- [Capture](capture-fundamentals.md): read for a client's clips and prompts.
 - [Production design](production-design.md): read for set, wardrobe, glare.
 - [Continuity](continuity.md): read for the continuity sheet.
-- [Sound and voice](capture-sound-and-voice.md): read for mics and voice.
+- [Sound and voice](capture-sound-and-voice.md): read for a client's own voice.
 - [Storyboards](storyboards-and-shot-lists.md): read for storyboards, shot lists
 - [Script formats](script-formats.md): read when writing a script.
 - [Story craft](story-craft.md): read when a story is flat.
 - [Decision frameworks](decision-frameworks.md): read to judge hook, story.
 - [Formats and trends](formats-and-trends.md): read to pick a format or trend.
 - [Software demos](software-demos.md): read when filming software.
-- [People formats](format-methods-stories.md): read for film, interview, event.
+- [People formats](format-methods-stories.md): read for film and interview.
 - [Campaigns](format-methods-campaigns.md): read for ads, property, fashion.
 - [Scoring a plan](plan-scoring.md): read before a plan is shot.
 - [Performance creative](performance-creative.md): read for ad batches.

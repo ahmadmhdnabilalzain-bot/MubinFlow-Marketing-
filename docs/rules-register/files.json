@@ -1128,12 +1128,12 @@
   },
   {
    "id": "evals/business-kit/questions.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
-    "a request page. A price list is never printed in the ",
-    "presentation. ⏎ ### Q28 What spacings must text survive ",
-    "under WCAG text spacing?"
+    "### Q28 What spacings must text survive under WCAG text ",
+    "spacing? ⏎ About 68. Never print it. `image-rules.md` ",
+    "(`ppi 800 600 297 210`)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -1174,7 +1174,7 @@
   },
   {
    "id": "evals/business-kit/rubric-stretch.md",
-   "rules": 24,
+   "rules": 21,
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
@@ -1265,12 +1265,12 @@
   },
   {
    "id": "evals/business-kit/scenarios.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "at a few joins, one per word at most, the clinic name ",
-    "untouched; ⏎ than the Latin at the same size; one red must ",
-    "match on an offset"
+    "untouched; ⏎ item. Each names the file the agent must ",
+    "open."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5785,12 +5785,12 @@
   },
   {
    "id": "evals/graphic-designer/d68-questions.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "Where must the Android adaptive icon foreground sit, and ",
-    "why? ⏎ Expected answer: Layers are 108 dp; only the ",
-    "central 66 dp is never"
+    "A business card colour must match the website. Which value ",
+    "first and which ⏎ Expected answer: At least 1200 x 630 px, ",
+    "under 8 MB [S18706]. File:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5833,7 +5833,7 @@
   },
   {
    "id": "evals/graphic-designer/f1-questions.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "minus mid-grey must return the original. ImageMagick ",
@@ -6588,7 +6588,7 @@
   },
   {
    "id": "evals/logo-designer/d15-questions.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "Only if the font data is unchanged except for WOFF ",
@@ -6604,12 +6604,12 @@
   },
   {
    "id": "evals/logo-designer/d33-questions.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "A set of marks must share one frame. Equal bounding boxes ",
-    "or equal-area ⏎ ### Q30 (expert) A pun works in English. ",
-    "What must be checked before drawing?"
+    "or equal-area ⏎ Thin lines and sharp corners; text only ",
+    "when essential."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7907,12 +7907,12 @@
   },
   {
    "id": "evals/measurement/d76-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "11. [selection] A funnel step is a dimension condition, ",
-    "never what? ⏎ not eligible; say so, do not say \"no lift\" ",
-    "[S19513][judgment]."
+    "percent, never 0.30 percent or higher [S19503]; Yahoo asks ",
+    "below 0.3 ⏎ 12. [selection] A funnel step is a dimension ",
+    "condition, never what?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9332,12 +9332,11 @@
   },
   {
    "id": "evals/platform-specs/d25-questions-2.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "Expected: At least one MP4 of 15 Mbps or more; mezzanine ",
-    "15,000 to 30,000 ⏎ Expected: 600 KB, no more than 40 ",
-    "files, local images, ad.size meta tag."
+    "Expected: 600 KB, no more than 40 files, local images, ",
+    "ad.size meta tag."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10728,7 +10727,7 @@
   },
   {
    "id": "evals/retrieval/questions.json",
-   "rules": 23,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "\"What must be answered before the business cards are ",
@@ -15361,8 +15360,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/delivery-profiles/tests/dooh.test.ts",
-    "packages/delivery-profiles/tests/film-sizes.test.ts"
+    "packages/delivery-profiles/tests/film-sizes.test.ts",
+    "tools/film-sizes.test.mjs"
    ]
   },
   {
@@ -15867,7 +15866,7 @@
   },
   {
    "id": "org/settled/RULINGS.md",
-   "rules": 109,
+   "rules": 107,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -16085,7 +16084,7 @@
   },
   {
    "id": "org/settled/more-logo.json",
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "\"Must an ad to UAE consumers carry Arabic when the brief\", ",
@@ -16516,10 +16515,11 @@
   },
   {
    "id": "org/settled/service.json",
-   "rules": 12,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"roundsSold must equal 1\", ⏎ \"roundsSold must equal 1\","
+    "\"roundsSold must equal 1\", ⏎ \"Website: never by silence ",
+    "(4rm, 4rg).\""
    ],
    "check": "code",
    "evidence": [
@@ -16528,12 +16528,11 @@
   },
   {
    "id": "org/settled/uae.json",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
-    "\"A wider window, never beyond 07:00 to 21:00, only when ",
-    "the client\", ⏎ \"answer\": [\"At once, and never later than ",
-    "24 hours, in every channel.\"],"
+    "\"answer\": [\"At once, and never later than 24 hours, in ",
+    "every channel.\"], ⏎ \"never a flag\"],"
    ],
    "check": "code",
    "evidence": [
@@ -20675,21 +20674,6 @@
    ]
   },
   {
-   "id": "packages/contract/src/marketing-art-website-grade.ts",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "// records at least three review rounds, the last one an ",
-    "accept, with the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/contract/src/marketing-art-website-visuals.ts",
    "rules": 2,
    "kinds": "website",
@@ -22473,21 +22457,6 @@
    ]
   },
   {
-   "id": "packages/delivery-profiles/src/dooh-check.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// figure no page gives is listed under `confirm`, never ",
-    "judged. A"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/delivery-profiles/src/index.ts",
    "rules": 1,
    "kinds": "all",
@@ -22498,21 +22467,6 @@
    "evidence": [
     "packages/delivery-profiles/tests/captions.test.ts",
     "packages/delivery-profiles/tests/check.test.ts"
-   ]
-  },
-  {
-   "id": "packages/delivery-profiles/src/market-core.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "/** The picture's edge must be pure white (RGB 255, 255, ",
-    "255). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -25800,8 +25754,7 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/host-file/tests/restart.test.ts",
-    "packages/host-file/tests/retired-keys.test.ts"
+    "packages/host-file/tests/restart.test.ts"
    ]
   },
   {
@@ -55479,6 +55432,22 @@
    ]
   },
   {
+   "id": "skills/copywriter/library/l8/careers-page.md",
+   "rules": 10,
+   "kinds": "website social-content seo-geo",
+   "words": [
+    "what will they be proud of, what must they already know. ",
+    "Done when ⏎ 4. List must-have against nice-to-have, a ",
+    "short list of each; a long"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/copywriter/library/l8/copy-operations-and-mentoring.md",
    "rules": 3,
    "kinds": "website social-content seo-geo",
@@ -55549,22 +55518,6 @@
     "real defect the client must not admit; clear it with the ",
     "client. ⏎ Arabic one safe? Never translate a joke; write ",
     "it again."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/copywriter/library/l8/job-ads.md",
-   "rules": 10,
-   "kinds": "website social-content seo-geo",
-   "words": [
-    "what will they be proud of, what must they already know. ",
-    "Done when ⏎ 4. List must-have against nice-to-have, a ",
-    "short list of each; a long"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57975,12 +57928,12 @@
     "skills/creative-director/frameworks/signoff-dates-and-fi",
     "xed-slots.md"
    ],
-   "rules": 9,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "Use it when a film or print asset must go live on a date ",
-    "that is ⏎ launch date) and the client's sign-off must fit ",
-    "before it, with public"
+    "Use it when a post or print asset must go live on a fixed ",
+    "date (a ⏎ launch date, a printer's deadline) and the ",
+    "client's sign-off must fit"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58225,16 +58178,12 @@
    ]
   },
   {
-   "id": [
-    "skills/creative-director/library/j1/positioning-and-plat",
-    "form.md"
-   ],
-   "rules": 2,
+   "id": "skills/creative-director/library/j1/positioning.md",
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "- **Purpose line** only if the business acts on it (see ",
-    "the trap). ⏎ - A position is one sentence of at most 25 ",
-    "words [judgment]."
+    "- A position is one sentence of at most 25 words ",
+    "[judgment]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62319,7 +62268,7 @@
    ]
   },
   {
-   "id": "skills/film-editor/examples/najd-trailer-cut.md",
+   "id": "skills/film-editor/examples/najd-teaser-cut.md",
    "rules": 1,
    "kinds": "pictures-and-video",
    "words": [
@@ -62792,7 +62741,7 @@
    ]
   },
   {
-   "id": "skills/film-editor/frameworks/trailer-sound-request.md",
+   "id": "skills/film-editor/frameworks/teaser-sound-request.md",
    "rules": 2,
    "kinds": "pictures-and-video",
    "words": [
@@ -62807,7 +62756,7 @@
    ]
   },
   {
-   "id": "skills/film-editor/frameworks/trailer-structure.md",
+   "id": "skills/film-editor/frameworks/teaser-structure.md",
    "rules": 3,
    "kinds": "pictures-and-video",
    "words": [
@@ -63487,7 +63436,7 @@
    ]
   },
   {
-   "id": "skills/film-editor/playbooks/cut-a-trailer.md",
+   "id": "skills/film-editor/playbooks/cut-a-teaser.md",
    "rules": 9,
    "kinds": "pictures-and-video",
    "words": [
@@ -64829,8 +64778,8 @@
   },
   {
    "id": [
-    "skills/generation-specialist/examples/glass-ferry-traile",
-    "r-plates.md"
+    "skills/generation-specialist/examples/glass-ferry-teaser",
+    "-plates.md"
    ],
    "rules": 2,
    "kinds": "social-content pictures-and-video",
@@ -66362,7 +66311,7 @@
    ]
   },
   {
-   "id": "skills/generation-specialist/playbooks/trailer-plates.md",
+   "id": "skills/generation-specialist/playbooks/teaser-plates.md",
    "rules": 8,
    "kinds": "social-content pictures-and-video",
    "words": [
@@ -67848,7 +67797,7 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/iconography.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "and corner style, one rule for gaps (at least the stroke ",
@@ -68715,7 +68664,7 @@
   },
   {
    "id": "skills/graphic-designer/sources.md",
-   "rules": 16,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "- supports: users must not remove Content Credentials ⏎ - ",
@@ -70011,22 +69960,6 @@
    ]
   },
   {
-   "id": "skills/logo-designer/frameworks/app-icon-spec.md",
-   "rules": 6,
-   "kinds": "logo-and-identity",
-   "words": [
-    "| Android logo | at least 48 dp | at most 66 dp | [S38202] ",
-    "| ⏎ - Two separate outputs, never one file. The app icon ",
-    "canvas holds"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/logo-designer/frameworks/arabic-calligraphic-styles.md",
    "rules": 8,
    "kinds": "logo-and-identity",
@@ -70267,7 +70200,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/logo-system.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "logo-and-identity",
    "words": [
     "from the mark, never added to it: `mastercard.md` and ⏎ ",
@@ -70298,7 +70231,7 @@
   },
   {
    "id": "skills/logo-designer/frameworks/marks-that-scale.md",
-   "rules": 12,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "- Full lockup: mark and wordmark; on screen never under 80 ",
@@ -70414,6 +70347,22 @@
    "words": [
     "write any of them. Do not copy them here. ⏎ never ",
     "\"current\"."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/logo-designer/frameworks/website-icon-spec.md",
+   "rules": 4,
+   "kinds": "logo-and-identity",
+   "words": [
+    "- Two separate outputs, never one file. The square icon ",
+    "holds the mark ⏎ side s fits a circle of diameter d when s ",
+    "is at most d / 1.414. At"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70564,7 +70513,7 @@
   },
   {
    "id": "skills/logo-designer/library/j6/responsive-families.md",
-   "rules": 5,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "small. The form follows the space it must fill, by width ",
@@ -71176,12 +71125,12 @@
   },
   {
    "id": "skills/logo-designer/sources.md",
-   "rules": 15,
+   "rules": 11,
    "kinds": "logo-and-identity",
    "words": [
-    "- supports: layers are 108 x 108 dp; a logo is at least 48 ",
-    "dp and at most 66 dp, ⏎ language, cultural references do ",
-    "not travel"
+    "language, cultural references do not travel ⏎ - supports: ",
+    "the user, not the platform, must ensure an image does not ",
+    "infringe"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71489,7 +71438,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/holding-statement.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "- At most 60 words, in the client's voice: \"we\", not \"the ",
@@ -72034,6 +71983,22 @@
    ]
   },
   {
+   "id": "skills/managing-director/playbooks/answer-an-enquiry.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "and what it counts. The price is the list's; never cut it. ",
+    "A smaller ⏎ still paid before work (4qs), never re-priced ",
+    "for financing."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/managing-director/playbooks/client-report-review.md",
    "rules": 1,
    "kinds": "all",
@@ -72222,22 +72187,6 @@
    "kinds": "all",
    "words": [
     "must take. Done when the Account Manager can state them."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/managing-director/playbooks/win-new-business.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "smaller scope, never cut the price. Timing: agree the ",
-    "first dated step. ⏎ still paid before work (4qs), never ",
-    "re-priced for financing."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -81144,13 +81093,12 @@
    ]
   },
   {
-   "id": "skills/platform-specs/ads/youtube-ctv.md",
-   "rules": 2,
+   "id": "skills/platform-specs/ads/youtube-ads.md",
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "at least 2 channels, VAST 2.0 or 3.0, no VPAID or wrapper ",
-    "tags [S91]. ⏎ text and logos inside it for vertical ",
-    "placements; do not copy"
+    "text and logos inside it for vertical placements; do not ",
+    "copy"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83019,9 +82967,9 @@
    "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "`research-dossier`, `website-build` and `qa-report` (pages ",
-    "must ⏎ presence or interest by default; use presence only ",
-    "when the service"
+    "`research-dossier`, `landing-page-build` and `qa-report` ",
+    "(pages must ⏎ presence or interest by default; use ",
+    "presence only when the service"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94490,7 +94438,7 @@
   },
   {
    "id": "skills/video-production/SKILL.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "pictures-and-video",
    "words": [
     "person must do. ⏎ the client shoots, the person on their ",
@@ -94631,11 +94579,11 @@
   },
   {
    "id": "skills/video-production/editing.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "pictures-and-video",
    "words": [
-    "the shoot must hand to the edit. The agent can write an ",
-    "edit decision ⏎ ## What the shoot must hand to the edit"
+    "the clips must hand to the edit. The agent can write an ",
+    "edit decision"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96021,12 +95969,12 @@
   },
   {
    "id": "skills/web-developer/frameworks/rejection-codes.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "is permanent: never resend, fix the cause ",
-    "[S37500][S37502]. ⏎ Stop for at least 10 minutes, find ",
-    "which of DKIM, SPF or IP"
+    "[S37500][S37502]. ⏎ wait at least 10 minutes and look for ",
+    "a form being abused"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96517,7 +96465,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
@@ -98745,12 +98693,12 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-make.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "website",
    "words": [
-    "of your own website build that the plan names. You do not ",
-    "write the plan, ⏎ and you never ask for what it does not ",
-    "name. You call it only inside a"
+    "signed generation plan names. You do not write the plan, ",
+    "and you never ⏎ The quality reviewer judges each attempt; ",
+    "you never accept your own."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100442,6 +100390,21 @@
    ]
   },
   {
+   "id": "skills/web-developer/templates/landing-page-build.md",
+   "rules": 2,
+   "kinds": "website",
+   "words": [
+    "(at least 2), reference films (at least 1), critique by ",
+    "the ⏎ applicable:\" and why; never an empty field."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/web-developer/templates/micro-starter/src/button.ts",
    "rules": 1,
    "kinds": "website",
@@ -100610,12 +100573,11 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "why for this business, and the pages that carry it. Never ",
-    "none. ⏎ (at least 2), reference films (at least 1), ",
-    "critique by the"
+    "none. ⏎ applicable:\" and why; never an empty field."
    ],
    "check": "review",
    "reasonKey": "guidance",

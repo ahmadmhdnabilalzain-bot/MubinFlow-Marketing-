@@ -184,7 +184,7 @@ packaging copy. Adds `playbooks/site-copy.md`,
    `playbooks/app-store-copy.md`,
 `playbooks/push-and-chatbot-copy.md`,
    `playbooks/brochure-deck-packaging.md`,
-`playbooks/job-ads.md`.
+`playbooks/careers-page.md`.
 4. Unit C4, language craft (9 topics): story craft,
 rhetoric, humour,
    rhythm, Arabic saj and poetic devices, bilingual lockup

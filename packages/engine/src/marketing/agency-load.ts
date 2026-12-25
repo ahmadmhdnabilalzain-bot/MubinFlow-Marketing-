@@ -1,6 +1,6 @@
 // Agency load: utilisation of each agent from the time its tasks sat
-// in progress. Source read (2026-12-10): the `ops-review` template of
-// this repository (workload table: available hours, planned hours,
+// in progress. Source read (2026-12-10) in this repository
+// (workload table: available hours, planned hours,
 // load percent, a decision for a load above 80 per cent). Method:
 // the elapsed hours an owner had work in progress, spans of one
 // owner merged so two tasks at once count once, over the hours the

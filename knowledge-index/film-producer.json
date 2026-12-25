@@ -460,13 +460,13 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"ec8a320625",
+   "hash":"c6a46ebfff",
    "tags":[
-   "film","book","generation","frames","look","rules","frame","client"
+   "book","generation","film","frames","look","rules","client's","frame"
   ],"sections":[
    [1,1,"The look book: a deliverable and a method"],
    [8,2,"When to use, and when not"],
-   [15,2,"Contents (six to ten pages)"],
+   [15,2,"Contents (two to four pages)"],
    [34,2,"Method: building it"],
    [48,2,"Rules"],
    [61,2,"Trap"],
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "playbook-develop-a-concept.md",
-   "hash":"bdb032b75a",
+   "hash":"43788b22cc",
    "tags":[
    "idea","client","brief","test","treatment","develop","film","fits"
   ],"sections":[
@@ -505,7 +505,7 @@
   ]},
   {"file":
    "treatment.md",
-   "hash":"f072468b26",
+   "hash":"1825517c84",
    "tags":[
    "film","client","line","beat","rule","treatment","fits","alternatives"
   ],"sections":[

@@ -37,7 +37,7 @@ searches, not from every line.
   (library/j1/insight-mining.md). Review stays in
   playbooks/strategy-brand-review.md
 - Brand platform, positioning and purpose: held
-  (library/j1/positioning-and-platform.md). Review in
+  (library/j1/positioning.md). Review in
   playbooks/strategy-brand-review.md
 - Concept routes and big-idea generation: held (frameworks/concept-routes.md,
   playbooks/meeting-ideas.md)
@@ -180,7 +180,7 @@ packaging-direction.md, retail-environment-direction.md
 
 3. Strategy hand-over: insight mining, positioning and platform authoring,
 effectiveness cases. Topics: 4. Files it would add: playbooks/insight-mining.md,
-positioning-and-platform.md, effectiveness-case.md
+positioning.md, effectiveness-case.md
 
 4. Platforms: dynamic creative, email, web and app, out-of-home and cinema
 direction. Topics: 6. Files it would add: frameworks/dynamic-creative.md,
