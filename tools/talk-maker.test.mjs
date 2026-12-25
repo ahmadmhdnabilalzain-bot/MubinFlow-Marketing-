@@ -21,7 +21,9 @@ const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'talk-maker-'));
 
 /** One seat by what it is asked. `maker`: its answer to the ruling, as
  * {confirmed, words}; `taken`: the asker takes the new work. */
-const seats = ({ changes, refuses, taken = true }, seen = []) => (task) => {
+const seats = ({ changes, refuses, doubts, taken = true }, seen = []) => {
+  let doubted = false;
+  return (task) => {
   if (task.includes('Do what the manager ruled')) {
     seen.push('maker');
     return JSON.stringify({ confirmed: !refuses,
@@ -33,9 +35,14 @@ const seats = ({ changes, refuses, taken = true }, seen = []) => (task) => {
       : 'Still not.' });
   }
   if (task.includes('"stands"')) return ruled(RULING, false);
-  if (task.includes('"confirmed"')) return had('I have it.');
+  if (task.includes('"confirmed"')) {
+    if (!doubts || doubted) return had('I have it.');
+    doubted = true;
+    return JSON.stringify({ confirmed: false, words: 'Say it again.' });
+  }
   if (task.includes('"settled"')) return NO;
   return 'As before.';
+  };
 };
 
 const opening = (ask) => {
@@ -76,36 +83,44 @@ for (const [name, run] of Object.entries(SITES)) {
     const seen = [];
     const got = await run(seats({ changes: true }, seen));
     assert.deepEqual(seen, ['maker', 'asker']);
+    // a no to the ruling, taken back when asked again, is not the asker's
+    // no to the new work
+    const again = [];
+    await run(seats({ changes: true, doubts: true }, again));
+    assert.deepEqual(again, ['maker', 'asker']);
     // what goes on from a writer is what it said under the ruling
     if (name === 'opening note') assert.match(got, /Moved as ruled\./);
   });
 }
 
 test('study sheets: the same sheets hold, new ones are reported', async () => {
-  const go = (changes) => studyReport({ dir: dir(), stills: [],
+  const go = (changes, doubts, seat = seats({ doubts })) => studyReport({
+    dir: dir(), stills: [],
     sheets: async (why) => [{ title: 'Reel 1',
       text: changes && why === RULING ? 'watched again' : 'watch' }],
     task: (parts) => `report on ${parts[0].text}`,
     claude: async ({ task, role }) => {
-      if (role) return { text: seats({})(task) };
+      if (role) return { text: seat(task) };
       const ruledOn = task.includes('The ruling on the reel sheets');
       const said = ruledOn ? '{"settled":true,"words":"I take it."}' : NO;
       return { text: `${task.split('\n')[0]}\nSHEETS: ${said}` };
     } });
   await assert.rejects(go(false), HELD);
   assert.match((await go(true)).text, /^report on watched again/);
+  // J's case: a no to the ruling, taken back, is not a no to the sheets
+  assert.match((await go(true, true)).text, /^report on watched again/);
 });
 
 test('open talk: the same answer holds; a new one ends it', async () => {
   const ask = JSON.stringify({ ask: { to: 'web-developer',
     question: 'How long may the hero line be?' } });
-  const run = (changes) => {
+  const run = (changes, doubts) => {
     const w = openTalkWorld();
-    const seat = seats({ changes });
+    const seat = seats({ changes, doubts });
     return w.run((c) => {
       if (c.agent === 'copywriter') {
         if (c.task.includes('Confirm or not')) return seat(c.task);
-        if (c.task.includes('was ruled on')) return had('I have it.');
+        if (c.task.includes('was ruled on')) return seat(c.task);
         return c.task.includes('(confirmed)') ? 'Built.' : ask;
       }
       return seat(c.task);
@@ -113,6 +128,7 @@ test('open talk: the same answer holds; a new one ends it', async () => {
   };
   await assert.rejects(run(false), HELD);
   assert.equal((await run(true)).text, 'Built.');
+  assert.equal((await run(true, true)).text, 'Built.');
 });
 
 /** An order with one signed document to hand over. */
@@ -133,14 +149,15 @@ function signed() {
 test('hand-over: the same answer holds the order; a new one ends it',
   async () => {
     const unread = { 'website-copy': { usable: false, words: 'Which?' } };
-    const go = async (changes) => {
-      const seat = seats({ changes });
+    const go = async (changes, doubts) => {
+      const seat = seats({ changes, doubts });
       const ask = async ({ task }) => ({ text: task.includes('"usable"')
         ? JSON.stringify(unread) : seat(task) });
       return runHandOvers(signed(), {}, { ask });
     };
     assert.match((await go(false)).join(' '), /has not confirmed/);
     assert.deepEqual(await go(true), []);
+    assert.deepEqual(await go(true, true), []);
   });
 
 test('handed over: the same answer on a rerun is still no act', async () => {
