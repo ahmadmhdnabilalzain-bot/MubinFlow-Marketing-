@@ -1,0 +1,589 @@
+base c30ded20abb2f41905c95ee88ac9bf7b27da75c6 (claude/w-closed-loop); git apply --index; tree df462a8f95f669bf9ac25b730ad76e023806a585
+
+diff --git a/tools/lib/concept-edit-talk.mjs b/tools/lib/concept-edit-talk.mjs
+index ff4686dddd..f2d1e2147a 100644
+--- a/tools/lib/concept-edit-talk.mjs
++++ b/tools/lib/concept-edit-talk.mjs
+@@ -54,7 +54,9 @@ export async function takeEdit(job, before, after, file, tools) {
+   if (!edited.length) return dirs;
+   const talk = await settle(file.talks, {
+     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
+-    opener: OPENER, answerer: EDITOR, save: file.save, event: 'opener',
++    opener: OPENER, answerer: EDITOR, save: file.save,
++    // the question is what happened: the director has not spoken yet
++    event: 'opener',
+     about: `the editor changed concept ${edited.map((e) => e.concept)
+       .join(', ')}`,
+     handed: 'The concepts were edited as shown.',
+@@ -62,7 +64,11 @@ export async function takeEdit(job, before, after, file, tools) {
+     again: async (words) => {
+       dirs = await tools.redo(words);
+       return { event: 'The concepts were edited again.' };
+-    }, ...upSeats(tools.say, RULE) });
++    },
++    // a ruling against the edit is carried out here: no edit is bought
++    act: before && (async () => ({ event:
++      'The edit is put back as it was.' })),
++    ...upSeats(tools.say, RULE) });
+   const no = talk.stands === false;
+   return no && before ? before : dirs;
+ }
+diff --git a/tools/lib/film-bar.mjs b/tools/lib/film-bar.mjs
+index a4336da0b3..2c06962f97 100644
+--- a/tools/lib/film-bar.mjs
++++ b/tools/lib/film-bar.mjs
+@@ -51,6 +51,8 @@ async function barTalk({ record, out, bar, d, save }) {
+     // the question and the hand-over are facts, nobody's speech
+     event: 'answerer', about: `film ${film} compared with the bar`,
+     handed: `film ${film}`, save,
++    // the film stays held on a ruling: there is nothing here to act with
++    act: null,
+     read: async () => {
+       const all = bar.aspects.map(({ id }) => record.aspects?.[id]);
+       const settled = !barFault(record, out, bar);
+diff --git a/tools/lib/make-site-docs.mjs b/tools/lib/make-site-docs.mjs
+index 1b36af6f2d..f31c39bbb0 100644
+--- a/tools/lib/make-site-docs.mjs
++++ b/tools/lib/make-site-docs.mjs
+@@ -20,7 +20,7 @@ import { returnedCopy } from './site-copy-return.mjs';
+ import { guardFaults } from './site-guard.mjs';
+ import { clientWords } from './site-client-words.mjs';
+ import { revised } from './site-revise.mjs';
+-import { answerReturns, closeReturns, returnedPoints }
++import { answerReturns, closeReturns, returnedPoints, ruledPoints }
+   from './site-return-talk.mjs';
+ import { siteTalkProblems } from './site-talk.mjs';
+ import { missingLegal } from './site-legal.mjs';
+@@ -62,7 +62,7 @@ async function ensureBuilt(w, order, artifact, base, deps) {
+   const had = await docOf(w, artifact);
+   // returned by a review, by the client or by us: code builds it again
+   const e = had?.record.envelope;
+-  const back = e?.status === 'changes-requested' ? e : null;
++  let back = e?.status === 'changes-requested' ? e : null;
+   // built from a brief the client has since replaced: built afresh
+   const old = !back && builtFromOlder(had, versionsOf(order));
+   if (had && !back && !old) return { doc: had };
+@@ -72,9 +72,11 @@ async function ensureBuilt(w, order, artifact, base, deps) {
+   const asks = back ? asksOf(back) : [];
+   if (asks.length) facts = { ...facts, clientAsks: asks };
+   const ctx = seatContext(order, base, deps);
++  if (back) back = ruledPoints(ctx, artifact, back);
+   // a returned copy is revised point by point, never written afresh
+   let built = back && artifact === 'website-copy'
+-    ? await returnedCopy(order, facts, had.record, ctx)
++    ? await returnedCopy(order, facts, { ...had.record, envelope: back },
++      ctx)
+     : await BUILDERS[artifact](order, facts, ctx);
+   const points = back ? returnedPoints(back) : [];
+   if (back) built = await revised(ctx, facts, back, built,
+diff --git a/tools/lib/picture-remake.mjs b/tools/lib/picture-remake.mjs
+index 8305889089..ecc1f6e5d0 100644
+--- a/tools/lib/picture-remake.mjs
++++ b/tools/lib/picture-remake.mjs
+@@ -222,7 +222,7 @@ async function afterSecond(ctx, points) {
+ export async function afterChanges(ctx) {
+   const points = pointsOf(ctx.review);
+   await heard(ctx.file, ctx.step, { settled: false,
+-    words: points.join('; ') || ctx.review }, ctx.deps);
++    words: points.join('; ') || ctx.review.trim() }, ctx.deps);
+   if (roundOf(ctx.order, ctx.step) < 2) return remake(ctx, points);
+   return afterSecond(ctx, points);
+ }
+diff --git a/tools/lib/rule-reader.mjs b/tools/lib/rule-reader.mjs
+index 8c7c0a2d78..a8f1e08e82 100644
+--- a/tools/lib/rule-reader.mjs
++++ b/tools/lib/rule-reader.mjs
+@@ -22,7 +22,7 @@ import { readAnswer } from "./gen-loop-answer.mjs";
+ import { parseRead } from "./rule-answer.mjs";
+ import { assertWhole, batchesOf, sectionsOf } from "./rule-sections.mjs";
+ import { withStable } from "./stable-mark.mjs";
+-import { answerRead, hearRead, openReads, raiseRead }
++import { answerRead, dueRuling, hearRead, openReads, raiseRead }
+   from "./rule-talks.mjs";
+ import { MARKETING_TALK_ROUNDS as TALK }
+   from '../../packages/contract/src/marketing-rounds.ts';
+@@ -116,7 +116,7 @@ const open = (r) => r.findings.length > 0
+   || r.answers.some((a) => a.breaks);
+ 
+ const toMend = (state) => [...state.values()].filter((s) =>
+-  !s.last.setAside && open(s.last));
++  !s.last.setAside && (open(s.last) || dueRuling(s)));
+ 
+ /** One mend round: the writer corrects each open draft, and only those
+  * are read again, only against the batches that held their fault; what
+@@ -127,10 +127,14 @@ async function mendOnce(o, ctx, state, list) {
+   for (const s of list) {
+     const found = s.last.findings.length ? s.last.findings
+       : s.last.answers.filter((a) => a.breaks);
+-    s.draft = { ...s.draft, text: await o.write(s.draft.text, found,
+-      s.draft.id), earlier: s.last.findings };
++    const ruling = dueRuling(s);
++    const told = ruling ? [...found, { draft: s.draft.id, rule: 'ruling',
++      why: `The ruling to follow: ${ruling}` }] : found;
++    const was = s.draft.text;
++    s.draft = { ...s.draft, text: await o.write(was, told, s.draft.id),
++      earlier: s.last.findings };
+     s.rounds += 1;
+-    await answerRead(o, s);
++    await answerRead(o, s, s.draft.text !== was);
+     for (const at of s.last.hit) plan.set(at, [...plan.get(at) ?? [],
+       s.draft]);
+   }
+@@ -174,7 +178,8 @@ export async function mendRound(o) {
+   for (const s of toMend(state)) await raiseRead(o, s);
+   // a talk left open on a draft that now reads clean: the reader ends it
+   for (const s of state.values()) {
+-    if (!openReads(s.talks) || s.last.setAside || open(s.last)) continue;
++    if (!openReads(s.talks) || s.last.setAside || open(s.last)
++      || dueRuling(s)) continue;
+     await answerRead(o, s);
+     await hearRead(o, s, true);
+   }
+diff --git a/tools/lib/rule-talks.mjs b/tools/lib/rule-talks.mjs
+index 9572316bd3..df8e640901 100644
+--- a/tools/lib/rule-talks.mjs
++++ b/tools/lib/rule-talks.mjs
+@@ -3,7 +3,6 @@
+ // draft answers with the corrected draft, and only the reviewer's own
+ // next reading confirms it. A third unsettled reading goes to the manager
+ // above both, whose ruling each side confirms in its own words.
+-import { jsonOf } from './gen-loop-record.mjs';
+ import { RULE_ASK, HAVE_ASK, LATER, settle, talkProblems, unsettled }
+   from './talks.mjs';
+ 
+@@ -12,15 +11,6 @@ export const READER = 'quality-reviewer';
+ const said = (t) => (t.turns ?? []).map((x) => `${x.by} (${x.kind}): `
+   + x.text).join('\n');
+ 
+-/** A seat of the talk, asked in its own name. */
+-async function word(o, seat, task) {
+-  const a = await o.ask({ channel: 'rule-read',
+-    system: `Talk. You are the ${seat} of a UAE marketing agency. `
+-      + 'Answer one JSON object: {"words":"<one or two plain sentences>"}.',
+-    task, files: [] });
+-  return jsonOf(a.text, `the ${seat} words`).words;
+-}
+-
+ const idOf = (s) => `rule-read:${s.draft.id}`;
+ 
+ const step = (o, s, over, id = idOf(s)) => settle(s.talks, {
+@@ -52,28 +42,34 @@ export async function raiseRead(o, s) {
+   await step(o, s, {}, ended ? `${idOf(s)}#${s.talks.length + 1}` : idOf(s));
+ }
+ 
+-/** The writer's corrected draft is its answer. */
+-export async function answerRead(o, s) {
+-  if (s.talks.at(-1)?.state !== 'open') return;
+-  await step(o, s, { again: async () => word(o, s.draft.by, 'You have '
+-    + `corrected the draft for these faults. Say what you changed.\n\n${
+-      s.about}`) });
++/** The ruling the writer has still to write the draft under, or null. */
++export function dueRuling(s) {
++  const t = s.talks.at(-1);
++  return t?.state === 'confirmed' && unsettled(t)
++    ? t.turns.findLast((x) => x.kind === 'ruling').text : null;
++}
++
++/** The writer's corrected draft is its answer, as it came: no second call
++ * asks it to speak. Under a ruling only a draft that `changed` is the act. */
++export async function answerRead(o, s, changed = true) {
++  const ruling = dueRuling(s);
++  if (!ruling && s.talks.at(-1)?.state !== 'open') return;
++  if (ruling && !changed) return;
++  await step(o, s, { again: async () => s.draft.text });
+ }
+ 
+-/** The reader's own reading of it, after the answer. */
++/** The reader's own reading of it, after the answer: its reply is its
++ * word, so a clear reading confirms without another call. */
+ export async function hearRead(o, s, clear) {
+   if (s.talks.at(-1)?.state !== 'answered') return;
+   let read = false;
+   await step(o, s, { read: async () => {
+     if (read) return LATER;
+     read = true;
+-    if (s.last.setAside?.reason) {
+-      return { settled: true, words: s.last.setAside.reason };
+-    }
+-    if (!clear) return { settled: false, words: faultsOf(s.last) };
+-    return { settled: true, words: await word(o, READER, 'You read the '
+-      + 'corrected draft again and found no fault. Say so in your own '
+-      + `words.\n\n${s.about}`) };
++    const { setAside, findings, answers } = s.last;
++    if (setAside?.reason) return { settled: true, words: setAside.reason };
++    return { settled: clear, words: clear
++      ? JSON.stringify({ findings, answers }) : faultsOf(s.last) };
+   } });
+ }
+ 
+diff --git a/tools/lib/site-return-talk.mjs b/tools/lib/site-return-talk.mjs
+index 800368b690..6d2defd68e 100644
+--- a/tools/lib/site-return-talk.mjs
++++ b/tools/lib/site-return-talk.mjs
+@@ -28,22 +28,46 @@ const filed = (version) => `Version ${version} is built.`;
+ const versionOf = (t) => Number((t.turns ?? []).map((x) =>
+   /^Version (\d+) is built\.$/.exec(x.text)?.[1]).findLast(Boolean));
+ 
++/** The document's envelope with each ruled point, still to be acted on,
++ * carrying the ruling to whoever writes the next version. */
++export function ruledPoints(ctx, artifact, envelope) {
++  const due = talksOf(ctx).filter((t) => mine(t, artifact)
++    && t.state === 'confirmed');
++  if (!due.length) return envelope;
++  return { ...envelope, ledger: list(envelope.ledger).map((p) => {
++    const t = due.find((x) => pointOf(x) === p.id);
++    const ruled = t?.turns.findLast((x) => x.kind === 'ruling').text;
++    return ruled ? { ...p, ruled: true,
++      text: `${p.text} The ruling to follow: ${ruled}` } : p;
++  }) };
++}
++
+ /** The writer's words on each point of the version now built. A talk the
+- * reviewer left open is answered again; a new point opens one. */
++ * reviewer left open is answered again, and a ruling against the point is
++ * carried out by this version; a new point opens one. Gives the talks of
++ * these points that still hold. */
+ export async function answerReturns(ctx, facts, { artifact, version,
+   points, done }) {
+   const talks = talksOf(ctx);
++  const held = [];
+   for (const p of points) {
+     const had = talks.find((t) => mine(t, artifact) && pointOf(t) === p.id);
+     const answer = done[p.id];
+     const handed = filed(version);
+-    await settle(talks, { id: had?.id ?? `${artifact}:${p.id}@v${version}`,
++    const t = await settle(talks, {
++      id: had?.id ?? `${artifact}:${p.id}@v${version}`,
+       channel: CHANNEL, opener: p.by, answerer: PRODUCER[artifact],
+-      about: p.text, answer, handed, read: async () => null,
+-      again: async (_w, t) => (versionOf(t) >= version ? null
++      // a ruled talk is only taken up: stating new work would open another
++      ...had?.state !== 'confirmed' && { about: p.text, answer, handed },
++      read: async () => null,
++      // silence on a ruled point is not an act on the ruling
++      again: async (_w, t) => (versionOf(t) >= version
++        || (t.stands === false && !answer) ? null
+         : { event: handed, words: answer }), ...managerOf(ctx, facts),
+       save: ctx.save });
++    if (unsettled(t)) held.push(t);
+   }
++  return held;
+ }
+ 
+ /** What the stored document holds of the reviewer's own words on a
+@@ -78,15 +102,22 @@ export async function closeReturns(ctx, facts, artifact, envelope) {
+   const ask = readerOf(ctx, facts, { system: ASK, step: 'talk-returns' },
+     unseen);
+   for (const { id } of open()) {
+-    const t = talks.find((x) => x.id === id);
+-    await settle(talks, { id, read: async (now, answer) => {
++    const had = talks.find((x) => x.id === id);
++    const t = await settle(talks, { id, read: async (now, answer) => {
+       const v = seen(envelope, now);
+       return v === 'ask' ? ask(now, answer) : v;
+-    }, again: async (words, now) => (WAITING.includes(envelope.status) ? null
++    }, act: async () => null,
++    again: async (words, now) => (WAITING.includes(envelope.status) ? null
+       : { event: filed(envelope.version), words: (await sayAs(ctx, facts, {
+-        role: t.to, step: 'talk-answer', system: ANSWER,
+-        task: `Point: ${t.question}\nStill open: ${words}\nTurn ${
++        role: had.to, step: 'talk-answer', system: ANSWER,
++        task: `Point: ${had.question}\nStill open: ${words}\nTurn ${
+           now.turns.length}` },
+       ['done'])).done }), ...managerOf(ctx, facts), save: ctx.save });
++    // no later version of a signed document can carry the ruling out
++    if (t.stands === false && !t.acted && !WAITING.includes(envelope.status)) {
++      const ruled = t.turns.findLast((x) => x.kind === 'ruling').text;
++      throw new Error(`site-return: ${t.id} is ruled against a signed `
++        + `document and cannot be carried out here: ${ruled}`);
++    }
+   }
+ }
+diff --git a/tools/lib/site-revise.mjs b/tools/lib/site-revise.mjs
+index 3fce76979d..890a8fdafa 100644
+--- a/tools/lib/site-revise.mjs
++++ b/tools/lib/site-revise.mjs
+@@ -34,7 +34,8 @@ export async function revised(ctx, facts, before, built, notes = []) {
+   const document = { ...built.document, envelope: {
+     ...built.document.envelope, version: before.version + 1 } };
+   // our own correction: no one asked anything, so nothing is answered
+-  if (open.length === 0) return { document };
++  // a ruled note is asked about even so: the ruling waits for its answer
++  if (open.length === 0 && !notes.some((n) => n.ruled)) return { document };
+   const all = [...open, ...notes.filter((n) => !open.some((p) =>
+     p.id === n.id))];
+   const ids = all.map((p) => p.id);
+diff --git a/tools/review-talks-oneway.test.mjs b/tools/review-talks-oneway.test.mjs
+index 84d1bab14b..1df70d742b 100644
+--- a/tools/review-talks-oneway.test.mjs
++++ b/tools/review-talks-oneway.test.mjs
+@@ -285,9 +285,10 @@ test("a new rule round keeps an open talk and lets the reader end it",
+     const out = await mendRound({ role: "copywriter",
+       sections: [{ id: "s/rules", sha: "x", listed: ["a.md"], files: [{
+         path: "a.md", sha: "y", lines: 1, text: "Rule A." }] }],
+-      ask: async () => ({ model: "claude-opus-5-6", text:
+-        '{"findings":[],"notes":[],"setAside":null,'
+-        + '"words":"I read it again."}' }),
++      // a seat asked for its own words in the talk answers with them
++      ask: async (q) => ({ model: "claude-opus-5-6",
++        text: q.system.startsWith("Talk.") ? '{"words":"Mended."}'
++          : '{"findings":[],"notes":[],"setAside":null}' }),
+       write: async (d) => d,
+       drafts: [{ id: "c1", text: "Ours, ready.", talks: [open] }] });
+     const { record } = out.get("c1");
+diff --git a/tools/review-talks-own-words.test.mjs b/tools/review-talks-own-words.test.mjs
+index 22c9525d88..c33e7334b1 100644
+--- a/tools/review-talks-own-words.test.mjs
++++ b/tools/review-talks-own-words.test.mjs
+@@ -8,6 +8,8 @@ import path from 'node:path';
+ import { namesOf, saidByCode, treeOf } from './lib/talk-guard.mjs';
+ import { answerReturns, closeReturns }
+   from './lib/site-return-talk.mjs';
++import { ADULTS, judgePeople } from './lib/people-judge.mjs';
++import { peopleTalks } from './lib/people-talk.mjs';
+ 
+ const read = (p) => (fs.existsSync(p)
+   ? namesOf(treeOf(fs.readFileSync(p, 'utf8'), p), p, () => null) : null);
+@@ -19,12 +21,34 @@ function codeWords(file) {
+ }
+ 
+ for (const file of ['approval-run', 'approval-talks', 'picture-judge',
+-  'website-interaction']) {
++  'website-interaction', 'concept-edit-talk']) {
+   test(`${file}: no turn is written by code`, () => {
+     assert.deepEqual(codeWords(`./lib/${file}.mjs`), []);
+   });
+ }
+ 
++test('people: code\'s adults line steers the remake, it is not said',
++  async () => {
++    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'own-'));
++    const reply = JSON.stringify({ believed: true, tells: [], change: '',
++      youngest: 19 });
++    const verdict = await judgePeople({ bytes: Buffer.from('x'),
++      models: {}, cut: () => [{ name: 'c.png', bytes: Buffer.from('c') }],
++      ask: async (c) => ({ text: c.step === 'locate'
++        ? '{"boxes":[]}' : reply }) });
++    assert.equal(verdict.change, ADULTS);
++    // the look gave no words, so the judge is asked for its own
++    const own = 'I refuse it: one person looks nineteen.';
++    await peopleTalks({ job: 'J', dir, ask: async () => ({ text: own }) })
++      .heard({ key: 'k', verdict, bytes: 'b' });
++    const kept = fs.readdirSync(dir, { recursive: true })
++      .filter((f) => String(f).endsWith('.json'))
++      .map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join();
++    assert.match(kept, /looks nineteen/);
++    assert.doesNotMatch(kept, /thirty or older/);
++    fs.rmSync(dir, { recursive: true, force: true });
++  });
++
+ test('site-return: a closed point is confirmed in the reviewer\'s words',
+   async () => {
+     const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
+diff --git a/tools/review-talks-return-ruling.test.mjs b/tools/review-talks-return-ruling.test.mjs
+new file mode 100644
+index 0000000000..e4bc34c560
+--- /dev/null
++++ b/tools/review-talks-return-ruling.test.mjs
+@@ -0,0 +1,57 @@
++// A ruling that does not stand changes what happens next on a returned
++// website point: the writer's next version carries it out, and a signed
++// document it goes against stops loudly.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import 'tsx';
++import { answerReturns, closeReturns }
++  from './lib/site-return-talk.mjs';
++import { siteTalkProblems } from './lib/site-talk.mjs';
++
++const artifact = 'website-copy';
++const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
++  state: 'open', version: 1, text: 'It reads as translated.' };
++const envelope = (version, status) => ({ version, status,
++  ledger: [point], reviews: [{ by: 'gulf-reader', verdict: 'return' }] });
++
++function job() {
++  const seat = async ({ step, task }) => {
++    if (step === 'talk-returns') {
++      return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) => ({
++        id, settled: false, words: 'Still translated.' })) });
++    }
++    if (step === 'talk-answer') return '{"done":"I changed it."}';
++    return JSON.stringify(step === 'talk-rule'
++      ? { stands: false, words: 'Write the line again.' }
++      : { confirmed: true, words: 'I have it.' });
++  };
++  return { order: {}, seat, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(),
++    'rr-')) };
++}
++const answer = (ctx, version) => answerReturns(ctx, {}, { artifact,
++  version, points: [point], done: { g1: `Written for ${version}.` } });
++
++test('the next version carries out a ruling against the point', async () => {
++  const ctx = job();
++  for (const v of [2, 3, 4]) {
++    await answer(ctx, v);
++    await closeReturns(ctx, {}, artifact, envelope(v, 'draft'));
++  }
++  const [t] = ctx.order.talks;
++  assert.equal(t.stands, false);
++  assert.equal(siteTalkProblems(ctx.order, artifact).length, 1);
++  await answer(ctx, 5);
++  assert.equal(ctx.order.talks.length, 1, 'the ruled talk is taken up');
++  assert.deepEqual(siteTalkProblems(ctx.order, artifact), []);
++});
++
++test('a ruling against a signed document stops loudly', async () => {
++  const ctx = job();
++  await answer(ctx, 2);
++  await assert.rejects(closeReturns(ctx, {}, artifact,
++    envelope(2, 'signed-off')), /Write the line again/);
++  assert.equal(siteTalkProblems(ctx.order, artifact).length, 1);
++});
+diff --git a/tools/review-talks-ruled-acted.test.mjs b/tools/review-talks-ruled-acted.test.mjs
+new file mode 100644
+index 0000000000..e7209335db
+--- /dev/null
++++ b/tools/review-talks-ruled-acted.test.mjs
+@@ -0,0 +1,113 @@
++// A ruling that the work does not stand is acted on only by new work made
++// under it: not by silence, a refusal, the same piece or a skipped talk.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import fs from 'node:fs';
++import os from 'node:os';
++import path from 'node:path';
++import { mendRound } from './lib/rule-reader.mjs';
++import { answerReturns, closeReturns, ruledPoints }
++  from './lib/site-return-talk.mjs';
++import { takeEdit } from './lib/concept-edit-talk.mjs';
++import { TALK_FORM } from './lib/gen-loop-talk.mjs';
++
++const at = '2026-12-20T08:00:00.000Z';
++const AGAINST = '{"stands":false,"words":"Write it again, plainer."}';
++const HAVE = '{"confirmed":true,"words":"I have it."}';
++const due = (t) => t.stands === false && !t.acted;
++/** A talk ruled against the work, the ruling not yet acted on. */
++const ruled = (id, asker, to, channel) => ({ id, client: 'us', channel,
++  asker, to, askerTask: id, consultTask: id, n: 1, question: 'a mark',
++  state: 'confirmed', askedAt: at, ruler: 'managing-director',
++  stands: false, turns: [
++    { by: asker, kind: 'ask', text: 'a mark', at },
++    { by: 'managing-director', kind: 'ruling',
++      text: 'Write it again, plainer.', at },
++    { by: asker, kind: 'confirm', text: 'I have it.', at },
++    { by: to, kind: 'confirm', text: 'I have it.', at }] });
++
++async function round(findings) {
++  const told = [];
++  let reads = 0;
++  const out = await mendRound({ role: 'copywriter',
++    sections: [{ id: 's/rules', sha: 'x', listed: ['a.md'], files: [{
++      path: 'a.md', sha: 'y', lines: 1, text: 'Rule A.' }] }],
++    ask: async (q) => {
++      if (q.system.startsWith('Talk.')) {
++        return { model: 'claude-opus-5-6', text: '{"words":"Done."}' };
++      }
++      return { model: 'claude-opus-5-6', text: JSON.stringify({ notes: [],
++        setAside: null, findings: reads++ ? [] : findings }) };
++    },
++    write: async (_d, found) => {
++      told.push(JSON.stringify(found));
++      return 'Plainer now.';
++    },
++    drafts: [{ id: 'c1', text: 'Ours, ready.', talks: [ruled('rule-read:c1',
++      'quality-reviewer', 'copywriter', 'rule-read')] }] });
++  return { told: told.join(), talk: out.get('c1').record.talks[0],
++    record: out.get('c1').record };
++}
++
++for (const [name, findings] of [['a finding', [{ draft: 'c1', rule: 'a.md',
++  why: 'wordy', fix: 'cut' }]], ['no finding', []]]) {
++  test(`rule read, ${name}: the ruled draft is written under it`,
++    async () => {
++      const { told, talk, record } = await round(findings);
++      assert.match(told, /Write it again, plainer/);
++      assert.equal(due(talk), false, 'acted');
++      assert.equal(record.status, 'clear');
++    });
++}
++
++const point = { id: 'g1', by: 'gulf-reader', kind: 'blocking',
++  state: 'open', version: 1, text: 'It reads as translated.' };
++function site() {
++  const seat = async ({ step, task }) => {
++    if (step === 'talk-returns') {
++      return JSON.stringify({ verdicts: JSON.parse(task).map(({ id }) => ({
++        id, settled: false, words: 'Still translated.' })) });
++    }
++    if (step === 'talk-answer') return '{"done":"I changed it."}';
++    return step === 'talk-rule' ? AGAINST : HAVE;
++  };
++  return { order: {}, seat, cacheDir: fs.mkdtempSync(path.join(os.tmpdir(),
++    'ra-')) };
++}
++
++test('site return: silence on the ruled point is not an act', async () => {
++  const ctx = site();
++  const envelope = { version: 2, status: 'draft', ledger: [point],
++    reviews: [{ by: 'gulf-reader', verdict: 'return' }] };
++  for (const v of [2, 3, 4]) {
++    await answerReturns(ctx, {}, { artifact: 'website-copy', version: v,
++      points: [point], done: { g1: `Written for ${v}.` } });
++    await closeReturns(ctx, {}, 'website-copy', { ...envelope, version: v });
++  }
++  const told = ruledPoints(ctx, 'website-copy', envelope);
++  assert.match(told.ledger[0].text, /Write it again, plainer/);
++  assert.equal(told.ledger[0].ruled, true);
++  await answerReturns(ctx, {}, { artifact: 'website-copy', version: 5,
++    points: [point], done: {} });
++  assert.equal(ctx.order.talks.some(due), true);
++});
++
++test('concept edit: no new edit is bought after a ruling', async () => {
++  const before = [{ id: 'a', headline: 'one' }];
++  let redone = 0;
++  let afterRuling = 0;
++  let isRuled = false;
++  const say = async (_agent, task) => {
++    if (task.startsWith(TALK_FORM.have)) return HAVE;
++    if (task.startsWith(TALK_FORM.rule)) { isRuled = true; return AGAINST; }
++    return '{"settled":false,"words":"Put it back."}';
++  };
++  const got = await takeEdit('J', before, [{ id: 'a', headline: 'two' }],
++    { talks: [] }, { say, redo: async () => {
++      redone += 1;
++      if (isRuled) afterRuling += 1;
++      return [{ id: 'a', headline: `try ${redone}` }];
++    } });
++  assert.equal(afterRuling, 0);
++  assert.deepEqual(got, before);
++});
+diff --git a/tools/rule-talk-again.test.mjs b/tools/rule-talk-again.test.mjs
+index 03f3009584..2134de3b79 100644
+--- a/tools/rule-talk-again.test.mjs
++++ b/tools/rule-talk-again.test.mjs
+@@ -5,7 +5,7 @@ import { answerRead, hearRead, openReads, raiseRead }
+   from './lib/rule-talks.mjs';
+ 
+ test('a confirmed talk does not swallow a later same raise', async () => {
+-  const s = { talks: [], draft: { id: 'c1', by: 'copywriter' },
++  const s = { talks: [], draft: { id: 'c1', by: 'copywriter', text: 'New.' },
+     last: { findings: [{ why: 'a mark' }], answers: [] } };
+   const o = {};
+   await raiseRead(o, s);
+diff --git a/tools/talk-act-null.test.mjs b/tools/talk-act-null.test.mjs
+index 076dd312a6..7510ff0b68 100644
+--- a/tools/talk-act-null.test.mjs
++++ b/tools/talk-act-null.test.mjs
+@@ -30,6 +30,7 @@ const SETS = {
+     /talk\.stands \? narrow : \[\]/],
+   'lib/cards-talk.mjs': ['lib/cards-talk.mjs', /talk\.stands === true/],
+   'lib/concept-talk.mjs': ['lib/concept-talk.mjs', /t\.stands === false/],
++  'lib/film-bar.mjs': ['lib/film-bar.mjs', /ruled: \$\{ruling\}/],
+   'lib/judge-talk.mjs': ['lib/judge-talk.mjs', /ruledStop\(had\)/],
+   'lib/make-talk.mjs': ['lib/make-talk.mjs', /if \(rejected\(t\)\) return/],
+   // the ruling stops the work: the source is held for every user of it
