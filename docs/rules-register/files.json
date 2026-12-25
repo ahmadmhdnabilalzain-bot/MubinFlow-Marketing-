@@ -61345,20 +61345,6 @@
    ]
   },
   {
-   "id": "skills/cro-specialist/examples/cro-audit-daleel-home-care.md",
-   "rules": 1,
-   "kinds": "website",
-   "words": [
-    "fail: two pages do not let a phone visitor book."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/cro-specialist/frameworks/accessibility-for-conve",
     "rsion.md"
@@ -61540,12 +61526,11 @@
   },
   {
    "id": "skills/cro-specialist/playbooks/cro-audit.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "belongs to the trust and value lenses. Never name a cause ",
-    "from the ⏎ - Fewer than 100 conversions in the data window ",
-    "[judgment]: do not"
+    "6. Give the verdict. Pass only when every page leads to ",
+    "its action with"
    ],
    "check": "review",
    "reasonKey": "guidance",

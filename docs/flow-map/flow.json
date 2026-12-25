@@ -7595,7 +7595,7 @@
       "id": "cro-specialist",
       "path": "skills/cro-specialist",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 1,
         "frameworks": 10,

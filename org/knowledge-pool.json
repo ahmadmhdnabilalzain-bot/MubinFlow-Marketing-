@@ -662,7 +662,7 @@
  "segments": {
   "website/studies": {
    "files": 2735,
-   "bytes": 15223682
+   "bytes": 15223915
   },
   "logo-and-identity/studies": {
    "files": 2219,
@@ -678,7 +678,7 @@
   },
   "website/craft": {
    "files": 1661,
-   "bytes": 10817717
+   "bytes": 10813851
   },
   "logo-and-identity/craft": {
    "files": 883,
@@ -21142,11 +21142,11 @@
     },
     "examples": {
      "cro-audit-daleel-home-care.md": [
-      "Page check (`cro-audit`)",
-      "Fictional client and site, for the shape of the...",
-      "7f4e747178ca61a4",
+      "Contact and buy check (`cro-audit`)",
+      "call or ask for a quote, and the English button...",
+      "0fb09999dda2b30f",
       "studies",
-      1251
+      1484
      ]
     },
     "frameworks": {
@@ -21230,11 +21230,11 @@
       5763
      ],
      "cro-audit.md": [
-      "Playbook: audit a page or funnel for conversion",
-      "Verified: 2026-12-14 (method file; no vendor pa...",
-      "462570a152f04db4",
+      "Playbook: check that every page leads to contac...",
+      "Trigger: a new build of a website, ours include...",
+      "53568b69b651b367",
       "craft",
-      5935
+      1768
      ],
      "forms-and-lead-flows.md": [
       "Playbook: optimise forms and lead flows",
@@ -21262,9 +21262,9 @@
      "cro-audit.md": [
       "Template: cro-audit",
       "Artifact id `cro-audit`. Producer: `cro-special...",
-      "6417f0b54b8d6b30",
+      "fdb0f9d5ef5656fb",
       "craft",
-      1002
+      1303
      ]
     },
     "tools.md": [

@@ -141,16 +141,16 @@
  {"dir":"examples","files":[
   {"file":
    "cro-audit-daleel-home-care.md",
-   "hash":"2cbb3b72af",
+   "hash":"7d5bea6352",
    "tags":[
-   "book","page","phone","approval","english","home","open","owner"
+   "html","pages","button","ac-repair","call","link","owner","evidence"
   ],"sections":[
-   [1,1,"Page check (cro-audit)"],
-   [12,2,"Scope"],
-   [18,2,"Verdict"],
+   [1,1,"Contact and buy check (cro-audit)"],
+   [10,2,"Scope"],
+   [16,2,"Verdict"],
    [22,2,"Findings"],
-   [32,2,"Open items"],
-   [38,2,"Hand-off"]
+   [34,2,"Open items"],
+   [40,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -345,20 +345,15 @@
   ]},
   {"file":
    "cro-audit.md",
-   "hash":"0cf1acfb8a",
+   "hash":"d44ea68e47",
    "tags":[
-   "page","finding","conversion","frameworks","data","first","funnel",
-   "check"
+   "page","action","every","check","fault","first","build","claims"
   ],"sections":[
-   [1,1,"Playbook: audit a page or funnel for conversion"],
-   [20,2,"Inputs"],
-   [29,2,"Steps"],
-   [67,2,"Advanced practice [judgment]"],
-   [81,2,"Choosing"],
-   [94,2,"More traps"],
-   [100,2,"Decision points"],
-   [110,2,"Failure modes"],
-   [118,2,"What to check first when conversion fell"]
+   [1,1,"Playbook: check that every page leads to contact or buy"],
+   [6,2,"Inputs"],
+   [12,2,"Steps"],
+   [33,2,"Decision rules"],
+   [40,2,"Failure modes"]
   ]},
   {"file":
    "forms-and-lead-flows.md",
@@ -400,9 +395,9 @@
  {"dir":"templates","files":[
   {"file":
    "cro-audit.md",
-   "hash":"fc2b63b09e",
+   "hash":"0434fece19",
    "tags":[
-   "page","cro-audit","every","read","build","built","client","contact"
+   "page","build","cro-audit","date","every","read","built","call"
   ],"sections":[
    [1,1,"Template: cro-audit"]
   ]}
