@@ -2,8 +2,11 @@
 // has confirmed its decisions (or recorded dissent), and each action is
 // done only when the chair has confirmed the owner's report.
 import { describe, expect, it } from "vitest";
-import { marketingConsultSteps, marketingTalkHold }
-  from "../../../src/marketing";
+import { MarketingCouncilRun } from "@payroll/contract";
+import {
+  marketingConsultSteps, marketingRunCouncil, marketingTalkHold,
+} from "../../../src/marketing";
+import { input, three } from "../council-kit";
 import {
   ACTIONS, CLIENT, PERIOD, answer, callIdeas, close, closeMeeting,
   confirmDecisions, confirmed, hold, meetingOf, meetingRig, moveOf,
@@ -163,5 +166,83 @@ describe("through the orchestrator", () => {
     expect((await meetingOf(r, id)).state).toBe("open");
     expect(await marketingTalkHold(r.ports.store, CLIENT))
       .toContain("waits for");
+  });
+});
+
+describe("council: each seat confirms the chair's ruling", () => {
+  const seeded = () => { let n = 0; return () => ((n += 1) * 0.37) % 1; };
+  const run = (m = three()) => marketingRunCouncil(input, m,
+    { rng: seeded(), judge: "alpha" });
+  const isConfirm = (p: string) => p.startsWith("Confirm the ruling");
+  /** beta answers its confirmations in the order given; the chair and
+   * the ruling answer in words. */
+  const says = (answers: (boolean | Error)[]) => {
+    const m = three();
+    const real = m[1]!.ask.bind(m[1]);
+    let n = 0;
+    m[1]!.ask = async (a) => {
+      if (!isConfirm(a.prompt)) return real(a);
+      const x = answers[Math.min(n++, answers.length - 1)]!;
+      if (x instanceof Error) throw x;
+      return { costUsd: 0, text: JSON.stringify({ confirm: x,
+        words: x ? "Taken." : "My draft was better." }) };
+    };
+    const chair = m[0]!.ask.bind(m[0]);
+    m[0]!.ask = async (a) => {
+      if (a.prompt.startsWith("A seat objects")) {
+        return { costUsd: 0, text: '{"answer": "Not taken: weaker."}' };
+      }
+      if (a.prompt.startsWith("Rule on")) {
+        return { costUsd: 0, text: '{"ruling": "The five stand."}' };
+      }
+      return chair(a);
+    };
+    return m;
+  };
+  const talk = (r: MarketingCouncilRun, seat = "beta") =>
+    r.talks!.find((t) => t.seat === seat)!;
+
+  it("ends each other seat's talk confirmed by that seat", async () => {
+    const r = await run();
+    expect(r.status).toBe("accepted");
+    expect(r.talks!.map((t) => t.seat).sort()).toEqual(["beta", "gamma"]);
+    for (const t of r.talks!) {
+      expect(t.state).toBe("confirmed");
+      expect(t.turns.at(-1)).toMatchObject({ by: t.seat, kind: "confirm" });
+    }
+  });
+  it("lets the chair answer an objection, then the seat confirms",
+    async () => {
+      const r = await run(says([false, true]));
+      expect(r.status).toBe("accepted");
+      expect(talk(r).turns.map((x) => x.kind))
+        .toEqual(["ask", "answer", "again", "answer", "confirm"]);
+    });
+  it("goes up after three objections and both confirm the ruling",
+    async () => {
+      const r = await run(says([false, false, false, true]));
+      expect(r.status).toBe("accepted");
+      expect(talk(r).turns.slice(-3).map((x) => x.kind))
+        .toEqual(["ruling", "confirm", "confirm"]);
+      expect(talk(r).turns.at(-3)!.by).toBe("managing-director");
+    });
+  it("refuses the run while a seat has not confirmed", async () => {
+    const r = await run(says([false, false, false, false]));
+    expect(r.status).toBe("refused");
+    expect(r.refusedWhy).toContain("beta");
+    expect(MarketingCouncilRun.safeParse({ ...r, status: "accepted",
+      refusedWhy: undefined }).success).toBe(false);
+  });
+  it("takes up a lost seat with a fresh member of the seat", async () => {
+    const m = says([new Error("lost")]);
+    m[1]!.renew = () => three()[1]!;
+    const r = await run(m);
+    expect(r.status).toBe("accepted");
+    expect(talk(r).state).toBe("confirmed");
+  });
+  it("still reads a record with no talks", async () => {
+    const r = await run();
+    const { talks: _t, ...old } = r;
+    expect(MarketingCouncilRun.safeParse(old).success).toBe(true);
   });
 });

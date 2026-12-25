@@ -77,12 +77,17 @@
     "file": "packages/marketing/src/marketing/services/talks-c.ts",
     "name": "marketingActionTalk"
    }},
-  {"id": "council", "road": "app", "gate": "app-delivery", "built": false,
-   "opener": "the council chair", "answerer": "each seat",
-   "confirm": "each seat confirms the ruling on its points",
+  {"id": "council", "road": "app", "gate": "app-delivery", "built": true,
+   "opener": "each seat of the council, on its own points",
+   "answerer": "the council chair",
+   "confirm": "each seat confirms the ruling; the run is refused until then",
    "sites": [
-    "packages/marketing/src/marketing/services/council-round.ts"
-   ]},
+    "packages/marketing/src/marketing/services/council-round.ts",
+    "packages/marketing/src/marketing/services/talks-c.ts"
+   ], "proof": {
+    "file": "packages/marketing/src/marketing/services/talks-c.ts",
+    "name": "marketingCouncilTalk"
+   }},
   {"id": "floor-guide", "road": "app", "gate": "app-delivery", "built": false,
    "opener": "the creative director", "answerer": "the checking seat",
    "confirm": "the checker confirms the revised guidelines",
