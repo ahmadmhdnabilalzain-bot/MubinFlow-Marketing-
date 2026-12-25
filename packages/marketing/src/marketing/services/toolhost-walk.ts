@@ -100,7 +100,7 @@ async function trail(env: MarketingToolEnv, v: WalkView,
         randomUUID().slice(0, 4)}`, at: now.instant,
       move: i.do, what: line(what, 200), why: i.why, status: v.status,
       note: v.why === null ? null : line(v.why, 300),
-      url: marketingToldCut(v.url, MARKETING_URL_CHARS), ref });
+      url: v.url.slice(0, MARKETING_URL_CHARS), ref });
   return made.ok ? null
     : marketingToolNo("store-failed", "the walk's trail was not kept");
 }

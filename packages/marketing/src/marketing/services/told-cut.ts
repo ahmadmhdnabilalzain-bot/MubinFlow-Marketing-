@@ -1,9 +1,8 @@
-// The one way to shorten words for a record that has a real ceiling: the
-// cut is told where it happens, never silent (owner rule 4za).
-const MARK = " [cut]";
+// Words are never cut (owner rule 4za, "no cap shapes an answer"). The
+// runaway guard at the record is the one limit. Callers still name the
+// length they once cut to; the calls go when their files are free.
 
-/** `text` whole when it fits `max`, else shortened and marked. */
-export function marketingToldCut(text: string, max: number): string {
-  if (text.length <= max) return text;
-  return `${text.slice(0, max - MARK.length)}${MARK}`;
+/** `text`, whole. */
+export function marketingToldCut(text: string, _was: number): string {
+  return text;
 }

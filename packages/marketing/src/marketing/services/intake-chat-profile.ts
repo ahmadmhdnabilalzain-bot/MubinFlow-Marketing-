@@ -1,7 +1,6 @@
 // The intake and the client's one profile (LEDGER 4zq): a chat starts
 // from what the profile holds, shows it and asks if it still stands,
 // never asks it again, and files what the client gives back into it.
-import { marketingToldCut } from "./told-cut";
 import {
   marketingDossierArea,
   marketingDossierBlock, marketingDossierFor, marketingDossierOfIntake,
@@ -67,8 +66,6 @@ Promise<MarketingIntakeChatState> {
     ? { ...u, summary: "(the client removed this file)" } : u) };
 }
 
-/** The most one answer of the floor holds. */
-const HELD = 600;
 // asked again for each order, whatever the profile says
 const ORDERS_OWN = new Set(["contact", "site", "usages", "goal"]);
 const PER_PRODUCT: MarketingDossierArea[] = ["product", "buyer", "today",
@@ -87,22 +84,8 @@ export function marketingChatProduct(st: Pick<MarketingIntakeChatState,
   return named.length === 1 ? named[0] : marketingDossierProduct(d);
 }
 
-/** One floor answer from the facts of its area, newest first; what
- * does not fit is counted, never cut unsaid. */
-function answerOf(says: string[]): string {
-  const kept: string[] = [];
-  for (const [i, say] of says.entries()) {
-    const more = says.length - i - 1;
-    const text = [...kept, say].join("; ");
-    if (kept.length && text.length > HELD - (more ? 40 : 0)) {
-      return `${kept.join("; ")} (and ${says.length - i} more lines in `
-        + "their profile)";
-    }
-    kept.push(say);
-  }
-  // one line longer than an answer holds is told as shortened
-  return marketingToldCut(marketingChatClean(kept.join("; ")), HELD);
-}
+/** One floor answer from the facts of its area, newest first, whole. */
+const answerOf = (says: string[]) => marketingChatClean(says.join("; "));
 
 /** The floor answers the profile already holds for this service. */
 export function marketingProfileFloor(d: MarketingDossier,

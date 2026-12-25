@@ -81,7 +81,8 @@ describe("open talk through the orchestrator", () => {
 });
 
 describe("a run that ends without its answer", () => {
-  it("shows the talk as stuck, by name, never lost", async () => {
+  it("takes the talk up to the manager, stuck by name, never lost",
+    async () => {
     const r = await m2aRig({ script: (t) => {
       if (t.artifact === "consult") return { calls: [] } as never;
       return { calls: t.agent === "copywriter" ? [] : [run("consult",
@@ -95,6 +96,13 @@ describe("a run that ends without its answer", () => {
       .filter((t) => t.channel === "consult") : [];
     expect(open.length).toBeGreaterThan(0);
     const stopped = w.ok ? w.walk.stopped.map((x) => x.task) : [];
-    for (const t of open) expect(stopped).toContain(t.consultTask);
+    const l2 = await r.ports.store.list(CLIENT, "task");
+    const tasks = l2.ok ? l2.records.map((x) => x.record) : [];
+    // the manager was asked, gave nothing, and the wait is on their task
+    for (const t of open) {
+      const his = tasks.find((k) => k.id === t.consultTask)!;
+      expect(his.agent).toBe(t.ruler);
+      expect(stopped).toContain(his.id);
+    }
   });
 });

@@ -1,11 +1,17 @@
 // A run that ends with the move still owed counts against the talk,
-// however it ended: the seat gets three turns with a talk in hand, then
-// the team is told once by name and the talk stays held. The talk ids
-// are on the run's record, so the count outlasts a crash and a change of
-// task.
+// however it ended: after three turns with a talk in hand the manager is
+// called into it and the team is told once by name. The count never
+// ends, holds or closes a talk. The talk ids are on the run's record, so
+// the count outlasts a crash and a change of task.
 import { type MarketingTask } from "@payroll/contract";
-import { marketingTalkWaits } from "@payroll/engine/marketing";
-import type { MarketingNotify, MarketingStoreOps } from "../ports";
+import {
+  marketingTalkEvent, marketingTalkRaise, marketingTalkWaits,
+} from "@payroll/engine/marketing";
+import {
+  marketingOk, marketingRefuse, type MarketingClock,
+  type MarketingNotify, type MarketingStore, type MarketingStoreOps,
+} from "../ports";
+import { marketingTalkFollow } from "./talks";
 import { marketingToldCut } from "./told-cut";
 
 export const MARKETING_TALK_UNCLOSED_TURNS = 3;
@@ -52,16 +58,41 @@ export async function marketingTalkTurns(ops: MarketingStoreOps,
       && used.every((n) => n >= MARKETING_TALK_UNCLOSED_TURNS) };
 }
 
-/** Once the turns are used up, the team is told, once for each talk, by
- * the talk and the two who hold it. */
+const CALLED = "Three turns ended without the move owed: the manager is "
+  + "called in.";
+
+/** The seat above both sides joins the talk, which stays open. A talk
+ * already with its ruler has nobody to add. The call is filed as an
+ * event, so the manager's task is its own, not the silent seat's. */
+async function callManager(store: MarketingStore, client: string,
+  id: string, silent: string,
+  at: { now: string; period: string }): Promise<void> {
+  await store.transaction(client, async (tx) => {
+    const got = await tx.get(client, "consult", id);
+    if (!got.ok) return marketingRefuse("store-failed", got.message);
+    const up = marketingTalkRaise(got.record);
+    if (!up.ok) return marketingOk({});
+    const noted = marketingTalkEvent(up.talk, silent, CALLED, at.now);
+    return await marketingTalkFollow(tx, noted, got.version, at)
+      ?? marketingOk({});
+  });
+}
+
+/** Once the turns are used up, the manager is called in and the team is
+ * told, once for each talk, by the talk and the two who hold it. */
 export async function marketingTellUnclosed(
-  p: { store: MarketingStoreOps; notify: MarketingNotify },
+  p: { store: MarketingStore; notify: MarketingNotify;
+    clock: MarketingClock },
   client: string, taskId: string): Promise<void> {
   const t = await p.store.get(client, "task", taskId);
   if (!t.ok) return;
   const owed = await marketingTalkTurns(p.store, t.record);
   if (!owed.spent) return;
+  const now = await p.clock.now();
+  if (!now.ok) return;
   for (const c of owed.talks) {
+    await callManager(p.store, client, c.id, t.record.agent,
+      { now: now.instant, period: t.record.period });
     await p.notify.put(client, { to: { kind: "operator" },
       kind: "operator-advice",
       refersTo: [c.id, `${c.asker}-with-${c.to}`],
