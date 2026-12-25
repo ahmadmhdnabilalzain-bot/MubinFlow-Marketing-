@@ -26,3 +26,14 @@ describe("a stored document of a removed service", () => {
       .toContain("a-document-of-a-removed-service is no longer made");
   });
 });
+
+describe("a stored scope naming a removed service", () => {
+  const r = marketingNextSteps([], { ...F, scope: ["website",
+    "a-removed-service" as never] });
+  it("is read for what we sell, and says the rest by name", () => {
+    const alone = marketingNextSteps([], F);
+    expect(r.ok ? r.steps : r.message).toEqual(alone.ok && alone.steps);
+    expect(r.ok && r.blocked.map((b) => b.why).join(" "))
+      .toContain("a-removed-service is no longer sold");
+  });
+});

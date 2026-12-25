@@ -367,14 +367,16 @@ export function marketingNextSteps(
 ): MarketingNextAnswer {
   const { live, retired } = sorted(have);
   const h = marketingParse(z.array(Doc), live);
-  const f = marketingParse(Facts, facts);
+  const sold = soldScope(facts);
+  const f = marketingParse(Facts, sold.facts);
   if (!h.ok || !f.ok) {
     return marketingRefuse("invalid-input", "The next-steps input is not "
       + "valid.");
   }
   try {
     const r = assemble(h.data, f.data);
-    return r.ok ? { ...r, blocked: [...r.blocked, ...retired] } : r;
+    return r.ok ? { ...r, blocked: [...r.blocked, ...retired,
+      ...sold.gone] } : r;
   } catch {
     return marketingRefuse("invalid-input", "The next-steps input is not "
       + "valid.");
@@ -391,6 +393,17 @@ function sorted(have: readonly MarketingHaveDoc[]) {
     retired: list.filter(gone).map((d): MarketingBlocked => ({
       version: d.version, why: `${d.artifact} is no longer made; the `
         + "stored copy is kept as a record." })) };
+}
+
+/** A stored scope may name a service we no longer sell. */
+function soldScope(facts: MarketingNextFacts) {
+  const all: unknown = facts?.scope;
+  if (!Array.isArray(all)) return { facts, gone: [] };
+  const old = all.filter((x) => typeof x === "string"
+    && !MarketingServiceId.safeParse(x).success);
+  return { facts: { ...facts, scope: all.filter((x) => !old.includes(x)) },
+    gone: old.map((x): MarketingBlocked => (
+      { why: `${x} is no longer sold; nothing is made for it.` })) };
 }
 
 function assemble(have: D[], given: z.output<typeof Facts>):
