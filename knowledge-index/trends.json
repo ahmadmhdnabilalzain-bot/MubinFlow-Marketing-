@@ -369,10 +369,10 @@
   ]},
   {"file":
    "ramadan-time.md",
-   "hash":"abd9c514fb",
+   "hash":"25822e32fb",
    "tags":[
-   "date","days","ramadan","windows","estimate","hours","announcement",
-   "even"
+   "date","days","ramadan","windows","announcement","estimate","even",
+   "hours"
   ],"sections":[
    [1,1,"Ramadan by days, not by weeks"],
    [7,2,"D-numbers"],

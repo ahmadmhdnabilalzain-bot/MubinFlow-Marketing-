@@ -931,7 +931,7 @@
   ]},
   {"file":
    "back-translation.md",
-   "hash":"75d4a73e09",
+   "hash":"c515154a50",
    "tags":[
    "arabic","back-translation","source","review","read","unit",
    "bilingual","cost"
@@ -1086,7 +1086,7 @@
   ]},
   {"file":
    "play-strings-and-print-proof.md",
-   "hash":"05dc6696e5",
+   "hash":"cb3d252f5e",
    "tags":[
    "file","strings","check","print","search","direction","proof","arabic"
   ],"sections":[
@@ -1174,7 +1174,7 @@
   ]},
   {"file":
    "ui-strings-and-print-proof.md",
-   "hash":"cef3931308",
+   "hash":"23499ece9b",
    "tags":[
    "arabic","strings","file","direction","lines","count","mirror",
    "proofs"

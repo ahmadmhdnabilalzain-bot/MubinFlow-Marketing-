@@ -101,9 +101,9 @@
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
-   "hash":"e261871f89",
+   "hash":"fd203d0b10",
    "tags":[
-   "opus","rates","stereo","file","channel","audio","layouts","ffmpeg"
+   "rates","opus","stereo","channel","audio","file","layouts","ffmpeg"
   ],"sections":[
    [1,1,"Audio codecs, layouts and sample rates"],
    [9,2,"Defaults"],
@@ -113,8 +113,8 @@
    [79,2,"Channel layouts"],
    [95,2,"Audio-only checks"],
    [109,2,"Decision rules"],
-   [118,2,"Advanced: codec choice by measurement (2026-12-14)"],
-   [141,2,"Choosing"]
+   [117,2,"Advanced: codec choice by measurement (2026-12-14)"],
+   [140,2,"Choosing"]
   ]},
   {"file":
    "audio-loudness.md",

@@ -284,16 +284,16 @@
   ]},
   {"file":
    "g1-setup-zaitoon-bakery.md",
-   "hash":"2d3de188cc",
+   "hash":"ad2aa4ca94",
    "tags":[
-   "store","events","order","plan","records","tiktok","account","dmarc"
+   "store","events","order","plan","records","tiktok","account","both"
   ],"sections":[
    [1,1,"Worked example: set-up for Zaitoon Home Bakery (fiction…"],
    [11,2,"Choosing, written down (route chosen, with reasons)"],
-   [22,2,"The email records found and fixed"],
-   [40,2,"Pixels and the audit"],
-   [49,2,"What was refused"],
-   [55,2,"Hand-in"]
+   [21,2,"The email records found and fixed"],
+   [39,2,"Pixels and the audit"],
+   [48,2,"What was refused"],
+   [54,2,"Hand-in"]
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
