@@ -175,8 +175,6 @@ export const NOT_ON_AN_ORDER = [
     why: 'a live proof run for made-up clients; it delivers nothing' },
   { file: 'tools/web-reach-bake-live.mjs',
     why: 'a live proof run for a made-up client; it delivers nothing' },
-  { file: 'tools/lib/door-ab-run.mjs',
-    why: 'the door A/B measurement runs on test answers, not an order (4vh)' },
   { file: 'tools/lib/live-run-exec.mjs',
     why: 'the live harness asks on the owner-held gap rows, not an '
       + 'order (4sm)' },

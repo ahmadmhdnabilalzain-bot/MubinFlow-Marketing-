@@ -1,44 +1,28 @@
-// The sections the rule reader is sent (LEDGER 5br): the service's whole
-// `rules` (the review bar gives the quality review its number and is not
-// sent here) and the step's own subcategory (the pool's
-// order steps, of the writing seat's packs when the job names one).
-// Every file goes whole, numbered line by line, so a finding can name
-// its rule's line; a file that is not sent whole is refused.
-import { open, sha16 } from "./knowledge-pool.mjs";
-import { ownedPacks, packOf } from "./pool-retrieve.mjs";
+// The sections the rule reader is sent (LEDGER 5br, 5dt): the owner's
+// rules of each service, one line each, numbered, so a finding can name
+// its rule's line. A section that is not sent whole is refused.
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { ruleSection } from "./ledger-scope.mjs";
 
-export const RULE_SEGMENTS = ["rules"];
-export const STEP_SEGMENT = "order-steps";
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
+  "..", "..");
+
 export const BATCH_CHARS = 400_000;
 
 export class SectionRefusal extends Error {
   constructor(m) { super(`rule reader refused: ${m}`); }
 }
 
-/** The step's subcategory: the order steps of the writing seat's own
- * packs; all of them when no seat is named or none is its own. */
-function stepFiles(files, role, root) {
-  const own = role ? ownedPacks(root, role) : new Set();
-  const mine = files.filter((f) => f.path.includes(`/${role}/`)
-    || own.has(packOf(f.path)));
-  return mine.length ? mine : files;
-}
-
-/** [{ id: "<service>/<segment>", sha, files: [{ path, sha, lines,
- * text }] }] for the services, opened from the pool with their text. */
+/** [{ id: "<service>/rules", sha, files: [{ path, sha, lines, text }] }]
+ * for the services. */
 export function sectionsOf(services, o = {}) {
-  const root = o.root;
-  return [].concat(services).flatMap((s) => [...RULE_SEGMENTS,
-    STEP_SEGMENT].map((seg) => {
-    const g = open(s, seg, { ...(root ? { root } : {}), text: "all" });
-    let files = g.files;
-    if (seg === STEP_SEGMENT) files = stepFiles(files, o.role, root
-      ?? process.cwd());
-    return { id: g.segment, sha: sha16(files.map((f) => f.sha).join("")),
-      listed: files.map((f) => f.path),
-      files: files.map((f) => ({ path: f.path, sha: f.sha, text: f.text,
-        lines: String(f.text ?? "").split("\n").length })) };
-  }));
+  return [].concat(services).map((s) => {
+    const r = ruleSection(o.root ?? ROOT, s);
+    if (!r) throw new SectionRefusal(`no owner rules for ${s}`);
+    return { id: r.id, sha: r.sha, listed: [r.path], files: [{ path: r.path,
+      sha: r.sha, text: r.text, lines: r.text.split("\n").length }] };
+  });
 }
 
 /** One file as it is sent: its path, then every line numbered. */

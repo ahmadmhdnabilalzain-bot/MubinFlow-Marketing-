@@ -229,56 +229,6 @@
      " by a model."
     ]
    }
-  },
-  {
-   "file": "skills/compliance/people-consent-in-media.md",
-   "line": {
-    "join": [
-     "- A child does not endorse or \"review\" a product, and does n",
-     "ot act out"
-    ]
-   },
-   "says": "A child never endorses, reviews or acts out a result."
-  },
-  {
-   "file": "skills/compliance/people-consent-in-media.md",
-   "line": {
-    "join": [
-     "- A child's voice or face is never cloned, never synthesised",
-     " from a"
-    ]
-   },
-   "says": {
-    "join": [
-     "No child's face or voice is cloned; no realistic synthetic c",
-     "hild."
-    ]
-   }
-  },
-  {
-   "file": "skills/taste/gulf-cliches.md",
-   "line": "- Religious and national symbols follow the rules in",
-   "says": {
-    "join": [
-     "Religious and national symbols follow compliance and the car",
-     "e list."
-    ]
-   }
-  },
-  {
-   "file": "skills/taste/gulf-cliches.md",
-   "line": {
-    "join": [
-     "- Heritage is not used as a costume for a product with no ti",
-     "e to it."
-    ]
-   },
-   "says": "Heritage is not a costume for an unrelated product."
-  },
-  {
-   "file": "skills/taste/gulf-cliches.md",
-   "line": "- Avoid portraying any nationality by a single stereotype.",
-   "says": "No nationality is shown as a single stereotype."
   }
  ]
 }

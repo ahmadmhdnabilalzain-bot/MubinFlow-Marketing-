@@ -270,9 +270,8 @@ const OWNER_RULES = [
   'Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).',
   'Each picture shows the business its copy names (4og).',
   'Idea and craft come first; compliance checks after (4qo).',
-  'Before any action, open the pool segments of the service(s) the job names'
-    + ' (4tz). Every generation runs pool, Sonnet draft, Opus review, adjust,'
-    + ' final (4ty); the review step is held until the owner lifts 4ua.',
+  'Every generation runs Sonnet draft, Opus review, adjust, final (4ty);'
+    + ' the review step is held until the owner lifts 4ua.',
 ];
 
 // One line after the role and order sections: the role has to start

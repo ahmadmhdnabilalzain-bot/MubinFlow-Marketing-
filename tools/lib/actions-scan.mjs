@@ -17,7 +17,7 @@ const SEAMS = new Set(["tools/lib/claude-ask.mjs", "tools/lib/usage.mjs",
   "tools/lib/social-loop.mjs"]);
 // measurements, proofs and library builders: they make nothing for an order
 const OFF = new RegExp("(/fixtures/|/scripts/|-live[.]mjs|/live/|"
-  + "-beat[.]mjs|testkit|-cases[.]mjs|-scenario|door-ab|pool-exam|live-run|"
+  + "-beat[.]mjs|testkit|-cases[.]mjs|-scenario|pool-exam|live-run|"
   + "order-call-sites|reference-consumers|past-seats|card-deps|"
   + "build-agents|gen-org|converge-replay|eval-run|media-gen)");
 

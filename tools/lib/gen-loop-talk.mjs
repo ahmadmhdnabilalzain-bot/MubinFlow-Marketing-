@@ -2,7 +2,6 @@
 // a tools talk. The reviewer asked for changes; after the maker's
 // answer the same reviewer reads the result and says it is settled, or
 // what is still open. The words are the seat's own each time.
-import fs from 'node:fs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { readAnswer } from './gen-loop-answer.mjs';
 import { LoopRefusal } from './gen-loop-config.mjs';
@@ -10,6 +9,7 @@ import { RULE_ASK, HAVE_ASK, onRoster, settle,
   talkProblems, unsettled } from './talks.mjs';
 import { onNewWork } from './talk-ruling.mjs';
 import { usageContext, withUsage } from './usage.mjs';
+import { roleWords } from './role-words.mjs';
 
 export const TALK_FORM = {
   confirm: 'Confirm or not. You raised these points; read what was done. '
@@ -39,12 +39,8 @@ export function seatsOf(ctx) {
   return { maker, reviewer: reviewers.find((r) => r !== maker) };
 }
 
-/** A seat's own instructions, as its pack states them. */
-const ownWords = (id) => fs.readFileSync(
-  new URL(`../../skills/${id}/SKILL.md`, import.meta.url), 'utf8');
-
 export const ruling = (id, body) => `--- you are ${id}, the manager above both `
-  + `---\n${ownWords(id)}\n\n${body}`;
+  + `---\n${roleWords(id)}\n\n${body}`;
 
 /** The talk about one review's points. `tools.ask` and `tools.applied`
  * are the loop's own; returns the text the talk ended on. */

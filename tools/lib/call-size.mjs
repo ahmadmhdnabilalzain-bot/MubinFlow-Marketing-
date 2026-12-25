@@ -2,7 +2,7 @@
 // door's own assembly (rules, sector guides, action guides, order),
 // not the caller's words alone, which were under half of a filed run.
 import { actionsFor } from "./action-steps.mjs";
-import { assemble, withKnowledge, withPassages } from "./model-door.mjs";
+import { assemble, withKnowledge } from "./model-door.mjs";
 import { barFor } from "./sector-bar.mjs";
 import { barBlock } from "./sector-bar-door.mjs";
 import { barFirst } from "./sector-bar-wins.mjs";
@@ -18,5 +18,5 @@ export function sentText({ role, service, step, order, system = "", task,
   const bar = service === "website" && order ? barFor(order) : null;
   const all = bar?.ok ? barFirst(k, barBlock(bar, { studied: true })) : k;
   return { system: withKnowledge(system, all, guides),
-    message: withPassages(task, all) };
+    message: task };
 }

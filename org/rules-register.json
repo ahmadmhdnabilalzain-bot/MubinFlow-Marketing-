@@ -26293,9 +26293,6 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/door-ab-scope.test.mjs",
-    "tools/door-ab.test.mjs",
-    "tools/lean-door.test.mjs"
    ],
    "kinds": "all"
   },
@@ -26417,9 +26414,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/ledger-scope.test.mjs",
-    "tools/door-split.test.mjs"
-   ],
+    "tools/ledger-scope.test.mjs"
+    ],
    "kinds": "all"
   },
   {

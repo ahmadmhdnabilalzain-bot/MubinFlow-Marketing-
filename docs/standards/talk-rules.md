@@ -1,8 +1,7 @@
 # Rules that bind a reply to a client
 
-Carried on every reply of a client talk. Everything else the agency
-knows is one search away (`knowledge_search`, then `read`): look before
-you answer anything you are not sure of.
+Carried on every reply of a client talk. Say what is not known rather
+than guess it.
 
 ## Money and time
 

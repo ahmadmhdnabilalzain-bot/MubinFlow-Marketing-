@@ -1,9 +1,9 @@
 {
   "note": [
-    "The knowledge door (LEDGER 4sk). Every model call of an agent",
-    "names a roster agent; the door loads the",
-    "agent's packs (agents/<id>/agent.md 'skills') and the rule modules",
-    "bound to it, and refuses the call if any is missing or empty.",
+    "The model door (LEDGER 4sk, 5dt). Every model call of an agent",
+    "names a roster agent; the door adds the owner's rules of the call's",
+    "service and the rule modules bound to it, and refuses the call if",
+    "any is missing or empty. No knowledge pack is read.",
     "A module with 'check' also judges the agent's output before it is",
     "'inline' modules are put into the call whole.",
     "Every module goes to every agent (LEDGER 4su).",
@@ -70,25 +70,9 @@
       "inline": "whole"
     },
     {
-      "id": "seo-geo-rubric",
-      "files": [
-        "skills/seo-specialist/checklists/seo-geo-rubric.md"
-      ],
-      "roles": "*",
-      "inline": "whole"
-    },
-    {
       "id": "ui-bans-judge",
       "files": [
         "docs/standards/ui-bans-judge.md"
-      ],
-      "roles": "*",
-      "inline": "whole"
-    },
-    {
-      "id": "review-bar",
-      "files": [
-        "skills/creative-director/checklists/review-bar.md"
       ],
       "roles": "*",
       "inline": "whole"

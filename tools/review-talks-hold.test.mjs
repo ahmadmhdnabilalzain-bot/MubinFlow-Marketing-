@@ -4,7 +4,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
 import { handOvers, runHandOvers } from './lib/hand-over.mjs';
-import { roleText } from './lib/lean-door.mjs';
+import { roleWords } from './lib/role-words.mjs';
 import { folderTalkProblems } from './lib/talk-gate.mjs';
 
 const ARTS = new URL('../org/artifacts.json', import.meta.url);
@@ -45,7 +45,7 @@ test('a hand-over verdict already paid for is not asked again',
     const list = handOvers(JSON.parse(fs.readFileSync(file, 'utf8')))
       .filter((h) => h.reader === reader);
     assert.ok(list.length > 2, 'one reader, several documents');
-    const mine = roleText(reader, null).skill;
+    const mine = roleWords(reader);
     const asked = [];
     let lost = true;
     const ask = async ({ task, system }) => {

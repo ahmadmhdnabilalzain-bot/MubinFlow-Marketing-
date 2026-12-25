@@ -15,7 +15,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import { withKnowledge, withPassages } from './model-door.mjs';
+import { withKnowledge } from './model-door.mjs';
 import { gatedCommand, withUsage } from './usage.mjs';
 import { runUnits } from './prompt-cache.mjs';
 import { intakeRecordOf } from './make-text.mjs';
@@ -208,7 +208,7 @@ export function metered(inner, spec, deps, lc) {
  * that stays the same between its calls, so the cache can serve it. */
 function sentOf(spec, r, k) {
   const system = withKnowledge(r.system, k);
-  const all = withPassages(r.first, k);
+  const all = r.first;
   if (spec.artifact !== 'website-concept' || barJudged(spec)) {
     return { system, first: all };
   }

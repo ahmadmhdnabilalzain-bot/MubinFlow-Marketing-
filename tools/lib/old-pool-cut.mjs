@@ -74,9 +74,12 @@ export async function seatOf(root, id) {
     tools: [...sessionTools(a).map((t) => t.name), ...nativeTools(a)] };
 }
 
-const ROAD = new RegExp(['["\'`/]skills["\'`/]', 'knowledge-index',
+// (`skills` beside `plugins` is a field of the client's start record)
+const ROAD = new RegExp(['["\'`/]skills["\'`/](?!, "plugins")',
+  'knowledge-index',
   'knowledge-pool\\.json', 'knowledge_search', 'SKILL\\.md',
-  'from ["\']\\./(knowledge|packs|preload|pack-scope)["\']'].join('|'));
+  'from ["\']\\./(knowledge|packs|preload|pack-scope)["\']',
+  '[Oo]pen (the|its) (service\'s )?pool', 'pool segments'].join('|'));
 
 /** The lines of one file that reach for the old pool. */
 export const roadsIn = (file, text) => text.split('\n')

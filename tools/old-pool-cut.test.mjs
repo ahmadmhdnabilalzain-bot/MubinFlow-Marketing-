@@ -48,7 +48,8 @@ test('a planted link of each kind is caught', () => {
   for (const line of ["join(root, 'skills', id)", '"../../skills/taste"',
     'read `skills/taste/SKILL.md`', 'knowledge-index/taste.json',
     "import { Knowledge } from './knowledge';", 'knowledge_search',
-    'org/knowledge-pool.json']) {
+    'org/knowledge-pool.json',
+    '- Before any action, open the pool segments of the service(s).']) {
     assert.equal(roadsIn('x.ts', line).length, 1, line);
   }
   const passage = [...grams].find(() => true);

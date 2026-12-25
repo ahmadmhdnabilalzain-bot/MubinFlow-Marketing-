@@ -8,7 +8,7 @@ import { writeAtomic } from './atomic-write.mjs';
 import { fileURLToPath } from 'node:url';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
-import { roleText } from './lean-door.mjs';
+import { roleWords } from './role-words.mjs';
 import { heldNeeds } from './order-wiring.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { loadLifecycle } from './split.mjs';
@@ -140,7 +140,7 @@ export function seatCall(c, agent, task) {
   return withUsage({ job: c.job, root: c.jobsRoot, step: 'hand-over',
     role: agent, service: c.service }, () => withOrderFile(c.file,
     () => c.ask({ channel: 'hand-over', model, task,
-      system: roleText(agent, null).skill }))).then((r) => r.text);
+      system: roleWords(agent) }))).then((r) => r.text);
 }
 
 const askAll = (c, reader, list) => seatCall(c, reader,

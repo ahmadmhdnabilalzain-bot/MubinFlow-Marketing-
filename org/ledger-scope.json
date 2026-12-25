@@ -8,9 +8,6 @@
   "with no card takes its own `Rule:` line. `first` lists the ambition and",
   "quality rules a door shows before the rest (4rb). A new LEDGER id needs",
   "an entry here before it can be ingested (4uv).",
-  "`active` switches the doors to the cards: false until the",
-  "live A/B (tools/door-ab.mjs run --split) passes; then",
-  "node tools/door-split.mjs switch.",
   "`why` says, in one line, why a lead id reaches no door.",
   "`more` gives an id further cards (same form) for the sub-rules of a",
   "long entry that one card cannot hold."

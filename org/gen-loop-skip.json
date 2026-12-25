@@ -562,7 +562,6 @@
   {
    "why": "door A/B measurement on test answers; delivers nothing",
    "files": [
-    "tools/lib/door-ab-run.mjs"
    ]
   },
   {

@@ -58,8 +58,8 @@ export type RunnerConfig = {
   /** The order's job number and run folder of this step, by which an
    * owner's one-step lift of the hold is matched (4ym). Unset, held. */
   liftStep?: { jobNumber: string; runsDir: string };
-  /** Text put before the first message of every run (the pool segments
-   * of the job, LEDGER 4ty, 4tz): not in the cached system prefix. */
+  /** Text put before the first message of every run (the owner's rules
+   * of the job, LEDGER 4ty, 5dt): not in the cached system prefix. */
   preamble?: string;
   /** Told the loop record of each run (LEDGER 4ty). */
   onLoop?: (record: unknown) => void;
@@ -132,7 +132,7 @@ export function createRunner(cfg: RunnerConfig): MarketingRunner {
         return marketingRefuse("unavailable", "the job's services are "
           + `not known: ${e instanceof Error ? e.message : "failed"}`);
       }
-      // the lifecycle form of the loop (LEDGER 4ty): the pool segments
+      // the lifecycle form of the loop (LEDGER 4ty): the owner's rules
       // join the shared block, a maker runs on Sonnet, a signer on Opus,
       // and while the owner's hold (4ua) stands no sign-off runs
       let lc: ReturnType<typeof lifecycleOf>;

@@ -19,7 +19,6 @@ import { piecePictures, usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides } from './social-order-picture.mjs';
 import { sameScript } from './social-order-script.mjs';
 import { SCRIPT_KEPT, DESIGNED, roundOf } from './social-order-kept.mjs';
-import { inRuleStep } from './rule-binding.mjs';
 
 export function seniorSeam(k) {
   const {
@@ -27,11 +26,7 @@ export function seniorSeam(k) {
     watchFor, agents, jobOf, door, matrix, names, dir, written, briefOf,
     langsOf, gated, lay, redesign, asWritten, keep, seenBy, designed,
     madeFilm, clientFiles,
-  } = k;
-  // a post's review is part of its design; a film's is not (4vc)
-  const bounded = (c, o, p, fn) => inRuleStep(
-    isFilm(written(c, o, p.id)) ? 'film' : 'social-design', fn);
-  const seams = {
+  } = k;  const seams = {
     async senior(c, o, p) {
       const b = await briefOf(c, o);
       let cur = { ...written(c, o, p.id), caption: p.caption };
@@ -126,6 +121,5 @@ export function seniorSeam(k) {
         : { ok: false, reasons };
     },
   };
-  return { senior: (c, o, p) => bounded(c, o, p,
-    () => seams.senior(c, o, p)) };
+  return { senior: (c, o, p) => seams.senior(c, o, p) };
 }
