@@ -3,7 +3,7 @@
 // stands in for it: without one, the plan is not made. The question is
 // paid: the specialist is asked twice, then the performance lead once,
 // with what went wrong. If the lead gives none either, the order is told
-// as waiting until somebody acts. An answer is kept for as long as what
+// as waiting until somebody acts, and the Account Manager has its row. An answer is kept for as long as what
 // it was asked about stands.
 import type { AdsPlan, AdsPlatformPlan } from "./ads-ports";
 import type { AdsRun } from "./ads-core";
@@ -49,8 +49,20 @@ async function bidOf(r: AdsRun, line: AdsPlatformPlan) {
       if (tries < OWN_ASKS) throw e;
     }
   }
-  throw new Error("neither the ads specialist nor the performance lead "
-    + `gave a click cap that can be used: ${failed.at(-1) ?? ""}`);
+  const why = "neither the ads specialist nor the performance lead "
+    + `gave a click cap that can be used: ${failed.at(-1) ?? ""}`;
+  await heldRow(r, line, why);
+  throw new Error(why);
+}
+
+/** One row for the Account Manager, however many passes find it so. */
+async function heldRow(r: AdsRun, line: AdsPlatformPlan, why: string) {
+  const key = `${r.client}/click-cap/${r.order}/${line.platform}`;
+  if (await r.e.records.get("senior-queue", key)) return;
+  await r.e.records.put("senior-queue", key, { client: r.client,
+    order: r.order, piece: line.platform, seat: "account-manager",
+    kind: "click-cap-held", status: "open", at: r.at, reasons: [why],
+    by: { kind: "system", id: "ads-order" } });
 }
 
 async function askOnce(r: AdsRun, line: AdsPlatformPlan,

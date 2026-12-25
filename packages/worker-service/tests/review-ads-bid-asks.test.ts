@@ -37,6 +37,13 @@ describe("a click cap that cannot be read", () => {
       [undefined, undefined]);
     // the lead is given what went wrong both times
     expect(calls[2]![3]).toHaveLength(2);
+    // and the Account Manager has one held row, with the order's number
+    const rows = (await r.e.records.list<{ seat: string; order: string;
+      kind: string }>("senior-queue")).map((x) => x.value)
+      .filter((x) => x.kind === "click-cap-held");
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({ seat: "account-manager" });
+    expect(rows[0]!.order).toMatch(/\S/);
     expect((await queuedMessages(r.e.records, C))
       .some((m) => m.key.includes("gave-up/"))).toBe(true);
   });
