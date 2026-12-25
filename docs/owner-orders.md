@@ -1,6 +1,6 @@
 # The owner's orders, point by point
 
-LEDGER 5ds. Updated 2026-12-25T22:15Z by the lead. Each point has four marks, in
+LEDGER 5ds. Updated 2026-12-25T22:45Z by the lead. Each point has four marks, in
 this order: in the code, tested, nothing goes against it, on main and green.
 
 - `y` confirmed by the lead's own check, with file, test and search,
@@ -32,7 +32,7 @@ is added here the moment it comes.
 - **2.1** Every talk between agents is a loop, never one way
   `o---` Price-per-click talk was left out; it is being put back
 - **2.2** No talk ends without a final confirmation
-  `----` 56 kinds: 43 hold twice; 13 left, a late yes tried on each
+  `----` 56 kinds, hardest test: 32 clean, 5 listed, 12 mended, 7 to test
 - **2.3** The manager's approval after checking the work is the confirmation
   `o---` Built, joining
 - **2.4** Talks are open, like in a real company
@@ -40,7 +40,7 @@ is added here the moment it comes.
 - **2.5** The old way is removed or replaced fully
   `----` Tested, then all read at the end; new old ways found go
 - **2.6** Proof before the merge and again on main
-  `----` GitHub: failing tools tests down from about 210 to 65
+  `----` Made-up client done: no test fails for a missing answer now
 
 ## 3 Why an order stops, and how it never does
 
@@ -69,11 +69,11 @@ is added here the moment it comes.
 - **3.12** Both sides say all the other needs
   `----` List written; the code that refuses less is written too
 - **3.13** Three rounds only as an alarm, never the way
-  `----` Silent agent: up to the top manager, then an alarm; merge 3
+  `----` Never ends: two tries, alarm, back at 10 min, 1 h, 6 h; merge 3
 - **3.14** Every skill and tool our services need is there
   `----` Later, in the knowledge pool, by your word
 - **3.15** No limit anywhere can end or shorten a talk
-  `o---` Last three stops of the council ruled on; being built
+  `o---` Built by report; the last test files are being mended
 
 ## 4 What a conversation between agents holds
 
@@ -103,7 +103,7 @@ is added here the moment it comes.
 - **5.5** No Pinterest ads
   `oo--` Reviewed; in the joined version GitHub checks now
 - **5.6** No email marketing, no email campaigns, no billboards
-  `oo--` 16 lines looked at: giveaway and influencer question goes
+  `oo--` Giveaway and influencer question is out; joining
 - **5.7** Proved by the code only, no service is tested
   `----` My own search on the joined version
 - **5.8** Proof before the merge and again on main
@@ -154,13 +154,13 @@ is added here the moment it comes.
 - **6.21** An answer given early counts and is not asked again
   `o---` Asked once: four doubles taken out; by report
 - **6.22** A partial answer: it goes deeper until it is whole
-  `----` Asked until whole; a second reader before payment in work
+  `o---` Half answer keeps payment shut in all five, by report
 - **6.23** The payment link comes only when the whole list is covered
-  `o---` Payment reads the whole list; the full way is still to prove
+  `----` Chat opens payment for 2 of 5; the other three being built
 - **6.24** No concept and no other work before payment, in every service
   `----` No AI call and no work unpaid in all five, by report
 - **6.25** He pays, and the concepts start by themselves
-  `----` To be tested in every service
+  `----` Found: a paid order waited for the client; being mended
 
 ## 7 Task 4: an agent for every task
 
@@ -180,7 +180,7 @@ is added here the moment it comes.
 - **8.3** Kept: the study of the 53 websites
   `o---` Files stay; the study itself is for later, by your word
 - **8.4** Old walk-throughs and trial orders go, with their logs
-  `----` Its tests move to a made-up company first; then all of it goes
+  `----` Six tests moved off your own site order; 15 more move, then it all goes
 - **8.5** Decoration and tea pictures go, with their logs
   `o---` Search finds none left, by report; I check at the end
 - **8.6** Tests that failed before the four tasks go
