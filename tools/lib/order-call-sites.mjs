@@ -10,6 +10,8 @@ export const ORDER_CALL_SITES = [
     needle: 'orderAsk(c.opts.ask ?? claudeAsk, c.file)' },
   { file: 'tools/lib/hand-over.mjs', call: 'hand-over confirmation',
     needle: 'orderAsk(claudeAsk, file)' },
+  { file: 'tools/lib/opening-look.mjs', call: 'opening moments',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
     needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
