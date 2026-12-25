@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runHandOvers } from '../lib/hand-over.mjs';
-import { directorSignOff } from '../lib/visual-flow-make.mjs';
+import { directorSignOff } from '../lib/visual-flow-records.mjs';
 import { had, ruled } from '../lib/had-testkit.mjs';
 import { counted } from './calls.mjs';
 import { step } from './plant.mjs';
