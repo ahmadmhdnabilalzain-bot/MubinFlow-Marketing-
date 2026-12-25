@@ -201,7 +201,7 @@
    "sites": [
     "tools/lib/app-look/directions.mjs", "tools/lib/app-look/build.mjs"
    ]},
-  {"id": "film-seats", "road": "tools", "gate": "tools", "built": false,
+  {"id": "film-seats", "road": "tools", "gate": "tools", "built": true,
    "opener": "the creative director", "answerer": "the copywriter",
    "confirm": "the director confirms the mended script",
    "sites": [
