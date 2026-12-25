@@ -41,7 +41,7 @@ async function answered(read) {
 }
 
 export default async function probe() {
-  const good = await answered();
+  const good = await answered((task) => verdicts(task, true));
   const block = siteTalkProblems(good.order, artifact);
   await closeReturns(good, {}, artifact, signed('fixed'));
   const lost = await answered(() => {
