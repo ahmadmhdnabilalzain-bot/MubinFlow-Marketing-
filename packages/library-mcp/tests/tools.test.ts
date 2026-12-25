@@ -32,9 +32,9 @@ describe("tools", () => {
       - 2, limit: 5 });
     if (!("nextOffset" in last)) throw new Error("no nextOffset");
     expect(last.nextOffset).toBeNull();
-    const s1 = marketingSearch(cat, { text: "gradient", limit: 2 });
+    const s1 = marketingSearch(cat, { mood: ["calm"], limit: 2 });
     expect(s1.nextOffset).toBe(2);
-    const s2 = marketingSearch(cat, { text: "gradient", offset:
+    const s2 = marketingSearch(cat, { mood: ["calm"], offset:
       s1.total - 1, limit: 2 });
     expect(s2.nextOffset).toBeNull();
   });
@@ -92,13 +92,8 @@ describe("tools", () => {
       }
     }
   });
-  it("reads a web entry, a sound note and the design guide", () => {
-    const web = cat.items.find((i) => i.kind === "library")!;
-    const w = marketingReadEntry(cat, web.id);
-    expect(w.ok && w.text.startsWith("### ")).toBe(true);
-    const s = marketingReadEntry(cat, "sound/dialogue-premix");
-    expect(s.ok && s.text).toContain("# ");
-    const d = marketingReadEntry(cat, "design/design-md-guide");
+  it("reads the design item", () => {
+    const d = marketingReadEntry(cat, "design/from-identity");
     expect(d.ok && d.text).toContain("DESIGN.md");
   });
   it("writes a DESIGN.md from a signed identity", () => {
@@ -113,7 +108,7 @@ describe("tools", () => {
 describe("refusals", () => {
   it("refuses unknown ids with near suggestions", () => {
     for (const r of [marketingInspect(cat, "effect/beamz"),
-      marketingReadEntry(cat, "sound/nope"),
+      marketingReadEntry(cat, "design/nope"),
       marketingExport(cat, { id: "effect/nope", colours: BRAND })]) {
       expect(r).toMatchObject({ ok: false,
         error: { code: "unknown_id" } });
@@ -122,7 +117,7 @@ describe("refusals", () => {
     expect(!near.ok && near.error.hint).toContain("effect/beams");
   });
   it("refuses export of a non-effect and text of an effect", () => {
-    expect(marketingExport(cat, { id: "sound/dialogue-premix",
+    expect(marketingExport(cat, { id: "design/from-identity",
       colours: BRAND })).toMatchObject({ error:
       { code: "not_exportable" } });
     expect(marketingReadEntry(cat, "effect/beams")).toMatchObject({
