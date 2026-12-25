@@ -9,7 +9,12 @@ const full = { piece: "p", why: "w", facts: "f", keep: "k", done: "d",
 
 describe("a message holds its points", () => {
   it("asks every point of every kind, from the one list", () => {
-    for (const [kind, k] of Object.entries(list.kinds)) {
+    const kinds = Object.entries(list.kinds);
+    expect(kinds.map(([kind]) => kind)).toEqual(
+      expect.arrayContaining(["change", "decision", "approval"]));
+    expect(list.every.length).toBeGreaterThan(0);
+    expect(kinds.flatMap(([, k]) => k.points).length).toBeGreaterThan(0);
+    for (const [kind, k] of kinds) {
       const ask = marketingAskOf(kind);
       const each = "each" in k ? k.each.points : [];
       for (const p of [...list.every, ...k.points, ...each]) {
