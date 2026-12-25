@@ -22,7 +22,8 @@ const good = { family: 'monolith', slides: SLIDES,
 const month = { count: 4, firstDay: '2026-12-28',
   mix: { static: 1, carousel: 1, motion: 1, cinematic: 1 } };
 
-async function run(name, design, { proof = true, repair } = {}) {
+async function run(name, design, { proof = true, repair,
+  languages = ['en', 'ar'] } = {}) {
   const base = path.join(tmp, name), why = [];
   const agents = { write: async () => [carousel(design)],
     repair: async (_b, p, reasons) => { why.push(reasons);
@@ -31,7 +32,7 @@ async function run(name, design, { proof = true, repair } = {}) {
   const seams = socialSeams({ arabicGate: standInArabic,
   agents, base, platform: 'instagram', proof,
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
-    briefOf: async () => ({ languages: ['en', 'ar'],
+    briefOf: async () => ({ languages,
       business: 'Studio',
   offer: 'from 7 am to 3 pm', sector: 'services',
       goals: 'be known', tone: 'calm' }),
@@ -48,5 +49,9 @@ console.log(JSON.stringify({
   good: await run('good', good),
   held: await run('held', good, { proof: false }),
   none: await run('none', undefined),
+  one: await run('one', { ...good, slides: [SLIDES[0]] },
+    { languages: ['en'] }),
+  oneBoth: await run('oneBoth', { ...good, slides: [SLIDES[0]] }),
+  bare: await run('bare', { family: good.family, copy: good.copy }),
   long: await run('long', long, { repair: good }),
 }));

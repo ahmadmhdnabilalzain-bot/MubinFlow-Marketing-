@@ -23,7 +23,9 @@ const loopModel = (step) => LOOP_STEPS[step]
 function whyNot(q, role) {
   const why = pairRefusal(q.model);
   if (why) return why;
-  if (bare(q.model) === loopModel(q.step)) return null;
+  // a card writer's write is a draft, though its call names no step
+  const step = q.cardWrite ? 'draft' : q.step;
+  if (bare(q.model) === loopModel(step)) return null;
   const want = models[role];
   return want && bare(q.model) !== want
     ? `${role} is asked on ${q.model}; org/runtime.json gives it ${want}`

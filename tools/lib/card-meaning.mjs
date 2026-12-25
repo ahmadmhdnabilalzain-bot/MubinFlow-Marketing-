@@ -67,8 +67,8 @@ const told = (f) => (typeof f === 'string' ? f : f.file ? `${f.file} line ${
 
 const paid = async (d, role, q, spend) => {
   const r = await withUsage({ job: d.job, step: STEP_RULES, role,
-    service: 'website', root: d.jobsRoot }, () => d.ask({ ...q,
-    step: 'review' }));
+    service: 'website', root: d.jobsRoot }, () => d.ask({ step: 'review',
+    ...q }));
   spend.usd += r.costUsd ?? 0;
   return r;
 };
@@ -79,7 +79,8 @@ async function opened(order, card, d, seat, spend, first) {
   const row = { id: card.id, card: fillTyped(card, t), faults: [],
     rounds: 0 };
   row.write = async (faults) => {
-    const r = await paid(d, seat.role, { model: seat.model,
+    // the writer's correction is the loop's adjust (4ty): it writes
+    const r = await paid(d, seat.role, { step: 'adjust', model: seat.model,
       system: seat.system, task: mendTask(row.card, faults.map(told)) },
     spend);
     const next = jsonOf(r.text, 'the card correction').card;

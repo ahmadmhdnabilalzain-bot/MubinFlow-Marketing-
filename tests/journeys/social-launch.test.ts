@@ -5,6 +5,7 @@
 // order watch and runOrderRules). Stood in: the makers and the seats
 // (4sm) and Zernio's network edge (no real account, 4uo). GU_PROOF_FILE
 // keeps the printed story of the walk.
+import { approveScripts } from "./social-writer";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -82,6 +83,9 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
     return runJobs(jobsEnv(w.h, w.wiring, "journey"), client, w.h.time.iso());
   };
   await run(1);
+  // a video is its script until the client approves it (4xa)
+  say(`${await approveScripts(rec, client, order.id, w.h.time.iso(),
+    () => run(1))} video scripts approved by the client`);
   // 5. the first set made, shown to the client
   const want = piecesForPackage(pkg, days);
   const sets = () => queuedMessages(rec, client);
@@ -210,7 +214,38 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   t.end();
 };
 
+// a writer that hands in posts whatever it is asked: nothing is made
+// and the client is shown nothing (5dj)
+const postsOnly = async () => {
+  const t = new Trail("social-launch", "en", "SOC-MIX");
+  const w = await world({ social: true,
+    zernio: fakeZernio(ACCOUNTS).http });
+  await useBookBrief(w, "posts");
+  w.clock.set(Date.parse("2026-12-20T09:00:00Z"));
+  const rec = pgRecords(w.db, w.h.time.iso);
+  const up = await signUp(w, "organic-social");
+  const { client, order, job } = up as Required<typeof up>;
+  await openAsApp(w, client);
+  await writeSocialForm(rec, client, order.id, FORM);
+  await briefByChat(w, client, order.id);
+  await payAndStart(w, t, { client, order, job });
+  for (let i = 0; i < 4; i++) {
+    w.clock.add(HOUR);
+    await runJobs(jobsEnv(w.h, w.wiring, "journey"), client,
+      w.h.time.iso());
+  }
+  const shown = (await queuedMessages(rec, client))
+    .filter((m) => m.kind === "preview");
+  expect(shown).toHaveLength(0);
+  const job2 = await rec.get<{ lastError?: string }>("job-state",
+    `${client}/social-order:${order.id}`);
+  expect(job2?.lastError)
+    .toMatch(/held for our team: the month is not the mix/);
+};
+
 describe.each(LANGS)("social launch journey (%s)", (lang: Lang) => {
   it("package 1: sign-up to scheduled posts", walk(lang, 1), 400_000);
   it("package 2: sign-up to scheduled posts", walk(lang, 2), 400_000);
 });
+
+it("a writer that hands in posts only is refused", postsOnly, 400_000);
