@@ -46,8 +46,9 @@ export const SOFTWARE_WORD = new RegExp(`${SOFT}s?`, "gi");
 
 // Fragments of the names: a word group with none is never hashed.
 const MAYBE = /ourist|olorist|ound|omposit|ommunit|rend|osting|mail|usiness/i;
-const MAYBE_AR = new RegExp("\u0645\u062F\u064A\u0631|\u0645\u062D\u0644\u0644|"
-  + "\u0645\u0635\u0645\u0645|\u0645\u0635\u062D\u062D|\u0645\u0631\u0643\u0628");
+const MAYBE_AR = new RegExp(["\u0645\u062F\u064A\u0631", "\u0645\u062D\u0644\u0644",
+  "\u0645\u0635\u0645\u0645", "\u0645\u0635\u062D\u062D",
+  "\u0645\u0631\u0643\u0628"].join("|"));
 
 /** The text without what only looks like a break or a letter: vowel
  * marks, invisible characters, width forms, escapes and entities. */
