@@ -59,17 +59,23 @@ export function received(talks, { prefix, channel, maker, director,
 
 const files = new Map();
 
-/** The talks kept in `file`: { talks, save }. One list a file, so pieces
- * made side by side do not write over each other. */
+/** The talks kept in `file`: { talks, save, filed }. One list a file, so
+ * pieces made side by side do not write over each other. `filed()` is
+ * nothing where no list was ever written, which holds the work. */
 export function fileTalks(file) {
   const at = path.resolve(file);
   if (!files.has(at) || !fs.existsSync(at)) {
     const talks = fs.existsSync(at)
       ? JSON.parse(fs.readFileSync(at, 'utf8')) : [];
-    files.set(at, { talks, save: () => {
+    const filed = () => (fs.existsSync(at) ? talks : undefined);
+    files.set(at, { talks, filed, save: () => {
       fs.mkdirSync(path.dirname(at), { recursive: true });
       fs.writeFileSync(at, `${JSON.stringify(talks, null, 1)}\n`);
     } });
   }
   return files.get(at);
 }
+
+/** The talks of one client order, beside its pieces. */
+export const orderTalks = (base, c, o) => fileTalks(path.join(base,
+  'pieces', c, o, 'talks.json'));

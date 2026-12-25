@@ -347,7 +347,8 @@ const returnsTo = (order, n) => {
   for (let v = 1; v <= n; v += 1) {
     steps.push(submits(briefInput(order, 'for-review', v,
       v > 1 ? [fixed(`s${v - 1}-1`)] : [])),
-    signs('demo-bakery', 'client-brief', 'return', v));
+    signs('demo-bakery', 'client-brief', 'return', v,
+      v > 1 ? [`s${v - 1}-1`] : []));
   }
   return steps;
 };

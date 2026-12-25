@@ -2,6 +2,7 @@
 // note on a card, the writer's adjustment, and only the ranker's own
 // score of the adjusted card confirms. One adjust run and one score serve
 // every card still open in a round.
+import { KEEP } from './concept-select.mjs';
 import { jsonOf } from './gen-loop-record.mjs';
 import { batched, doorSeats, settleSoFar, TalkWaits, wasRuled }
   from './talk-seats.mjs';
@@ -31,14 +32,17 @@ function table(state, { adjust, score }) {
     }
     // a card already passed keeps its place and score
     state.got = await score([...state.card.values()].filter((c) =>
-      !state.gone.has(c.id)), new Map(state.got.kept.filter((x) =>
+      !state.gone.has(c.id)), new Map(passed(state).filter((x) =>
       !notes.has(x.card.id)).map((x) => [x.card.id,
       { total: x.total, scores: x.scores }])));
   });
 }
 
-const scoreless = (state, id) => ![...state.got.kept
-  .map((x) => x.card.id), ...state.got.below.map((x) => x.id)].includes(id);
+/** Every card at the pass mark, those past the cut too. */
+const passed = (state) => [...state.got.kept, ...(state.got.spare ?? [])];
+
+const scoreless = (state, id) => !passed(state).map((x) => x.card.id)
+  .concat(state.got.below.map((x) => x.id)).includes(id);
 
 /** Why a card does not pass as it stands; an unscored card does not. */
 function faultsOf(state, id) {
@@ -101,12 +105,14 @@ export async function talkCards(ranked, notes, first, tools, d, talks) {
     const accepted = !state.gone.has(id) && (ruling
       ? /^\s*ACCEPT/i.test(ruling) : !faults.length);
     if (accepted) {
-      const scored = state.got.kept.find((k) => k.card.id === id);
+      const scored = passed(state).find((k) => k.card.id === id);
       kept.push({ ...x, ...scored, card: state.card.get(id) });
     } else {
       dropped.push({ id, faults: faults.length ? faults : [ruling],
         draft: state.card.get(id) });
     }
   }
-  return { kept: kept.sort((a, b) => b.total - a.total), dropped };
+  // only the top ones go on, as the ranking itself keeps them
+  return { kept: kept.sort((a, b) => b.total - a.total).slice(0, KEEP),
+    dropped };
 }

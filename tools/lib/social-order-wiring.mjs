@@ -14,6 +14,7 @@ import { buyerReader } from './social-buyer.mjs';
 import { ideaChooser } from './social-ideas-first.mjs';
 import { socialSeams } from './social-order-seams.mjs';
 import { claudeAsk } from './claude-ask.mjs';
+import { orderTalks } from './talk-seat.mjs';
 import { loopWriter } from './social-loop.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
@@ -116,10 +117,14 @@ export async function socialOrderWiring({ records, profile = records, model,
       const job = jobName(o);
       fs.mkdirSync(jobDir(jobsRoot, job), { recursive: true });
       writeBrief(jobsRoot, o, brief, new Date().toISOString().slice(0, 10));
-      return withUsage({ job, step: 'social-positioning', order: o,
-        role: 'marketing-strategist', service: 'social-content',
-        root: jobsRoot }, () => drafter({ ask: claudeAsk, research,
-        brief })(asked));
+      const under = (role, step, fn) => withUsage({ job, step, order: o,
+        role, service: 'social-content', root: jobsRoot }, fn);
+      const say = (role, step, task) => under(role, `social-talk-${step}`,
+        async () => (await claudeAsk({ task, system: '', files: [],
+          step: 'review', model })).text);
+      return under('marketing-strategist', 'social-positioning',
+        () => drafter({ ask: claudeAsk, research, brief, say,
+          ...orderTalks(base, c, o) })(asked));
     });
   // who buys is known to every seat, drafted when nobody said (4zd)
   const briefOf = async (c, o) => {

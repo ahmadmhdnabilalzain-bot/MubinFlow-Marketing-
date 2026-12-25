@@ -7,6 +7,8 @@ import path from 'node:path';
 import { folderTalkProblems, orderTalkProblems, talksIn }
   from './lib/talk-gate.mjs';
 import { makers, orderStore } from './lib/logo-run.mjs';
+import { siteLaunchStep } from './lib/site-launch-step.mjs';
+import { clientSeams } from './lib/social-order-client.mjs';
 
 const talk = (state) => ({ id: 't1', asker: 'copywriter',
   to: 'web-developer', state, turns: [] });
@@ -45,14 +47,28 @@ test('the logo delivery is refused while a talk is open', async () => {
   assert.match(JSON.stringify(r), /t1.*not confirmed/);
 });
 
-test('every delivery road asks the gate', () => {
-  const roads = { 'social-order-client': 'folderTalkProblems(',
-    'logo-run': 'folderTalkProblems(st.dir)',
-    'delivery-cli': 'orderTalkProblems(order',
-    'site-launch-step': 'orderTalkProblems(order' };
-  for (const [file, call] of Object.entries(roads)) {
-    const text = fs.readFileSync(new URL(`./lib/${file}.mjs`,
-      import.meta.url), 'utf8');
-    assert.ok(text.includes(call), `${file} does not ask`);
-  }
+test('the social delivery is refused while a talk is open', async () => {
+  const root = temp();
+  put(path.join(root, 'pieces', 'p.loop.json'), { talks: [talk('open')] });
+  const seams = clientSeams({ jobsRoot: root, jobOf: () => 'INT-gate',
+    dir: () => path.join(root, 'pieces'), langsOf: async () => ['en'],
+    talksOf: () => ({ talks: [] }) });
+  const r = await seams.deliver('c', 'o', []);
+  assert.equal(r.ok, false);
+  assert.match(r.message, /t1.*not confirmed/);
+});
+
+test('our own site does not go live while a talk is open', async () => {
+  const dir = temp();
+  const file = path.join(dir, 'order.json');
+  put(path.join(dir, 'b', 'index.html'), '');
+  put(file, { orderId: 'mubinflow-ae-site', ownSite: true, client: 'demo',
+    jobNumber: 'J-1', signed: ['website-build'], talks: [talk('open')],
+    approved: { at: 't' },
+    records: [{ artifact: 'website-build', buildDir: 'b', finished: 't' }] });
+  const r = await siteLaunchStep({ file, step: 'site-live',
+    jobNumber: 'J-1', deps: { env: {}, tell: async () => {},
+      matter: async () => {} } });
+  assert.equal(r.ok, false);
+  assert.match(JSON.stringify(r), /t1.*not confirmed/);
 });

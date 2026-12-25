@@ -62,13 +62,15 @@ async function opened(r, talks, spec, at) {
     }
   }
   const id = last ? `${spec.id}#${same.length + 1}` : spec.id;
-  talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
+  // the place is taken before any await: talks opened side by side
+  // would else all read the last one
+  const i = talks.push(r.marketingTalkOpen({ id, client: spec.client ?? 'us',
     channel: spec.channel, opener: spec.opener, to: spec.answerer,
     question: words(spec.about, 'about'), answered: spec.answer === undefined
-      ? undefined : words(spec.answer, 'answer') }, at()));
+      ? undefined : words(spec.answer, 'answer') }, at())) - 1;
   // opening is a move too: a run that fails here finds the talk filed
   await spec.save?.();
-  return talks.length - 1;
+  return i;
 }
 
 /** The one next move of a talk, made by the seat it waits for; LATER

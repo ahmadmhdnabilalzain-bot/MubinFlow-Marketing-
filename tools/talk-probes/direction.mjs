@@ -1,0 +1,43 @@
+// Runs the real direction of the campaign (makeDirections): the creative
+// director's three directions reach the writer, who confirms them.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { makeDirections } from '../lib/social-directions.mjs';
+import { fileTalks } from '../lib/talk-seat.mjs';
+import { talkProblems } from '../lib/talks.mjs';
+
+const THREE = JSON.stringify({ pick: 1, options: [
+  { say: 'Bread arrives before the first guest sits down', why: 'Mornings' },
+  { say: 'One baker answers when an order must change', why: 'Trust' },
+  { say: 'Every loaf shows the hour it left the oven', why: 'Freshness' }] });
+
+// recorded stand-ins: the three directions, and the writer's yes or
+// question; `lost` fails the writer, as a run that dies would
+function run({ takes, lost }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'direct-talk-'));
+  const file = path.join(dir, 'talks.json');
+  let reads = 0;
+  const say = async (_role, step) => {
+    if (step !== 'read') return 'Work from the first direction.';
+    if (lost) throw new Error('the writer run failed');
+    return JSON.stringify(reads++ >= takes
+      ? { settled: true, words: 'I write inside these.' }
+      : { settled: false, words: 'Which buyer moment comes first?' });
+  };
+  const done = makeDirections({ ask: async () => ({ text: THREE }),
+    brief: {}, say, ...fileTalks(file) });
+  return { done, talks: () => JSON.parse(fs.readFileSync(file, 'utf8')) };
+}
+
+export default async function probe() {
+  const cut = run({ takes: 0, lost: true });
+  await assert.rejects(cut.done, /writer run failed/);
+  const block = talkProblems(cut.talks());
+  const good = run({ takes: 1 });
+  await good.done;
+  const never = run({ takes: 99 });
+  await never.done;
+  return { block, confirmed: good.talks()[0], third: never.talks()[0] };
+}
