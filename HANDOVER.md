@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-25T05:14Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-25T05:36Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -17,25 +17,24 @@ proof, merge, the same proof on `main`; then four. No service is run.
    918e661a94 was green in every test on GitHub: a red of ours without a
    missing program is ours. Jobs with no agent: docs/verification/org-23.
 2. CLOSED LOOPS (5df, 5dg). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
-   bea7aa83; to join: app review 9a3652b5 (six bugs mended; it reads on,
-   2ejzLyJih7An4ezfrB), j 3741446b, k, l, p 929b6b9a, q, h, newer f, e.
-   RULED: the receiver confirms a hand-over in its own words in the
-   hand-in; code writes no confirmation for anybody; above the managing
-   director nobody rules, the other side still confirms; first chat's talk
-   before payment: one ruling, two confirms, no cap (4ui). One red list:
-   H (docs/verification/loop-reds.md). J proves a real order has a folder.
-3. FIVE SERVICES (5di to 5dk): packages (review a9c8106d joins there),
-   ads; removal: count by 2gAiQEg8oUhH1EZipz (`w-services-only-five`),
-   code bd8377ab, packs f96ab18f and -packs-2 (2fg5y8GQYiGh914xG7), then
-   a second pass by meaning. 'Advice only' files go too. Clear-out's
-   reviewer 2gWqNddtE8CPqP3A4U. Old stored orders: guard on read, open.
+   a0d6f840. FIRST the receiver confirms a hand-over in its own words in
+   the hand-in; THEN joins app review 9a3652b5 or newer (delivery held on
+   every road), c 17b2bd5c, f fdfeccfa, j f71aed82, l bf1c87d0, n
+   ca4b0df7, p 09353d40, q a4278420; then FROZEN, only mends of reds. Q
+   mends host-prod six-orders (website read-back null, social waits for
+   ever) and the first chat's sector door; E make-return's round 3. One
+   red list: H, docs/verification/loop-reds.md. P's call table recounted.
+3. FIVE SERVICES (5di to 5dk): packages 4021c948 (now removes company
+   profile and signage), ads 5236486d (round two: what a platform needs is
+   asked before payment); gone-code d74759ab mends its reds; gone-code-2
+   3e5c8627, packs -2 (8 of 15); count and words: 2gAiQEg8oUhH1EZipz;
+   review NOT ready yet: 2gWqNddtE8CPqP3A4U `w-review-services-clear`.
 4. AN OWNER FOR EVERY TASK (5dl): after the merge of one to three.
-JOIN: 2f4mwkwaPS2J9Z1aG4 does 1 with 2 on claude/w-join-23-loops 6331d4d6,
-then services; hand-written files line by line; the eight names out of
-this file; done briefs deleted; PR 69 green; proof. TELL HIM: P's call
-costs once counted on the join; chat speaker on Opus costs double; Arabic
-held for ads, service chats, social start; main's picture-machine image
-build was red before us (model_pins missing).
+JOIN: 2f4mwkwaPS2J9Z1aG4, 1 with 2 at 959d6d74 `w-join-23-loops`, then the
+frozen loops, then services; the eight names out of this file; done briefs
+deleted; PR 69 green; proof. TELL HIM: call costs once counted on the
+join; Arabic held for ads, service chats, social start, logo; older faults
+of main: picture-machine image build, social calendar's practice run.
 
 ## PAUSED BY HIS WORD: THE CLEAN POOL (5cn to 5da) AND ALL ELSE
 
