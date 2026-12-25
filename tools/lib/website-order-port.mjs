@@ -8,6 +8,7 @@ import { releaseRow } from './talk-release.mjs';
 import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
   siteApproval } from './site-approval.mjs';
 import { requeueUnapproved } from './site-requeue.mjs';
+import { ruledOn } from './site-ruled.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { answerFrom } from './second-read.mjs';
@@ -48,8 +49,9 @@ const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
  * needs; the build's documents are made before the design. */
 const SITE = ['website-brief', 'measurement-plan', 'arabic-brand-sheet',
   'website-copy'];
-const held = (o, a) => (SITE_APPROVED.includes(a)
-  ? buildable(o, a) : o.signed?.includes(a));
+// a ruled document is not held, however it was signed: it is made again
+const held = (o, a) => ruledOn(o, a).length === 0
+  && (SITE_APPROVED.includes(a) ? buildable(o, a) : o.signed?.includes(a));
 const missing = (o) => SITE.filter((a) => !held(o, a));
 // a card order holds no council: its first later step makes the read
 const readFirst = (o) => (o.businessRead ? [] : ['business-read']);
