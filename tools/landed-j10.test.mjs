@@ -21,7 +21,7 @@ const PACKS = {
   gd: {
     pack: "skills/graphic-designer", src: /\[S86[34]\d\]/,
     ids: /^## (S86[34]\d)$/gm, script: "scripts/sign-size-check.test.mjs",
-    topics: ["print-vendor-and-proofs",
+    topics: ["printer-and-proofs",
       "wide-gamut", "lettering-method", "seasonal-visual-codes",
       "design-ethics"],
     playbook: null,
