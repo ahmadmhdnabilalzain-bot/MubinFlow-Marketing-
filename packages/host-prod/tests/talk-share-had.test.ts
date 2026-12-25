@@ -23,7 +23,8 @@ const seats = (had: string[], rules: boolean[] = []) => {
     calls.all += 1;
     if (a.system.startsWith("Say in one line")) return had.shift() ?? YES;
     if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
-      return `{"send":${rules.shift() ?? true},"words":"So.","drop":[]}`;
+      return `{"send":${rules.shift() ?? true},"words":"So.","drop":[],`
+        + `"stands":true}`;
     }
     if (a.role === "client-onboarding") return '{"en":"Page","ar":"صفحة"}';
     if (a.role === "seo-specialist") return '{"words":"Done.","drop":[]}';

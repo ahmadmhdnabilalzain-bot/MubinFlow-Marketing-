@@ -17,6 +17,8 @@ const run = (editor: string[], writer: string[]) => {
 const texts = (t: { turns?: { text: string }[] }) => t.turns!.map((x) =>
   x.text);
 
+const HELD = '{"stands":false,"words":"It stays held."}';
+
 describe("the Arabic gate's talk words", () => {
   it("files the writer's and the reader's own words", async () => {
     const { r } = await run([failing("a"), PASS], [rewrite("a", FIXED)]);
@@ -52,7 +54,7 @@ describe("a side's receipt of the ruling in the gate's talks", () => {
       editor: seat("arabic-editor", "sonnet", always),
       second: seat("second", "opus", [PASS]),
       writer: receipt(seat("writer", "sonnet", [rewrite("a", FIXED)])),
-      ruler: seat("ruler", "opus", ["It stays held."]), talks,
+      ruler: seat("ruler", "opus", [HELD]), talks,
       runTools: async () => CLEAN, now: NOW });
     return (await talks.get("t:editor"))!;
   };
@@ -64,9 +66,8 @@ describe("a side's receipt of the ruling in the gate's talks", () => {
     const t = await given("CONFIRMED: yes\nSAID: I have it.");
     expect(writers(t).map((x) => [x.kind, x.text]))
       .toEqual([["confirm", "I have it."]]);
-    // what was done about the ruling is an event, nobody's speech
-    expect(t.turns!.at(-1)).toMatchObject({ kind: "event",
-      text: "the held text stays out of what goes out" });
+    // no code files an act for anyone
+    expect(t.turns!.map((x) => x.text).join()).not.toContain("stays out");
   });
   for (const no of ["CONFIRMED: no\nSAID: I cannot do that.",
     "SAID: I cannot do that."]) {

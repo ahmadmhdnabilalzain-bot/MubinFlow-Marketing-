@@ -19,9 +19,15 @@ describe("a side's receipt of the panel's ruling", () => {
       expect(got).toEqual({ confirmed, words: "My own line." });
     });
   }
-  it("is given on a ruling under which the piece stays held", async () => {
-    expect(await answering({ words: "It is dropped." }).rule(TALK))
-      .toEqual({ stands: false, words: "It is dropped." });
+  for (const stands of [true, false]) {
+    it(`is given on a ruling with the ruler's stands ${stands}`, async () => {
+      expect(await answering({ stands, words: "So." }).rule(TALK))
+        .toEqual({ stands, words: "So." });
+    });
+  }
+  it("says nothing of stands where the ruler does not", async () => {
+    expect(await answering({ words: "So." }).rule(TALK))
+      .not.toHaveProperty("stands", expect.any(Boolean));
   });
   it("is refused when it does not say yes or no", async () => {
     await expect(answering({ words: "Fine." }).have("copywriter", TALK))

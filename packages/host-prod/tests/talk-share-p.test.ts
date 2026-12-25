@@ -44,7 +44,8 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
     return '{"confirmed":true,"words":"I have it."}';
   }
   if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
-    return say.rule ?? '{"send":true,"words":"Send it.","drop":[]}';
+    return say.rule
+      ?? '{"send":true,"words":"Send it.","drop":[],"stands":true}';
   }
   if (a.role === "client-onboarding") {
     return `{"en":"Page ${calls.length}","ar":"صفحة"}`;

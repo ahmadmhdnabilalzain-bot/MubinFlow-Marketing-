@@ -84,7 +84,7 @@ describe("the queue and read-back seats at the knowledge door", () => {
       asked.push(service);
       return null;
     });
-    await step.run(undefined as never);
+    await step.run();
     expect(asked).toContain("paid-social");
   });
 });

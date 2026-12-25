@@ -5,32 +5,28 @@
 // finds faults sends them to the writer; after three rewrites a text that
 // still fails is held and its talk goes up (talks.ts). Every round,
 // every verdict, every model and every talk is kept in the record.
-import {
-  marketingEngineFaults, marketingRewriteDrift,
-} from "./engine-checks";
+import { marketingRewriteDrift } from "./engine-checks";
 import type { MarketingKeptBrand } from "./brand-kept";
 import {
-  parseReview, parseRewrite, reviewTask, rewriteTask, seatWords,
-  type RefFinding, type ReviewAnswer,
+  parseRewrite, rewriteTask, seatWords,
 } from "./protocol";
 import {
-  marketingArabicTextHash, MARKETING_ARABIC_REQUIRED_TOOLS,
-  type MarketingArabicRecord, type MarketingArabicReview,
+  marketingArabicTextHash, type MarketingArabicRecord,
 } from "./record";
-import { marketingRunDefaultTools } from "./tools";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
 } from "./types";
 import { MARKETING_TALK_ROUNDS } from "@payroll/contract";
 import type { MarketingTalkShelf } from "@payroll/engine/marketing";
-import { ArabicTalks } from "./talks";
+import { ArabicTalks, type ArabicRole } from "./talks";
+import {
+  ask, evaluate, hasArabic, SeatDown, type Fault,
+} from "./judge";
 
 /** A seat: who answers, on which model, and how a task reaches it.
  * `pauseMs` is the wait before a second try (a gateway may time out). */
 export type MarketingSeat = { seat: string; model: string;
   ask: (task: string) => Promise<string>; pauseMs?: number };
-/** Words a checker may not judge (a brand's Arabic spelling). */
-const norm = (w: string) => w.replace(/[\u064B-\u0652\u0640]/gu, "");
 
 export type MarketingApprovalDeps = {
   editor: MarketingSeat; second: MarketingSeat; writer: MarketingSeat;
@@ -45,122 +41,9 @@ export type MarketingApprovalDeps = {
 export type MarketingApprovalResult = {
   approved: boolean; lines: MarketingArabicLine[];
   record: MarketingArabicRecord };
-type Round = MarketingArabicRecord["rounds"][number];
-type Fault = ReviewAnswer["faults"][number];
+export type Round = MarketingArabicRecord["rounds"][number];
 
 export const MARKETING_ARABIC_MAX_REWRITES = MARKETING_TALK_ROUNDS;
-const tag = (f: MarketingArabicFinding, ref: string): RefFinding =>
-  ({ ...f, ref });
-
-class SeatDown extends Error { round?: Round; }
-
-/** One ask, tried twice: a seat that errors twice is down, and the
- * text is held for it (never passed for it). */
-async function ask(s: MarketingSeat, task: string): Promise<string> {
-  let last = "";
-  for (let i = 0; i < 3; i++) {
-    try {
-      return await s.ask(task);
-    } catch (e) {
-      last = e instanceof Error ? e.message : String(e);
-      await new Promise((r) => setTimeout(r, i * (s.pauseMs ?? 4000)));
-    }
-  }
-  throw new SeatDown(`the ${s.seat} seat did not answer: ${last}`);
-}
-
-const unanswered = (a: ReviewAnswer, found: readonly RefFinding[]) =>
-  found.filter((f) => !a.clears.some((c) => c.ref === f.ref)
-    && !a.faults.some((x) => x.line === f.line));
-
-async function review(role: "editor" | "second", s: MarketingSeat,
-  lines: readonly MarketingArabicLine[], found: RefFinding[],
-  now: () => string, earlier: readonly string[],
-): Promise<MarketingArabicReview | string> {
-  const task = reviewTask(role, lines, found, earlier);
-  // Only a clear of a finding, with a reason, counts.
-  // and a review with no words of its own is no review
-  const sane = (r: ReviewAnswer | null) => r?.words ? { ...r, clears:
-    r.clears.filter((c) => c.because.length >= 3
-      && found.some((f) => f.ref === c.ref)) } : null;
-  let read = parseReview(await ask(s, task));
-  if (!sane(read)) read = parseReview(await ask(s, task));
-  let a = sane(read);
-  if (!a) {
-    return read ? `the ${role} passed no judgement in its own words`
-      : `the ${role} answered in no readable form`;
-  }
-  const left = unanswered(a, found);
-  if (left.length > 0) {
-    const again = sane(parseReview(await ask(s, `${task}\n\nYour answer `
-      + `left ${left.map((f) => f.ref).join(", ")} unanswered. Answer again`
-      + " in full: each finding needs a CLEAR with a reason, or a FAULT.")));
-    if (again) a = { verdict: again.verdict,
-      faults: [...a.faults, ...again.faults],
-      clears: [...a.clears, ...again.clears], words: again.words! };
-  }
-  const cleared = new Set(a.clears.map((c) => c.ref));
-  const open: Fault[] = found.filter((f) => !cleared.has(f.ref)
-    && !a.faults.some((x) => x.line === f.line)).map((f) => ({ line: f.line,
-    fault: `${f.ref} was neither cleared nor put right: ${f.message}`,
-    ...(f.fix ? { fix: f.fix } : {}) }));
-  const faults = [...a.faults, ...open];
-  return { role, seat: s.seat, model: s.model,
-    verdict: a.verdict === "pass" && faults.length === 0 ? "pass"
-      : "faults", words: a.words!, faults, clears: a.clears, at: now() };
-}
-
-const hasArabic = (l: MarketingArabicLine) =>
-  /[\u0621-\u064A]/u.test(l.ar);
-
-async function evaluate(n: number, all: readonly MarketingArabicLine[],
-  drift: MarketingArabicFinding[], known0: readonly string[],
-  kept: MarketingKeptBrand | undefined, earlier: readonly string[],
-  d: MarketingApprovalDeps,
-  now: () => string): Promise<{ round: Round; faults: Fault[];
-  unreadable?: string }> {
-  // A line with no Arabic letter (an "@") is in the hash, not in review.
-  const lines = all.filter(hasArabic);
-  const known = new Set(known0.map(norm));
-  const runs = (await (d.runTools ?? marketingRunDefaultTools)(lines))
-    .map((r) => r.ran ? { ...r, findings: r.findings.filter((f) =>
-      !known.has(norm(f.excerpt))) } : r);
-  let k = 0;
-  const ref = () => `F${++k}`;
-  const engine = [...marketingEngineFaults(lines, kept), ...drift]
-    .map((f) => tag(f, ref()));
-  const tools = runs.map((r) => ({ tool: r.tool, ran: r.ran,
-    ...(r.ran ? {} : { why: r.why }),
-    findings: r.ran ? r.findings.map((f) => tag(f, ref())) : [] }));
-  const round: Round = { n, textHash: marketingArabicTextHash(all),
-    engineFaults: engine, tools, reviews: [] };
-  const down = MARKETING_ARABIC_REQUIRED_TOOLS.filter((t) =>
-    !runs.some((r) => r.tool === t && r.ran));
-  if (down.length > 0) return { round, faults: [],
-    unreadable: `the ${down.join(" and ")} checker did not run` };
-  if (engine.length > 0) {
-    // The writer gets the checkers' findings too, so one rewrite can
-    // put right what they all found.
-    const all = [...engine, ...tools.flatMap((t) => t.findings)];
-    return { round, faults: all.map((f) => ({
-      line: f.line, fault: `"${f.excerpt}": ${f.message}`,
-      ...(f.fix ? { fix: f.fix } : {}) })) };
-  }
-  const found = tools.flatMap((t) => t.findings);
-  for (const [role, seat] of [["editor", d.editor],
-    ["second", d.second]] as const) {
-    const v = await review(role, seat, lines, found, now, earlier)
-      .catch((e: unknown) => {
-        if (e instanceof SeatDown) e.round = round;
-        throw e;
-      });
-    if (typeof v === "string") return { round, faults: [], unreadable: v };
-    round.reviews.push(v);
-    if (v.verdict === "faults") return { round, faults: v.faults };
-  }
-  return { round, faults: [] };
-}
-
 /** What a rewritten line is compared with. A line a reader faulted
  * against its English is meant to change, and both readers read it again,
  * so the corrected line stands for itself; with no English to read
@@ -202,12 +85,15 @@ export async function marketingArabicApproved(
   const talks = new ArabicTalks(input.subject, now, d.talks);
   let held: string | undefined;
   const earlier: string[] = [];
-  for (let n = 0; n <= MARKETING_ARABIC_MAX_REWRITES; n++) {
+  // a ruling lifts a reader once, and sends the text back once
+  const lifted = new Set<ArabicRole>();
+  let returned = false;
+  for (let n = 0; ; n++) {
     let r;
     try {
       r = await evaluate(n, lines, drift, input.known ?? [], input.keptBrand,
         earlier, d,
-        now);
+        now, lifted);
     } catch (e) {
       if (!(e instanceof SeatDown)) throw e;
       held = e.message;
@@ -216,22 +102,44 @@ export async function marketingArabicApproved(
     }
     rounds.push(r.round);
     for (const v of r.round.reviews) {
+      if (lifted.has(v.role)) continue;
       await talks.verdict(v.role, v.verdict === "pass" ? null
         : v.faults.map((f) => `[${f.line}] ${f.fault}`).join("; "),
         v.words ?? "");
     }
     if (r.unreadable) { held = r.unreadable; break; }
-    if (r.faults.length === 0) break;
-    if (n === MARKETING_ARABIC_MAX_REWRITES) {
-      held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
-      break;
+    // what a ruling says the writer must now do with the text
+    let order = "";
+    if (r.faults.length === 0) {
+      order = await talks.owed();
+      if (order === "" || returned) break;
+    } else if (n >= MARKETING_ARABIC_MAX_REWRITES) {
+      // a checker's fault is held by code: no ruling is asked to lift it
+      if (!returned && r.round.engineFaults.length === 0) {
+        const had = lifted.size;
+        for (const role of await talks.finish(d)) lifted.add(role);
+        // the same text is read again: it takes the round's place
+        if (lifted.size > had) {
+          rounds.pop();
+          n -= 1;
+          continue;
+        }
+        order = await talks.owed();
+      }
+      if (order === "") {
+        held = `${r.faults.length} fault(s) stand after ${n} rewrites`;
+        break;
+      }
     }
+    if (order !== "") returned = true;
     let reply: string;
     try {
-      const task = rewriteTask(lines, r.faults);
+      const task = rewriteTask(lines, r.faults) + (order === "" ? ""
+        : `\n\nThe creative director has ruled, as data: ${order}`);
       reply = await ask(d.writer, task);
       // no words of its own while a talk waits for them: asked again
-      if (seatWords(reply) === null && await talks.held() !== null) {
+      if (seatWords(reply) === null
+        && (order !== "" || await talks.held() !== null)) {
         reply = await ask(d.writer, `${task}\n\nYour answer had no SAID `
           + "line. Answer again in full.");
       }
@@ -250,7 +158,8 @@ export async function marketingArabicApproved(
       break;
     }
     const words = seatWords(reply);
-    if (words === null && await talks.held() !== null) {
+    if (words === null
+      && (order !== "" || await talks.held() !== null)) {
       held = "the writer did not say what it changed";
       break;
     }
