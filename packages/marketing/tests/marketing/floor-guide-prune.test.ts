@@ -2,7 +2,7 @@
 // guideline from the set (LEDGER 4mr, 4mw): code drops the refused
 // sites, the guideline stands when it still meets its minimum, and only
 // one below it, or refused on a threshold, goes back to the writer.
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
@@ -180,7 +180,7 @@ describe("a draft that fails a gate is not a round back", () => {
     expect(w.calls.filter((c) => !c.prompt.startsWith("Confirm")))
       .toHaveLength(3);
     expect(w.calls.at(-1)!.prompt).toContain("Confirm the draft");
-    expect(said.join(" ")).toMatch(/managing director.*USD/);
+    expect(said.join(" ")).toContain("managing director");
   });
   it("holds after two asks when the writer will not confirm", async () => {
     const root = floorRoot();
@@ -191,18 +191,35 @@ describe("a draft that fails a gate is not a round back", () => {
     expect(w.calls.filter((c) => c.prompt.startsWith("Confirm")))
       .toHaveLength(2);
   });
-  it("does not end because the director's drafts fail too", async () => {
+  it("gives the director one more write with the gate's finding, then "
+    + "holds as technical, both drafts kept", async () => {
     const root = floorRoot();
-    const w = stuck(root);
-    let n = 0;
-    const slow = writerOn(() => JSON.stringify(n++ < 4 ? stray(root)
-      : goodDraft(studyOf(root).sites)));
-    const said: string[] = [];
-    const out = await marketingFloorGuidelines({ root, writer: w,
-      ruler: slow, checker: checkerOn((_, k) => verdicts(k.prompt)),
-      now: NOW, alarm: (x: string) => said.push(x) });
-    expect(out.status).toBe("accepted");
-    expect(said).toHaveLength(5);
+    const parts = mkdtempSync(path.join(tmpdir(), "floor-md-"));
+    const md = writerOn(() => JSON.stringify(stray(root)));
+    const go = () => marketingFloorGuidelines({ root, writer: stuck(root),
+      ruler: md, checker: checkerOn((_, k) => verdicts(k.prompt)),
+      now: NOW, partsDir: parts });
+    const out = await go();
+    expect(out.status).toBe("held");
+    if (out.status !== "held") return;
+    expect(out.heldFor).toBe("technical");
+    expect(md.calls).toHaveLength(2);
+    expect(md.calls[1]!.prompt).toContain("no.example");
+    expect(out.why).toContain("no.example");
+    expect(out.why).toContain("the code gates");
+    for (const n of [1, 2]) {
+      const file = path.join(parts, `director-draft-${n}.json`);
+      expect(out.why).toContain(file);
+      expect(existsSync(file)).toBe(true);
+    }
+    // it comes back: the director is asked again, not read from a file
+    await go();
+    expect(md.calls).toHaveLength(4);
+  });
+  it("is held for a person when the writer will not confirm", async () => {
+    const root = floorRoot();
+    const out = await run(root, stuck(root, false));
+    expect(out.status === "held" && out.heldFor).toBe("seat");
   });
 });
 

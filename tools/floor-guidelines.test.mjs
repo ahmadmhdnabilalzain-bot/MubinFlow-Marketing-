@@ -88,8 +88,8 @@ test('an accepted set is written, with its twin and hash', () => {
 test('a set the checker keeps refusing is held and writes nothing', () => {
   const { dir, floor } = rig();
   const r = run(dir, seats(dir, true));
-  assert.equal(r.status, 1);
-  assert.match(r.stdout, /HELD for the operator/);
+  assert.equal(r.status, 75);
+  assert.match(r.stdout, /HELD \(technical\)/);
   assert.ok(!fs.existsSync(path.join(dir, 'org/floor-guidelines.json')));
   assert.ok(!fs.existsSync(path.join(floor, 'guidelines-general.md')));
 });

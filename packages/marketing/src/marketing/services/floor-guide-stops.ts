@@ -1,15 +1,32 @@
-// What ends a floor study that keeps failing its gates: not a count. After
-// the writer's fixes the managing director writes and the writer confirms
-// that draft. Its seats are Claude, which no money cap holds (LEDGER
-// 4nd): a run that will not end is caught by the alarm and its cost.
+// What ends a floor study that keeps failing its gates. After the writer's
+// fixes the managing director writes, gets the gate's exact finding and
+// writes once more; still failing, the run is held as technical with
+// both drafts kept. The writer confirms a draft it did not write.
+import { mkdirSync, writeFileSync } from "node:fs";
+import path from "node:path";
 import type { MarketingFloorDraft } from "@payroll/contract";
 
-const money = new Intl.NumberFormat("en", {
-  minimumFractionDigits: 2, maximumFractionDigits: 2 });
+export const FLOOR_DIRECTOR_WRITES = 2;
 
-export const floorAlarmWords = (round: number, usd: number): string =>
+export const floorAlarmWords = (round: number): string =>
   `ALARM: round ${round} is written by the managing director after the `
-  + `writer's fixes; USD ${money.format(usd)} spent in this run so far`;
+  + "writer's fixes";
+
+/** Keeps a director's draft as a file and names it; the text itself
+ * where the run has no folder. */
+export function floorKeepDraft(dir: string | undefined, n: number,
+  draft: string): string {
+  if (dir === undefined) return draft;
+  mkdirSync(dir, { recursive: true });
+  const file = path.join(dir, `director-draft-${n}.json`);
+  writeFileSync(file, draft);
+  return file;
+}
+
+export const floorStillFails = (gate: string, finding: string[],
+  drafts: string[]): string => `the managing director wrote twice and `
+  + `${gate} still fail the draft: ${finding.join("; ")}. Drafts: `
+  + drafts.join(" and ");
 
 const CONFIRM = "Confirm the draft the managing director wrote. Answer "
   + '{"confirm": true or false, "words": what you take from it, or what '

@@ -25,6 +25,7 @@
 // `--members` names a module exporting floorSeats(job) -> {writer,
 // checker, ruler}, for a trial; by default the product's own seats are
 // used.
+import { HELD_EXIT } from './lib/website-order-step.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -165,9 +166,9 @@ async function live(m, { root, job, seats, o }) {
     floorLoopRecord(job, run, { writer: m.MARKETING_FLOOR_WRITER_MODEL,
       checker: m.MARKETING_FLOOR_CHECKER_MODEL }), null, 1));
   if (run.status !== 'accepted') {
-    console.log(`HELD for the operator: ${run.why}`);
     for (const t of run.talks) console.log(`TALK ${t.id}: ${t.state}`);
-    process.exitCode = 1;
+    console.log(`HELD (${run.heldFor}): ${run.why}`);
+    process.exitCode = HELD_EXIT[run.heldFor];
     return;
   }
   console.log(`ACCEPTED ${run.guidelines.general.length} general and `

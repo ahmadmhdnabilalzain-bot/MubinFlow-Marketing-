@@ -2,6 +2,7 @@
 // is free and prints the worst case of the live run, which stops nothing
 // (4ys); only a live maker runs the paid step. Nothing here is a model
 // call: the CLI's own gate does its calls through the metered door.
+import { HELD_EXIT } from './website-order-step.mjs';
 import { spawn } from 'node:child_process';
 import path from 'node:path';
 
@@ -32,6 +33,15 @@ export async function floorPreflight(job, run = runFloor) {
   return { ok: true, worstUsd: Number(m[1]) };
 }
 
+/** A held study is a hold to the job, with the gate's finding whole. */
+function holdOf(r) {
+  const code = Object.keys(HELD_EXIT).find((k) => HELD_EXIT[k] === r.code);
+  if (!code) return null;
+  return { ok: false, code: code === 'seat' ? 'held' : code,
+    message: `floor-guidelines: ${r.out.slice(r.out.lastIndexOf('HELD ('))
+      .trim()}` };
+}
+
 /** The maker of the step: estimates first and says the worst case, which
  * stops nothing (4ys); runs the paid step only when `live`. */
 export function floorMaker({ live = false, run = runFloor, extra = [] } = {}) {
@@ -44,6 +54,8 @@ export function floorMaker({ live = false, run = runFloor, extra = [] } = {}) {
       `floor-guidelines: dry; worst case USD ${pre.worstUsd.toFixed(2)} `
       + 'and live is off' };
     const r = await go(['--job', ctx.jobNumber]);
+    const hold = holdOf(r);
+    if (hold) return hold;
     return r.code === 0 ? { ok: true } : { ok: false, code: 'failed',
       message: `floor-guidelines: the run did not finish: ${r.out
         .slice(-300)}` };

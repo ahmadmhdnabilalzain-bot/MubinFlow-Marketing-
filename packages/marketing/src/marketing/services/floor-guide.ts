@@ -50,7 +50,10 @@ import {
 } from "./floor-guide-limits";
 import { MARKETING_FLOOR_GATE_FIXES_MAX } from "./floor-guide-limits";
 import { marketingUncapped } from "./claude-uncapped";
-import { floorAlarmWords, floorWriterConfirms } from "./floor-guide-stops";
+import {
+  FLOOR_DIRECTOR_WRITES, floorAlarmWords, floorKeepDraft, floorStillFails,
+  floorWriterConfirms,
+} from "./floor-guide-stops";
 import { marketingWriteFloorGuidelines } from "./floor-guide-write";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 
@@ -86,6 +89,8 @@ export type MarketingFloorGuidelinesRun =
     rounds: MarketingFloorRound[]; costUsd: number; files: string[];
     talks: MarketingTalk[] }
   | { status: "held"; why: string; rounds: MarketingFloorRound[];
+    /** "technical" comes back by itself; "seat" waits for a person. */
+    heldFor: "technical" | "seat";
     costUsd: number; talks: MarketingTalk[] };
 
 /** Gates that need no judgement: the schema's own, and no site named. */
@@ -205,7 +210,8 @@ async function oneRound(i: MarketingFloorGuidelinesIn,
   const spend = (usd: number) => { r.costUsd += usd; };
   const w: Seat = { m: by, phase: "floor-guideline",
     system: FLOOR_WRITER_SYSTEM, signal, spend, budget,
-    ...keep(i.partsDir, by.model) };
+    // the director is asked afresh each time, or a held run never moves
+    ...(by === i.writer ? keep(i.partsDir, by.model) : {}) };
   let draft: MarketingFloorDraft;
   let said: string;
   try { ({ draft, said } = await drafted(i, study, back, w)); } catch (e) {
@@ -282,12 +288,14 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
   let back: FloorBack | undefined;
   const cost = () => rounds.reduce((t, r) => t + r.costUsd, 0);
   const talks = new FloorTalks(i.now ?? (() => new Date().toISOString()));
-  const held = (why: string): MarketingFloorGuidelinesRun => ({
-    status: "held", rounds, costUsd: cost(), talks: talks.all(),
+  const held = (why: string, heldFor: "technical" | "seat" = "technical"):
+    MarketingFloorGuidelinesRun => ({ status: "held", heldFor, rounds,
+      costUsd: cost(), talks: talks.all(),
     why: talks.open().length === 0 ? why
       : `${why}; not confirmed, talks still open: ${talks.stuck()}` });
   let sent = 0;
   let slips = 0;
+  const directors: string[] = [];
   for (let n = 0; ; n += 1) {
     const r: MarketingFloorRound = { round: n, problems: [], refused: [],
       costUsd: 0, checked: false, dropped: [] };
@@ -295,7 +303,7 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     // after its fixes the writer is relieved: the managing director writes
     const byBoss = slips >= MARKETING_FLOOR_GATE_FIXES_MAX + 1;
     const by = byBoss ? i.ruler : i.writer;
-    if (byBoss) i.alarm?.(floorAlarmWords(n, cost()));
+    if (byBoss) i.alarm?.(floorAlarmWords(n));
     const s = await oneRound(i, study, r, back, signal, budget,
       known, talks, sent >= MARKETING_FLOOR_ROUNDS_BACK_MAX, by);
     talks.file(i.partsDir);
@@ -303,8 +311,16 @@ export async function marketingFloorGuidelines(i: MarketingFloorGuidelinesIn):
     if (s.next === "accepted") {
       const no = byBoss ? await confirmedByWriter(i, r, s.draft, signal,
         budget) : null;
-      if (no !== null) return held(no);
+      if (no !== null) return held(no, "seat");
       return accept(i, study, s.draft, rounds, sent, cost(), talks);
+    }
+    if (byBoss) {
+      directors.push(floorKeepDraft(i.partsDir, directors.length + 1,
+        s.back.draft ?? ""));
+      if (directors.length === FLOOR_DIRECTOR_WRITES) {
+        return held(floorStillFails(r.checked ? "the checker's findings"
+          : "the code gates", s.back.why, directors));
+      }
     }
     // A draft that fails a gate was never judged: it is fixed, but it is
     // not a round back (run 11 spent one of four on a made-up site).

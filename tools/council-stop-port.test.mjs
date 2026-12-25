@@ -3,6 +3,7 @@
 // the job as a hold, never as a refusal.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { floorMaker } from './lib/floor-preflight.mjs';
 import { councilExit, stepArgv, stepResult }
   from './lib/website-order-step.mjs';
 
@@ -26,3 +27,17 @@ test('a held council exits with the code of its hold', () => {
   assert.equal(councilExit({ heldFor: 'seat' }), 76);
   assert.equal(councilExit({ status: 'refused' }), 1);
 });
+
+test('a held floor study reaches the job as its hold, words whole',
+  async () => {
+    const long = 'x'.repeat(900);
+    for (const [exit, code] of [[75, 'technical'], [76, 'held']]) {
+      const made = await floorMaker({ live: true, run: async (args) =>
+        (args.includes('--preflight')
+          ? { code: 0, out: 'worst case USD 1.00 in all\nPREFLIGHT passed' }
+          : { code: exit, out: `ALARM\nHELD (${code}): ${long}` }) })(
+        { jobNumber: 'C-0001-J001' });
+      assert.equal(made.code, code);
+      assert.ok(made.message.includes(long), 'the finding is not cut');
+    }
+  });
