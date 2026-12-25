@@ -49,6 +49,17 @@ const isWebsite = (c) => c.service === 'website'
 export const barApplies = (c) => isWebsite(c) && !c.preBrief
   && !NOT_ORDERS.includes(currentScope());
 
+/** Refuses a website call that has no order in hand: nothing is spent on
+ * work no order stands behind. */
+export function needsOrder(c) {
+  if (barApplies(c) && !orderInHand()) {
+    throw new BarRefusal(`this website call (step ${c.step
+      ?? 'unnamed'}, role ${c.role ?? 'unnamed'}) carries no order file: `
+      + 'run it through withOrderFile(<the order.json>) or set '
+      + 'MF_ORDER_FILE');
+  }
+}
+
 /** What the last comparison sent back to this seat, or ''. */
 export function returnsNote(c) {
   if (!barApplies(c)) return '';
@@ -63,10 +74,8 @@ export function returnsNote(c) {
 export function barHttp(c, provider) {
   // a rented machine sends no work to a model
   if (!MODEL_PROVIDERS.includes(provider) || !barApplies(c)) return;
+  needsOrder(c);
   const order = orderInHand();
-  if (!order) throw new BarRefusal(`this website call (step ${c.step
-    ?? 'unnamed'}, role ${c.role ?? 'unnamed'}) carries no order file: `
-    + 'run it through withOrderFile(<the order.json>) or set MF_ORDER_FILE');
   if (provider !== 'fal' || CONCEPT_PICTURES.test(c.step ?? '')) return;
   if (!list(order.signed).includes('website-concept')) {
     throw new BarRefusal('no media is made before the concept has passed');

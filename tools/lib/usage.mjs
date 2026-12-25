@@ -28,7 +28,8 @@ import { keepAnswer } from "./answer-keep.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
-import { barHttp, returnsNote } from "./sector-bar-door.mjs";
+import { barHttp, needsOrder, returnsNote }
+  from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { passedOf } from "./set-marks.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
@@ -715,6 +716,7 @@ export async function gatedCommand(spec, run) {
   const card = spec.cardWrite ? cardWriteCall(spec) : null;
   if (spec.cardWrite && !card) fail(`job ${c.job ?? "none"}: only a card `
     + "writer's call may carry the card writer's words");
+  if (!rule && !out) needsOrder(c);
   const packed = (rule ?? write ?? out)?.k ?? doorOf(c, dir);
   // what the last comparison sent back to this seat goes with its call
   const back = rule || out ? "" : returnsNote(c);
