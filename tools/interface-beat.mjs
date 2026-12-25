@@ -14,7 +14,7 @@ import { fileURLToPath } from 'node:url';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { flat } from './lib/horizonx-catalogue.mjs';
 import { meteredSay } from './lib/judge-talk.mjs';
-import { pairTalk } from './lib/pair-talk.mjs';
+import { pairTalk, stopIfRuled } from './lib/pair-talk.mjs';
 import { keepJson, readKept } from './lib/talks.mjs';
 import {
   clip, judgePrompt, normalisePair, orders, overall, parseJudgement,
@@ -107,11 +107,12 @@ export async function fileBeat(file, v, say) {
   const { talks } = readKept(file, {});
   keepJson(file, { ...v, ...(talks ? { talks } : {}) });
   const passed = v.outcome === 'ours';
-  return pairTalk(file, v, { maker: 'web-developer', say, passed,
+  return stopIfRuled(await pairTalk(file, v, {
+    maker: 'web-developer', say, passed,
     channel: 'interface-beat', handed: `verdict of ${v.date}`,
     words: passed ? 'the blind judge found ours the better'
       : `the blind judge found: ${v.rounds.map((r) => r.reason)
-        .join(' ')}` });
+        .join(' ')}` }));
 }
 
 async function judgePair(d, p, claims, base) {
