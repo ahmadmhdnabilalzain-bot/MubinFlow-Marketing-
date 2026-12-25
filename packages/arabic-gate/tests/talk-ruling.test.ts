@@ -38,6 +38,8 @@ describe("a ruling that the text stands", () => {
     const r = await run(d);
     expect(r.approved).toBe(true);
     expect(d.second.asked).toHaveLength(1);
+    // the reader ruled against is not paid to read the same text again
+    expect(d.editor.asked).toHaveLength(4);
     expect(r.record.rounds).toHaveLength(4);
     expect(await d.talks.get("t:editor"))
       .toMatchObject({ state: "confirmed", stands: true });
@@ -48,6 +50,18 @@ describe("a ruling that the text stands", () => {
       tool: t.tool, line: "a", excerpt: "x", message: "misspelt" }] });
     const r = await run(deps(true, { runTools: async () => found as never }));
     expect(r.approved).toBe(false);
+  });
+});
+
+describe("a ruling holds for the text it was made on", () => {
+  it("asks a lifted reader again once the writer changes it", async () => {
+    const d = deps(true);
+    d.editor = seat("arabic-editor", "sonnet", [...fails, PASS]);
+    d.second = seat("second", "opus", [failing("a"), PASS]);
+    d.ruler = seat("ruler", "opus", [ruled(true), ruled(false)]);
+    const r = await run(d);
+    expect(r.approved).toBe(true);
+    expect([d.editor.asked.length, d.second.asked.length]).toEqual([5, 2]);
   });
 });
 

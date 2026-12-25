@@ -43,18 +43,23 @@ export function marketingTalkMemory(): MarketingTalkShelf {
     } };
 }
 
-/** Throws where `next` would replace a talk that has a ruling: what
- * was said up to then stays, and another matter takes its own id. */
-export function marketingTalkKeeps(old: MarketingTalk | undefined,
-  next: MarketingTalk): void {
-  if (!old?.turns?.some((x) => x.kind === "ruling")) return;
-  const kept = old.turns.every((x, i) => {
+/** Whether `next` would write over what a ruled talk already says. */
+export function marketingTalkRewrites(old: MarketingTalk | undefined,
+  next: MarketingTalk): boolean {
+  if (!old?.turns?.some((x) => x.kind === "ruling")) return false;
+  return !old.turns.every((x, i) => {
     const y = next.turns?.[i];
     return y?.kind === x.kind && y.by === x.by && y.text === x.text
       && y.at === x.at;
   });
-  if (!kept) {
-    throw new Error(`talk ${old.id} has a ruling; it is not replaced`);
+}
+
+/** Throws where `next` would replace a talk that has a ruling: what
+ * was said up to then stays, and another matter takes its own id. */
+export function marketingTalkKeeps(old: MarketingTalk | undefined,
+  next: MarketingTalk): void {
+  if (marketingTalkRewrites(old, next)) {
+    throw new Error(`talk ${next.id} has a ruling; it is not replaced`);
   }
 }
 

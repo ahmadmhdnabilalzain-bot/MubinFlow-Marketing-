@@ -8,7 +8,7 @@ import type { MarketingMediaMakeInput } from "@payroll/contract";
 import {
   marketingTalkHeld, marketingTalkUp, marketingTalkVerdict,
   marketingTalkMended, type MarketingTalk, type MarketingTalkSeats,
-  type MarketingTalkShelf, marketingTalkKeeps,
+  type MarketingTalkShelf,
 } from "@payroll/engine/marketing";
 import {
   marketingOk, marketingRefuse, type MarketingStore,
@@ -28,9 +28,6 @@ async function kept(store: MarketingStore, client: string, id: string):
 
 /** Stored as it is, whether new or moved on. */
 async function save(store: MarketingStore, t: MarketingTalk) {
-  // checked outside the transaction, which hides what a step threw
-  const was = await kept(store, t.client, t.id);
-  marketingTalkKeeps(was, t);
   return store.transaction(t.client, async (tx) => {
     const now = await tx.get(t.client, "consult", t.id);
     const w = now.ok ? await tx.replace(t.client, "consult", t, now.version)

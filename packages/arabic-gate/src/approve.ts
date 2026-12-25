@@ -12,6 +12,7 @@ import {
 } from "./protocol";
 import {
   marketingArabicTextHash, type MarketingArabicRecord,
+  type MarketingArabicReview,
 } from "./record";
 import type {
   MarketingArabicFinding, MarketingArabicLine, MarketingToolRun,
@@ -86,7 +87,7 @@ export async function marketingArabicApproved(
   let held: string | undefined;
   const earlier: string[] = [];
   // a ruling lifts a reader once, and sends the text back once
-  const lifted = new Set<ArabicRole>();
+  const lifted = new Map<ArabicRole, MarketingArabicReview>();
   let returned = false;
   for (let n = 0; ; n++) {
     let r;
@@ -117,7 +118,9 @@ export async function marketingArabicApproved(
       // a checker's fault is held by code: no ruling is asked to lift it
       if (!returned && r.round.engineFaults.length === 0) {
         const had = lifted.size;
-        for (const role of await talks.finish(d)) lifted.add(role);
+        for (const role of await talks.finish(d)) {
+          lifted.set(role, r.round.reviews.find((v) => v.role === role)!);
+        }
         // the same text is read again: it takes the round's place
         if (lifted.size > had) {
           rounds.pop();
@@ -171,6 +174,8 @@ export async function marketingArabicApproved(
     drift = next.flatMap((l, i) => marketingRewriteDrift(base[i]!, l));
     earlier.push(...r.faults.map((f) => `[${f.line}] ${f.fault}`));
     lines = next;
+    // a ruling was made on the text before this one
+    lifted.clear();
   }
   // an open talk nobody answered goes up: no word is made for anyone
   if (held !== undefined || await talks.held() !== null) {
