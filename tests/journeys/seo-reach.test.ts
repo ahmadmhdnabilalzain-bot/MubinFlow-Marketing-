@@ -13,10 +13,7 @@ import os from "node:os";
 import path from "node:path";
 import { createServer } from "node:http";
 import { describe, expect, it, vi } from "vitest";
-import arText from "../../org/client-arabic/ar.json";
-import enText from "../../org/client-arabic/en.json";
-import { marketingArabicRecordProblems, marketingArabicTextHash }
-  from "../../packages/arabic-gate/src";
+import { approveSearchArabic, filedGated } from "./approved-search";
 import { runJobs, recordSearchAct, queuedMessages }
   from "../../packages/worker-service/src";
 import { searchViewOf } from "../../apps/web/src/server/search-doors-node";
@@ -41,29 +38,6 @@ const { gated } = vi.hoisted(() => ({ gated: [] as string[] }));
 vi.mock("../../org/client-arabic/gated.json",
   () => ({ default: { gated } }));
 
-/** This test's own records of the search group as it reads now, both
- * tiers, checked by the gate's own rule. The filed records are older
- * than the text and stay as they are. */
-function approveForTest() {
-  type G = Record<string, string | string[]>;
-  const join = (v: string | string[]) => [v].flat().join("");
-  const lines = Object.entries(arText.search as G).map(([k, v]) => ({
-    id: `client.search.${k}`, ar: join(v),
-    en: join((enText.search as G)[k]!) }));
-  const textHash = marketingArabicTextHash(lines);
-  const record = (f: string) => JSON.parse(fs.readFileSync(new URL(
-    `../../org/client-arabic/records/${f}`, import.meta.url), "utf8"));
-  const seat = record("client_search.json");
-  const tools = record("client_search.tools.json");
-  Object.assign(seat, { lines, textHash });
-  seat.rounds.at(-1).textHash = textHash;
-  Object.assign(tools, { lines, textHash, findings: [],
-    tools: tools.tools.map((t: object) => ({ ...t, findings: 0 })) });
-  expect(marketingArabicRecordProblems(seat, lines)).toEqual([]);
-  expect(marketingArabicRecordProblems(tools, lines)).toEqual([]);
-  gated.push("search");
-}
-
 const RULES = { seat: "performance-lead", escalateTo: "creative-director",
   maxReturns: 2 };
 const loopback = (h: string) => h === "127.0.0.1";
@@ -87,10 +61,8 @@ async function localSite() {
 }
 
 const walk = (lang: Lang, approved: boolean) => async () => {
-  const real = JSON.parse(fs.readFileSync(new URL(
-    "../../org/client-arabic/gated.json", import.meta.url), "utf8"));
-  gated.splice(0, gated.length, ...real.gated);
-  if (approved) approveForTest();
+  gated.splice(0, gated.length, ...filedGated());
+  if (approved) approveSearchArabic(gated);
   const story: string[] = [];
   const say = (s: string) => { story.push(`[${lang}] ${s}`); };
   const w = await world();
