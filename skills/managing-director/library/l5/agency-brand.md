@@ -46,8 +46,7 @@ Choose cases by what the next client needs to believe.
    a method does not go in; see
    [client honesty](../../frameworks/client-honesty.md).
 4. AI work stated as it is: what an agent made, what the automated
-   checks confirmed; awards have their own rules
-   ([awards](../../frameworks/synthetic-media-and-awards.md)).
+   checks confirmed.
 5. No other client's data, assets or figures in the page.
 6. Review the case at 12 months: still true? still allowed?
 

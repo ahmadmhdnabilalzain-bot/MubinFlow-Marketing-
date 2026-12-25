@@ -13,7 +13,7 @@ const TOPICS = [
   'story-craft', 'rhetoric-and-rhythm', 'humour',
   'arabic-saj-and-wordplay', 'plain-language-access',
   'defend-and-concede', 'writer-designer-pair',
-  'copy-operations-and-mentoring', 'ghostwriting', 'award-jury-copy',
+  'copy-operations-and-mentoring', 'ghostwriting',
 ];
 const EXAMPLES = ['l8-case-study-najm'];
 const ALL = [...TOPICS, ...EXAMPLES].map((n) => `${D}${n}.md`);
@@ -39,7 +39,8 @@ test('1 the unit\'s remaining sources are listed, dated and cited', () => {
   const body = TOPICS.map((n) => read(`${D}${n}.md`)).join('\n');
   // 9700 and 9701 went with the app-store page (5di)
   for (let id = 9700; id <= 9706; id++) {
-    if (id < 9702) continue;
+    // 9704 and 9705 went with the awards page
+    if (id < 9702 || id === 9704 || id === 9705) continue;
     assert.ok(src.includes(`## S${id}\n`), `S${id} missing`);
     assert.ok(body.includes(`[S${id}]`), `S${id} is never cited`);
   }

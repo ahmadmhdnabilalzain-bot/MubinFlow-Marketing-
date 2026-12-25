@@ -57,9 +57,9 @@ library/l8/writer-designer-pair.md.
 Who approved, which version, when, in writing, saved with the file. File:
 library/l8/copy-operations-and-mentoring.md.
 
-### QL21 [core]: how are Cannes Creative Effectiveness entries weighted?
-25 per cent idea, 25 per cent strategy, 50 per cent impact and results [S9704].
-File: library/l8/award-jury-copy.md.
+### QL21 [core]: what comes before anything else on a case study page?
+Written consent for the name, logo, quote and every figure. File:
+library/l8/website-case-study.md.
 
 ### QL22 [expert]: who approves a ghostwritten byline before release?
 The named executive, in writing, on the final text. File:

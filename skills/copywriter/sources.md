@@ -1046,27 +1046,6 @@
 - tier: P
 - supports: avoid negative contractions, front-load, bullets, sentence
   case, numbered steps for processes, plain English for legal content
-## S9704
-- title: Creative Effectiveness Lions
-- publisher: Cannes Lions
-- url: https://www.canneslions.com/awards/lions/creative-effectiveness
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: judging weights 25 per cent idea, 25 per cent strategy,
-  50 per cent impact and results
-## S9705
-- title: Effie Awards judging overview and entry guide
-- publisher: Effie Worldwide
-- url: https://effie.org/judging/overview
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: nothing confirmed: on 2026-12-24 the site showed a robot check.
-  Lines cite it as [unverified] for: four scoring sections (challenge and
-  objectives, insights and strategy, bringing the idea to life, results); the
-  weights were read in a search summary of the entry guide, not in the guide
-  itself
 ## S9706
 - title: Understanding Success Criterion 3.1.3: Unusual Words
 - publisher: W3C Web Accessibility Initiative

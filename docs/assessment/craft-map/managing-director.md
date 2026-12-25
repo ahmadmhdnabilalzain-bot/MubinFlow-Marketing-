@@ -68,8 +68,8 @@ Topics: 84. Held: 71. Thin: 12. Missing: 1.
 - HELD: Agency brand strategy and own-site, case-study method ( ). Lacks: how
   the agency markets itself: proof, claims rules, case-study consent
   Filled in L5: `managing-director/library/l5/agency-brand.md`
-- HELD: Awards entry rules and AI-work integrity
-  (~frameworks/synthetic-media-and-awards.md)
+- HELD: AI-work integrity
+  (~frameworks/synthetic-media.md)
 
 ### The AI-operated model
 - HELD: Human and agent division of labour (~frameworks/ai-operated-agency.md,
