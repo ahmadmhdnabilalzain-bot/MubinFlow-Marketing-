@@ -2853,3 +2853,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   reports and old walk-through. What was paid stays only in `spend/`. The proof
   is one search of every file for each thing named, by path, by word and by the
   picture's own content, before and after, and on main.
+- 5dp: words between agents are never cut or asked to be short. A manager who
+  decides is shown the client's brief, the client's own words, the work and the
+  whole talk. An agent does not refuse a manager's decision; it may only ask
+  what is unclear, and the manager answers in full. Nothing a later step needs
+  from the client may be missing when payment is asked: the order is on hold,
+  the chat is saved, and the agent says what to come back with. No agent takes
+  an answer for the client. The counts of rounds stay only as the last safety.
+  Every stop without a real reason is a fault to mend.

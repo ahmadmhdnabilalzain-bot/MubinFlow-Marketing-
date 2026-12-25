@@ -1813,6 +1813,15 @@
   "why": "being built; the tests come with it"
  },
  {
+  "id": "5dp",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "why": "being built in three units; a test over every site comes"
+ },
+ {
   "id": "5do",
   "class": "rule",
   "grade": "partial",

@@ -31420,6 +31420,30 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5dp",
+   "source": {
+    "ledger": "5dp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"a staff cannot disagree with his manager\""
+   ],
+   "applies": [
+    "picture",
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Full words, the manager shown everything, no refusal of a ",
+    "ruling. No payment while a must from the client is ",
+    "missing."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

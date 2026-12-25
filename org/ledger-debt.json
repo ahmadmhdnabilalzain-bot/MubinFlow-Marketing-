@@ -1629,6 +1629,20 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dp",
+  "grade": "partial",
+  "unit": "w-full-talks",
+  "plan": [
+   "Full words, the manager shown everything, no refusal of a ruling.",
+   "No payment while a must from the client is missing."
+  ],
+  "files": [
+   "docs/briefs/w-full-talks.md"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5do",
   "grade": "partial",
   "unit": "w-clean-up",

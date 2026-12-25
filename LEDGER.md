@@ -5703,3 +5703,21 @@ The owner's words are in
   runs, reports and old walk-through. What was paid stays only in `spend/`.
   The proof is one search of every file for each thing named, by path, by
   word and by the picture's own content, before and after, and on main.
+- **5dp** (2026-12-25) Owner, on what could stop an order after three rounds:
+  "a staff cannot disagree with his manager"; the managers "already got the
+  whole picture about the brief and the chat history"; a manager's long reply
+  "has to be delivered as it is. It cannot be just summarized or limited";
+  "you need to put blockers where he cannot end the conversation with the
+  client unless he is 100% sure that all what is needed has been taken"; a
+  client who will share it later: "the conversation is saved and it's on
+  hold ... Otherwise, we cannot proceed with the order"; "There's nothing
+  called no usable answer"; missing skill "will be solved later on in the
+  knowledge pool".
+  Rule: words between agents are never cut or asked to be short. A manager
+  who decides is shown the client's brief, the client's own words, the work
+  and the whole talk. An agent does not refuse a manager's decision; it may
+  only ask what is unclear, and the manager answers in full. Nothing a later
+  step needs from the client may be missing when payment is asked: the order
+  is on hold, the chat is saved, and the agent says what to come back with.
+  No agent takes an answer for the client. The counts of rounds stay only as
+  the last safety. Every stop without a real reason is a fault to mend.
