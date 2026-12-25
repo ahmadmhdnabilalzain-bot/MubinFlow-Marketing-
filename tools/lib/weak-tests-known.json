@@ -650,9 +650,6 @@
  "packages/site-audit/tests/browser.test.ts": [
   "every:eba35c6b51"
  ],
- "packages/site-audit/tests/seo-checks.test.ts": [
-  "loop-only:381841fb5e"
- ],
  "packages/site-booking/tests/hours.test.ts": [
   "every:12b72c4a34"
  ],
@@ -1196,10 +1193,6 @@
   "loop-only:1621638717",
   "loop-only:2670a35f9f"
  ],
- "tools/landed-m14.test.mjs": [
-  "loop-only:b6b5fd39bb",
-  "loop-only:bb75f0585b"
- ],
  "tools/landed-m4.test.mjs": [
   "every:cee9119997"
  ],
@@ -1217,7 +1210,6 @@
   "loop-only:f9253e201c"
  ],
  "tools/landed-org-7.test.mjs": [
-  "source-search:4e1000fab9",
   "loop-only:0dadb97adc"
  ],
  "tools/landed-project-manager.test.mjs": [
