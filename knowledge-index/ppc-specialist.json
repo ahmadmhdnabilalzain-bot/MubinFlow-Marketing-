@@ -1851,7 +1851,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4798735423",
+   "hash":"46d89638ab",
    "tags":[
    "read","settings","sources","file","google","invented","planners",
    "assets"
@@ -1933,16 +1933,16 @@
   ]},
   {"file":
    "other-channel-test-brief.md",
-   "hash":"083248e5d3",
+   "hash":"ecafdc9d36",
    "tags":[
    "channel","budget","stop","check","reddit","result","rule","test"
   ],"sections":[
-   [1,1,"Playbook: pick and brief a test on a second-wave channel"],
-   [14,2,"Inputs"],
-   [21,2,"Steps"],
-   [42,2,"Quality gate"],
-   [50,2,"Hand-in"],
-   [55,2,"Choosing"]
+   [1,1,"Playbook: pick and brief a test on another channel"],
+   [13,2,"Inputs"],
+   [20,2,"Steps"],
+   [41,2,"Quality gate"],
+   [49,2,"Hand-in"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "rsa-assets-and-ad-strength.md",
@@ -2005,10 +2005,10 @@
   ]},
   {"file":
    "x-reddit.md",
-   "hash":"010a1e9f36",
+   "hash":"7ec37517d0",
    "tags":[
-   "reddit","targeting","budget","meta","reach","unverified",
-   "conversions","engagement"
+   "reddit","targeting","budget","reach","unverified","conversions",
+   "engagement","events"
   ],"sections":[
    [1,1,"X and Reddit ads: what each is for and how to set it up"],
    [15,2,"X"],

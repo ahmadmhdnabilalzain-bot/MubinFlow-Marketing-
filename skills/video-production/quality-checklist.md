@@ -99,13 +99,3 @@ Deepened 2026-12-14.
   rights and Arabic.
 - Near alternative: plan-scoring.md before shooting, to catch
   problems cheaply; this list is for finished work.
-
-## Judging footage the agent receives
-
-Reject a client's clip, and ask them for another file or generate the
-shot, when: the subject is out of focus at the key moment; faces are in
-shadow; speech is not intelligible without captions; the frame is
-horizontal when vertical was asked; the file is under about 1080p; the
-clip shows a person without a consent form on file. Accept with a note
-when the problem can be fixed in the edit (exposure within a stop, slight
-shake, noise under speech).

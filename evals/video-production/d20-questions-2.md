@@ -115,6 +115,24 @@ File: `quality-checklist.md`
 Expected answer: Plan-scoring before shooting; this list for finished work.
 File: `quality-checklist.md`
 
+### V51
+(S) Speech or product on a phone?
+
+Expected answer: Main 1x camera, locked exposure and focus.
+File: `phone-shooting.md`
+
+### V52
+(E) A product at 50 cm?
+
+Expected answer: Tap focus on the label edge; autofocus hunts.
+File: `phone-shooting.md`
+
+### V53
+(S) A moving subject?
+
+Expected answer: Gimbal or walk with elbows in.
+File: `phone-shooting.md`
+
 ### V54
 (S) A repeated layout with new text?
 
