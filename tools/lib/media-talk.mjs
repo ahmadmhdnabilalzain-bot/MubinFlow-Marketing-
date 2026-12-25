@@ -2,6 +2,7 @@
 // director's judgement of a maker's work is one talk, kept beside the
 // review files. A returned work stays open until the director passes a
 // new version, or the ruling after three returns settles it.
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { judgeTalk, ruledStop, talksAt, upSeats } from './judge-talk.mjs';
@@ -38,6 +39,7 @@ export async function mediaTalk({ a, text, returned, say }) {
   const talk = await judgeTalk(talks, {
     base: `${a.job}/${a.step}/media-review`, channel: 'media-review',
     opener: a.role, answerer: a.maker, event: 'opener',
+    material: () => fileWork(lines, ...a.media),
     about: `Handed over for the ${a.step} judgement: ${files}.`,
     look: async () => ({ settled: !returned, words: lines }),
     up: upSeats(say), save });

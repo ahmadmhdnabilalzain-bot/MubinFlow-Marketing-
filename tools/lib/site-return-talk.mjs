@@ -40,6 +40,7 @@ export async function answerReturns(ctx, facts, { artifact, version,
     await settle(talks, { id: had?.id ?? `${artifact}:${p.id}@v${version}`,
       channel: CHANNEL, opener: p.by, answerer: PRODUCER[artifact],
       about: p.text, answer, handed, read: async () => null,
+      material: () => `${artifact} ${handed}\n${answer}`,
       again: async (_w, t) => (versionOf(t) >= version ? null
         : { event: handed, words: answer }), ...managerOf(ctx, facts),
       save: ctx.save });
@@ -79,7 +80,8 @@ export async function closeReturns(ctx, facts, artifact, envelope) {
     unseen);
   for (const { id } of open()) {
     const t = talks.find((x) => x.id === id);
-    await settle(talks, { id, read: async (now, answer) => {
+    await settle(talks, { id, material: () => JSON.stringify(envelope),
+      read: async (now, answer) => {
       const v = seen(envelope, now);
       return v === 'ask' ? ask(now, answer) : v;
     }, again: async (words, now) => (WAITING.includes(envelope.status) ? null

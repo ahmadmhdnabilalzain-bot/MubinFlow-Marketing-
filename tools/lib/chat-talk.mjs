@@ -53,6 +53,7 @@ export async function replyTalk(o) {
     opener: reviewer, answerer: maker, about: o.points
       .map((p) => p.what).join('; '),
     answer: open ? undefined : o.words, rounds: CHAT_ROUNDS,
+    material: () => text,
     read: (t) => say(reviewer, TALK_FORM.confirm, shown(t), verdict),
     again: async (what) => (await adjust(what)).words,
     rule: (t) => say(t.ruler, TALK_FORM.rule, ruling(t.ruler, shown(t))),

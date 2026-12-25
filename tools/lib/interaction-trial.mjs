@@ -2,6 +2,7 @@
 // frame by frame, and judged by the creative director against the plan
 // and what was opened. A build that fails is looked at again when it is
 // remade; a third failure is ruled by the manager above both.
+import { fileWork } from './ruling-case.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
@@ -137,6 +138,8 @@ export function trialOf(ctx, deps, plan) {
         opener: 'creative-director', answerer: 'web-developer',
         // the built page is a fact of the code, nobody's speech
         about: HANDED, event: 'opener', handed: HANDED, look: look1,
+        material: () => fileWork(`${HANDED} The plan: ${
+          JSON.stringify(plan)}`, file),
         up: talkSeats(ctx, deps), save });
     } catch (e) {
       // only what cannot be read is a page fault; a failed run is not
@@ -156,8 +159,9 @@ export function trialOf(ctx, deps, plan) {
     async close(why) {
       const open = latestTalk(kept?.talks, base);
       if (!open || open.state === 'confirmed') return false;
-      const talk = await raiseNow(kept.talks, open.id, { up: talkSeats(ctx,
-        deps), save: kept.save, fact: `No further page will be generated: ${
+      const talk = await raiseNow(kept.talks, open.id, { up: {
+        ...talkSeats(ctx, deps), material: () => `The page: ${why}` },
+      save: kept.save, fact: `No further page will be generated: ${
         why}` });
       return talk.stands === true;
     },

@@ -2,6 +2,8 @@
 // compares a build and the seat that answers for what it found. A build
 // handed over is a fact on the talk, nobody's words; the comparing seat's
 // own verdict on it is the confirmation. A repair hands over again.
+import { folderWork } from './ruling-case.mjs';
+import path from 'node:path';
 import { fileHeld } from './held-file.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { handed, ready } from './build-ruled.mjs';
@@ -19,6 +21,12 @@ import { withUsage } from './usage.mjs';
 
 export const OPENER = 'creative-director';
 export const MAKER = 'web-developer';
+/** The built pages a comparison is about. */
+const builtOf = (ctx, label) => {
+  const at = buildRecordOf(readOrder(ctx.file))?.rec.buildDir;
+  return folderWork(label, at && path.resolve(path.dirname(ctx.file), at));
+};
+
 /** Signs the concept (LEDGER 5de): its other side where the director who
  * compares is the one faulted. */
 export const SIGNER = 'managing-director';
@@ -87,6 +95,7 @@ async function one(ctx, talks, save, { kind, to, build, entry }) {
     id: open?.id ?? `${kind}/${to}/${entry.record}`,
     channel: CHANNEL, opener: signs ? SIGNER : OPENER, answerer: to,
     event: 'opener',
+    material: () => builtOf(ctx, `${ready(kind, build)} ${entry.holds}`),
     // a talk taken up keeps its question; only a new matter states one
     about: ready(kind, entry.record),
     read: async (_t, answer) => (due(answer) ? judged(answer) : null),
@@ -149,7 +158,8 @@ export async function buildRuled(ctx, kind, fact, left = false) {
     const { say, ...up } = seatsOf(ctx);
     // with a repair left the ruling stays open for the builder's next one
     const act = left && t.to === MAKER ? () => ({ nothing: true }) : undefined;
-    refused(await raiseNow(talks, t.id, { fact, up: { ...up, act }, save }));
+    refused(await raiseNow(talks, t.id, { fact, save,
+      up: { ...up, act, material: () => builtOf(ctx, fact) } }));
   }
   // no build is left: what was ruled not to stand is held
   for (const t of left ? [] : talks.filter((x2) => x2.channel === CHANNEL

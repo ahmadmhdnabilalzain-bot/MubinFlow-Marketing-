@@ -3,6 +3,7 @@
 // mended document. Where the seat above signed instead, the signer who
 // returned it reads it once and says settled or what is still open; after
 // three rounds the manager above both rules, and both confirm having it.
+import { fileWork } from './ruling-case.mjs';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { TALK_FORM } from './gen-loop-talk.mjs';
@@ -42,6 +43,8 @@ function mine(talks, c) {
 }
 
 const spec = (c, id) => ({ id, channel: 'make-return', opener: c.signer,
+  material: () => fileWork(`the document ${c.artifact}`, path.join(
+    dirOf(c.deps.file), 'docs', `${c.artifact}.json`)),
   answerer: c.maker, save: c.file.save, ...upSeats(seatsOf(c), RULE),
   // the maker's mended document is handed over, not spoken
   handedOver: true,

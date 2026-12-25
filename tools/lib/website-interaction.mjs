@@ -213,6 +213,7 @@ async function reviewed(ask, ctx, c, plan, record, { keep, ...which }) {
     // the plan handed over is a fact of code, nobody's speech
     about: `The plan is handed over, to be held to ${P.PASS}.`,
     event: 'opener', look, remake, save: keep,
+    material: () => JSON.stringify(record.plan ?? now),
     // the ruling goes to the director, who makes the plan once more
     up: { ...talkSeats(ask),
       act: ruledRework(() => record.plan, remake, look, keep) } });

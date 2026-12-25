@@ -88,6 +88,7 @@ export async function madeTalk(ctx, faults, make, seats) {
   const act = ruledRemake(ctx, make, seats, reviewer);
   return settle(talks, {
     id, channel: 'make-judge', opener: reviewer, answerer: maker,
+    material: () => ({ text: make.sheet(), files: make.made().files ?? [] }),
     // a talk taken up keeps its question: a made thing not yet read has none
     about: had?.question ?? faults.map((f) => f.what).join('; '),
     read, again,
