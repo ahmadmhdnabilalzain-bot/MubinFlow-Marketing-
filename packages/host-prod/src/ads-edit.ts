@@ -2,12 +2,13 @@
 // checks as our copywriter's words, the reader of claims included, and
 // only before the campaign is made. A change drops the old approval.
 import {
-  ADS_ORDER_STATE, adWordsWhy, GATE, type AdsSearchWords, type AdsState,
+  ADS_ORDER_STATE, adWordsWhy, GATE, signAsWritten, type AdsSearchWords,
+  type AdsState,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import { adsFormStore } from "./ads-form";
 import { marketingAdLanguages } from "@payroll/contract";
-import { panelReadOver } from "./ads-maker";
+import { adSigner, panelReadOver } from "./ads-maker";
 import { readerOf } from "./model-ask";
 import { briefOfBook } from "./social-ports";
 import type { Ask } from "./search-doors";
@@ -20,7 +21,8 @@ export type AdsEdit = (seat: { client: string; name: string },
   Promise<{ ok: true } | { ok: false; why: string }>;
 
 export function editOver(h: ProdHost, rec: AdsRecords,
-  given: Ask | null | undefined): AdsEdit {
+  given: Ask | null | undefined, signing?: Ask | null,
+  briefs = briefOfBook(h)): AdsEdit {
   return async (seat, order, creative, words) => {
     const s = await rec.get<AdsState>(ADS_ORDER_STATE,
       `${seat.client}/${order}`);
@@ -30,7 +32,7 @@ export function editOver(h: ProdHost, rec: AdsRecords,
       why: "the campaign is already made, so its words cannot change" };
     if (!!c.creative.search !== !!words.search) return { ok: false,
       why: "not the words of this ad" };
-    const brief = await briefOfBook(h)(seat.client, order)
+    const brief = await briefs(seat.client, order)
       .catch(() => undefined);
     const form = await adsFormStore(h.db, h.time.iso).read(order);
     if (!form || form.client !== seat.client) {
@@ -51,6 +53,19 @@ export function editOver(h: ProdHost, rec: AdsRecords,
         .join("\n") });
     if (said.verdict !== "clear") return { ok: false,
       why: said.why };
+    // their words are signed too before they can be approved
+    const sign = signing !== undefined ? signing : await readerOf(
+      process.env, { job: "INT-ads-readers", channel: "return",
+        capEnv: "MARKETING_ADS_READ_CAP_USD", service: "paid-social" })
+      .catch(() => null);
+    if (!sign) return { ok: false, why: "your words could not be checked "
+      + "just now; please try again" };
+    const unsigned = await signAsWritten({ records: rec as never,
+      client: seat.client, order, signer: adSigner(sign, briefs),
+      now: h.time.iso }, { ...c.creative,
+      text: { en: words.en, ar: words.ar },
+      ...(words.search ? { search: words.search } : {}) });
+    if (unsigned) return { ok: false, why: unsigned };
     return actOver(rec, h.time.iso(), seat, order,
       { kind: "edit", creative, ...words });
   };

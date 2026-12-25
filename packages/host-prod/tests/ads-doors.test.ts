@@ -4,6 +4,8 @@
 // without a writer; an order with no form record is a named hold; no
 // reply is made without a confirmed brief; the client's acts carry the
 // sign-in's own client. Recorded stand-ins only: no real ad account.
+import { signShown } from
+  "../../worker-service/tests/ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import {
   ADS_ORDERS, memoryRecords, openAdsOrder, queuedMessages,
@@ -132,6 +134,8 @@ describe("the client's acts", () => {
       await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
         built: {}, creatives: { "cr-meta": { rounds: 0, status: "shown",
           creative: { id: "cr-meta", platform: "meta", text } } } });
+      await signShown(records, CLIENT, ORDER,
+        { id: "cr-meta", platform: "meta", text });
       const a = { kind: "approve-creative" as const, creative: "cr-meta",
         shown: adMark({ id: "cr-meta", platform: "meta", text }, 0) };
       expect(await actAds(h, seat, ORDER, a)).toEqual({ ok: true });
@@ -238,6 +242,8 @@ describe("the page's door over any records (the screens' walk)", () => {
     await records.put("ads-order", `${CLIENT}/${ORDER}`, { seenActs: [],
       built: {}, creatives: { "cr-meta": { rounds: 1, status: "shown",
         creative: { id: "cr-meta", platform: "meta", text } } } });
+    await signShown(records, CLIENT, ORDER,
+      { id: "cr-meta", platform: "meta", text });
     expect(await actOver(records, at, seat, ORDER, a)).toEqual({ ok: true });
     expect(await actOver(records, at, { client: "another", name: "X" },
       ORDER, a)).toEqual({ ok: false, why: "no such order" });

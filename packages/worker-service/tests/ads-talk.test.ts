@@ -1,6 +1,7 @@
 // The ad-reading talk: a point the reader raises goes to the writer, and
 // only the reader's pass on the rewrite confirms it. Runs the real
 // preview door with stand-in seats; no paid call.
+import { yesSigner } from "./ads-sign-kit";
 import { describe, expect, it } from "vitest";
 import { GATE, preflightMaker, type PanelRead } from "../src/ads-preflight";
 import { ADS_TALKS, type AdsTalks } from "../src/ads-talk";
@@ -41,7 +42,7 @@ function door(versions: string[], read: PanelRead) {
     async (_c, _o, _p, change) => {
       if (change) notes.push(`${change.from}: ${change.note}`);
       return [ad(versions[Math.min(notes.length, versions.length - 1)]!)];
-    }, read, () => START), () => START);
+    }, read, yesSigner, () => START), () => START);
   const talks = async () => (await r.records.get<AdsTalks>(ADS_TALKS,
     `${C}/${ORDER}/${PLAN.id}`))?.talks ?? [];
   return { r, notes, preview, talks };

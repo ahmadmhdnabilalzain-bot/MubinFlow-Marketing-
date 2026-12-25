@@ -5,6 +5,7 @@
 // models, so the words say so, and a reader that is unsure, stops or
 // fails counts as no. The creative model is a recorded stand-in (4sm);
 // nothing here judges a picture (4tr) or reaches an ad account (4uo).
+import { signedAds, type AdsSigner } from "./ads-signature";
 import { createHash } from "node:crypto";
 import type { MarketingTalk } from "@payroll/engine/marketing";
 import type { AdsCreative, AdsPlatform } from "./ads-ports";
@@ -154,8 +155,8 @@ function once(read: PanelRead): PanelRead {
  * the advice is kept (and mailed once, beside the preview mail), and the
  * ads come back best first. */
 export function preflightMaker(e: Env, inner: CreativeMaker,
-  reader: PanelRead, now: () => string = () => new Date().toISOString()):
-  CreativeMaker {
+  reader: PanelRead, signer: AdsSigner,
+  now: () => string = () => new Date().toISOString()): CreativeMaker {
   return async (client, order, plan, change) => {
     // the cost of each reading is counted where it was first made
     let cost = 0;
@@ -172,13 +173,16 @@ export function preflightMaker(e: Env, inner: CreativeMaker,
       order, plan, write: inner, read, now,
       key: `${client}/${order}/${plan.id}${of}` },
     () => inner(client, order, plan, change));
-    const advice = { ...await preflight(read, made, plan.id, now(), talks,
+    // the signature comes after the reader and before the client is asked
+    const signed = await signedAds({ records: e.records, client, order,
+      plan, signer, now, write: inner }, made);
+    const advice = { ...await preflight(read, signed, plan.id, now(), talks,
       shown),
       costMicros: cost };
     await e.records.put(ADVICE, `${client}/${order}/${plan.id}`, advice);
     await queueClientMessage(e, { client, kind: "stage", at: advice.at,
       key: `ads-preview/${order}/${plan.id}/advice`, ...adviceWords(advice) });
-    return inAdviceOrder(made, advice);
+    return inAdviceOrder(signed, advice);
   };
 }
 

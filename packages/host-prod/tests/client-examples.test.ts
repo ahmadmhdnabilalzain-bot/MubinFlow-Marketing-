@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { adsMaker } from "../src/ads-maker";
 import { searchDoors } from "../src/search-doors";
 import { sheetOfIntake } from "../src/logo-host";
+import { adSigner } from "../src/ads-maker";
 import { profileDoors, profiled, profileRecords }
   from "../src/client-profile";
 import { CLIENT, freshDb, host } from "./kit";
@@ -107,6 +108,26 @@ describe("a stored answer reaches the logo design calls", () => {
     if (!made.ok) throw new Error(made.missing.join());
     expect((made.brief as { clientExamples?: string }).clientExamples)
       .toMatch(/Atlas Jewellers.*the slow pictures/);
+    await h.close();
+  }, 60_000);
+});
+
+// the ad's signer is asked on the client's own brief, not the signed one
+describe("the creative director who signs an ad", () => {
+  it("reads the examples: never copied, ours above", async () => {
+    const h = await world("paid-social", NAMED);
+    const seen: string[] = [];
+    const signer = adSigner(async (a) => {
+      seen.push(`${a.role}\n${a.system}\n${a.task}`);
+      return '{"verdict":"clear","why":"ours is above"}';
+    }, async (c, o) => await profiled(profileRecords(h), h.ports.store, c,
+      { business: "Demo", sector: "cafe", goals: "g", tone: "warm",
+        languages: ["en"] }, o) as never);
+    await signer.read("creative-director")({ role: "creative-director",
+      question: "Sign it?", material: await signer.about(CLIENT, "o1") });
+    expect(seen[0]).toMatch(/^creative-director/);
+    for (const words of ["Atlas Jewellers", "the slow pictures",
+      "is ours above"]) expect(seen[0]).toContain(words);
     await h.close();
   }, 60_000);
 });

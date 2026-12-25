@@ -43,7 +43,9 @@ import { metaCampaignPort, type MetaAdsDeps } from "./ads-ports-meta";
 import {
   briefGated, regulated, replyFactsOf, repliesStep, type Step,
 } from "./ads-replies-door";
-import { adsMaker, panelReadOver, preflightedMaker } from "./ads-maker";
+import {
+  adSigner, adsMaker, panelReadOver, preflightedMaker,
+} from "./ads-maker";
 import { pgRecords } from "./kv";
 import { askOf, decideOf, readerOf } from "./model-ask";
 import { bidderOf } from "./ads-bidder";
@@ -62,6 +64,8 @@ export type AdsSeams = { http?: Http;
   /** The model doors of the creative maker and its blind readers; none
    * is a named hold (WLA-01), never canned text. */
   ask?: Ask | null; read?: Ask | null;
+  /** The creative director's door (the ad's signature). */
+  sign?: Ask | null;
   /** The weekly listening digest, the catalogue ads and the comment
    * crisis watch (WLA-03): each runs only with its door. */
   listen?: ListenDeps; commerce?: JobPorts["adsCommerce"];
@@ -248,12 +252,15 @@ Promise<CreativeMaker> {
     { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
       channel: "reader-panel", service: "paid-social" })
     .catch(() => null);
+  const sign = s.sign !== undefined ? s.sign : await readerOf(process.env,
+    { job: "INT-ads-readers", capEnv: "MARKETING_ADS_READ_CAP_USD",
+      channel: "return", service: "paid-social" }).catch(() => null);
   const forms = adsFormStore(h.db, h.time.iso);
   const assets = clientAssets(h);
-  return preflightedMaker(e, adsMaker({ ask, brief: briefOfBook(h),
-    media: assets.media,
+  const brief = briefOfBook(h);
+  return preflightedMaker(e, adsMaker({ ask, brief, media: assets.media,
     form: (o) => forms.read(o) }), read ? panelReadOver(read) : null,
-  h.time.iso);
+  adSigner(sign, brief), h.time.iso);
 }
 
 /** The client's signed-in lift of a comment alarm: written under the
@@ -362,7 +369,7 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ...(s.listen ? { adsListen: s.listen } : {}),
     ...(s.commerce ? { adsCommerce: s.commerce } : {}),
     adsCrisis: s.crisis ?? crisisDoors(h, ports) };
-  const edit = editOver(h, rec, s.read);
+  const edit = editOver(h, rec, s.read, s.sign);
   return { ports, watch, env, step: repliesStep(h, ports), jobs, edit };
 }
 
