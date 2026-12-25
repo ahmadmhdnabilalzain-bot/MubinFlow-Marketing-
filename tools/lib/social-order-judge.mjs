@@ -17,7 +17,7 @@ import { withPiece } from './action-steps.mjs';
 import { inRuleStep } from './rule-binding.mjs';
 import { isFilm } from './social-film.mjs';
 import { LATER, settle } from './talks.mjs';
-import { bossTalk, nextTalkId } from './talk-seat.mjs';
+import { bossTalk, nextTalkId, readBy } from './talk-seat.mjs';
 
 /** The reader's turn on a version: its own replies, as they came. With
  * none (only our checks spoke) it has not acted, and the talk waits. */
@@ -169,7 +169,13 @@ export function judgingDoors(k) {
       channel: 'stranger-buyer', opener: 'creative-director',
       answerer: 'copywriter', event: 'answerer',
       about: `Piece ${id} was handed to the reader.`, answer: words(), save,
-      read: async () => readerVerdict(view()),
+      // taken with no buyer reading: the director says so itself (5df)
+      read: async () => {
+        const { why, cold, read } = view();
+        return why.length || cold.length || read ? readerVerdict(view())
+          : readBy(talkSay(c, o), 'creative-director', words(),
+            'stranger-buyer');
+      },
       again: async (said) => {
         const faulted = view().why.length || view().cold.length;
         await redo(faulted ? undefined : said);

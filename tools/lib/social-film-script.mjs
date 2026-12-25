@@ -223,7 +223,8 @@ async function ruledOn(a, ruling) {
       ? `${asks}\nTurned away: ${why.join('; ')}.` : asks);
     if (!why.length) return ruling;
   }
-  throw new Error(`the ruled script breaks ${why.join('; ')}: it is held`);
+  throw new Error('the film-script ruling is not carried out: the ruled '
+    + `script breaks ${why.join('; ')}: it is held`);
 }
 
 /** The director's reading: the buyer's faults where the buyer read it,
