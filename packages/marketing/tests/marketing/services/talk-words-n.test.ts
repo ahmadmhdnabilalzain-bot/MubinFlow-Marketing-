@@ -78,7 +78,8 @@ describe("attempt-judge talk words", () => {
       { words: "Warm enough to use." })));
     const t = await talkOf(r as never, id);
     expect(t.state).toBe("confirmed");
-    expect(t.turns!.slice(1).map((x) => x.text)).toEqual(
+    expect(t.turns!.slice(1).filter((x) => x.kind !== "event")
+      .map((x) => x.text)).toEqual(
       ["I warmed the light in the prompt.", "Warm enough to use."]);
   });
 });

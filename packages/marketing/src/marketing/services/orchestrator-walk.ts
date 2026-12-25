@@ -156,7 +156,8 @@ export async function marketingCollect(e: MarketingWalkEnv, client: string,
   period: string): Promise<number> {
   // nothing running: no run to take up, and no lease to take
   const open = await e.ports.store.list(client, "task",
-    (x) => x.state === "running" && x.period === period);
+    (x) => x.state === "running"
+      && (x.period === period || x.artifact === "consult"));
   if (!open.ok || open.records.length === 0) return 0;
   const holder = `${e.owner}:${crypto.randomUUID()}`;
   const lease = await e.ports.store.acquireRunLease(e.deps.run, client,

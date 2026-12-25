@@ -75,6 +75,8 @@
     "packages/marketing/src/marketing/services/orchestrator-tasks.ts",
     "packages/marketing/src/marketing/services/orchestrator-run.ts",
     "tools/lib/hand-over.mjs",
+    "tools/lib/site-used.mjs",
+    "tools/lib/draft-say.mjs",
     "packages/marketing/src/marketing/services/toolhost-docs-read.ts"
    ]
   },

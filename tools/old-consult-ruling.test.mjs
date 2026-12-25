@@ -142,7 +142,24 @@ for (const [name, opts, seat] of [['a lost asker task', { lost: true }],
     assert.equal(t.tasks, 1);
     assert.ok(t.talks[0].question.includes(ID));
     assert.ok(t.talks[0].question.includes('o-next'));
-    assert.equal(t.talks[0].noHold, true);
+    // the alarm holds: its talk names no job, so it holds every order
+    assert.match(await held(store, J1), new RegExp(t.talks[0].id));
+    assert.match(await held(store, J2), new RegExp(t.talks[0].id));
     assert.equal((await anew(store)).length, seat ? 0 : 1);
   });
 }
+
+test('told later when there was no period to make the task in', async () => {
+  const { marketingTalkStuck } = await at(
+    'marketing/src/marketing/services/talks-alarm.ts');
+  const { store } = await world('open', { lost: true });
+  const tasks = async () => (await store.list(C, 'task',
+    (t) => t.agent === 'operations-manager')).records.length;
+  const say = (period) => marketingTalkStuck(store, C, ID,
+    'Talk holds delivery.', { now: NOW, period });
+  await say(undefined);
+  assert.equal(await tasks(), 0);
+  await say('2026-12-21-31d');
+  await say('2026-12-21-31d');
+  assert.equal(await tasks(), 1);
+});
