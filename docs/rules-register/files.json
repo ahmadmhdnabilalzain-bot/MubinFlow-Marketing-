@@ -14495,36 +14495,6 @@
    ]
   },
   {
-   "id": "org/client-arabic/held.json",
-   "rules": 36,
-   "kinds": "all",
-   "words": [
-    "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok \","
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/guide.test.ts",
-    "packages/contract/tests/marketing-client-arabic.test.ts"
-   ]
-  },
-  {
-   "id": "org/client-arabic/held.json",
-   "rules": 36,
-   "kinds": "all",
-   "words": [
-    "\"store: group, then key. English only, never Arabic ",
-    "letters.\" ⏎ \"The least your budget must give each ",
-    "platform: TikTok \","
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/brand-kit/tests/guide.test.ts",
-    "packages/contract/tests/marketing-client-arabic.test.ts"
-   ]
-  },
-  {
    "id": "org/client-arabic/lines.ts",
    "rules": 2,
    "kinds": "all",
@@ -35159,6 +35129,21 @@
    "words": [
     "// org/services.json and the lifecycle, never a list kept ",
     "here; the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-watch.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the meter's own words go to the door, never to the ",
+    "model"
    ],
    "check": "review",
    "reasonKey": "guidance",

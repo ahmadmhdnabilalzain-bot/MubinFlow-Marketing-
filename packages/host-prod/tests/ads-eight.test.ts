@@ -6,6 +6,9 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { describe, expect, it, vi } from "vitest";
+import {
+  doorSession, type ModelSession,
+} from "@payroll/marketing-runner";
 import type { ProdHost } from "../src/build";
 import {
   marketingAdsFormFields, parseMarketingAdsForm,
@@ -72,8 +75,15 @@ async function giveLogo(h: ProdHost) {
   if (!kept.ok) throw new Error(kept.message);
 }
 
+/** The model the mail reader asks: a stand-in behind the real door. */
+const reader: ModelSession = { run: async (r) => {
+  await r.dispatch("reading", { ok: true, lost: false, reason: "" });
+  return { reason: "end_turn", costMicros: 0, turns: 1, usage: {} } as never;
+} };
+
 async function world(x: string) {
   seen.length = 0;
+  vi.stubEnv("MF_JOBS_ROOT", mkdtempSync(path.join(tmpdir(), "ad-jobs-")));
   const sent: Sent[] = [];
   const zernio = async (r: { method: string; url: string;
     body?: string }) => {
@@ -96,7 +106,7 @@ async function world(x: string) {
   const r = await buildHost(cfg, { db: await freshDb(),
     env: { ...ENV, G_ID: "app-id-000001", G_SECRET: "app-secret-0001" },
     now: hand(), migrate: true,
-    mailReader: async () => ({ ok: true, reason: "" }),
+    session: doorSession(reader, { estimateUsd: 0.12 }),
     http: { threads, "google-ads": google } } as never);
   if (!r.ok) throw new Error(r.message);
   const h = r.host;

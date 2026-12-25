@@ -4,9 +4,10 @@ npx vitest run tests/ads-eight --reporter=verbose
 
 Real: the host, its form store, checks, order machine, ad maker's checks
 and campaign writers. Stood in: the model's answers, the outside network
-(Zernio, Google, YouTube's look-up), the mail reader, the linked
-accounts (Google's is linked through its own sign-in). No live call, no
-paid call. So this shows what would be sent, not that a platform takes it.
+(Zernio, Google, YouTube's look-up), the linked accounts (Google's is
+linked through its own sign-in). The mail reader and the usage door are
+real, with a stand-in model. No live call, no paid call. So this shows
+what would be sent, not that a platform takes it.
 
 ✓ tests/ads-eight.test.ts > the eight platforms sold > meta: form to a paused campaign
 ✓ tests/ads-eight.test.ts > the eight platforms sold > tiktok: form to a paused campaign
@@ -28,3 +29,7 @@ Connector for each platform in the real host:
   connectors.google-ads is on with the app's credentials and the client
   has signed in: off as shipped, so it waits for launch.
 - pinterest, microsoft: not sold, refused at the form.
+
+The mail that states a sum (tests/mail-reader-door.test.ts, same run
+day): read under INT-mail-<client> with the seat and service of the mail,
+for every kind of mail key; a mail with no number is refused by name.
