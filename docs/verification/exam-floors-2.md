@@ -1,13 +1,5 @@
 # Exam floors: questions gone, part 2
 
-## compliance/f5-questions: 10 to 7
-
-- page left: sms-sender-ids-and-opt-out.md: F5-1, F5-2, F5-3
-
-## compliance/questions: 42 to 40
-
-- influencers and creators are not sold (5di): Q8, Q17
-
 ## compositor/d12-questions-2: 30 to 0
 
 - the compositor agent left: CD19, CD20, CD21, CD22, CD23, CD24, CD25, CD26,
@@ -253,3 +245,15 @@
 - the crm-email-specialist agent left: D43-Q1, D43-Q2, D43-Q3, D43-Q4, D43-Q5,
   D43-Q6, D43-Q7, D43-Q8, D43-Q9, D43-Q10, D43-Q11, D43-Q12, D43-Q13, D43-Q14,
   D43-Q15, D43-Q16, D43-Q17, D43-Q18, D43-Q19, D43-Q20, D43-Q21
+
+## crm-email-specialist/d60-questions: 30 to 0
+
+- the crm-email-specialist agent left: D60-Q1, D60-Q2, D60-Q3, D60-Q4, D60-Q5,
+  D60-Q6, D60-Q7, D60-Q8, D60-Q9, D60-Q10, D60-Q11, D60-Q12, D60-Q13, D60-Q14,
+  D60-Q15, D60-Q16, D60-Q17, D60-Q18, D60-Q19, D60-Q20, D60-Q21, D60-Q22,
+  D60-Q23, D60-Q24, D60-Q25, D60-Q26, D60-Q27, D60-Q28, D60-Q29, D60-Q30
+
+## crm-email-specialist/d82-questions: 9 to 0
+
+- the crm-email-specialist agent left: Q801, Q802, Q803, Q804, Q805, Q806,
+  Q807, Q808, Q809

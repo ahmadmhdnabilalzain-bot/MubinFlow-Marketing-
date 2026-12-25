@@ -1,20 +1,5 @@
 # Exam floors: questions gone, part 4
 
-## film-editor/d30-questions: 39 to 38
-
-- same question, wording follows the page (no human seats, no Remotion): D2,
-  D8, D20
-- same question, key follows the reworded page (no lip-sync pass): D17, D33
-- page left: cut-creator-style.md: D30
-- page left: cinema-master-route.md: D31
-- no After Effects seat (4bv); same question, answer is our agents: D34
-
-## film-editor/d48-questions: 28 to 25
-
-- Remotion left; the question now says so: D25
-- Remotion licence terms left with Remotion (code-rendered video is
-  HyperFrames): D26, D27, D28
-
 ## film-editor/questions-bar: 14 to 13
 
 - page left: same-day-event-edit.md: Q10
@@ -258,3 +243,19 @@
 ## operations-manager/g12-questions: 33 to 32
 
 - page left: uae-hr-admin.md: QG29, QG30
+
+## operations-manager/questions-bar: 28 to 21
+
+- page left: hiring-onboarding.md: Q1, Q2, Q3, Q4, Q20, Q21
+- page left: confirm-resources.md: Q23
+
+## out-of-home/d26-questions-2: 14 to 0
+
+- the out-of-home agent left: Q37, Q38, Q39, Q40, Q41, Q42, Q43, Q44, Q45,
+  Q46, Q47, Q48, Q49, Q50
+
+## out-of-home/d26-questions: 36 to 0
+
+- the out-of-home agent left: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10, Q11,
+  Q12, Q13, Q14, Q15, Q16, Q17, Q18, Q19, Q20, Q21, Q22, Q23, Q24, Q25, Q26,
+  Q27, Q28, Q29, Q30, Q31, Q32, Q33, Q34, Q35, Q36
