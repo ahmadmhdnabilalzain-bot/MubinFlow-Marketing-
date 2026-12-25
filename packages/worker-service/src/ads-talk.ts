@@ -11,6 +11,7 @@ import {
 import {
   GATE, readCreative, type PanelRead, type Read,
 } from "./ads-preflight";
+import { marketingToldCut } from "@payroll/marketing/marketing";
 import type { AdsCreative, AdsPlan } from "./ads-ports";
 import type { CreativeMaker } from "./ads-preview";
 import type { JobEnv } from "./jobs";
@@ -18,7 +19,7 @@ import type { JobEnv } from "./jobs";
 export const ADS_TALKS = "ads-talk";
 const READER = "quality-reviewer", WRITER = "copywriter";
 /** The most a turn of a talk holds. */
-const cut = (s: string) => s.slice(0, 600) || "no words";
+const cut = (s: string) => marketingToldCut(s, 600) || "no words";
 
 export type AdsTalks = { creatives: AdsCreative[];
   talks: MarketingTalk[] };

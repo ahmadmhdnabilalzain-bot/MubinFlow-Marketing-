@@ -69,6 +69,9 @@
     "packages/marketing/src/marketing/services/toolhost-review.ts",
     "packages/marketing/src/marketing/services/talks-b.ts",
     "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-b.test.ts"
    ]
   },
   {
@@ -83,7 +86,11 @@
     "packages/marketing/src/marketing/services/toolhost-review.ts",
     "packages/marketing/src/marketing/services/talks-b.ts",
     "packages/marketing/src/marketing/services/toolhost-docs.ts"
-   ]
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-b.test.ts"
+   ],
+   "rounds": 0
   },
   {
    "id": "return",
@@ -97,6 +104,9 @@
     "packages/marketing/src/marketing/services/revisions.ts",
     "packages/marketing/src/marketing/services/talks-b.ts",
     "packages/marketing/src/marketing/services/toolhost-docs.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-b.test.ts"
    ]
   },
   {
@@ -111,6 +121,9 @@
     "packages/marketing/src/marketing/services/toolhost-meeting.ts",
     "packages/marketing/src/marketing/services/meeting-state.ts",
     "packages/marketing/src/marketing/services/orchestrator-meeting.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -123,6 +136,9 @@
    "confirm": "the owner reports done and the chair confirms",
    "sites": [
     "packages/marketing/src/marketing/services/toolhost-meeting-close.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -142,6 +158,9 @@
     "packages/runner/src/council-member.ts",
     "packages/runner/src/council-members.ts",
     "packages/marketing/src/marketing/services/talks-c.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-c.test.ts"
    ]
   },
   {
@@ -159,6 +178,9 @@
     "packages/marketing/src/marketing/services/floor-guide-rehearse.ts",
     "packages/marketing/src/marketing/services/floor-guide-pre.ts",
     "packages/marketing/src/marketing/services/floor-guide-talks.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-d.test.ts"
    ]
   },
   {
@@ -174,6 +196,9 @@
     "packages/host-prod/src/team-decide-step.ts",
     "packages/host-prod/src/team-talk.ts",
     "packages/marketing/src/marketing/services/talks-d.ts"
+   ],
+   "probe": [
+    "packages/marketing/tests/marketing/services/talk-probes-d.test.ts"
    ]
   },
   {

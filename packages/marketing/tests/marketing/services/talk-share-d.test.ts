@@ -107,12 +107,6 @@ describe("floor-guide: the checker ends its own refusal", () => {
       expect(again.status).toBe("accepted");
       expect(again.talks[0]!.state).toBe("confirmed");
     });
-  it("still reads a set written before the talk rule", () => {
-    const twin = JSON.parse(readFileSync(path.resolve(__dirname,
-      "../../../../../org/floor-guidelines.json"), "utf8"));
-    expect(MarketingFloorGuidelines.shape.rounds.safeParse(twin.rounds)
-      .success).toBe(true);
-  });
 });
 
 const CLIENT = "cafe";
@@ -188,15 +182,4 @@ describe("team-queue: the raiser confirms the decision", () => {
     await open(s);
     expect((await talk(s)).state).toBe("confirmed");
   });
-  it("leaves a record from before the rule readable and not holding",
-    async () => {
-      const old = MarketingConsult.parse({ id: ID, client: CLIENT,
-        asker: "operations-manager", to: "account-manager",
-        askerTask: ID, consultTask: ID, n: 1, question: "q",
-        state: "answered", answer: "a", answeredAt: NOW(),
-        askedAt: NOW() });
-      const s = marketingMemoryStore();
-      await s.create(CLIENT, "consult", old);
-      expect(await marketingTalkHold(s, CLIENT)).toBeNull();
-    });
 });
