@@ -90,6 +90,12 @@
    "add": true,
    "web": true,
    "actions": ["web-copy", "arabic-wording"]},
+  "arabic-talk": {
+   "does": "call",
+   "artefact": "words",
+   "add": true,
+   "web": true,
+   "actions": ["web-copy", "arabic-wording"]},
   "brand-sheet": {
    "does": "call",
    "artefact": "words",
@@ -391,6 +397,7 @@
   ["^(sheet-(sample|lines)|arabic-brand-sheet)(-|$)", "brand-sheet"],
   ["^arabic-headlines", "arabic-headlines"],
   ["^gloss-", "gloss"],
+  ["^arabic-talk-", "arabic-talk"],
   ["^legal-", "legal-pages"],
   ["^concept-(create|edit)", "concept-new"],
   ["^concept-(fresh|bench)", "concept-judge"],
