@@ -8,8 +8,9 @@ management service (4uo).
 
 A client wants posts to produce leads or orders: a shop on Instagram,
 a catalogue, a "comment a word to get the link" mechanic, a WhatsApp
-flow. Craft owners: WhatsApp and DM flow design is in the
-crm-email pack (WhatsApp marketing); store and checkout are
+flow. Craft owners: DM limits are in
+[DM platform limits](../frameworks/dm-platform-limits.md);
+store and checkout are
 in the [ecommerce pack](../../ecommerce/SKILL.md) where held;
 comments and inbox rules are in the community pack. You own the
 offer, the content that triggers it, the route and

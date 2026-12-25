@@ -38,8 +38,8 @@ widest; the lost evening slot costs less than a blocked sender ID.
 
 WhatsApp price and category changes (service messages charged after
 1,000 a month from 1 October 2026, a new category, new rates from
-1 January 2027) are priced in the crm-email pack's cost model, not
-here; check it before quoting any send cost.
+1 January 2027) are priced on Meta's rate card, not here; check it
+before quoting any send cost.
 
 ## Traps
 

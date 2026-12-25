@@ -155,7 +155,7 @@ specification, RFC 9989 (May 2026) [S31200].
   - Verbatim: "the overriding URI MUST use the same destination host
     from the first step" [S40305].
 - Report fields (SPF scope, alignment values) and how to read a
-  report: the crm-email pack's `dmarc-reports` framework.
+  report: the web-developer pack's `dmarc-reports` framework.
 - The standard is now RFC 9989, a Standards Track RFC that replaces
   RFC 7489; the big mailbox providers' sender rules are what make it
   binding in practice [S31200] [S5617]. Full rules, strict alignment

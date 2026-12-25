@@ -213,6 +213,11 @@ Frameworks:
   [auto-fix limits](frameworks/auto-fix-limits.md): a live change.
 - [Colour modes](frameworks/colour-modes-and-status.md): dark mode, error red;
   [scroll and frames](frameworks/scroll-and-frame-budgets.md): jank, traces.
+- [Mail authentication](frameworks/email-authentication.md): read when
+  order or form mail bounces; [DMARC reports](frameworks/dmarc-reports.md),
+  [staged policy](frameworks/dmarc-rollout-and-reports.md),
+  [bounce codes](frameworks/rejection-codes.md),
+  [inbox logo](frameworks/bimi-records.md).
 Templates, examples, checklists, reference:
 - [Build](templates/landing-page-build.md), [QA](templates/qa-report.md),
   [assessment](templates/assessment-website.md): templates to write.
