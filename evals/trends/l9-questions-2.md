@@ -192,7 +192,7 @@ Expected: Boost the working post; a new advert loses the post's social
 
 File: library/l9/trend-formats-and-paid.md
 
-### Q50 (selection, expert)
+### Q50 (expert)
 A meme is in irony or residue and the client wants their own version. Skip
 or make it, and what is checked first on any meme from a film or song?
 
