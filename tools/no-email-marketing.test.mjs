@@ -1,7 +1,6 @@
 // LEDGER 4uf: no email marketing, ever. The email-and-messaging service
-// is gone, the campaign sender (connect-email) is wired to no order
-// kind or runner step, and the outbox sends only to an order's own
-// contact. Planted faults prove each check can fail.
+// is gone, no campaign sender exists to wire, and the outbox sends only
+// to an order's own contact. Planted faults prove each check can fail.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -18,7 +17,7 @@ const MAIL = 'packages/host-prod/src/runner-mail.ts';
 test('there is no email-and-messaging service or email artefact',
   () => { assert.deepEqual(servicesProblems(services), []); });
 
-test('the campaign sender is wired to no order kind or runner step', () => {
+test('no file names a campaign sender or a bulk step', () => {
   assert.deepEqual(wiringProblems(files), []);
   assert.ok(Object.keys(files).length > 100, 'the scan reads the source');
 });

@@ -39,8 +39,9 @@ describe("the host's report names every part", () => {
     expect(by["media:studio"]!.state).toBe("on");
     expect(by["vendor:model"]!.state).toBe("off");
     expect(by["finishing:draft"]!.state).toBe("on");
-    for (const id of ["vendor:google", "vendor:public-provider",
-      "email", "whatsapp"]) expect(by[id]!.state).toBe("off");
+    for (const id of ["vendor:google", "vendor:public-provider"]) {
+      expect(by[id]!.state).toBe("off");
+    }
     expect(by["payments"]!.state).toBe("on");
     await h.close();
   });

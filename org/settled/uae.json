@@ -73,9 +73,7 @@
   "names only 07:00 to 21:00; should also carry the agency default"],
   [
   "packages/engine/src/marketing/preflight-consent.ts:98-99",
-  "holds only outside 07:00 to 21:00; should apply the agency default"],
-  ["packages/connect-whatsapp/src/types.ts:85", "default 09:00 to 18:00"],
-  ["packages/connect-email/src/hours.ts:20", "default 09:00 to 18:00"]]},
+  "holds only outside 07:00 to 21:00; should apply the agency default"]]},
   {
   "question": ["In Ramadan, when are offers released?"],
   "answer": [
