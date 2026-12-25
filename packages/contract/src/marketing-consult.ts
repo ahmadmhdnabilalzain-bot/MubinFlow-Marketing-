@@ -132,6 +132,10 @@ export const MarketingConsult = z.strictObject({
   choice: z.number().int().min(0).optional(),
   askedAt: Timestamp,
   answeredAt: Timestamp.optional(),
+  /** Of an old record: the seats it named that no roster holds, as they
+   * were stored. A roster seat stands in their place above. */
+  was: z.strictObject({ asker: text(1, 120), to: text(1, 120) })
+    .partial().optional(),
 }).superRefine((c, ctx) => {
   const done = c.state !== "open";
   const has = c.answer !== undefined && c.answeredAt !== undefined;
