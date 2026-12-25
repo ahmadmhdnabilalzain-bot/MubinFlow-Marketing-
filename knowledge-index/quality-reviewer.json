@@ -1448,7 +1448,7 @@
   ]},
   {"file":
    "platform-policy-rows.md",
-   "hash":"6772ab5476",
+   "hash":"f04ef25a97",
    "tags":[
    "read","page","areas","policy","platform","compliance","content",
    "review"
@@ -1621,7 +1621,7 @@
   ]},
   {"file":
    "check-contact-points.md",
-   "hash":"df29cdc2ca",
+   "hash":"692f809db5",
    "tags":[
    "string","numbers","link","phone","test","contacting","export","sheet"
   ],"sections":[
@@ -1716,9 +1716,9 @@
   ]},
   {"file":
    "label-the-piece.md",
-   "hash":"72e01d46d7",
+   "hash":"b57979dbba",
    "tags":[
-   "piece","label","rule","platform","read","pages","record","every"
+   "piece","label","platform","rule","pages","read","record","every"
   ],"sections":[
    [1,1,"Label the piece"],
    [8,2,"Trigger"],
@@ -1730,8 +1730,8 @@
    [101,2,"Failure modes"],
    [111,2,"Effort"],
    [120,2,"Choosing"],
-   [134,2,"Traps"],
-   [141,2,"Platform rule pages read on 2026-12-14"]
+   [133,2,"Traps"],
+   [140,2,"Platform rule pages read on 2026-12-14"]
   ]},
   {"file":
    "review-a-page-film.md",
@@ -1900,7 +1900,7 @@
  {"dir":"templates","files":[
   {"file":
    "disclosure-record.md",
-   "hash":"1c2c2b0d32",
+   "hash":"62af09d4f6",
    "tags":[
    "record","date","read","client","page","version","file","line"
   ],"sections":[

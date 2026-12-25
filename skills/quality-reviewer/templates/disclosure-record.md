@@ -15,7 +15,7 @@ the sign-off. Write each field; a blank field is
 - Author: `quality-reviewer`
 - Status: draft | in review | superseded
 - Piece: id and title; kind picture | film | voice | mixed
-- Platforms and placements: each with organic | paid | creator post
+- Platforms and placements: each with organic | paid
 - Release planned: <YYYY-MM-DD>
 - Verdict: clear | hold | stop
 

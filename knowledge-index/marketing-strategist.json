@@ -206,7 +206,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"ed087a7d43",
+   "hash":"9508bd7a24",
    "tags":[
    "million","data","date","client's","planning","market","skill",
    "whatsapp"
@@ -612,7 +612,7 @@
   ]},
   {"file":
    "b2b-differences.md",
-   "hash":"6802f280c6",
+   "hash":"19896e3c7a",
    "tags":[
    "lead","client","buyer","months","qualified","tharwa","budgets",
    "buying"
@@ -621,8 +621,8 @@
    [5,2,"When to use"],
    [10,2,"What changes"],
    [32,2,"Rules"],
-   [49,2,"Worked mini-example"],
-   [61,2,"Failure modes"]
+   [48,2,"Worked mini-example"],
+   [60,2,"Failure modes"]
   ]},
   {"file":
    "behavioural-science.md",
@@ -1239,7 +1239,7 @@
   ]},
   {"file":
    "strategy-kernel.md",
-   "hash":"2baf7bd847",
+   "hash":"1dea27c24c",
    "tags":[
    "diagnosis","policy","strategy","actions","goal","tests","three",
    "review"
@@ -1736,7 +1736,7 @@
   ]},
   {"file":
    "operating-model.md",
-   "hash":"d3e662d1c8",
+   "hash":"9b09ea0067",
    "tags":[
    "agency","client","rule","tools","in-house","owner","cost","data"
   ],"sections":[
@@ -1854,15 +1854,14 @@
   ]},
   {"file":
    "example-rawda-bakery-ladder.md",
-   "hash":"6c9c3a2349",
+   "hash":"240ae7a914",
    "tags":[
-   "orders","bakery","capacity","week","channels","campaign","creator",
-   "floors"
+   "orders","bakery","capacity","week","channels","floors","rung","below"
   ],"sections":[
    [1,1,"Example: Rawda Bakery, which rung (fictional)"],
    [8,2,"The read"],
    [18,2,"Plan"],
-   [26,2,"Choosing, written down"]
+   [24,2,"Choosing, written down"]
   ]},
   {"file":
    "free-strategy-tools.md",
@@ -1896,7 +1895,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"624f27269f",
+   "hash":"65531e9f9b",
    "tags":[
    "read","channel","tools","levers","rule","rung","brand","checked"
   ],"sections":[
@@ -1925,9 +1924,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "annual-plan-360.md",
-   "hash":"8a409bbbd4",
+   "hash":"afa9dac3dd",
    "tags":[
-   "months","year","dates","launch","moment","calendar","owned","days"
+   "year","dates","launch","months","moment","calendar","owned","days"
   ],"sections":[
    [1,1,"Playbook: the annual plan and the 360 launch"],
    [7,2,"Trigger"],
@@ -1936,7 +1935,7 @@
    [58,2,"The 360 launch sequence"],
    [88,2,"Common failures"],
    [96,2,"Worked example: Rimal Roastery, Ramadan and Eid 2027"],
-   [110,2,"Effort"]
+   [108,2,"Effort"]
   ]},
   {"file":
    "audience-segmentation.md",

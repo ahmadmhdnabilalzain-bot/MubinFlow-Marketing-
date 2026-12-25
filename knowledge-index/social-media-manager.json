@@ -1934,9 +1934,9 @@
   ]},
   {"file":
    "content-system-and-batching.md",
-   "hash":"8bc08bc938",
+   "hash":"a85bf5d1db",
    "tags":[
-   "month","slots","shoot","hours","review","post","weekly","batch"
+   "month","slots","review","hours","post","video","weekly","batch"
   ],"sections":[
    [1,1,"Playbook: a content system that runs without burnout"],
    [3,2,"Trigger"],

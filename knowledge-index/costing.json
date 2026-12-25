@@ -849,9 +849,9 @@
   ]},
   {"file":
    "analogy-and-parametric.md",
-   "hash":"70863a37a3",
+   "hash":"ab3370219e",
    "tags":[
-   "counting","posts","rows","sheet","cost","closed","rate","shoot"
+   "counting","posts","rows","sheet","cost","closed","rate","unit"
   ],"sections":[
    [1,1,"Parametric and analogy estimating from past packages"],
    [9,2,"The store"],
@@ -971,7 +971,7 @@
   ]},
   {"file":
    "forecast-and-anomalies.md",
-   "hash":"eb7d78086a",
+   "hash":"56158aa2af",
    "tags":[
    "cost","median","flag","series","sheet","above","plan","point"
   ],"sections":[

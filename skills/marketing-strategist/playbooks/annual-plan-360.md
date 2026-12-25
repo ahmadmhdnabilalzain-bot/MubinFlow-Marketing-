@@ -100,11 +100,9 @@ about 8 February to 9 or 10 March 2027 (estimate), Eid al-Fitr the day
 after, so gifting peaks in the last ten days. Owned moments: Ramadan
 evening buying, Eid gifting, December gifting; National Day is skipped
 (reason: no offer fit, stock is held for gifting). Work back from a
-launch on 8 February, labelled estimate with a three-day slot: gift
-box artwork and creator permits by mid-January, boards not used (media
-AED 35,000 a month cannot carry a boards plan), evening-weighted paid
-social from L, the client's own email send to the 6,100 consented
-addresses at L plus 1 [judgment]. Pass line: blended efficiency of at
+launch on 8 February, labelled estimate with a three-day slot: artwork by
+mid-January, evening-weighted paid
+social from L [judgment]. Pass line: blended efficiency of at
 least 4, as the brief sets. The client confirms the dates once announced.
 
 ## Effort

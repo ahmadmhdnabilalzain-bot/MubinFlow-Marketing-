@@ -1,9 +1,9 @@
-# Cost per approved piece, and WhatsApp message cost
+# Cost per approved piece
 
-**Trigger:** monthly close; a new package is priced; a client asks
-what output costs or what its own WhatsApp sends cost.
+**Trigger:** monthly close; a new package is priced; a client asks what output
+costs.
 **Inputs:** run logs, time entries, tool inventory, supplier
-invoices, the message volumes from the platform.
+invoices.
 **Output:** two lines in the cost section of the monthly operations figures
 (see [cost control](cost-control.md)).
 
