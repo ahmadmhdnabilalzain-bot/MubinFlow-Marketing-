@@ -38,7 +38,7 @@ const KINDS = [
   ['photo', /\b(photos?|photography|shoots?|product shots?)\b/],
   ['post', /\b(posts?|captions?|stories|story)\b/],
   ['ad', /\b(ads?|boost|creatives?|campaigns?)\b/],
-  ['email', /\b(e-?mails?|flows?)\b/],
+  ['email', /\be-?mails?\b/],
   ['report', /\b(reports?|dashboards?|measurement|analytics)\b/],
   ['calendar', /\b(calendars?|schedul\w*|plan(ning)?)\b/],
   ['article', /\b(articles?|blogs?|content briefs?|answer blocks?)\b/],

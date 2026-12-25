@@ -659,20 +659,20 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2638,
-   "bytes": 14816540
+   "files": 2636,
+   "bytes": 14803467
   },
   "logo-and-identity/studies": {
-   "files": 2123,
-   "bytes": 10676765
+   "files": 2121,
+   "bytes": 10663692
   },
   "social-content/studies": {
-   "files": 2373,
-   "bytes": 12260431
+   "files": 2371,
+   "bytes": 12247358
   },
   "social-campaigns/studies": {
-   "files": 2468,
-   "bytes": 12759775
+   "files": 2466,
+   "bytes": 12746702
   },
   "website/craft": {
    "files": 1601,
@@ -1183,9 +1183,9 @@
      "README.md": [
       "Business kit study (round 29, unit CK1)",
       "Read 2026-12-11. Study only: no code or pack ch...",
-      "7d2bd4fe828437f3",
+      "ef0d0923b2d051fc",
       "studies",
-      3000
+      2913
      ],
      "confirm-items.md": [
       "Items a licence or authority governs: to confir...",
@@ -1207,13 +1207,6 @@
       "77134c3d021c337e",
       "studies",
       9565
-     ],
-     "profile-structure.md": [
-      "Company profile: what it holds, in what order",
-      "Unit CK1, round 29. Read 2026-12-11. Nothing he...",
-      "223fb6cba6604e6b",
-      "studies",
-      7538
      ],
      "sources.md": [
       "Sources for the business kit study",
@@ -10364,16 +10357,9 @@
      "overview.md": [
       "Service routes: standalone services in our mode...",
       "Note (2026-12-24): dated study. Pictures come o...",
-      "45b2b5b522d85835",
+      "137c413579a0c0e1",
       "studies",
-      11907
-     ],
-     "profile-kit-route.md": [
-      "Route: company profile and business kit, sold a...",
-      "Note (2026-12-24): dated study. Pictures come o...",
-      "019d199230afe1fc",
-      "studies",
-      5424
+      11883
      ],
      "website-route.md": [
       "Route: website, sold alone",

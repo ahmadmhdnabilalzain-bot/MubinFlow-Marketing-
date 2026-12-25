@@ -16,10 +16,6 @@ export const ALLOW = {
     ['client', ['a-month-fee', 'fee-a-month', 'monthly-offer']],
   'skills/costing/library/m5/saas-seats-and-quotas.md':
     ['vendor', ['monthly-offer']],
-  'skills/crm-email/library/g6/wire-baraka-studio-leads.md':
-    ['vendor', ['monthly-offer']],
-  'skills/crm-email/playbooks/dm-funnels.md':
-    ['client', ['a-month-fee']],
   'skills/ecommerce/product-feeds.md':
     ['vendor', ['monthly-offer']],
   'skills/ecommerce/sources.md':
