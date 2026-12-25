@@ -139,7 +139,7 @@ export function clientSeams(k) {
       const lost = pieces.flatMap((p) => lostCaptions(p.caption,
         second ? [main, second] : [main]).map((l) =>
         `${p.id} has no ${namesOf([l])} caption`));
-      const open = [...talkProblems(talksOf(c, o).talks),
+      const open = [...talkProblems(talksOf(c, o).filed()),
         ...jobTalkProblems(jobDir(jobsRoot, jobOf(o)))];
       if (lost.length || open.length) {
         return { ok: false, message: [...lost, ...open].join('; ') };
