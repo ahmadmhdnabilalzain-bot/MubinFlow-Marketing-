@@ -14,13 +14,16 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     (a page served on this machine; or --ours-dir <capture folder>)
 //     --out verdict.json [--seed n]
 //     [--order order.json]  (its shared context goes to the judge, 4px)
+//   node tools/floor-gate.mjs reopen --out verdict.json --words "..."
+//     (a person's words release a piece held under the manager's ruling)
 // MF_JOBS_ROOT names the jobs folder; the job's order file holds the
 // cap. Exit code 3 when the work goes back or is held, 0 when it passes.
 import 'tsx';
 import { OWNER_ONLY } from './lib/judge-by.mjs';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
-import { passes, unsettled } from './lib/talk-state.mjs';
+import { holdRuled, reopenFloor } from './lib/floor-hold.mjs';
+import { passes, unsettled, waits } from './lib/talk-state.mjs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -114,6 +117,7 @@ export function finish(a, v) {
     + r.reason);
   if (v.talk && unsettled(v.talk)) console.log(
     `  talk ${v.talk.id} is not settled: it holds the work`);
+  if (v.talk && waits(v.talk)) holdRuled(a, v.talk);
   if (!passes(v)) process.exitCode = 3;
 }
 
@@ -175,6 +179,7 @@ export async function floorVerdict(a, d = {}) {
 }
 
 export async function main(argv) {
+  if (argv[0] === 'reopen') return reopenFloor(argv.slice(1));
   const a = parseArgs(argv);
   if (a.order) {
     const { orderContext } = await import('./lib/order-context.mjs');

@@ -7,7 +7,7 @@
 import type { MarketingTalkChannel } from "@payroll/contract";
 import {
   marketingTalkAgain, marketingTalkAnswer, marketingTalkConfirm,
-  marketingTalkEvent,
+  marketingTalkEvent, marketingTalkHanded,
   marketingTalkDue, marketingTalkOpen, marketingTalkRefused,
   marketingTalkRule,
   marketingTalkRuler,
@@ -77,6 +77,20 @@ const measured = (t: MarketingTalk, v: MarketingTalkVerdict) =>
   spoke(v.found)
     ? marketingTalkEvent(t, v.answerer, clip(v.found), v.at) : t;
 
+/** A turn a person's reopen filed, releasing a hold. */
+const releases = (x: unknown) => (x as { released?: boolean }).released;
+
+/** `was`, where it is a ruled talk a person has released. */
+const freedOf = (was: MarketingTalk | undefined) =>
+  was !== undefined && marketingTalkDue(was) && was.turns?.some(releases)
+    ? was : undefined;
+
+/** The talk after a release keeps the ruling and the person's words. */
+const carried = (was: MarketingTalk | undefined, t: MarketingTalk,
+  at: string): MarketingTalk => (was?.turns ?? [])
+  .filter((x) => x.kind === "ruling" || releases(x))
+  .reduce((a, x) => marketingTalkEvent(a, a.to, clip(x.text), at), t);
+
 /** One verdict of the opener over its matter. Undefined: nothing was
  * ever open, so there is nothing to confirm. */
 export function marketingTalkVerdict(was: MarketingTalk | undefined,
@@ -85,20 +99,28 @@ export function marketingTalkVerdict(was: MarketingTalk | undefined,
   if (v.open !== null && spoke(v.found) && !spoke(v.open)) {
     throw new Error(`talk ${v.id}: ${v.opener} gave no words`);
   }
-  // ruled against and not acted on: still this matter's talk
-  let t = was?.state === "confirmed" && !marketingTalkDue(was)
-    ? undefined : was;
+  // ruled against and not acted on: still this matter's talk, until a
+  // person releases it; then the piece is judged anew
+  const freed = freedOf(was);
+  let t = was?.state === "confirmed"
+    && (!marketingTalkDue(was) || freed !== undefined) ? undefined : was;
   if (t === undefined) {
     const start = { id: v.id, client: v.client, channel: v.channel,
       opener: v.opener, to: v.answerer };
     if (spoke(v.handed)) {
-      t = marketingTalkOpen({ ...start, event: "opener",
+      t = carried(freed, marketingTalkOpen({ ...start, event: "opener",
         question: "A piece was handed over to be judged.",
-        answered: clip(v.handed) }, v.at);
+        answered: clip(v.handed) }, v.at), v.at);
+    } else if (v.open === null && freed !== undefined) {
+      // the released piece passes with no words of its maker
+      t = carried(freed, marketingTalkOpen({ ...start, event: "opener",
+        question: "A released piece is judged anew." }, v.at), v.at);
+      t = took(marketingTalkHanded({ ...t, handed: true },
+        "The piece was handed over again.", v.at));
     } else {
       if (v.open === null) return was;
-      t = measured(marketingTalkOpen(
-        { ...start, question: clip(v.open, 400) }, v.at), v);
+      t = measured(carried(freed, marketingTalkOpen(
+        { ...start, question: clip(v.open, 400) }, v.at), v.at), v);
       return v.event === undefined ? t
         : marketingTalkEvent(t, v.answerer, clip(v.event), v.at);
     }

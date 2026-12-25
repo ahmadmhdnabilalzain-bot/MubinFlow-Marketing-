@@ -75,3 +75,15 @@ test('every beat fails its command on a ruling against it', () => {
   same(/import \{[^}]*\bpairTalk\b/, BEATS);
   stops(BEATS);
 });
+
+/** The judges' shelf (talk-shelf.mjs): nothing inside a judge remakes a
+ * piece, so a ruled one is never acted there. The two floor gates file it
+ * as held for the account manager and exit 3 (floor-ruled-held.test.mjs);
+ * a person's words release it, by `floor-gate.mjs reopen`. */
+const FLOORS = Object.fromEntries(['floor-all.mjs', 'floor-gate.mjs']
+  .map((f) => [f, [f, /holdRuled\(a, v\.talk\)/]]));
+
+test('each floor gate files the hold of a ruled piece', () => {
+  same(/import \{[^}]*\bholdRuled\b/, FLOORS);
+  stops(FLOORS);
+});
