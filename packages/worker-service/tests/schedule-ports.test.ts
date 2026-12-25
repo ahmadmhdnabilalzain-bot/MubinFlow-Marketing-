@@ -389,6 +389,19 @@ describe("the files of a post (the media route)", () => {
       expect(put).toMatchObject({ type: "video/mp4", bytes: 4096 });
       expect(t.fake.posts.size).toBe(1);
     });
+  // a made video's files are its film, its cover and what else is
+  // handed over; a platform takes the film only
+  it("a video posts its film, never its cover beside it", async () => {
+    const t = setup({ files: { read: async () => new Uint8Array(64) },
+      pieces: [approved("a", { kind: "reel", files: ["a.mp4", "a.png"],
+        film: { file: "a.mp4" } })] });
+    await t.seed();
+    await run(t, await schedulePorts(t.d));
+    const post = t.fake.calls.find((c) => c.method === "POST"
+      && c.url.endsWith("/posts"))!.body as {
+        mediaItems: { type: string }[] };
+    expect(post.mediaItems.map((m) => m.type)).toEqual(["video"]);
+  });
   it("planted: no public level, no TikTok post", async () => {
     const t = setup({ ...TT, pieces: [approved("a", { platform: "tiktok",
       files: ["a.mp4"] })] });

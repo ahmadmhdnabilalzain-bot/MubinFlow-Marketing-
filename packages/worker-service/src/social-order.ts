@@ -1,3 +1,4 @@
+import { deliveredFault } from "./social-mix-delivered";
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
 import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
@@ -183,6 +184,9 @@ async function remindOne(c: Ctx, p: PieceState, since: string,
 }
 
 async function deliverAll(c: Ctx): Promise<JobResult> {
+  const other = c.rec.mix && deliveredFault(c.rec.pieces, c.rec.mix);
+  if (other) return { ok: false, code: "failed",
+    message: `the order is held for our team: ${other}` };
   const r = await c.p.deliver(c.client, c.order,
     [...c.rec.pieces, ...c.rec.stories ?? []], c.at);
   if (!r.ok) return { ok: false, code: "failed", message: r.message };
