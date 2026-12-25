@@ -2,10 +2,10 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"321080263b",
+   "hash":"a2a3e2fae4",
    "tags":[
    "read","frameworks","playbooks","posts","client","briefs","calendars",
-   "report"
+   "idea"
   ],"sections":[
    [11,1,"Social Media Manager"],
    [12,2,"Role"],
@@ -33,7 +33,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"51d912f8aa",
+   "hash":"ca7f3ba83a",
    "tags":[
    "supports","published","tiers","retrieved","title","https","publisher",
    "linkedin"
@@ -226,87 +226,85 @@
    [1799,2,"S5307"],
    [1810,2,"S5308"],
    [1821,2,"S5309"],
-   [1831,2,"S5310"],
-   [1841,2,"S5311"],
-   [1853,2,"S5312"],
-   [1863,2,"S5313"],
-   [1874,2,"S7800"],
-   [1884,2,"S7801"],
-   [1894,2,"S7802"],
-   [1904,2,"S7806"],
-   [1915,2,"S7807"],
-   [1925,2,"S10501"],
-   [1935,2,"S10502"],
-   [1945,2,"S10503"],
-   [1955,2,"S12000"],
-   [1965,2,"S12001"],
-   [1975,2,"S12002"],
-   [1985,2,"S12003"],
-   [1995,2,"S12004"],
-   [2005,2,"S12005"],
-   [2016,2,"S12006"],
-   [2027,2,"S12007"],
-   [2038,2,"S12008"],
-   [2048,2,"S12009"],
-   [2058,2,"S12010"],
-   [2069,2,"S12011"],
-   [2079,2,"S12012"],
-   [2089,2,"S12013"],
-   [2099,2,"S12014"],
-   [2109,2,"S12015"],
-   [2119,2,"S12016"],
-   [2128,2,"S12017"],
-   [2138,2,"S12018"],
-   [2148,2,"S12019"],
-   [2158,2,"S12020"],
-   [2168,2,"S12021"],
-   [2178,2,"S12022"],
-   [2188,2,"S15000"],
-   [2200,2,"S15001"],
-   [2212,2,"S15002"],
-   [2222,2,"S15003"],
-   [2234,2,"S15004"],
-   [2244,2,"S15005"],
-   [2256,2,"S15006"],
-   [2267,2,"S15007"],
-   [2278,2,"S15008"],
-   [2289,2,"S15010"],
-   [2299,2,"S15013"],
-   [2309,2,"S18500"],
-   [2327,2,"S18501"],
-   [2341,2,"S18502"],
-   [2355,2,"S18503"],
-   [2366,2,"S18504"],
-   [2376,2,"S19400"],
-   [2386,2,"S19401"],
-   [2396,2,"S19402"],
-   [2406,2,"S19403"],
-   [2417,2,"S19404"],
-   [2427,2,"S19405"],
-   [2438,2,"S19406"],
-   [2450,2,"S19408"],
-   [2460,2,"S19409"],
-   [2469,2,"S19410"],
-   [2480,2,"S19411"],
-   [2491,2,"S20307"],
-   [2501,2,"S20308"],
-   [2511,2,"S20309"],
-   [2521,2,"S20310"],
-   [2532,2,"S20311"],
-   [2543,2,"S38002"],
-   [2555,2,"S38003"],
-   [2565,2,"S38004"],
-   [2576,2,"S39600"],
-   [2590,2,"S39601"],
-   [2603,2,"S39602"],
-   [2615,2,"S39603"],
-   [2627,2,"S39604"],
-   [2638,2,"S40400"],
-   [2651,2,"S40902"],
-   [2666,2,"S41021"],
-   [2676,2,"S41022"],
-   [2686,2,"S41023"],
-   [2696,2,"S41024"]
+   [1831,2,"S5311"],
+   [1843,2,"S5312"],
+   [1853,2,"S5313"],
+   [1864,2,"S7800"],
+   [1874,2,"S7801"],
+   [1884,2,"S7802"],
+   [1894,2,"S7806"],
+   [1905,2,"S7807"],
+   [1915,2,"S10501"],
+   [1925,2,"S10502"],
+   [1935,2,"S10503"],
+   [1945,2,"S12000"],
+   [1955,2,"S12001"],
+   [1965,2,"S12002"],
+   [1975,2,"S12003"],
+   [1985,2,"S12004"],
+   [1995,2,"S12005"],
+   [2006,2,"S12006"],
+   [2017,2,"S12007"],
+   [2028,2,"S12008"],
+   [2038,2,"S12009"],
+   [2048,2,"S12010"],
+   [2059,2,"S12011"],
+   [2069,2,"S12012"],
+   [2079,2,"S12013"],
+   [2089,2,"S12014"],
+   [2099,2,"S12015"],
+   [2109,2,"S12016"],
+   [2118,2,"S12018"],
+   [2128,2,"S12019"],
+   [2138,2,"S12020"],
+   [2148,2,"S12021"],
+   [2158,2,"S12022"],
+   [2168,2,"S15000"],
+   [2180,2,"S15001"],
+   [2192,2,"S15002"],
+   [2202,2,"S15003"],
+   [2214,2,"S15004"],
+   [2224,2,"S15005"],
+   [2236,2,"S15006"],
+   [2247,2,"S15007"],
+   [2258,2,"S15008"],
+   [2269,2,"S15010"],
+   [2279,2,"S15013"],
+   [2289,2,"S18500"],
+   [2307,2,"S18501"],
+   [2321,2,"S18502"],
+   [2335,2,"S18503"],
+   [2346,2,"S18504"],
+   [2356,2,"S19400"],
+   [2366,2,"S19401"],
+   [2376,2,"S19402"],
+   [2386,2,"S19403"],
+   [2397,2,"S19404"],
+   [2407,2,"S19405"],
+   [2418,2,"S19406"],
+   [2430,2,"S19408"],
+   [2440,2,"S19409"],
+   [2449,2,"S19410"],
+   [2460,2,"S19411"],
+   [2471,2,"S20307"],
+   [2481,2,"S20308"],
+   [2491,2,"S20309"],
+   [2501,2,"S20310"],
+   [2512,2,"S20311"],
+   [2523,2,"S38002"],
+   [2535,2,"S38003"],
+   [2545,2,"S38004"],
+   [2556,2,"S39600"],
+   [2570,2,"S39601"],
+   [2583,2,"S39602"],
+   [2595,2,"S39603"],
+   [2607,2,"S39604"],
+   [2618,2,"S40400"],
+   [2631,2,"S40902"],
+   [2646,2,"S41021"],
+   [2656,2,"S41022"],
+   [2666,2,"S41023"],
+   [2676,2,"S41024"]
   ]},
   {"file":
    "tools.md",
@@ -652,24 +650,6 @@
    [1,1,"Arabic register on every platform"]
   ]},
   {"file":
-   "award-craft.md",
-   "hash":"5527ceb18b",
-   "tags":[
-   "result","case","note","work","enter","idea","words","baseline"
-  ],"sections":[
-   [1,1,"Award and effectiveness craft, and the case note"],
-   [5,2,"When to use"],
-   [15,2,"The five tests"],
-   [32,2,"What disqualifies in practice"],
-   [42,2,"The case note: structure and length"],
-   [58,2,"Worked line"],
-   [66,2,"Failure modes"],
-   [72,2,"Judging a case"],
-   [77,2,"Advanced method: the result-first case"],
-   [85,2,"Traps"],
-   [93,2,"Choosing"]
-  ]},
-  {"file":
    "best-time-to-post.md",
    "hash":"b839c0e174",
    "tags":[
@@ -707,7 +687,7 @@
   ]},
   {"file":
    "brand-safety.md",
-   "hash":"521093873d",
+   "hash":"8bbc71bfaa",
    "tags":[
    "content","consent","posts","generated","labels","paid","person",
    "real"
@@ -887,6 +867,25 @@
    [144,2,"Learn hooks from posts that beat their own account"]
   ]},
   {"file":
+   "idea-tests-and-results-note.md",
+   "hash":"d68b283b5e",
+   "tags":[
+   "results","note","idea","words","baseline","business","series",
+   "strong"
+  ],"sections":[
+   [1,1,"Idea tests and the results note"],
+   [5,2,"When to use"],
+   [12,2,"The five tests"],
+   [29,2,"What disqualifies in practice"],
+   [39,2,"The results note: structure and length"],
+   [52,2,"Worked line"],
+   [60,2,"Failure modes"],
+   [65,2,"Judging a note"],
+   [70,2,"Advanced method: results first"],
+   [78,2,"Traps"],
+   [85,2,"Choosing"]
+  ]},
+  {"file":
    "launch-sequence.md",
    "hash":"85665d941f",
    "tags":[
@@ -927,7 +926,7 @@
   ]},
   {"file":
    "proof-and-holdout.md",
-   "hash":"2e3241eda9",
+   "hash":"7708a0d493",
    "tags":[
    "weeks","test","area","control","lift","group","work","cent"
   ],"sections":[
@@ -1098,7 +1097,7 @@
   ]},
   {"file":
    "social-metrics.md",
-   "hash":"75873b1038",
+   "hash":"32805a1c9d",
    "tags":[
    "post","views","definitions","follower","report","metrics","reach",
    "change"
@@ -1107,17 +1106,17 @@
    [3,2,"When to use"],
    [10,2,"Metric by job"],
    [22,2,"Map a campaign job to one primary metric"],
-   [46,2,"Restate a view count like for like"],
-   [62,2,"Reading rules"],
-   [80,2,"Noise and the sample floor"],
-   [103,2,"Instagram definitions to name in the report"],
-   [112,2,"Community health: weekly active followers"],
-   [119,2,"Follower-loss diagnosis"],
-   [127,2,"Benchmarks: how to use them"],
-   [140,2,"Conversion path"],
-   [147,2,"Worked mini-example"],
-   [154,2,"Failure modes"],
-   [159,2,"Choosing"]
+   [44,2,"Restate a view count like for like"],
+   [60,2,"Reading rules"],
+   [78,2,"Noise and the sample floor"],
+   [101,2,"Instagram definitions to name in the report"],
+   [110,2,"Community health: weekly active followers"],
+   [117,2,"Follower-loss diagnosis"],
+   [125,2,"Benchmarks: how to use them"],
+   [138,2,"Conversion path"],
+   [145,2,"Worked mini-example"],
+   [152,2,"Failure modes"],
+   [157,2,"Choosing"]
   ]},
   {"file":
    "social-seo.md",
@@ -1168,9 +1167,9 @@
   ]},
   {"file":
    "studied-social.md",
-   "hash":"ccebbeeb20",
+   "hash":"7008802795",
    "tags":[
-   "patterns","work","price","study","index","colour","device","idea"
+   "patterns","work","price","study","idea","index","results","colour"
   ],"sections":[
    [1,1,"Studied work: where each judgement can be seen"],
    [3,2,"When to use, and when not"],
@@ -1182,10 +1181,10 @@
    [83,2,"Local and seasonal"],
    [94,2,"Rhythm across the feed"],
    [104,2,"Case notes and entries"],
-   [123,2,"What the weak version does"],
-   [131,2,"Advanced method: study, then steal the structure"],
-   [139,2,"Traps"],
-   [147,2,"Choosing"]
+   [124,2,"What the weak version does"],
+   [132,2,"Advanced method: study, then steal the structure"],
+   [140,2,"Traps"],
+   [148,2,"Choosing"]
   ]},
   {"file":
    "trend-forecasting.md",
@@ -1332,7 +1331,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"4a92b9651e",
+   "hash":"e0c3c074aa",
    "tags":[
    "read","posts","platform","caption","depth","script","clips","craft"
   ],"sections":[
@@ -1375,19 +1374,17 @@
   ]},
   {"file":
    "platform-linkedin-depth.md",
-   "hash":"95c8eeb302",
+   "hash":"af714251c1",
    "tags":[
-   "pages","posts","read","clients","admin","newsletters","because",
-   "edition"
+   "pages","posts","read","admin","clients","roles","because","deck"
   ],"sections":[
-   [1,1,"LinkedIn depth: Pages, newsletters, documents, advocacy"],
+   [1,1,"LinkedIn depth: Pages, documents, advocacy"],
    [8,2,"When to use, and when not"],
    [16,2,"Page roles: rule, start, depart, trap"],
-   [28,2,"Newsletters"],
-   [46,2,"Document posts (carousels)"],
-   [64,2,"Employee advocacy"],
-   [77,2,"Choosing"],
-   [92,2,"Quality gate"]
+   [28,2,"Document posts (carousels)"],
+   [46,2,"Employee advocacy"],
+   [59,2,"Choosing"],
+   [72,2,"Quality gate"]
   ]},
   {"file":
    "platform-x-depth.md",
@@ -1681,7 +1678,7 @@
   ]},
   {"file":
    "insights-catalogue.md",
-   "hash":"9dcc9fb4cd",
+   "hash":"7d60295fc3",
    "tags":[
    "panel","view","reading","insights","page","need","post","traps"
   ],"sections":[
@@ -1792,12 +1789,11 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"f5f97298ee",
+   "hash":"9d9510d095",
    "tags":[
-   "never","arabic","question","posting","price","promise","asks",
-   "package"
+   "never","arabic","question","posting","price","promise","asks","first"
   ],"sections":[
-   [1,1,"Briefing: how you behave in the meeting"],
+   [1,1,"Briefing: how you behave in the chat"],
    [11,2,"The person you are"],
    [22,2,"Turn shape"],
    [50,2,"Pace"],
@@ -1809,15 +1805,15 @@
    [192,2,"Limits: say it plainly, offer the nearest thing"],
    [228,2,"Words the house rules refuse"],
    [240,2,"Never"],
-   [257,2,"Ending the meeting"]
+   [257,2,"Ending the chat"]
   ]},
   {"file":
    "briefing-first-meeting.md",
-   "hash":"bd6752a8b9",
+   "hash":"9bb5f0f63d",
    "tags":[
    "knows","posts","wants","never","looked","voice","arabic","client"
   ],"sections":[
-   [1,1,"Briefing: the first meeting, as a coverage map"],
+   [1,1,"Briefing: the first chat, as a coverage map"],
    [10,2,"What this is"],
    [22,2,"How to use the map"],
    [35,2,"The must-haves"],
@@ -1849,7 +1845,7 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"6b42a6ca46",
+   "hash":"b2cef0e499",
    "tags":[
    "offer","voice","never","price","client","asks","generated","piece"
   ],"sections":[
@@ -1863,7 +1859,7 @@
    [155,2,"Setups that are different"],
    [177,2,"Money, trust, and what he fears"],
    [200,2,"Approval and speed: no exceptions to the terms"],
-   [230,2,"When the meeting goes wrong"]
+   [230,2,"When the chat goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",
@@ -2164,7 +2160,7 @@
   ]},
   {"file":
    "platform-linkedin.md",
-   "hash":"9d7fe41ab7",
+   "hash":"9c802033e9",
    "tags":[
    "posts","page","executive","admin","comment","linkedin","document",
    "member"
@@ -2174,17 +2170,17 @@
    [11,2,"Inputs"],
    [16,2,"Facts to plan with"],
    [41,2,"Settings reference (read 2026-12-14)"],
-   [68,2,"Advanced methods"],
-   [87,2,"Choosing"],
-   [100,2,"The hook on LinkedIn"],
-   [115,2,"Steps"],
-   [137,2,"Decision points"],
-   [147,2,"Automation boundaries"],
-   [160,2,"Quality gate"],
-   [165,2,"Output"],
-   [169,2,"Failure modes"],
-   [177,2,"Effort"],
-   [182,2,"Arabic and dialect: what the platform says (checked 202…"]
+   [64,2,"Advanced methods"],
+   [79,2,"Choosing"],
+   [91,2,"The hook on LinkedIn"],
+   [106,2,"Steps"],
+   [128,2,"Decision points"],
+   [138,2,"Automation boundaries"],
+   [151,2,"Quality gate"],
+   [156,2,"Output"],
+   [160,2,"Failure modes"],
+   [168,2,"Effort"],
+   [173,2,"Arabic and dialect: what the platform says (checked 202…"]
   ]},
   {"file":
    "platform-pinterest.md",

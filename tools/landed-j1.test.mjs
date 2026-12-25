@@ -14,7 +14,7 @@ const LIB = `${PACK}/library/j1`;
 const read = (p) => fs.readFileSync(p, 'utf8');
 const FRAMEWORKS = ['photo-direction', 'cgi-vfx-direction',
   'motion-direction', 'sonic-direction', 'set-and-suite-practice'];
-const PLAYBOOKS = ['insight-mining', 'positioning-and-platform',
+const PLAYBOOKS = ['insight-mining', 'positioning',
   'brief-a-craft-direction'];
 const ALL = [...FRAMEWORKS, ...PLAYBOOKS, 'index'];
 

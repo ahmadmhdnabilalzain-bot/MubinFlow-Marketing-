@@ -11,7 +11,7 @@ is a sales kit for corporate buyers and event planners.
 
 - Photography leads and the text is short. Only the client's own
   photography, or a generated picture with a disclosure record.
-- One hero picture per page spread, captioned with the room or space
+- One hero picture per slide, captioned with the room or space
   name.
 
 ## Add
@@ -22,7 +22,7 @@ is a sales kit for corporate buyers and event planners.
   access (parking, transit, distance from the airport as the client
   gives it).
 - Awards as received, with year and body, and permission to show.
-- A one-page fact sheet for planners: capacities table, contact for
+- A one-slide fact sheet for planners: capacities table, contact for
   bookings, deadline for quotes.
 
 ## Copy rules
@@ -49,10 +49,10 @@ rating body shows it. All through the confirm gate.
 
 ## Worked mini-example
 
-Fictional boutique hotel with 62 rooms and a ballroom: 14 pages, a
-fact sheet on pages 12 to 13 with a capacities table in the two chosen
+Fictional boutique hotel with 62 rooms and a ballroom: 14 slides, a
+fact sheet on slides 12 to 13 with a capacities table in the two chosen
 languages,
-three photographs per spread, two awards shown with year and body from
+three photographs per slide, two awards shown with year and body from
 the client's certificates, the star rating `to confirm`. Food route is a
 QR the client owns.
 
@@ -60,7 +60,7 @@ QR the client owns.
 
 A venue with poor photography should not lead with the place. Ask the client
 for better pictures of the real place, or lead with something else; a
-generated picture never stands for their rooms; a weak first spread costs the
+generated picture never stands for their rooms; a weak first slide costs the
 meeting.
 
 Guidance for marketers, not legal advice; check the primary source and note the

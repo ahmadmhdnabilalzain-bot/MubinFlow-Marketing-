@@ -147,10 +147,8 @@ Playbooks, one per job:
 - [Review](playbooks/review-refresh.md): read when results come or a plan slips.
 - [Strategy](playbooks/strategy-document.md): assemble; roadmap, not doing.
 - [Hand-off](playbooks/team-briefing.md): read to write hand-offs.
-- [Annual plan and 360](playbooks/annual-plan-360.md): read for the year.
 - [Market read](playbooks/market-read-traffic.md): read for rivals' size.
 - [Coaching note](playbooks/coaching-note.md): read to equip coaching.
-- [Product concept](playbooks/product-concept.md): read to test a product.
 - [Launch](playbooks/launch-with-uncertain-date.md): read if a date is unsure.
 Frameworks, domain knowledge:
 - [Angle log](frameworks/angle-log.md): read before ideas; you keep it.

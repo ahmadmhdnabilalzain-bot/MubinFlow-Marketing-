@@ -33,7 +33,6 @@ presentations and kits. Photography rights and likeness are in
 ## Starting points [judgment]
 
 - Bleed images 3 mm past trim; keep faces and logos 5 mm inside trim.
-- Gutter: keep faces off the fold on a bound spread.
 - Gradient overlays: 40 to 60 per cent black from the bottom.
 - Cut-outs for products on white or on a light neutral; one
   light direction; soft shadow the same on all.
@@ -65,7 +64,7 @@ Each choice names why the nearest alternative fails here (4gx).
 
 ## Worked example (invented)
 
-A Dubai clinic profile has a 2400 x 1600 px waiting-room picture to
+A Dubai clinic presentation has a 2400 x 1600 px waiting-room picture to
 span 200 mm: `ppi 2400 1600 200 133` gave about 305, fine. A staff photo
 of 600 x 800 px at 60 x 80 mm gave 254: acceptable for a small card,
 and noted in the job sheet.

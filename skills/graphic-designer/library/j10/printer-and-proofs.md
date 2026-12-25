@@ -3,7 +3,7 @@
 Verified: 2026-12-14 (ECI, Fogra, Ghent Workgroup, PDF/X and Delta E
 pages read; no local press or vendor price could be read).
 
-Use when: sending work to a printer or sign maker, choosing a proof,
+Use when: sending work to a printer, choosing a proof,
 reading a colour bar or deciding whether a job passes. Not for: file
 set-up details (see
 [prepare print files](../../playbooks/prepare-print-files.md));
@@ -46,7 +46,7 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
   highest stakes (a luxury pack). Misfit: cost for ordinary jobs.
 - Press check: the client attends the press and approves sheets; we
   attend none. Fit: large runs. Misfit: small runs.
-- Sample on the real stock: for sign, vinyl and fabric, a printed
+- Sample on the real stock: for a special stock, a printed
   sample of the file, cut and fixed. [judgment]
 
 ## Reading a proof
@@ -69,8 +69,7 @@ reading a proof from "Reading a proof"; the choice from "Choosing".
 
 ## Ran here
 
-- The sign and print schedules in this unit were run with
-  `scripts/sign-size-check.mjs`. No printer, proofer or press is
+- No printer, proofer or press is
   available here, so no proof was made or read; the method is from the
   standards pages above. Paid proofs and vendor quotes need the owner.
 

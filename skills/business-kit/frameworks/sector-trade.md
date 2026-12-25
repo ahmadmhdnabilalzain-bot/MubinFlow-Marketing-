@@ -39,7 +39,7 @@ not use it for a retailer selling to consumers.
 
 ## Layout notes
 
-- A product page repeats: build the block once as a template with a
+- A product slide repeats: build the block once as a template with a
   picture, a name, three attributes and a code, so the client can add a
   line. Hold the baseline across rows so Arabic and English line up.
 - Arabic product names: copy the client's, never re-translate; run the
@@ -51,9 +51,9 @@ not use it for a retailer selling to consumers.
 
 Fictional food importer: three product groups (dry goods, tinned,
 frozen), two warehouses, customer types hotels and caterers, no brand
-logos because no permissions yet. Page 5 is a three-block range spread;
-page 6 holds customer types and a supply-years figure with its source;
-page 9 leaves the licence line blank, `to confirm` on the sheet. The
+logos because no permissions yet. Slide 5 is a three-block range;
+slide 6 holds customer types and a supply-years figure with its source;
+slide 9 leaves the licence line blank, `to confirm` on the sheet. The
 price route is a WhatsApp number marked confirmed.
 
 ## When the standard move is wrong

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"22e64b10b8",
+   "hash":"1fe05d420f",
    "tags":[
    "frameworks","read","playbooks","builds","tests","plans","lead","meta"
   ],"sections":[
@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0b97fa98e1",
+   "hash":"48395368a4",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -346,112 +346,92 @@
    [2716,2,"S9112"],
    [2725,2,"S9113"],
    [2733,2,"S9114"],
-   [2741,2,"S9115"],
-   [2749,2,"S9116"],
-   [2758,2,"S9117"],
-   [2766,2,"S9118"],
-   [2774,2,"S9119"],
-   [2782,2,"S9120"],
-   [2790,2,"S9121"],
-   [2798,2,"S9122"],
-   [2806,2,"S9123"],
-   [2814,2,"S9124"],
-   [2823,2,"S9125"],
-   [2831,2,"S9126"],
-   [2839,2,"S9132"],
-   [2847,2,"S9133"],
-   [2855,2,"S9134"],
-   [2863,2,"S9135"],
-   [2872,2,"S9136"],
-   [2882,2,"S9137"],
-   [2890,2,"S9138"],
-   [2898,2,"S9139"],
-   [2906,2,"S9140"],
-   [2914,2,"S9141"],
-   [2922,2,"S9142"],
-   [2930,2,"S9147"],
-   [2938,2,"S9148"],
-   [2946,2,"S9149"],
-   [2954,2,"S9150"],
-   [2962,2,"S9151"],
-   [2971,2,"S9152"],
-   [2979,2,"S9153"],
-   [2987,2,"S9154"],
-   [2996,2,"S9156"],
-   [3005,2,"S9157"],
-   [3013,2,"S9158"],
-   [3021,2,"S9159"],
-   [3031,2,"S11600"],
-   [3040,2,"S11601"],
-   [3049,2,"S11602"],
-   [3058,2,"S11603"],
-   [3067,2,"S11604"],
-   [3076,2,"S11605"],
-   [3085,2,"S11606"],
-   [3095,2,"S13300"],
-   [3106,2,"S13301"],
-   [3116,2,"S13302"],
-   [3127,2,"S13303"],
-   [3137,2,"S13304"],
-   [3148,2,"S13305"],
-   [3158,2,"S15900"],
-   [3168,2,"S16900"],
-   [3180,2,"S16901"],
-   [3192,2,"S16902"],
-   [3204,2,"S16903"],
-   [3214,2,"S16910"],
-   [3225,2,"S16911"],
-   [3236,2,"S16912"],
-   [3247,2,"S16913"],
-   [3259,2,"S16914"],
-   [3271,2,"S16915"],
-   [3282,2,"S16916"],
-   [3293,2,"S18800"],
-   [3304,2,"S18801"],
-   [3315,2,"S18802"],
-   [3326,2,"S18803"],
-   [3337,2,"S18804"],
-   [3352,2,"S18805"],
-   [3364,2,"S18806"],
-   [3375,2,"S18807"],
-   [3388,2,"S18808"],
-   [3398,2,"S18809"],
-   [3409,2,"S18810"],
-   [3420,2,"S18811"],
-   [3431,2,"S18812"],
-   [3441,2,"S18813"],
-   [3453,2,"S18814"],
-   [3464,2,"S18815"],
-   [3475,2,"S18816"],
-   [3487,2,"S36610"],
-   [3498,2,"S40500"],
-   [3511,2,"S40501"],
-   [3523,2,"S40502"],
-   [3536,2,"S39310"],
-   [3547,2,"S41015"],
-   [3556,2,"S41016"],
-   [3565,2,"S41017"],
-   [3574,2,"S41018"],
-   [3583,2,"S41019"],
-   [3592,2,"S41020"],
-   [3601,2,"S41102"],
-   [3610,2,"S41103"],
-   [3619,2,"S41104"],
-   [3628,2,"S41105"],
-   [3637,2,"S41106"],
-   [3646,2,"S41107"],
-   [3655,2,"S41111"],
-   [3664,2,"S41112"],
-   [3673,2,"S41113"],
-   [3682,2,"S41114"],
-   [3691,2,"S41115"],
-   [3700,2,"S41116"],
-   [3709,2,"S41117"],
-   [3718,2,"S14430"],
-   [3729,2,"S14432"],
-   [3740,2,"S14435"],
-   [3751,2,"S14438"],
-   [3761,2,"S20801"]
+   [2741,2,"S9117"],
+   [2749,2,"S9118"],
+   [2757,2,"S9119"],
+   [2765,2,"S9120"],
+   [2773,2,"S9121"],
+   [2781,2,"S9122"],
+   [2789,2,"S9123"],
+   [2797,2,"S9124"],
+   [2806,2,"S9125"],
+   [2814,2,"S9126"],
+   [2822,2,"S9132"],
+   [2830,2,"S9133"],
+   [2838,2,"S9134"],
+   [2846,2,"S9135"],
+   [2855,2,"S9136"],
+   [2865,2,"S9137"],
+   [2873,2,"S9138"],
+   [2881,2,"S9139"],
+   [2889,2,"S9140"],
+   [2897,2,"S9141"],
+   [2905,2,"S9142"],
+   [2913,2,"S9147"],
+   [2921,2,"S9148"],
+   [2929,2,"S9149"],
+   [2937,2,"S9150"],
+   [2945,2,"S9151"],
+   [2954,2,"S9152"],
+   [2962,2,"S9153"],
+   [2970,2,"S9154"],
+   [2979,2,"S9156"],
+   [2988,2,"S9157"],
+   [2996,2,"S9158"],
+   [3004,2,"S9159"],
+   [3014,2,"S11600"],
+   [3023,2,"S11601"],
+   [3032,2,"S11602"],
+   [3041,2,"S11603"],
+   [3050,2,"S11604"],
+   [3059,2,"S11605"],
+   [3068,2,"S11606"],
+   [3078,2,"S13300"],
+   [3089,2,"S13301"],
+   [3099,2,"S13302"],
+   [3110,2,"S13303"],
+   [3120,2,"S13304"],
+   [3131,2,"S13305"],
+   [3141,2,"S15900"],
+   [3151,2,"S16900"],
+   [3163,2,"S16901"],
+   [3175,2,"S16902"],
+   [3187,2,"S16903"],
+   [3197,2,"S16910"],
+   [3208,2,"S16911"],
+   [3219,2,"S16912"],
+   [3230,2,"S16913"],
+   [3242,2,"S16914"],
+   [3254,2,"S16915"],
+   [3265,2,"S16916"],
+   [3276,2,"S18800"],
+   [3287,2,"S18801"],
+   [3298,2,"S18802"],
+   [3309,2,"S18803"],
+   [3320,2,"S18804"],
+   [3335,2,"S18805"],
+   [3347,2,"S18806"],
+   [3358,2,"S18807"],
+   [3371,2,"S18808"],
+   [3381,2,"S18809"],
+   [3392,2,"S18810"],
+   [3403,2,"S18811"],
+   [3414,2,"S18812"],
+   [3424,2,"S18813"],
+   [3436,2,"S18814"],
+   [3447,2,"S18815"],
+   [3458,2,"S18816"],
+   [3470,2,"S36610"],
+   [3481,2,"S40500"],
+   [3494,2,"S40501"],
+   [3506,2,"S40502"],
+   [3519,2,"S39310"],
+   [3530,2,"S41015"],
+   [3539,2,"S41016"],
+   [3548,2,"S41017"],
+   [3557,2,"S41018"],
+   [3566,2,"S41019"],
+   [3575,2,"S41020"]
   ]},
   {"file":
    "tools.md",
@@ -507,17 +487,6 @@
    [63,2,"4. A contract's match-type ban"]
   ]},
   {"file":
-   "io-and-traffic-sheet.md",
-   "hash":"d80dd81a34",
-   "tags":[
-   "written","click","creative","dates","first","live","unit","billing"
-  ],"sections":[
-   [1,1,"IO and traffic sheet checklist"],
-   [6,2,"Insertion order"],
-   [21,2,"Traffic sheet"],
-   [33,2,"Live"]
-  ]},
-  {"file":
    "pre-launch.md",
    "hash":"8a45ce192c",
    "tags":[
@@ -557,6 +526,16 @@
    [17,2,"Plan"],
    [26,2,"Build"],
    [32,2,"Report"]
+  ]},
+  {"file":
+   "traffic-sheet.md",
+   "hash":"925ab51fe6",
+   "tags":[
+   "click","creative","first","live","dates","plan","sheet","size"
+  ],"sections":[
+   [1,1,"Traffic sheet checklist"],
+   [5,2,"Traffic sheet"],
+   [17,2,"Live"]
   ]}
  ]},
  {"dir":"examples","files":[
@@ -684,14 +663,15 @@
   ]},
   {"file":
    "ad-ops-glossary.md",
-   "hash":"a538ae6f49",
+   "hash":"8137ac0d6f",
    "tags":[
-   "deal","rule","server","share","term","call","counts","discrepancies"
+   "deal","rule","server","share","call","counts","discrepancies",
+   "seller"
   ],"sections":[
    [1,1,"Ad operations glossary"],
-   [61,2,"Outdated claims we reject"],
-   [91,2,"Traps when reading paperwork"],
-   [107,2,"Choosing a term to use"]
+   [57,2,"Outdated claims we reject"],
+   [87,2,"Traps when reading paperwork"],
+   [103,2,"Choosing a term to use"]
   ]},
   {"file":
    "api-automation.md",
@@ -729,9 +709,9 @@
   ]},
   {"file":
    "attribution.md",
-   "hash":"b869d57672",
+   "hash":"0378c23806",
    "tags":[
-   "click","conversions","report","days","models","platforms","windows",
+   "click","conversions","days","models","platforms","report","windows",
    "records"
   ],"sections":[
    [1,1,"Attribution settings and why platforms disagree"],
@@ -742,8 +722,8 @@
    [59,2,"Worked mini-example: Tharwa Advisory"],
    [67,2,"Changing the model: what moves (read 2026-12-14)"],
    [85,2,"Meta's own settings (read 2026-12-14)"],
-   [97,2,"Traps"],
-   [105,2,"Choosing"]
+   [95,2,"Traps"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "auction.md",
@@ -823,10 +803,10 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"df697a2cf1",
+   "hash":"fb37425476",
    "tags":[
-   "account","payment","billing","credit","invoices","invoice","monthly",
-   "platform"
+   "account","billing","invoices","card","client's","credit","monthly",
+   "payment"
   ],"sections":[
    [1,1,"Billing: payment, invoices, tax and credit"],
    [10,2,"Google Ads"],
@@ -834,8 +814,7 @@
    [42,2,"Tax on ad spend in the UAE"],
    [65,2,"Currency and cards"],
    [75,2,"Credit lines and agency billing"],
-   [82,2,"Direct publisher buys"],
-   [107,2,"Checks monthly"]
+   [82,2,"Checks monthly"]
   ]},
   {"file":
    "brand-bidding.md",
@@ -953,22 +932,22 @@
   ]},
   {"file":
    "delivery-pacing.md",
-   "hash":"c94fd018d7",
+   "hash":"f6ad3382b6",
    "tags":[
-   "units","delivery","pool","publisher","delivered","week","booked",
+   "units","delivery","pool","delivered","publisher","week","booked",
    "check"
   ],"sections":[
    [1,1,"Delivery pacing and under- or over-delivery"],
    [11,2,"Measure"],
    [21,2,"Check order when delivery is low"],
    [46,2,"Over-delivery"],
-   [55,2,"Over-narrow targeting test"],
-   [68,2,"Optimisation levers inside a booked buy"],
-   [75,2,"Failure modes"]
+   [54,2,"Over-narrow targeting test"],
+   [67,2,"Optimisation levers inside a booked buy"],
+   [74,2,"Failure modes"]
   ]},
   {"file":
    "discrepancies.md",
-   "hash":"aa72b73989",
+   "hash":"ecafdda223",
    "tags":[
    "counts","s300","server","s302","same","time","tolerance",
    "impressions"
@@ -978,12 +957,12 @@
    [31,2,"Step 2: direction, size, origin"],
    [39,2,"Causes to test, in this order"],
    [69,2,"Tolerance"],
-   [82,2,"Evidence pack to send"],
-   [90,2,"Failure modes"]
+   [81,2,"Evidence pack to send"],
+   [89,2,"Failure modes"]
   ]},
   {"file":
    "fraud-response-ladder.md",
-   "hash":"6d2e943d2d",
+   "hash":"908eaebf7e",
    "tags":[
    "click","invalid","traffic","sessions","names","placement","platform",
    "checks"
@@ -993,7 +972,7 @@
    [20,2,"Patterns to name"],
    [35,2,"Detection"],
    [48,2,"Response ladder"],
-   [63,2,"Failure modes"]
+   [61,2,"Failure modes"]
   ]},
   {"file":
    "frequency-placements.md",
@@ -1087,18 +1066,6 @@
    [76,2,"Choosing"]
   ]},
   {"file":
-   "insertion-order.md",
-   "hash":"b830f44700",
-   "tags":[
-   "days","s308","date","publisher","terms","rate","checked","delivery"
-  ],"sections":[
-   [1,1,"Insertion orders and publisher terms"],
-   [10,2,"Fields every IO must carry"],
-   [33,2,"Standard terms worth citing as the starting point"],
-   [62,2,"Validation before signature"],
-   [76,2,"Failure modes"]
-  ]},
-  {"file":
    "invalid-traffic.md",
    "hash":"6749cffdc7",
    "tags":[
@@ -1112,20 +1079,6 @@
    [38,2,"Controls"],
    [53,2,"When to stop spend"],
    [60,2,"Failure modes"]
-  ]},
-  {"file":
-   "make-goods.md",
-   "hash":"59a0331f21",
-   "tags":[
-   "make-goods","unit","dates","s308","terms","discrepancies","invoice",
-   "publisher"
-  ],"sections":[
-   [1,1,"Make-goods and reconciliation"],
-   [13,2,"What a make-good can cover"],
-   [26,2,"Procedure"],
-   [46,2,"Sizing the make-good"],
-   [55,2,"Reconciliation at the end of a buy"],
-   [68,2,"Failure modes"]
   ]},
   {"file":
    "match-negatives.md",
@@ -1144,7 +1097,7 @@
   ]},
   {"file":
    "media-maths.md",
-   "hash":"6104b510e1",
+   "hash":"967e9fb3b4",
    "tags":[
    "cost","impressions","rate","clicks","units","viewable","leads","line"
   ],"sections":[
@@ -1333,7 +1286,7 @@
   ]},
   {"file":
    "trademark-policy.md",
-   "hash":"e880f65b5e",
+   "hash":"2e26e91519",
    "tags":[
    "resellers","page","s4101","name","complaint","restricts","google",
    "trademarks"
@@ -1342,9 +1295,9 @@
    [9,2,"What Google restricts, and what it does not"],
    [34,2,"Decision rules for the client's questions"],
    [50,2,"Complaint route"],
-   [66,2,"Reseller brief: what the ad and the page must show"],
-   [77,2,"Worked case: Sahaab Oud (fictional)"],
-   [87,2,"Failure modes"]
+   [65,2,"Reseller brief: what the ad and the page must show"],
+   [76,2,"Worked case: Sahaab Oud (fictional)"],
+   [86,2,"Failure modes"]
   ]},
   {"file":
    "whatsapp-message-costs.md",
@@ -1362,94 +1315,6 @@
    [89,2,"Rules for the agent"],
    [107,2,"Failure modes"],
    [121,2,"Worked line: 100 ad clicks, UAE, rates read 14 Dec 2026"]
-  ]}
- ]},
- {"dir":"library/app-ads","files":[
-  {"file":
-   "attribution-partners.md",
-   "hash":"40509fc686",
-   "tags":[
-   "event","partners","checks","install","judgment","pages","reads",
-   "data"
-  ],"sections":[
-   [1,1,"Attribution partners, fraud and data checks"],
-   [9,2,"What the partner does"],
-   [23,2,"The vendor pages could not be read"],
-   [37,2,"Selecting a partner (judgment)"],
-   [50,2,"Event plan"],
-   [59,2,"Reconciliation routine (monthly)"],
-   [70,2,"Fraud checks (judgment)"],
-   [78,2,"Failure modes"],
-   [86,2,"Advanced methods"],
-   [102,2,"Choosing"],
-   [113,2,"Traps"],
-   [120,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "google-app-campaigns.md",
-   "hash":"29ccbfa010",
-   "tags":[
-   "campaigns","installs","assets","google","s41112","judgment",
-   "conversions","learning"
-  ],"sections":[
-   [1,1,"Google app campaigns"],
-   [9,2,"What the campaign type is"],
-   [21,2,"Assets"],
-   [45,2,"Re-read 2026-12-14 [S14430]"],
-   [49,2,"Learning period"],
-   [55,2,"Decision rules"],
-   [74,2,"Failure modes"],
-   [81,2,"Worked mini-example (fictional)"],
-   [91,2,"Advanced methods"],
-   [109,2,"Choosing"],
-   [122,2,"Traps"],
-   [129,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "index.md",
-   "hash":"3da4db255b",
-   "tags":[
-   "installs","pages","campaigns","client","store","attribution","custom",
-   "deep"
-  ],"sections":[
-   [1,1,"Paid ads for a mobile app"],
-   [15,2,"Rules for every app ad"]
-  ]},
-  {"file":
-   "meta-app-promotion.md",
-   "hash":"c750afe70a",
-   "tags":[
-   "campaigns","s41115","read","event","page","promotion","advantage",
-   "judgment"
-  ],"sections":[
-   [1,1,"Meta app promotion"],
-   [8,2,"Structure"],
-   [22,2,"iOS limits (SKAdNetwork and AEM)"],
-   [37,2,"Re-read 2026-12-14 [S14435]"],
-   [48,2,"Decision rules"],
-   [68,2,"Failure modes"],
-   [81,2,"Choosing"],
-   [94,2,"Traps"],
-   [99,2,"Read log 2026-12-14"]
-  ]},
-  {"file":
-   "skan-adattributionkit.md",
-   "hash":"f958693fc3",
-   "tags":[
-   "postback","s41104","windows","conversion","days","first","install",
-   "judgment"
-  ],"sections":[
-   [1,1,"iOS attribution: AdAttributionKit and SKAdNetwork"],
-   [11,2,"What the frameworks are"],
-   [25,2,"Windows and timing"],
-   [38,2,"Re-read 2026-12-14 [S14432]"],
-   [46,2,"What a postback holds"],
-   [60,2,"How to use this (judgment)"],
-   [78,2,"Failure modes"],
-   [88,2,"Advanced methods"],
-   [105,2,"Choosing"],
-   [115,2,"Traps"],
-   [121,2,"Read log 2026-12-14"]
   ]}
  ]},
  {"dir":"library/examples","files":[
@@ -1728,20 +1593,6 @@
  ]},
  {"dir":"library/l2","files":[
   {"file":
-   "app-campaigns.md",
-   "hash":"7216731ef0",
-   "tags":[
-   "campaigns","s9116","action","installs","target","in-app","assets",
-   "users"
-  ],"sections":[
-   [1,1,"Google App campaigns"],
-   [15,2,"Types"],
-   [23,2,"Assets"],
-   [35,2,"Bids and budget"],
-   [50,2,"Measurement"],
-   [59,2,"Choosing"]
-  ]},
-  {"file":
    "display-and-remarketing.md",
    "hash":"37fecc42f7",
    "tags":[
@@ -1851,20 +1702,20 @@
   ]},
   {"file":
    "index.md",
-   "hash":"46d89638ab",
+   "hash":"282fc97fde",
    "tags":[
    "read","settings","sources","file","google","invented","planners",
    "assets"
   ],"sections":[
    [1,1,"Google settings and other-channel references: index (un…"],
    [7,2,"Google Ads"],
-   [27,2,"Other channels"],
-   [36,2,"Playbooks"],
-   [42,2,"Worked examples and script"]
+   [26,2,"Other channels"],
+   [35,2,"Playbooks"],
+   [41,2,"Worked examples and script"]
   ]},
   {"file":
    "linkedin-reference.md",
-   "hash":"be0ac64732",
+   "hash":"0182ce919c",
    "tags":[
    "lead","budgets","forms","formats","linkedin","bidding","characters",
    "image"
@@ -2568,10 +2419,10 @@
   ]},
   {"file":
    "post-campaign-review.md",
-   "hash":"8c6654dd17",
+   "hash":"2e8c17cfc0",
    "tags":[
-   "reports","frameworks","pack","quarterly","result","break-even",
-   "claim","cost"
+   "reports","plan","pack","quarterly","result","break-even","claim",
+   "cost"
   ],"sections":[
    [1,1,"Playbook: post-campaign review pack"],
    [5,2,"Trigger"],
@@ -2769,20 +2620,19 @@
   ]},
   {"file":
    "trafficking-and-tag-qa.md",
-   "hash":"0798196694",
+   "hash":"efef78fb50",
    "tags":[
-   "creative","check","page","click","confirm","live","publisher",
-   "screenshot"
+   "creative","check","page","click","confirm","live","plan","screenshot"
   ],"sections":[
    [1,1,"Playbook: trafficking and tag QA"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [16,2,"Steps"],
    [66,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [83,2,"Output"],
-   [88,2,"Failure modes"],
-   [97,2,"Effort"]
+   [77,2,"Quality gate"],
+   [82,2,"Output"],
+   [87,2,"Failure modes"],
+   [96,2,"Effort"]
   ]},
   {"file":
    "whatsapp-lead-forms.md",

@@ -1046,27 +1046,6 @@
 - tier: P
 - supports: avoid negative contractions, front-load, bullets, sentence
   case, numbered steps for processes, plain English for legal content
-## S9704
-- title: Creative Effectiveness Lions
-- publisher: Cannes Lions
-- url: https://www.canneslions.com/awards/lions/creative-effectiveness
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: judging weights 25 per cent idea, 25 per cent strategy,
-  50 per cent impact and results
-## S9705
-- title: Effie Awards judging overview and entry guide
-- publisher: Effie Worldwide
-- url: https://effie.org/judging/overview
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: nothing confirmed: on 2026-12-24 the site showed a robot check.
-  Lines cite it as [unverified] for: four scoring sections (challenge and
-  objectives, insights and strategy, bringing the idea to life, results); the
-  weights were read in a search summary of the entry guide, not in the guide
-  itself
 ## S9706
 - title: Understanding Success Criterion 3.1.3: Unusual Words
 - publisher: W3C Web Accessibility Initiative
@@ -1459,16 +1438,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: primary text 125 characters; headline 40 characters
-## S17519
-- title: Create and set up your app, store listing limits (Play Console Help)
-- publisher: Google
-- url: https://support.google.com/googleplay/android-developer/answer/9859152
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: app name 30, short description 80, full description 4,000
-  characters; limits count full and half width alike; repetitive keywords
-  in these fields can lead to suspension
 ## S17520
 - title: Text size in translation (W3C Internationalization)
 - publisher: W3C

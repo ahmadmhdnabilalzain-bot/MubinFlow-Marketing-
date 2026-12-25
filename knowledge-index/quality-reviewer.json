@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4b2defc5c9",
+   "hash":"14b0274559",
    "tags":[
    "frameworks","playbooks","plan","attempt","examples","film","read",
    "checklists"
@@ -696,21 +696,6 @@
    [124,2,"Traps"]
   ]},
   {"file":
-   "award-entry-hold.md",
-   "hash":"f9d945dd77",
-   "tags":[
-   "held","read","rule","until","film","case","entry","never"
-  ],"sections":[
-   [1,1,"Award entry: what is held until it is read"],
-   [8,2,"The rule"],
-   [18,2,"Rows to fill before an entry goes in"],
-   [52,2,"Reading the film for the jury"],
-   [61,2,"Output"],
-   [69,2,"Failure modes"],
-   [75,2,"Choosing"],
-   [89,2,"Traps"]
-  ]},
-  {"file":
    "blind-comparison.md",
    "hash":"a8263ad22d",
    "tags":[
@@ -1159,7 +1144,7 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"f19dd3645b",
+   "hash":"9276ad3a73",
    "tags":[
    "judgment","size","text","print","line","arabic","card","test"
   ],"sections":[
@@ -1168,9 +1153,9 @@
    [60,2,"2. Layout and spacing rows"],
    [81,2,"3. The squint test and the grey test"],
    [98,2,"4. Print preflight, run from a PDF"],
-   [158,2,"Choosing"],
-   [169,2,"Traps"],
-   [177,2,"5. The glance test as a reviewer's row"]
+   [157,2,"Choosing"],
+   [168,2,"Traps"],
+   [176,2,"5. The glance test as a reviewer's row"]
   ]},
   {"file":
    "index.md",

@@ -783,15 +783,6 @@
 - tier: P
 - supports: REC sizes, logo, headline, custom image limits
 
-## S91
-- title: Streaming TV and Prime Video ad specs
-- publisher: Amazon Ads
-- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: STV bit rate, lengths
-
 ## S92
 - title: Audio ads specs
 - publisher: Amazon Ads
@@ -1052,16 +1043,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: sticker list; not all on reels
-
-## S809
-- title: Google Ads Highlights of 2025
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/16756291
-- published: 2025-12-08
-- retrieved: 2026-12-10
-- tier: P
-- supports: Smart Bidding Exploration, partner reporting, creator hub, AI Max
-  updates
 
 ## S821
 - title: Performance Max campaigns specs and format requirements

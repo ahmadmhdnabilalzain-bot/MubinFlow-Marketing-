@@ -17,8 +17,8 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 ## `packages/business-kit` (writers)
 
-- Use: from the data sheet and brand tokens, writes the profile (PDF and
-  DOCX), card and letterhead (print PDF with bleed), deck (PPTX), email
+- Use: from the data sheet and brand tokens, writes the card
+  and letterhead (print PDF with bleed), deck (PPTX), email
   signature (HTML), vCard 4.0 and QR with a scan-back test, in Arabic and
   English editions.
 - Limits: the package is built by its own unit; use what it exposes and
@@ -29,19 +29,18 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 
 ## HTML and CSS writer with shaped Arabic (`packages/business-kit`)
 
-- Use: cards, letterheads and profile pages are authored as HTML and
+- Use: cards and letterheads are authored as HTML and
   CSS and rendered to PDF and PNG with Arabic shaped and
   bidirectional text ordered by the renderer. This is the route for
   the two builds in [find the direction](playbooks/find-the-direction.md)
-  and for the final profile and card.
+  and for the final card.
 - Which renderer: Takumi, a layout engine that renders HTML and CSS
   to images and paged PDF without a headless browser and shapes text
   with HarfRust [S72]. The package README records the trial as
   passed, with Paged.js in our own Chromium as the route had it
   failed [S74]. Re-read the README before the first render on a job:
   it lists what shipped and the limits found.
-- What it exposes: `bilingualProfile` (a two-page A4 profile PDF,
-  English then Arabic), `cardPdf`, `cardPng`, `letterheadPdf`,
+- What it exposes: `cardPdf`, `cardPng`, `letterheadPdf`,
   `withBleedAndMarks`, and `justify` and `justifyParagraph` for
   kashida.
 - Print step: the renderer has no bleed, crop marks or CMYK.
@@ -54,8 +53,7 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
   per piece; the registered fonts are Bold only, so a direction that
   needs a light or regular weight must have the font added first;
   `align-items: flex-end` lays out differently in the PNG and PDF
-  engines, so pieces use `stretch` and `text-align`; the HTML profile
-  pages are not yet the kit's default profile writer.
+  engines, so pieces use `stretch` and `text-align`.
 - Justified Arabic: `justifyParagraph` fills a justified Arabic
   column by kashida at ranked joins, a method taken from an open
   library and written in our own code [S73]. It runs only where you

@@ -7,7 +7,7 @@ const rd = (p) => readFileSync(p, 'utf8');
 const FILES = [
   ['skills/film-editor/frameworks/speed-and-time.md', 'S12700'],
   ['skills/film-editor/playbooks/auto-captions.md', 'S12701'],
-  ['skills/film-editor/frameworks/trailer-structure.md', '## Choosing'],
+  ['skills/film-editor/frameworks/teaser-structure.md', '## Choosing'],
   ['skills/film-editor/frameworks/picture-lock.md', '## Choosing'],
   ['skills/film-producer/frameworks/camera-and-lens-language.md',
     'S12710'],

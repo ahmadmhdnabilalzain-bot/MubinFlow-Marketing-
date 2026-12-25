@@ -5,8 +5,6 @@
 //   contrast <fgHex> <bgHex>
 //   cpl      <columnMm> <pt> [--factor 0.5]
 //   ppi      <pxW> <pxH> <mmW> <mmH>
-//   pages    <items> <perPage> [--front 0] [--back 0]
-//   dv       <kcal> [--ref 2000]
 import { pathToFileURL } from 'node:url';
 
 const num = (v, name) => {
@@ -62,22 +60,6 @@ export function ppi(pxW, pxH, mmW, mmH) {
   return { ppi: eff, print300: eff >= 300, usable150: eff >= 150 };
 }
 
-// Page count for a stitched or bound job, in multiples of 4.
-export function pages(items, perPage, front = 0, back = 0) {
-  if (!Number.isInteger(items) || items < 0) throw new Error('items');
-  if (perPage <= 0) throw new Error('perPage must be above 0');
-  const body = Math.ceil(items / perPage);
-  const raw = body + front + back;
-  const total = Math.max(4, Math.ceil(raw / 4) * 4);
-  return { body, raw, total, blanks: total - raw };
-}
-
-// Share of a daily reference (DM guide: 2000 kcal for adults).
-export function dv(kcal, ref = 2000) {
-  if (ref <= 0) throw new Error('ref must be above 0');
-  return { percent: Math.round((kcal / ref) * 100) };
-}
-
 const flag = (args, name, d) => {
   const i = args.indexOf(name);
   return i < 0 ? d : num(args[i + 1], name);
@@ -94,12 +76,7 @@ export function run(args) {
     return cpl(num(a[0], 'mm'), num(a[1], 'pt'), flag(a, '--factor', 0.5));
   }
   if (cmd === 'ppi') return ppi(...a.slice(0, 4).map((v) => num(v, 'n')));
-  if (cmd === 'pages') {
-    return pages(num(a[0], 'items'), num(a[1], 'perPage'),
-      flag(a, '--front', 0), flag(a, '--back', 0));
-  }
-  if (cmd === 'dv') return dv(num(a[0], 'kcal'), flag(a, '--ref', 2000));
-  throw new Error('commands: scale contrast cpl ppi pages dv');
+  throw new Error('commands: scale contrast cpl ppi');
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {

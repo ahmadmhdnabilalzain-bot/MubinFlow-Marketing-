@@ -46,7 +46,7 @@ left is honest and even.
 
 Justify an Arabic column only when all of these hold [judgment]:
 
-- it is running body text in a profile or report, three lines or
+- it is running body text in a slide or letter, three lines or
   more;
 - the measure is wide enough for about nine words or more a line;
 - the facing English column is justified too, or the page design
@@ -172,7 +172,7 @@ at thumbnail size.
 
 ## Worked mini-example
 
-A four-line Arabic paragraph on page 3 of a clinic profile, 78 mm
+A four-line Arabic paragraph on slide 3 of a clinic presentation, 78 mm
 measure, justified to face a justified English column. First render:
 filled by spaces only, a river runs through lines two and three.
 With kashida on, line two takes two short extensions in two words

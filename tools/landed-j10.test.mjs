@@ -20,7 +20,7 @@ const PACKS = {
   },
   gd: {
     pack: "skills/graphic-designer", src: /\[S86[34]\d\]/,
-    ids: /^## (S86[34]\d)$/gm, script: "scripts/sign-size-check.test.mjs",
+    ids: /^## (S86[34]\d)$/gm, script: null, // sign checks left with signage
     topics: ["printer-and-proofs",
       "wide-gamut", "lettering-method", "seasonal-visual-codes",
       "design-ethics"],
@@ -82,7 +82,7 @@ for (const [k, u] of Object.entries(PACKS)) {
     }
   });
 
-  test(`${k} 4 the script test passes`, () => {
+  if (u.script) test(`${k} 4 the script test passes`, () => {
     const env = { ...process.env };
     delete env.NODE_TEST_CONTEXT;
     const out = execFileSync("node", ["--test",

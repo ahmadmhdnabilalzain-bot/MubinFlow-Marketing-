@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"7daa367817",
+   "hash":"8a6482ab53",
    "tags":[
-   "mark","reading","frameworks","five","logo","routes","playbooks",
+   "mark","reading","frameworks","five","routes","logo","playbooks",
    "arabic"
   ],"sections":[
    [18,1,"Brand Identity Designer"],
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d21a806b48",
+   "hash":"529406e6d5",
    "tags":[
-   "supports","https","published","publisher","retrieved","tier","title",
+   "title","https","publisher","supports","published","retrieved","tier",
    "wikipedia"
   ],"sections":[
    [1,1,"Sources"],
@@ -38,161 +38,157 @@
    [17,2,"S2"],
    [26,2,"S3"],
    [35,2,"S4"],
-   [44,2,"S5"],
-   [53,2,"S6"],
-   [62,2,"S7"],
-   [71,2,"S8"],
-   [80,2,"S9"],
-   [89,2,"S10"],
-   [98,2,"S11"],
-   [107,2,"S12"],
-   [116,2,"S13"],
-   [125,2,"S14"],
-   [134,2,"S15"],
-   [143,2,"S16"],
-   [152,2,"S17"],
-   [161,2,"S18"],
-   [171,2,"S19"],
-   [181,2,"S20"],
-   [191,2,"S21"],
-   [201,2,"S22"],
-   [211,2,"S23"],
-   [221,2,"S24"],
-   [231,2,"S25"],
-   [240,2,"S26"],
-   [250,2,"S27"],
-   [260,2,"S28"],
-   [269,2,"S29"],
-   [281,2,"S30"],
-   [293,2,"S31"],
-   [305,2,"S32"],
-   [317,2,"S33"],
-   [329,2,"S34"],
-   [341,2,"S35"],
-   [352,2,"S36"],
-   [363,2,"S39"],
-   [373,2,"S40"],
-   [383,2,"S41"],
-   [394,2,"S8200"],
-   [404,2,"S8201"],
-   [414,2,"S8202"],
-   [424,2,"S8203"],
-   [434,2,"S8204"],
-   [444,2,"S8205"],
-   [453,2,"S8206"],
-   [463,2,"S8207"],
-   [472,2,"S8208"],
-   [482,2,"S8209"],
-   [492,2,"S8210"],
-   [503,2,"S8211"],
-   [514,2,"S8212"],
-   [524,2,"S8213"],
-   [535,2,"S8214"],
-   [546,2,"S8215"],
-   [557,2,"S8218"],
-   [567,2,"S8219"],
-   [578,2,"S8220"],
-   [587,2,"S8300"],
-   [597,2,"S8301"],
-   [606,2,"S8302"],
-   [615,2,"S8303"],
-   [624,2,"S8304"],
-   [633,2,"S8305"],
-   [644,2,"S8306"],
-   [653,2,"S8307"],
-   [664,2,"S8309"],
-   [673,2,"S8310"],
-   [682,2,"S8311"],
-   [690,2,"S8312"],
-   [699,2,"S8313"],
-   [708,2,"S8314"],
-   [717,2,"S8315"],
-   [726,2,"S8316"],
-   [735,2,"S8317"],
-   [744,2,"S8318"],
-   [752,2,"S8319"],
-   [760,2,"S8321"],
-   [770,2,"S8322"],
-   [779,2,"S11400"],
-   [789,2,"S11401"],
-   [798,2,"S11402"],
-   [807,2,"S11403"],
-   [816,2,"S11404"],
-   [825,2,"S11405"],
-   [834,2,"S11406"],
-   [847,2,"S11407"],
-   [859,2,"S11408"],
-   [869,2,"S11409"],
-   [880,2,"S11410"],
-   [890,2,"S11411"],
-   [900,2,"S11412"],
-   [911,2,"S11413"],
-   [922,2,"S11414"],
-   [931,2,"S11415"],
-   [940,2,"S11416"],
-   [949,2,"S11417"],
-   [958,2,"S11418"],
-   [967,2,"S13400"],
-   [977,2,"S13401"],
-   [987,2,"S13402"],
-   [997,2,"S13403"],
-   [1006,2,"S13404"],
-   [1016,2,"S13405"],
-   [1026,2,"S13406"],
-   [1035,2,"S13407"],
-   [1045,2,"S13408"],
-   [1054,2,"S13409"],
-   [1065,2,"S15200"],
-   [1077,2,"S15201"],
-   [1087,2,"S15202"],
-   [1097,2,"S15203"],
-   [1107,2,"S15204"],
-   [1117,2,"S15205"],
-   [1127,2,"S15206"],
-   [1140,2,"S15207"],
-   [1152,2,"S15208"],
-   [1163,2,"S15209"],
-   [1174,2,"S15210"],
-   [1185,2,"S15211"],
-   [1197,2,"S17300"],
-   [1208,2,"S17301"],
-   [1218,2,"S17302"],
-   [1227,2,"S17303"],
-   [1237,2,"S17304"],
-   [1247,2,"S17305"],
-   [1266,2,"S17306"],
-   [1279,2,"S19100"],
-   [1290,2,"S19101"],
-   [1300,2,"S19102"],
-   [1310,2,"S19103"],
-   [1320,2,"S19104"],
-   [1329,2,"S19105"],
-   [1339,2,"S19106"],
-   [1351,2,"S19107"],
-   [1362,2,"S19108"],
-   [1372,2,"S19109"],
-   [1384,2,"S19110"],
-   [1395,2,"S19111"],
-   [1405,2,"S19112"],
-   [1415,2,"S19113"],
-   [1426,2,"S19114"],
-   [1436,2,"S19115"],
-   [1446,2,"S19117"],
-   [1458,2,"S19118"],
-   [1469,2,"S19119"],
-   [1484,2,"S19120"],
-   [1495,2,"S20504"],
-   [1509,2,"S38200"],
-   [1521,2,"S38201"],
-   [1533,2,"S38202"],
-   [1546,2,"S38203"],
-   [1563,2,"S38204"]
+   [44,2,"S6"],
+   [53,2,"S7"],
+   [62,2,"S8"],
+   [71,2,"S9"],
+   [80,2,"S10"],
+   [89,2,"S11"],
+   [98,2,"S12"],
+   [107,2,"S13"],
+   [116,2,"S14"],
+   [125,2,"S15"],
+   [134,2,"S16"],
+   [143,2,"S17"],
+   [152,2,"S18"],
+   [162,2,"S19"],
+   [172,2,"S20"],
+   [182,2,"S21"],
+   [192,2,"S22"],
+   [202,2,"S23"],
+   [212,2,"S24"],
+   [222,2,"S25"],
+   [231,2,"S26"],
+   [241,2,"S27"],
+   [251,2,"S28"],
+   [260,2,"S29"],
+   [272,2,"S30"],
+   [284,2,"S31"],
+   [296,2,"S32"],
+   [308,2,"S33"],
+   [320,2,"S34"],
+   [332,2,"S35"],
+   [343,2,"S36"],
+   [354,2,"S39"],
+   [364,2,"S40"],
+   [374,2,"S41"],
+   [385,2,"S8200"],
+   [395,2,"S8201"],
+   [405,2,"S8202"],
+   [415,2,"S8204"],
+   [425,2,"S8205"],
+   [434,2,"S8206"],
+   [444,2,"S8207"],
+   [453,2,"S8208"],
+   [463,2,"S8209"],
+   [473,2,"S8210"],
+   [484,2,"S8211"],
+   [495,2,"S8212"],
+   [505,2,"S8213"],
+   [516,2,"S8214"],
+   [527,2,"S8215"],
+   [538,2,"S8218"],
+   [548,2,"S8219"],
+   [559,2,"S8220"],
+   [568,2,"S8300"],
+   [578,2,"S8301"],
+   [587,2,"S8302"],
+   [596,2,"S8303"],
+   [605,2,"S8304"],
+   [614,2,"S8305"],
+   [625,2,"S8306"],
+   [634,2,"S8307"],
+   [645,2,"S8309"],
+   [654,2,"S8310"],
+   [663,2,"S8311"],
+   [671,2,"S8312"],
+   [680,2,"S8313"],
+   [689,2,"S8314"],
+   [698,2,"S8315"],
+   [707,2,"S8316"],
+   [716,2,"S8317"],
+   [725,2,"S8318"],
+   [733,2,"S8319"],
+   [741,2,"S8321"],
+   [751,2,"S8322"],
+   [760,2,"S11400"],
+   [770,2,"S11401"],
+   [779,2,"S11402"],
+   [788,2,"S11403"],
+   [797,2,"S11404"],
+   [806,2,"S11405"],
+   [815,2,"S11406"],
+   [828,2,"S11407"],
+   [840,2,"S11408"],
+   [850,2,"S11409"],
+   [861,2,"S11410"],
+   [871,2,"S11411"],
+   [881,2,"S11412"],
+   [892,2,"S11413"],
+   [903,2,"S11414"],
+   [912,2,"S11415"],
+   [921,2,"S11416"],
+   [930,2,"S11417"],
+   [939,2,"S11418"],
+   [948,2,"S13400"],
+   [958,2,"S13401"],
+   [968,2,"S13402"],
+   [978,2,"S13403"],
+   [987,2,"S13404"],
+   [997,2,"S13405"],
+   [1007,2,"S13407"],
+   [1017,2,"S13408"],
+   [1026,2,"S13409"],
+   [1037,2,"S15200"],
+   [1049,2,"S15201"],
+   [1059,2,"S15202"],
+   [1069,2,"S15203"],
+   [1079,2,"S15204"],
+   [1089,2,"S15205"],
+   [1099,2,"S15206"],
+   [1112,2,"S15207"],
+   [1124,2,"S15208"],
+   [1135,2,"S15209"],
+   [1146,2,"S15210"],
+   [1157,2,"S15211"],
+   [1169,2,"S17300"],
+   [1180,2,"S17301"],
+   [1190,2,"S17302"],
+   [1199,2,"S17303"],
+   [1209,2,"S17304"],
+   [1219,2,"S17305"],
+   [1238,2,"S17306"],
+   [1251,2,"S19100"],
+   [1262,2,"S19101"],
+   [1272,2,"S19102"],
+   [1282,2,"S19103"],
+   [1292,2,"S19104"],
+   [1301,2,"S19105"],
+   [1311,2,"S19106"],
+   [1323,2,"S19107"],
+   [1334,2,"S19108"],
+   [1344,2,"S19109"],
+   [1356,2,"S19110"],
+   [1367,2,"S19111"],
+   [1377,2,"S19112"],
+   [1387,2,"S19113"],
+   [1398,2,"S19114"],
+   [1408,2,"S19115"],
+   [1418,2,"S19117"],
+   [1430,2,"S19118"],
+   [1441,2,"S19119"],
+   [1456,2,"S19120"],
+   [1467,2,"S20504"],
+   [1481,2,"S38200"],
+   [1493,2,"S38201"],
+   [1505,2,"S38203"],
+   [1522,2,"S38204"]
   ]},
   {"file":
    "tools.md",
-   "hash":"d428a7a743",
+   "hash":"8804895db1",
    "tags":[
-   "read","page","marked","arabic","icons","checks","colour","favicon"
+   "read","page","marked","arabic","checks","colour","favicon","file"
   ],"sections":[
    [1,1,"Tools"],
    [9,2,"The brand kit (packages/brand-kit)"],
@@ -201,10 +197,10 @@
    [42,2,"Model reads"],
    [51,2,"Editable masters and outside tools"],
    [58,2,"Web and platform references"],
-   [63,2,"The vector kit (packages/vector-kit)"],
-   [80,2,"What the vendors say, read 14 Dec 2026"],
-   [91,2,"Choosing a tool, by the job"],
-   [103,2,"More traps"]
+   [62,2,"The vector kit (packages/vector-kit)"],
+   [79,2,"What the vendors say, read 14 Dec 2026"],
+   [90,2,"Choosing a tool, by the job"],
+   [102,2,"More traps"]
   ]},
   {"file":
    "uae.md",
@@ -284,7 +280,7 @@
   ]},
   {"file":
    "tamar-logo-brief.md",
-   "hash":"a9d7430630",
+   "hash":"97d234acec",
    "tags":[
    "mark","bakery","fictional","arabic","avoid","learn","client","pixels"
   ],"sections":[
@@ -303,7 +299,7 @@
   ]},
   {"file":
    "tamar-logo-routes.md",
-   "hash":"7b38f7c34d",
+   "hash":"62d498a3fe",
    "tags":[
    "colours","holds","date","pixels","read","loaf","built","mock-ups"
   ],"sections":[
@@ -318,7 +314,7 @@
   ]},
   {"file":
    "tharwa-logo-routes.md",
-   "hash":"ae5df5cc17",
+   "hash":"a01dab1893",
    "tags":[
    "arabic","route","tested","colours","marks","gold","holds","line"
   ],"sections":[
@@ -333,19 +329,6 @@
   ]}
  ]},
  {"dir":"frameworks","files":[
-  {"file":
-   "app-icon-spec.md",
-   "hash":"2946cd2529",
-   "tags":[
-   "maskable","circle","marks","android","icon","square","canvas","file"
-  ],"sections":[
-   [1,1,"Framework: the app icon spec, mask preview and device c…"],
-   [5,2,"When to use"],
-   [12,2,"The numbers"],
-   [43,2,"The check, in order"],
-   [68,2,"Worked case"],
-   [78,2,"Failure modes"]
-  ]},
   {"file":
    "arabic-calligraphic-styles.md",
    "hash":"9601038f35",
@@ -435,7 +418,7 @@
   ]},
   {"file":
    "bilingual-lockup-small.md",
-   "hash":"7d7e62e72b",
+   "hash":"209a40133e",
    "tags":[
    "lockup","arabic","names","latin","small","stem","wide","side"
   ],"sections":[
@@ -473,7 +456,7 @@
   ]},
   {"file":
    "brief-and-routes-fields.md",
-   "hash":"a4516225a2",
+   "hash":"d760287101",
    "tags":[
    "marks","names","arabic","list","three","fields","five","line"
   ],"sections":[
@@ -490,18 +473,17 @@
   ]},
   {"file":
    "check-plan.md",
-   "hash":"8cd0a0b423",
+   "hash":"88bfc6a144",
    "tags":[
-   "check","file","plan","against","bimi","date","mark","sheet"
+   "check","file","sheet","against","plan","mark","pass","arabic"
   ],"sections":[
    [1,1,"The check plan: what will be checked, how, against whic…"],
    [5,2,"When to use it"],
    [14,2,"The plan is a table"],
    [35,2,"The check, in order"],
    [59,2,"Worked case"],
-   [79,2,"Facts owned by other packs"],
-   [94,2,"Before any DNS change (BIMI)"],
-   [121,2,"Traps"]
+   [77,2,"Facts owned by other packs"],
+   [86,2,"Traps"]
   ]},
   {"file":
    "colour-and-print.md",
@@ -523,7 +505,7 @@
   ]},
   {"file":
    "construction-and-grids.md",
-   "hash":"5ed860a167",
+   "hash":"4bff45dc7b",
    "tags":[
    "grids","unit","mark","square","judgment","circle","whole","node"
   ],"sections":[
@@ -535,9 +517,9 @@
    [71,2,"Numbers"],
    [76,2,"Failure modes"],
    [83,2,"Vendor grids, read 14 Dec 2026"],
-   [99,2,"Methods the best specialists use"],
-   [111,2,"Traps"],
-   [118,2,"Choosing"]
+   [96,2,"Methods the best specialists use"],
+   [108,2,"Traps"],
+   [115,2,"Choosing"]
   ]},
   {"file":
    "earlier-marks-and-missed-sightings.md",
@@ -555,24 +537,24 @@
   ]},
   {"file":
    "file-matrix.md",
-   "hash":"d93f81727c",
+   "hash":"efc82b8f23",
    "tags":[
    "file","icon","maskable","slug","colour","list","manifest","marked"
   ],"sections":[
    [1,1,"Framework: the file matrix"],
    [5,2,"When to use"],
    [14,2,"The matrix"],
-   [48,2,"The kit's five delivery files"],
-   [65,2,"Icons for web and apps: what the platform says"],
-   [85,2,"Choosing"],
-   [94,2,"How"],
-   [105,2,"Worked mini-example"],
-   [111,2,"Numbers"],
-   [115,2,"Failure modes"]
+   [46,2,"The kit's five delivery files"],
+   [63,2,"Icons for web and apps: what the platform says"],
+   [83,2,"Choosing"],
+   [92,2,"How"],
+   [103,2,"Worked mini-example"],
+   [109,2,"Numbers"],
+   [113,2,"Failure modes"]
   ]},
   {"file":
    "judging-a-mark.md",
-   "hash":"28d0c51cad",
+   "hash":"f3c83b393a",
    "tags":[
    "marks","idea","questions","arabic","first","logos","look","sheet"
   ],"sections":[
@@ -610,9 +592,9 @@
   ]},
   {"file":
    "logo-system.md",
-   "hash":"471cc788d0",
+   "hash":"1cfcd85d5a",
    "tags":[
-   "forms","small","layers","mark","names","icon","brand","symbol"
+   "forms","small","mark","names","brand","layers","family","symbol"
   ],"sections":[
    [1,1,"Framework: a logo system across sizes"],
    [5,2,"When to use"],
@@ -620,9 +602,9 @@
    [23,2,"In the studied library"],
    [33,2,"How"],
    [65,2,"What the platforms and the practitioners say, read 14 D…"],
-   [79,2,"Choosing"],
-   [92,2,"Worked mini-example"],
-   [100,2,"Failure modes"]
+   [74,2,"Choosing"],
+   [85,2,"Worked mini-example"],
+   [93,2,"Failure modes"]
   ]},
   {"file":
    "marks-for-making.md",
@@ -653,27 +635,27 @@
   ]},
   {"file":
    "marks-that-scale.md",
-   "hash":"b1253ffe8a",
+   "hash":"89178d120c",
    "tags":[
-   "marks","icon","sizes","favicon","small","layer","master","colour"
+   "marks","sizes","icon","small","favicon","master","alone","colour"
   ],"sections":[
    [1,1,"Framework: marks that scale"],
    [5,2,"When to use"],
    [11,2,"The set"],
-   [30,2,"How"],
-   [48,2,"Livery, tail and wall"],
-   [76,2,"Icons"],
-   [97,2,"Worked mini-example"],
-   [105,3,"Rule: a failing size gets its own master"],
-   [115,2,"Failure modes"],
-   [122,2,"Vendor rules for small and themed icons, read 14 Dec 20…"],
-   [141,2,"Size ladder, by the sheet"],
-   [148,2,"Traps"],
-   [155,2,"Choosing"]
+   [25,2,"How"],
+   [43,2,"Livery, tail and wall"],
+   [71,2,"Icons"],
+   [81,2,"Worked mini-example"],
+   [89,3,"Rule: a failing size gets its own master"],
+   [99,2,"Failure modes"],
+   [105,2,"Vendor rules for small and themed icons, read 14 Dec 20…"],
+   [121,2,"Size ladder, by the sheet"],
+   [128,2,"Traps"],
+   [135,2,"Choosing"]
   ]},
   {"file":
    "monograms.md",
-   "hash":"83a5590016",
+   "hash":"190013bc65",
    "tags":[
    "letters","monograms","initials","arabic","form","joined","name",
    "reads"
@@ -684,12 +666,12 @@
    [19,2,"In the studied library"],
    [31,2,"How"],
    [62,2,"Pass line for a monogram [judgment]"],
-   [73,2,"Worked mini-example"],
-   [80,2,"Failure modes"],
-   [87,2,"What the sources add, read 14 Dec 2026"],
-   [103,2,"Methods the best specialists use"],
-   [119,2,"Traps"],
-   [129,2,"Choosing"]
+   [72,2,"Worked mini-example"],
+   [79,2,"Failure modes"],
+   [86,2,"What the sources add, read 14 Dec 2026"],
+   [102,2,"Methods the best specialists use"],
+   [118,2,"Traps"],
+   [128,2,"Choosing"]
   ]},
   {"file":
    "motion-hand-off.md",
@@ -799,8 +781,21 @@
    [130,2,"Failure modes"]
   ]},
   {"file":
+   "website-icon-spec.md",
+   "hash":"317ff94dcd",
+   "tags":[
+   "maskable","circle","file","icons","marks","square","canvas","check"
+  ],"sections":[
+   [1,1,"Framework: a website's own icons, mask preview and check"],
+   [5,2,"When to use"],
+   [13,2,"The numbers"],
+   [33,2,"The check, in order"],
+   [49,2,"Worked case"],
+   [58,2,"Failure modes"]
+  ]},
+  {"file":
    "what-the-library-teaches.md",
-   "hash":"46b05a37e3",
+   "hash":"33a52637f9",
    "tags":[
    "marks","names","arabic","idea","judgements","read","latin","already"
   ],"sections":[
@@ -845,15 +840,15 @@
   ]},
   {"file":
    "build-a-responsive-family.md",
-   "hash":"4122f6982c",
+   "hash":"845b5bb28f",
    "tags":[
-   "forms","ground","files","five","name","step","variant","checks"
+   "forms","ground","files","five","name","step","variant","every"
   ],"sections":[
    [1,1,"Playbook: build a responsive family from a signed mark"],
    [8,2,"Steps"],
-   [29,2,"Quality gate"],
-   [41,2,"Choosing"],
-   [51,2,"Worked example (invented)"]
+   [28,2,"Quality gate"],
+   [40,2,"Choosing"],
+   [50,2,"Worked example (invented)"]
   ]},
   {"file":
    "case-studies.md",
@@ -900,7 +895,7 @@
   ]},
   {"file":
    "fees.md",
-   "hash":"6a35a673e0",
+   "hash":"074d6613b8",
    "tags":[
    "scope","file","order","work","revision","rights","another","fonts"
   ],"sections":[
@@ -915,7 +910,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"560a6262e2",
+   "hash":"ef1e90225a",
    "tags":[
    "five","mark","responsive","test","brief","contrast","frameworks",
    "icon"
@@ -926,7 +921,7 @@
    [31,2,"Systems (frameworks)"],
    [38,2,"Playbooks"],
    [44,2,"Script and evals"],
-   [51,2,"What was run here, 14 Dec 2026"]
+   [50,2,"What was run here, 14 Dec 2026"]
   ]},
   {"file":
    "mark-types.md",
@@ -995,9 +990,9 @@
   ]},
   {"file":
    "responsive-families.md",
-   "hash":"79f71c9bfb",
+   "hash":"38a0f999a1",
    "tags":[
-   "forms","symbol","names","compact","small","drops","logo","primary"
+   "forms","symbol","names","compact","small","drops","primary","stacked"
   ],"sections":[
    [1,1,"Framework: responsive logo families and their breakpoin…"],
    [5,2,"When to use"],
@@ -1006,10 +1001,10 @@
    [38,2,"Step list for every step down"],
    [51,2,"Build in SVG"],
    [60,2,"Icon boxes"],
-   [67,2,"When to depart"],
-   [75,2,"Trap"],
-   [83,2,"Choosing"],
-   [93,2,"Worked example (invented)"]
+   [64,2,"When to depart"],
+   [72,2,"Trap"],
+   [80,2,"Choosing"],
+   [90,2,"Worked example (invented)"]
   ]},
   {"file":
    "run-a-refresh-audit.md",
@@ -1058,7 +1053,7 @@
   ]},
   {"file":
    "variants-by-background.md",
-   "hash":"5b3dfc7fb0",
+   "hash":"443043f071",
    "tags":[
    "dark","ground","colour","variants","file","white","mark","light"
   ],"sections":[
@@ -1066,13 +1061,13 @@
    [5,2,"When to use"],
    [13,2,"Rule"],
    [19,2,"The set"],
-   [30,2,"Contrast check"],
-   [44,2,"Dark mode in the file"],
-   [53,2,"Starting point for the swap"],
-   [63,2,"When to depart"],
-   [70,2,"Trap"],
-   [77,2,"Choosing"],
-   [86,2,"Worked example (invented)"]
+   [28,2,"Contrast check"],
+   [42,2,"Dark mode in the file"],
+   [51,2,"Starting point for the swap"],
+   [61,2,"When to depart"],
+   [68,2,"Trap"],
+   [75,2,"Choosing"],
+   [84,2,"Worked example (invented)"]
   ]}
  ]},
  {"dir":"library/j7","files":[
@@ -1357,9 +1352,9 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-and-build.md",
-   "hash":"0d75f2e360",
+   "hash":"e6d0e4f294",
    "tags":[
-   "file","signed","done","client","matrix","build","fits","hash"
+   "file","signed","done","matrix","build","hash","print","change"
   ],"sections":[
    [1,1,"Playbook: accept and build"],
    [3,2,"Trigger"],
@@ -1371,8 +1366,8 @@
    [54,2,"Failure modes"],
    [61,2,"Effort"],
    [65,2,"Choosing"],
-   [80,2,"What the vendors add, read 14 Dec 2026"],
-   [91,2,"More traps"]
+   [77,2,"What the vendors add, read 14 Dec 2026"],
+   [88,2,"More traps"]
   ]},
   {"file":
    "build-the-routes.md",
@@ -1436,7 +1431,7 @@
   ]},
   {"file":
    "open-the-job.md",
-   "hash":"363eca81ad",
+   "hash":"2370a5e4e0",
    "tags":[
    "name","mark","client","brief","signed","list","order","client's"
   ],"sections":[
@@ -1457,7 +1452,7 @@
   ]},
   {"file":
    "present-the-routes.md",
-   "hash":"740765dcb1",
+   "hash":"bfae179bcc",
    "tags":[
    "client","route","marks","five","done","page","recommendation",
    "routes"
@@ -1498,7 +1493,7 @@
   ]},
   {"file":
    "release-before-signature.md",
-   "hash":"7000546238",
+   "hash":"9c4083faee",
    "tags":[
    "signature","approver","named","route","done","mark","name","needs"
   ],"sections":[
@@ -1537,7 +1532,7 @@
   ]},
   {"file":
    "short-guidelines.md",
-   "hash":"e089309e4c",
+   "hash":"2df0e0bede",
    "tags":[
    "pages","lines","client","write","colours","fits","guide","mark"
   ],"sections":[
@@ -1556,7 +1551,7 @@
   ]},
   {"file":
    "size-test-sheet.md",
-   "hash":"31e452d215",
+   "hash":"dad5b0f2e7",
    "tags":[
    "mark","reading","test","sheet","blur","size","look","render"
   ],"sections":[

@@ -278,7 +278,7 @@ const OWNER_RULES = [
     + ' finance, food and education give one sector document at intake. [4gk,'
     + ' 4hb]',
   'Six services (5di); another service\'s request gets a link to its own chat'
-    + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
+    + ' (4rk). No shoots are sold (4so). No monthly'
     + ' plans (4nr). A website pick locks nothing:'
     + ' re-pick that day (4yc).',
   'Social: content (12 or 24 a month, each with a story,'

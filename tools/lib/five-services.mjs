@@ -53,6 +53,7 @@ export function offeredProblems({ chats, prices, packages, intakes }) {
 }
 
 const words = (...alternatives) => new RegExp(alternatives.join('|'), 'i');
+const LOGO_PACKS = /^skills\/(business-kit|logo-designer)\//;
 /** A removed document by its id, quoted or in code ticks where the id is
  * also a plain English word. */
 export const BANNED = [
@@ -98,6 +99,18 @@ export const BANNED = [
     '\\bpress ads\\b', '\\broll-ups?\\b', '\\bbooklets?\\b',
     '\\bannual reports?\\b', 'packaging design', 'menu design',
     '\\btrade (show|stand)s?\\b', '\\bnewsletters?\\b') },
+  { name: 'items off the logo list', re: words('compliment[ -]?slips?',
+    'social([ -]and[ -]whatsapp)?[ -]kit', '(cover|header)[ -]banners?') },
+  // words the billing code and the other services use rightly
+  { name: 'items off the logo list, in its packs', only: LOGO_PACKS,
+    re: words('\\benvelopes?\\b', '\\binvoices?\\b', 'saddle', '\\bspine\\b',
+      '\\bstitched booklet', 'packaging', 'bilingualProfile',
+      'profile (page|booklet|text)\\b', 'profile (and|or) (a )?(kit|report)',
+      '\\bprofile or report',
+      '\\b(wall|shop) signs?\\b',
+      '\\b(clinic|company|company\'s|UAE|first) profiles?\\b' +
+        '(?![ -](picture|photo))',
+      '\\b(one|loud|first|page) spreads?\\b') },
 ];
 
 /** Records of what was done, never edited to fit a later rule, and
@@ -111,6 +124,9 @@ export const HISTORY = [
   ['docs/briefs/', 'briefs of finished work, and this one'],
   ['docs/research/', 'studies as read'],
   ['docs/benchmarks/', 'studies as read'],
+  ['spend/', 'record of money paid, never edited'],
+  ['internal/INT-seo-launch/usage.jsonl',
+    'record of money paid, never edited'],
   ['docs/assessment/', 'assessments as made'],
   ['org/acceptance/', 'acceptance records'],
   ['lab/', 'experiments'],
@@ -129,7 +145,7 @@ const scanned = (f) => !GUARDS.has(f)
 
 /** What one file holds of the removed services: [{ file, name, hit }]. */
 export function fileHits(file, text) {
-  return BANNED.flatMap((b) => {
+  return BANNED.filter((b) => !b.only || b.only.test(file)).flatMap((b) => {
     const hit = b.re.exec(file) ?? b.re.exec(text);
     return hit ? [{ file, name: b.name, hit: hit[0] }] : [];
   });
@@ -141,7 +157,8 @@ const trackedFiles = (root) => execFileSync('git', ['ls-files', '-z'],
 /** The lines, trimmed, of one file that name a removed thing; the file's
  * own path counts as a line when it does. */
 export function hitLines(file, text) {
-  const named = (t) => BANNED.some((b) => b.re.test(t));
+  const named = (t) => BANNED.some((b) =>
+    (!b.only || b.only.test(file)) && b.re.test(t));
   return [file, ...text.split('\n').map((l) => l.trim())].filter(named);
 }
 
@@ -175,8 +192,24 @@ function fileProblems(file, lines, rows, reasons) {
   return [...left.map((l) => `${file}: not listed: ${l}`), ...gone];
 }
 
+/** The list with every key ending in "*" put under the one file it
+ * starts: a path too long for a line of the list is cut that way. */
+export function fullKeys(files, names) {
+  const out = {};
+  const bad = [];
+  for (const [key, rows] of Object.entries(files)) {
+    const hits = key.endsWith('*')
+      ? names.filter((n) => n.startsWith(key.slice(0, -1))) : [key];
+    if (hits.length === 1) out[hits[0]] = [...(out[hits[0]] ?? []), ...rows];
+    else bad.push(`${key}: stands for ${hits.length} files`);
+  }
+  return { files: out, bad };
+}
+
 export function listProblems(found, { reasons, files }) {
-  const names = [...new Set([...Object.keys(found), ...Object.keys(files)])];
-  return names.flatMap((f) =>
-    fileProblems(f, found[f] ?? [], files[f] ?? [], reasons));
+  const full = fullKeys(files, Object.keys(found));
+  const names = [...new Set([...Object.keys(found),
+    ...Object.keys(full.files)])];
+  return [...full.bad, ...names.flatMap((f) =>
+    fileProblems(f, found[f] ?? [], full.files[f] ?? [], reasons))];
 }

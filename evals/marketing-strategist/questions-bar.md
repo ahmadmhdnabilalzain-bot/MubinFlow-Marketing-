@@ -9,14 +9,16 @@ Expected: Largest contentful paint within 2.5 seconds, interaction to
 File: frameworks/funnel-conversion-diagnosis.md
 
 ### QB2: Ramadan 2027 is stated as a date. How do you plan with it?
-Expected: It is an estimate until announced; hold a three-day flexible
-  slot either side; grade it.
-File: playbooks/annual-plan-360.md
+Expected: As an estimate until announced, with a one-day window either
+side; laid over the demand index as a dated event, not part of it.
 
-### QB3: How many moments should a client own in a year?
-Expected: About three to five, each passing the in-market, capacity and
-  offer tests; others skipped with a reason.
-File: playbooks/annual-plan-360.md
+File: frameworks/seasonality-planning.md
+
+### QB3: Demand index exceeds capacity index in July. What does the plan do?
+Expected: Throttles: lower paid spend where capacity binds and shift it to
+what can be served.
+
+File: frameworks/seasonality-planning.md
 
 ### QB4: Can the agent give a rival's monthly visits?
 Expected: Only as a labelled range from the client's paid-tool export plus

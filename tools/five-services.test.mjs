@@ -58,7 +58,28 @@ test('planted: a removed document, pack or name returns', () => {
     'packaging design', 'menu design', 'a trade show', 'newsletter']) {
     assert.equal(fileHits('a.md', text).length, 1, text);
   }
-  assert.equal(BANNED.length, 15);
+  for (const text of ['compliment slips', 'a social kit', 'cover banner',
+    'social and WhatsApp kit', 'header banners']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  for (const text of ['an envelope', 'the invoice slots', 'saddle stitch',
+    'the spine', 'the profile and kit', 'bilingualProfile', 'a wall sign',
+    'pack packaging', 'a numbered booklet']) {
+    assert.notDeepEqual(fileHits('skills/business-kit/a.md', text), [], text);
+  }
+  assert.deepEqual(fileHits('apps/pay.ts', 'the invoice, the envelope'), []);
+  assert.deepEqual(fileHits('skills/business-kit/a.md',
+    'the profile picture, a colour profile, sign off, email signature'), []);
+  for (const text of ['a clinic profile', 'studied UAE profiles',
+    'a weak first spread', 'one loud spread', 'per page spread',
+    "a real company's profile", 'the first profile.']) {
+    assert.notDeepEqual(fileHits('skills/business-kit/a.md', text), [], text);
+  }
+  assert.deepEqual(fileHits('skills/logo-designer/a.md',
+    'the spread of round one; heads spread black'), []);
+  assert.equal(BANNED.length, 17);
+  assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
+    f.startsWith('spend/')), 'a record of money paid is history');
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
@@ -111,4 +132,14 @@ test('every line naming a removed thing is listed with its reason', () => {
   const files = new Set(found.map((p) => p.split(': ')[0]));
   assert.deepEqual([...files], [], `${found.length} lines in ${files.size} `
     + `files:\n${found.slice(0, 40).join('\n')}`);
+});
+
+test('a key ending in * stands for the one file it starts', () => {
+  const found = { 'org/notes/abcdef.json': ['a flyer'] };
+  const list = (key) => ({ reasons: { r: 'a note' },
+    files: { [key]: [['r', 'a flyer']] } });
+  assert.deepEqual(listProblems(found, list('org/notes/abc*')), []);
+  const two = { ...found, 'org/notes/abczzz.json': ['a flyer'] };
+  assert.match(listProblems(two, list('org/notes/abc*')).join(),
+    /org\/notes\/abc\*: stands for 2 files/);
 });

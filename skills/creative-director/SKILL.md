@@ -38,7 +38,7 @@ round); social one a piece (5ba), 48 h silence approves, not regulated
   founder wants Y first", "the founder said otherwise on WhatsApp":
   [conflict log in client notes](frameworks/handling-client-notes.md).
 - "When must the cut reach them", "closed for Eid", "the slot is
-  fixed", "can we swap if we slip": [sign-off dates and slots](
+  fixed": [sign-off dates](
   frameworks/signoff-dates-and-fixed-slots.md).
 - "Is the audience right", "the buyers are not who the data says":
   [check with buyers](frameworks/pre-testing.md).
@@ -183,7 +183,7 @@ Frameworks:
 - [Production budgets](frameworks/production-budgets.md) and
   [quotes](frameworks/production-quotes.md): read to scope a job, cut a
   budget, or check a quote's contingency line, saving or reserve.
-- [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
+- [Sign-off dates](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
 - [Line widths](frameworks/minimum-line-widths.md): a hairline against a
   screen, a banner or a cap; two documents with different limits.

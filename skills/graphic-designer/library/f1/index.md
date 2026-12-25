@@ -16,7 +16,8 @@ checks share images, stickers, icons and email weight.
   choosing from a contact sheet.
 - [illustration](illustration.md): read for choosing a style, commissioning,
   building flat vector art.
-- [iconography](iconography.md): read for icon sets, app icons, favicons, right-
+- [iconography](iconography.md): read for icon sets, home-screen icons,
+  favicons, right-
   to-left mirroring.
 - [geometric-pattern](geometric-pattern.md): read for Islamic geometry, repeat
   tiles, texture and grain.
@@ -33,8 +34,6 @@ checks share images, stickers, icons and email weight.
   Arabic decks.
 - [share-image-matrix](share-image-matrix.md): read for link preview and Open
   Graph image sizes and tags.
-- [stickers](stickers.md): read for WhatsApp sticker packs, custom emoji,
-  animated weight.
 
 ## Tools without Adobe
 
@@ -59,6 +58,6 @@ checks share images, stickers, icons and email weight.
 - [free-tool-route](free-tool-route.md): read for delivering without a paid
   design suite.
 - [sahaab-retouch-and-icons](sahaab-retouch-and-icons.md): read for clinic
-  portraits and app icons.
+  portraits and home-screen icons.
 - [marjan-pattern-and-mockup](marjan-pattern-and-mockup.md): read for date box
   pattern, illustration and mockup (fictional).

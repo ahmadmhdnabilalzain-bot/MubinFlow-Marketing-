@@ -1,4 +1,4 @@
-# Trailer sound request (to the sound pass)
+# Teaser sound request (to the sound pass)
 
 Verified: 2026-12-14
 
@@ -19,7 +19,7 @@ for the picture. Fill each field; write "none" rather than leave blank.
 
 | Layer | Frames | Note |
 |---|---|---|
-| Tone under the studio mark | start to end | held, rises on the cut |
+| Tone under the brand mark | start to end | held, rises on the cut |
 | Bed: engine, wind, room | in to out | continuous; no loop point heard |
 | Riser | start to end, to the drop | ends on the drop's first frame |
 | Reverse swell | start to end | lands in the silence |

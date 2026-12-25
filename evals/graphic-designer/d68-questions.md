@@ -3,10 +3,10 @@
 Answers and files follow each question. Limits read 2026-12-14.
 
 ### Q4 (expert)
-Where must the Android adaptive icon foreground sit, and why?
+How is a website's maskable icon drawn?
 
-Expected answer: Layers are 108 dp; only the central 66 dp is never
-clipped by a phone's mask, so key art stays inside it [S18704]. File:
+Expected answer: Full square ground, mark inside the circle of radius
+40%, checked in a mask preview. File:
 `library/f1/sahaab-retouch-and-icons.md`
 
 ### Q5 (expert)

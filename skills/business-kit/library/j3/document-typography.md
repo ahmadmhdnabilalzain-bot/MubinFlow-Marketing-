@@ -71,17 +71,18 @@ style. Define styles once; no manual size changes in the text.
 
 ## Choosing
 
-- A 120-page report: styles driven, five sizes, 2 columns. Not
+- A 40-page usage guide: styles driven, five sizes, 2 columns. Not
   page-by-page fixes: edits will break them.
-- A one-page tender sheet: 1 column at 10.5 pt, tables. Not a
+- A one-page letter: 1 column at 10.5 pt, tables. Not a
   dense column grid.
-- A price list: tabular numerals, repeat headers. Not tabs and spaces.
+- A table of figures on a slide: tabular numerals,
+  repeat headers. Not tabs and spaces.
 Each choice names why the nearest alternative fails here (4gx).
 
 ## Worked example (invented)
 
 "Bait Al Zayt" (invented), a Fujairah olive-oil exporter, needs an
-8-page spec book in English and Arabic. Body 10 pt on 13.5 pt (135
+8-page usage guide in English and Arabic. Body 10 pt on 13.5 pt (135
 per cent), scale 1.25: 10, 12.5, 15.6, 19.5 pt; 85 mm columns, 48
 characters per line; tables with repeat headers. Contrast of the
 dark-green headings on cream checked with `contrast` = above 4.5.

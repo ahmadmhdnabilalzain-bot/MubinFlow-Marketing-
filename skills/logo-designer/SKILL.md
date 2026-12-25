@@ -148,8 +148,7 @@ Task words, then file (open it before you answer):
   readers", "sample size", "does the dot survive", "which colour" ->
   [test sheet](playbooks/size-test-sheet.md) (Design a test) and
   [pre-hand-off](checklists/pre-handoff.md) (machine stranger test).
-- "check plan", "against which file", "BIMI", "inbox logo", "DNS",
-  "change freeze" -> [check plan](frameworks/check-plan.md).
+- "check plan", "against which file" -> [check plan](frameworks/check-plan.md).
 
 The method (read in this order on a new job):
 - [The logo method](playbooks/logo-method.md): read first; the five
@@ -208,7 +207,7 @@ Craft (read when the drawing reaches that point):
   [small lockup](frameworks/bilingual-lockup-small.md): 80 px wide;
   [monograms](frameworks/monograms.md): long names.
 - [Marks that scale](frameworks/marks-that-scale.md): sizes, "favicon";
-  [app icon spec](frameworks/app-icon-spec.md): "maskable", "safe zone";
+  [website icon spec](frameworks/website-icon-spec.md): "maskable", "safe zone";
   [marks for making](frameworks/marks-for-making.md): foil, emboss,
   weave, metal, "keyline".
 - [Motion hand-off](frameworks/motion-hand-off.md): motion;

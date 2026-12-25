@@ -599,7 +599,7 @@
   ]},
   {"file":
    "naming-conventions.md",
-   "hash":"69cecee464",
+   "hash":"6825ab2e45",
    "tags":[
    "names","campaigns","fields","lines","list","client","creative",
    "pattern"
@@ -1278,7 +1278,7 @@
   ]},
   {"file":
    "utm-convention.md",
-   "hash":"d551227ebf",
+   "hash":"ce33fbfd16",
    "tags":[
    "campaign","source","medium","name","link","paid","lists","meta"
   ],"sections":[

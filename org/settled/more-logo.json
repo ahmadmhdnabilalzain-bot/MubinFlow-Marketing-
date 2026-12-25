@@ -43,7 +43,7 @@
     }
    ],
    "recommendation": [
-    "Put Arabic in every paid and outdoor advert to consumers."
+    "Put Arabic in every paid advert to consumers."
    ]
   },
   {
@@ -88,14 +88,7 @@
     "org/settled/README.md"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "file": "skills/app-marketing/SKILL.md",
-     "line": 5,
-     "says": "and Google Play listings and keywords, custom prod",
-     "becomes": "sold, or marked advice only"
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Count it only when the brief names an app."
    ]
@@ -115,14 +108,7 @@
     "org/settled/README.md"
    ],
    "date": "2026-12-24",
-   "places": [
-    {
-     "file": "skills/out-of-home/SKILL.md",
-     "line": 4,
-     "says": "Creative craft and file delivery for outdoor and s",
-     "becomes": "sold, or marked advice only"
-    }
-   ],
+   "places": [],
    "recommendation": [
     "Sell it under paid ads only if the owner says so."
    ]

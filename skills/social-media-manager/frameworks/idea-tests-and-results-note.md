@@ -1,16 +1,13 @@
-# Award and effectiveness craft, and the case note
+# Idea tests and the results note
 
 Verified: 2026-12-11
 
 ## When to use
 
-Use when an idea is meant to be strong enough to enter in a social or
-effectiveness category, and when the client wants a case
-note a sceptic would believe. Most work is not entered; the craft is
-the same for work that is not.
+Use when an idea has to be strong, and when the client wants a note on
+what a piece of work did that a sceptic would believe.
 
-What follows is judgment from how strong cases are built. It names no
-foreign award or standard (UAE only, 4fq).
+What follows is judgment from how strong cases are built.
 
 ## The five tests
 
@@ -27,7 +24,7 @@ foreign award or standard (UAE only, 4fq).
    ([proof](proof-and-holdout.md)); every real thing and every staged
    thing labelled; permits, releases and disclosures on file.
 
-An idea that fails test 5 is not entered, however well it is made.
+An idea that fails test 5 does not run, however well it is made.
 
 ## What disqualifies in practice
 
@@ -39,7 +36,7 @@ An idea that fails test 5 is not entered, however well it is made.
 - Undisclosed paid, creator or AI content.
 - A result with no baseline, or one that only coincides.
 
-## The case note: structure and length
+## The results note: structure and length
 
 Aim at a page and a half; write each part to be quoted alone.
 
@@ -52,9 +49,6 @@ Aim at a page and a half; write each part to be quoted alone.
    rung ([proof](proof-and-holdout.md)); spend stated (150 words).
 6. The record: permits, releases, labels, who approved (40 words).
 
-A case film, where the category asks for one, shows the work first
-and the result second; it carries no claim the note does not.
-
 ## Worked line
 
 Weak: "The campaign went viral and sales soared."
@@ -65,20 +59,19 @@ The reconstruction in episode three is labelled as one."
 
 ## Failure modes
 
-- Entering work to chase a trophy rather than to test the idea.
 - A note written after the work, from memory, with no data.
 - Counting views as the result.
 
-## Judging a case
+## Judging a note
 
-A strong creative with no measured result is weak, so a case note's
+A strong creative with no measured result is weak, so a note's
 results section must carry the numbers and their source.
 
-## Advanced method: the result-first case
+## Advanced method: results first
 
 Write the results section first: the business number, the baseline,
 the period, the source and what else changed. Then write the insight
-and idea so each leads to a result already proved. A case written
+and idea so each leads to a result already proved. A note written
 creative-first often finds no result to match; a result-first case
 shows the chain. Reject any result that cannot name its baseline.
 
@@ -87,15 +80,12 @@ shows the chain. Reject any result that cannot name its baseline.
 - A result with no baseline or no period.
 - Counting followers or views as results for a business goal.
 - A claim of effect when a promotion ran in the same weeks.
-- Entering work with a case note the client has not approved.
-- Quoting an old kit's rules.
+- Showing a note the client has not approved.
 
 ## Choosing
 
-- Work with a measured business result: a case note, results first.
+- Work with a measured business result: a results note, results first.
   Not a creative showreel.
-- Strong craft with only reach results: do not enter an effectiveness
-  category; keep the case note for the client.
-- A small client: a one-page case note for the client. Not a paid
-  entry.
-- A year with no kit read: do not state any rule; read it first.
+- Strong craft with only reach results: say reach only; claim no
+  business effect.
+- A small client: a one-page note.

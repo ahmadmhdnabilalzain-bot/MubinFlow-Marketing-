@@ -5,36 +5,36 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-41 commits touched the pool's map, scope, cards or door in the last day:
-- Join the newer share heads; mend a comma in two form tests [skip ci]
-- Join the shares; drop the map rows of removed pack files [skip ci]
-- Bring the marketing, pilot, runner and signup tests to the five services
-  [skip ci]
-- Retire rows and references of the removed knowledge files [skip ci]
-- Cut the labelled parts of the mixed knowledge files [skip ci]
-- Drop outlets outside the five and the unused show class [skip ci]
-- Keep only knowledge a service of the five uses [skip ci]
-- Take rows of removed documents and packs out of the org maps [skip ci]
-- Remove the media buying pack and routes outside the five services [skip ci]
-- Cut matrix rows and map entries of removed services [skip ci]
-- Move the paid ads terms to their own service row; regenerate [skip ci]
-- Give the Conversion Specialist one job in bar-compare [skip ci]
+54 commits touched the pool's map, scope, cards or door in the last day:
+- Drop the old subject aliases and recast one eval case [skip ci]
+- Rename the subject id in the newest ingest records [skip ci]
+- Cut unsold services from the protocol and standards [skip ci]
+- Prune ingest and baseline records of files that are gone [skip ci]
+- Close the talent and UGC rules under 5di; repoint three [skip ci]
+- Regenerate after the joins; keep register kinds under 80 [skip ci]
+- Call the held subject pictures-and-video [skip ci]
+- Retire 4so's talent exception under 5di [skip ci]
+- Clear removed-service words from packs and exams; allow exact lines [skip
+  ci]
+- Ledger: retire the entries 5di replaced whole [skip ci]
+- Merge w-org-23; give each tools test file a time limit [skip ci]
+- Join the clear-out review and ads heads; regenerate [skip ci]
 
-Ingest journal: 6782 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 6261 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
-4715 sources, 27060 KB.
+4692 sources, 26943 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 270 KB |
-| craft | 1604 | 10119 KB |
+| craft | 1601 | 10094 KB |
 | taste | 91 | 276 KB |
-| studies | 2654 | 14548 KB |
-| review-bar | 278 | 1456 KB |
-| order-steps | 56 | 392 KB |
+| studies | 2638 | 14469 KB |
+| review-bar | 276 | 1450 KB |
+| order-steps | 54 | 384 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,12 +45,12 @@ Ingest journal: 6782 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1660 sources (9925 KB) are common to every service and copied into this one;
-2359 (12339 KB) are shared with some services; 696 (4796 KB) are this
+1645 sources (9857 KB) are common to every service and copied into this one;
+2352 (12299 KB) are shared with some services; 695 (4787 KB) are this
 service's own.
 - skills/measurement/sources.md (122 KB)
 - docs/standards/judge-standards.md (121 KB)
-- skills/compliance/sources.md (97 KB)
+- skills/compliance/sources.md (96 KB)
 - skills/quality-reviewer/sources.md (66 KB)
 - skills/marketing-analyst/sources.md (63 KB)
 
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 448 KB | 114707 |
-| review | 289 KB | 74094 |
-| plan | 250 KB | 63881 |
-| study | 586 KB | 149952 |
-| all | 243 KB | 62132 |
+| make | 447 KB | 114560 |
+| review | 289 KB | 74002 |
+| plan | 249 KB | 63783 |
+| study | 583 KB | 149334 |
+| all | 243 KB | 62107 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 405238 | 101310 |
+| stable door prefix (cached) | 405047 | 101262 |
 | pack list after it | 429 | 107 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

@@ -153,8 +153,8 @@ Playbooks, one per job (every prompt is built through the
   [re-encoded delivery](playbooks/match-reencoded-delivery.md),
   [aerial](playbooks/aerial-drone-and-time-lapse.md),
   [crowds](playbooks/crowd-people-and-contact.md),
-  [trailer plates](playbooks/trailer-plates.md)
-  ([example](examples/glass-ferry-trailer-plates.md)),
+  [teaser plates](playbooks/teaser-plates.md)
+  ([example](examples/glass-ferry-teaser-plates.md)),
   [photo request](playbooks/photo-request-and-clock.md)
   ([example](examples/tin-photo-request.md)),
   [small budget](playbooks/small-budget-film.md)

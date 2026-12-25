@@ -251,7 +251,6 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   skills/quality-reviewer/library/review-method/provenance-check.md
 - T64 Look-alike and infringement search: HELD.
   playbooks/search-for-look-alikes.md.
-- T65 Award entry hold: HELD. frameworks/award-entry-hold.md.
 ### Tools
 
 **Open**

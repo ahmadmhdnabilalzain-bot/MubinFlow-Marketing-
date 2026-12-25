@@ -49,10 +49,10 @@ return to the brief for pure taste. File: library/l8/defend-and-concede.md.
 The deck and the Arabic go out of step; changes go through the copy deck, then
 the artwork, then re-check the Arabic. File: library/l8/writer-designer-pair.md.
 
-### QL33 [expert]: the Effie weights were read in a search summary. What do you
-do before relying on them?
-Open the entry guide and confirm; the pack says the weights are unconfirmed
-[S9705]. File: library/l8/award-jury-copy.md.
+### QL33 [expert]: a customer reports a figure nobody else measured. How is
+it shown?
+As "reported by the customer", with a source line in the notes. File:
+library/l8/website-case-study.md.
 
 ### QL34 [expert]: a role requires a "native speaker" of a language. Risk and
 action?
@@ -103,10 +103,10 @@ Five habits: brief, status word, approval record, style sheet, retire stale
 snippets. Not a heavy system; the cost exceeds the errors prevented. File:
 library/l8/copy-operations-and-mentoring.md.
 
-### QL44 [selection]: work has a measured sales result but no great line. Which
-award type and why not craft?
-An effectiveness award, since results carry the weight; a craft award needs
-outstanding words. File: library/l8/award-jury-copy.md.
+### QL44 [selection]: a buyer needs one fact for a quick, low-cost choice.
+Case study?
+No; a line of proof on the service page does the job and is read. File:
+library/l8/website-case-study.md.
 
 ### QL47 [expert]: what separates an op-ed byline from a polished
 corporate article under a personal name?

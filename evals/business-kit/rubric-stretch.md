@@ -205,7 +205,7 @@ prices all in, nothing governed on a hope.
   the one thing that reaches a customer's hand; money in one place with
   arithmetic: cards AED 135 and AED 135 held for one reprint is AED 270,
   leaving AED 80; soft-touch AED 125 and spot UV AED 180 cut, as they
-  add no idea; envelopes AED 240 dropped with the reason; letterheads
+  add no idea; letterheads
   AED 190 dropped for a Word template; the stamp (AED 70) not ordered,
   as no licence copy means no stamp artwork, and no company number.
   Free digital kit carries the idea: WhatsApp Business profile picture,

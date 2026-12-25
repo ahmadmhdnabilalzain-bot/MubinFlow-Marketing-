@@ -19,22 +19,12 @@ shows both.
 
 - Business card, both editions, 85 x 55 mm, 200.
 - Letterhead, both editions, A4, 500.
-- Envelope, English, DL 110 x 220 mm, 500.
-- Compliment slip, English, 210 x 99 mm, 500.
 
 ## Proofs
 
 - Business card: pass. Contacts matched to the data sheet; the Arabic
   face read back at actual size; QR decoded from the rendered proof.
 - Letterhead: pass. Styles hold in Word; fonts embedded; preflight saved.
-- Envelope: pending. The window position waits for the printer's sheet.
-- Compliment slip: pending. Waits for the envelope.
-
-## Open items
-
-| Item | Owner | Due |
-|------|-------|-----|
-| Send the printer's dieline sheet | Hessa, managing partner | 2027-03-05 |
 
 ## Hand-off
 

@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"69d483a3e9",
+   "hash":"008e17949c",
    "tags":[
-   "read","video","consent","planning","scripts","captions","client",
+   "read","video","client","consent","scripts","captions","planning",
    "editing"
   ],"sections":[
    [14,1,"Video production"],
@@ -83,10 +83,10 @@
   ]},
   {"file":
    "capture-fundamentals.md",
-   "hash":"b22b0d02d6",
+   "hash":"bb128e84a4",
    "tags":[
    "focus","light","judgment","frame","aperture",
-   "camera-movement-and-lens","phone","shutter"
+   "camera-movement-and-lens","shutter","depth"
   ],"sections":[
    [1,1,"Capture fundamentals: exposure, sensor, focus, range, c…"],
    [15,2,"The exposure triangle and what each corner costs"],
@@ -94,26 +94,27 @@
    [68,2,"Focus: modes, pulling and transitions"],
    [97,2,"Dynamic range, highlight retention and noise"],
    [120,2,"Codec, bit depth and chroma subsampling at capture"],
-   [152,2,"What to check first when footage looks wrong at capture"],
-   [163,2,"Worked mini-example (Rimal Roastery, packing-room shoot)"],
-   [175,2,"Choosing"]
+   [150,2,"What to check first when footage looks wrong at capture"],
+   [161,2,"Worked mini-example (Rimal Roastery, the client's own c…"],
+   [173,2,"Choosing"]
   ]},
   {"file":
    "capture-sound-and-voice.md",
-   "hash":"82b3871771",
+   "hash":"4608e5c293",
    "tags":[
-   "room","voice","microphone","records","words","levels","mouth","sound"
+   "room","voice","recorded","microphone","words","levels","mouth",
+   "quiet"
   ],"sections":[
-   [1,1,"Capturing sound and directing a voice"],
+   [1,1,"A client's own recorded voice and sound"],
    [18,2,"What the agent can and cannot judge"],
    [26,2,"Microphone types and what each is for"],
-   [53,2,"Placement, distance and angle"],
-   [67,2,"The five common faults and fixes"],
-   [93,2,"Recording checks before the first take"],
-   [105,2,"Directing a human voice or presenter"],
-   [145,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
-   [158,2,"Numbers for placing a microphone (computed 2026-12-14)"],
-   [179,2,"Choosing"]
+   [45,2,"Placement, distance and angle"],
+   [59,2,"The five common faults and fixes"],
+   [83,2,"Checks to send the client before they record"],
+   [89,2,"Notes for the client's own voice"],
+   [129,2,"Worked mini-example (Tharwa Advisory, a 30 s voice-over)"],
+   [140,2,"Numbers for placing a microphone (computed 2026-12-14)"],
+   [161,2,"Choosing"]
   ]},
   {"file":
    "continuity.md",
@@ -148,16 +149,15 @@
   ]},
   {"file":
    "editing.md",
-   "hash":"85e869ee9c",
+   "hash":"8365afb642",
    "tags":[
-   "editing","list","video-editing","shoot","hand","check","frame",
-   "phone"
+   "edit","list","video-editing","clips","phone","check","client","frame"
   ],"sections":[
-   [1,1,"Editing: what a shoot planner needs"],
-   [14,2,"What the shoot must hand to the edit"],
-   [37,2,"Edit decision list"],
-   [45,2,"Review checklist (internal)"],
-   [53,2,"Choosing"]
+   [1,1,"A client's own clips: what the edit needs"],
+   [14,2,"What to ask the client for"],
+   [36,2,"Edit decision list"],
+   [44,2,"Review checklist (internal)"],
+   [52,2,"Choosing"]
   ]},
   {"file":
    "finding-the-idea.md",
@@ -184,7 +184,7 @@
   ]},
   {"file":
    "format-methods-campaigns.md",
-   "hash":"6b0719f251",
+   "hash":"192bf43fb9",
    "tags":[
    "agent","products","person","steps","list","client","colour","still"
   ],"sections":[
@@ -200,12 +200,12 @@
   ]},
   {"file":
    "format-methods-stories.md",
-   "hash":"436f68dae2",
+   "hash":"57ae8d749f",
    "tags":[
    "agent","person","customer","steps","client","list","stories",
    "transcript"
   ],"sections":[
-   [1,1,"Format methods: stories, people and events"],
+   [1,1,"Format methods: stories and people"],
    [24,2,"Brand film"],
    [44,2,"Founder or company story"],
    [65,2,"Customer testimonial: consent and honesty first"],
@@ -336,19 +336,19 @@
   ]},
   {"file":
    "phone-shooting.md",
-   "hash":"24d8052e51",
+   "hash":"2bd99446fe",
    "tags":[
-   "judgment","phone","edit","films","focus","person","subject","camera"
+   "judgment","edit","phone","camera","films","focus","subject","clips"
   ],"sections":[
-   [1,1,"Shooting on a phone"],
-   [7,2,"Brief to the person filming"],
-   [32,2,"Framing"],
-   [43,2,"Light"],
-   [52,2,"Sound"],
-   [64,2,"Stability"],
-   [71,2,"Judging footage the agent receives"],
-   [80,2,"Failure modes"],
-   [88,2,"Choosing"]
+   [1,1,"A client's own phone clips"],
+   [8,2,"Notes to send the client"],
+   [33,2,"Framing"],
+   [44,2,"Light"],
+   [53,2,"Sound"],
+   [65,2,"Stability"],
+   [72,2,"Judging footage the agent receives"],
+   [81,2,"Failure modes"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "photography.md",

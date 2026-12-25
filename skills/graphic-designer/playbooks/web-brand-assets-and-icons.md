@@ -5,7 +5,7 @@ Verified: 2026-12-16
 ## Trigger
 
 A website order needs the brand's own marks and icons built for the
-web: favicon and app icons, the logo as delivered files, an icon set,
+web: favicon and home-screen icons, the logo as delivered files, an icon set,
 the share image. The hero and section pictures are
 [web visuals](web-visuals.md); the icon drawing rules are in
 [iconography](../library/f1/iconography.md); the flow is in

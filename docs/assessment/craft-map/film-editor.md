@@ -50,17 +50,12 @@ the best-practitioner bar of LEDGER 4gt.
 - T03 Cutting to voice and to music: HELD.
   film-editor/playbooks/cut-to-voice-and-music.md,
   video-editing/music-editing.md.
-- T04 Trailer and teaser cutting: HELD. playbooks/cut-a-trailer.md,
-  frameworks/trailer-structure.md.
-- T05 Documentary and interview editing: HELD.
-  library/h4/documentary-edit.md.
-  Was thin: video-editing/storytelling.md,
-  cutting-craft.md (interview joins); no paper-edit-from-transcript method
-  beyond artifacts-picture.md.
+- T04 Teaser cutting: HELD. playbooks/cut-a-teaser.md,
+  frameworks/teaser-structure.md.
 - T06 Long-form and episodic editing: HELD.
   library/h4/series-edit.md.
-  Was thin: video-editing/long-form.md (83
-  lines); no series-level continuity or recap craft.
+  Was thin: no series-level continuity or recap
+  craft.
 - T07 Montage, parallel and cross-cutting: HELD.
   library/h4/montage-and-match.md.
   Was thin: video-editing/cut-stages.md
@@ -156,7 +151,7 @@ the best-practitioner bar of LEDGER 4gt.
 - T41 Rough mix and ducking in the edit: HELD.
   video-editing/mixing-and-loudness.md, sound-finishing.md.
 - T42 Hand-off to sound design and stems: HELD.
-  frameworks/trailer-sound-request.md, video-editing/sound-design.md.
+  frameworks/teaser-sound-request.md, video-editing/sound-design.md.
 ### Picture
 
 **Finish**
@@ -314,8 +309,7 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
    interchange-reference.md, scripted-editing.md.
 2. Edit craft depth: montage, match cuts, multicam, documentary and long-form,
    bins and selects (T07, T11, T17, T05, T06, T27):
-   frameworks/montage-and-match.md, playbooks/documentary-edit.md,
-   series-edit.md.
+   frameworks/montage-and-match.md, playbooks/series-edit.md.
 3. Sound in the edit: dialogue premix, music stem edit (T37, T38): shared with
    the sound-design unit.
 4. Picture and quality tail: grade-in-edit, scopes, upscaling, provenance steps,

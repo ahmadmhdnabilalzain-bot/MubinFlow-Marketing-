@@ -87,7 +87,7 @@
       "channel": "WhatsApp",
       "scopeLine": {
         "$lines": [
-          "two LinkedIn posts a week, one monthly newsletter and",
+          "two LinkedIn posts a week, one monthly carousel and",
           "lead-generation ads"
         ]
       },
@@ -115,14 +115,14 @@
       "removedOrMoved": {
         "$lines": [
           "Hessa reviews each script (45 minutes). The November",
-          "newsletter moves one week."
+          "carousel moves one week."
         ]
       }
     },
     "effect": {
       "schedule": {
         "$lines": [
-          "four weeks of video work; the newsletter moves from",
+          "four weeks of video work; the carousel moves from",
           "2026-11-05 to 2026-11-12"
         ]
       },

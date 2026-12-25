@@ -9,7 +9,7 @@ type before layout; changing it later rebuilds every file.
 ## Inputs
 
 The kit list, the client's audience, the printer's binding options,
-`arabic-brand-sheet`, the grid from the profile.
+`arabic-brand-sheet`, the grid from the card.
 
 ## Steps
 
@@ -23,7 +23,7 @@ The kit list, the client's audience, the printer's binding options,
 3. Build the Arabic beside the English from the same grid, device and
    tokens, as its own composition, never as a mirror at the end. Hold
    it against `punch-dar-al-takaful.md` and `punch-fanr.md` in the
-   studied profiles: Arabic titles at the scale of the English, one
+   studied pieces: Arabic titles at the scale of the English, one
    device working in both directions. Done when both exist in one
    working file before either is polished.
 4. Set what mirrors and what does not: layout order, alignment, page
@@ -56,10 +56,8 @@ The kit list, the client's audience, the printer's binding options,
 
 ## Decision points
 
-- Back-to-back binding: the Arabic half binds on the right edge of its
-  own reading direction; confirm the spine with the printer before layout.
-- Parallel columns suit short profiles up to 12 pages; text length
-  differs by block, so blocks must flex.
+- Parallel columns suit a short letter; text length differs by block,
+  so blocks must flex.
 - Digital only: one PDF with a language switch on page one, or two PDFs;
   the web version holds the live copy.
 - When the two reads disagree, the plainer Modern Standard line wins.
@@ -68,7 +66,7 @@ The kit list, the client's audience, the printer's binding options,
 
 Both languages complete where text shows; page order and numbers follow
 each language's direction; the Arabic looks designed beside the studied
-UAE profiles; the read-back and the usage check are on file.
+UAE pieces; the read-back and the usage check are on file.
 
 ## Output
 
@@ -94,9 +92,7 @@ Setting up: half a day; each page then costs a second layout.
 
 - Two complete editions: the usual pick, a presentation read in one
   language. Misfit: a one-sheet item, where both fit on one face.
-- Parallel columns: a short profile up to 12 pages. Misfit: long text,
-  where the blocks differ in length and break the columns.
-- Back-to-back binding: a printed book with both languages complete.
-  Misfit: a digital piece, which takes one PDF per language.
+- Parallel columns: a one-page letter. Misfit: long text, where the
+  blocks differ in length and break the columns.
 - Mixed lines on one page: signs and cards. Misfit: running text,
   which reads badly in two directions.

@@ -1,11 +1,11 @@
-# Capturing sound and directing a voice
+# A client's own recorded voice and sound
 
-Read when briefing a person who records speech on a shoot or a
-voice-over, choosing a microphone, fixing a noisy location, or
-directing a presenter or voice talent. The agent writes the audio
-plan and the direction notes and reads text, levels and transcripts;
-a person records and listens. Mixing, dialogue clean-up, loudness and
-sound design are in the `video-editing` pack. Music and licensing:
+Read when a client records their own speech or voice-over, when judging
+why it sounds wrong, or for the words a voice prompt uses. The agent
+writes the notes and reads text, levels and transcripts; the client's
+person records and listens. We brief no crew and direct no talent on
+set. Mixing, dialogue clean-up, loudness and sound design are in the
+`video-editing` pack. Music and licensing:
 [music-and-sound.md](music-and-sound.md). Phone audio basics:
 [phone-shooting.md](phone-shooting.md). Synthetic voices: the
 `media-generation` pack (`voice.md`, `voice-arabic.md`) and
@@ -36,20 +36,12 @@ the viewer's report when it is sure, otherwise by a measured check
   dialogue and set work; needs close placement (outside the frame,
   just above or below the speaker) and a quiet room.
 - **Handheld or dynamic microphone**: close to the mouth (4 to 6
-  inches for a dynamic mic [S43]); for street interviews, events and
-  a noisy room; rejects the room well.
+  inches [S43]); rejects a noisy room well.
 - **Condenser (desk or studio)**: sensitive, rich; 6 to 8 inches
   from the mouth for voice-over [S43]; needs a quiet, soft room.
 - **Phone's built-in microphone**: acceptable in a quiet room within
   about a metre; poor at distance or in wind. Keep it near the
   speaker or use an external microphone.
-- **Wireless systems**: free the speaker from a cable; check batteries,
-  channel and range; record a backup track or a second device when the
-  piece cannot be repeated.
-- **Two sources are better than one**: for important speech, a lavalier
-  plus the camera's microphone, or a recorder in the speaker's pocket.
-  [judgment]
-
 ## Placement, distance and angle
 
 - Close beats loud: the microphone as close as practical (6 to 12
@@ -81,30 +73,23 @@ the viewer's report when it is sure, otherwise by a measured check
    instead of a hand, soft clothing, no touching the table.
 5. **Background noise** (air conditioner, fridge, traffic, a roaster
    or grinder, a corridor): turn off what can be turned off; choose a
-   different room or time; if it cannot be removed, record a clean
-   voice later ([storyboards-and-shot-lists.md](storyboards-and-shot-lists.md),
-   when the location is too loud) and capture the location's sound as
-   a wild track.
+   different room or time; if it cannot be removed, record the
+   voice later in a quiet room over the clip.
 
 Level: peaks around the middle of the meter, never in the red; a
 quiet voice raised later brings noise, a loud one clipped cannot be
 repaired. Wherever a recorder has a safety track, use it. [judgment]
 
-## Recording checks before the first take
+## Checks to send the client before they record
 
-1. Headphones on the person monitoring; a listener hears the take, not
-   the picture. Done when the monitor has said "clean" or named a fault
-   (`Person: sound monitor`).
-2. Speak a test line at the real volume; check the meter and the
-   noise. Done when peaks and floor are noted.
-3. Stop the air conditioning, phones (airplane mode), fans, and
-   notifications.
-4. Slate each take by voice or clap.
-5. At wrap, record room tone and name files by shot id.
+1. Switch off air conditioning, fans and notifications.
+2. Record a test line at the real volume and listen on headphones.
+3. Record 10 seconds of the room's silence with each clip.
 
-## Directing a human voice or presenter
+## Notes for the client's own voice
 
-The agent writes the direction; a person in the room gives it. [judgment]
+The agent writes the notes; the client reads them before recording.
+[judgment]
 
 - **Pace**: set the target words per minute from the length
   ([preproduction.md](preproduction.md) rates: English 130 to 160,
@@ -131,10 +116,9 @@ The agent writes the direction; a person in the room gives it. [judgment]
 - **Delivery notes in words that work**: "slower, as if to a
   neighbour", "end the sentence downward", "drop the volume on the
   price". Never "more natural".
-- **Takes**: three takes per section on a real shoot, the best chosen by
-  `audio-check` read-back against the transcript; mark the chosen take in the
-  log.
-- **Presenter on camera**: eyeline at the lens, hands in the lower
+- **Takes**: ask for three; choose by `audio-check` read-back against
+  the transcript.
+- **Speaking on camera**: eyeline at the lens, hands in the lower
   third of the frame, a rehearsed first line and last line; for an
   expert, wording approved by the named expert and unchanged
   ([talking-head.md](talking-head.md)).
@@ -147,13 +131,11 @@ The agent writes the direction; a person in the room gives it. [judgment]
 Hessa records a voice-over for a dated explainer on a tax deadline. The
 agent writes the script with 65 words, slash marks at breaths, one
 stressed word per sentence, the three terms with spoken guides, and the
-date said twice. The plan: a quiet office with soft furnishings,
-air conditioner off, a condenser microphone 6 to 8 inches away, a pop
-filter, a level test and room tone. Direction: energy 2, pace at the
-lower end, a pause after the date. Done when the monitor reports no
-plosives or echo, the takes are logged, and Hessa has approved the
-final wording (the content is dated and checked, no promise of a tax
-outcome).
+date said twice. The notes: a quiet room with soft furnishings, air
+conditioner off, the phone 6 to 8 inches away. Energy 2, pace at the
+lower end, a pause after the date. Done when the clip passes the audio
+check and Hessa has approved the final wording (the content is dated
+and checked, no promise of a tax outcome).
 
 ## Numbers for placing a microphone (computed 2026-12-14)
 
@@ -180,9 +162,7 @@ distance of the microphone.
 
 - One presenter, moving: a clip-on or a boom near the mouth; not a
   camera microphone, which hears the room more than the voice.
-- A seated interview in a quiet room: a close small-diaphragm or
-  clip-on on each person; not one mic between two.
-- A noisy location (a souk, a car park): shorten the distance, add a
+- A noisy place: shorten the distance, add a
   windshield, record a room-tone minute; not a loud gain setting.
 - A phone alone: the phone's bottom microphone near the mouth and
   a plan to repair; not across a table.

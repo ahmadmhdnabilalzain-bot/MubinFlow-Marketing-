@@ -29,8 +29,7 @@ suffers a shared problem no category solves, and test it small first.
    factors.
 5. Name the category in the buyer's words. Category design is the
    work of framing and valuing a new category [S6419].
-6. Test: a landing page and ten interviews, then a pilot (see
-   [new offer stage-gate](new-offer-stage-gate.md)).
+6. Test: a landing page and ten interviews, then a pilot.
 
 ## Starting point and traps
 

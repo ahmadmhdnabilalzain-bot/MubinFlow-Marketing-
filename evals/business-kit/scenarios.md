@@ -187,8 +187,8 @@ Set 1.
 - B2. A vCard of about 340 bytes at level M in a 22 mm code.
 - B3. A 90 x 50 card; the printer's sheet says 85 x 55 with 2 mm
   bleed: which wins?
-- B4. An A4 client-list appendix grid with header, footer and title
-  rows: 118 items.
+- B4. A letterhead with a header, a footer and a 40-line letter: what
+  fits one page before the type is squeezed?
 
 Set 2 (fresh).
 - F6. A 180-character link with Arabic in a 25 mm code at level Q; and
@@ -196,8 +196,8 @@ Set 2 (fresh).
 - F7. On the letterhead and the title slide the Arabic looks heavier
   than the Latin at the same size; one red must match on an offset
   letterhead, an office laser print and the slides.
-- F8. A bound printed presentation, 32 pages plus cover, caliper 0.12 mm:
-  "shift each spread".
+- F8. A 12-slide presentation in two languages: which side does each
+  slide read from, and what moves in the Arabic one?
 
 ## Re-sit fixes, unit business-kit (practice set)
 

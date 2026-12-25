@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2f926641de",
+   "hash":"97359237ff",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -42,7 +42,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"e0dacf6a66",
+   "hash":"5674088b87",
    "tags":[
    "title","supports","https","published","publisher","retrieved","tier",
    "developers"
@@ -1199,21 +1199,14 @@
    [10050,2,"S31205"],
    [10059,2,"S31206"],
    [10068,2,"S31207"],
-   [10080,2,"S31208"],
-   [10090,2,"S31209"],
-   [10099,2,"S31210"],
-   [10109,2,"S31211"],
-   [10119,2,"S37500"],
-   [10129,2,"S37501"],
-   [10139,2,"S37502"],
-   [10149,2,"S37503"],
-   [10159,2,"S37506"],
-   [10169,2,"S37507"],
-   [10178,2,"S37508"],
-   [10188,2,"S37509"],
-   [10198,2,"S47001"],
-   [10208,2,"S47002"],
-   [10217,2,"S47003"]
+   [10080,2,"S37500"],
+   [10090,2,"S37501"],
+   [10100,2,"S37502"],
+   [10110,2,"S37506"],
+   [10120,2,"S37507"],
+   [10129,2,"S47001"],
+   [10139,2,"S47002"],
+   [10148,2,"S47003"]
   ]},
   {"file":
    "tools.md",
@@ -1463,28 +1456,28 @@
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"b7b15ab01a",
+   "hash":"00cec4268e",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
    [1,1,"Pre-launch QA: tracking, links, speed, access (qa-repor…"],
-   [12,2,"Scope"],
-   [22,2,"Result"],
-   [26,2,"Devices and browsers"],
-   [35,2,"Links and buttons"],
-   [41,2,"Forms"],
-   [57,2,"Tracking"],
-   [72,2,"Speed"],
-   [83,2,"Accessibility"],
-   [91,2,"Language and direction"],
-   [98,2,"Search basics"],
-   [106,2,"Security and privacy"],
-   [114,2,"Content match"],
-   [122,2,"Rollback"],
-   [129,2,"Defects"],
-   [137,2,"Automated UX checks"],
-   [142,2,"Open items"],
-   [147,2,"Hand-off"]
+   [11,2,"Scope"],
+   [21,2,"Result"],
+   [25,2,"Devices and browsers"],
+   [34,2,"Links and buttons"],
+   [40,2,"Forms"],
+   [56,2,"Tracking"],
+   [71,2,"Speed"],
+   [82,2,"Accessibility"],
+   [90,2,"Language and direction"],
+   [97,2,"Search basics"],
+   [105,2,"Security and privacy"],
+   [113,2,"Content match"],
+   [121,2,"Rollback"],
+   [128,2,"Defects"],
+   [136,2,"Automated UX checks"],
+   [141,2,"Open items"],
+   [146,2,"Hand-off"]
   ]},
   {"file":
    "home-care-tracking-repair.md",
@@ -1708,18 +1701,6 @@
    [281,2,"Choosing"]
   ]},
   {"file":
-   "bimi-records.md",
-   "hash":"a57a778a7c",
-   "tags":[
-   "bimi","logo","record","check","dmarc","publishing","file","freeze"
-  ],"sections":[
-   [1,1,"BIMI: record tags, t=y testing and the DNS change-freez…"],
-   [11,2,"The record [S37508]"],
-   [36,2,"What must hold before the logo can show [S37508][S37509]"],
-   [52,2,"t=y testing and BIMI [judgment]"],
-   [63,2,"Change-freeze check before any DNS change"]
-  ]},
-  {"file":
    "brand-and-art-direction.md",
    "hash":"0b90341375",
    "tags":[
@@ -1923,19 +1904,18 @@
   ]},
   {"file":
    "email-authentication.md",
-   "hash":"9c0e34958b",
+   "hash":"6aaf9358bb",
    "tags":[
-   "domain","dmarc","gmail","record","dkim","none","report","reject"
+   "domain","dmarc","dkim","record","gmail","report","none","s31200"
   ],"sections":[
-   [1,1,"Email authentication: DMARC, alignment, BIMI, provider …"],
+   [1,1,"Email authentication: DMARC, alignment, provider rules"],
    [12,2,"Rules first"],
-   [35,2,"Tags (RFC 9989) and defaults [S31200]"],
-   [57,2,"Alignment: relaxed or strict"],
-   [76,2,"Discovery and the DNS query limit [S31200]"],
-   [93,2,"Rejections and codes"],
-   [121,2,"Mailbox-provider bulk-sender rules (read 2026-12-14)"],
-   [145,2,"DNS order for authentication"],
-   [157,2,"BIMI [S31208][S31209][S31210][S31211]"]
+   [32,2,"Tags (RFC 9989) and defaults [S31200]"],
+   [54,2,"Alignment: relaxed or strict"],
+   [73,2,"Discovery and the DNS query limit [S31200]"],
+   [90,2,"Rejections and codes"],
+   [118,2,"Mailbox-provider bulk-sender rules (read 2026-12-14)"],
+   [142,2,"DNS order for authentication"]
   ]},
   {"file":
    "form-spam-controls.md",
@@ -2198,16 +2178,16 @@
   ]},
   {"file":
    "rejection-codes.md",
-   "hash":"20f5150cc7",
+   "hash":"56e3656357",
    "tags":[
-   "dkim","codes","gmail","dmarc","domain","permanent","policy","sender"
+   "codes","dkim","dmarc","domain","gmail","permanent","cause","lists"
   ],"sections":[
-   [1,1,"Gmail and Yahoo rejection and deferral codes"],
-   [10,2,"Rules first"],
-   [33,2,"Gmail codes [S37500]"],
-   [60,2,"Yahoo [S37502]"],
-   [86,2,"Outlook.com"],
-   [92,2,"Worked case: Gmail bounce after a platform change"]
+   [1,1,"Bounce codes for the mail a website form sends"],
+   [9,2,"Rules first"],
+   [25,2,"Gmail codes [S37500]"],
+   [48,2,"Yahoo [S37502]"],
+   [72,2,"Outlook.com"],
+   [78,2,"Worked case: Gmail bounce after a platform change"]
   ]},
   {"file":
    "responsive-layout.md",

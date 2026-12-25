@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2625f0a6dd",
+   "hash":"45b3f7043b",
    "tags":[
    "reads","check","editing","input","sheet","sound","arabic","cutting"
   ],"sections":[
@@ -381,21 +381,6 @@
    [191,2,"Choosing"]
   ]},
   {"file":
-   "long-form.md",
-   "hash":"8950d1f415",
-   "tags":[
-   "chapter","topics","density","every","ideas","next","picture","viewer"
-  ],"sections":[
-   [1,1,"Long-form editing"],
-   [9,2,"Exposition and information density"],
-   [25,2,"Chapters and progression"],
-   [38,2,"Transitions between topics"],
-   [47,2,"Consistent sound and picture over a long piece"],
-   [65,2,"Retention through story development"],
-   [79,2,"Failure modes"],
-   [86,2,"Choosing"]
-  ]},
-  {"file":
    "loudness-standards.md",
    "hash":"dc49afa267",
    "tags":[
@@ -654,20 +639,20 @@
   ]},
   {"file":
    "rhythm-by-format.md",
-   "hash":"e67731677f",
+   "hash":"7cd7ed2c2d",
    "tags":[
-   "seconds","shot","words","first","time","line","read","hold"
+   "seconds","shot","words","first","time","hold","line","read"
   ],"sections":[
    [1,1,"Rhythm by format"],
    [9,2,"How to measure rhythm"],
    [17,2,"Adverts"],
    [33,2,"Short social video (vertical, 15 to 60 seconds)"],
    [60,2,"Long YouTube video (3 to 20 minutes)"],
-   [76,2,"Corporate and testimonial films (1 to 4 minutes)"],
-   [89,2,"Arabic speech and rhythm"],
-   [103,2,"Failure modes"],
-   [112,2,"Measuring shot length with a script, run here (2026-12-…"],
-   [128,2,"Choosing"]
+   [79,2,"Corporate and testimonial films (1 to 4 minutes)"],
+   [92,2,"Arabic speech and rhythm"],
+   [106,2,"Failure modes"],
+   [115,2,"Measuring shot length with a script, run here (2026-12-…"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "scoring-sheet.md",

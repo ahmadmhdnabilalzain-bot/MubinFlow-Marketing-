@@ -169,7 +169,8 @@ Director. Paid amplification: PPC Specialist.
 - [Launch sequence](frameworks/launch-sequence.md): a flagship launch.
 - [Proof](frameworks/proof-and-holdout.md): what a campaign caused:
   baseline, holdout, geo split, codes.
-- [Award craft](frameworks/award-craft.md): read to build an idea and a case
+- [Idea tests](frameworks/idea-tests-and-results-note.md): read to build an idea
+  and a results note
   note a jury or a sceptic would believe.
 - [Series](frameworks/series.md): read to turn an idea into a run of
   posts, and to give a series its verdict.

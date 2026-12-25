@@ -5,6 +5,16 @@
   "added to held.json only together with an entry here, in the same",
   "reviewed change (tools/held-keys.test.mjs). Sorted, group.key."
  ],
+ "screens": {
+  "/start/social": {
+   "groups": ["app-start-social"],
+   "why": "new package words; no paid Arabic check before launch (4wa)"
+  },
+  "/client/chat": {
+   "groups": ["app-start-social", "service-chats"],
+   "why": "new service names; no paid Arabic check before launch (4wa)"
+  }
+ },
  "keys": [
   "ads-app.adChanged",
   "ads-app.adChanging",
@@ -141,7 +151,6 @@
   "app-logo.r-say-what",
   "app-logo.r-too-long",
   "app-logo.r-unpaid",
-  "app-logo.retired",
   "app-logo.saved",
   "app-logo.send",
   "app-logo.set",

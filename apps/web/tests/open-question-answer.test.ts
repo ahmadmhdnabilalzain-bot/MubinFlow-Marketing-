@@ -42,3 +42,14 @@ describe("an answer filed in the client's profile", () => {
       .toEqual({ code: "too-long", saved: 0, filed: undefined });
   });
 });
+
+describe("a request on the thread", () => {
+  it("for a thing we do not make gets the plain sentence", async () => {
+    expect(await answer("a flyer please"))
+      .toEqual({ code: "not-offered", saved: 0, filed: undefined });
+  });
+  it("for more of our work is a new order", async () => {
+    expect(await answer("a letterhead please"))
+      .toEqual({ code: "new-order", saved: 0, filed: undefined });
+  });
+});

@@ -100,9 +100,8 @@ another's. `co-brand-marks.md` [S8215].
 Primary, stacked, compact, symbol, optical small. `responsive-families.md`
 [S8206].
 
-### J25 Android adaptive icon: layer size and logo range?
-Layers 108 x 108 dp; logo 48 to 66 dp, as the inner 66 dp shows. `responsive-
-families.md` [S8203].
+### J25 Which size is the touch icon beside the favicon set?
+180 x 180 px. `responsive-families.md` [S8204].
 
 ### J26 (expert) Which SVG element holds several forms in one sprite?
 `<symbol>` with its own viewBox, instantiated with `<use>`; not rendered

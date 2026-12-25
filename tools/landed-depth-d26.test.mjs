@@ -31,7 +31,6 @@ const FILES = [
   'skills/video-editing/dialogue-cleanup.md',
   'skills/video-editing/final-check.md',
   'skills/video-editing/inputs.md',
-  'skills/video-editing/long-form.md',
   'skills/video-editing/mixing-and-loudness.md',
   'skills/video-editing/motion-and-titles.md',
   'skills/video-editing/motion-numbers.md',

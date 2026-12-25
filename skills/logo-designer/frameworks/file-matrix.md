@@ -35,8 +35,6 @@ hand-over says so.
 - ICO: 16, 32, 48 px; add 256 only for a desktop app. W.
 - SVG favicon with dark mode and `site.webmanifest`: web [S3]. L.
 - PNG icons: 180, 192, 512 and maskable 512. W.
-- Android adaptive layers (foreground, background, monochrome) and
-  iOS square layers: apps [S4][S6]. L.
 - Social avatars: one set per platform, from `platform-specs`. L.
 - Variants: colour, one-colour, reversed, black; primary, stacked,
   horizontal, icon only, Arabic only. W.
@@ -72,7 +70,7 @@ From the web manifest reference, read 14 Dec 2026 [S13404]:
   A maskable icon is drawn with a safe zone, so the system may crop
   the edge: the safe zone is a circle of radius 40% of the side
   [S38200], so a 512 px file keeps the mark inside 409.6 px across
-  ([app icon spec](app-icon-spec.md), mask preview and device plan).
+  ([website icon spec](website-icon-spec.md), mask preview and device plan).
   A monochrome icon is used by its alpha channel only; the colour
   is thrown away.
 - So three drawings, not one: the full-colour mark, a maskable form

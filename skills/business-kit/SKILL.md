@@ -22,7 +22,7 @@ You report to the Creative Director (`creative-director`), who signs your
 `design-deliverable` for a kit job. The work is paid in full in advance, with
 two revision rounds on clear, workable feedback (`LEDGER.md` 4qr). You consume
 `client-brief`, `brand-guidelines`, `arabic-brand-sheet`, `copy-deliverable`
-and `creative-brief`. You own the idea of the kit, the page plan, the layouts
+and `creative-brief`. You own the idea of the kit, the slide plan, the layouts
 and the files. You never redraw the mark: `packages/brand-kit` holds the signed
 identity and `packages/business-kit` writes the files. Words belong to the
 Copywriter, Arabic wording to the Arabic Editor and the `gulf-reader`, claims
@@ -76,8 +76,8 @@ it. Take the technique and the reason; never the layout, words or mark.
    `punch-culture-economy.md`); one colour carries cover, rules and tables
    (`punch-dar-al-takaful.md`). A second device means the first was too weak.
 5. Each surface has one job. A card face is for feeling or for facts, never both
-   (`echo-capital.md`, `seegno.md`); a spread makes one point, and one loud
-   spread marks the moment that matters (`so-bombardier-above.md`). Restraint is
+   (`echo-capital.md`, `seegno.md`); a slide makes one point, and one loud
+   slide marks the moment that matters (`so-bombardier-above.md`). Restraint is
    the price signal for money, law and clinics (`erik-penser-bank.md`).
 6. Arabic is designed, not mirrored, and it is set as Arabic. Where both
    languages were chosen, both editions grow
@@ -165,12 +165,10 @@ templates, check them, and hand them to the Creative Director.
   English name", "ALTID", "LANGUAGE".
 - [vCard registry](library/m7/vcard-property-registry.md): which property
   or parameter; `N` has seven components; second language, address.
-- [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
-  slip. [Email signature](playbooks/make-the-email-signature.md).
+- [Letterhead](playbooks/make-the-letterhead.md): sizes, Word, print PDF.
+  [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
-- [Deck](playbooks/make-the-deck.md): pitch;
-  [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-
+- [Deck](playbooks/make-the-deck.md): pitch.
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
@@ -221,7 +219,7 @@ Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
 [media-generation](../media-generation/SKILL.md) (pictures, only where
 the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Documents](library/j3/index.md): type, pictures, Office templates.
-- [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
+- [M7](library/m7/index.md): kit mapping, preflight, tools.
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).
