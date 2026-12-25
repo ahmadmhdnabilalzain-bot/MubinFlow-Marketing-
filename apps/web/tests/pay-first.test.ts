@@ -19,7 +19,7 @@ const paid = async (w: W) => {
 
 describe("4re: payment is asked only after the brief is confirmed", () => {
   let w: W;
-  beforeAll(async () => { w = await jobWorld({ brief: false }); },
+  beforeAll(async () => { w = await jobWorld({ list: true, brief: false }); },
   120_000);
   it("refuses before the brief is confirmed and opens no page", async () => {
     expect(await go(w)).toMatchObject({ ok: false,

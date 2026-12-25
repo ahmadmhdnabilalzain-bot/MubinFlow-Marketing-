@@ -10,10 +10,10 @@ import en from "../src/messages/en.json";
 let lang: "en" | "ar" = "en";
 vi.mock("next-intl/server", () => ({
   getTranslations: async (ns: string) => {
-    const m = (lang === "en" ? en : ar) as unknown as
-      Record<string, Record<string, string>>;
-    const t = (k: string) => m[ns]![k]!;
-    t.has = (k: string) => k in m[ns]!;
+    const m = ns.split(".").reduce((o, k) => o[k],
+      (lang === "en" ? en : ar) as any) as Record<string, string>;
+    const t = (k: string) => m[k]!;
+    t.has = (k: string) => k in m;
     return t;
   } }));
 import { PayStep } from "../src/components/signup/pay-step";

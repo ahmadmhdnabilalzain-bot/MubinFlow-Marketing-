@@ -75,7 +75,7 @@ describe("7: a payment the checkout refuses", () => {
   it("says what is needed first, with its link", async () => {
     const h = await pay({ payable: false, need: {
       code: "list-not-complete", href: "/client/brief" } });
-    expect(words(h)).toContain("Finish your order's questions");
+    expect(words(h)).toContain("Finish the questions for your order");
     expect(h).toContain('href="/client/brief"');
     expect(h).not.toContain('data-testid="pay-link"');
   });
