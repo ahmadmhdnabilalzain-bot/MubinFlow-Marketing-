@@ -17,10 +17,11 @@ proof on `main`; he asked for more sub-sessions for speed (01:40Z).
   gone-names), guides 2gWqNddtE8CPqP3A4U.
 - THE CLOSED LOOP (5df). Core 2eP3Geud4dx9TuyazX `claude/w-closed-loop`
   9b275577; list org/talk-channels.json, 57 kinds so far. Branches
-  w-talks-a to -n, -p, -q (sessions "Closed loop · X"); K, L: open talk,
+  w-talks-a to -n, -p, -q, -s, -t (sessions "Closed loop · X"); K, L: open talk,
   any agent any matter; reader R proves the list. Old way deleted and shut
-  at run time; regenerate agents/ at the join (talk_close). Proof for him:
-  each kind broken on purpose, one order twice, the talks in plain words.
+  at run time; regenerate agents/ at the join (talk_close). His order
+  02:22Z: finish, PROVE it to him, then merge, then his next step. Proof:
+  each kind broken on purpose, hard cases, old way refused. NO SERVICE run.
 - THEN: the lead reviews and joins both, an independent review each, clears
   LEDGER.md and this file of the eight names, deletes the two briefs,
   makes PR 69 green and merges it (his word: "merge it"), runs the proof
