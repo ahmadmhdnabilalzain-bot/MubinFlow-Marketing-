@@ -2869,3 +2869,9 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   confirmation. Until then the work it belongs to cannot be handed in, signed or
   delivered. After three rounds the manager above both rules, and both confirm
   that ruling. Every channel is on one list, each with its gate.
+- 5dg: any agent may open a talk with any other on any matter, with no cap on
+  how many or on what; only an agent who judges blind is left out, by name. The
+  approval of the one who asked, after checking the work, is the confirmation:
+  no further message. The old one-way way is deleted, with no allowance for old
+  records, and the running system refuses a call to an agent that belongs to no
+  talk.

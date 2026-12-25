@@ -31219,6 +31219,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5dg",
+   "source": {
+    "ledger": "5dg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Why shall we put a limit on the type of conversation? Why ",
+    "cant it be open ended like real human company team?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Open talk in the app and the tools; the one-way call ",
+    "refused."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

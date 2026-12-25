@@ -1786,6 +1786,15 @@
   "why": "being built; the test comes with it"
  },
  {
+  "id": "5dg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-open-talks.md"
+  ],
+  "why": "being built; the tests come with it"
+ },
+ {
   "id": "5df",
   "class": "rule",
   "grade": "partial",

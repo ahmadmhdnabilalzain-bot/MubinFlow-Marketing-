@@ -5598,3 +5598,16 @@ The owner's words are in
   confirmation. Until then the work it belongs to cannot be handed in, signed
   or delivered. After three rounds the manager above both rules, and both
   confirm that ruling. Every channel is on one list, each with its gate.
+- **5dg** (2026-12-25) Owner: "Why shall we put a limit on the type of
+  conversation? Why cant it be open ended like real human company team?";
+  "if the manager is telling an agent in his department to do something, then
+  [...] he would [do] it and report after doing it. Then the manager will
+  check [...] then he will approve which is basically a confirmation";
+  "make sure that the old scenario will never happen again. So it has to be
+  removed totally or replaced fully".
+  Rule: any agent may open a talk with any other on any matter, with no cap
+  on how many or on what; only an agent who judges blind is left out, by
+  name. The approval of the one who asked, after checking the work, is the
+  confirmation: no further message. The old one-way way is deleted, with no
+  allowance for old records, and the running system refuses a call to an
+  agent that belongs to no talk.

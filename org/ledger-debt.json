@@ -1590,6 +1590,19 @@
   "added": "2026-12-25"
  },
  {
+  "id": "5dg",
+  "grade": "partial",
+  "unit": "w-open-talks",
+  "plan": [
+   "Open talk in the app and the tools; the one-way call refused."
+  ],
+  "files": [
+   "org/agent-talks.json"
+  ],
+  "due": "2026-12-27",
+  "added": "2026-12-25"
+ },
+ {
   "id": "5df",
   "grade": "partial",
   "unit": "w-closed-loop",
