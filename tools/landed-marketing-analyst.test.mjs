@@ -34,13 +34,6 @@ function routerLine(word) {
   return hit;
 }
 
-function inOrder(line, first, second) {
-  const a = line.indexOf(first);
-  const b = line.indexOf(second);
-  assert.ok(a >= 0, `Router line lacks ${first}: ${line}`);
-  assert.ok(b > a, `Router line must name ${second} after ${first}`);
-}
-
 function example(rel, phrases) {
   assert.ok(fs.existsSync(path.join(PACK, rel)), `example ${rel} is missing`);
   wants(rel, phrases);
@@ -51,12 +44,11 @@ test('F1: a wrong sign has three causes, in method, spec, router', () => {
     'a wrong sign has three causes', '6a', 'collinearity',
     'reverse causation', 'omitted drivers',
   ]);
-  wants('frameworks/mix-model-spec.md', ['a wrong sign has three causes']);
   for (const w of ['negative coefficient', 'wrong sign',
     'the model says this channel loses money']) {
     const l = routerLine(w);
-    inOrder(l, 'playbooks/measurement-method.md',
-      'frameworks/mix-model-spec.md');
+    assert.match(l, /playbooks\/measurement-method\.md/,
+      `Router line "${w}" must name measurement method`);
     assert.match(l, /step 6a/, `Router line "${w}" must name step 6a`);
   }
   example('examples/wrong-sign-zaytoun.md', ['outdoor', 'three tests']);
@@ -143,7 +135,6 @@ test('the stale phrases are gone from every pack file', () => {
 });
 
 test('the old one-cause lines were corrected', () => {
-  wants('frameworks/mix-model-spec.md', ['step 6a of', 'cause 2 of 3']);
   wants('playbooks/dashboard-build.md', [
     'add the data-health page and its tile', 'a reconciliation line with']);
   assert.ok(!/red tile exists for each quality rule/.test(

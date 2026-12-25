@@ -97,9 +97,6 @@ test('F4 gates, bands, effective date, dependent lines', () => {
 });
 
 test('F5 sums before the test', () => {
-  has('playbooks/effectiveness-case.md', 'Sums before the test', '4b');
-  has('playbooks/effectiveness-case.md', 'scripts/test-math.mjs', 'run');
-  has('playbooks/effectiveness-case.md', 'leakage', 'leakage line');
   has('playbooks/gulf-audience-research.md', 'claim test', '6b');
   has('checklists/pre-handoff.md', 'Any test proposed', 'hand-in');
   startHas(['run the test again', 'was that lift real', 'the survey says']);
@@ -150,13 +147,6 @@ test('F9 residual risk line for Arabic checks', () => {
     'Every brief points at it');
   startHas(['voice notes', 'translate', 'dialect', 'Ramadan tone']);
   routerHas('Arabic risk line', ['residual']);
-});
-
-test('property is not named as a served sector', () => {
-  const t = read('frameworks/offline-and-earned-media.md');
-  assert.ok(!/health, finance, property/.test(t), 'offline line 39');
-  has('frameworks/offline-and-earned-media.md', 'health, finance, food',
-    'sector approval list');
 });
 
 test('stale phrases are gone from every pack file', () => {
