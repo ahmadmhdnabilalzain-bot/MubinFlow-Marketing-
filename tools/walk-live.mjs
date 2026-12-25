@@ -11,7 +11,7 @@ import path from "node:path";
 import { register } from "tsx/esm/api";
 import { openMakeHost, runStep } from "./lib/make-host.mjs";
 import { modelOfAgent }
-  from './lib/agent-model.mjs';
+  from './lib/seat-model.mjs';
 import { startApp } from
   "../packages/web-capture/tests/fixtures/walk-app.mjs";
 

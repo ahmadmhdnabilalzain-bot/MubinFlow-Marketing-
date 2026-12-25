@@ -9,7 +9,7 @@ import { spawnClaude } from "./lib/claude-spawn.mjs";
 import { withKnowledge, withPassages } from "./lib/model-door.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
 import { modelOfAgent }
-  from './lib/agent-model.mjs';
+  from './lib/seat-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["client-question"];

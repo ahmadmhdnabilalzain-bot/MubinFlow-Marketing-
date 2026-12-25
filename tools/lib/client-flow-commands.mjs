@@ -14,7 +14,7 @@ import { questionsFromRead } from './client-questions-read.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 import { modelOfAgent }
-  from './agent-model.mjs';
+  from './seat-model.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['client-message', 'client-question', 'arabic-wording'];
