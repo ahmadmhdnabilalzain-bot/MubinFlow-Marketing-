@@ -47,6 +47,16 @@
    ]
   },
   "logo-guide": {
+   "intro_plain": [
+    "Everything in this zip is yours to use. Here is ",
+    "how to print the cards and set up your e-mail ",
+    "signature."
+   ],
+   "readme_plain": [
+    "Open guide/index.html first: it explains ",
+    "printing and your e-mail signature. The Arabic ",
+    "guide is guide/ar/index.html."
+   ],
    "inside_7": [
     "letterhead/: your letterhead as Word files, to type your ",
     "letters in; its print-ready PDF files are in print/"

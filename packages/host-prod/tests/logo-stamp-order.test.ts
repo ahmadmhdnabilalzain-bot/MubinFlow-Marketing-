@@ -2,6 +2,8 @@
 // made only on the client's yes to its exact words, a health business
 // states its wording before paying, and an Arabic-only name is held
 // before payment. The chat and the kit are the real code.
+import { marketingLogoUnstamped, marketingStampLine }
+  from "@payroll/contract";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -206,4 +208,32 @@ describe("the Arabic lines, before payment", () => {
       aboutAr: "", servicesAr: "", addressAr: "", authorityAr: "" });
     expect(yes.ok, JSON.stringify(yes)).toBe(true);
   });
+});
+
+describe("what the approved list may promise", () => {
+  it("drops the agent's stamp lines when the stamp waits", () => {
+    expect(marketingLogoUnstamped(["Company stamp",
+      "Logo, business cards and company stamp",
+      "A rubber stamp, round and rectangular", "Letterhead"]))
+      .toEqual(["Logo, business cards", "Letterhead"]);
+  });
+
+  it("never clears a stamp line too long to be shown whole", () => {
+    const floor = { names: "Zaytoon Cafe", licenceNumber:
+      `1184357, ${"Department ".repeat(30)}` };
+    expect(marketingStampLine(floor, ["en"])).toBeUndefined();
+  });
+
+  it("never clears a stamp without the Arabic it would draw", () => {
+    const floor = { names: "Zaytoon Cafe",
+      licenceNumber: "1184357, DET" };
+    expect(marketingStampLine(floor, ["en", "ar"])).toBeUndefined();
+  });
+
+  it.each(["ثنائي اللغة", "العربية والإنكليزية"])(
+    "reads %s as both languages", async (language) => {
+      const { state, yes } = await intake({ language, stampYes: "yes" });
+      expect(yes.ok, JSON.stringify(yes)).toBe(true);
+      expect(state.deliverables?.list).toContain(WORDS);
+    });
 });

@@ -3,6 +3,7 @@
 // order that could not be made after payment.
 import {
   marketingLogoHolds, marketingLogoLines, marketingLogoOwnList,
+  marketingLogoStampWaits, marketingLogoUnstamped,
   type MarketingDeliverables, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -30,8 +31,10 @@ export function marketingLogoListed(service: string,
   floor: MarketingIntakeChatState["floor"], sector: string | undefined):
 MarketingDeliverables | undefined {
   if (!d || service !== "logo-identity") return d;
-  const list = [...marketingLogoOwnList(d.list),
-    ...marketingLogoLines(values(floor), langs(floor), sector, yes)];
+  const lines = marketingLogoLines(values(floor), langs(floor), sector, yes);
+  const own = marketingLogoOwnList(d.list);
+  const list = [...marketingLogoStampWaits(lines)
+    ? marketingLogoUnstamped(own) : own, ...lines];
   const sha256 = marketingDeliverablesHash(list);
   return sha256 === d.sha256 ? d : { list, sha256 };
 }

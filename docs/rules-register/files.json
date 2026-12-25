@@ -21339,12 +21339,12 @@
   },
   {
    "id": "packages/contract/src/marketing-logo-stamp.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
     "// The logo order's lines that must be said before the ",
-    "client pays: the ⏎ * the client's own typed words, never a ",
-    "translation of ours. */"
+    "client pays: the ⏎ // the stamp has a line per chosen ",
+    "language: never one not shown"
    ],
    "check": "review",
    "reasonKey": "guidance",

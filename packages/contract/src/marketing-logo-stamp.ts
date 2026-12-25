@@ -42,6 +42,8 @@ export function marketingStampWords(floor: LogoFloor, langs: LogoLangs):
   const lic = marketingLogoLicence(say("licenceNumber"));
   if (!en || !lic) return undefined;
   const ar = langs?.includes("ar") ? legal.ar || names.ar : "";
+  // the stamp has a line per chosen language: never one not shown
+  if (langs?.includes("ar") && !ar) return undefined;
   return { en, ...(ar ? { ar } : {}), ...lic };
 }
 
@@ -52,13 +54,31 @@ const ours = () =>
 export const marketingStampLine = (floor: LogoFloor, langs: LogoLangs):
 string | undefined => {
   const w = marketingStampWords(floor, langs);
-  return w && `${stampHead()}${[w.en, w.ar, `No. ${w.number}`,
-    w.authority].filter(Boolean).join(" | ")}`.slice(0, 300);
+  const line = w && `${stampHead()}${[w.en, w.ar, `No. ${w.number}`,
+    w.authority].filter(Boolean).join(" | ")}`;
+  // a line too long to be shown whole is never approved: the stamp waits
+  return line && line.length <= 300 ? line : undefined;
 };
 
 /** A list without the lines code wrote into it. */
 export const marketingLogoOwnList = (list: readonly string[]):
 string[] => list.filter((l) => !ours().some((p) => l.startsWith(p)));
+
+const NAMED = /\bstamps?\b|ختم|الأختام/i;
+// a stamp joined to other items: ", company stamp", " and a stamp"
+const JOINED = new RegExp([
+  "(?:,|\\s+and\\b|\\s*[+&،]|\\s+و)\\s*(?:(?:an?|the|your)\\s+)?",
+  "(?:(?:company|rubber)\\s+)?(?:stamps?|ختم(?:\\s+الشركة)?)",
+  "(?=\\s*(?:$|[,.;،]|and\\b))"].join(""), "gi");
+
+/** The agent's lines without the stamp, for an order whose stamp waits:
+ * nothing beside the waiting line may promise it. */
+export const marketingLogoUnstamped = (list: readonly string[]):
+string[] => list.map((l) => l.replace(JOINED, ""))
+  .filter((l) => !NAMED.test(l));
+
+export const marketingLogoStampWaits = (list: readonly string[]):
+boolean => list.includes(say("stamp.waits"));
 
 /** The lines code adds to a logo order's list. */
 export function marketingLogoLines(floor: LogoFloor, langs: LogoLangs,

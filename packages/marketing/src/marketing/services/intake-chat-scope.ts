@@ -4,7 +4,8 @@
 // the exact list of what will be delivered. Each returns the new value
 // and why the turn is refused, if it is.
 import {
-  MARKETING_HANDLE_PLATFORMS, marketingLogoOwnList, type MarketingBenchmark,
+  MARKETING_HANDLE_PLATFORMS, marketingLogoOwnList,
+  marketingLogoStampWaits, marketingLogoUnstamped, type MarketingBenchmark,
   type MarketingDeliverables, type MarketingIntakeChatState,
 } from "@payroll/contract";
 import {
@@ -134,7 +135,11 @@ Result<MarketingDeliverables | undefined> {
   }
   const sha256 = marketingDeliverablesHash(list);
   const was = st.deliverables && marketingLogoOwnList(st.deliverables.list);
-  if (was && marketingDeliverablesHash(was) === sha256) {
+  // a stamp that waits was taken out of the stored list
+  const now = marketingLogoStampWaits(st.deliverables?.list ?? [])
+    ? marketingLogoUnstamped(list) : list;
+  if (was && marketingDeliverablesHash(was)
+    === marketingDeliverablesHash(now)) {
     return { value: st.deliverables, changed: false, problems: [] };
   }
   return { value: { list, sha256 }, changed: true, problems: [] };
