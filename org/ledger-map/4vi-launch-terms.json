@@ -378,7 +378,6 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "tools/craft-lines.test.mjs: motion",
    "tools/sound-craft-plan.test.mjs: sound",
    "tools/camera-craft.test.mjs: camera and colour",
    "tools/social-genfilm-craft.test.mjs: effects",

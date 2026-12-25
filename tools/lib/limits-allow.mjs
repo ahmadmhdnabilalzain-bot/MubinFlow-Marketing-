@@ -64,7 +64,7 @@ export const ALLOW = [
   ]),
   ...stays('not in the 4za audit, open: a count of choices for a reader', [
     ['client-questions.mjs', 'MAX_OPTIONS'],
-    ['intake-plain.mjs', 'MAX_QUESTIONS'], ['craft-lines.mjs', 'MAX_CRAFT'],
+    ['intake-plain.mjs', 'MAX_QUESTIONS'],
     ['read-back.mjs', 'MAX_WORDS'],
   ]),
   ...stays('a short quote that points at the line, the line itself stands', [

@@ -585,7 +585,6 @@
   {
    "why": "free proof: the prompt builder and the seam; no call",
    "files": [
-    "tools/craft-motion-proof.mjs"
    ]
   },
   {

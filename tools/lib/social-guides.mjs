@@ -1,19 +1,13 @@
 // What the copywriter is told for this call, beyond the standing rules:
 // only the guides the asked forms and the order's goal need. Plain text
 // appended to the writer's task.
-import fs from 'node:fs';
 import { HOOK, IDEA } from './social-idea.mjs';
 import { languagesOf, namesOf } from './social-languages.mjs';
 import { TITLED, noTitleAsked } from './social-genfilm-title.mjs';
 
-const FILM_GUIDE = new URL('../../skills/social-media-manager/playbooks/'
-  + 'generated-film-for-reels.md', import.meta.url);
-
 const FILM = 'For the `film` piece: kind "reel" with `film`, no `motion`. '
   + 'Build it on one idea with a beginning, a turn and an end: the first '
-  + 'shot earns the next, the brand name arrives where the idea pays off. '
-  + 'Follow the guide below exactly. Its example shows the shape of the '
-  + 'answer only: its trade, lines and pictures are not this client\'s.';
+  + 'shot earns the next, the brand name arrives where the idea pays off.';
 
 const LAID = 'Our own designer lays the piece out from your words, '
   + 'the client\'s colours and wordmark and their filed product screens: '
@@ -130,17 +124,6 @@ const titleGuide = (brief) => noTitleAsked(brief)
     + 'platform, with a deep hit where it lands, so leave that time calm; '
     + 'pieces never overlap.';
 
-// the film guide as an English order reads it: one language
-const englishOnly = (text) => text
-  .replace('"en" or "ar": the line is written in that language.',
-    '"en": the line is written in English.')
-  .replace('; each speaks English or Arabic.', '.');
-
-const filmGuide = (langs) => {
-  const text = fs.readFileSync(FILM_GUIDE, 'utf8');
-  return langs.includes('ar') ? text : englishOnly(text);
-};
-
 /** The guides of a piece already written, for its repair or change. */
 export const guidesOfPiece = (p, brief) => guidesFor([p.film ? 'film'
   : p.motion ? '`motion`' : `kind ${p.kind}`], brief);
@@ -162,6 +145,6 @@ export function guidesFor(forms, brief) {
   if (/`motion`/i.test(all)) out.push(motion(langs), examples('moving'));
   if (/carousel/i.test(all)) out.push(carousel(langs), examples('set'));
   if (/film/i.test(all)) out.push(FILM, examples('filmed'),
-    filmGuide(langs), titleGuide(brief));
+    titleGuide(brief));
   return out.length ? `\n\n${out.join('\n\n')}` : '';
 }
