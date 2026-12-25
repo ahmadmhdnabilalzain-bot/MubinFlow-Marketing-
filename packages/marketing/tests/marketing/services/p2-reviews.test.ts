@@ -170,7 +170,7 @@ describe("four reviewers, one blocking point and two notes each", () => {
     }, 120_000);
 });
 
-const ok = (a: { ok: boolean; message: string }) =>
+const ok = (a: { ok: boolean; message?: string }) =>
   expect(a.ok, a.message).toBe(true);
 
 /** The talk on a point of the third return: the manager rules on it, and

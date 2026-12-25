@@ -13,11 +13,12 @@ import { marketingToldCut } from "./told-cut";
 export async function marketingTalkHeldAlarm(store: MarketingStore,
   client: string, subject: string, figures: string, at: string):
   Promise<boolean> {
+  const name = marketingToldCut(subject, 80);
   const alarm = MarketingAlarm.parse({ client,
-    kind: "talk-held", subject: subject.slice(0, 80), raisedAt: at,
+    kind: "talk-held", subject: name, raisedAt: at,
     answerBy: marketingAnswerBy(at),
     figures: marketingToldCut(figures, 400),
-    clientWords: marketingAlarmWords("talk-held", subject.slice(0, 80)),
+    clientWords: marketingAlarmWords("talk-held", name),
     owner: "account-manager" });
   const w = await store.create(client, "alarm", alarm);
   return w.ok || w.code === "exists";
