@@ -22,6 +22,7 @@ export async function heldTalk(id) {
   const run = () => settle(talks, { id, channel: 'copy-review',
     opener: 'creative-director', answerer: 'copywriter',
     about: 'the heading', answer: 'the page', spent: true,
+    material: () => 'the page',
     rule: async () => ruled('Say the hour.', false),
     have: async () => had('I have it.'),
     act: onNewWork(() => 'page', async () => {
