@@ -92,3 +92,22 @@ copywriter did not say SETTLED or ask again
 The invite every asking seat is sent: 665 characters, the same for a role
 each call (it sits in the cached system text).
 ```
+
+## Same request as before, for a seat that does not ask
+
+One copywriter call run on `claude/w-closed-loop` (9b275577) and on this
+branch, capturing the Claude command's arguments, system text and stdin
+(25 December 2026, stand-in command, nothing paid):
+
+```text
+calls base/mine: 1 1
+answer keys equal: True
+stdin equal byte for byte: True 25503
+argument count: 19 19
+differs at arg 16 flag --system-prompt-file | invite once: 1 
+  | equal once removed: True
+invite chars: 667 tokens (cl100k): 157
+```
+
+The token count is by `tools/lib/token-count.mjs` (cl100k), not Claude's
+own tokenizer, so treat 157 as an estimate.
