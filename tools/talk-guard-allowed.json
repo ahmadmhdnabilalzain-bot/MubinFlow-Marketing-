@@ -83,12 +83,12 @@
   {
     "file": "packages/host-prod/src/team-decide.ts",
     "line": "await runTeamTalks(d, queue);",
-    "reason": "ruling acts in decide(); team-decide.test.ts turns it"
+    "reason": "ruling acts in decide(); team-tell.test.ts turns it"
   },
   {
     "file": "packages/host-prod/src/team-talk.ts",
     "line": "await marketingTeamTalkRun(d.store, client,",
-    "reason": "ruling acts in decide(); team-decide.test.ts turns it"
+    "reason": "ruling acts in decide(); team-tell.test.ts turns it"
   },
   {
     "file": "packages/worker-service/src/search-talk.ts",
