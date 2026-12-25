@@ -5,8 +5,7 @@ Advice only: not a service we sell.
 Verified: 2026-12-10. Authority pages and rate cards could not be opened in this
 build; permit and price facts are `[unverified]` or `[judgment]`. Planning only:
 the strategist decides when, where and how it is measured. The client buys and
-releases every booking (LEDGER 4a). Creative craft and specs go to the
-out-of-home pack when it exists; until then, hand the brief to the Creative
+releases every booking (LEDGER 4a). Hand the brief to the Creative
 Director.
 
 ## When to use, when not

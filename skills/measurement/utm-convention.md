@@ -64,7 +64,7 @@ utm-case-normalisation.md).
 
 `utm_source` (the platform or sender, lowercase, one word):
 `google`, `bing`, `facebook`, `instagram`, `tiktok`, `linkedin`,
-`youtube`, `snapchat`, `x`, `klaviyo` (or the ESP name), `whatsapp`,
+`youtube`, `snapchat`, `x`, the sending tool's name, `whatsapp`,
 `sms`, `newsletter`, `qr`, `gbp` (Google Business Profile),
 `partner-<name>`. Use the site's own name for Meta traffic (`facebook`
 or `instagram`): Google's page names Facebook as a social site; whether
@@ -144,7 +144,7 @@ the client's mail tool welcome flow, second email (the client's own; we sell no
 email campaigns):
 ```
 https://rimalroastery.example/products/house-blend
-?utm_source=klaviyo
+?utm_source=mailtool
 &utm_medium=email
 &utm_campaign=rim_flow_welcome
 &utm_content=e2-cta
@@ -221,22 +221,6 @@ therefore do not appear under Paid Social in the default groups.
   upgraded Smart+ campaigns `__ADID_V2_NAME__` and `__ADID_V2__`.
   An option adds `utm_source` and `utm_medium` automatically; turn it
   on, then check nothing doubles [S16510].
-- **the client's mail tool**, read 2026-12-14 [S19510]: set under Settings,
-  Other,
-  UTM tracking. `utm_source` and `utm_medium` are required once
-  tracking is on; `utm_campaign`, `utm_id` and `utm_term` are
-  optional, plus up to five fully custom parameters. Since 2 June
-  2025 the default `utm_medium` is "Message type", which gives
-  `email`, `sms`, `whatsapp` or `push` per link; accounts that saved
-  their settings earlier keep the old campaign and flow values, so
-  check yours. "Automatically add UTM parameters" is not
-  retroactive. Links with click tracking off get no UTMs. When a
-  list or segment value is used and a person sits in several
-  selected audiences, only the one chosen first in the campaign
-  wizard is written. "Track links separately in each variation" adds
-  a, b, c letters (email only); to report them in GA4, send the value
-  as an event parameter and register an event-scoped custom
-  dimension first [S19510].
 - **Other email and messaging tools**: many add UTMs automatically;
   check what yours adds so that nothing is overwritten or doubled.
   Mailchimp's help pages for this returned "page not found" on

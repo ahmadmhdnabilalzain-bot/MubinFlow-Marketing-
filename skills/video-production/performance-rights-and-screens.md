@@ -145,8 +145,7 @@ Production decisions only; buying and specifications sit elsewhere
 - **Length**: build 6, 15 and 30 second cuts from the same modules;
   the shortest cut is a new edit with its own hook, not a trim of the
   long one [judgment].
-- **Digital outdoor**: craft and specs are not here; they move
-  to the out-of-home pack when it exists. What production must hand
+- **Digital outdoor**: craft and specs are not here. What production must hand
   over now: the master at the highest quality, a version with no
   small type, and a silent version.
 - **Hand-over**: a delivery note per cut with file name, duration,

@@ -8098,7 +8098,7 @@
       "id": "graphic-designer",
       "path": "skills/graphic-designer",
       "exists": true,
-      "validation": "FAIL",
+      "validation": "PASS",
       "rules": {
         "checklists": 2,
         "frameworks": 48,

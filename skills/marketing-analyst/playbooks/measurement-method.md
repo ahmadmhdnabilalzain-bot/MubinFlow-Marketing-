@@ -29,8 +29,7 @@ past test records, the decision and its owner.
 4. **Fix the rules before running:** metric, minimum effect, stop date,
    and the sentence you will write for each outcome. Done when the
    rules are in the plan and unchanged by the result.
-5. **Run the tool** (`packages/mix-model`, `packages/lift`,
-   `packages/attribution`, `packages/experiment-stats`). If a tool is
+5. **Run the tool** (`packages/lift`, `packages/attribution`). If a tool is
    not in the runtime, say so and use the manual method in the
    measurement pack. Done when the output and its settings are saved
    with the report.

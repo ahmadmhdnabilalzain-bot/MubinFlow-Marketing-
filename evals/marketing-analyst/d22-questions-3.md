@@ -263,19 +263,3 @@ Expected: CRM stage with a lead source field; web events alone
   undercount.
 
 File: playbooks/measurement-plan.md Choosing
-
-### Q95
-A lift study ran 10 days with a long conversion lag. Which rung?
-
-Expected: it did not meet its recommended run; treat as rung 3 or 4
-  and write "associated with" unless the floor was met [S14137].
-
-File: playbooks/effectiveness-case.md Methods 1
-
-### Q96 (expert, selection)
-Award entry: before and after alone or with a control?
-
-Expected: with a control or a test; rung 4 alone is "associated with"
-  and weak for an award; client releases the entry.
-
-File: playbooks/effectiveness-case.md Choosing

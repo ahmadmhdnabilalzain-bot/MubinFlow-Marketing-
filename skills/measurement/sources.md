@@ -1300,7 +1300,7 @@
 - supports: parallel trends assumption for a difference of differences
 
 ## S312
-- title: Reconciling and Clarifying CLV Formulas
+- title: Fader and Hardie note 024, lifetime value formulas reconciled
 - publisher: Peter S. Fader and Bruce G. S. Hardie
 - url: https://www.brucehardie.com/notes/024/reconciling_clv_formulas.pdf
 - published: 2012-03
@@ -2897,17 +2897,6 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: name field is a string with no length limit stated
-
-## S19510
-- title: Understanding UTM tracking in Klaviyo
-- publisher: Klaviyo Help Center
-- url: https://help.klaviyo.com/hc/en-us/articles/115005247808
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Klaviyo UTM settings: source and medium required, five custom
-  parameters, Message type default medium since 2 June 2025, one
-  list value per recipient
 
 ## S19511
 - title: Similarweb Data Methodology

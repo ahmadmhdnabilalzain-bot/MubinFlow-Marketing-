@@ -69,9 +69,6 @@ number is late or truncated. Operating detail per tool is in
 - **Shopify.** Admin GraphQL has cost-based leaky-bucket limits; back
   off about a second when throttled [S129]. ShopifyQL queries run via
   the Admin API [S130].
-- **the client's mail tool.** Rate tiers from 1 per second and 15 per minute
-  (XS) to
-  350 per second and 3,500 per minute (XL) [S131].
 - **Google Sheets.** 20 million cells per spreadsheet since September
   2026 [S105]. IMPORTRANGE allows 10 MB per request [S108]. Apps Script
   allows 20,000 URL fetches a day for consumer and 100,000 for

@@ -670,43 +670,43 @@
  "segments": {
   "website/studies": {
    "files": 2743,
-   "bytes": 15270000
+   "bytes": 15268121
   },
   "logo-and-identity/studies": {
    "files": 2225,
-   "bytes": 11108923
+   "bytes": 11107044
   },
   "social-content/studies": {
    "files": 2491,
-   "bytes": 12766681
+   "bytes": 12764802
   },
   "social-campaigns/studies": {
    "files": 2611,
-   "bytes": 13427249
+   "bytes": 13425370
   },
   "website/craft": {
    "files": 1670,
-   "bytes": 10900915
+   "bytes": 10898353
   },
   "logo-and-identity/craft": {
    "files": 885,
-   "bytes": 6014981
+   "bytes": 6012432
   },
   "social-content/craft": {
    "files": 1573,
-   "bytes": 10373692
+   "bytes": 10371048
   },
   "seo-geo/craft": {
    "files": 924,
-   "bytes": 6434591
+   "bytes": 6432042
   },
   "social-campaigns/craft": {
    "files": 1594,
-   "bytes": 10570175
+   "bytes": 10567518
   },
   "ugc-photo-video/craft": {
    "files": 1481,
-   "bytes": 10081150
+   "bytes": 10078455
   },
   "website/order-steps": {
    "files": 58,
@@ -738,11 +738,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 944,
-   "bytes": 5347072
+   "bytes": 5345193
   },
   "seo-geo/studies": {
    "files": 798,
-   "bytes": 4424678
+   "bytes": 4422799
   },
   "social-content/rules": {
    "files": 33,
@@ -13685,9 +13685,9 @@
     "sources.md": [
      "Sources",
      "Every volatile fact in this pack cites one of t...",
-     "c8a1e152c0fceeb0",
+     "8eb5083dcef083de",
      "studies",
-     48039
+     48031
     ],
     "templates": {
      "arabic-brand-sheet.md": [
@@ -19397,9 +19397,9 @@
     "sources.md": [
      "Sources",
      "both pages must point at each other or the tags...",
-     "fad34e32653ae38e",
+     "429e4637c3465f52",
      "studies",
-     74555
+     73264
     ],
     "templates": {
      "assessment-copy.md": [
@@ -19427,9 +19427,9 @@
     "tools.md": [
      "Tools the copywriter operates",
      "Verified: 2026-12-14",
-     "208b8195858ea343",
+     "92151494f0d4e32c",
      "craft",
-     9730
+     8979
     ],
     "uae.md": [
      "The UAE: what changes for the copywriter",
@@ -25208,9 +25208,9 @@
     "SKILL.md": [
      "Graphic Designer",
      "You design every visual asset the agency ships...",
-     "837d8b14ac4838ab",
+     "804ab854c3692191",
      "craft",
-     15386
+     15373
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -26246,9 +26246,9 @@
      "design-deliverable.md": [
       "Template: design-deliverable",
       "One per job. Fill every field. Where something...",
-      "5e3379fb36491e26",
+      "f084ead9b493aa06",
       "craft",
-      5634
+      5621
      ],
      "website-design.md": [
       "Template: website-design",
@@ -28558,9 +28558,9 @@
      "media-mix-incrementality.md": [
       "Framework: lightweight media-mix reasoning and...",
       "Verified: 2026-12-06.",
-      "7e9c3c80a4fe64ea",
+      "eed5fd0d35b8e0ac",
       "craft",
-      7257
+      7235
      ],
      "opportunity-sizing.md": [
       "Framework: size the prize before you chase it",
@@ -28593,9 +28593,9 @@
      "reporting-apis.md": [
       "Framework: platform reporting APIs",
       "Verified: 2026-12-06. Limits change; each tool...",
-      "02b2b3a4eff47156",
+      "d121807fbaa65f3a",
       "craft",
-      10779
+      10641
      ],
      "reporting-tool-limits.md": [
       "Framework: reporting tool limits, AI features a...",
@@ -28986,9 +28986,9 @@
      "measurement-method.md": [
       "Playbook: choose the method, run it, write what...",
       "A budget decision needs evidence beyond platfor...",
-      "5f9ada25750660ef",
+      "f19b4e3483430e9b",
       "craft",
-      7199
+      7145
      ],
      "measurement-plan.md": [
       "Playbook: write the measurement plan",
@@ -29036,9 +29036,9 @@
     "sources.md": [
      "Sources",
      "Sources behind tagged facts. Retrieved 2026-12-06.",
-     "c7fb33d22b9bff81",
+     "1e36976540ab5039",
      "studies",
-     66562
+     66332
     ],
     "templates": {
      "client-report.md": [
@@ -29080,9 +29080,9 @@
     "tools.md": [
      "Tools the Marketing Analyst operates",
      "Verified: 2026-12-14. Limits are the vendors' a...",
-     "fdc3a2dae5939039",
+     "8ee10bbcc99ec93c",
      "craft",
-     7481
+     7344
     ],
     "uae.md": [
      "UAE specifics for the Marketing Analyst",
@@ -29514,9 +29514,9 @@
      "offline-and-earned-media.md": [
       "Offline and earned media: outdoor, radio, press",
       "Advice only: not a service we sell.",
-      "5c16770b0d402892",
+      "b0197ea6938a25e0",
       "craft",
-      6477
+      6397
      ],
      "one-forecast-and-reserve.md": [
       "One forecast, one reserve, one test design",
@@ -30287,9 +30287,9 @@
     "choosing-a-method.md": [
      "Choosing a method: mix model, lift test, attrib...",
      "Verified: 2026-12-14. Data minimums re-read fro...",
-     "78cf6941ffc41d35",
+     "9c441baea1ade597",
      "craft",
-     4581
+     4553
     ],
     "clean-rooms-and-tag-gateway.md": [
      "Clean rooms and the Google tag gateway",
@@ -30448,9 +30448,9 @@
     "incrementality.md": [
      "Incrementality",
      "Verified: 2026-12-14 (vendor pages re-read; two...",
-     "b40e25c0bde9b32b",
+     "bfa2862deacf354d",
      "craft",
-     9655
+     9614
     ],
     "intervals.md": [
      "Intervals for the numbers clients ask about",
@@ -30636,9 +30636,9 @@
     "sources.md": [
      "sources.md",
      "recommended event names (read again 2026-12-13)",
-     "bd1daaf4694a5a52",
+     "ce1897088d592fbd",
      "studies",
-     126747
+     126397
     ],
     "spend-for-target.md": [
      "From a target to the spend it needs",
@@ -30650,9 +30650,9 @@
     "test-statistics.md": [
      "Test statistics",
      "Verified: 2026-12-14 (formulas re-run, sources...",
-     "baf87bb210aa0720",
+     "6f1079f63300729e",
      "craft",
-     13690
+     13358
     ],
     "test-sums-and-claims.md": [
      "Sums before a test, and what a result may claim",
@@ -30685,9 +30685,9 @@
     "utm-convention.md": [
      "UTM convention",
      "Verified: 2026-12-14 (Meta, TikTok, the client'...",
-     "c385fbbdf489440e",
+     "9db76c592c1ad6e8",
      "craft",
-     13357
+     12404
     ]
    },
    "media-generation": {
@@ -32311,9 +32311,9 @@
      "allocation-and-pacing.md": [
       "Allocation methods and pacing arithmetic",
       "Use this to choose how a month's media is split...",
-      "9c97cfe809dcc4e6",
+      "13712e106964353b",
       "craft",
-      5556
+      5552
      ],
      "automation-governance.md": [
       "Governing platform automation",
@@ -33228,16 +33228,16 @@
     "quick-reference.md": [
      "Quick reference: the sizes that cover most work",
      "Verified: 2026-12-14",
-     "dd759ef89eaca026",
+     "6175a47e11917de1",
      "craft",
-     4086
+     4003
     ],
     "refresh-procedure.md": [
      "Refresh procedure",
      "Verified: 2026-12-14.",
-     "3d4ec1f2af3c89f4",
+     "06858f4008cbeb76",
      "craft",
-     5566
+     5555
     ],
     "sources.md": [
      "Sources",
@@ -38116,9 +38116,9 @@
      "scheduling-service.md": [
       "Playbook: scheduling and publishing (part of th...",
       "The agency schedules and publishes each signed-...",
-      "449b599fb2bcc210",
+      "dd9a8c3b7a2bd964",
       "craft",
-      7667
+      7666
      ],
      "signoff-workflow.md": [
       "Playbook: sign-off, client approval and release...",
@@ -42034,9 +42034,9 @@
     "retail-media.md": [
      "Retail media",
      "Verified: 2026-12-14",
-     "911be955f0c0c51d",
+     "23e66ab7beac1482",
      "craft",
-     4818
+     4808
     ],
     "route-map.md": [
      "Route map",
@@ -42616,9 +42616,9 @@
     "performance-rights-and-screens.md": [
      "Authorisation, Arabic-first variants and screens",
      "Advice only: creator posts are not sold until t...",
-     "5a060442d60f3d4e",
+     "2a47f59eb21e699d",
      "craft",
-     8879
+     8827
     ],
     "permits-and-consent.md": [
      "Permits, consent and drones",

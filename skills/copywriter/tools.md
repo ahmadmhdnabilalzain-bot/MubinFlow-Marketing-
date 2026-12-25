@@ -85,23 +85,6 @@ field list. The figures below were read on the dates shown; check
   for within 60 days [S17509]. What the API lets a program do: create
   and submit templates, read status.
 
-## Email tools
-
-We send no campaign or bulk email for anyone; this is advice for the
-client's own tool.
-
-- The client's own mail tool: write in the editor's
-  preview at mobile width; add preheader and plain-text part; check
-  dynamic fields with fallbacks.
-- Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
-  low spam-complaint rates [S21][S22]. Read 14 December 2026: spam rate
-  under 0.3% for all senders; 5,000 a day to Gmail adds DMARC and
-  one-click unsubscribe with a visible link [S17507]; Yahoo wants
-  unsubscribes honoured within 2 days [S17508]. The client's own tool
-  sets headers; advise the visible unsubscribe copy.
-- Vendor subject-line studies are correlational or give no method
-  [S23][S24]; test locally.
-
 ## Testing tools
 
 - Platform A/B features and experiments: one variable at a time,

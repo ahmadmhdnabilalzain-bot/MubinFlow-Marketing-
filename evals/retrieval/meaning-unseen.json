@@ -1,214 +1,390 @@
 [
-  {"id": "u01", "service": "website",
-   "q": "picture descriptions for people who cannot see the screen",
-   "want": [
-    {"file": "graphic-designer/frameworks/accessibility.md",
-     "has": "alt text"},
-    {"file": "graphic-designer/frameworks/wcag-22-design.md",
-     "has": "alt text"},
-    {"file": "copywriter/frameworks/website-system-copy.md",
-     "has": "alt text"},
-    {"file": "arabic-editor/playbooks/review-website-arabic.md",
-     "has": "alt text"}
-  ]},
-  {"id": "u02", "service": "website",
-   "q": "how quickly must the main picture appear before visitors give up",
-   "want": [
-    {"file": "cro-specialist/frameworks/page-speed-and-mobile.md",
-     "has": "LCP|Largest"},
-    {"file": "cro-specialist/tools.md",
-     "has": "LCP"}
-  ]},
-  {"id": "u03", "service": "website",
-   "q": "telling Google which page is for Arabic readers and which for English",
-   "want": [
-    {"file": "ai-search/arabic-and-bilingual.md",
-     "has": "hreflang"},
-    {"file": "copywriter/frameworks/writing-for-search-and-ai.md",
-     "has": "hreflang"}
-  ]},
-  {"id": "u04", "service": "website",
-   "q": "pale grey lettering on white that older readers struggle with",
-   "want": [
-    {"file": "graphic-designer/frameworks/accessibility.md",
-     "has": "4\\.5"},
-    {"file": "graphic-designer/frameworks/wcag-22-design.md",
-     "has": "4\\.5"},
-    {"file": "arabic-editor/frameworks/arabic-web-typography.md",
-     "has": "contrast"}
-  ]},
-  {"id": "u05", "service": "logo-and-identity",
-   "q": "how much empty room must be kept around the mark",
-   "want": [
-    {"file": "creative-director/frameworks/logo-identity.md",
-     "has": "clear ?space"},
-    {"file": "business-kit/checklists/review-check.md",
-     "has": "clear space"},
-    {"file": "business-kit/library/j3/sector-government.md",
-     "has": "clear space"},
-    {"file": "business-kit/library/m7/guideline-to-kit.md",
-     "has": "clear space"}
-  ]},
-  {"id": "u06", "service": "logo-and-identity",
-   "q": "the printer says the colour must run past the cut edge",
-   "want": [
-    {"file": "business-kit/checklists/pre-handoff.md",
-     "has": "bleed"},
-    {"file": "business-kit/tools.md",
-     "has": "bleed"},
-    {"file": "business-kit/SKILL.md",
-     "has": "bleed"},
-    {"file": "account-manager/playbooks/production-handover.md",
-     "has": "bleed"}
-  ]},
-  {"id": "u07", "service": "logo-and-identity",
-   "q": "what the new symbol for our currency means for the price list",
-   "want": [
-    {"file": "arabic-editor/frameworks/numerals-dates-currency.md",
-     "has": "dirham"},
-    {"file": "creative-director/uae.md",
-     "has": "dirham"},
-    {"file": "uae-market/dirham-sign.md",
-     "has": "."}
-  ]},
-  {"id": "u08", "service": "social-content",
-   "q": "should a post go out at the moment people are praying",
-   "want": [
-    {"file": "social-media-manager/uae.md",
-     "has": "prayer|Friday"},
-    {"file": "crm-email/library/e3/crm-calendar-uae.md",
-     "has": "prayer"},
-    {"file": "gulf-reader/library/g4/islamic-calendar-tone.md",
-     "has": "prayer"}
-  ]},
-  {"id": "u09", "service": "social-content",
-   "q": "a fifteen year old appears in our followers' photo, may we share it",
-   "want": [
-    {"file": "community/library/j5/minors-in-community.md",
-     "has": "."},
-    {"file": "compliance/people-consent-in-media.md",
-     "has": "child|minor|guardian"}
-  ]},
-  {"id": "u10", "service": "social-content",
-   "q": "may a caption toast a glass of wine for a restaurant",
-   "want": [
-    {"file": "creative-director/frameworks/cultural-sensitivity.md",
-     "has": "alcohol"},
-    {"file": "creative-director/frameworks/sector-hospitality.md",
-     "has": "alcohol"},
-    {"file": "industry-playbooks/events-entertainment.md",
-     "has": "alcohol"},
-    {"file": "graphic-designer/uae.md",
-     "has": "alcohol"}
-  ]},
-  {"id": "u11", "service": "social-content",
-   "q": "is the tune behind our clip ours to use in an advert",
-   "want": [
-    {"file": "compliance/ip-and-likeness",
-     "has": "music"},
-    {"file": "blender/b4-daily-production-line.md",
-     "has": "licen.{0,30}music|music.{0,30}licen"},
-    {"file": "client-onboarding/frameworks/brand-asset-inventory.md",
-     "has": "music"}
-  ]},
-  {"id": "u12", "service": "seo-geo",
-   "q": "the client wants us to swear they will be number one on Google",
-   "want": [
-    {"file": "ai-search/SKILL.md",
-     "has": "guarantee|promise"},
-    {"file": "account-manager/frameworks/expectation-management.md",
-     "has": "rank"},
-    {"file": "client-onboarding/frameworks/qualification-and-budget-ratios.md",
-     "has": "guaranteed rank"},
-    {"file": "account-manager/checklists/recommendation-checks.md",
-     "has": "rank"}
-  ]},
-  {"id": "u13", "service": "seo-geo",
-   "q": "stop two-step codes locking us out of the business listing",
-   "want": [
-    {"file": "social-media-manager/library/m6/account-recovery.md",
-     "has": "two.(factor|step)"},
-    {"file": "client-onboarding/frameworks/platform-access-models.md",
-     "has": "two.(factor|step)"}
-  ]},
-  {"id": "u14", "service": "social-campaigns",
-   "q": "words we pay to block so our ad is not shown to job hunters",
-   "want": [
-    {"file": "performance-lead/library/l1/pmax.md",
-     "has": "negative"},
-    {"file": "performance-lead/playbooks/small-account.md",
-     "has": "negative keyword"},
-    {"file": "performance-lead/checklists/review-paid.md",
-     "has": "negative keyword"},
-    {"file": "app-marketing/apple-ads.md",
-     "has": "negative keyword"}
-  ]},
-  {"id": "u15", "service": "social-campaigns",
-   "q": "the ad set just started, how long before we judge its cost",
-   "want": [
-    {"file": "performance-lead/SKILL.md",
-     "has": "learning"},
-    {"file": "performance-lead/tools.md",
-     "has": "learning phase"},
-    {"file": "performance-lead/frameworks/automation-governance.md",
-     "has": "learning"},
-    {"file": "measurement/utm-convention.md",
-     "has": "learning phase"}
-  ]},
-  {"id": "u16", "service": "social-campaigns",
-   "q": "let readers leave our newsletter with a single tap",
-   "want": [
-    {"file": "crm-email/frameworks/email-authentication.md",
-     "has": "one-click"},
-    {"file": "crm-email/checklists/pre-send.md",
-     "has": "one-click|unsubscribe"},
-    {"file": "client-onboarding/frameworks/setup-domain-email.md",
-     "has": "one-click"},
-    {"file": "copywriter/playbooks/email-and-whatsapp.md",
-     "has": "unsubscribe"}
-  ]},
-  {"id": "u17", "service": "social-campaigns",
-   "q": "the customer will only pay once the work is delivered",
-   "want": [
-    {"file": "account-manager/frameworks/commercial-basics.md",
-     "has": "advance"},
-    {"file": "account-manager/library/g8/clause-reading.md",
-     "has": "advance|before work"},
-    {"file": "account-manager/library/g8/negotiation-moves.md",
-     "has": "advance"},
-    {"file": "business-kit/owner-terms.md",
-     "has": "advance"}
-  ]},
-  {"id": "u18", "service": "ugc-photo-video",
-   "q": "keep the text clear of the buttons on a phone video",
-   "want": [
-    {"file": "account-manager/playbooks/production-handover.md",
-     "has": "safe area"},
-    {"file": "blender/b4-daily-production-line.md",
-     "has": "safe area"},
-    {"file": "blender/arabic-and-uae.md",
-     "has": "safe zone"},
-    {"file": "platform-specs/SKILL.md",
-     "has": "safe (zone|area)"}
-  ]},
-  {"id": "u19", "service": "ugc-photo-video",
-   "q": "how loud should the finished reel be",
-   "want": [
-    {"file": "ffmpeg/audio-loudness.md",
-     "has": "LUFS"},
-    {"file": "blender/judging-a-finish.md",
-     "has": "LUFS"},
-    {"file": "creative-director/playbooks/production-direction.md",
-     "has": "LUFS"},
-    {"file": "elevenlabs/judging-output.md",
-     "has": "LUFS"}
-  ]},
-  {"id": "u20", "service": "ugc-photo-video",
-   "q": "the founder's little daughter wanders into the shot",
-   "want": [
-    {"file": "compliance/people-consent-in-media.md",
-     "has": "child|guardian"},
-    {"file": "community/library/j5/minors-in-community.md",
-     "has": "."}
-  ]}
+ {
+  "id": "u01",
+  "service": "website",
+  "q": "picture descriptions for people who cannot see the screen",
+  "want": [
+   {
+    "file": "graphic-designer/frameworks/accessibility.md",
+    "has": "alt text"
+   },
+   {
+    "file": "graphic-designer/frameworks/wcag-22-design.md",
+    "has": "alt text"
+   },
+   {
+    "file": "copywriter/frameworks/website-system-copy.md",
+    "has": "alt text"
+   },
+   {
+    "file": "arabic-editor/playbooks/review-website-arabic.md",
+    "has": "alt text"
+   }
+  ]
+ },
+ {
+  "id": "u02",
+  "service": "website",
+  "q": "how quickly must the main picture appear before visitors give up",
+  "want": [
+   {
+    "file": "cro-specialist/frameworks/page-speed-and-mobile.md",
+    "has": "LCP|Largest"
+   },
+   {
+    "file": "cro-specialist/tools.md",
+    "has": "LCP"
+   }
+  ]
+ },
+ {
+  "id": "u03",
+  "service": "website",
+  "q": "telling Google which page is for Arabic readers and which for English",
+  "want": [
+   {
+    "file": "ai-search/arabic-and-bilingual.md",
+    "has": "hreflang"
+   },
+   {
+    "file": "copywriter/frameworks/writing-for-search-and-ai.md",
+    "has": "hreflang"
+   }
+  ]
+ },
+ {
+  "id": "u04",
+  "service": "website",
+  "q": "pale grey lettering on white that older readers struggle with",
+  "want": [
+   {
+    "file": "graphic-designer/frameworks/accessibility.md",
+    "has": "4\\.5"
+   },
+   {
+    "file": "graphic-designer/frameworks/wcag-22-design.md",
+    "has": "4\\.5"
+   },
+   {
+    "file": "arabic-editor/frameworks/arabic-web-typography.md",
+    "has": "contrast"
+   }
+  ]
+ },
+ {
+  "id": "u05",
+  "service": "logo-and-identity",
+  "q": "how much empty room must be kept around the mark",
+  "want": [
+   {
+    "file": "creative-director/frameworks/logo-identity.md",
+    "has": "clear ?space"
+   },
+   {
+    "file": "business-kit/checklists/review-check.md",
+    "has": "clear space"
+   },
+   {
+    "file": "business-kit/library/j3/sector-government.md",
+    "has": "clear space"
+   },
+   {
+    "file": "business-kit/library/m7/guideline-to-kit.md",
+    "has": "clear space"
+   }
+  ]
+ },
+ {
+  "id": "u06",
+  "service": "logo-and-identity",
+  "q": "the printer says the colour must run past the cut edge",
+  "want": [
+   {
+    "file": "business-kit/checklists/pre-handoff.md",
+    "has": "bleed"
+   },
+   {
+    "file": "business-kit/tools.md",
+    "has": "bleed"
+   },
+   {
+    "file": "business-kit/SKILL.md",
+    "has": "bleed"
+   },
+   {
+    "file": "account-manager/playbooks/production-handover.md",
+    "has": "bleed"
+   }
+  ]
+ },
+ {
+  "id": "u07",
+  "service": "logo-and-identity",
+  "q": "what the new symbol for our currency means for the price list",
+  "want": [
+   {
+    "file": "arabic-editor/frameworks/numerals-dates-currency.md",
+    "has": "dirham"
+   },
+   {
+    "file": "creative-director/uae.md",
+    "has": "dirham"
+   },
+   {
+    "file": "uae-market/dirham-sign.md",
+    "has": "."
+   }
+  ]
+ },
+ {
+  "id": "u08",
+  "service": "social-content",
+  "q": "should a post go out at the moment people are praying",
+  "want": [
+   {
+    "file": "social-media-manager/uae.md",
+    "has": "prayer|Friday"
+   },
+   {
+    "file": "gulf-reader/library/g4/islamic-calendar-tone.md",
+    "has": "prayer"
+   }
+  ]
+ },
+ {
+  "id": "u09",
+  "service": "social-content",
+  "q": "a fifteen year old appears in our followers' photo, may we share it",
+  "want": [
+   {
+    "file": "community/library/j5/minors-in-community.md",
+    "has": "."
+   },
+   {
+    "file": "compliance/people-consent-in-media.md",
+    "has": "child|minor|guardian"
+   }
+  ]
+ },
+ {
+  "id": "u10",
+  "service": "social-content",
+  "q": "may a caption toast a glass of wine for a restaurant",
+  "want": [
+   {
+    "file": "creative-director/frameworks/cultural-sensitivity.md",
+    "has": "alcohol"
+   },
+   {
+    "file": "creative-director/frameworks/sector-hospitality.md",
+    "has": "alcohol"
+   },
+   {
+    "file": "industry-playbooks/events-entertainment.md",
+    "has": "alcohol"
+   },
+   {
+    "file": "graphic-designer/uae.md",
+    "has": "alcohol"
+   }
+  ]
+ },
+ {
+  "id": "u11",
+  "service": "social-content",
+  "q": "is the tune behind our clip ours to use in an advert",
+  "want": [
+   {
+    "file": "compliance/ip-and-likeness",
+    "has": "music"
+   },
+   {
+    "file": "blender/b4-daily-production-line.md",
+    "has": "licen.{0,30}music|music.{0,30}licen"
+   },
+   {
+    "file": "client-onboarding/frameworks/brand-asset-inventory.md",
+    "has": "music"
+   }
+  ]
+ },
+ {
+  "id": "u12",
+  "service": "seo-geo",
+  "q": "the client wants us to swear they will be number one on Google",
+  "want": [
+   {
+    "file": "ai-search/SKILL.md",
+    "has": "guarantee|promise"
+   },
+   {
+    "file": "account-manager/frameworks/expectation-management.md",
+    "has": "rank"
+   },
+   {
+    "file": "client-onboarding/frameworks/qualification-and-budget-ratios.md",
+    "has": "guaranteed rank"
+   },
+   {
+    "file": "account-manager/checklists/recommendation-checks.md",
+    "has": "rank"
+   }
+  ]
+ },
+ {
+  "id": "u13",
+  "service": "seo-geo",
+  "q": "stop two-step codes locking us out of the business listing",
+  "want": [
+   {
+    "file": "social-media-manager/library/m6/account-recovery.md",
+    "has": "two.(factor|step)"
+   },
+   {
+    "file": "client-onboarding/frameworks/platform-access-models.md",
+    "has": "two.(factor|step)"
+   }
+  ]
+ },
+ {
+  "id": "u14",
+  "service": "social-campaigns",
+  "q": "words we pay to block so our ad is not shown to job hunters",
+  "want": [
+   {
+    "file": "performance-lead/library/l1/pmax.md",
+    "has": "negative"
+   },
+   {
+    "file": "performance-lead/playbooks/small-account.md",
+    "has": "negative keyword"
+   },
+   {
+    "file": "performance-lead/checklists/review-paid.md",
+    "has": "negative keyword"
+   }
+  ]
+ },
+ {
+  "id": "u15",
+  "service": "social-campaigns",
+  "q": "the ad set just started, how long before we judge its cost",
+  "want": [
+   {
+    "file": "performance-lead/SKILL.md",
+    "has": "learning"
+   },
+   {
+    "file": "performance-lead/tools.md",
+    "has": "learning phase"
+   },
+   {
+    "file": "performance-lead/frameworks/automation-governance.md",
+    "has": "learning"
+   },
+   {
+    "file": "measurement/utm-convention.md",
+    "has": "learning phase"
+   }
+  ]
+ },
+ {
+  "id": "u16",
+  "service": "social-campaigns",
+  "q": "let readers leave our newsletter with a single tap",
+  "want": [
+   {
+    "file": "client-onboarding/frameworks/setup-domain-email.md",
+    "has": "one-click"
+   },
+   {
+    "file": "copywriter/playbooks/email-and-whatsapp.md",
+    "has": "unsubscribe"
+   }
+  ]
+ },
+ {
+  "id": "u17",
+  "service": "social-campaigns",
+  "q": "the customer will only pay once the work is delivered",
+  "want": [
+   {
+    "file": "account-manager/frameworks/commercial-basics.md",
+    "has": "advance"
+   },
+   {
+    "file": "account-manager/library/g8/clause-reading.md",
+    "has": "advance|before work"
+   },
+   {
+    "file": "account-manager/library/g8/negotiation-moves.md",
+    "has": "advance"
+   },
+   {
+    "file": "business-kit/owner-terms.md",
+    "has": "advance"
+   }
+  ]
+ },
+ {
+  "id": "u18",
+  "service": "ugc-photo-video",
+  "q": "keep the text clear of the buttons on a phone video",
+  "want": [
+   {
+    "file": "account-manager/playbooks/production-handover.md",
+    "has": "safe area"
+   },
+   {
+    "file": "blender/b4-daily-production-line.md",
+    "has": "safe area"
+   },
+   {
+    "file": "blender/arabic-and-uae.md",
+    "has": "safe zone"
+   },
+   {
+    "file": "platform-specs/SKILL.md",
+    "has": "safe (zone|area)"
+   }
+  ]
+ },
+ {
+  "id": "u19",
+  "service": "ugc-photo-video",
+  "q": "how loud should the finished reel be",
+  "want": [
+   {
+    "file": "ffmpeg/audio-loudness.md",
+    "has": "LUFS"
+   },
+   {
+    "file": "blender/judging-a-finish.md",
+    "has": "LUFS"
+   },
+   {
+    "file": "creative-director/playbooks/production-direction.md",
+    "has": "LUFS"
+   },
+   {
+    "file": "elevenlabs/judging-output.md",
+    "has": "LUFS"
+   }
+  ]
+ },
+ {
+  "id": "u20",
+  "service": "ugc-photo-video",
+  "q": "the founder's little daughter wanders into the shot",
+  "want": [
+   {
+    "file": "compliance/people-consent-in-media.md",
+    "has": "child|guardian"
+   },
+   {
+    "file": "community/library/j5/minors-in-community.md",
+    "has": "."
+   }
+  ]
+ }
 ]

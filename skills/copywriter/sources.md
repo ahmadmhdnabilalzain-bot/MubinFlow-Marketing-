@@ -163,38 +163,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: claims need support, accurate prices
-## S21
-- title: Email sender guidelines
-- publisher: Gmail Help
-- url: https://support.google.com/a/answer/81126
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: bulk sender rules, spam rate, unsubscribe
-## S22
-- title: Sender best practices
-- publisher: Yahoo Sender Hub
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: complaint rate, one-click unsubscribe
-## S23
-- title: How to increase your email open rate
-- publisher: MailerLite
-- url: https://www.mailerlite.com/blog/improve-email-open-rate
-- published: 2026-04-15
-- retrieved: 2026-12-06
-- tier: X
-- supports: subject length and preheader correlations
-## S24
-- title: Email subject line best practices
-- publisher: Klaviyo
-- url: https://www.klaviyo.com/blog/email-subject-lines-open-rates
-- published: 2026-09-29
-- retrieved: 2026-12-06
-- tier: X
-- supports: average subject length claim
 ## S25
 - title: How Users Read on the Web
 - publisher: Nielsen Norman Group
@@ -1687,16 +1655,6 @@
 - supports: from 1 February 2024 all senders SPF or DKIM, spam rate under
   0.3% in Postmaster Tools; 5,000 a day or more adds SPF, DKIM, DMARC and
   one-click unsubscribe with a visible unsubscribe link for marketing mail
-## S17508
-- title: Sender best practices (Yahoo Sender Hub)
-- publisher: Yahoo
-- url: https://senders.yahooinc.com/best-practices/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: spam rate under 0.3%; list-unsubscribe with one-click POST
-  (RFC 8058) recommended for bulk senders; visible unsubscribe link;
-  unsubscribes honoured within 2 days
 ## S17509
 - title: Template categorization (WhatsApp Business Platform)
 - publisher: Meta

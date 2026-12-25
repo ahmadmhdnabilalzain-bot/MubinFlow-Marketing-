@@ -9,13 +9,6 @@ line, audience), or when reading a change in a rate or a count. Do not
 use for a cause question that has no test design; see
 [incrementality](incrementality.md).
 
-The agency tool is `packages/experiment-stats`: frequentist and
-Bayesian readouts (`readout`), sample-ratio check
-(`sampleRatioMismatch`), sequential testing (`sequentialLooks`), CUPED
-(`cuped`) and a sample-size planner (`sampleSizeProportion`,
-`daysNeeded`). How to read its output:
-[reading results](reading-method-results.md).
-
 Decisions on small or early results, verdict wording and noisy rules:
 [small and noisy results](small-sample-decisions.md). Ranges:
 [intervals](intervals.md). Tests in flight, unequal audiences and

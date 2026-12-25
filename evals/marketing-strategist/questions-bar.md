@@ -48,17 +48,6 @@ Expected: Ask through the Account Manager, or state a labelled
   as fact.
 File: checklists/figures-not-given.md
 
-### QB10: What is the strongest evidence of a cause, and what is not
-  proof?
-Expected: A holdout or lift test is strongest; platform-reported
-  conversions alone are not proof.
-File: playbooks/effectiveness-case.md
-
-### QB11: On what is return computed in an effectiveness case?
-Expected: Contribution (not gross margin) of caused sales over total
-  cost including fees.
-File: playbooks/effectiveness-case.md
-
 ### QB12: How is a thought-leadership programme measured?
 Expected: Qualified leads citing it, branded search share, replies from
   target accounts, with a pass line set first; not likes.

@@ -640,15 +640,6 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: ShopifyQL through the Admin API
 
-## S131
-- title: Rate limits and error handling
-- publisher: Klaviyo
-- url: https://developers.klaviyo.com/en/docs/rate_limits_and_error_handling
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Klaviyo rate tiers
-
 ## S132
 - title: Mail Privacy Protection and privacy
 - publisher: Apple

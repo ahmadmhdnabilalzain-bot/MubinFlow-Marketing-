@@ -50,7 +50,7 @@ by role first ([channel roles](channel-roles.md)), then by curve
    creators not until talent signs up) as a block: the 20 to 35 per cent range
    above, inside which no single route takes more than half unless a lift or geo
    test backs it [judgment].
-3. Treat each route with no click evidence (out-of-home, audio, grocer
+3. Treat each route with no click evidence (outdoor, audio, grocer
    and delivery-app media, creators) as a test line of 10 to 15 per cent
    of its block, with a pass line written before the flight
    ([marketplace test rules](../../ecommerce/SKILL.md)).

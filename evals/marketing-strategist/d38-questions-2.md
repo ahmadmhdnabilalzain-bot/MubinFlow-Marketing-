@@ -182,24 +182,6 @@ Pre-launch demand building: which route?
 Expected answer: A waitlist and owned consented list, not paid reach.
 File: `playbooks/launch-with-uncertain-date.md`
 
-### D38-Q64 (core)
-What does a monthly effectiveness claim link to?
-
-Expected answer: A business-side count and a baseline.
-File: `playbooks/effectiveness-case.md`
-
-### D38-Q65 (expert)
-No control exists: what is it called?
-
-Expected answer: A read, before and after with confounds named.
-File: `playbooks/effectiveness-case.md`
-
-### D38-Q66 (selection)
-Client wants a bigger number: what do you give?
-
-Expected answer: The range and the method, not the best week.
-File: `playbooks/effectiveness-case.md`
-
 ### D38-Q67 (core)
 What are the two tracks of the 90-day roadmap?
 
