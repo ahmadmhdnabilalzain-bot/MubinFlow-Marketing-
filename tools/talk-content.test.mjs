@@ -87,17 +87,29 @@ test('a list of changes is never a line of text', () => {
 
 test('the data says who may send which kind to whom', () => {
   const up = { from: 'maker', to: 'manager' };
-  assert.deepEqual(holes('disagree', full('disagree'), up), []);
-  const late = holes('disagree', full('disagree'), { ...up, ruled: true });
-  assert.equal(late.length, 1);
-  assert.match(late[0], /a question/);
-  assert.deepEqual(holes('question', full('question'),
-    { ...up, ruled: true }), []);
+  const no = holes('disagree', full('disagree'), up);
+  assert.equal(no.length, 1);
+  assert.match(no[0], /a question/);
+  for (const road of CONTENT.kinds.disagree.routes) {
+    assert.doesNotMatch(road, />manager/);
+  }
+  assert.deepEqual(holes('question', full('question'), up), []);
+  assert.deepEqual(holes('blocked', full('blocked'), up), []);
   assert.deepEqual(holes('disagree', full('disagree'),
-    { from: 'maker', to: 'reader', ruled: true }), []);
+    { from: 'maker', to: 'reader' }), []);
   assert.equal(holes('decision', full('decision'), up).length, 1);
   for (const [kind, k] of Object.entries(CONTENT.kinds)) {
     assert.ok(k.routes.length, `${kind} has no road`);
+  }
+});
+
+test('the yes or no of a move is in the data and in its shape', () => {
+  for (const move of Object.values(CONTENT.moves)) {
+    for (const kind of Object.values(move.of)) {
+      const shape = shapeOf(kind, move);
+      assert.ok(shape.required.includes(move.field), move.field);
+      assert.deepEqual(shape.properties[move.field], { type: 'boolean' });
+    }
   }
 });
 

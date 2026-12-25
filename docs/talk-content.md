@@ -18,19 +18,18 @@ Kinds: `task`, `work`, `question`, `answer`, `change`, `approval`,
 - `change` holds `changes`, `answer` holds `answers`: one entry each.
 - A decision's `changes` and an approval's `conditions` are that same list,
   never a line of text; with none, "None: " and why.
-- Pass `from`, `to` (`maker`, `reader`, `manager`) and `ruled` in `opts`:
-  the data says who may send which kind. After a decision no one disagrees
-  upward; they ask a question.
-- A field left empty, or saying only "none" or "as above", is a hole.
-  "None: " followed by the reason is not.
-- A hole goes back to the sender as a whole sentence, at most three
-  askings. After them the message is not passed on and the talk stays open.
+- Pass `from` and `to` (`maker`, `reader`, `manager`) in `opts`: the data
+  says who may send which kind. Nobody disagrees with a manager: to a
+  manager it is a `question` or `blocked`.
+- A move's own yes or no (`settled`, `stands`, `confirmed`, `clear`) and the
+  kind each answer makes are `moves` in the data; `shapeOf(kind, move)`
+  asks for it as a boolean.
 
 ## For the manager's ruling and the maker's answer
 
 - A ruling is a `decision`; what it changes is in its `changes`.
 - "This is not clear to me" after a ruling is a `question`.
-- A reader's no is a `change`; a maker's no is `disagree`, until a ruling.
+- A reader's no is a `change`; a maker's no to a reader is `disagree`.
 - Work handed to the reader is `work`; a brief to a maker is `task`.
 
 ## Not held by shape

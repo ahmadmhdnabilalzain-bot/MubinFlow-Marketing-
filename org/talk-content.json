@@ -11,9 +11,23 @@
   "reader": "a colleague who takes or checks it",
   "manager": "the one above both, who rules"
  },
- "after_decision": {
-  "from_to": ["maker>manager", "reader>manager"],
-  "never": {"disagree": "question"}
+ "moves": {
+  "verdict": {
+   "field": "settled",
+   "of": {"true": "approval", "false": "change"}
+  },
+  "ruling": {
+   "field": "stands",
+   "of": {"true": "decision", "false": "decision"}
+  },
+  "receipt": {
+   "field": "confirmed",
+   "of": {"true": "answer", "false": "question"}
+  },
+  "restate": {
+   "field": "clear",
+   "of": {"true": "answer", "false": "question"}
+  }
  },
  "every": [
   {
@@ -140,7 +154,8 @@
   },
   "disagree": {
    "is": "not agreeing",
-   "routes": ["maker>manager", "maker>reader", "reader>maker"],
+   "routes": ["maker>reader", "reader>maker"],
+   "else": "To a manager it is a question, or work that cannot go on.",
    "points": [
     {"id": "point", "holds": "the point not agreed with"},
     {

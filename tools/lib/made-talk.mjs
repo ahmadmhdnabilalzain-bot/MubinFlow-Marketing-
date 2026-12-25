@@ -8,7 +8,8 @@ import { LoopRefusal } from './gen-loop-config.mjs';
 import { ruling, seatsOf, TALK_FORM } from './gen-loop-talk.mjs';
 import { ruledStop } from './judge-talk.mjs';
 import { spoken } from './seat-words.mjs';
-import { HAD, sent, taken, VERDICT, whole } from './talk-road.mjs';
+import { HAD, RULING, sent, taken, VERDICT, whole }
+  from './talk-road.mjs';
 import { settle, unsettled } from './talks.mjs';
 
 export const HELD_FOR = 'held for the Account Manager';
@@ -65,8 +66,7 @@ function road(ctx, make, seats) {
  * never whole reads as none given, and the talk's own counts hold it. */
 function above(ask, maker) {
   const rule = async (t) => {
-    const got = await whole(ask(t.ruler, 'rule'), { field: 'stands',
-      of: { true: 'decision', false: 'decision' } }, ruling(t.ruler,
+    const got = await whole(ask(t.ruler, 'rule'), RULING, ruling(t.ruler,
       `${TALK_FORM.rule}${RULED}\n\n--- the talk ---\n${said(t)}`),
     { from: 'manager', to: 'maker' });
     if (!got.message) return '{}';
@@ -77,7 +77,7 @@ function above(ask, maker) {
     const step = who === maker ? 'ack' : 'have';
     const got = await whole(ask(who, step), HAD,
       `${TALK_FORM.have}\n\n--- the ruling ---\n${t.answer}`,
-      { from, to: 'manager', ruled: true });
+      { from, to: 'manager' });
     if (!got.message) return '{"unread":true}';
     return JSON.stringify({ confirmed: got.message.confirmed,
       words: got.text });

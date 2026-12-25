@@ -28,12 +28,13 @@ const list = (points) => ({ type: 'array',
 
 /** The JSON schema of a message of `kind`, for a door that forces one. A
  * point that is itself a list may instead say "None: " and why. */
-export function shapeOf(kind) {
+export function shapeOf(kind, move) {
   const own = pointsOf(kind).map((p) => [p.id, p.as
     ? { anyOf: [list(entryPoints(p.as)), text] } : text]);
   const { each } = kindOf(kind);
   return object(Object.fromEntries([...own,
-    ...each ? [[each.field, list(each.points)]] : []]));
+    ...each ? [[each.field, list(each.points)]] : [],
+    ...move ? [[move.field, { type: 'boolean' }]] : []]));
 }
 
 const lines = (points) => points.map((p) => `- ${p.id}: ${p.holds}`
@@ -54,17 +55,11 @@ const noneBecause = (v) => typeof v === 'string'
   && /^none\b[\s:,;-]+\S/i.test(v.trim());
 
 /** Why `kind` may not go from this role to that one, or nothing. */
-function wrongRoad(kind, { from, to, ruled } = {}) {
-  if (!from) return [];
-  const road = `${from}>${to}`;
-  const late = CONTENT.after_decision;
-  const instead = ruled && late.from_to.includes(road) && late.never[kind];
-  if (instead) {
-    return [`Sent back. After a decision the ${from} does not send `
-      + `${kindOf(kind).is} to the ${to}: ask ${kindOf(instead).is}.`];
-  }
-  return kindOf(kind).routes.includes(road) ? []
-    : [`Sent back. A ${from} does not send ${kindOf(kind).is} to a ${to}.`];
+function wrongRoad(kind, { from, to } = {}) {
+  const k = kindOf(kind);
+  if (!from || k.routes.includes(`${from}>${to}`)) return [];
+  return [[`Sent back. A ${from} does not send ${k.is} to a ${to}.`,
+    ...k.else ? [k.else] : []].join(' ')];
 }
 
 const bare = (v) => v.trim().toLowerCase().replace(/[.!]+$/, '');

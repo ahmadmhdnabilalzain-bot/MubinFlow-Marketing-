@@ -3,13 +3,10 @@
 // loudly, and the talk stays open (lib/talk-content.mjs).
 import { LoopRefusal } from './gen-loop-config.mjs';
 import { ASKINGS } from './talk-ruling.mjs';
-import { fullAsk, render } from './talk-content.mjs';
+import { CONTENT, fullAsk, render } from './talk-content.mjs';
 
-export const VERDICT = { field: 'settled',
-  of: { true: 'approval', false: 'change' } };
-export const HAD = { field: 'confirmed',
-  of: { true: 'answer', false: 'question' } };
-const CLEAR = { field: 'clear', of: { true: 'answer', false: 'question' } };
+export const { verdict: VERDICT, ruling: RULING, receipt: HAD,
+  restate: CLEAR } = CONTENT.moves;
 
 /** `ask(task)`'s whole message, { text, kind, message }, or with no
  * message where it never was: { holes }. */
