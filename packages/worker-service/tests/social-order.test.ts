@@ -234,7 +234,10 @@ describe("one free round of changes (5ba)", () => {
       expect(used.en).toMatch(/new post/);
       // English stands in while the group's Arabic is unapproved (4me);
       // the approved case is in social-order-arabic.test.ts
-      if (marketingClientArabicShown("social")) expect(used.ar).toMatch(AR);
+      if (marketingClientArabicShown("social")
+        && !marketingClientLineHeld("social.lines.revision-used")) {
+        expect(used.ar).toMatch(AR);
+      }
       else expect(used.ar).toBe(used.en);
     });
 });

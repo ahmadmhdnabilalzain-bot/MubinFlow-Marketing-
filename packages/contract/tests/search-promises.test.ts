@@ -51,7 +51,7 @@ describe("the search order's words", () => {
 describe("what a page lists of a group (4wa)", () => {
   it("holds the store's lines and the held ones, English in both", () => {
     const all = marketingClientShownLines("search");
-    const fix = all.find((l) => l.id === "client.search.pages.area.fix")!;
+    const fix = all.find((l) => l.id === "client.search.report.gsc.none")!;
     expect(fix.ar).toBe(fix.en);
     expect(fix.en).not.toBe("");
     expect(all.length).toBeGreaterThan(
