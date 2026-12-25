@@ -1,5 +1,26 @@
 # Closed loop: independent read, part 2
 
+- [1] packages/media-gen/src/google-common.ts
+- [1] packages/media-gen/src/stt-gemini.ts
+- [U] apps/web/scripts/shoot-social.ts
+- [U] apps/web/scripts/wave1-screens-live.ts
+- [U] apps/web/src/app/client/actions.ts
+- [U] apps/web/src/client/figures.ts
+- [U] apps/web/src/components/client/home-status.tsx
+- [U] apps/web/src/server/chat.ts
+- [U] apps/web/src/server/data/mine-ask.ts
+- [U] apps/web/src/server/data/mine-questions.ts
+- [U] apps/web/src/server/sign-in-off.ts
+- [U] apps/web/tests/owner-demo-store.ts
+- [U] apps/web/tests/owner-fixture.ts
+- [U] packages/arabic-gate/tests/kit.ts
+- [U] packages/client-api/src/ports.ts
+- [U] packages/client-api/src/schemas.ts
+- [U] packages/client-api/tests/fake.ts
+- [U] packages/client-sdk/src/api-types.gen.ts
+- [U] packages/connect-meta/src/ads-leadform.ts
+- [U] packages/connect-x/src/pages.ts
+- [U] packages/contract/src/marketing-art-agency-recommendation.ts
 - [U] packages/contract/src/marketing-art-client-brief.ts
 - [U] packages/contract/src/marketing-art-council-record.ts
 - [U] packages/contract/src/marketing-art-work-request.ts

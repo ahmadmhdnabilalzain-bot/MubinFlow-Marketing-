@@ -5,7 +5,7 @@ has 210 files under `noTalk`; a second search found more files that the
 list does not name. Numbers in [brackets] are the `noTalk` group;
 [U] is a file the list does not name.
 
-Files read: 76. Not yet read: 252.
+Files read: 120. Not yet read: 208.
 
 ## Verdicts
 
@@ -28,6 +28,7 @@ Files read: 76. Not yet read: 252.
 ### TALK, NO ROW (miss 5): ads readers judge the writer's ads
 
 - [2] packages/host-prod/src/ads-maker.ts
+- [5] packages/worker-service/src/ads-preflight.ts
 
 ### TALK, NO ROW (miss 6): chat watch refuses the chat agent's reply
 
@@ -56,6 +57,19 @@ Files read: 76. Not yet read: 252.
 - [7] tools/social-study-read.mjs
 - [7] tools/template-art.mjs
 
+### no: command a person runs over one piece
+
+- [0] tools/cd-judge.mjs
+
+### no: list, scanner, search or code check; asks no agent
+
+- [5] tools/lib/actions-scan.mjs
+- [5] tools/lib/order-call-sites.mjs
+- [5] tools/lib/plan-picture.mjs
+- [5] tools/lib/reference-consumers.mjs
+- [5] tools/lib/search-loop.mjs
+- [5] tools/lib/talk-channels.mjs
+
 ### no: one seat or code reads, door only
 
 - [2] packages/host-prod/src/search-facts.ts
@@ -64,6 +78,11 @@ Files read: 76. Not yet read: 252.
 - [2] packages/viewer-av/src/schema-call.ts
 - [2] packages/vision/src/index.ts
 - [2] tools/lib/logo-correct.mjs
+
+### no: one seat or layer maker, code gates the answer
+
+- [5] tools/lib/social-genfilm-parts.mjs
+- [5] tools/lib/social-layers.mjs
 
 ### no: own HTTP, store or mail function; no agent answered
 
@@ -82,6 +101,24 @@ Files read: 76. Not yet read: 252.
 - [2] tools/lib/social-comment-ports.mjs
 - [2] tools/lib/social-order-client.mjs
 
+### no: practice harness or road proof, not a production talk
+
+- [3] packages/e2e-agency/src/practice/client.ts
+- [3] packages/e2e-agency/src/practice/compare.ts
+- [3] packages/e2e-agency/src/practice/judge.ts
+- [3] packages/e2e-agency/src/practice/player.ts
+- [3] packages/road/src/figures.ts
+- [3] packages/road/src/steps-pieces.ts
+- [3] packages/road/src/steps-silence.ts
+
+### no: prompts or checks of seats whose talks have rows
+
+- [5] packages/marketing/src/marketing/services/floor-guide-prompts.ts
+- [5] packages/viewer-frames/src/prompt.ts
+- [5] tools/lib/make-concept.mjs
+- [5] tools/lib/sector-bar-command.mjs
+- [5] tools/lib/sector-bar-door.mjs
+
 ### no: second reader covered by row document-sheet
 
 - [2] tools/client-profile.mjs
@@ -98,6 +135,7 @@ Files read: 76. Not yet read: 252.
 - [2] apps/web/src/server/profile-node.ts
 - [6] packages/host-prod/src/ads-edit.ts
 - [2] packages/host-prod/src/search-reach.ts
+- [5] packages/marketing/src/marketing/services/changes.ts
 - [2] packages/marketing/src/marketing/services/intake-chat-profile.ts
 - [2] packages/marketing/src/marketing/services/intake-file.ts
 - [2] packages/marketing/src/marketing/services/scene-chat.ts
@@ -108,6 +146,33 @@ Files read: 76. Not yet read: 252.
 - [2] packages/worker-service/src/social-script.ts
 - [2] tools/lib/client-dossier-store.mjs
 - [2] tools/lib/client-dossier.mjs
+- [5] tools/lib/client-questions.mjs
+
+### no: tool dispatcher; its tools are listed themselves
+
+- [4] packages/marketing/src/marketing/services/toolhost.ts
+
+### no: vendor, store, render, page or billing code; no agent answered
+
+- [5] packages/library-mcp/src/discovery.ts
+- [5] packages/marketing/src/marketing/ports/film.ts
+- [5] packages/marketing/src/marketing/ports/public.ts
+- [5] packages/marketing/src/marketing/services/billing.ts
+- [5] packages/marketing/src/marketing/services/meter-ledger.ts
+- [5] packages/marketing/src/marketing/services/public-route.ts
+- [5] packages/media-gen/src/fal-picture.ts
+- [5] packages/media-gen/src/film-chain.ts
+- [5] packages/media-gen/src/runpod-studio-film.ts
+- [5] packages/piece-make/src/live-takes.ts
+- [5] packages/scroll-kit/src/runtime/scrub.cjs
+- [5] packages/site-deploy/src/adapters/cpanel.ts
+- [5] packages/site-deploy/src/switch/forms.ts
+- [5] packages/site-runtime/src/scroll/frame.ts
+- [5] packages/web-capture/src/walk-keep.ts
+- [5] packages/worker-service/src/figures-jobs.ts
+- [5] tools/lib/visit/agent/push.mjs
+- [5] tools/lib/visit/kept.mjs
+- [5] tools/site-visit.mjs
 
 ### no: wiring, dispatcher, test set-up or code check
 
@@ -135,7 +200,6 @@ Files read: 76. Not yet read: 252.
 
 ## Not yet read
 
-- [0] tools/cd-judge.mjs
 - [0] tools/concept-bench.mjs
 - [0] tools/converge-replay.mjs
 - [0] tools/cursors-beat.mjs
@@ -224,69 +288,5 @@ Files read: 76. Not yet read: 252.
 - [1] tools/lib/website-steps.mjs
 - [1] packages/marketing/src/marketing/services/index.ts
 - [1] packages/reader-panel/src/index.ts
-- [1] packages/media-gen/src/google-common.ts
-- [1] packages/media-gen/src/stt-gemini.ts
-- [3] packages/e2e-agency/src/practice/client.ts
-- [3] packages/e2e-agency/src/practice/compare.ts
-- [3] packages/e2e-agency/src/practice/judge.ts
-- [3] packages/e2e-agency/src/practice/player.ts
-- [3] packages/road/src/figures.ts
-- [3] packages/road/src/steps-pieces.ts
-- [3] packages/road/src/steps-silence.ts
-- [4] packages/marketing/src/marketing/services/toolhost.ts
-- [5] packages/library-mcp/src/discovery.ts
-- [5] packages/marketing/src/marketing/ports/film.ts
-- [5] packages/marketing/src/marketing/ports/public.ts
-- [5] packages/marketing/src/marketing/services/billing.ts
-- [5] packages/marketing/src/marketing/services/changes.ts
-- [5] packages/marketing/src/marketing/services/floor-guide-prompts.ts
-- [5] packages/marketing/src/marketing/services/meter-ledger.ts
-- [5] packages/marketing/src/marketing/services/public-route.ts
-- [5] packages/media-gen/src/fal-picture.ts
-- [5] packages/media-gen/src/film-chain.ts
-- [5] packages/media-gen/src/runpod-studio-film.ts
-- [5] packages/piece-make/src/live-takes.ts
-- [5] packages/scroll-kit/src/runtime/scrub.cjs
-- [5] packages/site-deploy/src/adapters/cpanel.ts
-- [5] packages/site-deploy/src/switch/forms.ts
-- [5] packages/site-runtime/src/scroll/frame.ts
-- [5] packages/viewer-frames/src/prompt.ts
-- [5] packages/web-capture/src/walk-keep.ts
-- [5] packages/worker-service/src/ads-preflight.ts
-- [5] packages/worker-service/src/figures-jobs.ts
-- [5] tools/lib/actions-scan.mjs
-- [5] tools/lib/client-questions.mjs
-- [5] tools/lib/make-concept.mjs
-- [5] tools/lib/order-call-sites.mjs
-- [5] tools/lib/plan-picture.mjs
-- [5] tools/lib/reference-consumers.mjs
-- [5] tools/lib/search-loop.mjs
-- [5] tools/lib/sector-bar-command.mjs
-- [5] tools/lib/sector-bar-door.mjs
-- [5] tools/lib/social-genfilm-parts.mjs
-- [5] tools/lib/social-layers.mjs
-- [5] tools/lib/talk-channels.mjs
-- [5] tools/lib/visit/agent/push.mjs
-- [5] tools/lib/visit/kept.mjs
-- [5] tools/site-visit.mjs
-- [U] apps/web/scripts/shoot-social.ts
-- [U] apps/web/scripts/wave1-screens-live.ts
-- [U] apps/web/src/app/client/actions.ts
-- [U] apps/web/src/client/figures.ts
-- [U] apps/web/src/components/client/home-status.tsx
-- [U] apps/web/src/server/chat.ts
-- [U] apps/web/src/server/data/mine-ask.ts
-- [U] apps/web/src/server/data/mine-questions.ts
-- [U] apps/web/src/server/sign-in-off.ts
-- [U] apps/web/tests/owner-demo-store.ts
-- [U] apps/web/tests/owner-fixture.ts
-- [U] packages/arabic-gate/tests/kit.ts
-- [U] packages/client-api/src/ports.ts
-- [U] packages/client-api/src/schemas.ts
-- [U] packages/client-api/tests/fake.ts
-- [U] packages/client-sdk/src/api-types.gen.ts
-- [U] packages/connect-meta/src/ads-leadform.ts
-- [U] packages/connect-x/src/pages.ts
-- [U] packages/contract/src/marketing-art-agency-recommendation.ts
 
 Continued in `closed-loop-list-2.md`.
