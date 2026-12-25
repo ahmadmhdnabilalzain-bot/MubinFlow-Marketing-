@@ -126,7 +126,7 @@ confirms them in the app on the day [unverified].
 **Level.** The reply names a technician by nationality and tags two
 news accounts. A complaint repeated by accounts the client does not
 control is level 3 at least: phone to Khalid and the Account Manager
-within 30 minutes, and the Social Media Manager told to hold posts about
+within 30 minutes, and the content pass told to hold posts about
 the matter. It goes to level 4 if the news accounts ask for a comment.
 I re-rate every 30 minutes. Press asking is never answered by me.
 
@@ -217,7 +217,7 @@ writing before any offer.
      person confirms who issues it today. A subscriber who posts weekly
      for product is outside "a fan who happened to post".
    - A weekly arrangement is a creator deal, not an advocate: it goes to
-     the Social Media Manager's creator programme and a written brief
+     the creator programme pass and a written brief
      (usage, rights, payment, approval).
 5. **What I can offer today, no gift:** "Would you like to hear about
    new launches first?" The worked example offers early sight of the

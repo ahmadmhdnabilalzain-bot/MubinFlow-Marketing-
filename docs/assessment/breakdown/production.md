@@ -1,4 +1,4 @@
-# Production: five agents
+# Production
 
 The Film Editor, Colour grading, Compositing, Sound design and the
 Generation Specialist. Together they hold 123 senior-bar points. Before the

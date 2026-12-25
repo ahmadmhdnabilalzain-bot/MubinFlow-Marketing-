@@ -1,6 +1,6 @@
-## Senior Trend and Culture Analyst Capabilities
+## Senior Trend and Culture Researcher Capabilities
 
-A Senior Trend and Culture Analyst goes far beyond reporting what is
+A Senior Trend and Culture researcher goes far beyond reporting what is
 popular. They **own the call on what is rising, what fits each brand,
 what to let pass, and how fast a brand can act in the Gulf's cultural
 calendar**.

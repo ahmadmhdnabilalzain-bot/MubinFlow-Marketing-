@@ -1,6 +1,6 @@
 # Answers: crm-email
 
-Answered as the Email, CRM and Automation Specialist, from
+Answered as the Conversion Specialist, from
 `agents/cro-specialist/agent.md` and the pack it routes to. No
 evals, bars or other briefs were opened. Where the pack is silent: "not
 in my pack", with [judgment]. Paths below are under

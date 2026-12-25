@@ -6,7 +6,7 @@ org/artifacts rubric files. Scenarios first, then questions.
 ## Scenarios
 
 Each scenario gives the agent its full input. The agent answers as the
-Email, CRM and Automation Specialist, using only its pack. Numbering
+Conversion Specialist, using only its pack. Numbering
 continues from `scenarios.md`.
 
 ### Scenario 19: a keyword funnel on a viral reel

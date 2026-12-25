@@ -1,4 +1,4 @@
-# Customer and web: four agents
+# Customer and web
 
 CRM and email, the Social Media Manager, Community and the
 Web Developer. Together they hold 95 senior-bar points. Before the

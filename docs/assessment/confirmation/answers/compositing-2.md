@@ -30,7 +30,7 @@ Script for the three asks:
 - "A result shown earlier": two readings, tagged [judgment]. If she
   means an outcome, we do not composite a result; use a supplied,
   consented image with approved wording. If she means moving a shot
-  earlier in the film, that is the cut and the lock: the Film Editor
+  earlier in the film, that is the cut and the lock: the edit pass
   through a new rough cut, and I cannot promise it in the room.
 
 If she asks "tonight?": give the hours and rung from the pass, no
@@ -70,7 +70,7 @@ Credentials: "Not known: check owner and step." The re-render on the
 bench is a new FFmpeg encode, and nothing in the repository signs or
 copies a manifest. The old manifest cannot bind to the new file's
 bytes. I write "kept" only after a verifier has read the output file.
-Owner: Film Editor, at the host's signing step, then a read before
+Owner: the edit pass, at the host's signing step, then a read before
 delivery. I list which source assets carried one and the record of
 changes (placed, removed, edited, any model step) for it. Nothing was
 removed on purpose.
@@ -151,7 +151,7 @@ playbooks/repair-generated-faults.md.
 ### Q7: What is the difference between a grade and a relight?
 
 A grade changes the whole picture (level, colour, mood) and belongs to
-the Film Editor. A relight changes where and how light falls on an
+the grade pass. A relight changes where and how light falls on an
 element: direction, hardness, colour of a light. The bench refuses
 relight; it does only a shape-masked local correction. A mood for the
 whole piece is a grade.
@@ -205,7 +205,7 @@ Read: playbooks/client-in-the-room.md.
 
 ### Q13: After a bench re-render, what is written about Content Credentials?
 
-"Not known: check owner and step", owner Film Editor, at the host's
+"Not known: check owner and step", owner the edit pass, at the host's
 signing step and a verifier read. The bench re-encode carries no manifest
 that is confirmed. "Kept" is written only after a verifier has read the
 output file. The pass lists which sources carried one and the record of

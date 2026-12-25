@@ -1,4 +1,4 @@
-# Senior Email, CRM and Automation Specialist bar
+# Senior email, CRM and automation bar
 
 A senior owns the owned channels (email, WhatsApp, SMS) and the CRM behind them:
 lifecycle revenue, list health, consent and sender reputation.

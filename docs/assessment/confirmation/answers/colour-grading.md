@@ -35,7 +35,7 @@ Correct and match first; the strict table must still hold with
 `look` off. Render tagged BT.709 on all three tags, range `tv`, then
 probe. Files: CDL and `.cube` per shot with the space named.
 
-Hand-off: Film Editor. Edition question to the Creative Director.
+Hand-off: the edit pass. Edition question to the Creative Director.
 
 Files read: agents/film-editor/agent.md; skills/colour-grading/SKILL.md,
 tools.md, playbooks/resolve-node-finishing.md,
@@ -138,7 +138,7 @@ Against the pack's figures, frame 1 fails four ways:
 - Subject to background gap 8 points; target at least 15, or a visible
   hue or saturation step. A power move opens it.
 - Caption 3.0 to 1; needs 4.5 to 1. A soft window darkens the wall
-  under the caption (or a caption plate from the Film Editor, if the
+  under the caption (or a caption plate from the edit pass, if the
   engine passed cannot window). I do not change the caption colour;
   that is the designer's.
 
@@ -150,7 +150,7 @@ cent in the first 3 seconds.
 Phone check in sun and indoors, two brightnesses, marked
 `viewer-or-person`.
 
-To the Film Editor: the strongest cover frame by measure, and any
+To the edit pass: the strongest cover frame by measure, and any
 change of the first shot that would help. The cut and the cover are
 theirs; I move nothing in the lock.
 
@@ -223,7 +223,7 @@ playbooks/keep-the-product-true.md.
 
 ### Scenario B8: three ratios, thirty minutes
 
-One grade, many exports; the Film Editor reframes and exports.
+One grade, many exports; the edit pass reframes and exports.
 
 Do: load the stored look and its CDL, confirm space and version; the
 first still must match the stored reference frame. Correct each shot
@@ -260,12 +260,12 @@ peak at or under 94 per cent, probed (primaries, transfer, matrix,
 range, plus `signalstats` for floor and peak) with the numbers in the
 pass. The cinema file: a DCP is a Studio output in Resolve, the colour
 space is P3 and unverified; I ask for the cinema's spec and a person's
-screening. The Film Editor makes the bytes; I own the colour.
+screening. The edit pass makes the bytes; I own the colour.
 
 What I will not say: that either master "passes" or "will pass" a
 broadcaster's or a cinema's check, or that it is certified or
 accepted. I say "to the spec supplied, probed". Loudness is not mine;
-the Film Editor holds it. A person screens the cinema file on the
+the sound pass holds it. A person screens the cinema file on the
 cinema screen type before release.
 
 Files read: agents/film-editor/agent.md; skills/colour-grading/SKILL.md,
@@ -284,12 +284,12 @@ The designer is right that the type colour is theirs, and I do not
 change it, nor skin. The fix is the background, mine to move: darken
 the wall under the title by about 5 points with a soft window, which
 the pack's example takes to 7.4 to 1. The default engine refuses a
-local grade, so I either ask the Film Editor for a plate behind the
+local grade, so I either ask the edit pass for a plate behind the
 title, or send the window to a person with Resolve.
 
 Who does what: I measure the graded wall (not the ungraded one) at
 three moments of the shot and keep the worst; I move the wall; the
-designer keeps the cream; the Film Editor makes the plate if asked;
+designer keeps the cream; the edit pass makes the plate if asked;
 I re-measure and record the ratio. I do not re-grade the Arabic
 version differently "to feel warmer": one look across versions. The
 Arabic Editor owns the words, and no one agent signs this off; a

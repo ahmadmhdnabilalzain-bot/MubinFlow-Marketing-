@@ -2,7 +2,7 @@
 
 ## What was built
 
-A role pack for the Trend and Culture Analyst: `SKILL.md`, 11
+A role pack for trend and culture work: `SKILL.md`, 11
 playbooks, 9 frameworks, one template (`trend-watch`), two worked
 examples (Rimal Roastery, Sahaab Skin Clinic; both fictional),
 2 checklists, `uae.md`, `tools.md`, `sources.md` (17 sources, all

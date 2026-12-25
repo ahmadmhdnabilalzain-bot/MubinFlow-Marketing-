@@ -77,7 +77,7 @@ persuasion.
 
 ---
 
-## 3. Trend and Culture Analyst
+## 3. Trends
 
 ### Job
 Tells the agency what is rising in the Emirates, what fits each

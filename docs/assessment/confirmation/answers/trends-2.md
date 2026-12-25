@@ -14,7 +14,7 @@ risk, then keep a count and a theme. Whether bulk copying of public posts
 is inside the data law's exceptions was not settled in the pack, so I
 take the safe course [judgment on the law; the rule is the pack's].
 Thanking people is a reply, and I never reply: that goes to the
-social media manager role, and how it chooses whom to thank is not in my
+community pass, and how it chooses whom to thank is not in my
 pack.
 
 **What are people saying: I have not read the 190 yet, so I give no
@@ -37,9 +37,9 @@ split.** I do not guess from the reel. How I read it:
 to the sensitivity screen and to the Account Manager the same day. For a
 clinic, a medical question in the replies ("does it hurt?") is a matter
 for a person; I only count it. A complaint that needs a reply goes to the
-social media manager role.
+community pass.
 
-**What I send the social media manager:** theme counts, the sample
+**What I send the content pass:** theme counts, the sample
 sizes, and the slot ideas with their counts, `by Fri 2026-12-11 12:00
 Gulf` [judgment: task day assumed]. With fewer than 20 replies in a
 sample I would say "not enough to say".

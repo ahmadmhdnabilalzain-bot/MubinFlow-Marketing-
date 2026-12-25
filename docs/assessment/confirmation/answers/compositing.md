@@ -15,7 +15,7 @@ for a person` with hours, and test what comes back. The bag already
 passes its numbers; nothing else on S2 changes.
 
 Rung check first: a crop or hold cannot take a hand out of a 9:16
-frame, and another take is the Film Editor's call. If the Director
+frame, and another take is the edit pass's call. If the Director
 prefers a new generated take, that costs an attempt, not desk hours.
 
 Brief (one task, one shot range):
@@ -61,7 +61,7 @@ Not "all of it". Three items, three decisions.
 
 Rung (ladder of cheapest first): 1 crop or reframe: not enough on a
 pan, and delivery size and safe zones limit it. 2 another take or a
-shorter shot: ask the Film Editor. 3 patch from other frames, placed
+shorter shot: ask the edit pass. 3 patch from other frames, placed
 by a planar track on the villa wall: this is the rung I choose, by a
 person. 5 a video inpainting model: not connected, and no
 `effects` asset is in the plan [not known: check the signed generation
@@ -96,12 +96,12 @@ I do not relight; the bench refuses it. I do what is allowed, and brief
 the rest.
 
 A grade changes the whole picture: level, colour, mood. It is the
-Film Editor's. A relight changes where and how light falls on an
+grade pass's. A relight changes where and how light falls on an
 element: direction, hardness, colour of a light. Here the plate's key
 is hard from the right, short shadow, and the bottle was lit soft from
 the left. That is a direction and hardness mismatch. "Brighter" does
 not fix it, and a brighter bottle than anything around it looks
-pasted. Brightness is a grade ask; I pass it to the Film Editor and the
+pasted. Brightness is a grade ask; I pass it to the grade pass and the
 bottle's brand colour stays within delta E 2000 of 3.
 
 Rung: the cheapest fix is a new photograph of the bottle lit from the

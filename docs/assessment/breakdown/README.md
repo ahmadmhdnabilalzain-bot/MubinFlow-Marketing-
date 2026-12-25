@@ -1,4 +1,4 @@
-# The 26 agents against a 20-year senior
+# Every agent against a 20-year senior
 
 This is the owner's decision page. It answers one question: is each agent good
 enough to put to work, set against a senior person with 20 years in the same
@@ -68,9 +68,9 @@ but untested.
 
 How the verdicts read, using the owner's scale:
 
-- **Under review** = Ready to work under review. 9 agents.
-- **Named gaps** = Ready for most work, named gaps. 16 agents.
-- **Needs a person** = Needs a person for core parts. 1 agent.
+- **Under review** = Ready to work under review. 
+- **Named gaps** = Ready for most work, named gaps. 
+- **Needs a person** = Needs a person for core parts. 
 
 Counted by hand, because the coverage file gave no clear count, or its own
 counts did not add up: managing-director, trends, web-developer,
@@ -97,7 +97,7 @@ Strategy and insight (strategy.md):
   every claim; paid market panels are a person's licence.
 - Marketing Analyst: Ready for most work, named gaps. Strong method; no live
   link to analytics.
-- Trend and Culture Analyst: Ready for most work, named gaps. Strong
+- Trends: Ready for most work, named gaps. Strong
   screening; live trend lists need a token or a person.
 - Quality Reviewer: Ready for most work, named gaps. Consistent gatekeeper;
   cannot hear, dial or scan, and its viewer is unproven.
@@ -136,8 +136,7 @@ Production (production.md):
 - Film Editor: Ready for most work, named gaps. Written to the frame; cannot
   see motion or use pro editing software.
 - Colour grading: Ready for most work, named gaps. Decides from readings; a
-  person
-  views each master.
+  person views each master.
 - Compositing: Needs a person for core parts. Writes the senior spec; a person
   does the compositing.
 - Sound design: Ready for most work, named gaps. Rights and rules strong; a

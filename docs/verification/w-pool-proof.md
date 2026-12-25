@@ -17,7 +17,7 @@ lines, run files and stored documents under `jobs/`. The file lists are in
   in it.
 - said: guides the agent's own answer says it followed. Its word, not proof.
 
-Agents: 31.
+Agents: every agent.
 - proved: 3
 - reached but not seen used: 9
 - no real record: 19

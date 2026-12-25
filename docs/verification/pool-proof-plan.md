@@ -1,6 +1,6 @@
 # Pool use: plan for the live proof
 
-No money has been spent on this plan. Goal: every one of the 31 agents
+No money has been spent on this plan. Goal: every agent
 does one recorded piece of work and names what it worked from
 (`worked: <file> :: <rule>`), checked at the door.
 
@@ -9,7 +9,7 @@ does one recorded piece of work and names what it worked from
 - Done: a loop seat's claim is now checked against what it wrote
   through its tools (`tools/loop-claim.test.mjs` replays a stored run).
 - The door asks for the claims only on a call with guides: a call on an
-  order, or a known step. Checked without spend: all 31 seats get the
+  order, or a known step. Checked without spend: every seat gets the
   ask when on an order. A seat in a step with no listed actions gets
   headline guides, so keep every run on a document step.
 
