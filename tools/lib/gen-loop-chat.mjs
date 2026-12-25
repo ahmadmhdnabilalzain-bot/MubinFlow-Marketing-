@@ -162,8 +162,8 @@ export function chatAsk(ask, o = {}) {
     const cfg = o.config ?? loopConfig();
     // the review is metered under the caller's job (`o.usage`)
     const ctx = { step: "client-talk", ...usageContext(), ...o.usage };
-    const services = o.services ?? ctx.services ?? ctx.service
-      ?? (cfg.stubPool ? ["support"] : []);
+    const services = [].concat(o.services ?? ctx.services ?? ctx.service
+      ?? (cfg.stubPool ? ["support"] : []));
     const pool = openPool({ id: "ask", services }, undefined, cfg);
     const gate = o.gate ?? ownerTerms;
     const base = `${carried(pool.segments)}\n\n${a.task}`;

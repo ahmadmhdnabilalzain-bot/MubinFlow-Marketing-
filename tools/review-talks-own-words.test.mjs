@@ -6,7 +6,6 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { namesOf, saidByCode, treeOf } from './lib/talk-guard.mjs';
-import { readerVerdict } from './lib/social-order-judge.mjs';
 import { answerReturns, closeReturns }
   from './lib/site-return-talk.mjs';
 
@@ -48,15 +47,3 @@ test('site-return: a closed point is confirmed in the reviewer\'s words',
     assert.equal(ctx.order.talks[0].turns.at(-1).text, 'Now it reads well.');
     fs.rmSync(ctx.cacheDir, { recursive: true, force: true });
   });
-
-test('stranger-buyer: the reader\'s turn is its replies or nothing', () => {
-  const reply = { offered: 'a date box', clearInThree: false };
-  assert.deepEqual(readerVerdict({ why: [], cold: ['x'], heard: [reply] }),
-    { settled: false, words: JSON.stringify(reply) });
-  assert.deepEqual(readerVerdict({ why: [], cold: [], heard: [reply] }),
-    { settled: true, words: JSON.stringify(reply) });
-  // only our own checks faulted it, or the answer was unreadable
-  for (const heard of [[], [{ unread: 'offered' }]]) {
-    assert.equal(readerVerdict({ why: ['y'], cold: [], heard }), null);
-  }
-});

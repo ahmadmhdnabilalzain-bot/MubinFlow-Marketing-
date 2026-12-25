@@ -4,7 +4,6 @@
 // paid). Planted fault, seen failing then removed: the second read left
 // out of the make loop.
 import test from 'node:test';
-import { had, ruled } from './lib/had-testkit.mjs';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { makeDispatch } from './lib/visual-flow-make.mjs';
@@ -27,7 +26,8 @@ const BRIEF = 'client-brief';
 // a fresh read is only wired with a seat that can end its talk (5dg)
 const SEAT = async (i) => (i.kind === 'review'
   ? { verdict: 'return', reasons: ['still says nobody is asked'] }
-  : { words: 'Understood.', ...(i.kind === 'rule' ? { stands: true } : {}),
+  : { words: 'Understood.',
+    ...(i.kind === 'rule' ? { stands: false } : {}),
     ...(i.kind === 'have' ? { confirmed: true } : {}) });
 
 async function run(file, artifact, opts, session, secondRead,
@@ -93,10 +93,6 @@ const reading = async (i, text) => {
 
 const ROAD = { road: 'another-road', words: 'Lead with the opening hours.' };
 const reads = (o) => o.approvals.filter((a) => a.kind === 'second-read');
-const talksOn = (o, channel) => o.talks.filter((t) => t.channel === channel);
-// a sign-off talk at a final stop: ruled, then had by both sides
-const spentTalk = () => [says(ruled('The point stands as written.')),
-  says(had('I have it.')), says(had('Had.'))];
 
 test('another road: remade once and signed by the final seat', async () => {
   const b = await lastReturn('road', ROAD,
@@ -117,16 +113,13 @@ test('another road: remade once and signed by the final seat', async () => {
 
 test('a second stop files nothing and says so for the owner', async () => {
   const b = await lastReturn('stop', ROAD,
-    ({ make, back }) => [make(5), back(5), ...spentTalk(), ...spentTalk()]);
+    ({ make, back }) => [make(5), back(5)]);
   assert.equal(b.code, 1);
   assert.match(b.out, /make-second-stop: managing-director/);
-  // final: the sign-off talks end on a ruling and no version follows
-  assert.deepEqual(talksOn(b.order, 'make-return').map((t) => t.state),
-    ['confirmed', 'confirmed']);
   assert.equal(b.asked.length, 1);
   assert.equal(reads(b.order).length, 1);
   assert.ok(!b.order.records.some((r) => r.artifact === BRIEF));
-  assert.equal(talksOn(b.order, 'second-read')[0].state, 'confirmed');
+  assert.equal(b.order.talks[0].state, 'confirmed');
 });
 
 test('a second stop goes its rounds to a ruling both confirm', async () => {
@@ -139,9 +132,8 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
       ...(i.kind === 'have' ? { confirmed: true } : {}) };
   };
   const b = await lastReturn('rounds', ROAD,
-    ({ make, back }) => [make(5), back(5), ...spentTalk(), ...spentTalk()],
-    () => {}, seat);
-  const [talk] = talksOn(b.order, 'second-read');
+    ({ make, back }) => [make(5), back(5)], () => {}, seat);
+  const [talk] = b.order.talks;
   assert.equal(talk.state, 'confirmed', seen.join(' '));
   assert.ok(talk.turns.some((t) => t.kind === 'ruling'));
   assert.match(b.out, /make-second-stop/);
@@ -154,10 +146,6 @@ test('only the client knows: a plain question, in both languages',
     () => []);
     assert.equal(b.code, 1);
     assert.match(b.out, /make-asks-client: \{"en":"Which day are you/);
-    // a remake is still owed: nothing is ruled while the client is asked
-    assert.ok(talksOn(b.order, 'make-return').length > 0);
-    assert.ok(!talksOn(b.order, 'make-return').some((t) =>
-      t.turns.some((x) => x.kind === 'ruling')));
   });
 
 test('an answer that names no road is refused, never guessed', () => {

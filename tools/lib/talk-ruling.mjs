@@ -4,17 +4,23 @@ import { LATER, ruleOf } from './talks.mjs';
 
 const RULE_AGAIN = 'No ruling was read: say in the shape asked whether the '
   + 'work stands.';
+/** Filed on a talk when a person has its ruling asked for again. */
+export const PERSON_ASKS = 'A person had the ruling asked for again.';
 
 /** The manager's ruling, asked once more where it does not say whether
  * the work stands. Each such answer is filed: two in all, over every run,
- * and after them nothing more is bought. */
+ * and after them nothing more is bought until a person asks again. */
 export async function ruling(r, t, spec, at) {
-  const asked = (x) => x.turns.filter((y) => y.text === RULE_AGAIN).length;
+  const asked = (x) => x.turns
+    .slice(x.turns.findLastIndex((y) => y.text === PERSON_ASKS) + 1)
+    .filter((y) => y.text === RULE_AGAIN).length;
   const stop = `talk ${spec.id}: ${t.ruler} gave no ruling of stands or `
     + 'not';
   if (asked(t) >= 2) {
     throw new Error(`${stop} in two asks; the talk waits for a person`);
   }
+  // a call that only opens a talk has no one to ask
+  if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
   const reply = await spec.rule(t);
   if (reply === LATER) return LATER;
@@ -84,9 +90,25 @@ export const onNewWork = (work, make) => Object.assign(async (order, t) => {
 const noted = (t, text, at) => ({ ...t,
   turns: [...t.turns, { by: t.to, kind: 'event', text, at }] });
 
-/** Files that nothing came of one try; the ruling stays not acted on. */
-const unmet = (t, at) => ({ ok: true, held: true,
-  talk: noted(t, NOTHING_NEW, at) });
+/** Files that nothing came of one try, and why where the try failed; the
+ * ruling stays not acted on. */
+const unmet = (t, why, at) => ({ ok: true, held: true,
+  talk: noted(t, why ? `${NOTHING_NEW} ${why}` : NOTHING_NEW, at),
+  ...(why ? { stop: why } : {}) });
+
+/** What stopped each counted try of the ruled work, from the talk's own
+ * record; a try with nothing filed after it died with its run. */
+export function failedTries(t) {
+  const out = [];
+  for (const { text } of t.turns) {
+    if (text === TRIED) out.push('the run stopped during it');
+    else if (out.length && text.startsWith(NOTHING_NEW)) {
+      out[out.length - 1] = text.slice(NOTHING_NEW.length).trim()
+        || 'nothing new came';
+    }
+  }
+  return out.map((why, i) => `try ${i + 1}: ${why}`).join('; ');
+}
 
 /** A ruling that does not stand: the maker does what it says (`act`, else
  * `again`; `act: null` where the ruling stops the work). What happened is
@@ -96,6 +118,9 @@ const unmet = (t, at) => ({ ok: true, held: true,
  * runs, and after them nothing more is bought. LATER takes none. */
 export async function carryOut(r, t, spec, at, file) {
   const act = spec.act === undefined ? spec.again : spec.act;
+  // a call that only opens a talk brings neither ruler nor maker: the
+  // ruling waits for one that does
+  if (act === undefined && !spec.rule) return LATER;
   if (t.turns.filter((x) => x.text === TRIED).length >= TRIES) {
     return LATER;
   }
@@ -108,9 +133,7 @@ export async function carryOut(r, t, spec, at, file) {
       if (now !== t) await file(t);
       return LATER;
     }
-    if (said?.nothing) {
-      return { ...unmet(now, at()), ...(said.why ? { stop: said.why } : {}) };
-    }
+    if (said?.nothing) return unmet(now, said.why, at());
     const did = typeof said === 'string' ? { words: said.trim() }
       : { event: said?.event, words: said?.words };
     if (did.event || did.words) return r.marketingTalkActed(now, did, at());
