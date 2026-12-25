@@ -148,7 +148,9 @@
     "tools/lib/site-revise.mjs", "tools/lib/site-return-page.mjs",
     "tools/lib/site-return-lines.mjs", "tools/lib/site-return-edits.mjs",
     "tools/lib/site-copy-points.mjs", "tools/lib/site-doc-file.mjs",
-    "tools/site-field-repair.mjs"
+    "tools/site-field-repair.mjs",
+    "tools/lib/site-talk.mjs",
+    "tools/lib/site-return-talk.mjs"
    ]},
   {"id": "arabic-pass", "road": "tools", "gate": "tools", "built": false,
    "opener": "the English writer", "answerer": "the Arabic seat",
@@ -164,7 +166,8 @@
    "opener": "the legal check", "answerer": "the Arabic seat",
    "confirm": "the check confirms the proposed edit",
    "sites": [
-    "tools/lib/site-legal-language.mjs", "tools/lib/site-legal-offer.mjs"
+    "tools/lib/site-legal-language.mjs", "tools/lib/site-legal-offer.mjs",
+    "tools/lib/site-legal-talk.mjs"
    ]},
   {"id": "concept-judge", "road": "tools", "gate": "tools", "built": false,
    "opener": "the creative director", "answerer": "the concept makers",
@@ -240,7 +243,8 @@
    "confirm": "the seat compares the rebuilt page: settled or not",
    "sites": [
     "tools/lib/build-match-compare.mjs", "tools/lib/build-match-command.mjs",
-    "tools/lib/sector-bar-step.mjs"
+    "tools/lib/sector-bar-step.mjs",
+    "tools/lib/build-talk.mjs"
    ]},
   {"id": "screen-choice", "road": "tools", "gate": "tools", "built": false,
    "opener": "the creative director", "answerer": "the second viewer",
