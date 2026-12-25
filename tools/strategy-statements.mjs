@@ -6,6 +6,7 @@
 // `--service` (the pool it opens first) and files its usage under
 // `--job` (default INT-strategy-statements). With no service it is
 // refused, never defaulted.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

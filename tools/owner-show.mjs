@@ -8,6 +8,7 @@
 // reference of its kind that has pictures now. Then the file is copied
 // to the staging folder (default owner-show/, not committed); otherwise
 // nothing is staged and the exit code is 1.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -6,8 +6,8 @@ import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { jsonOf } from './gen-loop-record.mjs';
 import { meteredAsk } from './people-read.mjs';
-import { doorSeats, laterAnswer, settleSoFar, talkFor, talksAt, talksUnder,
-  versionTag } from './talk-seats.mjs';
+import { agentSeat, doorSeats, laterAnswer, settleSoFar, talkFor, talksAt,
+  talksUnder, versionTag } from './talk-seats.mjs';
 import { settle, talkProblems } from './talks.mjs';
 
 const JUDGE = 'quality-reviewer';
@@ -54,13 +54,21 @@ export function peopleTalks({ job, dir, ask }) {
       const had = talksUnder(store.talks, idOf(key)).at(-1);
       if (!had || had.state === 'confirmed') return;
       const { id } = had;
-      const note = `The refused take is left out: ${by} serves in its place.`;
+      const event = `Event: the refused take is left out; ${by} serves in `
+        + 'its place.';
+      // the maker's answer is its own seat's words, or there is none
+      const say = async (t) => {
+        const s = await agentSeat(MAKER);
+        return (await door({ model: s.model, system: s.system,
+          task: `The judge refused a take: ${t.question}\n${event}\n`
+            + 'Answer in one line.' })).text;
+      };
       await settle(store.talks, { ...spec(id, had.question),
         read: async (t) => jsonOf((await door({ model:
           'claude-sonnet-5-6', task: `You refused a take: ${t.question}\n${
-            note}\nAnswer one JSON object: {"settled":true|false,"words":`
+            event}\nAnswer one JSON object: {"settled":true|false,"words":`
           + '"one line"}.' })).text, 'the judge\'s word'),
-        again: async () => note });
+        again: (_, t) => say(t) });
     },
   };
 }

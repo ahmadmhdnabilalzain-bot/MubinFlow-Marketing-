@@ -52,6 +52,8 @@ export type MarketingPoint = z.infer<typeof MarketingPoint>;
 export const MarketingPointClose = z.strictObject({
   point: MarketingPointId,
   how: z.enum(["fixed", "not-fixed", "withdrawn"]),
+  /** The closer's own sentence; a talk is not closed without it. */
+  words: text(1, 300).optional(),
 });
 export type MarketingPointClose = z.infer<typeof MarketingPointClose>;
 

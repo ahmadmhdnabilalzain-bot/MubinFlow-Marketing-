@@ -32,7 +32,8 @@ async function reviewPoint() {
   ok(await decide(r, 1, "return", { items: ["Say the budget."] }));
   ok(await revise(r, 2, ["p-1", "s1-1"]));
   const held = [await hold(r) ?? ""];
-  ok(await review(r, 2, { closes: [{ point: "p-1", how: "fixed" }] }));
+  ok(await review(r, 2, { closes: [{ point: "p-1", how: "fixed",
+    words: "Seen in this version." }] }));
   const confirmed = (await talks(r, "review-point"))[0];
   const s = await rigB();
   ok(await review(s, 1, { points: [note("p-2")], touches: ["kpiTree"] }));
@@ -70,15 +71,19 @@ async function returned() {
   ok(await revise(r, 2, ["s1-1", "s1-2"]));
   const held = [await hold(r) ?? ""];
   ok(await review(r, 2, {}));
-  ok(await decide(r, 2, "pass"));
+  ok(await decide(r, 2, "pass", { closes: ["s1-1", "s1-2"].map((point) =>
+    ({ point, how: "fixed", words: "Seen in this version." })) }));
   const confirmed = (await talks(r, "return"))[0];
   const s = await two();
   ok(await revise(s, 2, ["s1-1", "s1-2"]));
   ok(await review(s, 2, {}));
   for (let v = 2; v <= 4; v += 1) {
-    const closes = [{ point: "s1-1", how: "not-fixed" },
-      ...(v === 2 ? [{ point: "s1-2", how: "fixed" }]
-        : [{ point: `s${v - 1}-1`, how: "fixed" }])];
+    const closes = [{ point: "s1-1", how: "not-fixed",
+      words: "Seen in this version." },
+      ...(v === 2 ? [{ point: "s1-2", how: "fixed",
+        words: "Seen in this version." }]
+        : [{ point: `s${v - 1}-1`, how: "fixed",
+          words: "Seen in this version." }])];
     ok(await decide(s, v, "return", { items: [`Still ${v}.`], closes }));
     if (v < 4) ok(await revise(s, v + 1, ["s1-1", `s${v}-1`]));
   }

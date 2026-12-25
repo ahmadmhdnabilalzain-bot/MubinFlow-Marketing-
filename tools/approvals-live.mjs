@@ -4,6 +4,7 @@
 // only the seats' answers are scripted (no paid call). Every matter's
 // seat decides one step; one is sent back; one escalates on a consult
 // that disagrees. Prints what the order holds afterwards.
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -38,6 +39,7 @@ function askFor(mode, returned) {
   return async (i) => {
     if (i.kind === 'consult') return { stance: 'return',
       reasons: ['the layout hides the offer'] };
+    if (i.kind === 'answer') return { words: 'I remade it on that point.' };
     if (i.kind === 'confirm') {
       return { settled: true, words: 'I take the decision.' };
     }

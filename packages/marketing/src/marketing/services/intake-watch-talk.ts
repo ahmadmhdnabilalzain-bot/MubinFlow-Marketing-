@@ -19,8 +19,8 @@ import type { MarketingWatchVerdict } from "./intake-chat-watch";
 const WATCH = "account-manager", CHAT = "client-onboarding";
 /** The most the record holds of the question (400) and of a turn (600):
  * a longer one is told as cut. The reason stays whole on the safe road. */
-const asked = (s: string) => marketingToldCut(s || "no words", 400);
-const said = (s: string) => marketingToldCut(s || "no words", 600);
+const asked = (s: string) => marketingToldCut(s, 400);
+const said = (s: string) => marketingToldCut(s, 600);
 const mine = (order: string) => `watch-${order}-`.replace(/[^\w.-]/g, "-");
 
 type Held = { talk: MarketingTalk; version: number };
@@ -46,14 +46,16 @@ function moved(st: MarketingIntakeChatState, held: Held | undefined,
     return v.ok ? undefined : { ...marketingTalkOpen({
       id: `${mine(st.order)}${n + 1}`, client: st.client,
       channel: "intake-watch", opener: WATCH, to: CHAT,
-      question: asked(v.reason) }, at), order: st.order };
+      question: asked(v.reason || v.words) }, at), order: st.order };
   }
-  const a = marketingTalkAnswer(held.talk, CHAT, said(say), at);
-  const t = a.ok ? a.talk : held.talk;
-  // the line is the watch's own verdict on the rewrite
-  const m = passed
-    ? marketingTalkConfirm(t, WATCH, said(v.reason || "ok, not lost"), at)
-    : marketingTalkAgain(t, WATCH, said(v.reason), at);
+  // nothing is filled in: a move with no words of its own is not made
+  const a = say.trim() === "" ? undefined
+    : marketingTalkAnswer(held.talk, CHAT, said(say), at);
+  const t = a?.ok ? a.talk : held.talk;
+  const own = (passed ? v.words : v.reason || v.words).trim();
+  if (own === "") return t;
+  const m = passed ? marketingTalkConfirm(t, WATCH, said(own), at)
+    : marketingTalkAgain(t, WATCH, said(own), at);
   if (!m.ok) throw new Error(`the watch's talk refused a move: ${m.why}`);
   return m.talk;
 }

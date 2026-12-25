@@ -6,6 +6,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 // picture. The verdicts go to lab/w-gap-mockups/verdicts/<id>.json.
 //   node --import tsx tools/mockup-beat.mjs --id hand --page hand-mockup
 //     [--round 1] [--seed n]
+import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
 import path from 'node:path';

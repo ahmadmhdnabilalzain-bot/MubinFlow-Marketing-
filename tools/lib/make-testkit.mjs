@@ -80,7 +80,7 @@ const END = { reason: 'finished', turns: 2, costMicros: 4200,
 /** A scripted model: `script(request, helpers)` acts through the
  * request's dispatch, as a model's tool calls would. */
 export const session = (script) => ({ async run(r) {
-  await script(r);
+  await script({ ...r, dispatch: answered(r) });
   return END;
 } });
 
@@ -151,9 +151,9 @@ export function signs(client, artifact, decision = 'pass', version = 1,
       }
     }
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      // a return says of each earlier reason `held` whether it is settled
-      decision, ...(decision !== 'pass' && held.length
-        ? { closes: held.map((point) => ({ point, how: 'fixed' })) } : {}),
+      // each earlier reason `held` is closed in the signer's own words
+      decision, ...(held.length ? { closes: held.map((point) => ({ point,
+        how: 'fixed', words: 'Seen in this version.' })) } : {}),
       openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))
