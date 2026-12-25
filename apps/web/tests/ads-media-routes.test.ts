@@ -14,6 +14,8 @@ import { adsMaker } from "../../../packages/host-prod/src/ads-maker";
 import { clientAssets } from
   "../../../packages/host-prod/src/ads-assets";
 import { freshDb, host } from "../../../packages/host-prod/tests/kit";
+import { giveWebsite } from
+  "../../../packages/host-prod/tests/ads-files-kit";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { CLIENT, jobWorld } from "./job-world";
 
@@ -48,7 +50,7 @@ const json = (url: string, body: object) => new NextRequest(
     headers: { "content-type": "application/json" } });
 
 async function upload(name: string, bytes: Uint8Array,
-  platforms: string[]) {
+  platforms: string[], use = "ad-media") {
   const a = await (await (await import("../src/app/client/upload/route"))
     .POST(json("/client/upload", { name, size: bytes.length }))).json();
   if (!a.ok) return a;
@@ -58,7 +60,7 @@ async function upload(name: string, bytes: Uint8Array,
     { params: Promise.resolve({ token: a.url.split("/").pop()! }) });
   return (await (await import("../src/app/client/upload/finish/route"))
     .POST(json("/client/upload/finish", { upload: a.upload,
-      use: "ad-media", platforms }))).json();
+      use, platforms }))).json();
 }
 
 const form = () => {
@@ -77,6 +79,8 @@ const found = async (p: string) =>
 describe("the ad's own file, end to end", () => {
   it("is refused at the till until each platform has one", async () => {
     await adsFormStore(h.db, h.time.iso).save(CLIENT, order.id, form());
+    expect(await ready()).toContain("website");
+    await giveWebsite(h, CLIENT);
     expect(await ready()).toMatch(/Meta.*TikTok|TikTok.*Meta/);
     const still = await upload("a.png",
       made("a.png", "1080x1920", "-frames:v", "1"), ["meta", "tiktok"]);
@@ -107,6 +111,18 @@ describe("the ad's own file, end to end", () => {
       { platform: "meta" }, { platform: "tiktok" }] } as never, undefined);
     expect(ads.map((a) => a.media?.kind)).toEqual(["video", "video"]);
   });
+
+  it("keeps a logo as a logo: YouTube's, and no other platform's",
+    async () => {
+      expect(await found("youtube")).toBeUndefined();
+      const logo = await upload("logo.png",
+        made("logo.png", "512x512", "-frames:v", "1"),
+        ["meta", "youtube"], "ad-logo");
+      expect(logo).toMatchObject({ ok: true, unfit: [] });
+      expect(await found("youtube")).toBe("image");
+      // the newest file is the logo: Meta keeps the film all the same
+      expect(await found("meta")).toBe("video");
+    }, 100_000);
 
   it("refuses a type no ad takes", async () => {
     const r = await upload("a.gif",

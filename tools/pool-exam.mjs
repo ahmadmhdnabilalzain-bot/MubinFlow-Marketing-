@@ -2,15 +2,15 @@
 // The pool exam (LEDGER 4ur, 4uc; docs/briefs/w-pool-exam.md): each
 // service's agents sit cases that show they reach and apply the
 // service's pool, marked at 90 of 100.
-//   node tools/pool-exam.mjs sit <service> [--cases n] [--dry-run]
+//   node tools/pool-exam.mjs sit <subject> [--cases n] [--dry-run]
 //     [--plant trap|weak|no-record] [--only id] [--judge-model m]
-//   node tools/pool-exam.mjs check [service]   (the cases against the pool)
+//   node tools/pool-exam.mjs check [subject]   (the cases against the pool)
 // A real sit spends Claude calls (one seat and one judge a case); a
 // dry run swaps stand-ins for both and spends nothing. Results go to
 // lab/pool-exam/<service>/<date>/ with a summary line a case.
 import fs from "node:fs";
 import path from "node:path";
-import { REPO, SERVICES, loadCases, serviceProblems }
+import { REPO, SUBJECTS, loadCases, serviceProblems }
   from "./lib/pool-exam-cases.mjs";
 import { lineOf, modeLine, serviceVerdict } from "./lib/pool-exam-mark.mjs";
 import { openHoldFile, sitCase } from "./lib/pool-exam-run.mjs";
@@ -36,7 +36,9 @@ const today = () => new Date(Date.now() + 4 * 3600_000).toISOString()
 
 /** Sits a service; returns { verdict, marks, dir }. */
 export async function sit(service, o = {}, repo = REPO) {
-  if (!SERVICES.includes(service)) throw new Error(`no service ${service}`);
+  if (!SUBJECTS.includes(service)) {
+    throw new Error(`no pool subject ${service}`);
+  }
   let cases = loadCases(service, repo);
   if (o.only) cases = cases.filter((c) => c.id === o.only);
   if (o.cases) cases = cases.slice(0, Number(o.cases));
@@ -69,7 +71,7 @@ export async function sit(service, o = {}, repo = REPO) {
     service, date: o.date ?? today(), dry: !!o.dry, verdict, marks }, null,
   1)}\n`);
   const end = o.dry ? `DRY ${service} ${verdict.cases} cases`
-    : `${verdict.pass ? "SERVICE PASS" : "SERVICE FAIL"} ${service} `
+    : `${verdict.pass ? "SUBJECT PASS" : "SUBJECT FAIL"} ${service} `
     + `${verdict.cases} cases, mean ${verdict.mean}, failed `
     + `${verdict.failed.join(",") || "none"}`;
   fs.writeFileSync(path.join(dir, "summary.txt"), `${[modeLine(!!o.dry,
@@ -90,14 +92,14 @@ async function main(argv) {
     return 0;
   }
   if (cmd === "check") {
-    const bad = (service ? [service] : SERVICES).flatMap((s) =>
+    const bad = (service ? [service] : SUBJECTS).flatMap((s) =>
       serviceProblems(s));
     for (const b of bad) console.error(b);
     console.log(bad.length ? `${bad.length} problems` : "cases ok");
     return bad.length ? 1 : 0;
   }
   if (cmd !== "sit" || !service) throw new Error("usage: pool-exam.mjs "
-    + "sit <service> [--cases n] [--dry-run]");
+    + "sit <subject> [--cases n] [--dry-run]");
   const missing = loaderProblem(loaderState());
   if (missing) throw new Error(missing);
   const r = await sit(service, a);

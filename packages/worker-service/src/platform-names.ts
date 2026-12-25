@@ -9,7 +9,8 @@ import type { AdsPlatform } from "./ads-ports";
 export type Words = { en: string; ar: string };
 
 /** The platforms an ads order can name. */
-export const PLATFORM_KEYS = ["meta", "tiktok", "google", "snapchat",
+export const PLATFORM_KEYS = ["meta", "tiktok", "google", "youtube",
+  "snapchat",
   "linkedin", "x", "reddit"] as const;
 
 /** One platform's name, or undefined when it is not one of ours. */

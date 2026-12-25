@@ -67,7 +67,7 @@ describe("what cannot be known yet is said plainly", () => {
     expect(w.en).toContain("1 link click.");
   });
   it("no earlier period is said, no percentage is invented", () => {
-    const w = roiReport(G, T, { ...D, reach: null }, {});
+    const w = roiReport(G, T, { ...D, reach: null });
     expect(w.en).toContain("no earlier period to compare with");
     expect(w.ar).toContain("لا توجد مدة سابقة للمقارنة");
     expect(w.en).not.toContain("per cent");

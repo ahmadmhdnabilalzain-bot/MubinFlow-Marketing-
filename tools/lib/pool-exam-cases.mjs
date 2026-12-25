@@ -1,5 +1,5 @@
 // The pool exam's cases (LEDGER 4ur, 4uc; docs/briefs/w-pool-exam.md):
-// evals/pool-exam/<service>/cases.json, 10 to 15 realistic UAE tasks for
+// evals/pool-exam/<subject>/cases.json, 10 to 15 realistic UAE tasks for
 // the service's real seats. A case names the pool items its answer must
 // rest on (a file of the service's pool and a quoted fragment of it),
 // the owner rules it must obey, and one planted trap. `caseProblems`
@@ -12,7 +12,9 @@ import { open, REPO, stripScoped } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 
 export { REPO };
-export const SERVICES = ["website", "logo-and-identity", "social-content",
+/** The pool's subjects: those of the five services, and the craft of
+ * pictures and video that website, social content and paid ads share. */
+export const SUBJECTS = ["website", "logo-and-identity", "social-content",
   "social-campaigns", "seo-geo", "pictures-and-video"];
 export const MIN_CASES = 10;
 export const MAX_CASES = 15;

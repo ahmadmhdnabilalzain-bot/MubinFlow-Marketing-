@@ -1,0 +1,101 @@
+// What the knowledge door hands each ads seat: the copywriter writes the
+// ad from the copywriter's packs, and the ads specialist sets the click
+// cap in one call of its own, on its own model, from its pack's bidding
+// and budget pages. The door is real; the model command stands in.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
+import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+import { bidderOf } from "../src/ads-bidder";
+import { adsMaker, panelReadOver } from "../src/ads-maker";
+import { askOf, decideOf, readerOf } from "../src/model-ask";
+
+const root = fs.mkdtempSync(path.join(os.tmpdir(), "ads-door-"));
+const env = { MF_JOBS_ROOT: root };
+let calls = 0;
+beforeAll(() => useSpawn(fakeSeat(() => { calls += 1;
+  return '{"cpcAed": 1.4, "reason": "small budget", "verdict": "clear",'
+    + ' "why": "plain", "ads": [{"platform": "youtube",'
+    + ' "en": "Warm bread"}]}'; })));
+afterAll(() => useSpawn(null));
+
+type Line = { role?: string; model?: string; agent?: string;
+  packs?: { id: string }[];
+  pool?: { guides?: { opened?: { file: string }[] } } };
+const usage = (job: string): Line[] => fs.readFileSync(path.join(root,
+  "internal", job, "usage.jsonl"), "utf8").trim().split("\n")
+  .map((l) => JSON.parse(l) as Line).filter((l) => l.packs);
+const opened = (l: Line) => (l.pool?.guides?.opened ?? [])
+  .map((g) => g.file);
+
+const form = { order: "o1", client: "c", goal: "visits",
+  emirates: ["dubai"], languages: ["english"], accounts: {} } as never;
+const line = { platform: "youtube", adAccountId: "a", dailyAed: 19,
+  days: 30, totalAed: 570 } as const;
+
+describe("the ads seats at the knowledge door", () => {
+  it("asks the ads specialist once, from its bidding pages", async () => {
+    calls = 0;
+    const decide = await decideOf(env, { job: "INT-door-bid", capEnv: "X",
+      service: "paid-social", decision: "click-cap" });
+    expect(await bidderOf(decide, async () => form)("c", "o1", line))
+      .toEqual({ aed: 1.4, why: "small budget" });
+    expect(calls).toBe(1);
+    const got = usage("INT-door-bid").at(-1)!;
+    expect(got.agent).toBe("ppc-specialist");
+    expect(got.packs!.map((p) => p.id)).toContain("ppc-specialist");
+    expect(opened(got)).toEqual(expect.arrayContaining([
+      "skills/ppc-specialist/frameworks/bidding.md",
+      "skills/ppc-specialist/playbooks/small-budget.md"]));
+    expect(opened(got).filter((f) => f.includes("skills/copywriter")))
+      .toEqual([]);
+    expect(got.model).toBe("claude-sonnet-5-6");
+  }, 120_000);
+  it("has the copywriter write, with the copywriter's pages", async () => {
+    const ask = await askOf(env, { job: "INT-door-copy", capEnv: "X",
+      service: "paid-social" });
+    const make = adsMaker({ ask, form: async () => form,
+      brief: async () => ({ business: "K", sector: "bakery",
+        goals: "visits", tone: "warm" }) });
+    // the owner holds the review (4ts): the draft is made, not final
+    await expect(make("c", "o1", { platforms: [line] } as never))
+      .rejects.toThrow(/review held/);
+    const got = usage("INT-door-copy")[0]!;
+    expect(got.agent).toBe("copywriter");
+    expect(got.packs!.map((p) => p.id)).toContain("copywriter");
+    expect(opened(got)).toContain(
+      "skills/copywriter/playbooks/paid-ad-copy.md");
+  }, 120_000);
+  it("reads on the reader's own model from the roster", async () => {
+    const read = await readerOf(env, { job: "INT-door-seat", capEnv: "X",
+      service: "paid-social" });
+    await read!({ role: "quality-reviewer", system: "Judge.", task: "x" });
+    expect(usage("INT-door-seat").at(-1)!.model).toBe("claude-opus-5-6");
+  }, 120_000);
+  it("refuses a role that is not on the roster, before any call",
+    async () => {
+      calls = 0;
+      const job = { job: "INT-door-none", capEnv: "X",
+        service: "paid-social" };
+      const q = { role: "ads-reader", system: "s", task: "t" };
+      await expect((await readerOf(env, job))!(q))
+        .rejects.toThrow(/not on the roster/);
+      await expect((await askOf(env, job))!(q))
+        .rejects.toThrow(/not on the roster/);
+      expect(calls).toBe(0);
+    }, 120_000);
+  it("has no reader that names no service", () => {
+    // @ts-expect-error the door opens a service's pool: it must be named
+    const none = () => readerOf(env, { job: "INT-door-none" });
+    expect(none).toBeTypeOf("function");
+  });
+  it("has a roster reader judge the ad", async () => {
+    const read = await readerOf(env, { job: "INT-door-read", capEnv: "X",
+      service: "paid-social" });
+    expect(await panelReadOver(read!)({ role: "", question: "Clear?",
+      material: "Warm bread" })).toMatchObject({ verdict: "clear" });
+    expect(usage("INT-door-read").at(-1)!.agent).toBe("gulf-reader");
+  }, 120_000);
+});

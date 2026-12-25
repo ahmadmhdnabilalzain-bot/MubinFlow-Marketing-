@@ -19,9 +19,10 @@ export async function POST(req: NextRequest) {
   const r = await k.ports.files.finishUpload(who.client, b.upload);
   if (!r.ok) return say(r.code === "not-found" ? 404 : 422, r.message);
   let unfit: string[] | undefined;
-  if (b.use === "ad-media") {
+  if (b.use === "ad-media" || b.use === "ad-logo") {
     const kept = await keepAdFile(k, who.client, r.ref,
-      Array.isArray(b.platforms) ? b.platforms.map(String) : []);
+      Array.isArray(b.platforms) ? b.platforms.map(String) : [],
+      b.use === "ad-logo");
     if (!kept.ok) return say(422, kept.why);
     unfit = kept.unfit;
   }

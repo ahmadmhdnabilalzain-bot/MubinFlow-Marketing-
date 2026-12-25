@@ -17,7 +17,7 @@ import { fetchKept, poolHash } from './lib/search-index-keep.mjs';
 
 const read = (f) => fs.readFileSync(f, 'utf8');
 
-test('20 questions over the six services, each answered in the pool', () => {
+test('20 questions over the pool subjects, each answered in the pool', () => {
   const qs = meaningSet(loadCorpus());
   assert.equal(qs.length, 20);
   assert.equal(new Set(qs.map((q) => q.service)).size, 6);

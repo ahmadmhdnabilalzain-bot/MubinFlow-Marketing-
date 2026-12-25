@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
 import { ALLOWED, BANNED, catalogueProblems, fileHits, hitLines,
-  listProblems, offeredProblems, ROOT, treeLines }
+  listProblems, offeredProblems, rulesFor, ROOT, treeLines }
   from './lib/five-services.mjs';
 
 const json = (f) => JSON.parse(
@@ -79,9 +79,31 @@ test('planted: a removed document, pack or name returns', () => {
   }
   assert.deepEqual(fileHits('skills/logo-designer/a.md',
     'the spread of round one; heads spread black'), []);
-  assert.equal(BANNED.length, 18);
+  assert.equal(BANNED.length, 19);
   assert.ok(!Object.keys(treeLines(ROOT)).some((f) =>
     f.startsWith('spend/')), 'a record of money paid is history');
+});
+
+test('planted: services counted as other than five', () => {
+  for (const text of ['six services', 'a six-service firm', 'sixth service',
+    'seven services', '6 client services', 'ستة خدمات', 'خدمة سادسة']) {
+    assert.equal(fileHits('a.md', text).length, 1, text);
+  }
+  assert.deepEqual(fileHits('a.md', 'the five services, one service, '
+    + '2 service hours, 3 service pages, shared craft'), []);
+});
+
+// The reach: every tracked file, except the guards and the history
+// folders of five-services.mjs. docs/standards is not history. Of the
+// history, docs/briefs and docs/ledger are read for the count alone.
+test('the reach: standards in full, briefs and ledger for the count', () => {
+  const names = (f) => rulesFor(f).map((b) => b.name);
+  assert.equal(names('docs/standards/a.md').length, BANNED.length);
+  for (const f of ['docs/briefs/a.md', 'docs/ledger/a.md']) {
+    assert.deepEqual(names(f), ['a count of services other than five']);
+  }
+  assert.deepEqual(names('docs/verification/a.txt'), []);
+  assert.deepEqual(names('LEDGER.md'), []);
 });
 
 test('ad measurement and the agency-only job are not hits', () => {
