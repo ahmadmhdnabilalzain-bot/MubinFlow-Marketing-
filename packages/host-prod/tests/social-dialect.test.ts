@@ -4,7 +4,8 @@
 import { describe, expect, it } from "vitest";
 import { briefOfBook } from "../src/social-ports";
 import { CLIENT } from "./kit";
-import { answerLanguage, world } from "./social-world";
+import { answerLanguage, world, fileForm }
+  from "./social-world";
 
 const ask = (w: Awaited<ReturnType<typeof world>>) =>
   w.s.flow.pay(CLIENT, w.order, { success: "/ok", cancel: "/no" });
@@ -30,6 +31,7 @@ describe("a social order that asks for a dialect", () => {
   it("is paid as usual when formal Arabic is asked", async () => {
     const w = await world({ unasked: true });
     await answerLanguage(w.h, w.order, "Arabic, formal, no dialect");
+    await fileForm(w.h, w.order);
     expect((await ask(w)).ok).toBe(true);
     await w.h.close();
   }, 60_000);

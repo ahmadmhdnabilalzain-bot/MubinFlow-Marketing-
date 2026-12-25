@@ -15,7 +15,7 @@ import type { EmailProof } from "./email-proof";
 import type { Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
-import { settleCovered, startPaid } from "./by-credit";
+import { settleCovered, startPaid, stillOwed } from "./by-credit";
 import { changedOrder, releaseCredit, replaceOrder, unclaim }
   from "./replace";
 import { marketingPayAsk } from "./pay-ask";
@@ -92,11 +92,10 @@ export function createFlow(d: FlowDeps) {
    * the order is rewritten to that one line. Other orders: as is. */
   async function priceOfJob(o: Order): Promise<R<{ order: Order }>> {
     if (o.service === undefined) return unsetTier(o);
-    const wait = await d.readyToPay?.(o.client, o);
-    if (typeof wait === "string") return refuse("form-not-filled", wait);
-    if (wait) return refuse(wait.code, wait.message);
+    const owed = await stillOwed(d, o);
+    if (owed) return refuse(owed.code, owed.message);
     const ask = marketingPayAsk(o, {
-      briefConfirmed: await (d.briefConfirmed?.(o.client, o) ?? false),
+      briefConfirmed: true,
       paymentsOn: d.paymentsOn?.() ?? true,
       prices: d.prices ?? MARKETING_PRICE_TABLE,
       practice: await d.practice?.(o.client) ?? false });
@@ -309,15 +308,16 @@ export function createFlow(d: FlowDeps) {
         throw e;
       });
       await d.opened?.(client, order);
-      if (creditFils === order.grossFils) {
-        await settleByCredit(client, id);
-      }
+      // credit is money taken: nothing starts while something is owed
+      const covered = creditFils === order.grossFils
+        && !(await stillOwed(d, order));
+      if (covered) await settleByCredit(client, id);
       // the pick opens the matching job, named by this order (4lm)
       const job = picked ? await d.book.openJob(client, id, picked,
         `Your ${picked}`) : null;
       // covered by credit: its work starts as a verified payment's does,
       // once its job stands; a failed start is made good by the runner
-      if (creditFils === order.grossFils) await startPaid(d, client, id);
+      if (covered) await startPaid(d, client, id);
       return { ok: true, order: (await d.book.order(client, id))!,
         ...(job ? { job } : {}), watchedBy: marketingStepAgent("payment") };
     },
@@ -349,10 +349,12 @@ export function createFlow(d: FlowDeps) {
       }
       const p = priced.order;
       const due = p.grossFils - p.creditFils;
-      // a practice order at 0 opens with no provider called (5ca)
-      if (p.grossFils === 0) {
+      // nothing to charge, a practice order at 0 (5ca) or one the study
+      // credit covers: it opens with no provider called
+      if (due === 0) {
         await d.book.amend(client, id, { lines: p.lines,
-          netFils: 0, grossFils: 0, creditFils: 0 });
+          netFils: p.netFils, grossFils: p.grossFils,
+          creditFils: p.creditFils });
         const free = await settleByCredit(client, id);
         if (!free.ok) return free;
         await startPaid(d, client, id);
