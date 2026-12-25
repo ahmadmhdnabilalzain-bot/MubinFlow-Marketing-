@@ -6,3 +6,6 @@ typed word and the read-back page is not yet current. The owner-sign and
 brief-arabic tests copy this folder, never the live order, so they do not
 change when the live order moves on. Test word only; nothing here is
 signed.
+
+One thing differs from that commit: its competitor entries were marked
+`assumed`, which no brief may hold any more (5dp); they read `stated`.
