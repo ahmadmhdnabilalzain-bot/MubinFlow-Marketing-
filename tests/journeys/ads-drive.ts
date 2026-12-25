@@ -17,6 +17,7 @@ import { payAndStart, signUp, type World } from "./world";
 export const FORM = { platforms: [{ platform: "meta", adAccount: null }],
   goal: "enquiries", emirates: ["dubai"], languages: ["english",
     "emirati-arabic"], monthlyAdBudgetAed: 3000, tier: null,
+  accounts: { "meta-page": "yes" },
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
 

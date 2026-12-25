@@ -30,7 +30,7 @@ import type { Http } from "@payroll/marketing-connect-zernio";
 import type { SpikeBaseline }
   from "../../engine/src/marketing/spike-detect";
 import type { ProdHost } from "./build";
-import { adsAccountsOver } from "./ads-accounts";
+import { ADS_WIRED_DOORS, adsAccountsOver } from "./ads-accounts";
 import { withGoogleAds } from "./google-ads-doors";
 import { zernioWriters } from "./ads-zernio-doors";
 import { clientAssets } from "./ads-assets";
@@ -325,7 +325,8 @@ async function build(h: ProdHost, s: AdsSeams): Promise<AdsDoors> {
     ? offAccounts(over.off) : over!);
   const gate = spendGates(h.ports.store, h.time.ms).unit;
   const facts = replyFactsOf(h);
-  const replies = guardReplies(briefGated(adsReplies({ doors: s.doors ?? {},
+  const replies = guardReplies(briefGated(adsReplies({
+    doors: s.doors ?? ADS_WIRED_DOORS,
     now: h.time.iso, model: s.model ?? recordedReplyModel,
     facts: async (c, o): Promise<ReplyFacts> => (await facts(c, o))
       ?? { approved: [], never: [], regulated: true } }), facts), rec);

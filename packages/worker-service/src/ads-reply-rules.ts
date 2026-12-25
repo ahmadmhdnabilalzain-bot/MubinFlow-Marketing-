@@ -3,6 +3,7 @@
 // model: the model only words an answer these rules already allow, and
 // its words are checked again (`unsafeReply`). Languages: English,
 // Modern Standard Arabic and Emirati Arabic only (4fq).
+import { ADS_REPLY_DOORS } from "@payroll/contract";
 import { numberWords } from "./ads-number-words";
 import type { AdsPlatform } from "./ads-ports";
 
@@ -25,19 +26,10 @@ export type Plan = { kind: "thanks" | "neutral" }
   | { kind: "fact"; fact: ApprovedFact }
   | { kind: "hold"; why: HoldWhy };
 
-/** Which doors a platform really has (proposal section 3). A platform
- * with no door promises none; Meta's messages close after 24 hours. */
+/** Which doors a platform really has (proposal section 3). */
 export type ReplyDoor = { comment: boolean; message: boolean;
   windowHours?: number };
-export const REPLY_DOORS: Record<AdsPlatform, ReplyDoor> = {
-  meta: { comment: true, message: true, windowHours: 24 },
-  tiktok: { comment: true, message: false },
-  google: { comment: true, message: false },
-  linkedin: { comment: true, message: false },
-  x: { comment: true, message: false },
-  snapchat: { comment: false, message: false },
-  reddit: { comment: false, message: false },
-};
+export const REPLY_DOORS: Record<AdsPlatform, ReplyDoor> = ADS_REPLY_DOORS;
 
 /** Lower case, no marks, one alef, so one pattern fits the spellings. */
 export const plain = (s: string): string => s.toLowerCase()

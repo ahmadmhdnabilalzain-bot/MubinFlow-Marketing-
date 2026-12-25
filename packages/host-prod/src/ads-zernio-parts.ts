@@ -8,7 +8,7 @@ import type {
 } from "@payroll/marketing-worker-service";
 import { ADS_MEDIA } from "@payroll/contract";
 import type { MarketingAdsForm } from "@payroll/contract";
-import { apart, bodyOf, CAP } from "./ads-zernio-words";
+import { ALWAYS_CAPPED, apart, bodyOf, CAP } from "./ads-zernio-words";
 import type { ZernioPortDeps } from "./ads-zernio-port";
 
 const GOALS = { followers: "engagement", awareness: "awareness",
@@ -17,9 +17,6 @@ const GOALS = { followers: "engagement", awareness: "awareness",
 /** The longest business name each takes. Snapchat's is its page's; the
  * other figure is ours. */
 const NAME_CAP: Partial<Record<AdsPlatform, number>> = { snapchat: 32 };
-/** A platform that shows these words and no others: their length is
- * checked even when one language is sent. */
-const ALWAYS_CAPPED: AdsPlatform[] = ["x", "snapchat", "reddit"];
 
 /** The goal asked of the service and what it needs, or nothing: a goal
  * is never turned into another. Leads need the client's instant form;

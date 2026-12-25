@@ -13,19 +13,22 @@ import { disconnectPlatform } from "../../actions";
 import { Button } from "../../../../components/ui/button";
 import { appLine } from "../../../../lib/app-lines";
 import { pageTitle } from "../../../../lib/page-title";
-import { ADS_PLATFORMS } from "@payroll/contract";
+import {
+  ADS_PLATFORM_NAMES, ADS_PLATFORMS, ADS_REPLY_DOORS,
+} from "@payroll/contract";
 import { loadServer } from "../../../../server/load";
 
 const ADS_DOOR = "../../../../packages/host-prod/src/ads-accounts.ts";
-type AdsDoor = { adsAccountsOver(h: unknown): Promise<
+type AdsDoor = { ADS_WIRED_DOORS: Partial<Record<string, object>>;
+  adsAccountsOver(h: unknown): Promise<
   { off: string } | { buttons(c: string, o: string):
   Promise<{ platform: string; url: string }[]> }> };
 
 /** The ads connect button of this platform for the order in the
- * address: only where the client ticked it, with the ads, comments and
- * messages rights; none when it is not ticked or the door is off. */
+ * address, and whether a reply door is wired for it: only where the
+ * client ticked it; none when it is not ticked or the door is off. */
 async function adsButton(platform: string, order: string | undefined,
-  client: string): Promise<string | null> {
+  client: string): Promise<{ url: string; replies: boolean } | null> {
   const prod = (await kit()).prod;
   if (!order || !prod) return null;
   try {
@@ -33,13 +36,16 @@ async function adsButton(platform: string, order: string | undefined,
     const door = await m.adsAccountsOver(prod);
     if ("off" in door) return null;
     const all = await door.buttons(client, order);
-    return all.find((b) => b.platform === platform)?.url ?? null;
+    const url = all.find((b) => b.platform === platform)?.url;
+    return url ? { url, replies: !!m.ADS_WIRED_DOORS[platform] } : null;
   } catch { return null; }
 }
 
-/** The page of one ticked ads platform: the rights asked (ads, comments
- * and messages), then one button to the platform's own sign-in. No
- * password is asked here. A platform not ticked has no button. */
+/** The page of one ticked ads platform: the rights we use (ads and
+ * figures, and comments and messages where a reply door is wired), then
+ * one button to the platform's own sign-in. No password is
+ * asked here. A platform not
+ * ticked has no button. */
 async function adsPage(id: string, order: string | undefined) {
   const seat = await requireClientPerson();
   // Google Ads signs in here, not at the other service, when it is on
@@ -47,22 +53,29 @@ async function adsPage(id: string, order: string | undefined) {
     redirect("/client/connect/google-ads");
   }
   const t = await getTranslations("me.connect");
-  const url = await adsButton(id, order, seat.client);
-  if (!url) return notFound();
+  const button = await adsButton(id, order, seat.client);
+  if (!button) return notFound();
+  const { url, replies } = button;
+  const door = ADS_REPLY_DOORS[id as keyof typeof ADS_REPLY_DOORS];
+  const name = ADS_PLATFORM_NAMES[id]!;
+  const lang = await getLocale() === "ar" ? "ar" as const : "en" as const;
   return <div className="rise mx-auto max-w-md">
     <h1 className="text-3xl font-semibold tracking-tight">
-      {t("title", { p: id })}</h1>
+      {t("title", { p: name })}</h1>
     <Card className="mt-4"><p className="text-sm" data-testid="consent">
-      {t("adsConsent", { p: id })}</p>
+      {t("adsConsent", { p: name })}</p>
     <p className="mt-2 text-sm">{t("adsWhat")}</p>
     <ul className="mt-1 list-disc ps-5 text-sm text-ink-2">
-      <li>{t("adsRightAds")}</li><li>{t("adsRightReads")}</li>
-      <li>{t("adsRightMessages")}</li></ul>
+      <li>{t("adsRightAds")}</li><li>{t("adsRightFigures")}</li>
+      {replies && door.comment && <li>{t("adsRightReads")}</li>}
+      {replies && door.message && <li>{t("adsRightMessages")}</li>}</ul>
+    <p className="mt-2 text-sm">{appLine("app-start-ads", "signInAsks", lang)}
+    </p>
     <p className="mt-2 text-sm">{t("adsEnd")}</p></Card>
     <a href={url} data-testid="agree-ads" className={
       "mt-4 flex min-h-12 items-center justify-center rounded-xl "
       + "bg-accent px-4 font-medium text-accent-ink"
-    }>{t("agree", { p: id })}</a>
+    }>{t("agree", { p: name })}</a>
   </div>;
 }
 

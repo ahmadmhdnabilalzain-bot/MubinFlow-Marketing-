@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  ADS_MINIMUMS, ADS_NEEDS, adsBudgetRefusal, adsIdentityOf, adsNeedsNote,
+  ADS_ACCOUNT_MINIMUM_NOTE, ADS_MINIMUMS, ADS_NEEDS, adsBudgetRefusal,
+  adsIdentityOf, adsNeedsNote,
   adsNeedsRefusal, adsOffRefusal, parseMarketingAdsForm,
 } from "../src/index";
 
@@ -64,7 +65,10 @@ describe("what a platform needs before a client pays", () => {
 describe("the table", () => {
   it("names the page each need and minimum was read from", () => {
     for (const x of [...ADS_NEEDS, ...Object.values(ADS_MINIMUMS)]) {
-      expect(x.source).toMatch(/^docs\.zernio\.com\/platforms\/\w/);
+      // or the sourced row of the ads specialist, by its number
+      expect(x.source).toMatch(new RegExp("^(docs\\.zernio\\.com/platforms/"
+        + "\\w|developers\\.facebook\\.com/documentation/\\w"
+        + "|skills/ppc-specialist/sources\\.md#S\\d)"));
     }
   });
   it("asks LinkedIn for either role on the page", () => {
@@ -74,10 +78,10 @@ describe("the table", () => {
 });
 
 describe("the daily minimum", () => {
-  it("is TikTok's 20 US dollars in dirhams", () => {
+  it("is TikTok's 50 US dollar campaign floor in dirhams", () => {
     expect(adsBudgetRefusal(2219, ["tiktok"]))
-      .toMatch(/TikTok needs at least AED 74 a day.*AED 2220/);
-    expect(adsBudgetRefusal(2220, ["tiktok"])).toBeUndefined();
+      .toMatch(/TikTok needs at least AED 184 a day.*AED 5520/);
+    expect(adsBudgetRefusal(5520, ["tiktok"])).toBeUndefined();
   });
   it("names the minimum and the month it needs", () => {
     // 37 a day for LinkedIn over two platforms: 37 * 30 * 2
@@ -87,9 +91,29 @@ describe("the daily minimum", () => {
     expect(adsBudgetRefusal(149, ["snapchat"]))
       .toMatch(/Snapchat needs at least AED 5 a day.*AED 150/);
     expect(adsBudgetRefusal(150, ["snapchat"])).toBeUndefined();
-    expect(adsBudgetRefusal(1, ["meta"])).toBeUndefined();
     expect(why(form(["linkedin"], { monthlyAdBudgetAed: 100 })))
       .toMatch(/^budget: LinkedIn/);
+  });
+});
+
+describe("a platform that states no minimum", () => {
+  it.each(["google", "x", "reddit"])("%s has no figure in the table, and "
+    + "only a budget that leaves it nothing is refused", (p) => {
+    expect(ADS_MINIMUMS[p]).toBeUndefined();
+    expect(adsBudgetRefusal(1, [p])).toBeUndefined();
+    expect(adsBudgetRefusal(1, [p, "x"])).toMatch(/leaves.*nothing/);
+    expect(adsBudgetRefusal(2, [p, "x"])).toBeUndefined();
+  });
+  it("is named to the client with what happens", () => {
+    for (const x of ["Facebook and Instagram", "Google", "X", "Reddit",
+      "before any ad starts", "raise the budget or untick"]) {
+      expect(ADS_ACCOUNT_MINIMUM_NOTE).toContain(x);
+    }
+  });
+  it("takes Meta's stated floor of USD 0.50, rounded up", () => {
+    expect(adsBudgetRefusal(59, ["meta"]))
+      .toMatch(/needs at least AED 2 a day.*AED 60/);
+    expect(adsBudgetRefusal(60, ["meta"])).toBeUndefined();
   });
 });
 
