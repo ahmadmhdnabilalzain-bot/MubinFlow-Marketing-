@@ -1,4 +1,4 @@
-// The ads run door over Zernio (LEDGER 4un, 4rw): what each campaign
+// The ads run door over Zernio (LEDGER 4un, 5di): what each campaign
 // spent and showed on a Gulf day, the pause, and the account's totals,
 // all through the connector and all in dirhams (a figure in another
 // currency is an error, never converted). A campaign is read or paused

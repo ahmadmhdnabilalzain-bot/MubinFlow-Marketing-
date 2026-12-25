@@ -1148,10 +1148,9 @@
         "type": "object",
         "properties": {
           "seo-specialist": {"$ref": "#/$defs/__schema36"},
-          "ppc-specialist": {"$ref": "#/$defs/__schema36"},
-          "cro-specialist": {"$ref": "#/$defs/__schema36"}
+          "ppc-specialist": {"$ref": "#/$defs/__schema36"}
         },
-        "required": ["seo-specialist", "ppc-specialist", "cro-specialist"],
+        "required": ["seo-specialist", "ppc-specialist"],
         "additionalProperties": false
       },
       "__schema36": {

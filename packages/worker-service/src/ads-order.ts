@@ -1,4 +1,4 @@
-// The ads management order (LEDGER 4un, 4rw, 4ry): paid, it opens a
+// The ads management order (LEDGER 4un, 5di, 4ry): paid, it opens a
 // machine that links the client's own ad accounts, plans the client's
 // own budget, shows the creatives, builds every campaign PAUSED, asks
 // the client to approve the money, and only then starts. Silence may

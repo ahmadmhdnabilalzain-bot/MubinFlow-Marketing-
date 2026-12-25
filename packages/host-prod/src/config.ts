@@ -104,7 +104,7 @@ export const HostConfigSchema = z.strictObject({
     google: Vendor.default({ on: false }),
     stripe: Switch.extend({ keySecret: Name.optional(),
       webhookSecret: Name.optional() }).default({ on: false }),
-    /** The scheduling and campaigns service's connector (LEDGER 4rw):
+    /** The scheduling and campaigns service's connector (LEDGER 5di):
      * the agency's one key, by the name of its secret. `live` is off
      * until the owner turns it on: while off, nothing that posts or
      * spends is sent. `agencyAccountIds` are accounts of ours that must

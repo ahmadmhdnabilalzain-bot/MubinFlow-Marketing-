@@ -86,7 +86,7 @@
   ]},
   {"file":
    "choosing-a-playbook.md",
-   "hash":"449e769f9f",
+   "hash":"eb1076390f",
    "tags":[
    "cent","base","sectors","clinic","client","order","shop","compliance"
   ],"sections":[
@@ -153,9 +153,9 @@
   ]},
   {"file":
    "financial-services.md",
-   "hash":"fb2a6ea281",
+   "hash":"3421a08049",
    "tags":[
-   "rate","compliance","judgment","cards","clicks","approval",
+   "rate","judgment","cards","clicks","compliance","approval",
    "activation","cent"
   ],"sections":[
    [1,1,"Financial services and fintech"],
@@ -169,19 +169,19 @@
    [111,2,"What a monthly budget buys [judgment]"],
    [127,2,"Seasonality"],
    [139,2,"Regulatory flags"],
-   [178,2,"The first 90 days"],
-   [187,2,"How it goes wrong"],
-   [201,2,"Lead platforms"]
+   [176,2,"The first 90 days"],
+   [185,2,"How it goes wrong"],
+   [199,2,"Lead platforms"]
   ]},
   {"file":
    "fmcg.md",
-   "hash":"c5a51c871c",
+   "hash":"0c22e331ae",
    "tags":[
-   "cent","buyers","judgment","pack","ramadan","retail","sale","shelf"
+   "cent","buyers","judgment","pack","ramadan","lists","sale","shelf"
   ],"sections":[
    [1,1,"FMCG: packaged food, drink, household and personal care"],
    [7,2,"Who buys, and how it is sold"],
-   [26,2,"Shelf, retail media and quick commerce"],
+   [26,2,"Shelf, marketplace listings and quick commerce"],
    [34,2,"Ramadan as the peak"],
    [50,2,"Many-language audiences"],
    [62,2,"Measures and benchmarks"],
@@ -194,7 +194,7 @@
   ]},
   {"file":
    "food-and-delivery.md",
-   "hash":"a28d3d2ef6",
+   "hash":"24533bca63",
    "tags":[
    "ordering","cent","first","direct","judgment","delivery","food","rate"
   ],"sections":[
@@ -209,11 +209,11 @@
    [89,2,"Worked case (fictional): Zaatar Corner Kitchen"],
    [113,2,"Seasonality"],
    [139,2,"Regulatory flags"],
-   [173,2,"What a monthly budget buys [judgment]"],
-   [183,2,"The first 90 days"],
-   [193,2,"How it goes wrong"],
-   [211,2,"Benchmarks"],
-   [223,2,"Lead platforms"]
+   [170,2,"What a monthly budget buys [judgment]"],
+   [180,2,"The first 90 days"],
+   [190,2,"How it goes wrong"],
+   [208,2,"Benchmarks"],
+   [220,2,"Lead platforms"]
   ]},
   {"file":
    "government.md",
@@ -239,7 +239,7 @@
   ]},
   {"file":
    "healthcare-aesthetics.md",
-   "hash":"cd4d89482c",
+   "hash":"a3a2ccb161",
    "tags":[
    "booked","judgment","cent","patient","reviews","compliance","treated",
    "consultation"
@@ -261,7 +261,7 @@
   ]},
   {"file":
    "home-services.md",
-   "hash":"593bc4a367",
+   "hash":"41bb9f56e6",
    "tags":[
    "cent","jobs","booked","cleaning","judgment","leads","contract","call"
   ],"sections":[
@@ -275,12 +275,12 @@
    [88,2,"The funnel and its KPIs"],
    [98,2,"Seasonality"],
    [111,2,"Regulatory flags"],
-   [143,2,"Unit economics: cost per booked job [judgment]"],
-   [170,2,"What a monthly budget buys [judgment]"],
-   [182,2,"The first 90 days"],
-   [193,2,"How it goes wrong"],
-   [206,2,"Worked adaptation: pausing at capacity [judgment]"],
-   [218,2,"Lead platforms"]
+   [141,2,"Unit economics: cost per booked job [judgment]"],
+   [168,2,"What a monthly budget buys [judgment]"],
+   [180,2,"The first 90 days"],
+   [191,2,"How it goes wrong"],
+   [204,2,"Worked adaptation: pausing at capacity [judgment]"],
+   [216,2,"Lead platforms"]
   ]},
   {"file":
    "hospitality-tourism.md",
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "know-the-business.md",
-   "hash":"2bb1422a4f",
+   "hash":"474d88ddd2",
    "tags":[
    "fields","work","client","buyer","read","booking","date","event"
   ],"sections":[
@@ -416,7 +416,7 @@
   ]},
   {"file":
    "real-estate.md",
-   "hash":"54f3568a6c",
+   "hash":"95f943b08b",
    "tags":[
    "lead","permit","judgment","viewing","cent","costs","listing",
    "off-plan"
@@ -428,19 +428,19 @@
    [65,2,"The portals and what they do to the funnel"],
    [83,2,"The journey"],
    [94,2,"Channels that carry the load, and the ones that waste m…"],
-   [110,2,"Offers that work and the usual mistakes"],
-   [119,2,"Creative angles and proof buyers want"],
-   [129,2,"The funnel and its KPIs"],
-   [171,2,"What a monthly budget buys [judgment]"],
-   [190,2,"Seasonality"],
-   [206,2,"Regulatory flags"],
-   [243,2,"The first 90 days"],
-   [255,2,"How it goes wrong"],
-   [272,2,"Lead platforms"]
+   [107,2,"Offers that work and the usual mistakes"],
+   [116,2,"Creative angles and proof buyers want"],
+   [126,2,"The funnel and its KPIs"],
+   [168,2,"What a monthly budget buys [judgment]"],
+   [187,2,"Seasonality"],
+   [203,2,"Regulatory flags"],
+   [240,2,"The first 90 days"],
+   [252,2,"How it goes wrong"],
+   [269,2,"Lead platforms"]
   ]},
   {"file":
    "retail-and-online-stores.md",
-   "hash":"ecbb4dc124",
+   "hash":"0e0df6c751",
    "tags":[
    "order","cent","judgment","delivery","ecommerce","gift","reorder",
    "skill"

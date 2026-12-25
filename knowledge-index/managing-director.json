@@ -638,10 +638,10 @@
   ]},
   {"file":
    "procurement-and-spec-work.md",
-   "hash":"6a783eeccd",
+   "hash":"d9aa23cb7b",
    "tags":[
    "buyer","certificate","free","decline","supplier","first","paid",
-   "answers"
+   "agency"
   ],"sections":[
    [1,1,"Procurement forms, vendor onboarding and the spec-work …"],
    [11,2,"Supplier pack"],
@@ -671,7 +671,7 @@
   ]},
   {"file":
    "risk-register.md",
-   "hash":"dca20cc220",
+   "hash":"e4f7c07697",
    "tags":[
    "indicator","client","response","monthly","account","above","class",
    "review"

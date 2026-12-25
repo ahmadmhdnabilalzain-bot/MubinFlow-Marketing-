@@ -220,7 +220,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"123099fc57",
+   "hash":"df643d97a9",
    "tags":[
    "judgment","dress","read","brand","pages","sheet","person",
    "compliance"
@@ -970,9 +970,9 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"e939accddb",
+   "hash":"8b886c6d6d",
    "tags":[
-   "checked","hold","colour","first","once","voice","arabic","brand"
+   "checked","hold","client","once","colour","first","voice","arabic"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
@@ -983,12 +983,13 @@
    [53,2,"business-kit"],
    [62,2,"pictures"],
    [71,2,"copy"],
-   [80,2,"plan"],
-   [92,2,"audit"],
-   [103,2,"change-set"],
-   [111,2,"report"],
-   [126,2,"reply"],
-   [136,2,"brief"]
+   [80,2,"proposal"],
+   [91,2,"plan"],
+   [103,2,"audit"],
+   [114,2,"change-set"],
+   [122,2,"report"],
+   [137,2,"reply"],
+   [147,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",
@@ -1464,7 +1465,7 @@
   ]},
   {"file":
    "provenance-check.md",
-   "hash":"46f57272bb",
+   "hash":"c27657b7ac",
    "tags":[
    "file","manifests","marks","read","claim","record","valid","found"
   ],"sections":[
@@ -1475,7 +1476,7 @@
    [67,2,"3. The method"],
    [105,2,"4. What to do with the result"],
    [126,2,"5. Choosing"],
-   [150,2,"6. Traps"]
+   [151,2,"6. Traps"]
   ]},
   {"file":
    "regression-review.md",

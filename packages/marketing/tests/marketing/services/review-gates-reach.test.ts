@@ -16,7 +16,7 @@ const env = (files: { path: string; content: string }[]) => ({
   run: { client: "c", task: { id: "t" } },
   opts: { workspace: { builtFiles: async () => files } },
 }) as unknown as Parameters<Check>[0];
-const submit = { document: { envelope: { artifact: "landing-page-build" },
+const submit = { document: { envelope: { artifact: "website-build" },
   body: {} } } as unknown as Parameters<Check>[2];
 const tx = {} as Parameters<Check>[1];
 

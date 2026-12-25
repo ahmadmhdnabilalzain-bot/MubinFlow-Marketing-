@@ -986,17 +986,17 @@
   ]},
   {"file":
    "bidding.md",
-   "hash":"a90e1c02bf",
+   "hash":"54a2afcc54",
    "tags":[
    "targets","margin","maximize","results","conversions","cost","manual",
    "roas"
   ],"sections":[
    [1,1,"Bidding: strategies, data needs, targets, margin"],
    [9,2,"The strategies"],
-   [25,2,"The ladder (rule)"],
-   [40,2,"Learning and the changes that reset it"],
-   [50,2,"Margin-aware targets (profit bidding)"],
-   [68,2,"Choosing"]
+   [24,2,"The ladder (rule)"],
+   [39,2,"Learning and the changes that reset it"],
+   [49,2,"Margin-aware targets (profit bidding)"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "billing.md",
@@ -1134,15 +1134,15 @@
   ]},
   {"file":
    "verification.md",
-   "hash":"3b670d1256",
+   "hash":"390a6726e8",
    "tags":[
    "placement","filter","exclusion","vendor","alternative","brand",
    "click","display"
   ],"sections":[
    [1,1,"Verification: brand safety, viewability, invalid traffic"],
    [11,2,"Three questions, three tools"],
-   [27,2,"Rules"],
-   [47,2,"Choosing"]
+   [25,2,"Rules"],
+   [45,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m14","files":[

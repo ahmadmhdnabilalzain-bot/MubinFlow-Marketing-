@@ -1,4 +1,4 @@
-// The real doors of the scheduling order (LEDGER 4rw), made over the
+// The real doors of the scheduling order (LEDGER 5di), made over the
 // service's own records and the social content order's. Nothing here
 // reaches a network: the Zernio key is read from the secret the config
 // names, a send that would spend or post is refused while `live` is

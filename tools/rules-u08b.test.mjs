@@ -1,4 +1,4 @@
-// Unit U08 (second part): 4fy, 4fz, 4ga, 4gc. Each test runs a real
+// Unit U08 (second part): 4fy, 4fz. Each test runs a real
 // checker on the real artefact (must pass) and on a planted fault
 // (must fail).
 import { test } from 'node:test';

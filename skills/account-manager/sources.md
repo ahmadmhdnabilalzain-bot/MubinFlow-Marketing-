@@ -733,16 +733,14 @@ Every source used in this pack, retrieved on the date shown.
   is approval; a final "no" takes the piece off, no refund
 
 ## S37601
-- title: Ledger 4ea, 4ga and 4gb, free revision, reshoot, refunds
+- title: Ledger 4ea and 4no, free revision, reshoot, refunds
 - publisher: MubinFlow owner decisions (repository LEDGER.md)
 - url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/main/LEDGER.md
 - published: 2026-12-13
 - retrieved: 2026-12-14
 - tier: P
 - supports: one free revision on clear feedback; reshoot is a new
-  order paid first; no refund and no credit on any service (4no);
-  a payment is held, taken on acceptance, or let go
-  at the deadline (4nq)
+  order paid first; no refund and no credit on any service (4no)
 
 ## S40306
 - title: About conversion windows (worked example, interaction March 1)

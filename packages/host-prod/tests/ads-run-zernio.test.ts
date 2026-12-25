@@ -1,4 +1,4 @@
-// The ads run door over Zernio's recorded stand-in (LEDGER 4un, 4rw):
+// The ads run door over Zernio's recorded stand-in (LEDGER 4un, 5di):
 // an approved plan, the launch, a daily read in dirhams, and a pause
 // after three dear days; no start without the approved plan id; no
 // reach into another order's campaign. No real ad account is touched.

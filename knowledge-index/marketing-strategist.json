@@ -791,20 +791,20 @@
   ]},
   {"file":
    "emerging-channels.md",
-   "hash":"e54f0e3f09",
+   "hash":"8d68b17cd3",
    "tags":[
    "line","pilot","pass","channels","search","client","never","buyer"
   ],"sections":[
    [1,1,"Judging emerging and specialist channels"],
    [6,2,"The test (apply to each)"],
    [19,2,"The channels"],
-   [40,2,"Evidence read today"],
-   [54,2,"Choosing"],
-   [66,2,"More traps"],
-   [72,2,"Verdict rules"],
-   [84,2,"Output"],
-   [90,2,"Failure modes"],
-   [96,2,"Worked example: Sahaab Skin Clinic"]
+   [39,2,"Evidence read today"],
+   [53,2,"Choosing"],
+   [65,2,"More traps"],
+   [71,2,"Verdict rules"],
+   [83,2,"Output"],
+   [89,2,"Failure modes"],
+   [95,2,"Worked example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "forecast-peak-budget.md",
@@ -1013,7 +1013,7 @@
   ]},
   {"file":
    "named-rejections.md",
-   "hash":"2e467090ce",
+   "hash":"f4f252c7a8",
    "tags":[
    "offer","rule","checked","compliance","fake","like","claim","client"
   ],"sections":[
@@ -1088,20 +1088,19 @@
   ]},
   {"file":
    "placements-beyond-feeds.md",
-   "hash":"8a3cb22254",
+   "hash":"f58d1bf7b2",
    "tags":[
-   "brief","sound","feeds","read","screens","message","placement",
-   "version"
+   "brief","feeds","read","sound","placement","version","idea","lines"
   ],"sections":[
    [1,1,"Where content is seen beyond social feeds"],
    [5,2,"When to use"],
    [12,2,"The brief questions that change with the place"],
-   [32,2,"What every brief gains"],
-   [43,2,"Decision rules"],
-   [51,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
-   [57,2,"Choosing"],
-   [66,2,"More traps"],
-   [71,2,"Failure modes"]
+   [22,2,"What every brief gains"],
+   [33,2,"Decision rules"],
+   [41,2,"Worked mini-example: Sahaab Skin Clinic (fictional)"],
+   [47,2,"Choosing"],
+   [56,2,"More traps"],
+   [61,2,"Failure modes"]
   ]},
   {"file":
    "playbook-shapes.md",
@@ -1799,7 +1798,7 @@
   ]},
   {"file":
    "choosing-channel-mix.md",
-   "hash":"e88f0c5e47",
+   "hash":"13d320c6ec",
    "tags":[
    "channel","floor","misfit","searching","lists","reach","fits","budget"
   ],"sections":[

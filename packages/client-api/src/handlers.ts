@@ -38,7 +38,7 @@ export function clientOf(seat: ApiSeat | null): string | Out {
 }
 
 /** `service`: the intake service of a service's own chat (LEDGER
- * 4rw, 4rk); absent, the website's. */
+ * 5di, 4rk); absent, the website's. */
 export type In = { id?: string; body?: unknown; span?: string;
   service?: string };
 export type RunFor = (p: ClientApiPorts, seat: ApiSeat | null,

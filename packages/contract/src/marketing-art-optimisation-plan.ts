@@ -135,7 +135,6 @@ const Body = z.strictObject({
   actionsBySpecialist: marketingSection({
     "seo-specialist": Block,
     "ppc-specialist": Block,
-    "cro-specialist": Block,
   }),
   messageForTheAccountManager: marketingSection({
     verdict: marketingProse(300),

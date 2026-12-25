@@ -1,4 +1,4 @@
-// LEDGER 4vy, 4rw, 4kg: a delivered search order reaches the fix door.
+// LEDGER 4vy, 5di, 4kg: a delivered search order reaches the fix door.
 // The connector is the real one over a local WordPress that keeps its
 // pages in memory; the copywriter seat's answer is the one stand-in.
 import { describe, expect, it } from "vitest";
