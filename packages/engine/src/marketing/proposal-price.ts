@@ -1,13 +1,13 @@
-// Proposal price. No price is ever cost times a number (LEDGER 4ml):
-// an item in the fixed price table sells at its fixed AED price (4hj,
-// 4ho, 4hs, 4hz, read from org/prices.json; scheduling is inside the
-// content packages, 4ul, and the ads service is quoted, 4un, 4uo);
-// anything else is refused with `no-price`, for the owner to set. Cost
-// is still worked out, to show the margin and flag a cost above half the price (4hj, 4ho),
-// never to set a price. One piece is made once and resized per platform,
-// each resize at its own cost (4df). Third-party costs are separate
-// lines at cost. Figures are computed here from records, never taken
-// from the agent's text.
+// Proposal price. No price is ever cost times a number (LEDGER 4ml): an
+// item in the fixed price table sells at its fixed AED price (4hj, 4ho,
+// 4hs, 4hz, read from org/prices.json; scheduling is inside the content
+// packages, 4ul, and the ads service is quoted, 4un, 4uo); anything else
+// is refused with `no-price`, for the owner to set. Cost is still worked
+// out, to show the margin and flag a cost above half the price (4hj,
+// 4ho), never to set a price. One piece is made once and resized per
+// platform, each resize at its own cost (4df). Third-party costs are
+// separate lines at cost. Figures are computed here from records, never
+// taken from the agent's text.
 import type { MarketingRate } from "@payroll/contract";
 import table from "../../../../org/prices.json";
 import { marketingRefuse } from "./common";
