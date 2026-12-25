@@ -375,7 +375,8 @@ export async function marketingOrderMove(e: Env, input: unknown):
       `an order that is ${held.record.state} cannot go to ${i.to}`);
   }
   if (i.to === "delivered" || i.to === "closed") {
-    const talks = await marketingTalkHold(e.ports.store, i.client);
+    const talks = await marketingTalkHold(e.ports.store, i.client,
+      held.record.jobNumber);
     if (talks !== null) {
       return marketingBillingRefuse("order-not-open", talks);
     }

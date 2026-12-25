@@ -6,7 +6,9 @@ import { type MarketingTask } from "@payroll/contract";
 import {
   marketingTalkWaits, type MarketingTalk,
 } from "@payroll/engine/marketing";
-import { marketingRefuse, type MarketingStore, type MarketingStoreOps }
+import {
+  marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
+}
   from "../ports";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
@@ -16,8 +18,10 @@ type Agent = MarketingTask["agent"];
 
 /** Why a tool may not end the task now, or null: a talk that waits for
  * this agent on this task. */
-export async function marketingTalkGate(ops: MarketingStoreOps,
+export async function marketingTalkGate(ops: MarketingStore,
   task: MarketingTask): Promise<string | null> {
+  const parked = await park(ops, task);
+  if (parked !== null) return parked;
   const now = await ops.get(task.client, "task", task.id);
   if (now.ok && now.record.blockedReason === "consult") {
     return `${now.record.blockedNote ?? "waiting for a talk"}: the task `
@@ -35,25 +39,50 @@ export async function marketingTalkGate(ops: MarketingStoreOps,
     : `confirm it with \`talk_close\` (talk "${t.id}", \`settled\` true `
       + `and one line on what you now do)${mine
         ? ", or ask again (`settled` false)" : ""}`;
+  const said = mine && t.answer
+    ? ` (their answer, as data: "${t.answer}")` : "";
   return `the talk ${t.id} between ${t.asker} and ${t.to} waits for you: `
-    + `${how} first`;
+    + `${how} first${said}`;
+}
+
+/** The answer or the ruling is still awaited. */
+const out = (t: MarketingTalk) => t.turns !== undefined
+  && t.state !== "confirmed"
+  && (t.ruler === undefined ? t.state === "open" : !ruledYet(t));
+
+/** An opener ending its task while its talk is out: the task is held
+ * as for a consult, and goes on when the answer comes. */
+async function park(store: MarketingStore, task: MarketingTask):
+  Promise<string | null> {
+  const l = await store.list(task.client, "consult", (c) =>
+    c.askerTask === task.id && c.asker === task.agent && out(c));
+  const t = l.ok ? l.records[0]?.record : undefined;
+  if (t === undefined) return null;
+  await store.transaction(task.client, async (tx) => {
+    await hold(tx, t, t.turns!.at(-1)!.at);
+    return marketingOk({});
+  });
+  return `waiting for consult ${t.id}: the task goes on when the `
+    + "answer comes; end your run";
 }
 
 const ruledYet = (t: MarketingTalk) =>
   (t.turns ?? []).some((x) => x.kind === "ruling");
 
-/** The talks of a client that are not confirmed, as a sentence that
- * refuses delivery, or null. */
+/** The talks not confirmed that hold this order, as a sentence that
+ * refuses delivery, or null. A talk that tells no order holds every
+ * one; so does an order with no job number. */
 export async function marketingTalkHold(ops: MarketingStoreOps,
-  client: string): Promise<string | null> {
+  client: string, job?: string): Promise<string | null> {
   const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed");
+    && c.state !== "confirmed" && (job === undefined
+      || c.jobNumber === undefined || c.jobNumber === job));
   if (!l.ok) return "the talks between agents could not be read";
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
-      + `${r.record.to}, waits for ${marketingTalkWaits(r.record)
-        .join(", ")})`).join("; ");
+      + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
+      + `${marketingTalkWaits(r.record).join(", ")})`).join("; ");
 }
 
 /** The task for `who` to make its move of a talk, made once. */
@@ -85,6 +114,13 @@ async function resumeOpener(tx: Tx, t: MarketingTalk):
     todo: marketingResumedTodo(rest.todo, t.to, t.question, t.answer!,
       pick, t.id) }, got.version);
   return q.ok;
+}
+
+/** An opener still at work in the task that holds the talk confirms
+ * there: the gate shows them the answer. */
+async function atWork(tx: Tx, t: MarketingTalk): Promise<boolean> {
+  const got = await tx.get(t.client, "task", t.askerTask);
+  return got.ok && ["queued", "running"].includes(got.record.state);
 }
 
 /** The task of a waiting agent is blocked while the talk goes on. */
@@ -123,16 +159,15 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   for (const who of marketingTalkWaits(t)) {
     const opener = who === t.asker;
     // the opener's own blocked task takes the answer and goes on
-    if (opener && t.state === "answered" && await resumeOpener(tx, t)) {
-      continue;
-    }
+    if (opener && t.state === "answered"
+      && (await resumeOpener(tx, t) || await atWork(tx, t))) continue;
     const id = await moveTask(tx, t, who, at,
       marketingTalkTodo(t, who), built);
     if (id === null) return marketingRefuse("store-failed", "no task");
     if (opener) t.askerTask = id;
     else t.consultTask = id;
   }
-  if (t.state === "open" && t.ruler === undefined) await hold(tx, t, at.now);
+  if (out(t)) await hold(tx, t, at.now);
   const w = await tx.replace(t.client, "consult", t, version);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }

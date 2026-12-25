@@ -34,6 +34,7 @@ export type MarketingTalkStart = {
   id: string; client: string; channel: MarketingTalkChannel;
   opener: string; to: string; question: string;
   askerTask?: string; consultTask?: string; n?: number;
+  jobNumber?: string | undefined;
   /** A talk that starts with its answer (a version handed over, a
    * decision made): the answer, in words. */
   answered?: string;
@@ -45,7 +46,9 @@ export function marketingTalkOpen(i: MarketingTalkStart, at: string):
   const t: MarketingTalk = { id: i.id, client: i.client as never,
     channel: i.channel, asker: i.opener as Agent, to: i.to as Agent,
     askerTask: i.askerTask ?? i.id, consultTask: i.consultTask ?? i.id,
-    n: i.n ?? 1, question: i.question, state: "open", askedAt: at,
+    n: i.n ?? 1, question: i.question,
+    ...(i.jobNumber === undefined ? {} : { jobNumber: i.jobNumber }),
+    state: "open", askedAt: at,
     turns: [{ by: i.opener as Agent, kind: "ask", text: i.question, at }] };
   return i.answered === undefined ? t
     : { ...add(t, t.to, "answer", i.answered, at), state: "answered",

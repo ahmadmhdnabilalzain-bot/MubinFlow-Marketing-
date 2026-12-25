@@ -47,11 +47,12 @@ async function recorded(inner, r, first, model, isRead) {
   return { calls, end, messages, said: messages.at(-1) ?? "" };
 }
 
-async function review(o, c, ctx, cost) {
+/** A step that is one plain call: the review and the talk about it. */
+async function plain(o, c, ctx, cost) {
   const ask = o.ask ?? (await import("./claude-ask.mjs")).claudeAsk;
-  const a = await withUsage({ ...ctx, step: `${ctx.step}-review` }, () =>
+  const a = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` }, () =>
     ask({ model: c.model, system: c.system, task: c.task,
-      step: "review", carried: c.carried }));
+      step: c.step, carried: c.carried }));
   cost.usd += a.costUsd ?? 0;
   return { text: a.text, model: a.model ?? c.model };
 }
@@ -60,7 +61,9 @@ async function review(o, c, ctx, cost) {
  * runs made. */
 function port(inner, r, o, ctx, st) {
   return async (c) => {
-    if (c.step === "review") return review(o, c, ctx, st.cost);
+    if (c.step !== "draft" && c.step !== "adjust") {
+      return plain(o, c, ctx, st.cost);
+    }
     const adj = c.step === "adjust";
     const t = await withUsage({ ...ctx, step: `${ctx.step}-${c.step}` },
       () => recorded(inner, r, adj ? c.task + NOTE : c.task, c.model,

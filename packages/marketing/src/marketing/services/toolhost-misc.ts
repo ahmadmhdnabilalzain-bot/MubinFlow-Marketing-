@@ -145,7 +145,7 @@ async function toAgent(env: MarketingToolEnv, i: MarketingEscalateInput,
   const talk = marketingTalkOpen({ id: key, client: run.client,
     channel: "escalation", opener: run.agent, to: i.to,
     question: `Escalated: ${i.reason}.`, askerTask: run.task.id,
-    consultTask: key }, now.instant);
+    consultTask: key, jobNumber: run.task.jobNumber }, now.instant);
   const r = await ports.store.transaction(run.client, async (tx) => {
     const w = await tx.create(run.client, "task", { id: key,
       client: run.client, agent: i.to as never, artifact: "escalation",

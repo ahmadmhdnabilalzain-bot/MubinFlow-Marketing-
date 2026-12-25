@@ -1,4 +1,4 @@
-// Where one agent reaches another (org/agent-talks.json). The scan reads
+// Where one agent reaches another (org/talk-channels.json). The scan reads
 // the code for the calls that make a task for another agent or hand one
 // agent's output to a model seat; every file that has one is on the
 // list, in a channel's row or in `noTalk` with why it is none.
@@ -81,14 +81,15 @@ export function listFaults(list, root) {
   return out;
 }
 
-/** The rows whose confirmation is not built, or whose proof (the file
- * and the name that hold it) is not in the tree. */
+/** The rows whose confirmation is not built. A built row is proven
+ * only by a probe that runs the channel: tools rows by
+ * tools/talk-probes/<id>.mjs (talk-channels.test.mjs), app rows by the
+ * marketing suite's talk-channels.test.ts. */
 export function unbuilt(list, root) {
-  return list.channels.filter((r) => {
-    if (r.built !== true) return true;
-    const p = r.proof ?? {};
-    const at = p.file && path.join(root, p.file);
-    return !at || !fs.existsSync(at) || !p.name
-      || !fs.readFileSync(at, 'utf8').includes(p.name);
-  }).map((r) => r.id);
+  return list.channels.filter((r) => r.built !== true
+    || (r.road === 'tools' && !fs.existsSync(probeFile(root, r.id))))
+    .map((r) => r.id);
 }
+
+export const probeFile = (root, id) =>
+  path.join(root, 'tools', 'talk-probes', `${id}.mjs`);

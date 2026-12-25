@@ -3,11 +3,13 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { listFaults, talkSites, unbuilt } from './lib/agent-talks.mjs';
+import { listFaults, probeFile, talkSites, unbuilt }
+  from './lib/talk-channels.mjs';
+import { probeFaults } from './talk-probes/shape.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const LIST = JSON.parse(fs.readFileSync(
-  path.join(ROOT, 'org/agent-talks.json'), 'utf8'));
+  path.join(ROOT, 'org/talk-channels.json'), 'utf8'));
 
 test('every way one agent reaches another is on the list', () => {
   assert.deepEqual(listFaults(LIST, ROOT), []);
@@ -38,4 +40,18 @@ test('a row with no confirmation is refused', () => {
 
 test('every channel on the list has its confirmation built', () => {
   assert.deepEqual(unbuilt(LIST, ROOT), []);
+});
+
+test('each built tools channel, run for real, blocks, confirms and goes up',
+  async () => {
+    const rows = LIST.channels.filter((r) => r.road === 'tools' && r.built);
+    assert.ok(rows.length > 0);
+    for (const { id } of rows) {
+      const probe = (await import(probeFile(ROOT, id))).default;
+      assert.deepEqual(probeFaults(id, await probe()), []);
+    }
+  });
+
+test('a probe that shows nothing is refused', () => {
+  assert.equal(probeFaults('x', {}).length, 5);
 });
