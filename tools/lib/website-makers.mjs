@@ -39,6 +39,7 @@ import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
 import { askRich } from './rich-ask.mjs';
+import { fileTalks } from './talk-seat.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 export { canRender } from './website-motion-maker.mjs';
@@ -193,7 +194,13 @@ function pictureMaker(step, deps) {
     // 5bb: the design says which of the three the site carries
     const chosen = step === 'website-design' ? await askRich(c, (q) =>
       meter(() => ask(q), `${step}-rich-media`),
-    ctx.order.motion?.motion, await makeableKinds(deps)) : {};
+    ctx.order.motion?.motion, await makeableKinds(deps), {
+      ...fileTalks(path.join(dirOf(ctx.file), 'talks.json')),
+      say: (role, how, task) => withUsage({ job: ctx.jobNumber, role,
+        step: `${step}-talk-${how}`, service: 'website',
+        root: deps.jobsRoot, spend: ctx.order.spend }, async () => (await ask(
+        { step: 'review', model: 'claude-sonnet-5-6', system: '', task,
+          files: [] })).text) }) : {};
     if (chosen.refusal) return { ok: false, code: 'failed',
       message: chosen.refusal };
     const cost = loops + pics + (chosen.costUsd ?? 0) + opening.costUsd

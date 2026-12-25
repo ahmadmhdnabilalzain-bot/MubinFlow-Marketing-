@@ -73,3 +73,7 @@ export function fileTalks(file) {
   }
   return files.get(at);
 }
+
+/** The talks of one client order, beside its pieces. */
+export const orderTalks = (base, c, o) => fileTalks(path.join(base,
+  'pieces', c, o, 'talks.json'));

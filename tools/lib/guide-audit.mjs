@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { actionMap, ROOT } from "./actions.mjs";
 import { checkGuide, gateGuide, renderGuide } from "./web-guide.mjs";
+import { fileTalks, received } from "./talk-seat.mjs";
 import { asFiller, CHEAP, keep, readGaps, readPage, sourcesFor, stored, WRITER }
   from "./action-gaps.mjs";
 
@@ -59,6 +60,26 @@ export function intoPool(id, guide, root = ROOT) {
   return rel;
 }
 
+// the research seat takes the auditor's verdict, or asks it again
+async function verdictTalk(id, first, guide, page, results, o) {
+  let got = first;
+  const file = fileTalks(path.join(o.dir, "talks", "audit.json"));
+  await received(file.talks, { prefix: `guide-research/audit/${id}`,
+    channel: "guide-research", maker: "generation-specialist",
+    director: "quality-reviewer", save: file.save,
+    material: () => JSON.stringify(got),
+    say: (role, step, task) => o.ask({ role, model: CHEAP, system: "",
+      task }),
+    redo: async (q) => {
+      const said = await o.ask({ model: WRITER, system: "You audit craft "
+        + "notes, strictly.", task: `${question(actionMap(o.root)
+        .actions[id].is, guide, page, results)}\nYou are asked: ${q}` });
+      got = JSON.parse(said.slice(said.indexOf("{"),
+        said.lastIndexOf("}") + 1));
+    } });
+  return got;
+}
+
 async function one(id, o) {
   const guide = stored(o.dir, id).guide;
   const page = await secondPage(id, guide, o.read, o.root);
@@ -73,6 +94,7 @@ async function one(id, o) {
     got = JSON.parse(said.slice(said.indexOf("{"),
       said.lastIndexOf("}") + 1));
   } catch { got = { verdict: "keep-provisional", why: "no verdict" }; }
+  got = await verdictTalk(id, got, guide, page, results, o);
   // the corrected notes pass the same check as the first ones
   const urls = [page.url, ...Object.values(guide).flat().map((x) =>
     x.source)];
@@ -118,7 +140,8 @@ export async function auditDue(o, now = Date.now()) {
 export async function auditSeat(jobsRoot) {
   const { withUsage } = await import("./usage.mjs");
   const { claudeAsk } = await import("./claude-ask.mjs");
-  return (q) => withUsage({ job: "INT-guide-audit", step: "guide-audit",
-    role: "quality-reviewer", service: "social-content", root: jobsRoot },
+  return ({ role = "quality-reviewer", ...q }) => withUsage({ role,
+    job: "INT-guide-audit", step: "guide-audit",
+    service: "social-content", root: jobsRoot },
   async () => (await claudeAsk({ ...q, step: "guide-audit" })).text);
 }

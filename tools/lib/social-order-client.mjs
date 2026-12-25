@@ -28,7 +28,7 @@ export function clientSeams(k) {
     jobsRoot, catalogue, directAsk, lockSeat, agents, jobOf, door, dir,
     written, mem, briefOf, brandFor, langsOf, gated, lay, tagged, whoOf,
     doorOf, pictured, redesign, keep, asPiece, buyerLook, designed, vetted,
-    madeFilm, rewritten, reviewed, talksOf,
+    madeFilm, rewritten, reviewed, talksOf, talkSay,
   } = k;
   return {
     async repair(c, o, p, reasons) {
@@ -73,14 +73,15 @@ export function clientSeams(k) {
       const next = await lockStep({ w, take, character: who,
         dir: jobDir(jobsRoot, jobOf(o)), model: lockSeat?.model,
         ask: (a) => door('social-lock', 'creative-director', c, o,
-          () => lockSeat.ask(a)) });
+          () => lockSeat.ask(a)), say: talkSay(c, o), ...talksOf(c, o) });
       await keep(c, o, p.id, { ...next, answers: roundOf(p) });
       return next;
     },
     async direct(c, o, p, review, base) {
       const w = await directStep({ w: written(c, o, p.id), review, door,
         brief: await briefOf(c, o), brand: await brandFor(c, o), base,
-        ...(directAsk ? { ask: directAsk } : {}), c, o, id: p.id });
+        ...(directAsk ? { ask: directAsk } : {}), c, o, id: p.id,
+        ...talksOf(c, o) });
       w.answers = roundOf(p);
       await keep(c, o, p.id, w);
       return w;

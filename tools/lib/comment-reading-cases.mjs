@@ -134,7 +134,8 @@ test('one idea said twice, or two ideas only, is refused', () => {
 test('a refused answer is asked once more, then given up', async () => {
   let n = 0;
   const ask = async () => ({ text: ++n === 1 ? '{}' : three(SAYS) });
-  assert.equal((await makeDirections({ ask, brief: {} })).pick, 1);
+  const say = async () => '{"settled":true,"words":"I work from it."}';
+  assert.equal((await makeDirections({ ask, brief: {}, say })).pick, 1);
   n = 0;
   await assert.rejects(makeDirections({
     ask: async () => { n++; return { text: '{}' }; }, brief: {} }));

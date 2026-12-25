@@ -26,6 +26,7 @@ import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
 import { geminiRefusal } from "./gemini-role.mjs";
 import { noteWorked } from "./worked-from.mjs";
 import { keepAnswer } from "./answer-keep.mjs";
+import { fileTalks } from "./talk-seat.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
@@ -433,12 +434,19 @@ async function withGapsFilled(k, c) {
   }
   const lacking = k.gaps.filter((g) => !g.undeclared);
   const got = lacking.length ? await fillGaps(lacking, {
-    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk })
+    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk,
+    maker: c.role ?? "project-manager", say: talkSeat,
+    ...fileTalks(path.join(dir, "talks", `${c.job ?? "none"}.json`)) })
     : { block: "", record: [] };
   k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
   return { ...k, guides: [k.guides, got.block].filter(Boolean)
     .join("\n\n") };
 }
+
+/** A side of the guide talk, asked under its own role. */
+const talkSeat = (role, step, task) => withUsage({ role,
+  step: `guide-talk-${step}` }, () => seatAsk({ model: "claude-sonnet-5-6",
+  system: "", task }));
 
 /** The research and check seats: metered like any call. */
 async function seatAsk(q) {

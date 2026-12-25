@@ -5,6 +5,7 @@
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { remember } from './client-dossier.mjs';
+import { received } from './talk-seat.mjs';
 import { OURS, positioningForOrder }
   from './client-dossier-positioning.mjs';
 import { marketingDossierData }
@@ -74,20 +75,30 @@ async function findings(research, brief) {
 }
 
 /** The draft of the missing parts: the seat asked twice for the shape. */
-export function drafter({ ask, research, model, brief }) {
+export function drafter({ ask, research, model, brief, say, talks = [],
+  save }) {
   return async ({ missing, facts = [] }) => {
     const found = await findings(research, brief);
     const task = `${TASK}\n\n<wanted>${missing.join(', ')}</wanted>\n`
       + `<brief>${JSON.stringify(brief)}</brief>\n<profile>${JSON.stringify(
         facts.map((f) => f.say))}</profile>\n<findings>${
         JSON.stringify(found)}</findings>`;
-    for (let tries = 0; tries < 2; tries++) {
-      const r = await ask({ system: '', task, files: [], step: 'review',
-        model: model ?? loopModels(loopConfig()).draft });
-      const got = shaped(parseDoc(r.text), missing);
-      if (got) return { ...got, findings: found };
-    }
-    return { ...bare(brief), findings: found };
+    const write = async (asked) => {
+      for (let tries = 0; tries < 2; tries++) {
+        const r = await ask({ system: '', task: `${task}${asked}`, files: [],
+          step: 'review', model: model ?? loopModels(loopConfig()).draft });
+        const got = shaped(parseDoc(r.text), missing);
+        if (got) return { ...got, findings: found };
+      }
+      return { ...bare(brief), findings: found };
+    };
+    let got = await write('');
+    await received(talks, { prefix: 'stranger-buyer/positioning',
+      channel: 'stranger-buyer', maker: 'copywriter',
+      director: 'marketing-strategist', say, save,
+      material: () => JSON.stringify(got),
+      redo: async (q) => { got = await write(`\nThe writer asks: ${q}`); } });
+    return got;
   };
 }
 

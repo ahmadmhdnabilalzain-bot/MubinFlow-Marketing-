@@ -222,7 +222,7 @@
     "tools/lib/social-ideas-first.mjs", "tools/lib/social-buyer-profile.mjs",
     "tools/lib/social-order-wiring.mjs"
    ]},
-  {"id": "direction", "road": "tools", "gate": "tools", "built": false,
+  {"id": "direction", "road": "tools", "gate": "tools", "built": true,
    "opener": "the maker given a direction", "answerer": "the director seat",
    "confirm": "the maker: received and usable, or a question back",
    "sites": [
@@ -267,7 +267,7 @@
    "sites": [
     "tools/lib/comment-reading.mjs"
    ]},
-  {"id": "guide-research", "road": "tools", "gate": "tools", "built": false,
+  {"id": "guide-research", "road": "tools", "gate": "tools", "built": true,
    "opener": "the maker short of a guide", "answerer": "the research seat",
    "confirm": "the maker: received and usable, or a question back",
    "sites": [
