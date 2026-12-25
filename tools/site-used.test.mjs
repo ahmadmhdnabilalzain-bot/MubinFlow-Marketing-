@@ -2,9 +2,13 @@
 // sentence on each document it was built from (4sm): the seat is asked,
 // code writes no sentence for it.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { test } from 'node:test';
 import { submitBuilt } from './lib/site-doc-file.mjs';
 
+const cacheDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'used-'));
 const ASK = 'add to `used` your own sentence for assessment-website@1: '
   + 'what you took from it, or `wrong` true and what is wrong';
 
@@ -37,7 +41,8 @@ test('the producer says what it took, and that is handed in', async () => {
       words: 'The brief puts the menu first, as it was found hidden.' } });
   };
   const r = await submitBuilt(host(sent), 'website-brief',
-    { envelope: { builtFrom: [] } }, { job: 'j1' }, null, 0, { seat });
+    { envelope: { builtFrom: [] } }, { job: 'j1' }, null, 0,
+    { seat, cacheDir: cacheDir() });
   assert.deepEqual(r.faults, []);
   assert.equal(asked[0].role, 'account-manager');
   assert.match(asked[0].task, /the menu is hard to find/);
@@ -49,9 +54,8 @@ test('the producer says what it took, and that is handed in', async () => {
 test('a seat that gives no sentence leaves the document unfiled',
   async () => {
     const sent = [];
-    const r = await submitBuilt(host(sent), 'website-brief',
+    await assert.rejects(submitBuilt(host(sent), 'website-brief',
       { envelope: { builtFrom: [] } }, { job: 'j1' }, null, 0,
-      { seat: async () => '{}' });
-    assert.match(r.faults.join(), /own sentence/);
+      { seat: async () => '{}', cacheDir: cacheDir() }), /no sentence/);
     assert.equal(sent.length, 0);
   });

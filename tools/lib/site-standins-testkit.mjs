@@ -32,7 +32,9 @@ export function standInSeat(log, dieAt = null) {
     // the producer's own sentence on each document it built from
     if (step.startsWith('used-')) {
       return json(Object.fromEntries([...task.matchAll(/^## (\S+@\d+)$/gm)]
-        .map(([, at]) => [at, { words: `I built on what ${at} states.` }])));
+        .map(([, at]) => [at, process.env.MF_STANDIN_WRONG === at
+          ? { words: `${at} names no menu we can find.`, wrong: true }
+          : { words: `I built on what ${at} states.` }])));
     }
     if (step === 'arabic-talk-confirm') return ARABIC_SETTLED;
     if (step.startsWith('answers-')) return json(answersTo(task));
