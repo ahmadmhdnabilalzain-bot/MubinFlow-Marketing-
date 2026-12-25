@@ -2,9 +2,11 @@
 // (the one rule, engine talks.ts). The account manager opened it, with
 // the alarm's own figures; the operations manager answers in its own
 // words through `alarm_answer`; only the account manager ends it. It
-// holds delivery only where the late thing is a piece being delivered.
+// holds the delivery and closing of the order its subject belongs to (every
+// order where it names none) until the account manager confirms. It stops
+// no post, no ad and no work on the late thing.
 import {
-  marketingAlarmKey, type MarketingAlarm,
+  marketingAlarmKey, type MarketingAlarm, type MarketingPost,
 } from "@payroll/contract";
 import {
   marketingTalkAnswer, marketingTalkOpen,
@@ -18,8 +20,22 @@ import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<typeof marketingTalkFollow>[0];
 
-/** The alarms about pieces the client is to be delivered. */
-const DELIVERED: readonly string[] = ["rounds-near", "rounds-limit"];
+/** The job the chosen posts belong to, read from the documents each was
+ * built from; none where those name no job, or more than one. */
+export async function marketingPostsJob(store: MarketingStore,
+  client: string, mine: (p: MarketingPost) => boolean):
+  Promise<string | undefined> {
+  const posts = await store.list(client, "post", mine);
+  if (!posts.ok) return undefined;
+  const refs = new Set(posts.records.flatMap((p) => p.record.builtFrom
+    .map((r) => `${r.artifact}@${r.version}`)));
+  const docs = await store.list(client, "document", (d) =>
+    refs.has(`${d.envelope.artifact}@${d.envelope.version}`));
+  if (!docs.ok) return undefined;
+  const jobs = new Set(docs.records.flatMap((d) =>
+    d.record.jobNumber ?? []));
+  return jobs.size === 1 ? [...jobs][0] : undefined;
+}
 
 export const marketingAlarmTalkId = (client: string,
   a: Pick<MarketingAlarm, "kind" | "subject">) =>
@@ -34,7 +50,7 @@ async function open(tx: Tx, a: MarketingAlarm, at: string) {
     to: "operations-manager",
     question: marketingToldCut(
       `${marketingAlarmKey(a)}: ${a.figures}`, 400),
-    ...(DELIVERED.includes(a.kind) ? {} : { noHold: true }) }, at);
+    jobNumber: a.jobNumber }, at);
   const w = await tx.create(a.client, "consult", t);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }
