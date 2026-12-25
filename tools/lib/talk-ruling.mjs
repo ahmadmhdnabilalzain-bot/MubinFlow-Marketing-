@@ -1,5 +1,6 @@
 // The manager's ruling and what is done with it: the two moves of a talk
 // (lib/talks.mjs) that stop loud rather than go on or pay again.
+import { asRuling } from './ruling-model.mjs';
 import { haveOf, LATER, ruleOf, words } from './talks.mjs';
 
 /** How often a seat that answers nothing readable is asked, in all. H's
@@ -61,7 +62,7 @@ export async function ruling(r, t, spec, at) {
   // a call that only opens a talk has no one to ask
   if (!spec.rule) return LATER;
   // one ask a move: the mark is saved before the next is bought
-  const reply = await spec.rule(t);
+  const reply = await asRuling(() => spec.rule(t));
   if (reply === LATER) return LATER;
   const v = ruleOf(reply);
   if (v) return r.marketingTalkRule(t, t.ruler, v.words, at(), v.stands);
@@ -82,7 +83,8 @@ const holding = (now, who, text) => ({ ok: true, held: true, talk: { ...now,
 
 /** The manager's answer to `who`'s question on the ruling, or LATER. */
 const answered = (now, spec, shown, file) => askUntil(now, now.ruler,
-  () => spec.rule(shown), (x) => ruleOf(x) ?? undefined, () => file(now));
+  () => asRuling(() => spec.rule(shown)), (x) => ruleOf(x) ?? undefined,
+  () => file(now));
 
 /** One side's word on the ruling. A side does not refuse it: where it does
  * not confirm, its words are a question, the manager answers in full and
