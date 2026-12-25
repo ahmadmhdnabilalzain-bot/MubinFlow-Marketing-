@@ -53,8 +53,8 @@
     "page. It promises no enquiry, booking or sale."
    ],
    "minimums": [
-    "The least your budget must give each platform: LinkedIn AED ",
-    "37 a day, Snapchat AED 5 a day."
+    "The least your budget must give each platform: TikTok AED 74 ",
+    "a day, LinkedIn AED 37 a day, Snapchat AED 5 a day."
    ],
    "choose": [
     "Choose"
@@ -80,10 +80,12 @@
     "the page's address is its ID."
    ],
    "needs.linkedin-admin.ask": [
-    "Are you an administrator of that Company Page?"
+    "Are you an administrator or sponsored content poster of that ",
+    "Company Page?"
    ],
    "needs.linkedin-admin.help": [
-    "If not, ask an administrator of the Page to add you as one."
+    "If not, ask an administrator of the Page to give you one of ",
+    "these roles."
    ],
    "needs.reddit-pixel.ask": [
     "Does your Reddit ad account have a pixel?"
@@ -96,6 +98,60 @@
    ],
    "needs.reddit-profile.help": [
     "In Reddit Ads Manager, add a profile."
+   ],
+   "needs.meta-page.ask": [
+    "Do you have a Facebook Page for your business that you manage?"
+   ],
+   "needs.meta-page.help": [
+    "Ads run as your Page: create one in Facebook first. Instagram ",
+    "ads also need your Instagram professional account linked to ",
+    "it."
+   ],
+   "needs.tiktok-identity.ask": [
+    "Is your TikTok account added in TikTok Ads Manager as an ",
+    "identity?"
+   ],
+   "needs.tiktok-identity.help": [
+    "In TikTok Ads Manager, add your business's TikTok account as ",
+    "an identity."
+   ],
+   "needs.x-payment.ask": [
+    "Does your X Ads account have a payment method?"
+   ],
+   "needs.x-payment.help": [
+    "In X Ads, add a payment method."
+   ],
+   "filesTop": [
+    "We write the ads. The pictures or films are yours: add them ",
+    "here."
+   ],
+   "filesAdd": [
+    "Add a picture or film"
+   ],
+   "filesSending": [
+    "Sending {name}: {pct}%"
+   ],
+   "filesDone": [
+    "{name} is added."
+   ],
+   "fileFor.meta": [
+    "Your file for Meta: a picture (JPEG or PNG, at most 30 MB) or ",
+    "a film."
+   ],
+   "fileFor.tiktok": [
+    "Your file for TikTok: an upright 9:16 film of 5 to 60 ",
+    "seconds, 720p or better, at most 500 MB."
+   ],
+   "fileFor.snapchat": [
+    "Your file for Snapchat: an upright 9:16 picture (at most 5 ",
+    "MB) or film (at most 1 GB)."
+   ],
+   "fileFor.linkedin": [
+    "Your file for LinkedIn: a picture (JPEG or PNG, at most 5 MB) ",
+    "or an MP4 film of 3 seconds to 30 minutes, at most 500 MB."
+   ],
+   "fileFor.reddit": [
+    "Your file for Reddit: a picture (JPEG or PNG)."
    ]
   },
   "app-logo": {
@@ -2024,7 +2080,7 @@
    ],
    "media": [
     "{name}: We need your own picture or film for this ad and do ",
-    "not have a usable one. Please send it in the app."
+    "not have a usable one. Please add it on your ads form."
    ],
    "site": [
     "{name}: We need your website address before we can make your ",

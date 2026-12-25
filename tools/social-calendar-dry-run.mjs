@@ -108,7 +108,7 @@ const render = async ({ id, dir }) => {
     measures: { lengthMs: 2000, framesWritten: 30 }, frames: [0, 1000] };
 };
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
-  records: recs, model: 'fake',
+  records: recs,
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
   pictures: picture, motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),

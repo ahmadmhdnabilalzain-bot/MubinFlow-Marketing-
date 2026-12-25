@@ -24,7 +24,7 @@ function agentsOf(answer: (r: SessionRequest) => Promise<void>,
     return { reason: "finished", turns: 1, costMicros: 5_000,
       usage: { inputTokens: 1, outputTokens: 1, cachedTokens: 0 } };
   } };
-  return runnerSocialAgents({ root: ROOT, session, model: "m",
+  return runnerSocialAgents({ root: ROOT, session,
     limits: LIMITS }, newStats());
 }
 

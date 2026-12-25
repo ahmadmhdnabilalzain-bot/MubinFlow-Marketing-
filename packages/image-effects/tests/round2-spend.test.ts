@@ -9,8 +9,14 @@ import { afterEach, expect, it, vi } from "vitest";
 // a real run stays held
 import "../../../tools/lib/gate-testkit.mjs";
 import "../../../tools/lib/open-hold-for-tests.mjs";
+// loaded before any stand-in: the door learns which fetch is the network
+import "../../../tools/lib/usage.mjs";
+// test-only: the written record a paid picture needs (5bq)
+import { fileStandIn, standInCalls }
+  // @ts-expect-error a plain script without types
+  from "../../../tools/lib/prompt-record-testkit.mjs";
 // @ts-expect-error a plain script without types
-import { main } from "../live/sources.mjs";
+import { main, SOURCES, TAIL } from "../live/sources.mjs";
 
 const real = globalThis.fetch;
 afterEach(() => {
@@ -44,6 +50,10 @@ it("runs past a dollar already spent, and says what was spent", async () => {
     }
     return new Response(new Uint8Array(fs.readFileSync(jpg)));
   }) as typeof fetch;
+  standInCalls(dir);
+  const [, , subject] = (SOURCES as string[][])
+    .find((s) => s[0] === "portrait")!;
+  fileStandIn(subject + TAIL, "higgsfield-ai/soul/v2/standard");
   const said: string[] = [];
   vi.spyOn(console, "log").mockImplementation((m) => said.push(String(m)));
   await main(["portrait"], path.join(tmp, "out"));

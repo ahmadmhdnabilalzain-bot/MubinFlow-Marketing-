@@ -22,13 +22,15 @@ import { judgeWishes } from './wish-checks.mjs';
 import { screenSeer } from './social-monitors.mjs';
 import { drafter } from './social-buyer-profile.mjs';
 import { seatsOf } from './social-film-seats.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'seat-guides-'));
 process.env.MF_JOBS_ROOT = root;
 process.env.MF_GAPS_DIR = path.join(root, 'gaps');
 // stubbed calls are no spend: never the repository's ledger
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
-const MODEL = 'claude-sonnet-5-6';
+const MODEL = SONNET;
 const ORDER = 'o-seats';
 const JOB = 'INT-social-seats';
 const sent = [];
@@ -65,9 +67,8 @@ const session = { run: async (r) => {
     usage: { inputTokens: 1, outputTokens: 1 } };
 } };
 const agents = byPieceAgents(runner.runnerSocialAgents({ root:
-  path.resolve(import.meta.dirname, '../..'), model: MODEL,
-  session: runner.doorSession(session, { model: MODEL,
-    estimateUsd: 0.1 }),
+  path.resolve(import.meta.dirname, '../..'),
+  session: runner.doorSession(session, { estimateUsd: 0.1 }),
   limits: { maxTurns: 2, maxSeconds: 30, maxCostMicros: 100000 } }));
 
 const brief = { business: 'Qamar Test Bakery', sector: 'bakery',

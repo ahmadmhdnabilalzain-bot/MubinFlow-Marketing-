@@ -7,10 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { AgeRefused, adultsOnly, removalOnly, youngWord }
   from './people-age.mjs';
+import { SONNET }
+  from './claude-pair.mjs';
+import { modelOfAgent }
+  from './seat-model.mjs';
 
 // the cheapest seat that read both lists right in live runs: the smallest
 // one, carrying its role's knowledge, misread ages of things and adults
-export const READER = 'claude-sonnet-5-6';
+export const READER = SONNET;
 export const TRIES = 3;
 
 export const READ_TASK = 'You check the words of a picture before it is '
@@ -126,7 +130,8 @@ export async function admit(prompt, read, { editing = false } = {}) {
 }
 
 /** `rewrite(words, 'adults' | 'nobody')` -> the new scene words. */
-export function makeRewriter({ job, ask, model = 'claude-sonnet-5-6' }) {
+export function makeRewriter({ job, ask,
+  model = modelOfAgent('generation-specialist') }) {
   const seat = meteredAsk(job, ask);
   return async (words, how) => {
     const r = await seat({ step: 'rewrite', model, task: `${REWRITE[how]} `

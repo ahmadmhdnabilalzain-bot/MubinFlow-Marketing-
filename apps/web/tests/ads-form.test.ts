@@ -28,7 +28,7 @@ function form(o: Record<string, string | string[]> = {}) {
   const f = new FormData();
   const d: Record<string, string | string[]> = { order: "ord-1",
     platform: ["meta", "google"], "account-meta": "act_2002",
-    goal: "bookings", emirate: ["dubai", "abu-dhabi"],
+    "meta-page": "yes", goal: "bookings", emirate: ["dubai", "abu-dhabi"],
     language: ["modern-standard-arabic", "english"], budget: "6,000",
     tier: "", "lead-page": "100200300", "lead-form": "400500600",
     "lead-link": "https://bakery.example/enquire", ...o };

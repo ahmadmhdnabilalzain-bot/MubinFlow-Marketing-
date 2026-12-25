@@ -142,7 +142,6 @@ function screensOf(id, screens) {
 }
 
 function whereBlock(id, row, d, svc) {
-  if (svc === 'agency-only') return 'not in the product';
   const on = screensOf(id, d.product.screens);
   if (on.length) return on.join(', ');
   if (row.releasedBy === 'show') return 'shown to the client';

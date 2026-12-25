@@ -4,10 +4,10 @@
   "docs/assessment/assess-f-production-2.md": [
     "itself blender § nodes are", "route blender § nodes blender"],
   "docs/assessment/bars/colour-grading.md": [
-    "the color~ist role", "www color~istsociety com"],
+    "the color~ist role"],
   "docs/assessment/bars/compositing.md": [
     "blender § and", "org color~ist society", "passes § nodes",
-    "the color~ist job", "www color~istsociety com"],
+    "the color~ist job"],
   "docs/assessment/confirmation/answers/web-developer-4.md": [
     "browser § animating"],
   "docs/assessment/coverage/compositing.md": [
@@ -18,7 +18,7 @@
     "and § in", "blender § and", "md and § node references"],
   "docs/assessment/craft-map/compositing.md": [
     "blender § motion", "blender § nodes passes", "held blender § nodes md",
-    "md files § keying masks", "node §s held"],
+    "node §s held"],
   "docs/assessment/rating-compositing.md": [
     "blender § and"],
   "docs/assessment/rating-film-editor.md": [
@@ -27,8 +27,6 @@
     "blender § verdict"],
   "docs/briefs/u-depth-7.md": [
     "node § what"],
-  "docs/briefs/w-org-23.md": [
-    "browser s § thread and", "craft words § thread a"],
   "docs/plan/blender-ecosystem-addons.md": [
     "blender § gains", "blender § our", "layers on § nodes study"],
   "docs/plan/blender-ecosystem.md": [
@@ -46,35 +44,24 @@
   "docs/verification/second-read-platforms.txt": [
     "agent commu~nity mana~ger answer"],
   "engines/blender-image/runner.py": [
-    "cpu for § in gpu", "device used § if §", "device § § if §",
-    "job device § cpu json", "job device § § if", "the gpu § falls back",
-    "§ if § cpu or", "§ if § gpu continue"],
+    "cpu for § in gpu", "job device § cpu json", "job device § § if",
+    "the gpu § falls back", "§ if § cpu or", "§ if § gpu continue"],
   "engines/blender-image/test_runner.py": [
-    "device § job device", "dump device § gpu open", "job device § calls",
-    "job device § gpu return", "job device § if job"],
+    "dump device § gpu open", "job device § gpu return",
+    "job device § if job"],
   "evals/blender/b2-questions-2.md": [
     "streaks and § glow particles"],
   "evals/blender/d20-questions-2.md": [
-    "blender file § nodes alpha", "blur file § nodes alpha",
-    "bpy file § nodes color", "e which § node names",
-    "it file § nodes color", "last file § nodes color",
-    "position file § nodes matte", "soften file § nodes matte",
-    "white file § nodes alpha"],
+    "e which § node names"],
   "evals/blender/d20-questions-3.md": [
     "expected answer § device cpu"],
   "evals/blender/d20-questions-4.md": [
     "in the § for a", "set the § device to"],
   "evals/blender/d20-questions-5.md": [
-    "e which § trap breaks", "in the § file three", "node file § nodes io",
-    "three d § handoffs md"],
-  "evals/blender/d20-questions.md": [
-    "in file § nodes io", "otherwise file § nodes matte",
-    "work file § nodes io"],
+    "e which § trap breaks", "in the § file three"],
   "evals/blender/questions-2.md": [
-    "aborted with § device set", "choices file § nodes color",
-    "color balance § curves hue", "cpu the § ran and",
-    "gamma cross § multiply wipe", "input file § nodes alpha",
-    "low file § nodes alpha", "others file § nodes color", "runs the § on a",
+    "aborted with § device set", "color balance § curves hue",
+    "cpu the § ran and", "gamma cross § multiply wipe", "runs the § on a",
     "set render § device to", "silently a § that is",
     "sound the § modifier always", "the cpu § file effect",
     "the default § device and", "the default § device is",
@@ -82,7 +69,7 @@
     "which blender § and sequencer"],
   "evals/blender/questions-3.md": [
     "exist many § nodes were", "in the § expected answer",
-    "node mix § node mix", "three d § handoffs md"],
+    "node mix § node mix"],
   "evals/blender/questions-6.md": [
     "in the § cheap adjustable"],
   "evals/blender/questions.md": [
@@ -94,25 +81,21 @@
     "transform animates § and the"],
   "evals/motion-design/catalogue-questions.md": [
     "on the § but only"],
-  "evals/motion-design/d41b-questions.md": [
-    "when a § needs every"],
   "evals/web-developer/d4-questions-5.md": [
     "library on § properties second"],
   "evals/web-developer/d4-questions.md": [
     "opacity are § only and"],
   "knowledge-index/blender.json": [
     "adjustment strip § strip modifiers", "frame sections § nodes input",
-    "gamma sections § nodes colour", "modes file § keying masks",
-    "object sections § hand offs", "recipe a § pass blur",
-    "sequencer § modifier data", "size sections § nodes keying",
-    "type sections § nodes alpha", "type § context"],
+    "gamma sections § nodes colour", "object sections § hand offs",
+    "recipe a § pass blur", "sequencer § modifier data",
+    "size sections § nodes keying", "type sections § nodes alpha",
+    "type § context"],
   "knowledge-index/compositing.json": [
-    "in the § view working", "node § what"],
+    "node § what"],
   "lab/cap-scrollseq/gpu-jobs/case-film/film.py": [
     "nodes new § node alpha", "nodes new § node composite",
     "nodes new § node r", "nodes new § node rgb"],
-  "lab/cap/web-orders/hero/order/build/index.html": [
-    "and a ¤ who explains"],
   "lab/w-social-beat/rivals/monks-social.txt": [
     "freeing commun~ity manag~ers to meet"],
   "org/client-arabic/groups/sectors.json": [
@@ -124,16 +107,11 @@
   "org/horizonx-catalogue/sitemap.json": [
     "m~onitor k~it a~gent u~i"],
   "org/knowledge-pool.json": [
-    "color md § nodes colour", "e craft § keying masks",
-    "filters md § nodes alpha", "handoffs md § hand offs",
-    "in the § view working", "io md § nodes input", "node § verified",
+    "color md § nodes colour", "filters md § nodes alpha",
+    "handoffs md § hand offs", "io md § nodes input", "node § verified",
     "transform md § nodes keying"],
   "org/master-plan-map.json": [
     "k~it p~ackages v~ector k~it a~gents"],
-  "org/pool-baseline.json": [
-    "e f § keying masks", "three d § handoffs md"],
-  "org/pool-ingests.json": [
-    "skills blender § keying masks", "three d § handoffs md"],
   "packages/contract/tests/marketing-art-landing-page-build.test.ts": [
     "to the § thread date"],
   "packages/edit-remote/src/remote.ts": [
@@ -158,10 +136,9 @@
   "packages/edit/src/blender-ocio.ts": [
     "blender s § goes through"],
   "packages/edit/src/blender.ts": [
-    "as device § gpus x", "const device § § as", "cpu if § cpu return",
-    "device used § § cpu", "device § § as device", "for const § of want",
-    "r code § gpu gpu", "sequencer and § without a", "the gpu § could not",
-    "used § § cpu want", "want device § x gpus"],
+    "as device § gpus x", "cpu if § cpu return", "device § § as device",
+    "for const § of want", "r code § gpu gpu", "sequencer and § without a",
+    "the gpu § could not", "used § § cpu want", "want device § x gpus"],
   "packages/edit/tests/blender-job.test.ts": [
     "w device § cpu gpus"],
   "packages/field-library/src/map/health.ts": [
@@ -177,24 +154,20 @@
   "packages/site-runtime/src/scroll/marquee.ts": [
     "on the § through the"],
   "skills/blender/SKILL.md": [
-    "a filter § keying masks", "alpha maths § nodes alpha",
     "cutting the § keying masks", "d to § three d", "file build § and grade",
-    "in the § and keep", "input output § nodes io",
-    "key transform § nodes matte", "masks roto § keying masks",
-    "nodes colour § nodes color", "three d § handoffs md"],
+    "in the § and keep"],
   "skills/blender/arabic-and-uae.md": [
-    "guidance the § never alters", "in the § with care", "or a § text node"],
+    "in the § with care", "or a § text node"],
   "skills/blender/b4-abstract-loops.md": [
     "grain vignette § and lens"],
   "skills/blender/b4-daily-production-line.md": [
     "in the § they cost", "shader and § groups kept"],
   "skills/blender/b4-generated-hybrid.md": [
-    "by a § or a", "f fmpeg § keying masks", "in the § or f",
-    "multilayer exr § nodes io"],
+    "in the § or f"],
   "skills/blender/b4-playbook-loop.md": [
     "in the § draft at"],
   "skills/blender/b4-product-films.md": [
-    "in the § a near", "in the § lens and", "picture layer § keying masks"],
+    "in the § a near", "in the § lens and"],
   "skills/blender/city-flythrough-camera.md": [
     "and cars § vector blur", "camera md § blur in", "in the § from the",
     "in the § on a"],
@@ -206,7 +179,7 @@
     "color balance § curves hue", "its channel § runs a",
     "modifier data § modifier node", "node group § effect strip",
     "strip sequencer § modifier data", "strips the § modifier always",
-    "the cpu § s effect", "trim end § strip §", "§ strip § strip node"],
+    "the cpu § s effect", "§ strip § strip node"],
   "skills/blender/engine-support.md": [
     "cpu the § runs on", "grade as § node groups",
     "separate pass § denoise node"],
@@ -219,14 +192,8 @@
     "new of § node film"],
   "skills/blender/library/characters/character-grease-pencil-2d.md": [
     "use the § only for"],
-  "skills/blender/library/characters/character-hair-cloth-crowds.md": [
-    "three d § handoffs md"],
   "skills/blender/library/characters/character-looks-toon-npr.md": [
     "in the § judgment both"],
-  "skills/blender/library/characters/character-rigging-skinning.md": [
-    "three d § handoffs md"],
-  "skills/blender/library/characters/playbook-char-crowd-mocap.md": [
-    "three d § handoffs md"],
   "skills/blender/library/vehicles-action/fire-smoke-explosions.md": [
     "in the § displace not", "in the § or with"],
   "skills/blender/library/vehicles-action/playbook-car-film.md": [
@@ -241,12 +208,8 @@
     "in the § vector blur"],
   "skills/blender/library/vehicles-action/vehicle-materials-lighting.md": [
     "in the § add splashes"],
-  "skills/blender/playbook-3d-routes.md": [
-    "three d § handoffs md"],
-  "skills/blender/playbook-city-and-environment.md": [
-    "three d § handoffs md", "to the § and the", "to the § for haze"],
   "skills/blender/playbook-live-action.md": [
-    "and the § hand off", "three d § handoffs md"],
+    "and the § hand off"],
   "skills/blender/python-headless.md": [
     "and rendering § cycles on", "it a § strip modifier",
     "names s § strip effects", "s the § uses an",
@@ -263,67 +226,52 @@
     "across frames § precision enum", "bake pointer § device enum",
     "executed use § frames cache", "exist s § device defaults",
     "follow scene § denoise final", "gamut work § denoise device",
-    "gpu context § device cpu", "in the § § denoise",
-    "including the § and sequencer", "intermediate result § denoise device",
-    "made the § run and", "missing setting § device cpu",
-    "no gpu § precision is", "precision of § intermediate result",
-    "runs the § and then", "the interactive § across frames",
-    "the § § denoise preview"],
+    "gpu context § device cpu", "including the § and sequencer",
+    "intermediate result § denoise device", "made the § run and",
+    "missing setting § device cpu", "no gpu § precision is",
+    "precision of § intermediate result", "runs the § and then",
+    "the interactive § across frames", "the § § denoise preview"],
   "skills/blender/sources.md": [
     "for a § depth haze s", "release notes § published retrieved",
     "sequencer scene § modifier on", "title blender § publisher blender"],
   "skills/blender/strip-reference.md": [
     "gamma cross § multiply wipe"],
-  "skills/blender/three-d-grease-pencil.md": [
-    "three d § handoffs md"],
   "skills/blender/three-d-lighting-camera-choosing.md": [
     "in the § not an"],
   "skills/blender/three-d-lighting-camera.md": [
-    "in the § colour ocio", "in the § when the", "three d § handoffs md"],
-  "skills/blender/three-d-marketing.md": [
-    "three d § handoffs md"],
+    "in the § colour ocio", "in the § when the"],
   "skills/blender/three-d-§-handoffs.md": [
-    "anti aliased § keying masks", "are in § keying masks",
-    "are in § nodes io", "because many § nodes were", "in the § nodes files",
-    "md and § nodes alpha", "n new § node alpha", "n new § node image",
-    "n new § node r", "new hand § node tree", "node mix § node mix",
-    "part the § expects list", "pass index § plate x",
-    "pass the § multiplies the", "passes the § and the", "s the § group is",
-    "sc render § device cpu", "three d § handoffs md", "to the § and the",
-    "what the § uses each", "§ hand offs"],
+    "because many § nodes were", "in the § nodes files",
+    "n new § node alpha", "n new § node image", "n new § node r",
+    "new hand § node tree", "node mix § node mix", "pass index § plate x",
+    "pass the § multiplies the", "s the § group is",
+    "sc render § device cpu", "§ hand offs"],
   "skills/blender/vse-versus-resolve-premiere.md": [
     "blender cut § grade heavy", "grades need § masks the"],
   "skills/blender/§-keying-masks.md": [
-    "a separate § job not", "a separate § job whose",
-    "skills blender § keying masks"],
+    "a separate § job not", "a separate § job whose"],
   "skills/blender/§-nodes-alpha-math-filters.md": [
-    "s render § denoise device", "skills blender § nodes alpha",
-    "with the § add them", "§ nodes alpha"],
+    "s render § denoise device", "with the § add them", "§ nodes alpha"],
   "skills/blender/§-nodes-color.md": [
-    "skills blender § nodes color", "their own § nodes files",
-    "§ nodes colour"],
+    "their own § nodes files", "§ nodes colour"],
   "skills/blender/§-nodes-io.md": [
-    "skills blender § nodes io", "the default § tree is",
-    "their own § nodes files", "§ nodes input"],
+    "the default § tree is", "their own § nodes files", "§ nodes input"],
   "skills/blender/§-nodes-matte-transform.md": [
-    "clean up § keying masks", "skills blender § nodes matte",
     "their own § nodes files", "§ nodes keying"],
   "skills/client-onboarding/examples/visibility-baseline-worked.md": [
     "m~onths t~rends a~nalyst r~uns"],
   "skills/colour-grading/frameworks/cdl-and-lut-discipline.md": [
-    "linear node § will not", "scene linear § will not"],
+    "linear node § will not"],
   "skills/colour-grading/frameworks/two-engines.md": [
-    "in the § a look", "the blender § a look"],
+    "the blender § a look"],
   "skills/colour-grading/library/m8/open-colour-tools-stills.md": [
     "a node § for a"],
   "skills/compositing/SKILL.md": [
     "md blender § nodes keying"],
   "skills/compositing/library/h5/index.md": [
-    "free open § tools open", "open node § tools open"],
+    "open node § tools open"],
   "skills/compositing/library/h5/tools-natron.md": [
     "blender s § or as", "open node § verified re", "source node § under gp"],
-  "skills/compositing/library/m9/compositing-colour-viewing.md": [
-    "in the § view working"],
   "skills/compositing/library/m9/exr-aovs-cryptomatte.md": [
     "blender s § houdini natron"],
   "skills/compositing/library/m9/tools-fusion-and-natron-notes.md": [
@@ -357,8 +305,8 @@
     "shader or § for a", "to a § stack diagnose"],
   "skills/external/blender-geometry-nodes/scripts/gn_builder.py": [
     "geometry shader § material m", "node else § node tree",
-    "node tree § § node", "nodes shader § from a",
-    "t startswith § node else", "tree § § node tree"],
+    "nodes shader § from a", "t startswith § node else",
+    "tree § § node tree"],
   "skills/external/blender-rendering/SKILL.md": [
     "edge dependent § effects in", "rate enabled § effects and"],
   "skills/film-editor/frameworks/cycles-render-checks.md": [
@@ -373,19 +321,11 @@
     "on the § judgment rtl"],
   "skills/motion-design/catalogue/scroll-1.md": [
     "on the § thread the", "phone cost § timeline cap"],
-  "skills/motion-design/compositing-basics.md": [
-    "game or § a wrong"],
-  "skills/motion-design/in-code.md": [
-    "when a § needs it"],
-  "skills/motion-design/tool-hyperframes.md": [
-    "when a § needs every"],
   "skills/web-developer/frameworks/motion-design.md": [
     "on the § and avoid", "skip layout § only ones"],
   "skills/web-developer/frameworks/scroll-and-frame-budgets.md": [
     "every frame § layers each", "on the § thread so",
     "two the § handles alone s"],
-  "skills/web-developer/library/craft/cap-depth.md": [
-    "through the § with none"],
   "skills/web-developer/library/craft/cap-domgl.md": [
     "frame on § scroll read"],
   "skills/web-developer/library/rich/playbook-scroll-story.md": [

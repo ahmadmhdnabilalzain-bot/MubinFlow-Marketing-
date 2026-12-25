@@ -13,7 +13,7 @@ describe("the cursor-piece block", () => {
   it("offers every cursor but those that draw an object or a liquid", () => {
     const drawn = ["y2k-bunny", "y2k-cherry", "kitty", "peepers",
       "butterfly", "eyes", "bit-pencil", "spring-chain", "y2k-arrow",
-      "bit-heart", "y2k-heart-arrow", "y2k-star",
+      "bit-heart", "y2k-heart-arrow", "y2k-star", "cloth",
       // liquids drawn in code
       "fluid-smoke", "ink-fluid"];
     const offered = d.props.properties!["cursor"]!.enum;
