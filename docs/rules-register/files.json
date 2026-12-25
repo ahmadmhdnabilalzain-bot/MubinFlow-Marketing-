@@ -43136,6 +43136,21 @@
    ]
   },
   {
+   "id": "packages/worker-service/src/order-stuck.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "* that fails never holds up the order: the next pass tries ",
+    "again. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/worker-service/src/order-timing.ts",
    "rules": 1,
    "kinds": "all",

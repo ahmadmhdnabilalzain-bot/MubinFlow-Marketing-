@@ -63,7 +63,8 @@ test('a film ruled against the bar is held for the account manager',
       } };
     const run = async (n) => {
       fs.writeFileSync(out, `film ${n}`);
-      return comparedWithBar({ out, id: 'x', dir, d }).then(() => undefined,
+      return comparedWithBar({ out, id: 'x', dir, d, job: 'J-9' }).then(
+        () => undefined,
         (e) => e);
     };
     let e;
