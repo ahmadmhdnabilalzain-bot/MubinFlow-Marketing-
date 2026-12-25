@@ -112,15 +112,43 @@ export function holes(kind, message, opts = {}) {
     ? [refusal(kind, { holds: `an answer to each of ${questions}` })] : []];
 }
 
-/** The door: `ask(task)` until its reply holds every point of `kind`, the
+/** Whole messages are of one kind, or of the kind a field of theirs picks:
+ * `{ field: 'settled', of: { true: 'approval', false: 'change' } }`. */
+const asked = (kind) => (typeof kind === 'string' ? [askOf(kind)]
+  : Object.entries(kind.of).flatMap(([value, k]) => [
+    `Where "${kind.field}" is ${value}:`, askOf(k)])
+    .concat(`Put "${kind.field}" in the same object.`));
+
+/** The kind `reply` says it is, or undefined. */
+export const kindSaid = (kind, reply) => (typeof kind === 'string' ? kind
+  : kind.of[String((parsed(reply) ?? {})[kind.field])]);
+
+/** The door: `ask(task)` until its reply holds every point of its kind, the
  * reasons sent back whole each time. `message` is undefined where it never
  * did; `holes` then says why, and the caller's talk stays open. */
 export async function fullAsk(ask, kind, task, opts) {
   let why = [];
   for (let n = 0; n < ASKINGS; n += 1) {
-    const reply = await ask([task, askOf(kind), ...why].join('\n'));
-    why = holes(kind, reply, opts);
-    if (!why.length) return { message: parsed(reply), holes: why };
+    const reply = await ask([task, ...asked(kind), ...why].join('\n'));
+    const got = kindSaid(kind, reply);
+    why = got ? holes(got, reply, opts) : [`Sent back. Say "${kind.field}" `
+      + `as one of: ${Object.keys(kind.of).join(', ')}.`];
+    if (!why.length) return { message: parsed(reply), kind: got, holes: why };
   }
   return { message: undefined, holes: why };
+}
+
+const entry = (points, m) => points.map((p) => `${p.id}: ${m[p.id]}`);
+const entries = (points, v) => v.flatMap((m, i) => [`${i + 1}.`,
+  ...entry(points, m)]);
+
+/** A whole message as the text filed on the talk: every point, uncut. */
+export function render(kind, m) {
+  const { each } = kindOf(kind);
+  const own = pointsOf(kind).flatMap((p) => (Array.isArray(m[p.id])
+    ? [`${p.id}:`, ...entries(entryPoints(p.as), m[p.id])]
+    : [`${p.id}: ${m[p.id]}`]));
+  return [...own, ...each
+    ? [`${each.field}:`, ...entries(each.points, m[each.field])]
+    : []].join('\n');
 }

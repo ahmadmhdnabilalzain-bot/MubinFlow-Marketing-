@@ -157,7 +157,8 @@ async function madeAndJudged(ctx, shelf, sheet, steps) {
   keep("faulty");
   const talk = await madeTalk(ctx, at.faults, {
     made: () => at.made, sheet: () => steps.sheet(at.plan, at.made),
-    again: remake(ctx, shelf, at, steps) }, steps.seats);
+    again: remake(ctx, shelf, at, steps),
+    left: () => at.n < MOST_MAKES }, steps.seats);
   const why = stopped(talk, at.n);
   // what is filed with a refused thing: the judge's last words
   at.faults = why ? [{ what: talk.turns.findLast((x) => ["ask", "again"]

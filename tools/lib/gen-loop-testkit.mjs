@@ -1,5 +1,6 @@
 // Fakes for the generation loop's tests and live scenario: a model
 // port that answers by step, and a render port. No model is called.
+import { wholeTo } from './talk-full-testkit.mjs';
 import { loopConfig } from "./gen-loop-config.mjs";
 import { standInReading } from './prompt-write.mjs';
 import { stepOf, withFixed } from "./gen-loop-fake.mjs";
@@ -58,7 +59,7 @@ export function fakeModel(over = {}, log = []) {
     log.push(c);
     const a = say[c.step](c);
     const got = typeof a === "string" ? { text: a, model: c.model } : a;
-    return { ...got, text: obeyed(c, got.text) };
+    return { ...got, text: wholeTo(c.task, obeyed(c, got.text)) };
   };
 }
 
