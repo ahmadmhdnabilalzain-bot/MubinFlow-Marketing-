@@ -61,7 +61,7 @@
    "match": {
     "join": [
      "^skills/(account-manager|operations-manager|proj",
-     "ect-manager|managing-director|project-manager|qu",
+     "ect-manager|managing-director|costing|qu",
      "ality-reviewer|compliance|client-onboarding|indu",
      "stry-playbooks|judge-standards)/"
     ]
@@ -75,7 +75,7 @@
      "^skills/(blender|compositing|colour-grading|ffmpeg|vid",
      "eo-editing|video-production|film-editor|film-pro",
      "ducer|motion-design|media-generation|generation-",
-     "specialist|film-editor|elevenlabs|gemini)/"
+     "specialist|sound-design|elevenlabs|gemini)/"
     ]
    },
    "count": 630

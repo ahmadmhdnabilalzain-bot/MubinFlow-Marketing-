@@ -75,7 +75,8 @@ export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
   'copywriter', 'generation-specialist', 'web-developer',
   'marketing-strategist', 'account-manager', 'client-onboarding',
   'arabic-editor', 'cro-specialist', 'gulf-reader', 'operations-manager',
-  'project-manager', 'quality-reviewer', 'seo-specialist'];
+  'project-manager', 'quality-reviewer', 'seo-specialist',
+  'managing-director'];
 // Generated design references and the seats that read them: the block
 // list for who builds and judges a page, the post design options for who
 // designs and judges a post.

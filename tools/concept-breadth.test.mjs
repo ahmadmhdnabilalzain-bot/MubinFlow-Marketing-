@@ -186,7 +186,7 @@ const order = { approvals: [{ kind: 'approval', artifact:
 const rec = (o) => ({ artifact: 'website-concept', role: 'creative-director',
   kind: 'make', orderFileVersion: 1, points: [], ...o });
 const judged = (r, doc) => refusals(order, rec(r), doc, [],
-  'managing-director').filter((p) => /judgement/.test(p));
+  'creative-director').filter((p) => /judgement/.test(p));
 
 test('the concept step runs the review gate (planted: no review)', () => {
   assert.deepEqual(judged({ kind: 'sign-off', reviewFile: GOOD }), []);
@@ -217,9 +217,10 @@ test('an approval by a role other than the director needs it too', () => {
 const doc = (over = {}) => ({ body: { landingConcepts: eight(),
   conceptComments: [], sourcesRead: CITED.map((source) => ({ source })),
   conceptReview: { job: 'client', shownToClient: false }, ...over } });
+// the maker never signs its own concept: the managing director does
 const flow = (d, r = {}) => refusals(order, rec({ kind: 'sign-off',
-  role: 'managing-director',
-  reviewFile: GOOD, ...r }), d, [], 'managing-director');
+  role: 'managing-director', reviewFile: GOOD, ...r }), d, [],
+'creative-director');
 
 test('the clean set is signed through the flow tool', () => {
   assert.deepEqual(flow(doc()), []);
@@ -228,7 +229,7 @@ test('the clean set is signed through the flow tool', () => {
 test('a stored round with none approved is not refused as a make', () => {
   const none = doc({ landingConcepts: eight(() => ({ status: 'rejected' })) });
   assert.deepEqual(refusals(order, rec({ reviewFile: GOOD }), none, [],
-    'managing-director'), []);
+    'creative-director'), []);
   assert.match(flow(none).join(), /0 approved, 5 needed/);
 });
 
@@ -236,14 +237,14 @@ test('our own site\'s made concept needs the bench, and a whole five', () => {
   const own = { ...order, job: 'agency-only' };
   const d = doc({ conceptReview: { job: 'agency-only' } });
   const out = refusals(own, rec({ reviewFile: GOOD }), d, [],
-    'managing-director').join('\n');
+    'creative-director').join('\n');
   assert.match(out, /the blind bench is not recorded/);
   assert.doesNotMatch(out, /no owner go/);
   const four = doc({ landingConcepts: eight((i) => (i === 4
     ? { status: 'rejected' } : {})), conceptReview:
     { job: 'agency-only' } });
   assert.match(refusals(own, rec({ reviewFile: GOOD }), four, [],
-    'managing-director').join(), /4 approved, 5 needed/);
+    'creative-director').join(), /4 approved, 5 needed/);
 });
 
 test('a hero-scene concept (picture only) is not a design (4lj)', () => {
