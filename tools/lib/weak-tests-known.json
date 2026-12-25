@@ -983,6 +983,9 @@
  "skills/ppc-specialist/scripts/check-meta-build.test.mjs": [
   "loop-only:9b4aa46855"
  ],
+ "tools/gates/check-meta-build.test.mjs": [
+  "loop-only:9b4aa46855"
+ ],
  "skills/web-developer/scripts/review-starter-form.test.mjs": [
   "source-search:355d184cff"
  ],

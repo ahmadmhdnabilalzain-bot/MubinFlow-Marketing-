@@ -33,6 +33,6 @@ const mix: Adapter = (m, body) => {
 };
 
 export const OTHER_GATES: Record<string, Adapter> = {
-  "seo-specialist/check-url-design": urls,
-  "creative-director/craft-checks": mix,
+  "check-url-design": urls,
+  "craft-checks": mix,
 };

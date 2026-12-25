@@ -813,7 +813,6 @@
    "grade": "enforced",
    "evidence": [
     "tools/hand-edit.test.mjs",
-    "packages/runner/tests/packs.test.ts",
     "tools/check-external-skills.mjs",
     "packages/marketing/tests/marketing/audit-tamper.test.ts"
    ]

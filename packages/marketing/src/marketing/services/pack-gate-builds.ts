@@ -87,9 +87,9 @@ const tracking: Adapter = (m, body) => {
 };
 
 export const BUILD_GATES: Record<string, Adapter> = {
-  "ppc-specialist/check-meta-build": meta,
-  "ppc-specialist/check-platform-build": platform,
-  "measurement/check-tracking-plan": tracking,
+  "check-meta-build": meta,
+  "check-platform-build": platform,
+  "check-tracking-plan": tracking,
 };
 
 export type BuiltFile = { path: string; content: string; unread?: true };
@@ -140,7 +140,7 @@ const policy: SiteGate = (m, files) => {
 
 /** The page checks, on the files a build made. */
 export const SITE_GATES: Record<string, SiteGate> = {
-  "web-developer/rich-site-check": rich,
-  "web-developer/motion-audit": motion,
-  "web-developer/csp-check": policy,
+  "rich-site-check": rich,
+  "motion-audit": motion,
+  "csp-check": policy,
 };

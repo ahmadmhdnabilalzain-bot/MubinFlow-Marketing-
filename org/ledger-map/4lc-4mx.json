@@ -795,10 +795,10 @@
   "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "packages/runner/tests/pack-scope.test.ts",
+   "tools/old-pool-cut.test.mjs",
    "tools/pack-services.test.mjs"
   ],
-  "why": "owner: packs follow the job's services (4on)"
+  "why": "owner: packs follow the job's services (4on); since 5dt no agent opens one"
  },
  {
   "id": "4oo",

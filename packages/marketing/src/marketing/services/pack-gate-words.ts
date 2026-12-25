@@ -108,18 +108,18 @@ const searchAd: Adapter = (m, body) => {
 };
 
 export const WORD_GATES: Record<string, Adapter> = {
-  "arabic-editor/text-hygiene": eachArabic((m, p, f) => {
+  "text-hygiene": eachArabic((m, p, f) => {
     for (const x of m.scan!(p.text)) {
       (x.severity === "error" ? f.faults : f.advice)
         .push(`${p.where}: ${x.detail} (at "${x.text}")`);
     }
   }),
-  "arabic-editor/translated-tells": eachArabic((m, p, f) => {
+  "translated-tells": eachArabic((m, p, f) => {
     for (const h of m.scan!(p.text).hits) {
       f.advice.push(`${p.where}: reads as translated: ${h.note}`);
     }
   }),
-  "arabic-editor/dialect-markers": eachArabic((m, p, f) => {
+  "dialect-markers": eachArabic((m, p, f) => {
     // Settled: formal Arabic; a dialect only when asked, then any.
     if (p.register !== "msa") return;
     for (const x of m.scan!(p.text)) {
@@ -128,13 +128,13 @@ export const WORD_GATES: Record<string, Adapter> = {
         + `${x.variety} word in formal Arabic (${x.gloss})`);
     }
   }),
-  "arabic-editor/sector-claims-scan": eachArabic((m, p, f) => {
+  "sector-claims-scan": eachArabic((m, p, f) => {
     for (const h of m.scan!(p.text).hits) {
       (h.level <= 1 ? f.faults : f.advice)
         .push(`${p.where}: claim word "${h.match}": ${h.fix}`);
     }
   }),
-  "copywriter/promise-check": (m, body, artifact) => {
+  "promise-check": (m, body, artifact) => {
     const f = none();
     for (const p of everyLine(artifact, body)) {
       told(p, f, (into) => {
@@ -146,7 +146,7 @@ export const WORD_GATES: Record<string, Adapter> = {
     }
     return f;
   },
-  "social-media-manager/caption-check": caption,
-  "creative-director/copy-lines": headline,
-  "ppc-specialist/check-google-assets": searchAd,
+  "caption-check": caption,
+  "copy-lines": headline,
+  "check-google-assets": searchAd,
 };
