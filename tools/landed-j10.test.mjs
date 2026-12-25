@@ -28,7 +28,7 @@ const PACKS = {
     sources: ["S8630", "S8631", "S8632", "S8633", "S8634", "S8635",
       "S8636", "S8637", "S8638", "S8639", "S8643", "S8644", "S8645",
       "S8646", "S8647", "S8648", "S8649"],
-    examples: ["marsa-pack-proof-and-lettering"],
+    examples: ["marsa-card-proof-and-lettering"],
     map: "docs/assessment/craft-map/graphic-designer.md",
     evals: "evals/graphic-designer/j10-questions.md",
     note: "Design note",

@@ -100,14 +100,17 @@ that exists and a heading in it.
 One older d9 question (generated bed for a radio spot) is rewritten
 for a paid social ad: radio is not sold.
 
+## After the lead's last points
+
+- j10 graphic "what ran is stated": a real run is now on the lettering
+  page (`gd-stem-weight.mjs`, output in `gd-stem-weight.txt`).
+- The Marsa example was a jar label. Packaging is not sold, so it is now
+  a business card (`marsa-card-proof-and-lettering.md`).
+- `tools/held-floors.test.mjs` names the seven held packs and holders in
+  place of a count of eight; crm-email is gone.
+
 ## Still red
 
-- j10 "gd 2 what ran is stated": wants three graphic pages that say
-  "Ran here", two remain. The third was the run on the cut wayfinding
-  page. Not lowered and not written up without a real run.
 - org-6 "five packs no longer send a matter to the operator":
-  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. A pack
-  page, outside this unit; not caused by the cut.
-- `tools/held-floors.test.mjs` "every held pack in the chart states its
-  own floors": expects 8 held packs, `org/packs.json` has 7. Already so
-  on the base `b17f98eeff`; not a landed test.
+  `skills/logo-designer/SKILL.md` is 250 lines, the cap is 249. Passed
+  to the packages worker.
