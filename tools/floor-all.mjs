@@ -29,7 +29,8 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 import 'tsx';
 import fs from 'node:fs';
 import { judgeSeats, talkShelf } from './lib/talk-shelf.mjs';
-import { holdRuled } from './lib/floor-hold.mjs';
+import { holdRuled, orderFileOf, underOrder }
+  from './lib/floor-hold.mjs';
 import { held } from './lib/talk-ruling.mjs';
 import { passes, waits } from './lib/talk-state.mjs';
 import path from 'node:path';
@@ -166,6 +167,7 @@ export async function main(argv) {
       evidencePictures(ev, referencesOf(a.kind, a.sector), root)).reach,
     ...(a.sector ? { videoNotes: { sector: a.sector, job: a.job } }
       : {}) });
+  const order = orderFileOf(a);
   const m = await import('../packages/marketing/src/marketing/index.ts');
   const { withUsage } = await import('./lib/usage.mjs');
   const { claudeAsk: raw } = await import('./lib/claude-ask.mjs');
@@ -193,7 +195,8 @@ export async function main(argv) {
       `--- ${r.model}, USD ${r.costUsd}\n${r.text}\n`);
     return { text: r.text, costUsd: r.costUsd, model: r.model };
   }, seat);
-  const { fit, cd } = await rubricStep(a, seat, judge);
+  const { fit, cd } = await underOrder(order,
+    () => rubricStep(a, seat, judge));
   if (misfits(fit).length > 0) {
     fs.writeFileSync(a.out, JSON.stringify({ job: a.job,
       subject: a.subject, judge: seat, outcome: 'fail', reason: 'a '
@@ -209,7 +212,8 @@ export async function main(argv) {
       film: a.film },
     aspects: c.marketingAspectsOf(a.kind).filter((x) =>
       c.MARKETING_LIVE_ASPECTS.includes(x)) });
-  const v = await judgeRuns({ m, c, n: Number(a.runs ?? 1), out: a.out,
+  const v = await underOrder(order, () => judgeRuns({ m, c, n:
+    Number(a.runs ?? 1), out: a.out,
     deps: { judge, now: () => new Date().toISOString(),
       talks: talkShelf(path.dirname(path.resolve(a.out))),
       seats: judgeSeats({ job: a.job }) },
@@ -220,9 +224,10 @@ export async function main(argv) {
       evidence, live, unreachable: refusedIds,
       arabic: a.arabic === 'yes',
       ...(a.words ? { words: a.words } : {}),
-      ...(cd ? { cd } : {}) } });
+      ...(cd ? { cd } : {}) } }));
   v.notes = [sectorNote(a.sector, v.references.length), ...v.notes]
     .slice(0, 12);
+  if (order) v.orderFile = order;
   fs.writeFileSync(a.out, JSON.stringify(v, null, 2) + '\n');
   console.log(`floor of the whole list ${a.kind} ${a.subject}: `
     + `${v.outcome}; ours ${v.oursOverall}; beside ${v.references.length} `

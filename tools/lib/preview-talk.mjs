@@ -38,7 +38,10 @@ export function previewTalk({ dir, job, concept, ask }) {
       task: spentAsk(refused) });
   };
   // a ruling stops the pictures: there is nothing for the writer to do
+  // the last picture read in this run; after a restart that is said
+  let last = 'No picture was read in this run: the talk holds its verdicts.';
   const spec = (id, about) => ({ id, channel: 'picture-judge',
+    material: () => last,
     opener: JUDGE, answerer: MAKER, about, save: store.save, act: null,
     ...seats, handedOver: true });
   return {
@@ -48,6 +51,8 @@ export function previewTalk({ dir, job, concept, ask }) {
     async heard({ bytes, round, passed, plain, judged, prompt }) {
       const version = `${round}-${createHash('sha256').update(bytes)
         .digest('hex')}`;
+      last = { text: prompt ?? judged,
+        files: [{ name: 'preview.png', bytes }] };
       const { id, open } = talkFor(store.talks, root, version);
       if (passed && !open) return;
       const fact = passed ? filedAs(version)

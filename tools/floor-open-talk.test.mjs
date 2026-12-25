@@ -105,3 +105,18 @@ test('the judge asked for its word on a pass closes the talk',
     assert.equal(got.state, 'confirmed');
     assert.equal(got.turns.at(-1).text, 'Closed: it breathes.');
   });
+
+test('every tool that keeps a floor talk gives it a maker\'s seat', () => {
+  const dirs = [import.meta.dirname, path.join(import.meta.dirname, 'lib')];
+  const count = (s, part) => s.split(part).length - 1;
+  const bare = dirs.flatMap((d) => fs.readdirSync(d)
+    .filter((f) => f.endsWith('.mjs') && !f.endsWith('.test.mjs'))
+    // the Arabic gate's talk is not the floor judge's
+    .filter((f) => f !== 'arabic-gate.mjs')
+    .filter((f) => {
+      const s = fs.readFileSync(path.join(d, f), 'utf8');
+      return count(s, 'talks: talkShelf(') > count(s, 'seats: judgeSeats(');
+    }));
+  assert.deepEqual(bare, []);
+  assert.equal(typeof judgeSeats({ job: 'INT-x' }).answer, 'function');
+});

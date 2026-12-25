@@ -290,7 +290,7 @@ async function run({ film, cut, plate, id, dir, d, models = {}, list }) {
   const fin = await finishOf({ film, out, made, grade, bed, beat, cut: fit,
     dir, id, d, hitAt: title?.hitAt });
   const rate = await rated({ film, made, files, out, d });
-  const bar = await comparedWithBar({ out, id, dir, d });
+  const bar = await comparedWithBar({ out, id, dir, d, job: d.job });
   const probe = await d.probe(out);
   const checks = await measures({ made, speaker, d });
   return recordOf({ r: { made, speaker, guest, voice, fin, probe,

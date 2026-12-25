@@ -120,6 +120,7 @@ async function checked(p, ask, held) {
   const seats = upSeats(say);
   return settle(held.talks, { id, channel: 'screen-choice',
     opener: SEATS.check, answerer: SEATS.choose, ...matter, save: held.save,
+    material: () => JSON.stringify(held.rounds.at(-1)),
     again: async (_, t) => (await chosen(p, ask, held, t,
       again(held.rounds.at(-1)))).why,
     read: async () => {

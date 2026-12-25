@@ -70,7 +70,8 @@ test('held again is a new alarm; two rows are two alarms', async () => {
  * writer with its verdict file. */
 const floorPiece = async (w) => {
   const out = path.join(w.jobs, 'WL-15', 'floor', 'logo.verdict.json');
-  keepJson(out, { jobNumber: 'WL-15', talk: { id: 'floor:logo' } });
+  keepJson(out, { jobNumber: 'WL-15', talk: { id: 'floor:logo' },
+    orderFile: w.order });
   talkShelf(path.dirname(out)).put(await heldTalk('floor:logo'));
   holdRuled({ out, job: 'WL-15', kind: 'logo', subject: 'the mark' },
     { id: 'floor:logo' });

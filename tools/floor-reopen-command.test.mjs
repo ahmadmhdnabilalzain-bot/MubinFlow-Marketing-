@@ -8,7 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { register } from 'tsx/esm/api';
-import { finish, floorVerdict } from './floor-gate.mjs';
+import { main } from './floor-gate.mjs';
 
 register();
 const root = path.resolve(import.meta.dirname, '..');
@@ -77,30 +77,41 @@ test('talk-reopen releases a floor piece the judge ruled', async (t) => {
     SEEN: path.join(tmp, 'seen'), TAKES: path.join(tmp, 'takes'),
     MF_JOBS_ROOT: path.join(tmp, 'jobs'),
     MF_CAPTURE_CACHE: path.join(tmp, 'cache') });
-  // the floor gate's own run names the order; the release finds it itself
+  // neither run is told the order: it is the job's, and the verdict says so
   const order = path.join(tmp, 'jobs', 'INT-cmd', 'order.json');
   fs.mkdirSync(path.dirname(order), { recursive: true });
   fs.writeFileSync(order, JSON.stringify({ business: 'Test Desk',
     sector: 'software' }));
-  process.env.MF_ORDER_FILE = order;
+  delete process.env.MF_ORDER_FILE;
   const out = path.join(tmp, 'v.json');
-  const a = { kind: 'pictures', job: 'INT-cmd', subject: 'c0',
-    sector: 'software', seed: 3, ours: [PIC], out };
+  const argv = (round) => ['--kind', 'pictures', '--job', 'INT-cmd',
+    '--subject', 'c0', '--sector', 'software', '--seed', '3', '--ours', PIC,
+    '--out', out, '--round', String(round), '--words', `Mended, ${round}.`];
   let v;
   for (let round = 1; round <= 4 && v?.talk?.stands !== false; round += 1) {
-    v = await floorVerdict({ ...a, round, words: `I mended it, ${round}.` },
-      { ensure: async () => {}, capturePage, judge });
-    finish({ ...a, round }, v);
+    await main(argv(round), { ensure: async () => {}, capturePage, judge });
+    v = JSON.parse(fs.readFileSync(out, 'utf8'));
   }
   process.exitCode = 0;
   const filed = JSON.parse(fs.readFileSync(out, 'utf8'));
   assert.equal(filed.jobNumber, 'INT-cmd');
   assert.equal(filed.talk.stands, false);
+  assert.equal(filed.orderFile, order);
+  const contract = await import('../packages/contract/src/index.ts');
+  assert.ok(contract.MarketingFloorVerdict.safeParse(filed).success);
   fs.writeFileSync(path.join(tmp, 'takes'), '');
-  delete process.env.MF_ORDER_FILE;
-  const run = await promisify(execFile)('node', [path.join(root,
-    'tools/talk-reopen.mjs'), out, '--words', 'Show it once more.'],
+  const release = (file) => promisify(execFile)('node', [path.join(root,
+    'tools/talk-reopen.mjs'), file, '--words', 'Show it once more.'],
   { cwd: root });
+  // a verdict that names no order is refused aloud, and nothing is filed
+  const bare = path.join(tmp, 'bare.json');
+  fs.writeFileSync(bare, JSON.stringify({ ...filed, orderFile: undefined }));
+  const kept = () => fs.readdirSync(tmp).filter((f) => f.startsWith('talk-'))
+    .map((f) => fs.readFileSync(path.join(tmp, f), 'utf8')).join('');
+  const before = kept();
+  await assert.rejects(release(bare), /names no order file/);
+  assert.equal(kept(), before);
+  const run = await release(out);
   assert.match(run.stdout, /reopened/);
   const last = JSON.parse(fs.readFileSync(path.join(tmp, 'seen'), 'utf8')
     .trim().split('\n').at(-1));

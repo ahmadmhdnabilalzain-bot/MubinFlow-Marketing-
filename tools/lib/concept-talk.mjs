@@ -52,6 +52,7 @@ async function hearOne(c, j, name, base, deps) {
   const seats = { ...doorSeats(door(base, deps), RULING), act: null };
   return settleSoFar(c.talks.talks, { id, channel: 'concept-judge',
     opener: m.opener ?? c.seat, answerer: MAKER, save: c.talks.save,
+    material: () => JSON.stringify(j),
     about: open ? undefined : said, fact: filedAs(version, file),
     // content: the words of the call that was read, else the seat is asked
     read: async (t) => {
