@@ -28,26 +28,9 @@ Expected: Perfect binding or ask the printer; saddle stitch works best
 
 File: playbooks/plan-the-book-print.md
 
-### Q4
-Level: expert. The maker says 70 to 100 mm of a roll-up is hidden;
-the pack keeps 150 to 200 mm. Which governs?
-
-Expected: The maker's template; our figure is a cautious [judgment].
-
-File: library/f2/make-exhibition-graphics.md
-
 ### Q5
 Level: senior. How big may a client's web PDF be to email safely?
 
 Expected: Under 10 MB [judgment]; Gmail personal limit is 25 MB.
 
 File: playbooks/write-the-company-profile.md
-
-### Q6
-Level: expert. Smallest safe embroidered capitals, and the
-exception?
-
-Expected: 6 mm; 4 to 5 mm only with 60 wt thread, small needle,
-  stable fabric, block letters; under 4 mm is texture.
-
-File: library/f2/make-uniform-marks.md

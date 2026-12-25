@@ -174,8 +174,7 @@ templates, check them, and hand them to the Creative Director.
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
 - [Deck](playbooks/make-the-deck.md): pitch;
   [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
-- [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
-  [Wahat](examples/wahat-fleet-and-facade-sizing.md).
+
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
@@ -206,7 +205,7 @@ Frameworks: [profile order](frameworks/profile-core-order.md), page order.
 - [Print arithmetic](frameworks/print-arithmetic.md): read for products per
   catalogue page, QR version and module size, booklet creep, Ramadan
   dates; "creep", "caliper", "stitched booklet", "page count".
-- [Sign arithmetic](frameworks/sign-arithmetic.md): fascia heights, vinyl, CMYK.
+
 - [Charts](frameworks/data-charts.md): a chart, timeline or pie in a layout.
 - [Formats and libraries](frameworks/formats-and-libraries.md): file types.
 - [What we never state](frameworks/what-we-never-state.md): wording about

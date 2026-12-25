@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"25c5214970",
+   "hash":"d6ea8206f6",
    "tags":[
    "playbook","frameworks","library","arabic","files","cards","read",
    "print"
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"dcbede020a",
+   "hash":"2335e16d1f",
    "tags":[
-   "https","support","published","publisher","retrieved","title","tier",
+   "https","support","publisher","title","published","retrieved","tier",
    "pages"
   ],"sections":[
    [1,1,"Sources"],
@@ -59,119 +59,104 @@
    [233,2,"S75"],
    [244,2,"S76"],
    [254,2,"S77"],
-   [264,2,"S78"],
-   [277,2,"S79"],
-   [289,2,"S80"],
-   [299,2,"S81"],
-   [311,2,"S82"],
-   [322,2,"S83"],
-   [335,2,"S5200"],
-   [345,2,"S5201"],
-   [356,2,"S5202"],
-   [366,2,"S5203"],
-   [379,2,"S5204"],
-   [390,2,"S5205"],
-   [403,2,"S5206"],
-   [414,2,"S5207"],
-   [425,2,"S5208"],
-   [436,2,"S5209"],
-   [448,2,"S5210"],
-   [458,2,"S5211"],
-   [471,2,"S5212"],
-   [482,2,"S5213"],
-   [493,2,"S5214"],
-   [504,2,"S5215"],
-   [516,2,"S5216"],
-   [526,2,"S5217"],
-   [538,2,"S5218"],
-   [549,2,"S5219"],
-   [561,2,"S5220"],
-   [572,2,"S5221"],
-   [583,2,"S5222"],
-   [594,2,"S5223"],
-   [604,2,"S5224"],
-   [616,2,"S5225"],
-   [627,2,"S5226"],
-   [637,2,"S5227"],
-   [649,2,"S5228"],
-   [658,2,"S5229"],
-   [668,2,"S5230"],
-   [678,2,"S5231"],
-   [689,2,"S7900"],
-   [704,2,"S7904"],
-   [715,2,"S7905"],
-   [725,2,"S7906"],
-   [735,2,"S7907"],
-   [745,2,"S7908"],
-   [755,2,"S7909"],
-   [765,2,"S7910"],
-   [776,2,"S7911"],
-   [786,2,"S7912"],
-   [797,2,"S7913"],
-   [808,2,"S7914"],
-   [819,2,"S7915"],
-   [830,2,"S7917"],
-   [840,2,"S7918"],
-   [850,2,"S7919"],
-   [863,2,"S7920"],
-   [874,2,"S7921"],
-   [884,2,"S7922"],
-   [896,2,"S7923"],
-   [907,2,"S10651"],
-   [916,2,"S10652"],
-   [926,2,"S10653"],
-   [936,2,"S10654"],
-   [945,2,"S10655"],
-   [954,2,"S10656"],
-   [963,2,"S10657"],
-   [973,2,"S13210"],
-   [984,2,"S15813"],
-   [994,2,"S15815"],
-   [1004,2,"S15816"],
-   [1013,2,"S17200"],
-   [1023,2,"S17201"],
-   [1033,2,"S17202"],
-   [1043,2,"S17203"],
-   [1053,2,"S17204"],
-   [1063,2,"S17205"],
-   [1073,2,"S17206"],
-   [1082,2,"S17207"],
-   [1092,2,"S34400"],
-   [1102,2,"S34401"],
-   [1113,2,"S34402"],
-   [1124,2,"S34403"],
-   [1135,2,"S34404"],
-   [1147,2,"S34405"],
-   [1158,2,"S34406"],
-   [1169,2,"S34407"],
-   [1179,2,"S34408"],
-   [1190,2,"S34409"],
-   [1201,2,"S34410"],
-   [1211,2,"S34411"],
-   [1222,2,"S34412"],
-   [1232,2,"S34413"],
-   [1242,2,"S34414"],
-   [1254,2,"S38300"],
-   [1267,2,"S38301"],
-   [1279,2,"S38302"],
-   [1291,2,"S38303"],
-   [1302,2,"S38304"],
-   [1313,2,"S38305"],
-   [1325,2,"S38306"],
-   [1335,2,"S40000"],
-   [1348,2,"S40001"],
-   [1365,2,"S40002"],
-   [1380,2,"S40003"],
-   [1398,2,"S40600"],
-   [1410,2,"S40601"],
-   [1424,2,"S40602"],
-   [1441,2,"S40603"],
-   [1469,2,"S40604"],
-   [1484,2,"S40605"],
-   [1503,2,"S40606"],
-   [1524,2,"S40607"],
-   [1540,2,"S40608"],
-   [1551,2,"S40609"]
+   [264,2,"S79"],
+   [276,2,"S80"],
+   [286,2,"S81"],
+   [298,2,"S82"],
+   [309,2,"S83"],
+   [322,2,"S5200"],
+   [332,2,"S5201"],
+   [343,2,"S5202"],
+   [353,2,"S5203"],
+   [366,2,"S5204"],
+   [377,2,"S5205"],
+   [390,2,"S5211"],
+   [403,2,"S5212"],
+   [414,2,"S5213"],
+   [425,2,"S5214"],
+   [436,2,"S5218"],
+   [447,2,"S5219"],
+   [459,2,"S5220"],
+   [470,2,"S5221"],
+   [481,2,"S5224"],
+   [493,2,"S5225"],
+   [504,2,"S5226"],
+   [514,2,"S5227"],
+   [526,2,"S5228"],
+   [535,2,"S7900"],
+   [550,2,"S7904"],
+   [561,2,"S7905"],
+   [571,2,"S7906"],
+   [581,2,"S7907"],
+   [591,2,"S7908"],
+   [601,2,"S7909"],
+   [611,2,"S7910"],
+   [622,2,"S7911"],
+   [632,2,"S7912"],
+   [643,2,"S7913"],
+   [654,2,"S7914"],
+   [665,2,"S7915"],
+   [676,2,"S7917"],
+   [686,2,"S7918"],
+   [696,2,"S7919"],
+   [709,2,"S7920"],
+   [720,2,"S7921"],
+   [730,2,"S7922"],
+   [742,2,"S7923"],
+   [753,2,"S10651"],
+   [762,2,"S10652"],
+   [772,2,"S10653"],
+   [782,2,"S10654"],
+   [791,2,"S10655"],
+   [800,2,"S10656"],
+   [809,2,"S10657"],
+   [819,2,"S13210"],
+   [830,2,"S15813"],
+   [840,2,"S15815"],
+   [850,2,"S15816"],
+   [859,2,"S17200"],
+   [869,2,"S17201"],
+   [879,2,"S17202"],
+   [889,2,"S17203"],
+   [899,2,"S17204"],
+   [909,2,"S17205"],
+   [919,2,"S17206"],
+   [928,2,"S34400"],
+   [938,2,"S34401"],
+   [949,2,"S34402"],
+   [960,2,"S34403"],
+   [971,2,"S34404"],
+   [983,2,"S34405"],
+   [994,2,"S34406"],
+   [1005,2,"S34407"],
+   [1015,2,"S34408"],
+   [1026,2,"S34409"],
+   [1037,2,"S34410"],
+   [1047,2,"S34411"],
+   [1058,2,"S34412"],
+   [1068,2,"S34413"],
+   [1078,2,"S34414"],
+   [1090,2,"S38300"],
+   [1103,2,"S38301"],
+   [1115,2,"S38302"],
+   [1127,2,"S38303"],
+   [1138,2,"S38304"],
+   [1149,2,"S38305"],
+   [1161,2,"S38306"],
+   [1171,2,"S40000"],
+   [1184,2,"S40001"],
+   [1201,2,"S40002"],
+   [1216,2,"S40003"],
+   [1234,2,"S40600"],
+   [1246,2,"S40601"],
+   [1260,2,"S40602"],
+   [1277,2,"S40603"],
+   [1305,2,"S40604"],
+   [1320,2,"S40605"],
+   [1339,2,"S40606"],
+   [1360,2,"S40607"],
+   [1376,2,"S40608"],
+   [1387,2,"S40609"]
   ]},
   {"file":
    "tools.md",
@@ -336,18 +321,6 @@
    [84,2,"The email signature"],
    [92,2,"Hand-off note (extract)"],
    [99,2,"Checks run"]
-  ]},
-  {"file":
-   "wahat-fleet-and-facade-sizing.md",
-   "hash":"860bfd1d49",
-   "tags":[
-   "side","days","facade","rear","method","read","august","monday"
-  ],"sections":[
-   [1,1,"Example: sizing a fleet and a facade, Wahat Ice Cream"],
-   [11,2,"Money"],
-   [22,2,"Distance, speed and letters"],
-   [35,2,"Language placement"],
-   [42,2,"Schedule"]
   ]},
   {"file":
    "warda-small-budget-triage.md",
@@ -715,20 +688,6 @@
    [68,2,"Choosing"]
   ]},
   {"file":
-   "sign-arithmetic.md",
-   "hash":"76eda77309",
-   "tags":[
-   "arabic","colour","sign","both","distance","reading","film","latin"
-  ],"sections":[
-   [1,1,"Framework: sign arithmetic"],
-   [5,2,"When to use"],
-   [13,2,"Optical parity of two scripts"],
-   [45,2,"One brand colour on vinyl"],
-   [60,2,"Spot colour to process (CMYK)"],
-   [72,2,"Traps"],
-   [82,2,"Choosing"]
-  ]},
-  {"file":
    "studied-cards.md",
    "hash":"95bd5bd0b4",
    "tags":[
@@ -828,133 +787,15 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2236afcdda",
+   "hash":"8a422c0017",
    "tags":[
-   "print","file","here","production","sources","boxes","brief",
-   "calendar"
+   "print","file","here","sources","boxes","brief","checks","coated"
   ],"sections":[
    [1,1,"Index: unit F2, print production and the missing kit it…"],
    [10,2,"Print production (frameworks)"],
    [30,2,"Kit items (playbooks)"],
-   [42,2,"Example, script, evals"],
-   [51,2,"What was run here, 13 Dec 2026"]
-  ]},
-  {"file":
-   "make-certificates-and-vouchers.md",
-   "hash":"1a1dbfca02",
-   "tags":[
-   "name","code","client","vouchers","done","list","terms","number"
-  ],"sections":[
-   [1,1,"Playbook: make certificates, vouchers, tickets and invi…"],
-   [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [15,2,"Steps"],
-   [71,2,"Decision points"],
-   [81,2,"Quality gate"],
-   [88,2,"Choosing"],
-   [102,2,"Worked example (invented): Barakah Dates, Abu Dhabi"],
-   [114,2,"Effort"]
-  ]},
-  {"file":
-   "make-diaries.md",
-   "hash":"f31ba8c244",
-   "tags":[
-   "page","dates","diaries","client","done","week","book","calendars"
-  ],"sections":[
-   [1,1,"Playbook: make notebooks, diaries and calendars"],
-   [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [16,2,"Steps"],
-   [77,2,"Decision points"],
-   [85,2,"Quality gate"],
-   [92,2,"Choosing"],
-   [102,2,"Worked example (invented): Qamar Tutors, Dubai"],
-   [113,2,"Effort"]
-  ]},
-  {"file":
-   "make-exhibition-graphics.md",
-   "hash":"e1d84fdcb2",
-   "tags":[
-   "stand","banners","hanging","element","counter","done","roll-ups",
-   "size"
-  ],"sections":[
-   [1,1,"Playbook: make exhibition graphics, roll-ups and banners"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [69,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [84,2,"Choosing"],
-   [95,2,"Worked example (invented): Bahar Marine, Dubai"],
-   [107,2,"Effort"],
-   [111,2,"Sourced figures and traps"]
-  ]},
-  {"file":
-   "make-id-and-passes.md",
-   "hash":"c6338cd821",
-   "tags":[
-   "cards","done","staff","access","lanyards","photos","edge","slot"
-  ],"sections":[
-   [1,1,"Playbook: make ID cards, lanyards and access passes"],
-   [3,2,"Trigger"],
-   [10,2,"Inputs"],
-   [16,2,"Steps"],
-   [72,2,"Decision points"],
-   [83,2,"Quality gate"],
-   [89,2,"Choosing"],
-   [101,2,"Worked example (invented): Falaj Logistics, Ras Al Khai…"],
-   [112,2,"Effort"]
-  ]},
-  {"file":
-   "make-labels-and-bags.md",
-   "hash":"bcf3344d7a",
-   "tags":[
-   "labels","bags","check","done","paper","rule","arabic","client"
-  ],"sections":[
-   [1,1,"Playbook: make labels, stickers and shopping bags"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [17,2,"Steps"],
-   [69,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [85,2,"Choosing"],
-   [95,2,"Worked example (invented): Marsa Spices, Fujairah"],
-   [104,2,"Effort"],
-   [108,2,"Sourced figures and traps"]
-  ]},
-  {"file":
-   "make-promo-products.md",
-   "hash":"ef5add909f",
-   "tags":[
-   "colours","products","printing","gifts","sample","laser","supplier's",
-   "artwork"
-  ],"sections":[
-   [1,1,"Playbook: make promotional products and gifts"],
-   [3,2,"Trigger"],
-   [11,2,"Inputs"],
-   [16,2,"Steps"],
-   [62,2,"Decision points"],
-   [70,2,"Quality gate"],
-   [76,2,"Choosing"],
-   [87,2,"Worked example (invented): Dar Al Hadi Engineering, Abu…"],
-   [97,2,"Effort"]
-  ]},
-  {"file":
-   "make-uniform-marks.md",
-   "hash":"6f270c0bd8",
-   "tags":[
-   "garments","logo","colour","thread","done","embroidery","polos","size"
-  ],"sections":[
-   [1,1,"Playbook: make uniform and workwear marks"],
-   [5,2,"Trigger"],
-   [12,2,"Inputs"],
-   [18,2,"Steps"],
-   [59,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [74,2,"Choosing"],
-   [89,2,"Worked example (invented): Sidra Facilities, Sharjah"],
-   [100,2,"Effort"],
-   [104,2,"Sourced figures and traps"]
+   [35,2,"Example, script, evals"],
+   [44,2,"What was run here, 13 Dec 2026"]
   ]},
   {"file":
    "najma-print-spec.md",
@@ -1006,18 +847,18 @@
   ]},
   {"file":
    "print-processes.md",
-   "hash":"6645ecd405",
+   "hash":"987b002eee",
    "tags":[
    "digital","offset","colour","screen","toner","cost","foil","names"
   ],"sections":[
    [1,1,"Framework: print processes and the choice between them"],
    [5,2,"When to use"],
    [13,2,"How each process makes money and where it breaks"],
-   [43,2,"The crossover, and why it moves"],
-   [61,2,"What changes in the file"],
-   [73,2,"Choosing"],
-   [95,2,"Worked example (invented)"],
-   [106,2,"Run here"]
+   [35,2,"The crossover, and why it moves"],
+   [53,2,"What changes in the file"],
+   [63,2,"Choosing"],
+   [84,2,"Worked example (invented)"],
+   [95,2,"Run here"]
   ]},
   {"file":
    "specify-the-print-job.md",
@@ -1039,36 +880,35 @@
   ]},
   {"file":
    "sustainable-print.md",
-   "hash":"43c17f8b85",
+   "hash":"4f572be134",
    "tags":[
-   "recycled","print","claim","stock","client","labels","certificate",
-   "declaration"
+   "recycled","claim","print","stock","client","certificate",
+   "declaration","labels"
   ],"sections":[
    [1,1,"Framework: sustainable print, FSC and recycled stock"],
    [5,2,"When to use"],
    [12,2,"What can be said, and what cannot"],
    [33,2,"The method, as a rule"],
    [45,2,"Choices that cut waste without a claim"],
-   [61,2,"UAE rules that touch print"],
-   [71,2,"Trade-offs the agent states"],
-   [81,2,"Choosing"],
-   [93,2,"Worked example (invented)"]
+   [61,2,"Trade-offs the agent states"],
+   [71,2,"Choosing"],
+   [83,2,"Worked example (invented)"]
   ]},
   {"file":
    "uae-print-vendors.md",
-   "hash":"3219905de0",
+   "hash":"3c894d7b3b",
    "tags":[
-   "vendor","print","proofs","shop","digital","foil","working","days"
+   "vendor","proofs","digital","shop","foil","working","days","print"
   ],"sections":[
    [1,1,"Framework: the UAE print vendor map and how to quote"],
    [5,2,"When to use"],
    [15,2,"The vendor types"],
-   [41,2,"The method"],
-   [62,2,"Rule, starting point, departure, trap"],
-   [74,2,"Lead time and the UAE calendar"],
-   [88,2,"Red flags and what to do"],
-   [99,2,"Choosing"],
-   [112,2,"Worked example (invented)"]
+   [29,2,"The method"],
+   [50,2,"Rule, starting point, departure, trap"],
+   [62,2,"Lead time and the UAE calendar"],
+   [76,2,"Red flags and what to do"],
+   [87,2,"Choosing"],
+   [100,2,"Worked example (invented)"]
   ]}
  ]},
  {"dir":"library/j3","files":[
@@ -1278,7 +1118,7 @@
   ]},
   {"file":
    "choosing-process-and-finish-by-item.md",
-   "hash":"22ba623697",
+   "hash":"92437f0e0c",
    "tags":[
    "finish","misfit","card","item","uncoated","offset","process",
    "digital"
@@ -1286,10 +1126,10 @@
    [1,1,"Choosing the print process and finish, item by item"],
    [15,2,"Decision order"],
    [30,2,"By item"],
-   [65,2,"Stop rules"],
-   [75,2,"Worked example (invented)"],
-   [84,2,"Choosing"],
-   [94,2,"Quality gate"]
+   [61,2,"Stop rules"],
+   [71,2,"Worked example (invented)"],
+   [80,2,"Choosing"],
+   [90,2,"Quality gate"]
   ]},
   {"file":
    "digital-business-card.md",
@@ -1767,24 +1607,6 @@
    [129,2,"Failure modes"],
    [136,2,"Effort"],
    [140,2,"Choosing"]
-  ]},
-  {"file":
-   "plan-large-format-and-fleet.md",
-   "hash":"9ba452d595",
-   "tags":[
-   "read","side","date","letters","budget","colour","fleet","sign"
-  ],"sections":[
-   [1,1,"Playbook: plan large-format and fleet artwork"],
-   [6,2,"Trigger"],
-   [12,2,"Inputs"],
-   [20,2,"Steps"],
-   [87,2,"Decision points"],
-   [94,2,"Quality gate"],
-   [99,2,"Output"],
-   [103,2,"Failure modes"],
-   [108,2,"Effort"],
-   [115,2,"Choosing"],
-   [126,2,"Sourced figures and traps"]
   ]},
   {"file":
    "plan-the-book-print.md",

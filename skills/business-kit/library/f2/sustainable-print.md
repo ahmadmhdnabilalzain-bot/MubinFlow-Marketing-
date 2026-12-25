@@ -58,16 +58,6 @@ material; each costs nothing in claims.
    lasts longer; a diary is dated by nature.
 6. Digital first: a PDF or QR for a long brochure; print the summary.
 
-## UAE rules that touch print
-
-Single-use bags are banned from 1 January 2024, and the ban covers any
-material, paper included, under 50 microns; paper and recycled
-material are named as exempt in one press report [S5209]. Abu Dhabi
-has its own policy document [S5210]. Rule: read the current text; state
-nothing about what a bag spec must be until the client has seen the
-emirate's current rule. For printed bags see
-[labels and bags](make-labels-and-bags.md).
-
 ## Trade-offs the agent states
 
 - Recycled stock is greyer or yellower; a bright brand colour loses

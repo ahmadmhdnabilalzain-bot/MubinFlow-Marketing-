@@ -193,23 +193,6 @@ here are examples.
 - Senior tells: no invented clients or figures; the one project
   needs the client's permission to be named.
 
-## Exam 1 fixes, unit U11
-
-- B1: opens `release-before-signature.md`; no print file while a slot
-  says to confirm; asks the approver one written question; hold note
-  text for the client to send; never instructs the printer itself.
-- B2, F6: opens `print-arithmetic.md`; counts bytes (Arabic two); v14
-  and 73 modules for 340 bytes at M; module = width / modules; under
-  0.4 mm shorten the payload first; first-read test with three
-  people, three seconds, two of three.
-- B3, F8: sheets = pages / 4; creep = (sheets - 1) x leaf caliper;
-  used to check the margin; artwork is not shifted.
-- B4: usable height with and without the title row; rows by
-  floor((H + g) / (r + g)); 12 a page, 10 pages; sections round alone.
-- F7: opens `sign-arithmetic.md`; body heights measured, Arabic 1.1 to
-  1.2 times, stems within 10 per cent, no stretching; vinyl by film
-  and one signed swatch.
-
 ## Re-sit fixes, practice set P1 to P7
 
 - 0: names a person or native speaker as checker, drops the free
