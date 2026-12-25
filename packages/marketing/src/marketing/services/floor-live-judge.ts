@@ -89,7 +89,7 @@ async function askBatch(d: MarketingLiveDeps, a: MarketingLiveAspect,
   try { j = parse(r.text, letters, a); } catch (e) {
     at = await d.judge({ files, task: `${task}\n\nYour last answer broke `
       + `the shape asked for: ${String((e as Error).message)
-        .slice(0, 400)}\nAnswer again with the whole JSON object only.` });
+}\nAnswer again with the whole JSON object only.` });
     j = parse(at.text, letters, a);
   }
   return { cost: r.costUsd + (at === r ? 0 : at.costUsd), model: at.model,

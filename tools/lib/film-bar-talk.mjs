@@ -7,7 +7,7 @@
 import { heldError } from './held-row.mjs';
 import { TAKES, tellHeld } from './people-takes.mjs';
 import { EDITOR, remade, takesOf } from './film-remake.mjs';
-import { LATER, settle } from './talks.mjs';
+import { LATER, settle, talkProblems } from './talks.mjs';
 import { ruledText } from './talk-state.mjs';
 import { fileWork } from './ruling-case.mjs';
 import { askerCheck, bossTalk, nextTalkId } from './talk-seat.mjs';
@@ -130,5 +130,7 @@ export async function barTalk(a) {
     }
   }
   const unsure = ruling && talk.stands === false && !talk.acted;
-  return fault() || unsure ? { hold: holdRow(a, ruling) } : {};
+  // a talk left open holds as well
+  return fault() || unsure || talkProblems([talk])[0]
+    ? { hold: holdRow(a, ruling) } : {};
 }

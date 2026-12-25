@@ -5,6 +5,7 @@
 // way work reaches an agent in a client job. Its last message is its
 // answer. The blind bench is a plain question with no packs: a judge
 // that holds none of the agency's habits.
+import { marketingModelNow } from "@payroll/contract/ruling";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -164,7 +165,8 @@ async function plain(c: MarketingClaudeMemberConfig,
   try {
     const env = cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
       ...CACHE_ENV, ...PIN_ENV });
-    const q = query({ prompt: a.prompt, options: { model: c.model,
+    const model = marketingModelNow(c.model);
+    const q = query({ prompt: a.prompt, options: { model,
       systemPrompt: sdkSystem(a.system), tools: [], maxTurns: 1,
       permissionMode: "dontAsk", settingSources: [],
       persistSession: false, skills: [], agents: {}, cwd: home,
@@ -176,7 +178,7 @@ async function plain(c: MarketingClaudeMemberConfig,
     for await (const m of q) {
       const x = m as Record<string, any>;
       if (x["type"] === "result" && x["subtype"] === "success") {
-        takenFrom(c.model, Object.keys(x["modelUsage"] ?? {}));
+        takenFrom(model, Object.keys(x["modelUsage"] ?? {}));
         text = String(x["result"] ?? "");
         cost = Number(x["total_cost_usd"] ?? 0);
         units = claudeUnits(x["usage"]);

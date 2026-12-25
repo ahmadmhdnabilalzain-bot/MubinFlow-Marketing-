@@ -40,7 +40,7 @@ function issueLine(e: z.ZodError): string {
   const path = i.path.map(String).join(".") || "(input)";
   const said = i.code === "unrecognized_keys"
     ? `unknown keys: ${i.keys.length}` : i.message;
-  return `${path}: ${said}`.slice(0, 200);
+  return `${path}: ${said}`;
 }
 
 /** Reads an input, or refuses with the first thing wrong; a hostile

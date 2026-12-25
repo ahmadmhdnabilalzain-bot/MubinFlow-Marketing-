@@ -97,7 +97,7 @@ export async function marketingToolAdMath(env: MarketingToolEnv,
   const r = (CALCS[i.calc] as (f: Figures) => Out)(i.figures);
   if (r.ok === false) {
     return marketingToolNo("bad-input", `${i.calc}: ${r.message ?? "the "
-      + "figures do not fit"}`.slice(0, 400));
+      + "figures do not fit"}`);
   }
   return marketingOk({ output: { calc: i.calc, result: r,
     notice: NOTICE } });

@@ -81,7 +81,7 @@ export const FLOOR_VERDICT_SHAPE =
   '{"verdicts":[{"id":"...","ok":true,"why":"..."}]}';
 
 /** What a round back adds to its answer, in the writer's own words. */
-const SAY = 'Add "words": one sentence, in your words, on what you changed. ';
+const SAY = 'Add "words": in your words, all you changed, in full. ';
 
 const TODO = "Answer with the JSON object only, in full: ";
 
@@ -179,7 +179,7 @@ export function floorCheckBatchPrompt(b: { items: { id: string;
     + "guideline@site). Say whether that site's section backs the "
     + `sentence. Give one verdict for each of ${b.items.length} items: `
     + `JSON only: ${FLOOR_VERDICT_SHAPE}. `
-    + "Every verdict carries `why`, one short sentence in your words. "
+    + "Every verdict carries `why`, your reason in your words, in full. "
     + "Refuse (ok false) a vague or unchecked sentence, one the "
     + "site does not back, or one below what the study shows.";
 }
@@ -204,7 +204,7 @@ function floorBody(text: string): unknown {
 export function readFloorSaid(text: string): string {
   const got = (floorJson(text) as { words?: unknown }).words;
   if (typeof got !== "string" || got.trim() === "") {
-    throw new Error("no words: give one sentence on what you changed");
+    throw new Error("no words: say what you changed");
   }
   return got.trim();
 }
@@ -300,7 +300,7 @@ export function readFloorPatch(text: string, base: MarketingFloorDraft):
   const merged = { general: put(base.general, p.general),
     sectors: sectors.filter((s) => s.guidelines.length > 0) };
   const over = floorOverLimits(merged);
-  if (over.length > 0) throw new Error(over.join("; ").slice(0, 1400));
+  if (over.length > 0) throw new Error(over.join("; "));
   return MarketingFloorDraft.parse(merged);
 }
 
@@ -325,8 +325,8 @@ export function floorRepairPrompt(bad: string, why: string,
   shape: string): string {
   // What was wrong and the answer are data: they come before the line.
   return "Your last answer broke the shape asked for.\n"
-    + `WHAT WAS WRONG: ${why.slice(0, 1500)}\nYOUR ANSWER:\n`
-    + `${bad.slice(0, 40_000)}\nRound 2: fix only the shape and answer `
+    + `WHAT WAS WRONG: ${why}\nYOUR ANSWER:\n`
+    + `${bad}\nRound 2: fix only the shape and answer `
     + "with the whole corrected JSON object, nothing else. "
     + (shape.includes('"sentence"') ? KEYS : "") + `${TODO}${shape}`;
 }

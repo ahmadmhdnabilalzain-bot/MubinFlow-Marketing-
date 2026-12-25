@@ -95,5 +95,14 @@
     "file": "packages/host-prod/src/team-decide.ts",
     "line": "await runTeamTalks(d, queue);",
     "reason":
-      "Returns nothing; team-talk acts on rulings (team-decide.test)." }
-]
+      "Returns nothing; team-talk acts on rulings (team-decide.test)." },
+  {
+    "file": "packages/host-prod/src/team-talk.ts",
+    "line": "await marketingTeamTalkRun(d.store, client,",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" },
+  {
+    "file": "packages/host-prod/src/team-decide.ts",
+    "line": "await runTeamTalks(d, queue);",
+    "reason":
+      "talks-d reads it: actedOn, else held and told (talk-rounds-d)" } ]

@@ -169,7 +169,7 @@ export function marketingReturnPoints(env: MarketingEnvelope, by: string,
   while (used.has(`s${n}-1`)) n += 1;
   const own = items.map((t, i): MarketingLedgerPoint => ({
     id: `s${n}-${i + 1}`, by: by as MarketingLedgerPoint["by"],
-    version: env.version, text: t.slice(0, 300),
+    version: env.version, text: t,
     rule: "the signer's return", kind: "blocking", state: "open" }));
   const how = new Map(closes.map((c) => [c.point, c.how]));
   const old = (env.ledger ?? []).map((p): MarketingLedgerPoint => {

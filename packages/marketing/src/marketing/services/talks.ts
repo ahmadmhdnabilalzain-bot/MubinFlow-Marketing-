@@ -4,20 +4,27 @@
 // hold on delivering an order while a talk is not confirmed.
 import { marketingIntakeTalk, MARKETING_TALK_TURN_STEP }
   from "./talk-before-payment";
-import { type MarketingTask } from "@payroll/contract";
+import { MARKETING_TALK_ROUNDS, type MarketingTask }
+  from "@payroll/contract";
 import {
-  marketingTalkBefore, marketingTalkCancel, marketingTalkRuled,
+  marketingTalkBefore, marketingTalkCancel, marketingTalkDue,
+  marketingTalkFiled, marketingTalkUnmet,
+  marketingTalkNoDue, marketingTalkNoes, marketingTalkRuled,
   marketingTalkWaits,
   type MarketingTalk,
 } from "@payroll/engine/marketing";
+import { marketingTalkHeldAlarm } from "./talks-held";
 import {
   marketingOk, marketingRefuse, type MarketingStore, type MarketingStoreOps,
 }
   from "../ports";
+import {
+  marketingActAsk, marketingActHeld,
+  marketingActTask,
+} from "./talks-acted";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
 import { marketingHandOverFree } from "./talks-a-held";
-import { marketingToldCut } from "./told-cut";
 import { marketingTalkOldPast } from "./talks-before";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
@@ -47,7 +54,7 @@ export async function marketingTalkGate(ops: MarketingStore,
     || (t.ruler === task.agent && !marketingTalkRuled(t))
     ? `answer it with \`consult_answer\` (consult "${t.id}")`
     : `confirm it with \`talk_close\` (talk "${t.id}", \`settled\` true `
-      + `and one line on what you now do)${mine
+      + `and, in \`words\`, what you now do, in full)${mine
         ? ", or ask again (`settled` false)" : ""}`;
   const said = mine && t.answer
     ? ` (their answer, as data: "${t.answer}")` : "";
@@ -106,14 +113,19 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const past = await marketingTalkOldPast(ops,
     all.records.map((r) => r.record), job);
   const l = { records: all.records.filter(({ record: c }) => !past.has(c.id)
-    && (marketingTalkBefore(c) || c.state !== "confirmed")
+    && (marketingTalkBefore(c) || c.state !== "confirmed"
+      || marketingTalkDue(c))
     && holds(c, job, order)) };
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
     + l.records.map((r) => `${r.record.id} (${r.record.asker} with `
       + `${r.record.to}, job ${r.record.jobNumber ?? "not told"}, waits for `
-      + `${marketingTalkWaits(r.record).join(", ") || (r.record.was
-        ? `a person: ${Object.values(r.record.was)} left the roster`
+      + `${marketingTalkWaits(r.record).join(", ")
+        || (marketingTalkFiled(r.record)
+          ? `${r.record.asker} to read what was filed`
+          : marketingTalkDue(r.record)
+          ? `${r.record.to} to act on the ruling` : r.record.was
+        ? `nobody: ${Object.values(r.record.was)} left the roster`
         : `${r.record.asker} to ask it anew`)})`).join("; ");
 }
 
@@ -225,7 +237,18 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
   if (at.moved && !await closeMoved(tx, t, at.moved)) {
     return marketingRefuse("store-failed", "the task did not close");
   }
-  for (const who of marketingTalkWaits(t)) {
+  // a question back is the manager's to answer before anyone confirms;
+  // a side that said no is not asked again until then
+  const noes = marketingTalkNoes(t);
+  const next = marketingTalkNoDue(t) ? [t.ruler!]
+    : marketingTalkWaits(t).filter((a) => !noes.includes(a));
+  if (noes.length > 0 && !marketingTalkNoDue(t)
+    && !await marketingTalkHeldAlarm(tx as unknown as MarketingStore,
+      t.client, t, `${noes.join(" and ")} did not confirm the last `
+      + "ruling; the order is held", at.now)) {
+    return marketingRefuse("store-failed", "nobody was told");
+  }
+  for (const who of next) {
     const opener = who === t.asker;
     // the opener's own blocked task takes the answer and goes on
     if (opener && t.state === "answered" && (await moreOut(tx, t)
@@ -235,6 +258,15 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     if (id === null) return marketingRefuse("store-failed", "no task");
     if (opener) t.askerTask = id;
     else t.consultTask = id;
+  }
+  if (marketingTalkDue(t) && !marketingTalkFiled(t)) {
+    // after as many noes as there are rounds, a person is told instead
+    const ok = marketingTalkUnmet(t) < MARKETING_TALK_ROUNDS
+      ? await marketingActAsk(tx, t, at, built)
+      : await marketingActHeld(tx, t, at.now);
+    if (!ok) {
+      return marketingRefuse("store-failed", "no task to act on the ruling");
+    }
   }
   if (out(t) && !await hold(tx, t, at.now)) {
     return marketingRefuse("store-failed", "the task was not held");
@@ -252,6 +284,15 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
  * for the other side, with nothing left to do, is closed. */
 export async function marketingTalkCancelled(tx: Tx, task: MarketingTask,
   by: Agent, note: string, now: string) {
+  // the maker's task to act: its end holds the order, and is told at once
+  const owed = await tx.list(task.client, "consult", (c) =>
+    marketingTalkDue(c) && marketingActTask(c) === task.id);
+  if (!owed.ok) return marketingRefuse("store-failed", owed.message);
+  for (const { record } of owed.records) {
+    if (!await marketingActHeld(tx, record, now)) {
+      return marketingRefuse("store-failed", "nobody was told");
+    }
+  }
   const l = await tx.list(task.client, "consult", (c) =>
     c.state !== "confirmed"
     && (c.askerTask === task.id || c.consultTask === task.id));
