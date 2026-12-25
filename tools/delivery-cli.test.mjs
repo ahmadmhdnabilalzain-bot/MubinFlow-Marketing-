@@ -142,7 +142,8 @@ test('three refusals go up, are ruled and confirmed, then a pass', () => {
   const done = put('b2.json', { round: 2, change: 'Address added' });
   const no = { pass: false, words: 'Not there.' };
   for (let n = 1; n <= 3; n += 1) checked(done, [no]);
-  const up = checked(done, [no, { words: 'Put it in the footer.' },
+  const up = checked(done, [no,
+    { words: 'Put it in the footer.', stands: false },
     { words: 'I put it there.' }, { confirmed: false, words: 'No.' }]);
   assert.match(up, /RULED by \S+: Put it in the footer\./);
   // words with no yes, and a no, confirm nothing: the round stays open
