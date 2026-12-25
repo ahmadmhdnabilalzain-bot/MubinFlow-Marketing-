@@ -10,8 +10,8 @@ import { settle } from './talks.mjs';
 
 export const OPENER = 'creative-director';
 export const EDITOR = 'copywriter';
-const RULE = ' Start your answer with ACCEPT (the edit stands) or REJECT '
-  + '(the five stand as the director made them).';
+const RULE = ' stands true: the edit stands; stands false: the five stand '
+  + 'as the director made them.';
 const FIELDS = ['headline', 'lead', 'buttons', 'proof', 'heroVisual',
   'layout', 'narrow', 'narrowWhy'];
 
@@ -54,7 +54,7 @@ export async function takeEdit(job, before, after, file, tools) {
   if (!edited.length) return dirs;
   const talk = await settle(file.talks, {
     id: `${job}/concept-edit:${tagOf(after)}`, channel: 'concept-edit',
-    opener: OPENER, answerer: EDITOR, save: file.save,
+    opener: OPENER, answerer: EDITOR, save: file.save, event: 'opener',
     about: `the editor changed concept ${edited.map((e) => e.concept)
       .join(', ')}`,
     handed: 'The concepts were edited as shown.',
@@ -63,8 +63,7 @@ export async function takeEdit(job, before, after, file, tools) {
       dirs = await tools.redo(words);
       return { event: 'The concepts were edited again.' };
     }, ...upSeats(tools.say, RULE) });
-  const no = wasRuled(talk) && /^\s*REJECT/i.test(talk.turns
-    .findLast((x) => x.kind === 'ruling').text);
+  const no = talk.stands === false;
   return no && before ? before : dirs;
 }
 

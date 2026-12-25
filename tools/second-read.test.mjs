@@ -23,7 +23,13 @@ const agents = read(path.join(root, 'org', 'org.json')).agents
   .map((a) => a.id);
 const BRIEF = 'client-brief';
 
-async function run(file, artifact, opts, session, secondRead, talkAsk) {
+// a fresh read is only wired with a seat that can end its talk (5dg)
+const SEAT = async (i) => (i.kind === 'review'
+  ? { verdict: 'return', reasons: ['still says nobody is asked'] }
+  : { words: 'Understood.' });
+
+async function run(file, artifact, opts, session, secondRead,
+  talkAsk = SEAT) {
   const out = [];
   const log = console.log;
   console.log = (...a) => out.push(a.join(' '));
@@ -102,8 +108,7 @@ test('a second stop files nothing and says so for the owner', async () => {
   assert.equal(b.asked.length, 1);
   assert.equal(reads(b.order).length, 1);
   assert.ok(!b.order.records.some((r) => r.artifact === BRIEF));
-  // no seat connected to close it: the talk stays open and holds
-  assert.equal(b.order.talks[0].state, 'open');
+  assert.equal(b.order.talks[0].state, 'confirmed');
 });
 
 test('a second stop goes its rounds to a ruling both confirm', async () => {
@@ -111,7 +116,9 @@ test('a second stop goes its rounds to a ruling both confirm', async () => {
   const seat = async (i) => {
     seen.push(`${i.kind}:${i.seat}`);
     return i.kind === 'review' ? { verdict: 'return',
-      reasons: ['still says nobody is asked'] } : { words: 'Understood.' };
+      reasons: ['still says nobody is asked'] } : {
+      words: 'Understood.', ...(i.kind === 'rule' ? { stands: false } : {}),
+      ...(i.kind === 'have' ? { confirmed: true } : {}) };
   };
   const b = await lastReturn('rounds', ROAD,
     ({ make, back }) => [make(5), back(5)], () => {}, seat);

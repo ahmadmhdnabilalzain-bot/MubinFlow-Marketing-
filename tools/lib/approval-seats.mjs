@@ -6,7 +6,7 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { orderAsk } from './order-context.mjs';
 import { assertSees, isVisual } from './seat-eyes.mjs';
-import { HAVE_ASK } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK } from './talks.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['judge:strategy'];
@@ -30,7 +30,7 @@ const TALK = {
   confirm: (i) => [`You are ${i.seat}. You asked: ${i.question} The answer: `
     + `${i.decision}. Does it settle your matter?`, CONFIRM],
   rule: (i) => [`You are ${i.seat}. Two agents under you have not agreed `
-    + `on ${i.artifact} after three rounds. Give your ruling.`, SAY],
+    + `on ${i.artifact} after three rounds. Give your ruling.`, RULE_ASK],
   have: (i) => [`You are ${i.seat}. The ruling on ${i.artifact} is above. `
     + 'It is final. Confirm you have it and say what you do.', HAVE_ASK],
 };
@@ -90,8 +90,3 @@ export function seatAsk({ root, docOf, call = claudeAsk, order, look }) {
     return { ...parseAnswer(r.text), costUsd: r.costUsd };
   };
 }
-
-/** A seat's word in a talk, over the real metered call: `text` is the
- * document it is about. */
-export const talkSeat = (i, text) => seatAsk({ root: new URL('../../',
-  import.meta.url).pathname, docOf: () => text })(i);

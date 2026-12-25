@@ -3,7 +3,7 @@
 import { loopConfig } from "./gen-loop-config.mjs";
 import { standInReading } from './prompt-write.mjs';
 import { stepOf, withFixed } from "./gen-loop-fake.mjs";
-import { had } from './had-testkit.mjs';
+import { had, ruled } from './had-testkit.mjs';
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
   { id: "logo-review-bar", files: ["org/pre-make.json"] }];
@@ -42,10 +42,17 @@ export function fakeModel(over = {}, log = []) {
     adjust: () => JSON.stringify({ outcomes: [{ index: 0,
       status: "applied" }], text: "draft v2" }),
     confirm: () => JSON.stringify({ settled: true, words: "Taken." }),
-    rule: () => "Keep draft v2.",
+    rule: () => ruled("Keep draft v2."),
     have: () => had('I have the ruling.'),
     ack: () => had('I have the ruling.'),
-    talk: () => had('I have the ruling.'),
+    // a talk's one step: a ruling asked there does not let it stand;
+    // asked to confirm, the seat says yes in that form
+    talk: (c) => {
+      const task = String(c.task);
+      if (task.includes('"stands"')) return ruled('It is not used.', false);
+      return task.includes('"settled"')
+        ? '{"settled":true,"words":"Taken."}' : had('I have the ruling.');
+    },
     ...over };
   return async (c) => {
     log.push(c);

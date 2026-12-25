@@ -126,14 +126,16 @@ export async function readFresh(order, cards, d) {
     note: 'the order records no freshEyes expectation: reader skipped' };
   const t = slotTable(order);
   const views = cards.map((c) => freshView(c, t));
-  const r = await call(d, 'creative-director', STEP_SELECT, {
+  const r = await call(d, 'quality-reviewer', STEP_SELECT, {
     model: d.models.sonnet, system: FRESH_SYSTEM, task: freshTask(views) });
-  const faults = freshFaults(freshAnswers(r.text), views, order.freshEyes);
+  const answers = freshAnswers(r.text);
+  const faults = freshFaults(answers, views, order.freshEyes);
   const bad = new Set(views.filter((v) => faults.some((f) => f.startsWith(
     `concept ${v.id}:`))).map((v) => v.id));
   return { stands: cards.filter((c) => !bad.has(c.id)),
     dropped: cards.filter((c) => bad.has(c.id)).map((c) => ({ id: c.id,
-      faults: faults.filter((f) => f.startsWith(`concept ${c.id}:`)) })),
+      faults: faults.filter((f) => f.startsWith(`concept ${c.id}:`)),
+      said: JSON.stringify(answers?.[c.id] ?? answers) })),
     costUsd: r.costUsd ?? 0 };
 }
 
@@ -158,7 +160,13 @@ function sift(ranked, blind, same, prior) {
       : other ? [`the same subject in the same arrangement as ${
         other.card.id} (4rf): ${twin.get(`${other.card.id} ${x.card.id}`)}`]
         : [];
-    if (faults.length) below.push({ id: x.card.id, faults });
+    // the ranker's own words on it, beside what code holds
+    const said = mark < PASS || !other ? x.scores?.why
+      : twin.get(`${other.card.id} ${x.card.id}`);
+    if (faults.length) {
+      below.push({ id: x.card.id, faults,
+        said: String(said ?? JSON.stringify(x.scores)) });
+    }
     else kept.push(x);
   }
   return { kept: kept.sort((a, b) => b.total - a.total), below };

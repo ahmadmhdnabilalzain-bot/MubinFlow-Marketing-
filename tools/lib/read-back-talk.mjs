@@ -27,7 +27,7 @@ const askedAgain = (task, why) => (why ? `${task}\n${dataOf({
  * { got, talks }, or {} when the reader gave no usable page. */
 export async function pageTalk(io, deps, state) {
   if (state.key !== io.key) Object.assign(state, { key: io.key,
-    talks: [], got: undefined });
+    talks: state.talks ?? [], got: undefined });
   const page = async (why) => {
     const got = parse((await deps.ask({ channel: 'read-back',
       actions: io.actions, seat: io.seat, system: io.system,
@@ -42,6 +42,7 @@ export async function pageTalk(io, deps, state) {
     codeFound: io.faults(state.got) });
   await seatTalk(state.talks, { id: `read-back/${io.key}`,
     channel: 'read-back', opener: ASKER, answerer: io.seat,
+    event: 'answerer',
     about: `Is this page the brief the client signed? ${io.task
       .slice(0, 500)}`, handed: 'The page is written.', shown, say: sayOf(deps),
     save: hold, again: async (words) => {

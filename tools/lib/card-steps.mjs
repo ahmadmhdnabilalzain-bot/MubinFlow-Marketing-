@@ -36,6 +36,8 @@ export const isCardStep = (order, step) => onCardPath(order)
 
 /** True when the step can read the answer to `q`. */
 function readable(q, text) {
+  // a dropped card's answer is prose, kept like any read one
+  if (q.channel === 'cards-drop') return Boolean(text?.trim());
   try {
     if (isRuleSystem(q.system)) {
       const got = jsonOf(text, 'the rule read');

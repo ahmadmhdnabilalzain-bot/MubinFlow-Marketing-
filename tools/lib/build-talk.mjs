@@ -8,10 +8,10 @@ import { seatModel } from './floor-run.mjs';
 import { readOrderFile as readOrder, writeOrderFile as writeOrder }
   from './hand-edit.mjs';
 import { ownerJudges } from './judge-by.mjs';
-import { readRuling, RULE_FORM } from './judge-talk.mjs';
+import { RULE_FORM } from './judge-talk.mjs';
 import { verdictOf } from './talk-seat.mjs';
 import { raiseNow } from './talk-seats.mjs';
-import { HAVE_ASK, settle } from './talks.mjs';
+import { RULE_ASK, HAVE_ASK, settle, unsettled } from './talks.mjs';
 import { withUsage } from './usage.mjs';
 
 export const OPENER = 'creative-director';
@@ -22,7 +22,7 @@ export const SIGNER = 'managing-director';
 const CHANNEL = 'build-compare';
 
 const RULE = 'Rule on this talk: the comparing seat and the answering seat '
-  + 'did not agree and no round is left.';
+  + 'did not agree and no round is left. ' + RULE_ASK;
 const CONCEPT = 'You signed the concept. The comparison of the built site '
   + 'faults the concept itself; its director answers. Say whether it is '
   + 'settled: answer one JSON object only: {"settled":true|false,'
@@ -39,8 +39,7 @@ function seatsOf({ file, jobNumber, deps }) {
     spend: readOrder(file).spend }, () => deps.ask({
     channel: CHANNEL, model: deps.model ?? seatModel(), step: 'talk',
     task }))).text;
-  return { say, rule: async (t) => readRuling(await say(t.ruler,
-    `${RULE}${RULE_FORM}\n${shown(t)}`)),
+  return { say, rule: (t) => say(t.ruler, `${RULE}${RULE_FORM}\n${shown(t)}`),
     have: (who, t) => say(who, `${HAVE}\n--- the ruling ---\n${t.answer}`) };
 }
 
@@ -48,7 +47,7 @@ function seatsOf({ file, jobNumber, deps }) {
  * of the seat on one build. */
 async function one(ctx, talks, save, { kind, to, build, entry }) {
   const open = talks.find((t) => t.channel === CHANNEL && t.to === to
-    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
+    && t.id.startsWith(`${kind}/`) && unsettled(t));
   const why = entry.blame[to];
   const verdict = { record: entry.record, settled: why === undefined,
     words: why ?? entry.holds };
@@ -85,7 +84,7 @@ export async function buildTalks(ctx, kind, entry) {
   const talks = order.talks ?? [];
   const save = () => writeOrder(ctx.file, { ...readOrder(ctx.file), talks });
   const waiting = talks.filter((t) => t.channel === CHANNEL
-    && t.id.startsWith(`${kind}/`) && t.state !== 'confirmed');
+    && t.id.startsWith(`${kind}/`) && unsettled(t));
   const seats = new Set([MAKER, ...Object.keys(entry.blame),
     ...waiting.map((t) => t.to)]);
   for (const to of seats) {

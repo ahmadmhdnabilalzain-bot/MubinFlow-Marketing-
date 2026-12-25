@@ -72,7 +72,7 @@ export function deps(list, answers = {}, held = false) {
     review: () => ({ score: 95, adjustments: [] }),
     adjust: () => planOf(), have: () => ({ confirmed: true,
       words: 'I have it and follow it.' }),
-    rule: () => ({ proceed: false, words: 'not good enough to build' }),
+    rule: () => ({ stands: false, words: 'not good enough to build' }),
     ...answers };
   const name = (task) => [['intent', 'Before any technique'],
     ['select', 'Choose by meaning'], ['plan', 'Plan the live 3D'],

@@ -17,6 +17,7 @@ import { readOrRepair } from './concept-repair.mjs';
 import { MODEL } from './concept-bench.mjs';
 import { withUsage } from './usage.mjs';
 import { EDITOR, sayBy, takeEdit } from './concept-edit-talk.mjs';
+import { answerBar } from './concept-bar-talk.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['page-layout', 'headline-hook'];
@@ -202,7 +203,7 @@ export const editTools = (deps, ctx, redo, spent) => ({ redo,
  * test sends the five back to the create pass once more (barRetries). */
 export async function runWire(deps, ctx, cfg, file) {
   const rounds = [];
-  let cost = 0; let reasons = null; let dirs = [];
+  let cost = 0; let reasons = null; let dirs = []; let v = null;
   for (let n = 0; n <= cfg.barRetries; n++) {
     const made = await create(deps, ctx, reasons);
     cost += made.costUsd;
@@ -217,7 +218,7 @@ export async function runWire(deps, ctx, cfg, file) {
       if (faults.length) return { ok: false, faults };
     }
     // judgeBy owner (4xe, 4xl): no blind judge ranks the five
-    const v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
+    v = ctx.ownerJudged ? { oursWins: null, setOrder: [],
       reasons: [], costUsd: 0 } : await bar(deps, ctx, dirs);
     cost += v.costUsd;
     const hand = dirs.map((d, i) => d.narrow === true ? i + 1 : 0)
@@ -229,6 +230,18 @@ export async function runWire(deps, ctx, cfg, file) {
     reasons = JSON.stringify(v.reasons);
   }
   const last = rounds.at(-1);
+  // what the judge narrowed is answered by its maker before it holds
+  const judged = await answerBar(ctx, dirs, narrowOf(v), v, file,
+    async (role, model, system, task) => {
+      const r = await withUsage({ actions: ACTIONS, job: ctx.job, role,
+        step: 'concept-talk', service: 'website', root: deps.jobsRoot },
+      () => (deps.ask ?? claudeAsk)({ model, system, task, step: 'review',
+        channel: 'concept-bar' }));
+      cost += r.costUsd ?? 0;
+      return r;
+    });
+  last.narrow = [...new Set([...dirs.map((d, i) => d.narrow === true
+    ? i + 1 : 0).filter(Boolean), ...judged])].sort();
   return { ok: true, directions: dirs, narrow: last.narrow, rounds,
     oursWins: last.oursWins, retried: rounds.length > 1, costUsd: cost,
     talks: file.talks };

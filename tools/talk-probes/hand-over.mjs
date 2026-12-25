@@ -8,7 +8,7 @@ import path from 'node:path';
 import { runHandOvers } from '../lib/hand-over.mjs';
 import { orderTalkProblems } from '../lib/talk-gate.mjs';
 import { directorSignOff } from '../lib/visual-flow-make.mjs';
-import { had } from '../lib/had-testkit.mjs';
+import { had, ruled } from '../lib/had-testkit.mjs';
 
 function order() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'hand-probe-'));
@@ -27,7 +27,7 @@ const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 
 /** `usable()`: what the reader says each time it reads. */
 const seats = (usable) => async (q) => {
-  if (q.task.includes('Rule on it')) return { text: 'Use it as it is.' };
+  if (q.task.includes('Rule on it')) return { text: ruled('Use it as it is.') };
   if (q.task.includes('"confirmed"')) return { text: had('I have it.') };
   if (q.task.includes('Answer the open')) return { text: 'For phones.' };
   return { text: JSON.stringify({ 'website-copy': { usable: usable(),
