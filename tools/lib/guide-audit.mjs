@@ -8,7 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { actionMap, ROOT } from "./actions.mjs";
 import { checkGuide, gateGuide, renderGuide } from "./web-guide.mjs";
-import { ruledStop, ruling, RULE_FORM } from "./judge-talk.mjs";
+import { readRuling, ruledStop, RULE_FORM } from "./judge-talk.mjs";
 import { fileTalks, received } from "./talk-seat.mjs";
 import { asFiller, CHEAP, keep, readGaps, readPage, sourcesFor, stored, WRITER }
   from "./action-gaps.mjs";
@@ -74,7 +74,7 @@ async function verdictTalk(id, first, guide, page, results, o) {
       const rules = step === "rule";
       const said = await o.ask({ channel, role, model: CHEAP, system: "",
         task: rules ? `${task}${RULE_FORM}` : task });
-      return rules ? ruling(said) : said;
+      return rules ? readRuling(said) : said;
     },
     redo: async (q) => {
       const said = await o.ask({ channel: "guide-research", model: WRITER,
