@@ -17,7 +17,9 @@ const chats: Record<string, unknown[]> = {
     envelope: { artifact: "client-brief", status: "signed-off", version,
       clientApproval: {} }, body: { goal: `goal v${version}` } } })),
 };
-const store = { list: async (_c: string, kind: string,
+const raised: { subject: string; kind: string; figures: string }[] = [];
+const store = { create: async (_c: string, _k: string, a: never) => {
+  raised.push(a); return { ok: true }; }, list: async (_c: string, kind: string,
   keep?: (r: never) => boolean) => ({ ok: true,
   records: (chats[kind] ?? []).filter((r) => !keep
     || keep((r as { record: never }).record)) }) } as never;
@@ -39,6 +41,14 @@ describe("what the ruler reads of the client", () => {
       .toContain("goal: more walk-ins");
     await expect(marketingClientWords(store, "other", {})).rejects
       .toThrow(/no form answers and no chat message.*account manager/);
+  });
+  it("tells the account manager where there are none", async () => {
+    raised.length = 0;
+    await expect(marketingClientWords(store, "nobody")).rejects.toThrow();
+    expect(raised).toHaveLength(1);
+    expect(raised[0]).toMatchObject({ kind: "talk-held",
+      owner: "account-manager", subject: "no words of client nobody" });
+    expect(raised[0]!.figures).toContain("no form answers");
   });
   it("is the newest brief the client signed, whole", async () => {
     expect(await marketingSignedBrief(store, "c1", "J1"))
