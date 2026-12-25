@@ -214,3 +214,26 @@ test('only a whole answer that is an ask is a question', () => {
   assert.equal(askedIn(`\`\`\`json\n${ask('gulf-reader')}\n\`\`\``).to,
     'gulf-reader');
 });
+
+test('ruled that the work stands, a side never has it: nothing goes on',
+  async () => {
+    const w = openTalkWorld();
+    let calls = 0;
+    await assert.rejects(w.run((c) => {
+      calls += 1;
+      if (calls > 40) throw new Error('the calls never end');
+      if (c.task.includes('You are above both')) {
+        return '{"stands":true,"words":"Keep the line."}';
+      }
+      if (c.task.includes('"confirmed"')) {
+        return c.agent === 'copywriter'
+          ? '{"confirmed":false,"words":"Which line?"}'
+          : '{"confirmed":true,"words":"I have it."}';
+      }
+      if (asked(c)) return ask('web-developer', 'Still unclear.');
+      if (c.agent === 'web-developer') return 'Forty.';
+      return ask('web-developer');
+    }), /not confirmed|ruled/);
+    assert.notEqual(w.talks()[0].state, 'confirmed');
+    assert.ok(calls <= 40, `${calls} paid calls`);
+  });
