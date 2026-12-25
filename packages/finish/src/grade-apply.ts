@@ -82,7 +82,9 @@ export async function gradeClip(r: GradeRequest): Promise<GradeAnswer> {
     + "this machine can read" };
   const lut = `lut3d=file='${quote(r.look)}':interp=tetrahedral`;
   // blend's opacity is the share of its first input: the graded one.
-  const graph = strength === 1 ? lut : `split[a][b];[b]${lut}[c];`
+  // Mixed in 16 bits: in 8, ffmpeg 8 rounds the mix low.
+  const graph = strength === 1 ? lut
+    : `format=gbrp16le,split[a][b];[b]${lut}[c];`
     + `[c][a]blend=all_mode=normal:all_opacity=${strength}`;
   const err = await ff(["-i", r.input, "-vf", chain(graph, END_709),
     ...ENCODE, r.out]);
