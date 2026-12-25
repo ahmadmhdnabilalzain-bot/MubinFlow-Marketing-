@@ -4,6 +4,7 @@
 // only: it never writes into the jobs folder.
 //   node tools/cost-report.mjs [--root jobs] [--repo .] [--json]
 //     [--out docs/cost/report-2026-12-20]   (writes .md and .json)
+import 'tsx';
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";

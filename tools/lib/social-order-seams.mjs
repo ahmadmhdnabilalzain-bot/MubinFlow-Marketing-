@@ -52,6 +52,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   stranger,
   // the seat asked for a talk's verdict, ruling and receipt: task → text
   talkSeat,
+  // who answers in an approval talk: (input, work) → words
+  talkAsk,
   // the client's standing wishes and the app's open lessons (4zh)
   wishFaults, wishSay, watchFor,
   // the buyer who reads the whole piece (4zd); likewise
@@ -72,6 +74,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     filesGiven, arabicGate, directAsk, seeScreens, lockSeat, designer,
     stranger, wishFaults, wishSay, watchFor, buyer, ideas, sorter, standIns,
     secondRead, root, talkSeat,
+    talkAsk,
   };
   // each part adds its own doors; a later part may use an earlier one
   Object.assign(k, contextDoors(k));

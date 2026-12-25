@@ -75,6 +75,7 @@ export async function copyTalk(record, next, io) {
   await settle(record.talks, {
     id: waiting?.id ?? `copy-review:${record.talks.length + 1}`,
     channel: 'copy-review', opener: DIRECTOR, answerer: WRITER,
+    spent: record.spent,
     about: JSON.stringify(record.open),
     answer: JSON.stringify(Object.keys(record.open).map((n) =>
       record.refused[n] ?? next[pick(next, n)])),

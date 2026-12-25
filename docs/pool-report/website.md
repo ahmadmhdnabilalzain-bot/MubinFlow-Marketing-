@@ -21,8 +21,8 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5548 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
-2026-12-23, 2026-12-24.
+Ingest journal: 5565 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24, 2026-12-25.
 
 ## What it includes
 
@@ -67,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121108 |
+| make | 473 KB | 121104 |
 | review | 299 KB | 76648 |
 | plan | 259 KB | 66396 |
 | study | 620 KB | 158638 |
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 416070 | 104018 |
+| stable door prefix (cached) | 416088 | 104022 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

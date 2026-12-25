@@ -80,9 +80,23 @@ const END = { reason: 'finished', turns: 2, costMicros: 4200,
 /** A scripted model: `script(request, helpers)` acts through the
  * request's dispatch, as a model's tool calls would. */
 export const session = (script) => ({ async run(r) {
-  await script(r);
+  await script({ ...r, dispatch: answered(r) });
   return END;
 } });
+
+/** A hand-in asked for the scripted agent's word on each document its
+ * task uses is sent again with its own sentence for each. */
+const answered = (r) => async (name, input) => {
+  const first = await r.dispatch(name, input);
+  const ask = /own sentence for (.+?): what you took/.exec(first.text);
+  if (!ask) return first;
+  const used = ask[1].split(', ').map((at) => {
+    const [artifact, version] = at.split('@');
+    return { ref: { artifact, version: Number(version) },
+      words: `I make my piece from what ${artifact} ${version} states.` };
+  });
+  return r.dispatch(name, { ...input, used });
+};
 
 /** A tool call; the host's answer as an object (its text if it is not
  * JSON, so a refusal is read, never lost). */
@@ -150,16 +164,25 @@ export function signs(client, artifact, decision = 'pass', version = 1,
         more = (p.output?.pages ?? 1) > page;
       }
     }
+    // as a real signer: it closes what its task names as its own, and
+    // `held`, each in its own words
+    const shut = [...new Set([...held, ...named(r)])];
     await call(r, 'signoff_decide', { client, ref, kind: 'sign-off',
-      // a return says of each earlier reason `held` whether it is settled
-      decision, ...(decision !== 'pass' && held.length
-        ? { closes: held.map((point) => ({ point, how: 'fixed' })) } : {}),
+      decision, ...(shut.length ? { closes: shut.map((point) => ({ point,
+        how: 'fixed', words: 'Seen in this version.' })) } : {}),
       openItems: decision === 'pass' ? held.map((point) => ({
         item: 'Carry on after the sign-off', owner: 'client-onboarding',
         point, due: today() }))
         : [{ item: 'Say who is asked', owner: 'client-onboarding' }] });
   });
 }
+
+/** The points the run's task names as the signer's own. */
+const named = (r) => {
+  const at = JSON.stringify(r.first ?? '')
+    .split('First close each of your own')[1] ?? '';
+  return [...at.matchAll(/\\?"([a-z]\d+-\d+): /g)].map((m) => m[1]);
+};
 
 /** The business read as a strategist's answer: `n` statements. */
 export const readText = (n = 5) => ['Ambition: the bakery Dubai asks '

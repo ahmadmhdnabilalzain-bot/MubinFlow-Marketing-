@@ -33,7 +33,8 @@ function run(answers: unknown[]) {
     capture: async (u) => files(u), now: () => "2026-12-17T12:00:00.000Z",
     shuffle: <T>(a: T[]) => [...a].reverse(),
     judge: async ({ task }) => { calls.push(task);
-      return { text: JSON.stringify(answers[calls.length - 1]),
+      return { text: JSON.stringify({ ...answers[calls.length - 1] as object,
+        words: "B is flatter." }),
         costUsd: 0.25, model: "claude-opus-5-5" }; } };
   const v = marketingFloorJudge(d, { job: "INT-claude-only",
     kind: "pictures", subject: "c1", round: 1, sector: "software",

@@ -1,5 +1,6 @@
 // Runs the real build-match step for the build-compare channel: the seat
 // compares the builder's page, a repair answers, the next look confirms.
+import 'tsx';
 import { counted } from './calls.mjs';
 import '../lib/open-hold-for-tests.mjs';
 import fs from 'node:fs';

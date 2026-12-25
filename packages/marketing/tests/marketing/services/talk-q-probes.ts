@@ -28,7 +28,9 @@ function adDoor(versions: string[], down = () => false) {
       text: { en: versions[Math.min(change ? ++n : n,
         versions.length - 1)]!, ar: "" } }],
     async (q) => ({ verdict: down() && n > 0 ? "failed"
-      : q.material.includes("best") ? "stop" : "clear", why: "read",
+      // the reader accepts a ruling it is shown; the history says "best"
+      : q.question.includes("have the ruling") ? "clear"
+        : q.material.includes("best") ? "stop" : "clear", why: "read",
     costMicros: 0 }), () => START), () => START);
   const talk = async () => (await a.records.get<{ talks: unknown[] }>(
     ADS_TALKS, `${ADS_CLIENT}/${ORDER}/${PLAN.id}`))!.talks[0];
@@ -54,7 +56,8 @@ async function chatOf(seq: boolean[]) {
     say: "Where are you based?" })).agent, watch: { notify: async () => {},
     read: async () => {
       const ok = seq[Math.min(n++, seq.length - 1)]!;
-      return { ok, lost: false, reason: ok ? "" : "it asks again" };
+      return { ok, lost: false, reason: ok ? "" : "it asks again",
+        words: "I have read it and this is my finding." };
     } } });
   await chat.start({ client: CLIENT, order: "o1", service: "website" });
   await chat.reply(CLIENT, "We fit kitchens.");

@@ -7,13 +7,14 @@ import {
 import { describe, expect, it } from "vitest";
 import {
   marketingConsultSteps, marketingOpenJob, marketingReadView,
-  marketingTalkHold,
+  marketingTalkHold, marketingToolHost,
 } from "../../../src/marketing";
 import {
   marketingEnsureTask,
 } from "../../../src/marketing/services/orchestrator-tasks";
 import {
-  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, walkAll, type M2aRig,
+  CLIENT, PERIOD, askAsClient, m2aRig, storeDoc, submission, walkAll,
+  type M2aRig,
 } from "./m2a-kit";
 
 const DOC = "creative-direction";
@@ -362,6 +363,13 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect(no.message).toContain(`${DOC}@1`);
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
   });
+  it("opens on an event, with no words put in either mouth", async () => {
+    const { r } = await open();
+    const t = await talkOf(r, "copywriter");
+    expect(t.turns!.map((x) => x.kind)).toEqual(["event"]);
+    expect(t.question).toBe(
+      `creative-director handed ${DOC}@1 to copywriter.`);
+  });
   it("keeps the receiver's sentence as the confirmation", async () => {
     const { r, h } = await open();
     expect((await finish(h)).ok).toBe(true);
@@ -397,6 +405,14 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect(done.ok, done.message).toBe(true);
     expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
   });
+  it("asks a submit too, which names no client", async () => {
+    const { r, h } = await open();
+    const no = (await h.host.call("artifact_submit",
+      submission("copy-deliverable", 1, "for-review"))) as Ans;
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain("used");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
   it("holds a patch that submits to the same rule", async () => {
     const { r, h } = await open();
     const no = await call(h.host, "artifact_patch", { artifact:
@@ -405,5 +421,140 @@ describe("hand-over: the receiver's own words, or no hand-in", () => {
     expect(no.ok).toBe(false);
     expect(no.message).toContain("used");
     expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+  it("asks a submit for the row, which names no client", async () => {
+    const { r, h } = await open();
+    const no = await h.host.call("artifact_submit",
+      submission("copy-deliverable", 1, "draft")) as Ans;
+    expect(no.ok).toBe(false);
+    expect(no.message).toContain("`used` your own sentence");
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+});
+
+describe("two tasks of one agent on one document", () => {
+  it("both hand in when they finish side by side", async () => {
+    const r = await held();
+    const a = await reading(r, "copywriter");
+    const b = await reading(r, "copywriter");
+    const got = await Promise.all([finish(a),
+      finish(b, [row(1, "I take its promise for the post.")])]);
+    expect(got.map((x) => x.message ?? "")).toEqual(["", ""]);
+    expect(got.map((x) => x.ok)).toEqual([true, true]);
+    expect((await talkOf(r, "copywriter")).state).toBe("confirmed");
+  });
+});
+
+describe("a doubt beside a sister task of the same agent", () => {
+  const wrong = (words: string) => [row(1, words, { wrong: true })];
+  const plain = [row(1, "I take its promise for the post.")];
+  const sisters = async () => {
+    const r = await held();
+    return { r, a: await reading(r, "copywriter"),
+      b: await reading(r, "copywriter") };
+  };
+
+  it("two doubts side by side: one goes up, the other is told what to do",
+    async () => {
+      const { a, b } = await sisters();
+      const got = await Promise.all([finish(a, wrong("The budget is off.")),
+        finish(b, wrong("The audience is off."))]);
+      const said = got.map((x) => x.message).sort();
+      expect(said[0]).toMatch(/you have questioned|hand in again/);
+      expect(said[1]).toContain("went to the maker");
+    });
+
+  const taskState = async (r: M2aRig, id: string) => {
+    const t = await r.ports.store.get(CLIENT, "task", id);
+    return t.ok ? t.record.state : t.message;
+  };
+  const move = async (r: M2aRig, id: string, who: string, tool: string,
+    more: object) => (await moveOf(r, id, who)).host.call(tool as never,
+      { client: CLIENT, ...more } as never) as Promise<Ans>;
+  /** A doubts, B hands in beside it. */
+  const doubted = async () => {
+    const s = await sisters();
+    const got = await Promise.all([
+      finish(s.a, wrong("The budget is off.")), finish(s.b, plain)]);
+    return { ...s, got, id: (await talkOf(s.r, "copywriter")).id };
+  };
+
+  it("holds the sister until the talk is confirmed", async () => {
+    const { r, b, got, id } = await doubted();
+    expect(got[1]!.ok).toBe(false);
+    expect(got[1]!.message).toContain("another task of yours");
+    expect(await taskState(r, b.task.id)).toBe("blocked");
+    expect((await move(r, id, MAKER, "consult_answer",
+      { consult: id, answer: "It is the order's budget." })).ok).toBe(true);
+    expect((await finish(b, plain)).ok).toBe(false);
+    expect((await move(r, id, "copywriter", "talk_close", { talk: id,
+      settled: true, words: "I use that budget." })).ok).toBe(true);
+    expect(await taskState(r, b.task.id)).toBe("queued");
+    const done = await finish(b, plain);
+    expect(done.message ?? "").toBe("");
+  });
+
+  it("still holds after a ruling a side has not confirmed", async () => {
+    const { r, b, id } = await doubted();
+    for (let n = 1; n <= 3; n += 1) {
+      await move(r, id, MAKER, "consult_answer",
+        { consult: id, answer: `Answer ${n}.` });
+      if (n < 3) {
+        await move(r, id, "copywriter", "talk_close",
+          { talk: id, settled: false, words: `Not yet ${n}.` });
+      }
+    }
+    const up = await talkOf(r, "copywriter");
+    expect(up.ruler).toBeDefined();
+    await move(r, id, up.ruler!, "consult_answer",
+      { consult: id, answer: "The order's budget stands." });
+    expect((await move(r, id, "copywriter", "talk_close",
+      { talk: id, settled: false, words: "No." })).ok).toBe(false);
+    expect((await finish(b, plain)).ok).toBe(false);
+    expect(await taskState(r, b.task.id)).toBe("blocked");
+  });
+
+  it("a doubt from another process, while the piece is filed, is not "
+    + "lost", async () => {
+    const { r, a, b } = await sisters();
+    const own = r.ports.store;
+    let late: Ans | undefined;
+    // b's process: its own store object over the same records. a's doubt
+    // arrives from the first process just after b's task is filed.
+    const store = { ...own, transaction: async (c: string,
+      fn: (tx: any) => Promise<any>) => {
+      let filed = false;
+      const out = await own.transaction(c, (tx: any) => fn({ ...tx,
+        replace: (...x: any[]) => {
+          filed ||= x[1] === "task";
+          return tx.replace(...x);
+        } }) as never);
+      if (filed && !late) late = await finish(a, wrong("Off."));
+      return out;
+    } };
+    const host = marketingToolHost({ ...r.ports, store: store as never },
+      r.flagger, {}).forRun({ client: CLIENT, agent: "copywriter" as never,
+      task: b.task as never, step: { kind: "start",
+        artifact: b.task.artifact, version: 1, by: "copywriter" } as never });
+    const got = await finish({ task: b.task, host: host as never }, plain);
+    expect(got.message ?? "").toBe("");
+    expect(late!.message).toContain("`consult`");
+  });
+
+  it("leaves the talk open when the work is not filed", async () => {
+    const { r, a } = await sisters();
+    const no = await call(a.host, "artifact_patch", { artifact:
+      "copy-deliverable", then: "submit", as: "draft", used: plain,
+      patches: [{ path: "body.x", value: 1 }] });
+    expect(no.ok).toBe(false);
+    expect((await talkOf(r, "copywriter")).state).toBe("answered");
+  });
+
+  it("a doubt after the sister confirmed is never dropped", async () => {
+    const { a, b } = await sisters();
+    expect((await finish(a, plain)).ok).toBe(true);
+    const got = await finish(b, wrong("The budget is off."));
+    expect(got.ok).toBe(false);
+    expect(got.message).toContain("`consult`");
   });
 });

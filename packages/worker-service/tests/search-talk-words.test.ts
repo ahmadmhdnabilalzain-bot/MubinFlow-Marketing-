@@ -1,0 +1,65 @@
+// A talk of the search order is answered and closed only by a seat's
+// own words: an empty one is asked for again, and nothing the code
+// wrote stands in for it.
+import { describe, expect, it } from "vitest";
+import { holdOldReturn, seniorApproval } from "../src/search-talk";
+
+const SET = { items: [{ id: "a" }], arabicShown: false };
+const RULES = { seat: "senior-seat" };
+const order = (more = {}) => ({ id: "o1", client: "c1", done: [],
+  set: structuredClone(SET), ...more }) as never as {
+  talks?: { state: string; answer?: string;
+    turns?: { kind: string; text: string }[] }[] };
+
+/** Returns the set, then approves with `notes` in turn. */
+function ports(notes: string[][], coded = false) {
+  let asked = 0;
+  const approve = async (_s: unknown, seat: string) => {
+    asked += 1;
+    return asked === 1
+      ? { seat, verdict: "returned", at: "", notes: ["mend the title"] }
+      : { seat, verdict: "approved", at: "", notes: notes.shift() ?? [],
+        ...(coded ? { coded: true } : {}) };
+  };
+  return { approve, answer: async () => ({ words: "Mended.", drop: [] }),
+    asked: () => asked };
+}
+const run = (o: object, p: object) => seniorApproval(o as never,
+  p as never, "2026-12-25T00:00:00Z", RULES as never);
+const confirmed = (o: ReturnType<typeof order>) =>
+  o.talks![0]!.turns!.filter((t) => t.kind === "confirm");
+
+describe("the search talk holds only a seat's own words", () => {
+  it("asks again for a pass with no words", async () => {
+    const o = order(), p = ports([[], ["Title is right now."]]);
+    await run(o, p);
+    expect(p.asked()).toBe(3);
+    expect(confirmed(o).map((t) => t.text))
+      .toEqual(["Title is right now."]);
+  });
+  it("stays unconfirmed when none come", async () => {
+    const o = order(), p = ports([[], [" "]]);
+    await expect(run(o, p)).rejects.toThrow(/no words of its own/);
+    expect(o.talks![0]!.state).toBe("answered");
+    expect(confirmed(o)).toEqual([]);
+  });
+  it("is not closed by a coded gate", async () => {
+    const o = order(), p = ports([["coded gate"], ["coded gate"]], true);
+    await expect(run(o, p)).rejects.toThrow(/no words of its own/);
+    expect(o.talks![0]!.state).toBe("answered");
+  });
+  it("asks the maker again for an empty answer", async () => {
+    const o = order(), p = ports([["Right."]]);
+    let n = 0;
+    await run(o, { ...p, answer: async () => ({
+      words: (n += 1) === 1 ? "" : "Mended.", drop: [] }) });
+    expect(n).toBe(2);
+    expect(o.talks![0]!.answer).toBe("Mended.");
+  });
+  it("writes no answer for an old return", () => {
+    const o = order({ returns: 1 });
+    holdOldReturn(o as never, RULES as never, "2026-12-25T00:00:00Z");
+    expect(o.talks![0]).toMatchObject({ state: "open" });
+    expect(o.talks![0]!.answer).toBeUndefined();
+  });
+});

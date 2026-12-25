@@ -1,6 +1,7 @@
 // Runs the real create and edit passes of the concept wire
 // (concept-edit): the director reads what the editor changed and takes
 // it, or never does and the seat above rules. The seats are stand-ins.
+import 'tsx';
 import { counted } from './calls.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -42,7 +43,7 @@ async function run(takes) {
     facts: {} };
   try {
     return await runWire({ ask: counted(ask), jobsRoot: root }, ctx,
-      { directorLed: false, barRetries: 0 });
+      { directorLed: false, barRetries: 0 }, { talks: [] });
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 }
 

@@ -224,6 +224,9 @@ export {
   type FloorPrices as MarketingFloorPrices,
 } from "./floor-guide-guard";
 export {
+  floorTalkCalls as marketingFloorTalkCalls,
+} from "./floor-guide-talk-cost";
+export {
   marketingFloorPreflight, marketingFloorReceiptProblems,
   marketingFloorWriteReceipt, type FloorPreflight as MarketingFloorPreflight,
   type FloorPreflightIn as MarketingFloorPreflightIn,

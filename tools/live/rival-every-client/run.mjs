@@ -3,6 +3,7 @@
 // then one changes its service. Search and pages are stand-ins (no
 // network, no paid call); the scan, the file and the sheet are the real
 // code. Run: node --import tsx tools/live/rival-every-client/run.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

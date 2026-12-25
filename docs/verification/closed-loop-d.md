@@ -49,32 +49,95 @@ talk g-speed answered: web-developer ask | creative-director answer |
   web-developer confirm
 ```
 
-## team-queue
+## team-queue, and the cost shown
 
-Real host (PostgreSQL in process) and the real `team-decide` runner
-step. The matter's seat is the operations manager; the account manager
-decides. The delivery line is `marketingTalkHold`, the check that both
-delivery paths call; no order was built for this walk.
+25 December 2026, unpaid. The real host and the real `team-decide` step;
+the seats are scripted stand-ins. The matter opens as an event, because
+the queue's code recorded it; a talk quotes only the seats' own words. A
+silent seat, or one that will not confirm a ruling, leaves its talk open
+and delivery held; the team is told once and the client nothing.
 
 ```
-## team-queue: confirmed
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not held
-turn 2: seats asked: account-manager, operations-manager
-turn 2: delivery: not held
-talk confirmed: operations-manager ask: read-back-waiting: the read-back page
-  is not made | account-manager answer: left to clear by itself: it clears
-  when made | operations-manager confirm: that settles it
-## team-queue: confirmation withheld
-turn 1: seats asked: account-manager, operations-manager
-turn 1: delivery: not delivered: 1 talk(s) not confirmed:
-  9eb055ba-a12f-4ffe-8911-35f7c7b2b3aa (operations-manager with
-  account-manager, waits for operations-manager)
-turn 2: seats asked: account-manager, operations-manager, operations-manager
-turn 2: delivery: not delivered: 1 talk(s) not confirmed:
-  9eb055ba-a12f-4ffe-8911-35f7c7b2b3aa (operations-manager with
-  account-manager, waits for operations-manager)
-talk answered: operations-manager ask: read-back-waiting: the read-back page
-  is not made | account-manager answer: left to clear by itself: it clears
-  when made
+## the opener is silent for ten turns
+turn 1: asked account-manager, operations-manager | delivery HELD | team told
+  0 | to client 0
+turn 2: asked operations-manager | delivery HELD | team told 0 | to client 0
+turn 3: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 4: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 5: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 6: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 7: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 8: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 9: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 10: asked operations-manager | delivery HELD | team told 1 | to client 0
+turn 11: asked operations-manager | delivery not held | team told 1 | to
+  client 0
+talk confirmed: account-manager event | account-manager answer |
+  account-manager event | operations-manager confirm
+## neither senior seat settles it at first
+turn 1: asked account-manager, managing-director, managing-director | delivery
+  HELD | team told 1 | to client 0
+turn 2: asked managing-director, operations-manager | delivery not held | team
+  told 1 | to client 0
+talk confirmed: managing-director event | managing-director event |
+  managing-director answer | managing-director event | operations-manager
+  confirm
+## the opener refuses a ruling until turn five
+turn 1: asked account-manager, operations-manager, account-manager,
+  operations-manager, account-manager, operations-manager, managing-director,
+  operations-manager (ruled), account-manager (ruled), operations-manager
+  (ruled) | delivery HELD | team told 0 | to client 0
+turn 2: asked operations-manager (ruled) | delivery HELD | team told 0 | to
+  client 0
+turn 3: asked operations-manager (ruled) | delivery HELD | team told 1 | to
+  client 0
+turn 4: asked operations-manager (ruled) | delivery HELD | team told 1 | to
+  client 0
+turn 5: asked operations-manager (ruled) | delivery not held | team told 1 |
+  to client 0
+talk confirmed: account-manager event | account-manager answer |
+  account-manager event | operations-manager again | account-manager answer |
+  account-manager event | operations-manager again | account-manager answer |
+  account-manager event | operations-manager again | managing-director ruling
+  | managing-director event | account-manager confirm | operations-manager
+  confirm
 ```
+
+The real floor-guidelines step, scripted seats: each turn holds the
+seat's own sentence; keep or drop is told to the seats, not written into
+the ruler's words.
+
+```
+set accepted; talk confirmed
+web-developer ask: vague: it names no number a gate can read; vague: it names
+  no number a gate can read
+creative-director answer: I named the number the gate reads.
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
+creative-director answer: I named the number the gate reads.
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
+creative-director answer: I named the number the gate reads.
+web-developer again: vague: it names no number a gate can read; vague: it
+  names no number a gate can read
+managing-director ruling: as shown
+web-developer confirm: I have the ruling on general-speed.
+creative-director confirm: I have the ruling on general-speed.
+```
+
+The real preflight, which makes no call
+(`node --import tsx tools/floor-guidelines.mjs --preflight --job
+INT-floor-d`), before and after the talks' calls were counted:
+
+```
+before: worst case USD 27.98 in all; the checker's calls alone USD 22.20
+after:  worst case USD 54.82 in all; the checker's calls alone USD 40.04
+PREFLIGHT passed
+```
+
+The figure is a ceiling: it takes 100 talks, the most one revision can
+change, ruled in each of the two rounds where a talk can go up.
+
+The managing director's ruling seat passes the door, with a stand-in
+model, for each of the five services sold at launch, and is refused with
+none (`packages/runner/tests/floor-seats.test.ts`).

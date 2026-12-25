@@ -2,10 +2,11 @@
 // above both rules, both confirm, and the talk is in the store, so a
 // stopped run is taken up where it stood.
 import { describe, expect, it } from "vitest";
-import { marketingFixture, marketingGateActions }
+import { marketingFixture, marketingGateActions, marketingTalkHold }
   from "@payroll/marketing/marketing";
 import { hostGate } from "../src/gate";
-import { freshDb, host, CLIENT, START } from "./kit";
+import { gateTalksStep } from "../src/gate-talks-step";
+import { freshDb, hand, host, CLIENT, START } from "./kit";
 
 const ID = "6c0b5c58-0a1d-4c1e-8f3a-222222222222";
 const AID = "7d0b5c58-0a1d-4c1e-8f3a-333333333333";
@@ -25,7 +26,8 @@ function session(said: string[], stop?: { at: string }) {
         throw new Error("the run stopped");
       }
       said.push(seat);
-      await r.dispatch("submit_words", { words: `${seat} has said it.` });
+      await r.dispatch("submit_words", { words: `${seat} has said it.`,
+        ...(r.system.includes("Set confirmed") ? { confirmed: true } : {}) });
       return USE;
     }
     const f = [{ line: 1, span: "مرحباً", problem: "stiff", fix: "f",
@@ -33,14 +35,15 @@ function session(said: string[], stop?: { at: string }) {
     await r.dispatch(reader === "compare" ? "submit_comparison"
       : "submit_reading", reader === "compare"
       ? { drift: false, points: [] } : reader === "back-translation"
-        ? { verdict: "failed", findings: f, english: ["Welcome"] }
-        : { verdict: "failed", findings: f });
+        ? { verdict: "failed", words: "Stiff.", findings: f,
+          english: ["Welcome"] }
+        : { verdict: "failed", words: "Stiff.", findings: f });
     return USE;
   } };
 }
 
-async function world() {
-  const h = await host(await freshDb(), { session: session([]) });
+async function world(s: unknown = session([]), now = hand()) {
+  const h = await host(await freshDb(), { session: s as never, now });
   const post = { id: ID, client: CLIENT, platform: "x", kind: "text",
     builtFrom: [{ artifact: "client-brief", version: 1 }], media: [],
     words: LINE, dueAt: START, state: "ready", platformFields: {} };
@@ -53,9 +56,10 @@ async function world() {
 
 function run(h: Awaited<ReturnType<typeof world>>, s: unknown) {
   const g = hostGate({ session: s as never, model: "m",
-    store: h.ports.store });
+    store: h.ports.store, now: () => new Date(h.time.ms()) });
   return marketingGateActions(h.ports.store, CLIENT, [AID], { ...g,
-    ports: { ...g.ports, rewrite: async () => [`${LINE} دائماً`] } }, START);
+    ports: { ...g.ports, rewrite: async () => ({ lines: [`${LINE} دائماً`],
+      words: "I made the greeting warmer." }) } }, START);
 }
 
 async function talks(h: Awaited<ReturnType<typeof world>>) {
@@ -63,6 +67,13 @@ async function talks(h: Awaited<ReturnType<typeof world>>) {
     (t) => t.channel === "reader-panel");
   if (!l.ok) throw new Error(l.message);
   return l.records.map((r) => r.record);
+}
+
+/** There are talks, and each one is confirmed. */
+async function allConfirmed(h: Parameters<typeof talks>[0]) {
+  const states = (await talks(h)).map((t) => t.state);
+  expect(states.length).toBeGreaterThan(0);
+  expect(states).toEqual(states.map(() => "confirmed"));
 }
 
 describe("the host's gate when the panel never agrees", () => {
@@ -90,8 +101,23 @@ describe("the host's gate when the panel never agrees", () => {
     const cut = (await talks(h)).filter((t) => t.state !== "confirmed");
     expect(cut.length).toBeGreaterThan(0);
     await run(h, s);
-    expect((await talks(h)).every((t) => t.state === "confirmed")).toBe(true);
+    await allConfirmed(h);
     expect(said.filter((x) => x === "creative-director")).toHaveLength(3);
     await h.close();
   });
+  it("is finished by the runner though the piece is never gated again",
+    async () => {
+      const said: string[] = [];
+      const s = session(said, { at: "creative-director" });
+      const clock = hand();
+      const h = await world(s, clock);
+      await run(h, s).catch(() => undefined);
+      const hold = () => marketingTalkHold(h.ports.store, CLIENT);
+      expect(await hold()).toContain("not delivered");
+      clock.add(31 * 60_000);
+      await gateTalksStep(h).run();
+      await allConfirmed(h);
+      expect(await hold()).toBeNull();
+      await h.close();
+    });
 });

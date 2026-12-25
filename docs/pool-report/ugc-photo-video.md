@@ -22,8 +22,8 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 922 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 923 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24, 2026-12-25.
 
 ## What it includes
 
@@ -32,7 +32,7 @@ Ingest journal: 922 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 201 KB |
-| craft | 1495 | 9936 KB |
+| craft | 1495 | 9935 KB |
 | taste | 41 | 131 KB |
 | studies | 966 | 5306 KB |
 | review-bar | 268 | 1453 KB |
@@ -68,7 +68,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 359 KB | 91966 |
+| make | 359 KB | 91962 |
 | review | 215 KB | 54916 |
 | plan | 178 KB | 45629 |
 | study | 301 KB | 77112 |
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 358619 | 89655 |
+| stable door prefix (cached) | 358637 | 89659 |
 | pack list after it | 462 | 116 |
 
 By size, 92.9 per cent of a call is the stable prefix, which a warm call reads

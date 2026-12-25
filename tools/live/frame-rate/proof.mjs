@@ -2,6 +2,7 @@
 // and the library's own looks: film assembly, website clip, loop and a
 // running real-time scene. `node --import tsx tools/live/frame-rate/
 // proof.mjs <out dir>` prints the measured rows as JSON.
+import 'tsx';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import http from 'node:http';

@@ -5,6 +5,7 @@
 // Capped (USD 0.50); no picture (4tr). With the review held it stops at
 // the draft and says "review held (4ts)"; the loop record is printed.
 //   NODE_USE_ENV_PROXY=1 node --import tsx tools/social-order-live.mjs
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

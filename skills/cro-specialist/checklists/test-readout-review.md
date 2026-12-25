@@ -1,7 +1,7 @@
 # Checklist: review a test read-out
 
 Use when reviewing your own or another agent's result before a ship
-decision. Record a review only for a task the host gives you; after two
+decision. Record a review only for a task the host gives you; after three
 returns the signer decides alone. Fail any item and the result is not
 accepted. If the test
 changed a form, also open [form design evidence](

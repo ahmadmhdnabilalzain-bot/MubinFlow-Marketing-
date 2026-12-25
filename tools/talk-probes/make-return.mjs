@@ -3,7 +3,9 @@
 // times, the seat above signs and the account manager is never content.
 // The sessions are scripted and act through the real tool host and store
 // (nothing paid).
+import 'tsx';
 import { counted } from './calls.mjs';
+import { BAKERY_AR } from '../fixtures/talk-probe-samples.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { makeDispatch, recordProblems }
@@ -40,7 +42,7 @@ async function run(name, steps) {
   console.log = () => {};
   try {
     const file = openOrder(w.dir);
-    const opts = { 'job-number': w.job, 'name-ar': 'مخبز الصباح' };
+    const opts = { 'job-number': w.job, 'name-ar': BAKERY_AR };
     await make(file, 'business-read', opts, inOrder(
       writesRead(readText()), says('VERDICT: approved\nSCORE: 95/100\nOk.')));
     await make(file, 'client-brief', opts, inOrder(...steps(read(file))));

@@ -9,6 +9,6 @@ export const MarketingUsedRows = z.array(z.strictObject({
   ref: MarketingRef,
   words: text(1, 300),
   wrong: z.boolean().optional(),
-// bound: the documents one task can use
+  // bound: guard: the documents one task can use
 })).max(40).optional();
 export type MarketingUsedRows = z.infer<typeof MarketingUsedRows>;

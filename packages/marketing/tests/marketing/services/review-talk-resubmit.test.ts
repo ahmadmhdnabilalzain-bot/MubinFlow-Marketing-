@@ -57,7 +57,8 @@ describe("a returned document sent in again as a draft", () => {
     expect(said(ASK(await again.host.call("review_record", {
       client: CLIENT, ref: ref(3), note: "Position.",
       touches: ["strengths"], points: [],
-      closes: [{ point: "p-b", how: "fixed" }] })))).toBe("");
+      closes: [{ point: "p-b", how: "fixed",
+        words: "Seen in this version." }] })))).toBe("");
     for (const other of ROW.reviewers.slice(1)) {
       const x = await runFor(r, other, "review", ART, 3);
       expect(said(ASK(await x.host.call("review_record", {
@@ -67,7 +68,8 @@ describe("a returned document sent in again as a draft", () => {
     const sign = await runFor(r, "managing-director", "sign-off", ART, 3);
     expect(said(ASK(await sign.host.call("signoff_decide", {
       client: CLIENT, ref: ref(3), kind: "sign-off", decision: "pass",
-      openItems: [], closes: [{ point: "s1-1", how: "fixed" }] }))))
+      openItems: [], closes: [{ point: "s1-1", how: "fixed",
+        words: "Seen in this version." }] }))))
       .toBe("");
     expect(await marketingTalkHold(r.ports.store, CLIENT)).toBeNull();
   });

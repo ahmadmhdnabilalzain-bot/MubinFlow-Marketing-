@@ -4,6 +4,7 @@
 // order; only the paid ports are faked. Nothing is spent or published.
 //   node --import tsx tools/social-order-rehearsal.mjs [--file]
 // `--file` writes the run to docs/verification/.
+import 'tsx';
 import './lib/ts-load.mjs';
 import fs from 'node:fs';
 import path from 'node:path';

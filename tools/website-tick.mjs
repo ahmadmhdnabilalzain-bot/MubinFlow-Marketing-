@@ -3,6 +3,7 @@
 // the client messages it would queue. Never writes under the folder
 // it is given (it works on a temp copy).
 //   node --import tsx tools/website-tick.mjs <order-folder> [client]
+import 'tsx';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';

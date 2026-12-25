@@ -24,7 +24,7 @@ import type { MakeAttempt } from "./make-attempts";
 import { marketingToolFilm } from "./toolhost-make-film";
 import { marketingToolJudge } from "./toolhost-make-judge";
 import {
-  marketingAttemptAnswered, marketingAttemptTalkTask,
+  marketingAttemptAnswered, marketingAttemptOwes, marketingAttemptTalkTask,
 } from "./talks-n";
 import {
   firstShotGate, proposeCause, recordShot, secondAttemptGate, settleShot,
@@ -69,6 +69,10 @@ export async function marketingToolMake(env: MarketingToolEnv,
   const plan = await loadPlan(env, i);
   if (!("view" in plan)) return plan;
   if (i.act === "film") return marketingToolFilm(env, i, plan.view);
+  // a further attempt answers an open refusal: nothing is paid without
+  // the maker's own words to the reviewer
+  const owes = i.act === "make" ? await marketingAttemptOwes(env, i) : null;
+  if (owes) return marketingToolNo("bad-input", owes);
   return i.act === "judge" ? marketingToolJudge(env, i)
     : make(env, i, plan.view);
 }
@@ -307,7 +311,7 @@ async function looked(c: Ctx, row: MakeAttempt):
     "output-fault");
   const done: MakeAttempt = { ...row, looked: look.looked };
   await attempts.update(done);
-  await marketingAttemptAnswered(env, done);
+  await marketingAttemptAnswered(env, done, c.i.words);
   const a = await marketingAuditMove(env.ports, env.run.client,
     env.run.agent, ["make", row.key]);
   if (!a.ok) return marketingToolNo("store-failed", a.message);

@@ -1,5 +1,6 @@
 // Runs the real direction of the campaign (makeDirections): the creative
 // director's three directions reach the writer, who confirms them.
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

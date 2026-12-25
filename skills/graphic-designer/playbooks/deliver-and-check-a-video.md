@@ -49,7 +49,7 @@ report among them; the claims log of the `copy-deliverable`. Template:
 8. Send to the reviewers the catalogue names (`social-media-manager`,
    `arabic-editor`, `gulf-reader`, `quality-reviewer`), then to the
    `creative-director`, who signs, scores the piece and records it in
-   a `review-decision`. After two returns the signer decides alone.
+   a `review-decision`. After three returns the signer decides alone.
 
 ## Decision points
 

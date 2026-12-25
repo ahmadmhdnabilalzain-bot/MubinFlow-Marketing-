@@ -8,6 +8,7 @@
 // `unreadable`: the content choice is left out instead, so the client's
 // records cannot be read and it is never walked.
 // Output: docs/verification/scope-alert.txt or unreadable-alert.txt.
+import 'tsx';
 import { execFileSync, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';

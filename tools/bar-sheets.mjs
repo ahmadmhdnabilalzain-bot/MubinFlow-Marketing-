@@ -4,6 +4,7 @@
 //   node tools/bar-sheets.mjs <row id> [out folder]
 // The folder (or MF_BAR_FRAMES) is what `bar-compare` reads. It starts
 // the store's machine, which costs money while it runs.
+import 'tsx';
 import { barData, barRoot } from './lib/sector-bar.mjs';
 import { studiesOf } from './lib/sector-bar-studies.mjs';
 import { fetchSheets } from './lib/sector-bar-sheets.mjs';

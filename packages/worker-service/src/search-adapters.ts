@@ -93,7 +93,7 @@ export function siteAuditPort(opts: Partial<AuditOptions> = {}) {
 export const gateApprover = () => async (set: Parameters<
   SearchJobPorts["approve"]>[0], seat: string) => {
   const bad = setProblems(set);
-  return { seat, verdict: bad.length === 0 ? "approved" as const
+  return { seat, coded: true, verdict: bad.length === 0 ? "approved" as const
     : "returned" as const, at: "", notes: bad.length === 0
     ? ["coded gate; the seat's own run is held (4sm)"] : bad };
 };

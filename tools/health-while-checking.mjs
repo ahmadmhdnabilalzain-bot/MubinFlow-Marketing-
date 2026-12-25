@@ -5,6 +5,7 @@
 // Arabic word check (CAMeL) runs: two checks are asked for at once, as
 // two orders would, and health is asked every 200 ms until both end.
 // Its output is filed in docs/verification/health-while-checking.txt.
+import 'tsx';
 import fs from 'node:fs';
 import path from 'node:path';
 import { gatedFetch } from './lib/usage.mjs';

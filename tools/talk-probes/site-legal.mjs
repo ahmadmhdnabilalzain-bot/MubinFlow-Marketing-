@@ -1,5 +1,8 @@
 // Runs the real legalChanges for the site-legal channel: the Arabic
 // editor's proposed edit, read by the writer of the copy.
+import { LEGAL_CUT as CUT, LEGAL_GONE as GONE }
+  from '../fixtures/talk-probe-samples.mjs';
+import 'tsx';
 import { counted } from './calls.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,10 +11,8 @@ import path from 'node:path';
 import { legalChanges } from '../lib/site-legal-offer.mjs';
 import { siteTalkProblems } from '../lib/site-talk.mjs';
 
-const GONE = 'يحفظه Flow - Clinics و Flow - Brokers.';
 const facts = { legal: { terms: { ar: GONE } }, live: ['Flow - Brokers'],
   products: [], offerWords: 'Brokerage work.' };
-const CUT = 'يحفظه و Flow - Brokers.';
 
 const seat = (read) => async ({ step, task }) => {
   if (step === 'talk-legal-read') return JSON.stringify(read(JSON

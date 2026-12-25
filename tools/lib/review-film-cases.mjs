@@ -2,6 +2,7 @@
 // seat sends a film back; the writer's new film fails its first make;
 // the render's refusal goes back to the writer (as in the first make)
 // and the piece does not carry the error. Fake doors; nothing is sent.
+import { standInTalk } from './social-talk-standin.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -31,7 +32,7 @@ const ports = () => { const p = fakePorts(log.calls);
   return { ...p, shot: async (a) => { if (phase === 'rework' && !failed) {
     failed += 1; throw new Error('fal refused the shot'); }
   return p.shot(a); } }; };
-const seams = socialSeams({ arabicGate: standInArabic,
+const seams = socialSeams({ arabicGate: standInArabic, talkAsk: standInTalk,
   agents, base, platform: 'instagram',
   pictures: async () => ({ bytes: standInPng(), standIn: true }),
   jobsRoot: path.join(base, 'jobs'), job: 'INT-social-rvseat',

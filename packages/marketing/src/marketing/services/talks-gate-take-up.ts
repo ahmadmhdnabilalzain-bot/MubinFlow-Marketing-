@@ -1,0 +1,38 @@
+// The release gate's talks that a stopped run or a failed ruling left
+// open: after a while with no move, each goes up, is ruled and both
+// sides say they have it, so none holds a client's delivery for good.
+import {
+  marketingTalkForced, marketingTalkUp, type MarketingTalkSeats,
+} from "@payroll/engine/marketing";
+import type { MarketingStore } from "../ports";
+import { marketingStoreTalks } from "./talks-n";
+
+const GATE = ["reader-panel", "arabic-approve"];
+/** A talk this long without a move has no run working on it. */
+export const MARKETING_GATE_TALK_LEFT_MS = 30 * 60_000;
+
+/** How many were finished. One that fails is asked again next time. */
+export async function marketingGateTalksTakeUp(store: MarketingStore,
+  client: string, seats: MarketingTalkSeats, now: string):
+  Promise<number> {
+  const l = await store.list(client, "consult", (c) =>
+    GATE.includes(c.channel as string) && c.turns !== undefined
+    && c.state !== "confirmed" && Date.parse(now)
+      - Date.parse(c.turns.at(-1)!.at) >= MARKETING_GATE_TALK_LEFT_MS);
+  if (!l.ok) throw new Error(l.message);
+  const shelf = marketingStoreTalks(store, client);
+  let done = 0, failed = "";
+  for (const { record } of l.records) {
+    try {
+      const t = await shelf.get(record.id);
+      if (t === undefined) continue;
+      await shelf.put(await marketingTalkUp(marketingTalkForced(t), seats,
+        () => now, shelf.put));
+      done += 1;
+    } catch (x) {
+      failed = `${record.id}: ${String(x)}`;
+    }
+  }
+  if (failed) throw new Error(`a gate talk was not finished: ${failed}`);
+  return done;
+}

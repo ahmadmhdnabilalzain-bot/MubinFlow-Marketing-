@@ -11,7 +11,15 @@ export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
   const runs = [];
   // one piece judged n times is one verdict of its talk, not n rounds
   const { talks, seats, ...one } = deps;
-  const each = n === 1 ? deps : one;
+  // the runs carry no talk: the judge's words are read off its replies
+  const id = m.marketingFloorTalkId('visual', input.kind, input.subject);
+  let words;
+  const each = n === 1 ? deps : { ...one,
+    judge: async (x) => {
+      const r = await deps.judge(x);
+      words = m.marketingJudgeWords(r.text) ?? words;
+      return r;
+    } };
   for (let i = 0; i < n; i++) {
     const r = await m.marketingVisualJudge(
       { ...each, shuffle: shuffleFor(i) }, input);
@@ -25,7 +33,7 @@ export async function judgeRuns({ m, c, deps, input, shuffleFor, n, out }) {
     cd: input.cd });
   const verdict = gate.length > 0 ? { ...v, outcome: 'fail' } : v;
   const talk = await m.marketingFloorTalk({ talks, seats }, {
-    id: m.marketingFloorTalkId('visual', input.kind, input.subject),
+    id, words, made: input.words,
     maker: input.maker ?? (input.kind === 'page' ? 'web-developer'
       : 'graphic-designer'), version: input.version, at: verdict.at,
     open: verdict.outcome === 'pass' ? null : [...verdict.falls.map((f) =>

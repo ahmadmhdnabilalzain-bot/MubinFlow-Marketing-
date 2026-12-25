@@ -15,6 +15,7 @@ import {
   from "../ports";
 import { marketingTaskId, marketingResumedTodo, marketingTalkTodo }
   from "./orchestrator-todo";
+import { marketingHandOverFree } from "./talks-a-held";
 import { marketingToldCut } from "./told-cut";
 
 type Tx = Parameters<Parameters<MarketingStore["transaction"]>[1]>[0];
@@ -96,7 +97,7 @@ export async function marketingTalkHold(ops: MarketingStoreOps,
   const order = job === undefined ? of
     : got?.ok ? got.record.order : null;
   const l = await ops.list(client, "consult", (c) => c.turns !== undefined
-    && c.state !== "confirmed" && holds(c, job, order));
+    && c.state !== "confirmed" && !c.noHold && holds(c, job, order));
   if (!l.ok) return UNREAD;
   if (l.records.length === 0) return null;
   return "not delivered: " + l.records.length + " talk(s) not confirmed: "
@@ -117,6 +118,7 @@ async function moveTask(tx: Tx, t: MarketingTalk, who: Agent,
     artifact: "consult", version, key: t.id, todo,
     step: marketingIntakeTalk(t) ? MARKETING_TALK_TURN_STEP : "start",
     builtFrom: built, period: at.period, state: "queued",
+    ...(t.jobNumber === undefined ? {} : { jobNumber: t.jobNumber }),
     createdAt: at.now };
   const w = await tx.create(t.client, "task", task);
   return w.ok || w.code === "exists" ? id : null;
@@ -211,6 +213,10 @@ export async function marketingTalkFollow(tx: Tx, talk: MarketingTalk,
     else t.consultTask = id;
   }
   if (out(t)) await hold(tx, t, at.now);
+  if (t.channel === "hand-over" && t.state === "confirmed"
+    && !await marketingHandOverFree(tx, t)) {
+    return marketingRefuse("store-failed", "a held task did not go on");
+  }
   const w = await tx.replace(t.client, "consult", t, version);
   return w.ok ? null : marketingRefuse("store-failed", w.message);
 }

@@ -72,9 +72,15 @@ test('a row with no confirmation is refused', () => {
     `${bad.channels[0].id}: no confirm`));
 });
 
-test('only the live onboarding talk goes up before round three', () => {
+test('a row with no rounds says why', () => {
+  const bad = structuredClone(LIST);
+  delete bad.channels.find((r) => r.id === 'override').roundsWhy;
+  assert.ok(listFaults(bad, ROOT).includes('override: bad rounds'));
+});
+
+test('only two rows differ from three rounds, each by name', () => {
   assert.deepEqual(LIST.channels.filter((r) => r.rounds !== undefined)
-    .map((r) => [r.id, r.rounds]), [['intake-watch', 1]]);
+    .map((r) => [r.id, r.rounds]), [['override', 0], ['intake-watch', 1]]);
 });
 
 test('every channel on the list has its confirmation built', () => {

@@ -40,7 +40,9 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
     say.lost.shift();
     throw new Error("the run was lost");
   }
-  if (a.system.startsWith("Say in one line")) return "I have it.";
+  if (a.system.startsWith("Say in one line")) {
+    return '{"confirmed":true,"words":"I have it."}';
+  }
   if (a.system.includes("Rule on") || a.system.includes("Rule: your")) {
     return say.rule ?? '{"send":true,"words":"Send it.","drop":[]}';
   }
@@ -50,7 +52,9 @@ const answering = (say: Say, calls: string[]): Ask => async (a) => {
   if (a.role === "seo-specialist") return '{"words":"Done.","drop":[]}';
   const v = say.verdicts?.shift() ?? "OK";
   if (a.role === "account-manager") return v;
-  return JSON.stringify(v === "OK" ? { verdict: "approved", notes: [] }
+  // asked about a set it had returned, the senior says so in a note
+  const notes = a.task.includes('"said"') ? ["My points are settled."] : [];
+  return JSON.stringify(v === "OK" ? { verdict: "approved", notes }
     : { verdict: "returned", notes: [v] });
 };
 
@@ -159,9 +163,10 @@ describe("search-change-set", () => {
       delete s.o.stuck;
       s.calls.length = 0;
       await s.tick();
-      expect(s.calls[0]).toBe("performance-lead");
-      expect(s.o.talks?.[0]?.turns?.some((t) => t.kind === "confirm"))
-        .toBe(true);
+      // the code writes no answer: the maker answers, the senior confirms
+      expect(s.calls).toEqual(["seo-specialist", "performance-lead"]);
+      expect(s.o.talks?.[0]?.turns?.filter((t) => t.kind === "confirm")
+        .map((t) => t.by)).toEqual(["performance-lead"]);
     });
 });
 

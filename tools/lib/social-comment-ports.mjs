@@ -78,7 +78,8 @@ export function commentPorts({ records, profile = records, ask, briefOf,
     if (held) return held.reading;
     const key = `${client}/${order}/${createHash('sha256').update(words)
       .digest('hex').slice(0, 16)}`;
-    const talks = await records.get('comment-talks', key) ?? { talks: [] };
+    const talks = await records.get('comment-talks', key) ?? {};
+    talks.talks ??= [];
     const save = () => records.put('comment-talks', key, talks);
     return readComment({ model, comment: words, piece, service: 'social',
       told: await briefOf(client, order),

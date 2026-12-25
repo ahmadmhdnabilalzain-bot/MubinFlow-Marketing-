@@ -29,8 +29,6 @@ Nothing launches together today: sign-up offers one service
 
 ## What was run (free, nothing sent)
 
-- **`tools/approvals-scenario.mjs`**: 9 decisions filed, 0 by a person |
-  `approvals-scenario.txt`
 - **`tools/scheduler-scenario.mjs`**: exit 0, no person actor filed |
   `scheduler-scenario.txt`
 - **`tools/w-e2-scenario.mjs` (31 days)**: daily reminders, close on day 30 |
