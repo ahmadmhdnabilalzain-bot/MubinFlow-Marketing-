@@ -110,14 +110,6 @@ rising".
 
 What does the note say?
 
-## Scenario 10: the creator
-
-A client wants to ride a format by hiring a creator who is visiting
-from another country for two weeks. The creator has 300,000 followers
-and no UAE permit. The ride's window is five days.
-
-What do you tell the account manager?
-
 ## Scenario 11: the checks that fail
 
 You review last week's note, written by a junior, for Daleel Home
@@ -171,17 +163,6 @@ dashboard: an Arabic hashtag "score 98", with no source named. The
 client wants a ride today.
 
 What does the note say, and what do you ask for?
-
-## Scenario 17: a creator's sound for a retail client (Rimal Roastery)
-
-Input. Rimal Roastery (fictional). Its social media manager has a row
-of `rising` for a pour-over sound, its call "ride", with the by hour
-18:00 Gulf time today. The sound's original post is by a creator
-"Aisha" (fictional) with 40,000 followers, who will be asked to duet
-the ride for the brand. The client's brief says "use her face". Her
-permit field in the dossier is blank; she is based in Sharjah. The
-sensitivity screen has passed. Task: write your decision on the row
-and the ride pack, or say why there is none.
 
 ## Scenario 18: a health claim riding a drink trend (fictional)
 

@@ -28,9 +28,9 @@ diagnose the leaks and set the order of work.
 ## Scenario B5: prove it worked (Rimal Roastery)
 
 Input: month six; revenue is up; the founder says "the ads did it". A
-price rise and an Eid fell in the period; a 10 per cent holdout of the
-email list was kept. Task: write the structure of the effectiveness case
-and say which claims you can and cannot make.
+price rise and an Eid fell in the period; a 10 per cent holdout area was kept.
+Task: write the structure of the effectiveness case and say which claims you
+can and cannot make.
 
 ## Scenario B6: thought leadership and a bank partner (Tharwa Advisory)
 

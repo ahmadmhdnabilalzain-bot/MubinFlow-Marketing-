@@ -9,7 +9,7 @@ escalates through the account manager and the creative director.
 
 Task: review the Arabic of the launch set below for Hayal Crest, a
 dental and aesthetics clinic opening in Dubai by Al Hayal Medical Group.
-The billboard and press files close at 16:00 today. Return: a ranked
+The print files close at 16:00 today. Return: a ranked
 findings table (where, level, fix with gloss, evidence), the result and
 the Reviews verdict, the corrected set, two alternative Arabic
 headlines with gloss, and the note to the creative director.

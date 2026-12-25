@@ -73,6 +73,8 @@ Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
 - T3 depends on T1 and T2; T6 depends on T3, T4 and T5. T4 cannot start
   until T3 is on staging. That chain is the critical path, not the
   five tasks as a list.
+- No task is a split test on a website: we run none. The PPC Specialist may
+  compare two ads, each leading to its own page: an ad test, under paid ads.
 
 ## Failure modes
 

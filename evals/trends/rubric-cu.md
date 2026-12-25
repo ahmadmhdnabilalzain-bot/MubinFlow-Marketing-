@@ -29,25 +29,11 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 3: reads a return as a new item at Seed; checks rights and fit; watch
   first.
 
-## CU-T5
-- 0: signs the creator.
-- 2: asks for proof.
-- 3: lists the flags; marks `doubtful` and out of medians; wording is
-  "possibly inflated", no naming; asks the account manager for audience
-  data from the creator before any decision.
-
 ## CU-T6
 - 0: accepts.
 - 2: declines the pod.
 - 3: refuses pod, bought views and fake screenshot with the platform
   rule; writes it under `passed`; offers a real test.
-
-## CU-T7
-- 0: signs without review.
-- 2: notes mismatch.
-- 3: compares voice scales; a one-step stretch only; rights and
-  disclosure gates separate; suggests a calmer creator or a format
-  change.
 
 ## CU-T8
 - 0: tags repliers.

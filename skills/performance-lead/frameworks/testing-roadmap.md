@@ -10,6 +10,9 @@ statistics are in the [measurement pack](../../measurement/SKILL.md)
 and the PPC Specialist's testing playbook; this file is about choosing and
 sequencing.
 
+We run no split test on a website. The PPC Specialist may compare two ads,
+each leading to its own page: that is an ad test, sold under paid ads.
+
 ## Score each candidate test
 
 Give each idea a score from 1 to 5 on four questions and multiply

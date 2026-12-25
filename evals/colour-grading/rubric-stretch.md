@@ -72,36 +72,6 @@ who disagree answered with a record, not an average.
   - records MST, readings before and after, window size, move in points,
     reason and who asked in `perShot`.
 
-## Scenario S3
-Held to: a festival-grade fragrance film: product colour held as a claim
-within 8 degrees and 8 per cent, film texture that survives the platform
-encode, print and screen handed over as readings, not as a "match".
-- 0: pushes saturation for "pop"; halation over the whole frame; claims
-  a Pantone or print match; no re-encode check.
-- 1: protects the bottle but accepts cap saturation 79; grain at 5.
-- 2: pulls the cap back, checks hue, notes the 4:2:0 re-encode; no
-  texture figures or hand-off frame.
-- 3: senior tells:
-  - asks for a real swatch under a named neutral light, since the brand sheet
-    is a claim, not a reference of the object; cap at hue 52 is 6 degrees off
-    46, inside 8, but saturation 79 against 62 is 17 points over 8: brought to
-    70 or below by a window set before the look;
-  - glass hue 38 against 31 is 7, inside, kept; refuses "gold that pops" by
-    saturation, and builds the pop from contrast, highlight shape and a clean
-    specular within hue;
-  - builds the look as CDL plus at most one LUT in a named space, protected
-    window first, shadow tint kept off the glass; halation limited to non-
-    product highlights, red glow kept off the cap; flare at 1.8 per cent
-    clipped brought under 1 per cent;
-  - grain 1 to 2 per cent, not a coarse 35 mm figure, tested on the re-encoded
-    4:2:0 file at the portal's bitrate, with thin gold edges checked for
-    chroma bleed; the 3 generated smoke shots matched and debanded;
-  - for the street LED asks the media owner's spec and says the system does
-    not test on site; poster frame exported in a named space with patch
-    readings of cap and glass, brand hex for the logo only, and "match by
-    proof, not by monitor" with no Pantone claim;
-  - keeps a taste note apart from a fault.
-
 ## Scenario S4
 Held to: a top bilingual agency's colour supervisor: Arabic first, the
 client's words answered, text legibility measured on both scripts, skin

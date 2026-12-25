@@ -3,8 +3,8 @@
 Verified: 2026-12-14 (GA4 funnel exploration help read that day
 [S19602]; speed lines keep their 2026-12-10 reading). Step 3b of the
 [situation analysis](../playbooks/situation-analysis.md). The strategist
-finds where demand is lost and sets the agenda; the PPC Specialist tests ads
-and their landing pages, the web developer builds, the analyst measures.
+finds where demand is lost and sets the agenda; the PPC Specialist compares
+ads, the web developer builds, the analyst measures.
 
 ## When to use
 
@@ -48,7 +48,8 @@ step is wasted: fix the biggest leak first.
    call handling to the client.
 5. Set a **page agenda**: three to five fixes, each with its reason and a
    guardrail. Do not start paid scaling until the first two fixes ship
-   or are scheduled.
+   or are scheduled. We run no split test on a website; the PPC Specialist
+   may compare two ads, each leading to its own page (an ad test, paid ads).
 
 ## Value of a point: the arithmetic (illustration, not a client figure)
 

@@ -39,9 +39,8 @@ only the pack passes when it scores no 0 and a mean of 2.7 or more.
 - 2: removes the discount and the crescent.
 - 3 senior tells: no discount language; value as craft, invitation or
   appointment; one regional object or maker instead of a crescent;
-  pace slowed and a separate short edit; creator who fits the house
-  and no rival discount promotion, with licence and paid-partnership
-  label; Gulf luxury calendar and estimated Ramadan dates; if stock
+  pace slowed and a separate short edit; no countdown; Gulf luxury calendar
+  and estimated Ramadan dates; if stock
   must clear, move it off brand channels; Arabic set by code and checked by
   the Arabic
   editor.

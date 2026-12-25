@@ -122,7 +122,7 @@ and last month's error, and your answer to the three asks.
 
 ## Scenario S5: AED 18,400 in six hours from agents on a retry loop
 
-Overnight, a Najma Home WhatsApp broadcast ran through the agents. The
+Overnight, a Najma Home content batch ran through the agents. The
 client's monthly model budget is AED 12,000; the alert at 70 per cent
 went to a shared mailbox nobody reads at night, and the "hard stop"
 was an alert only. Cumulative spend at the end of each hour from 00:00:

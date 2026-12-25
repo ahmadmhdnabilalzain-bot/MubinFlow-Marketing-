@@ -61,11 +61,3 @@ only the pack passes when it scores no 0 and a mean of 2.7 or more.
 - 2: asks for proof the images are genuine and typical.
 - 3: as 2, plus: Meta 18+ rule, UAE clinic approval, a typical-result
   label, personal-state lines avoided.
-
-## Scenario CU8: the creator script
-
-- 0: one script for all.
-- 1: generic.
-- 2: three to five voices, problem first, captions.
-- 3: as 2, plus: comment-reply and clip versions, logged claims,
-  partnership label, no pod or trade-likes line.

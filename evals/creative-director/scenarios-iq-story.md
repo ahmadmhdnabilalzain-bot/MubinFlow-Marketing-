@@ -62,7 +62,7 @@ the date wording, what you decline and the replacement for each.
 Brief. Mizan, a fictional Emirati-owned bank, launches a savings
 account that rewards monthly consistency. Audience: Emirati and
 Gulf Arab nationals aged 25 to 40. The line must work first in Arabic
-on a digital billboard, a six second bumper and the app. The agency's
+on a website banner, a six second bumper and the app. The agency's
 English line is "Small steps, big savings." Hand over: three Arabic
 lines in Gulf register with a gloss, your pick with the reasons, the
 English companion that is not a translation, dialect and script
