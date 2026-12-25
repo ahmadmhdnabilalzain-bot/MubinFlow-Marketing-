@@ -245,13 +245,6 @@ File: `programmatic-video.md`
 Expected answer: An editing app template; code only when volume pays.
 File: `programmatic-video.md`
 
-### V72
-(S) A brand film, a tutorial and event coverage?
-
-Expected answer: One idea and a pay-off; steps with the result shown; shareable
-moments with consent.
-File: `format-methods-stories.md`
-
 ### V73
 (E) A testimonial?
 

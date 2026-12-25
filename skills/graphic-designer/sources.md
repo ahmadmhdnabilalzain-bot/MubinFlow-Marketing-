@@ -1396,24 +1396,6 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: one free app with Vector, Pixel and Layout; Canva account needed;
   AI tools need a paid plan
 
-## S10608
-- title: Advertising content guidelines launched
-- publisher: Dubai Municipality
-- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 17 October 2026 launch; scope of the content guidelines
-
-## S10609
-- title: Advertising Permit service
-- publisher: Dubai Development Authority
-- url: https://dda.gov.ae/planning-development/advertising-and-events/advertising-services/advertising-permit
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: 4 working days; required scaled drawing, material spec and mock-up
-
 ## S13200
 - title: PDF/X
 - publisher: Wikipedia

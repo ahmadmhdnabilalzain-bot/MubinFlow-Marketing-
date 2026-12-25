@@ -22,8 +22,6 @@ which brief the option fits, which it does not and why. The script
 - [variable-fonts](variable-fonts.md): read to use or design one.
 - [brand-guidelines-authoring](brand-guidelines-authoring.md): read to
   write the designer's pages.
-- [uae-print-and-sign-market](uae-print-and-sign-market.md): read to
-  brief a vendor or plan a permit pack.
 - [adobe-affinity-and-image-tools](adobe-affinity-and-image-tools.md):
   read to set up a paid or free tool.
 
