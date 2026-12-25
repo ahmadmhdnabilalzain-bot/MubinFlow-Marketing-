@@ -1,5 +1,7 @@
 # Craft map: ppc-specialist (part 2)
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Continues ppc-specialist.md.
 
 ### Measurement
@@ -77,8 +79,6 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/make-goods.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
-- Agency scorecards and benchmarks: **held**.
-  `ppc-specialist/library/m17/agency-scorecard.md`
 - WhatsApp message costs: **held**.
   `ppc-specialist/frameworks/whatsapp-message-costs.md`
 - API automation and bulk edits: **held**.

@@ -104,7 +104,7 @@ removed is a risk: re-check the day before posting. [judgment]
 - A track the client "has a licence" for: ask for the licence text,
   not the word. It fits only if it names channel, UAE and term.
 - A library track for paid social: read the tier. "Online" fits;
-  it does not fit a TV or radio spot, and "commercial use" alone
+  it does not fit TV or radio use, and "commercial use" alone
   names no tier.
 - A broadcast spot with no all-media tier: ask for an upgrade, or
   take a voice-and-effects master to air now. A generated track on

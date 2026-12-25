@@ -61,8 +61,8 @@ show "Last Updated 09 October 2026", so this file stands.
     use only [S12]. We are an organisation, so no client piece carries
     generated music at all [S12].
   - No music libraries and no model resale on any standard plan.
-- Radio is excluded on standard plans: a client's radio spot with
-  generated music needs Enterprise Music terms [S12].
+- Radio is excluded on standard plans: generated music there needs
+  Enterprise Music terms [S12].
 - Check the plan's tier before a client sync: the tier at creation time
   governs that output [S12].
 
@@ -116,8 +116,6 @@ that misleads [S12].
   for high-risk use; it excludes cloning, finetunes and dubbing.
 - Naming an artist in a music prompt for a "similar feel": forbidden;
   describe the sound.
-- A radio spot with generated music on a standard plan: radio is
-  excluded; Enterprise music terms or a different source.
 - A clone made for one campaign reused on the next: the consent file
   names the uses and the term; a new use needs a new signature.
 

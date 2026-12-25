@@ -137,7 +137,7 @@ reporting separates map, organic and call data.
   hours, phone, URL or keywords in it; one profile per business and per
   location; fewest categories that describe the core business; a
   precise address or service area; P.O. boxes, remote mailboxes and
-  virtual offices are not eligible; a co-working office needs signs,
+  virtual offices are not eligible; a co-working office needs signage,
   customers received and staff on site; service-area businesses hide the
   address and set a service area, and separate profiles need separate
   staffed locations [S14041].
@@ -162,7 +162,7 @@ reporting separates map, organic and call data.
    that location with the same name, address and phone as the profile.
 5. Photo and attribute audit: current photos of entrance, interior,
    team and work; attributes like accessibility and payment types.
-6. Suspension plan. Keep evidence (licence, signs photos, utility
+6. Suspension plan. Keep evidence (licence, signage photos, utility
    bill) ready to reinstate a suspended profile.
 
 ## Choosing

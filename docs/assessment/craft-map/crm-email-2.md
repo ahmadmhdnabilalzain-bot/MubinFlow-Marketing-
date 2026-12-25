@@ -1,86 +1,28 @@
 # Craft map: crm-email (part 2)
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Continues crm-email.md.
 
 ### CRM
 
 **Data and platform**
 
-- CRM data model and objects: **held**.
-  `crm-email/frameworks/crm-data-model.md`
-- CRM set-up, clean-up and deduplication: **held**.
-  `crm-email/playbooks/crm-setup-clean.md`
-- Lead source taxonomy and UTMs in CRM: **held**.
-  `crm-email/frameworks/lead-source-taxonomy.md`
-- HubSpot, Zoho, Salesforce in the UAE: **held**.
-  `crm-email/library/g6/hubspot-reference.md`
-  `crm-email/library/g6/zoho-reference.md`
-  `crm-email/library/g6/salesforce-reference.md`
-- Klaviyo, Mailchimp, Braze, MoEngage: **held**.
-  `crm-email/frameworks/platform-klaviyo-mailchimp.md`,
-  `platform-braze-moengage.md`
-- Platform migration: **held**.
-  `crm-email/playbooks/platform-migration.md`
-- Workflow automation and integrations (Zapier, webhooks): **held**.
-  `crm-email/library/g6/integrations.md`
-- Customer data platforms and identity: **held**.
-  `crm-email/library/g6/identity-and-cdp.md`
-- Conversion feedback to ad platforms: **held**.
-  `crm-email/frameworks/conversions-to-ad-platforms.md`
-- Sales enablement and pipeline reporting: **held**.
-  `crm-email/library/g6/pipeline-reporting.md`
-- Data privacy, consent and preferences: **held**.
-  `crm-email/playbooks/consent-and-preferences.md`,
-  `frameworks/privacy-duties.md`
-- Refused practices and stop rules: **held**.
-  `crm-email/frameworks/refused-practices.md`
 ### Measurement
 
 **Reporting**
 
-- Lifecycle reporting and cohorts: **held**.
-  `crm-email/playbooks/lifecycle-report.md`
-- Revenue per recipient and attribution: **held**.
-  `crm-email/library/g6/email-attribution.md`
-- Send-log reconciliation: **held**
-  (`crm-email/playbooks/send-log-reconciliation.md`,
-  `measurement/SKILL.md`, `document-shapes/optimisation-plan.json`)
-- Incrementality and holdout testing: **held**.
-  `crm-email/library/g6/flow-holdouts.md`
-- Benchmarks for UAE sectors: **held** as method.
-  `crm-email/library/e3/uae-benchmarks.md`; no UAE table, as no page
-  read gives definition, sample and date
-- Governance, mentoring and review: **held**.
-  `crm-email/playbooks/mentoring-governance.md`
-- Flow go-live and monitoring: **held**.
-  `crm-email/checklists/flow-go-live.md`
+- Send-log reconciliation: **held** (`measurement/SKILL.md`,
+  `document-shapes/optimisation-plan.json`)
 ### UAE
 
 **UAE**
 
 - PDPL, TDRA and electronic marketing rules: **held**.
-  `compliance/electronic-marketing.md`,
-  `crm-email/frameworks/privacy-duties.md`
-- Ramadan, Eid and sale calendars in CRM: **held**.
-  `crm-email/library/e3/crm-calendar-uae.md`
-- WhatsApp-first buying behaviour: **held**. `crm-email/uae.md`
-- Arabic names, salutations and gender in merge fields: **held**.
-  `crm-email/library/e3/arabic-merge-fields.md`
-- Expatriate languages and segment language preference: **held**.
-  `crm-email/library/e3/language-preference.md`
+  `compliance/electronic-marketing.md`
 ### Choosing the approach
 
 **Choosing the approach**
-
-- Choosing channel (email, WhatsApp, SMS) for a message: **held**.
-  `crm-email/library/e3/choosing-channel-and-flows.md`
-- Choosing platform for the client's size: **held**.
-  `crm-email/playbooks/small-business-budget.md`,
-  `frameworks/crm-platforms-uae.md`
-- Choosing flow set and sequence length: **held**.
-  `crm-email/library/e3/choosing-channel-and-flows.md`
-- Recording why alternatives were not used: **held**.
-  `crm-email/library/e3/choosing-channel-and-flows.md`
 
 ## Tools of a top practitioner
 

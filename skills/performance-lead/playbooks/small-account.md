@@ -58,9 +58,8 @@ what the business cannot serve.
 9. **Read monthly.** A month holds about 20 orders and the random swing
    is about a fifth (one over the square root of orders), so no weekly
    verdict.
-10. **Refuse the rest** with the reason: an influencer fee with no
-    tracking and no room; a network with no intent signal and no proof;
-    a rebate that buys orders the shop cannot serve; a format that
+10. **Refuse the rest** with the reason: a network with no intent signal and
+    no proof; a rebate that buys orders the shop cannot serve; a format that
     needs more conversions than the shop makes.
 11. **Write the note** in dirhams and orders, no jargon, with the one
     decision the owner owns.

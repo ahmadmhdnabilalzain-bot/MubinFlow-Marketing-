@@ -35,7 +35,7 @@ rules in `community-rules`.
 
 ## Profile rules that get a profile suspended (read 2026-12-14)
 
-- Name: the real-world name as on signs, site and stationery. No
+- Name: the real-world name as on signage, site and stationery. No
   keywords, taglines, address or hours in it; special characters and
   legal suffixes need proof. Repeating the same name in two scripts
   is listed as not allowed, even when the shopfront does it. For an
@@ -45,9 +45,9 @@ rules in `community-rules`.
   [S12011]
 - Address: a precise street address; P.O. boxes and remote mailboxes
   are not accepted, a virtual or rented office is not eligible, and a
-  co-working office needs signs, customers and staff in opening hours.
+  co-working office needs signage, customers and staff in opening hours.
   Many UAE firms hold only a P.O. box; ask the client for the physical
-  address and signs photo before opening a profile. [S12011]
+  address and signage photo before opening a profile. [S12011]
 - Service area: one profile for a business that travels to customers,
   address hidden; a service area stays within about 2 hours' driving of
   the base. [S12011]
@@ -85,7 +85,7 @@ rules in `community-rules`.
 
 ## Choosing
 
-- Shopfront with signs: a normal profile with the real address. Not a
+- Shopfront with signage: a normal profile with the real address. Not a
   service-area profile: it hides a customer-facing address.
 - Mobile service (cleaners, repairs): one service-area profile, address
   hidden. Not one profile per emirate: separate profiles need separate

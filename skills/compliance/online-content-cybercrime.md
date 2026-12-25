@@ -124,7 +124,7 @@ paid ad pushed traffic from the wrong audience.
   is not a defence if the aim is to harm (Art. 44) [S37][S83].
 - Never post a photo of staff, patients, customers or passers-by
   without consent that can be proven (written or logged). Event
-  crowds: signs at entry plus a photographer's note, and keep close-ups
+  crowds: signage at entry plus a photographer's note, and keep close-ups
   to people who agreed [judgment].
 - Comparisons: factual, dated, sourced; no adjectives about people.
   Name no rival; name the category.

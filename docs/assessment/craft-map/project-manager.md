@@ -1,5 +1,7 @@
 # Craft map: project-manager
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M1. Scope: plan, schedule, brief, track and close marketing
 projects (campaigns, launches, shoots, events, websites, always-on
 retainers) in the UAE, with AI agents and some human suppliers.
@@ -51,8 +53,6 @@ Topics: 70. Held: 62. Thin: 6. Missing: 2.
   ~scripts/back-plan.mjs)
 - HELD: Project plan (~playbooks/project-plan.md, ~templates/project-plan.md)
 - HELD: Plan review (~checklists/plan-review.md)
-- HELD: Service plan and update (retainers) (~templates/service-plan.md,
-  ~templates/service-update.md)
 - HELD: Resource levelling and allocation across projects
   (~library/g10/resource-levelling.md)
 - HELD: Gantt, network diagrams and tooling for schedules
@@ -63,7 +63,6 @@ Topics: 70. Held: 62. Thin: 6. Missing: 2.
   (~library/g10/agile-for-marketing.md)
 - HELD: Capacity and flow (Kanban) (~frameworks/capacity-and-flow.md)
 - HELD: Task state machine (~frameworks/task-state-machine.md)
-- HELD: Tender costing (~playbooks/tender-costing.md)
 - HELD: Multi-market adaptation plans (~playbooks/multi-market-adaptation.md)
 - THIN: Programme and portfolio planning (many projects)
   (~frameworks/pmo-and-standards.md). Lacks: portfolio view, prioritisation
@@ -77,16 +76,9 @@ Topics: 70. Held: 62. Thin: 6. Missing: 2.
 - HELD: Supplier booking (~playbooks/supplier-booking.md)
 - HELD: Client input chasing (~playbooks/client-input-chasing.md)
 - HELD: Consolidating feedback (~playbooks/consolidate-feedback.md)
-- HELD: Creator waves (~playbooks/creator-waves.md)
 - HELD: Launch runbook (~playbooks/launch-runbook.md)
-- HELD: Run sheet and venue file (~frameworks/run-sheet-and-venue-file.md)
 - HELD: Meetings: kickoff, work in progress (~playbooks/meeting-wip.md,
   ~templates/meeting-notes.md)
-- HELD: Person-in-the-room routes (~frameworks/person-in-the-room-routes.md)
-- HELD: Production management: shoot scheduling, call sheets, wrap
-  (~library/g10/production-coordination.md)
-- HELD: Event and activation project management
-  (~library/g10/event-delivery.md)
 - HELD: Website and app delivery project management
   (~library/g10/website-delivery.md)
 - MISSING: Team leadership and conflict resolution ( ). Lacks: motivation,

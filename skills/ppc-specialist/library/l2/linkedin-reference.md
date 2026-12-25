@@ -44,7 +44,7 @@ title field [judgment].
 ## Objectives and bids
 
 Lead generation ad sets support single image, carousel, video, event,
-document, message, conversation and newsletter formats (some depend
+document, message and conversation formats (some depend
 on the ad set type) with bidding by maximum delivery (automated), cost
 cap, or manual bidding; changing the optimisation goal to clicks or
 impressions leaves manual only [S9132]. With the Conversions API

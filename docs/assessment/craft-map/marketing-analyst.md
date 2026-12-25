@@ -1,5 +1,7 @@
 # Craft map: marketing-analyst
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `marketing-analyst`, `ai-search`, `compliance`,
 `document-shapes`, `ecommerce`, `google-data`, `measurement`, `platform-specs`,
 `scrapecreators`, `social-listening`, `uae-market`, `uae-media-buying`.
@@ -132,8 +134,6 @@ missing is stated.
   `measurement/attribution.md`
 - Incrementality and geo tests: **held**. `measurement/incrementality.md`,
   `marketing-analyst/frameworks/media-mix-incrementality.md`
-- Marketing mix modelling: **held**.
-  `marketing-analyst/frameworks/mix-model-spec.md`
 - Experiment design and analysis: **held**.
   `marketing-analyst/playbooks/experiment-analysis.md`
 - Creative testing and reading: **held**.
@@ -162,16 +162,10 @@ missing is stated.
   `marketing-analyst/library/g7/promotion-lift.md`
 - SEO and organic analysis: **held**.
   `marketing-analyst/library/g7/organic-analytics.md`
-- Email and CRM analytics: **held**.
-  `marketing-analyst/frameworks/list-health-and-deliverability.md`
-- Social and influencer analytics: **held**.
-  `marketing-analyst/library/g7/social-influencer-lift.md`
 - App analytics and mobile measurement: **held**.
   `marketing-analyst/library/g7/app-cohorts.md`
 - Ecommerce analytics: **held**.
   `marketing-analyst/library/g7/basket-analysis.md`
-- Marketplace and retail media analytics: **held**.
-  `ecommerce/retail-media-measurement.md`
 - Clean rooms and first-party data: **held**.
   `measurement/clean-rooms-and-tag-gateway.md`,
   `measurement/first-party-data-stack.md`

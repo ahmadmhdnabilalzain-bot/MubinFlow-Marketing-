@@ -1,5 +1,7 @@
 # Craft map: seo-specialist
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M2 (4gt, 4gw). Packs read: `seo-specialist`, `ai-search`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `google-data`, `measurement`,
 `platform-specs`, `taste`, `uae-market`.
@@ -147,8 +149,6 @@ missing is stated.
 - Brand mentions and unlinked mentions: **thin**.
   `seo-specialist/frameworks/link-quality-spam.md`; no unlinked-mention outreach
   method
-- Data studies and linkable assets: **held**.
-  `seo-specialist/playbooks/digital-pr-data-studies.md`
 - Reviews and reputation signals: **thin**.
   `seo-specialist/playbooks/local-seo.md`; no review-generation and response
   method

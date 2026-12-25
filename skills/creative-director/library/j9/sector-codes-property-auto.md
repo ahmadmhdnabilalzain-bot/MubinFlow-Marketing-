@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Read when the client sells property or vehicles. These are the
 creative codes; the rules sit in
-[compliance](../../../compliance/SKILL.md) (outdoor permits,
+[compliance](../../../compliance/SKILL.md) (permits,
 consumer protection, comparative claims, restricted categories). Sector
 craft siblings: [FMCG](../../frameworks/sector-fmcg.md),
 [luxury](../../frameworks/sector-luxury.md).

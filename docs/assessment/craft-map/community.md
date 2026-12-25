@@ -1,5 +1,7 @@
 # Craft map: Community
 
+Entries for pages since removed are cut; counts are as first assessed.
+
 Unit M3, brief u-craft-map (4gt, 4gw). Built from the profession, then compared
 with the pack. Pack: skills/community, plus the shared packs its
 agents/social-media-manager/agent.md lists. No pack file is changed.
@@ -30,24 +32,6 @@ searches, not from every line.
 
 ### Strategy
 **Community design**
-- Community purpose, audience and value exchange: held
-  (library/j4/community-purpose-and-models.md)
-- Community models (SPACES, Orbit, CMX maturity): held
-  (library/j4/community-purpose-and-models.md)
-- Choosing the platform for an owned community: held
-  (library/j4/platform-choice.md)
-- Member journey, onboarding and first-week actions: held
-  (library/j4/onboarding-path.md)
-- Roles, ranks and member tiers: held (library/j4/roles-and-tiers.md)
-- Gamification, badges and rewards: held
-  (library/j4/rewards-and-gamification.md)
-- Moderator and volunteer programme: held (library/j4/volunteer-moderators.md)
-**Growth**
-- Community-led growth and advocacy: held
-  (playbooks/run-an-advocate-programme.md, source-and-brief-ugc-creators.md)
-- Events, AMAs and live sessions: held (library/j4/events-and-amas.md)
-- Brand community versus audience, and when not to build one: held
-  (library/j4/community-purpose-and-models.md)
 
 ### Rules
 **Governance**
@@ -91,13 +75,8 @@ searches, not from every line.
 **Channels**
 - Instagram and Facebook inbox: held (tools.md,
   playbooks/run-dm-funnels-and-shop-questions.md)
-- WhatsApp Business policy and message count: held
-  (frameworks/whatsapp-economics-and-policy.md,
-  whatsapp-message-count-design.md)
 - YouTube, X, LinkedIn and Google Business replies: held
   (library/j5/inbox-suites-and-studios.md)
-- Live chat and chatbots with human hand-off: held
-  (library/j5/chatbot-handoff.md)
 - Social customer care tooling and ticket hand-off: held
   (library/j5/ticketing-routing.md)
 **Speed**
@@ -119,8 +98,6 @@ searches, not from every line.
   (frameworks/affected-families-script.md)
 - Rumours and misinformation in comments: held
   (library/j5/rumour-correction.md)
-- Moderator wellbeing and abuse exposure: held
-  (library/j4/moderator-wellbeing.md)
 
 ### Insight
 **Insight**
@@ -131,8 +108,6 @@ searches, not from every line.
   social-listening/voice-of-customer-synthesis.md)
 - Sentiment and listening feeds: held
   (library/j5/value-narrative-and-spot-checks.md)
-- Community health metrics (activity, retention, contribution): held
-  (library/j4/health-metrics.md)
 - Measuring answers and engagement log: held (frameworks/measuring-answers.md,
   playbooks/log-and-measure.md)
 - Reporting community value to the client: held
@@ -142,14 +117,10 @@ searches, not from every line.
 **Craft**
 - Writing short copy for replies and community posts: held
   (frameworks/voice-by-brand.md, library/m11/posts-pins-and-starters.md)
-- Polls, prompts and conversation starters: held
-  (library/j4/polls-and-prompts.md)
 - Community content formats (UGC showcase, member spotlight): held
   (library/m11/content-formats.md)
 - Comment-section engagement tactics: held
   (library/m11/comment-section-tactics.md)
-- Handling influencers and ambassadors inside a community: held
-  (library/m11/creators-and-ambassadors-inside.md)
 - Account safety, roles and recovery: held (library/j4/account-safety.md)
 **UAE**
 - UAE law and etiquette in community: held (uae.md,
@@ -165,26 +136,16 @@ searches, not from every line.
   (library/j5/inbox-suites-and-studios.md)
 - Third-party inbox suites (Sprout, Khoros, Sprinklr): held
   (library/j5/inbox-suites-and-studios.md)
-- Discord, Telegram and Slack administration: held
-  (library/j5/discord-setup-and-moderation.md)
-- Discourse and forum software: held
-  (library/j5/forums-discourse.md)
 - reply_send and comment_moderate (agency tools): held (tools.md)
 - Scripts: rates, coordination flags, reply lint: held (scripts/*.mjs)
 **Quality**
 - Reply before sending checklist: held (checklists/reply-before-sending.md)
 - Engagement log review: held (checklists/engagement-log-review.md)
-- Training new community staff and shift handover: held
-  (library/j4/shift-handover-and-training.md)
 
 ### Choosing
 **Choosing the approach**
 - Choosing the reply action (answer, hide, report, escalate): held
   (frameworks/intent-classes.md, moderation-ladder.md)
-- Choosing the channel and tool for a community need: held
-  (library/m11/choosing-channel-and-tool.md)
-- Choosing whether a community is the right answer: held
-  (library/j4/community-purpose-and-models.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

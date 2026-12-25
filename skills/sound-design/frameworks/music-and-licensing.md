@@ -59,7 +59,7 @@ carries generated music. [unverified]
   online and offline commercial use except film, TV, radio and
   studio games. Only the last column, "Enterprise Music" (contact
   the vendor), permits all online and offline commercial use with
-  no exception. [S12804] So a cinema, TV or radio spot needs that
+  no exception. [S12804] So cinema, TV or radio use needs that
   plan or a different route; the agency does not hold it.
 - Monthly limits on the same page: generation 11, 17, 62, 304, 1,100
   and 4,800 minutes from Starter to Business; downloads not permitted

@@ -61,7 +61,7 @@ style breaches, suggestions accepted and declined. Never "46 marks"
 as one figure: it counts taste as mistakes and makes the copy look
 worse than it was.
 
-Worked case (Rimal Roastery newsletter, fictional, 1,250 words): the
+Worked case (Rimal Roastery web page, fictional, 1,250 words): the
 proofreader returns 38 marks. Classified: 4 wrong figures or
 dates, 9 spelling, 3 agreement and punctuation, 6 house style (date
 order, AED format), 16 taste. Errors = 4 + 9 + 3 = 16, a rate of 12.8
