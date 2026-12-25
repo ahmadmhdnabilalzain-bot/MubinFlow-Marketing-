@@ -20,7 +20,7 @@ import {
 import {
   amendmentCount, missingFacts, requiredFacts,
 } from './read-back-facts.mjs';
-import { pageTalk } from './read-back-talk.mjs';
+import { owedState, pageTalk } from './read-back-talk.mjs';
 import { talkProblems } from './talks.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -199,9 +199,10 @@ export async function readBack(order, deps) {
   ...summaryProblems(got.summary, got.facts, signedOf(order))];
   const named = deps.ask && ((q) => deps.ask({ channel: 'read-back', ...q }));
   const { got, talks } = await pageTalk({ seat: READ_BACK_SEAT, system, task,
-    actions: ACTIONS, faults, key: hashOf(factsOf(order)) },
+    actions: ACTIONS, faults, key: hashOf(factsOf(order)),
+    order: order.jobNumber ?? order.orderId },
   { ...deps, ask: named },
-  structuredClone(order.readBackTalk ?? {}));
+  structuredClone(order.readBackTalk ?? owedState(order.readBack)));
   if (!got) {
     return { problems: ['the read-back seat did not answer in the shape '
       + 'asked'] };

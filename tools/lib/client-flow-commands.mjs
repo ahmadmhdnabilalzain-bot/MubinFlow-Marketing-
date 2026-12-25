@@ -11,6 +11,7 @@ import {
   answerQuestion, fileQuestion, openQuestions, questionsOf, remindDue,
 } from './client-questions.mjs';
 import { questionsFromRead } from './client-questions-read.mjs';
+import { fileHeld } from './held-file.mjs';
 import { confirmReadBack, readBack } from './read-back.mjs';
 import { logEvent, openMakeHost, refuse } from './make-util.mjs';
 
@@ -171,8 +172,15 @@ async function readBackCmd(file, order, opts, deps) {
   const bad = needJob(opts, deps);
   if (bad.length > 0) return refuse(bad);
   // the talk is on the order file as it goes: a failed run takes it up
-  const r = await readBack(order, { ...withAsk(opts, deps),
-    hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
+  let r;
+  try {
+    r = await readBack(order, { ...withAsk(opts, deps),
+      hold: (readBackTalk) => deps.write(file, { ...order, readBackTalk }) });
+  } catch (e) {
+    if (!e.held) throw e;
+    fileHeld(file, e.held);
+    return refuse([e.message]);
+  }
   if (r.problems) return refuse(r.problems);
   await (deps.log ?? hostLog)(file, r.order, { kind: 'agent',
     id: r.readBack.seat }, 'read-back', `read-back-${r.readBack.status}`,
