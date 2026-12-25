@@ -9,7 +9,7 @@ you work, checks, rules, report). Report to the lead (the session
 named in your kickoff message).
 
 Read first: `docs/briefs/p-common.md` and what it names;
-`LEDGER.md` 4at, 4az, 4ba; `docs/direction/` files 45 and 49;
+`LEDGER.md` 4at, 4az, 4ba; `docs/history/chat-owner-*` records 45 and 49;
 `docs/briefs/s4-nb-a-client-with-no-budget-yet.md` and your own
 answers to its decisions 7 and 8; `org/lifecycle/*.json`;
 `org/product.json` (the client's screens);

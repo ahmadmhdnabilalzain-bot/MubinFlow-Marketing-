@@ -8,8 +8,8 @@ lead. Open no pull request. Report to the lead (the session named
 in your kickoff message).
 
 Read first: `CLAUDE.md` (Worker, Everyone); `LEDGER.md` 4ab, 4ae,
-4ak, 4ap, 4as, 4au; `docs/direction/
-2026-12-06-owner-direction-40.md`; the packs `video-editing`,
+4ak, 4ap, 4as, 4au; `docs/history/
+chat-owner-2026-12-06-40.md`; the packs `video-editing`,
 `video-production` and `motion-design`;
 `packages/studio/README.md`, `src/schema.ts`, `src/render.ts`,
 `src/media.ts`, `src/families/` (joins, finish, picture,

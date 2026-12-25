@@ -43,7 +43,7 @@ test("1: every org/*.json and docs/standards file is in a list", () => {
   const out = loadMap(REPO).leftOut;
   for (const f of ["org/judging-hold.json", "org/seat-work.json",
     "org/prices.json", "org/pack-services.json",
-    "org/pack-file-services.json", "docs/direction/", "docs/owner/",
+    "org/pack-file-services.json", "docs/owner/",
     "docs/plan/", "HANDOVER.md", "agents/"]) {
     assert.ok(out.some((o) => o.match === f && o.why.length > 8), f);
   }

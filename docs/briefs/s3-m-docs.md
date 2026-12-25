@@ -13,7 +13,7 @@ the finished piece with its checks, and what the agency learned, is
 described in the packs but is no document an agent hands off, a
 reviewer signs or the product can gate on. The owner's specification
 of a media creator asks for exactly these records
-(`docs/direction/2026-12-06-owner-direction-27-blueprint.md`,
+(`docs/history/chat-owner-2026-12-06-27-blueprint.md`,
 sections 16.5, 19.4, 20, 22.5, 24 and 27; the lead's reading is
 `LEDGER.md` 4x), and the engine's attempt rule needs the steps of a
 piece declared before its first paid call

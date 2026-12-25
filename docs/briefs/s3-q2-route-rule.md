@@ -7,7 +7,7 @@ pass. Open no pull request. Report to the lead (the session named
 in your kickoff message).
 
 Read first: `CLAUDE.md` (Worker, Everyone);
-`docs/direction/2026-12-06-owner-direction-28.md` to `-31.md` (the
+`docs/history/chat-owner-2026-12-06-28.md` to `-31.md` (the
 owner's words); `LEDGER.md` 4ab to 4ah (4ae withdraws part of 4ab
 and 4ac; later sections override earlier ones);
 `docs/standards/knowledge-pack.md`.
@@ -74,7 +74,7 @@ of the two packs' route guidance once through):
 
 Out of scope: `skills/motion-design/studio-catalogue*.md` and
 `toolbox.md`, `tool-*.md` (generated or already correct);
-`packages/**`; `HANDOVER.md`, `LEDGER.md`, `docs/direction/**`.
+`packages/**`; `HANDOVER.md`, `LEDGER.md`, `docs/history/**`.
 Change nothing that the ruling does not touch.
 
 ## Checks
